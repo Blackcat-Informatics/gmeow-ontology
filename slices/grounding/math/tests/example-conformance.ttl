@@ -911,6 +911,12 @@ ex:ecPersistenceLifetimeNoDeath a gmeow:ExampleConformance ;
     gmeow:expectedSoleFinding true ;
     gmeow:conformanceRationale "The counter-example is a math:PersistenceLifetime naming its filtration, feature, and math:bornAt but omitting math:diesAt entirely — not even math:PositiveInfinity (sh:minCount 1 on math:PersistenceLifetimeShape); a lifetime missing its death has no persistence value, so validation MUST emit shacl.MinCountConstraintComponent and NO other finding (math:UnderspecifiedPersistenceLifetime)." .
 
+ex:ecPersistenceLifetimeNoFiltration a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/persistence-lifetime-missing-filtration.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedFailureClass math:UnderspecifiedPersistenceLifetime ;
+    gmeow:conformanceRationale "A math:PersistenceLifetime supplies its feature, birth, and death, and omits math:overFiltration. The class-scoped closure requires the filtration." .
+
 ex:ecStabilityCalibrationNoEvidence a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/stability-calibration-missing-evidence.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
@@ -1794,7 +1800,7 @@ ex:ecCliffordExtensionNoGenerator a gmeow:ExampleConformance ;
 ex:ecInformationMeasureComplete a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/conformance-fixtures/information-measure-complete.ttl" ;
     gmeow:expectedOutcome gmeow:conforms ;
-    gmeow:conformanceRationale "Entropy, mutual information, Kullback–Leibler divergence, cross entropy, Fisher information, and surprisal each name a complete frame — distribution(s), logarithm base, and unit, plus the joint distribution, reference distribution, likelihood model with score parameter, or outcome each measure requires — and the entropy of a uniform two-outcome distribution carries its exact reference value of 1/1 bit." .
+    gmeow:conformanceRationale "Each of the six information measures declares the frame required by its class. The Fisher information record supplies its sampling distribution and score parameter. The surprisal record supplies its distribution, outcome and logarithm base without an explicit information unit. The uniform two-outcome entropy carries its exact reference value of 1/1 bit." .
 
 ex:ecInformationMeasureNoDistribution a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/information-measure-no-distribution.ttl" ;
