@@ -1618,13 +1618,45 @@ msgctxt "https://blackcatinformatics.ca/math/AlphaComplex|skos:definition"
 msgid "A scale-indexed subcomplex of a Delaunay complex that captures the homotopy type of the union of restricted balls. It is not the full Delaunay complex or an arbitrary proximity complex."
 msgstr "Delaunay 复形的尺度索引子复形，捕获受限球并集的同伦型。 它既不是完整的 Delaunay 复形，也不是任意邻近复形。"
 
+msgctxt "https://blackcatinformatics.ca/math/ScalarPersistentHomology|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Scalar Persistent Homology"
+msgstr "标量持久同调"
+
+msgctxt "https://blackcatinformatics.ca/math/ScalarPersistentHomology|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Persistent-homology analysis over a single real-valued threshold. The activity names its math:Filtration through math:overFiltration and produces a math:PersistenceDiagram."
+msgstr "由单个实值阈值索引的持久同调分析。该活动通过 math:overFiltration 指定其 math:Filtration，并产生一个 math:PersistenceDiagram。"
+
+msgctxt "https://blackcatinformatics.ca/math/ScalarPersistentHomology|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use for an analysis that computes homology over a scalar filtration. Name the mathematical input, exactly one math:Filtration and at least one math:PersistenceDiagram output."
+msgstr "用于在标量滤过上计算同调的分析。指定数学输入、恰好一个 math:Filtration，以及至少一个作为输出的 math:PersistenceDiagram。"
+
+msgctxt "https://blackcatinformatics.ca/math/ScalarPersistentHomology|http://www.w3.org/2004/02/skos/core#example"
+msgid "A point-cloud analysis over a Vietoris–Rips filtration at increasing radii records its birth and death pairs in a persistence diagram."
+msgstr "在半径递增的 Vietoris–Rips 滤过上分析点云，并将出生和死亡值对记录在持久图中。"
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterPersistence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use when the analysis produces a persistence module over the partially ordered parameter space of a multiparameter filtration."
+msgstr "当分析在多参数滤过的参数偏序集上生成持续性模时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterPersistence|http://www.w3.org/2004/02/skos/core#example"
+msgid "An analysis of a distance and density bifiltration produces a module that assigns a homology vector space at each pair of parameters and carries the maps between comparable pairs."
+msgstr "对距离和密度双滤过的分析产生一个模。该模为每对参数分配一个同调向量空间，并保留可比较参数对之间的映射。"
+
+msgctxt "https://blackcatinformatics.ca/math/ZigzagPersistence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use for persistence along a sequence that includes a backward map. Name the zigzag diagram as the input and the barcode as an output."
+msgstr "用于含有后向映射的序列上的持久性。指定之字形图为输入，并指定条形码为输出。"
+
+msgctxt "https://blackcatinformatics.ca/math/ZigzagPersistence|http://www.w3.org/2004/02/skos/core#example"
+msgid "An analysis of the zigzag V₀ → V₁ ← V₂ produces a barcode of the intervals supported across the indexed spaces."
+msgstr "分析之字形 V₀ → V₁ ← V₂，生成索引空间之间所支持区间的条形码。"
+
 msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|rdfs:label"
 msgid "Persistent Homology"
 msgstr "持久同调"
 
 msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|skos:definition"
-msgid "A topological-data-analysis activity that computes homology across a declared filtration and emits persistence summaries; it is the method, not the filtration itself."
-msgstr "沿已声明滤过计算同调并产生持久性摘要的拓扑数据分析活动；它是方法而非滤过本身。"
+msgid "A topological-data-analysis activity that computes homology across a declared system of spaces and maps. The scalar, multiparameter and zigzag specializations specify their own index structure and required output."
+msgstr "在已声明的空间及映射系统上计算同调的拓扑数据分析活动。标量、多参数和之字形三种专门分析分别规定各自的索引结构和必需结果。"
 
 msgctxt "https://blackcatinformatics.ca/math/PersistenceDiagram|rdfs:label"
 msgid "Persistence Diagram"
@@ -1679,16 +1711,16 @@ msgid "Multiparameter Persistence"
 msgstr "多参数持久性"
 
 msgctxt "https://blackcatinformatics.ca/math/MultiparameterPersistence|skos:definition"
-msgid "Persistent-homology analysis over a filtration indexed by a partially ordered parameter space of dimension greater than one. It is not a collection of unrelated one-parameter persistence runs."
-msgstr "在维数大于一的偏序参数空间所索引滤过上进行的持久同调分析。 它不是若干互不相关的单参数持久性运行的集合。"
+msgid "Persistent-homology analysis that takes one math:MultiparameterFiltration as input and produces a math:PersistenceModule over its parameter poset."
+msgstr "以一个 math:MultiparameterFiltration 为输入，并在其参数偏序集上生成 math:PersistenceModule 的持久同调分析。"
 
 msgctxt "https://blackcatinformatics.ca/math/ZigzagPersistence|rdfs:label"
 msgid "Zigzag Persistence"
 msgstr "之字形持久性"
 
 msgctxt "https://blackcatinformatics.ca/math/ZigzagPersistence|skos:definition"
-msgid "Persistent-homology analysis over a sequence whose structure maps may point forward or backward, permitting additions and removals. It is not ordinary forward-only persistence."
-msgstr "结构映射可向前或向后的序列上的持久同调分析，允许增加与删除。 它不是仅含前向映射的普通持久性。"
+msgid "Persistent-homology analysis that takes one math:ZigzagDiagram as input and produces a math:PersistenceBarcode for the intervals across its forward and backward maps."
+msgstr "以一个 math:ZigzagDiagram 为输入，并为其前向和后向映射上的区间生成 math:PersistenceBarcode 的持久同调分析。"
 
 msgctxt "https://blackcatinformatics.ca/math/ScalarField|rdfs:label"
 msgid "Scalar Field"
@@ -2623,8 +2655,8 @@ msgid "Incomplete Persistent-Homology Analysis"
 msgstr "不完整持久同调分析"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompletePersistentHomologyAnalysis|skos:definition"
-msgid "The failure raised when a persistent-homology analysis lacks its input, filtration, or persistence-summary output."
-msgstr "持久同调分析缺少输入、滤过或持久性摘要输出时引发的失败。"
+msgid "The failure raised when a persistent-homology analysis omits its input or fails its selected frame. A scalar analysis requires one filtration and a persistence diagram, a multiparameter analysis requires one multiparameter filtration and a persistence module, and a zigzag analysis requires one zigzag diagram and a barcode."
+msgstr "持久同调分析缺少输入或不满足所选框架时报告的错误。标量分析需要一个滤过和一个持久图。多参数分析需要一个多参数滤过和一个持续性模。之字形分析需要一个之字形图和一个条形码。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteDimensionalityReductionAnalysis|rdfs:label"
 msgid "Incomplete Dimensionality-Reduction Analysis"
@@ -21159,8 +21191,8 @@ msgid "Relates a math:Filtration to the ambient object it filters — the point 
 msgstr "将 math:Filtration 关联到其所滤过的环境对象——各阶段的子结构所属的点云、嵌入图像或空间。定义域为 math:Filtration，值域为 math:MathematicalObject（以行文陈述，例如某个 math:Embedding 在 math:LatentSpace 中的像）。子结构族所处的对象。"
 
 msgctxt "https://blackcatinformatics.ca/math/overFiltration|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a math:PersistenceLifetime to the math:Filtration it is read over — the indexed family across which the feature is born and dies. Domain math:PersistenceLifetime, range math:Filtration (stated in prose). A lifetime is always relative to a filtration; its birth and death thresholds are index values of that filtration."
-msgstr "将 math:PersistenceLifetime 关联到其所依据的 math:Filtration——特征在其中诞生与消亡的索引族。定义域为 math:PersistenceLifetime，值域为 math:Filtration（以行文陈述）。寿命总是相对于某个滤过而言；其诞生与死亡阈值是该滤过的指标值。"
+msgid "Names the scalar math:Filtration used by a math:PersistenceLifetime or a math:ScalarPersistentHomology activity. A lifetime records a feature across that filtration, and the activity computes persistent homology over it."
+msgstr "指定 math:PersistenceLifetime 或 math:ScalarPersistentHomology 活动所使用的标量 math:Filtration。持续区间记录特征在该滤过中的变化，而该活动计算此滤过上的持久同调。"
 
 msgctxt "https://blackcatinformatics.ca/math/persistenceFeature|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a math:PersistenceLifetime to the topological feature it tracks — a math:HomologyGroup generator (a connected component, loop, or higher-dimensional void) whose birth and death the lifetime records. Domain math:PersistenceLifetime, range math:HomologyGroup (stated in prose). The feature whose survival across the filtration is the persistence signal."
@@ -25603,12 +25635,12 @@ msgid "The mathematics slice (core tier): the home of GMEOW Mathematics — the 
 msgstr "GMEOW 本体的 math 切片（核心层）：GMEOW 数学的归属——`math:` 基础层，与 `logic:` 和 `lang:` 平级。它承载局部数学引用的身份（概念、符号、记法、理论、语境与定义）、带有严格从零开始连续槽位的类型化表达式 AST、应用范畴论的指称（范畴、态射、函子与自然变换）、唯一的带量纲量与值的权威、数系及其精确性、算术、集合、关系、函数、概率与统计。表达式显式降低为 `logic:` 并通过 `lang:` 渲染；外部标准与上层本体只是类型化的目标对应，绝不是语义的所有者。类型化的一致性失败使每一项良构性违例都可查询，保留词汇则复用自 `logic:` 的损失账本。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
 
 msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The frame requires the analysis to name at least one input, exactly one filtration, and at least one persistence diagram as output. It states presence and cardinality only."
-msgstr "该框架要求分析至少命名一个输入、恰好一个滤过以及至少一个持续图作为输出。它只陈述存在性与基数。"
+msgid "Use as the common class for persistent-homology activities. Choose the specialization that matches the system of spaces and maps."
+msgstr "用作持久同调活动的共同类。选择与空间及映射系统相符的专门类。"
 
 msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|http://www.w3.org/2004/02/skos/core#example"
-msgid "An analysis of a point cloud that names one filtration and one persistence diagram as its output satisfies the frame. An analysis naming no filtration isolates math:IncompletePersistentHomologyAnalysis."
-msgstr "对一个点云的分析，若命名一个滤过和一个持续图作为输出，则满足该框架。未命名滤过的分析会隔离 math:IncompletePersistentHomologyAnalysis。"
+msgid "Analyses of a scalar filtration, a bifiltration and a zigzag diagram are all persistent-homology activities."
+msgstr "标量滤过、双滤过和之字形图的分析都是持久同调活动。"
 
 msgctxt "https://blackcatinformatics.ca/math/DimensionalReduction|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The frame requires at least one input, exactly one nonnegative integer target dimension, and at least one embedding as output. It checks presence and cardinality, not that the embedding preserves any property of its input."

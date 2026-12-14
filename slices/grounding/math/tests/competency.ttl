@@ -2727,7 +2727,7 @@ ex:cqCoveragePersistentHomology a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/math/queries/competency/persistent-homology-frame.rq" ;
     gmeow:cqDataFile "examples/external-concept-coverage.ttl" ;
     gmeow:cqReasoning gmeow:reasoningNone ;
-    gmeow:cqRationale "Persistent homology remains an analysis activity with an explicit input, filtration, and persistence-diagram result; it is not flattened into a project-local TDA label." ;
+    gmeow:cqRationale "Scalar persistent homology records the mathematical input, its scalar filtration and the persistence-diagram result as separate resources." ;
     gmeow:cqExactRows true ;
     gmeow:cqResultShape ex:cqCoveragePersistentHomologyShape ;
     gmeow:cqExpectRow ex:rowCoveragePersistentHomology .
