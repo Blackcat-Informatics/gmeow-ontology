@@ -604,7 +604,7 @@ gmeow:pipeline-dataflow-json-schema-compile-logic
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "dataflow: compile-logic → json-schema"@x-gmeow-english ;
     gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The typed dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-json-schema: the JSON Schema exporter reads the compile-logic product's projected validation-shape byte artifacts (the fresh generated/shapes union members), keyed by the complete logic, relational-core, and correspondence carrier graph set — the program-level digest those projections are functions of. The narrowing keeps the exporter's graph/diagnostics attachment a genuine delta over its inputs while source projections retain the complete compiled program identity."@x-gmeow-english ;
+    skos:definition "The typed dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-json-schema carries the fresh OWL 2 DL projection and validation-shape artifacts for schema compilation. The edge also declares the logic, relational-core, and correspondence carrier graphs that determine the compiled program's identity."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     gmeow:buildFlowFrom gmeow:stage-compile-logic ;
     gmeow:buildFlowTo gmeow:stage-export-json-schema ;
@@ -612,6 +612,7 @@ gmeow:pipeline-dataflow-json-schema-compile-logic
         <https://blackcatinformatics.ca/gmeow/graph/correspondence> ,
         <https://blackcatinformatics.ca/gmeow/graph/logic> ,
         <https://blackcatinformatics.ca/gmeow/graph/relational-core> ;
+    gmeow:flowReadsArtifact "generated/owl/gmeow-dl.ttl" ;
     gmeow:flowReadsArtifact "generated/shapes/procedural-constraints.ttl" ;
     gmeow:flowReadsArtifact "generated/shapes/validation-shapes.ttl" .
 
@@ -945,10 +946,11 @@ gmeow:pipeline-dataflow-export-pydantic-compile-logic
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "dataflow: compile-logic → export-pydantic"@x-gmeow-english ;
     gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-pydantic: export-pydantic reads the artifact 'generated/shapes/procedural-constraints.ttl', the artifact 'generated/shapes/validation-shapes.ttl' of the producer's product."@x-gmeow-english ;
+    skos:definition "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-pydantic carries the fresh OWL 2 DL projection and the procedural-constraints and validation-shapes artifacts for schema compilation."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     gmeow:buildFlowFrom gmeow:stage-compile-logic ;
     gmeow:buildFlowTo gmeow:stage-export-pydantic ;
+    gmeow:flowReadsArtifact "generated/owl/gmeow-dl.ttl" ;
     gmeow:flowReadsArtifact "generated/shapes/procedural-constraints.ttl" ;
     gmeow:flowReadsArtifact "generated/shapes/validation-shapes.ttl" .
 
@@ -1035,10 +1037,11 @@ gmeow:pipeline-dataflow-export-schemas-compile-logic
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "dataflow: compile-logic → export-schemas"@x-gmeow-english ;
     gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-schemas: export-schemas reads the artifact 'generated/shapes/procedural-constraints.ttl', the artifact 'generated/shapes/validation-shapes.ttl' of the producer's product."@x-gmeow-english ;
+    skos:definition "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-schemas carries the fresh OWL 2 DL projection and the procedural-constraints and validation-shapes artifacts for schema compilation."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     gmeow:buildFlowFrom gmeow:stage-compile-logic ;
     gmeow:buildFlowTo gmeow:stage-export-schemas ;
+    gmeow:flowReadsArtifact "generated/owl/gmeow-dl.ttl" ;
     gmeow:flowReadsArtifact "generated/shapes/procedural-constraints.ttl" ;
     gmeow:flowReadsArtifact "generated/shapes/validation-shapes.ttl" .
 
