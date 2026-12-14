@@ -8,14 +8,22 @@ use purrdf::shapes::json_schema::{
 use super::*;
 
 /// Authored property domains constrain public record types while compiler-generated
-/// restrictions retain their axioms and stay outside the public class catalog.
+/// expressions remain distinct from source blanks and outside the public class catalog.
 #[test]
 fn schema_coverage_uses_authored_domains_and_excludes_internal_classes() {
     const RESTRICTION: &str = "https://blackcatinformatics.ca/logic/restriction/012345abcdef";
     const RANGE: &str = "https://blackcatinformatics.ca/logic/class-expression/012345abcdef";
-    let owl = br#"
+    const RANGE_LABEL: &str = "logic-class-expression-012345abcdef";
+    let scoped = purrdf_core::blank_label::encode_blank_label(
+        RANGE_LABEL,
+        BlankScope(1),
+        purrdf_core::blank_label::LabelAlphabet::BlankNodeLabel,
+    );
+    let owl = format!(
+        r#"
         @prefix g: <https://blackcatinformatics.ca/gmeow/> .
         @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
         @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
         @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
         g:Dog a owl:Class .
@@ -23,10 +31,12 @@ fn schema_coverage_uses_authored_domains_and_excludes_internal_classes() {
         g:companion a owl:ObjectProperty ;
             rdfs:range <https://blackcatinformatics.ca/logic/class-expression/012345abcdef> .
         <https://blackcatinformatics.ca/logic/class-expression/012345abcdef>
-            a owl:Class ; owl:unionOf ( g:Dog g:Person ) .
+            a owl:Class ; owl:unionOf _:{scoped} .
+        _:{scoped} rdf:first g:Dog ; rdf:rest ( g:Person ) .
         <https://blackcatinformatics.ca/logic/restriction/012345abcdef>
             a owl:Restriction ; owl:onProperty g:detached ; owl:someValuesFrom xsd:string .
-    "#;
+    "#
+    );
     let modules = purrdf::parse_dataset(
         br#"
         @prefix g: <https://blackcatinformatics.ca/gmeow/> .
@@ -39,10 +49,42 @@ fn schema_coverage_uses_authored_domains_and_excludes_internal_classes() {
         None,
     )
     .expect("authored module parses");
-    let ontology =
-        schema_ontology(owl, &modules).expect("schema input includes authored signatures");
+    let ontology = schema_ontology(owl.as_bytes(), &modules)
+        .expect("schema input includes authored signatures and scoped OWL blanks");
     assert!(ontology.term_id_by_iri(RESTRICTION).is_none());
     assert!(ontology.term_id_by_iri(RANGE).is_none());
+    let source_head = ontology
+        .term_id_by_blank(RANGE_LABEL, BlankScope(1))
+        .expect("source list head keeps its blank identity");
+    let companion = ontology
+        .term_id_by_iri("https://blackcatinformatics.ca/gmeow/companion")
+        .expect("source companion property is retained");
+    let range_predicate = ontology
+        .term_id_by_iri(RDFS_RANGE)
+        .expect("range predicate");
+    let projected_range =
+        default_graph_pattern(&ontology, Some(companion), Some(range_predicate), None)
+            .next()
+            .expect("companion keeps its range")
+            .o;
+    assert!(matches!(
+        ontology.resolve(projected_range),
+        TermRef::Blank { .. }
+    ));
+    assert_ne!(source_head, projected_range);
+    let union = ontology
+        .term_id_by_iri("http://www.w3.org/2002/07/owl#unionOf")
+        .expect("range union predicate is retained");
+    assert!(
+        default_graph_pattern(
+            &ontology,
+            Some(projected_range),
+            Some(union),
+            Some(source_head)
+        )
+        .next()
+        .is_some()
+    );
     let internal = ontology
         .term_id_by_iri(&format!("urn:gmeow:schema:{RESTRICTION}"))
         .expect("restriction retains its private identity");

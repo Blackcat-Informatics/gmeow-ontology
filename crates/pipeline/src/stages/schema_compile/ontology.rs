@@ -17,7 +17,9 @@ use gmeow_ns::{
     RDFS_DOMAIN, RDFS_RANGE, RDFS_SUB_PROPERTY_OF, SchemaPredicateRole, schema_predicate_role,
 };
 use purrdf::{BlankScope, GraphMatch, RdfDataset, RdfDatasetBuilder, TermId, TermRef};
+use purrdf_core::blank_label::first_free_scope_after;
 use purrdf_core::{ListVocab, collections::try_build_rdf_list};
+use purrdf_lex::allocation::{CapacitySpace, StorageError};
 
 use super::transform_err;
 
@@ -196,7 +198,20 @@ pub(super) fn schema_ontology(
         .map_err(|e| transform_err(format!("parse OWL projection: {e}")))?;
     let mut builder = RdfDatasetBuilder::new();
     let referenced: BTreeSet<_> = owl.quads().map(|row| row.o).collect();
-    let expression_scope = BlankScope(1);
+    let term_count = u32::try_from(owl.term_count()).map_err(|_| {
+        transform_err("OWL projection exceeds the native term identifier space".into())
+    })?;
+    let mut occupied_scopes = BTreeSet::new();
+    for index in 0..term_count {
+        let id = TermId::from_index(index).map_err(StorageError::from)?;
+        if let TermRef::Blank { scope, .. } = owl.resolve(id) {
+            occupied_scopes.insert(scope);
+        }
+    }
+    let mut expression_scope = BlankScope(1);
+    while occupied_scopes.contains(&expression_scope) {
+        expression_scope = first_free_scope_after(CapacitySpace::BlankScopes, expression_scope.0)?;
+    }
     let mut terms = vec![None; owl.term_count()];
     for row in owl.quads() {
         let mut intern = |id: TermId| -> gmeow_errors::Result<TermId> {
@@ -223,14 +238,7 @@ pub(super) fn schema_ontology(
                     }
                     None => builder.intern_iri(iri)?,
                 },
-                TermRef::Blank { label, scope } => {
-                    if scope == expression_scope {
-                        return Err(transform_err(
-                            "OWL projection uses the schema expression scope".into(),
-                        ));
-                    }
-                    builder.intern_blank(label, scope)?
-                }
+                TermRef::Blank { label, scope } => builder.intern_blank(label, scope)?,
                 _ => builder.intern_owned_term(&owl.to_owned_term(id))?,
             };
             terms[id.index()] = Some(mapped);

@@ -28,7 +28,9 @@
 //! sound. For an open branch, take its roots as elements and interpret each atom as the
 //! roots whose label holds it. Every root labelled `C` is merged with some `mi` and every
 //! `mi` carries `C`, so `C` is exactly `{m1, …, mn}`; every other axiom holds at each root
-//! as for any atom, including those that use `¬C`. Two more conditions make this a model of
+//! as for any atom, including those that use `¬C`. When that simultaneous interpretation
+//! already satisfies every label of a saturated tableau, it witnesses the same open model
+//! without further alternatives. Two more conditions make this a model of
 //! the world. The domain must be nonempty, and each isolated restriction atom the class
 //! model decides needs fresh property successors. Both hold when some element outside
 //! every enumeration satisfies the universal obligations: copies of it are
@@ -1175,7 +1177,7 @@ impl Scan {
         // model needs an element outside every enumeration.
         let unnamed = w.types.is_empty() && w.same_as.is_empty() && ctx.different.is_empty();
         if (unnamed || !ctx.nominals.is_empty())
-            && let Some(support) = ctx.fresh_element_gap(budget)
+            && let Some(support) = ctx.fresh_element_gap(world, budget)
         {
             let detail = if ctx.nominals.is_empty() {
                 "universal class obligations admit no element".to_owned()
@@ -1279,7 +1281,8 @@ impl Scan {
             );
             let search_started = crate::timing::Instant::now();
             trace_class_phase(world, "search-native-class-tableau", "start", 0);
-            let searched = search(&mut state, &ctx, budget, 0);
+            let mut progress = SearchProgress::new(world, "named-elements");
+            let searched = search(&mut state, &ctx, budget, 0, &mut progress);
             trace_class_phase(
                 world,
                 "search-native-class-tableau",
@@ -1701,7 +1704,7 @@ impl Ctx {
     /// model distinguishes a copy from its original. An element inside an enumeration has
     /// no copy, so when the obligations force every element into one the domain is bounded
     /// and neither holds.
-    fn fresh_element_gap(&self, budget: &mut u64) -> Option<Support> {
+    fn fresh_element_gap(&self, world: &str, budget: &mut u64) -> Option<Support> {
         let mut state = State::default();
         let mut support = Support::default();
         let obligations = self.universal.iter().cloned().chain(
@@ -1715,7 +1718,8 @@ impl Ctx {
                 return Some(support.merge(&Support::of_proof(&closing)));
             }
         }
-        match search(&mut state, self, budget, 0) {
+        let mut progress = SearchProgress::new(world, "fresh-element");
+        match search(&mut state, self, budget, 0, &mut progress) {
             SearchResult::Sat => None,
             SearchResult::Unsat(closing) => Some(support.merge(&Support::of_proof(&closing))),
             SearchResult::Bound(_) => Some(support),
@@ -1997,6 +2001,47 @@ enum SearchResult {
     Bound(SearchBound),
 }
 
+/// Periodic observations of search work, independent of the reasoning allowance.
+struct SearchProgress<'a> {
+    world: &'a str,
+    domain: &'static str,
+    last_report: crate::timing::Instant,
+    alternatives: u64,
+    saturation_rounds: u64,
+}
+
+impl<'a> SearchProgress<'a> {
+    fn new(world: &'a str, domain: &'static str) -> Self {
+        Self {
+            world,
+            domain,
+            last_report: crate::timing::Instant::now(),
+            alternatives: 0,
+            saturation_rounds: 0,
+        }
+    }
+
+    fn saturation_round(&mut self, depth: u32) {
+        self.saturation_rounds = self.saturation_rounds.saturating_add(1);
+        if self.saturation_rounds.is_multiple_of(1024)
+            && self.last_report.elapsed() >= std::time::Duration::from_secs(15)
+        {
+            tracing::info!(
+                target: "pipeline_reasoning_detail",
+                world = self.world,
+                domain = self.domain,
+                phase = "search-native-class-tableau",
+                event = "progress",
+                depth,
+                alternatives = self.alternatives,
+                saturation_rounds = self.saturation_rounds,
+                "native class analysis progress",
+            );
+            self.last_report = crate::timing::Instant::now();
+        }
+    }
+}
+
 #[derive(Clone, Copy)]
 enum SearchBound {
     Steps,
@@ -2083,14 +2128,17 @@ impl State {
     // their proof would destroy the source of a nominal/equality contradiction.
     fn find(&mut self, individual: &str) -> String {
         self.make(individual);
-        let mut root = individual.to_owned();
-        while let Some(parent) = self.parent.get(&root) {
-            if parent == &root {
+        self.root(individual).to_owned()
+    }
+
+    fn root<'a>(&'a self, mut individual: &'a str) -> &'a str {
+        while let Some(parent) = self.parent.get(individual) {
+            if parent == individual {
                 break;
             }
-            root = parent.clone();
+            individual = parent;
         }
-        root
+        individual
     }
 
     fn equality_support(&self, individual: &str) -> Support {
@@ -2158,17 +2206,15 @@ impl State {
         }
     }
 
-    fn current_conflict(&mut self, individual: &str) -> Option<RefutationProof> {
-        let labels = self.labels_of(individual);
-        for (concept, support) in &labels {
+    fn current_conflict(&mut self, root: &str) -> Option<RefutationProof> {
+        let labels = self.labels_of(root);
+        for (concept, support) in labels {
             if let Concept::Pos(class) = concept
                 && let Some(opposed) = labels.get(&Concept::Neg(class.clone()))
             {
-                return Some(self.conflict(
-                    individual,
-                    RefutationClash::OpposedClass(class.clone()),
-                    support.merge(opposed),
-                ));
+                let kind = RefutationClash::OpposedClass(class.clone());
+                let support = support.merge(opposed);
+                return Some(self.conflict(root, kind, support));
             }
         }
         None
@@ -2206,21 +2252,81 @@ impl State {
                 if let Some((class, opposite)) = opposite
                     && let Some(prior) = self.labels_of(&root).get(&opposite)
                 {
-                    return Err(self.conflict(
-                        &root,
-                        RefutationClash::OpposedClass(class.clone()),
-                        support.merge(prior),
-                    ));
+                    let kind = RefutationClash::OpposedClass(class.clone());
+                    let support = support.merge(prior);
+                    return Err(self.conflict(&root, kind, support));
                 }
                 Ok(self.insert_label(&root, other, support))
             }
         }
     }
 
-    fn labels_of(&mut self, individual: &str) -> BTreeMap<Concept, Support> {
-        let root = self.find(individual);
-        self.labels.get(&root).cloned().unwrap_or_default()
+    fn labels_of(&self, root: &str) -> &Labels {
+        self.labels.get(root).expect("every root owns its labels")
     }
+
+    /// Check one simultaneous interpretation of the saturated tableau. Positive
+    /// names hold at their labelled roots, and every admitted concept is then
+    /// evaluated in that same interpretation.
+    fn has_candidate_model(&self, budget: &mut u64) -> Result<bool, SearchBound> {
+        for (root, labels) in &self.labels {
+            for concept in labels.keys() {
+                if !self.candidate_satisfies(root, labels, concept, budget)? {
+                    return Ok(false);
+                }
+            }
+        }
+        Ok(true)
+    }
+
+    fn candidate_satisfies(
+        &self,
+        root: &str,
+        labels: &Labels,
+        concept: &Concept,
+        budget: &mut u64,
+    ) -> Result<bool, SearchBound> {
+        charge_candidate_step(budget)?;
+        Ok(match concept {
+            Concept::Top => true,
+            Concept::Bottom | Concept::Blocked => false,
+            Concept::Pos(_) => labels.contains_key(concept),
+            Concept::Neg(name) => !labels.contains_key(&Concept::Pos(name.clone())),
+            Concept::And(conjuncts) => {
+                for conjunct in conjuncts {
+                    if !self.candidate_satisfies(root, labels, conjunct, budget)? {
+                        return Ok(false);
+                    }
+                }
+                true
+            }
+            Concept::Or(disjuncts) => {
+                for disjunct in disjuncts {
+                    if self.candidate_satisfies(root, labels, disjunct, budget)? {
+                        return Ok(true);
+                    }
+                }
+                false
+            }
+            Concept::Nominals(members) => {
+                for member in members {
+                    charge_candidate_step(budget)?;
+                    if self.root(member) == root {
+                        return Ok(true);
+                    }
+                }
+                false
+            }
+        })
+    }
+}
+
+fn charge_candidate_step(budget: &mut u64) -> Result<(), SearchBound> {
+    let Some(remaining) = budget.checked_sub(1) else {
+        return Err(SearchBound::Steps);
+    };
+    *budget = remaining;
+    Ok(())
 }
 
 /// True when the labels already hold `disjunct`. A conjunction is never a label itself (`add`
@@ -2292,7 +2398,13 @@ fn identity_conflict(state: &mut State, ctx: &Ctx) -> Option<RefutationProof> {
     None
 }
 
-fn saturate(state: &mut State, ctx: &Ctx, budget: &mut u64) -> Saturation {
+fn saturate(
+    state: &mut State,
+    ctx: &Ctx,
+    budget: &mut u64,
+    depth: u32,
+    progress: &mut SearchProgress<'_>,
+) -> Saturation {
     let mut dirty: BTreeSet<_> = distinct_roots(state).into_iter().collect();
     while let Some(first) = dirty.pop_first() {
         if *budget == 0 {
@@ -2303,12 +2415,14 @@ fn saturate(state: &mut State, ctx: &Ctx, budget: &mut u64) -> Saturation {
             if *budget == 0 {
                 return Saturation::Bound;
             }
+            progress.saturation_round(depth);
             if let Some(proof) = state.current_conflict(&root) {
                 return Saturation::Closed(proof);
             }
             let mut local_changed = false;
             let mut merged = false;
-            let current = state.labels_of(&root);
+            // Retain this round's work while rules update the live labels.
+            let current = state.labels_of(&root).clone();
             for (concept, support) in &current {
                 match concept {
                     Concept::Pos(name) => {
@@ -2356,11 +2470,11 @@ fn saturate(state: &mut State, ctx: &Ctx, budget: &mut u64) -> Saturation {
                         let labels = state.labels_of(&root);
                         if disjuncts
                             .iter()
-                            .any(|disjunct| disjunct_satisfied(&labels, disjunct))
+                            .any(|disjunct| disjunct_satisfied(labels, disjunct))
                         {
                             continue;
                         }
-                        let (live, proof) = live_disjuncts(&labels, disjuncts, support);
+                        let (live, proof) = live_disjuncts(labels, disjuncts, support);
                         if live.is_empty() {
                             return Saturation::Closed(state.conflict(
                                 &root,
@@ -2399,18 +2513,18 @@ fn saturate(state: &mut State, ctx: &Ctx, budget: &mut u64) -> Saturation {
     pick_branch(state, &roots).map_or(Saturation::Open, Saturation::Branch)
 }
 
-fn pick_branch(state: &mut State, roots: &[String]) -> Option<Choice> {
+fn pick_branch(state: &State, roots: &[String]) -> Option<Choice> {
     for root in roots {
         let labels = state.labels_of(root);
-        for (concept, support) in &labels {
+        for (concept, support) in labels {
             if let Concept::Or(disjuncts) = concept {
                 if disjuncts
                     .iter()
-                    .any(|disjunct| disjunct_satisfied(&labels, disjunct))
+                    .any(|disjunct| disjunct_satisfied(labels, disjunct))
                 {
                     continue;
                 }
-                let (live, proof) = live_disjuncts(&labels, disjuncts, support);
+                let (live, proof) = live_disjuncts(labels, disjuncts, support);
                 if live.len() >= 2 {
                     return Some(Choice {
                         support: proof.clone(),
@@ -2425,10 +2539,9 @@ fn pick_branch(state: &mut State, roots: &[String]) -> Option<Choice> {
     }
     for root in roots {
         let labels = state.labels_of(root);
-        let root_of = state.find(root);
-        for (concept, support) in &labels {
+        for (concept, support) in labels {
             if let Concept::Nominals(members) = concept {
-                if members.iter().any(|member| state.find(member) == root_of) {
+                if members.iter().any(|member| state.root(member) == root) {
                     continue;
                 }
                 if members.len() >= 2 {
@@ -2448,18 +2561,29 @@ fn pick_branch(state: &mut State, roots: &[String]) -> Option<Choice> {
     None
 }
 
-fn search(state: &mut State, ctx: &Ctx, budget: &mut u64, depth: u32) -> SearchResult {
+fn search(
+    state: &mut State,
+    ctx: &Ctx,
+    budget: &mut u64,
+    depth: u32,
+    progress: &mut SearchProgress<'_>,
+) -> SearchResult {
     if *budget == 0 {
         return SearchResult::Bound(SearchBound::Steps);
     }
     if depth >= SEARCH_DEPTH {
         return SearchResult::Bound(SearchBound::Depth);
     }
-    match saturate(state, ctx, budget) {
+    match saturate(state, ctx, budget, depth, progress) {
         Saturation::Closed(proof) => SearchResult::Unsat(proof),
         Saturation::Open => SearchResult::Sat,
         Saturation::Bound => SearchResult::Bound(SearchBound::Steps),
         Saturation::Branch(choice) => {
+            match state.has_candidate_model(budget) {
+                Ok(true) => return SearchResult::Sat,
+                Ok(false) => {}
+                Err(bound) => return SearchResult::Bound(bound),
+            }
             let alternatives = choice.alternatives.iter().map(Action::assumption).collect();
             let mut branches = Vec::with_capacity(choice.alternatives.len());
             for action in choice.alternatives {
@@ -2467,6 +2591,7 @@ fn search(state: &mut State, ctx: &Ctx, budget: &mut u64, depth: u32) -> SearchR
                 if *budget == 0 {
                     return SearchResult::Bound(SearchBound::Steps);
                 }
+                progress.alternatives = progress.alternatives.saturating_add(1);
                 let checkpoint = state.checkpoint();
                 let assumption = action.assumption();
                 let result = match action {
@@ -2479,12 +2604,12 @@ fn search(state: &mut State, ctx: &Ctx, budget: &mut u64, depth: u32) -> SearchR
                             } else {
                                 SearchBound::NonProgress
                             }),
-                            Ok(true) => search(state, ctx, budget, depth + 1),
+                            Ok(true) => search(state, ctx, budget, depth + 1, progress),
                         }
                     }
                     Action::Merge(root, member, support) => {
                         state.union(&root, &member, support);
-                        search(state, ctx, budget, depth + 1)
+                        search(state, ctx, budget, depth + 1, progress)
                     }
                 };
                 state.restore(checkpoint);
