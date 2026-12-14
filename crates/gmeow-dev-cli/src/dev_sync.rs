@@ -367,6 +367,21 @@ pub fn sync(
         Err(e) => return fail(e),
     };
     let reporter: Arc<dyn Reporter> = Arc::from(reporter_for(resolve_console(console)));
+    let path_check_started = Instant::now();
+    if verbose {
+        reporter.stage_start("sync:source-paths");
+    }
+    let path_report = match gmeow_slicetest::repository::check_authored_source_paths(&root) {
+        Ok(report) => report,
+        Err(error) => return fail(format!("inspect authored source paths: {error:#}")),
+    };
+    if !path_report.ok() {
+        reporter.report(&path_report.normalized());
+        return 1;
+    }
+    if verbose {
+        reporter.stage_end("sync:source-paths", path_check_started.elapsed());
+    }
     let language = lang
         .map(str::to_owned)
         .or_else(|| std::env::var("GMEOW_LANG").ok())

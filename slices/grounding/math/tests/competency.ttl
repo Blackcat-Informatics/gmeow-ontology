@@ -2748,7 +2748,7 @@ ex:rowCoveragePersistentHomology a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "result" ; gmeow:cellValueIri cov:persistenceDiagram ] .
 
 ex:cqSpecializedPersistenceFrames a gmeow:CompetencyQuestion ;
-    gmeow:cqQueryFile "queries/competency/specialized-persistence-frames.rq" ;
+    gmeow:cqQueryFile "slices/grounding/math/queries/competency/specialized-persistence-frames.rq" ;
     gmeow:cqDataFile "examples/multiparameter-persistence.ttl" ;
     gmeow:cqReasoning gmeow:reasoningNone ;
     gmeow:cqRationale "The multiparameter analysis takes a filtration with two coordinate positions and returns a module over the same index poset. The zigzag analysis takes a diagram with a backward arrow and returns a barcode." ;

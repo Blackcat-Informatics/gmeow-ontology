@@ -41,6 +41,16 @@
 separate regeneration step to perform first; performing one runs the whole
 pipeline twice and queues the machine behind you.
 
+After taking its lock, `sync` checks the authored file references in slice test
+specifications and flagship manifests before hashing inputs or starting the
+pipeline. Competency queries and projection queries resolve from the checkout
+root. Competency data and imports, conformance examples, structural witnesses,
+and flagship examples resolve from their owning slice. A competency query must
+also fall under a root included in the documentation cache key. The check reads
+each declaring Turtle source and verifies that its targets are readable authored
+files. It reports the declaring source, RDF subject, predicate, path, and required
+base for each bad reference.
+
 The PurRDF manifests constrain the version to major 5 and pin the official Git
 repository. The root, fuzz and CLIF lockfiles resolve version `5.1.2` at revision
 `78804215cd3590084dd786f100bdb0d2e125e574`. Every `purrdf*` requirement and
