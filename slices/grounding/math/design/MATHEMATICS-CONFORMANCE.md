@@ -305,7 +305,7 @@ process / result / claim separation, realized across the `math:` and `gmeow:` la
 | A probability-model lowering into `logic:` is declared for a reasoning-facing model | Rust validator | `math:MissingProbabilityModelLowering` |
 | A dependency-model declaration supplies its required graph/kernel links and at least one named table outcome; these presence checks do not establish general DAG, conditional-law, factor or kernel completeness | Rust validator (missing graph or kernel links on directly exact instances route to `math:ExactPreservationViolated`) | `math:IncompleteDependencyModel` |
 | A `math:ProbabilityEvent` (a measurable set of outcomes) is never also typed a `logic:Event` (an occurrent) — the measure-theoretic set-of-outcomes and the occurrence are distinct | SHACL Core (paired shape over the directly-asserted `logic:disjointWith`) | `math:ProbabilityEventOccurrentConflation` |
-| An information measure (an entropy, divergence, Fisher information, or surprisal) declares its required frame component — its probability distribution, its logarithm base, its information unit, a divergence's reference distribution, a Fisher information's likelihood model or score parameter, or a surprisal's outcome | SHACL Core derived from canonical restrictions | `math:IncompleteInformationMeasure` |
+| An information measure declares the operands and any logarithm base and information unit required by its class | SHACL Core derived from canonical restrictions | `math:IncompleteInformationMeasure` |
 
 ### Statistics rules
 

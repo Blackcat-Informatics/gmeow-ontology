@@ -1794,7 +1794,7 @@ ex:ecCliffordExtensionNoGenerator a gmeow:ExampleConformance ;
 ex:ecInformationMeasureComplete a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/conformance-fixtures/information-measure-complete.ttl" ;
     gmeow:expectedOutcome gmeow:conforms ;
-    gmeow:conformanceRationale "Entropy, mutual information, Kullback–Leibler divergence, cross entropy, Fisher information, and surprisal each name a complete frame — distribution(s), logarithm base, and unit, plus the joint distribution, reference distribution, likelihood model with score parameter, or outcome each measure requires — and the entropy of a uniform two-outcome distribution carries its exact reference value of 1/1 bit." .
+    gmeow:conformanceRationale "Each of the six information measures declares the frame required by its class. The Fisher information record supplies its sampling distribution and score parameter. The surprisal record supplies its distribution, outcome and logarithm base without an explicit information unit. The uniform two-outcome entropy carries its exact reference value of 1/1 bit." .
 
 ex:ecInformationMeasureNoDistribution a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/information-measure-no-distribution.ttl" ;
