@@ -11,10 +11,9 @@
 //! witnesses, runs `gmeow_logic::reason::reason_all`, and serializes the
 //! committed artifacts via the `gmeow_logic::reason::artifacts` builders. The single
 //! result also backs the bundle's `graph/reasoning` projection (dual carriage), so
-//! the closure shipped in `gmeow.gts` and the committed files agree by construction —
-//! there is no separate full-fold export leaf. Reasoning requires the exclusive
-//! [`ENGINE_RESOURCE`], so the scheduler serializes it against any stage competing
-//! for the reasoning engine (this is the sole resource-bearing build stage).
+//! the closure shipped in `gmeow.gts` and the committed files agree by construction.
+//! The stage reserves the reasoning engine and the carrier materialization buffer
+//! for the canonical EDB and closure.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::ops::Deref;
@@ -36,8 +35,8 @@ use purrdf::{RdfDataset, RdfDatasetBuilder, RdfLiteral, RdfTerm};
 
 use crate::bundle::PipelineHandle;
 use crate::node::{
-    CachePolicy, ENGINE_RESOURCE, Stage, StageInput, StageOutput, StageProduct, StageRunTiming,
-    measure_stage_phase,
+    CachePolicy, ENGINE_RESOURCE, SERIALIZATION_BUFFER_RESOURCE, Stage, StageInput, StageOutput,
+    StageProduct, StageRunTiming, measure_stage_phase,
 };
 
 /// COMMITTED logical path of the native told-vs-inferred closure (RDF 1.2). This is
@@ -689,9 +688,9 @@ pub struct ReasonStage {
 impl ReasonStage {
     /// Construct the stage. It reasons over the object-level EDB assembled from the
     /// compile-logic / source-load / statements producers; the slice DAG's `stage-reason`
-    /// `dataflowConsumes` mirrors this set. It requires the exclusive
-    /// [`ENGINE_RESOURCE`] (the sole resource-bearing build stage), so the scheduler
-    /// serializes it against any stage competing for the reasoning engine.
+    /// `dataflowConsumes` mirrors this set. The stage reserves [`ENGINE_RESOURCE`]
+    /// for native reasoning and [`SERIALIZATION_BUFFER_RESOURCE`] for carrier-scale
+    /// materialization.
     ///
     /// There is no `stage-math-producers` edge: every graph that stage attaches is a
     /// COMPUTED producer graph the presenter folds into the bundle, and none of them is
@@ -713,7 +712,10 @@ impl ReasonStage {
                 "stage-source-load".to_string(),
                 "stage-statements".to_string(),
             ],
-            resources: vec![ENGINE_RESOURCE.to_string()],
+            resources: vec![
+                ENGINE_RESOURCE.to_string(),
+                SERIALIZATION_BUFFER_RESOURCE.to_string(),
+            ],
             entities: vec![(
                 "stage-compile-logic".to_string(),
                 crate::stages::compile_logic::object_level_entity_list(),
