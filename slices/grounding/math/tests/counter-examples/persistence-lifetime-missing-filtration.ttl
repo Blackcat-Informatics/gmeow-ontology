@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix math: <https://blackcatinformatics.ca/math/> .
+@prefix ex:   <http://example.org/math/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# The lifetime declares its feature, birth, and essential death and omits its filtration.
+ex:lifetime a math:PersistenceLifetime ;
+    math:persistenceFeature ex:feature ;
+    math:bornAt ex:birthThreshold ;
+    math:diesAt math:PositiveInfinity .
+
+ex:birthThreshold a math:Quantity ;
+    math:quantityValue "0.10"^^xsd:decimal ;
+    math:hasDimension math:lengthDimension .
+
+ex:feature a math:HomologyGroup ;
+    math:underlyingSet ex:featureCarrier ;
+    math:structureOperation ex:featureAddition ;
+    math:satisfiesAxiom ex:featureCommutativityAxiom .
+ex:featureCarrier a math:Set .
+ex:featureAddition a math:Operation .
