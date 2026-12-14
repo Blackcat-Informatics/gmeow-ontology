@@ -21,6 +21,18 @@ pub const PREPARED_CANON_REP: &str = "prepared-native-canon";
 pub const PREPARED_CANON_MEDIA_TYPE: &str = "application/cbor";
 /// Maximum decoded payload size for the selected native canon artifact.
 pub const MAX_PREPARED_CANON_BYTES: usize = 256 * 1024 * 1024;
+/// Production bundle read envelope before extracting the smaller canon payload.
+pub const PREPARED_CANON_BUNDLE_LIMITS: GtsReadLimits = GtsReadLimits {
+    encoded_input_bytes: 512 * 1024 * 1024,
+    encoded_frame_bytes: 256 * 1024 * 1024,
+    decoded_frame_bytes: 1024 * 1024 * 1024,
+    decoded_blob_bytes: 1024 * 1024 * 1024,
+    total_decoded_bytes: 3 * 1024 * 1024 * 1024,
+    terms: 8_000_000,
+    rows: 32_000_000,
+    work: 4_000_000_000,
+    ..GtsReadLimits::DEFAULT
+};
 /// Native verification laws produced with the matching reasoning result.
 pub const REASONED_GATES_MEMBER: &str = "reason/prepared-verify-gates.json";
 /// Aggregate decoded archive budget for a selected native bundle view.
@@ -70,7 +82,7 @@ pub fn required_blob_bounded<'a>(
     representation: &str,
     max_bytes: usize,
 ) -> gmeow_errors::Result<Cow<'a, [u8]>> {
-    bounded_blob(graph, representation, None, max_bytes)
+    bounded_blob(graph, representation, None, max_bytes).map(|(_, bytes)| bytes)
 }
 
 /// Select the native canon blob with its exact representation and media type.
@@ -78,6 +90,10 @@ pub fn required_blob_bounded<'a>(
 /// # Errors
 /// Refuses an absent, ambiguous, oversized, or corrupt blob or mismatched metadata.
 pub fn prepared_canon_blob(graph: &Graph) -> gmeow_errors::Result<Cow<'_, [u8]>> {
+    prepared_canon_entry(graph).map(|(_, bytes)| bytes)
+}
+
+fn prepared_canon_entry(graph: &Graph) -> gmeow_errors::Result<(usize, Cow<'_, [u8]>)> {
     bounded_blob(
         graph,
         PREPARED_CANON_REP,
@@ -106,7 +122,21 @@ pub fn read_prepared_canon(bytes: &[u8], limits: GtsReadLimits) -> gmeow_errors:
             cause,
         ))
     })?;
-    Ok(prepared_canon_blob(&graph)?.into_owned())
+    let (index, bytes) = prepared_canon_entry(&graph)?;
+    match bytes {
+        Cow::Owned(bytes) => Ok(bytes),
+        Cow::Borrowed(_) => {
+            // Transfer the validated bytes out of the fold before decoding the
+            // compiler snapshot. The archive does not need a second allocation.
+            let Some((_, BlobEntry::Bytes(bytes))) = graph.blobs.into_iter().nth(index) else {
+                return Err(gmeow_errors::Diag::of_kind(crate::error::Archive {
+                    message: "validated canon blob has no resident bytes".into(),
+                    cause: None,
+                }));
+            };
+            Ok(bytes)
+        }
+    }
 }
 
 fn bounded_blob<'a>(
@@ -114,7 +144,7 @@ fn bounded_blob<'a>(
     representation: &str,
     media_type: Option<&str>,
     max_bytes: usize,
-) -> gmeow_errors::Result<Cow<'a, [u8]>> {
+) -> gmeow_errors::Result<(usize, Cow<'a, [u8]>)> {
     let fail = |message| {
         gmeow_errors::Diag::of_kind(crate::error::Archive {
             message,
@@ -160,8 +190,9 @@ fn bounded_blob<'a>(
     let mut blobs = graph
         .blobs
         .iter()
-        .filter(|(identity, _)| identity == digest);
-    let (_, entry) = blobs
+        .enumerate()
+        .filter(|(_, (identity, _))| identity == digest);
+    let (index, (_, entry)) = blobs
         .next()
         .ok_or_else(|| fail(format!("archive blob {digest} is missing")))?;
     if blobs.next().is_some() {
@@ -189,7 +220,7 @@ fn bounded_blob<'a>(
             "archive digest {actual} differs from {digest}"
         )));
     }
-    Ok(bytes)
+    Ok((index, bytes))
 }
 
 /// Select a bounded member from already authenticated, decoded archive bytes.

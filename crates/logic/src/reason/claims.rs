@@ -274,6 +274,15 @@ pub fn prepare_selected_theory_input(
     world: &LogicalGraph,
     selection: &ResolvedTheorySelection,
 ) -> gmeow_errors::Result<(PreparedReasoningInput, ClaimIngress)> {
+    prepare_selected_theory_input_with_facts(inventory, world, selection, Vec::new())
+}
+
+pub(super) fn prepare_selected_theory_input_with_facts(
+    inventory: &SourceInventory<'_>,
+    world: &LogicalGraph,
+    selection: &ResolvedTheorySelection,
+    mut facts: Vec<Fact>,
+) -> gmeow_errors::Result<(PreparedReasoningInput, ClaimIngress)> {
     if *world != LogicalGraph::Default {
         return Err(reason_err(format!(
             "selected-theory claim ingress supports only the default graph, not {world:?}"
@@ -283,7 +292,6 @@ pub fn prepare_selected_theory_input(
     let theory = inventory.theory();
     let dataset = theory.source().dataset();
     let program = theory.program();
-    let mut facts = Vec::new();
     let mut read = Vec::new();
     let mut unread = Vec::new();
     let mut excluded = Vec::new();

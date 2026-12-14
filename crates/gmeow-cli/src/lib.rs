@@ -6,7 +6,7 @@
 //! This crate is the shippable CLI a wheel installs: every subcommand it exposes
 //! runs WITHOUT the repository (the `gmeow` vs `gmeow-dev` razor). It is a single
 //! self-contained, repo-free binary — the canonical `generated/dist/gmeow.gts`
-//! snapshot is [embedded](BUNDLE_GTS) with `include_bytes!`, so every command that
+//! snapshot is embedded in [`BUNDLE_GTS`] with `include_bytes!`, so every command that
 //! defaults to "the bundle" reads those baked-in bytes unless the user passes a
 //! file or `--gts`.
 //!
@@ -427,8 +427,11 @@ pub enum EngineCommands {
         #[arg(long)]
         gate: bool,
     },
-    /// Decide the consistency of an exact `logic:` source selection in-process,
-    /// under GMEOW native `logic:` semantics (not classical first-order logic).
+    /// Prove a typed goal against the embedded canon, or decide the
+    /// consistency of a supplied `logic:` source selection in-process.
+    ///
+    /// A single JSON request supplies positive ground premises and a goal.
+    /// With RDF source inputs, consistency follows GMEOW native `logic:` semantics.
     /// The native rule engine reads the whole selection; the OWL 2 DL tableau reads
     /// its OWL view as a second refuter. The verdict is exactly one of
     /// `consistent`, `inconsistent` or `not-decided`: a clash found by either
@@ -441,7 +444,7 @@ pub enum EngineCommands {
     /// carries its law and witness premises. No external program is run and no
     /// wall clock is read.
     Prove {
-        /// RDF source documents to compose. Each file keeps an independent blank scope.
+        /// One JSON goal request for the embedded canon or RDF source documents to compose.
         #[arg(required_unless_present = "dir")]
         inputs: Vec<PathBuf>,
         /// Recursively add `module.ttl` and `*.logic.ttl` below this corpus root.
