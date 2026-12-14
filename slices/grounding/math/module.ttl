@@ -10672,7 +10672,7 @@ math:cbszImpl a logic:Formula ;
 math:cbszAnte a logic:Formula ;
     logic:and math:cbszA1 , math:cbszA2 , math:cbszA3 , math:cbszA4 , math:cbszA5 , math:cbszA6 .
 
-math:cbszA1 a logic:Formula ; logic:relation math:chainBoundaryRel ;
+math:cbszA1 a logic:Formula ; logic:relation math:cochainCoboundary ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "L" ] , [ logic:termIndex 1 ; logic:termVariable "dd" ] .
 math:cbszA2 a logic:Formula ; logic:relation math:cofaceRel ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "a" ] , [ logic:termIndex 1 ; logic:termVariable "b" ] .
