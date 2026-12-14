@@ -107,6 +107,7 @@ ex:cqBlutdruckClaims a gmeow:CompetencyQuestion ;
 @prefix exl:   <https://blackcatinformatics.ca/gmeow/examples/math/combinatorial-laplacian/> .
 @prefix exgs:  <https://blackcatinformatics.ca/gmeow/examples/math/global-section/> .
 # The multiparameter / zigzag persistence positive fixtures.
+@prefix exmp:  <https://blackcatinformatics.ca/gmeow/examples/math/multiparameter-persistence/> .
 @prefix exmf:  <https://blackcatinformatics.ca/gmeow/examples/math/multiparameter-filtration/> .
 @prefix expm:  <https://blackcatinformatics.ca/gmeow/examples/math/persistence-module/> .
 @prefix expx:  <https://blackcatinformatics.ca/gmeow/examples/math/persistence-morphism/> .
@@ -2745,6 +2746,32 @@ ex:rowCoveragePersistentHomology a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueIri cov:pointCloud ] ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "filtration" ; gmeow:cellValueIri cov:ripsFiltration ] ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "result" ; gmeow:cellValueIri cov:persistenceDiagram ] .
+
+ex:cqSpecializedPersistenceFrames a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "queries/competency/specialized-persistence-frames.rq" ;
+    gmeow:cqDataFile "examples/multiparameter-persistence.ttl" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The multiparameter analysis takes a filtration with two coordinate positions and returns a module over the same index poset. The zigzag analysis takes a diagram with a backward arrow and returns a barcode." ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape ex:specializedPersistenceFramesShape ;
+    gmeow:cqExpectRow ex:rowMultiparameterPersistenceFrame , ex:rowZigzagPersistenceFrame .
+
+ex:specializedPersistenceFramesShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "analysis" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "input" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "result" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+ex:rowMultiparameterPersistenceFrame a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "analysis" ; gmeow:cellValueIri exmp:multiparameterAnalysis ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueIri exmp:bifiltration ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "result" ; gmeow:cellValueIri exmp:module ] .
+
+ex:rowZigzagPersistenceFrame a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "analysis" ; gmeow:cellValueIri exmp:zigzagAnalysis ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueIri exmp:zigzag ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "result" ; gmeow:cellValueIri exmp:barcode ] .
 
 ex:cqCoverageDimensionalReduction a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/math/queries/competency/dimensional-reduction-frame.rq" ;
