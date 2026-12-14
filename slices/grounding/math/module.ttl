@@ -7150,7 +7150,7 @@ math:PersistenceLifetime
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Persistence Lifetime"@x-gmeow-english ;
-    skos:definition "The birth–death interval of a single topological feature across a math:Filtration: the range of thresholds over which one math:HomologyGroup generator (a hole of some dimension) exists. A subclass of math:MathematicalObject. It names the filtration it is read over through math:overFiltration, the feature it tracks through math:persistenceFeature (a math:HomologyGroup generator), the threshold at which the feature appears through math:bornAt (a math:Quantity), and the threshold at which it disappears through math:diesAt. Its persistence value is death − birth; a long-lived feature is signal, a short-lived one is noise. An ESSENTIAL feature never dies within the filtration, so its math:diesAt is the individual math:PositiveInfinity rather than a finite threshold — exactly as math:totalMass ranges over a finite value or math:PositiveInfinity, which is why math:diesAt is a bare rdf:Property. A lifetime missing its birth or death is ill-formed (math:UnderspecifiedPersistenceLifetime)."@x-gmeow-english ;
+    skos:definition "The birth–death interval of one homology class tracked through a filtration. A record declares exactly one math:Filtration through math:overFiltration and exactly one feature represented by a math:HomologyGroup generator through math:persistenceFeature. It declares exactly one birth threshold through math:bornAt and exactly one death value through math:diesAt. An essential feature uses math:PositiveInfinity as its death. For finite endpoints, the persistence value is the death threshold minus the birth threshold."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     gmeow:enforcesFailureClass math:UnderspecifiedPersistenceLifetime .
 
@@ -7209,7 +7209,7 @@ math:UnderspecifiedPersistenceLifetime
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Underspecified Persistence Lifetime"@x-gmeow-english ;
-    skos:definition "The failure raised when a math:PersistenceLifetime does not declare both endpoints of its birth–death interval: it is missing its math:bornAt (the threshold the feature appears at) or its math:diesAt (the threshold it disappears at — a finite math:Quantity, or math:PositiveInfinity for an essential feature that never dies within the filtration). A lifetime is the interval death − birth; one missing either endpoint has no persistence value and is ill-formed. Omitting math:diesAt entirely is a violation even for an essential feature — the death must be stated as math:PositiveInfinity, never left absent."@x-gmeow-english ;
+    skos:definition "The failure raised when a math:PersistenceLifetime omits a required component or supplies more than one value for it. The required components are math:overFiltration, math:persistenceFeature, math:bornAt and math:diesAt. A death value must be a named resource, with math:PositiveInfinity naming the death of an essential feature."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:UngroundedStabilityCalibration
@@ -18342,12 +18342,10 @@ math:DimensionExponent rdfs:subClassOf [ a logic:Restriction ; logic:onProperty 
 
 # --- Persistence lifetimes ---------------------------------------------------- #
 
-# A persistence lifetime declares both endpoints exactly once (retires
-# math:PersistenceLifetimeShape): the max-qualified exact-one siblings (the
-# reasoner-safe form) bound each endpoint above, the diesAt universal carrier +
-# class-scoped closure requires the death endpoint, and the named-death record carries
-# the IRI-valued-death tightening (math:diesAt stays a bare rdf:Property by design —
-# its range spans a finite quantity individual and math:PositiveInfinity).
+# A persistence lifetime declares its filtration, feature, birth and death
+# exactly once. Class-scoped closures require those components and the max-qualified
+# restrictions bound their counts. The named-death constraint requires an IRI for
+# the finite quantity or math:PositiveInfinity.
 math:PersistenceLifetime rdfs:subClassOf [ a logic:Restriction ; logic:onProperty math:diesAt ;
     logic:allValuesFrom logic:Thing ] .
 math:PersistenceLifetime rdfs:subClassOf [ a logic:Restriction ; logic:onProperty math:diesAt ;
