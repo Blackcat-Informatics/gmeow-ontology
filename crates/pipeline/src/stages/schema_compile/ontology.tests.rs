@@ -199,7 +199,7 @@ fn schema_coverage_uses_authored_domains_and_excludes_internal_classes() {
     assert!(range.contains(r##""$ref":"#/$defs/Person""##));
 }
 
-/// A datatype defined by an anonymous data range keeps its name and expands its union.
+/// A named datatype union retains its literal alternatives and stays out of the class catalog.
 #[test]
 fn schema_ontology_preserves_named_datatype_definition() {
     const DATATYPE: &str = "https://blackcatinformatics.ca/logic/class-expression/91ce445d838e";
@@ -213,10 +213,20 @@ fn schema_ontology_preserves_named_datatype_definition() {
             rdfs:domain g:TreePathOccurrence ;
             rdfs:range <https://blackcatinformatics.ca/logic/class-expression/91ce445d838e> .
         <https://blackcatinformatics.ca/logic/class-expression/91ce445d838e> a rdfs:Datatype ;
-            owl:equivalentClass [ a rdfs:Datatype ; owl:unionOf ( xsd:hexBinary xsd:string ) ] .
+            owl:equivalentClass [
+                a rdfs:Datatype ; owl:unionOf ( xsd:hexBinary xsd:string g:SourceDigest )
+            ] .
     "#;
-    let modules =
-        purrdf::parse_dataset(b"", "text/turtle", None).expect("empty module graph parses");
+    let modules = purrdf::parse_dataset(
+        br#"
+            @prefix g: <https://blackcatinformatics.ca/gmeow/> .
+            @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+            g:SourceDigest a rdfs:Datatype .
+        "#,
+        "text/turtle",
+        None,
+    )
+    .expect("authored datatype graph parses");
     let ontology = schema_ontology(owl, &modules).expect("schema input preserves the definition");
     let shapes = purrdf::shapes::shapes::Shapes::default();
     let namespaces = gmeow_ns::gmeow_json_schema_namespaces();
@@ -231,6 +241,17 @@ fn schema_ontology_preserves_named_datatype_definition() {
         &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .expect("schema compilation accepts the named datatype definition");
+    let coverage = request
+        .sparse_coverage_report()
+        .expect("derive ontology class coverage");
+    assert!(
+        coverage
+            .classes()
+            .iter()
+            .all(|class| class.class_iri != DATATYPE
+                && class.class_iri != "https://blackcatinformatics.ca/gmeow/SourceDigest"),
+        "datatype names must stay out of the carrier class catalog"
+    );
     let signature = DslView::new(&ontology)
         .named_property_signature("https://blackcatinformatics.ca/gmeow/repositoryPath")
         .expect("the path property has a consistent signature");
@@ -239,12 +260,13 @@ fn schema_ontology_preserves_named_datatype_definition() {
         serde_json::from_str(&compilation.compiled.schema_json).expect("compiled schema is JSON");
     let range = property_schema(&schema, "TreePathOccurrence", "gmeow:repositoryPath");
     assert!(has_string_variant(range), "{range:#}");
-    assert!(
-        range
-            .to_string()
-            .contains(r#""@type":{"const":"xsd:hexBinary"}"#),
-        "{range:#}"
-    );
+    let range_json = range.to_string();
+    for datatype in ["xsd:hexBinary", "gmeow:SourceDigest"] {
+        assert!(
+            range_json.contains(&format!(r#""@type":{{"const":"{datatype}"}}"#)),
+            "{range:#}"
+        );
+    }
 }
 
 /// A named signature collection lowers as a class list while its nominal view keeps its values.

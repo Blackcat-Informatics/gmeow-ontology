@@ -274,8 +274,8 @@ pub(super) fn schema_ontology(
 
     drop(terms);
     // The logic-only projection omits signatures still authored with RDFS
-    // predicates. Resolve both spellings through the canonical signature reader.
-    // An absent domain continues to admit every eligible class.
+    // predicates and named datatype declarations. Carry this type evidence
+    // through so the schema compiler can classify anonymous datatype unions.
     let view = DslView::new(modules);
     let mut signatures = RdfDatasetBuilder::new();
     let mut properties = projected_properties(&owl)
@@ -283,6 +283,11 @@ pub(super) fn schema_ontology(
         .map(str::to_owned)
         .collect::<BTreeSet<_>>();
     let rdf_type = signatures.intern_iri(RDF_TYPE)?;
+    let datatype_type = signatures.intern_iri(RDFS_DATATYPE)?;
+    for datatype in view.subjects_of_type(RDFS_DATATYPE) {
+        let subject = signatures.intern_iri(&datatype)?;
+        signatures.push_quad(subject, rdf_type, datatype_type, None)?;
+    }
     for (source, target) in [
         (
             gmeow_ns::LOGIC_OBJECT_PROPERTY,
@@ -306,6 +311,7 @@ pub(super) fn schema_ontology(
             }
         }
     }
+    // Resolve both signature spellings. An absent domain admits every eligible class.
     for property in &properties {
         let signature = view.named_property_signature(property)?;
         let s = signatures.intern_iri(property)?;
