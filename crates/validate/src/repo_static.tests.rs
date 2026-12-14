@@ -2987,10 +2987,8 @@ fn annotating_a_pinned_kind_without_trimming_the_pin_still_passes() {
 /// gate — if the scanner silently stopped reading a crate's `error.rs`, every
 /// assertion above would still pass on a synthetic fixture.
 ///
-/// The list GROWS as the shrink-only census
-/// ([`PINNED_DIAG_KINDS_WITHOUT_FAILURE_CLASS`]) shrinks: the two move in lockstep,
-/// one entry leaving the pin for every kind that lands here, so a diff that adds a
-/// code here without deleting it there (or vice versa) is visible at review.
+/// Keep the expected inventory in sync with native declarations, including new
+/// kinds and kinds moved out of the shrink-only census.
 #[test]
 fn the_live_bound_kinds_resolve_to_their_ontology_classes() {
     let root = live_repo_root();
@@ -3011,18 +3009,32 @@ fn the_live_bound_kinds_resolve_to_their_ontology_classes() {
             "bundle-view.rdf.parse",
             "docs-catalog.concept-lattice",
             "docs-catalog.distribution",
+            "docs.fixture.model-admission",
+            "docs.render.dangling-link",
+            "docs.render.heading-overflow",
+            "docs.render.source-map",
+            "docs.render.syntax",
+            "docs.render.template",
+            "errors.rdf.nquads-write",
             "gts-profile.append-admission",
+            "gts-profile.append-fold-admission",
             "gts-profile.archive",
+            "gts-profile.archive-native",
             "gts-profile.frame",
             "gts-profile.snapshot-admission",
+            "gts-profile.transport",
+            "gts-profile.transport-diagnostic",
             "helper-census.admission",
             "lang-bridge.gmn1.native-codebook",
             "lang-bridge.gmn1.unpinned-glyph-cost",
+            "logic-compile.blood-pressure",
             "logic-compile.formula-admission",
             "logic-compile.source-parse",
             "logic-compile.source-read",
             "logic.contextual-fragment",
             "logic.dl-service",
+            "logic.finance.unit-price-currency-mismatch",
+            "logic.finance.unit-price-unit-mismatch",
             "logic.native-builtin",
             "logic.native-coverage",
             "logic.native-source-admission",
@@ -3030,11 +3042,14 @@ fn the_live_bound_kinds_resolve_to_their_ontology_classes() {
             "math.lift.empty-codomain",
             "math.lift.onnx.unliftable",
             "math.lift.onnx.wire",
+            "math.lift.projection.input",
             "math.lift.proof.parse",
             "math.lift.proof.unliftable",
             "math.lift.r.parse",
             "math.lift.r.unliftable",
             "math.lift.source.not-utf8",
+            "math.rational.input",
+            "math.rational.resource-limit",
             "mcp-dev.error",
             "mcp.duplicate-registration",
             "mcp.invalid-registration",
@@ -3042,6 +3057,7 @@ fn the_live_bound_kinds_resolve_to_their_ontology_classes() {
             "mcp.segment-not-loaded",
             "mcp.unknown-resource",
             "mcp.unknown-tool",
+            "pipeline.carrier.digest",
             "pipeline.medium.corpus-drift",
             "pipeline.medium.dictionary-regression",
             "pipeline.medium.digest-mismatch",
@@ -3051,6 +3067,8 @@ fn the_live_bound_kinds_resolve_to_their_ontology_classes() {
             "pipeline.medium.unknown-dictionary",
             "pipeline.medium.unknown-schema",
             "pipeline.recorded-input",
+            "pipeline.spans.path-id-overflow",
+            "pipeline.stage.memory-overrun",
             "slice-quality.record",
         ],
         "these are the failure-class-bound kinds today"
