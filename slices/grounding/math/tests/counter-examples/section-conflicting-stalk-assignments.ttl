@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix ex:   <http://example.org/math/section-assignment/> .
+@prefix math: <https://blackcatinformatics.ca/math/> .
+
+ex:section a math:SheafSection ;
+    math:sectionAssignment ex:first , ex:second .
+ex:first a math:StalkAssignment ;
+    math:assignedStalk ex:stalk ; math:stalkValue 1 .
+ex:second a math:StalkAssignment ;
+    math:assignedStalk ex:stalk ; math:stalkValue 2 .
+ex:stalk a math:SheafStalk ; math:stalkOverCell ex:cell .
+ex:cell a math:MathematicalObject .

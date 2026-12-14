@@ -382,6 +382,12 @@ it is the local datum whose compatibility with its neighbours gluing must reconc
 their carrier through `math:overSheaf` and their region through `math:sectionRegion`, so
 global-versus-local scope is inspectable rather than implied.
 
+A stalk is a local space of possible values. A section that discloses an integer
+at a stalk names a `math:StalkAssignment` through `math:sectionAssignment`.
+The record supplies one `math:assignedStalk` and one `math:stalkValue`. A
+section's assignments must agree where they name the same stalk. Sections of the
+same sheaf may assign different values to the shared stalks.
+
 For a cover, compatible local sections agree on overlaps and glue uniquely.
 A mismatch refutes compatibility of the supplied values. It need not give
 a nonzero H¹ class. Indeed, differences of a specified family of additive
@@ -394,23 +400,13 @@ the sheaf concerned. The two checks below address the supplied data.
   constraint) forbids conflating the two scopes — a section typed `math:GlobalSection` whose
   `math:sectionRegion` is a proper subcomplex rather than the whole base is misscoped
   (`math:MisscopedSection`).
-- `math:SectionGluingConsistencyConstraint` (a **per-restriction-map** equality in the style of
-  `math:BoundaryCoboundaryAdjunctionConstraint`, never an aggregation) makes the H¹ obstruction
-  bite at the correct cellular-sheaf semantics — **restriction(sourceValue) = targetValue**, not raw
-  equality of the two endpoint stalk values. A `math:SheafRestrictionMap`'s transport ACTION is
-  reified per declared value through `math:RestrictionImage` (`math:imageSourceValue` /
-  `math:imageTargetValue`, named from the map through `math:restrictionImage`), exactly as
-  `math:CellIncidence` reifies one signed boundary coefficient. The constraint applies the map to the
-  exact integer `math:stalkValue` at its `math:sourceObject` stalk — by joining against the matching
-  `math:RestrictionImage` — and requires the resulting transported value to agree with the
-  `math:stalkValue` at its `math:targetObject` stalk. Raw source/target agreement is only the
-  IDENTITY-map special case (a `math:ConstantSheaf`'s restriction maps); a non-identity map (a scale,
-  a sign flip, a projection) legitimately sends its source to a different value, and the corrected
-  check verifies that transported value against the target rather than the untransported source. A
-  single map whose transported value disagrees with the declared target witnesses that the local data
-  are incompatible (`math:SectionGluingInconsistency`). With missing stalk values
-  or no matching `math:RestrictionImage`, the comparison has no witness.
-  Absence of a reported mismatch then gives no proof that a section exists.
+- `math:SectionGluingConsistencyConstraint` joins both assignments through
+  the same global section. For each restriction map of its sheaf, the
+  constraint selects the `math:RestrictionImage` for that section's source
+  value and compares the image with that section's target value. A disagreement
+  raises `math:SectionGluingInconsistency`. The check compares supplied
+  records. Covering every stalk and restriction action requires separate
+  evidence.
 
 The frame gates keep the surface honest: a global section must name its `math:overSheaf` and
 `math:sectionRegion` (`math:IncompleteGlobalSection`), a local section must anchor to a sheaf that

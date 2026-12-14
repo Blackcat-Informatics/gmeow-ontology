@@ -1,16 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# A genuinely-gluing global section over a NON-IDENTITY math:SheafRestrictionMap: the
-# general cellular-sheaf gluing condition is restriction(sourceValue) = targetValue, of
-# which the raw source/target agreement other fixtures in this suite exercise is only the
-# identity-map special case (a math:ConstantSheaf). Here the restriction map's declared
-# math:RestrictionImage records a genuinely non-identity action — it sends the source
-# value 3 to 6, a doubling — and the target stalk carries the value 6, so applying the
-# map to the source value agrees with the target: restriction(3) = 6 = 6. The section
-# still glues (math:SectionGluingInconsistency inert) even though 3 ≠ 6 raw, proving the
-# corrected constraint checks the TRANSPORTED value, never the raw source, against the
-# target.
+# Two global sections share a sheaf and stalks. Each has its own values and
+# satisfies the same doubling restriction, which sends 3 to 6 and 5 to 10.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/gluing-nonidentity/> .
 
@@ -18,28 +10,42 @@ ex:sheaf a math:CellularSheaf ;
     math:sheafBaseComplex ex:base ;
     math:hasStalk ex:vertexStalk , ex:edgeStalk ;
     math:restrictionMap ex:vertexToEdge ;
-    math:hasGlobalSection ex:globalSection .
+    math:hasGlobalSection ex:globalSection , ex:secondGlobalSection .
 ex:base a math:CellComplex .
 ex:subregion a math:CellComplex .
 
-# The source stalk carries 3; the target stalk carries 6 — NOT raw-equal to the source,
-# but exactly the image the non-identity restriction map declares for that source value.
-ex:vertexStalk a math:SheafStalk ; math:stalkOverCell ex:vertex ; math:stalkValue 3 .
-ex:edgeStalk a math:SheafStalk ; math:stalkOverCell ex:edge ; math:stalkValue 6 .
+ex:vertexStalk a math:SheafStalk ; math:stalkOverCell ex:vertex .
+ex:edgeStalk a math:SheafStalk ; math:stalkOverCell ex:edge .
 ex:vertexToEdge a math:SheafRestrictionMap ;
     math:sourceObject ex:vertexStalk ;
     math:targetObject ex:edgeStalk ;
-    math:restrictionImage ex:vertexToEdgeImage .
+    math:restrictionImage ex:vertexToEdgeImage , ex:secondImage .
 
 # The non-identity action: restriction(3) = 6, a doubling — NOT the identity map.
 ex:vertexToEdgeImage a math:RestrictionImage ;
     math:imageSourceValue 3 ; math:imageTargetValue 6 .
+ex:secondImage a math:RestrictionImage ;
+    math:imageSourceValue 5 ; math:imageTargetValue 10 .
 
 # The global section over the ENTIRE base — the map's declared image (3 ↦ 6) agrees
 # with the target stalk's declared value (6), so it glues.
 ex:globalSection a math:GlobalSection ;
     math:overSheaf ex:sheaf ;
-    math:sectionRegion ex:base .
+    math:sectionRegion ex:base ;
+    math:sectionAssignment ex:vertexAssignment , ex:edgeAssignment .
+ex:vertexAssignment a math:StalkAssignment ;
+    math:assignedStalk ex:vertexStalk ; math:stalkValue 3 .
+ex:edgeAssignment a math:StalkAssignment ;
+    math:assignedStalk ex:edgeStalk ; math:stalkValue 6 .
+
+ex:secondGlobalSection a math:GlobalSection ;
+    math:overSheaf ex:sheaf ;
+    math:sectionRegion ex:base ;
+    math:sectionAssignment ex:secondVertexAssignment , ex:secondEdgeAssignment .
+ex:secondVertexAssignment a math:StalkAssignment ;
+    math:assignedStalk ex:vertexStalk ; math:stalkValue 5 .
+ex:secondEdgeAssignment a math:StalkAssignment ;
+    math:assignedStalk ex:edgeStalk ; math:stalkValue 10 .
 
 # A local section over a proper subcomplex — legitimately scoped smaller.
 ex:localSection a math:LocalSection ;
