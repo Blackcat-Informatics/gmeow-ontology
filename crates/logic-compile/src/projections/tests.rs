@@ -1460,6 +1460,33 @@ fn functional_metadata_projection_preserves_datatype_property_kind() {
     );
 }
 
+/// OWL class catalogs must distinguish a quality-value instance from a class.
+#[test]
+fn owl_quality_value_membership_preserves_individual_role() {
+    let program = parse(
+        "ex:value a logic:QualityValue .
+         ex:claim rdf:reifies <<( ex:value rdf:type logic:Class )>> ;
+             logic:modality logic:epistemic .
+         ex:Category a logic:Kind .
+         ex:Both a logic:QualityValue, logic:Class .",
+    );
+    for project in [rdf::project_owl_dl, rdf::project_owl_el] {
+        let projected = project(&program, &mut LossLedger::new()).expect("project OWL");
+        let triples = triple_set(&projected.content);
+        let typing =
+            |subject, class| format!("<https://example.org/test/{subject}> <{RDF_TYPE}> <{class}>");
+
+        for subject in ["value", "Both"] {
+            assert!(triples.contains(&typing(subject, "http://purl.org/nemo/gufo#QualityValue")));
+        }
+        assert!(triples.contains(&typing("Category", "http://purl.org/nemo/gufo#Kind")));
+        assert!(!triples.contains(&typing("value", "http://www.w3.org/2002/07/owl#Class")));
+        for class in ["Category", "Both"] {
+            assert!(triples.contains(&typing(class, "http://www.w3.org/2002/07/owl#Class")));
+        }
+    }
+}
+
 #[test]
 fn owl_restriction_round_trips_through_dl_projection() {
     // Parse a logic: restriction into the IR, then project OWL-DL: the owl:Restriction

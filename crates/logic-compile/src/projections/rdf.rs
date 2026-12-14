@@ -25,6 +25,7 @@ use super::{
 };
 
 const GUFO_NS: &str = "http://purl.org/nemo/gufo#";
+const GUFO_QUALITY_VALUE: &str = "http://purl.org/nemo/gufo#QualityValue";
 
 fn rdfs(local: &str) -> String {
     format!("{RDFS_NS}{local}")
@@ -140,6 +141,40 @@ fn gufo_for_sort(obj: &str) -> Option<String> {
         _ => return None,
     };
     Some(format!("{GUFO_NS}{g}"))
+}
+
+fn declared_owl_classes(program: &LogicProgram) -> HashSet<&str> {
+    program
+        .axioms
+        .iter()
+        .filter(|axiom| {
+            axiom.predicate == RDF_TYPE
+                && axiom.obj.as_iri() == Some(gmeow_ns::LOGIC_CLASS)
+                && axiom.node_kind != NodeKind::Annotation
+                && !axiom.negated
+                && !is_modal_or_scoped(axiom)
+        })
+        .map(|axiom| axiom.subject.as_str())
+        .collect()
+}
+
+fn emit_owl_gufo_type(
+    sink: &mut TripleSink,
+    subject: &str,
+    gufo_type: &str,
+    declared_classes: &HashSet<&str>,
+) -> gmeow_errors::Result<()> {
+    // QualityValue membership describes an abstract individual. An asserted
+    // class declaration may give the same IRI a class role.
+    if gufo_type == GUFO_QUALITY_VALUE {
+        sink.add_iri(subject, RDF_TYPE, gufo_type)?;
+        if !declared_classes.contains(subject) {
+            return Ok(());
+        }
+    } else {
+        sink.add_iri(owl_class_iri(subject), RDF_TYPE, gufo_type)?;
+    }
+    sink.add_iri(owl_class_iri(subject), RDF_TYPE, &owl("Class"))
 }
 
 /// logic: structural predicate IRI → OWL/RDFS predicate IRI.
@@ -1092,6 +1127,7 @@ pub fn project_owl_dl_dataset(
     loss: &mut crate::loss_ledger::LossLedger,
 ) -> gmeow_errors::Result<RdfProjectionResult> {
     let mut g = TripleSink::default();
+    let declared_classes = declared_owl_classes(program);
     let mut actual_drops: Vec<String> = Vec::new();
     // Per-drop attribution to a DOCUMENTED gmeow: source term (by exact note string).
     let mut attributed: std::collections::BTreeMap<String, String> =
@@ -1169,9 +1205,7 @@ pub fn project_owl_dl_dataset(
                 continue;
             }
             if let Some(gufo_type) = obj.as_iri().and_then(gufo_for_sort) {
-                let class = owl_class_iri(&axiom.subject);
-                g.add_iri(class, RDF_TYPE, &gufo_type)?;
-                g.add_iri(class, RDF_TYPE, &owl("Class"))?;
+                emit_owl_gufo_type(&mut g, &axiom.subject, &gufo_type, &declared_classes)?;
                 continue;
             }
             if let Some(owl_char) = obj.as_iri().and_then(owl_for_char) {
@@ -1331,6 +1365,7 @@ pub fn project_owl_el_dataset(
     loss: &mut crate::loss_ledger::LossLedger,
 ) -> gmeow_errors::Result<RdfProjectionResult> {
     let mut g = TripleSink::default();
+    let declared_classes = declared_owl_classes(program);
     let mut actual_drops: Vec<String> = Vec::new();
     let mut attributed: std::collections::BTreeMap<String, String> =
         std::collections::BTreeMap::new();
@@ -1452,9 +1487,7 @@ pub fn project_owl_el_dataset(
                 continue;
             }
             if let Some(gufo_type) = obj.as_iri().and_then(gufo_for_sort) {
-                let class = owl_class_iri(&axiom.subject);
-                g.add_iri(class, RDF_TYPE, &gufo_type)?;
-                g.add_iri(class, RDF_TYPE, &owl("Class"))?;
+                emit_owl_gufo_type(&mut g, &axiom.subject, &gufo_type, &declared_classes)?;
                 continue;
             }
             if obj.as_iri().is_some_and(is_el_safe_char) {
