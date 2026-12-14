@@ -210,7 +210,7 @@ const RESOLVE_DEPTH: u32 = 64;
 /// Maximum concept nodes one resolution materializes. A resolution expands each node once
 /// and builds conjunctions and disjunctions in canonical form, but a definition that names
 /// a shared child in positions that do not simplify still unfolds into a tree that grows
-/// with every such level. The search clones a label set per branch and walks each concept,
+/// with every such level. The search visits the concepts in each active label set,
 /// so the allowance bounds that work before any search step. Exceeding it is an
 /// unsupported model construct, like exceeding [`RESOLVE_DEPTH`]. The value is far above
 /// the size of an authored definition.
@@ -1941,11 +1941,21 @@ fn is_class_marker(node: &str) -> bool {
 
 // ── The bounded tableau ──────────────────────────────────────────────────────────
 
-#[derive(Clone, Default)]
+type Labels = BTreeMap<Concept, Support>;
+
+/// A branch owns the edits needed to restore its parent tableau.
+enum Undo {
+    Individual(String),
+    Merge(String, Labels),
+    Label(String, Concept, Option<Support>),
+}
+
+#[derive(Default)]
 struct State {
     parent: BTreeMap<String, String>,
     parent_support: BTreeMap<String, Support>,
-    labels: BTreeMap<String, BTreeMap<Concept, Support>>,
+    labels: BTreeMap<String, Labels>,
+    trail: Option<Vec<Undo>>,
 }
 
 #[derive(Clone)]
@@ -2006,11 +2016,67 @@ impl SearchBound {
 }
 
 impl State {
+    fn checkpoint(&mut self) -> usize {
+        self.trail.get_or_insert_with(Vec::new).len()
+    }
+
+    fn restore(&mut self, checkpoint: usize) {
+        let trail = self.trail.as_mut().expect("a branch records its changes");
+        while trail.len() > checkpoint {
+            match trail.pop().expect("the trail extends past the checkpoint") {
+                Undo::Individual(name) => {
+                    self.parent.remove(&name);
+                    self.labels.remove(&name);
+                }
+                Undo::Merge(child, labels) => {
+                    self.parent.insert(child.clone(), child.clone());
+                    self.parent_support.remove(&child);
+                    self.labels.insert(child, labels);
+                }
+                Undo::Label(root, concept, prior) => {
+                    let labels = self
+                        .labels
+                        .get_mut(&root)
+                        .expect("merges unwind in reverse order");
+                    if let Some(support) = prior {
+                        labels.insert(concept, support);
+                    } else {
+                        labels.remove(&concept);
+                    }
+                }
+            }
+        }
+    }
+
     fn make(&mut self, individual: &str) {
+        if self.parent.contains_key(individual) {
+            return;
+        }
+        if let Some(trail) = &mut self.trail {
+            trail.push(Undo::Individual(individual.to_owned()));
+        }
         self.parent
-            .entry(individual.to_owned())
-            .or_insert_with(|| individual.to_owned());
-        self.labels.entry(individual.to_owned()).or_default();
+            .insert(individual.to_owned(), individual.to_owned());
+        self.labels.insert(individual.to_owned(), Labels::new());
+    }
+
+    fn insert_label(&mut self, root: &str, concept: Concept, support: Support) -> bool {
+        let labels = self
+            .labels
+            .get_mut(root)
+            .expect("every root owns its labels");
+        let prior = labels.get(&concept);
+        if prior.is_some_and(|current| *current <= support) {
+            return false;
+        }
+        if let Some(trail) = &mut self.trail {
+            trail.push(Undo::Label(
+                root.to_owned(),
+                concept.clone(),
+                prior.cloned(),
+            ));
+        }
+        labels.insert(concept, support).is_none()
     }
 
     // Keep the union forest's supporting edges. Path compression without carrying
@@ -2054,20 +2120,17 @@ impl State {
             .merge(&self.equality_support(left))
             .merge(&self.equality_support(right));
         let (root, child) = if a <= b { (a, b) } else { (b, a) };
-        let moved = self.labels.remove(&child).unwrap_or_default();
+        let moved = self
+            .labels
+            .remove(&child)
+            .expect("a merged root owns its labels");
         self.parent.insert(child.clone(), root.clone());
-        self.parent_support.insert(child, support.clone());
-        let labels = self.labels.entry(root).or_default();
-        for (concept, prior) in moved {
-            let proof = prior.merge(&support);
-            labels
-                .entry(concept)
-                .and_modify(|current| {
-                    if proof < *current {
-                        *current = proof.clone();
-                    }
-                })
-                .or_insert(proof);
+        self.parent_support.insert(child.clone(), support.clone());
+        for (concept, prior) in &moved {
+            self.insert_label(&root, concept.clone(), prior.merge(&support));
+        }
+        if let Some(trail) = &mut self.trail {
+            trail.push(Undo::Merge(child, moved));
         }
         true
     }
@@ -2149,19 +2212,7 @@ impl State {
                         support.merge(prior),
                     ));
                 }
-                let labels = self.labels.entry(root).or_default();
-                match labels.entry(other) {
-                    std::collections::btree_map::Entry::Vacant(entry) => {
-                        entry.insert(support);
-                        Ok(true)
-                    }
-                    std::collections::btree_map::Entry::Occupied(mut entry) => {
-                        if support < *entry.get() {
-                            entry.insert(support);
-                        }
-                        Ok(false)
-                    }
-                }
+                Ok(self.insert_label(&root, other, support))
             }
         }
     }
@@ -2416,31 +2467,28 @@ fn search(state: &mut State, ctx: &Ctx, budget: &mut u64, depth: u32) -> SearchR
                 if *budget == 0 {
                     return SearchResult::Bound(SearchBound::Steps);
                 }
-                let mut child = state.clone();
+                let checkpoint = state.checkpoint();
                 let assumption = action.assumption();
-                match action {
+                let result = match action {
                     Action::Add(root, concept, support) => {
-                        match child.add(&root, concept, support, budget) {
-                            Err(proof) => {
-                                branches.push(RefutationBranch { assumption, proof });
-                                continue;
-                            }
+                        match state.add(&root, concept, support, budget) {
+                            Err(proof) => SearchResult::Unsat(proof),
                             // A non-progressing recursive source choice cannot certify either result.
-                            Ok(false) => {
-                                return SearchResult::Bound(if *budget == 0 {
-                                    SearchBound::Steps
-                                } else {
-                                    SearchBound::NonProgress
-                                });
-                            }
-                            Ok(true) => {}
+                            Ok(false) => SearchResult::Bound(if *budget == 0 {
+                                SearchBound::Steps
+                            } else {
+                                SearchBound::NonProgress
+                            }),
+                            Ok(true) => search(state, ctx, budget, depth + 1),
                         }
                     }
                     Action::Merge(root, member, support) => {
-                        child.union(&root, &member, support);
+                        state.union(&root, &member, support);
+                        search(state, ctx, budget, depth + 1)
                     }
-                }
-                match search(&mut child, ctx, budget, depth + 1) {
+                };
+                state.restore(checkpoint);
+                match result {
                     SearchResult::Sat => return SearchResult::Sat,
                     SearchResult::Bound(bound) => return SearchResult::Bound(bound),
                     SearchResult::Unsat(proof) => {

@@ -80,6 +80,20 @@ fn cyclic_class_expression_withholds_without_memory_explosion() {
     assert!(withholds(edb.as_ref()));
 }
 
+/// A rejected nominal merge leaves the next alternative's labels and equality roots intact.
+#[test]
+fn rejected_nominal_merge_leaves_the_second_choice_open() {
+    let mut rows = one_of("urn:choice", "urn:head", &["urn:a", "urn:b"]);
+    rows.extend([
+        quad("urn:x", RDF_TYPE, "urn:choice"),
+        quad("urn:x", RDF_TYPE, "urn:fixed"),
+        quad("urn:a", RDF_TYPE, "urn:excluded"),
+        quad("urn:excluded", OWL_DISJOINT_WITH, "urn:fixed"),
+        quad("urn:a", OWL_DIFFERENT_FROM, "urn:b"),
+    ]);
+    assert!(is_consistent(&dataset(rows)));
+}
+
 #[test]
 fn empty_edb_does_not_engage() {
     let edb = RdfDatasetBuilder::new().freeze().unwrap();
