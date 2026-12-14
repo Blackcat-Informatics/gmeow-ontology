@@ -70,12 +70,16 @@ ex:stageEps4 a math:FiltrationStage ;
     math:filtrationThreshold ex:eps4 ;
     math:stageStructure ex:cx4 .
 
-# The substructures nest monotonically under the EXISTING transitive math:subsetOf:
-# cx1 ⊆ cx2 ⊆ cx3 ⊆ cx4 (transitivity gives the full chain).
-ex:cx1 a math:TopologicalSpace ; math:subsetOf ex:cx2 .
-ex:cx2 a math:TopologicalSpace ; math:subsetOf ex:cx3 .
-ex:cx3 a math:TopologicalSpace ; math:subsetOf ex:cx4 .
-ex:cx4 a math:TopologicalSpace .
+# The point sets nest monotonically under the transitive math:subsetOf.
+ex:cx1 a math:TopologicalSpace ; math:topologicalCarrier ex:points1 .
+ex:cx2 a math:TopologicalSpace ; math:topologicalCarrier ex:points2 .
+ex:cx3 a math:TopologicalSpace ; math:topologicalCarrier ex:points3 .
+ex:cx4 a math:TopologicalSpace ; math:topologicalCarrier ex:points4 .
+
+ex:points1 a math:Set ; math:subsetOf ex:points2 .
+ex:points2 a math:Set ; math:subsetOf ex:points3 .
+ex:points3 a math:Set ; math:subsetOf ex:points4 .
+ex:points4 a math:Set .
 
 # The thresholds ε₁ < ε₂ < ε₃ < ε₄ as dimensioned quantities (a latent-space scale).
 ex:eps1 a math:Quantity ; math:quantityValue "0.10"^^xsd:decimal ; gmeow:unit ex:latentScaleUnit ; gmeow:hasReferenceFrame gmeow:referenceFrameLatentVectorSpace .

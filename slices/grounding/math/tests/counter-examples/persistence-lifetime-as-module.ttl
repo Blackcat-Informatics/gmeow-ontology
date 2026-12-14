@@ -42,7 +42,9 @@ ex:ambient a math:TopologicalSpace .
 ex:stage a math:FiltrationStage ;
     math:filtrationThreshold ex:eps ;
     math:stageStructure ex:cx .
-ex:cx a math:TopologicalSpace .
+ex:cx a math:TopologicalSpace ;
+    math:topologicalCarrier ex:carrier .
+ex:carrier a math:Set .
 
 # The feature the lifetime tracks: an essential H0 component (a well-formed abelian group).
 ex:h0Component a math:HomologyGroup ;

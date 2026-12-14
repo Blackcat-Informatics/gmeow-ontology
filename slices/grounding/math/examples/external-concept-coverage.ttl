@@ -31,7 +31,9 @@ cov:epsilon a math:Quantity ;
     gmeow:unit cov:scaleUnit ;
     gmeow:hasReferenceFrame gmeow:referenceFrameLatentVectorSpace .
 math:lengthDimension a math:Dimension .
-cov:ripsComplex a math:VietorisRipsComplex , math:TopologicalSpace .
+cov:ripsComplex a math:VietorisRipsComplex , math:TopologicalSpace ;
+    math:topologicalCarrier cov:pointSet .
+cov:pointSet a math:Set .
 
 cov:reduction a math:DimensionalReduction , math:UMAPReduction ;
     math:analysisInput cov:pointCloud ;

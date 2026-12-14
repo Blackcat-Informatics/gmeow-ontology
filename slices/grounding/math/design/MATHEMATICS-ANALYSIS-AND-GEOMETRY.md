@@ -237,21 +237,26 @@ persistence **objects** (distinct from the activities above) are `math:Multipara
 `math:PersistenceModule`, `math:PersistenceMorphism`, `math:ZigzagDiagram`, and the open
 `math:ArrowDirection` vocabulary.
 
-Core properties: `math:hasFiltrationStage`, `math:filtrationThreshold`, `math:stageStructure`,
+Core properties: `math:hasFiltrationStage`, `math:filtrationThreshold`, `math:stageStructure`, `math:topologicalCarrier`,
 `math:filtrationIndexKind`, `math:filtrationAmbient`, `math:overFiltration`, `math:persistenceFeature`,
 `math:bornAt`, and `math:diesAt`; for the persistence objects, `math:filtrationIndexPoset`,
 `math:multiIndex`, `math:moduleIndex`, `math:structureMap`, `math:morphismSource`,
 `math:morphismTarget`, `math:zigzagArrow`, and `math:arrowDirection`.
 
-A `math:Filtration` is a monotone family of substructures of an ambient object indexed by a real-valued
-threshold ε: each `math:FiltrationStage` pairs a `math:filtrationThreshold` (a `math:Quantity`) with
-the `math:stageStructure` present at it (a `math:TopologicalSpace`), and for thresholds ε₁ ≤ ε₂ the
-stage at ε₁ is contained in the stage at ε₂. The containment is the **existing** transitive
-`math:subsetOf`, not a new order relation; the nesting law that ε₁ ≤ ε₂ *entails* containment is
-authored as the first-order `logic:Formula` `math:filtrationMonotonicityLaw`, a sibling of
-`math:continuityLaw` and `math:connectednessLaw` over the reified stage/threshold/structure signature.
-The SHACL gate enforces only structural presence (a filtration has stages; each stage has a threshold
-and a structure) — monotonicity is a law, not a shape, exactly as for the separation axioms.
+A `math:Filtration` is a monotone family indexed by a real-valued threshold.
+Each stage pairs a `math:filtrationThreshold` with its `math:stageStructure`,
+a `math:TopologicalSpace`. A space can disclose at most one set of points
+through `math:topologicalCarrier`. For two stages with thresholds ε₁ ≤ ε₂,
+`math:filtrationMonotonicityLaw` binds both carriers and entails
+`math:subsetOf` from the first set to the second. This is non-strict set
+inclusion. Topology and simplicial face incidence are separate data.
+
+`math:FiltrationStageCarrierConstraint` checks for a `math:Set` carrier on
+each supplied stage structure of a declared scalar `math:Filtration`.
+The shared stage frame requires an index and a structure. Multiparameter
+filtrations use that frame without a carrier obligation. The
+[calibrated persistence fixture](../tests/conformance-fixtures/persistence-calibrated-embedding.ttl)
+declares four spaces and an inclusion chain between their point sets.
 
 A `math:PersistenceLifetime` records a birth–death interval for a topological
 feature. It requires exactly one filtration (`math:overFiltration`), feature

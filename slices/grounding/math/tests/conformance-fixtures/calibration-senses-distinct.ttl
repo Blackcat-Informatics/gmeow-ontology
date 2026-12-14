@@ -88,7 +88,9 @@ ex:stageEps1 a math:FiltrationStage ;
     math:filtrationThreshold ex:eps1 ;
     math:stageStructure ex:cx1 .
 
-ex:cx1 a math:TopologicalSpace .
+ex:cx1 a math:TopologicalSpace ;
+    math:topologicalCarrier ex:carrier .
+ex:carrier a math:Set .
 
 # The threshold ε₁ as a dimensioned quantity (a latent-space scale).
 ex:eps1 a math:Quantity ;
