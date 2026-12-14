@@ -29,8 +29,9 @@ pub(super) fn manifest_classes(
     use gmeow_logic_compile::ingest::{DslTerm, DslView};
 
     const OWNER: &str = "https://blackcatinformatics.ca/gmeow/slice-dsl";
-    let dataset = purrdf::parse_dataset(bytes, "text/turtle", None)
-        .map_err(|e| err(format!("parse {MANIFEST_VOCABULARY}: {e}")))?;
+    let dataset = purrdf::parse_dataset(bytes, "text/turtle", None).map_err(|e| {
+        gmeow_errors::Diag::from(e).with_context(format!("parse {MANIFEST_VOCABULARY}"))
+    })?;
     let view = DslView::new(&dataset);
     if !view
         .subjects_of_type(gmeow_ns::LOGIC_ONTOLOGY)

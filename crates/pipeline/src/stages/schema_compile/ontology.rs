@@ -102,7 +102,9 @@ fn add_signature_class_list(
     pending: &mut Vec<TermId>,
 ) -> gmeow_errors::Result<TermId> {
     let members = purrdf::DatasetView::rdf_list_strict(modules, head, GraphMatch::Default)
-        .map_err(|error| transform_err(format!("invalid signature class list: {error}")))?;
+        .map_err(|error| {
+            gmeow_errors::Diag::from(error).with_context("read signature class list")
+        })?;
     let mut values = Vec::with_capacity(members.len());
     for member in members {
         let value = match modules.resolve(member) {

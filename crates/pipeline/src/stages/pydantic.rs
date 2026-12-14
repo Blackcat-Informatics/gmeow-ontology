@@ -212,8 +212,10 @@ fn render_pydantic_package(
     let enriched =
         crate::stages::schema_compile::enriched_compiled_schema(root, shapes, owl_projection)?;
     let compiled = enriched.compiled;
-    let manifest = std::fs::read(root.join(topology::MANIFEST_VOCABULARY))
-        .map_err(|e| err(format!("read {}: {e}", topology::MANIFEST_VOCABULARY)))?;
+    let manifest_path = root.join(topology::MANIFEST_VOCABULARY);
+    let manifest = std::fs::read(&manifest_path).map_err(|e| {
+        gmeow_errors::Diag::from(e).with_context(format!("read {}", manifest_path.display()))
+    })?;
     let manifest_classes = topology::manifest_classes(&manifest)?;
     let config = topology::config(
         &compiled,

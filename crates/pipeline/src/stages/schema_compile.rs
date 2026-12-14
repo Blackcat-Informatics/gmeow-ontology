@@ -143,9 +143,9 @@ pub(crate) fn enriched_compiled_schema(
         SchemaCompileRequest::new(shapes, &ns, &ontology, SchemaSurfaceMode::OntologyComplete);
     let mut control = crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None);
     let classes = {
-        let coverage = request
-            .sparse_coverage_report()
-            .map_err(|e| transform_err(format!("derive ontology schema coverage: {e}")))?;
+        let coverage = request.sparse_coverage_report().map_err(|e| {
+            gmeow_errors::Diag::from(e).with_context("derive ontology schema coverage")
+        })?;
         report_coverage(&coverage);
         if coverage.properties().is_empty() {
             Vec::new()
@@ -153,8 +153,9 @@ pub(crate) fn enriched_compiled_schema(
             coverage.classes().to_vec()
         }
     };
-    let compilation = compile_schema_relation(&request, &mut control)
-        .map_err(|e| transform_err(format!("compile ontology-complete JSON Schema: {e}")))?;
+    let compilation = compile_schema_relation(&request, &mut control).map_err(|e| {
+        gmeow_errors::Diag::from(e).with_context("compile ontology-complete JSON Schema")
+    })?;
     drop(ontology);
     let CompiledSchema {
         schema_json,
