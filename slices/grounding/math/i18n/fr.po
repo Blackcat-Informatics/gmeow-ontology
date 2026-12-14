@@ -1618,13 +1618,45 @@ msgctxt "https://blackcatinformatics.ca/math/AlphaComplex|skos:definition"
 msgid "A scale-indexed subcomplex of a Delaunay complex that captures the homotopy type of the union of restricted balls. It is not the full Delaunay complex or an arbitrary proximity complex."
 msgstr "Un sous-complexe indexé par l'échelle d'un complexe de Delaunay qui capture le type d'homotopie de l'union des boules restreintes. Ce n’est ni le complexe de Delaunay complet ni un complexe de proximité arbitraire."
 
+msgctxt "https://blackcatinformatics.ca/math/ScalarPersistentHomology|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Scalar Persistent Homology"
+msgstr "Homologie persistante scalaire"
+
+msgctxt "https://blackcatinformatics.ca/math/ScalarPersistentHomology|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Persistent-homology analysis over a single real-valued threshold. The activity names its math:Filtration through math:overFiltration and produces a math:PersistenceDiagram."
+msgstr "Analyse d’homologie persistante indexée par un seul seuil réel. L’activité désigne sa math:Filtration par math:overFiltration et produit un math:PersistenceDiagram."
+
+msgctxt "https://blackcatinformatics.ca/math/ScalarPersistentHomology|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use for an analysis that computes homology over a scalar filtration. Name the mathematical input, exactly one math:Filtration and at least one math:PersistenceDiagram output."
+msgstr "Utiliser pour une analyse qui calcule l’homologie sur une filtration scalaire. Désigner l’entrée mathématique, exactement une math:Filtration et au moins un math:PersistenceDiagram en sortie."
+
+msgctxt "https://blackcatinformatics.ca/math/ScalarPersistentHomology|http://www.w3.org/2004/02/skos/core#example"
+msgid "A point-cloud analysis over a Vietoris–Rips filtration at increasing radii records its birth and death pairs in a persistence diagram."
+msgstr "L’analyse d’un nuage de points sur une filtration de Vietoris–Rips à rayons croissants enregistre ses couples de naissance et de mort dans un diagramme de persistance."
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterPersistence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use when the analysis produces a persistence module over the partially ordered parameter space of a multiparameter filtration."
+msgstr "Utiliser quand l’analyse produit un module de persistance sur l’ensemble de paramètres partiellement ordonné d’une filtration multiparamétrique."
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterPersistence|http://www.w3.org/2004/02/skos/core#example"
+msgid "An analysis of a distance and density bifiltration produces a module that assigns a homology vector space at each pair of parameters and carries the maps between comparable pairs."
+msgstr "L’analyse d’une bifiltration selon la distance et la densité produit un module qui associe un espace vectoriel d’homologie à chaque couple de paramètres et conserve les applications entre couples comparables."
+
+msgctxt "https://blackcatinformatics.ca/math/ZigzagPersistence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use for persistence along a sequence that includes a backward map. Name the zigzag diagram as the input and the barcode as an output."
+msgstr "Utiliser pour la persistance le long d’une suite qui comporte une application vers l’arrière. Désigner le diagramme en zigzag comme entrée et le code-barres comme sortie."
+
+msgctxt "https://blackcatinformatics.ca/math/ZigzagPersistence|http://www.w3.org/2004/02/skos/core#example"
+msgid "An analysis of the zigzag V₀ → V₁ ← V₂ produces a barcode of the intervals supported across the indexed spaces."
+msgstr "L’analyse du zigzag V₀ → V₁ ← V₂ produit un code-barres des intervalles présents dans les espaces indexés."
+
 msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|rdfs:label"
 msgid "Persistent Homology"
 msgstr "Homologie persistante"
 
 msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|skos:definition"
-msgid "A topological-data-analysis activity that computes homology across a declared filtration and emits persistence summaries; it is the method, not the filtration itself."
-msgstr "Une activité d'analyse topologique qui calcule l'homologie le long d'une filtration déclarée et produit des résumés de persistance ; c'est la méthode, non la filtration."
+msgid "A topological-data-analysis activity that computes homology across a declared system of spaces and maps. The scalar, multiparameter and zigzag specializations specify their own index structure and required output."
+msgstr "Activité d’analyse topologique des données qui calcule l’homologie à travers un système déclaré d’espaces et d’applications. Les spécialisations scalaire, multiparamétrique et en zigzag précisent leur propre structure d’indexation et leur résultat requis."
 
 msgctxt "https://blackcatinformatics.ca/math/PersistenceDiagram|rdfs:label"
 msgid "Persistence Diagram"
@@ -1679,16 +1711,16 @@ msgid "Multiparameter Persistence"
 msgstr "Persistance multiparamétrique"
 
 msgctxt "https://blackcatinformatics.ca/math/MultiparameterPersistence|skos:definition"
-msgid "Persistent-homology analysis over a filtration indexed by a partially ordered parameter space of dimension greater than one. It is not a collection of unrelated one-parameter persistence runs."
-msgstr "Une analyse d'homologie persistante sur une filtration indexée par un espace de paramètres partiellement ordonné de dimension supérieure à un. Ce n’est pas une collection d’exécutions de persistance à un paramètre sans relation."
+msgid "Persistent-homology analysis that takes one math:MultiparameterFiltration as input and produces a math:PersistenceModule over its parameter poset."
+msgstr "Analyse d’homologie persistante qui prend une math:MultiparameterFiltration en entrée et produit un math:PersistenceModule sur son ensemble de paramètres partiellement ordonné."
 
 msgctxt "https://blackcatinformatics.ca/math/ZigzagPersistence|rdfs:label"
 msgid "Zigzag Persistence"
 msgstr "Persistance en zigzag"
 
 msgctxt "https://blackcatinformatics.ca/math/ZigzagPersistence|skos:definition"
-msgid "Persistent-homology analysis over a sequence whose structure maps may point forward or backward, permitting additions and removals. It is not ordinary forward-only persistence."
-msgstr "Une analyse d'homologie persistante sur une suite dont les applications structurelles peuvent pointer vers l'avant ou l'arrière, autorisant ajouts et retraits. Ce n’est pas une persistance ordinaire uniquement orientée vers l’avant."
+msgid "Persistent-homology analysis that takes one math:ZigzagDiagram as input and produces a math:PersistenceBarcode for the intervals across its forward and backward maps."
+msgstr "Analyse d’homologie persistante qui prend un math:ZigzagDiagram en entrée et produit un math:PersistenceBarcode pour les intervalles de ses applications vers l’avant et vers l’arrière."
 
 msgctxt "https://blackcatinformatics.ca/math/ScalarField|rdfs:label"
 msgid "Scalar Field"
@@ -2623,8 +2655,8 @@ msgid "Incomplete Persistent-Homology Analysis"
 msgstr "Analyse d'homologie persistante incomplète"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompletePersistentHomologyAnalysis|skos:definition"
-msgid "The failure raised when a persistent-homology analysis lacks its input, filtration, or persistence-summary output."
-msgstr "L'échec levé quand une analyse manque son entrée, sa filtration ou sa sortie de persistance."
+msgid "The failure raised when a persistent-homology analysis omits its input or fails its selected frame. A scalar analysis requires one filtration and a persistence diagram, a multiparameter analysis requires one multiparameter filtration and a persistence module, and a zigzag analysis requires one zigzag diagram and a barcode."
+msgstr "Défaillance signalée quand une analyse d’homologie persistante omet son entrée ou ne satisfait pas au cadre choisi. Une analyse scalaire exige une filtration et un diagramme de persistance, une analyse multiparamétrique exige une filtration multiparamétrique et un module de persistance, et une analyse en zigzag exige un diagramme en zigzag et un code-barres."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteDimensionalityReductionAnalysis|rdfs:label"
 msgid "Incomplete Dimensionality-Reduction Analysis"
@@ -21159,8 +21191,8 @@ msgid "Relates a math:Filtration to the ambient object it filters — the point 
 msgstr "Relie une math:Filtration à l’objet ambiant qu’elle filtre — le nuage de points, l’image plongée ou l’espace dont les étapes sont les sous-structures. Domaine math:Filtration, codomaine math:MathematicalObject (énoncé en prose, par exemple l’image d’un math:Embedding dans un math:LatentSpace). L’objet dans lequel vit la famille de sous-structures."
 
 msgctxt "https://blackcatinformatics.ca/math/overFiltration|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a math:PersistenceLifetime to the math:Filtration it is read over — the indexed family across which the feature is born and dies. Domain math:PersistenceLifetime, range math:Filtration (stated in prose). A lifetime is always relative to a filtration; its birth and death thresholds are index values of that filtration."
-msgstr "Relie une math:PersistenceLifetime à la math:Filtration sur laquelle elle est lue — la famille indexée à travers laquelle la caractéristique naît et meurt. Domaine math:PersistenceLifetime, codomaine math:Filtration (énoncé en prose). Une durée de vie est toujours relative à une filtration ; ses seuils de naissance et de mort sont des valeurs d’indice de cette filtration."
+msgid "Names the scalar math:Filtration used by a math:PersistenceLifetime or a math:ScalarPersistentHomology activity. A lifetime records a feature across that filtration, and the activity computes persistent homology over it."
+msgstr "Désigne la math:Filtration scalaire utilisée par une math:PersistenceLifetime ou une activité math:ScalarPersistentHomology. Une durée de vie suit une caractéristique dans cette filtration, et l’activité y calcule l’homologie persistante."
 
 msgctxt "https://blackcatinformatics.ca/math/persistenceFeature|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a math:PersistenceLifetime to the topological feature it tracks — a math:HomologyGroup generator (a connected component, loop, or higher-dimensional void) whose birth and death the lifetime records. Domain math:PersistenceLifetime, range math:HomologyGroup (stated in prose). The feature whose survival across the filtration is the persistence signal."
@@ -25603,12 +25635,12 @@ msgid "The mathematics slice (core tier): the home of GMEOW Mathematics — the 
 msgstr "La tranche « mathematics » (niveau cœur) : le siège de GMEOW Mathématiques — la couche de fondement `math:`, pair de `logic:` et de `lang:`. Elle porte l’identité de référence mathématique locale (concepts, symboles, notations, théories, contextes et définitions), les AST d’expressions typés avec des emplacements stricts, contigus et indexés à partir de zéro, les référents de théorie des catégories appliquée (catégories, morphismes, foncteurs et transformations naturelles), la seule autorité de Quantité et de valeur dimensionnée, les systèmes de nombres et leur exactitude, l’arithmétique, les ensembles, les relations, les fonctions, les probabilités et la statistique. Les expressions s’abaissent explicitement vers `logic:` et se rendent par `lang:` ; les normes externes et les ontologies supérieures sont des correspondances cibles typées, jamais des propriétaires sémantiques. Les échecs de conformité typés rendent interrogeable chaque violation de bonne formation, et le vocabulaire de préservation est réutilisé depuis le registre de pertes de `logic:`. Le manifeste est la seule source de l’identité et du niveau de la tranche."
 
 msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The frame requires the analysis to name at least one input, exactly one filtration, and at least one persistence diagram as output. It states presence and cardinality only."
-msgstr "Le cadre exige que l'analyse nomme au moins une entrée, exactement une filtration et au moins un diagramme de persistance en sortie. Il énonce seulement la présence et la cardinalité."
+msgid "Use as the common class for persistent-homology activities. Choose the specialization that matches the system of spaces and maps."
+msgstr "Utiliser comme classe commune des activités d’homologie persistante. Choisir la spécialisation qui correspond au système d’espaces et d’applications."
 
 msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|http://www.w3.org/2004/02/skos/core#example"
-msgid "An analysis of a point cloud that names one filtration and one persistence diagram as its output satisfies the frame. An analysis naming no filtration isolates math:IncompletePersistentHomologyAnalysis."
-msgstr "Une analyse d'un nuage de points qui nomme une filtration et un diagramme de persistance en sortie satisfait le cadre. Une analyse sans filtration isole math:IncompletePersistentHomologyAnalysis."
+msgid "Analyses of a scalar filtration, a bifiltration and a zigzag diagram are all persistent-homology activities."
+msgstr "Les analyses d’une filtration scalaire, d’une bifiltration et d’un diagramme en zigzag sont toutes des activités d’homologie persistante."
 
 msgctxt "https://blackcatinformatics.ca/math/DimensionalReduction|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The frame requires at least one input, exactly one nonnegative integer target dimension, and at least one embedding as output. It checks presence and cardinality, not that the embedding preserves any property of its input."

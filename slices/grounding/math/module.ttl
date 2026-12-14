@@ -7336,7 +7336,7 @@ math:overFiltration
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "over filtration"@x-gmeow-english ;
-    skos:definition "Relates a math:PersistenceLifetime to the math:Filtration it is read over — the indexed family across which the feature is born and dies. Domain math:PersistenceLifetime, range math:Filtration (stated in prose). A lifetime is always relative to a filtration; its birth and death thresholds are index values of that filtration."@x-gmeow-english ;
+    skos:definition "Names the scalar math:Filtration used by a math:PersistenceLifetime or a math:ScalarPersistentHomology activity. A lifetime records a feature across that filtration, and the activity computes persistent homology over it."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:persistenceFeature
@@ -10869,7 +10869,16 @@ math:PersistentHomology
     a logic:Class ; logic:subClassOf gmeow:Activity ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Persistent Homology"@x-gmeow-english ;
-    skos:definition "A topological-data-analysis activity that computes homology across a declared filtration and emits persistence summaries; it is the method, not the filtration itself."@x-gmeow-english ;
+    skos:definition "A topological-data-analysis activity that computes homology across a declared system of spaces and maps. The scalar, multiparameter and zigzag specializations specify their own index structure and required output."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+math:ScalarPersistentHomology
+    a logic:Class ; logic:subClassOf math:PersistentHomology ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    rdfs:label "Scalar Persistent Homology"@x-gmeow-english ;
+    skos:definition "Persistent-homology analysis over a single real-valued threshold. The activity names its math:Filtration through math:overFiltration and produces a math:PersistenceDiagram."@x-gmeow-english ;
+    skos:scopeNote "Use for an analysis that computes homology over a scalar filtration. Name the mathematical input, exactly one math:Filtration and at least one math:PersistenceDiagram output."@x-gmeow-english ;
+    skos:example "A point-cloud analysis over a Vietoris–Rips filtration at increasing radii records its birth and death pairs in a persistence diagram."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:PersistenceDiagram
@@ -10924,14 +10933,18 @@ math:MultiparameterPersistence
     a logic:Class ; logic:subClassOf math:PersistentHomology ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Multiparameter Persistence"@x-gmeow-english ;
-    skos:definition "Persistent-homology analysis over a filtration indexed by a partially ordered parameter space of dimension greater than one. It is not a collection of unrelated one-parameter persistence runs."@x-gmeow-english ;
+    skos:definition "Persistent-homology analysis that takes one math:MultiparameterFiltration as input and produces a math:PersistenceModule over its parameter poset."@x-gmeow-english ;
+    skos:scopeNote "Use when the analysis produces a persistence module over the partially ordered parameter space of a multiparameter filtration."@x-gmeow-english ;
+    skos:example "An analysis of a distance and density bifiltration produces a module that assigns a homology vector space at each pair of parameters and carries the maps between comparable pairs."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:ZigzagPersistence
     a logic:Class ; logic:subClassOf math:PersistentHomology ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Zigzag Persistence"@x-gmeow-english ;
-    skos:definition "Persistent-homology analysis over a sequence whose structure maps may point forward or backward, permitting additions and removals. It is not ordinary forward-only persistence."@x-gmeow-english ;
+    skos:definition "Persistent-homology analysis that takes one math:ZigzagDiagram as input and produces a math:PersistenceBarcode for the intervals across its forward and backward maps."@x-gmeow-english ;
+    skos:scopeNote "Use for persistence along a sequence that includes a backward map. Name the zigzag diagram as the input and the barcode as an output."@x-gmeow-english ;
+    skos:example "An analysis of the zigzag V₀ → V₁ ← V₂ produces a barcode of the intervals supported across the indexed spaces."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 # --- Mapper-construction frame classes (Mapper coverage family) ------------- #
@@ -12450,7 +12463,7 @@ math:IncompletePersistentHomologyAnalysis
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Persistent-Homology Analysis"@x-gmeow-english ;
-    skos:definition "The failure raised when a persistent-homology analysis lacks its input, filtration, or persistence-summary output."@x-gmeow-english ;
+    skos:definition "The failure raised when a persistent-homology analysis omits its input or fails its selected frame. A scalar analysis requires one filtration and a persistence diagram, a multiparameter analysis requires one multiparameter filtration and a persistence module, and a zigzag analysis requires one zigzag diagram and a barcode."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteDimensionalityReductionAnalysis
@@ -12751,13 +12764,30 @@ math:multiparameterInvariantBoundary
 math:PersistentHomology logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:analysisInput ; logic:minQualifiedCardinality 1 ; logic:onClass math:MathematicalObject ] ,
     [ a logic:Restriction ; logic:onProperty math:analysisInput ; logic:allValuesFrom math:MathematicalObject ] ,
+    [ a logic:Restriction ; logic:onProperty math:analysisOutput ; logic:allValuesFrom math:MathematicalObject ] ;
+    skos:scopeNote "Use as the common class for persistent-homology activities. Choose the specialization that matches the system of spaces and maps."@x-gmeow-english ;
+    skos:example "Analyses of a scalar filtration, a bifiltration and a zigzag diagram are all persistent-homology activities."@x-gmeow-english ;
+    gmeow:enforcesFailureClass math:IncompletePersistentHomologyAnalysis .
+
+math:ScalarPersistentHomology logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:overFiltration ; logic:minQualifiedCardinality 1 ; logic:onClass math:Filtration ] ,
     [ a logic:Restriction ; logic:onProperty math:overFiltration ; logic:maxQualifiedCardinality 1 ; logic:onClass math:Filtration ] ,
     [ a logic:Restriction ; logic:onProperty math:overFiltration ; logic:allValuesFrom math:Filtration ] ,
-    [ a logic:Restriction ; logic:onProperty math:analysisOutput ; logic:minQualifiedCardinality 1 ; logic:onClass math:PersistenceDiagram ] ,
-    [ a logic:Restriction ; logic:onProperty math:analysisOutput ; logic:allValuesFrom math:MathematicalObject ] ;
-    skos:scopeNote "The frame requires the analysis to name at least one input, exactly one filtration, and at least one persistence diagram as output. It states presence and cardinality only."@x-gmeow-english ;
-    skos:example "An analysis of a point cloud that names one filtration and one persistence diagram as its output satisfies the frame. An analysis naming no filtration isolates math:IncompletePersistentHomologyAnalysis."@x-gmeow-english ;
+    [ a logic:Restriction ; logic:onProperty math:analysisOutput ; logic:minQualifiedCardinality 1 ; logic:onClass math:PersistenceDiagram ] ;
+    gmeow:enforcesFailureClass math:IncompletePersistentHomologyAnalysis .
+
+math:MultiparameterPersistence logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty math:analysisInput ; logic:minQualifiedCardinality 1 ; logic:onClass math:MultiparameterFiltration ] ,
+    [ a logic:Restriction ; logic:onProperty math:analysisInput ; logic:maxQualifiedCardinality 1 ; logic:onClass math:MultiparameterFiltration ] ,
+    [ a logic:Restriction ; logic:onProperty math:analysisInput ; logic:allValuesFrom math:MultiparameterFiltration ] ,
+    [ a logic:Restriction ; logic:onProperty math:analysisOutput ; logic:minQualifiedCardinality 1 ; logic:onClass math:PersistenceModule ] ;
+    gmeow:enforcesFailureClass math:IncompletePersistentHomologyAnalysis .
+
+math:ZigzagPersistence logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty math:analysisInput ; logic:minQualifiedCardinality 1 ; logic:onClass math:ZigzagDiagram ] ,
+    [ a logic:Restriction ; logic:onProperty math:analysisInput ; logic:maxQualifiedCardinality 1 ; logic:onClass math:ZigzagDiagram ] ,
+    [ a logic:Restriction ; logic:onProperty math:analysisInput ; logic:allValuesFrom math:ZigzagDiagram ] ,
+    [ a logic:Restriction ; logic:onProperty math:analysisOutput ; logic:minQualifiedCardinality 1 ; logic:onClass math:PersistenceBarcode ] ;
     gmeow:enforcesFailureClass math:IncompletePersistentHomologyAnalysis .
 
 math:DimensionalReduction logic:subClassOf
@@ -18940,6 +18970,7 @@ math:IsomapReduction a logic:Event .
 math:MapperConstruction a logic:Event .
 math:MultiparameterPersistence a logic:Event .
 math:PersistentHomology a logic:Event .
+math:ScalarPersistentHomology a logic:Event .
 math:UMAPReduction a logic:Event .
 math:ZigzagPersistence a logic:Event .
 

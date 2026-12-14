@@ -6,7 +6,7 @@
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 @prefix ex:    <http://example.org/math/coverage/> .
 
-ex:analysis a math:PersistentHomology ;
+ex:analysis a math:ScalarPersistentHomology ;
     math:analysisInput ex:pointCloud ;
     math:overFiltration ex:filtration .
 
