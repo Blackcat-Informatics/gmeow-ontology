@@ -4,12 +4,18 @@
 # math:coCancellingPairRel(edgeAB, edgeAC) — the two intermediate cofaces of the upward
 # co-diamond over (vertexA, faceABC) with opposite sign products. That triple exists in
 # the reasoned closure ONLY because the law fired; nothing asserts it. VALUES pins the
-# query to edgeAB so the answer is exactly one row {edgeAB, edgeAC}. Removing the law
-# formula makes the answer empty.
+# query to edgeAB so the answer is exactly one row {edgeAB, edgeAC}. The operator
+# premise is checked in the authored formula because the shared graph also contains
+# a chain-boundary witness.
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
 PREFIX math: <https://blackcatinformatics.ca/math/>
 PREFIX excc: <https://blackcatinformatics.ca/gmeow/examples/math/chain-complex/>
 
 SELECT ?b ?bp WHERE {
     VALUES ?b { excc:edgeAB }
+    FILTER EXISTS {
+        math:coboundarySquareZeroLaw logic:forall/logic:antecedent/logic:and/logic:relation
+            math:cochainCoboundary .
+    }
     ?b math:coCancellingPairRel ?bp .
 }

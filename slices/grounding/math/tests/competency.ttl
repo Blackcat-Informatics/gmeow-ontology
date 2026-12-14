@@ -3087,7 +3087,7 @@ ex:rowBoundarySquareZero a gmeow:ExpectedRow ;
 ex:cqCoboundarySquareZero a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/math/queries/competency/coboundary-square-zero.rq" ;
     gmeow:cqReasoning gmeow:reasoningLogic ;
-    gmeow:cqRationale "The coboundary square-zero law δ∘δ = 0 made a LIVE entailment consumer: authored as a distinct first-order logic:Formula over the transposed coface traversal and evaluated by the native logic: reasoner over the concrete triangle, it DERIVES the binary consequent math:coCancellingPairRel(edgeAB, edgeAC) — the two intermediate cofaces of the upward co-diamond over (vertexA, faceABC). Nothing asserts that tuple; only the law derives it. Over the reasoned closure, pinned by VALUES to edgeAB, the answer is exactly {edgeAB, edgeAC}. Removing the law formula makes the answer empty." ;
+    gmeow:cqRationale "The coboundary square-zero formula takes its operator from math:cochainCoboundary and derives the co-cancelling pair of intermediate cofaces in the triangle. The shared graph includes a chain-boundary witness, so the query verifies the authored operator premise as well as the derived pair." ;
     gmeow:cqExactRows true ;
     gmeow:cqResultShape ex:cqCoboundarySquareZeroShape ;
     gmeow:cqExpectRow ex:rowCoboundarySquareZero .
