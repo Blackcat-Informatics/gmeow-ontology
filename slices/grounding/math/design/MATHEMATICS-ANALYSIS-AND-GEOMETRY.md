@@ -279,18 +279,23 @@ alone supplies no Wasserstein bound, signal classification or probability of
 semantic truth. A [confidence claim](MATHEMATICS-LINEAR-ALGEBRA-AND-LEARNING.md)
 requires a separate interpretation policy and evidence.
 
-The analysis process itself is `math:PersistentHomology`, not the filtration and not a project-local
-TDA umbrella. It names its input, exactly one filtration, and one or more persistence-diagram
-outputs. Barcodes, landscapes, Betti summaries, Mapper constructions, and multi-parameter or zigzag
-specializations remain distinct mathematical result or method classes, so a consumer can state
-exactly which summary it calculated.
+`math:PersistentHomology` is the shared class for the analysis activities.
+Each activity names its mathematical input through `math:analysisInput`.
+`math:ScalarPersistentHomology` names exactly one scalar filtration through
+`math:overFiltration` and reports at least one persistence diagram through
+`math:analysisOutput`. A persistence lifetime also uses `math:overFiltration`
+to name its scalar filtration.
 
 #### Multiparameter and zigzag persistence — the OBJECTS, distinct from the ACTIVITIES
 
-`math:MultiparameterPersistence` and `math:ZigzagPersistence` are analysis **activities**
-(`⊑ math:PersistentHomology ⊑ gmeow:Activity`) — they are *methods*, not the things they range over.
-The mathematical **objects** those methods operate on are minted separately, distinctly named, and
-cross-linked to their activities through `rdfs:seeAlso`:
+`math:MultiparameterPersistence` names one `math:MultiparameterFiltration`
+as input and at least one `math:PersistenceModule` as output.
+`math:ZigzagPersistence` names one `math:ZigzagDiagram` as input and at least
+one `math:PersistenceBarcode` as output. Both are specializations of
+`math:PersistentHomology`. Each uses the same input and output predicates as
+the scalar activity, with the requirements of its own index structure.
+
+The mathematical objects each activity uses have separate frames:
 
 - **`math:MultiparameterFiltration`** (`⊑ math:MathematicalObject`) — a filtration indexed by a
   **poset of dimension ≥ 2** (`math:filtrationIndexPoset`), not a single real line. It reuses the

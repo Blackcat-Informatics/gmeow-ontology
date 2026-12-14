@@ -11,7 +11,7 @@
 # representation, which would require a separately calculated faithful,
 # equivariant representation witness.
 
-cov:persistentAnalysis a math:PersistentHomology ;
+cov:persistentAnalysis a math:ScalarPersistentHomology ;
     math:analysisInput cov:pointCloud ;
     math:overFiltration cov:ripsFiltration ;
     math:analysisOutput cov:persistenceDiagram .

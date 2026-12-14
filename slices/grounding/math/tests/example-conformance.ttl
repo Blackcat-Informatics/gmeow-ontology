@@ -1676,7 +1676,7 @@ ex:ecRadialFieldClosedForm a gmeow:ExampleConformance ;
 ex:ecPersistentHomologyComplete a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/conformance-fixtures/persistent-homology-complete.ttl" ;
     gmeow:expectedOutcome gmeow:conforms ;
-    gmeow:conformanceRationale "A persistent-homology activity names its mathematical input, one fully framed filtration, and a persistence-diagram output." .
+    gmeow:conformanceRationale "The scalar persistent-homology activity declares its mathematical input, a scalar filtration and a persistence diagram." .
 
 ex:ecPersistentHomologyNoResult a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/persistent-homology-no-result.ttl" ;
@@ -1980,7 +1980,23 @@ ex:ecZigzagDiagramComplete a gmeow:ExampleConformance ;
 ex:ecMultiparameterPersistenceBundle a gmeow:ExampleConformance ;
     gmeow:exampleFile "examples/multiparameter-persistence.ttl" ;
     gmeow:expectedOutcome gmeow:conforms ;
-    gmeow:conformanceRationale "The bundle contains a multiparameter filtration with a declared multi-index, a persistence module, a persistence morphism, and a zigzag diagram with both arrow directions. Each object supplies its frame." .
+    gmeow:conformanceRationale "The multiparameter activity takes a bifiltration and produces a persistence module. The zigzag activity takes a diagram with both arrow directions and produces a barcode." .
+
+ex:ecMultiparameterPersistenceNoModule a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/multiparameter-persistence-no-module.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.QualifiedMinCountConstraintComponent" ;
+    gmeow:expectedSourceShape math:MultiparameterPersistence-shape ;
+    gmeow:expectedSoleFinding true ;
+    gmeow:conformanceRationale "The activity declares a multiparameter filtration as input and reports a diagram. Its frame requires a persistence module, so that summary alone leaves the output requirement unsatisfied." .
+
+ex:ecZigzagPersistenceNoBarcode a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/zigzag-persistence-no-barcode.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.QualifiedMinCountConstraintComponent" ;
+    gmeow:expectedSourceShape math:ZigzagPersistence-shape ;
+    gmeow:expectedSoleFinding true ;
+    gmeow:conformanceRationale "The activity supplies a zigzag diagram with both arrow directions. It omits the required barcode output." .
 
 ex:ecMultiparameterCollapse a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/multiparameter-collapses-to-oneparam.ttl" ;

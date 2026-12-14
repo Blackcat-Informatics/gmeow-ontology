@@ -53,7 +53,7 @@ ex:cell-b a math:Cell ;
     math:cellDimension ex:dim0 ;
     gmeow:cellSource ex:span-b .
 
-ex:complex a math:SimplicialComplex ;
+ex:complex a math:SimplicialComplex , math:MathematicalObject ;
     rdfs:label "evidence nerve complex"@en ;
     math:hasCell ex:cell-a , ex:cell-b ;
     math:topologicalCarrier ex:complexPoints .
@@ -125,7 +125,7 @@ ex:compilation a gmeow:ComplexCompilation ;
 ex:diagram a math:PersistenceDiagram ;
     rdfs:label "the raw persistence diagram (pure math referent)"@en .
 
-ex:ph a math:PersistentHomology ;
+ex:ph a math:ScalarPersistentHomology ;
     rdfs:label "persistent homology over the confidence filtration"@en ;
     math:analysisInput ex:complex ;
     math:overFiltration ex:filtration ;

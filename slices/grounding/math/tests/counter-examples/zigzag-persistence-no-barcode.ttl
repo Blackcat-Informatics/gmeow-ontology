@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix ex:   <http://example.org/math/zigzag-analysis/> .
+@prefix math: <https://blackcatinformatics.ca/math/> .
+
+ex:analysis a math:ZigzagPersistence ;
+    math:analysisInput ex:zigzag .
+
+ex:zigzag a math:ZigzagDiagram ;
+    math:zigzagArrow ex:forward , ex:backward .
+ex:forward a math:Morphism ; math:arrowDirection math:forwardArrow .
+ex:backward a math:Morphism ; math:arrowDirection math:backwardArrow .

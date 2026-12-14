@@ -1361,6 +1361,7 @@ ASK {
     math:BettiSummary logic:subClassOf math:MathematicalObject .
     math:BettiNumber logic:subClassOf math:NaturalNumber .
     math:MapperConstruction logic:subClassOf gmeow:Activity .
+    math:ScalarPersistentHomology logic:subClassOf math:PersistentHomology .
     math:MultiparameterPersistence logic:subClassOf math:PersistentHomology .
     math:ZigzagPersistence logic:subClassOf math:PersistentHomology .
 }""" ;
