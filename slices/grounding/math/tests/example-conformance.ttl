@@ -1745,10 +1745,11 @@ ex:ecLocalSectionAsGlobal a gmeow:ExampleConformance ;
 ex:ecGlobalSectionInconsistentGluing a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/global-section-inconsistent-gluing.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedFailureClass math:SectionGluingInconsistency ;
     gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
     gmeow:expectedSourceShape math:SectionGluingConsistencyConstraintProceduralConstraintShape ;
     gmeow:expectedSoleFinding true ;
-    gmeow:conformanceRationale "The target assignment is 2, but the restriction image of the same section's source assignment is 1. The gluing-consistency constraint records the disagreement." .
+    gmeow:conformanceRationale "The source assignment and the restriction image input use different lexical forms of the integer 1. The image gives 1 and the section assigns 2 at the target stalk, so the gluing-consistency constraint records the disagreement." .
 
 ex:ecSectionConflictingStalkAssignments a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/section-conflicting-stalk-assignments.ttl" ;

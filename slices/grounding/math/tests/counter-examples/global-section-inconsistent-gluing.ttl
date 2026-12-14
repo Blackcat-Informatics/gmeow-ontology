@@ -3,16 +3,11 @@
 #
 # Counter-example for math:SectionGluingInconsistency: a correctly-scoped
 # math:GlobalSection (math:sectionRegion = the whole ex:base) with inconsistent
-# assignments along a math:SheafRestrictionMap. The section assigns 1
-# at the source stalk, the restriction image sends 1 to 1, and the section
-# assigns 2 at the target stalk, so the
-# general gluing condition restriction(1) = 2, i.e. 1 = 2, fails and the
-# per-restriction-map equality constraint math:SectionGluingConsistencyConstraint
-# fires. Validation MUST emit shacl.SPARQLConstraintComponent (and no other finding):
-# the scope is right (math:MisscopedSection inert) and the frame is complete
-# (math:IncompleteGlobalSection inert), so the failure to GLUE is isolated —
-# presence of a section is not global truth.
+# assignments along a math:SheafRestrictionMap. The source assignment and
+# restriction image input spell the same integer differently. The image
+# sends that integer to 1, and the section assigns 2 at the target.
 @prefix math: <https://blackcatinformatics.ca/math/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 @prefix ex:   <http://example.org/math/gluing/> .
 
 ex:sheaf a math:CellularSheaf ;
@@ -38,7 +33,7 @@ ex:globalSection a math:GlobalSection ;
     math:sectionRegion ex:base ;
     math:sectionAssignment ex:vertexAssignment , ex:edgeAssignment .
 ex:vertexAssignment a math:StalkAssignment ;
-    math:assignedStalk ex:vertexStalk ; math:stalkValue 1 .
+    math:assignedStalk ex:vertexStalk ; math:stalkValue "01"^^xsd:integer .
 ex:edgeAssignment a math:StalkAssignment ;
     math:assignedStalk ex:edgeStalk ; math:stalkValue 2 .
 

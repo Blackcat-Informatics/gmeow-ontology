@@ -402,8 +402,9 @@ the sheaf concerned. The two checks below address the supplied data.
   (`math:MisscopedSection`).
 - `math:SectionGluingConsistencyConstraint` joins both assignments through
   the same global section. For each restriction map of its sheaf, the
-  constraint selects the `math:RestrictionImage` for that section's source
-  value and compares the image with that section's target value. A disagreement
+  constraint selects the `math:RestrictionImage` whose input equals that
+  section's source integer and compares its output with the section's target
+  value. Different lexical forms of one integer compare equal. A disagreement
   raises `math:SectionGluingInconsistency`. The check compares supplied
   records. Covering every stalk and restriction action requires separate
   evidence.

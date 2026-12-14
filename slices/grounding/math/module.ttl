@@ -16739,13 +16739,14 @@ math:sgcForall a logic:Formula ;
         [ logic:termIndex 7 ; logic:termVariable "img" ] ,
         [ logic:termIndex 8 ; logic:termVariable "vimg" ] ,
         [ logic:termIndex 9 ; logic:termVariable "sourceAssignment" ] ,
-        [ logic:termIndex 10 ; logic:termVariable "targetAssignment" ] ;
+        [ logic:termIndex 10 ; logic:termVariable "targetAssignment" ] ,
+        [ logic:termIndex 11 ; logic:termVariable "imageInput" ] ;
     logic:forall math:sgcImpl .
 math:sgcImpl a logic:Formula ; logic:antecedent math:sgcGuard ; logic:consequent math:sgcEq .
 math:sgcGuard a logic:Formula ;
     logic:and math:sgcType , math:sgcOver , math:sgcRmap , math:sgcSrc , math:sgcTgt ,
         math:sgcSourceAssignment , math:sgcTargetAssignment , math:sgcSourceStalk , math:sgcTargetStalk ,
-        math:sgcVs , math:sgcVt , math:sgcImg , math:sgcImgSrc , math:sgcImgTgt .
+        math:sgcVs , math:sgcVt , math:sgcImg , math:sgcImgSrc , math:sgcImgSrcEq , math:sgcImgTgt .
 math:sgcType a logic:Formula ; logic:relation rdf:type ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:GlobalSection ] .
 math:sgcOver a logic:Formula ; logic:relation math:overSheaf ;
@@ -16771,7 +16772,9 @@ math:sgcVt a logic:Formula ; logic:relation math:stalkValue ;
 math:sgcImg a logic:Formula ; logic:relation math:restrictionImage ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "rmap" ] , [ logic:termIndex 1 ; logic:termVariable "img" ] .
 math:sgcImgSrc a logic:Formula ; logic:relation math:imageSourceValue ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "img" ] , [ logic:termIndex 1 ; logic:termVariable "vs" ] .
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "img" ] , [ logic:termIndex 1 ; logic:termVariable "imageInput" ] .
+math:sgcImgSrcEq a logic:Formula ; logic:relation logic:termEqual ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "vs" ] , [ logic:termIndex 1 ; logic:termVariable "imageInput" ] .
 math:sgcImgTgt a logic:Formula ; logic:relation math:imageTargetValue ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "img" ] , [ logic:termIndex 1 ; logic:termVariable "vimg" ] .
 math:sgcEq a logic:Formula ; logic:relation logic:termEqual ;
