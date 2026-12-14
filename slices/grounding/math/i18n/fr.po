@@ -12,6 +12,118 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Input Refusal"
+msgstr "Refus d’une entrée numérique exacte"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal raised when parsing or converting an input for exact rational arithmetic fails because its syntax or value is outside the selected numeric domain."
+msgstr "Le refus opérationnel émis lorsque l’analyse ou la conversion d’une entrée pour l’arithmétique rationnelle exacte échoue parce que sa syntaxe ou sa valeur sort du domaine numérique sélectionné."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The native diagnostic covers malformed integer components, decimal syntax or typed numeric values, and domain failures during conversion to a rational."
+msgstr "Le diagnostic natif couvre les composantes entières, la syntaxe décimale ou les valeurs numériques typées mal formées, ainsi que les erreurs de domaine lors de la conversion en rationnel."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "A ratio supplied with a denominator of zero has no exact rational value and is refused during construction."
+msgstr "Un rapport dont le dénominateur est nul ne possède aucune valeur rationnelle exacte et sa construction est refusée."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a syntax or domain failure reported by math:ExactNumericInputBoundary."
+msgstr "Utilisez cette classe pour une erreur de syntaxe ou de domaine signalée par math:ExactNumericInputBoundary."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using this class for a correctly formed value that exceeds an operational resource limit."
+msgstr "Évitez cette classe pour une valeur bien formée qui dépasse une limite opérationnelle de ressources."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the selected numeric representation and the original parse or conversion cause."
+msgstr "Conservez la représentation numérique sélectionnée et la cause d’origine de l’échec d’analyse ou de conversion."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Input Boundary"
+msgstr "Limite d’admission des entrées numériques exactes"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native exact-rational input boundary that parses ratio components or decimal tokens and checks numeric literals under their declared datatypes before exact conversion."
+msgstr "La limite native d’admission qui analyse les composantes d’un rapport ou les chaînes décimales et vérifie les littéraux numériques d’après leurs types déclarés avant la conversion exacte en rationnel."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The boundary accepts finite floating-point values as exact binary fractions when conversion admits them. Input syntax and numeric domain checks accompany separate resource limits."
+msgstr "Cette limite accepte les valeurs finies à virgule flottante sous forme de fractions binaires exactes lorsque la conversion les admet. Les vérifications de syntaxe et de domaine s’accompagnent de limites de ressources distinctes."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "A finite typed double contributes its exact binary value. A nonfinite double is refused during exact conversion."
+msgstr "Un double fini et typé fournit sa valeur binaire exacte. Un double non fini est refusé lors de la conversion exacte."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the parser and conversion checks that admit exact rational inputs."
+msgstr "Utilisez cette limite pour identifier les vérifications d’analyse et de conversion qui admettent les entrées rationnelles exactes."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating rounded or substituted inputs as the exact values originally supplied."
+msgstr "Évitez de traiter une entrée arrondie ou substituée comme la valeur exacte fournie à l’origine."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Preserve each component or literal and its datatype when applicable, and retain any native refusal before evaluation."
+msgstr "Préservez chaque composante ou littéral et son type le cas échéant. Conservez tout refus natif avant l’évaluation."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Resource Refusal"
+msgstr "Refus lié aux ressources du calcul numérique exact"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal raised when exact numeric admission or arithmetic exceeds the admitted token size, decimal exponent magnitude or normalized rational component size."
+msgstr "Le refus opérationnel émis lorsque l’admission ou l’arithmétique numérique exacte dépasse la taille admise d’une chaîne numérique, la valeur absolue de l’exposant décimal ou la taille d’une composante rationnelle normalisée."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A mathematically valid operand or result can exceed the admission envelope. The diagnostic records exhaustion of that envelope."
+msgstr "Un opérande ou un résultat mathématiquement valide peut dépasser les limites admises. Le diagnostic signale le dépassement de ces limites."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "An inline decimal with an exponent above the admitted magnitude is refused before constructing the power of ten."
+msgstr "Un nombre décimal en ligne dont l’exposant excède la valeur absolue admise est refusé avant la construction de la puissance de dix."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when math:ExactNumericResourceBoundary refuses a token or an exact rational component on resource grounds."
+msgstr "Utilisez cette classe lorsque math:ExactNumericResourceBoundary refuse une chaîne numérique ou une composante rationnelle exacte en raison des limites de ressources."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid diagnosing malformed input or an invalid mathematical result from a resource refusal."
+msgstr "Évitez de conclure à une entrée mal formée ou à un résultat mathématique invalide à partir d’un refus lié aux ressources."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the exceeded bound and the input or operation that reached it."
+msgstr "Conservez la limite dépassée ainsi que l’entrée ou l’opération qui l’a atteinte."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Resource Boundary"
+msgstr "Limite des ressources du calcul numérique exact"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native resource envelope limiting numeric token length, decimal exponent magnitude and the number of limbs in each component retained by exact rational admission and arithmetic."
+msgstr "Les limites natives qui bornent la longueur des chaînes numériques, la valeur absolue des exposants décimaux et le nombre de mots machine conservés par composante lors de l’admission et du calcul rationnel exact."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Token and exponent bounds apply to textual input. The component bound applies after normalization, including to arithmetic results."
+msgstr "Les limites de longueur et d’exposant s’appliquent aux entrées textuelles. La limite des composantes s’applique après normalisation, y compris aux résultats arithmétiques."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "Adding admitted exact rationals can produce a normalized component larger than the retained limb limit, so the operation refuses that result."
+msgstr "La somme de rationnels exacts admis peut produire une composante normalisée dont le nombre de mots machine dépasse la limite, auquel cas l’opération refuse le résultat."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the native limits that govern exact rational inputs and retained arithmetic results."
+msgstr "Utilisez cette limite pour identifier les bornes natives qui régissent les entrées rationnelles exactes et les résultats arithmétiques conservés."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring a bound on the mathematical value space of integers or rationals from this execution envelope."
+msgstr "Évitez de déduire de ces limites d’exécution une borne sur l’espace des valeurs mathématiques des entiers ou des rationnels."
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Check token and exponent bounds during admission and component size after normalization. Preserve the refusal when a bound is exceeded."
+msgstr "Vérifiez les limites des chaînes numériques et des exposants à l’admission, puis la taille des composantes après normalisation. Conservez le refus en cas de dépassement."
+
 msgctxt "https://blackcatinformatics.ca/gmeow/md5Digest|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "MD5 digest"
 msgstr "empreinte MD5"
@@ -1783,8 +1895,8 @@ msgid "Information Measure"
 msgstr "Mesure d'information"
 
 msgctxt "https://blackcatinformatics.ca/math/InformationMeasure|skos:definition"
-msgid "A mathematically framed quantity measuring uncertainty, dependence, divergence, or information relative to declared distributions, logarithm base, and units."
-msgstr "Une quantité cadrée mesurant incertitude, dépendance, divergence ou information relativement à des distributions, une base logarithmique et des unités déclarées."
+msgid "A mathematical quantity measuring uncertainty, dependence, divergence or information. Its class specifies the required operands and any required logarithm base and information unit."
+msgstr "Une grandeur mathématique qui mesure l’incertitude, la dépendance, la divergence ou l’information. Sa classe détermine les opérandes requis et, le cas échéant, la base logarithmique et l’unité d’information à déclarer."
 
 msgctxt "https://blackcatinformatics.ca/math/Entropy|rdfs:label"
 msgid "Information Entropy"
@@ -1823,8 +1935,8 @@ msgid "Fisher Information"
 msgstr "Information de Fisher"
 
 msgctxt "https://blackcatinformatics.ca/math/FisherInformation|skos:definition"
-msgid "The expected square of the score for a declared scalar parameter, where the score is the derivative of the natural log-likelihood with respect to that parameter. The expectation is over outcomes under the sampling distribution. Under regularity conditions, this equals the negative expectation of the second derivative of the natural log-likelihood with respect to the same parameter."
-msgstr "L’espérance du carré du score pour un paramètre scalaire déclaré. Le score est la dérivée du logarithme naturel de la vraisemblance par rapport à ce paramètre. L’espérance est prise sur les résultats possibles selon la loi d’échantillonnage. Sous des conditions de régularité, elle est égale à l’opposé de l’espérance de la dérivée seconde du logarithme naturel de la vraisemblance par rapport au même paramètre."
+msgid "The expected square of the score for a declared scalar parameter, where the score is the derivative of the natural log-likelihood with respect to that parameter. The expectation is over outcomes under the sampling distribution. Under regularity conditions, this equals the negative expectation of the second derivative of the natural log-likelihood with respect to the same parameter. Its units are the inverse square of the parameter’s units."
+msgstr "L’espérance du carré du score pour un paramètre scalaire déclaré. Le score est la dérivée du logarithme naturel de la vraisemblance par rapport à ce paramètre. L’espérance est prise sur les résultats possibles selon la loi d’échantillonnage. Sous des conditions de régularité, elle est égale à l’opposé de l’espérance de la dérivée seconde du logarithme naturel de la vraisemblance par rapport au même paramètre. Son unité est l’inverse du carré de l’unité du paramètre."
 
 msgctxt "https://blackcatinformatics.ca/math/FisherInformation|skos:scopeNote"
 msgid "The record names one sampling model and one parameter. For a regular model with a scalar parameter, take the expected squared derivative of the log-likelihood over outcomes under that model. Observed information uses the negative second derivative for particular observed data."
@@ -1839,24 +1951,24 @@ msgid "Surprisal"
 msgstr "Surprise informationnelle"
 
 msgctxt "https://blackcatinformatics.ca/math/Surprisal|skos:definition"
-msgid "The negative logarithm of the declared probability of an outcome, with logarithm base and units recorded."
-msgstr "Le logarithme négatif de la probabilité déclarée d'un résultat, avec base et unités enregistrées."
+msgid "The negative of the logarithm, in a declared base, of the probability that a declared distribution assigns to a particular outcome. A record may also name the corresponding information unit."
+msgstr "L’opposé du logarithme, dans une base déclarée, de la probabilité qu’une loi déclarée attribue à un résultat donné. L’enregistrement peut aussi indiquer l’unité d’information correspondante."
 
 msgctxt "https://blackcatinformatics.ca/math/LogarithmBase|rdfs:label"
 msgid "Logarithm Base"
 msgstr "Base logarithmique"
 
 msgctxt "https://blackcatinformatics.ca/math/LogarithmBase|skos:definition"
-msgid "The declared logarithm base that fixes the scale of an information measure — base 2 (bits), base e (nats), or base 10 (hartleys). The base is a frame component of every information measure, never an implicit default; the three canonical bases are the named individuals math:logBaseTwo, math:logBaseE, and math:logBaseTen."
-msgstr "La base logarithmique déclarée qui fixe l'échelle d'une mesure d'information — base 2 (bits), base e (nats) ou base 10 (hartleys). La base est une composante du cadre de toute mesure d'information, jamais une valeur par défaut implicite ; les trois bases canoniques sont les individus nommés math:logBaseTwo, math:logBaseE et math:logBaseTen."
+msgid "The base of the logarithm used to compute a logarithmic information measure. The canonical bases math:logBaseTwo, math:logBaseE and math:logBaseTen correspond to bits, nats and hartleys, respectively."
+msgstr "La base du logarithme utilisé pour calculer une mesure d’information logarithmique. Les bases canoniques math:logBaseTwo, math:logBaseE et math:logBaseTen correspondent respectivement aux bits, aux nats et aux hartleys."
 
 msgctxt "https://blackcatinformatics.ca/math/InformationUnit|rdfs:label"
 msgid "Information Unit"
 msgstr "Unité d'information"
 
 msgctxt "https://blackcatinformatics.ca/math/InformationUnit|skos:definition"
-msgid "The unit in which an information measure's magnitude is expressed, paired with its logarithm base — the bit (base 2), the nat (base e), or the hartley (base 10). The three canonical units are the named individuals math:bit, math:nat, and math:hartley."
-msgstr "L'unité dans laquelle la magnitude d'une mesure d'information est exprimée, appariée à sa base logarithmique — le bit (base 2), le nat (base e) ou le hartley (base 10). Les trois unités canoniques sont les individus nommés math:bit, math:nat et math:hartley."
+msgid "A named unit for a magnitude on a logarithmic information scale. The canonical units math:bit, math:nat and math:hartley correspond to base two, base e and base ten, respectively."
+msgstr "Une unité nommée pour une grandeur exprimée sur une échelle d’information logarithmique. Les unités canoniques math:bit, math:nat et math:hartley correspondent respectivement à la base deux, à la base e et à la base dix."
 
 msgctxt "https://blackcatinformatics.ca/math/JointDistribution|rdfs:label"
 msgid "Joint Distribution"
@@ -1871,8 +1983,8 @@ msgid "Incomplete Information Measure"
 msgstr "Mesure d'information incomplète"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteInformationMeasure|skos:definition"
-msgid "The failure raised when an information measure lacks a required frame component — its probability distribution, its logarithm base, its information unit, a divergence's reference distribution, a Fisher information's likelihood model or score parameter, or a surprisal's outcome. An information measure is defined only relative to a complete, declared frame; a bare uncertainty, divergence, or information token with an implicit distribution, base, or unit is ill-formed."
-msgstr "L'échec soulevé lorsqu'une mesure d'information manque d'une composante de cadre requise — sa distribution de probabilité, sa base logarithmique, son unité d'information, la distribution de référence d'une divergence, le modèle de vraisemblance ou le paramètre de score d'une information de Fisher, ou le résultat d'une surprise informationnelle. Une mesure d'information n'est définie que relativement à un cadre complet et déclaré ; un simple jeton d'incertitude, de divergence ou d'information avec une distribution, une base ou une unité implicite est mal formé."
+msgid "The failure raised when an information measure lacks a frame component required by its class, such as the probability distribution for an entropy, the reference distribution for a divergence, the outcome for a surprisal, or the sampling distribution or score parameter for a Fisher information record."
+msgstr "L’échec signalé lorsqu’une mesure d’information omet un élément de cadre requis par sa classe, par exemple la loi de probabilité d’une entropie, la loi de référence d’une divergence, le résultat auquel se rapporte une surprise informationnelle, ou la loi d’échantillonnage ou le paramètre du score d’un enregistrement d’information de Fisher."
 
 msgctxt "https://blackcatinformatics.ca/math/overDistribution|rdfs:label"
 msgid "over distribution"
@@ -1895,16 +2007,16 @@ msgid "information base"
 msgstr "base d'information"
 
 msgctxt "https://blackcatinformatics.ca/math/informationBase|skos:definition"
-msgid "Relates an information measure to the logarithm base fixing its scale — base 2, base e, or base 10. Domain math:InformationMeasure, range math:LogarithmBase (stated in prose). The base is part of the measure's frame, never an implicit default; a measure missing it is ill-formed (math:IncompleteInformationMeasure)."
-msgstr "Relie une mesure d'information à la base logarithmique fixant son échelle — base 2, base e ou base 10. Domaine math:InformationMeasure, portée math:LogarithmBase (énoncé en prose). La base fait partie du cadre de la mesure, jamais une valeur par défaut implicite ; une mesure qui en manque est mal formée (math:IncompleteInformationMeasure)."
+msgid "Relates a logarithmic information measure to the math:LogarithmBase used to compute it. A measure whose class requires a base must declare it explicitly."
+msgstr "Relie une mesure d’information logarithmique à la math:LogarithmBase utilisée pour la calculer. Une mesure dont la classe exige une base la déclare explicitement."
 
 msgctxt "https://blackcatinformatics.ca/math/informationUnit|rdfs:label"
 msgid "information unit"
 msgstr "unité d'information"
 
 msgctxt "https://blackcatinformatics.ca/math/informationUnit|skos:definition"
-msgid "Relates an information measure to the unit its magnitude is expressed in — the bit (base 2), the nat (base e), or the hartley (base 10) — paired with the declared logarithm base. Domain math:InformationMeasure, range math:InformationUnit (stated in prose)."
-msgstr "Relie une mesure d'information à l'unité dans laquelle sa magnitude est exprimée — le bit (base 2), le nat (base e) ou le hartley (base 10) — appariée à la base logarithmique déclarée. Domaine math:InformationMeasure, portée math:InformationUnit (énoncé en prose)."
+msgid "Relates a logarithmic information measure to the declared math:InformationUnit for its magnitude. Choose the unit that corresponds to the base used in the calculation."
+msgstr "Relie une mesure d’information logarithmique à la math:InformationUnit déclarée pour sa valeur. Choisir l’unité qui correspond à la base utilisée dans le calcul."
 
 msgctxt "https://blackcatinformatics.ca/math/likelihoodModel|rdfs:label"
 msgid "likelihood model"
@@ -1951,8 +2063,8 @@ msgid "measure value"
 msgstr "valeur de mesure"
 
 msgctxt "https://blackcatinformatics.ca/math/measureValue|skos:definition"
-msgid "Relates an information measure to the exact math:RationalValue of its computed magnitude in its declared unit — carried as an exact numerator/denominator pair, never a decimal, so a reference calculation such as the Shannon entropy of a uniform two-outcome distribution is recorded as exactly 1/1 bit. Domain math:InformationMeasure, range math:RationalValue (stated in prose)."
-msgstr "Relie une mesure d'information à la valeur math:RationalValue exacte de sa magnitude calculée dans son unité déclarée — portée comme une paire numérateur/dénominateur exacte, jamais un décimal, de sorte qu'un calcul de référence tel que l'entropie de Shannon d'une distribution uniforme à deux résultats est enregistré comme exactement 1/1 bit. Domaine math:InformationMeasure, portée math:RationalValue (énoncé en prose)."
+msgid "Relates an information measure to a supplied exact magnitude on the scale fixed by its frame. The target is a math:RationalValue carrying an exact numerator and denominator. The entropy of a uniform distribution over two outcomes using logarithms to base two has magnitude 1/1 bit."
+msgstr "Relie une mesure d’information à une valeur exacte fournie, sur l’échelle fixée par son cadre. La cible est une math:RationalValue qui porte un numérateur et un dénominateur exacts. L’entropie d’une loi uniforme sur deux résultats vaut 1/1 bit avec le logarithme en base deux."
 
 msgctxt "https://blackcatinformatics.ca/math/overSheaf|rdfs:label"
 msgid "over sheaf"
@@ -20983,8 +21095,8 @@ msgid "One stage of a math:Filtration: an (index, substructure) cell naming the 
 msgstr "Une étape d’une math:Filtration : une cellule (indice, sous-structure) qui désigne l’indice auquel elle se situe et la sous-structure présente en cet indice par math:stageStructure (un math:TopologicalSpace — le sous-espace Kε de l’objet ambiant à cet indice). L’indice est le seuil réel ε par math:filtrationThreshold (une math:Quantity) pour une math:Filtration à un paramètre, OU un n-uplet math:multiIndex pour une math:MultiparameterFiltration dont les étapes se situent dans un ensemble ordonné de paramètres AU LIEU d’une droite réelle unique — une étape porte l’un OU l’autre, exclusivement. Sous-classe de math:MathematicalObject ; une filtration désigne ses étapes par math:hasFiltrationStage. Les étapes sont ordonnées par leurs seuils, et la loi de monotonie math:filtrationMonotonicityLaw exige que la structure en un seuil inférieur soit un math:subsetOf de la structure en un seuil supérieur. Une étape privée de sa structure, ou ne désignant NI math:filtrationThreshold NI math:multiIndex (elle ne se situe en aucun indice), est mal formée (math:UnderspecifiedFiltration ; l’obligation seuil-ou-multi-indice est math:StageIndexPresenceConstraint)."
 
 msgctxt "https://blackcatinformatics.ca/math/PersistenceLifetime|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The birth–death interval of a single topological feature across a math:Filtration: the range of thresholds over which one math:HomologyGroup generator (a hole of some dimension) exists. A subclass of math:MathematicalObject. It names the filtration it is read over through math:overFiltration, the feature it tracks through math:persistenceFeature (a math:HomologyGroup generator), the threshold at which the feature appears through math:bornAt (a math:Quantity), and the threshold at which it disappears through math:diesAt. Its persistence value is death − birth; a long-lived feature is signal, a short-lived one is noise. An ESSENTIAL feature never dies within the filtration, so its math:diesAt is the individual math:PositiveInfinity rather than a finite threshold — exactly as math:totalMass ranges over a finite value or math:PositiveInfinity, which is why math:diesAt is a bare rdf:Property. A lifetime missing its birth or death is ill-formed (math:UnderspecifiedPersistenceLifetime)."
-msgstr "L’intervalle naissance–mort d’une caractéristique topologique unique à travers une math:Filtration : l’intervalle des seuils sur lequel existe un générateur d’un math:HomologyGroup (un trou d’une certaine dimension). Sous-classe de math:MathematicalObject. Elle désigne la filtration sur laquelle elle est lue par math:overFiltration, la caractéristique qu’elle suit par math:persistenceFeature (un générateur de math:HomologyGroup), le seuil auquel la caractéristique apparaît par math:bornAt (une math:Quantity) et le seuil auquel elle disparaît par math:diesAt. Sa valeur de persistance est mort − naissance ; une caractéristique à longue durée de vie est du signal, une caractéristique éphémère est du bruit. Une caractéristique ESSENTIELLE ne meurt jamais dans la filtration, si bien que son math:diesAt est l’individu math:PositiveInfinity plutôt qu’un seuil fini — exactement comme math:totalMass prend une valeur finie ou math:PositiveInfinity, ce qui explique que math:diesAt soit une simple rdf:Property. Une durée de vie privée de sa naissance ou de sa mort est mal formée (math:UnderspecifiedPersistenceLifetime)."
+msgid "The birth–death interval of one homology class tracked through a filtration. A record declares exactly one math:Filtration through math:overFiltration and exactly one feature represented by a math:HomologyGroup generator through math:persistenceFeature. It declares exactly one birth threshold through math:bornAt and exactly one death value through math:diesAt. An essential feature uses math:PositiveInfinity as its death. For finite endpoints, the persistence value is the death threshold minus the birth threshold."
+msgstr "L’intervalle entre la naissance et la mort d’une même classe d’homologie suivie dans une filtration. L’enregistrement désigne exactement une math:Filtration par math:overFiltration et exactement une caractéristique représentée par un générateur de math:HomologyGroup par math:persistenceFeature. Il déclare exactement un seuil de naissance par math:bornAt et exactement une valeur de mort par math:diesAt. Pour une caractéristique essentielle, la mort est math:PositiveInfinity. Lorsque les deux bornes sont finies, la persistance vaut la différence entre le seuil de mort et le seuil de naissance."
 
 msgctxt "https://blackcatinformatics.ca/math/CredenceDerivationKind|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The kind of evidence a credence on a latent-meaning claim is derived from — the axis that names WHICH signal produced a logic:confidence. A value vocabulary (individuals, never subclasses): its two members are math:similarityDerivedCredence (credence from embedding-space similarity/nearest-neighbour search, the status-quo signal) and math:persistenceDerivedCredence (credence from the topological persistence of the feature the latent direction realizes, warranted by math:bottleneckStabilityTheorem). A math:StabilityCalibrationRecord names exactly one through math:credenceDerivationKind, so which evidence a confidence rests on is queryable rather than implicit. Minting the axis with BOTH siblings — rather than a lone persistence individual — keeps the two credence sources one system, not two parallel ones."
@@ -21015,8 +21127,8 @@ msgid "The failure raised when a math:Filtration or one of its stages is not str
 msgstr "L’échec levé lorsqu’une math:Filtration ou l’une de ses étapes n’est pas structurellement complète : une filtration ne déclarant aucune math:hasFiltrationStage, une math:FiltrationStage privée de sa math:stageStructure, ou une étape ne désignant NI math:filtrationThreshold NI math:multiIndex (elle ne se situe en aucun indice — la disjonction seuil-ou-multi-indice est math:StageIndexPresenceConstraint). Une filtration est une famille de sous-structures indexée par un seuil ou un multi-indice ; une filtration sans étapes, ou une étape qui ne désigne ni où elle se situe ni ce qui y est présent, est mal formée. Cette porte ne contrôle que la PRÉSENCE STRUCTURELLE — la monotonie de la famille (ε₁ ≤ ε₂ ⇒ inclusion) est portée par la loi du premier ordre math:filtrationMonotonicityLaw, et non par cette porte SHACL."
 
 msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedPersistenceLifetime|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The failure raised when a math:PersistenceLifetime does not declare both endpoints of its birth–death interval: it is missing its math:bornAt (the threshold the feature appears at) or its math:diesAt (the threshold it disappears at — a finite math:Quantity, or math:PositiveInfinity for an essential feature that never dies within the filtration). A lifetime is the interval death − birth; one missing either endpoint has no persistence value and is ill-formed. Omitting math:diesAt entirely is a violation even for an essential feature — the death must be stated as math:PositiveInfinity, never left absent."
-msgstr "L’échec levé lorsqu’une math:PersistenceLifetime ne déclare pas les deux extrémités de son intervalle naissance–mort : il lui manque son math:bornAt (le seuil d’apparition de la caractéristique) ou son math:diesAt (le seuil de sa disparition — une math:Quantity finie, ou math:PositiveInfinity pour une caractéristique essentielle qui ne meurt jamais dans la filtration). Une durée de vie est l’intervalle mort − naissance ; celle à laquelle manque l’une des extrémités n’a pas de valeur de persistance et est mal formée. Omettre entièrement math:diesAt est une violation même pour une caractéristique essentielle — la mort doit être énoncée comme math:PositiveInfinity, jamais laissée absente."
+msgid "The failure raised when a math:PersistenceLifetime omits a required component or supplies more than one value for it. The required components are math:overFiltration, math:persistenceFeature, math:bornAt and math:diesAt. A death value must be a named resource, with math:PositiveInfinity naming the death of an essential feature."
+msgstr "L’échec signalé quand une math:PersistenceLifetime omet un élément requis ou lui donne plusieurs valeurs. Les éléments requis sont math:overFiltration, math:persistenceFeature, math:bornAt et math:diesAt. La mort doit être une ressource nommée. La ressource math:PositiveInfinity désigne la mort d’une caractéristique essentielle."
 
 msgctxt "https://blackcatinformatics.ca/math/UngroundedStabilityCalibration|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The failure raised when a math:StabilityCalibrationRecord does not carry the evidence and warrant a calibrated credence rests on: it is missing its math:calibrationEvidence (the math:PersistenceLifetime whose persistence produced the credence), its math:credenceDerivationKind (which signal the credence derives from), or its math:stabilityGuarantee (the theorem bounding how far the persistence — and hence the credence — can move under perturbation). A persistence-derived credence with no evidence, no declared derivation kind, or no stability guarantee is an unwarranted number rather than a calibrated one, and is ill-formed."

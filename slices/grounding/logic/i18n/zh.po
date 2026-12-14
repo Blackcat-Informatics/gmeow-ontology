@@ -13,6 +13,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Blood Pressure Correspondence Refusal"
+msgstr "血压对应转换拒绝"
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal raised when the selected two-measurement Blutdruck correspondence cannot admit the template, source graph, Reference Model composition, edit or recovery witness it needs for the requested operation."
+msgstr "所选的双测量 Blutdruck 对应转换无法接纳所请求操作所需的模板、源图、参考模型组合、编辑或恢复见证时产生的操作拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The refusal applies to the selected magnitude projection, recovery or edit. Clinical interpretation and external openEHR validation have independent requirements."
+msgstr "该拒绝适用于所选的测量值投影、恢复或编辑。临床解读和外部 openEHR 验证各有独立要求。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "Recovery refuses a composition whose embedded witness binding differs from the binding computed from that composition and its Turtle complement."
+msgstr "当内嵌见证的绑定与根据组合及其 Turtle 补图计算的绑定不同时，恢复操作拒绝该组合。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a refusal issued by logic:BloodPressureCorrespondenceBoundary."
+msgstr "用此类标识由 logic:BloodPressureCorrespondenceBoundary 发出的拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid attributing a failed clinical assessment or a failed external openEHR validation to this profile."
+msgstr "避免将临床评估失败或外部 openEHR 验证失败归因于此配置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the requested operation and the violated requirement together with any original codec or native cause."
+msgstr "保留所请求的操作、违反的要求，以及原始的编解码或原生错误原因。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Blood Pressure Correspondence Boundary"
+msgstr "血压对应转换边界"
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native admission and execution boundary for the Blutdruck correspondence that exchanges two magnitude values between the selected RDF source and an openEHR composition with its recovery witness."
+msgstr "Blutdruck 对应转换的原生接纳与执行边界。该转换在所选 RDF 源与带恢复见证的 openEHR 组合之间交换两个测量值。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The bound profile admits an exact Operational Template and validates the selected paths, magnitude intervals, source claims and recovery binding as required by the operation."
+msgstr "该配置要求确切的操作模板，并按操作验证所选路径、测量值区间、源断言及恢复绑定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceBoundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "Applying an edit to a prior RDF graph that differs from the recovered original refuses the edit before producing an updated source."
+msgstr "如果先前的 RDF 图与恢复出的原图不同，操作会在生成更新后的源之前拒绝该编辑。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceBoundary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the native profile enforcing source admission, projection, recovery and update for the two measurements."
+msgstr "用此边界标识对这两个测量执行源接纳、投影、恢复和更新检查的原生配置。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating an admitted operation as evidence of clinical validity or conformance of the full archetype."
+msgstr "避免将操作获准视为临床有效性或完整原型符合性的证据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply the selected template, preserve the source and composition identities, and carry the recovery witness when the requested operation requires it."
+msgstr "提供所选模板，保留源与组合的身份，并在所请求的操作需要时携带恢复见证。"
+
 msgctxt "https://blackcatinformatics.ca/logic/GoalEvaluationRequest|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "goal evaluation request"
 msgstr "目标评估请求"

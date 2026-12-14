@@ -12,6 +12,118 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Input Refusal"
+msgstr "精确数值输入拒绝"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal raised when parsing or converting an input for exact rational arithmetic fails because its syntax or value is outside the selected numeric domain."
+msgstr "为精确有理数运算解析或转换输入时，因其语法或数值超出所选数值域而产生的操作拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The native diagnostic covers malformed integer components, decimal syntax or typed numeric values, and domain failures during conversion to a rational."
+msgstr "该原生诊断涵盖格式错误的整数分量、十进制语法或带类型的数值，以及转换为有理数时的域错误。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "A ratio supplied with a denominator of zero has no exact rational value and is refused during construction."
+msgstr "分母为零的比没有精确有理数值，其构造会被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a syntax or domain failure reported by math:ExactNumericInputBoundary."
+msgstr "用此类标识 math:ExactNumericInputBoundary 报告的语法或域错误。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using this class for a correctly formed value that exceeds an operational resource limit."
+msgstr "避免用此类标识格式正确但超出操作资源限制的数值。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the selected numeric representation and the original parse or conversion cause."
+msgstr "保留所选数值表示和原始解析或转换错误原因。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Input Boundary"
+msgstr "精确数值输入边界"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native exact-rational input boundary that parses ratio components or decimal tokens and checks numeric literals under their declared datatypes before exact conversion."
+msgstr "原生精确有理数输入边界，在精确转换之前解析比的分量或十进制记号，并依据声明的数据类型检查数值字面量。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The boundary accepts finite floating-point values as exact binary fractions when conversion admits them. Input syntax and numeric domain checks accompany separate resource limits."
+msgstr "该边界在转换接纳有限浮点值时，将其作为精确二进制分数。输入语法和数值域检查与独立的资源限制一并适用。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "A finite typed double contributes its exact binary value. A nonfinite double is refused during exact conversion."
+msgstr "有限的带类型双精度值提供其精确二进制值。非有限双精度值在精确转换时被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the parser and conversion checks that admit exact rational inputs."
+msgstr "用此边界标识接纳精确有理数输入的解析与转换检查。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating rounded or substituted inputs as the exact values originally supplied."
+msgstr "避免将舍入或替换后的输入当作最初提供的精确值。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Preserve each component or literal and its datatype when applicable, and retain any native refusal before evaluation."
+msgstr "保留每个分量或字面量及其适用的数据类型，并保留求值前产生的原生拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Resource Refusal"
+msgstr "精确数值资源限制拒绝"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal raised when exact numeric admission or arithmetic exceeds the admitted token size, decimal exponent magnitude or normalized rational component size."
+msgstr "精确数值接纳或运算超出允许的记号长度、十进制指数绝对值或规范化有理数分量大小时产生的操作拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A mathematically valid operand or result can exceed the admission envelope. The diagnostic records exhaustion of that envelope."
+msgstr "数学上有效的操作数或结果也可能超出接纳范围。该诊断记录超限。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "An inline decimal with an exponent above the admitted magnitude is refused before constructing the power of ten."
+msgstr "如果内联十进制数的指数绝对值超限，操作会在构造十的幂之前拒绝该数。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when math:ExactNumericResourceBoundary refuses a token or an exact rational component on resource grounds."
+msgstr "当 math:ExactNumericResourceBoundary 因资源限制拒绝数值记号或精确有理数的分量时使用此类。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid diagnosing malformed input or an invalid mathematical result from a resource refusal."
+msgstr "避免根据资源拒绝判定输入格式有误或数学结果无效。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the exceeded bound and the input or operation that reached it."
+msgstr "保留超出的限制，以及达到该限制的输入或操作。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Resource Boundary"
+msgstr "精确数值资源边界"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native resource envelope limiting numeric token length, decimal exponent magnitude and the number of limbs in each component retained by exact rational admission and arithmetic."
+msgstr "原生资源边界，限制数值记号的长度、十进制指数的绝对值，以及精确有理数接纳与运算为每个分量保留的机器字数量。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Token and exponent bounds apply to textual input. The component bound applies after normalization, including to arithmetic results."
+msgstr "记号长度和指数限制适用于文本输入。分量大小限制在规范化后适用，也适用于运算结果。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "Adding admitted exact rationals can produce a normalized component larger than the retained limb limit, so the operation refuses that result."
+msgstr "将已接纳的精确有理数相加可能产生机器字数量超限的规范化分量，此时操作会拒绝该结果。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the native limits that govern exact rational inputs and retained arithmetic results."
+msgstr "用此边界标识约束精确有理数输入及保留运算结果的原生限制。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring a bound on the mathematical value space of integers or rationals from this execution envelope."
+msgstr "避免由此执行边界推断整数或有理数的数学值域受到限制。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Check token and exponent bounds during admission and component size after normalization. Preserve the refusal when a bound is exceeded."
+msgstr "接纳时检查记号长度与指数限制，规范化后检查分量大小。超限时保留拒绝。"
+
 msgctxt "https://blackcatinformatics.ca/gmeow/md5Digest|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "MD5 digest"
 msgstr "MD5 摘要"
@@ -1783,8 +1895,8 @@ msgid "Information Measure"
 msgstr "信息测度"
 
 msgctxt "https://blackcatinformatics.ca/math/InformationMeasure|skos:definition"
-msgid "A mathematically framed quantity measuring uncertainty, dependence, divergence, or information relative to declared distributions, logarithm base, and units."
-msgstr "相对于已声明分布、对数底和单位度量不确定性、依赖、散度或信息的数学量。"
+msgid "A mathematical quantity measuring uncertainty, dependence, divergence or information. Its class specifies the required operands and any required logarithm base and information unit."
+msgstr "衡量不确定性、依赖性、散度或信息的数学量。其所属类规定必须声明的操作数，以及是否需要声明对数底数和信息单位。"
 
 msgctxt "https://blackcatinformatics.ca/math/Entropy|rdfs:label"
 msgid "Information Entropy"
@@ -1823,8 +1935,8 @@ msgid "Fisher Information"
 msgstr "Fisher 信息"
 
 msgctxt "https://blackcatinformatics.ca/math/FisherInformation|skos:definition"
-msgid "The expected square of the score for a declared scalar parameter, where the score is the derivative of the natural log-likelihood with respect to that parameter. The expectation is over outcomes under the sampling distribution. Under regularity conditions, this equals the negative expectation of the second derivative of the natural log-likelihood with respect to the same parameter."
-msgstr "关于所声明标量参数的得分平方的期望。得分是似然的自然对数对该参数的导数，期望按抽样分布对可能的结果求取。在满足正则条件时，该期望等于似然的自然对数对同一参数的二阶导数的期望取负。"
+msgid "The expected square of the score for a declared scalar parameter, where the score is the derivative of the natural log-likelihood with respect to that parameter. The expectation is over outcomes under the sampling distribution. Under regularity conditions, this equals the negative expectation of the second derivative of the natural log-likelihood with respect to the same parameter. Its units are the inverse square of the parameter’s units."
+msgstr "关于所声明标量参数的得分平方的期望。得分是似然的自然对数对该参数的导数，期望按抽样分布对可能的结果求取。在满足正则条件时，该期望等于似然的自然对数对同一参数的二阶导数的期望取负。其单位是参数单位的平方的倒数。"
 
 msgctxt "https://blackcatinformatics.ca/math/FisherInformation|skos:scopeNote"
 msgid "The record names one sampling model and one parameter. For a regular model with a scalar parameter, take the expected squared derivative of the log-likelihood over outcomes under that model. Observed information uses the negative second derivative for particular observed data."
@@ -1839,24 +1951,24 @@ msgid "Surprisal"
 msgstr "自信息量"
 
 msgctxt "https://blackcatinformatics.ca/math/Surprisal|skos:definition"
-msgid "The negative logarithm of the declared probability of an outcome, with logarithm base and units recorded."
-msgstr "结果已声明概率的负对数，并记录对数底与单位。"
+msgid "The negative of the logarithm, in a declared base, of the probability that a declared distribution assigns to a particular outcome. A record may also name the corresponding information unit."
+msgstr "所声明分布赋予指定结果的概率的对数取负。对数底数须明确声明，记录也可以注明对应的信息单位。"
 
 msgctxt "https://blackcatinformatics.ca/math/LogarithmBase|rdfs:label"
 msgid "Logarithm Base"
 msgstr "对数底"
 
 msgctxt "https://blackcatinformatics.ca/math/LogarithmBase|skos:definition"
-msgid "The declared logarithm base that fixes the scale of an information measure — base 2 (bits), base e (nats), or base 10 (hartleys). The base is a frame component of every information measure, never an implicit default; the three canonical bases are the named individuals math:logBaseTwo, math:logBaseE, and math:logBaseTen."
-msgstr "确定信息测度尺度的已声明对数底——底 2（比特）、底 e（奈特）或底 10（哈特莱）。底是每个信息测度框架的组成部分，绝非隐式默认；三个规范底是命名个体 math:logBaseTwo、math:logBaseE 和 math:logBaseTen。"
+msgid "The base of the logarithm used to compute a logarithmic information measure. The canonical bases math:logBaseTwo, math:logBaseE and math:logBaseTen correspond to bits, nats and hartleys, respectively."
+msgstr "用于计算对数型信息测度的对数底数。规范底数 math:logBaseTwo、math:logBaseE 和 math:logBaseTen 分别对应比特、奈特和哈特莱。"
 
 msgctxt "https://blackcatinformatics.ca/math/InformationUnit|rdfs:label"
 msgid "Information Unit"
 msgstr "信息单位"
 
 msgctxt "https://blackcatinformatics.ca/math/InformationUnit|skos:definition"
-msgid "The unit in which an information measure's magnitude is expressed, paired with its logarithm base — the bit (base 2), the nat (base e), or the hartley (base 10). The three canonical units are the named individuals math:bit, math:nat, and math:hartley."
-msgstr "表达信息测度大小所用的单位，与其对数底配对——比特（底 2）、奈特（底 e）或哈特莱（底 10）。三个规范单位是命名个体 math:bit、math:nat 和 math:hartley。"
+msgid "A named unit for a magnitude on a logarithmic information scale. The canonical units math:bit, math:nat and math:hartley correspond to base two, base e and base ten, respectively."
+msgstr "用于对数信息尺度上量值的命名单位。规范单位 math:bit、math:nat 和 math:hartley 分别对应以二、e 和十为底的对数。"
 
 msgctxt "https://blackcatinformatics.ca/math/JointDistribution|rdfs:label"
 msgid "Joint Distribution"
@@ -1871,8 +1983,8 @@ msgid "Incomplete Information Measure"
 msgstr "不完整信息测度"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteInformationMeasure|skos:definition"
-msgid "The failure raised when an information measure lacks a required frame component — its probability distribution, its logarithm base, its information unit, a divergence's reference distribution, a Fisher information's likelihood model or score parameter, or a surprisal's outcome. An information measure is defined only relative to a complete, declared frame; a bare uncertainty, divergence, or information token with an implicit distribution, base, or unit is ill-formed."
-msgstr "当信息测度缺少必需的框架组成部分时引发的失败——其概率分布、对数底、信息单位、散度的参考分布、Fisher 信息的似然模型或得分参数，或自信息量的结果。信息测度仅相对于完整且已声明的框架才有定义；带有隐式分布、底或单位的裸不确定性、散度或信息标记是不良构成的。"
+msgid "The failure raised when an information measure lacks a frame component required by its class, such as the probability distribution for an entropy, the reference distribution for a divergence, the outcome for a surprisal, or the sampling distribution or score parameter for a Fisher information record."
+msgstr "信息测度遗漏其所属类要求的框架要素时产生的错误。例如，熵遗漏概率分布，散度遗漏参考分布，自信息量遗漏其对应的结果，或 Fisher 信息记录遗漏抽样分布或得分参数。"
 
 msgctxt "https://blackcatinformatics.ca/math/overDistribution|rdfs:label"
 msgid "over distribution"
@@ -1895,16 +2007,16 @@ msgid "information base"
 msgstr "信息底"
 
 msgctxt "https://blackcatinformatics.ca/math/informationBase|skos:definition"
-msgid "Relates an information measure to the logarithm base fixing its scale — base 2, base e, or base 10. Domain math:InformationMeasure, range math:LogarithmBase (stated in prose). The base is part of the measure's frame, never an implicit default; a measure missing it is ill-formed (math:IncompleteInformationMeasure)."
-msgstr "将信息测度关联到确定其尺度的对数底——底 2、底 e 或底 10。定义域 math:InformationMeasure，值域 math:LogarithmBase（以散文陈述）。底是测度框架的一部分，绝非隐式默认；缺少它的测度是不良构成的（math:IncompleteInformationMeasure）。"
+msgid "Relates a logarithmic information measure to the math:LogarithmBase used to compute it. A measure whose class requires a base must declare it explicitly."
+msgstr "将对数型信息测度关联到计算所用的 math:LogarithmBase。所属类要求底数的测度必须明确声明该底数。"
 
 msgctxt "https://blackcatinformatics.ca/math/informationUnit|rdfs:label"
 msgid "information unit"
 msgstr "信息单位"
 
 msgctxt "https://blackcatinformatics.ca/math/informationUnit|skos:definition"
-msgid "Relates an information measure to the unit its magnitude is expressed in — the bit (base 2), the nat (base e), or the hartley (base 10) — paired with the declared logarithm base. Domain math:InformationMeasure, range math:InformationUnit (stated in prose)."
-msgstr "将信息测度关联到表达其大小所用的单位——比特（底 2）、奈特（底 e）或哈特莱（底 10）——与已声明的对数底配对。定义域 math:InformationMeasure，值域 math:InformationUnit（以散文陈述）。"
+msgid "Relates a logarithmic information measure to the declared math:InformationUnit for its magnitude. Choose the unit that corresponds to the base used in the calculation."
+msgstr "将对数型信息测度关联到为其量值声明的 math:InformationUnit。选择与计算所用底数相对应的单位。"
 
 msgctxt "https://blackcatinformatics.ca/math/likelihoodModel|rdfs:label"
 msgid "likelihood model"
@@ -1951,8 +2063,8 @@ msgid "measure value"
 msgstr "测度值"
 
 msgctxt "https://blackcatinformatics.ca/math/measureValue|skos:definition"
-msgid "Relates an information measure to the exact math:RationalValue of its computed magnitude in its declared unit — carried as an exact numerator/denominator pair, never a decimal, so a reference calculation such as the Shannon entropy of a uniform two-outcome distribution is recorded as exactly 1/1 bit. Domain math:InformationMeasure, range math:RationalValue (stated in prose)."
-msgstr "将信息测度关联到其在已声明单位下计算所得大小的精确 math:RationalValue——以精确的分子/分母对携带，绝非小数，因此诸如均匀两结果分布的香农熵之类的参考计算被记录为恰好 1/1 比特。定义域 math:InformationMeasure，值域 math:RationalValue（以散文陈述）。"
+msgid "Relates an information measure to a supplied exact magnitude on the scale fixed by its frame. The target is a math:RationalValue carrying an exact numerator and denominator. The entropy of a uniform distribution over two outcomes using logarithms to base two has magnitude 1/1 bit."
+msgstr "将信息测度关联到在其框架所定尺度上给出的精确量值。目标是带有精确分子和分母的 math:RationalValue。采用以二为底的对数时，两个等可能结果的均匀分布的熵为 1/1 比特。"
 
 msgctxt "https://blackcatinformatics.ca/math/overSheaf|rdfs:label"
 msgid "over sheaf"
@@ -20983,8 +21095,8 @@ msgid "One stage of a math:Filtration: an (index, substructure) cell naming the 
 msgstr "math:Filtration 的一个阶段：一个（指标，子结构）单元，命名其所处的指标，并通过 math:stageStructure 命名该指标处存在的子结构（一个 math:TopologicalSpace——环境对象在该指标处的子空间 Kε）。对单参数 math:Filtration，指标是通过 math:filtrationThreshold（一个 math:Quantity）给出的实值阈值 ε；对 math:MultiparameterFiltration，指标是 math:multiIndex 元组，其各阶段位于参数偏序集中，而不是位于单一实直线上——一个阶段二者择一地带有其一。是 math:MathematicalObject 的子类；滤过通过 math:hasFiltrationStage 命名其各阶段。各阶段按其阈值排序，单调性定律 math:filtrationMonotonicityLaw 要求较低阈值处的结构是较高阈值处结构的 math:subsetOf。缺少结构的阶段，或既不命名 math:filtrationThreshold 也不命名 math:multiIndex 的阶段（它不处于任何指标），属于不良构造（math:UnderspecifiedFiltration；阈值或多重指标的义务是 math:StageIndexPresenceConstraint）。"
 
 msgctxt "https://blackcatinformatics.ca/math/PersistenceLifetime|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The birth–death interval of a single topological feature across a math:Filtration: the range of thresholds over which one math:HomologyGroup generator (a hole of some dimension) exists. A subclass of math:MathematicalObject. It names the filtration it is read over through math:overFiltration, the feature it tracks through math:persistenceFeature (a math:HomologyGroup generator), the threshold at which the feature appears through math:bornAt (a math:Quantity), and the threshold at which it disappears through math:diesAt. Its persistence value is death − birth; a long-lived feature is signal, a short-lived one is noise. An ESSENTIAL feature never dies within the filtration, so its math:diesAt is the individual math:PositiveInfinity rather than a finite threshold — exactly as math:totalMass ranges over a finite value or math:PositiveInfinity, which is why math:diesAt is a bare rdf:Property. A lifetime missing its birth or death is ill-formed (math:UnderspecifiedPersistenceLifetime)."
-msgstr "单个拓扑特征在 math:Filtration 中的生灭区间：某个 math:HomologyGroup 生成元（某一维数的洞）存在的阈值范围。是 math:MathematicalObject 的子类。它通过 math:overFiltration 命名所依据的滤过，通过 math:persistenceFeature 命名所追踪的特征（一个 math:HomologyGroup 生成元），通过 math:bornAt（一个 math:Quantity）命名特征出现的阈值，并通过 math:diesAt 命名特征消失的阈值。其持续值为死亡 − 诞生；长寿命的特征是信号，短寿命的特征是噪声。本质特征在滤过中永不消亡，所以其 math:diesAt 是个体 math:PositiveInfinity 而不是有限阈值——正如 math:totalMass 取有限值或 math:PositiveInfinity，这也是 math:diesAt 为一个单纯的 rdf:Property 的原因。缺少诞生或死亡的寿命属于不良构造（math:UnderspecifiedPersistenceLifetime）。"
+msgid "The birth–death interval of one homology class tracked through a filtration. A record declares exactly one math:Filtration through math:overFiltration and exactly one feature represented by a math:HomologyGroup generator through math:persistenceFeature. It declares exactly one birth threshold through math:bornAt and exactly one death value through math:diesAt. An essential feature uses math:PositiveInfinity as its death. For finite endpoints, the persistence value is the death threshold minus the birth threshold."
+msgstr "在滤过中追踪的单个同调类的生灭区间。记录通过 math:overFiltration 指定恰好一个 math:Filtration，通过 math:persistenceFeature 指定恰好一个由 math:HomologyGroup 生成元表示的特征。记录还通过 math:bornAt 指定恰好一个出生阈值，并通过 math:diesAt 指定恰好一个死亡值。本质特征的死亡值为 math:PositiveInfinity。若两个端点均为有限值，持续值等于死亡阈值减去出生阈值。"
 
 msgctxt "https://blackcatinformatics.ca/math/CredenceDerivationKind|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The kind of evidence a credence on a latent-meaning claim is derived from — the axis that names WHICH signal produced a logic:confidence. A value vocabulary (individuals, never subclasses): its two members are math:similarityDerivedCredence (credence from embedding-space similarity/nearest-neighbour search, the status-quo signal) and math:persistenceDerivedCredence (credence from the topological persistence of the feature the latent direction realizes, warranted by math:bottleneckStabilityTheorem). A math:StabilityCalibrationRecord names exactly one through math:credenceDerivationKind, so which evidence a confidence rests on is queryable rather than implicit. Minting the axis with BOTH siblings — rather than a lone persistence individual — keeps the two credence sources one system, not two parallel ones."
@@ -21015,8 +21127,8 @@ msgid "The failure raised when a math:Filtration or one of its stages is not str
 msgstr "当 math:Filtration 或其某个阶段在结构上不完整时引发的失败：滤过未声明任何 math:hasFiltrationStage，math:FiltrationStage 缺少其 math:stageStructure，或阶段既不命名 math:filtrationThreshold 也不命名 math:multiIndex（它不处于任何指标——阈值或多重指标的析取是 math:StageIndexPresenceConstraint）。滤过是由阈值或多重指标索引的子结构族；没有阶段的滤过，或既不命名其所处位置也不命名其中存在何物的阶段，属于不良构造。该门禁只强制检查结构上的存在性——族的单调性（ε₁ ≤ ε₂ ⇒ 包含）由一阶定律 math:filtrationMonotonicityLaw 承载，而不是由该 SHACL 门禁承载。"
 
 msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedPersistenceLifetime|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The failure raised when a math:PersistenceLifetime does not declare both endpoints of its birth–death interval: it is missing its math:bornAt (the threshold the feature appears at) or its math:diesAt (the threshold it disappears at — a finite math:Quantity, or math:PositiveInfinity for an essential feature that never dies within the filtration). A lifetime is the interval death − birth; one missing either endpoint has no persistence value and is ill-formed. Omitting math:diesAt entirely is a violation even for an essential feature — the death must be stated as math:PositiveInfinity, never left absent."
-msgstr "当 math:PersistenceLifetime 未同时声明其生灭区间的两个端点时引发的失败：它缺少 math:bornAt（特征出现的阈值）或 math:diesAt（特征消失的阈值——有限的 math:Quantity，或对在滤过中永不消亡的本质特征取 math:PositiveInfinity）。寿命是区间死亡 − 诞生；缺少任一端点者没有持续值，属于不良构造。即使对本质特征，完全省略 math:diesAt 也是违规——死亡必须表述为 math:PositiveInfinity，绝不能缺失。"
+msgid "The failure raised when a math:PersistenceLifetime omits a required component or supplies more than one value for it. The required components are math:overFiltration, math:persistenceFeature, math:bornAt and math:diesAt. A death value must be a named resource, with math:PositiveInfinity naming the death of an essential feature."
+msgstr "当 math:PersistenceLifetime 缺少必需要素或为某个必需要素给出多个值时产生的错误。必需要素为 math:overFiltration、math:persistenceFeature、math:bornAt 和 math:diesAt。死亡值必须是命名资源，本质特征的死亡值由 math:PositiveInfinity 指定。"
 
 msgctxt "https://blackcatinformatics.ca/math/UngroundedStabilityCalibration|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The failure raised when a math:StabilityCalibrationRecord does not carry the evidence and warrant a calibrated credence rests on: it is missing its math:calibrationEvidence (the math:PersistenceLifetime whose persistence produced the credence), its math:credenceDerivationKind (which signal the credence derives from), or its math:stabilityGuarantee (the theorem bounding how far the persistence — and hence the credence — can move under perturbation). A persistence-derived credence with no evidence, no declared derivation kind, or no stability guarantee is an unwarranted number rather than a calibrated one, and is ill-formed."

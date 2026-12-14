@@ -253,13 +253,12 @@ authored as the first-order `logic:Formula` `math:filtrationMonotonicityLaw`, a 
 The SHACL gate enforces only structural presence (a filtration has stages; each stage has a threshold
 and a structure) — monotonicity is a law, not a shape, exactly as for the separation axioms.
 
-A `math:PersistenceLifetime` is the birth–death interval of one topological feature — a
-`math:HomologyGroup` generator, a hole of some dimension — across a filtration: it names the filtration
-(`math:overFiltration`), the feature (`math:persistenceFeature`), the threshold the feature appears at
-(`math:bornAt`, a `math:Quantity`), and the threshold it disappears at (`math:diesAt`). Its persistence
-is death − birth for finite endpoints. An essential interval can have
-`math:PositiveInfinity` as its death. A feature still present at the last
-observed stage of a truncated run need not be essential.
+A `math:PersistenceLifetime` records a birth–death interval for a topological
+feature. It requires exactly one filtration (`math:overFiltration`), feature
+(`math:persistenceFeature`), birth threshold (`math:bornAt`) and death value
+(`math:diesAt`). Its persistence is death − birth for finite endpoints. An
+essential interval uses `math:PositiveInfinity` as its death. Survival through
+the last observed stage of a truncated run leaves essentiality undetermined.
 
 The [bottleneck stability theorem](https://doi.org/10.1007/s00454-006-1276-5)<!-- cite:math-persistence-stability -->
 concerns two continuous tame real-valued functions f and g on the same

@@ -6634,6 +6634,58 @@ math:Overflow
     skos:definition "The failure raised when an exact-numeric builtin computation exceeds the machine-integer range of its exact carrier: a checked integer `+ - *` or `//` that overflows i64, an exact-ℚ operation whose i128 numerator/denominator overflows, or an unrepresentable i64::MIN magnitude / sign-flip during rational normalization. The evaluator computes over checked arithmetic and raises this typed conformance failure rather than wrap or truncate — a declared gap the caller surfaces, never a silently wrong (wrapped) answer."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
+math:ExactNumericInputRefusal
+    a logic:Class ;
+    logic:subClassOf math:MathConformanceFailure ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    rdfs:label "Exact Numeric Input Refusal"@x-gmeow-english ;
+    skos:definition "The operational refusal raised when parsing or converting an input for exact rational arithmetic fails because its syntax or value is outside the selected numeric domain."@x-gmeow-english ;
+    skos:scopeNote "The native diagnostic covers malformed integer components, decimal syntax or typed numeric values, and domain failures during conversion to a rational."@x-gmeow-english ;
+    skos:example "A ratio supplied with a denominator of zero has no exact rational value and is refused during construction."@x-gmeow-english ;
+    gmeow:useWhen "Use for a syntax or domain failure reported by math:ExactNumericInputBoundary."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using this class for a correctly formed value that exceeds an operational resource limit."@x-gmeow-english ;
+    gmeow:howToUse "Retain the selected numeric representation and the original parse or conversion cause."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+math:ExactNumericInputBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass math:ExactNumericInputRefusal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    rdfs:label "Exact Numeric Input Boundary"@x-gmeow-english ;
+    skos:definition "The native exact-rational input boundary that parses ratio components or decimal tokens and checks numeric literals under their declared datatypes before exact conversion."@x-gmeow-english ;
+    skos:scopeNote "The boundary accepts finite floating-point values as exact binary fractions when conversion admits them. Input syntax and numeric domain checks accompany separate resource limits."@x-gmeow-english ;
+    skos:example "A finite typed double contributes its exact binary value. A nonfinite double is refused during exact conversion."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify the parser and conversion checks that admit exact rational inputs."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating rounded or substituted inputs as the exact values originally supplied."@x-gmeow-english ;
+    gmeow:howToUse "Preserve each component or literal and its datatype when applicable, and retain any native refusal before evaluation."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
+math:ExactNumericResourceRefusal
+    a logic:Class ;
+    logic:subClassOf math:MathConformanceFailure ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    rdfs:label "Exact Numeric Resource Refusal"@x-gmeow-english ;
+    skos:definition "The operational refusal raised when exact numeric admission or arithmetic exceeds the admitted token size, decimal exponent magnitude or normalized rational component size."@x-gmeow-english ;
+    skos:scopeNote "A mathematically valid operand or result can exceed the admission envelope. The diagnostic records exhaustion of that envelope."@x-gmeow-english ;
+    skos:example "An inline decimal with an exponent above the admitted magnitude is refused before constructing the power of ten."@x-gmeow-english ;
+    gmeow:useWhen "Use when math:ExactNumericResourceBoundary refuses a token or an exact rational component on resource grounds."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid diagnosing malformed input or an invalid mathematical result from a resource refusal."@x-gmeow-english ;
+    gmeow:howToUse "Retain the exceeded bound and the input or operation that reached it."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+math:ExactNumericResourceBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass math:ExactNumericResourceRefusal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    rdfs:label "Exact Numeric Resource Boundary"@x-gmeow-english ;
+    skos:definition "The native resource envelope limiting numeric token length, decimal exponent magnitude and the number of limbs in each component retained by exact rational admission and arithmetic."@x-gmeow-english ;
+    skos:scopeNote "Token and exponent bounds apply to textual input. The component bound applies after normalization, including to arithmetic results."@x-gmeow-english ;
+    skos:example "Adding admitted exact rationals can produce a normalized component larger than the retained limb limit, so the operation refuses that result."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify the native limits that govern exact rational inputs and retained arithmetic results."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring a bound on the mathematical value space of integers or rationals from this execution envelope."@x-gmeow-english ;
+    gmeow:howToUse "Check token and exponent bounds during admission and component size after normalization. Preserve the refusal when a bound is exceeded."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
 math:NonPositiveDefiniteNorm
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
@@ -7150,7 +7202,7 @@ math:PersistenceLifetime
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Persistence Lifetime"@x-gmeow-english ;
-    skos:definition "The birth–death interval of a single topological feature across a math:Filtration: the range of thresholds over which one math:HomologyGroup generator (a hole of some dimension) exists. A subclass of math:MathematicalObject. It names the filtration it is read over through math:overFiltration, the feature it tracks through math:persistenceFeature (a math:HomologyGroup generator), the threshold at which the feature appears through math:bornAt (a math:Quantity), and the threshold at which it disappears through math:diesAt. Its persistence value is death − birth; a long-lived feature is signal, a short-lived one is noise. An ESSENTIAL feature never dies within the filtration, so its math:diesAt is the individual math:PositiveInfinity rather than a finite threshold — exactly as math:totalMass ranges over a finite value or math:PositiveInfinity, which is why math:diesAt is a bare rdf:Property. A lifetime missing its birth or death is ill-formed (math:UnderspecifiedPersistenceLifetime)."@x-gmeow-english ;
+    skos:definition "The birth–death interval of one homology class tracked through a filtration. A record declares exactly one math:Filtration through math:overFiltration and exactly one feature represented by a math:HomologyGroup generator through math:persistenceFeature. It declares exactly one birth threshold through math:bornAt and exactly one death value through math:diesAt. An essential feature uses math:PositiveInfinity as its death. For finite endpoints, the persistence value is the death threshold minus the birth threshold."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     gmeow:enforcesFailureClass math:UnderspecifiedPersistenceLifetime .
 
@@ -7209,7 +7261,7 @@ math:UnderspecifiedPersistenceLifetime
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Underspecified Persistence Lifetime"@x-gmeow-english ;
-    skos:definition "The failure raised when a math:PersistenceLifetime does not declare both endpoints of its birth–death interval: it is missing its math:bornAt (the threshold the feature appears at) or its math:diesAt (the threshold it disappears at — a finite math:Quantity, or math:PositiveInfinity for an essential feature that never dies within the filtration). A lifetime is the interval death − birth; one missing either endpoint has no persistence value and is ill-formed. Omitting math:diesAt entirely is a violation even for an essential feature — the death must be stated as math:PositiveInfinity, never left absent."@x-gmeow-english ;
+    skos:definition "The failure raised when a math:PersistenceLifetime omits a required component or supplies more than one value for it. The required components are math:overFiltration, math:persistenceFeature, math:bornAt and math:diesAt. A death value must be a named resource, with math:PositiveInfinity naming the death of an essential feature."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:UngroundedStabilityCalibration
@@ -11336,7 +11388,7 @@ math:InformationMeasure
     rdfs:label "Information Measure"@x-gmeow-english ;
     skos:scopeNote "Use math:InformationMeasure as the general class when a record cannot yet say which kind of measure it carries. Its nearest neighbour is math:Entropy, one of its subclasses: choose a subclass such as math:Entropy, math:MutualInformation, math:KullbackLeiblerDivergence, math:CrossEntropy, math:Surprisal or math:FisherInformation as soon as the kind is known, and keep math:InformationMeasure only for the unresolved case. The required frame differs by subclass: math:Entropy names a math:informationBase and a math:informationUnit, math:KullbackLeiblerDivergence names a base but no unit, and math:FisherInformation names a math:likelihoodModel and a math:scoreParameter and no base. Do not read this class as demanding a base or a unit of every measure, and do not use it for a bare number whose distribution is left implicit."@x-gmeow-english ;
     skos:example "Let exf:bernoulliFamily be a math:DistributionFamily, and let exf:coinLaw be a math:Distribution with math:distributionFamily exf:bernoulliFamily. The record exf:hCoin is a math:Entropy, and therefore a math:InformationMeasure, with math:overDistribution exf:coinLaw, math:informationBase math:logBaseTwo and math:informationUnit math:bit. Let exf:bernoulliParameterization be a math:DistributionParameterization, with exf:coinLaw math:distributionParameterization exf:bernoulliParameterization. Let exf:successRole be a math:DistributionParameterRole, and let exf:pParam be a math:DistributionParameter of exf:coinLaw with math:parameterRole exf:successRole and math:parameterQuantity exf:pQuantity, where exf:pQuantity is a math:Quantity with math:hasDimension math:dimensionless. The record exf:fiCoin is a math:FisherInformation, and therefore also a math:InformationMeasure, with math:likelihoodModel exf:coinLaw and math:scoreParameter exf:pParam; it names no math:informationBase, and none is required of it. The focus is exf:fiCoin, a math:InformationMeasure that carries no logarithm base."@x-gmeow-english ;
-    skos:definition "A mathematically framed quantity measuring uncertainty, dependence, divergence, or information relative to declared distributions, logarithm base, and units."@x-gmeow-english ;
+    skos:definition "A mathematical quantity measuring uncertainty, dependence, divergence or information. Its class specifies the required operands and any required logarithm base and information unit."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:Entropy
@@ -11379,7 +11431,7 @@ math:FisherInformation
     a logic:Class ; logic:subClassOf math:InformationMeasure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Fisher Information"@x-gmeow-english ;
-    skos:definition "The expected square of the score for a declared scalar parameter, where the score is the derivative of the natural log-likelihood with respect to that parameter. The expectation is over outcomes under the sampling distribution. Under regularity conditions, this equals the negative expectation of the second derivative of the natural log-likelihood with respect to the same parameter."@x-gmeow-english ;
+    skos:definition "The expected square of the score for a declared scalar parameter, where the score is the derivative of the natural log-likelihood with respect to that parameter. The expectation is over outcomes under the sampling distribution. Under regularity conditions, this equals the negative expectation of the second derivative of the natural log-likelihood with respect to the same parameter. Its units are the inverse square of the parameter’s units."@x-gmeow-english ;
     skos:scopeNote "The record names one sampling model and one parameter. For a regular model with a scalar parameter, take the expected squared derivative of the log-likelihood over outcomes under that model. Observed information uses the negative second derivative for particular observed data."@x-gmeow-english ;
     skos:example "For one Bernoulli observation with success probability θ = 1/2, Fisher information in θ is 4 with natural logarithms. A math:FisherInformation record links the Bernoulli distribution through math:likelihoodModel and the success-probability parameter through math:scoreParameter."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -11390,7 +11442,7 @@ math:Surprisal
     rdfs:label "Surprisal"@x-gmeow-english ;
     skos:scopeNote "Use math:Surprisal for the information carried by one outcome, named through math:ofOutcome. Its nearest neighbour is math:Entropy, the expected surprisal: choose math:Surprisal for a single named outcome and math:Entropy for the average over the whole law. Each record names its math:ofOutcome, its math:overDistribution and its math:informationBase; a math:informationUnit may be stated, but nothing enforces one. Do not attach more than one math:ofOutcome to a record, and do not use it for the probability itself, which is the input to the logarithm."@x-gmeow-english ;
     skos:example "Let exf:categoricalFamily be a math:DistributionFamily, let exf:skyLaw be a math:Distribution with math:distributionFamily exf:categoricalFamily, and let exf:rainOutcome be a math:MathematicalObject standing for the outcome that it rains. The record exf:sRain is a math:Surprisal with math:ofOutcome exf:rainOutcome, math:overDistribution exf:skyLaw and math:informationBase math:logBaseTwo. It records no math:informationUnit, and none is required of a math:Surprisal. The focus is exf:sRain."@x-gmeow-english ;
-    skos:definition "The negative logarithm of the declared probability of an outcome, with logarithm base and units recorded."@x-gmeow-english ;
+    skos:definition "The negative of the logarithm, in a declared base, of the probability that a declared distribution assigns to a particular outcome. A record may also name the corresponding information unit."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:LogarithmBase
@@ -11399,7 +11451,7 @@ math:LogarithmBase
     rdfs:label "Logarithm Base"@x-gmeow-english ;
     skos:scopeNote "Use math:LogarithmBase, through math:informationBase, for the base of the logarithm with which a measure is computed: math:logBaseTen, math:logBaseE or math:logBaseTwo. Its nearest neighbour is math:InformationUnit, which names the unit a reported magnitude carries: choose math:LogarithmBase for the computation and math:InformationUnit for the reported unit, and state each one that the measure’s class requires. Do not give a literal number in place of math:logBaseTen, math:logBaseE or math:logBaseTwo, and do not assume math:logBaseTwo when a record names no base."@x-gmeow-english ;
     skos:example "Let exf:bernoulliFamily be a math:DistributionFamily, and let exf:coinLaw be a math:Distribution with math:distributionFamily exf:bernoulliFamily. The record exf:hBits is a math:Entropy with math:overDistribution exf:coinLaw, math:informationBase math:logBaseTwo and math:informationUnit math:bit, and the record exf:hHartleys is a math:Entropy with math:overDistribution exf:coinLaw, math:informationBase math:logBaseTen and math:informationUnit math:hartley. Both records measure the same uncertainty of exf:coinLaw on different scales, related by a fixed change-of-base factor. The focus is math:logBaseTwo, the base of exf:hBits."@x-gmeow-english ;
-    skos:definition "The declared logarithm base that fixes the scale of an information measure — base 2 (bits), base e (nats), or base 10 (hartleys). The base is a frame component of every information measure, never an implicit default; the three canonical bases are the named individuals math:logBaseTwo, math:logBaseE, and math:logBaseTen."@x-gmeow-english ;
+    skos:definition "The base of the logarithm used to compute a logarithmic information measure. The canonical bases math:logBaseTwo, math:logBaseE and math:logBaseTen correspond to bits, nats and hartleys, respectively."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:InformationUnit
@@ -11408,7 +11460,7 @@ math:InformationUnit
     rdfs:label "Information Unit"@x-gmeow-english ;
     skos:scopeNote "Use math:InformationUnit, through math:informationUnit, for the unit that a reported magnitude carries: math:hartley, math:nat or math:bit. Its nearest neighbour is math:LogarithmBase, which fixes the logarithm used in the computation: choose math:InformationUnit for the reported unit and math:LogarithmBase for the computation. Nothing checks a unit against the declared base, so a record that pairs math:nat with math:logBaseTwo is not rejected; keep the conventional pairing by hand. Do not use it for a physical unit such as the joule per kelvin of thermodynamic entropy, and do not omit it where the measure’s class requires one, as math:Entropy and math:MutualInformation do."@x-gmeow-english ;
     skos:example "Let exf:categoricalFamily be a math:DistributionFamily, and let exf:symbolLaw be a math:Distribution with math:distributionFamily exf:categoricalFamily. The record exf:hNats is a math:Entropy with math:overDistribution exf:symbolLaw, math:informationBase math:logBaseE and math:informationUnit math:nat, the unit conventionally paired with that base. The author states that pairing: a record giving math:informationUnit math:bit with math:logBaseE would pass the same frame requirements and would mislabel its magnitude. The focus is math:nat, the unit of exf:hNats."@x-gmeow-english ;
-    skos:definition "The unit in which an information measure's magnitude is expressed, paired with its logarithm base — the bit (base 2), the nat (base e), or the hartley (base 10). The three canonical units are the named individuals math:bit, math:nat, and math:hartley."@x-gmeow-english ;
+    skos:definition "A named unit for a magnitude on a logarithmic information scale. The canonical units math:bit, math:nat and math:hartley correspond to base two, base e and base ten, respectively."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:JointDistribution
@@ -11809,13 +11861,13 @@ math:referenceDistribution
 math:informationBase
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "information base"@x-gmeow-english ;
-    skos:definition "Relates an information measure to the logarithm base fixing its scale — base 2, base e, or base 10. Domain math:InformationMeasure, range math:LogarithmBase (stated in prose). The base is part of the measure's frame, never an implicit default; a measure missing it is ill-formed (math:IncompleteInformationMeasure)."@x-gmeow-english ;
+    skos:definition "Relates a logarithmic information measure to the math:LogarithmBase used to compute it. A measure whose class requires a base must declare it explicitly."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:informationUnit
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "information unit"@x-gmeow-english ;
-    skos:definition "Relates an information measure to the unit its magnitude is expressed in — the bit (base 2), the nat (base e), or the hartley (base 10) — paired with the declared logarithm base. Domain math:InformationMeasure, range math:InformationUnit (stated in prose)."@x-gmeow-english ;
+    skos:definition "Relates a logarithmic information measure to the declared math:InformationUnit for its magnitude. Choose the unit that corresponds to the base used in the calculation."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:likelihoodModel
@@ -11843,7 +11895,7 @@ math:ofOutcome
 math:measureValue
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "measure value"@x-gmeow-english ;
-    skos:definition "Relates an information measure to the exact math:RationalValue of its computed magnitude in its declared unit — carried as an exact numerator/denominator pair, never a decimal, so a reference calculation such as the Shannon entropy of a uniform two-outcome distribution is recorded as exactly 1/1 bit. Domain math:InformationMeasure, range math:RationalValue (stated in prose)."@x-gmeow-english ;
+    skos:definition "Relates an information measure to a supplied exact magnitude on the scale fixed by its frame. The target is a math:RationalValue carrying an exact numerator and denominator. The entropy of a uniform distribution over two outcomes using logarithms to base two has magnitude 1/1 bit."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 # --- Mapper-construction frame properties (Mapper coverage family) --------- #
@@ -12415,7 +12467,7 @@ math:IncompleteInformationMeasure
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Information Measure"@x-gmeow-english ;
-    skos:definition "The failure raised when an information measure lacks a required frame component — its probability distribution, its logarithm base, its information unit, a divergence's reference distribution, a Fisher information's likelihood model or score parameter, or a surprisal's outcome. An information measure is defined only relative to a complete, declared frame; a bare uncertainty, divergence, or information token with an implicit distribution, base, or unit is ill-formed."@x-gmeow-english ;
+    skos:definition "The failure raised when an information measure lacks a frame component required by its class, such as the probability distribution for an entropy, the reference distribution for a divergence, the outcome for a surprisal, or the sampling distribution or score parameter for a Fisher information record."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteHodgeDecomposition
@@ -18342,12 +18394,10 @@ math:DimensionExponent rdfs:subClassOf [ a logic:Restriction ; logic:onProperty 
 
 # --- Persistence lifetimes ---------------------------------------------------- #
 
-# A persistence lifetime declares both endpoints exactly once (retires
-# math:PersistenceLifetimeShape): the max-qualified exact-one siblings (the
-# reasoner-safe form) bound each endpoint above, the diesAt universal carrier +
-# class-scoped closure requires the death endpoint, and the named-death record carries
-# the IRI-valued-death tightening (math:diesAt stays a bare rdf:Property by design —
-# its range spans a finite quantity individual and math:PositiveInfinity).
+# A persistence lifetime declares its filtration, feature, birth and death
+# exactly once. Class-scoped closures require those components and the max-qualified
+# restrictions bound their counts. The named-death constraint requires an IRI for
+# the finite quantity or math:PositiveInfinity.
 math:PersistenceLifetime rdfs:subClassOf [ a logic:Restriction ; logic:onProperty math:diesAt ;
     logic:allValuesFrom logic:Thing ] .
 math:PersistenceLifetime rdfs:subClassOf [ a logic:Restriction ; logic:onProperty math:diesAt ;

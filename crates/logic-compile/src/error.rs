@@ -59,6 +59,7 @@ define_diag_kind! {
     code = "logic-compile.blood-pressure";
     grade = compile_grade!();
     message = "{}", detail;
+    failure_class = "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal";
 }
 
 define_diag_kind! {

@@ -673,9 +673,11 @@ depends on the selected neighborhood size. Retain that parameter and the metric.
 
 The information family distinguishes `math:Entropy`, `math:MutualInformation`,
 `math:KullbackLeiblerDivergence`, `math:CrossEntropy`, `math:FisherInformation`, and
-`math:Surprisal` under `math:InformationMeasure`. State the probability model,
-operand order and logarithm base. For a finite distribution, the entropy
-`−Σ pᵢ log pᵢ` uses zero contribution at a zero probability. See
+`math:Surprisal` under `math:InformationMeasure`. Declare the frame required by the
+measure's class. The logarithmic measures require an explicit base, and entropy and
+mutual information also require an explicit information unit. Fisher information
+requires its sampling distribution and the parameter of differentiation. For a
+finite distribution, the entropy `−Σ pᵢ log pᵢ` uses zero contribution at a zero probability. See
 [A Mathematical Theory of Communication, Theorem 2](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf)<!-- cite:math-entropy -->.
 
 `math:VectorBinding`,
