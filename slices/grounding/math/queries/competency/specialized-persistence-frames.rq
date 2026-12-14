@@ -1,0 +1,33 @@
+# Specialized persistence activities expose the index structure of their inputs
+# and the corresponding kind of result.
+PREFIX math: <https://blackcatinformatics.ca/math/>
+
+SELECT DISTINCT ?analysis ?input ?result
+WHERE {
+  {
+    ?analysis a math:MultiparameterPersistence ;
+              math:analysisInput ?input ;
+              math:analysisOutput ?result .
+    ?input a math:MultiparameterFiltration ;
+           math:filtrationIndexPoset ?poset .
+    ?result a math:PersistenceModule ;
+            math:moduleIndex ?poset .
+    FILTER EXISTS {
+      ?input math:hasFiltrationStage/math:multiIndex ?index .
+      ?index math:hasComponent/math:atIndex ?firstPosition, ?secondPosition .
+      FILTER (?firstPosition < ?secondPosition)
+    }
+  }
+  UNION
+  {
+    ?analysis a math:ZigzagPersistence ;
+              math:analysisInput ?input ;
+              math:analysisOutput ?result .
+    ?input a math:ZigzagDiagram .
+    ?result a math:PersistenceBarcode .
+    FILTER EXISTS {
+      ?input math:zigzagArrow/math:arrowDirection math:backwardArrow .
+    }
+  }
+}
+ORDER BY ?analysis
