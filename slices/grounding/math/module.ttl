@@ -4979,6 +4979,12 @@ math:limitResultValue
 
 math:TopologicalSpace
     a logic:Class ;
+    logic:subClassOf [
+        a logic:Restriction ;
+        logic:onProperty math:topologicalCarrier ;
+        logic:maxQualifiedCardinality 1 ;
+        logic:onClass logic:Thing
+    ] ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Topological Space"@x-gmeow-english ;
     skos:scopeNote "The space includes a chosen topology, not merely a collection of named subsets. Selected math:hasOpenSet links can describe opens or basis elements without establishing a complete topology or proving arbitrary-union and finite-intersection closure."@x-gmeow-english ;
@@ -4988,6 +4994,15 @@ math:TopologicalSpace
     gmeow:howToUse "Identify the space and the intended topology in the existing mathematical description, retaining supplied open or basis records with math:hasOpenSet. Keep selected declarations distinct from completeness and law evidence, without inventing a basis marker, ambient-space predicate or automatic closure construction."@x-gmeow-english ;
     skos:definition "A topological space (X, τ): a set X together with a topology τ — its collection of open sets, closed under arbitrary union and finite intersection and containing ∅ and X. Given by its open sets (or a basis) through math:hasOpenSet. The object over which continuity, compactness, connectedness, and the separation axioms are defined; a math:MetricSpace and a manifold's underlying space are topological spaces."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
+
+math:topologicalCarrier
+    a logic:ObjectProperty ;
+    logic:domain math:TopologicalSpace ;
+    logic:range math:Set ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    rdfs:label "topological carrier"@x-gmeow-english ;
+    skos:definition "Relates a topological space (X, τ) to its set X of points. A space may disclose at most one carrier."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
 
 math:OpenSet
     a logic:Class ;
@@ -7181,10 +7196,10 @@ math:Filtration
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    skos:scopeNote "It is a monotone family indexed by a threshold, so a smaller threshold's structure sits inside a larger one's. Persistent homology reads it."@x-gmeow-english ;
+    skos:scopeNote "The point sets of its stages grow monotonically with the threshold. Persistent homology uses the stages and their topological structures."@x-gmeow-english ;
     skos:example "The Vietoris–Rips complexes of a point cloud at increasing radii form a filtration."@x-gmeow-english ;
     rdfs:label "Filtration"@x-gmeow-english ;
-    skos:definition "A filtration (Kε): a monotone family of substructures of an ambient object indexed by a real-valued threshold ε, such that a smaller threshold's structure is contained in a larger one's — for thresholds ε₁ ≤ ε₂ the stage at ε₁ satisfies Kε₁ math:subsetOf Kε₂ (the containment is the EXISTING transitive math:subsetOf, not a new order relation). A subclass of math:MathematicalObject. It names the object it filters through math:filtrationAmbient, the index quantity kind through math:filtrationIndexKind (the dimension the threshold ε ranges over — a distance/scale/density), and its stages through math:hasFiltrationStage, each a math:FiltrationStage pairing a threshold with the substructure present at it. The nesting law that ε₁ ≤ ε₂ entails containment is authored as the first-order logic:Formula math:filtrationMonotonicityLaw; the SHACL gate enforces only the structural presence of stages (a filtration naming no stage, or a stage missing its threshold or structure, is ill-formed, math:UnderspecifiedFiltration). The persistence of a feature across a filtration is a math:PersistenceLifetime."@x-gmeow-english ;
+    skos:definition "A monotone family of topological structures of an ambient object indexed by a real-valued threshold. Each math:hasFiltrationStage pairs a math:filtrationThreshold with a math:stageStructure whose math:topologicalCarrier supplies its set of points. For thresholds ε₁ ≤ ε₂ the carrier at ε₁ is a math:subsetOf the carrier at ε₂, by math:filtrationMonotonicityLaw. The filtration can name its ambient object through math:filtrationAmbient and its index quantity kind through math:filtrationIndexKind. The persistence of a feature across a filtration is a math:PersistenceLifetime."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     gmeow:enforcesFailureClass math:UnderspecifiedFiltration .
 
@@ -7193,7 +7208,8 @@ math:FiltrationStage
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Filtration Stage"@x-gmeow-english ;
-    skos:definition "One stage of a math:Filtration: an (index, substructure) cell naming the index it sits at and the substructure present there through math:stageStructure (a math:TopologicalSpace — the sub-space Kε of the ambient object at that index). The index is the real-valued threshold ε through math:filtrationThreshold (a math:Quantity) for a one-parameter math:Filtration, OR a math:multiIndex tuple for a math:MultiparameterFiltration whose stages sit in a parameter poset INSTEAD of on a single real line — a stage carries one XOR the other. A subclass of math:MathematicalObject; a filtration names its stages through math:hasFiltrationStage. Stages are ordered by their thresholds, and the monotonicity law math:filtrationMonotonicityLaw requires the structure at a lower threshold to be a math:subsetOf the structure at a higher one. A stage missing its structure, or naming NEITHER a math:filtrationThreshold nor a math:multiIndex (it sits at no index at all), is ill-formed (math:UnderspecifiedFiltration; the threshold-or-multi-index obligation is math:StageIndexPresenceConstraint)."@x-gmeow-english ;
+    skos:example "In tests/conformance-fixtures/persistence-calibrated-embedding.ttl, ex:stageEps1 pairs threshold ex:eps1 with space ex:cx1. Its math:topologicalCarrier is the point set ex:points1."@x-gmeow-english ;
+    skos:definition "One stage of a filtration, pairing an index with the math:TopologicalSpace named by math:stageStructure. A one-parameter math:Filtration uses a math:filtrationThreshold, and a math:MultiparameterFiltration uses a math:multiIndex tuple. The stage carries one index form, and math:StageIndexPresenceConstraint requires its presence. The structure of a stage in a math:Filtration supplies a point set through math:topologicalCarrier for math:filtrationMonotonicityLaw."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     gmeow:enforcesFailureClass math:UnderspecifiedFiltration .
 
@@ -7253,7 +7269,7 @@ math:UnderspecifiedFiltration
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Underspecified Filtration"@x-gmeow-english ;
-    skos:definition "The failure raised when a math:Filtration or one of its stages is not structurally complete: a filtration declaring no math:hasFiltrationStage, a math:FiltrationStage missing its math:stageStructure, or a stage naming NEITHER a math:filtrationThreshold nor a math:multiIndex (it sits at no index at all — the threshold-or-multi-index disjunction is math:StageIndexPresenceConstraint). A filtration is a family of substructures indexed by a threshold or a multi-index; one without stages, or a stage that names neither where it sits nor what is present there, is ill-formed. This gate enforces STRUCTURAL PRESENCE only — the monotonicity of the family (ε₁ ≤ ε₂ ⇒ containment) is carried by the first-order law math:filtrationMonotonicityLaw, not by this SHACL gate."@x-gmeow-english ;
+    skos:definition "The failure raised when a math:Filtration declares no stage, when a math:FiltrationStage omits its structure or both index forms, or when the structure of a stage in a math:Filtration lacks a math:topologicalCarrier that is a math:Set."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:UnderspecifiedPersistenceLifetime
@@ -7299,7 +7315,7 @@ math:stageStructure
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "stage structure"@x-gmeow-english ;
-    skos:definition "Relates a math:FiltrationStage to the substructure present at its threshold — the sub-space Kε of the filtered object at ε. Domain math:FiltrationStage, range math:TopologicalSpace (stated in prose). Every stage names exactly one; a stage without its structure is ill-formed (math:UnderspecifiedFiltration). The structure at a lower threshold is a math:subsetOf the structure at a higher one (math:filtrationMonotonicityLaw)."@x-gmeow-english ;
+    skos:definition "Relates a math:FiltrationStage to the math:TopologicalSpace present at that stage's index. Every stage names exactly one structure. For stages of a math:Filtration, math:filtrationMonotonicityLaw compares the point sets of these spaces."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:filtrationIndexKind
@@ -7335,7 +7351,7 @@ math:bornAt
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "born at"@x-gmeow-english ;
     skos:scopeNote "Choose math:bornAt for the filtration value where a feature enters, and math:diesAt for the value where it leaves. Do not swap the two when reading a persistence diagram, which writes birth first."@x-gmeow-english ;
-    skos:example "exf:q02, exf:q04 and exf:q09 are math:Quantity individuals, each with math:hasDimension math:lengthDimension, whose values are 2, 4 and 9 respectively. exf:F is a math:Filtration with math:hasFiltrationStage exf:s2, exf:s4 and exf:s9, which are math:FiltrationStage individuals with math:filtrationThreshold exf:q02, exf:q04 and exf:q09 respectively and with math:stageStructure exf:S2, exf:S4 and exf:S9 respectively, each a math:TopologicalSpace with exf:S2 contained in exf:S4 and exf:S4 contained in exf:S9. exf:h1 and exf:h2 are math:HomologyGroup generators of exf:F: exf:h1 is a hole that enters at exf:q02 and leaves at exf:q09, and exf:h2 is a hole that enters at exf:q04 and never leaves. The focus is exf:L1, a math:PersistenceLifetime with math:overFiltration exf:F, math:persistenceFeature exf:h1, math:bornAt exf:q02 and math:diesAt exf:q09, so birth comes first. A second lifetime exf:L2, a math:PersistenceLifetime, has math:overFiltration exf:F, math:persistenceFeature exf:h2, math:bornAt exf:q04 and math:diesAt math:PositiveInfinity."@x-gmeow-english ;
+    skos:example "exf:q02, exf:q04 and exf:q09 are math:Quantity individuals, each with math:hasDimension math:lengthDimension, whose values are 2, 4 and 9 respectively. exf:F is a math:Filtration with math:hasFiltrationStage exf:s2, exf:s4 and exf:s9, which are math:FiltrationStage individuals with math:filtrationThreshold exf:q02, exf:q04 and exf:q09 respectively and with math:stageStructure exf:S2, exf:S4 and exf:S9 respectively, each a math:TopologicalSpace. The three spaces name exf:P2, exf:P4 and exf:P9 respectively through math:topologicalCarrier. These carriers are math:Set individuals, with exf:P2 math:subsetOf exf:P4 and exf:P4 math:subsetOf exf:P9. exf:h1 and exf:h2 are math:HomologyGroup generators of exf:F: exf:h1 is a hole that enters at exf:q02 and leaves at exf:q09, and exf:h2 is a hole that enters at exf:q04 and never leaves. The focus is exf:L1, a math:PersistenceLifetime with math:overFiltration exf:F, math:persistenceFeature exf:h1, math:bornAt exf:q02 and math:diesAt exf:q09, so birth comes first. A second lifetime exf:L2, a math:PersistenceLifetime, has math:overFiltration exf:F, math:persistenceFeature exf:h2, math:bornAt exf:q04 and math:diesAt math:PositiveInfinity."@x-gmeow-english ;
     skos:definition "Relates a math:PersistenceLifetime to the threshold at which its feature appears in the filtration — the birth ε of the feature. Domain math:PersistenceLifetime, range math:Quantity (stated in prose). Every lifetime names exactly one birth; a lifetime without it is ill-formed (math:UnderspecifiedPersistenceLifetime). Birth is always a finite threshold (a feature is born when it first appears); the death (math:diesAt) may be finite or math:PositiveInfinity."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -7367,58 +7383,19 @@ math:stabilityGuarantee
     skos:definition "Relates a math:StabilityCalibrationRecord to the math:Theorem underwriting its calibration — the stability result bounding how far the persistence, and hence the derived credence, can move under a perturbation of the underlying function (math:bottleneckStabilityTheorem, the 1-Lipschitz bottleneck bound). Domain math:StabilityCalibrationRecord, range math:Theorem (stated in prose). The warrant that turns a persistence-derived credence from a heuristic into a bounded quantity; a record without it is ill-formed (math:UngroundedStabilityCalibration)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
-# --- Reified relation atoms for the filtration-monotonicity law (HiLog) ------ #
-
-math:hasFiltrationStageRel
-    a logic:Type ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    rdfs:label "hasStage(K,s) ⟺ s is a stage of filtration K"@x-gmeow-english ;
-    rdfs:seeAlso math:hasFiltrationStage ;
-    skos:definition "The HiLog reflection of stage membership as a binary relation individual, so the filtration-monotonicity law can predicate 's is a stage of K' inside a logic:Formula atom. Reflects the existing math:hasFiltrationStage declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
-
-math:filtrationThresholdRel
-    a logic:Type ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    rdfs:label "thresholdOf(s,e) ⟺ stage s sits at threshold e"@x-gmeow-english ;
-    rdfs:seeAlso math:filtrationThreshold ;
-    skos:definition "The HiLog reflection of a stage's threshold as a binary relation individual, so the filtration-monotonicity law can predicate 'stage s sits at threshold e' inside a logic:Formula atom. Reflects the existing math:filtrationThreshold declaration (rdfs:seeAlso)."@x-gmeow-english .
-
-math:stageStructureRel
-    a logic:Type ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    rdfs:label "structureOf(s,A) ⟺ stage s carries substructure A"@x-gmeow-english ;
-    rdfs:seeAlso math:stageStructure ;
-    skos:definition "The HiLog reflection of a stage's substructure as a binary relation individual, so the filtration-monotonicity law can predicate 'stage s carries substructure A' inside a logic:Formula atom. Reflects the existing math:stageStructure declaration (rdfs:seeAlso)."@x-gmeow-english .
-
 math:thresholdOrderRel
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "leq(e1,e2) ⟺ ε₁ ≤ ε₂ on the index"@x-gmeow-english ;
-    skos:definition "The threshold-order relation the filtration-monotonicity law quantifies over: leq(e1,e2) holds exactly when ε₁ ≤ ε₂ in the filtration's real-valued index. A binary HiLog relation individual over which the law states 'a smaller threshold's structure is contained in a larger one's'; no first-class asserted property is minted, because the order is the numeric order on the index quantity, a derived comparison rather than authored data."@x-gmeow-english .
+    skos:definition "The binary HiLog relation for the numeric order of threshold quantities in a math:Filtration. leq(e1,e2) holds exactly when ε₁ ≤ ε₂ in the filtration's real-valued index."@x-gmeow-english .
 
-math:subsetRel
-    a logic:Type ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    rdfs:label "subset(A,B) ⟺ A ⊆ B"@x-gmeow-english ;
-    rdfs:seeAlso math:subsetOf ;
-    skos:definition "The HiLog reflection of containment as a binary relation individual in the natural subset order, so the filtration-monotonicity law can state its consequent 'A ⊆ B' inside a logic:Formula atom. Reflects the existing transitive math:subsetOf declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
-
-# --- Law: filtration monotonicity — ε₁ ≤ ε₂ entails containment -------------- #
-# ∀K,s1,s2,e1,e2,A,B: hasStage(K,s1) ∧ hasStage(K,s2) ∧ thresholdOf(s1,e1)
-#   ∧ thresholdOf(s2,e2) ∧ structureOf(s1,A) ∧ structureOf(s2,B) ∧ leq(e1,e2)
-#   → subset(A,B)
-# The defining law of a math:Filtration, authored as a first-order logic:Formula
-# exactly as math:continuityLaw and math:connectednessLaw author their hard laws.
-# It is the monotonicity a filtration preserves: the substructure at a lower
-# threshold is contained in the substructure at a higher one. The SHACL gate
-# enforces only the structural presence of stages (math:UnderspecifiedFiltration);
-# this law carries the ordering content that a presence gate cannot express.
+# --- Law: scalar filtration monotonicity of point sets --------------------- #
 
 math:filtrationMonotonicityLaw
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    rdfs:label "filtration monotonicity: a smaller threshold's structure is contained in a larger one's"@x-gmeow-english ;
-    skos:definition "The defining law of a math:Filtration as a universally-quantified first-order logic:Formula over the reified stage/threshold/structure signature: for a filtration K with stages s₁ and s₂ at thresholds ε₁ and ε₂ carrying substructures A and B, if ε₁ ≤ ε₂ then A math:subsetOf B. math: expresses the law; logic: owns reasoning over it. It is the monotonicity a filtration carries — the family of substructures grows with the threshold — and it is the ordering content the structural presence gate (math:UnderspecifiedFiltration) cannot express, so it is authored as a real law rather than left implicit. A sibling of math:continuityLaw and math:connectednessLaw in the same first-order style."@x-gmeow-english ;
+    rdfs:label "filtration monotonicity of point sets"@x-gmeow-english ;
+    skos:definition "For any two stages of a math:Filtration at thresholds ε₁ ≤ ε₂, the math:topologicalCarrier of the first stage's structure is a math:subsetOf the carrier of the second stage's structure."@x-gmeow-english ;
     logic:quantifiedVariable
         [ logic:termIndex 0 ; logic:termVariable "K" ] ,
         [ logic:termIndex 1 ; logic:termVariable "s1" ] ,
@@ -7426,7 +7403,9 @@ math:filtrationMonotonicityLaw
         [ logic:termIndex 3 ; logic:termVariable "e1" ] ,
         [ logic:termIndex 4 ; logic:termVariable "e2" ] ,
         [ logic:termIndex 5 ; logic:termVariable "A" ] ,
-        [ logic:termIndex 6 ; logic:termVariable "B" ] ;
+        [ logic:termIndex 6 ; logic:termVariable "B" ] ,
+        [ logic:termIndex 7 ; logic:termVariable "X" ] ,
+        [ logic:termIndex 8 ; logic:termVariable "Y" ] ;
     logic:forall math:filtrationMonotonicityImpl .
 
 math:filtrationMonotonicityImpl a logic:Formula ;
@@ -7434,25 +7413,85 @@ math:filtrationMonotonicityImpl a logic:Formula ;
     logic:consequent math:filtrationMonotonicityCons .
 
 math:filtrationMonotonicityAnte a logic:Formula ;
-    logic:and math:fmA1 , math:fmA2 , math:fmA3 , math:fmA4 , math:fmA5 , math:fmA6 , math:fmA7 .
+    logic:and math:fmA1 , math:fmA2 , math:fmA3 , math:fmA4 , math:fmA5 , math:fmA6 , math:fmA7 ,
+        [ a logic:Formula ; logic:relation rdf:type ;
+          logic:argument [ logic:termIndex 0 ; logic:termVariable "K" ] , [ logic:termIndex 1 ; logic:termIri math:Filtration ] ] ,
+        [ a logic:Formula ; logic:relation math:topologicalCarrier ;
+          logic:argument [ logic:termIndex 0 ; logic:termVariable "A" ] , [ logic:termIndex 1 ; logic:termVariable "X" ] ] ,
+        [ a logic:Formula ; logic:relation math:topologicalCarrier ;
+          logic:argument [ logic:termIndex 0 ; logic:termVariable "B" ] , [ logic:termIndex 1 ; logic:termVariable "Y" ] ] .
 
-math:fmA1 a logic:Formula ; logic:relation math:hasFiltrationStageRel ;
+math:fmA1 a logic:Formula ; logic:relation math:hasFiltrationStage ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "K" ] , [ logic:termIndex 1 ; logic:termVariable "s1" ] .
-math:fmA2 a logic:Formula ; logic:relation math:hasFiltrationStageRel ;
+math:fmA2 a logic:Formula ; logic:relation math:hasFiltrationStage ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "K" ] , [ logic:termIndex 1 ; logic:termVariable "s2" ] .
-math:fmA3 a logic:Formula ; logic:relation math:filtrationThresholdRel ;
+math:fmA3 a logic:Formula ; logic:relation math:filtrationThreshold ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "s1" ] , [ logic:termIndex 1 ; logic:termVariable "e1" ] .
-math:fmA4 a logic:Formula ; logic:relation math:filtrationThresholdRel ;
+math:fmA4 a logic:Formula ; logic:relation math:filtrationThreshold ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "s2" ] , [ logic:termIndex 1 ; logic:termVariable "e2" ] .
-math:fmA5 a logic:Formula ; logic:relation math:stageStructureRel ;
+math:fmA5 a logic:Formula ; logic:relation math:stageStructure ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "s1" ] , [ logic:termIndex 1 ; logic:termVariable "A" ] .
-math:fmA6 a logic:Formula ; logic:relation math:stageStructureRel ;
+math:fmA6 a logic:Formula ; logic:relation math:stageStructure ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "s2" ] , [ logic:termIndex 1 ; logic:termVariable "B" ] .
 math:fmA7 a logic:Formula ; logic:relation math:thresholdOrderRel ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "e1" ] , [ logic:termIndex 1 ; logic:termVariable "e2" ] .
 
-math:filtrationMonotonicityCons a logic:Formula ; logic:relation math:subsetRel ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "A" ] , [ logic:termIndex 1 ; logic:termVariable "B" ] .
+math:filtrationMonotonicityCons a logic:Formula ; logic:relation math:subsetOf ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "X" ] , [ logic:termIndex 1 ; logic:termVariable "Y" ] .
+
+math:FiltrationStageCarrierConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    rdfs:label "filtration stage carrier constraint"@x-gmeow-english ;
+    skos:definition "Every stage structure reached from a math:Filtration must name a math:Set through math:topologicalCarrier."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    logic:formalizes math:Filtration ;
+    gmeow:enforcesFailureClass math:UnderspecifiedFiltration ;
+    logic:message "The structure of a math:Filtration stage must name a math:Set through math:topologicalCarrier." ;
+    logic:severity "Violation" ;
+    logic:integrity [
+        a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [
+            a logic:Formula ;
+            logic:antecedent [
+                a logic:Formula ; logic:relation rdf:type ;
+                logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:Filtration ]
+            ] ;
+            logic:consequent [
+                a logic:Formula ;
+                logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "stage" ] ,
+                                         [ logic:termIndex 1 ; logic:termVariable "space" ] ;
+                logic:forall [
+                    a logic:Formula ;
+                    logic:antecedent [
+                        a logic:Formula ;
+                        logic:and [
+                            a logic:Formula ; logic:relation math:hasFiltrationStage ;
+                            logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "stage" ]
+                        ] , [
+                            a logic:Formula ; logic:relation math:stageStructure ;
+                            logic:argument [ logic:termIndex 0 ; logic:termVariable "stage" ] , [ logic:termIndex 1 ; logic:termVariable "space" ]
+                        ]
+                    ] ;
+                    logic:consequent [
+                        a logic:Formula ;
+                        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "carrier" ] ;
+                        logic:exists [
+                            a logic:Formula ;
+                            logic:and [
+                                a logic:Formula ; logic:relation math:topologicalCarrier ;
+                                logic:argument [ logic:termIndex 0 ; logic:termVariable "space" ] , [ logic:termIndex 1 ; logic:termVariable "carrier" ]
+                            ] , [
+                                a logic:Formula ; logic:relation rdf:type ;
+                                logic:argument [ logic:termIndex 0 ; logic:termVariable "carrier" ] , [ logic:termIndex 1 ; logic:termIri math:Set ]
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        ]
+    ] .
 
 # --- An AI describing its own structure — the self-structure flagship -------- #
 
@@ -10219,8 +10258,8 @@ math:BoundaryOperator
     a logic:Class ; logic:subClassOf math:Operation ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Boundary Operator"@x-gmeow-english ;
-    skos:scopeNote "Use math:BoundaryOperator for the operator ∂ that lowers the degree of a math:ChainComplex. Choose math:CoboundaryOperator for the dual operator that raises it. Do not use it for the boundary of one chain, which is a math:Boundary."@x-gmeow-english ;
-    skos:example "In the filled triangle exf:t1 (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), the math:CellComplex exf:P holds the cells exf:t1, exf:e01, exf:e12, exf:e20, exf:v0, exf:v1 and exf:v2 through math:hasCell. The filled triangle exf:t1 is a 2-cell with math:cellDimension exf:n2, a math:NaturalNumber with value 2; the edges exf:e01, exf:e12 and exf:e20 are 1-cells with math:cellDimension exf:n1, a math:NaturalNumber with value 1; and the vertices exf:v0, exf:v1 and exf:v2 are 0-cells with math:cellDimension exf:n0, a math:NaturalNumber with value 0. The math:ChainComplex exf:K is built from those cells and has exf:dK, a math:BoundaryOperator, so exf:K math:chainBoundary exf:dK. Applied to exf:t1, exf:dK gives exf:e01 + exf:e12 + exf:e20; applied to exf:e01, it gives exf:v1 − exf:v0. The focus is exf:dK."@x-gmeow-english ;
+    skos:scopeNote "Use math:BoundaryOperator for the operator ∂ that lowers the degree of a math:ChainComplex. Choose math:CoboundaryOperator for the dual operator that raises it. Do not use it for the boundary of one chain, which is a math:Boundary. A signed boundary sum uses the chosen orientations of the cell and its faces."@x-gmeow-english ;
+    skos:example "The triangle exf:t1 has math:orientation math:positivelyOriented relative to the vertex order (exf:v0, exf:v1, exf:v2). In the filled triangle exf:t1 (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), the math:CellComplex exf:P holds the cells exf:t1, exf:e01, exf:e12, exf:e20, exf:v0, exf:v1 and exf:v2 through math:hasCell. The filled triangle exf:t1 is a 2-cell with math:cellDimension exf:n2, a math:NaturalNumber with value 2; the edges exf:e01, exf:e12 and exf:e20 are 1-cells with math:cellDimension exf:n1, a math:NaturalNumber with value 1; and the vertices exf:v0, exf:v1 and exf:v2 are 0-cells with math:cellDimension exf:n0, a math:NaturalNumber with value 0. The math:ChainComplex exf:K is built from those cells and has exf:dK, a math:BoundaryOperator, so exf:K math:chainBoundary exf:dK. Applied to exf:t1, exf:dK gives exf:e01 + exf:e12 + exf:e20; applied to exf:e01, it gives exf:v1 − exf:v0. The focus is exf:dK."@x-gmeow-english ;
     rdfs:seeAlso math:boundarySquareZeroLaw ;
     math:definingLaw math:boundarySquareZeroLaw ;
     skos:definition "The degree-minus-one operation on a chain complex whose square is zero and whose homology records cycles modulo boundaries. It is not a generic derivative or an untyped geometric boundary operation. Its square-is-zero condition ∂∘∂ = 0 is authored in machine form as the first-order logic:Formula math:boundarySquareZeroLaw (math:definingLaw); the coboundary is its adjoint (math:boundaryCoboundaryAdjunctionLaw, δ = ∂*)."@x-gmeow-english ;
@@ -10418,7 +10457,7 @@ math:chainBoundary
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "chain boundary"@x-gmeow-english ;
     skos:scopeNote "Use math:chainBoundary to attach a boundary operator to its chain complex in a statement about the complex. Inside a logic:Formula that must take the operator as an argument, use math:chainBoundaryRel. Attach a coboundary operator with math:cochainCoboundary instead."@x-gmeow-english ;
-    skos:example "The filled triangle exf:t1 has vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0) and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0. Its chain complex exf:K, a math:ChainComplex, has the boundary operator exf:dK, a math:BoundaryOperator, which sends exf:t1 to exf:e01 + exf:e12 + exf:e20. So exf:K math:chainBoundary exf:dK."@x-gmeow-english ;
+    skos:example "The triangle exf:t1 has math:orientation math:positivelyOriented relative to the vertex order (exf:v0, exf:v1, exf:v2). The filled triangle exf:t1 has vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0) and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0. Its chain complex exf:K, a math:ChainComplex, has the boundary operator exf:dK, a math:BoundaryOperator, which sends exf:t1 to exf:e01 + exf:e12 + exf:e20. So exf:K math:chainBoundary exf:dK."@x-gmeow-english ;
     skos:definition "Relates a math:ChainComplex to the math:BoundaryOperator whose degree-minus-one maps assemble it — the ∂ of the complex. Domain math:ChainComplex, range math:BoundaryOperator (stated in prose). The reflected form math:chainBoundaryRel grounds the square-zero law in the complex's own boundary operator, so ∂∘∂ = 0 predicates over the operator the complex actually carries rather than a free-floating ∂."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -10483,7 +10522,7 @@ math:coboundaryAdjoint
 math:adjointIncidence
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "adjoint incidence"@x-gmeow-english ;
-    skos:definition "Relates a boundary math:CellIncidence (a signed entry [∂c : a] = s of the boundary matrix) to the coboundary math:CellIncidence that is its transpose entry ([δa : c] = s), the two endpoints swapped and the sign preserved. Domain and range math:CellIncidence (stated in prose). The adjunction δ = ∂* requires the two signs to be EQUAL; a linked pair whose signs disagree witnesses a broken adjunction (math:BrokenBoundaryCoboundaryAdjunction), enforced by math:boundaryCoboundaryAdjunctionLaw."@x-gmeow-english ;
+    skos:definition "Links a boundary math:CellIncidence for a coface c and its face a to the coboundary math:CellIncidence for the transpose matrix entry. Both records name c through math:incidenceCoface and a through math:incidenceFace. Boundary maps from c to a, and coboundary maps from a to c in the dual bases. The two entries have equal math:incidenceSign values by math:boundaryCoboundaryAdjunctionLaw."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:recoversHomology
@@ -10508,7 +10547,7 @@ math:chainBoundaryRel
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "chainBoundary(K,∂) ⟺ ∂ is the boundary operator of chain complex K"@x-gmeow-english ;
     skos:scopeNote "Use math:chainBoundaryRel only as the relation of an atom in a law that quantifies over boundary operators. A plain statement about one complex uses math:chainBoundary."@x-gmeow-english ;
-    skos:example "The focus is the atom whose relation is math:chainBoundaryRel. For the filled triangle exf:t1, with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0) and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0, the chain complex exf:K has the boundary operator exf:dK, a math:BoundaryOperator, which sends exf:t1 to exf:e01 + exf:e12 + exf:e20. The atom with arguments exf:K and exf:dK holds. For the hollow triangle's complex exf:H, whose boundary operator is exf:dH, the atom with arguments exf:K and exf:dH fails."@x-gmeow-english ;
+    skos:example "The triangle exf:t1 has math:orientation math:positivelyOriented relative to the vertex order (exf:v0, exf:v1, exf:v2). The focus is the atom whose relation is math:chainBoundaryRel. For the filled triangle exf:t1, with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0) and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0, the chain complex exf:K has the boundary operator exf:dK, a math:BoundaryOperator, which sends exf:t1 to exf:e01 + exf:e12 + exf:e20. The atom with arguments exf:K and exf:dK holds. For the hollow triangle's complex exf:H, whose boundary operator is exf:dH, the atom with arguments exf:K and exf:dH fails."@x-gmeow-english ;
     rdfs:seeAlso math:chainBoundary ;
     skos:definition "The HiLog reflection of math:chainBoundary as a binary relation individual, so the boundary-square-zero law can ground itself in the complex's own boundary operator inside a logic:Formula atom: chainBoundary(K,∂) holds exactly when ∂ is the math:BoundaryOperator of the math:ChainComplex K. Reflects the existing math:chainBoundary declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
@@ -10595,7 +10634,7 @@ math:boundarySquareZeroLaw
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "boundary square zero: the two intermediate faces of a codim-2 diamond cancel (∂∘∂ = 0)"@x-gmeow-english ;
     skos:scopeNote "Use math:boundarySquareZeroLaw to state that two successive boundary operators compose to zero on a math:ChainComplex. Choose math:coboundarySquareZeroLaw for the dual law on a math:CochainComplex. Do not use it to check face existence: math:BoundarySquareZeroConstraint does that."@x-gmeow-english ;
-    skos:example "In the math:CellComplex exf:P, whose cells are the filled triangle exf:t1 and its edges and vertices (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), the math:ChainComplex exf:K is built from those cells, and exf:K math:chainBoundary exf:dK, where exf:dK is its math:BoundaryOperator. The filled triangle exf:t1 is a 2-cell with math:cellDimension exf:n2, a math:NaturalNumber with value 2; the edges exf:e01, exf:e12 and exf:e20 are 1-cells with math:cellDimension exf:n1, a math:NaturalNumber with value 1; and the vertices exf:v0, exf:v1 and exf:v2 are 0-cells with math:cellDimension exf:n0, a math:NaturalNumber with value 0. Applying exf:dK twice gives exf:dK(exf:dK exf:t1) = exf:dK(exf:e01 + exf:e12 + exf:e20) = (exf:v1 − exf:v0) + (exf:v2 − exf:v1) + (exf:v0 − exf:v2) = 0. The focus is exf:t1."@x-gmeow-english ;
+    skos:example "The triangle exf:t1 has math:orientation math:positivelyOriented relative to the vertex order (exf:v0, exf:v1, exf:v2). In the math:CellComplex exf:P, whose cells are the filled triangle exf:t1 and its edges and vertices (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), the math:ChainComplex exf:K is built from those cells, and exf:K math:chainBoundary exf:dK, where exf:dK is its math:BoundaryOperator. The filled triangle exf:t1 is a 2-cell with math:cellDimension exf:n2, a math:NaturalNumber with value 2; the edges exf:e01, exf:e12 and exf:e20 are 1-cells with math:cellDimension exf:n1, a math:NaturalNumber with value 1; and the vertices exf:v0, exf:v1 and exf:v2 are 0-cells with math:cellDimension exf:n0, a math:NaturalNumber with value 0. Applying exf:dK twice gives exf:dK(exf:dK exf:t1) = exf:dK(exf:e01 + exf:e12 + exf:e20) = (exf:v1 − exf:v0) + (exf:v2 − exf:v1) + (exf:v0 − exf:v2) = 0. The focus is exf:t1."@x-gmeow-english ;
     skos:definition "The defining law of a math:ChainComplex and its math:BoundaryOperator as a universally-quantified first-order logic:Formula over the reified incidence signature: for a chain complex K with boundary operator ∂, if c has codimension-1 faces b and b′ each having a as a codimension-1 face, and the two composition sign products are opposite, then b and b′ are a cancelling pair — the fixed-point-free involution pairing the two intermediate faces of the codimension-2 diamond, which makes ∂∘∂ vanish. math: expresses the law; logic: owns reasoning over it. SCOPED to regular/simplicial complexes: a codimension-2 pair has exactly two intermediate faces there (the diamond lemma), so the local involution is a theorem; on a general CW complex the exact vanishing is the finite signed SUM Σ_b [c:b][b:a] = 0 enforced per-instance by math:GeneralBoundarySquareZeroConstraint, and the universal class law is the honest higher-order boundary math:cellBoundarySumBoundary. A sibling of math:filtrationMonotonicityLaw in the same first-order style; Horn-derivable, so the native reasoningLogic lane derives its math:cancellingPairRel consequent over a concrete triangle."@x-gmeow-english ;
     logic:quantifiedVariable
         [ logic:termIndex 0 ; logic:termVariable "K" ] ,
@@ -10672,7 +10711,7 @@ math:cbszImpl a logic:Formula ;
 math:cbszAnte a logic:Formula ;
     logic:and math:cbszA1 , math:cbszA2 , math:cbszA3 , math:cbszA4 , math:cbszA5 , math:cbszA6 .
 
-math:cbszA1 a logic:Formula ; logic:relation math:chainBoundaryRel ;
+math:cbszA1 a logic:Formula ; logic:relation math:cochainCoboundary ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "L" ] , [ logic:termIndex 1 ; logic:termVariable "dd" ] .
 math:cbszA2 a logic:Formula ; logic:relation math:cofaceRel ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "a" ] , [ logic:termIndex 1 ; logic:termVariable "b" ] .
@@ -10698,7 +10737,7 @@ math:boundaryCoboundaryAdjunctionLaw
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "adjunction: the coboundary is the transpose of the boundary (δ = ∂*)"@x-gmeow-english ;
     skos:scopeNote "Use math:boundaryCoboundaryAdjunctionLaw to state the sign equality as a first-order law. Choose math:BoundaryCoboundaryAdjunctionConstraint to check it on closed-world data, which reports each incidence joined by math:adjointIncidence whose signs differ. Do not use it for whole operators: math:coboundaryAdjoint states that they are transposes of one another."@x-gmeow-english ;
-    skos:example "In the filled triangle exf:t1, with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0), and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0, the boundary of exf:t1 is exf:e01 + exf:e12 + exf:e20. The focus is exf:i, a math:CellIncidence recording that the face exf:v0 of exf:e01 has sign −1, because the boundary of exf:e01 is exf:v1 − exf:v0. The math:CellIncidence exf:j is the transpose of exf:i (exf:i math:adjointIncidence exf:j) and records the coface exf:e01 of exf:v0 with sign −1 too, so math:boundaryCoboundaryAdjunctionLaw holds. If exf:j recorded +1, the pair would be a math:BrokenBoundaryCoboundaryAdjunction."@x-gmeow-english ;
+    skos:example "The edge exf:e01 is oriented from exf:v0 to exf:v1, so its boundary is exf:v1 − exf:v0. The boundary incidence exf:i names exf:e01 through math:incidenceCoface and exf:v0 through math:incidenceFace, with sign −1. The linked coboundary incidence exf:j names that same coface and face. It records the coefficient of the dual edge in the coboundary of the dual vertex, also −1. A sign of +1 on exf:j would violate the adjunction."@x-gmeow-english ;
     skos:definition "The defining law of the boundary/coboundary adjunction as a universally-quantified first-order logic:Formula over the reified incidence-sign signature: if a coboundary incidence j is the transpose (math:adjointIncidence) of a boundary incidence i, then the two carry the SAME ±1 sign — the entry [δa:c] equals the entry [∂c:a]. This is δ = ∂*, the adjunction the math:HodgeLaplacian L = δδ* + δ*δ is built on; a linked transpose pair whose signs disagree witnesses a broken adjunction (math:BrokenBoundaryCoboundaryAdjunction). math: expresses the law; logic: owns reasoning over it; a sibling of math:continuityLaw in the same first-order style."@x-gmeow-english ;
     logic:quantifiedVariable
         [ logic:termIndex 0 ; logic:termVariable "i" ] ,
@@ -16473,7 +16512,7 @@ math:GeneralBoundarySquareZeroConstraint
     a logic:JoinAggregateConstraint ;
     rdfs:label "General boundary square-zero constraint (finite signed sum over CW cells)"@x-gmeow-english ;
     skos:scopeNote "Use math:GeneralBoundarySquareZeroConstraint to check the exact arithmetic of the law on any complex whose math:CellIncidence records carry math:incidenceSign values, simplicial or not. Choose math:BoundarySquareZeroConstraint when only face existence is checked. Do not use it on incidences that record no sign values: it has no values to add."@x-gmeow-english ;
-    skos:example "In the filled triangle exf:t1 of the complex exf:S (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), with each math:CellIncidence recording its math:incidenceSign, take the focus pair (exf:t1, exf:v0). The intermediate cells are exf:e01 and exf:e20. The incidence of exf:t1 on exf:e01 has sign +1, and the incidence of exf:e01 on exf:v0 has sign −1, because the boundary of exf:e01 is exf:v1 − exf:v0. The incidence of exf:t1 on exf:e20 has sign +1, and the incidence of exf:e20 on exf:v0 has sign +1, because the boundary of exf:e20 is exf:v0 − exf:v2. The sum is (+1)(−1) + (+1)(+1) = 0."@x-gmeow-english ;
+    skos:example "The triangle exf:t1 has math:orientation math:positivelyOriented relative to the vertex order (exf:v0, exf:v1, exf:v2). In the filled triangle exf:t1 of the complex exf:S (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), with each math:CellIncidence recording its math:incidenceSign, take the focus pair (exf:t1, exf:v0). The intermediate cells are exf:e01 and exf:e20. The incidence of exf:t1 on exf:e01 has sign +1, and the incidence of exf:e01 on exf:v0 has sign −1, because the boundary of exf:e01 is exf:v1 − exf:v0. The incidence of exf:t1 on exf:e20 has sign +1, and the incidence of exf:e20 on exf:v0 has sign +1, because the boundary of exf:e20 is exf:v0 − exf:v2. The sum is (+1)(−1) + (+1)(+1) = 0."@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     skos:definition "The general-CW executable form of ∂∘∂ = 0: for every codimension-2 pair (coface c, far-face a), the finite signed sum Σ_b [c:b]·[b:a] of incidence-sign products over the intermediate cells b must be 0. Authored as a logic:JoinAggregateConstraint over a two-leg math:CellIncidence join (c → b → a), aggregating the exact xsd:integer math:incidenceSign product with SUM grouped by (c, a) and the invariant = 0; a group whose signed sum is non-zero breaks ∂∘∂ = 0 (math:BrokenBoundarySquareZero). Unlike math:BoundarySquareZeroConstraint (the regular/simplicial diamond), this makes NO two-intermediate assumption and so is the correct conformance check on a general CW complex; the universal class law is the honest boundary math:cellBoundarySumBoundary."@x-gmeow-english ;
@@ -16497,8 +16536,8 @@ math:BoundaryCoboundaryAdjunctionConstraint
     a logic:Constraint ;
     rdfs:label "Boundary/coboundary adjunction constraint (δ = ∂*)"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    skos:scopeNote "The check compares signs only. It requires that a coboundary incidence be the transpose of its boundary incidence and does not test the values of any particular cochain."@x-gmeow-english ;
-    skos:example "A boundary incidence with sign +1 from an edge to a vertex must have a coboundary incidence with sign +1 from that vertex to that edge."@x-gmeow-english ;
+    skos:scopeNote "The check compares the signs of records linked by math:adjointIncidence. A declared transpose pair uses the same coface and face on both records. The check assumes that pairing and compares their math:incidenceSign values."@x-gmeow-english ;
+    skos:example "A boundary incidence of sign +1 on a vertex of an edge and its coboundary transpose name that edge as coface and that vertex as face. Both incidences carry sign +1."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     skos:definition "A closed-world integrity constraint enforcing the boundary/coboundary adjunction δ = ∂* at the sign level: a boundary math:CellIncidence and its transpose coboundary math:CellIncidence (linked by math:adjointIncidence) must carry the SAME ±1 math:incidenceSign — the transpose entry equals the original. A linked transpose pair whose signs disagree witnesses a broken adjunction (math:BrokenBoundaryCoboundaryAdjunction), the failure the math:HodgeLaplacian L = δδ* + δ*δ cannot tolerate. The machine law is math:boundaryCoboundaryAdjunctionLaw."@x-gmeow-english ;
     logic:formalizes math:AdjunctionSignShape ;

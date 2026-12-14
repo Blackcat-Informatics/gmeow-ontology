@@ -27,7 +27,7 @@ fn receipt(
                     SourceOccurrencePosition::Object,
                 ]
                 .map(|position| SourceNodeBinding {
-                    original: node,
+                    original: node.into(),
                     canonical: node,
                     position,
                 })

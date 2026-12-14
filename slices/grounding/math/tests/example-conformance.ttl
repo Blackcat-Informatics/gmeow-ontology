@@ -882,7 +882,7 @@ ex:ecEmbeddingMissingModel a gmeow:ExampleConformance ;
 ex:ecPersistenceCalibratedEmbedding a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/conformance-fixtures/persistence-calibrated-embedding.ttl" ;
     gmeow:expectedOutcome gmeow:conforms ;
-    gmeow:conformanceRationale "A math:Filtration over an embedded image declaring four math:FiltrationStages (each with a math:filtrationThreshold math:Quantity and a math:TopologicalSpace math:stageStructure, nested under math:subsetOf), two math:PersistenceLifetimes exercising both a finite math:diesAt and math:diesAt math:PositiveInfinity, and a math:StabilityCalibrationRecord naming its math:calibrationEvidence, math:persistenceDerivedCredence, and math:bottleneckStabilityTheorem, with the credence landing as logic:confidence on a math:ResidualInterpretationClaim — satisfies math:FiltrationShape, math:FiltrationStageShape, math:PersistenceLifetimeShape, math:StabilityCalibrationRecordShape, math:EmbeddingShape, math:ResidualInterpretationClaimShape, and the inherited math:AlgebraicStructureShape frames, and validates with no findings." .
+    gmeow:conformanceRationale "A math:Filtration over an embedded image declares four stages with a threshold and a topological structure. Each structure has a point set, and the fixture asserts a math:subsetOf chain between those sets. The math:PersistenceLifetime records exercise finite death and math:PositiveInfinity. A math:StabilityCalibrationRecord warrants the logic:confidence on the residual claim. The fixture satisfies the filtration, carrier, lifetime, calibration, embedding, and residual claim frames." .
 
 ex:ecFiltrationNoStages a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/filtration-no-stages.ttl" ;
@@ -892,6 +892,22 @@ ex:ecFiltrationNoStages a gmeow:ExampleConformance ;
     gmeow:expectedSourceShape math:Filtration-shape ;
     gmeow:expectedSoleFinding true ;
     gmeow:conformanceRationale "The counter-example is a math:Filtration naming its ambient object and index kind but declaring no math:hasFiltrationStage (sh:minCount 1 on math:FiltrationShape); a filtration with no stages is ill-formed, so validation MUST emit shacl.MinCountConstraintComponent and NO other finding (math:UnderspecifiedFiltration)." .
+
+ex:ecFiltrationStageNoCarrier a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/filtration-stage-no-carrier.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape math:FiltrationStageCarrierConstraintProceduralConstraintShape ;
+    gmeow:expectedSoleFinding true ;
+    gmeow:conformanceRationale "A scalar filtration names two stages with thresholds and structures. Only the first structure names its point set. The carrier obligation applies to each stage, so the second stage produces the sole finding." .
+
+ex:ecTopologicalSpaceTwoCarriers a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/topological-space-two-carriers.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.MaxCountConstraintComponent" ;
+    gmeow:expectedSourceShape math:TopologicalSpace-shape ;
+    gmeow:expectedSoleFinding true ;
+    gmeow:conformanceRationale "A topological space supplies two distinct math:Set values as its carrier. The space has one fixed point set, so the maximum count yields one finding even outside a scalar filtration." .
 
 ex:ecStageNoIndex a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/filtration-stage-no-index.ttl" ;
