@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix ex:    <http://example.org/math/filtration/> .
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix math:  <https://blackcatinformatics.ca/math/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# One scalar stage has a carrier. A second stage without one still fails.
+ex:filtration a math:Filtration ;
+    math:filtrationAmbient ex:ambient ;
+    math:filtrationIndexKind math:lengthDimension ;
+    math:hasFiltrationStage ex:initial , ex:later .
+ex:ambient a math:MathematicalObject .
+
+ex:initial a math:FiltrationStage ;
+    math:filtrationThreshold ex:initialThreshold ;
+    math:stageStructure ex:initialSpace .
+ex:later a math:FiltrationStage ;
+    math:filtrationThreshold ex:laterThreshold ;
+    math:stageStructure ex:laterSpace .
+
+ex:initialThreshold a math:Quantity ;
+    math:quantityValue "0.2"^^xsd:decimal ;
+    math:hasDimension math:lengthDimension ;
+    gmeow:unit ex:scaleUnit ;
+    gmeow:hasReferenceFrame gmeow:referenceFrameLatentVectorSpace .
+ex:laterThreshold a math:Quantity ;
+    math:quantityValue "0.4"^^xsd:decimal ;
+    math:hasDimension math:lengthDimension ;
+    gmeow:unit ex:scaleUnit ;
+    gmeow:hasReferenceFrame gmeow:referenceFrameLatentVectorSpace .
+
+ex:initialSpace a math:TopologicalSpace ;
+    math:topologicalCarrier ex:points .
+ex:points a math:Set .
+ex:laterSpace a math:TopologicalSpace .

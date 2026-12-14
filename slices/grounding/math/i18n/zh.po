@@ -19062,6 +19062,22 @@ msgctxt "https://blackcatinformatics.ca/math/latentDimensionOf|http://www.w3.org
 msgid "latent dimension of"
 msgstr "的潜在维数"
 
+msgctxt "https://blackcatinformatics.ca/math/topologicalCarrier|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "topological carrier"
+msgstr "拓扑空间的底集"
+
+msgctxt "https://blackcatinformatics.ca/math/topologicalCarrier|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a topological space (X, τ) to its set X of points. A space may disclose at most one carrier."
+msgstr "将拓扑空间 (X, τ) 关联到其点集 X。一个空间最多声明一个底集。"
+
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "filtration stage carrier constraint"
+msgstr "滤过阶段底集约束"
+
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every stage structure reached from a math:Filtration must name a math:Set through math:topologicalCarrier."
+msgstr "由 math:Filtration 引用的每个阶段结构都必须通过 math:topologicalCarrier 指定一个 math:Set。"
+
 msgctxt "https://blackcatinformatics.ca/math/Filtration|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Filtration"
 msgstr "滤过"
@@ -19162,29 +19178,13 @@ msgctxt "https://blackcatinformatics.ca/math/stabilityGuarantee|http://www.w3.or
 msgid "stability guarantee"
 msgstr "稳定性保证"
 
-msgctxt "https://blackcatinformatics.ca/math/hasFiltrationStageRel|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "hasStage(K,s) ⟺ s is a stage of filtration K"
-msgstr "hasStage(K,s) ⟺ s 是滤过 K 的一个阶段"
-
-msgctxt "https://blackcatinformatics.ca/math/filtrationThresholdRel|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "thresholdOf(s,e) ⟺ stage s sits at threshold e"
-msgstr "thresholdOf(s,e) ⟺ 阶段 s 位于阈值 e"
-
-msgctxt "https://blackcatinformatics.ca/math/stageStructureRel|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "structureOf(s,A) ⟺ stage s carries substructure A"
-msgstr "structureOf(s,A) ⟺ 阶段 s 携带子结构 A"
-
 msgctxt "https://blackcatinformatics.ca/math/thresholdOrderRel|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "leq(e1,e2) ⟺ ε₁ ≤ ε₂ on the index"
 msgstr "leq(e1,e2) ⟺ 在指标上 ε₁ ≤ ε₂"
 
-msgctxt "https://blackcatinformatics.ca/math/subsetRel|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "subset(A,B) ⟺ A ⊆ B"
-msgstr "subset(A,B) ⟺ A ⊆ B（子集）"
-
 msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "filtration monotonicity: a smaller threshold's structure is contained in a larger one's"
-msgstr "滤过单调性：较小阈值的结构包含于较大阈值的结构之中"
+msgid "filtration monotonicity of point sets"
+msgstr "滤过点集的单调性"
 
 msgctxt "https://blackcatinformatics.ca/math/TensorComputationGraph|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Tensor Computation Graph"
@@ -21087,12 +21087,12 @@ msgid "Relates a math:EmbeddingDimension to the math:LatentSpace it is an axis o
 msgstr "将 math:EmbeddingDimension 关联到以它为一个坐标轴的 math:LatentSpace。定义域为 math:EmbeddingDimension，值域为 math:LatentSpace（以行文陈述）。命名一个维度所属的潜空间；其含义仍是由某一视点持有的断言。"
 
 msgctxt "https://blackcatinformatics.ca/math/Filtration|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A filtration (Kε): a monotone family of substructures of an ambient object indexed by a real-valued threshold ε, such that a smaller threshold's structure is contained in a larger one's — for thresholds ε₁ ≤ ε₂ the stage at ε₁ satisfies Kε₁ math:subsetOf Kε₂ (the containment is the EXISTING transitive math:subsetOf, not a new order relation). A subclass of math:MathematicalObject. It names the object it filters through math:filtrationAmbient, the index quantity kind through math:filtrationIndexKind (the dimension the threshold ε ranges over — a distance/scale/density), and its stages through math:hasFiltrationStage, each a math:FiltrationStage pairing a threshold with the substructure present at it. The nesting law that ε₁ ≤ ε₂ entails containment is authored as the first-order logic:Formula math:filtrationMonotonicityLaw; the SHACL gate enforces only the structural presence of stages (a filtration naming no stage, or a stage missing its threshold or structure, is ill-formed, math:UnderspecifiedFiltration). The persistence of a feature across a filtration is a math:PersistenceLifetime."
-msgstr "滤过（Kε）：由实值阈值 ε 索引的、环境对象的子结构的单调族，使较小阈值处的结构包含于较大阈值处的结构之中——对阈值 ε₁ ≤ ε₂，ε₁ 处的阶段满足 Kε₁ math:subsetOf Kε₂（包含关系是已有的传递关系 math:subsetOf，而不是新的序关系）。是 math:MathematicalObject 的子类。它通过 math:filtrationAmbient 命名所滤过的对象，通过 math:filtrationIndexKind 命名指标量种类（阈值 ε 所取值的量纲——距离、尺度或密度），并通过 math:hasFiltrationStage 命名其各阶段，每个阶段是一个 math:FiltrationStage，将阈值与该阈值处存在的子结构配对。ε₁ ≤ ε₂ 蕴含包含关系的嵌套定律被写成一阶 logic:Formula math:filtrationMonotonicityLaw；SHACL 门禁只强制检查各阶段在结构上存在（不命名任何阶段的滤过，或缺少阈值或结构的阶段，属于不良构造，math:UnderspecifiedFiltration）。特征在滤过中的持续性是一个 math:PersistenceLifetime。"
+msgid "A monotone family of topological structures of an ambient object indexed by a real-valued threshold. Each math:hasFiltrationStage pairs a math:filtrationThreshold with a math:stageStructure whose math:topologicalCarrier supplies its set of points. For thresholds ε₁ ≤ ε₂ the carrier at ε₁ is a math:subsetOf the carrier at ε₂, by math:filtrationMonotonicityLaw. The filtration can name its ambient object through math:filtrationAmbient and its index quantity kind through math:filtrationIndexKind. The persistence of a feature across a filtration is a math:PersistenceLifetime."
+msgstr "由实值阈值索引的环境对象的单调拓扑结构族。每个 math:hasFiltrationStage 将 math:filtrationThreshold 与 math:stageStructure 配对，后者通过 math:topologicalCarrier 给出点集。当 ε₁ ≤ ε₂ 时，根据 math:filtrationMonotonicityLaw，阈值 ε₁ 处的底集是阈值 ε₂ 处底集的 math:subsetOf。滤过可通过 math:filtrationAmbient 指定环境对象，通过 math:filtrationIndexKind 指定索引的量种类。特征在滤过中的持续区间是一个 math:PersistenceLifetime。"
 
 msgctxt "https://blackcatinformatics.ca/math/FiltrationStage|http://www.w3.org/2004/02/skos/core#definition"
-msgid "One stage of a math:Filtration: an (index, substructure) cell naming the index it sits at and the substructure present there through math:stageStructure (a math:TopologicalSpace — the sub-space Kε of the ambient object at that index). The index is the real-valued threshold ε through math:filtrationThreshold (a math:Quantity) for a one-parameter math:Filtration, OR a math:multiIndex tuple for a math:MultiparameterFiltration whose stages sit in a parameter poset INSTEAD of on a single real line — a stage carries one XOR the other. A subclass of math:MathematicalObject; a filtration names its stages through math:hasFiltrationStage. Stages are ordered by their thresholds, and the monotonicity law math:filtrationMonotonicityLaw requires the structure at a lower threshold to be a math:subsetOf the structure at a higher one. A stage missing its structure, or naming NEITHER a math:filtrationThreshold nor a math:multiIndex (it sits at no index at all), is ill-formed (math:UnderspecifiedFiltration; the threshold-or-multi-index obligation is math:StageIndexPresenceConstraint)."
-msgstr "math:Filtration 的一个阶段：一个（指标，子结构）单元，命名其所处的指标，并通过 math:stageStructure 命名该指标处存在的子结构（一个 math:TopologicalSpace——环境对象在该指标处的子空间 Kε）。对单参数 math:Filtration，指标是通过 math:filtrationThreshold（一个 math:Quantity）给出的实值阈值 ε；对 math:MultiparameterFiltration，指标是 math:multiIndex 元组，其各阶段位于参数偏序集中，而不是位于单一实直线上——一个阶段二者择一地带有其一。是 math:MathematicalObject 的子类；滤过通过 math:hasFiltrationStage 命名其各阶段。各阶段按其阈值排序，单调性定律 math:filtrationMonotonicityLaw 要求较低阈值处的结构是较高阈值处结构的 math:subsetOf。缺少结构的阶段，或既不命名 math:filtrationThreshold 也不命名 math:multiIndex 的阶段（它不处于任何指标），属于不良构造（math:UnderspecifiedFiltration；阈值或多重指标的义务是 math:StageIndexPresenceConstraint）。"
+msgid "One stage of a filtration, pairing an index with the math:TopologicalSpace named by math:stageStructure. A one-parameter math:Filtration uses a math:filtrationThreshold, and a math:MultiparameterFiltration uses a math:multiIndex tuple. The stage carries one index form, and math:StageIndexPresenceConstraint requires its presence. The structure of a stage in a math:Filtration supplies a point set through math:topologicalCarrier for math:filtrationMonotonicityLaw."
+msgstr "滤过的一个阶段，将一个指标与 math:stageStructure 指定的 math:TopologicalSpace 配对。单参数 math:Filtration 使用 math:filtrationThreshold，多参数 math:MultiparameterFiltration 使用 math:multiIndex 元组。每个阶段使用一种指标形式，math:StageIndexPresenceConstraint 要求提供指标。math:Filtration 的阶段结构通过 math:topologicalCarrier 为 math:filtrationMonotonicityLaw 提供点集。"
 
 msgctxt "https://blackcatinformatics.ca/math/PersistenceLifetime|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The birth–death interval of one homology class tracked through a filtration. A record declares exactly one math:Filtration through math:overFiltration and exactly one feature represented by a math:HomologyGroup generator through math:persistenceFeature. It declares exactly one birth threshold through math:bornAt and exactly one death value through math:diesAt. An essential feature uses math:PositiveInfinity as its death. For finite endpoints, the persistence value is the death threshold minus the birth threshold."
@@ -21123,8 +21123,8 @@ msgid "The bottleneck stability theorem for persistence diagrams (Cohen-Steiner�
 msgstr "持续图的瓶颈稳定性定理（Cohen-Steiner–Edelsbrunner–Harer 2007）：对同一拓扑空间上的驯顺实值函数 f、g，二者持续图之间的瓶颈距离以函数的上确界范数距离为界——d_B(Dgm(f), Dgm(g)) ≤ ‖f − g‖_∞——即持续图映射是 1-利普希茨的。是在 math:computationalTopologyTheory 之下持有（math:roleInTheory）、并由已发表证明担保（math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007）的 math:Theorem，因此其定理身份是相对于理论的、有担保的角色，而不是从类型读出的真值位。推论（予以保留，并由对两个独立受界端点的三角不等式保证其正确）：在这样的扰动下，单个特征的持续值（死亡 − 诞生）至多变动 2‖f − g‖_∞，因为 |Δ诞生| ≤ ‖f − g‖_∞ 且 |Δ死亡| ≤ ‖f − g‖_∞ 给出 |Δ(死亡 − 诞生)| ≤ 2‖f − g‖_∞。这是 math:StabilityCalibrationRecord 通过 math:stabilityGuarantee 引用以担保 math:persistenceDerivedCredence 的保证。（此处不断言任何 Wasserstein 距离界：持续图的 Wasserstein 稳定性需要额外的驯顺性/有限性假设，而本陈述并未验证这些假设，故有意略去。）"
 
 msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedFiltration|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The failure raised when a math:Filtration or one of its stages is not structurally complete: a filtration declaring no math:hasFiltrationStage, a math:FiltrationStage missing its math:stageStructure, or a stage naming NEITHER a math:filtrationThreshold nor a math:multiIndex (it sits at no index at all — the threshold-or-multi-index disjunction is math:StageIndexPresenceConstraint). A filtration is a family of substructures indexed by a threshold or a multi-index; one without stages, or a stage that names neither where it sits nor what is present there, is ill-formed. This gate enforces STRUCTURAL PRESENCE only — the monotonicity of the family (ε₁ ≤ ε₂ ⇒ containment) is carried by the first-order law math:filtrationMonotonicityLaw, not by this SHACL gate."
-msgstr "当 math:Filtration 或其某个阶段在结构上不完整时引发的失败：滤过未声明任何 math:hasFiltrationStage，math:FiltrationStage 缺少其 math:stageStructure，或阶段既不命名 math:filtrationThreshold 也不命名 math:multiIndex（它不处于任何指标——阈值或多重指标的析取是 math:StageIndexPresenceConstraint）。滤过是由阈值或多重指标索引的子结构族；没有阶段的滤过，或既不命名其所处位置也不命名其中存在何物的阶段，属于不良构造。该门禁只强制检查结构上的存在性——族的单调性（ε₁ ≤ ε₂ ⇒ 包含）由一阶定律 math:filtrationMonotonicityLaw 承载，而不是由该 SHACL 门禁承载。"
+msgid "The failure raised when a math:Filtration declares no stage, when a math:FiltrationStage omits its structure or both index forms, or when the structure of a stage in a math:Filtration lacks a math:topologicalCarrier that is a math:Set."
+msgstr "当 math:Filtration 未声明任何阶段、math:FiltrationStage 缺少结构或两种指标均缺失，或 math:Filtration 的阶段结构缺少类型为 math:Set 的 math:topologicalCarrier 时报告的错误。"
 
 msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedPersistenceLifetime|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The failure raised when a math:PersistenceLifetime omits a required component or supplies more than one value for it. The required components are math:overFiltration, math:persistenceFeature, math:bornAt and math:diesAt. A death value must be a named resource, with math:PositiveInfinity naming the death of an essential feature."
@@ -21147,8 +21147,8 @@ msgid "Relates a math:FiltrationStage to the real-valued threshold ε it sits at
 msgstr "将 math:FiltrationStage 关联到其所处的实值阈值 ε——滤过中单参数阶段的指标值。定义域为 math:FiltrationStage，值域为 math:Quantity（以行文陈述）。单参数阶段至多命名一个；math:MultiparameterFiltration 的各阶段改为带有 math:multiIndex 元组，因此阈值并非无条件必需——既不命名阈值也不命名 math:multiIndex 的阶段属于不良构造（通过 math:StageIndexPresenceConstraint 触发 math:UnderspecifiedFiltration）。单调性定律 math:filtrationMonotonicityLaw 按此阈值对单参数阶段排序。"
 
 msgctxt "https://blackcatinformatics.ca/math/stageStructure|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a math:FiltrationStage to the substructure present at its threshold — the sub-space Kε of the filtered object at ε. Domain math:FiltrationStage, range math:TopologicalSpace (stated in prose). Every stage names exactly one; a stage without its structure is ill-formed (math:UnderspecifiedFiltration). The structure at a lower threshold is a math:subsetOf the structure at a higher one (math:filtrationMonotonicityLaw)."
-msgstr "将 math:FiltrationStage 关联到其阈值处存在的子结构——被滤过对象在 ε 处的子空间 Kε。定义域为 math:FiltrationStage，值域为 math:TopologicalSpace（以行文陈述）。每个阶段恰好命名一个；缺少结构的阶段属于不良构造（math:UnderspecifiedFiltration）。较低阈值处的结构是较高阈值处结构的 math:subsetOf（math:filtrationMonotonicityLaw）。"
+msgid "Relates a math:FiltrationStage to the math:TopologicalSpace present at that stage's index. Every stage names exactly one structure. For stages of a math:Filtration, math:filtrationMonotonicityLaw compares the point sets of these spaces."
+msgstr "将 math:FiltrationStage 关联到其指标处的 math:TopologicalSpace。每个阶段恰好指定一个结构。对 math:Filtration 的各阶段，math:filtrationMonotonicityLaw 比较这些空间的点集。"
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexKind|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a math:Filtration to the quantity kind its threshold ε ranges over — the dimension of the index, such as a distance/scale (a math:Dimension) for a Vietoris–Rips or Čech filtration or a density for a sublevel-set filtration. Domain math:Filtration, range a math:Dimension or quantity kind (stated in prose). Names what the threshold measures, so two filtrations' thresholds are only comparable when their index kinds agree."
@@ -21186,29 +21186,13 @@ msgctxt "https://blackcatinformatics.ca/math/stabilityGuarantee|http://www.w3.or
 msgid "Relates a math:StabilityCalibrationRecord to the math:Theorem underwriting its calibration — the stability result bounding how far the persistence, and hence the derived credence, can move under a perturbation of the underlying function (math:bottleneckStabilityTheorem, the 1-Lipschitz bottleneck bound). Domain math:StabilityCalibrationRecord, range math:Theorem (stated in prose). The warrant that turns a persistence-derived credence from a heuristic into a bounded quantity; a record without it is ill-formed (math:UngroundedStabilityCalibration)."
 msgstr "将 math:StabilityCalibrationRecord 关联到支撑其校准的 math:Theorem——界定在底层函数受扰动时持续性、从而导出的可信度可能变动幅度的稳定性结果（math:bottleneckStabilityTheorem，即 1-利普希茨瓶颈界）。定义域为 math:StabilityCalibrationRecord，值域为 math:Theorem（以行文陈述）。使持续性推导的可信度由启发式变为有界量的担保；缺少它的记录属于不良构造（math:UngroundedStabilityCalibration）。"
 
-msgctxt "https://blackcatinformatics.ca/math/hasFiltrationStageRel|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The HiLog reflection of stage membership as a binary relation individual, so the filtration-monotonicity law can predicate 's is a stage of K' inside a logic:Formula atom. Reflects the existing math:hasFiltrationStage declaration (rdfs:seeAlso), minting no second relation."
-msgstr "将阶段隶属关系反射为二元关系个体的 HiLog 反射，使滤过单调性定律能够在 logic:Formula 原子内断言“s 是 K 的一个阶段”。反射已有的 math:hasFiltrationStage 声明（rdfs:seeAlso），不创建第二个关系。"
-
-msgctxt "https://blackcatinformatics.ca/math/filtrationThresholdRel|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The HiLog reflection of a stage's threshold as a binary relation individual, so the filtration-monotonicity law can predicate 'stage s sits at threshold e' inside a logic:Formula atom. Reflects the existing math:filtrationThreshold declaration (rdfs:seeAlso)."
-msgstr "将阶段的阈值反射为二元关系个体的 HiLog 反射，使滤过单调性定律能够在 logic:Formula 原子内断言“阶段 s 处于阈值 e”。反射已有的 math:filtrationThreshold 声明（rdfs:seeAlso）。"
-
-msgctxt "https://blackcatinformatics.ca/math/stageStructureRel|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The HiLog reflection of a stage's substructure as a binary relation individual, so the filtration-monotonicity law can predicate 'stage s carries substructure A' inside a logic:Formula atom. Reflects the existing math:stageStructure declaration (rdfs:seeAlso)."
-msgstr "将阶段的子结构反射为二元关系个体的 HiLog 反射，使滤过单调性定律能够在 logic:Formula 原子内断言“阶段 s 带有子结构 A”。反射已有的 math:stageStructure 声明（rdfs:seeAlso）。"
-
 msgctxt "https://blackcatinformatics.ca/math/thresholdOrderRel|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The threshold-order relation the filtration-monotonicity law quantifies over: leq(e1,e2) holds exactly when ε₁ ≤ ε₂ in the filtration's real-valued index. A binary HiLog relation individual over which the law states 'a smaller threshold's structure is contained in a larger one's'; no first-class asserted property is minted, because the order is the numeric order on the index quantity, a derived comparison rather than authored data."
-msgstr "滤过单调性定律所量化的阈值序关系：当且仅当在滤过的实值指标中 ε₁ ≤ ε₂ 时 leq(e1,e2) 成立。是一个二元 HiLog 关系个体，定律借此陈述“较小阈值处的结构包含于较大阈值处的结构之中”；不创建一等的断言属性，因为该序是指标量上的数值序，是导出的比较，而不是编写出的数据。"
-
-msgctxt "https://blackcatinformatics.ca/math/subsetRel|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The HiLog reflection of containment as a binary relation individual in the natural subset order, so the filtration-monotonicity law can state its consequent 'A ⊆ B' inside a logic:Formula atom. Reflects the existing transitive math:subsetOf declaration (rdfs:seeAlso), minting no second relation."
-msgstr "将包含关系反射为自然子集序下的二元关系个体的 HiLog 反射，使滤过单调性定律能够在 logic:Formula 原子内陈述其结论“A ⊆ B”。反射已有的传递声明 math:subsetOf（rdfs:seeAlso），不创建第二个关系。"
+msgid "The binary HiLog relation for the numeric order of threshold quantities in a math:Filtration. leq(e1,e2) holds exactly when ε₁ ≤ ε₂ in the filtration's real-valued index."
+msgstr "表示 math:Filtration 阈值量的数值顺序的 HiLog 二元关系。当且仅当滤过的实值索引中 ε₁ ≤ ε₂ 时，leq(e1,e2) 成立。"
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The defining law of a math:Filtration as a universally-quantified first-order logic:Formula over the reified stage/threshold/structure signature: for a filtration K with stages s₁ and s₂ at thresholds ε₁ and ε₂ carrying substructures A and B, if ε₁ ≤ ε₂ then A math:subsetOf B. math: expresses the law; logic: owns reasoning over it. It is the monotonicity a filtration carries — the family of substructures grows with the threshold — and it is the ordering content the structural presence gate (math:UnderspecifiedFiltration) cannot express, so it is authored as a real law rather than left implicit. A sibling of math:continuityLaw and math:connectednessLaw in the same first-order style."
-msgstr "math:Filtration 的定义性定律，写成在具体化的阶段/阈值/结构签名上全称量化的一阶 logic:Formula：对于阶段 s₁ 和 s₂ 分别处于阈值 ε₁ 与 ε₂、带有子结构 A 与 B 的滤过 K，若 ε₁ ≤ ε₂，则 A math:subsetOf B。math: 表达该定律；logic: 掌管围绕它的推理。这是滤过所带的单调性——子结构族随阈值增大而增长——也是结构存在性门禁（math:UnderspecifiedFiltration）无法表达的序内容，因此它被写成一条真正的定律，而不是隐含不言。与 math:continuityLaw 和 math:connectednessLaw 同属一阶风格的同级。"
+msgid "For any two stages of a math:Filtration at thresholds ε₁ ≤ ε₂, the math:topologicalCarrier of the first stage's structure is a math:subsetOf the carrier of the second stage's structure."
+msgstr "对于 math:Filtration 中阈值 ε₁ ≤ ε₂ 的任意两个阶段，第一个阶段结构的 math:topologicalCarrier 是第二个阶段结构的底集的 math:subsetOf。"
 
 msgctxt "https://blackcatinformatics.ca/math/TensorComputationGraph|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A neural network's forward pass AS a mathematical object: an expression graph whose nodes are math:ApplicationExpressions over tensor operators (math:matrixProduct, math:tensorContraction, math:AttentionOperation as a bilinear form), whose leaves are math:WeightTensors in a math:ParameterSpace, and whose structure is the architecture. A subclass of math:MathematicalObject naming its math:computationNode(s); it reuses the expression AST wholesale (the nodes are math:ApplicationExpression with indexed math:ArgumentSlot operands), so the application/slot gates apply unchanged. A graph declaring no computation node is ill-formed (math:MalformedTensorComputationGraph). The AI's reflection on this structure is carried at the logic: metalevel, not in math:."
@@ -25923,8 +25907,8 @@ msgid "It is a calculated record for one pair of generators. It proves anticommu
 msgstr "这是针对一对生成元的计算记录。它仅证明该对的反交换性，而不证明整个代数的反交换性。"
 
 msgctxt "https://blackcatinformatics.ca/math/Filtration|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "It is a monotone family indexed by a threshold, so a smaller threshold's structure sits inside a larger one's. Persistent homology reads it."
-msgstr "它是以阈值为索引的单调族，因此较小阈值的结构包含于较大阈值的结构之中。持久同调读取的正是这种族。"
+msgid "The point sets of its stages grow monotonically with the threshold. Persistent homology uses the stages and their topological structures."
+msgstr "各阶段的点集随阈值单调增长。持久同调使用这些阶段及其拓扑结构。"
 
 msgctxt "https://blackcatinformatics.ca/math/Conjecture|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "It is a projection of a statement with the conjecture role and carries no truth of its own. When the statement is proved, its role changes and this projection no longer applies."
@@ -26214,9 +26198,13 @@ msgctxt "https://blackcatinformatics.ca/math/bornAt|http://www.w3.org/2004/02/sk
 msgid "Choose math:bornAt for the filtration value where a feature enters, and math:diesAt for the value where it leaves. Do not swap the two when reading a persistence diagram, which writes birth first."
 msgstr "用 math:bornAt 表示特征进入滤过的值，用 math:diesAt 表示其离开的值。读持续性图时不要颠倒二者，图中的配对按出生在前、消亡在后书写。"
 
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStage|http://www.w3.org/2004/02/skos/core#example"
+msgid "In tests/conformance-fixtures/persistence-calibrated-embedding.ttl, ex:stageEps1 pairs threshold ex:eps1 with space ex:cx1. Its math:topologicalCarrier is the point set ex:points1."
+msgstr "在 tests/conformance-fixtures/persistence-calibrated-embedding.ttl 中，ex:stageEps1 将阈值 ex:eps1 与空间 ex:cx1 配对。该空间的 math:topologicalCarrier 是点集 ex:points1。"
+
 msgctxt "https://blackcatinformatics.ca/math/bornAt|http://www.w3.org/2004/02/skos/core#example"
-msgid "exf:q02, exf:q04 and exf:q09 are math:Quantity individuals, each with math:hasDimension math:lengthDimension, whose values are 2, 4 and 9 respectively. exf:F is a math:Filtration with math:hasFiltrationStage exf:s2, exf:s4 and exf:s9, which are math:FiltrationStage individuals with math:filtrationThreshold exf:q02, exf:q04 and exf:q09 respectively and with math:stageStructure exf:S2, exf:S4 and exf:S9 respectively, each a math:TopologicalSpace with exf:S2 contained in exf:S4 and exf:S4 contained in exf:S9. exf:h1 and exf:h2 are math:HomologyGroup generators of exf:F: exf:h1 is a hole that enters at exf:q02 and leaves at exf:q09, and exf:h2 is a hole that enters at exf:q04 and never leaves. The focus is exf:L1, a math:PersistenceLifetime with math:overFiltration exf:F, math:persistenceFeature exf:h1, math:bornAt exf:q02 and math:diesAt exf:q09, so birth comes first. A second lifetime exf:L2, a math:PersistenceLifetime, has math:overFiltration exf:F, math:persistenceFeature exf:h2, math:bornAt exf:q04 and math:diesAt math:PositiveInfinity."
-msgstr "exf:q02、exf:q04 和 exf:q09 是 math:Quantity 个体，各自具有 math:hasDimension math:lengthDimension，其取值分别为 2、4 和 9。exf:F 是一个 math:Filtration，具有 math:hasFiltrationStage exf:s2、exf:s4 和 exf:s9，它们是 math:FiltrationStage 个体，分别具有 math:filtrationThreshold exf:q02、exf:q04 和 exf:q09，以及 math:stageStructure exf:S2、exf:S4 和 exf:S9，各为一个 math:TopologicalSpace，其中 exf:S2 包含于 exf:S4，exf:S4 包含于 exf:S9。exf:h1 和 exf:h2 是 exf:F 的 math:HomologyGroup 生成元：exf:h1 是一个在 exf:q02 处出现、在 exf:q09 处消失的洞，exf:h2 是一个在 exf:q04 处出现且从不消失的洞。焦点是 exf:L1，一个 math:PersistenceLifetime，具有 math:overFiltration exf:F、math:persistenceFeature exf:h1、math:bornAt exf:q02 和 math:diesAt exf:q09，因此出生在先。第二个生命期 exf:L2（一个 math:PersistenceLifetime）具有 math:overFiltration exf:F、math:persistenceFeature exf:h2、math:bornAt exf:q04 和 math:diesAt math:PositiveInfinity。"
+msgid "exf:q02, exf:q04 and exf:q09 are math:Quantity individuals, each with math:hasDimension math:lengthDimension, whose values are 2, 4 and 9 respectively. exf:F is a math:Filtration with math:hasFiltrationStage exf:s2, exf:s4 and exf:s9, which are math:FiltrationStage individuals with math:filtrationThreshold exf:q02, exf:q04 and exf:q09 respectively and with math:stageStructure exf:S2, exf:S4 and exf:S9 respectively, each a math:TopologicalSpace. The three spaces name exf:P2, exf:P4 and exf:P9 respectively through math:topologicalCarrier. These carriers are math:Set individuals, with exf:P2 math:subsetOf exf:P4 and exf:P4 math:subsetOf exf:P9. exf:h1 and exf:h2 are math:HomologyGroup generators of exf:F: exf:h1 is a hole that enters at exf:q02 and leaves at exf:q09, and exf:h2 is a hole that enters at exf:q04 and never leaves. The focus is exf:L1, a math:PersistenceLifetime with math:overFiltration exf:F, math:persistenceFeature exf:h1, math:bornAt exf:q02 and math:diesAt exf:q09, so birth comes first. A second lifetime exf:L2, a math:PersistenceLifetime, has math:overFiltration exf:F, math:persistenceFeature exf:h2, math:bornAt exf:q04 and math:diesAt math:PositiveInfinity."
+msgstr "exf:q02、exf:q04 和 exf:q09 是 math:Quantity 个体，各自具有 math:hasDimension math:lengthDimension，其取值分别为 2、4 和 9。exf:F 是一个 math:Filtration，具有 math:hasFiltrationStage exf:s2、exf:s4 和 exf:s9，它们是 math:FiltrationStage 个体，分别具有 math:filtrationThreshold exf:q02、exf:q04 和 exf:q09，以及 math:stageStructure exf:S2、exf:S4 和 exf:S9，各为一个 math:TopologicalSpace。这三个空间通过 math:topologicalCarrier 分别指定 exf:P2、exf:P4 和 exf:P9。这些底集都是 math:Set 个体。exf:P2 是 exf:P4 的 math:subsetOf，exf:P4 是 exf:P9 的 math:subsetOf。exf:h1 和 exf:h2 是 exf:F 的 math:HomologyGroup 生成元：exf:h1 是一个在 exf:q02 处出现、在 exf:q09 处消失的洞，exf:h2 是一个在 exf:q04 处出现且从不消失的洞。焦点是 exf:L1，一个 math:PersistenceLifetime，具有 math:overFiltration exf:F、math:persistenceFeature exf:h1、math:bornAt exf:q02 和 math:diesAt exf:q09，因此出生在先。第二个生命期 exf:L2（一个 math:PersistenceLifetime）具有 math:overFiltration exf:F、math:persistenceFeature exf:h2、math:bornAt exf:q04 和 math:diesAt math:PositiveInfinity。"
 
 msgctxt "https://blackcatinformatics.ca/math/CoboundaryOperator|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Choose math:CoboundaryOperator for the map that raises degree on cochains. The chain-side map is math:BoundaryOperator, and math:coboundaryAdjoint links the two, so naming a coboundary where a boundary is meant breaks the pairing between them."
