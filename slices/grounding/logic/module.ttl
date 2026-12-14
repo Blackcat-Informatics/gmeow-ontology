@@ -25325,6 +25325,32 @@ logic:CompilerSourceBoundary
     skos:example "An unreadable source file fails before a theory is emitted."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox .
 
+logic:BloodPressureCorrespondenceRefusal
+    a logic:Class ;
+    logic:subClassOf logic:LogicConformanceFailure ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "Blood Pressure Correspondence Refusal"@x-gmeow-english ;
+    skos:definition "The operational refusal raised when the selected two-measurement Blutdruck correspondence cannot admit the template, source graph, Reference Model composition, edit or recovery witness it needs for the requested operation."@x-gmeow-english ;
+    skos:scopeNote "The refusal applies to the selected magnitude projection, recovery or edit. Clinical interpretation and external openEHR validation have independent requirements."@x-gmeow-english ;
+    skos:example "Recovery refuses a composition whose embedded witness binding differs from the binding computed from that composition and its Turtle complement."@x-gmeow-english ;
+    gmeow:useWhen "Use for a refusal issued by logic:BloodPressureCorrespondenceBoundary."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid attributing a failed clinical assessment or a failed external openEHR validation to this profile."@x-gmeow-english ;
+    gmeow:howToUse "Retain the requested operation and the violated requirement together with any original codec or native cause."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:BloodPressureCorrespondenceBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass logic:BloodPressureCorrespondenceRefusal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "Blood Pressure Correspondence Boundary"@x-gmeow-english ;
+    skos:definition "The native admission and execution boundary for the Blutdruck correspondence that exchanges two magnitude values between the selected RDF source and an openEHR composition with its recovery witness."@x-gmeow-english ;
+    skos:scopeNote "The bound profile admits an exact Operational Template and validates the selected paths, magnitude intervals, source claims and recovery binding as required by the operation."@x-gmeow-english ;
+    skos:example "Applying an edit to a prior RDF graph that differs from the recovered original refuses the edit before producing an updated source."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify the native profile enforcing source admission, projection, recovery and update for the two measurements."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating an admitted operation as evidence of clinical validity or conformance of the full archetype."@x-gmeow-english ;
+    gmeow:howToUse "Supply the selected template, preserve the source and composition identities, and carry the recovery witness when the requested operation requires it."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
 # Callable interfaces retain parameter identity, position and declared value types.
 
 logic:Callable

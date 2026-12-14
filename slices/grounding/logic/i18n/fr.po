@@ -13,6 +13,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Blood Pressure Correspondence Refusal"
+msgstr "Refus de la correspondance de pression artérielle"
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal raised when the selected two-measurement Blutdruck correspondence cannot admit the template, source graph, Reference Model composition, edit or recovery witness it needs for the requested operation."
+msgstr "Le refus opérationnel émis lorsque la correspondance Blutdruck à deux mesures ne peut admettre le modèle opérationnel, le graphe source, la composition du modèle de référence, la modification ou le témoin de récupération nécessaire à l’opération demandée."
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The refusal applies to the selected magnitude projection, recovery or edit. Clinical interpretation and external openEHR validation have independent requirements."
+msgstr "Le refus concerne la projection des valeurs, la récupération ou la modification sélectionnée. L’interprétation clinique et la validation externe openEHR ont leurs propres exigences."
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "Recovery refuses a composition whose embedded witness binding differs from the binding computed from that composition and its Turtle complement."
+msgstr "Lorsque la liaison du témoin incorporé diffère de celle calculée à partir de la composition et de son complément Turtle, la récupération refuse la composition."
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a refusal issued by logic:BloodPressureCorrespondenceBoundary."
+msgstr "Utilisez cette classe pour un refus émis par logic:BloodPressureCorrespondenceBoundary."
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid attributing a failed clinical assessment or a failed external openEHR validation to this profile."
+msgstr "Évitez d’attribuer à ce profil l’échec d’une évaluation clinique ou d’une validation externe openEHR."
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the requested operation and the violated requirement together with any original codec or native cause."
+msgstr "Conservez l’opération demandée, l’exigence enfreinte et toute cause native ou erreur de codec d’origine."
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Blood Pressure Correspondence Boundary"
+msgstr "Limite de la correspondance de pression artérielle"
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native admission and execution boundary for the Blutdruck correspondence that exchanges two magnitude values between the selected RDF source and an openEHR composition with its recovery witness."
+msgstr "La limite native d’admission et d’exécution de la correspondance Blutdruck qui échange deux valeurs de mesure entre la source RDF sélectionnée et une composition openEHR avec son témoin de récupération."
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The bound profile admits an exact Operational Template and validates the selected paths, magnitude intervals, source claims and recovery binding as required by the operation."
+msgstr "Le profil exige le modèle opérationnel exact et valide les chemins, les intervalles de mesure, les assertions de la source et la liaison de récupération selon l’opération."
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceBoundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "Applying an edit to a prior RDF graph that differs from the recovered original refuses the edit before producing an updated source."
+msgstr "Si le graphe RDF antérieur diffère de l’original récupéré, la modification est refusée avant toute production d’une source mise à jour."
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceBoundary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the native profile enforcing source admission, projection, recovery and update for the two measurements."
+msgstr "Utilisez cette limite pour identifier le profil natif qui contrôle l’admission de la source, la projection, la récupération et la mise à jour des deux mesures."
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating an admitted operation as evidence of clinical validity or conformance of the full archetype."
+msgstr "Évitez de considérer une opération admise comme une preuve de validité clinique ou de conformité de l’archétype complet."
+
+msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Supply the selected template, preserve the source and composition identities, and carry the recovery witness when the requested operation requires it."
+msgstr "Fournissez le modèle sélectionné, préservez l’identité de la source et de la composition et joignez le témoin de récupération lorsque l’opération l’exige."
+
 msgctxt "https://blackcatinformatics.ca/logic/GoalEvaluationRequest|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "goal evaluation request"
 msgstr "demande d’évaluation d’objectif"

@@ -12,6 +12,118 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Input Refusal"
+msgstr "精确数值输入拒绝"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal raised when parsing or converting an input for exact rational arithmetic fails because its syntax or value is outside the selected numeric domain."
+msgstr "为精确有理数运算解析或转换输入时，因其语法或数值超出所选数值域而产生的操作拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The native diagnostic covers malformed integer components, decimal syntax or typed numeric values, and domain failures during conversion to a rational."
+msgstr "该原生诊断涵盖格式错误的整数分量、十进制语法或带类型的数值，以及转换为有理数时的域错误。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "A ratio supplied with a denominator of zero has no exact rational value and is refused during construction."
+msgstr "分母为零的比没有精确有理数值，其构造会被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a syntax or domain failure reported by math:ExactNumericInputBoundary."
+msgstr "用此类标识 math:ExactNumericInputBoundary 报告的语法或域错误。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using this class for a correctly formed value that exceeds an operational resource limit."
+msgstr "避免用此类标识格式正确但超出操作资源限制的数值。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the selected numeric representation and the original parse or conversion cause."
+msgstr "保留所选数值表示和原始解析或转换错误原因。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Input Boundary"
+msgstr "精确数值输入边界"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native exact-rational input boundary that parses ratio components or decimal tokens and checks numeric literals under their declared datatypes before exact conversion."
+msgstr "原生精确有理数输入边界，在精确转换之前解析比的分量或十进制记号，并依据声明的数据类型检查数值字面量。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The boundary accepts finite floating-point values as exact binary fractions when conversion admits them. Input syntax and numeric domain checks accompany separate resource limits."
+msgstr "该边界在转换接纳有限浮点值时，将其作为精确二进制分数。输入语法和数值域检查与独立的资源限制一并适用。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "A finite typed double contributes its exact binary value. A nonfinite double is refused during exact conversion."
+msgstr "有限的带类型双精度值提供其精确二进制值。非有限双精度值在精确转换时被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the parser and conversion checks that admit exact rational inputs."
+msgstr "用此边界标识接纳精确有理数输入的解析与转换检查。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating rounded or substituted inputs as the exact values originally supplied."
+msgstr "避免将舍入或替换后的输入当作最初提供的精确值。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericInputBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Preserve each component or literal and its datatype when applicable, and retain any native refusal before evaluation."
+msgstr "保留每个分量或字面量及其适用的数据类型，并保留求值前产生的原生拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Resource Refusal"
+msgstr "精确数值资源限制拒绝"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal raised when exact numeric admission or arithmetic exceeds the admitted token size, decimal exponent magnitude or normalized rational component size."
+msgstr "精确数值接纳或运算超出允许的记号长度、十进制指数绝对值或规范化有理数分量大小时产生的操作拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A mathematically valid operand or result can exceed the admission envelope. The diagnostic records exhaustion of that envelope."
+msgstr "数学上有效的操作数或结果也可能超出接纳范围。该诊断记录超限。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "An inline decimal with an exponent above the admitted magnitude is refused before constructing the power of ten."
+msgstr "如果内联十进制数的指数绝对值超限，操作会在构造十的幂之前拒绝该数。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when math:ExactNumericResourceBoundary refuses a token or an exact rational component on resource grounds."
+msgstr "当 math:ExactNumericResourceBoundary 因资源限制拒绝数值记号或精确有理数的分量时使用此类。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid diagnosing malformed input or an invalid mathematical result from a resource refusal."
+msgstr "避免根据资源拒绝判定输入格式有误或数学结果无效。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the exceeded bound and the input or operation that reached it."
+msgstr "保留超出的限制，以及达到该限制的输入或操作。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Exact Numeric Resource Boundary"
+msgstr "精确数值资源边界"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native resource envelope limiting numeric token length, decimal exponent magnitude and the number of limbs in each component retained by exact rational admission and arithmetic."
+msgstr "原生资源边界，限制数值记号的长度、十进制指数的绝对值，以及精确有理数接纳与运算为每个分量保留的机器字数量。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Token and exponent bounds apply to textual input. The component bound applies after normalization, including to arithmetic results."
+msgstr "记号长度和指数限制适用于文本输入。分量大小限制在规范化后适用，也适用于运算结果。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "Adding admitted exact rationals can produce a normalized component larger than the retained limb limit, so the operation refuses that result."
+msgstr "将已接纳的精确有理数相加可能产生机器字数量超限的规范化分量，此时操作会拒绝该结果。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the native limits that govern exact rational inputs and retained arithmetic results."
+msgstr "用此边界标识约束精确有理数输入及保留运算结果的原生限制。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring a bound on the mathematical value space of integers or rationals from this execution envelope."
+msgstr "避免由此执行边界推断整数或有理数的数学值域受到限制。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExactNumericResourceBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Check token and exponent bounds during admission and component size after normalization. Preserve the refusal when a bound is exceeded."
+msgstr "接纳时检查记号长度与指数限制，规范化后检查分量大小。超限时保留拒绝。"
+
 msgctxt "https://blackcatinformatics.ca/gmeow/md5Digest|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "MD5 digest"
 msgstr "MD5 摘要"
@@ -1783,8 +1895,8 @@ msgid "Information Measure"
 msgstr "信息测度"
 
 msgctxt "https://blackcatinformatics.ca/math/InformationMeasure|skos:definition"
-msgid "A mathematically framed quantity measuring uncertainty, dependence, divergence, or information relative to declared distributions, logarithm base, and units."
-msgstr "相对于已声明分布、对数底和单位度量不确定性、依赖、散度或信息的数学量。"
+msgid "A mathematical quantity measuring uncertainty, dependence, divergence or information. Its class specifies the required operands and any required logarithm base and information unit."
+msgstr "衡量不确定性、依赖性、散度或信息的数学量。其所属类规定必须声明的操作数，以及是否需要声明对数底数和信息单位。"
 
 msgctxt "https://blackcatinformatics.ca/math/Entropy|rdfs:label"
 msgid "Information Entropy"
@@ -1823,32 +1935,40 @@ msgid "Fisher Information"
 msgstr "Fisher 信息"
 
 msgctxt "https://blackcatinformatics.ca/math/FisherInformation|skos:definition"
-msgid "The expected curvature or score variance of a parametric likelihood with respect to a declared parameter."
-msgstr "参数似然相对于已声明参数的期望曲率或得分方差。"
+msgid "The expected square of the score for a declared scalar parameter, where the score is the derivative of the natural log-likelihood with respect to that parameter. The expectation is over outcomes under the sampling distribution. Under regularity conditions, this equals the negative expectation of the second derivative of the natural log-likelihood with respect to the same parameter. Its units are the inverse square of the parameter’s units."
+msgstr "关于所声明标量参数的得分平方的期望。得分是似然的自然对数对该参数的导数，期望按抽样分布对可能的结果求取。在满足正则条件时，该期望等于似然的自然对数对同一参数的二阶导数的期望取负。其单位是参数单位的平方的倒数。"
+
+msgctxt "https://blackcatinformatics.ca/math/FisherInformation|skos:scopeNote"
+msgid "The record names one sampling model and one parameter. For a regular model with a scalar parameter, take the expected squared derivative of the log-likelihood over outcomes under that model. Observed information uses the negative second derivative for particular observed data."
+msgstr "该记录指定一个抽样模型和一个参数。对于采用标量参数的正则模型，在该模型的结果分布下对对数似然的一阶导数平方后取期望。观测信息采用给定观测数据下对数似然二阶导数的相反数。"
+
+msgctxt "https://blackcatinformatics.ca/math/FisherInformation|skos:example"
+msgid "For one Bernoulli observation with success probability θ = 1/2, Fisher information in θ is 4 with natural logarithms. A math:FisherInformation record links the Bernoulli distribution through math:likelihoodModel and the success-probability parameter through math:scoreParameter."
+msgstr "对一次成功概率为 θ = 1/2 的伯努利观测，采用自然对数时，关于 θ 的 Fisher 信息为 4。math:FisherInformation 记录通过 math:likelihoodModel 关联伯努利分布，并通过 math:scoreParameter 关联成功概率参数。"
 
 msgctxt "https://blackcatinformatics.ca/math/Surprisal|rdfs:label"
 msgid "Surprisal"
 msgstr "自信息量"
 
 msgctxt "https://blackcatinformatics.ca/math/Surprisal|skos:definition"
-msgid "The negative logarithm of the declared probability of an outcome, with logarithm base and units recorded."
-msgstr "结果已声明概率的负对数，并记录对数底与单位。"
+msgid "The negative of the logarithm, in a declared base, of the probability that a declared distribution assigns to a particular outcome. A record may also name the corresponding information unit."
+msgstr "所声明分布赋予指定结果的概率的对数取负。对数底数须明确声明，记录也可以注明对应的信息单位。"
 
 msgctxt "https://blackcatinformatics.ca/math/LogarithmBase|rdfs:label"
 msgid "Logarithm Base"
 msgstr "对数底"
 
 msgctxt "https://blackcatinformatics.ca/math/LogarithmBase|skos:definition"
-msgid "The declared logarithm base that fixes the scale of an information measure — base 2 (bits), base e (nats), or base 10 (hartleys). The base is a frame component of every information measure, never an implicit default; the three canonical bases are the named individuals math:logBaseTwo, math:logBaseE, and math:logBaseTen."
-msgstr "确定信息测度尺度的已声明对数底——底 2（比特）、底 e（奈特）或底 10（哈特莱）。底是每个信息测度框架的组成部分，绝非隐式默认；三个规范底是命名个体 math:logBaseTwo、math:logBaseE 和 math:logBaseTen。"
+msgid "The base of the logarithm used to compute a logarithmic information measure. The canonical bases math:logBaseTwo, math:logBaseE and math:logBaseTen correspond to bits, nats and hartleys, respectively."
+msgstr "用于计算对数型信息测度的对数底数。规范底数 math:logBaseTwo、math:logBaseE 和 math:logBaseTen 分别对应比特、奈特和哈特莱。"
 
 msgctxt "https://blackcatinformatics.ca/math/InformationUnit|rdfs:label"
 msgid "Information Unit"
 msgstr "信息单位"
 
 msgctxt "https://blackcatinformatics.ca/math/InformationUnit|skos:definition"
-msgid "The unit in which an information measure's magnitude is expressed, paired with its logarithm base — the bit (base 2), the nat (base e), or the hartley (base 10). The three canonical units are the named individuals math:bit, math:nat, and math:hartley."
-msgstr "表达信息测度大小所用的单位，与其对数底配对——比特（底 2）、奈特（底 e）或哈特莱（底 10）。三个规范单位是命名个体 math:bit、math:nat 和 math:hartley。"
+msgid "A named unit for a magnitude on a logarithmic information scale. The canonical units math:bit, math:nat and math:hartley correspond to base two, base e and base ten, respectively."
+msgstr "用于对数信息尺度上量值的命名单位。规范单位 math:bit、math:nat 和 math:hartley 分别对应以二、e 和十为底的对数。"
 
 msgctxt "https://blackcatinformatics.ca/math/JointDistribution|rdfs:label"
 msgid "Joint Distribution"
@@ -1863,8 +1983,8 @@ msgid "Incomplete Information Measure"
 msgstr "不完整信息测度"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteInformationMeasure|skos:definition"
-msgid "The failure raised when an information measure lacks a required frame component — its probability distribution, its logarithm base, its information unit, a divergence's reference distribution, a Fisher information's likelihood model or score parameter, or a surprisal's outcome. An information measure is defined only relative to a complete, declared frame; a bare uncertainty, divergence, or information token with an implicit distribution, base, or unit is ill-formed."
-msgstr "当信息测度缺少必需的框架组成部分时引发的失败——其概率分布、对数底、信息单位、散度的参考分布、Fisher 信息的似然模型或得分参数，或自信息量的结果。信息测度仅相对于完整且已声明的框架才有定义；带有隐式分布、底或单位的裸不确定性、散度或信息标记是不良构成的。"
+msgid "The failure raised when an information measure lacks a frame component required by its class, such as the probability distribution for an entropy, the reference distribution for a divergence, the outcome for a surprisal, or the sampling distribution or score parameter for a Fisher information record."
+msgstr "信息测度遗漏其所属类要求的框架要素时产生的错误。例如，熵遗漏概率分布，散度遗漏参考分布，自信息量遗漏其对应的结果，或 Fisher 信息记录遗漏抽样分布或得分参数。"
 
 msgctxt "https://blackcatinformatics.ca/math/overDistribution|rdfs:label"
 msgid "over distribution"
@@ -1887,32 +2007,48 @@ msgid "information base"
 msgstr "信息底"
 
 msgctxt "https://blackcatinformatics.ca/math/informationBase|skos:definition"
-msgid "Relates an information measure to the logarithm base fixing its scale — base 2, base e, or base 10. Domain math:InformationMeasure, range math:LogarithmBase (stated in prose). The base is part of the measure's frame, never an implicit default; a measure missing it is ill-formed (math:IncompleteInformationMeasure)."
-msgstr "将信息测度关联到确定其尺度的对数底——底 2、底 e 或底 10。定义域 math:InformationMeasure，值域 math:LogarithmBase（以散文陈述）。底是测度框架的一部分，绝非隐式默认；缺少它的测度是不良构成的（math:IncompleteInformationMeasure）。"
+msgid "Relates a logarithmic information measure to the math:LogarithmBase used to compute it. A measure whose class requires a base must declare it explicitly."
+msgstr "将对数型信息测度关联到计算所用的 math:LogarithmBase。所属类要求底数的测度必须明确声明该底数。"
 
 msgctxt "https://blackcatinformatics.ca/math/informationUnit|rdfs:label"
 msgid "information unit"
 msgstr "信息单位"
 
 msgctxt "https://blackcatinformatics.ca/math/informationUnit|skos:definition"
-msgid "Relates an information measure to the unit its magnitude is expressed in — the bit (base 2), the nat (base e), or the hartley (base 10) — paired with the declared logarithm base. Domain math:InformationMeasure, range math:InformationUnit (stated in prose)."
-msgstr "将信息测度关联到表达其大小所用的单位——比特（底 2）、奈特（底 e）或哈特莱（底 10）——与已声明的对数底配对。定义域 math:InformationMeasure，值域 math:InformationUnit（以散文陈述）。"
+msgid "Relates a logarithmic information measure to the declared math:InformationUnit for its magnitude. Choose the unit that corresponds to the base used in the calculation."
+msgstr "将对数型信息测度关联到为其量值声明的 math:InformationUnit。选择与计算所用底数相对应的单位。"
 
 msgctxt "https://blackcatinformatics.ca/math/likelihoodModel|rdfs:label"
 msgid "likelihood model"
 msgstr "似然模型"
 
 msgctxt "https://blackcatinformatics.ca/math/likelihoodModel|skos:definition"
-msgid "Relates a Fisher information to the parametric likelihood model whose score-function curvature it measures. Domain math:FisherInformation, range math:Distribution (stated in prose)."
-msgstr "将 Fisher 信息关联到其度量得分函数曲率的参数似然模型。定义域 math:FisherInformation，值域 math:Distribution（以散文陈述）。"
+msgid "Relates a math:FisherInformation record to the parametric sampling distribution (math:Distribution) that supplies the probability law for the expectation of the squared score."
+msgstr "将 math:FisherInformation 记录关联到参数化抽样分布（math:Distribution），即计算得分平方的期望所依据的概率分布。"
+
+msgctxt "https://blackcatinformatics.ca/math/likelihoodModel|skos:scopeNote"
+msgid "The target is the parametric sampling distribution used to take the expectation over possible outcomes. A math:LikelihoodFunction for fixed observed data plays a different role in a Bayesian update."
+msgstr "目标是用于对可能结果取期望的参数化抽样分布。固定观测数据时，math:LikelihoodFunction 在贝叶斯更新中承担另一种作用。"
+
+msgctxt "https://blackcatinformatics.ca/math/likelihoodModel|skos:example"
+msgid "In the information-measure conformance fixture, ex:fisher uses math:likelihoodModel to name ex:likelihood. The object is a math:Distribution with math:distributionFamily ex:bernoulliFamily."
+msgstr "在信息测度一致性用例中，ex:fisher 通过 math:likelihoodModel 指定 ex:likelihood。该对象是一个 math:Distribution，其 math:distributionFamily 为 ex:bernoulliFamily。"
 
 msgctxt "https://blackcatinformatics.ca/math/scoreParameter|rdfs:label"
 msgid "score parameter"
 msgstr "得分参数"
 
 msgctxt "https://blackcatinformatics.ca/math/scoreParameter|skos:definition"
-msgid "Relates a Fisher information to the model parameter with respect to which the log-likelihood score and its expected curvature are taken. Domain math:FisherInformation, range math:DistributionParameter (stated in prose)."
-msgstr "将 Fisher 信息关联到取对数似然得分及其期望曲率所依据的模型参数。定义域 math:FisherInformation，值域 math:DistributionParameter（以散文陈述）。"
+msgid "Relates a math:FisherInformation record to the math:DistributionParameter with respect to which the natural log-likelihood is differentiated to obtain the score."
+msgstr "将 math:FisherInformation 记录关联到 math:DistributionParameter。得分是似然的自然对数对该参数的导数。"
+
+msgctxt "https://blackcatinformatics.ca/math/scoreParameter|skos:scopeNote"
+msgid "Name the parameter object with respect to which the log-likelihood is differentiated. The information depends on the parameterization, so retain the parameter used by the source."
+msgstr "指定对数似然进行求导时所针对的参数对象。信息量取决于参数化方式，因此应保留来源所用的参数。"
+
+msgctxt "https://blackcatinformatics.ca/math/scoreParameter|skos:example"
+msgid "For a Bernoulli model parameterized by the log odds η, math:scoreParameter points to the math:DistributionParameter for η. At success probability 1/2, Fisher information per observation in η is 1/4 with natural logarithms."
+msgstr "对于以对数胜算 η 为参数的伯努利模型，math:scoreParameter 指向 η 对应的 math:DistributionParameter。成功概率为 1/2 时，采用自然对数得到的关于 η 的 Fisher 信息为每次观测 1/4。"
 
 msgctxt "https://blackcatinformatics.ca/math/ofOutcome|rdfs:label"
 msgid "of outcome"
@@ -1927,8 +2063,8 @@ msgid "measure value"
 msgstr "测度值"
 
 msgctxt "https://blackcatinformatics.ca/math/measureValue|skos:definition"
-msgid "Relates an information measure to the exact math:RationalValue of its computed magnitude in its declared unit — carried as an exact numerator/denominator pair, never a decimal, so a reference calculation such as the Shannon entropy of a uniform two-outcome distribution is recorded as exactly 1/1 bit. Domain math:InformationMeasure, range math:RationalValue (stated in prose)."
-msgstr "将信息测度关联到其在已声明单位下计算所得大小的精确 math:RationalValue——以精确的分子/分母对携带，绝非小数，因此诸如均匀两结果分布的香农熵之类的参考计算被记录为恰好 1/1 比特。定义域 math:InformationMeasure，值域 math:RationalValue（以散文陈述）。"
+msgid "Relates an information measure to a supplied exact magnitude on the scale fixed by its frame. The target is a math:RationalValue carrying an exact numerator and denominator. The entropy of a uniform distribution over two outcomes using logarithms to base two has magnitude 1/1 bit."
+msgstr "将信息测度关联到在其框架所定尺度上给出的精确量值。目标是带有精确分子和分母的 math:RationalValue。采用以二为底的对数时，两个等可能结果的均匀分布的熵为 1/1 比特。"
 
 msgctxt "https://blackcatinformatics.ca/math/overSheaf|rdfs:label"
 msgid "over sheaf"
@@ -20118,17 +20254,13 @@ msgctxt "https://blackcatinformatics.ca/math/StageIndexPresenceConstraint|http:/
 msgid "Stage index-presence constraint (a stage carries a threshold or a multi-index)"
 msgstr "阶段指标存在性约束（阶段带有阈值或多重指标）"
 
-msgctxt "https://blackcatinformatics.ca/math/DiagonalDegenerateFiltrationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "Diagonal-degenerate-filtration constraint (multi-index coordinates must not be functionally dependent)"
-msgstr "对角退化滤过约束（多重指标的坐标不得函数相关）"
-
 msgctxt "https://blackcatinformatics.ca/math/MultiparameterFunctionalDependenceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "Multiparameter functional-dependence constraint (a coordinate-independence witness is required)"
-msgstr "多参数函数相关性约束（须有坐标独立性见证）"
+msgid "Multiparameter functional-dependence constraint (two witness directions for one pair of positions)"
+msgstr "多参数函数依赖约束（同一对位置须具备两个方向的见证）"
 
 msgctxt "https://blackcatinformatics.ca/math/multiparameterDependenceBoundary|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "general multiparameter functional-dependence detection (t₂ = f(t₁) from finite samples): an honest recorded boundary"
-msgstr "一般多参数函数相关性检测（由有限样本判定 t₂ = f(t₁)）：如实记录的边界"
+msgid "Functional dependence across the full multiparameter index domain"
+msgstr "整个多参数指标域上的函数依赖"
 
 msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagramConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Degenerate-zigzag-diagram constraint (a backward arrow must exist)"
@@ -20963,8 +21095,8 @@ msgid "One stage of a math:Filtration: an (index, substructure) cell naming the 
 msgstr "math:Filtration 的一个阶段：一个（指标，子结构）单元，命名其所处的指标，并通过 math:stageStructure 命名该指标处存在的子结构（一个 math:TopologicalSpace——环境对象在该指标处的子空间 Kε）。对单参数 math:Filtration，指标是通过 math:filtrationThreshold（一个 math:Quantity）给出的实值阈值 ε；对 math:MultiparameterFiltration，指标是 math:multiIndex 元组，其各阶段位于参数偏序集中，而不是位于单一实直线上——一个阶段二者择一地带有其一。是 math:MathematicalObject 的子类；滤过通过 math:hasFiltrationStage 命名其各阶段。各阶段按其阈值排序，单调性定律 math:filtrationMonotonicityLaw 要求较低阈值处的结构是较高阈值处结构的 math:subsetOf。缺少结构的阶段，或既不命名 math:filtrationThreshold 也不命名 math:multiIndex 的阶段（它不处于任何指标），属于不良构造（math:UnderspecifiedFiltration；阈值或多重指标的义务是 math:StageIndexPresenceConstraint）。"
 
 msgctxt "https://blackcatinformatics.ca/math/PersistenceLifetime|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The birth–death interval of a single topological feature across a math:Filtration: the range of thresholds over which one math:HomologyGroup generator (a hole of some dimension) exists. A subclass of math:MathematicalObject. It names the filtration it is read over through math:overFiltration, the feature it tracks through math:persistenceFeature (a math:HomologyGroup generator), the threshold at which the feature appears through math:bornAt (a math:Quantity), and the threshold at which it disappears through math:diesAt. Its persistence value is death − birth; a long-lived feature is signal, a short-lived one is noise. An ESSENTIAL feature never dies within the filtration, so its math:diesAt is the individual math:PositiveInfinity rather than a finite threshold — exactly as math:totalMass ranges over a finite value or math:PositiveInfinity, which is why math:diesAt is a bare rdf:Property. A lifetime missing its birth or death is ill-formed (math:UnderspecifiedPersistenceLifetime)."
-msgstr "单个拓扑特征在 math:Filtration 中的生灭区间：某个 math:HomologyGroup 生成元（某一维数的洞）存在的阈值范围。是 math:MathematicalObject 的子类。它通过 math:overFiltration 命名所依据的滤过，通过 math:persistenceFeature 命名所追踪的特征（一个 math:HomologyGroup 生成元），通过 math:bornAt（一个 math:Quantity）命名特征出现的阈值，并通过 math:diesAt 命名特征消失的阈值。其持续值为死亡 − 诞生；长寿命的特征是信号，短寿命的特征是噪声。本质特征在滤过中永不消亡，所以其 math:diesAt 是个体 math:PositiveInfinity 而不是有限阈值——正如 math:totalMass 取有限值或 math:PositiveInfinity，这也是 math:diesAt 为一个单纯的 rdf:Property 的原因。缺少诞生或死亡的寿命属于不良构造（math:UnderspecifiedPersistenceLifetime）。"
+msgid "The birth–death interval of one homology class tracked through a filtration. A record declares exactly one math:Filtration through math:overFiltration and exactly one feature represented by a math:HomologyGroup generator through math:persistenceFeature. It declares exactly one birth threshold through math:bornAt and exactly one death value through math:diesAt. An essential feature uses math:PositiveInfinity as its death. For finite endpoints, the persistence value is the death threshold minus the birth threshold."
+msgstr "在滤过中追踪的单个同调类的生灭区间。记录通过 math:overFiltration 指定恰好一个 math:Filtration，通过 math:persistenceFeature 指定恰好一个由 math:HomologyGroup 生成元表示的特征。记录还通过 math:bornAt 指定恰好一个出生阈值，并通过 math:diesAt 指定恰好一个死亡值。本质特征的死亡值为 math:PositiveInfinity。若两个端点均为有限值，持续值等于死亡阈值减去出生阈值。"
 
 msgctxt "https://blackcatinformatics.ca/math/CredenceDerivationKind|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The kind of evidence a credence on a latent-meaning claim is derived from — the axis that names WHICH signal produced a logic:confidence. A value vocabulary (individuals, never subclasses): its two members are math:similarityDerivedCredence (credence from embedding-space similarity/nearest-neighbour search, the status-quo signal) and math:persistenceDerivedCredence (credence from the topological persistence of the feature the latent direction realizes, warranted by math:bottleneckStabilityTheorem). A math:StabilityCalibrationRecord names exactly one through math:credenceDerivationKind, so which evidence a confidence rests on is queryable rather than implicit. Minting the axis with BOTH siblings — rather than a lone persistence individual — keeps the two credence sources one system, not two parallel ones."
@@ -20995,8 +21127,8 @@ msgid "The failure raised when a math:Filtration or one of its stages is not str
 msgstr "当 math:Filtration 或其某个阶段在结构上不完整时引发的失败：滤过未声明任何 math:hasFiltrationStage，math:FiltrationStage 缺少其 math:stageStructure，或阶段既不命名 math:filtrationThreshold 也不命名 math:multiIndex（它不处于任何指标——阈值或多重指标的析取是 math:StageIndexPresenceConstraint）。滤过是由阈值或多重指标索引的子结构族；没有阶段的滤过，或既不命名其所处位置也不命名其中存在何物的阶段，属于不良构造。该门禁只强制检查结构上的存在性——族的单调性（ε₁ ≤ ε₂ ⇒ 包含）由一阶定律 math:filtrationMonotonicityLaw 承载，而不是由该 SHACL 门禁承载。"
 
 msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedPersistenceLifetime|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The failure raised when a math:PersistenceLifetime does not declare both endpoints of its birth–death interval: it is missing its math:bornAt (the threshold the feature appears at) or its math:diesAt (the threshold it disappears at — a finite math:Quantity, or math:PositiveInfinity for an essential feature that never dies within the filtration). A lifetime is the interval death − birth; one missing either endpoint has no persistence value and is ill-formed. Omitting math:diesAt entirely is a violation even for an essential feature — the death must be stated as math:PositiveInfinity, never left absent."
-msgstr "当 math:PersistenceLifetime 未同时声明其生灭区间的两个端点时引发的失败：它缺少 math:bornAt（特征出现的阈值）或 math:diesAt（特征消失的阈值——有限的 math:Quantity，或对在滤过中永不消亡的本质特征取 math:PositiveInfinity）。寿命是区间死亡 − 诞生；缺少任一端点者没有持续值，属于不良构造。即使对本质特征，完全省略 math:diesAt 也是违规——死亡必须表述为 math:PositiveInfinity，绝不能缺失。"
+msgid "The failure raised when a math:PersistenceLifetime omits a required component or supplies more than one value for it. The required components are math:overFiltration, math:persistenceFeature, math:bornAt and math:diesAt. A death value must be a named resource, with math:PositiveInfinity naming the death of an essential feature."
+msgstr "当 math:PersistenceLifetime 缺少必需要素或为某个必需要素给出多个值时产生的错误。必需要素为 math:overFiltration、math:persistenceFeature、math:bornAt 和 math:diesAt。死亡值必须是命名资源，本质特征的死亡值由 math:PositiveInfinity 指定。"
 
 msgctxt "https://blackcatinformatics.ca/math/UngroundedStabilityCalibration|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The failure raised when a math:StabilityCalibrationRecord does not carry the evidence and warrant a calibrated credence rests on: it is missing its math:calibrationEvidence (the math:PersistenceLifetime whose persistence produced the credence), its math:credenceDerivationKind (which signal the credence derives from), or its math:stabilityGuarantee (the theorem bounding how far the persistence — and hence the credence — can move under perturbation). A persistence-derived credence with no evidence, no declared derivation kind, or no stability guarantee is an unwarranted number rather than a calibrated one, and is ill-formed."
@@ -21619,8 +21751,8 @@ msgid "Relates a math:CoboundaryOperator δ to the math:BoundaryOperator ∂ it 
 msgstr "将 math:CoboundaryOperator δ 关联到它作为其伴随的 math:BoundaryOperator ∂（δ = ∂*）。定义域为 math:CoboundaryOperator，值域为 math:BoundaryOperator（以行文陈述）。该伴随性是 math:HodgeLaplacian L = δδ* + δ*δ 所依赖的性质；符号层面的内容——上边界矩阵是边界矩阵的转置——由 math:adjointIncidence 与 math:boundaryCoboundaryAdjunctionLaw 强制保证。"
 
 msgctxt "https://blackcatinformatics.ca/math/adjointIncidence|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a boundary math:CellIncidence (a signed entry [∂c : a] = s of the boundary matrix) to the coboundary math:CellIncidence that is its transpose entry ([δa : c] = s), the two endpoints swapped and the sign preserved. Domain and range math:CellIncidence (stated in prose). The adjunction δ = ∂* requires the two signs to be EQUAL; a linked pair whose signs disagree witnesses a broken adjunction (math:BrokenBoundaryCoboundaryAdjunction), enforced by math:boundaryCoboundaryAdjunctionLaw."
-msgstr "将边界 math:CellIncidence（边界矩阵的一个带符号元素 [∂c : a] = s）关联到作为其转置元素的上边界 math:CellIncidence（[δa : c] = s），两端点互换而符号保持不变。定义域与值域均为 math:CellIncidence（以行文陈述）。伴随性 δ = ∂* 要求两个符号相等；符号不一致的已链接配对见证了伴随性的破坏（math:BrokenBoundaryCoboundaryAdjunction），由 math:boundaryCoboundaryAdjunctionLaw 强制保证。"
+msgid "Links a boundary math:CellIncidence for a coface c and its face a to the coboundary math:CellIncidence for the transpose matrix entry. Both records name c through math:incidenceCoface and a through math:incidenceFace. Boundary maps from c to a, and coboundary maps from a to c in the dual bases. The two entries have equal math:incidenceSign values by math:boundaryCoboundaryAdjunctionLaw."
+msgstr "将余面 c 与其面 a 的边界 math:CellIncidence 关联到对应转置矩阵项的上边界 math:CellIncidence。两条记录均通过 math:incidenceCoface 指定 c，并通过 math:incidenceFace 指定 a。边界从 c 到 a，上边界在对偶基中从 a 到 c。根据 math:boundaryCoboundaryAdjunctionLaw，两个矩阵项的 math:incidenceSign 值相等。"
 
 msgctxt "https://blackcatinformatics.ca/math/recoversHomology|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a math:CellularSheaf whose stalks are the constant field to the math:HomologyGroup of its base complex that its degree-k sheaf COHOMOLOGY H^k(X;F) — the harmonic (kernel) space of its degree-k sheaf Laplacian — naturally corresponds to at that SAME degree k. Domain math:CellularSheaf, range math:HomologyGroup (stated in prose). The constant-sheaf specialisation of sheaf cohomology: sheaf cohomology H^k is a CONTRAVARIANT cochain-complex construction (built from δ), while the named math:HomologyGroup H = Zₖ/Bₖ is the COVARIANT chain-complex quotient (built from ∂); over a field F they are DIFFERENT constructions that the universal coefficient theorem identifies dimension-for-dimension at the SAME degree k (both equal the k-th math:BettiNumber), never a different degree and never literally the same object. This is emphatically NOT the first sheaf-cohomology H¹ that math:GluingObstruction measures — that H¹ is the obstruction to lifting compatible local sections to one global section, a structurally different role even when it happens to sit at degree 1 — so the sheaf machinery recovers plain homology at whatever degree its cochain complex sits (math:constantSheafRecoversHomologyLaw), never conflated with the gluing-obstruction reading."
@@ -21723,8 +21855,8 @@ msgid "A reified entry of a math:SheafRestrictionMap's transport action: the dec
 msgstr "math:SheafRestrictionMap 的传输作用的一个被具体化的条目：该映射把某一个指明的源茎值送往的、所声明的精确整数值，通过 math:imageSourceValue 与 math:imageTargetValue 指明。胞腔层的黏合相容性是 restriction(源值) = 目标值，而不是两个端点茎值的原始相等——原始相等是映射为恒等映射时的特例（如 math:ConstantSheaf）；非恒等的限制映射（变号、缩放、投影）把其源送往真正不同的目标值，而 math:SectionGluingConsistencyConstraint 是将截面所声明的目标茎值与这一已记录的像相核对，而不是与原始源相核对。它是 math:MathematicalObject 的子类，具体化映射作用的一个输入↦输出对，正如 math:CellIncidence 具体化一个带符号边界系数而不是将其内联。它不是 math:SheafRestrictionMap 本身（一个映射可作用于许多源值；每个都有自己的像记录），也不是 math:SheafStalk（它记录的是被传输的值，而非茎自身的指派）。缺少源值或目标值的限制像对映射的作用没有任何说明，是不良构的（math:IncompleteRestrictionImage）。"
 
 msgctxt "https://blackcatinformatics.ca/math/MultiparameterFiltration|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A filtration indexed by a POSET of dimension ≥ 2: a monotone family of substructures of an ambient object indexed not by a single real threshold ε but by a partially ordered parameter space (a distance × density grid, a scale × codensity plane), named through math:filtrationIndexPoset. A subclass of math:MathematicalObject. Its stages are the EXISTING math:FiltrationStage cells reached through the EXISTING math:hasFiltrationStage, but each stage carries a math:multiIndex — a math:Vector giving the stage's coordinates in the parameter poset — RATHER than the single real math:filtrationThreshold that a one-parameter math:Filtration's stages carry. It is NOT the analysis activity math:MultiparameterPersistence (rdfs:seeAlso) that ranges over it — that is a gmeow:Activity, this is the mathematical object it filters. It is NOT a single-parameter math:Filtration: a multiparameter filtration whose stages carry only a real math:filtrationThreshold and no math:multiIndex has collapsed to one parameter (math:CollapsedMultiparameterFiltration), and one whose 2-index coordinates are functionally dependent — a diagonal (t, t) — is genuinely one-parametric despite the 2-tuple (math:DiagonalDegenerateFiltration). Carlsson–Zomorodian proved there is NO complete discrete invariant of multiparameter persistence (math:multiparameterInvariantBoundary), the principled reason it cannot be reduced to a family of one-parameter runs."
-msgstr "由维数 ≥ 2 的偏序集索引的滤过：对环境对象的子结构所作的单调族，不是由单个实阈值 ε 索引，而是由偏序参数空间（距离 × 密度网格、尺度 × 余密度平面）索引，通过 math:filtrationIndexPoset 指明。它是 math:MathematicalObject 的子类。其阶段是通过已有的 math:hasFiltrationStage 到达的已有 math:FiltrationStage 胞腔，但每个阶段带有一个 math:multiIndex——一个给出该阶段在参数偏序集中坐标的 math:Vector——而不是单参数 math:Filtration 的阶段所带的单个实数 math:filtrationThreshold。它不是以其为作用范围的分析活动 math:MultiparameterPersistence（rdfs:seeAlso）——那是 gmeow:Activity，这里是被它滤过的数学对象。它不是单参数的 math:Filtration：阶段只带实数 math:filtrationThreshold 而没有 math:multiIndex 的多参数滤过已塌缩为单参数（math:CollapsedMultiparameterFiltration），而二指标坐标函数相关——即对角线 (t, t)——的多参数滤过尽管是二元组，实质上仍是单参数的（math:DiagonalDegenerateFiltration）。Carlsson–Zomorodian 证明了多参数持续性不存在完备的离散不变量（math:multiparameterInvariantBoundary），这是它不能归约为一族单参数运算的原则性理由。"
+msgid "A filtration indexed by a POSET of dimension ≥ 2: a monotone family of substructures of an ambient object indexed not by a single real threshold ε but by a partially ordered parameter space (a distance × density grid, a scale × codensity plane), named through math:filtrationIndexPoset. A subclass of math:MathematicalObject. Its stages are the EXISTING math:FiltrationStage cells reached through the EXISTING math:hasFiltrationStage, but each stage carries a math:multiIndex — a math:Vector giving the stage's coordinates in the parameter poset — RATHER than the single real math:filtrationThreshold that a one-parameter math:Filtration's stages carry. It is NOT the analysis activity math:MultiparameterPersistence (rdfs:seeAlso) that ranges over it — that is a gmeow:Activity, this is the mathematical object it filters. It is NOT a single-parameter math:Filtration: a multiparameter filtration whose stages carry only a real math:filtrationThreshold and no math:multiIndex has collapsed to one parameter (math:CollapsedMultiparameterFiltration), and a declaration with two or more stages must exhibit a pair of coordinate positions with a fixed-coordinate witness in each direction (math:MultiparameterFunctionalDependenceConstraint). Carlsson–Zomorodian proved there is NO complete discrete invariant of multiparameter persistence (math:multiparameterInvariantBoundary), the principled reason it cannot be reduced to a family of one-parameter runs."
+msgstr "由维数 ≥ 2 的偏序集索引的滤过：对环境对象的子结构所作的单调族，不是由单个实阈值 ε 索引，而是由偏序参数空间（距离 × 密度网格、尺度 × 余密度平面）索引，通过 math:filtrationIndexPoset 指明。它是 math:MathematicalObject 的子类。其阶段是通过已有的 math:hasFiltrationStage 到达的已有 math:FiltrationStage 胞腔，但每个阶段带有一个 math:multiIndex——一个给出该阶段在参数偏序集中坐标的 math:Vector——而不是单参数 math:Filtration 的阶段所带的单个实数 math:filtrationThreshold。它不是以其为作用范围的分析活动 math:MultiparameterPersistence（rdfs:seeAlso）——那是 gmeow:Activity，这里是被它滤过的数学对象。它不是单参数的 math:Filtration：阶段只带实数 math:filtrationThreshold 而没有 math:multiIndex 的多参数滤过已塌缩为单参数（math:CollapsedMultiparameterFiltration）。声明包含两个或更多阶段时，必须有一对坐标位置在两个方向上均具备固定坐标见证（math:MultiparameterFunctionalDependenceConstraint）。Carlsson–Zomorodian 证明了多参数持续性不存在完备的离散不变量（math:multiparameterInvariantBoundary），这是它不能归约为一族单参数运算的原则性理由。"
 
 msgctxt "https://blackcatinformatics.ca/math/PersistenceModule|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The ALGEBRAIC object a persistence computation decomposes: the functor P assigning a vector space to each point of an index poset and a linear map to each comparable pair, P: (index poset as a category) → Vect. A subclass of math:MathematicalObject AND of the EXISTING math:Functor grounding — a persistence module IS a functor on its math:moduleIndex poset, so it reuses the shipped category-theory referent rather than minting a parallel structure. It names the index poset it is defined over through math:moduleIndex and its comparable-pair transition maps through math:structureMap. It is NOT the analysis activity math:MultiparameterPersistence (rdfs:seeAlso) that produces or decomposes it, and it is NOT a math:PersistenceLifetime — the birth–death interval of ONE feature is a single decorated bar, whereas a persistence module is the whole functor whose barcode decomposition those intervals summarise. The two are held OWL disjointWith and a node typed both is caught by math:PersistenceModuleLifetimeConflationConstraint (math:PersistenceModuleLifetimeConflation): a lifetime handed where a module is required is a caught error, never a silent one."
@@ -21979,16 +22111,16 @@ msgid "The failure raised when a math:GluingObstruction names no math:obstructio
 msgstr "当 math:GluingObstruction 未通过 math:obstructionOf 命名任何层时所引发的失败——一个游离于 math:CellularSheaf 之外的 H¹ 障碍类，而它本应阻碍的正是该层由局部到整体的提升。障碍只相对于其截面可能无法黏合的层才有定义；未命名任何层的障碍什么也无法证明，属于不良构造。它既不是 math:SheafRestrictionMap，也不是截面——它是整体截面可能不存在的上同调原因，必须说明它所推理的是哪个层。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteMultiparameterFiltration|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The failure raised when a math:MultiparameterFiltration lacks its frame — its math:filtrationIndexPoset (the parameter poset its stages index into) or any math:hasFiltrationStage cell. A multiparameter filtration is defined only relative to a declared poset and at least one stage; a bare token naming no poset or no stage says nothing about what it filters and is ill-formed. The declarative missing-frame gate: it is DISTINCT from math:CollapsedMultiparameterFiltration (stages present but carrying only a single real math:filtrationThreshold and no math:multiIndex, the cross-node SPARQL guard) and from math:DiagonalDegenerateFiltration (a functionally dependent 2-index)."
-msgstr "当 math:MultiparameterFiltration 缺少其框架时所引发的失败——即其 math:filtrationIndexPoset（其各阶段所索引的参数偏序集）或任何 math:hasFiltrationStage 单元。多参数滤过只相对于已声明的偏序集和至少一个阶段才有定义；既不命名偏序集也不命名阶段的裸标记，无法说明它滤过的是什么，属于不良构造。这是声明式的框架缺失门禁：它有别于 math:CollapsedMultiparameterFiltration（阶段存在，但仅携带单个实数 math:filtrationThreshold 而没有 math:multiIndex，属跨节点 SPARQL 守卫）以及 math:DiagonalDegenerateFiltration（函数相关的 2 指标）。"
+msgid "The failure raised when a math:MultiparameterFiltration lacks its frame — its math:filtrationIndexPoset (the parameter poset its stages index into) or any math:hasFiltrationStage cell. A multiparameter filtration is defined only relative to a declared poset and at least one stage; a bare token naming no poset or no stage says nothing about what it filters and is ill-formed. The declarative missing-frame gate: it is DISTINCT from math:CollapsedMultiparameterFiltration (stages present but carrying only a single real math:filtrationThreshold and no math:multiIndex, the cross-node SPARQL guard) and from math:DiagonalDegenerateFiltration (missing fixed-coordinate evidence across declared stages)."
+msgstr "当 math:MultiparameterFiltration 缺少其框架时所引发的失败——即其 math:filtrationIndexPoset（其各阶段所索引的参数偏序集）或任何 math:hasFiltrationStage 单元。多参数滤过只相对于已声明的偏序集和至少一个阶段才有定义；既不命名偏序集也不命名阶段的裸标记，无法说明它滤过的是什么，属于不良构造。这是声明式的框架缺失门禁：它有别于 math:CollapsedMultiparameterFiltration（阶段存在，但仅携带单个实数 math:filtrationThreshold 而没有 math:multiIndex，属跨节点 SPARQL 守卫）以及 math:DiagonalDegenerateFiltration（已声明阶段缺少固定坐标见证）。"
 
 msgctxt "https://blackcatinformatics.ca/math/CollapsedMultiparameterFiltration|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The failure raised when a math:MultiparameterFiltration's stages carry ONLY a single real math:filtrationThreshold and NO math:multiIndex — a nominally multi-parameter filtration that has silently degraded to the one-parameter case, indexed by a single real line rather than a poset of dimension ≥ 2. A multiparameter filtration MUST index its stages by multi-index tuples; one whose every stage is a bare one-parameter threshold is not multiparameter at all. Enforced by the cross-node existence logic:Constraint math:CollapsedMultiparameterFiltrationConstraint (a multiparameter filtration must have at least one stage carrying a math:multiIndex), lowered to a SHACL sh:sparql constraint (shacl.SPARQLConstraintComponent). It is NOT math:IncompleteMultiparameterFiltration (that is the missing-poset/missing-stage frame) — here the stages are present but one-parametric."
 msgstr "当 math:MultiparameterFiltration 的各阶段仅携带单个实数 math:filtrationThreshold 而没有 math:multiIndex 时所引发的失败——名义上的多参数滤过已悄然退化为单参数情形，由单一实数轴而非维数 ≥ 2 的偏序集来索引。多参数滤过必须用多重指标元组索引其阶段；每个阶段都只是裸单参数阈值的滤过，根本不是多参数的。由跨节点存在性 logic:Constraint math:CollapsedMultiparameterFiltrationConstraint（多参数滤过必须至少有一个携带 math:multiIndex 的阶段）强制执行，降级为 SHACL sh:sparql 约束（shacl.SPARQLConstraintComponent）。它不是 math:IncompleteMultiparameterFiltration（后者是偏序集或阶段缺失的框架）——此处阶段存在，但只有单参数。"
 
 msgctxt "https://blackcatinformatics.ca/math/DiagonalDegenerateFiltration|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The failure raised when a math:MultiparameterFiltration's coordinates are FUNCTIONALLY DEPENDENT — one index a function of the other — so the 2-index is genuinely one-parametric despite wearing a 2-tuple: the literal diagonal (t, t) is the simplest case, but (t, 2t), (t, t+1), and any other coordinate pair that never varies independently are equally degenerate. A stage that reindexes a single parameter along such a curve buys none of the extra discrimination a real two-parameter poset gives; it is a one-parameter run in multiparameter clothing. TWO cross-node logic:Constraints jointly enforce this, each lowered to a SHACL sh:sparql constraint (shacl.SPARQLConstraintComponent): math:DiagonalDegenerateFiltrationConstraint catches the literal per-stage diagonal (two components of ONE stage's math:multiIndex at distinct indices sharing the same math:componentValue node, checkable from a single stage), and math:MultiparameterFunctionalDependenceConstraint catches the general case (whenever at least two stages exist, it requires a genuine coordinate-independence WITNESS — two stages whose multi-index VARIES at one position while holding the OTHER position fixed — proving both parameters are actually live; when no such witness exists among the declared stages, the filtration is flagged degenerate, since no functionally-dependent family can ever exhibit one coordinate varying alone). It is subtler than math:CollapsedMultiparameterFiltration: there a multi-index is absent, here it is present but degenerate."
-msgstr "当 math:MultiparameterFiltration 的坐标函数相关——一个指标是另一个的函数——因而 2 指标虽披着二元组的外衣实则只有一个参数时所引发的失败：字面对角线 (t, t) 是最简单的情形，但 (t, 2t)、(t, t+1) 以及任何从不独立变化的其他坐标对同样是退化的。沿这样的曲线对单个参数重新索引的阶段，得不到真正二参数偏序集所给出的任何额外判别力；它是披着多参数外衣的单参数运行。两条跨节点 logic:Constraint 共同强制执行此项，各自降级为 SHACL sh:sparql 约束（shacl.SPARQLConstraintComponent）：math:DiagonalDegenerateFiltrationConstraint 捕捉按阶段的字面对角线（同一阶段的 math:multiIndex 中两个位于不同指标、共用同一 math:componentValue 节点的分量，可由单个阶段检验），而 math:MultiparameterFunctionalDependenceConstraint 捕捉一般情形（只要至少存在两个阶段，它就要求有真正的坐标独立性见证——两个多重指标在一个位置上变化而保持另一位置不变的阶段——以证明两个参数确实都是活动的；当已声明的阶段中不存在这样的见证时，该滤过被标记为退化，因为没有任何函数相关的族能够展示单个坐标独自变化）。它比 math:CollapsedMultiparameterFiltration 更微妙：彼处多重指标缺失，此处多重指标存在但退化。"
+msgid "The failure raised when a math:MultiparameterFiltration with two or more declared stages has no pair of coordinate positions with a fixed-coordinate witness in each direction. For positions i and j, one pair of stages must agree at i and differ at j, and a possibly different pair must agree at j and differ at i. The comparison uses math:componentValue node identity. Equal coordinates within a stage are allowed, extra coordinates may repeat another position, and a single stage supplies insufficient evidence to run this check. A sequence confined to the diagonal fails because neither coordinate changes while the other stays fixed."
+msgstr "当 math:MultiparameterFiltration 声明了两个或更多阶段，但任意一对坐标位置都缺少至少一个方向的固定坐标见证时，引发此类失败。对于位置 i 和 j，须有一对阶段在 i 处相同而在 j 处不同，并另有一对阶段在 j 处相同而在 i 处不同。两对阶段可以不同。比较以 math:componentValue 节点的同一性为准。同一阶段可以有相等的坐标，额外坐标也可以重复其他位置的值。单个阶段不足以执行此检查。只沿对角线的序列无法通过，因为任一坐标固定时，另一坐标也固定。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompletePersistenceModule|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The failure raised when a math:PersistenceModule lacks its frame — its math:moduleIndex (the index poset it is a functor over) or any math:structureMap (a comparable-pair transition map). A persistence module is the functor P: (index poset) → Vect; one naming no index, or naming vector spaces with no functorial transition maps, is not a module at all and is ill-formed. The declarative frame gate deriving a sh:qualifiedMinCount; distinct from math:PersistenceModuleLifetimeConflation (a module conflated with a math:PersistenceLifetime)."
@@ -22138,17 +22270,13 @@ msgctxt "https://blackcatinformatics.ca/math/StageIndexPresenceConstraint|http:/
 msgid "A closed-world integrity constraint: every math:FiltrationStage must name its position in the filtration's index — either a single real math:filtrationThreshold (a one-parameter math:Filtration stage) OR a math:multiIndex tuple (a math:MultiparameterFiltration stage). A stage carries one XOR the other: a multiparameter stage carries a math:multiIndex INSTEAD of a threshold, so the math:FiltrationStage frame cannot unconditionally require the threshold; a stage carrying NEITHER sits at no index and is ill-formed (math:UnderspecifiedFiltration). A guarded disjunctive-existence formula (∀ stage → ∃ threshold ∨ ∃ multi-index) modelled on math:ascZeroOrPredecessor's disjunctive consequent, projected to a sh:SPARQLConstraint. The missing-substructure and no-stage cases are the separate declarative math:UnderspecifiedFiltration frame."
 msgstr "封闭世界完整性约束：每个 math:FiltrationStage 都必须命名其在滤过指标中的位置——要么是单个实数 math:filtrationThreshold（单参数 math:Filtration 的阶段），要么是 math:multiIndex 元组（math:MultiparameterFiltration 的阶段）。阶段二者取其一：多参数阶段携带 math:multiIndex 而不是阈值，因此 math:FiltrationStage 框架不能无条件要求阈值；二者皆无的阶段不处于任何指标，属于不良构造（math:UnderspecifiedFiltration）。这是以 math:ascZeroOrPredecessor 的析取后件为模型、投影为 sh:SPARQLConstraint 的受护析取存在性公式（∀ 阶段 → ∃ 阈值 ∨ ∃ 多重指标）。子结构缺失与没有阶段的情形属于另一个声明式框架 math:UnderspecifiedFiltration。"
 
-msgctxt "https://blackcatinformatics.ca/math/DiagonalDegenerateFiltrationConstraint|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A closed-world integrity constraint forbidding a diagonal-degenerate math:MultiparameterFiltration: a stage's math:multiIndex math:Vector must NOT carry two math:hasComponent cells at DISTINCT math:atIndex positions whose math:componentValue is the SAME node — a (t, t) diagonal index that reindexes a single parameter and is genuinely one-parametric despite the 2-tuple (math:DiagonalDegenerateFiltration). A NOT-EXISTS cross-node equality modelled on math:ChartDimensionConstraint; subtler than math:CollapsedMultiparameterFiltration (there the multi-index is absent, here present but degenerate)."
-msgstr "封闭世界完整性约束，禁止对角退化的 math:MultiparameterFiltration：阶段的 math:multiIndex math:Vector 不得在相异的 math:atIndex 位置上携带两个 math:componentValue 为同一节点的 math:hasComponent 单元——这是对单个参数重新索引的 (t, t) 对角指标，尽管是二元组，实则只有一个参数（math:DiagonalDegenerateFiltration）。这是以 math:ChartDimensionConstraint 为模型的 NOT-EXISTS 跨节点相等；比 math:CollapsedMultiparameterFiltration 更微妙（彼处多重指标缺失，此处存在但退化）。"
-
 msgctxt "https://blackcatinformatics.ca/math/MultiparameterFunctionalDependenceConstraint|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A closed-world integrity constraint requiring a math:MultiparameterFiltration to DEMONSTRATE its coordinate independence through its declared stages, rather than only ruling out the literal (t, t) diagonal. Functional dependence t₂ = f(t₁) is not decidable from a finite set of stage samples — any two index points are consistent with some function through them — so this is authored honestly as a declaration-completeness check: whenever a filtration has at least two distinct math:hasFiltrationStage cells, there MUST exist two stages whose math:multiIndex vectors share the SAME math:componentValue node at one math:atIndex position (a coordinate held fixed) while carrying distinct math:componentValue nodes at another (a coordinate varied) — the fix-one-vary-another witness proving at least one coordinate moves free of another. A degenerate family sampled only along a curve t₂ = f(t₁) — e.g. (t, 2t) or (t, t+1) — never fixes one coordinate while moving the other, so it cannot exhibit the witness and fires math:DiagonalDegenerateFiltration; a genuine grid such as (1,2), (1,3), (2,3) exhibits it. The witness compares math:componentValue by NODE identity, so equal coordinates across stages must reuse the same value node (the convention the multiparameter fixtures already follow). The literal single-stage diagonal (t, t) is the separate math:DiagonalDegenerateFiltrationConstraint (checkable from one stage alone); this is its cross-stage complement, and general functional-dependence detection beyond the fixed-coordinate witness is the honest boundary math:multiparameterDependenceBoundary."
-msgstr "封闭世界完整性约束，要求 math:MultiparameterFiltration 通过其已声明的阶段来证明其坐标独立性，而不是仅仅排除字面的 (t, t) 对角线。函数相关 t₂ = f(t₁) 无法由有限的阶段样本集判定——任意两个指标点都与经过它们的某个函数相容——因此它被如实编写为声明完备性检验：只要滤过至少有两个相异的 math:hasFiltrationStage 单元，就必须存在两个阶段，其 math:multiIndex 向量在某个 math:atIndex 位置共享同一 math:componentValue 节点（一个坐标保持固定），而在另一位置携带相异的 math:componentValue 节点（一个坐标变化）——这种固定一个、变化另一个的见证，证明至少有一个坐标独立于另一个而移动。仅沿曲线 t₂ = f(t₁) 取样的退化族——例如 (t, 2t) 或 (t, t+1)——从不在移动一个坐标的同时固定另一个，因而无法展示该见证并触发 math:DiagonalDegenerateFiltration；真正的网格如 (1,2)、(1,3)、(2,3) 则能展示。该见证按节点同一性比较 math:componentValue，因此各阶段中相等的坐标必须复用同一值节点（多参数夹具已遵循的约定）。单个阶段内字面的 (t, t) 对角线是另一个 math:DiagonalDegenerateFiltrationConstraint（仅凭一个阶段即可检验）；本约束是它的跨阶段补充，而超出固定坐标见证的一般函数相关检测，则是如实的边界 math:multiparameterDependenceBoundary。"
+msgid "A closed-world declaration check for a math:MultiparameterFiltration with two or more distinct declared stages. Choose two distinct math:atIndex positions. A pair of stages must agree at the first position and differ at the second. A pair must also agree at the second and differ at the first. Both comparisons use math:componentValue node identity, and the witnesses may use different stages. One qualifying pair of positions is sufficient, including in higher-dimensional declarations with redundant coordinates."
+msgstr "对声明了至少两个不同阶段的 math:MultiparameterFiltration 进行的闭世界声明检查。选择两个不同的 math:atIndex 位置。一对阶段必须在第一个位置相同而在第二个位置不同。还须有一对阶段在第二个位置相同而在第一个位置不同。这两个比较都以 math:componentValue 节点的同一性为准，两个见证可以使用不同的阶段。只需一对位置符合条件，包括具有冗余坐标的高维声明。"
 
 msgctxt "https://blackcatinformatics.ca/math/multiparameterDependenceBoundary|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The loss-ledger boundary record backing the non-collapse guard for math:MultiparameterFiltration. Deciding whether a filtration's second coordinate is a function of the first — t₂ = f(t₁) for an ARBITRARY f — from its finitely many declared math:hasFiltrationStage samples is not first-order decidable: any finite set of index points is consistent with some function through them, so no first-order witness separates a genuinely two-parameter family from one secretly sampled along a curve. Two executable checks cover the decidable cases: math:DiagonalDegenerateFiltrationConstraint catches the literal single-stage diagonal (t, t), and math:MultiparameterFunctionalDependenceConstraint requires the declared stages to DEMONSTRATE independence through a fix-one-vary-another witness (its absence flags samples consistent with a dependence). What stays here is only the undecidable general case — detecting an arbitrary latent f no declaration exposes — so this record is the honest mathematical residue, not a scope dodge. A sibling of math:cellBoundarySumBoundary and math:smoothnessBoundary."
-msgstr "支撑 math:MultiparameterFiltration 不坍缩守卫的损失账本边界记录。要从有限多个已声明的 math:hasFiltrationStage 样本判定滤过的第二坐标是否为第一坐标的函数——即对任意 f 是否有 t₂ = f(t₁)——不是一阶可判定的：任何有限的指标点集都与经过它们的某个函数相容，因此没有一阶见证能把真正的二参数族与暗中沿某条曲线取样的族区分开来。两个可执行的检验覆盖了可判定的情形：math:DiagonalDegenerateFiltrationConstraint 捕捉单个阶段内字面的 (t, t) 对角线，而 math:MultiparameterFunctionalDependenceConstraint 要求已声明的阶段通过固定一个、变化另一个的见证来证明独立性（见证缺失即标记样本与某种相关性相容）。留在此处的只是不可判定的一般情形——检测任何声明都不会暴露的任意潜在 f——因此本记录是如实的数学残余，而非范围上的推诿。它与 math:cellBoundarySumBoundary 和 math:smoothnessBoundary 同属一类。"
+msgid "A boundary of the finite witness check for math:MultiparameterFiltration. Two declared stages that agree at one position and differ at another refute the corresponding functional dependence on any index set containing both stages. When the declared stages provide no witness, additional stages may supply one."
+msgstr "这是 math:MultiparameterFiltration 有限见证检查的边界。如果两个已声明的阶段在一个位置相同而在另一个位置不同，那么在任何包含这两个阶段的指标集上，相应方向的函数依赖都不成立。当已声明的阶段没有给出见证时，额外的阶段可能给出见证。"
 
 msgctxt "https://blackcatinformatics.ca/math/DegenerateZigzagDiagramConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint enforcing that a math:ZigzagDiagram is genuinely bidirectional: there MUST exist a math:zigzagArrow whose math:arrowDirection is math:backwardArrow. A diagram whose every arrow is a math:forwardArrow has collapsed to ordinary forward-only single-parameter persistence and is degenerate (math:DegenerateZigzagDiagram) — the backward arrow is exactly what distinguishes a zigzag from a filtration. A positive existential consequent modelled on math:BoundarySquareZeroConstraint."
@@ -25583,12 +25711,12 @@ msgid "The incidence of an edge on one of its endpoint vertices, with the edge a
 msgstr "边在其一个端点顶点上的关联，以该边为上边缘、以该顶点为面、符号为 1，满足该框架。没有符号的关联会隔离 math:UnorientedIncidence。"
 
 msgctxt "https://blackcatinformatics.ca/math/DiagonalDegenerateFiltration|http://www.w3.org/2004/02/skos/core#example"
-msgid "A bifiltration whose stage indices are always of the form (t, t) raises this failure."
-msgstr "当阶段索引始终为 (t, t) 形式时，双滤过会引发此失败。"
+msgid "A declaration with stages at (1, 1) and (2, 2) raises this failure because both positions change together."
+msgstr "声明中的阶段位于 (1, 1) 和 (2, 2) 时，会因两个位置同时变化而引发此类失败。"
 
 msgctxt "https://blackcatinformatics.ca/math/BoundaryCoboundaryAdjunctionConstraint|http://www.w3.org/2004/02/skos/core#example"
-msgid "A boundary incidence with sign +1 from an edge to a vertex must have a coboundary incidence with sign +1 from that vertex to that edge."
-msgstr "从边指向顶点、符号为 +1 的边界关联，必须对应一个从该顶点指向该边、符号为 +1 的上边界关联。"
+msgid "A boundary incidence of sign +1 on a vertex of an edge and its coboundary transpose name that edge as coface and that vertex as face. Both incidences carry sign +1."
+msgstr "某条边在其一个顶点处的边界关联符号为 +1。该边界关联及其转置的上边界关联都以这条边为余面、以这个顶点为面，且符号均为 +1。"
 
 msgctxt "https://blackcatinformatics.ca/math/BrokenBoundaryCoboundaryAdjunction|http://www.w3.org/2004/02/skos/core#example"
 msgid "A boundary incidence with sign +1, paired by math:adjointIncidence with a coboundary incidence of sign −1, raises this failure."
@@ -25891,8 +26019,8 @@ msgid "Raised when a zigzag diagram has no backward arrow and so reduces to ordi
 msgstr "当之字形图没有反向箭头、因而退化为普通正向持续性时引发。应添加反向箭头，或改用普通滤过。"
 
 msgctxt "https://blackcatinformatics.ca/math/DiagonalDegenerateFiltration|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Raised when one filtration index is a function of the other, so the two-index filtration is really one-parametric. Use a one-parameter filtration instead."
-msgstr "当一个滤过指标是另一个的函数时引发，此时二指标滤过实际上是单参数的。应改用单参数滤过。"
+msgid "Treat this as a finding about the declared stages. Supply stages that exhibit both witness directions for the same pair of coordinate positions when the filtration includes them."
+msgstr "该发现针对已声明的阶段。如果滤过包含相应阶段，应提供能为同一对坐标位置在两个方向上给出见证的阶段。"
 
 msgctxt "https://blackcatinformatics.ca/math/CollapsedMultiparameterFiltration|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Raised when the stages of a nominally multiparameter filtration carry only one real threshold. Supply the multi-index for each stage or declare the filtration one-parameter."
@@ -25939,8 +26067,8 @@ msgid "The check compares dimensions only. Use it to catch a chart whose coordin
 msgstr "该检查仅比较维数。用它来发现坐标空间维数与其所描述流形不同的坐标图。"
 
 msgctxt "https://blackcatinformatics.ca/math/BoundaryCoboundaryAdjunctionConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The check compares signs only. It requires that a coboundary incidence be the transpose of its boundary incidence and does not test the values of any particular cochain."
-msgstr "该检查仅比较符号。它要求某个上边界关联是其边界关联的转置，但不检验任何特定上链的取值。"
+msgid "The check compares the signs of records linked by math:adjointIncidence. A declared transpose pair uses the same coface and face on both records. The check assumes that pairing and compares their math:incidenceSign values."
+msgstr "此检查比较由 math:adjointIncidence 连接的记录的符号。一对已声明的转置记录指定同一个余面和面。检查以该配对为前提，比较其 math:incidenceSign 值。"
 
 msgctxt "https://blackcatinformatics.ca/math/ArgumentSlotContiguityConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The check is about gaps in slot indices, not about duplicates, which a separate failure covers. It applies to every positive slot index under one parent, so index 3 with no index 2 is refused."
@@ -26103,8 +26231,8 @@ msgid "Use math:chainBoundary to attach a boundary operator to its chain complex
 msgstr "在关于复形的陈述中，使用 math:chainBoundary 把边界算子附加到其链复形上。在必须将算子作为参数的 logic:Formula 中，使用 math:chainBoundaryRel。附加上边界算子请改用 math:cochainCoboundary。"
 
 msgctxt "https://blackcatinformatics.ca/math/chainBoundary|http://www.w3.org/2004/02/skos/core#example"
-msgid "The filled triangle exf:t1 has vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0) and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0. Its chain complex exf:K, a math:ChainComplex, has the boundary operator exf:dK, a math:BoundaryOperator, which sends exf:t1 to exf:e01 + exf:e12 + exf:e20. So exf:K math:chainBoundary exf:dK."
-msgstr "填充三角形 exf:t1 的顶点为 exf:v0、exf:v1 和 exf:v2（从 0 计数），边 exf:e01 从 exf:v0 到 exf:v1、exf:e12 从 exf:v1 到 exf:v2、exf:e20 从 exf:v2 到 exf:v0。其链复形 exf:K（一个 math:ChainComplex）以边界算子 exf:dK（一个 math:BoundaryOperator）为边界算子，它将 exf:t1 映为 exf:e01 + exf:e12 + exf:e20。因此 exf:K math:chainBoundary exf:dK。"
+msgid "The triangle exf:t1 has math:orientation math:positivelyOriented relative to the vertex order (exf:v0, exf:v1, exf:v2). The filled triangle exf:t1 has vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0) and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0. Its chain complex exf:K, a math:ChainComplex, has the boundary operator exf:dK, a math:BoundaryOperator, which sends exf:t1 to exf:e01 + exf:e12 + exf:e20. So exf:K math:chainBoundary exf:dK."
+msgstr "相对于顶点顺序 (exf:v0, exf:v1, exf:v2)，三角形 exf:t1 的 math:orientation 为 math:positivelyOriented。填充三角形 exf:t1 的顶点为 exf:v0、exf:v1 和 exf:v2（从 0 计数），边 exf:e01 从 exf:v0 到 exf:v1、exf:e12 从 exf:v1 到 exf:v2、exf:e20 从 exf:v2 到 exf:v0。其链复形 exf:K（一个 math:ChainComplex）以边界算子 exf:dK（一个 math:BoundaryOperator）为边界算子，它将 exf:t1 映为 exf:e01 + exf:e12 + exf:e20。因此 exf:K math:chainBoundary exf:dK。"
 
 msgctxt "https://blackcatinformatics.ca/math/Cochain|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use math:Cochain for a degree-graded assignment of values to cells, such as a value at each vertex. Choose math:Coboundary or math:Cocycle only when the cochain is known to be an image or a closed element, and do not use this term for a formal sum of cells, which is a math:Chain."
@@ -26135,24 +26263,24 @@ msgid "Use math:coboundaryAdjoint to state that a coboundary operator and a boun
 msgstr "使用 math:coboundaryAdjoint 陈述上边界算子与边界算子互为转置。不要用它比较单个元素的符号：math:boundaryCoboundaryAdjunctionLaw 比较符号，而 math:adjointIncidence 配对单个元素。"
 
 msgctxt "https://blackcatinformatics.ca/math/chainBoundaryRel|http://www.w3.org/2004/02/skos/core#example"
-msgid "The focus is the atom whose relation is math:chainBoundaryRel. For the filled triangle exf:t1, with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0) and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0, the chain complex exf:K has the boundary operator exf:dK, a math:BoundaryOperator, which sends exf:t1 to exf:e01 + exf:e12 + exf:e20. The atom with arguments exf:K and exf:dK holds. For the hollow triangle's complex exf:H, whose boundary operator is exf:dH, the atom with arguments exf:K and exf:dH fails."
-msgstr "焦点是关系为 math:chainBoundaryRel 的原子。对于填充三角形 exf:t1（顶点 exf:v0、exf:v1 和 exf:v2，从 0 计数；边 exf:e01 从 exf:v0 到 exf:v1、exf:e12 从 exf:v1 到 exf:v2、exf:e20 从 exf:v2 到 exf:v0），链复形 exf:K 以边界算子 exf:dK（一个 math:BoundaryOperator）为边界算子，它将 exf:t1 映为 exf:e01 + exf:e12 + exf:e20。以 exf:K 与 exf:dK 为参数的原子成立。对于空心三角形的复形 exf:H，其边界算子为 exf:dH，以 exf:K 与 exf:dH 为参数的原子不成立。"
+msgid "The triangle exf:t1 has math:orientation math:positivelyOriented relative to the vertex order (exf:v0, exf:v1, exf:v2). The focus is the atom whose relation is math:chainBoundaryRel. For the filled triangle exf:t1, with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0) and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0, the chain complex exf:K has the boundary operator exf:dK, a math:BoundaryOperator, which sends exf:t1 to exf:e01 + exf:e12 + exf:e20. The atom with arguments exf:K and exf:dK holds. For the hollow triangle's complex exf:H, whose boundary operator is exf:dH, the atom with arguments exf:K and exf:dH fails."
+msgstr "相对于顶点顺序 (exf:v0, exf:v1, exf:v2)，三角形 exf:t1 的 math:orientation 为 math:positivelyOriented。焦点是关系为 math:chainBoundaryRel 的原子。对于填充三角形 exf:t1（顶点 exf:v0、exf:v1 和 exf:v2，从 0 计数；边 exf:e01 从 exf:v0 到 exf:v1、exf:e12 从 exf:v1 到 exf:v2、exf:e20 从 exf:v2 到 exf:v0），链复形 exf:K 以边界算子 exf:dK（一个 math:BoundaryOperator）为边界算子，它将 exf:t1 映为 exf:e01 + exf:e12 + exf:e20。以 exf:K 与 exf:dK 为参数的原子成立。对于空心三角形的复形 exf:H，其边界算子为 exf:dH，以 exf:K 与 exf:dH 为参数的原子不成立。"
 
 msgctxt "https://blackcatinformatics.ca/math/BoundaryOperator|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:BoundaryOperator for the operator ∂ that lowers the degree of a math:ChainComplex. Choose math:CoboundaryOperator for the dual operator that raises it. Do not use it for the boundary of one chain, which is a math:Boundary."
-msgstr "使用 math:BoundaryOperator 表示降低 math:ChainComplex 次数的算子 ∂。若算子提高次数，则选用其对偶算子 math:CoboundaryOperator。不要用它表示单个链的边界，该边界是 math:Boundary。"
+msgid "Use math:BoundaryOperator for the operator ∂ that lowers the degree of a math:ChainComplex. Choose math:CoboundaryOperator for the dual operator that raises it. Do not use it for the boundary of one chain, which is a math:Boundary. A signed boundary sum uses the chosen orientations of the cell and its faces."
+msgstr "使用 math:BoundaryOperator 表示降低 math:ChainComplex 次数的算子 ∂。若算子提高次数，则选用其对偶算子 math:CoboundaryOperator。不要用它表示单个链的边界，该边界是 math:Boundary。带符号的边界和依据单元及其各面的选定定向计算。"
 
 msgctxt "https://blackcatinformatics.ca/math/BoundaryOperator|http://www.w3.org/2004/02/skos/core#example"
-msgid "In the filled triangle exf:t1 (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), the math:CellComplex exf:P holds the cells exf:t1, exf:e01, exf:e12, exf:e20, exf:v0, exf:v1 and exf:v2 through math:hasCell. The filled triangle exf:t1 is a 2-cell with math:cellDimension exf:n2, a math:NaturalNumber with value 2; the edges exf:e01, exf:e12 and exf:e20 are 1-cells with math:cellDimension exf:n1, a math:NaturalNumber with value 1; and the vertices exf:v0, exf:v1 and exf:v2 are 0-cells with math:cellDimension exf:n0, a math:NaturalNumber with value 0. The math:ChainComplex exf:K is built from those cells and has exf:dK, a math:BoundaryOperator, so exf:K math:chainBoundary exf:dK. Applied to exf:t1, exf:dK gives exf:e01 + exf:e12 + exf:e20; applied to exf:e01, it gives exf:v1 − exf:v0. The focus is exf:dK."
-msgstr "在填充三角形 exf:t1 中（顶点为 exf:v0、exf:v1 和 exf:v2，从 0 计数；边为 exf:e01（从 exf:v0 到 exf:v1）、exf:e12（从 exf:v1 到 exf:v2）和 exf:e20（从 exf:v2 到 exf:v0）），math:CellComplex exf:P 通过 math:hasCell 持有单元 exf:t1、exf:e01、exf:e12、exf:e20、exf:v0、exf:v1 和 exf:v2。填充三角形 exf:t1 是 2-单元，其 math:cellDimension 为 exf:n2（一个值为 2 的 math:NaturalNumber）；边 exf:e01、exf:e12 和 exf:e20 是 1-单元，其 math:cellDimension 为 exf:n1（一个值为 1 的 math:NaturalNumber）；顶点 exf:v0、exf:v1 和 exf:v2 是 0-单元，其 math:cellDimension 为 exf:n0（一个值为 0 的 math:NaturalNumber）。math:ChainComplex exf:K 由这些单元构成，并具有 math:BoundaryOperator exf:dK，因此 exf:K math:chainBoundary exf:dK。作用于 exf:t1 时，exf:dK 得到 exf:e01 + exf:e12 + exf:e20；作用于 exf:e01 时，它得到 exf:v1 − exf:v0。焦点是 exf:dK。"
+msgid "The triangle exf:t1 has math:orientation math:positivelyOriented relative to the vertex order (exf:v0, exf:v1, exf:v2). In the filled triangle exf:t1 (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), the math:CellComplex exf:P holds the cells exf:t1, exf:e01, exf:e12, exf:e20, exf:v0, exf:v1 and exf:v2 through math:hasCell. The filled triangle exf:t1 is a 2-cell with math:cellDimension exf:n2, a math:NaturalNumber with value 2; the edges exf:e01, exf:e12 and exf:e20 are 1-cells with math:cellDimension exf:n1, a math:NaturalNumber with value 1; and the vertices exf:v0, exf:v1 and exf:v2 are 0-cells with math:cellDimension exf:n0, a math:NaturalNumber with value 0. The math:ChainComplex exf:K is built from those cells and has exf:dK, a math:BoundaryOperator, so exf:K math:chainBoundary exf:dK. Applied to exf:t1, exf:dK gives exf:e01 + exf:e12 + exf:e20; applied to exf:e01, it gives exf:v1 − exf:v0. The focus is exf:dK."
+msgstr "相对于顶点顺序 (exf:v0, exf:v1, exf:v2)，三角形 exf:t1 的 math:orientation 为 math:positivelyOriented。在填充三角形 exf:t1 中（顶点为 exf:v0、exf:v1 和 exf:v2，从 0 计数；边为 exf:e01（从 exf:v0 到 exf:v1）、exf:e12（从 exf:v1 到 exf:v2）和 exf:e20（从 exf:v2 到 exf:v0）），math:CellComplex exf:P 通过 math:hasCell 持有单元 exf:t1、exf:e01、exf:e12、exf:e20、exf:v0、exf:v1 和 exf:v2。填充三角形 exf:t1 是 2-单元，其 math:cellDimension 为 exf:n2（一个值为 2 的 math:NaturalNumber）；边 exf:e01、exf:e12 和 exf:e20 是 1-单元，其 math:cellDimension 为 exf:n1（一个值为 1 的 math:NaturalNumber）；顶点 exf:v0、exf:v1 和 exf:v2 是 0-单元，其 math:cellDimension 为 exf:n0（一个值为 0 的 math:NaturalNumber）。math:ChainComplex exf:K 由这些单元构成，并具有 math:BoundaryOperator exf:dK，因此 exf:K math:chainBoundary exf:dK。作用于 exf:t1 时，exf:dK 得到 exf:e01 + exf:e12 + exf:e20；作用于 exf:e01 时，它得到 exf:v1 − exf:v0。焦点是 exf:dK。"
 
 msgctxt "https://blackcatinformatics.ca/math/boundarySquareZeroLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use math:boundarySquareZeroLaw to state that two successive boundary operators compose to zero on a math:ChainComplex. Choose math:coboundarySquareZeroLaw for the dual law on a math:CochainComplex. Do not use it to check face existence: math:BoundarySquareZeroConstraint does that."
 msgstr "使用 math:boundarySquareZeroLaw 陈述 math:ChainComplex 上两个相继的边界算子复合为零。在 math:CochainComplex 上的对偶律选用 math:coboundarySquareZeroLaw。不要用它检查面的存在性：该任务由 math:BoundarySquareZeroConstraint 完成。"
 
 msgctxt "https://blackcatinformatics.ca/math/boundarySquareZeroLaw|http://www.w3.org/2004/02/skos/core#example"
-msgid "In the math:CellComplex exf:P, whose cells are the filled triangle exf:t1 and its edges and vertices (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), the math:ChainComplex exf:K is built from those cells, and exf:K math:chainBoundary exf:dK, where exf:dK is its math:BoundaryOperator. The filled triangle exf:t1 is a 2-cell with math:cellDimension exf:n2, a math:NaturalNumber with value 2; the edges exf:e01, exf:e12 and exf:e20 are 1-cells with math:cellDimension exf:n1, a math:NaturalNumber with value 1; and the vertices exf:v0, exf:v1 and exf:v2 are 0-cells with math:cellDimension exf:n0, a math:NaturalNumber with value 0. Applying exf:dK twice gives exf:dK(exf:dK exf:t1) = exf:dK(exf:e01 + exf:e12 + exf:e20) = (exf:v1 − exf:v0) + (exf:v2 − exf:v1) + (exf:v0 − exf:v2) = 0. The focus is exf:t1."
-msgstr "在 math:CellComplex exf:P 中，其单元为填充三角形 exf:t1 及其边和顶点（顶点为 exf:v0、exf:v1 和 exf:v2，从 0 计数；边为 exf:e01（从 exf:v0 到 exf:v1）、exf:e12（从 exf:v1 到 exf:v2）和 exf:e20（从 exf:v2 到 exf:v0）），math:ChainComplex exf:K 由这些单元构成，并且 exf:K math:chainBoundary exf:dK，其中 exf:dK 是其 math:BoundaryOperator。填充三角形 exf:t1 是 2-单元，其 math:cellDimension 为 exf:n2（一个值为 2 的 math:NaturalNumber）；边 exf:e01、exf:e12 和 exf:e20 是 1-单元，其 math:cellDimension 为 exf:n1（一个值为 1 的 math:NaturalNumber）；顶点 exf:v0、exf:v1 和 exf:v2 是 0-单元，其 math:cellDimension 为 exf:n0（一个值为 0 的 math:NaturalNumber）。连续两次作用 exf:dK 得到 exf:dK(exf:dK exf:t1) = exf:dK(exf:e01 + exf:e12 + exf:e20) = (exf:v1 − exf:v0) + (exf:v2 − exf:v1) + (exf:v0 − exf:v2) = 0。焦点是 exf:t1。"
+msgid "The triangle exf:t1 has math:orientation math:positivelyOriented relative to the vertex order (exf:v0, exf:v1, exf:v2). In the math:CellComplex exf:P, whose cells are the filled triangle exf:t1 and its edges and vertices (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), the math:ChainComplex exf:K is built from those cells, and exf:K math:chainBoundary exf:dK, where exf:dK is its math:BoundaryOperator. The filled triangle exf:t1 is a 2-cell with math:cellDimension exf:n2, a math:NaturalNumber with value 2; the edges exf:e01, exf:e12 and exf:e20 are 1-cells with math:cellDimension exf:n1, a math:NaturalNumber with value 1; and the vertices exf:v0, exf:v1 and exf:v2 are 0-cells with math:cellDimension exf:n0, a math:NaturalNumber with value 0. Applying exf:dK twice gives exf:dK(exf:dK exf:t1) = exf:dK(exf:e01 + exf:e12 + exf:e20) = (exf:v1 − exf:v0) + (exf:v2 − exf:v1) + (exf:v0 − exf:v2) = 0. The focus is exf:t1."
+msgstr "相对于顶点顺序 (exf:v0, exf:v1, exf:v2)，三角形 exf:t1 的 math:orientation 为 math:positivelyOriented。在 math:CellComplex exf:P 中，其单元为填充三角形 exf:t1 及其边和顶点（顶点为 exf:v0、exf:v1 和 exf:v2，从 0 计数；边为 exf:e01（从 exf:v0 到 exf:v1）、exf:e12（从 exf:v1 到 exf:v2）和 exf:e20（从 exf:v2 到 exf:v0）），math:ChainComplex exf:K 由这些单元构成，并且 exf:K math:chainBoundary exf:dK，其中 exf:dK 是其 math:BoundaryOperator。填充三角形 exf:t1 是 2-单元，其 math:cellDimension 为 exf:n2（一个值为 2 的 math:NaturalNumber）；边 exf:e01、exf:e12 和 exf:e20 是 1-单元，其 math:cellDimension 为 exf:n1（一个值为 1 的 math:NaturalNumber）；顶点 exf:v0、exf:v1 和 exf:v2 是 0-单元，其 math:cellDimension 为 exf:n0（一个值为 0 的 math:NaturalNumber）。连续两次作用 exf:dK 得到 exf:dK(exf:dK exf:t1) = exf:dK(exf:e01 + exf:e12 + exf:e20) = (exf:v1 − exf:v0) + (exf:v2 − exf:v1) + (exf:v0 − exf:v2) = 0。焦点是 exf:t1。"
 
 msgctxt "https://blackcatinformatics.ca/math/coboundarySquareZeroLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use math:coboundarySquareZeroLaw to state that two successive coboundary operators compose to zero on a math:CochainComplex. Choose math:boundarySquareZeroLaw for the chain side. Do not use it to check face existence: math:CoboundarySquareZeroConstraint does that."
@@ -26167,16 +26295,16 @@ msgid "Use math:GeneralBoundarySquareZeroConstraint to check the exact arithmeti
 msgstr "使用 math:GeneralBoundarySquareZeroConstraint 在任何 math:CellIncidence 记录带有 math:incidenceSign 值的复形上检查该律的精确运算，无论其是否单纯。当只检查面的存在性时，选用 math:BoundarySquareZeroConstraint。不要用于不记录符号值的关联：此时没有可相加的值。"
 
 msgctxt "https://blackcatinformatics.ca/math/GeneralBoundarySquareZeroConstraint|http://www.w3.org/2004/02/skos/core#example"
-msgid "In the filled triangle exf:t1 of the complex exf:S (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), with each math:CellIncidence recording its math:incidenceSign, take the focus pair (exf:t1, exf:v0). The intermediate cells are exf:e01 and exf:e20. The incidence of exf:t1 on exf:e01 has sign +1, and the incidence of exf:e01 on exf:v0 has sign −1, because the boundary of exf:e01 is exf:v1 − exf:v0. The incidence of exf:t1 on exf:e20 has sign +1, and the incidence of exf:e20 on exf:v0 has sign +1, because the boundary of exf:e20 is exf:v0 − exf:v2. The sum is (+1)(−1) + (+1)(+1) = 0."
-msgstr "在复形 exf:S 的填充三角形 exf:t1 中（顶点为 exf:v0、exf:v1 和 exf:v2，从 0 计数；边为 exf:e01（从 exf:v0 到 exf:v1）、exf:e12（从 exf:v1 到 exf:v2）和 exf:e20（从 exf:v2 到 exf:v0）），每个 math:CellIncidence 记录其 math:incidenceSign，取焦点对 (exf:t1, exf:v0）。中间单元为 exf:e01 和 exf:e20。exf:t1 对 exf:e01 的关联符号为 +1，exf:e01 对 exf:v0 的关联符号为 −1，因为 exf:e01 的边界是 exf:v1 − exf:v0。exf:t1 对 exf:e20 的关联符号为 +1，exf:e20 对 exf:v0 的关联符号为 +1，因为 exf:e20 的边界是 exf:v0 − exf:v2。和为 (+1)(−1) + (+1)(+1) = 0。"
+msgid "The triangle exf:t1 has math:orientation math:positivelyOriented relative to the vertex order (exf:v0, exf:v1, exf:v2). In the filled triangle exf:t1 of the complex exf:S (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), with each math:CellIncidence recording its math:incidenceSign, take the focus pair (exf:t1, exf:v0). The intermediate cells are exf:e01 and exf:e20. The incidence of exf:t1 on exf:e01 has sign +1, and the incidence of exf:e01 on exf:v0 has sign −1, because the boundary of exf:e01 is exf:v1 − exf:v0. The incidence of exf:t1 on exf:e20 has sign +1, and the incidence of exf:e20 on exf:v0 has sign +1, because the boundary of exf:e20 is exf:v0 − exf:v2. The sum is (+1)(−1) + (+1)(+1) = 0."
+msgstr "相对于顶点顺序 (exf:v0, exf:v1, exf:v2)，三角形 exf:t1 的 math:orientation 为 math:positivelyOriented。在复形 exf:S 的填充三角形 exf:t1 中（顶点为 exf:v0、exf:v1 和 exf:v2，从 0 计数；边为 exf:e01（从 exf:v0 到 exf:v1）、exf:e12（从 exf:v1 到 exf:v2）和 exf:e20（从 exf:v2 到 exf:v0）），每个 math:CellIncidence 记录其 math:incidenceSign，取焦点对 (exf:t1, exf:v0）。中间单元为 exf:e01 和 exf:e20。exf:t1 对 exf:e01 的关联符号为 +1，exf:e01 对 exf:v0 的关联符号为 −1，因为 exf:e01 的边界是 exf:v1 − exf:v0。exf:t1 对 exf:e20 的关联符号为 +1，exf:e20 对 exf:v0 的关联符号为 +1，因为 exf:e20 的边界是 exf:v0 − exf:v2。和为 (+1)(−1) + (+1)(+1) = 0。"
 
 msgctxt "https://blackcatinformatics.ca/math/boundaryCoboundaryAdjunctionLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use math:boundaryCoboundaryAdjunctionLaw to state the sign equality as a first-order law. Choose math:BoundaryCoboundaryAdjunctionConstraint to check it on closed-world data, which reports each incidence joined by math:adjointIncidence whose signs differ. Do not use it for whole operators: math:coboundaryAdjoint states that they are transposes of one another."
 msgstr "使用 math:boundaryCoboundaryAdjunctionLaw 将符号相等陈述为一阶律。若要在封闭世界的数据上检查它，则选用 math:BoundaryCoboundaryAdjunctionConstraint，它报告经 math:adjointIncidence 相连且符号不同的每个关联。不要用它处理整体算子：math:coboundaryAdjoint 陈述它们互为转置。"
 
 msgctxt "https://blackcatinformatics.ca/math/boundaryCoboundaryAdjunctionLaw|http://www.w3.org/2004/02/skos/core#example"
-msgid "In the filled triangle exf:t1, with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0), and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0, the boundary of exf:t1 is exf:e01 + exf:e12 + exf:e20. The focus is exf:i, a math:CellIncidence recording that the face exf:v0 of exf:e01 has sign −1, because the boundary of exf:e01 is exf:v1 − exf:v0. The math:CellIncidence exf:j is the transpose of exf:i (exf:i math:adjointIncidence exf:j) and records the coface exf:e01 of exf:v0 with sign −1 too, so math:boundaryCoboundaryAdjunctionLaw holds. If exf:j recorded +1, the pair would be a math:BrokenBoundaryCoboundaryAdjunction."
-msgstr "在填充三角形 exf:t1 中，顶点为 exf:v0、exf:v1 和 exf:v2（从 0 计数），边为 exf:e01（从 exf:v0 到 exf:v1）、exf:e12（从 exf:v1 到 exf:v2）和 exf:e20（从 exf:v2 到 exf:v0），exf:t1 的边界为 exf:e01 + exf:e12 + exf:e20。焦点是 exf:i，一个 math:CellIncidence，记录边 exf:e01 的面 exf:v0 取符号 −1，因为 exf:e01 的边界是 exf:v1 − exf:v0。math:CellIncidence exf:j 是 exf:i 的转置（exf:i math:adjointIncidence exf:j），同样记录 exf:v0 的上面 exf:e01 取符号 −1，因此 math:boundaryCoboundaryAdjunctionLaw 成立。若 exf:j 记录为 +1，该配对将是一个 math:BrokenBoundaryCoboundaryAdjunction。"
+msgid "The edge exf:e01 is oriented from exf:v0 to exf:v1, so its boundary is exf:v1 − exf:v0. The boundary incidence exf:i names exf:e01 through math:incidenceCoface and exf:v0 through math:incidenceFace, with sign −1. The linked coboundary incidence exf:j names that same coface and face. It records the coefficient of the dual edge in the coboundary of the dual vertex, also −1. A sign of +1 on exf:j would violate the adjunction."
+msgstr "边 exf:e01 的方向是从 exf:v0 到 exf:v1，因此其边界为 exf:v1 − exf:v0。边界关联 exf:i 通过 math:incidenceCoface 指定 exf:e01，通过 math:incidenceFace 指定 exf:v0，符号为 −1。与之相连的上边界关联 exf:j 指定同一个余面和面。它记录对偶顶点的上边界中对偶边的系数，同样为 −1。若 exf:j 的符号为 +1，则违反伴随关系。"
 
 msgctxt "https://blackcatinformatics.ca/math/chainOf|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use math:chainOf to name the math:ChainComplex that a math:Chain belongs to. The nearest neighbour is math:boundaryOf: a math:Boundary is also a math:Chain, so it carries math:chainOf as well as math:boundaryOf. Choose math:chainOf, not math:boundaryOf, when the chain's boundary status is not asserted. Do not use it to attach the boundary operator: math:chainBoundary relates the complex to its math:BoundaryOperator."

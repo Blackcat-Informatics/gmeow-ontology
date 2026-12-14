@@ -6634,6 +6634,58 @@ math:Overflow
     skos:definition "The failure raised when an exact-numeric builtin computation exceeds the machine-integer range of its exact carrier: a checked integer `+ - *` or `//` that overflows i64, an exact-ℚ operation whose i128 numerator/denominator overflows, or an unrepresentable i64::MIN magnitude / sign-flip during rational normalization. The evaluator computes over checked arithmetic and raises this typed conformance failure rather than wrap or truncate — a declared gap the caller surfaces, never a silently wrong (wrapped) answer."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
+math:ExactNumericInputRefusal
+    a logic:Class ;
+    logic:subClassOf math:MathConformanceFailure ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    rdfs:label "Exact Numeric Input Refusal"@x-gmeow-english ;
+    skos:definition "The operational refusal raised when parsing or converting an input for exact rational arithmetic fails because its syntax or value is outside the selected numeric domain."@x-gmeow-english ;
+    skos:scopeNote "The native diagnostic covers malformed integer components, decimal syntax or typed numeric values, and domain failures during conversion to a rational."@x-gmeow-english ;
+    skos:example "A ratio supplied with a denominator of zero has no exact rational value and is refused during construction."@x-gmeow-english ;
+    gmeow:useWhen "Use for a syntax or domain failure reported by math:ExactNumericInputBoundary."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using this class for a correctly formed value that exceeds an operational resource limit."@x-gmeow-english ;
+    gmeow:howToUse "Retain the selected numeric representation and the original parse or conversion cause."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+math:ExactNumericInputBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass math:ExactNumericInputRefusal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    rdfs:label "Exact Numeric Input Boundary"@x-gmeow-english ;
+    skos:definition "The native exact-rational input boundary that parses ratio components or decimal tokens and checks numeric literals under their declared datatypes before exact conversion."@x-gmeow-english ;
+    skos:scopeNote "The boundary accepts finite floating-point values as exact binary fractions when conversion admits them. Input syntax and numeric domain checks accompany separate resource limits."@x-gmeow-english ;
+    skos:example "A finite typed double contributes its exact binary value. A nonfinite double is refused during exact conversion."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify the parser and conversion checks that admit exact rational inputs."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating rounded or substituted inputs as the exact values originally supplied."@x-gmeow-english ;
+    gmeow:howToUse "Preserve each component or literal and its datatype when applicable, and retain any native refusal before evaluation."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
+math:ExactNumericResourceRefusal
+    a logic:Class ;
+    logic:subClassOf math:MathConformanceFailure ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    rdfs:label "Exact Numeric Resource Refusal"@x-gmeow-english ;
+    skos:definition "The operational refusal raised when exact numeric admission or arithmetic exceeds the admitted token size, decimal exponent magnitude or normalized rational component size."@x-gmeow-english ;
+    skos:scopeNote "A mathematically valid operand or result can exceed the admission envelope. The diagnostic records exhaustion of that envelope."@x-gmeow-english ;
+    skos:example "An inline decimal with an exponent above the admitted magnitude is refused before constructing the power of ten."@x-gmeow-english ;
+    gmeow:useWhen "Use when math:ExactNumericResourceBoundary refuses a token or an exact rational component on resource grounds."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid diagnosing malformed input or an invalid mathematical result from a resource refusal."@x-gmeow-english ;
+    gmeow:howToUse "Retain the exceeded bound and the input or operation that reached it."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+math:ExactNumericResourceBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass math:ExactNumericResourceRefusal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    rdfs:label "Exact Numeric Resource Boundary"@x-gmeow-english ;
+    skos:definition "The native resource envelope limiting numeric token length, decimal exponent magnitude and the number of limbs in each component retained by exact rational admission and arithmetic."@x-gmeow-english ;
+    skos:scopeNote "Token and exponent bounds apply to textual input. The component bound applies after normalization, including to arithmetic results."@x-gmeow-english ;
+    skos:example "Adding admitted exact rationals can produce a normalized component larger than the retained limb limit, so the operation refuses that result."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify the native limits that govern exact rational inputs and retained arithmetic results."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring a bound on the mathematical value space of integers or rationals from this execution envelope."@x-gmeow-english ;
+    gmeow:howToUse "Check token and exponent bounds during admission and component size after normalization. Preserve the refusal when a bound is exceeded."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
 math:NonPositiveDefiniteNorm
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
@@ -7150,7 +7202,7 @@ math:PersistenceLifetime
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Persistence Lifetime"@x-gmeow-english ;
-    skos:definition "The birth–death interval of a single topological feature across a math:Filtration: the range of thresholds over which one math:HomologyGroup generator (a hole of some dimension) exists. A subclass of math:MathematicalObject. It names the filtration it is read over through math:overFiltration, the feature it tracks through math:persistenceFeature (a math:HomologyGroup generator), the threshold at which the feature appears through math:bornAt (a math:Quantity), and the threshold at which it disappears through math:diesAt. Its persistence value is death − birth; a long-lived feature is signal, a short-lived one is noise. An ESSENTIAL feature never dies within the filtration, so its math:diesAt is the individual math:PositiveInfinity rather than a finite threshold — exactly as math:totalMass ranges over a finite value or math:PositiveInfinity, which is why math:diesAt is a bare rdf:Property. A lifetime missing its birth or death is ill-formed (math:UnderspecifiedPersistenceLifetime)."@x-gmeow-english ;
+    skos:definition "The birth–death interval of one homology class tracked through a filtration. A record declares exactly one math:Filtration through math:overFiltration and exactly one feature represented by a math:HomologyGroup generator through math:persistenceFeature. It declares exactly one birth threshold through math:bornAt and exactly one death value through math:diesAt. An essential feature uses math:PositiveInfinity as its death. For finite endpoints, the persistence value is the death threshold minus the birth threshold."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     gmeow:enforcesFailureClass math:UnderspecifiedPersistenceLifetime .
 
@@ -7209,7 +7261,7 @@ math:UnderspecifiedPersistenceLifetime
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Underspecified Persistence Lifetime"@x-gmeow-english ;
-    skos:definition "The failure raised when a math:PersistenceLifetime does not declare both endpoints of its birth–death interval: it is missing its math:bornAt (the threshold the feature appears at) or its math:diesAt (the threshold it disappears at — a finite math:Quantity, or math:PositiveInfinity for an essential feature that never dies within the filtration). A lifetime is the interval death − birth; one missing either endpoint has no persistence value and is ill-formed. Omitting math:diesAt entirely is a violation even for an essential feature — the death must be stated as math:PositiveInfinity, never left absent."@x-gmeow-english ;
+    skos:definition "The failure raised when a math:PersistenceLifetime omits a required component or supplies more than one value for it. The required components are math:overFiltration, math:persistenceFeature, math:bornAt and math:diesAt. A death value must be a named resource, with math:PositiveInfinity naming the death of an essential feature."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:UngroundedStabilityCalibration
@@ -10167,8 +10219,8 @@ math:BoundaryOperator
     a logic:Class ; logic:subClassOf math:Operation ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Boundary Operator"@x-gmeow-english ;
-    skos:scopeNote "Use math:BoundaryOperator for the operator ∂ that lowers the degree of a math:ChainComplex. Choose math:CoboundaryOperator for the dual operator that raises it. Do not use it for the boundary of one chain, which is a math:Boundary."@x-gmeow-english ;
-    skos:example "In the filled triangle exf:t1 (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), the math:CellComplex exf:P holds the cells exf:t1, exf:e01, exf:e12, exf:e20, exf:v0, exf:v1 and exf:v2 through math:hasCell. The filled triangle exf:t1 is a 2-cell with math:cellDimension exf:n2, a math:NaturalNumber with value 2; the edges exf:e01, exf:e12 and exf:e20 are 1-cells with math:cellDimension exf:n1, a math:NaturalNumber with value 1; and the vertices exf:v0, exf:v1 and exf:v2 are 0-cells with math:cellDimension exf:n0, a math:NaturalNumber with value 0. The math:ChainComplex exf:K is built from those cells and has exf:dK, a math:BoundaryOperator, so exf:K math:chainBoundary exf:dK. Applied to exf:t1, exf:dK gives exf:e01 + exf:e12 + exf:e20; applied to exf:e01, it gives exf:v1 − exf:v0. The focus is exf:dK."@x-gmeow-english ;
+    skos:scopeNote "Use math:BoundaryOperator for the operator ∂ that lowers the degree of a math:ChainComplex. Choose math:CoboundaryOperator for the dual operator that raises it. Do not use it for the boundary of one chain, which is a math:Boundary. A signed boundary sum uses the chosen orientations of the cell and its faces."@x-gmeow-english ;
+    skos:example "The triangle exf:t1 has math:orientation math:positivelyOriented relative to the vertex order (exf:v0, exf:v1, exf:v2). In the filled triangle exf:t1 (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), the math:CellComplex exf:P holds the cells exf:t1, exf:e01, exf:e12, exf:e20, exf:v0, exf:v1 and exf:v2 through math:hasCell. The filled triangle exf:t1 is a 2-cell with math:cellDimension exf:n2, a math:NaturalNumber with value 2; the edges exf:e01, exf:e12 and exf:e20 are 1-cells with math:cellDimension exf:n1, a math:NaturalNumber with value 1; and the vertices exf:v0, exf:v1 and exf:v2 are 0-cells with math:cellDimension exf:n0, a math:NaturalNumber with value 0. The math:ChainComplex exf:K is built from those cells and has exf:dK, a math:BoundaryOperator, so exf:K math:chainBoundary exf:dK. Applied to exf:t1, exf:dK gives exf:e01 + exf:e12 + exf:e20; applied to exf:e01, it gives exf:v1 − exf:v0. The focus is exf:dK."@x-gmeow-english ;
     rdfs:seeAlso math:boundarySquareZeroLaw ;
     math:definingLaw math:boundarySquareZeroLaw ;
     skos:definition "The degree-minus-one operation on a chain complex whose square is zero and whose homology records cycles modulo boundaries. It is not a generic derivative or an untyped geometric boundary operation. Its square-is-zero condition ∂∘∂ = 0 is authored in machine form as the first-order logic:Formula math:boundarySquareZeroLaw (math:definingLaw); the coboundary is its adjoint (math:boundaryCoboundaryAdjunctionLaw, δ = ∂*)."@x-gmeow-english ;
@@ -10366,7 +10418,7 @@ math:chainBoundary
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "chain boundary"@x-gmeow-english ;
     skos:scopeNote "Use math:chainBoundary to attach a boundary operator to its chain complex in a statement about the complex. Inside a logic:Formula that must take the operator as an argument, use math:chainBoundaryRel. Attach a coboundary operator with math:cochainCoboundary instead."@x-gmeow-english ;
-    skos:example "The filled triangle exf:t1 has vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0) and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0. Its chain complex exf:K, a math:ChainComplex, has the boundary operator exf:dK, a math:BoundaryOperator, which sends exf:t1 to exf:e01 + exf:e12 + exf:e20. So exf:K math:chainBoundary exf:dK."@x-gmeow-english ;
+    skos:example "The triangle exf:t1 has math:orientation math:positivelyOriented relative to the vertex order (exf:v0, exf:v1, exf:v2). The filled triangle exf:t1 has vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0) and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0. Its chain complex exf:K, a math:ChainComplex, has the boundary operator exf:dK, a math:BoundaryOperator, which sends exf:t1 to exf:e01 + exf:e12 + exf:e20. So exf:K math:chainBoundary exf:dK."@x-gmeow-english ;
     skos:definition "Relates a math:ChainComplex to the math:BoundaryOperator whose degree-minus-one maps assemble it — the ∂ of the complex. Domain math:ChainComplex, range math:BoundaryOperator (stated in prose). The reflected form math:chainBoundaryRel grounds the square-zero law in the complex's own boundary operator, so ∂∘∂ = 0 predicates over the operator the complex actually carries rather than a free-floating ∂."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -10431,7 +10483,7 @@ math:coboundaryAdjoint
 math:adjointIncidence
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "adjoint incidence"@x-gmeow-english ;
-    skos:definition "Relates a boundary math:CellIncidence (a signed entry [∂c : a] = s of the boundary matrix) to the coboundary math:CellIncidence that is its transpose entry ([δa : c] = s), the two endpoints swapped and the sign preserved. Domain and range math:CellIncidence (stated in prose). The adjunction δ = ∂* requires the two signs to be EQUAL; a linked pair whose signs disagree witnesses a broken adjunction (math:BrokenBoundaryCoboundaryAdjunction), enforced by math:boundaryCoboundaryAdjunctionLaw."@x-gmeow-english ;
+    skos:definition "Links a boundary math:CellIncidence for a coface c and its face a to the coboundary math:CellIncidence for the transpose matrix entry. Both records name c through math:incidenceCoface and a through math:incidenceFace. Boundary maps from c to a, and coboundary maps from a to c in the dual bases. The two entries have equal math:incidenceSign values by math:boundaryCoboundaryAdjunctionLaw."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:recoversHomology
@@ -10456,7 +10508,7 @@ math:chainBoundaryRel
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "chainBoundary(K,∂) ⟺ ∂ is the boundary operator of chain complex K"@x-gmeow-english ;
     skos:scopeNote "Use math:chainBoundaryRel only as the relation of an atom in a law that quantifies over boundary operators. A plain statement about one complex uses math:chainBoundary."@x-gmeow-english ;
-    skos:example "The focus is the atom whose relation is math:chainBoundaryRel. For the filled triangle exf:t1, with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0) and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0, the chain complex exf:K has the boundary operator exf:dK, a math:BoundaryOperator, which sends exf:t1 to exf:e01 + exf:e12 + exf:e20. The atom with arguments exf:K and exf:dK holds. For the hollow triangle's complex exf:H, whose boundary operator is exf:dH, the atom with arguments exf:K and exf:dH fails."@x-gmeow-english ;
+    skos:example "The triangle exf:t1 has math:orientation math:positivelyOriented relative to the vertex order (exf:v0, exf:v1, exf:v2). The focus is the atom whose relation is math:chainBoundaryRel. For the filled triangle exf:t1, with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0) and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0, the chain complex exf:K has the boundary operator exf:dK, a math:BoundaryOperator, which sends exf:t1 to exf:e01 + exf:e12 + exf:e20. The atom with arguments exf:K and exf:dK holds. For the hollow triangle's complex exf:H, whose boundary operator is exf:dH, the atom with arguments exf:K and exf:dH fails."@x-gmeow-english ;
     rdfs:seeAlso math:chainBoundary ;
     skos:definition "The HiLog reflection of math:chainBoundary as a binary relation individual, so the boundary-square-zero law can ground itself in the complex's own boundary operator inside a logic:Formula atom: chainBoundary(K,∂) holds exactly when ∂ is the math:BoundaryOperator of the math:ChainComplex K. Reflects the existing math:chainBoundary declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
@@ -10543,7 +10595,7 @@ math:boundarySquareZeroLaw
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "boundary square zero: the two intermediate faces of a codim-2 diamond cancel (∂∘∂ = 0)"@x-gmeow-english ;
     skos:scopeNote "Use math:boundarySquareZeroLaw to state that two successive boundary operators compose to zero on a math:ChainComplex. Choose math:coboundarySquareZeroLaw for the dual law on a math:CochainComplex. Do not use it to check face existence: math:BoundarySquareZeroConstraint does that."@x-gmeow-english ;
-    skos:example "In the math:CellComplex exf:P, whose cells are the filled triangle exf:t1 and its edges and vertices (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), the math:ChainComplex exf:K is built from those cells, and exf:K math:chainBoundary exf:dK, where exf:dK is its math:BoundaryOperator. The filled triangle exf:t1 is a 2-cell with math:cellDimension exf:n2, a math:NaturalNumber with value 2; the edges exf:e01, exf:e12 and exf:e20 are 1-cells with math:cellDimension exf:n1, a math:NaturalNumber with value 1; and the vertices exf:v0, exf:v1 and exf:v2 are 0-cells with math:cellDimension exf:n0, a math:NaturalNumber with value 0. Applying exf:dK twice gives exf:dK(exf:dK exf:t1) = exf:dK(exf:e01 + exf:e12 + exf:e20) = (exf:v1 − exf:v0) + (exf:v2 − exf:v1) + (exf:v0 − exf:v2) = 0. The focus is exf:t1."@x-gmeow-english ;
+    skos:example "The triangle exf:t1 has math:orientation math:positivelyOriented relative to the vertex order (exf:v0, exf:v1, exf:v2). In the math:CellComplex exf:P, whose cells are the filled triangle exf:t1 and its edges and vertices (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), the math:ChainComplex exf:K is built from those cells, and exf:K math:chainBoundary exf:dK, where exf:dK is its math:BoundaryOperator. The filled triangle exf:t1 is a 2-cell with math:cellDimension exf:n2, a math:NaturalNumber with value 2; the edges exf:e01, exf:e12 and exf:e20 are 1-cells with math:cellDimension exf:n1, a math:NaturalNumber with value 1; and the vertices exf:v0, exf:v1 and exf:v2 are 0-cells with math:cellDimension exf:n0, a math:NaturalNumber with value 0. Applying exf:dK twice gives exf:dK(exf:dK exf:t1) = exf:dK(exf:e01 + exf:e12 + exf:e20) = (exf:v1 − exf:v0) + (exf:v2 − exf:v1) + (exf:v0 − exf:v2) = 0. The focus is exf:t1."@x-gmeow-english ;
     skos:definition "The defining law of a math:ChainComplex and its math:BoundaryOperator as a universally-quantified first-order logic:Formula over the reified incidence signature: for a chain complex K with boundary operator ∂, if c has codimension-1 faces b and b′ each having a as a codimension-1 face, and the two composition sign products are opposite, then b and b′ are a cancelling pair — the fixed-point-free involution pairing the two intermediate faces of the codimension-2 diamond, which makes ∂∘∂ vanish. math: expresses the law; logic: owns reasoning over it. SCOPED to regular/simplicial complexes: a codimension-2 pair has exactly two intermediate faces there (the diamond lemma), so the local involution is a theorem; on a general CW complex the exact vanishing is the finite signed SUM Σ_b [c:b][b:a] = 0 enforced per-instance by math:GeneralBoundarySquareZeroConstraint, and the universal class law is the honest higher-order boundary math:cellBoundarySumBoundary. A sibling of math:filtrationMonotonicityLaw in the same first-order style; Horn-derivable, so the native reasoningLogic lane derives its math:cancellingPairRel consequent over a concrete triangle."@x-gmeow-english ;
     logic:quantifiedVariable
         [ logic:termIndex 0 ; logic:termVariable "K" ] ,
@@ -10646,7 +10698,7 @@ math:boundaryCoboundaryAdjunctionLaw
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "adjunction: the coboundary is the transpose of the boundary (δ = ∂*)"@x-gmeow-english ;
     skos:scopeNote "Use math:boundaryCoboundaryAdjunctionLaw to state the sign equality as a first-order law. Choose math:BoundaryCoboundaryAdjunctionConstraint to check it on closed-world data, which reports each incidence joined by math:adjointIncidence whose signs differ. Do not use it for whole operators: math:coboundaryAdjoint states that they are transposes of one another."@x-gmeow-english ;
-    skos:example "In the filled triangle exf:t1, with vertices exf:v0, exf:v1 and exf:v2 (indices counted from 0), and edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0, the boundary of exf:t1 is exf:e01 + exf:e12 + exf:e20. The focus is exf:i, a math:CellIncidence recording that the face exf:v0 of exf:e01 has sign −1, because the boundary of exf:e01 is exf:v1 − exf:v0. The math:CellIncidence exf:j is the transpose of exf:i (exf:i math:adjointIncidence exf:j) and records the coface exf:e01 of exf:v0 with sign −1 too, so math:boundaryCoboundaryAdjunctionLaw holds. If exf:j recorded +1, the pair would be a math:BrokenBoundaryCoboundaryAdjunction."@x-gmeow-english ;
+    skos:example "The edge exf:e01 is oriented from exf:v0 to exf:v1, so its boundary is exf:v1 − exf:v0. The boundary incidence exf:i names exf:e01 through math:incidenceCoface and exf:v0 through math:incidenceFace, with sign −1. The linked coboundary incidence exf:j names that same coface and face. It records the coefficient of the dual edge in the coboundary of the dual vertex, also −1. A sign of +1 on exf:j would violate the adjunction."@x-gmeow-english ;
     skos:definition "The defining law of the boundary/coboundary adjunction as a universally-quantified first-order logic:Formula over the reified incidence-sign signature: if a coboundary incidence j is the transpose (math:adjointIncidence) of a boundary incidence i, then the two carry the SAME ±1 sign — the entry [δa:c] equals the entry [∂c:a]. This is δ = ∂*, the adjunction the math:HodgeLaplacian L = δδ* + δ*δ is built on; a linked transpose pair whose signs disagree witnesses a broken adjunction (math:BrokenBoundaryCoboundaryAdjunction). math: expresses the law; logic: owns reasoning over it; a sibling of math:continuityLaw in the same first-order style."@x-gmeow-english ;
     logic:quantifiedVariable
         [ logic:termIndex 0 ; logic:termVariable "i" ] ,
@@ -11025,7 +11077,7 @@ math:MultiparameterFiltration
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Multiparameter Filtration"@x-gmeow-english ;
     rdfs:seeAlso math:MultiparameterPersistence , math:Filtration , math:multiparameterInvariantBoundary ;
-    skos:definition "A filtration indexed by a POSET of dimension ≥ 2: a monotone family of substructures of an ambient object indexed not by a single real threshold ε but by a partially ordered parameter space (a distance × density grid, a scale × codensity plane), named through math:filtrationIndexPoset. A subclass of math:MathematicalObject. Its stages are the EXISTING math:FiltrationStage cells reached through the EXISTING math:hasFiltrationStage, but each stage carries a math:multiIndex — a math:Vector giving the stage's coordinates in the parameter poset — RATHER than the single real math:filtrationThreshold that a one-parameter math:Filtration's stages carry. It is NOT the analysis activity math:MultiparameterPersistence (rdfs:seeAlso) that ranges over it — that is a gmeow:Activity, this is the mathematical object it filters. It is NOT a single-parameter math:Filtration: a multiparameter filtration whose stages carry only a real math:filtrationThreshold and no math:multiIndex has collapsed to one parameter (math:CollapsedMultiparameterFiltration), and one whose 2-index coordinates are functionally dependent — a diagonal (t, t) — is genuinely one-parametric despite the 2-tuple (math:DiagonalDegenerateFiltration). Carlsson–Zomorodian proved there is NO complete discrete invariant of multiparameter persistence (math:multiparameterInvariantBoundary), the principled reason it cannot be reduced to a family of one-parameter runs."@x-gmeow-english ;
+    skos:definition "A filtration indexed by a POSET of dimension ≥ 2: a monotone family of substructures of an ambient object indexed not by a single real threshold ε but by a partially ordered parameter space (a distance × density grid, a scale × codensity plane), named through math:filtrationIndexPoset. A subclass of math:MathematicalObject. Its stages are the EXISTING math:FiltrationStage cells reached through the EXISTING math:hasFiltrationStage, but each stage carries a math:multiIndex — a math:Vector giving the stage's coordinates in the parameter poset — RATHER than the single real math:filtrationThreshold that a one-parameter math:Filtration's stages carry. It is NOT the analysis activity math:MultiparameterPersistence (rdfs:seeAlso) that ranges over it — that is a gmeow:Activity, this is the mathematical object it filters. It is NOT a single-parameter math:Filtration: a multiparameter filtration whose stages carry only a real math:filtrationThreshold and no math:multiIndex has collapsed to one parameter (math:CollapsedMultiparameterFiltration), and a declaration with two or more stages must exhibit a pair of coordinate positions with a fixed-coordinate witness in each direction (math:MultiparameterFunctionalDependenceConstraint). Carlsson–Zomorodian proved there is NO complete discrete invariant of multiparameter persistence (math:multiparameterInvariantBoundary), the principled reason it cannot be reduced to a family of one-parameter runs."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:PersistenceModule
@@ -11336,7 +11388,7 @@ math:InformationMeasure
     rdfs:label "Information Measure"@x-gmeow-english ;
     skos:scopeNote "Use math:InformationMeasure as the general class when a record cannot yet say which kind of measure it carries. Its nearest neighbour is math:Entropy, one of its subclasses: choose a subclass such as math:Entropy, math:MutualInformation, math:KullbackLeiblerDivergence, math:CrossEntropy, math:Surprisal or math:FisherInformation as soon as the kind is known, and keep math:InformationMeasure only for the unresolved case. The required frame differs by subclass: math:Entropy names a math:informationBase and a math:informationUnit, math:KullbackLeiblerDivergence names a base but no unit, and math:FisherInformation names a math:likelihoodModel and a math:scoreParameter and no base. Do not read this class as demanding a base or a unit of every measure, and do not use it for a bare number whose distribution is left implicit."@x-gmeow-english ;
     skos:example "Let exf:bernoulliFamily be a math:DistributionFamily, and let exf:coinLaw be a math:Distribution with math:distributionFamily exf:bernoulliFamily. The record exf:hCoin is a math:Entropy, and therefore a math:InformationMeasure, with math:overDistribution exf:coinLaw, math:informationBase math:logBaseTwo and math:informationUnit math:bit. Let exf:bernoulliParameterization be a math:DistributionParameterization, with exf:coinLaw math:distributionParameterization exf:bernoulliParameterization. Let exf:successRole be a math:DistributionParameterRole, and let exf:pParam be a math:DistributionParameter of exf:coinLaw with math:parameterRole exf:successRole and math:parameterQuantity exf:pQuantity, where exf:pQuantity is a math:Quantity with math:hasDimension math:dimensionless. The record exf:fiCoin is a math:FisherInformation, and therefore also a math:InformationMeasure, with math:likelihoodModel exf:coinLaw and math:scoreParameter exf:pParam; it names no math:informationBase, and none is required of it. The focus is exf:fiCoin, a math:InformationMeasure that carries no logarithm base."@x-gmeow-english ;
-    skos:definition "A mathematically framed quantity measuring uncertainty, dependence, divergence, or information relative to declared distributions, logarithm base, and units."@x-gmeow-english ;
+    skos:definition "A mathematical quantity measuring uncertainty, dependence, divergence or information. Its class specifies the required operands and any required logarithm base and information unit."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:Entropy
@@ -11379,7 +11431,9 @@ math:FisherInformation
     a logic:Class ; logic:subClassOf math:InformationMeasure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Fisher Information"@x-gmeow-english ;
-    skos:definition "The expected curvature or score variance of a parametric likelihood with respect to a declared parameter."@x-gmeow-english ;
+    skos:definition "The expected square of the score for a declared scalar parameter, where the score is the derivative of the natural log-likelihood with respect to that parameter. The expectation is over outcomes under the sampling distribution. Under regularity conditions, this equals the negative expectation of the second derivative of the natural log-likelihood with respect to the same parameter. Its units are the inverse square of the parameter’s units."@x-gmeow-english ;
+    skos:scopeNote "The record names one sampling model and one parameter. For a regular model with a scalar parameter, take the expected squared derivative of the log-likelihood over outcomes under that model. Observed information uses the negative second derivative for particular observed data."@x-gmeow-english ;
+    skos:example "For one Bernoulli observation with success probability θ = 1/2, Fisher information in θ is 4 with natural logarithms. A math:FisherInformation record links the Bernoulli distribution through math:likelihoodModel and the success-probability parameter through math:scoreParameter."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:Surprisal
@@ -11388,7 +11442,7 @@ math:Surprisal
     rdfs:label "Surprisal"@x-gmeow-english ;
     skos:scopeNote "Use math:Surprisal for the information carried by one outcome, named through math:ofOutcome. Its nearest neighbour is math:Entropy, the expected surprisal: choose math:Surprisal for a single named outcome and math:Entropy for the average over the whole law. Each record names its math:ofOutcome, its math:overDistribution and its math:informationBase; a math:informationUnit may be stated, but nothing enforces one. Do not attach more than one math:ofOutcome to a record, and do not use it for the probability itself, which is the input to the logarithm."@x-gmeow-english ;
     skos:example "Let exf:categoricalFamily be a math:DistributionFamily, let exf:skyLaw be a math:Distribution with math:distributionFamily exf:categoricalFamily, and let exf:rainOutcome be a math:MathematicalObject standing for the outcome that it rains. The record exf:sRain is a math:Surprisal with math:ofOutcome exf:rainOutcome, math:overDistribution exf:skyLaw and math:informationBase math:logBaseTwo. It records no math:informationUnit, and none is required of a math:Surprisal. The focus is exf:sRain."@x-gmeow-english ;
-    skos:definition "The negative logarithm of the declared probability of an outcome, with logarithm base and units recorded."@x-gmeow-english ;
+    skos:definition "The negative of the logarithm, in a declared base, of the probability that a declared distribution assigns to a particular outcome. A record may also name the corresponding information unit."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:LogarithmBase
@@ -11397,7 +11451,7 @@ math:LogarithmBase
     rdfs:label "Logarithm Base"@x-gmeow-english ;
     skos:scopeNote "Use math:LogarithmBase, through math:informationBase, for the base of the logarithm with which a measure is computed: math:logBaseTen, math:logBaseE or math:logBaseTwo. Its nearest neighbour is math:InformationUnit, which names the unit a reported magnitude carries: choose math:LogarithmBase for the computation and math:InformationUnit for the reported unit, and state each one that the measure’s class requires. Do not give a literal number in place of math:logBaseTen, math:logBaseE or math:logBaseTwo, and do not assume math:logBaseTwo when a record names no base."@x-gmeow-english ;
     skos:example "Let exf:bernoulliFamily be a math:DistributionFamily, and let exf:coinLaw be a math:Distribution with math:distributionFamily exf:bernoulliFamily. The record exf:hBits is a math:Entropy with math:overDistribution exf:coinLaw, math:informationBase math:logBaseTwo and math:informationUnit math:bit, and the record exf:hHartleys is a math:Entropy with math:overDistribution exf:coinLaw, math:informationBase math:logBaseTen and math:informationUnit math:hartley. Both records measure the same uncertainty of exf:coinLaw on different scales, related by a fixed change-of-base factor. The focus is math:logBaseTwo, the base of exf:hBits."@x-gmeow-english ;
-    skos:definition "The declared logarithm base that fixes the scale of an information measure — base 2 (bits), base e (nats), or base 10 (hartleys). The base is a frame component of every information measure, never an implicit default; the three canonical bases are the named individuals math:logBaseTwo, math:logBaseE, and math:logBaseTen."@x-gmeow-english ;
+    skos:definition "The base of the logarithm used to compute a logarithmic information measure. The canonical bases math:logBaseTwo, math:logBaseE and math:logBaseTen correspond to bits, nats and hartleys, respectively."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:InformationUnit
@@ -11406,7 +11460,7 @@ math:InformationUnit
     rdfs:label "Information Unit"@x-gmeow-english ;
     skos:scopeNote "Use math:InformationUnit, through math:informationUnit, for the unit that a reported magnitude carries: math:hartley, math:nat or math:bit. Its nearest neighbour is math:LogarithmBase, which fixes the logarithm used in the computation: choose math:InformationUnit for the reported unit and math:LogarithmBase for the computation. Nothing checks a unit against the declared base, so a record that pairs math:nat with math:logBaseTwo is not rejected; keep the conventional pairing by hand. Do not use it for a physical unit such as the joule per kelvin of thermodynamic entropy, and do not omit it where the measure’s class requires one, as math:Entropy and math:MutualInformation do."@x-gmeow-english ;
     skos:example "Let exf:categoricalFamily be a math:DistributionFamily, and let exf:symbolLaw be a math:Distribution with math:distributionFamily exf:categoricalFamily. The record exf:hNats is a math:Entropy with math:overDistribution exf:symbolLaw, math:informationBase math:logBaseE and math:informationUnit math:nat, the unit conventionally paired with that base. The author states that pairing: a record giving math:informationUnit math:bit with math:logBaseE would pass the same frame requirements and would mislabel its magnitude. The focus is math:nat, the unit of exf:hNats."@x-gmeow-english ;
-    skos:definition "The unit in which an information measure's magnitude is expressed, paired with its logarithm base — the bit (base 2), the nat (base e), or the hartley (base 10). The three canonical units are the named individuals math:bit, math:nat, and math:hartley."@x-gmeow-english ;
+    skos:definition "A named unit for a magnitude on a logarithmic information scale. The canonical units math:bit, math:nat and math:hartley correspond to base two, base e and base ten, respectively."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:JointDistribution
@@ -11807,25 +11861,29 @@ math:referenceDistribution
 math:informationBase
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "information base"@x-gmeow-english ;
-    skos:definition "Relates an information measure to the logarithm base fixing its scale — base 2, base e, or base 10. Domain math:InformationMeasure, range math:LogarithmBase (stated in prose). The base is part of the measure's frame, never an implicit default; a measure missing it is ill-formed (math:IncompleteInformationMeasure)."@x-gmeow-english ;
+    skos:definition "Relates a logarithmic information measure to the math:LogarithmBase used to compute it. A measure whose class requires a base must declare it explicitly."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:informationUnit
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "information unit"@x-gmeow-english ;
-    skos:definition "Relates an information measure to the unit its magnitude is expressed in — the bit (base 2), the nat (base e), or the hartley (base 10) — paired with the declared logarithm base. Domain math:InformationMeasure, range math:InformationUnit (stated in prose)."@x-gmeow-english ;
+    skos:definition "Relates a logarithmic information measure to the declared math:InformationUnit for its magnitude. Choose the unit that corresponds to the base used in the calculation."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:likelihoodModel
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "likelihood model"@x-gmeow-english ;
-    skos:definition "Relates a Fisher information to the parametric likelihood model whose score-function curvature it measures. Domain math:FisherInformation, range math:Distribution (stated in prose)."@x-gmeow-english ;
+    skos:definition "Relates a math:FisherInformation record to the parametric sampling distribution (math:Distribution) that supplies the probability law for the expectation of the squared score."@x-gmeow-english ;
+    skos:scopeNote "The target is the parametric sampling distribution used to take the expectation over possible outcomes. A math:LikelihoodFunction for fixed observed data plays a different role in a Bayesian update."@x-gmeow-english ;
+    skos:example "In the information-measure conformance fixture, ex:fisher uses math:likelihoodModel to name ex:likelihood. The object is a math:Distribution with math:distributionFamily ex:bernoulliFamily."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:scoreParameter
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "score parameter"@x-gmeow-english ;
-    skos:definition "Relates a Fisher information to the model parameter with respect to which the log-likelihood score and its expected curvature are taken. Domain math:FisherInformation, range math:DistributionParameter (stated in prose)."@x-gmeow-english ;
+    skos:definition "Relates a math:FisherInformation record to the math:DistributionParameter with respect to which the natural log-likelihood is differentiated to obtain the score."@x-gmeow-english ;
+    skos:scopeNote "Name the parameter object with respect to which the log-likelihood is differentiated. The information depends on the parameterization, so retain the parameter used by the source."@x-gmeow-english ;
+    skos:example "For a Bernoulli model parameterized by the log odds η, math:scoreParameter points to the math:DistributionParameter for η. At success probability 1/2, Fisher information per observation in η is 1/4 with natural logarithms."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:ofOutcome
@@ -11837,7 +11895,7 @@ math:ofOutcome
 math:measureValue
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "measure value"@x-gmeow-english ;
-    skos:definition "Relates an information measure to the exact math:RationalValue of its computed magnitude in its declared unit — carried as an exact numerator/denominator pair, never a decimal, so a reference calculation such as the Shannon entropy of a uniform two-outcome distribution is recorded as exactly 1/1 bit. Domain math:InformationMeasure, range math:RationalValue (stated in prose)."@x-gmeow-english ;
+    skos:definition "Relates an information measure to a supplied exact magnitude on the scale fixed by its frame. The target is a math:RationalValue carrying an exact numerator and denominator. The entropy of a uniform distribution over two outcomes using logarithms to base two has magnitude 1/1 bit."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 # --- Mapper-construction frame properties (Mapper coverage family) --------- #
@@ -12409,7 +12467,7 @@ math:IncompleteInformationMeasure
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Information Measure"@x-gmeow-english ;
-    skos:definition "The failure raised when an information measure lacks a required frame component — its probability distribution, its logarithm base, its information unit, a divergence's reference distribution, a Fisher information's likelihood model or score parameter, or a surprisal's outcome. An information measure is defined only relative to a complete, declared frame; a bare uncertainty, divergence, or information token with an implicit distribution, base, or unit is ill-formed."@x-gmeow-english ;
+    skos:definition "The failure raised when an information measure lacks a frame component required by its class, such as the probability distribution for an entropy, the reference distribution for a divergence, the outcome for a surprisal, or the sampling distribution or score parameter for a Fisher information record."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteHodgeDecomposition
@@ -12575,7 +12633,7 @@ math:IncompleteMultiparameterFiltration
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Multiparameter Filtration"@x-gmeow-english ;
-    skos:definition "The failure raised when a math:MultiparameterFiltration lacks its frame — its math:filtrationIndexPoset (the parameter poset its stages index into) or any math:hasFiltrationStage cell. A multiparameter filtration is defined only relative to a declared poset and at least one stage; a bare token naming no poset or no stage says nothing about what it filters and is ill-formed. The declarative missing-frame gate: it is DISTINCT from math:CollapsedMultiparameterFiltration (stages present but carrying only a single real math:filtrationThreshold and no math:multiIndex, the cross-node SPARQL guard) and from math:DiagonalDegenerateFiltration (a functionally dependent 2-index)."@x-gmeow-english ;
+    skos:definition "The failure raised when a math:MultiparameterFiltration lacks its frame — its math:filtrationIndexPoset (the parameter poset its stages index into) or any math:hasFiltrationStage cell. A multiparameter filtration is defined only relative to a declared poset and at least one stage; a bare token naming no poset or no stage says nothing about what it filters and is ill-formed. The declarative missing-frame gate: it is DISTINCT from math:CollapsedMultiparameterFiltration (stages present but carrying only a single real math:filtrationThreshold and no math:multiIndex, the cross-node SPARQL guard) and from math:DiagonalDegenerateFiltration (missing fixed-coordinate evidence across declared stages)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:CollapsedMultiparameterFiltration
@@ -12590,10 +12648,10 @@ math:CollapsedMultiparameterFiltration
 math:DiagonalDegenerateFiltration
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    skos:scopeNote "Raised when one filtration index is a function of the other, so the two-index filtration is really one-parametric. Use a one-parameter filtration instead."@x-gmeow-english ;
-    skos:example "A bifiltration whose stage indices are always of the form (t, t) raises this failure."@x-gmeow-english ;
+    skos:scopeNote "Treat this as a finding about the declared stages. Supply stages that exhibit both witness directions for the same pair of coordinate positions when the filtration includes them."@x-gmeow-english ;
+    skos:example "A declaration with stages at (1, 1) and (2, 2) raises this failure because both positions change together."@x-gmeow-english ;
     rdfs:label "Diagonal Degenerate Filtration"@x-gmeow-english ;
-    skos:definition "The failure raised when a math:MultiparameterFiltration's coordinates are FUNCTIONALLY DEPENDENT — one index a function of the other — so the 2-index is genuinely one-parametric despite wearing a 2-tuple: the literal diagonal (t, t) is the simplest case, but (t, 2t), (t, t+1), and any other coordinate pair that never varies independently are equally degenerate. A stage that reindexes a single parameter along such a curve buys none of the extra discrimination a real two-parameter poset gives; it is a one-parameter run in multiparameter clothing. TWO cross-node logic:Constraints jointly enforce this, each lowered to a SHACL sh:sparql constraint (shacl.SPARQLConstraintComponent): math:DiagonalDegenerateFiltrationConstraint catches the literal per-stage diagonal (two components of ONE stage's math:multiIndex at distinct indices sharing the same math:componentValue node, checkable from a single stage), and math:MultiparameterFunctionalDependenceConstraint catches the general case (whenever at least two stages exist, it requires a genuine coordinate-independence WITNESS — two stages whose multi-index VARIES at one position while holding the OTHER position fixed — proving both parameters are actually live; when no such witness exists among the declared stages, the filtration is flagged degenerate, since no functionally-dependent family can ever exhibit one coordinate varying alone). It is subtler than math:CollapsedMultiparameterFiltration: there a multi-index is absent, here it is present but degenerate."@x-gmeow-english ;
+    skos:definition "The failure raised when a math:MultiparameterFiltration with two or more declared stages has no pair of coordinate positions with a fixed-coordinate witness in each direction. For positions i and j, one pair of stages must agree at i and differ at j, and a possibly different pair must agree at j and differ at i. The comparison uses math:componentValue node identity. Equal coordinates within a stage are allowed, extra coordinates may repeat another position, and a single stage supplies insufficient evidence to run this check. A sequence confined to the diagonal fails because neither coordinate changes while the other stays fixed."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompletePersistenceModule
@@ -16415,7 +16473,7 @@ math:GeneralBoundarySquareZeroConstraint
     a logic:JoinAggregateConstraint ;
     rdfs:label "General boundary square-zero constraint (finite signed sum over CW cells)"@x-gmeow-english ;
     skos:scopeNote "Use math:GeneralBoundarySquareZeroConstraint to check the exact arithmetic of the law on any complex whose math:CellIncidence records carry math:incidenceSign values, simplicial or not. Choose math:BoundarySquareZeroConstraint when only face existence is checked. Do not use it on incidences that record no sign values: it has no values to add."@x-gmeow-english ;
-    skos:example "In the filled triangle exf:t1 of the complex exf:S (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), with each math:CellIncidence recording its math:incidenceSign, take the focus pair (exf:t1, exf:v0). The intermediate cells are exf:e01 and exf:e20. The incidence of exf:t1 on exf:e01 has sign +1, and the incidence of exf:e01 on exf:v0 has sign −1, because the boundary of exf:e01 is exf:v1 − exf:v0. The incidence of exf:t1 on exf:e20 has sign +1, and the incidence of exf:e20 on exf:v0 has sign +1, because the boundary of exf:e20 is exf:v0 − exf:v2. The sum is (+1)(−1) + (+1)(+1) = 0."@x-gmeow-english ;
+    skos:example "The triangle exf:t1 has math:orientation math:positivelyOriented relative to the vertex order (exf:v0, exf:v1, exf:v2). In the filled triangle exf:t1 of the complex exf:S (vertices exf:v0, exf:v1 and exf:v2, indices counted from 0; edges exf:e01 from exf:v0 to exf:v1, exf:e12 from exf:v1 to exf:v2 and exf:e20 from exf:v2 to exf:v0), with each math:CellIncidence recording its math:incidenceSign, take the focus pair (exf:t1, exf:v0). The intermediate cells are exf:e01 and exf:e20. The incidence of exf:t1 on exf:e01 has sign +1, and the incidence of exf:e01 on exf:v0 has sign −1, because the boundary of exf:e01 is exf:v1 − exf:v0. The incidence of exf:t1 on exf:e20 has sign +1, and the incidence of exf:e20 on exf:v0 has sign +1, because the boundary of exf:e20 is exf:v0 − exf:v2. The sum is (+1)(−1) + (+1)(+1) = 0."@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     skos:definition "The general-CW executable form of ∂∘∂ = 0: for every codimension-2 pair (coface c, far-face a), the finite signed sum Σ_b [c:b]·[b:a] of incidence-sign products over the intermediate cells b must be 0. Authored as a logic:JoinAggregateConstraint over a two-leg math:CellIncidence join (c → b → a), aggregating the exact xsd:integer math:incidenceSign product with SUM grouped by (c, a) and the invariant = 0; a group whose signed sum is non-zero breaks ∂∘∂ = 0 (math:BrokenBoundarySquareZero). Unlike math:BoundarySquareZeroConstraint (the regular/simplicial diamond), this makes NO two-intermediate assumption and so is the correct conformance check on a general CW complex; the universal class law is the honest boundary math:cellBoundarySumBoundary."@x-gmeow-english ;
@@ -16439,8 +16497,8 @@ math:BoundaryCoboundaryAdjunctionConstraint
     a logic:Constraint ;
     rdfs:label "Boundary/coboundary adjunction constraint (δ = ∂*)"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    skos:scopeNote "The check compares signs only. It requires that a coboundary incidence be the transpose of its boundary incidence and does not test the values of any particular cochain."@x-gmeow-english ;
-    skos:example "A boundary incidence with sign +1 from an edge to a vertex must have a coboundary incidence with sign +1 from that vertex to that edge."@x-gmeow-english ;
+    skos:scopeNote "The check compares the signs of records linked by math:adjointIncidence. A declared transpose pair uses the same coface and face on both records. The check assumes that pairing and compares their math:incidenceSign values."@x-gmeow-english ;
+    skos:example "A boundary incidence of sign +1 on a vertex of an edge and its coboundary transpose name that edge as coface and that vertex as face. Both incidences carry sign +1."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     skos:definition "A closed-world integrity constraint enforcing the boundary/coboundary adjunction δ = ∂* at the sign level: a boundary math:CellIncidence and its transpose coboundary math:CellIncidence (linked by math:adjointIncidence) must carry the SAME ±1 math:incidenceSign — the transpose entry equals the original. A linked transpose pair whose signs disagree witnesses a broken adjunction (math:BrokenBoundaryCoboundaryAdjunction), the failure the math:HodgeLaplacian L = δδ* + δ*δ cannot tolerate. The machine law is math:boundaryCoboundaryAdjunctionLaw."@x-gmeow-english ;
     logic:formalizes math:AdjunctionSignShape ;
@@ -16647,95 +16705,24 @@ math:sipHasMultiIndex a logic:Formula ;
 math:sipMultiIndexAtom a logic:Formula ; logic:relation math:multiIndex ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "mi" ] .
 
-# Diagonal degeneracy: a 2-index whose two coordinates are functionally
-# dependent — the diagonal (t, t) — is genuinely one-parametric despite the 2-tuple. A
-# cross-node "NOT EXISTS a bad witness" formula (in the style of math:ChartDimensionConstraint):
-# a stage's math:multiIndex must NOT carry two components at DISTINCT indices sharing the same
-# math:componentValue. A shared coordinate value across distinct positions witnesses the
-# diagonal collapse (math:DiagonalDegenerateFiltration). Projected to a sh:SPARQLConstraint
-# (shacl.SPARQLConstraintComponent).
-math:DiagonalDegenerateFiltrationConstraint
-    a logic:Constraint ;
-    rdfs:label "Diagonal-degenerate-filtration constraint (multi-index coordinates must not be functionally dependent)"@x-gmeow-english ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    gmeow:graphBoxRole gmeow:boxTBox ;
-    skos:definition "A closed-world integrity constraint forbidding a diagonal-degenerate math:MultiparameterFiltration: a stage's math:multiIndex math:Vector must NOT carry two math:hasComponent cells at DISTINCT math:atIndex positions whose math:componentValue is the SAME node — a (t, t) diagonal index that reindexes a single parameter and is genuinely one-parametric despite the 2-tuple (math:DiagonalDegenerateFiltration). A NOT-EXISTS cross-node equality modelled on math:ChartDimensionConstraint; subtler than math:CollapsedMultiparameterFiltration (there the multi-index is absent, here present but degenerate)."@x-gmeow-english ;
-    logic:formalizes math:MultiparameterFiltration ;
-    gmeow:enforcesFailureClass math:DiagonalDegenerateFiltration ;
-    logic:severity "Violation" ;
-    logic:message "A math:MultiparameterFiltration stage's math:multiIndex must not carry two components at distinct indices sharing the same math:componentValue; a diagonal (t, t) index is functionally dependent and genuinely one-parametric (math:DiagonalDegenerateFiltration)." ;
-    logic:integrity math:ddfForall .
-math:ddfForall a logic:Formula ;
-    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
-    logic:forall math:ddfImpl .
-math:ddfImpl a logic:Formula ; logic:antecedent math:ddfGuard ; logic:consequent math:ddfNot .
-math:ddfGuard a logic:Formula ; logic:relation rdf:type ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:MultiparameterFiltration ] .
-math:ddfNot a logic:Formula ; logic:not math:ddfExists .
-math:ddfExists a logic:Formula ;
-    logic:quantifiedVariable
-        [ logic:termIndex 0 ; logic:termVariable "stage" ] ,
-        [ logic:termIndex 1 ; logic:termVariable "mi" ] ,
-        [ logic:termIndex 2 ; logic:termVariable "c1" ] ,
-        [ logic:termIndex 3 ; logic:termVariable "c2" ] ,
-        [ logic:termIndex 4 ; logic:termVariable "i1" ] ,
-        [ logic:termIndex 5 ; logic:termVariable "i2" ] ,
-        [ logic:termIndex 6 ; logic:termVariable "val" ] ;
-    logic:exists math:ddfBody .
-math:ddfBody a logic:Formula ;
-    logic:and math:ddfStage , math:ddfMi , math:ddfC1 , math:ddfC2 , math:ddfI1 , math:ddfI2 , math:ddfDistinct , math:ddfV1 , math:ddfV2 .
-math:ddfStage a logic:Formula ; logic:relation math:hasFiltrationStage ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "stage" ] .
-math:ddfMi a logic:Formula ; logic:relation math:multiIndex ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "stage" ] , [ logic:termIndex 1 ; logic:termVariable "mi" ] .
-math:ddfC1 a logic:Formula ; logic:relation math:hasComponent ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "mi" ] , [ logic:termIndex 1 ; logic:termVariable "c1" ] .
-math:ddfC2 a logic:Formula ; logic:relation math:hasComponent ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "mi" ] , [ logic:termIndex 1 ; logic:termVariable "c2" ] .
-math:ddfI1 a logic:Formula ; logic:relation math:atIndex ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "c1" ] , [ logic:termIndex 1 ; logic:termVariable "i1" ] .
-math:ddfI2 a logic:Formula ; logic:relation math:atIndex ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "c2" ] , [ logic:termIndex 1 ; logic:termVariable "i2" ] .
-math:ddfDistinct a logic:Formula ; logic:relation logic:termDistinct ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "i1" ] , [ logic:termIndex 1 ; logic:termVariable "i2" ] .
-math:ddfV1 a logic:Formula ; logic:relation math:componentValue ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "c1" ] , [ logic:termIndex 1 ; logic:termVariable "val" ] .
-math:ddfV2 a logic:Formula ; logic:relation math:componentValue ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "c2" ] , [ logic:termIndex 1 ; logic:termVariable "val" ] .
-
-# General functional dependence: math:DiagonalDegenerateFiltrationConstraint above only
-# catches the LITERAL diagonal (t, t) — two components of ONE stage sharing the same
-# math:componentValue node. It is blind to (t, 2t), (t, t+1), or any other coordinate pair
-# that is a function of the other but never literally equal: two DISTINCT stages of such a
-# family always differ at BOTH positions together, never at one position alone. So the
-# general guard is a POSITIVE coordinate-independence WITNESS requirement (in the style of
-# math:CollapsedMultiparameterFiltrationConstraint's guarded existence): whenever a
-# math:MultiparameterFiltration has at least two DISTINCT math:hasFiltrationStage cells,
-# there MUST exist two stages whose math:multiIndex VARIES at one math:atIndex position
-# (distinct math:componentValue there) while holding the OTHER position FIXED (the SAME
-# math:componentValue node there) — an incomparability/antichain witness proving both
-# parameters are actually live. No functionally-dependent family can ever produce such a
-# witness (holding one coordinate fixed forces the other fixed too), so its absence among
-# ≥ 2 declared stages witnesses degeneracy (math:DiagonalDegenerateFiltration) exactly as
-# surely as the literal-diagonal case. A filtration with fewer than two stages cannot be
-# tested either way and stays inert (as does math:DiagonalDegenerateFiltrationConstraint's
-# own single-stage check, which remains the ONLY guard able to catch a one-stage diagonal).
-# Projected to a sh:SPARQLConstraint (shacl.SPARQLConstraintComponent).
+# Two witnesses for one pair of coordinates give evidence in both directions.
+# Each witness holds one coordinate fixed while the other changes. The two
+# witnesses may use different pairs of stages.
 math:MultiparameterFunctionalDependenceConstraint
     a logic:Constraint ;
-    rdfs:label "Multiparameter functional-dependence constraint (a coordinate-independence witness is required)"@x-gmeow-english ;
+    rdfs:label "Multiparameter functional-dependence constraint (two witness directions for one pair of positions)"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     gmeow:graphBoxRole gmeow:boxTBox ;
-    skos:definition "A closed-world integrity constraint requiring a math:MultiparameterFiltration to DEMONSTRATE its coordinate independence through its declared stages, rather than only ruling out the literal (t, t) diagonal. Functional dependence t₂ = f(t₁) is not decidable from a finite set of stage samples — any two index points are consistent with some function through them — so this is authored honestly as a declaration-completeness check: whenever a filtration has at least two distinct math:hasFiltrationStage cells, there MUST exist two stages whose math:multiIndex vectors share the SAME math:componentValue node at one math:atIndex position (a coordinate held fixed) while carrying distinct math:componentValue nodes at another (a coordinate varied) — the fix-one-vary-another witness proving at least one coordinate moves free of another. A degenerate family sampled only along a curve t₂ = f(t₁) — e.g. (t, 2t) or (t, t+1) — never fixes one coordinate while moving the other, so it cannot exhibit the witness and fires math:DiagonalDegenerateFiltration; a genuine grid such as (1,2), (1,3), (2,3) exhibits it. The witness compares math:componentValue by NODE identity, so equal coordinates across stages must reuse the same value node (the convention the multiparameter fixtures already follow). The literal single-stage diagonal (t, t) is the separate math:DiagonalDegenerateFiltrationConstraint (checkable from one stage alone); this is its cross-stage complement, and general functional-dependence detection beyond the fixed-coordinate witness is the honest boundary math:multiparameterDependenceBoundary."@x-gmeow-english ;
+    skos:definition "A closed-world declaration check for a math:MultiparameterFiltration with two or more distinct declared stages. Choose two distinct math:atIndex positions. A pair of stages must agree at the first position and differ at the second. A pair must also agree at the second and differ at the first. Both comparisons use math:componentValue node identity, and the witnesses may use different stages. One qualifying pair of positions is sufficient, including in higher-dimensional declarations with redundant coordinates."@x-gmeow-english ;
     logic:formalizes math:MultiparameterFiltration ;
     gmeow:enforcesFailureClass math:DiagonalDegenerateFiltration ;
     logic:severity "Violation" ;
-    logic:message "A math:MultiparameterFiltration with two or more declared stages must exhibit a fix-one-vary-another witness — two stages sharing the same math:componentValue node at one math:atIndex position while differing at another; its absence means the declared stages are consistent with a functional dependence t₂ = f(t₁) and have not shown the filtration genuinely multi-parametric (math:DiagonalDegenerateFiltration)." ;
+    logic:message "A math:MultiparameterFiltration with two or more declared stages must exhibit a pair of coordinate positions with a fixed-coordinate witness in each direction (math:DiagonalDegenerateFiltration)." ;
     logic:integrity math:mfdForall .
 math:mfdForall a logic:Formula ;
     logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
     logic:forall math:mfdImpl .
-math:mfdImpl a logic:Formula ; logic:antecedent math:mfdGuard ; logic:consequent math:mfdWitness .
+math:mfdImpl a logic:Formula ; logic:antecedent math:mfdGuard ; logic:consequent math:mfdBidirectional .
 
 # Guard: this is a math:MultiparameterFiltration AND has at least two distinct stages —
 # without the stage-count gate, a legitimately single-stage filtration (which cannot possibly
@@ -16755,7 +16742,19 @@ math:mfdG2 a logic:Formula ; logic:relation math:hasFiltrationStage ;
 math:mfdGDistinct a logic:Formula ; logic:relation logic:termDistinct ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "gs1" ] , [ logic:termIndex 1 ; logic:termVariable "gs2" ] .
 
-# Consequent: the positive existential coordinate-independence witness itself.
+# Find a pair of distinct positions with a witness in each direction. Compare
+# position literals numerically and share the RDF value nodes held fixed.
+math:mfdBidirectional a logic:Formula ;
+    logic:quantifiedVariable
+        [ logic:termIndex 0 ; logic:termVariable "iVary" ] ,
+        [ logic:termIndex 1 ; logic:termVariable "iFixed" ] ;
+    logic:exists math:mfdBidirectionalBody .
+math:mfdBidirectionalBody a logic:Formula ;
+    logic:and math:mfdDistinctPositions , math:mfdWitness , math:mfdReverseWitness .
+math:mfdDistinctPositions a logic:Formula ; logic:relation logic:termDistinct ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "iVary" ] , [ logic:termIndex 1 ; logic:termVariable "iFixed" ] .
+
+# The first witness varies iVary while holding iFixed constant.
 math:mfdWitness a logic:Formula ;
     logic:quantifiedVariable
         [ logic:termIndex 0 ; logic:termVariable "stage1" ] ,
@@ -16766,16 +16765,17 @@ math:mfdWitness a logic:Formula ;
         [ logic:termIndex 5 ; logic:termVariable "cVary2" ] ,
         [ logic:termIndex 6 ; logic:termVariable "cFixed1" ] ,
         [ logic:termIndex 7 ; logic:termVariable "cFixed2" ] ,
-        [ logic:termIndex 8 ; logic:termVariable "iVary" ] ,
-        [ logic:termIndex 9 ; logic:termVariable "iFixed" ] ,
-        [ logic:termIndex 10 ; logic:termVariable "vVary1" ] ,
-        [ logic:termIndex 11 ; logic:termVariable "vVary2" ] ,
-        [ logic:termIndex 12 ; logic:termVariable "vFixed" ] ;
+        [ logic:termIndex 8 ; logic:termVariable "vVary1" ] ,
+        [ logic:termIndex 9 ; logic:termVariable "vVary2" ] ,
+        [ logic:termIndex 10 ; logic:termVariable "vFixed" ] ,
+        [ logic:termIndex 11 ; logic:termVariable "varyPosition2" ] ,
+        [ logic:termIndex 12 ; logic:termVariable "fixedPosition2" ] ;
     logic:exists math:mfdWitnessBody .
 math:mfdWitnessBody a logic:Formula ;
     logic:and math:mfdW01 , math:mfdW02 , math:mfdW03 , math:mfdW04 , math:mfdW05 , math:mfdW06 ,
         math:mfdW07 , math:mfdW08 , math:mfdW09 , math:mfdW10 , math:mfdW11 , math:mfdW12 ,
-        math:mfdW13 , math:mfdW14 , math:mfdW15 , math:mfdW16 , math:mfdW17 , math:mfdW18 , math:mfdW19 .
+        math:mfdW13 , math:mfdW14 , math:mfdW15 , math:mfdW16 , math:mfdW17 , math:mfdW18 ,
+        math:mfdWPosition1 , math:mfdWPosition2 .
 math:mfdW01 a logic:Formula ; logic:relation math:hasFiltrationStage ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "stage1" ] .
 math:mfdW02 a logic:Formula ; logic:relation math:hasFiltrationStage ;
@@ -16795,35 +16795,104 @@ math:mfdW08 a logic:Formula ; logic:relation math:componentValue ;
 math:mfdW09 a logic:Formula ; logic:relation math:hasComponent ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "mi2" ] , [ logic:termIndex 1 ; logic:termVariable "cVary2" ] .
 math:mfdW10 a logic:Formula ; logic:relation math:atIndex ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "cVary2" ] , [ logic:termIndex 1 ; logic:termVariable "iVary" ] .
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "cVary2" ] , [ logic:termIndex 1 ; logic:termVariable "varyPosition2" ] .
+math:mfdWPosition1 a logic:Formula ; logic:relation logic:termEqual ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "varyPosition2" ] , [ logic:termIndex 1 ; logic:termVariable "iVary" ] .
 math:mfdW11 a logic:Formula ; logic:relation math:componentValue ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "cVary2" ] , [ logic:termIndex 1 ; logic:termVariable "vVary2" ] .
 math:mfdW12 a logic:Formula ; logic:relation logic:termDistinct ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "vVary1" ] , [ logic:termIndex 1 ; logic:termVariable "vVary2" ] .
-math:mfdW13 a logic:Formula ; logic:relation logic:termDistinct ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "iVary" ] , [ logic:termIndex 1 ; logic:termVariable "iFixed" ] .
-math:mfdW14 a logic:Formula ; logic:relation math:hasComponent ;
+math:mfdW13 a logic:Formula ; logic:relation math:hasComponent ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "mi1" ] , [ logic:termIndex 1 ; logic:termVariable "cFixed1" ] .
-math:mfdW15 a logic:Formula ; logic:relation math:atIndex ;
+math:mfdW14 a logic:Formula ; logic:relation math:atIndex ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "cFixed1" ] , [ logic:termIndex 1 ; logic:termVariable "iFixed" ] .
-math:mfdW16 a logic:Formula ; logic:relation math:componentValue ;
+math:mfdW15 a logic:Formula ; logic:relation math:componentValue ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "cFixed1" ] , [ logic:termIndex 1 ; logic:termVariable "vFixed" ] .
-math:mfdW17 a logic:Formula ; logic:relation math:hasComponent ;
+math:mfdW16 a logic:Formula ; logic:relation math:hasComponent ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "mi2" ] , [ logic:termIndex 1 ; logic:termVariable "cFixed2" ] .
-math:mfdW18 a logic:Formula ; logic:relation math:atIndex ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "cFixed2" ] , [ logic:termIndex 1 ; logic:termVariable "iFixed" ] .
-math:mfdW19 a logic:Formula ; logic:relation math:componentValue ;
+math:mfdW17 a logic:Formula ; logic:relation math:atIndex ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "cFixed2" ] , [ logic:termIndex 1 ; logic:termVariable "fixedPosition2" ] .
+math:mfdWPosition2 a logic:Formula ; logic:relation logic:termEqual ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "fixedPosition2" ] , [ logic:termIndex 1 ; logic:termVariable "iFixed" ] .
+math:mfdW18 a logic:Formula ; logic:relation math:componentValue ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "cFixed2" ] , [ logic:termIndex 1 ; logic:termVariable "vFixed" ] .
 
-# The honest residue of the non-collapse guard: general functional-dependence detection
-# t₂ = f(t₁) is not decidable from finitely many stage samples, so it is recorded as a
-# boundary rather than faked as an unsound first-order predicate.
+# The reverse witness holds iVary constant while varying iFixed.
+math:mfdReverseWitness a logic:Formula ;
+    logic:quantifiedVariable
+        [ logic:termIndex 0 ; logic:termVariable "reverseStage1" ] ,
+        [ logic:termIndex 1 ; logic:termVariable "reverseStage2" ] ,
+        [ logic:termIndex 2 ; logic:termVariable "reverseMi1" ] ,
+        [ logic:termIndex 3 ; logic:termVariable "reverseMi2" ] ,
+        [ logic:termIndex 4 ; logic:termVariable "reverseCVary1" ] ,
+        [ logic:termIndex 5 ; logic:termVariable "reverseCVary2" ] ,
+        [ logic:termIndex 6 ; logic:termVariable "reverseCFixed1" ] ,
+        [ logic:termIndex 7 ; logic:termVariable "reverseCFixed2" ] ,
+        [ logic:termIndex 8 ; logic:termVariable "reverseVVary1" ] ,
+        [ logic:termIndex 9 ; logic:termVariable "reverseVVary2" ] ,
+        [ logic:termIndex 10 ; logic:termVariable "reverseVFixed" ] ,
+        [ logic:termIndex 11 ; logic:termVariable "reverseVaryPosition1" ] ,
+        [ logic:termIndex 12 ; logic:termVariable "reverseVaryPosition2" ] ,
+        [ logic:termIndex 13 ; logic:termVariable "reverseFixedPosition1" ] ,
+        [ logic:termIndex 14 ; logic:termVariable "reverseFixedPosition2" ] ;
+    logic:exists math:mfdReverseWitnessBody .
+math:mfdReverseWitnessBody a logic:Formula ;
+    logic:and math:mfdR01 , math:mfdR02 , math:mfdR03 , math:mfdR04 , math:mfdR05 , math:mfdR06 ,
+        math:mfdR07 , math:mfdR08 , math:mfdR09 , math:mfdR10 , math:mfdR11 , math:mfdR12 ,
+        math:mfdR13 , math:mfdR14 , math:mfdR15 , math:mfdR16 , math:mfdR17 , math:mfdR18 ,
+        math:mfdRPosition1 , math:mfdRPosition2 , math:mfdRPosition3 , math:mfdRPosition4 .
+math:mfdR01 a logic:Formula ; logic:relation math:hasFiltrationStage ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "reverseStage1" ] .
+math:mfdR02 a logic:Formula ; logic:relation math:hasFiltrationStage ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "reverseStage2" ] .
+math:mfdR03 a logic:Formula ; logic:relation logic:termDistinct ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseStage1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseStage2" ] .
+math:mfdR04 a logic:Formula ; logic:relation math:multiIndex ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseStage1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseMi1" ] .
+math:mfdR05 a logic:Formula ; logic:relation math:multiIndex ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseStage2" ] , [ logic:termIndex 1 ; logic:termVariable "reverseMi2" ] .
+math:mfdR06 a logic:Formula ; logic:relation math:hasComponent ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseMi1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseCVary1" ] .
+math:mfdR07 a logic:Formula ; logic:relation math:atIndex ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseCVary1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseVaryPosition1" ] .
+math:mfdRPosition1 a logic:Formula ; logic:relation logic:termEqual ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseVaryPosition1" ] , [ logic:termIndex 1 ; logic:termVariable "iFixed" ] .
+math:mfdR08 a logic:Formula ; logic:relation math:componentValue ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseCVary1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseVVary1" ] .
+math:mfdR09 a logic:Formula ; logic:relation math:hasComponent ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseMi2" ] , [ logic:termIndex 1 ; logic:termVariable "reverseCVary2" ] .
+math:mfdR10 a logic:Formula ; logic:relation math:atIndex ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseCVary2" ] , [ logic:termIndex 1 ; logic:termVariable "reverseVaryPosition2" ] .
+math:mfdRPosition2 a logic:Formula ; logic:relation logic:termEqual ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseVaryPosition2" ] , [ logic:termIndex 1 ; logic:termVariable "iFixed" ] .
+math:mfdR11 a logic:Formula ; logic:relation math:componentValue ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseCVary2" ] , [ logic:termIndex 1 ; logic:termVariable "reverseVVary2" ] .
+math:mfdR12 a logic:Formula ; logic:relation logic:termDistinct ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseVVary1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseVVary2" ] .
+math:mfdR13 a logic:Formula ; logic:relation math:hasComponent ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseMi1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseCFixed1" ] .
+math:mfdR14 a logic:Formula ; logic:relation math:atIndex ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseCFixed1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseFixedPosition1" ] .
+math:mfdRPosition3 a logic:Formula ; logic:relation logic:termEqual ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseFixedPosition1" ] , [ logic:termIndex 1 ; logic:termVariable "iVary" ] .
+math:mfdR15 a logic:Formula ; logic:relation math:componentValue ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseCFixed1" ] , [ logic:termIndex 1 ; logic:termVariable "reverseVFixed" ] .
+math:mfdR16 a logic:Formula ; logic:relation math:hasComponent ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseMi2" ] , [ logic:termIndex 1 ; logic:termVariable "reverseCFixed2" ] .
+math:mfdR17 a logic:Formula ; logic:relation math:atIndex ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseCFixed2" ] , [ logic:termIndex 1 ; logic:termVariable "reverseFixedPosition2" ] .
+math:mfdRPosition4 a logic:Formula ; logic:relation logic:termEqual ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseFixedPosition2" ] , [ logic:termIndex 1 ; logic:termVariable "iVary" ] .
+math:mfdR18 a logic:Formula ; logic:relation math:componentValue ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "reverseCFixed2" ] , [ logic:termIndex 1 ; logic:termVariable "reverseVFixed" ] .
+
+# A finite declaration cannot establish a functional relationship at omitted stages.
 math:multiparameterDependenceBoundary
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    rdfs:label "general multiparameter functional-dependence detection (t₂ = f(t₁) from finite samples): an honest recorded boundary"@x-gmeow-english ;
+    rdfs:label "Functional dependence across the full multiparameter index domain"@x-gmeow-english ;
     logic:expressivenessBoundary logic:SecondOrder ;
     logic:preservationKind logic:Unsupported ;
-    skos:definition "The loss-ledger boundary record backing the non-collapse guard for math:MultiparameterFiltration. Deciding whether a filtration's second coordinate is a function of the first — t₂ = f(t₁) for an ARBITRARY f — from its finitely many declared math:hasFiltrationStage samples is not first-order decidable: any finite set of index points is consistent with some function through them, so no first-order witness separates a genuinely two-parameter family from one secretly sampled along a curve. Two executable checks cover the decidable cases: math:DiagonalDegenerateFiltrationConstraint catches the literal single-stage diagonal (t, t), and math:MultiparameterFunctionalDependenceConstraint requires the declared stages to DEMONSTRATE independence through a fix-one-vary-another witness (its absence flags samples consistent with a dependence). What stays here is only the undecidable general case — detecting an arbitrary latent f no declaration exposes — so this record is the honest mathematical residue, not a scope dodge. A sibling of math:cellBoundarySumBoundary and math:smoothnessBoundary."@x-gmeow-english .
+    skos:definition "A boundary of the finite witness check for math:MultiparameterFiltration. Two declared stages that agree at one position and differ at another refute the corresponding functional dependence on any index set containing both stages. When the declared stages provide no witness, additional stages may supply one."@x-gmeow-english .
 
 # Zigzag non-degeneracy: a math:ZigzagDiagram must declare at least one
 # math:backwardArrow, or it has collapsed to forward-only single-parameter persistence. A
@@ -18325,12 +18394,10 @@ math:DimensionExponent rdfs:subClassOf [ a logic:Restriction ; logic:onProperty 
 
 # --- Persistence lifetimes ---------------------------------------------------- #
 
-# A persistence lifetime declares both endpoints exactly once (retires
-# math:PersistenceLifetimeShape): the max-qualified exact-one siblings (the
-# reasoner-safe form) bound each endpoint above, the diesAt universal carrier +
-# class-scoped closure requires the death endpoint, and the named-death record carries
-# the IRI-valued-death tightening (math:diesAt stays a bare rdf:Property by design —
-# its range spans a finite quantity individual and math:PositiveInfinity).
+# A persistence lifetime declares its filtration, feature, birth and death
+# exactly once. Class-scoped closures require those components and the max-qualified
+# restrictions bound their counts. The named-death constraint requires an IRI for
+# the finite quantity or math:PositiveInfinity.
 math:PersistenceLifetime rdfs:subClassOf [ a logic:Restriction ; logic:onProperty math:diesAt ;
     logic:allValuesFrom logic:Thing ] .
 math:PersistenceLifetime rdfs:subClassOf [ a logic:Restriction ; logic:onProperty math:diesAt ;
