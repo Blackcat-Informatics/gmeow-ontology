@@ -112,3 +112,89 @@ fn schema_coverage_uses_authored_domains_and_excludes_internal_classes() {
     assert!(range.contains(r##""$ref":"#/$defs/Dog""##));
     assert!(range.contains(r##""$ref":"#/$defs/Person""##));
 }
+
+/// A named signature collection lowers as a class list while its nominal view keeps its values.
+#[test]
+fn legacy_signature_lowers_a_named_class_list_shared_with_a_nominal() {
+    let owl = br#"
+        @prefix g: <https://blackcatinformatics.ca/gmeow/> .
+        @prefix logic: <https://blackcatinformatics.ca/logic/> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        g:Dog a owl:Class .
+        g:Person a owl:Class ; rdfs:subClassOf owl:Thing .
+        <urn:nominal> a owl:Class ; owl:oneOf <urn:head> .
+        <urn:head> rdf:first g:Dog ; rdf:rest <urn:tail> .
+        <urn:tail> rdf:first logic:Thing ; rdf:rest rdf:nil .
+    "#;
+    let modules = purrdf::parse_dataset(
+        br#"
+        @prefix g: <https://blackcatinformatics.ca/gmeow/> .
+        @prefix logic: <https://blackcatinformatics.ca/logic/> .
+        @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        g:displayName a logic:DatatypeProperty ;
+            rdfs:domain [ a logic:Class ; logic:unionOf <urn:head> ] ;
+            rdfs:range xsd:string .
+        <urn:head> rdf:first g:Dog ; rdf:rest <urn:tail> .
+        <urn:tail> rdf:first logic:Thing ; rdf:rest rdf:nil .
+        "#,
+        "text/turtle",
+        None,
+    )
+    .expect("named signature collection parses");
+    let ontology = schema_ontology(owl, &modules).expect("signature collection lowers");
+    let nominal_head = ontology
+        .term_id_by_iri("urn:head")
+        .expect("nominal retains its authored list identity");
+    let nominal_members =
+        purrdf::DatasetView::rdf_list_strict(ontology.as_ref(), nominal_head, GraphMatch::Default)
+            .expect("the nominal member list remains complete");
+    assert_eq!(
+        ontology.resolve(nominal_members[1]),
+        TermRef::Iri("https://blackcatinformatics.ca/logic/Thing")
+    );
+    let property = ontology
+        .term_id_by_iri("https://blackcatinformatics.ca/gmeow/displayName")
+        .expect("the copied signature contains its property");
+    let domain = ontology
+        .term_id_by_iri(RDFS_DOMAIN)
+        .expect("domain predicate");
+    let union = ontology
+        .term_id_by_iri("http://www.w3.org/2002/07/owl#unionOf")
+        .expect("union predicate");
+    let domain_node = default_graph_pattern(&ontology, Some(property), Some(domain), None)
+        .next()
+        .expect("the authored domain is copied")
+        .o;
+    let class_head = default_graph_pattern(&ontology, Some(domain_node), Some(union), None)
+        .next()
+        .expect("the copied domain keeps its union")
+        .o;
+    let class_members =
+        purrdf::DatasetView::rdf_list_strict(ontology.as_ref(), class_head, GraphMatch::Default)
+            .expect("the copied union list is complete");
+    assert_eq!(
+        ontology.resolve(class_members[1]),
+        TermRef::Iri("http://www.w3.org/2002/07/owl#Thing")
+    );
+
+    let shapes = purrdf::shapes::shapes::Shapes::default();
+    let namespaces = gmeow_ns::gmeow_json_schema_namespaces();
+    let request = SchemaCompileRequest::new(
+        &shapes,
+        &namespaces,
+        &ontology,
+        SchemaSurfaceMode::OntologyComplete,
+    );
+    let compilation = compile_schema_relation(
+        &request,
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
+    )
+    .expect("compile a named union domain");
+    let schema: serde_json::Value =
+        serde_json::from_str(&compilation.compiled.schema_json).expect("compiled schema is JSON");
+    assert!(schema["$defs"]["Person"]["properties"]["gmeow:displayName"].is_object());
+}

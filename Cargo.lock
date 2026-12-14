@@ -1842,6 +1842,7 @@ dependencies = [
  "gmeow-validate",
  "insta",
  "purrdf",
+ "purrdf-core",
  "purrdf-ed25519",
  "purrdf-hash",
  "purrdf-lex",

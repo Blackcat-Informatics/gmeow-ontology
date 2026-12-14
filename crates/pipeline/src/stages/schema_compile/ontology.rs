@@ -9,10 +9,15 @@ use std::sync::Arc;
 
 use gmeow_logic_compile::graphutil::default_graph_pattern;
 use gmeow_logic_compile::ingest::{DslTerm, DslView};
-use gmeow_logic_compile::lists::{CLASS_EXPRESSION_PREFIX, ENUMERATION_PREFIX};
+use gmeow_logic_compile::lists::{
+    CLASS_EXPRESSION_PREFIX, ENUMERATION_PREFIX, RDF_FIRST, RDF_NIL, RDF_REST,
+};
 use gmeow_logic_compile::projections::rdf::owl_class_iri;
-use gmeow_ns::{RDFS_DOMAIN, RDFS_RANGE, RDFS_SUB_PROPERTY_OF};
-use purrdf::{BlankScope, RdfDataset, RdfDatasetBuilder, TermId, TermRef};
+use gmeow_ns::{
+    RDFS_DOMAIN, RDFS_RANGE, RDFS_SUB_PROPERTY_OF, SchemaPredicateRole, schema_predicate_role,
+};
+use purrdf::{BlankScope, GraphMatch, RdfDataset, RdfDatasetBuilder, TermId, TermRef};
+use purrdf_core::{ListVocab, collections::try_build_rdf_list};
 
 use super::transform_err;
 
@@ -89,6 +94,56 @@ fn projected_properties(owl: &RdfDataset) -> BTreeSet<&str> {
     properties
 }
 
+/// Lower one class-valued list without modifying cells shared by value lists.
+fn add_signature_class_list(
+    modules: &RdfDataset,
+    builder: &mut RdfDatasetBuilder,
+    head: TermId,
+    pending: &mut Vec<TermId>,
+) -> gmeow_errors::Result<TermId> {
+    let members = purrdf::DatasetView::rdf_list_strict(modules, head, GraphMatch::Default)
+        .map_err(|error| transform_err(format!("invalid signature class list: {error}")))?;
+    let mut values = Vec::with_capacity(members.len());
+    for member in members {
+        let value = match modules.resolve(member) {
+            TermRef::Iri(iri) => builder.intern_iri(owl_class_iri(iri))?,
+            TermRef::Blank { .. } => {
+                pending.push(member);
+                builder.intern_owned_term(&modules.to_owned_term(member))?
+            }
+            _ => {
+                return Err(transform_err(
+                    "signature class list member is not a resource".into(),
+                ));
+            }
+        };
+        values.push(value);
+    }
+    let vocab = ListVocab {
+        first: builder.intern_iri(RDF_FIRST)?,
+        rest: builder.intern_iri(RDF_REST)?,
+        nil: builder.intern_iri(RDF_NIL)?,
+    };
+    let cells = (0..values.len())
+        .map(|index| {
+            let scope = BlankScope::DEFAULT;
+            let mut label = format!("signature-list-{}-{index}", head.index());
+            while modules.term_id_by_blank(&label, scope).is_some() {
+                label.push('_');
+            }
+            builder.intern_blank(&label, scope)
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    // The signature dataset is imported with a fresh blank scope.
+    let head = try_build_rdf_list(
+        values,
+        &vocab,
+        |index| Ok(cells[index]),
+        |s, p, o| builder.push_quad(s, p, o, None),
+    )?;
+    Ok(head)
+}
+
 /// Copy the anonymous part of an RDFS signature, keeping RDF collections intact.
 /// A union must remain one domain. Multiple domain statements mean intersection.
 fn add_signature_expression(
@@ -108,18 +163,22 @@ fn add_signature_expression(
                 return Err(transform_err("signature predicate is not an IRI".into()));
             };
             let p = builder.intern_iri(gmeow_ns::owl_view_of_predicate(pred).unwrap_or(pred))?;
-            let o = match modules.resolve(row.o) {
-                TermRef::Iri(iri) if pred == RDF_TYPE => {
-                    builder.intern_iri(gmeow_ns::owl_view_of_type_marker(iri).unwrap_or(iri))?
+            let o = if schema_predicate_role(pred) == Some(SchemaPredicateRole::ClassList) {
+                add_signature_class_list(modules, builder, row.o, &mut pending)?
+            } else {
+                match modules.resolve(row.o) {
+                    TermRef::Iri(iri) if pred == RDF_TYPE => {
+                        builder.intern_iri(gmeow_ns::owl_view_of_type_marker(iri).unwrap_or(iri))?
+                    }
+                    TermRef::Iri(iri) if gmeow_ns::is_class_position_predicate(pred) => {
+                        builder.intern_iri(owl_class_iri(iri))?
+                    }
+                    TermRef::Blank { .. } => {
+                        pending.push(row.o);
+                        builder.intern_owned_term(&modules.to_owned_term(row.o))?
+                    }
+                    _ => builder.intern_owned_term(&modules.to_owned_term(row.o))?,
                 }
-                TermRef::Iri(iri) if gmeow_ns::is_class_position_predicate(pred) => {
-                    builder.intern_iri(owl_class_iri(iri))?
-                }
-                TermRef::Blank { .. } => {
-                    pending.push(row.o);
-                    builder.intern_owned_term(&modules.to_owned_term(row.o))?
-                }
-                _ => builder.intern_owned_term(&modules.to_owned_term(row.o))?,
             };
             builder.push_quad(s, p, o, None)?;
         }
