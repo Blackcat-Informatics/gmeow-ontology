@@ -246,7 +246,8 @@ Core properties: `math:hasFiltrationStage`, `math:filtrationThreshold`, `math:st
 A `math:Filtration` is a monotone family indexed by a real-valued threshold.
 Each stage pairs a `math:filtrationThreshold` with its `math:stageStructure`,
 a `math:TopologicalSpace`. A space can disclose at most one set of points
-through `math:topologicalCarrier`. For two stages with thresholds ε₁ ≤ ε₂,
+through `math:topologicalCarrier`. Given a `math:thresholdOrderRel` fact
+recording ε₁ ≤ ε₂ between the stages' thresholds,
 `math:filtrationMonotonicityLaw` binds both carriers and entails
 `math:subsetOf` from the first set to the second. This is non-strict set
 inclusion. Topology and simplicial face incidence are separate data.
