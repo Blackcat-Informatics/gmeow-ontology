@@ -25,6 +25,8 @@ use super::transform_err;
 
 const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
 const OWL_ON_PROPERTY: &str = "http://www.w3.org/2002/07/owl#onProperty";
+const RDFS_DATATYPE: &str = "http://www.w3.org/2000/01/rdf-schema#Datatype";
+const OWL_EQUIVALENT_CLASS: &str = "http://www.w3.org/2002/07/owl#equivalentClass";
 
 /// Identify the compiler's content-addressed names for anonymous expressions.
 fn expression_label(iri: &str) -> Option<String> {
@@ -190,14 +192,35 @@ fn add_signature_expression(
     Ok(builder.intern_owned_term(&modules.to_owned_term(head))?)
 }
 
+/// Select the datatype names defined through a separate OWL data range.
+fn named_datatype_definitions(owl: &RdfDataset) -> BTreeSet<TermId> {
+    let (Some(rdf_type), Some(datatype), Some(equivalent)) = (
+        owl.term_id_by_iri(RDF_TYPE),
+        owl.term_id_by_iri(RDFS_DATATYPE),
+        owl.term_id_by_iri(OWL_EQUIVALENT_CLASS),
+    ) else {
+        return BTreeSet::new();
+    };
+    default_graph_pattern(owl, None, Some(rdf_type), Some(datatype))
+        .map(|row| row.s)
+        .filter(|&id| {
+            default_graph_pattern(owl, Some(id), Some(equivalent), None)
+                .next()
+                .is_some()
+        })
+        .collect()
+}
+
 pub(super) fn schema_ontology(
     bytes: &[u8],
     modules: &RdfDataset,
 ) -> gmeow_errors::Result<Arc<RdfDataset>> {
-    let owl = purrdf::parse_dataset(bytes, "text/turtle", None)
-        .map_err(|e| transform_err(format!("parse OWL projection: {e}")))?;
+    let owl = purrdf::parse_dataset(bytes, "text/turtle", None).map_err(|error| {
+        gmeow_errors::Diag::from_rdf(error).with_context("parse OWL projection")
+    })?;
     let mut builder = RdfDatasetBuilder::new();
     let referenced: BTreeSet<_> = owl.quads().map(|row| row.o).collect();
+    let datatype_definitions = named_datatype_definitions(&owl);
     let term_count = u32::try_from(owl.term_count()).map_err(|_| {
         transform_err("OWL projection exceeds the native term identifier space".into())
     })?;
@@ -220,6 +243,7 @@ pub(super) fn schema_ontology(
             }
             let mapped = match owl.resolve(id) {
                 TermRef::Iri(iri) => match expression_label(iri) {
+                    Some(_) if datatype_definitions.contains(&id) => builder.intern_iri(iri)?,
                     // The native emitter reads blank OWL endpoints structurally.
                     Some(label) if referenced.contains(&id) => {
                         builder.intern_blank(&label, expression_scope)?

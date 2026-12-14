@@ -7,6 +7,51 @@ use purrdf::shapes::json_schema::{
 
 use super::*;
 
+fn property_schema<'a>(
+    schema: &'a serde_json::Value,
+    class: &str,
+    property: &str,
+) -> &'a serde_json::Value {
+    let field = schema["$defs"][class]["properties"]
+        .get(property)
+        .expect("the class has the selected property");
+    let Some(reference) = field.get("$ref") else {
+        return field;
+    };
+    let pointer = reference
+        .as_str()
+        .and_then(|reference| reference.strip_prefix('#'))
+        .expect("the property points to a local schema definition");
+    schema
+        .pointer(pointer)
+        .expect("the property definition is present")
+}
+
+fn has_string_variant(schema: &serde_json::Value) -> bool {
+    schema["type"] == "string"
+        || schema["anyOf"]
+            .as_array()
+            .is_some_and(|variants| variants.iter().any(has_string_variant))
+}
+
+/// An invalid OWL projection retains the native parser code, location and cause.
+#[test]
+fn schema_ontology_preserves_native_parse_diagnostic() {
+    let modules =
+        purrdf::parse_dataset(b"", "text/turtle", None).expect("empty module graph parses");
+    let malformed = b"\n<relative> <urn:predicate> <urn:object> .";
+    let diag =
+        schema_ontology(malformed, &modules).expect_err("a relative IRI requires a document base");
+    assert_eq!(
+        diag.code(),
+        gmeow_errors::register_code("iri-relative-no-base")
+    );
+    assert_eq!(diag.inner().source_ctx.location.line, Some(2));
+    assert!(diag.inner().source_ctx.location.column.is_some());
+    assert!(diag.is::<purrdf_core::RdfDiagnostic>());
+    assert_eq!(diag.inner().context[0].label, "parse OWL projection");
+}
+
 /// Authored property domains constrain public record types while compiler-generated
 /// expressions remain distinct from source blanks and outside the public class catalog.
 #[test]
@@ -149,10 +194,57 @@ fn schema_coverage_uses_authored_domains_and_excludes_internal_classes() {
     .expect("compile an inline union range");
     let schema: serde_json::Value =
         serde_json::from_str(&compilation.compiled.schema_json).expect("compiled schema is JSON");
-    let range = &schema["$defs"]["Dog"]["properties"]["gmeow:companion"];
-    let range = range.to_string();
+    let range = property_schema(&schema, "Dog", "gmeow:companion").to_string();
     assert!(range.contains(r##""$ref":"#/$defs/Dog""##));
     assert!(range.contains(r##""$ref":"#/$defs/Person""##));
+}
+
+/// A datatype defined by an anonymous data range keeps its name and expands its union.
+#[test]
+fn schema_ontology_preserves_named_datatype_definition() {
+    const DATATYPE: &str = "https://blackcatinformatics.ca/logic/class-expression/91ce445d838e";
+    let owl = br#"
+        @prefix g: <https://blackcatinformatics.ca/gmeow/> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        g:TreePathOccurrence a owl:Class .
+        g:repositoryPath a owl:DatatypeProperty ;
+            rdfs:domain g:TreePathOccurrence ;
+            rdfs:range <https://blackcatinformatics.ca/logic/class-expression/91ce445d838e> .
+        <https://blackcatinformatics.ca/logic/class-expression/91ce445d838e> a rdfs:Datatype ;
+            owl:equivalentClass [ a rdfs:Datatype ; owl:unionOf ( xsd:hexBinary xsd:string ) ] .
+    "#;
+    let modules =
+        purrdf::parse_dataset(b"", "text/turtle", None).expect("empty module graph parses");
+    let ontology = schema_ontology(owl, &modules).expect("schema input preserves the definition");
+    let shapes = purrdf::shapes::shapes::Shapes::default();
+    let namespaces = gmeow_ns::gmeow_json_schema_namespaces();
+    let request = SchemaCompileRequest::new(
+        &shapes,
+        &namespaces,
+        &ontology,
+        SchemaSurfaceMode::OntologyComplete,
+    );
+    let compilation = compile_schema_relation(
+        &request,
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
+    )
+    .expect("schema compilation accepts the named datatype definition");
+    let signature = DslView::new(&ontology)
+        .named_property_signature("https://blackcatinformatics.ca/gmeow/repositoryPath")
+        .expect("the path property has a consistent signature");
+    assert_eq!(signature.range, [DATATYPE]);
+    let schema: serde_json::Value =
+        serde_json::from_str(&compilation.compiled.schema_json).expect("compiled schema is JSON");
+    let range = property_schema(&schema, "TreePathOccurrence", "gmeow:repositoryPath");
+    assert!(has_string_variant(range), "{range:#}");
+    assert!(
+        range
+            .to_string()
+            .contains(r#""@type":{"const":"xsd:hexBinary"}"#),
+        "{range:#}"
+    );
 }
 
 /// A named signature collection lowers as a class list while its nominal view keeps its values.
