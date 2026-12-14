@@ -157,7 +157,7 @@ meta:tests-reference-frames a meta:TestSuite ;
 meta:lint-reasoning-invariants a meta:Lint ;
     rdfs:label "closed-world reasoning invariants (solver boundary)"@x-gmeow-english ;
     meta:artifact "crates/validate/src/gufo.rs" ;
-    meta:symbol "reasoning_invariants" .
+    meta:symbol "reasoning_findings" .
 
 meta:tests-reasoning a meta:TestSuite ;
     rdfs:label "entailment and reasoning-lint tests"@x-gmeow-english ;
@@ -279,8 +279,10 @@ meta:tests-claim-pattern a meta:TestSuite ;
 meta:gate-logic-conformance a meta:Gate ;
     rdfs:label "the logic: conformance corpus — native solver ≡ committed goldens (Principle 7/17)"@x-gmeow-english ;
     meta:artifact "crates/conformance/src/discover.rs", "crates/conformance/src/run.rs",
-        "crates/conformance/tests/conformance.rs", "conformance/logic/README.md" ;
-    meta:symbol "discover_cases", "run_case" ;
+        "crates/pipeline/src/stages/conformance/execution.rs",
+        "crates/pipeline/src/stages/conformance/execution.tests.rs",
+        "conformance/logic/README.md" ;
+    meta:symbol "discover_cases", "run_case", "corpus_native_conformance_goldens" ;
     meta:makeTarget "conformance" .
 
 meta:gate-logic-round-trip a meta:Gate ;
@@ -327,7 +329,7 @@ meta:gate-dl-el-crosscheck a meta:Gate ;
 # differential cross-check is gone; only this committed golden remains.
 meta:gate-native-oracle-superset a meta:Gate ;
     rdfs:label "native ⊇ frozen-oracle-gold anti-regression superset gate — offline, committed engine-independent golden, no live oracle"@x-gmeow-english ;
-    meta:artifact "crates/conformance/tests/dl_oracle_gold.rs",
+    meta:artifact "crates/pipeline/src/stages/conformance/corpus_tests/dl_oracle_gold.rs",
         "coverage/external/697-dl-oracle-gold/README.md" ;
     meta:symbol "native_reasoner_is_a_superset_of_the_frozen_oracle_gold" ;
     meta:makeTarget "conformance" .
@@ -341,7 +343,8 @@ meta:gate-native-oracle-superset a meta:Gate ;
 # signature + trust-policy verification path.
 meta:gate-release-evidence a meta:Gate ;
     rdfs:label "release-as-evidence gate — signed full-release folds attestations into gmeow.gts, consumer-verifiable"@x-gmeow-english ;
-    meta:artifact "crates/pipeline/src/stages/release.rs" ;
+    meta:artifact "crates/pipeline/src/stages/release.rs",
+        "crates/pipeline/src/stages/release.tests.rs" ;
     meta:symbol "fold_release_bundle",
         "verify_release_bundle",
         "round_trip_carries_signature_attestations_and_blobs",
