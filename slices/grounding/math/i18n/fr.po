@@ -1635,8 +1635,8 @@ msgid "A point-cloud analysis over a Vietoris–Rips filtration at increasing ra
 msgstr "L’analyse d’un nuage de points sur une filtration de Vietoris–Rips à rayons croissants enregistre ses couples de naissance et de mort dans un diagramme de persistance."
 
 msgctxt "https://blackcatinformatics.ca/math/MultiparameterPersistence|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use when the analysis computes one persistence module over the partially ordered parameter space of a multiparameter filtration."
-msgstr "Utiliser quand l’analyse calcule un module de persistance sur l’ensemble de paramètres partiellement ordonné d’une filtration multiparamétrique."
+msgid "Use when the analysis produces a persistence module over the partially ordered parameter space of a multiparameter filtration."
+msgstr "Utiliser quand l’analyse produit un module de persistance sur l’ensemble de paramètres partiellement ordonné d’une filtration multiparamétrique."
 
 msgctxt "https://blackcatinformatics.ca/math/MultiparameterPersistence|http://www.w3.org/2004/02/skos/core#example"
 msgid "An analysis of a distance and density bifiltration produces a module that assigns a homology vector space at each pair of parameters and carries the maps between comparable pairs."

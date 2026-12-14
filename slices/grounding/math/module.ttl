@@ -10934,7 +10934,7 @@ math:MultiparameterPersistence
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Multiparameter Persistence"@x-gmeow-english ;
     skos:definition "Persistent-homology analysis that takes one math:MultiparameterFiltration as input and produces a math:PersistenceModule over its parameter poset."@x-gmeow-english ;
-    skos:scopeNote "Use when the analysis computes one persistence module over the partially ordered parameter space of a multiparameter filtration."@x-gmeow-english ;
+    skos:scopeNote "Use when the analysis produces a persistence module over the partially ordered parameter space of a multiparameter filtration."@x-gmeow-english ;
     skos:example "An analysis of a distance and density bifiltration produces a module that assigns a homology vector space at each pair of parameters and carries the maps between comparable pairs."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 

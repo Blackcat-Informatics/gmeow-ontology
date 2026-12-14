@@ -44,9 +44,8 @@ exmp:five a math:RationalValue ; math:numerator 5 ; math:denominator 1 ; math:is
 exmp:module a math:PersistenceModule ;
     rdfs:label "H1 persistence module"@x-gmeow-english ;
     rdfs:seeAlso math:MultiparameterPersistence ;
-    math:moduleIndex exmp:indexPoset ;
+    math:moduleIndex exmp:grid ;
     math:structureMap exmp:transition .
-exmp:indexPoset a math:MathematicalObject ; rdfs:label "index poset (source category)"@x-gmeow-english .
 exmp:transition a math:MathematicalObject ; rdfs:label "structure map P(s ≤ t)"@x-gmeow-english .
 
 # --- A map of persistence modules --- #
@@ -56,7 +55,7 @@ exmp:morphism a math:PersistenceMorphism ;
     math:morphismTarget exmp:targetModule .
 exmp:targetModule a math:PersistenceModule ;
     rdfs:label "target persistence module"@x-gmeow-english ;
-    math:moduleIndex exmp:indexPoset ;
+    math:moduleIndex exmp:grid ;
     math:structureMap exmp:targetTransition .
 exmp:targetTransition a math:MathematicalObject ; rdfs:label "target structure map"@x-gmeow-english .
 

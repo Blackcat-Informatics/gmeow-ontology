@@ -1628,15 +1628,15 @@ msgstr "由单个实值阈值索引的持久同调分析。该活动通过 math:
 
 msgctxt "https://blackcatinformatics.ca/math/ScalarPersistentHomology|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use for an analysis that computes homology over a scalar filtration. Name the mathematical input, exactly one math:Filtration and at least one math:PersistenceDiagram output."
-msgstr "用于计算标量滤过上同调的分析。指定数学输入、恰好一个 math:Filtration，以及至少一个作为输出的 math:PersistenceDiagram。"
+msgstr "用于在标量滤过上计算同调的分析。指定数学输入、恰好一个 math:Filtration，以及至少一个作为输出的 math:PersistenceDiagram。"
 
 msgctxt "https://blackcatinformatics.ca/math/ScalarPersistentHomology|http://www.w3.org/2004/02/skos/core#example"
 msgid "A point-cloud analysis over a Vietoris–Rips filtration at increasing radii records its birth and death pairs in a persistence diagram."
 msgstr "在半径递增的 Vietoris–Rips 滤过上分析点云，并将出生和死亡值对记录在持久图中。"
 
 msgctxt "https://blackcatinformatics.ca/math/MultiparameterPersistence|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use when the analysis computes one persistence module over the partially ordered parameter space of a multiparameter filtration."
-msgstr "当分析在多参数滤过的参数偏序集上计算持续性模时使用。"
+msgid "Use when the analysis produces a persistence module over the partially ordered parameter space of a multiparameter filtration."
+msgstr "当分析在多参数滤过的参数偏序集上生成持续性模时使用。"
 
 msgctxt "https://blackcatinformatics.ca/math/MultiparameterPersistence|http://www.w3.org/2004/02/skos/core#example"
 msgid "An analysis of a distance and density bifiltration produces a module that assigns a homology vector space at each pair of parameters and carries the maps between comparable pairs."
