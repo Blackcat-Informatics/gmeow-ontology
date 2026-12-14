@@ -51,6 +51,17 @@ const GOVERNED_SOURCE_ACCOUNTING_DOMAIN: purrdf_hash::Domain =
 const SOURCE_EXECUTION_DOMAIN: purrdf_hash::Domain =
     purrdf_hash::Domain::new(b"gmeow-live-native-source-execution-v1\0");
 
+pub(super) fn admit_canon_predication(
+    axiom: &gmeow_logic_compile::ir::LogicAxiom,
+) -> gmeow_errors::Result<()> {
+    if let Some(reason) = account_axiom(axiom, AtomPolarity::Positive) {
+        return Err(super::reason_err(format!(
+            "canon proof predication requires an admitted native correspondence: {reason}"
+        )));
+    }
+    Ok(())
+}
+
 /// One named source or execution boundary. It never grants proof authority.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize)]
 pub struct NativeSourceDrop {

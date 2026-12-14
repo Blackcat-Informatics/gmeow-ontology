@@ -357,35 +357,22 @@ fn mode_path(mode: &str) -> &'static str {
 pub fn prepared_canon(path: &Path) -> i32 {
     use std::io::Read as _;
 
-    use gmeow_gts_profile::archive::{MAX_PREPARED_CANON_BYTES, read_prepared_canon};
-    use gmeow_logic::reason::prepared_canon::PreparedCanonProof;
-    use purrdf::gts::reader::GtsReadLimits;
-    use purrdf_hash::hex::Digest32;
-
-    // Production bundles can exceed the generic encoded and aggregate limits.
-    // Bound their whole read separately from the smaller selected proof payload.
-    const LIMITS: GtsReadLimits = GtsReadLimits {
-        encoded_input_bytes: 512 * 1024 * 1024,
-        encoded_frame_bytes: 256 * 1024 * 1024,
-        decoded_frame_bytes: 1024 * 1024 * 1024,
-        decoded_blob_bytes: 1024 * 1024 * 1024,
-        total_decoded_bytes: 3 * 1024 * 1024 * 1024,
-        terms: 8_000_000,
-        rows: 32_000_000,
-        work: 4_000_000_000,
-        ..GtsReadLimits::DEFAULT
+    use gmeow_gts_profile::archive::{
+        MAX_PREPARED_CANON_BYTES, PREPARED_CANON_BUNDLE_LIMITS, read_prepared_canon,
     };
+    use gmeow_logic::reason::prepared_canon::PreparedCanonProof;
+    use purrdf_hash::hex::Digest32;
 
     let report = match (|| {
         let input = std::fs::File::open(path)
             .map_err(|error| fail(format!("open {}: {error}", path.display())))?;
         let mut bytes = Vec::new();
         input
-            .take(LIMITS.encoded_input_bytes as u64 + 1)
+            .take(PREPARED_CANON_BUNDLE_LIMITS.encoded_input_bytes as u64 + 1)
             .read_to_end(&mut bytes)
             .map_err(|error| fail(format!("read {}: {error}", path.display())))?;
         let bundle_digest = Digest32::new(*purrdf_hash::blake3::hash(&bytes).as_bytes());
-        let payload = read_prepared_canon(&bytes, LIMITS).map_err(fail)?;
+        let payload = read_prepared_canon(&bytes, PREPARED_CANON_BUNDLE_LIMITS).map_err(fail)?;
         drop(bytes);
         let prepared =
             PreparedCanonProof::decode(&payload, MAX_PREPARED_CANON_BYTES).map_err(fail)?;

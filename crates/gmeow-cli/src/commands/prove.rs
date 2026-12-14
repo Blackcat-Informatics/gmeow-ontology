@@ -12,6 +12,7 @@
 //! `not-decided` with each drop named. Nothing here spawns a process, opens a
 //! socket or reads a clock, so two runs over the same inputs print the same bytes.
 
+mod canon;
 mod files;
 use files::{FilePlan, OpenedInput, Sink};
 
@@ -727,6 +728,27 @@ pub(crate) fn prove(reporter: &dyn Reporter, request: &ProveRequest<'_>) -> i32 
             return publish_failure(reporter, failure.into_report(), &safe, &FilePlan::default());
         }
     };
+    if let [path] = request.inputs
+        && path
+            .extension()
+            .is_some_and(|extension| extension.eq_ignore_ascii_case("json"))
+    {
+        let [input] = files.sources.as_slice() else {
+            return publish_failure(
+                reporter,
+                ProveReport::blank(
+                    DecisionClass::Malformed,
+                    failure(
+                        "CANON_PROOF_INPUTS",
+                        "supply one JSON proof request for the embedded canon",
+                    ),
+                ),
+                request,
+                &files,
+            );
+        };
+        return canon::prove(reporter, request, &files, input);
+    }
     if let Some(proof) = request.check_proof {
         return check_proof(reporter, request, proof, &files);
     }
