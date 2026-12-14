@@ -23,4 +23,6 @@ ex:epsilon a math:Quantity ;
     math:hasDimension math:lengthDimension ;
     gmeow:unit ex:scaleUnit ;
     gmeow:hasReferenceFrame gmeow:referenceFrameLatentVectorSpace .
-ex:complex a math:VietorisRipsComplex .
+ex:complex a math:VietorisRipsComplex ;
+    math:topologicalCarrier ex:carrier .
+ex:carrier a math:Set .
