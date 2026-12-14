@@ -911,6 +911,12 @@ ex:ecPersistenceLifetimeNoDeath a gmeow:ExampleConformance ;
     gmeow:expectedSoleFinding true ;
     gmeow:conformanceRationale "The counter-example is a math:PersistenceLifetime naming its filtration, feature, and math:bornAt but omitting math:diesAt entirely — not even math:PositiveInfinity (sh:minCount 1 on math:PersistenceLifetimeShape); a lifetime missing its death has no persistence value, so validation MUST emit shacl.MinCountConstraintComponent and NO other finding (math:UnderspecifiedPersistenceLifetime)." .
 
+ex:ecPersistenceLifetimeNoFiltration a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/persistence-lifetime-missing-filtration.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedFailureClass math:UnderspecifiedPersistenceLifetime ;
+    gmeow:conformanceRationale "A math:PersistenceLifetime supplies its feature, birth, and death, and omits math:overFiltration. The class-scoped closure requires the filtration." .
+
 ex:ecStabilityCalibrationNoEvidence a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/stability-calibration-missing-evidence.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
