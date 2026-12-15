@@ -27648,7 +27648,7 @@ msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 ma
 
 msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The constraint applies to the stage structure of each stage that a one-parameter filtration reaches, and requires the set underlying that structure to be named through the topological-carrier edge. It does not cover the stages of a multiparameter filtration, nor a topological space that is not a stage structure of a filtration."
-msgstr "La contrainte s’applique à la structure de chaque étape qu’atteint une filtration à un paramètre ; elle exige que l’ensemble sous-jacent de cette structure soit désigné par l’arête d’ensemble sous-jacent. Elle ne couvre ni les étapes d’une filtration multiparamétrée, ni un espace topologique qui n’est pas la structure d’une étape de filtration."
+msgstr "La contrainte s’applique à la structure de chaque étape qu’atteint une filtration à un paramètre ; elle exige que l’ensemble sous-jacent de cette structure soit désigné par l’arête d’ensemble sous-jacent. Elle ne couvre ni les étapes d’une filtration multiparamétrique, ni un espace topologique qui n’est pas la structure d’une étape de filtration."
 
 msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:stageStructure math:complex-1 . math:complex-1 math:topologicalCarrier math:points-1 ."
@@ -27664,7 +27664,7 @@ msgstr "math:stage-1 math:filtrationThreshold math:threshold-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/FlagshipScenarioFailureClassConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The constraint applies to each math failure class a flagship scenario names. Each such class must be a subclass of the math conformance failure, so a math class outside that hierarchy is rejected, while failure classes of other slices fall outside this constraint."
-msgstr "La contrainte s’applique à chaque classe d’échec mathématique nommée par un scénario phare. Chacune doit être une sous-classe de défaut de conformité mathématique ; une classe math hors de cette hiérarchie est rejetée, et les classes de défaillance d’autres tranches n’entrent pas dans cette contrainte."
+msgstr "La contrainte s’applique à chaque classe d’échec mathématique nommée par un scénario phare. Chacune doit être une sous-classe de défaut de conformité mathématique ; une classe math hors de cette hiérarchie est rejetée, et les classes d’échec d’autres tranches n’entrent pas dans cette contrainte."
 
 msgctxt "https://blackcatinformatics.ca/math/FlagshipScenarioFailureClassConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:flagship-scenario-1 a gmeow:FlagshipScenario ; gmeow:enforcesFailureClass math:DimensionMismatch ."
@@ -27696,7 +27696,7 @@ msgstr "math:forceDimension math:baseDimensionExponent math:forceLengthExponent 
 
 msgctxt "https://blackcatinformatics.ca/math/forceMassExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Attach this cell only to the force dimension. Another derived dimension that contains mass has its own mass cell."
-msgstr "Ne rattacher cette cellule qu’à la dimension de force. Une autre dimension dérivée qui contient la masse possède sa propre cellule de masse."
+msgstr "Ne rattacher cette cellule qu’à la dimension de la force. Une autre dimension dérivée qui contient la masse possède sa propre cellule de masse."
 
 msgctxt "https://blackcatinformatics.ca/math/forceMassExponent|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:forceDimension math:baseDimensionExponent math:forceMassExponent ."
@@ -27704,7 +27704,7 @@ msgstr "math:forceDimension math:baseDimensionExponent math:forceMassExponent ."
 
 msgctxt "https://blackcatinformatics.ca/math/forceTimeExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Attach this cell only to the force dimension. Another derived dimension that contains time has its own time cell."
-msgstr "Ne rattacher cette cellule qu’à la dimension de force. Une autre dimension dérivée qui contient le temps possède sa propre cellule de temps."
+msgstr "Ne rattacher cette cellule qu’à la dimension de la force. Une autre dimension dérivée qui contient le temps possède sa propre cellule de temps."
 
 msgctxt "https://blackcatinformatics.ca/math/forceTimeExponent|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:forceDimension math:baseDimensionExponent math:forceTimeExponent ."
