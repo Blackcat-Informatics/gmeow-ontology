@@ -147,15 +147,16 @@ ex:computation a gmeow:TopologyComputation ;
 #     (mirroring the math: global-section fixture — stalk values agree, so the     #
 #     local data GLUE and the global section is genuine).                          #
 ex:vertexStalk a math:SheafStalk ;
-    math:stalkOverCell ex:cell-a ;
-    math:stalkValue 1 .
+    math:stalkOverCell ex:cell-a .
 ex:edgeStalk a math:SheafStalk ;
-    math:stalkOverCell ex:cell-b ;
-    math:stalkValue 1 .
+    math:stalkOverCell ex:cell-b .
 ex:restriction a math:SheafRestrictionMap ;
     rdfs:label "restriction cell-a → cell-b"@en ;
     math:sourceObject ex:vertexStalk ;
-    math:targetObject ex:edgeStalk .
+    math:targetObject ex:edgeStalk ;
+    math:restrictionImage ex:restrictionImage .
+ex:restrictionImage a math:RestrictionImage ;
+    math:imageSourceValue 1 ; math:imageTargetValue 1 .
 
 ex:sheaf a math:CellularSheaf ;
     rdfs:label "evidence sheaf over the nerve complex"@en ;
@@ -169,12 +170,20 @@ ex:subregion a math:CellComplex ;
 ex:localsection a math:LocalSection ;
     rdfs:label "the computed feature over the sub-evidence"@en ;
     math:overSheaf ex:sheaf ;
-    math:sectionRegion ex:subregion .
+    math:sectionRegion ex:subregion ;
+    math:sectionAssignment ex:localVertexAssignment .
+ex:localVertexAssignment a math:StalkAssignment ;
+    math:assignedStalk ex:vertexStalk ; math:stalkValue 1 .
 
 ex:globalsection a math:GlobalSection ;
     rdfs:label "the H⁰ lift over the whole base"@en ;
     math:overSheaf ex:sheaf ;
-    math:sectionRegion ex:complex .
+    math:sectionRegion ex:complex ;
+    math:sectionAssignment ex:vertexAssignment , ex:edgeAssignment .
+ex:vertexAssignment a math:StalkAssignment ;
+    math:assignedStalk ex:vertexStalk ; math:stalkValue 1 .
+ex:edgeAssignment a math:StalkAssignment ;
+    math:assignedStalk ex:edgeStalk ; math:stalkValue 1 .
 
 ex:obstruction a math:GluingObstruction ;
     rdfs:label "the discharged (vanishing) H¹ obstruction"@en ;
