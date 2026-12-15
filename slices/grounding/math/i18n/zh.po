@@ -27576,7 +27576,7 @@ msgstr "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
 
 msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge is the alternative to a proof: it names the attested basis that warrants a theorem claim the module does not prove itself. A theorem claim with a theory context but neither a proof nor a warrant is an ungrounded theorem claim."
-msgstr "该边是证明的替代：它指明为定理断言提供保证的已认定依据，而本模块并不自行证明该定理断言。具有理论语境却既无证明也无保证的定理断言即为无依据的定理断言。"
+msgstr "该边是证明的替代：它指明为定理断言提供保证的已认定依据，而本模块并不自行证明该定理断言。具有理论语境却既无证明也无依据的定理断言即为无依据的定理断言。"
 
 msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:bottleneckStabilityTheorem math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."
@@ -27633,3 +27633,7 @@ msgstr "math:multiparameter-filtration-1 math:filtrationIndexPoset math:scale-de
 msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The law compares two stages of one filtration by the order of their thresholds. It relates no stages of different filtrations, even when their thresholds are comparable."
 msgstr "该定律依阈值的次序比较同一滤过的两个阶段。它不关联不同滤过的任何阶段，即使其阈值可比较。"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 , math:stage-2 . math:stage-1 math:filtrationThreshold math:threshold-1 . math:stage-2 math:filtrationThreshold math:threshold-2 ."
+msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 , math:stage-2 . math:stage-1 math:filtrationThreshold math:threshold-1 . math:stage-2 math:filtrationThreshold math:threshold-2 ."

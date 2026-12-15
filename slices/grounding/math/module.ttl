@@ -7508,6 +7508,7 @@ math:thresholdOrderRel
 
 math:filtrationMonotonicityLaw
     skos:scopeNote "The law compares two stages of one filtration by the order of their thresholds. It relates no stages of different filtrations, even when their thresholds are comparable."@x-gmeow-english ;
+    skos:example "math:filtration-1 math:hasFiltrationStage math:stage-1 , math:stage-2 . math:stage-1 math:filtrationThreshold math:threshold-1 . math:stage-2 math:filtrationThreshold math:threshold-2 ."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "filtration monotonicity of point sets"@x-gmeow-english ;

@@ -27633,3 +27633,7 @@ msgstr "math:multiparameter-filtration-1 math:filtrationIndexPoset math:scale-de
 msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The law compares two stages of one filtration by the order of their thresholds. It relates no stages of different filtrations, even when their thresholds are comparable."
 msgstr "La loi compare deux étapes d’une même filtration selon l’ordre de leurs seuils. Elle ne relie aucune étape de filtrations différentes, même lorsque leurs seuils sont comparables."
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 , math:stage-2 . math:stage-1 math:filtrationThreshold math:threshold-1 . math:stage-2 math:filtrationThreshold math:threshold-2 ."
+msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 , math:stage-2 . math:stage-1 math:filtrationThreshold math:threshold-1 . math:stage-2 math:filtrationThreshold math:threshold-2 ."
