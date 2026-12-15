@@ -23,9 +23,11 @@
 //! The print format is the one exception to in-memory rendering: the pipeline links
 //! no Typst engine, so the compiled `gmeow.pdf` is supplied by the caller as a
 //! [`CompiledPrint`] (produced by the separate `docs-print-pdf` program). The
-//! measurement renders `gmeow.typ` from its own products and refuses a PDF whose
-//! recorded compile key is any other, so the print row always describes the same
-//! revision as the other formats; a missing print input is a hard failure, never a
+//! measurement renders `gmeow.typ` exactly as `gmeow-dev sync` writes it
+//! ([`crate::print_source`]), requires the generated listings it reads to equal this
+//! run's products, and refuses a PDF whose recorded input key is any other, so the print
+//! row always describes the same revision as the other formats. The shipped print
+//! source carries no reasoning verdict, so the measurement does not either. A missing print input is a hard failure, never a
 //! measurement without the print format.
 //!
 //! Every byte count is MEASURED (not estimated): each format is actually
@@ -64,7 +66,6 @@ use purrdf::gts_compose::SnapshotBuilder;
 
 use crate::error::DocsMeasure as DocsMeasureError;
 use crate::node::StageProduct;
-use crate::stages::compile_logic::{CANONICAL_RDF12_PATH, DATALOG_PATH, OWL_DL_PATH, OWL_EL_PATH};
 use crate::stages::references::BIB_PATH;
 
 fn err(message: impl Into<String>) -> Diag {
@@ -72,10 +73,6 @@ fn err(message: impl Into<String>) -> Diag {
         message: message.into(),
     })
 }
-
-/// The compiled logic/DL axiom listing the print renderer inlines — the same four paths
-/// `serialize_carrier_snapshot` folds into `REP_AXIOMS`.
-const AXIOM_FILES: [&str; 4] = [OWL_DL_PATH, OWL_EL_PATH, CANONICAL_RDF12_PATH, DATALOG_PATH];
 
 /// A fixed nominal allowance for the Design A release manifest (the DCAT catalog
 /// instance + per-format checksums the external distribution ships alongside the
@@ -89,17 +86,16 @@ const DESIGN_A_MANIFEST_ALLOWANCE_BYTES: u64 = 4096;
 /// The compiled print document, supplied by the caller: the pipeline links no Typst
 /// engine, so `gmeow.pdf` comes from the separate `docs-print-pdf` program.
 ///
-/// `compile_key` is the key over every input the PDF was compiled from (Typst
-/// source, bibliography, embedded fonts, Typst version), as the compiler recorded
-/// it. A measurement renders the Typst source and takes the bibliography from its
-/// own in-memory products, and refuses a PDF whose recorded key is any other, so
-/// the print row can never describe an older revision than the other formats.
+/// `input_key` is the key over the input files the PDF was compiled from (Typst
+/// source, bibliography, embedded fonts), as the compiler recorded it. A measurement
+/// renders the same source and bibliography and refuses a PDF whose recorded key is
+/// any other. The compiler identity is verified by `docs-print-pdf` alone.
 #[derive(Debug, Clone)]
 pub struct CompiledPrint {
     /// The bytes of `gmeow.pdf`.
     pub pdf: Vec<u8>,
     /// The key of the inputs the PDF was compiled from.
-    pub compile_key: String,
+    pub input_key: String,
 }
 
 /// Refuse a print input that is not a real compiled document, before any pipeline
@@ -108,8 +104,8 @@ fn check_compiled_print(print: &CompiledPrint) -> Result<(), Diag> {
     if !print.pdf.starts_with(b"%PDF") {
         return Err(err("the supplied gmeow.pdf is not a PDF document"));
     }
-    if print.compile_key.trim().is_empty() {
-        return Err(err("the supplied gmeow.pdf has no recorded compile key"));
+    if print.input_key.trim().is_empty() {
+        return Err(err("the supplied gmeow.pdf has no recorded input key"));
     }
     Ok(())
 }
@@ -339,7 +335,7 @@ fn render_every_format(
     let site = gmeow_docs::render_site_lang_exec(&model, gmeow_docs::i18n::ENGLISH, &exec)?.files;
     let mdbook =
         gmeow_docs::mdbook::render_book(&model, &gmeow_docs::ExecutableDocsData::default())?.files;
-    let print_tree = print_tree(&model, products, print)?;
+    let print_tree = print_tree(root, products, print)?;
     let snippets = source_snippets(&site)?;
     let pydantic = pydantic_docs_tree(products)?;
 
@@ -450,27 +446,27 @@ fn rendered_format(
     })
 }
 
-/// The print format's tree: the supplied `gmeow.pdf` beside the `gmeow.typ` rendered
-/// from THIS run's in-memory `stage-compile-logic` (axiom listing) and
-/// `stage-export-references` (bibliography) products, with the loss appendix over
-/// every format exactly as `gmeow-dev sync` renders it. Fails unless the PDF was
-/// compiled from that same source.
+/// The print format's tree: the supplied `gmeow.pdf` beside the `gmeow.typ` that
+/// `gmeow-dev sync` writes, rendered by the same [`crate::print_source`] functions so
+/// the two are byte-identical for one checkout. The generated axiom listings and
+/// bibliography that source reads from disk must equal this run's in-memory products,
+/// so the print row can never come from an older generated tree than the other
+/// formats; and the PDF must record the input key of exactly that source.
 fn print_tree(
-    model: &gmeow_docs::model::DocsModel,
+    root: &Path,
     products: &BTreeMap<String, StageProduct>,
     print: &CompiledPrint,
 ) -> Result<BTreeMap<String, Vec<u8>>, Diag> {
     let compile_logic = products
         .get("stage-compile-logic")
         .ok_or_else(|| err("missing stage-compile-logic product for the print renderer"))?;
-    let mut axioms: BTreeMap<String, Vec<u8>> = BTreeMap::new();
-    for rel in AXIOM_FILES {
-        let bytes = compile_logic.artifact(rel).ok_or_else(|| {
+    for rel in crate::print_source::AXIOM_FILES {
+        let in_memory = compile_logic.artifact(rel).ok_or_else(|| {
             err(format!(
                 "missing axiom artifact {rel} for the print renderer"
             ))
         })?;
-        axioms.insert(rel.to_string(), bytes.to_vec());
+        check_generated_matches(root, rel, in_memory)?;
     }
     let bib = products
         .get("stage-export-references")
@@ -478,24 +474,40 @@ fn print_tree(
         .ok_or_else(|| {
             err("missing stage-export-references bibliography for the print renderer")
         })?;
-    let losses = gmeow_docs::formats::DocFormat::ALL
-        .into_iter()
-        .map(gmeow_docs::formats::format_capabilities)
-        .collect::<Vec<_>>();
-    let typ = docs_print_source::render_typ(model, &axioms, bib, &losses).into_bytes();
-    let rendered = docs_print_source::compile_key(&typ, bib);
-    if print.compile_key.trim() != rendered {
+    check_generated_matches(root, BIB_PATH, bib)?;
+
+    let model = crate::print_source::source_docs_model(root)?;
+    let source = crate::print_source::render_print_source(root, &model)?;
+    let typ = source.typ.into_bytes();
+    let rendered = docs_print_source::input_key(&typ, &source.bib);
+    if print.input_key.trim() != rendered {
         return Err(err(format!(
-            "the supplied gmeow.pdf was compiled from inputs keyed {}, not from this run's \
-             gmeow.typ and bibliography ({rendered}); regenerate it with `make check-sync SYNC_MODE=update \
-             SYNC_OUTPUTS=docs`",
-            print.compile_key.trim()
+            "the supplied gmeow.pdf was compiled from inputs keyed {}, not from the current \
+             gmeow.typ and bibliography ({rendered}); regenerate it with `make check-sync \
+             SYNC_MODE=update SYNC_OUTPUTS=docs`",
+            print.input_key.trim()
         )));
     }
     Ok(BTreeMap::from([
         ("gmeow.pdf".to_string(), print.pdf.clone()),
         ("gmeow.typ".to_string(), typ),
     ]))
+}
+
+/// Fail unless the generated file `rel` under `root` holds exactly `in_memory`.
+fn check_generated_matches(root: &Path, rel: &str, in_memory: &[u8]) -> Result<(), Diag> {
+    let on_disk = std::fs::read(root.join(rel)).map_err(|e| {
+        err(format!(
+            "cannot read generated {rel} for the print source: {e}"
+        ))
+    })?;
+    if on_disk != in_memory {
+        return Err(err(format!(
+            "generated {rel} differs from this run's product; the print source would come \
+             from an older generated tree. Run `make check-sync SYNC_MODE=update`"
+        )));
+    }
+    Ok(())
 }
 
 /// The README written at the root of the `--format snippets` export tree.

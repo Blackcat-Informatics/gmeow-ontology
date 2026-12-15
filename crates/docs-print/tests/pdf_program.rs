@@ -8,7 +8,7 @@
 use std::process::Command;
 
 #[test]
-fn pdf_freshness_follows_the_compile_key() {
+fn pdf_freshness_follows_the_compile_inputs() {
     let tmp = tempfile::tempdir().expect("tempdir");
     // The record lives at a fixed path relative to the working directory.
     let (typ, bib, pdf) = ("gmeow.typ", "references.bib", "gmeow.pdf");

@@ -12,7 +12,7 @@ use gmeow_dev_support::error;
 use gmeow_pipeline::docs_measure::CompiledPrint;
 
 /// The compiled PDF the measurement takes as its print input, relative to the project
-/// root. The measurement refuses it unless its recorded compile key equals the key of
+/// root. The measurement refuses it unless its recorded input key equals the key of
 /// the Typst source and bibliography rendered from the measured run.
 const PRINT_PDF_REL: &str = "dist/gmeow-docs/pdf/gmeow.pdf";
 
@@ -26,16 +26,22 @@ fn read_compiled_print(root: &Path) -> Result<CompiledPrint, gmeow_errors::Diag>
             ))
         })
     };
-    let compile_key =
+    let record =
         String::from_utf8(read(docs_print_source::PDF_COMPILE_RECORD_REL)?).map_err(|e| {
             error::sync(format!(
                 "{} is not UTF-8: {e}",
                 docs_print_source::PDF_COMPILE_RECORD_REL
             ))
         })?;
+    let input_key = docs_print_source::record_field(&record, "inputs").ok_or_else(|| {
+        error::sync(format!(
+            "{} records no inputs key; recompile with `make docs-finish`",
+            docs_print_source::PDF_COMPILE_RECORD_REL
+        ))
+    })?;
     Ok(CompiledPrint {
         pdf: read(PRINT_PDF_REL)?,
-        compile_key: compile_key.trim().to_string(),
+        input_key: input_key.to_string(),
     })
 }
 

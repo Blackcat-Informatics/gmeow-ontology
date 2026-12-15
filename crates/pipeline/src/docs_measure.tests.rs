@@ -48,9 +48,9 @@ fn blob_row_is_stable_across_repeated_calls() {
 /// shrinking or staling the reported distribution.
 #[test]
 fn compiled_print_must_be_a_pdf_with_a_recorded_source() {
-    let print = |pdf: &[u8], compile_key: &str| CompiledPrint {
+    let print = |pdf: &[u8], input_key: &str| CompiledPrint {
         pdf: pdf.to_vec(),
-        compile_key: compile_key.to_string(),
+        input_key: input_key.to_string(),
     };
     assert!(check_compiled_print(&print(b"%PDF-1.7", "blake3:abc")).is_ok());
     assert!(check_compiled_print(&print(b"nope", "blake3:abc")).is_err());

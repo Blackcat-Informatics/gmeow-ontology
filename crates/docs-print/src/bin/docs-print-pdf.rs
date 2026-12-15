@@ -9,19 +9,21 @@
 //! database it was rendered against, compiles them through
 //! [`docs_print::compile_pdf`], and writes the byte-reproducible PDF. The record at
 //! `docs_print_source::PDF_COMPILE_RECORD_REL` (relative to the working directory)
-//! holds the key over every compile input: source, bibliography, embedded fonts and
-//! Typst version. When the PDF exists and the record equals the current key,
-//! nothing is compiled. Otherwise the PDF is replaced atomically and the record
-//! follows it.
+//! holds the key over the input files the compile reads (source, bibliography,
+//! embedded fonts) and the digest of this executable, which carries the resolved
+//! Typst closure and the export options. The program takes no other run-time
+//! option: no environment variable or argument beyond the three paths changes the
+//! output. When the PDF exists and the record equals both current values, nothing
+//! is compiled. Otherwise the PDF is replaced atomically and the record follows it.
 //!
-//! With `--check` nothing is written: the record must equal the current key and the existing PDF must be byte-identical to the compiled
-//! one. Any unreadable input, compile diagnostic, stale or missing artifact or
+//! With `--check` nothing is written: the record must equal both current values
+//! and the existing PDF must be byte-identical to the compiled one. Any unreadable input, compile diagnostic, stale or missing artifact or
 //! failed write exits non-zero with the diagnostic on standard error.
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use docs_print_source::{PDF_COMPILE_RECORD_REL, compile_key};
+use docs_print_source::{PDF_COMPILE_RECORD_REL, input_key, record_field, render_record};
 use gmeow_errors::Diag;
 
 /// The positional paths and mode of one invocation.
@@ -83,19 +85,35 @@ fn compile(typ: &[u8], bib: &[u8], typ_path: &Path) -> Result<Vec<u8>, Diag> {
     docs_print::compile_pdf(typ, bib)
 }
 
+/// The `blake3:<hex>` digest of this executable: the compiler identity, covering the
+/// Typst closure as resolved at build time and the export options compiled into it.
+fn compiler_digest() -> Result<String, Diag> {
+    let exe = std::env::current_exe()
+        .map_err(|e| io_error(Path::new("current executable"), "locate", &e))?;
+    let mut hasher = purrdf_hash::blake3::Hasher::new();
+    hasher.update(&read(&exe)?);
+    Ok(format!(
+        "blake3:{}",
+        purrdf_hash::hex::encode(hasher.finalize().as_bytes())
+    ))
+}
+
 fn run(invocation: &Invocation) -> Result<(), Diag> {
     let typ = read(&invocation.typ)?;
     let bib = read(&invocation.bib)?;
-    let key = compile_key(&typ, &bib);
+    let key = input_key(&typ, &bib);
+    let compiler = compiler_digest()?;
     let record = Path::new(PDF_COMPILE_RECORD_REL);
-    let recorded = std::fs::read_to_string(record).ok();
-    let record_current = recorded.as_deref().map(str::trim) == Some(key.as_str());
+    let recorded = std::fs::read_to_string(record).unwrap_or_default();
+    let record_current = record_field(&recorded, "inputs") == Some(key.as_str())
+        && record_field(&recorded, "compiler") == Some(compiler.as_str());
 
     if invocation.check {
         if !record_current {
             return Err(stale(
                 record,
-                "it does not record the key of the current compile inputs",
+                "it does not record the current compile inputs and compiler; delete it and \
+                 rerun without --check to recompile",
             ));
         }
         let pdf = compile(&typ, &bib, &invocation.typ)?;
@@ -113,7 +131,7 @@ fn run(invocation: &Invocation) -> Result<(), Diag> {
     }
     let pdf = compile(&typ, &bib, &invocation.typ)?;
     write_atomic(&invocation.pdf, &pdf)?;
-    write_atomic(record, format!("{key}\n").as_bytes())
+    write_atomic(record, render_record(&key, &compiler).as_bytes())
 }
 
 fn main() -> ExitCode {

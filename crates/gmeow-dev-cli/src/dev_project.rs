@@ -231,23 +231,13 @@ pub fn console_assemble(out: &Path) -> i32 {
 pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32> {
     let root = project_root();
 
-    let mut model = match gmeow_docs::DocsModel::discover(&root) {
+    let model = match gmeow_pipeline::print_source::source_docs_model(&root) {
         Ok(model) => model,
         Err(e) => return Err(fail(format!("cannot build documentation model: {e}"))),
     };
-    // Attach the per-term JSON-Schema / OpenAPI fragment digest so the per-term
-    // Python (Pydantic) + Rust example tabs actually render on this — the sole —
-    // production docs surface (`make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs` fanout). The standalone render has no
-    // live pipeline product, so the digest is sourced off the committed
-    // `generated/schemas/*.json`, the projection of the same
-    // `stage-export-json-schema` emitter output the in-pipeline reader consumes.
-    // Hard-fails if the required committed schema source is missing (no silent
-    // None — no-optionality).
-    match gmeow_pipeline::stages::docs_render::schema_fragments_from_generated(&root, &model.terms)
-    {
-        Ok(digest) => model.attach_schema_fragments(digest),
-        Err(e) => return Err(fail(format!("cannot build schema-fragment digest: {e}"))),
-    }
+    // The model carries the per-term JSON-Schema / OpenAPI fragment digest read from the
+    // committed `generated/schemas/*.json` (see `print_source::source_docs_model`), so the
+    // per-term Python and Rust example tabs render; a missing schema source is a hard failure.
     let source_lang = pick_source_lang(lang, &model.translations)?;
 
     // The reasoned SPARQL playground is a SITE surface: build its `ExecutableDocsData`
@@ -373,7 +363,7 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
     // The compiled `gmeow.pdf` belongs to `docs-print-pdf`, not to this render. An
     // update run keeps it while the `gmeow.typ` it was compiled from is unchanged and
     // removes it once that source changes, so a PDF is never left beside a newer
-    // source. `docs-seal` refuses a PDF whose recorded source is not the current one.
+    // source. `docs-seal` refuses a PDF whose recorded inputs are not those of the current source.
     let pdf_rel = gmeow_pipeline::stages::distribution_catalog::distribution_row("pdf")
         .map(|row| row.rel_path);
 
@@ -688,29 +678,10 @@ fn render_source_print(
     root: &Path,
     model: &gmeow_docs::DocsModel,
 ) -> Result<BTreeMap<String, Vec<u8>>, gmeow_errors::Diag> {
-    const AXIOMS: [&str; 4] = [
-        "generated/owl/gmeow-dl.ttl",
-        "generated/owl/gmeow-el.ttl",
-        "generated/logic/gmeow.logic.rdf12.ttl",
-        "generated/datalog/gmeow.dl",
-    ];
-    let mut axioms = BTreeMap::new();
-    for rel in AXIOMS {
-        axioms.insert(rel.to_string(), std::fs::read(root.join(rel))?);
-    }
-    let bib = std::fs::read(root.join("generated/references/references.bib"))?;
-    // `DocFormat::ALL`, never a re-typed variant list: the PDF's loss appendix must cover
-    // EVERY rendered format, and a hand-written array silently omits any format added
-    // later — the appendix would then claim a complete cross-format loss table while
-    // missing a row, with nothing to catch it.
-    let losses = gmeow_docs::formats::DocFormat::ALL
-        .into_iter()
-        .map(gmeow_docs::formats::format_capabilities)
-        .collect::<Vec<_>>();
-    let typ = docs_print_source::render_typ(model, &axioms, &bib, &losses);
+    let source = gmeow_pipeline::print_source::render_print_source(root, model)?;
     Ok(BTreeMap::from([(
         "gmeow.typ".to_string(),
-        typ.into_bytes(),
+        source.typ.into_bytes(),
     )]))
 }
 

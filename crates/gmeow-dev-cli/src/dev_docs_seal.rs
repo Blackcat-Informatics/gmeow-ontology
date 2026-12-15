@@ -7,9 +7,11 @@
 //! `sync` writes every tree; the `pdf` tree it writes carries only `gmeow.typ`.
 //! `docs-print-pdf` then compiles `gmeow.pdf` beside it, and this command seals
 //! the manifest over the finished trees as they sit on disk. A missing tree, an
-//! empty tree, an absent `gmeow.pdf`, or a `gmeow.pdf` whose recorded compile key is not
-//! the current `gmeow.typ` is a hard failure: a manifest over a distribution without
-//! its PDF, or over a PDF older than its source, would pin a stale release.
+//! empty tree, an absent `gmeow.pdf`, or a `gmeow.pdf` recorded against inputs other
+//! than the current `gmeow.typ` and bibliography is a hard failure: a manifest over a
+//! distribution without its PDF, or over a PDF older than its inputs, would pin a stale
+//! release. The seal checks the input key; the compiler identity recorded beside it is
+//! verified by `docs-print-pdf`, which `make docs-finish` runs first.
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -119,7 +121,7 @@ fn seal_at_root(root: &Path, check: bool) -> Result<String, Diag> {
             bib_path.display()
         ))
     })?;
-    let expected = docs_print_source::compile_key(typ, &bib);
+    let expected = docs_print_source::input_key(typ, &bib);
     let record_path = root.join(docs_print_source::PDF_COMPILE_RECORD_REL);
     let recorded = std::fs::read_to_string(&record_path).map_err(|e| {
         error::sync(format!(
@@ -127,11 +129,11 @@ fn seal_at_root(root: &Path, check: bool) -> Result<String, Diag> {
             record_path.display()
         ))
     })?;
-    if recorded.trim() != expected {
+    let recorded_key = docs_print_source::record_field(&recorded, "inputs").unwrap_or_default();
+    if recorded_key != expected {
         return Err(error::sync(format!(
             "{PDF_MEMBER} was not compiled from the current inputs (recorded key \
-             {}, current {expected}); recompile it with `docs-print-pdf`",
-            recorded.trim()
+             {recorded_key:?}, current {expected}); recompile it with `docs-print-pdf`"
         )));
     }
 
@@ -211,7 +213,7 @@ mod tests {
             "the refusal must point at the PDF compiler: {error}"
         );
         let record = tmp.path().join(docs_print_source::PDF_COMPILE_RECORD_REL);
-        std::fs::write(&record, "blake3:stale\n").expect("write record");
+        std::fs::write(&record, "inputs=blake3:stale\ncompiler=x\n").expect("write record");
         let error = seal_at_root(tmp.path(), true).expect_err("a stale record must not seal");
         assert!(
             error

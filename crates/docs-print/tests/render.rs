@@ -703,17 +703,6 @@ fn embedded_font_digest_is_pinned() {
     );
 }
 
-/// The compile key names the Typst version, so it must equal the exact manifest pin.
-#[test]
-fn compile_key_names_the_pinned_typst_version() {
-    let manifest = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml"))
-        .expect("read the docs-print manifest");
-    assert!(
-        manifest.contains(&format!("typst = \"={}\"", docs_print::TYPST_VERSION)),
-        "docs_print_source::TYPST_VERSION must equal the exact typst pin"
-    );
-}
-
 /// Naive substring search over bytes (no external dep).
 fn contains(haystack: &[u8], needle: &[u8]) -> bool {
     haystack.windows(needle.len()).any(|w| w == needle)
