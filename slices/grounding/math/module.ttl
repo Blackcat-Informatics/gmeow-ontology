@@ -761,6 +761,8 @@ math:AlphaEquivalenceClass
     skos:scopeNote "A minted, content-addressed individual, never hand-authored: it exists so two α-equivalent expressions JOIN through one shared node instead of being compared by string equality on two math:structuralKey literals. It names an equivalence class, not a normal form — membership says the two expressions are structurally identical up to bound-variable naming, and says nothing about which of them any normalization prefers."@x-gmeow-english .
 
 math:alphaEquivalenceClass
+    skos:scopeNote "The class is content-addressed: it is named by the same digest that a mathematical expression carries as its structural key. Expressions that differ only in bound-variable names share one class."@x-gmeow-english ;
+    skos:example "math:expression-1 math:alphaEquivalenceClass math:alpha-class-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "alpha-equivalence class"@x-gmeow-english ;
@@ -3982,6 +3984,8 @@ math:commutativeNormalization
     skos:definition "The normalization strength one rung coarser than structural: the source and target agree once a commutative operator's slot-indexed operands are considered unordered — a·b and b·a are commutatively but not structurally equal. A declared, attributed equivalence layered on top of structural identity (math:coarserNormalizationThan math:structuralNormalization)."@x-gmeow-english .
 
 math:algebraicNormalization
+    skos:scopeNote "Names the normalization strength where two expressions agree under the algebraic laws of their structure. A rewrite reaches this strength only when a certified procedure, such as a Gröbner basis reduction, attests it."@x-gmeow-english ;
+    skos:example "math:algebraicNormalization a math:NormalizationStrength ."@x-gmeow-english ;
     a logic:NamedIndividual , math:NormalizationStrength ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "algebraic normalization"@x-gmeow-english ;
@@ -6988,6 +6992,8 @@ math:unscaled
     skos:definition "The unscaled policy: features keep their original units (covariance-matrix PCA), so high-variance features dominate the leading components — a distinct analysis, declared rather than assumed."@x-gmeow-english .
 
 math:analysisInput
+    skos:scopeNote "The edge names the object an analysis activity examines, such as a data matrix or a subspace. An analysis that requires an input is ill-formed without this edge."@x-gmeow-english ;
+    skos:example "math:pca-run-1 math:analysisInput math:data-matrix-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "analysis input"@x-gmeow-english ;
@@ -7604,6 +7610,8 @@ math:parameterSpaceOf
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:architectureOf
+    skos:scopeNote "The graph is the model’s architecture. The edge names the learned model whose forward computation the graph describes, and does not add a separate architecture record."@x-gmeow-english ;
+    skos:example "math:forward-graph-1 math:architectureOf math:model-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "architecture of"@x-gmeow-english ;
@@ -10536,6 +10544,8 @@ math:coboundaryAdjoint
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:adjointIncidence
+    skos:scopeNote "The relation holds between a boundary incidence and its coboundary transpose entry. It names no new incidence, so the adjunction is a link between two existing records."@x-gmeow-english ;
+    skos:example "math:incidence-boundary-1 math:adjointIncidence math:incidence-coboundary-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "adjoint incidence"@x-gmeow-english ;
     skos:definition "Links a boundary math:CellIncidence for a coface c and its face a to the coboundary math:CellIncidence for the transpose matrix entry. Both records name c through math:incidenceCoface and a through math:incidenceFace. Boundary maps from c to a, and coboundary maps from a to c in the dual bases. The two entries have equal math:incidenceSign values by math:boundaryCoboundaryAdjunctionLaw."@x-gmeow-english ;
@@ -10600,6 +10610,8 @@ math:oppositeIncidenceProductRel
     skos:definition "The derived arithmetic over math:incidenceSign the square-zero law joins on: oppositeProduct(b,b′) holds exactly when the incidence-sign product [c:b]·[b:a] along the composition through b is the negation of the product [c:b′]·[b′:a] through b′ (one +1, one −1), so the two diamond paths cancel. A binary HiLog relation individual reflecting a derived computation over the ±1 math:incidenceSign integers; no property is minted, because the product is arithmetic over existing signs, not authored data."@x-gmeow-english .
 
 math:adjointIncidenceRel
+    skos:scopeNote "The binary relation individual is the reflection of the adjoint incidence property. It exists so a formula can predicate the transpose relation, and it adds no second source for that property."@x-gmeow-english ;
+    skos:example "math:adjointIncidenceRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "adjointIncidence(i,j) ⟺ j is the transpose entry of boundary incidence i"@x-gmeow-english ;
@@ -11901,6 +11913,8 @@ math:EquivariantMap
 # --- Cross-family properties ------------------------------------------------ #
 
 math:analysisOutput
+    skos:scopeNote "The edge names a result object that an analysis activity produced. Interpreting that result is a separate, standpoint-indexed claim and is not carried by this edge."@x-gmeow-english ;
+    skos:example "math:pca-run-1 math:analysisOutput math:principal-components-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "analysis output"@x-gmeow-english ;
     skos:definition "Relates a mathematical analysis activity to an explicit result object it produced; interpretation of that result remains a separate standpoint-indexed claim."@x-gmeow-english ;
@@ -12446,6 +12460,8 @@ math:pseudoscalarSquare
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:anticommutationVerified
+    skos:scopeNote "The value is the boolean outcome of an exact check of one named anticommutation witness between distinct generators. A false value is a finding about the witness, not a missing value."@x-gmeow-english ;
+    skos:example "math:witness-1 math:anticommutationVerified true ."@x-gmeow-english ;
     a logic:DatatypeProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "anticommutation verified"@x-gmeow-english ;
     skos:definition "The boolean result of exactly checking the named distinct-generator anticommutation witness."@x-gmeow-english ;

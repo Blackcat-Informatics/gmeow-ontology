@@ -26801,3 +26801,67 @@ msgstr "Cet échec s’applique lorsqu’un math:HomomorphicEncryptionScheme n�
 msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedEncryptionScheme|http://www.w3.org/2004/02/skos/core#example"
 msgid "The scheme exf:partialScheme, an individual of math:HomomorphicEncryptionScheme, names exf:addition through math:homomorphicOver and math:learningWithErrors through math:securityAssumption but names no math:noiseModel. It is therefore a math:UnderspecifiedEncryptionScheme finding."
 msgstr "Le schéma exf:partialScheme, un individu de math:HomomorphicEncryptionScheme, nomme exf:addition par math:homomorphicOver et math:learningWithErrors par math:securityAssumption, mais ne nomme aucun math:noiseModel. Il donne donc lieu à un constat math:UnderspecifiedEncryptionScheme."
+
+msgctxt "https://blackcatinformatics.ca/math/adjointIncidence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation holds between a boundary incidence and its coboundary transpose entry. It names no new incidence, so the adjunction is a link between two existing records."
+msgstr "La relation lie une incidence de bord à l’entrée transposée de sa cobordure. Elle ne nomme aucune nouvelle incidence : l’adjonction relie deux enregistrements existants."
+
+msgctxt "https://blackcatinformatics.ca/math/adjointIncidence|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:incidence-boundary-1 math:adjointIncidence math:incidence-coboundary-1 ."
+msgstr "math:incidence-boundary-1 math:adjointIncidence math:incidence-coboundary-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/adjointIncidenceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The binary relation individual is the reflection of the adjoint incidence property. It exists so a formula can predicate the transpose relation, and it adds no second source for that property."
+msgstr "L’individu de relation binaire est la réflexion de la propriété d’incidence adjointe. Il existe pour qu’une formule puisse affirmer la relation transposée, et n’ajoute aucune seconde source à cette propriété."
+
+msgctxt "https://blackcatinformatics.ca/math/adjointIncidenceRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:adjointIncidenceRel a logic:Type ."
+msgstr "math:adjointIncidenceRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/algebraicNormalization|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Names the normalization strength where two expressions agree under the algebraic laws of their structure. A rewrite reaches this strength only when a certified procedure, such as a Gröbner basis reduction, attests it."
+msgstr "Nomme le niveau de normalisation où deux expressions concordent selon les lois algébriques de leur structure. Une réécriture n’atteint ce niveau que si une procédure certifiée, comme une réduction de base de Gröbner, l’atteste."
+
+msgctxt "https://blackcatinformatics.ca/math/algebraicNormalization|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:algebraicNormalization a math:NormalizationStrength ."
+msgstr "math:algebraicNormalization a math:NormalizationStrength ."
+
+msgctxt "https://blackcatinformatics.ca/math/alphaEquivalenceClass|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is content-addressed: it is named by the same digest that a mathematical expression carries as its structural key. Expressions that differ only in bound-variable names share one class."
+msgstr "La classe est adressée par son contenu : elle est nommée par le même condensé qu’une expression mathématique porte comme clé structurelle. Des expressions qui ne diffèrent que par les noms des variables liées partagent une seule classe."
+
+msgctxt "https://blackcatinformatics.ca/math/alphaEquivalenceClass|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:expression-1 math:alphaEquivalenceClass math:alpha-class-1 ."
+msgstr "math:expression-1 math:alphaEquivalenceClass math:alpha-class-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/analysisInput|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the object an analysis activity examines, such as a data matrix or a subspace. An analysis that requires an input is ill-formed without this edge."
+msgstr "L’arête nomme l’objet qu’une activité d’analyse examine, comme une matrice de données ou un sous-espace. Une analyse qui exige une entrée est mal formée sans cette arête."
+
+msgctxt "https://blackcatinformatics.ca/math/analysisInput|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:pca-run-1 math:analysisInput math:data-matrix-1 ."
+msgstr "math:pca-run-1 math:analysisInput math:data-matrix-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/analysisOutput|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names a result object that an analysis activity produced. Interpreting that result is a separate, standpoint-indexed claim and is not carried by this edge."
+msgstr "L’arête nomme un objet résultat produit par une activité d’analyse. L’interprétation de ce résultat est une affirmation distincte, indexée par un point de vue, et n’est pas portée par cette arête."
+
+msgctxt "https://blackcatinformatics.ca/math/analysisOutput|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:pca-run-1 math:analysisOutput math:principal-components-1 ."
+msgstr "math:pca-run-1 math:analysisOutput math:principal-components-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/anticommutationVerified|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is the boolean outcome of an exact check of one named anticommutation witness between distinct generators. A false value is a finding about the witness, not a missing value."
+msgstr "La valeur est le résultat booléen d’une vérification exacte d’un témoin d’anticommutation nommé entre générateurs distincts. Une valeur fausse est une constatation sur le témoin, non une valeur manquante."
+
+msgctxt "https://blackcatinformatics.ca/math/anticommutationVerified|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:witness-1 math:anticommutationVerified true ."
+msgstr "math:witness-1 math:anticommutationVerified true ."
+
+msgctxt "https://blackcatinformatics.ca/math/architectureOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The graph is the model’s architecture. The edge names the learned model whose forward computation the graph describes, and does not add a separate architecture record."
+msgstr "Le graphe est l’architecture du modèle. L’arête nomme le modèle appris dont le calcul avant le graphe décrit, sans ajouter d’enregistrement d’architecture distinct."
+
+msgctxt "https://blackcatinformatics.ca/math/architectureOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:forward-graph-1 math:architectureOf math:model-1 ."
+msgstr "math:forward-graph-1 math:architectureOf math:model-1 ."
