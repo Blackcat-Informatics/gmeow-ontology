@@ -2757,12 +2757,12 @@ msgid "gmeow:projVocab-qb gmeow:vocabularyPrefix \"qb\" ."
 msgstr "gmeow:projVocab-qb gmeow:vocabularyPrefix \"qb\" ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-qudt|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "QUDT may be authored under its schema namespace or its unit namespace. A triple in either one counts, and the math owner set governs both."
-msgstr "QUDT peut être rédigé sous son espace de noms de schéma ou son espace d’unités. Un triplet dans l’un ou l’autre compte, et l’ensemble des propriétaires math régit les deux."
+msgid "The namespace may be asserted under the QUDT schema, unit or quantitykind namespaces. A triple in any of them counts, and the math owner governs all of them."
+msgstr "L’espace de noms peut être déclaré sous les espaces de noms QUDT du schéma, des unités ou des genres de quantité. Un triplet dans l’un d’eux compte, et le propriétaire math régit tous ces espaces."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-qudt|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid adding a QUDT namespace that is not part of its schema or unit vocabulary. An unrelated namespace would widen the count without reason."
-msgstr "Éviter d’ajouter un espace de noms QUDT qui ne fait pas partie de son vocabulaire de schéma ou d’unités. Un espace sans rapport élargirait le décompte sans raison."
+msgid "Avoid adding a QUDT namespace outside its schema, unit and quantitykind vocabularies. An unrelated namespace would widen the count without reason."
+msgstr "Éviter d’ajouter un espace de noms QUDT hors de ses vocabulaires de schéma, d’unités et de genres de quantité. Un espace sans rapport élargirait le décompte sans raison."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-qudt|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Assert one vocabularyNamespace per QUDT namespace that the vocabulary is authored under. Its alignment predicates exempt by-reference bridges to external qudt: objects."
@@ -2885,8 +2885,8 @@ msgid "Avoid hand-authoring OBI investigation classes outside the logic slice. A
 msgstr "Éviter de rédiger des classes d’investigation OBI hors de la tranche logic. Une copie ailleurs est un résidu de seconde source."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-obi|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Declare the OBI vocabulary once with its prefix and OBI_ namespace. Its alignment predicates exempt by-reference bridges to external obi: objects."
-msgstr "Déclarer le vocabulaire OBI une seule fois avec son préfixe et son espace de noms OBI_. Ses prédicats d’alignement exemptent les ponts par référence vers des objets obi: externes."
+msgid "Declare the OBI vocabulary once with its prefix and OBI_ namespace. Its alignment predicates exempt by-reference bridges to external obi: objects only when the bridge is a complete, validated grounding correspondence on the logic: owner surface. An off-owner bridge stays in the residue."
+msgstr "Déclarer le vocabulaire OBI une seule fois avec son préfixe et son espace de noms OBI_. Ses prédicats d’alignement exemptent les ponts par référence vers des objets obi: externes uniquement lorsque le pont est une correspondance de fondement complète et validée sur la surface propriétaire logic:. Un pont hors propriétaire reste dans le résidu."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-obi|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use on the OBI guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."
@@ -3057,8 +3057,8 @@ msgid "gmeow:projVocab-lexinfo gmeow:vocabularyPrefix \"lexinfo\" ."
 msgstr "gmeow:projVocab-lexinfo gmeow:vocabularyPrefix \"lexinfo\" ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-wordnet|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The namespace is the Global WordNet schema. A triple counts when its predicate or object lies in it. The lang slice owns WordNet."
-msgstr "L’espace de noms est le schéma Global WordNet. Un triplet compte lorsque son prédicat ou son objet s’y trouve. La tranche lang possède WordNet."
+msgid "The namespaces are the Global WordNet schema and the Princeton WordNet RDF ontology. A triple in either counts when its predicate or object lies in it. The lang slice owns WordNet."
+msgstr "Les espaces de noms sont le schéma Global WordNet et l’ontologie RDF de Princeton WordNet. Un triplet dans l’un ou l’autre compte lorsque son prédicat ou son objet s’y trouve. La tranche lang possède WordNet."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-wordnet|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid minting synsets that duplicate WordNet entries. Reference the external synset by IRI, or each duplicate counts as residue."

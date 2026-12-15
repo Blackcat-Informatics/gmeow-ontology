@@ -1396,8 +1396,8 @@ gmeow:projVocab-qb
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-qudt
-    skos:scopeNote "QUDT may be authored under its schema namespace or its unit namespace. A triple in either one counts, and the math owner set governs both."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid adding a QUDT namespace that is not part of its schema or unit vocabulary. An unrelated namespace would widen the count without reason."@x-gmeow-english ;
+    skos:scopeNote "The namespace may be asserted under the QUDT schema, unit or quantitykind namespaces. A triple in any of them counts, and the math owner governs all of them."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid adding a QUDT namespace outside its schema, unit and quantitykind vocabularies. An unrelated namespace would widen the count without reason."@x-gmeow-english ;
     gmeow:howToUse "Assert one vocabularyNamespace per QUDT namespace that the vocabulary is authored under. Its alignment predicates exempt by-reference bridges to external qudt: objects."@x-gmeow-english ;
     gmeow:useWhen "Use on the QUDT guarded vocabulary to name the schema and unit namespaces whose triples the counter should recognize."@x-gmeow-english ;
     skos:example "gmeow:projVocab-qudt gmeow:vocabularyPrefix \"qudt\" ."@x-gmeow-english ;
@@ -1569,7 +1569,7 @@ gmeow:projVocab-sio
 gmeow:projVocab-obi
     skos:scopeNote "A triple counts when its predicate or object lies in the OBI_ namespace. The logic slice owns OBI, so the owner set is logic."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid hand-authoring OBI investigation classes outside the logic slice. A copy elsewhere is second-source residue."@x-gmeow-english ;
-    gmeow:howToUse "Declare the OBI vocabulary once with its prefix and OBI_ namespace. Its alignment predicates exempt by-reference bridges to external obi: objects."@x-gmeow-english ;
+    gmeow:howToUse "Declare the OBI vocabulary once with its prefix and OBI_ namespace. Its alignment predicates exempt by-reference bridges to external obi: objects only when the bridge is a complete, validated grounding correspondence on the logic: owner surface. An off-owner bridge stays in the residue."@x-gmeow-english ;
     gmeow:useWhen "Use on the OBI guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."@x-gmeow-english ;
     skos:example "gmeow:projVocab-obi gmeow:vocabularyPrefix \"obi\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
@@ -1653,7 +1653,7 @@ gmeow:projVocab-lexinfo
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-wordnet
-    skos:scopeNote "The namespace is the Global WordNet schema. A triple counts when its predicate or object lies in it. The lang slice owns WordNet."@x-gmeow-english ;
+    skos:scopeNote "The namespaces are the Global WordNet schema and the Princeton WordNet RDF ontology. A triple in either counts when its predicate or object lies in it. The lang slice owns WordNet."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid minting synsets that duplicate WordNet entries. Reference the external synset by IRI, or each duplicate counts as residue."@x-gmeow-english ;
     gmeow:howToUse "Declare the WordNet vocabulary once with its prefix, namespace and the lang owner. Its alignment predicates exempt by-reference bridges to external wordnet: objects."@x-gmeow-english ;
     gmeow:useWhen "Use on the WordNet guarded vocabulary to record its namespace and the lang owner that may author its correspondences."@x-gmeow-english ;

@@ -1607,12 +1607,12 @@ msgid "gmeow:projVocab-qb gmeow:vocabularyPrefix \"qb\" ."
 msgstr "gmeow:projVocab-qb gmeow:vocabularyPrefix \"qb\" ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-qudt|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "QUDT may be authored under its schema namespace or its unit namespace. A triple in either one counts, and the math owner set governs both."
-msgstr "QUDT 可在其模式命名空间或单位命名空间下编写。任一命名空间中的三元组均计入，且 math 所有者集合同时约束两者。"
+msgid "The namespace may be asserted under the QUDT schema, unit or quantitykind namespaces. A triple in any of them counts, and the math owner governs all of them."
+msgstr "该命名空间可声明在 QUDT 模式、单位或量类命名空间之下。其中任一命名空间的三元组均计入，且 math 所有者统辖所有这些命名空间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-qudt|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid adding a QUDT namespace that is not part of its schema or unit vocabulary. An unrelated namespace would widen the count without reason."
-msgstr "避免添加不属于其模式或单位词表的 QUDT 命名空间。无关的命名空间会无理由地扩大计数范围。"
+msgid "Avoid adding a QUDT namespace outside its schema, unit and quantitykind vocabularies. An unrelated namespace would widen the count without reason."
+msgstr "避免添加其模式、单位和量类词表之外的 QUDT 命名空间。无关的命名空间会无理由地扩大计数范围。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-qudt|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Assert one vocabularyNamespace per QUDT namespace that the vocabulary is authored under. Its alignment predicates exempt by-reference bridges to external qudt: objects."
@@ -1735,8 +1735,8 @@ msgid "Avoid hand-authoring OBI investigation classes outside the logic slice. A
 msgstr "避免在 logic 切片之外手工编写 OBI 调查类。其他位置的副本属于第二来源残余。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-obi|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Declare the OBI vocabulary once with its prefix and OBI_ namespace. Its alignment predicates exempt by-reference bridges to external obi: objects."
-msgstr "一次性声明 OBI 词表，包括其前缀和 OBI_ 命名空间。其对齐谓词豁免指向外部 obi: 对象的引用桥接。"
+msgid "Declare the OBI vocabulary once with its prefix and OBI_ namespace. Its alignment predicates exempt by-reference bridges to external obi: objects only when the bridge is a complete, validated grounding correspondence on the logic: owner surface. An off-owner bridge stays in the residue."
+msgstr "一次性声明 OBI 词表，包括其前缀和 OBI_ 命名空间。其对齐谓词仅在桥接为 logic: 所有者表面上完整且经验证的接地对应时，才豁免指向外部 obi: 对象的引用桥接。非所有者桥接仍计入残余。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-obi|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use on the OBI guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."
@@ -1907,8 +1907,8 @@ msgid "gmeow:projVocab-lexinfo gmeow:vocabularyPrefix \"lexinfo\" ."
 msgstr "gmeow:projVocab-lexinfo gmeow:vocabularyPrefix \"lexinfo\" ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-wordnet|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The namespace is the Global WordNet schema. A triple counts when its predicate or object lies in it. The lang slice owns WordNet."
-msgstr "命名空间为 Global WordNet 模式。谓词或对象位于其中的三元组计入。WordNet 由 lang 切片所有。"
+msgid "The namespaces are the Global WordNet schema and the Princeton WordNet RDF ontology. A triple in either counts when its predicate or object lies in it. The lang slice owns WordNet."
+msgstr "命名空间为 Global WordNet 模式与 Princeton WordNet RDF 本体。位于其中任一命名空间的谓词或对象的三元组计入。WordNet 由 lang 切片所有。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-wordnet|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid minting synsets that duplicate WordNet entries. Reference the external synset by IRI, or each duplicate counts as residue."
