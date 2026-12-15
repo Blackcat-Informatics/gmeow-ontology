@@ -28161,3 +28161,59 @@ msgstr "该属性指明上面的边界所经过的余维为一的胞腔。没有
 msgctxt "https://blackcatinformatics.ca/math/incidenceFace|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:incidence-1 math:incidenceFace math:edge-cell-1 ."
 msgstr "math:incidence-1 math:incidenceFace math:edge-cell-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceSign|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property gives the orientation sign that the boundary operator attaches to a face, +1 or −1. The value is an exact integer and never a decimal, and no other value is well-formed."
+msgstr "该属性给出边缘算子赋予某面的定向符号，即 +1 或 −1。其值为精确整数而非小数，且其他任何值都不是良构的。"
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceSign|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:incidence-1 math:incidenceSign 1 ."
+msgstr "math:incidence-1 math:incidenceSign 1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceSignRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the adjunction law, which binds an incidence’s ±1 sign. No data is asserted through the relation itself; the sign is declared with the incidence-sign property."
+msgstr "该关系在伴随律中用作公式关系，该定律约束一个关联的 ±1 符号。关系本身不断言任何数据；符号通过关联符号属性来声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceSignRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:adjunction-atom-1 logic:relation math:incidenceSignRel ."
+msgstr "math:adjunction-atom-1 logic:relation math:incidenceSignRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidentTo|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a cell to a codimension-one face of it, the lower-dimensional cell attached along its boundary. It is the unsigned face relation that the boundary operator runs over, so the boundary-square-zero law depends on it."
+msgstr "该属性将胞腔关联到其余维为一的一个面，即沿其边界相接的低维胞腔。它是边缘算子所作用的无符号面关系，边界平方为零的定律依赖于它。"
+
+msgctxt "https://blackcatinformatics.ca/math/incidentTo|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:triangle-cell-1 math:incidentTo math:edge-cell-1 ."
+msgstr "math:triangle-cell-1 math:incidentTo math:edge-cell-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidentToRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the square-zero law, which states that a codimension-one face relation composes to zero under the boundary. No data is asserted through the relation itself; the face relation is declared with the incident-to property."
+msgstr "该关系在平方为零定律中用作公式关系，该定律陈述余维为一的面关系经边缘复合后为零。关系本身不断言任何数据；面关系通过关联于属性来声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/incidentToRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:square-zero-atom-1 logic:relation math:incidentToRel ."
+msgstr "math:square-zero-atom-1 logic:relation math:incidentToRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCell|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a cell lacks its cell dimension. The dimension is constitutive, because an undimensioned cell cannot sit in the graded boundary chain of a cell complex."
+msgstr "当胞腔缺少其胞腔维数时引发该失效类。维数是构成性的，因为无维数的胞腔不能处于胞腔复形的分次边界链之中。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCellularSheaf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a cellular sheaf lacks its base complex, its stalks or its restriction maps. Each of these three parts is required before the sheaf is complete."
+msgstr "当胞腔层缺少其基复形、茎或限制映射时引发该失效类。在层完整之前，这三部分缺一不可。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordAlgebra|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a Clifford algebra lacks one of its frame parts: scalar field, signature, basis blades, grading, product or involution frame, or exact vector-space dimension."
+msgstr "当 Clifford 代数缺少其框架组成部分之一时引发该失效类：标量域、符号差、基叶、分次、乘积或对合框架，或精确的向量空间维数。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordExtension|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a Clifford extension lacks its base algebra, its extended algebra or its additional generator. The extension is defined by these three parts together."
+msgstr "当 Clifford 扩展缺少其基代数、扩张代数或附加生成元时引发该失效类。该扩展由这三部分共同定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCoboundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a coboundary names no coboundary operator it is the image of. Without that operator the coboundary is not grounded, and such a coboundary is ill-formed."
+msgstr "当上边界未指明其所属的上边缘算子时引发该失效类。缺少该算子，上边界即未奠基，这样的上边界属于不良构造。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCochainComplex|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a cochain complex names no coboundary operator. The complex is defined by its coboundary operator, so a complex without one says nothing about its differential."
+msgstr "当上链复形未指明任何上边缘算子时引发该失效类。该复形由其上边缘算子定义，因此缺少它的复形对其微分毫无说明。"

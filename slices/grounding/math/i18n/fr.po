@@ -28161,3 +28161,59 @@ msgstr "La propriété nomme la cellule de codimension 1 que traverse le bord de
 msgctxt "https://blackcatinformatics.ca/math/incidenceFace|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:incidence-1 math:incidenceFace math:edge-cell-1 ."
 msgstr "math:incidence-1 math:incidenceFace math:edge-cell-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceSign|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property gives the orientation sign that the boundary operator attaches to a face, +1 or −1. The value is an exact integer and never a decimal, and no other value is well-formed."
+msgstr "La propriété donne le signe d’orientation que l’opérateur de bord attache à une face : +1 ou −1. La valeur est un entier exact, jamais un décimal, et aucune autre valeur n’est bien formée."
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceSign|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:incidence-1 math:incidenceSign 1 ."
+msgstr "math:incidence-1 math:incidenceSign 1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceSignRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the adjunction law, which binds an incidence’s ±1 sign. No data is asserted through the relation itself; the sign is declared with the incidence-sign property."
+msgstr "La relation sert de relation de formule dans la loi d’adjonction, qui lie le signe ±1 d’une incidence. Aucune donnée n’est affirmée par la relation elle-même ; le signe se déclare par la propriété de signe d’incidence."
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceSignRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:adjunction-atom-1 logic:relation math:incidenceSignRel ."
+msgstr "math:adjunction-atom-1 logic:relation math:incidenceSignRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidentTo|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a cell to a codimension-one face of it, the lower-dimensional cell attached along its boundary. It is the unsigned face relation that the boundary operator runs over, so the boundary-square-zero law depends on it."
+msgstr "La propriété relie une cellule à une face de codimension 1, la cellule de dimension inférieure attachée le long de son bord. C’est la relation de face non signée sur laquelle opère l’opérateur de bord, et la loi ∂∘∂ = 0 en dépend."
+
+msgctxt "https://blackcatinformatics.ca/math/incidentTo|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:triangle-cell-1 math:incidentTo math:edge-cell-1 ."
+msgstr "math:triangle-cell-1 math:incidentTo math:edge-cell-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidentToRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the square-zero law, which states that a codimension-one face relation composes to zero under the boundary. No data is asserted through the relation itself; the face relation is declared with the incident-to property."
+msgstr "La relation sert de relation de formule dans la loi du carré nul, qui énonce qu’une relation de face de codimension 1 se compose à zéro par le bord. Aucune donnée n’est affirmée par la relation elle-même ; la relation de face se déclare par la propriété d’incidence."
+
+msgctxt "https://blackcatinformatics.ca/math/incidentToRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:square-zero-atom-1 logic:relation math:incidentToRel ."
+msgstr "math:square-zero-atom-1 logic:relation math:incidentToRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCell|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a cell lacks its cell dimension. The dimension is constitutive, because an undimensioned cell cannot sit in the graded boundary chain of a cell complex."
+msgstr "La classe d’échec est levée lorsqu’une cellule ne porte pas sa dimension cellulaire. La dimension est constitutive, car une cellule sans dimension ne peut figurer dans la chaîne de bord graduée d’un complexe cellulaire."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCellularSheaf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a cellular sheaf lacks its base complex, its stalks or its restriction maps. Each of these three parts is required before the sheaf is complete."
+msgstr "La classe d’échec est levée lorsqu’un faisceau cellulaire ne porte pas son complexe de base, ses fibres ou ses applications de restriction. Chacune de ces trois parties est requise avant que le faisceau ne soit complet."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordAlgebra|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a Clifford algebra lacks one of its frame parts: scalar field, signature, basis blades, grading, product or involution frame, or exact vector-space dimension."
+msgstr "La classe d’échec est levée lorsqu’une algèbre de Clifford ne porte pas l’une de ses parties de cadre : corps scalaire, signature, lames de base, graduation, cadre du produit ou de l’involution, ou dimension exacte de l’espace vectoriel."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordExtension|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a Clifford extension lacks its base algebra, its extended algebra or its additional generator. The extension is defined by these three parts together."
+msgstr "La classe d’échec est levée lorsqu’une extension de Clifford ne porte pas son algèbre de base, son algèbre étendue ou son générateur supplémentaire. L’extension est définie par ces trois parties réunies."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCoboundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a coboundary names no coboundary operator it is the image of. Without that operator the coboundary is not grounded, and such a coboundary is ill-formed."
+msgstr "La classe d’échec est levée lorsqu’un cobord ne nomme aucun opérateur de cobord dont il est l’image. Sans cet opérateur, le cobord n’est pas fondé, et un tel cobord est mal formé."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCochainComplex|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a cochain complex names no coboundary operator. The complex is defined by its coboundary operator, so a complex without one says nothing about its differential."
+msgstr "La classe d’échec est levée lorsqu’un complexe de cochaînes ne nomme aucun opérateur de cobord. Le complexe est défini par son opérateur de cobord ; sans lui, il ne dit rien de sa différentielle."

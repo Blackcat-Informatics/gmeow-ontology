@@ -10546,6 +10546,8 @@ math:hasCell
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:incidentTo
+    skos:scopeNote "The property relates a cell to a codimension-one face of it, the lower-dimensional cell attached along its boundary. It is the unsigned face relation that the boundary operator runs over, so the boundary-square-zero law depends on it."@x-gmeow-english ;
+    skos:example "math:triangle-cell-1 math:incidentTo math:edge-cell-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "incident to"@x-gmeow-english ;
     skos:definition "Relates a math:Cell to a codimension-1 face of it — the lower-dimensional cell attached along its boundary. Domain math:Cell, range math:Cell (stated in prose). This is the unsigned face relation the boundary operator runs over, and it is load-bearing for the boundary-square-zero law (∂∘∂ = 0): the downstream boundary-square-zero constraint predicates over this relation. It is NOT the signed math:CellIncidence — the ±1 sign lives on the reified incidence; this names only which cell is a codimension-1 face of which."@x-gmeow-english ;
@@ -10568,6 +10570,8 @@ math:incidenceFace
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:incidenceSign
+    skos:scopeNote "The property gives the orientation sign that the boundary operator attaches to a face, +1 or −1. The value is an exact integer and never a decimal, and no other value is well-formed."@x-gmeow-english ;
+    skos:example "math:incidence-1 math:incidenceSign 1 ."@x-gmeow-english ;
     a logic:DatatypeProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "incidence sign"@x-gmeow-english ;
     skos:definition "Relates a math:CellIncidence to the exact orientation sign the boundary operator attaches to its face: the integer +1 or −1, carried as an exact xsd:integer and never a decimal. Domain math:CellIncidence, range xsd:integer, whose only well-formed values are +1 and −1 (stated in prose). Single-valued (documented in prose, not an OWL characteristic — the math profile is EL-clean). An incidence missing its sign is ill-formed (math:UnorientedIncidence)."@x-gmeow-english ;
@@ -10769,6 +10773,8 @@ math:chainBoundaryRel
     skos:definition "The HiLog reflection of math:chainBoundary as a binary relation individual, so the boundary-square-zero law can ground itself in the complex's own boundary operator inside a logic:Formula atom: chainBoundary(K,∂) holds exactly when ∂ is the math:BoundaryOperator of the math:ChainComplex K. Reflects the existing math:chainBoundary declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:incidentToRel
+    skos:scopeNote "The relation is used as a formula relation in the square-zero law, which states that a codimension-one face relation composes to zero under the boundary. No data is asserted through the relation itself; the face relation is declared with the incident-to property."@x-gmeow-english ;
+    skos:example "math:square-zero-atom-1 logic:relation math:incidentToRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "incidentTo(c,f) ⟺ f is a codimension-1 face of c"@x-gmeow-english ;
@@ -10816,6 +10822,8 @@ math:adjointIncidenceRel
     skos:definition "The HiLog reflection of math:adjointIncidence as a binary relation individual, so the adjunction law can predicate 'j is the coboundary transpose of the boundary incidence i' inside a logic:Formula atom. Reflects the existing math:adjointIncidence declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:incidenceSignRel
+    skos:scopeNote "The relation is used as a formula relation in the adjunction law, which binds an incidence’s ±1 sign. No data is asserted through the relation itself; the sign is declared with the incidence-sign property."@x-gmeow-english ;
+    skos:example "math:adjunction-atom-1 logic:relation math:incidenceSignRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "incidenceSign(i,s) ⟺ the incidence i carries the ±1 sign s"@x-gmeow-english ;
@@ -12867,6 +12875,7 @@ math:IncompleteHamiltonianSystem
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteCell
+    skos:scopeNote "The failure class is raised when a cell lacks its cell dimension. The dimension is constitutive, because an undimensioned cell cannot sit in the graded boundary chain of a cell complex."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Cell"@x-gmeow-english ;
@@ -12881,6 +12890,7 @@ math:UnorientedIncidence
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteCellularSheaf
+    skos:scopeNote "The failure class is raised when a cellular sheaf lacks its base complex, its stalks or its restriction maps. Each of these three parts is required before the sheaf is complete."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Cellular Sheaf"@x-gmeow-english ;
@@ -12888,6 +12898,7 @@ math:IncompleteCellularSheaf
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteCliffordAlgebra
+    skos:scopeNote "The failure class is raised when a Clifford algebra lacks one of its frame parts: scalar field, signature, basis blades, grading, product or involution frame, or exact vector-space dimension."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Clifford Algebra"@x-gmeow-english ;
@@ -12895,6 +12906,7 @@ math:IncompleteCliffordAlgebra
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteCliffordExtension
+    skos:scopeNote "The failure class is raised when a Clifford extension lacks its base algebra, its extended algebra or its additional generator. The extension is defined by these three parts together."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Clifford Extension"@x-gmeow-english ;
@@ -12990,6 +13002,7 @@ math:BrokenBoundaryCoboundaryAdjunction
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteCochainComplex
+    skos:scopeNote "The failure class is raised when a cochain complex names no coboundary operator. The complex is defined by its coboundary operator, so a complex without one says nothing about its differential."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Cochain Complex"@x-gmeow-english ;
@@ -12997,6 +13010,7 @@ math:IncompleteCochainComplex
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteCoboundary
+    skos:scopeNote "The failure class is raised when a coboundary names no coboundary operator it is the image of. Without that operator the coboundary is not grounded, and such a coboundary is ill-formed."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Coboundary"@x-gmeow-english ;
