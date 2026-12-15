@@ -2775,8 +2775,8 @@ msgid "Incomplete Clifford Algebra"
 msgstr "不完整 Clifford 代数"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordAlgebra|skos:definition"
-msgid "The failure raised when a Clifford algebra lacks its scalar field, signature, basis blades, grading, product/involution frame, or exact vector-space dimension."
-msgstr "Clifford 代数缺少标量域、惯性指数对、基刃、分次、乘积或对合框架、或精确向量空间维数时引发的失败。"
+msgid "The failure raised when a Clifford algebra lacks its scalar field, metric signature, basis, basis blades, grading, involution, vector-space dimension, or pseudoscalar square."
+msgstr "Clifford 代数缺少标量域、度量惯性指数对、基、基刃、分次、对合、向量空间维数，或伪标量的平方时引发的失败。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordExtension|rdfs:label"
 msgid "Incomplete Clifford Extension"

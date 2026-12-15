@@ -2775,8 +2775,8 @@ msgid "Incomplete Clifford Algebra"
 msgstr "Algèbre de Clifford incomplète"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordAlgebra|skos:definition"
-msgid "The failure raised when a Clifford algebra lacks its scalar field, signature, basis blades, grading, product/involution frame, or exact vector-space dimension."
-msgstr "L'échec levé quand une algèbre manque corps, signature, lames, graduation, produits ou involutions, ou dimension exacte."
+msgid "The failure raised when a Clifford algebra lacks its scalar field, metric signature, basis, basis blades, grading, involution, vector-space dimension, or pseudoscalar square."
+msgstr "L'échec levé quand une algèbre manque corps scalaire, signature métrique, base, lames de base, graduation, involution, dimension de l’espace vectoriel, ou carré du pseudoscalaire."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordExtension|rdfs:label"
 msgid "Incomplete Clifford Extension"

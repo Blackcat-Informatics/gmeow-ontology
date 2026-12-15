@@ -12902,7 +12902,7 @@ math:IncompleteCliffordAlgebra
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Clifford Algebra"@x-gmeow-english ;
-    skos:definition "The failure raised when a Clifford algebra lacks its scalar field, signature, basis blades, grading, product/involution frame, or exact vector-space dimension."@x-gmeow-english ;
+    skos:definition "The failure raised when a Clifford algebra lacks its scalar field, metric signature, basis, basis blades, grading, involution, vector-space dimension, or pseudoscalar square."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteCliffordExtension
