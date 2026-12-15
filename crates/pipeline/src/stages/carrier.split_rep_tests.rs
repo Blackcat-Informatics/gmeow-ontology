@@ -17,7 +17,7 @@ use super::*;
 /// `.vartrans.ttl` that rides its own named graph, an unrelated projection) are out.
 #[test]
 fn the_lang_projection_family_is_the_same_set_the_archive_selects() {
-    let mappings: BTreeMap<String, Vec<u8>> = [
+    let mappings: BTreeMap<&str, &[u8]> = [
         ("generated/projections/lang/ebnf/gmn.ebnf", &b"g"[..]),
         ("generated/projections/lang/bcp47-tags.ttl", b"t"),
         ("generated/projections/lang/gmn1/v1/deep/x.gmn", b"d"),
@@ -28,9 +28,8 @@ fn the_lang_projection_family_is_the_same_set_the_archive_selects() {
         ("generated/n3/gmeow.n3", b"3"),
     ]
     .into_iter()
-    .map(|(p, b)| (p.to_string(), b.to_vec()))
     .collect();
-    let glossary: BTreeMap<String, Vec<u8>> = [
+    let glossary: BTreeMap<&str, &[u8]> = [
         (crate::stages::lang_glossary::GLOSSARY_TABLE_PATH, &b"m"[..]),
         (crate::stages::lang_glossary::GLOSSARY_TBX_PATH, b"x"),
         // RDF: it rides graph/fanout/projections/glossary.vartrans.ttl, and a named
@@ -38,18 +37,17 @@ fn the_lang_projection_family_is_the_same_set_the_archive_selects() {
         (crate::stages::lang_glossary::GLOSSARY_VARTRANS_PATH, b"v"),
     ]
     .into_iter()
-    .map(|(p, b)| (p.to_string(), b.to_vec()))
     .collect();
 
     let codebook_path = crate::stages::mappings::native_codebook::CHANNEL;
-    let native_codebook = BTreeMap::from([(codebook_path.to_owned(), b"codebook".to_vec())]);
+    let native_codebook = BTreeMap::from([(codebook_path, &b"codebook"[..])]);
     let selected = crate::stages::archive_blobs::lang_projection_members(
         &mappings,
         &glossary,
         &native_codebook,
     )
     .expect("every language projection has its owning producer");
-    let selected_paths: Vec<&str> = selected.iter().map(|(p, _)| p.as_str()).collect();
+    let selected_paths: Vec<&str> = selected.iter().map(|(p, _)| *p).collect();
     assert_eq!(
         selected_paths,
         [
@@ -64,9 +62,9 @@ fn the_lang_projection_family_is_the_same_set_the_archive_selects() {
     );
     let exported_codebook = selected
         .iter()
-        .find(|(path, _)| path == codebook_path)
+        .find(|(path, _)| *path == codebook_path)
         .expect("the native codebook is selected");
-    assert_eq!(exported_codebook.1.as_slice(), b"codebook");
+    assert_eq!(exported_codebook.1, b"codebook");
     for path in mappings
         .keys()
         .chain(glossary.keys())
@@ -74,7 +72,7 @@ fn the_lang_projection_family_is_the_same_set_the_archive_selects() {
     {
         assert_eq!(
             opaque_already_carried(path),
-            selected_paths.contains(&path.as_str()),
+            selected_paths.contains(path),
             "{path}: the generated-opaque archive's guard and the lang-projections \
                  archive's selector must name the SAME set"
         );
@@ -88,7 +86,7 @@ fn the_lang_projection_family_is_the_same_set_the_archive_selects() {
     assert!(missing.message().contains(codebook_path));
     assert!(missing.message().contains("stage-native-codebook"));
     let mut duplicate = mappings.clone();
-    duplicate.insert(codebook_path.to_owned(), b"codebook".to_vec());
+    duplicate.insert(codebook_path, &b"codebook"[..]);
     let duplicate = crate::stages::archive_blobs::lang_projection_members(
         &duplicate,
         &glossary,

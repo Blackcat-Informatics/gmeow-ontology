@@ -14,11 +14,35 @@ use crate::node::{Stage, StageProduct};
 
 use super::PayloadReaders;
 
+/// The admission estimate covers work in progress. The separately authored
+/// product budget is advisory and remains a publication check.
+pub(super) fn working_set(stage: &dyn Stage) -> gmeow_action_cache::capacity::WorkingSet {
+    use gmeow_action_cache::capacity::WorkingSet;
+
+    if stage
+        .resources()
+        .iter()
+        .any(|iri| iri == crate::node::SERIALIZATION_BUFFER_RESOURCE)
+    {
+        WorkingSet::Materialization
+    } else if !stage.carrier_consumes().is_empty()
+        || stage
+            .capabilities()
+            .iter()
+            .any(|iri| iri == crate::node::SOURCE_ORIGIN)
+        || stage.id() == crate::stages::parse_sources::STAGE_ID
+    {
+        WorkingSet::Dataset
+    } else {
+        WorkingSet::Small
+    }
+}
+
 #[derive(Default)]
 pub(crate) enum ReadyOrder {
-    #[default]
     StageId,
     Calibrate,
+    #[default]
     Memory,
 }
 
@@ -27,7 +51,7 @@ impl ReadyOrder {
     /// `stage-id` or `calibrate`.
     pub(crate) fn from_environment() -> gmeow_errors::Result<Self> {
         match std::env::var_os("GMEOW_PIPELINE_READY_ORDER").as_deref() {
-            None => Ok(Self::Memory),
+            None => Ok(Self::default()),
             Some(mode) if mode == "memory" => Ok(Self::Memory),
             Some(mode) if mode == "stage-id" => Ok(Self::StageId),
             Some(mode) if mode == "calibrate" => Ok(Self::Calibrate),

@@ -589,46 +589,6 @@ pub fn gts_base_graph(gts_bytes: &[u8]) -> gmeow_errors::Result<Vec<RdfQuad>> {
     Ok(base)
 }
 
-/// The A→B authorization set folded into a `.gts`: the `gmeow:ProjectionMapping` cell IRIs whose
-/// EXECUTED lens-law discharge carried an `ObligationDischarged` `logic:SectionLaw`, read from the
-/// bundle's `graph/correspondence-laws` named graph (the mappings stage's
-/// `stages::mappings::discharge_correspondence_laws` output).
-///
-/// This is the production consumer of Deliverable A: the bundle carries the executed discharge
-/// verdicts, and the up-projection executor consumes THIS set to promote each mnemomorphic `=` cell
-/// to a lawful FACT rename. Returns the empty set only if the bundle carries no correspondence-laws
-/// graph (a bundle with no discharged section laws) — never a silent partial read.
-pub fn discharged_section_cells_from_bundle(
-    gts_bytes: &[u8],
-) -> gmeow_errors::Result<BTreeSet<String>> {
-    // The correspondence-laws NAMED graph survives only through the structural GTS reader
-    // (`read_graph`); the flattened-dataset fold collapses to the object-level default graph and
-    // would silently drop it. Read the named graph's triples by term value and extract.
-    let graph = purrdf::gts::read_graph(gts_bytes, true).map_err(|e| {
-        Diag::of_kind(Projection {
-            cause: None,
-            message: format!("gts read_graph failed: {e}"),
-        })
-    })?;
-    let corr_graph = crate::stages::carrier::GRAPH_CORRESPONDENCE_LAWS;
-    let term = |id: usize| -> String {
-        graph
-            .terms
-            .get(id)
-            .and_then(|t| t.value.clone())
-            .unwrap_or_default()
-    };
-    let triples: Vec<(String, String, String)> = graph
-        .quads
-        .iter()
-        .filter_map(|&(s, p, o, gname)| {
-            let gid = gname?;
-            (term(gid) == corr_graph).then(|| (term(s), term(p), term(o)))
-        })
-        .collect();
-    Ok(crate::up_projection_gates::discharged_section_cells_from_triples(&triples))
-}
-
 /// The IRI namespaces a single-vocab view keeps (empty = keep everything).
 ///
 /// The Rust port of `projections._view_namespaces`. `all` / `maximal` keep the whole

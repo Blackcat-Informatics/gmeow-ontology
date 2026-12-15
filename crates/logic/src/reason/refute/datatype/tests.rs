@@ -488,11 +488,56 @@ fn malformed_or_cyclic_definitions_do_not_become_empty_prefix_enumerations() {
 }
 
 const EQUIVALENT: &str = "http://www.w3.org/2002/07/owl#equivalentClass";
-const UNION: &str = "http://www.w3.org/2002/07/owl#unionOf";
 
-/// A world whose class model carries an equivalence obstruction: one individual,
-/// one datatype property value, and `A equivalentClass (B or C)`.
-fn obstructed_world(property: &str, range: &str, value: &str, datatype: &str) -> Vec<RdfQuad> {
+/// A singleton minimum and maximum need no additional filler when one
+/// asserted value belongs to both ranges. A wrong or hidden filler cannot
+/// certify the joint bound.
+#[test]
+fn asserted_literal_witnesses_the_intersection_with_a_qualified_bound() {
+    let mut facts = base();
+    facts.extend([
+        fact(P, RANGE, DECIMAL),
+        fact(R, QUALIFIER, INTEGER),
+        literal(R, QUALIFIED_MIN, "1", INTEGER),
+        literal(R, QUALIFIED_MAX, "1", INTEGER),
+    ]);
+    let mut wrong = facts.clone();
+    wrong.push(literal(S, P, "0.5", DECIMAL));
+    assert_eq!(decision(wrong), None);
+    facts.push(literal(S, P, "1", INTEGER));
+    assert_eq!(decision(facts.clone()), Some(Decision::Consistent));
+    facts.push(fact("urn:other", SUBPROPERTY, P));
+    assert_eq!(decision(facts), None);
+}
+
+/// A complete list of classes cannot mask a datatype use or a mixed
+/// constructor nested in a Boolean expression.
+#[test]
+fn boolean_class_lists_retain_mixed_and_declared_datatype_refusals() {
+    let classes = vec![
+        fact(D, UNION, "urn:l"),
+        fact("urn:l", FIRST, "urn:class"),
+        fact("urn:l", REST, NIL),
+    ];
+    for extra in [
+        vec![fact(P, TYPE, DATATYPE_PROPERTY), fact(P, RANGE, D)],
+        vec![fact(D, TYPE, DATATYPE)],
+        vec![
+            fact("urn:class", INTERSECTION, "urn:i"),
+            fact("urn:i", FIRST, INTEGER),
+            fact("urn:i", REST, "urn:j"),
+            fact("urn:j", FIRST, "urn:unknown"),
+            fact("urn:j", REST, NIL),
+        ],
+    ] {
+        let mut facts = classes.clone();
+        facts.extend(extra);
+        assert_eq!(decision(facts), None);
+    }
+}
+
+/// One datatype value beside an independent class expression.
+fn world_with_union(property: &str, range: &str, value: &str, datatype: &str) -> Vec<RdfQuad> {
     vec![
         fact(property, TYPE, DATATYPE_PROPERTY),
         fact(property, RANGE, range),
@@ -578,7 +623,17 @@ fn an_unrelated_class_obstruction_does_not_block_an_unrestricted_property() {
         ),
         ("urn:termVariable", UNION_RANGE, "x", STRING),
     ] {
-        let mut facts = obstructed_world(property, range, value, datatype);
+        let mut facts = world_with_union(property, range, value, datatype);
+        // A class union alone is decidable. The signature of a used
+        // property on that union requires a separate property model.
+        facts.extend([
+            fact(
+                "urn:used",
+                "http://www.w3.org/2000/01/rdf-schema#domain",
+                "urn:A",
+            ),
+            fact("urn:other", "urn:used", "urn:target"),
+        ]);
         facts.push(fact(S, "urn:publication:seed", "urn:publication:start"));
         if range == UNION_RANGE {
             facts.extend([
@@ -590,6 +645,13 @@ fn an_unrelated_class_obstruction_does_not_block_an_unrestricted_property() {
             ]);
         }
         let result = joint_result(facts, vec![late_writer(property, RANGE, range)]);
+        assert!(
+            result
+                .classes
+                .iter()
+                .flat_map(|class| &class.obstructions)
+                .any(|obstruction| obstruction.detail.contains("<urn:used>"))
+        );
         assert!(
             matches!(
                 result.native_status,
@@ -659,7 +721,7 @@ fn a_restricting_class_that_can_still_be_asserted_keeps_the_property_waiting() {
     const INSTANCE: &str = "https://blackcatinformatics.ca/logic/instanceOf";
     const NOTHING: &str = "https://blackcatinformatics.ca/logic/Nothing";
     for late in [(S, TYPE, R), (P, RANGE, INTEGER), (R, PROPERTY, P)] {
-        let mut facts = obstructed_world(P, STRING, "x", STRING);
+        let mut facts = world_with_union(P, STRING, "x", STRING);
         facts.push(fact(S, "urn:publication:seed", "urn:publication:start"));
         match late.1 {
             TYPE => facts.extend([fact(R, PROPERTY, P), fact(R, ALL, INTEGER)]),
@@ -767,7 +829,7 @@ fn a_restricting_class_that_can_still_be_asserted_keeps_the_property_waiting() {
     // membership. Its ordinary obstruction withholds a relevant writer: the
     // existential on the carrier of S is outside the class model, so the class
     // family stays obstructed.
-    let mut facts = obstructed_world(P, STRING, "x", STRING);
+    let mut facts = world_with_union(P, STRING, "x", STRING);
     facts.extend([
         fact(NOTHING, PROPERTY, P),
         fact(NOTHING, ALL, INTEGER),

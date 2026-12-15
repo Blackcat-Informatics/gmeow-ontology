@@ -525,7 +525,7 @@ impl Stage for CompileLogicStage {
         static VERSION: std::sync::OnceLock<String> = std::sync::OnceLock::new();
         VERSION.get_or_init(|| {
             format!(
-                "compile-logic.v51-correspondence-evidence.{}",
+                "compile-logic.v52-formula-edits.{}",
                 gmeow_logic::reason::native_contract_hash()
             )
         })

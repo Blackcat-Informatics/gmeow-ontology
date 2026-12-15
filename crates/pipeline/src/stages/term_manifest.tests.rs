@@ -209,6 +209,53 @@ fn term_manifest_includes_all_registered_grounding_namespaces() {
     }
 }
 
+/// Term pages and digests must agree for named individuals that project as
+/// classes. A worked example has no owner, and a declared class keeps its rank.
+#[test]
+fn projected_sort_instances_have_matching_term_pages_and_digests() {
+    use gmeow_docs::model::DocTermCategory;
+    let root = tempfile::tempdir().expect("synthetic slice root");
+    let dir = root.path().join("example");
+    std::fs::create_dir(&dir).expect("slice directory");
+    std::fs::write(
+        dir.join("manifest.ttl"),
+        r#"
+        @prefix g: <https://blackcatinformatics.ca/gmeow/> .
+        <https://blackcatinformatics.ca/gmeow/slices/example> a g:Slice ; g:sliceTier g:tierCore ;
+            <http://purl.org/dc/terms/creator> "Test Author" .
+    "#,
+    )
+    .expect("manifest");
+    let module = r#"
+        @prefix g: <https://blackcatinformatics.ca/gmeow/> .
+        @prefix l: <https://blackcatinformatics.ca/logic/> .
+        @prefix r: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix s: <http://www.w3.org/2004/02/skos/core#> .
+        @prefix owner: <https://blackcatinformatics.ca/gmeow/slices/> .
+        g:relation a l:Type ; r:isDefinedBy owner:example ; r:label "relation" ; s:definition "A relation." .
+        g:order a l:QualityValue ; r:isDefinedBy owner:example ; r:label "order" ; s:definition "An order." .
+        g:ready a l:Situation ; r:isDefinedBy owner:example ; r:label "ready" ; s:definition "Readiness." .
+        g:Failure a l:Situation, l:Class ; r:isDefinedBy owner:example ; r:label "failure" ; s:definition "A failure." .
+        g:example a l:Type .
+    "#;
+    std::fs::write(dir.join("module.ttl"), module).expect("module");
+    let model = gmeow_docs::DocsModel::from_slice_dir(root.path()).expect("slice documentation");
+    let dataset =
+        Dataset::parse_turtle(module.as_bytes(), None, "synthetic sorts").expect("module");
+    let terms = documented_terms(&dataset).expect("manifest selection");
+    assert_eq!(terms.len(), 4);
+    assert_eq!(model.terms.len(), terms.len());
+    for term in &model.terms {
+        assert!(terms.contains(&term.iri));
+        let category = if term.iri.ends_with("/Failure") {
+            DocTermCategory::Class
+        } else {
+            DocTermCategory::Individual
+        };
+        assert_eq!(term.category, category);
+    }
+}
+
 #[test]
 fn digest_excludes_provenance_predicates() {
     // A term's digest is over its defining triples only; adding a provenance

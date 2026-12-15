@@ -581,7 +581,7 @@ pub fn schema_fragments_from_generated(
     root: &Path,
     terms: &[gmeow_docs::model::DocTerm],
 ) -> Result<gmeow_docs::model::SchemaFragmentDigest, gmeow_errors::Diag> {
-    let read_json = |rel: &str| -> Result<serde_json::Value, gmeow_errors::Diag> {
+    let read_json = |rel: &str| -> gmeow_errors::Result<Vec<u8>> {
         let path = root.join(rel);
         let bytes = std::fs::read(&path).map_err(|e| {
             gmeow_errors::Diag::of_kind(crate::error::StageFailed {
@@ -593,20 +593,9 @@ pub fn schema_fragments_from_generated(
                 ),
             })
         })?;
-        serde_json::from_slice(&bytes).map_err(|e| {
-            gmeow_errors::Diag::of_kind(crate::error::StageFailed {
-                cause: None,
-                stage: "sync-docs".to_string(),
-                message: format!(
-                    "parse committed schema source {} for the schema-fragment digest: {e}",
-                    path.display()
-                ),
-            })
-        })
+        Ok(bytes)
     };
-    let schema = read_json(crate::stages::json_schema::JSON_SCHEMA_PATH)?;
-    let openapi = read_json(crate::stages::json_schema::OPENAPI_PATH)?;
-    Ok(schema_fragments_from_json(&schema, &openapi, terms))
+    schema_fragments_from_json(read_json, terms)
 }
 
 /// Fold the per-term JSON Schema / OpenAPI fragment digest off THIS run's
@@ -622,7 +611,7 @@ pub(crate) fn schema_fragments_from_upstream(
     upstream: &BTreeMap<String, StageProduct>,
     terms: &[gmeow_docs::model::DocTerm],
 ) -> Result<gmeow_docs::model::SchemaFragmentDigest, gmeow_errors::Diag> {
-    let read_json = |rel: &str| -> Result<serde_json::Value, gmeow_errors::Diag> {
+    let read_json = |rel: &str| -> gmeow_errors::Result<&[u8]> {
         let bytes = upstream
             .get("stage-export-json-schema")
             .and_then(|p| p.artifact(rel))
@@ -637,71 +626,54 @@ pub(crate) fn schema_fragments_from_upstream(
                     ),
                 })
             })?;
-        serde_json::from_slice(bytes).map_err(|e| {
-            gmeow_errors::Diag::of_kind(crate::error::StageFailed {
-                cause: None,
-                stage: "stage-docs-render".to_string(),
-                message: format!(
-                    "parse the stage-export-json-schema {rel} product for the \
-                     schema-fragment digest: {e}"
-                ),
-            })
-        })
+        Ok(bytes)
     };
-    let schema = read_json(crate::stages::json_schema::JSON_SCHEMA_PATH)?;
-    let openapi = read_json(crate::stages::json_schema::OPENAPI_PATH)?;
-    Ok(schema_fragments_from_json(&schema, &openapi, terms))
+    schema_fragments_from_json(read_json, terms)
 }
 
-/// The pure per-term join both schema-fragment readers share: for each documented
-/// CLASS, look its emitter def key
-/// ([`Namespaces::def_key`](purrdf::shapes::json_schema::Namespaces::def_key)) up
-/// in the parsed `$defs` (JSON Schema) / `components/schemas` (OpenAPI) objects and
-/// carry the pretty-printed fragment. A class with no matching entry is honestly
-/// absent (no fabricated stub); the emitter's synthetic `Node`/`Annotation` keys
-/// (a whole-schema discriminator + the RDF-1.2 reifier-metadata fragment) are
-/// never joined. Deterministic (`BTreeMap` keys + stable pretty-print).
-pub(crate) fn schema_fragments_from_json(
-    schema: &serde_json::Value,
-    openapi: &serde_json::Value,
+/// Keep one decoded class at a time. The index borrows each document until
+/// all of its selected fragments have been formatted.
+fn schema_fragments_from_json<B: AsRef<[u8]>>(
+    read_json: impl Fn(&str) -> gmeow_errors::Result<B>,
     terms: &[gmeow_docs::model::DocTerm],
-) -> gmeow_docs::model::SchemaFragmentDigest {
-    let defs = schema.get("$defs").and_then(|v| v.as_object());
-    let components = openapi
-        .pointer("/components/schemas")
-        .and_then(|v| v.as_object());
-
+) -> gmeow_errors::Result<gmeow_docs::model::SchemaFragmentDigest> {
     let ns = gmeow_ns::gmeow_json_schema_namespaces();
-    // The emitter's synthetic def keys (a whole-schema discriminator + the RDF-1.2
-    // reifier-metadata fragment) are NOT per-term schemas — never join them.
-    const SYNTHETIC_KEYS: &[&str] = &["Node", "Annotation"];
-
-    let mut schema_by_term: BTreeMap<String, String> = BTreeMap::new();
-    let mut openapi_by_term: BTreeMap<String, String> = BTreeMap::new();
-    for term in terms {
-        if term.category != gmeow_docs::model::DocTermCategory::Class {
-            continue;
+    let classes: Vec<_> = terms
+        .iter()
+        .filter(|term| term.category == gmeow_docs::model::DocTermCategory::Class)
+        .map(|term| (&term.iri, ns.def_key(&term.iri)))
+        .filter(|(_, key)| !matches!(key.as_str(), "Node" | "Annotation"))
+        .collect();
+    let fragments = |path: &str,
+                     pointer: &[&str]|
+     -> gmeow_errors::Result<BTreeMap<String, String>> {
+        let document = read_json(path)?;
+        let mut result = BTreeMap::new();
+        let defs = crate::stages::schema_compile::definitions(document.as_ref(), pointer)?;
+        for (iri, key) in &classes {
+            if let Some(bytes) = defs.get(key) {
+                let fragment: serde_json::Value = serde_json::from_slice(bytes).map_err(|e| {
+                    gmeow_errors::Diag::of_kind(crate::error::Parse {
+                        message: format!("parse {path} fragment {key}: {e}"),
+                    })
+                })?;
+                let text = serde_json::to_string_pretty(&fragment).map_err(|e| {
+                    gmeow_errors::Diag::of_kind(crate::error::Parse {
+                        message: format!("serialize {path} fragment {key}: {e}"),
+                    })
+                })?;
+                result.insert((*iri).clone(), text);
+            }
         }
-        let key = ns.def_key(&term.iri);
-        if SYNTHETIC_KEYS.contains(&key.as_str()) {
-            continue;
-        }
-        if let Some(frag) = defs.and_then(|d| d.get(&key))
-            && let Ok(text) = serde_json::to_string_pretty(frag)
-        {
-            schema_by_term.insert(term.iri.clone(), text);
-        }
-        if let Some(frag) = components.and_then(|c| c.get(&key))
-            && let Ok(text) = serde_json::to_string_pretty(frag)
-        {
-            openapi_by_term.insert(term.iri.clone(), text);
-        }
-    }
-
-    gmeow_docs::model::SchemaFragmentDigest {
-        schema_by_term,
-        openapi_by_term,
-    }
+        Ok(result)
+    };
+    Ok(gmeow_docs::model::SchemaFragmentDigest {
+        schema_by_term: fragments(crate::stages::json_schema::JSON_SCHEMA_PATH, &["$defs"])?,
+        openapi_by_term: fragments(
+            crate::stages::json_schema::OPENAPI_PATH,
+            &["components", "schemas"],
+        )?,
+    })
 }
 
 /// Discover the docs model under `root`, attach the native-reasoner `verdict`, the
@@ -1061,6 +1033,9 @@ impl Default for DocsRenderStage {
 }
 
 impl Stage for DocsRenderStage {
+    fn resources(&self) -> &[String] {
+        &*crate::node::MATERIALIZATION_RESOURCES
+    }
     fn id(&self) -> &str {
         "stage-docs-render"
     }
@@ -1111,7 +1086,7 @@ impl Stage for DocsRenderStage {
         // v6: adds `term_loss_digest_from_upstream`, folding the dynamic per-term
         // projection-loss join from the `stage-mappings` product's live
         // `GRAPH_PROJECTION_LEDGER` graph.
-        "docs_render.v18-admit-rendered-graph"
+        "docs_render.v19-documented-sort-instances"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // Guides, four-boxes patterns and locale catalogs contribute to the graph

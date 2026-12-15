@@ -752,9 +752,8 @@ fn result_content_id(payload: &CoherencePayload) -> String {
 /// Compute a stable, deterministic digest per axiom-bearing named graph of a
 /// dataset — the per-fragment axiom hashes a [`CoherencePayload`] signs over.
 ///
-/// Each graph's quads are rendered as canonical, sorted, N-Quad-ish lines and hashed
-/// with the caller-supplied `digest` primitive (the SAME blake3 `digest_string` used
-/// for the bundle hash, injected so this PyO3-free crate takes no gmeow-gts edge).
+/// Hash each graph's sorted lines with the GTS BLAKE3 content digest. Lines
+/// have one newline between them and no final newline.
 /// A blank node renders as its scope-qualified label ([`purrdf::BlankScope::qualify_label`]),
 /// which is injective over `(label, scope)`: two distinct blanks that share a raw label
 /// in different scopes (for example, from different parts of a composed dataset) never
@@ -770,7 +769,6 @@ fn result_content_id(payload: &CoherencePayload) -> String {
 /// identically (one construction, no drift).
 pub fn per_graph_axiom_hashes<D: purrdf::DatasetView<ReadError = std::convert::Infallible>>(
     dataset: &D,
-    digest: impl Fn(&[u8]) -> String,
 ) -> Vec<String> {
     use std::fmt::Write as _;
 
@@ -780,10 +778,16 @@ pub fn per_graph_axiom_hashes<D: purrdf::DatasetView<ReadError = std::convert::I
             TermRef::Blank { label, scope } => write!(out, "_:{}", scope.qualify_label(label)),
             TermRef::Literal {
                 lexical, language, ..
-            } => match language {
-                Some(lang) => write!(out, "\"{}\"@{lang}", nq_escape(lexical)),
-                None => write!(out, "\"{}\"", nq_escape(lexical)),
-            },
+            } => {
+                out.push('"');
+                append_escaped(out, lexical);
+                out.push('"');
+                if let Some(lang) = language {
+                    out.push('@');
+                    out.push_str(lang);
+                }
+                Ok(())
+            }
             TermRef::Triple { .. } => write!(out, "<<triple>>"),
         }
         .expect("writing to a String cannot fail");
@@ -846,20 +850,17 @@ pub fn per_graph_axiom_hashes<D: purrdf::DatasetView<ReadError = std::convert::I
                 );
                 text.push_str(" .");
                 spans.push((start, text.len()));
+                text.push('\n');
             }
         }
         spans.sort_unstable_by(|a, b| text[a.0..a.1].cmp(&text[b.0..b.1]));
-        // The spans tile `text`, and the join adds one newline between neighbours.
-        let mut joined = String::with_capacity(text.len() + spans.len().saturating_sub(1));
-        for (index, &(start, end)) in spans.iter().enumerate() {
-            if index != 0 {
-                joined.push('\n');
-            }
-            joined.push_str(&text[start..end]);
-        }
-        drop(spans);
-        drop(text);
-        hashes.push(digest(joined.as_bytes()));
+        // Every span has an adjacent separator, including the one sorted
+        // last. Exclude that final separator from the digest.
+        let count = spans.len();
+        let chunks = spans.into_iter().enumerate().map(|(index, (start, end))| {
+            &text.as_bytes()[start..end + usize::from(index + 1 < count)]
+        });
+        hashes.push(purrdf::gts::wire::digest_chunks(chunks));
     }
     hashes.sort_unstable();
     hashes
@@ -868,6 +869,11 @@ pub fn per_graph_axiom_hashes<D: purrdf::DatasetView<ReadError = std::convert::I
 /// Escape a string literal for N-Triples/N-Quads (mirrors the diagnostics emitter).
 fn nq_escape(value: &str) -> String {
     let mut out = String::with_capacity(value.len() + 2);
+    append_escaped(&mut out, value);
+    out
+}
+
+fn append_escaped(out: &mut String, value: &str) {
     for ch in value.chars() {
         match ch {
             '\\' => out.push_str("\\\\"),
@@ -879,7 +885,6 @@ fn nq_escape(value: &str) -> String {
             c => out.push(c),
         }
     }
-    out
 }
 
 #[path = "certificate.tests.rs"]

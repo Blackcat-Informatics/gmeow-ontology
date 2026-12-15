@@ -688,8 +688,9 @@ fn execute_repository_specs(
                 let per_worker_bytes = source_bytes
                     .saturating_mul(MERGED_QUERY_EXPANSION_FACTOR)
                     .max(MIN_MERGED_QUERY_WORKER_BYTES);
-                let (workers, available) =
-                    memory_admitted_workers(wave.len(), natural_workers(), per_worker_bytes);
+                let capacity = gmeow_action_cache::capacity::Capacity::detect()?;
+                let workers = capacity.workers(wave.len(), per_worker_bytes);
+                let available = capacity.available_bytes();
                 println!(
                     "slice-spec producer: phase=competency state=started misses={} workers={workers} available_memory_bytes={} merged_source_bytes={source_bytes} per_worker_budget_bytes={per_worker_bytes}",
                     wave.len(),
@@ -707,11 +708,9 @@ fn execute_repository_specs(
                 )?;
             }
             SliceSpecKind::Structural => {
-                let (workers, available) = memory_admitted_workers(
-                    wave.len(),
-                    natural_workers(),
-                    MIN_STRUCTURAL_WORKER_BYTES,
-                );
+                let capacity = gmeow_action_cache::capacity::Capacity::detect()?;
+                let workers = capacity.workers(wave.len(), MIN_STRUCTURAL_WORKER_BYTES);
+                let available = capacity.available_bytes();
                 println!(
                     "slice-spec producer: phase=structural state=started misses={} workers={workers} available_memory_bytes={} per_worker_budget_bytes={MIN_STRUCTURAL_WORKER_BYTES}",
                     wave.len(),
@@ -1381,29 +1380,6 @@ fn publish_task_receipt(
     Ok(())
 }
 
-fn natural_workers() -> usize {
-    std::thread::available_parallelism()
-        .map(std::num::NonZeroUsize::get)
-        .unwrap_or(1)
-}
-
-fn memory_admitted_workers(
-    task_count: usize,
-    logical_workers: usize,
-    per_worker_bytes: u64,
-) -> (usize, Option<u64>) {
-    let available = available_memory_bytes();
-    let memory_workers = available.map_or(logical_workers, |bytes| {
-        usize::try_from((bytes / 2) / per_worker_bytes)
-            .unwrap_or(usize::MAX)
-            .max(1)
-    });
-    (
-        logical_workers.min(memory_workers).min(task_count.max(1)),
-        available,
-    )
-}
-
 fn merged_graph_source_bytes(repo_root: &Path) -> Result<u64> {
     let mut sources = vec![required_file(repo_root, "ontology/gmeow.ttl")?];
     collect_matching(&repo_root.join("slices"), &mut sources, &|relative| {
@@ -1417,51 +1393,6 @@ fn merged_graph_source_bytes(repo_root: &Path) -> Result<u64> {
             .len();
         Ok(total.saturating_add(bytes))
     })
-}
-
-fn available_memory_bytes() -> Option<u64> {
-    let host = std::fs::read_to_string("/proc/meminfo")
-        .ok()
-        .and_then(|text| {
-            text.lines().find_map(|line| {
-                let mut fields = line.split_whitespace();
-                if fields.next()? != "MemAvailable:" {
-                    return None;
-                }
-                fields
-                    .next()?
-                    .parse::<u64>()
-                    .ok()
-                    .map(|kibibytes| kibibytes.saturating_mul(1024))
-            })
-        });
-    let cgroup = current_cgroup_available_bytes();
-    match (host, cgroup) {
-        (Some(host), Some(cgroup)) => Some(host.min(cgroup)),
-        (Some(host), None) => Some(host),
-        (None, Some(cgroup)) => Some(cgroup),
-        (None, None) => None,
-    }
-}
-
-fn current_cgroup_available_bytes() -> Option<u64> {
-    let membership = std::fs::read_to_string("/proc/self/cgroup").ok()?;
-    let relative = membership
-        .lines()
-        .find_map(|line| line.strip_prefix("0::"))?
-        .trim_start_matches('/');
-    let directory = Path::new("/sys/fs/cgroup").join(relative);
-    let maximum = std::fs::read_to_string(directory.join("memory.max"))
-        .ok()?
-        .trim()
-        .parse::<u64>()
-        .ok()?;
-    let current = std::fs::read_to_string(directory.join("memory.current"))
-        .ok()?
-        .trim()
-        .parse::<u64>()
-        .ok()?;
-    Some(maximum.saturating_sub(current))
 }
 
 fn run_task(task: &SpecTask) -> Result<Vec<exec::CompetencyResult>> {

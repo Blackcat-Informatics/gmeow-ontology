@@ -41,18 +41,18 @@
 separate regeneration step to perform first; performing one runs the whole
 pipeline twice and queues the machine behind you.
 
-The PurRDF manifests select the released registry requirement (`purrdf = "=5"`), and no
-`purrdf*` requirement or locked package may admit a release below major 3
-(`PURRDF_MAJOR_FLOOR`).
-The partial requirement `=5` admits stable releases throughout major 5. The three
-lockfiles select registry release `5.1.1`. JSON source-input macro expansion is a
-separate reviewed capability for `purrdf-lex` `5.1.1`, recorded by `REVIEWED_REGISTRY_VERSION` in
-`crates/build-inputs/src/json_macros.rs`. A lockfile bump beyond that release must
-review the macro protocol and update that capability boundary alongside ordinary
-dependency and consumer qualification; a matching Cargo requirement alone does not
-authorize source-input expansion.
-`Cargo.lock` selects the concrete version and source: a checksum identifies a
-registry package, while an exact commit identifies a Git dependency. The detached
+The workspace and fuzz manifests select an exact commit from the official
+PurRDF Git repository. The version requirement `=5` admits stable releases
+throughout major 5. Every PurRDF requirement and locked package must meet
+the major version floor in `PURRDF_MAJOR_FLOOR`.
+
+JSON source-input macro expansion requires a verified owner. For Git sources,
+the declared revision of `purrdf-lex` must match the locked revision and the
+native substrate. Registry sources require a checksum and the reviewed version
+in `REVIEWED_REGISTRY_VERSION` in `crates/build-inputs/src/json_macros.rs`.
+Review the macro protocol when changing the substrate.
+
+`Cargo.lock` selects the concrete version and source. The detached
 fuzz and CLIF workspaces commit their own lockfiles. `make maint-pin-purrdf`
 resolves the authored dependency requirements in all three. The fuzz workspace resolves every
 PurRDF package it selects to the same identity in the production lockfile.
@@ -60,10 +60,12 @@ Production-only components need not be linked into fuzzers; a fuzz-only componen
 or any version, source or checksum drift is rejected. `make fuzz-substrate-check` verifies that
 agreement read-only before `make fuzz-smoke` starts. Browser engines retain
 mandatory stamps and parity witnesses for the exact root-lockfile substrate.
-`make maint-bump-purrdf VERSION=...` updates the root and fuzz lockfiles within the authored
-requirements, then runs `make maint-refresh-wasm-assets`: prepare all six browser
-engines and their stamps, run one full `make check` to produce and gate the current
-bundle, and run all six Node parity lanes against it. This order avoids asking a
+After changing a Git revision, run `make maint-pin-purrdf` and then
+`make maint-refresh-wasm-assets`. For a registry selection,
+`make maint-bump-purrdf VERSION=...` updates the three lockfiles within the authored
+requirements and invokes the same asset refresh. The refresh prepares all six browser
+engines and their stamps, runs one full `make check` to produce and gate the current
+bundle, and runs all six Node parity lanes against it. This order avoids asking a
 new validator to accept a stale bundle before its corrected producer can run.
 `maint-prepare-wasm-assets` is only that workflow's explicit preparation boundary;
 its digest records identify candidate bytes and do not claim parity acceptance.
@@ -269,12 +271,9 @@ sole enforcer.**
 **The rule.** At most one GMEOW gate runs on the host at a time, across every
 user and every worktree. There is deliberately no override.
 
-**Why there is no override.** A gate takes every CPU on the box by design, so
-two concurrent gates are slower *in aggregate* than two serialised ones. Worse,
-a CPU-starved gate goes red on **timing** rather than on **content**, which
-teaches people to re-run reds instead of reading them. On a shared machine the
-lock *is* the queue; an escape hatch is simply a way for one worktree to take
-the host from everybody else.
+**Why there is no override.** Each gate can use the full capacity visible
+to its processes. Independent gates would compete for the same memory,
+CPU time and build directories. The lock serializes gates across worktrees.
 
 **The case (the hatch).** An override env var, `GMEOW_TASK_HOST_LOCK`, existed
 and was documented "for CI runners or tests that want a scoped lock instead of
@@ -561,14 +560,18 @@ blank-node scope.
 
 **The rule.** A `make check` task depends on `sync` **if and only if** it reads
 a `generated/` artifact, and every such edge carries a comment naming the exact
-read. A task that reads only authored sources starts in wave 0, concurrently
-with the producer. The doctrine is stated in the module documentation of
+read. A task that reads only authored sources is eligible in wave 0 alongside
+the producer. The gate considers ready tasks in declaration order, starting
+with `sync`, and applies the [CPU and memory limits](PIPELINE_SPINE.md)
+before starting each group of tasks. Smaller tasks can run while a larger
+task waits for headroom. `--explain` reports the CPU ceiling and observed
+memory alongside the dependency waves. The doctrine is stated in the module documentation of
 `crates/xtask/src/main.rs` and enforced by its `ROOT` / `AFTER_SYNC` constants
 and their tests.
 
 **The case (edges that bought nothing).** Every task depended on `sync` whether
 or not it read `generated/` (commit `6bb22778d`). Three gate tasks were verified
-to read authored sources only and now start in wave 0 alongside `sync` itself:
+to read authored sources only and can start in wave 0 alongside `sync` itself:
 `check-lint` (pre-commit hygiene over the git-tracked tree, and `/generated/` is
 gitignored in full, so no hook can see a generated artifact), `crate-check`
 (scans `crates/`, `slices/`, `dsl/`) and `i18n-lint` (walks slices' `.po` files
@@ -589,7 +592,7 @@ is a false claim about the build, and P11 applies to it.**
 
 **Corollary.** Splitting a node that declares itself serial is part of the same
 rule. The explicit fixture producer and `rust-build` both depend on sync and
-run concurrently; nextest waits for both.
+can run concurrently when capacity permits. Nextest waits for both.
 Clippy and doctests remain independent siblings, while carrier/coherence proofs
 run inside the one nextest inventory. `rust-gate` survives as an aggregate alias
 because `AGENTS.md` references it, but the gate no longer runs it, so nothing
@@ -975,8 +978,8 @@ first cut made the pinned `gmeow:expectedSourceShape` OPTIONAL, and let an
 unpinned cell fall back to "no OTHER shape raised a finding carrying the expected
 code". On a generic component that reading asserts almost nothing:
 `shacl.MinCountConstraintComponent` and `shacl.SPARQLConstraintComponent` are each
-raised by dozens of shapes, so every violating shape answered "yes, I am one of
-them" and the intruder set came back empty. 151 of the 175 declaring cells were
+raised by dozens of shapes, so a code alone cannot distinguish their findings.
+151 of the 175 declaring cells were
 unpinned, and the branch's own mutation test only exercised the PINNED path, so
 nothing measured the fallback. Measuring it found 30 declaring cells that were
 tripping two or three distinct laws and passing anyway. The pin is therefore
@@ -1078,7 +1081,7 @@ false claim (P11); one with no boundary record at all is worse.**
    entry proving it still runs on every PR.
 2. **Name the read.** If it depends on `sync`, put it in `AFTER_SYNC` with a
    comment naming the **exact** `generated/` path and the function that reads it.
-   If it reads only authored sources, it is `ROOT` and starts in wave 0. Verify
+   If it reads only authored sources, it is `ROOT` and eligible in wave 0. Verify
    by reading the code, not the existing comment (P5).
 3. **Does it recompute a whole-corpus result the pipeline already produced?** If
    so, read the record — but only after proving losslessness (P9), key

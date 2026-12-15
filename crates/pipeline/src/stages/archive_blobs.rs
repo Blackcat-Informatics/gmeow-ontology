@@ -240,7 +240,7 @@ const ARCHIVE_REPS: [&str; 11] = [
 /// The six PRODUCER PRODUCTS the fold reads archive members off, each an in-memory
 /// artifact map keyed by logical path. Grouped into named fields (like
 /// [`ShapeSurfaces`]) for a reason that is sharper here than anywhere else in this
-/// module: all six have the SAME type, `&BTreeMap<String, Vec<u8>>`, so as positional
+/// module: all six have the SAME type, a map of borrowed paths and bytes, so as positional
 /// parameters a transposition would compile silently and fold one producer's output
 /// into another's archive.
 ///
@@ -250,19 +250,19 @@ const ARCHIVE_REPS: [&str; 11] = [
 pub(crate) struct ProductArtifacts<'a> {
     /// `stage-compile-logic` — the compiled logic/DL axiom surface plus the
     /// validation/procedural shape surfaces.
-    pub(crate) axioms: &'a BTreeMap<String, Vec<u8>>,
+    pub(crate) axioms: &'a BTreeMap<&'a str, &'a [u8]>,
     /// `stage-mappings` — the SSSOM lift maps, the generated SPARQL surface, and the
     /// other `generated/projections/lang/**` deliverables.
-    pub(crate) mappings: &'a BTreeMap<String, Vec<u8>>,
+    pub(crate) mappings: &'a BTreeMap<&'a str, &'a [u8]>,
     /// `stage-native-codebook` — the final GMN codebook artifact, with one producer.
-    pub(crate) native_codebook: &'a BTreeMap<String, Vec<u8>>,
+    pub(crate) native_codebook: &'a BTreeMap<&'a str, &'a [u8]>,
     /// `stage-export-glossary` — the two NON-RDF terminology surfaces that complete the
     /// `lang:` family (its `.vartrans.ttl` sibling is RDF and rides a named graph).
-    pub(crate) glossary: &'a BTreeMap<String, Vec<u8>>,
+    pub(crate) glossary: &'a BTreeMap<&'a str, &'a [u8]>,
     /// `stage-export-pydantic` — the generated Pydantic model package.
-    pub(crate) models_python: &'a BTreeMap<String, Vec<u8>>,
+    pub(crate) models_python: &'a BTreeMap<&'a str, &'a [u8]>,
     /// `stage-statements` — the statement layer's two committed byte projections.
-    pub(crate) statements: &'a BTreeMap<String, Vec<u8>>,
+    pub(crate) statements: &'a BTreeMap<&'a str, &'a [u8]>,
 }
 
 /// THIS run's three generated SHACL shape surfaces, folded into REP_SHAPES from the
@@ -348,7 +348,7 @@ pub(crate) fn build_archive_blobs(
         "generated/queries/",
         ".projection.json",
     ));
-    queries.sort_by(|a, b| a.0.cmp(&b.0));
+    queries.sort_by_key(|row| row.0);
     // Fail closed, mirroring the mappings guard above: an empty match means the
     // stage-mappings product keyed its `.rq` under an unexpected prefix (or emitted
     // none), which would silently fold an EMPTY queries archive. A missing required
@@ -363,23 +363,11 @@ pub(crate) fn build_archive_blobs(
     // filename, taken from the in-memory stage product so the bundle never lags the
     // committed files by a regenerate. Bare-filename member names
     // (`gmeow.schema.json` / `gmeow.openapi.json`), so the fold is stable.
-    let schemas = vec![
-        (
-            "gmeow.schema.json".to_string(),
-            schema_surfaces.schema.to_vec(),
-        ),
-        (
-            "gmeow.openapi.json".to_string(),
-            schema_surfaces.openapi.to_vec(),
-        ),
-        (
-            "card.schema.json".to_string(),
-            schema_surfaces.card.to_vec(),
-        ),
-        (
-            "validate-finding.schema.json".to_string(),
-            schema_surfaces.finding.to_vec(),
-        ),
+    let schemas = [
+        ("gmeow.schema.json", schema_surfaces.schema),
+        ("gmeow.openapi.json", schema_surfaces.openapi),
+        ("card.schema.json", schema_surfaces.card),
+        ("validate-finding.schema.json", schema_surfaces.finding),
     ];
     // cells: equivalences + projections + slice mappings, member = repo-relative path.
     let mut cells: Vec<(String, Vec<u8>)> = Vec::new();
@@ -444,11 +432,11 @@ pub(crate) fn build_archive_blobs(
     for (rel, fresh_bytes) in [
         (
             crate::stages::compile_logic::VALIDATION_SHAPES_TTL_PATH,
-            validation_shapes.as_slice(),
+            *validation_shapes,
         ),
         (
             crate::stages::compile_logic::PROCEDURAL_CONSTRAINTS_PATH,
-            procedural_constraints.as_slice(),
+            *procedural_constraints,
         ),
         (
             crate::stages::result_shapes::RESULT_SHAPES_PATH,
@@ -475,30 +463,30 @@ pub(crate) fn build_archive_blobs(
     // a single regenerate folds the fresh projections — the committed files are not
     // flushed until the post-run reconcile returns. Each MUST exist (no-optionality,
     // fail-closed): a partial archive would silently break the consumer.
-    let mut axioms: Vec<(String, Vec<u8>)> = Vec::with_capacity(AXIOM_FILES.len());
+    let mut axioms = Vec::with_capacity(AXIOM_FILES.len());
     for rel in AXIOM_FILES {
         let bytes = axiom_artifacts.get(rel).ok_or_else(|| {
             stage_err(&format!(
                 "missing axiom artifact {rel} in the stage-compile-logic product (fail-closed)"
             ))
         })?;
-        axioms.push((rel.to_string(), bytes.clone()));
+        axioms.push((rel, *bytes));
     }
-    axioms.sort_by(|a, b| a.0.cmp(&b.0));
+    axioms.sort_by_key(|row| row.0);
     // models-python: the generated Pydantic package, member = package-relative path
     // (`gmeow_models/...`, the on-disk `packages/python/` prefix stripped). Sourced
     // from THIS run's stage-export-pydantic product so the bundle blob, the on-disk
     // wheel source tree, and `gmeow export-docs --format pydantic` are the SAME bytes
     // (four-way identity). Fail closed: an empty package would silently ship a bundle
     // without the documentation surface.
-    let mut models_python: Vec<(String, Vec<u8>)> = models_python_artifacts
+    let mut models_python: Vec<_> = models_python_artifacts
         .iter()
         .filter_map(|(path, bytes)| {
             path.strip_prefix(crate::stages::pydantic::PACKAGE_DISK_PREFIX)
-                .map(|member| (member.to_string(), bytes.clone()))
+                .map(|member| (member, *bytes))
         })
         .collect();
-    models_python.sort_by(|a, b| a.0.cmp(&b.0));
+    models_python.sort_by_key(|row| row.0);
     if models_python.is_empty() {
         return Err(stage_err(
             "no packages/python/gmeow_models/* artifacts in the stage-export-pydantic product — \
@@ -533,7 +521,7 @@ pub(crate) fn build_archive_blobs(
         ));
     }
     for member in LANG_GLOSSARY_MEMBERS {
-        if !lang_projections.iter().any(|(path, _)| path == member) {
+        if !lang_projections.iter().any(|(path, _)| *path == member) {
             return Err(stage_err(&format!(
                 "missing {member} in the stage-export-glossary product — the lang-projections \
                  archive would fold without the terminology surface it primes (fail-closed)"
@@ -545,29 +533,23 @@ pub(crate) fn build_archive_blobs(
     // ran ONCE, in that stage). Each MUST exist (no-optionality, fail-closed): a partial
     // archive would both break the superset gate's reconstruction of a committed path and
     // leave the rep carrying a truncated population.
-    let mut statements: Vec<(String, Vec<u8>)> = Vec::with_capacity(STATEMENT_FILES.len());
+    let mut statements = Vec::with_capacity(STATEMENT_FILES.len());
     for rel in STATEMENT_FILES {
         let bytes = statement_artifacts.get(rel).ok_or_else(|| {
             stage_err(&format!(
                 "missing statement artifact {rel} in the stage-statements product (fail-closed)"
             ))
         })?;
-        statements.push((rel.to_string(), bytes.clone()));
+        statements.push((rel, *bytes));
     }
-    statements.sort_by(|a, b| a.0.cmp(&b.0));
+    statements.sort_by_key(|row| row.0);
     // yaml-ld: the claim corpus's JSON-LD-star + YAML-LD-star surface, member = bare
     // filename, rendered ONCE by stage-statements off the frozen statement dataset and
     // only TARRED here. See [`REP_YAMLLD`] for why the members are the claim corpus
     // rather than the whole carrier.
-    let claim_serializations = vec![
-        (
-            YAMLLD_JSONLD_MEMBER.to_string(),
-            claim_serializations.jsonld.to_vec(),
-        ),
-        (
-            YAMLLD_YAMLLD_MEMBER.to_string(),
-            claim_serializations.yamlld.to_vec(),
-        ),
+    let claim_serializations = [
+        (YAMLLD_JSONLD_MEMBER, claim_serializations.jsonld),
+        (YAMLLD_YAMLLD_MEMBER, claim_serializations.yamlld),
     ];
     // Fail closed, mirroring every other product-sourced archive above: an EMPTY
     // serialization means stage-statements rendered nothing, which would fold an archive
@@ -613,11 +595,11 @@ pub(crate) fn build_archive_blobs(
 ///
 /// # Errors
 /// Rejects a missing native codebook or a second producer claiming its logical path.
-pub(crate) fn lang_projection_members(
-    mappings_artifacts: &BTreeMap<String, Vec<u8>>,
-    glossary_artifacts: &BTreeMap<String, Vec<u8>>,
-    native_codebook_artifacts: &BTreeMap<String, Vec<u8>>,
-) -> Result<Vec<(String, Vec<u8>)>, gmeow_errors::Diag> {
+pub(crate) fn lang_projection_members<'a>(
+    mappings_artifacts: &BTreeMap<&'a str, &'a [u8]>,
+    glossary_artifacts: &BTreeMap<&'a str, &'a [u8]>,
+    native_codebook_artifacts: &BTreeMap<&'a str, &'a [u8]>,
+) -> Result<Vec<(&'a str, &'a [u8])>, gmeow_errors::Diag> {
     let path = crate::stages::mappings::native_codebook::CHANNEL;
     let codebook = native_codebook_artifacts.get(path).ok_or_else(|| {
         stage_err(&format!(
@@ -629,14 +611,14 @@ pub(crate) fn lang_projection_members(
             "duplicate producer for native codebook artifact {path}"
         )));
     }
-    let mut out: Vec<(String, Vec<u8>)> = mappings_artifacts
+    let mut out: Vec<_> = mappings_artifacts
         .iter()
         .chain(glossary_artifacts.iter())
         .filter(|(path, _)| is_lang_projection_member(path))
-        .map(|(path, bytes)| (path.clone(), bytes.clone()))
+        .map(|(path, bytes)| (*path, *bytes))
         .collect();
-    out.push((path.to_owned(), codebook.clone()));
-    out.sort_by(|a, b| a.0.cmp(&b.0));
+    out.push((path, *codebook));
+    out.sort_by_key(|row| row.0);
     Ok(out)
 }
 
@@ -645,20 +627,20 @@ pub(crate) fn lang_projection_members(
 /// `suffix`, keyed by bare filename, sorted. Used for the mappings/queries archives so
 /// the bundle carries THIS run's freshly-compiled surfaces rather than the stale
 /// committed files (which are not flushed to disk until the post-run reconcile returns).
-fn members_basename_from_artifacts(
-    artifacts: &BTreeMap<String, Vec<u8>>,
+fn members_basename_from_artifacts<'a>(
+    artifacts: &BTreeMap<&'a str, &'a [u8]>,
     dir: &str,
     suffix: &str,
-) -> Vec<(String, Vec<u8>)> {
-    let mut out: Vec<(String, Vec<u8>)> = artifacts
+) -> Vec<(&'a str, &'a [u8])> {
+    let mut out: Vec<_> = artifacts
         .iter()
         .filter(|(path, _)| path.starts_with(dir) && path.ends_with(suffix))
         .map(|(path, bytes)| {
-            let name = path.rsplit('/').next().unwrap_or(path).to_string();
-            (name, bytes.clone())
+            let name = path.rsplit('/').next().unwrap_or(path);
+            (name, *bytes)
         })
         .collect();
-    out.sort_by(|a, b| a.0.cmp(&b.0));
+    out.sort_by_key(|row| row.0);
     out
 }
 
@@ -847,6 +829,9 @@ impl Default for ArchiveBlobsStage {
 }
 
 impl Stage for ArchiveBlobsStage {
+    fn resources(&self) -> &[String] {
+        &*crate::node::MATERIALIZATION_RESOURCES
+    }
     fn id(&self) -> &str {
         STAGE_ID
     }
@@ -908,34 +893,30 @@ pub(crate) fn fold_archive_blobs(
     let schema_json = upstream
         .get("stage-export-json-schema")
         .and_then(|p| p.artifact(crate::stages::json_schema::JSON_SCHEMA_PATH))
-        .ok_or_else(|| stage_err("missing stage-export-json-schema gmeow.schema.json artifact"))?
-        .to_vec();
+        .ok_or_else(|| stage_err("missing stage-export-json-schema gmeow.schema.json artifact"))?;
     let openapi_json = upstream
         .get("stage-export-json-schema")
         .and_then(|p| p.artifact(crate::stages::json_schema::OPENAPI_PATH))
-        .ok_or_else(|| stage_err("missing stage-export-json-schema gmeow.openapi.json artifact"))?
-        .to_vec();
+        .ok_or_else(|| stage_err("missing stage-export-json-schema gmeow.openapi.json artifact"))?;
     // THIS run's two hand-authored self-describing schemas (the term `Card` shape +
     // the `validate_local` envelope shape), from the SAME product so they never lag a
     // regenerate — folded into REP_SCHEMAS alongside the SHACL-derived pair.
     let card_schema_json = upstream
         .get("stage-export-json-schema")
         .and_then(|p| p.artifact(crate::stages::json_schema::CARD_SCHEMA_PATH))
-        .ok_or_else(|| stage_err("missing stage-export-json-schema card.schema.json artifact"))?
-        .to_vec();
+        .ok_or_else(|| stage_err("missing stage-export-json-schema card.schema.json artifact"))?;
     let finding_schema_json = upstream
         .get("stage-export-json-schema")
         .and_then(|p| p.artifact(crate::stages::json_schema::FINDING_SCHEMA_PATH))
         .ok_or_else(|| {
             stage_err("missing stage-export-json-schema validate-finding.schema.json artifact")
-        })?
-        .to_vec();
+        })?;
     // THIS run's compiled axiom surface (REP_AXIOMS), from the stage-compile-logic
     // product so it never lags a regenerate.
     let compile_artifacts = upstream
         .get("stage-compile-logic")
         .ok_or_else(|| stage_err("missing stage-compile-logic product"))?
-        .artifacts();
+        .artifact_refs()?;
     // THIS run's compiled SSSOM surface (REP_MAPPINGS), from the stage-mappings product
     // so the archive never lags a mapping-source edit: the committed generated/mappings/
     // files are not flushed until the reconcile returns, so reading them from disk here
@@ -944,7 +925,7 @@ pub(crate) fn fold_archive_blobs(
     let mut mappings_artifacts = upstream
         .get("stage-mappings")
         .ok_or_else(|| stage_err("missing stage-mappings product"))?
-        .artifacts();
+        .artifact_refs()?;
     if members_basename_from_artifacts(&mappings_artifacts, "generated/queries/", ".rq").is_empty()
     {
         return Err(stage_err(
@@ -956,15 +937,15 @@ pub(crate) fn fold_archive_blobs(
     let math_product = upstream
         .get("stage-math-producers")
         .ok_or_else(|| stage_err("missing stage-math-producers query product"))?;
-    for (name, _) in gmeow_math::projection::COMPETENCY_QUERIES {
-        let path = format!("generated/queries/math-{name}");
+    let math_paths: Vec<_> = gmeow_math::projection::COMPETENCY_QUERIES
+        .iter()
+        .map(|(name, _)| format!("generated/queries/math-{name}"))
+        .collect();
+    for path in &math_paths {
         let bytes = math_product
-            .artifact(&path)
+            .artifact(path)
             .ok_or_else(|| stage_err(&format!("missing mathematical competency {path}")))?;
-        if mappings_artifacts
-            .insert(path.clone(), bytes.to_vec())
-            .is_some()
-        {
+        if mappings_artifacts.insert(path, bytes).is_some() {
             return Err(stage_err(&format!("duplicate generated query {path}")));
         }
     }
@@ -976,11 +957,11 @@ pub(crate) fn fold_archive_blobs(
     let glossary_artifacts = upstream
         .get("stage-export-glossary")
         .ok_or_else(|| stage_err("missing stage-export-glossary product"))?
-        .artifacts();
+        .artifact_refs()?;
     let native_codebook_artifacts = upstream
         .get(crate::stages::mappings::native_codebook::STAGE_ID)
         .ok_or_else(|| stage_err("missing stage-native-codebook product"))?
-        .artifacts();
+        .artifact_refs()?;
     // THIS run's generated shape surfaces (REP_SHAPES members), from the producing
     // export leaves' products so the archive never lags a competency/frame edit:
     // the committed generated/shapes/*.ttl are projected back from the bundle by the
@@ -989,13 +970,13 @@ pub(crate) fn fold_archive_blobs(
     let result_shapes_ttl = upstream
         .get("stage-export-result-shapes")
         .and_then(|p| p.artifact(crate::stages::result_shapes::RESULT_SHAPES_PATH))
-        .ok_or_else(|| stage_err("missing stage-export-result-shapes result-shapes.ttl artifact"))?
-        .to_vec();
+        .ok_or_else(|| {
+            stage_err("missing stage-export-result-shapes result-shapes.ttl artifact")
+        })?;
     let frame_shapes_ttl = upstream
         .get("stage-export-frame-shapes")
         .and_then(|p| p.artifact(crate::stages::frame_shapes::FRAME_SHAPES_PATH))
-        .ok_or_else(|| stage_err("missing stage-export-frame-shapes frame-shapes.ttl artifact"))?
-        .to_vec();
+        .ok_or_else(|| stage_err("missing stage-export-frame-shapes frame-shapes.ttl artifact"))?;
     // THIS run's constraint-shapes surface (the SHACL projection of the logic: FOL axioms),
     // folded into REP_SHAPES from the fresh product for the SAME reason as result/frame
     // shapes: the committed generated/shapes/constraint-shapes.ttl is projected back from the
@@ -1006,8 +987,7 @@ pub(crate) fn fold_archive_blobs(
         .and_then(|p| p.artifact(crate::stages::constraint_shapes::CONSTRAINT_SHAPES_PATH))
         .ok_or_else(|| {
             stage_err("missing stage-export-constraint-shapes constraint-shapes.ttl artifact")
-        })?
-        .to_vec();
+        })?;
     // THIS run's freshly-rendered Pydantic model package (REP_MODELS_PYTHON),
     // sourced from the stage-export-pydantic product so the bundle blob never lags a
     // regenerate: the committed packages/python/gmeow_models/* are not flushed until
@@ -1015,7 +995,7 @@ pub(crate) fn fold_archive_blobs(
     let models_python_artifacts = upstream
         .get("stage-export-pydantic")
         .ok_or_else(|| stage_err("missing stage-export-pydantic product"))?
-        .artifacts();
+        .artifact_refs()?;
     // THIS run's statement layer (REP_STATEMENTS and REP_YAMLLD alike), sourced from the
     // stage-statements product for the same reason every surface above is: the compile and
     // the render both ran ONCE in that stage. The two committed byte projections are not
@@ -1024,7 +1004,7 @@ pub(crate) fn fold_archive_blobs(
     let statement_artifacts = upstream
         .get("stage-statements")
         .ok_or_else(|| stage_err("missing stage-statements product"))?
-        .artifacts();
+        .artifact_refs()?;
     let claim_jsonld = upstream
         .get("stage-statements")
         .and_then(|p| p.artifact(crate::stages::statements::RDF12_JSONLD_PATH))
@@ -1033,8 +1013,7 @@ pub(crate) fn fold_archive_blobs(
                 "missing stage-statements JSON-LD-star projection of the statement layer \
                  (pipeline/statements/gmeow.rdf12.jsonld)",
             )
-        })?
-        .to_vec();
+        })?;
     let claim_yamlld = upstream
         .get("stage-statements")
         .and_then(|p| p.artifact(crate::stages::statements::RDF12_YAMLLD_PATH))
@@ -1043,15 +1022,14 @@ pub(crate) fn fold_archive_blobs(
                 "missing stage-statements YAML-LD-star projection of the statement layer \
                  (pipeline/statements/gmeow.rdf12.yamlld)",
             )
-        })?
-        .to_vec();
+        })?;
     build_archive_blobs(
         root,
         &SchemaSurfaces {
-            schema: &schema_json,
-            openapi: &openapi_json,
-            card: &card_schema_json,
-            finding: &finding_schema_json,
+            schema: schema_json,
+            openapi: openapi_json,
+            card: card_schema_json,
+            finding: finding_schema_json,
         },
         &ProductArtifacts {
             axioms: &compile_artifacts,
@@ -1062,13 +1040,13 @@ pub(crate) fn fold_archive_blobs(
             statements: &statement_artifacts,
         },
         &ShapeSurfaces {
-            result: &result_shapes_ttl,
-            frame: &frame_shapes_ttl,
-            constraint: &constraint_shapes_ttl,
+            result: result_shapes_ttl,
+            frame: frame_shapes_ttl,
+            constraint: constraint_shapes_ttl,
         },
         &ClaimSerializations {
-            jsonld: &claim_jsonld,
-            yamlld: &claim_yamlld,
+            jsonld: claim_jsonld,
+            yamlld: claim_yamlld,
         },
     )
 }

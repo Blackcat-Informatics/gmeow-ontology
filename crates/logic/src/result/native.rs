@@ -461,6 +461,21 @@ fn validate_modal_proofs(
         Proof(&'a str, NativeProofId),
         Contextual(&'a str, [u8; 32]),
     }
+    // Each validated ledger already requires ordinary premises to precede
+    // their conclusions. Only cross-world evidence needs a second proof order.
+    if families.iter().all(|ledger| {
+        ledger.contextual_receipts.is_empty()
+            && ledger.proofs.iter().all(|proof| {
+                matches!(
+                    proof.origin,
+                    NativeProofOrigin::Asserted { .. }
+                        | NativeProofOrigin::Intrinsic { .. }
+                        | NativeProofOrigin::Derived { .. }
+                )
+            })
+    }) {
+        return Ok(());
+    }
     let proofs: BTreeMap<_, _> = families
         .iter()
         .flat_map(|ledger| {

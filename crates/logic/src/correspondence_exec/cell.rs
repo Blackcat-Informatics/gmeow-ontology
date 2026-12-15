@@ -24,9 +24,9 @@ use super::atomic_lens::AtomicPropertyLens;
 use super::physical_plan::{program_digest, required_get, unique_correspondence};
 use super::stable_digest::StableDigest;
 use super::{
-    ATOMIC_SEED_OBJECT, ATOMIC_SEED_SUBJECT, CarrierAtoms, DischargeOutcome, PreparedRecoveryLegs,
-    RECOVERY_SEED_NS, SeedGraph, VIEW_PREDICATE, atomic_path, compare_graphs, comparison_marker,
-    discharge_cases, exec_error, is_reserved_recovery_iri,
+    ATOMIC_SEED_OBJECT, ATOMIC_SEED_SUBJECT, CarrierAtoms, DischargeOutcome, LawInput,
+    PreparedRecoveryLegs, RECOVERY_SEED_NS, SeedGraph, VIEW_PREDICATE, atomic_path, compare_graphs,
+    comparison_marker, discharge_cases, exec_error, is_reserved_recovery_iri,
 };
 
 /// The RDF carriers for one acquisition, independent prior and successive edits.
@@ -599,6 +599,30 @@ fn formula_receipts(
                 &carriers,
                 observation.outcome.clone(),
             ));
+            if scope.cell.morphism_class == MorphismClass::Isomorphism
+                && observation.outcome.verdict == DischargeVerdict::ObligationDischarged
+            {
+                // The formula replaces the source. Only a separately instantiated
+                // view supplies evidence for the inverse direction.
+                let edit = LawInput {
+                    identity: case.iri.clone(),
+                    dataset: observation.edited_view.dataset()?,
+                };
+                let inputs =
+                    BTreeMap::from([("edited-view".into(), carrier_digest(&edit.dataset)?)]);
+                let verdict = if inputs["edited-view"] == carriers["augmented-view"] {
+                    // A constant view supplies no independent edit.
+                    super::unknown()
+                } else {
+                    observation.formula.put_get(std::slice::from_ref(&edit))?
+                };
+                receipts.push(scope.receipt(
+                    CorrespondenceLaw::PutGet,
+                    &case.iri,
+                    &inputs,
+                    verdict,
+                ));
+            }
             Ok(observation.outcome)
         });
         (case.iri.clone(), result)

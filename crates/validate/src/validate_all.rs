@@ -1212,10 +1212,7 @@ fn deep_semantic_findings_dataset(
     // the SAME resolved policy and bundle hash, and attach it to the report metadata
     // (C2). The validate and release lanes share ONE certificate constructor.
     let bundle_hash = purrdf::gts::writer::digest_string(gts_bytes);
-    let axiom_hashes = gmeow_logic::certificate::per_graph_axiom_hashes(
-        dataset,
-        purrdf::gts::writer::digest_string,
-    );
+    let axiom_hashes = gmeow_logic::certificate::per_graph_axiom_hashes(dataset);
     // Compute genuine projection-loss codes from the static loss ledger — the same
     // computation the release lane uses, ensuring validate and release agree.
     let projection_loss_codes: BTreeSet<String> = PROJECTION_CODECS

@@ -42,6 +42,7 @@ pub mod turtle;
 pub use assemble::{
     BriefInputs, CHUNK, ShapeUnion, assemble_candidate_packet, assemble_packet, batch_count,
     batch_range, defined_terms, exemplar_tiers, load_shape_union, resolve_repo_root,
+    visit_slice_batches,
 };
 pub use knowledge_base::CandidatePacket;
 pub use model::{

@@ -87,7 +87,7 @@ fn coherence_certificate_surfaces_a_certificate_with_the_pinned_digests() {
     let axioms = dataset_of(
         "<https://e/A> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://e/B> <https://e/w> .\n",
     );
-    let axiom_hashes = per_graph_axiom_hashes(axioms.as_ref(), digest_string);
+    let axiom_hashes = per_graph_axiom_hashes(axioms.as_ref());
     assert!(!axiom_hashes.is_empty(), "the fixture pins ≥1 axiom digest");
     let bundle_hash = digest_string(b"bundle-identity-bytes");
 

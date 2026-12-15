@@ -108,6 +108,7 @@ fn emitted(cells: &[ProjectionCell]) -> Option<(Query, String)> {
             if let Some(leg) = lower_binding(
                 cell,
                 binding,
+                binding.lattice().1,
                 &mut index,
                 &HelperNames::for_binding(cell, binding),
             )
@@ -356,6 +357,7 @@ fn binding_residue_is_interned_once_and_unsupported_put_is_absent() {
     let recovery = lower_binding(
         &cell,
         &cell.bindings[0],
+        cell.bindings[0].lattice().1,
         &mut 0,
         &HelperNames::for_binding(&cell, &cell.bindings[0]),
     )

@@ -66,6 +66,10 @@ struct SnapshotStage {
 }
 
 impl Stage for SnapshotStage {
+    fn resources(&self) -> &[String] {
+        &self.spec.resources
+    }
+
     fn id(&self) -> &str {
         &self.spec.id
     }
@@ -205,6 +209,9 @@ fn run_parallel_snapshot(
     });
     let snapshot_inputs = ["a-exclusive", "b-shared", "c-later-reader", "d-retained"];
     let mut snapshot = spec("stage-snapshot", &snapshot_inputs);
+    snapshot.resources = vec!["urn:fixture:materialization".to_owned()];
+    let mut deferred = spec("deferred", &["stage-sibling"]);
+    deferred.resources.clone_from(&snapshot.resources);
     snapshot.cache_disposition = CachePolicy::Recompute;
     snapshot.attaches_graphs = [UNREAD_HANDLE, USED_HANDLE].map(str::to_owned).to_vec();
     for input in snapshot_inputs {
@@ -241,7 +248,7 @@ fn run_parallel_snapshot(
             snapshot,
             sibling,
             after_sibling,
-            spec("deferred", &["stage-sibling"]),
+            deferred,
             sink,
         ],
     };
@@ -279,7 +286,7 @@ fn run_parallel_snapshot(
 /// Snapshot releases exclusive inputs and unread output handles before hashing.
 /// Pending readers and explicitly retained products keep their payloads, and
 /// the receipt commits both handles. A sibling stage publishes while the snapshot
-/// product is hashed.
+/// product is hashed. A competing materialization waits for final publication.
 #[test]
 fn snapshot_handoff_keeps_sibling_publication_live() {
     let result = run_parallel_snapshot(false, false).expect("parallel snapshot publishes");
@@ -322,6 +329,7 @@ fn snapshot_handoff_keeps_sibling_publication_live() {
             .is_none()
     );
     assert!(boundary("after-sibling", MemoryEvent::Dispatch) < snapshot);
+    assert!(snapshot < boundary("deferred", MemoryEvent::Dispatch));
     assert!(snapshot < boundary("b-shared", MemoryEvent::Release));
     assert!(digest_start < boundary("c-later-reader", MemoryEvent::Release));
     assert!(snapshot < boundary("sink", MemoryEvent::Dispatch));

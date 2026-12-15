@@ -92,10 +92,7 @@ pub struct CorrespondenceArtifacts {
         String,
         gmeow_logic_compile::projections::profile_program::ProjectionProfileProgram,
     >,
-    /// `<profile>.put.rq` → SPARQL CONSTRUCT (the inverse ingest leg). ml-schema authors
-    /// the ingest-claim terms today, so the map carries one entry; the emitter is the sole
-    /// authority for the set, so the write loop and parity gates derive their count from
-    /// this map's length.
+    /// `<profile>.put.rq` → inverse SPARQL CONSTRUCT for recovery or ingest claims.
     pub sparql_put: BTreeMap<String, String>,
     /// The `gmeow-affect.emotionml.xml` document — the many-to-one EmotionML XML lowering
     /// of the affect category + dimension vocabularies. Its loss-ledger row (the collapse
@@ -286,9 +283,6 @@ pub fn lower_all(
         edoal: edoal.alignments,
         sparql: sparql.queries,
         projection_profiles: sparql.profiles.clone(),
-        // The inverse ingest leg rides on the same lowering; ml-schema authors the
-        // ingest-claim terms today, so the map carries one entry now and grows automatically
-        // as more slices author claims; the map is the sole authority for the `.put.rq` set.
         sparql_put: sparql.put_queries,
         emotionml: emotionml.document,
         ledger,
@@ -300,80 +294,6 @@ pub fn lower_all(
         sparql_legs: sparql.legs,
         correspondence_bindings: lookup.binding_keys().clone(),
     })
-}
-
-/// The discharged-`logic:SectionLaw` cell IRIs computed directly from in-memory cell TTLs + the
-/// ontology N-Triples — the string-fed twin of the mappings stage's
-/// `discharge_correspondence_laws`
-/// (crate::stages::mappings). It reuses the SAME `transpile_correspondences_indexed` +
-/// [`sparql::lower_sparql`] + [`crate::correspondence_law::discharge_algebra_laws`] pipeline, so it yields
-/// the identical bounded verdict set the bundle folds into `graph/correspondence-laws` — never a
-/// second copy of the discharge algorithm.
-///
-/// This exists for callers that supply the projection cells and ontology, but not
-/// the folded verdict graph, so they can recompute the SAME verdicts rather than
-/// hard-failing for want of the folded set. The native `gmeow` / `gmeow-dev`
-/// up-projection path consumes the FOLDED verdict from the bundle
-/// ([`crate::projections::discharged_section_cells_from_bundle`]) instead.
-pub fn discharged_section_cells_from_cells(
-    projection_ttls: &[String],
-    ontology_nt: &str,
-    owned_sources: &[gmeow_logic_compile::projections::grounding_catalog::OwnedGroundingSource],
-) -> gmeow_errors::Result<std::collections::BTreeSet<String>> {
-    use gmeow_logic_compile::ir::{CorrespondenceLaw, DischargeVerdict};
-
-    let up = |message: String| gmeow_errors::Diag::of_kind(crate::error::UpProjection { message });
-    let mut dsl_b = RdfDatasetBuilder::new();
-    for ttl in projection_ttls {
-        let ds = parse_dataset(ttl.as_bytes(), NativeRdfFormat::Turtle.media_type(), None)
-            .map_err(|e| up(format!("parse projection cell: {e}")))?;
-        dsl_b.push_dataset(&ds)?;
-    }
-    let dsl = dsl_b.freeze().map_err(|e| up(e.to_string()))?;
-    let onto = parse_dataset(ontology_nt.as_bytes(), "application/n-triples", None)
-        .map_err(|e| up(format!("parse ontology: {e}")))?;
-    let dsl_view = DslView::new(&dsl);
-    let onto_view = DslView::new(&onto);
-    let (correspondences, lookup) =
-        transpile_correspondences_indexed(&dsl_view, &onto_view, owned_sources)
-            .map_err(|e| up(e.to_string()))?;
-    let sparql = sparql::lower_sparql(
-        &onto_view,
-        &lookup,
-        gmeow_logic_compile::projections::get_leg::PROFILES,
-    )
-    .map_err(|e| up(e.to_string()))?;
-    let bindings = lookup.binding_keys();
-
-    let mut cells = std::collections::BTreeSet::new();
-    for corr in &correspondences.correspondences {
-        let (Some(binding_key), Some(cell_iri)) =
-            (bindings.get(&corr.iri), corr.get_leg.as_deref())
-        else {
-            continue;
-        };
-        let legs = sparql.legs.get(binding_key).ok_or_else(|| {
-            up(format!(
-                "correspondence <{}> is missing its native binding legs",
-                corr.iri
-            ))
-        })?;
-        let Some(put) = &legs.put else {
-            continue;
-        };
-        for claim in crate::correspondence_law::discharge_algebra_laws(
-            legs.get.clone(),
-            put.clone(),
-            corr.morphism_class,
-        )? {
-            if claim.law == CorrespondenceLaw::SectionLaw
-                && claim.verdict == DischargeVerdict::ObligationDischarged
-            {
-                cells.insert(cell_iri.to_owned());
-            }
-        }
-    }
-    Ok(cells)
 }
 
 /// Compute the EmotionML worked-`<emotion>` envelope's values by projecting the canonical

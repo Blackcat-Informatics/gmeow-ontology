@@ -145,8 +145,8 @@ pub const PRODUCER_COMPILATION_CONTRACT: &str = env!("GMEOW_PRODUCER_COMPILATION
 pub const BUILD_FEATURES: &str = env!("GMEOW_BUILD_FEATURES");
 
 /// One typed upstream input row. `entity = None` means the producer's whole product;
-/// `Some(iri)` means precisely that declared dataflow entity. Keeping the producer and
-/// marker beside the digest prevents swapped equal-looking inputs from colliding.
+/// `Some(iri)` identifies a graph and `Some("artifact/<path>")` a named byte artifact.
+/// The producer and marker prevent swapped equal-looking inputs from colliding.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub struct StageInputDigest {
     pub producer: String,
@@ -1447,15 +1447,18 @@ impl CachedBundle {
 
         // dataset → deterministic packed IR. This retains the complete RDF 1.2
         // value and its query indexes without serializing through RDF text.
-        let dataset_pack = PackBuilder::build_bytes(
-            bundle.dataset(),
-            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
-        )
-        .map_err(|e| {
-            gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
-                "cache: pack bundle dataset: {e}"
-            )))
-        })?;
+        let dataset_pack =
+            crate::node::measure_stage_phase(&product.stage_id, "pack-cache-dataset", || {
+                PackBuilder::build_bytes(
+                    bundle.dataset(),
+                    &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
+                )
+            })
+            .map_err(|e| {
+                gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
+                    "cache: pack bundle dataset: {e}"
+                )))
+            })?;
 
         let lookaside = CachedLookaside::from_lookaside(bundle.lookaside())?;
 
@@ -1528,6 +1531,7 @@ impl CachedBundle {
                 &backing,
                 crate::bundle::bundle_artifact(bundle, crate::stages::reason::NATIVE_RECEIPT_PATH),
             )?;
+            drop(backing);
             let arm = handle_arm_tag(&entry.payload);
             let payload_digest = handle_payload_digest(&entry.payload);
             let encoded = encode_handle(&entry.payload)?;
@@ -2099,7 +2103,10 @@ impl PipelineCache {
         selection: &ReceiptOutputSelection,
         product: &StageProduct,
     ) -> Result<StageReceipt, gmeow_errors::Diag> {
-        let manifest = CachedBundle::from_product(product, selection)?;
+        let manifest =
+            crate::node::measure_stage_phase(&context.stage_id, "prepare-cache-manifest", || {
+                CachedBundle::from_product(product, selection)
+            })?;
         let serialized_bytes = bincode::serialized_size(&manifest).map_err(|e| {
             gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
                 "cannot measure cached bundle encoding: {e}"
@@ -2122,7 +2129,10 @@ impl PipelineCache {
                 &context.action_context(),
                 product.digest.clone(),
                 move |writer| {
-                    bincode::serialize_into(writer, &manifest).map_err(|error| match *error {
+                    crate::node::measure_stage_phase(&context.stage_id, "write-cache-blob", || {
+                        bincode::serialize_into(writer, &manifest)
+                    })
+                    .map_err(|error| match *error {
                         bincode::ErrorKind::Io(error) => {
                             gmeow_action_cache::ActionCacheError::from(error).into()
                         }

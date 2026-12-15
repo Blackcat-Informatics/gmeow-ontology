@@ -108,18 +108,9 @@ pub mod research_objects;
 pub mod result_shape_composition;
 pub mod result_shapes;
 pub mod rule_severity;
-// The ONE shared enriched-CompiledSchema builder every SHACL-derived schema surface
-// (json-schema, schemas) compiles through — dedups the compile+enrich+pretty-print
-// sequence so both surfaces read byte-identical `$defs`.
 pub(crate) mod schema_compile;
 pub mod schemas;
-// Shared identifier / text helpers lifted out of `schemas` so the LinkML/TS/GraphQL
-// renderer and the Pydantic package emitter share ONE copy of each rule.
-pub(crate) mod schema_ident;
-// The FRESH shape-union loader: the registry union with the produced
-// `generated/shapes/*.ttl` members sourced from THIS run's consumed products instead
-// of disk (the stale-disk-fold class fix; ONE semantics shared by json-schema,
-// pydantic, and validate).
+// Generated members come from the current run's authenticated stage products.
 pub mod shape_union_fresh;
 // The SKOS concept-scheme export leaf (AC1/R3): a generated projection
 // of the lifted NodeKind::Annotation axioms (GMEOW-authored RDFS/SKOS annotations).

@@ -486,16 +486,18 @@ pub fn prepare_wasm_codebook_fixtures(
     validate_wasm_codebook_closure(
         &bound_selected_fixture_closure(WASM_CODEBOOK_STAGE_IDS)?.required,
     )?;
-    let run = prime_stage_fixtures(root, jobs, WASM_CODEBOOK_STAGE_IDS)?;
+    let mut run =
+        prime_selected_fixtures(root, jobs, WASM_CODEBOOK_STAGE_IDS, WASM_CODEBOOK_ARTIFACTS)?;
     let manifest = selected_fixture_manifest(&run.stage_receipts, WASM_CODEBOOK_STAGE_IDS)?;
     validate_wasm_codebook_manifest(&manifest)?;
     let path = crate::stages::mappings::native_codebook::CHANNEL;
     let codebook = run
-        .products
-        .get(crate::stages::mappings::native_codebook::STAGE_ID)
-        .and_then(|product| product.artifact(path))
-        .ok_or_else(|| fixture_manifest_error(format!("native-codebook product omitted {path}")))?
-        .to_vec();
+        .retained_artifacts
+        .remove(&(
+            crate::stages::mappings::native_codebook::STAGE_ID.to_owned(),
+            path.to_owned(),
+        ))
+        .ok_or_else(|| fixture_manifest_error(format!("native-codebook product omitted {path}")))?;
     let exports =
         export_selected_source_artifacts(root, &run.stage_receipts, WASM_CODEBOOK_ARTIFACTS)?;
     let mut selection = manifest.to_json();
@@ -986,15 +988,26 @@ pub fn stage_fixture(
 ///
 /// This API exists only for the explicit fixture-producer executable. The complete
 /// target set is scheduled together, so shared dependencies execute or hydrate once
-/// rather than once per requested fixture. The scheduler releases intermediate
-/// carriers after their last declared reader. The run result serves published
-/// receipts and committed byte artifacts. Tests must use [`stage_fixture`], whose
-/// miss path is terminal.
+/// across all requested fixtures. The scheduler releases payloads after their
+/// last declared reader. The result serves receipts and timings. Tests must use
+/// [`stage_fixture`], whose miss path is terminal.
+///
+/// # Errors
+/// Refuses an empty or invalid selection and propagates production or cache errors.
 pub fn prime_stage_fixtures(
     root: &Path,
     jobs: usize,
     stage_ids: &[&str],
 ) -> Result<crate::scheduler::RunResult, gmeow_errors::Diag> {
+    prime_selected_fixtures(root, jobs, stage_ids, &[])
+}
+
+fn prime_selected_fixtures(
+    root: &Path,
+    jobs: usize,
+    stage_ids: &[&str],
+    outputs: &[(&str, &str)],
+) -> gmeow_errors::Result<crate::scheduler::RunResult> {
     let spec = full_spec();
     let graph = spec.validate()?;
     let bound = bind(&spec, &graph, &default_registry())?;
@@ -1033,7 +1046,12 @@ pub fn prime_stage_fixtures(
 
     let targets: BTreeSet<String> = stage_ids.iter().map(|stage| (*stage).to_string()).collect();
     let mut context = RunContext::open(root, jobs)?;
-    context.carrier_retention = crate::scheduler::CarrierRetention::DropAfterLastConsumer;
+    context.carrier_retention = crate::scheduler::CarrierRetention::ReceiptsOnly;
+    context.retained_artifacts.extend(
+        outputs
+            .iter()
+            .map(|&(stage, path)| (stage.to_owned(), path.to_owned())),
+    );
     run_targets(&graph, &bound, &mut context, &targets)
 }
 
@@ -1097,7 +1115,6 @@ fn verify_selected_stage_receipts(
 
 /// Compact authenticated stage outputs explicitly exported before test processes start.
 pub const AUTHENTICATED_SOURCE_ARTIFACTS: &[(&str, &str)] = &[
-    ("stage-export-schemas", crate::stages::schemas::LINKML_PATH),
     (
         "stage-conformance",
         crate::stages::conformance::reviewed_translations::CHANNEL,
@@ -1353,7 +1370,12 @@ fn export_selected_source_artifacts(
                 entity.decoded_bytes,
                 bytes,
             )
-            .map_err(action_cache_error)?;
+            .map_err(|error| {
+                action_cache_error(error).with_context(format!(
+                    "export {stage}/{path} ({} bytes)",
+                    entity.decoded_bytes
+                ))
+            })?;
             if exported.insert(path.to_owned(), selected).is_some() {
                 return Err(fixture_manifest_error(format!(
                     "duplicate source artifact selection {stage}/{path}"

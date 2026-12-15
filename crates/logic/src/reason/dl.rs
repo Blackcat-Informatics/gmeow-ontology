@@ -1369,23 +1369,41 @@ pub(crate) fn admit_source_constructs(
             "source admission belongs to a different native world",
         ));
     }
+    let pending_reads = |family| {
+        if constructor_lists
+            .and_then(|proof| proof.basis(input.world(), family))
+            .is_some()
+        {
+            return Vec::new();
+        }
+        source_admission_reads_for(family)
+            .into_iter()
+            .filter(|read| !input.completed(read))
+            .collect::<Vec<_>>()
+    };
+    // Selectors only accumulate within a world. An awaiting owner observes no
+    // fields until its writers complete. Reuse the admissions while both the
+    // selector inventory and the exact unfinished reads remain unchanged.
+    let mut pending_by_family = BTreeMap::new();
     if world
         .admissions
         .iter()
         .map(|admission| admission.selectors.len())
         .sum::<usize>()
         == world.constructs.len()
-        && !world.admissions.is_empty()
         && world.admissions.iter().all(|admission| {
-            !matches!(
-                admission.completion,
-                NativeFamilyCompletion::Awaiting { .. }
-            )
+            let NativeFamilyCompletion::Awaiting { reads } = &admission.completion else {
+                return true;
+            };
+            pending_by_family
+                .entry(admission.family)
+                .or_insert_with(|| pending_reads(admission.family))
+                .as_slice()
+                == reads.as_slice()
         })
     {
         return Ok(());
     }
-    let mut pending_by_family = BTreeMap::new();
     let mut groups =
         BTreeMap::<(DlConstructFamily, TermValue), Vec<&NativeConstructOccurrence>>::new();
     for occurrence in &world.constructs {
@@ -1398,12 +1416,9 @@ pub(crate) fn admit_source_constructs(
     for ((family, owner), occurrences) in groups {
         let constructor_basis =
             constructor_lists.and_then(|proof| proof.basis(input.world(), family));
-        let pending = pending_by_family.entry(family).or_insert_with(|| {
-            source_admission_reads_for(family)
-                .into_iter()
-                .filter(|read| constructor_basis.is_none() && !input.completed(read))
-                .collect::<Vec<_>>()
-        });
+        let pending = pending_by_family
+            .entry(family)
+            .or_insert_with(|| pending_reads(family));
         let selectors: Vec<_> = occurrences
             .iter()
             .map(|occurrence| occurrence.support)

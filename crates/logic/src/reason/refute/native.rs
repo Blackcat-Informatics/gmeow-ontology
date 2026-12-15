@@ -388,7 +388,6 @@ impl NativeFamilyLedger {
         {
             return Err(invalid("invalid native family scope or analysis usage"));
         }
-        let mut seen = BTreeSet::new();
         let mut statements = BTreeMap::<NativeProofId, &WitnessStatement>::new();
         if self
             .contextual_receipts
@@ -409,10 +408,9 @@ impl NativeFamilyLedger {
                 ));
             }
         }
-        let published: BTreeSet<_> = self.proofs.iter().map(|proof| &proof.statement).collect();
         for proof in &self.proofs {
             if self.proof_id(&proof.statement, &proof.origin) != proof.id
-                || seen.contains(&proof.id)
+                || statements.contains_key(&proof.id)
             {
                 return Err(invalid("duplicate or altered native family proof identity"));
             }
@@ -441,7 +439,7 @@ impl NativeFamilyLedger {
                     if rule.is_empty()
                         || rule == crate::provenance::ASSERT_RULE_IRI
                         || derivation_id.is_empty()
-                        || premises.iter().any(|id| !seen.contains(id))
+                        || premises.iter().any(|id| !statements.contains_key(id))
                     {
                         return Err(invalid(
                             "native family derivation has missing or forward proof support",
@@ -499,7 +497,6 @@ impl NativeFamilyLedger {
                     }
                 }
             }
-            seen.insert(proof.id);
             statements.insert(proof.id, &proof.statement);
         }
         for obstruction in &self.producer_obstructions {
@@ -509,7 +506,7 @@ impl NativeFamilyLedger {
                     .reason
                     .support
                     .iter()
-                    .any(|id| !seen.contains(id))
+                    .any(|id| !statements.contains_key(id))
                 || obstruction
                     .reason
                     .support
@@ -521,15 +518,18 @@ impl NativeFamilyLedger {
                 ));
             }
         }
-        for receipt in &self.contextual_receipts {
-            if receipt
-                .statements
-                .iter()
-                .any(|statement| !published.contains(statement))
-            {
-                return Err(invalid(
-                    "native ledger omits part of a contextual metadata publication",
-                ));
+        if !self.contextual_receipts.is_empty() {
+            let published: BTreeSet<_> = self.proofs.iter().map(|proof| &proof.statement).collect();
+            for receipt in &self.contextual_receipts {
+                if receipt
+                    .statements
+                    .iter()
+                    .any(|statement| !published.contains(statement))
+                {
+                    return Err(invalid(
+                        "native ledger omits part of a contextual metadata publication",
+                    ));
+                }
             }
         }
         for outcome in &self.outcomes {
@@ -558,7 +558,7 @@ impl NativeFamilyLedger {
                         .map(|obstruction| &obstruction.support),
                 );
             for support in supports {
-                if support.iter().any(|id| !seen.contains(id)) {
+                if support.iter().any(|id| !statements.contains_key(id)) {
                     return Err(invalid(
                         "native family outcome references an absent proof node",
                     ));

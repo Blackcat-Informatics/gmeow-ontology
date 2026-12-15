@@ -663,10 +663,11 @@ pub fn sync(
             .map(stage_memory_observation)
             .collect::<Vec<_>>();
         let critical_path_ms = report
-            .level_timings
+            .stage_timings
             .iter()
-            .map(|level| level.elapsed_ms)
-            .sum::<u128>();
+            .map(|stage| stage.dependency_path_ms)
+            .max()
+            .unwrap_or(0);
         let executed_stage_count = report
             .stage_timings
             .iter()

@@ -6,8 +6,8 @@
 //! corpus — the shippable authoring deliverable (Design A: the packet corpus ships in
 //! `gmeow.gts`, not only behind a test-side gate).
 //!
-//! This is a SOURCE-reading leaf (like `math_producers`): it consumes no upstream
-//! product. For each slice discovered under `slices/` (the SINGLE discovery authority
+//! This stage reads authored slices and generated shape products.
+//! For each slice discovered under `slices/` (the SINGLE discovery authority
 //! [`gmeow_slice_quality::discover_slice_dirs`], shared with the quality sweep) it:
 //!
 //! 1. computes a per-term **exemplar tier** GATED by SHACL per-term conformance — a term
@@ -22,8 +22,8 @@
 //!    shape union is loaded ONCE per stage run and threaded into every slice's tiering; the
 //!    library injects the result as the exemplar authority (dependency inversion — the
 //!    library never picks a scoring authority);
-//! 2. partitions the slice's sorted defined terms into `~25`-term batches and calls
-//!    [`gmeow_slice_brief::assemble_packet`] for each batch `0..N`; and
+//! 2. visits the slice's sorted terms in canonical batches through
+//!    [`gmeow_slice_brief::visit_slice_batches`], sharing the parsed inputs; and
 //! 3. parses every packet's canonical turtle and UNIONs them all into ONE dataset rooted
 //!    at [`crate::stages::carrier::GRAPH_AUTHORING_BRIEFS`].
 //!
@@ -43,8 +43,7 @@ use std::path::{Path, PathBuf};
 
 use purrdf::RdfDataset;
 
-use gmeow_slice_brief::{BriefInputs, assemble_packet, batch_count, defined_terms};
-use gmeow_slice_quality::graph;
+use gmeow_slice_brief::visit_slice_batches;
 
 use crate::node::{Stage, StageInput, StageOutput, StageProduct};
 use crate::stages::carrier::{GRAPH_AUTHORING_BRIEFS, parse_into_graph};
@@ -166,29 +165,14 @@ impl Stage for SliceBriefStage {
         // coherence with the quality sweep) so the unioned corpus is byte-stable.
         let mut graphs: Vec<std::sync::Arc<RdfDataset>> = Vec::new();
         for slice_dir in gmeow_slice_quality::discover_slice_dirs(&slices_root) {
-            let plan = slice_plan(&slice_dir, &shapes)?;
-            // A slice with zero authorable terms contributes zero packets (skip, no error).
-            if plan.term_count == 0 {
-                continue;
-            }
-            // The SINGLE canonical batch-enumeration arithmetic (`gmeow_slice_brief::batch_count`,
-            // sharing `assemble::CHUNK` with `assemble_packet`'s own partition) — every batch
-            // index `0..n_batches` this derives is in range for `assemble_packet`.
-            let n_batches = batch_count(plan.term_count);
-            for n in 0..n_batches {
-                let packet = assemble_packet(&BriefInputs {
-                    slice_dir: &slice_dir,
-                    axis: None,
-                    batch: Some(n as u32),
-                    exemplar_tiers: &plan.tiers,
-                    exemplar_target: EXEMPLAR_TARGET,
-                })?;
+            visit_slice_batches(&slice_dir, &shapes, EXEMPLAR_TARGET, |packet| {
                 graphs.push(parse_into_graph(
                     packet.to_turtle().as_bytes(),
                     "text/turtle",
                     GRAPH_AUTHORING_BRIEFS,
                 )?);
-            }
+                Ok(())
+            })?;
         }
         let refs: Vec<&RdfDataset> = graphs.iter().map(|g| g.as_ref()).collect();
         let dataset = std::sync::Arc::new(RdfDataset::union(&refs)?);
@@ -198,65 +182,6 @@ impl Stage for SliceBriefStage {
             BTreeMap::new(),
         )?))
     }
-}
-
-/// The per-slice assembly plan: the count of authorable (defined) terms — from which the
-/// batch enumeration derives — and the injected per-term exemplar tiers.
-struct SlicePlan {
-    term_count: usize,
-    tiers: BTreeMap<String, i64>,
-}
-
-/// Load one slice's graph the SAME way [`assemble_packet`] does (module + examples +
-/// tests + mappings), find its defined terms (for the batch enumeration), and take each
-/// term's exemplar tier from the SINGLE canonical library tiering
-/// [`gmeow_slice_brief::exemplar_tiers`] — SHACL per-term conformance gated against the
-/// pre-loaded shape union `shapes`, ordered by coat completeness. The defined-term set
-/// and its ordering match `assemble`'s internal partition, so the batch count derived
-/// here lines up with `assemble_packet`'s partition exactly.
-///
-/// # Errors
-/// Hard-fails if the slice graph cannot be read, the `manifest.ttl` declares no
-/// `gmeow:Slice` (a malformed slice — never a silent skip; `assemble_packet` hard-fails
-/// on the same condition), or SHACL validation errors.
-fn slice_plan(
-    slice_dir: &Path,
-    shapes: &gmeow_slice_brief::ShapeUnion,
-) -> Result<SlicePlan, gmeow_errors::Diag> {
-    // Match `assemble_packet`'s dataset: slice graph PLUS the alignment linkage under
-    // `mappings/` (`slice_ttl_paths` omits the latter).
-    let mut paths = gmeow_slice_quality::report::slice_ttl_paths(slice_dir);
-    collect_ext(&slice_dir.join("mappings"), "ttl", &mut paths)?;
-    paths.sort();
-    paths.dedup();
-    let path_refs: Vec<&Path> = paths.iter().map(PathBuf::as_path).collect();
-    let ds = gmeow_slice_quality::dataset_from_paths(&path_refs)?;
-
-    // Slice identity comes from `manifest.ttl` (not part of the slice graph).
-    let manifest = slice_dir.join("manifest.ttl");
-    let mds = gmeow_slice_quality::dataset_from_paths(&[manifest.as_path()])?;
-    let slice_iri = graph::instances_of(&mds, &graph::g("Slice"))
-        .into_iter()
-        .next()
-        .ok_or_else(|| {
-            stage_err(&format!(
-                "{} declares no gmeow:Slice (a malformed slice — cannot brief it)",
-                manifest.display()
-            ))
-        })?;
-
-    let terms = defined_terms(&ds, &slice_iri);
-
-    // Per-term exemplar tier = SHACL per-term conformance gate (eligibility) ordered by
-    // coat completeness — computed by the SINGLE canonical library tiering against the
-    // pre-loaded shape union so this pipeline projection and the `gmeow slice brief` CLI
-    // tier terms identically.
-    let tiers = gmeow_slice_brief::exemplar_tiers(slice_dir, shapes)?;
-
-    Ok(SlicePlan {
-        term_count: terms.len(),
-        tiers,
-    })
 }
 
 /// Recursively collect existing files with extension `ext` under `dir` into `out`.

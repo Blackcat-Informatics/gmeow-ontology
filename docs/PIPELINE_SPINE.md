@@ -446,12 +446,13 @@ carrier and captures its attachment inputs before hashing the complete product.
 The scheduler then drops the snapshot's input views and releases carriers whose
 last declared read has finished, while preserving inputs with pending readers
 or explicit post-run retention. Snapshot holds its stage slot and reader
-reservations through publication. Other stages can publish while its worker
-hashes the snapshot. The action key, product digest, and receipt still bind the
+reservations through publication. Its materialization permit spans assembly,
+handoff and hashing. Stages that use other resources can publish while its
+worker hashes the snapshot. The action key, product digest, and receipt still bind the
 same inputs and outputs.
 
-The ordinary build ranks only dependency-ready stages whose resources are
-available. It compares the change in retained
+Sync, fixture production and dictionary sweeps rank only dependency-ready
+stages whose resources are available. Each compares the change in retained
 bytes after the candidate completes. Last-reader credit counts a shared
 dataset once. The final declared reader of an exclusively owned source
 catalog gets credit for its aggregate RDF payload even if a later reader
@@ -470,6 +471,41 @@ The memory order uses the measured live payload sizes and the declared graph.
 This control changes execution order while leaving action keys and published
 identities intact.
 
+The gate and producer sample capacity before admitting ready work. On Linux,
+the CPU ceiling combines online CPUs, process affinity, effective cpusets and
+the tightest visible cgroup quota. Fractional quotas round down to a minimum
+of one worker. An explicit `--jobs` may lower this ceiling. Available memory
+is the smaller of host `MemAvailable` and the headroom in each visible cgroup
+and ancestor. Each group uses its own usage against the lower of its hard
+limit and `memory.high` on cgroup v2, or its hard limit on v1. Swap adds
+no capacity.
+
+The scheduler estimates 512 MiB for small work, 4 GiB for a dataset and
+10 GiB for a materialization. It admits overlap when the active estimates
+including the candidate fit in half the available memory. The rest leaves
+room for shared inputs and other allocations. A stage holds its estimate
+through publication. When memory is unknown or tight, one ready action can
+still run. An individual action can exceed its estimate or the machine limit.
+These scheduling decisions do not affect the selected graph or cache keys.
+
+Stage timings cover dispatch through publication and input release. In sync
+telemetry, `critical_path_ms` sums those durations along the longest dependency
+chain. Independent branches can overlap or wait for shared resources. Use
+`pipeline-scheduler` for elapsed time across the entire selected graph.
+
+Fixture production publishes each action to the cache and keeps its receipt.
+Once the last selected reader finishes, the scheduler releases the remaining
+artifact bytes, including terminal outputs. The browser codebook producer
+selects its embedding bytes before release. Fixture consumers authenticate
+their selected actions through the cache.
+
+Opening the action store and publishing a new receipt check the entry and byte
+quotas under the exclusive store lock. The inventory counts each blob once and
+includes unreferenced bytes. When collection is necessary, the store verifies
+the receipts and retains their blob reference counts through eviction. It
+removes only unreachable blobs. Reads authenticate the selected receipt and
+blob even when the store is below quota.
+
 A stage may declare `gmeow:budgetMaxMemoryBytes` on its `gmeow:StageBudget`;
 the loader checks it against the Rust stage. When a stage completes, the
 scheduler compares the bytes its own product retains (dataset payload and both
@@ -478,8 +514,8 @@ diagnostic `pipeline.stage.memory-overrun`, naming the stage, the observed
 bytes, the declared bound and the margin, in the run ledger and as a warning on
 the memory trace target. The run continues. The retained product is a lower
 bound on what the stage held, because process RSS and allocator totals cover
-every concurrent stage and cannot be attributed to one. The scheduler never
-delays or refuses a stage for memory.
+every concurrent stage and cannot be attributed to one. This product
+measurement is independent of the estimates used to schedule overlapping work.
 
 In the producer, which installs jemalloc as its allocator, the scheduler also requests a purge of free allocator pages once after each
 stage's publication and the carrier releases that completion caused, before the next

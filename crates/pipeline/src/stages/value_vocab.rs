@@ -23,13 +23,8 @@
 //! * every property whose SHACL range is a value-vocabulary class (a node-reference
 //!   `$def` with no NodeShape) is repointed at its `{ClassLocal}Enum` `$def`.
 //!
-//! The SAME [`enrich_value_vocab_enums`] runs at EVERY site that consumes the
-//! compiled `$defs` — the JSON-Schema export leaf, the Pydantic render path, and the
-//! cross-surface agreement gate — so all three stay in lockstep by construction.
-//!
-//! The class→members enumeration ([`gmeow_individuals_by_class`]) is the ONE shared
-//! derivation the LinkML/TS/GraphQL schema leaf ([`crate::stages::schemas`]) also
-//! uses, so the two surfaces read the same individuals off the same store.
+//! The schema producer enriches the shared JSON Schema once before the
+//! developer and Pydantic exporters consume it.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -98,11 +93,7 @@ pub(crate) struct ValueVocab {
 
 /// Every `gmeow:` individual of each requested class, keyed by the class' local name.
 ///
-/// The ONE shared class→individuals enumeration: [`crate::stages::schemas`] reads it
-/// to build the LinkML/TS/GraphQL enums and this module reads it to build the
-/// JSON-Schema/Pydantic value-vocabulary enums, so both surfaces enumerate the same
-/// individuals off the same store. Individual term ids are returned sorted by their
-/// lexical IRI (deterministic).
+/// Return individual term IDs in lexical IRI order.
 pub(crate) fn gmeow_individuals_by_class(
     view: &FoldView<'_>,
     class_iris: &BTreeMap<String, String>,
@@ -288,33 +279,27 @@ pub(crate) fn enrich_value_vocab_enums(
         .map(|v| (v.class_iri.as_str(), v.enum_key.as_str()))
         .collect();
 
-    // Property CURIE → enum key, resolved from the property's `rdfs:range` in the store.
-    let mut prop_to_enum: BTreeMap<String, String> = BTreeMap::new();
-    let mut resolve_prop = |curie: &str| -> Option<String> {
-        if let Some(hit) = prop_to_enum.get(curie) {
-            return Some(hit.clone());
-        }
+    // Domainless fields recur on every open class. Resolve the range and
+    // multiplicity once per property, including properties without an enum.
+    let mut by_property = BTreeMap::<String, Option<(&str, bool)>>::new();
+    let resolve = |curie: &str| {
         let iri = expand_ecosystem_curie(curie)?;
         let ptid = view.tid_of_iri(&iri)?;
         for r in view.objects(ptid, RDFS_RANGE, DEFAULT_SCOPE) {
             if view.is_iri(r)
                 && let Some(&enum_key) = enum_by_class_iri.get(view.lex(r))
             {
-                prop_to_enum.insert(curie.to_owned(), enum_key.to_owned());
-                return Some(enum_key.to_owned());
+                return Some((enum_key, functional_props.contains(&iri)));
             }
         }
         None
     };
 
-    // Collect the (def_key, prop_key) sites to repoint, then apply — two passes so the
-    // immutable range lookup and the mutable rewrite never borrow `defs` at once.
-    let mut targets: Vec<(String, String, String)> = Vec::new();
-    for (def_key, body) in defs.iter() {
+    for body in defs.values_mut() {
         if is_enum_def(body) {
             continue;
         }
-        let Some(props) = body.get("properties").and_then(Value::as_object) else {
+        let Some(props) = body.get_mut("properties").and_then(Value::as_object_mut) else {
             continue;
         };
         for (prop_key, pv) in props {
@@ -332,25 +317,16 @@ pub(crate) fn enrich_value_vocab_enums(
             if !is_ref {
                 continue;
             }
-            if let Some(enum_key) = resolve_prop(prop_key) {
-                targets.push((def_key.clone(), prop_key.clone(), enum_key));
+            let target = if let Some(&known) = by_property.get(prop_key) {
+                known
+            } else {
+                let resolved = resolve(prop_key);
+                by_property.insert(prop_key.clone(), resolved);
+                resolved
+            };
+            if let Some((enum_key, functional)) = target {
+                repoint_to_enum(pv, enum_key, functional);
             }
-        }
-    }
-    for (def_key, prop_key, enum_key) in targets {
-        // Functional-ness is a property-global fact from the carrier, independent of the
-        // class schema the field appears on: a functional property narrows to a scalar
-        // `$ref` on EVERY class, even one whose node shape never carried the cap.
-        let functional =
-            expand_ecosystem_curie(&prop_key).is_some_and(|iri| functional_props.contains(&iri));
-        if let Some(pv) = defs
-            .get_mut(&def_key)
-            .and_then(Value::as_object_mut)
-            .and_then(|b| b.get_mut("properties"))
-            .and_then(Value::as_object_mut)
-            .and_then(|p| p.get_mut(&prop_key))
-        {
-            repoint_to_enum(pv, &enum_key, functional);
         }
     }
 

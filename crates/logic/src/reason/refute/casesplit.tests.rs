@@ -80,6 +80,21 @@ fn cyclic_class_expression_withholds_without_memory_explosion() {
     assert!(withholds(edb.as_ref()));
 }
 
+/// The first alternative merges two individuals and derives a clash. The next
+/// alternative must see both original labels and the original distinct roots.
+#[test]
+fn rejected_nominal_merge_leaves_the_second_choice_open() {
+    let mut rows = one_of("urn:choice", "urn:head", &["urn:a", "urn:b"]);
+    rows.extend([
+        quad("urn:x", RDF_TYPE, "urn:choice"),
+        quad("urn:x", RDF_TYPE, "urn:fixed"),
+        quad("urn:a", RDF_TYPE, "urn:excluded"),
+        quad("urn:excluded", OWL_DISJOINT_WITH, "urn:fixed"),
+        quad("urn:a", OWL_DIFFERENT_FROM, "urn:b"),
+    ]);
+    assert!(is_consistent(&dataset(rows)));
+}
+
 #[test]
 fn empty_edb_does_not_engage() {
     let edb = RdfDatasetBuilder::new().freeze().unwrap();
@@ -213,6 +228,35 @@ fn nominal_equality_differentfrom_clash_is_inconsistent() {
         quad("http://ex/x", OWL_DIFFERENT_FROM, "http://ex/y"),
     ]);
     assert!(is_inconsistent(edb.as_ref()));
+}
+
+/// An unused property can stay empty when no root needs the exact count.
+/// A named member or a universal obligation on the fresh root needs an edge,
+/// so neither admits that model.
+#[test]
+fn exact_count_requires_an_uninhabited_restriction_for_an_empty_property() {
+    let mut rows = vec![
+        quad("urn:not-d", OWL_COMPLEMENT_OF, "urn:d"),
+        quad("urn:p", RDFS_DOMAIN, "urn:d"),
+        quad("urn:c", RDFS_SUBCLASSOF, "urn:r"),
+        quad("urn:r", RDF_TYPE, OWL_RESTRICTION),
+        quad("urn:r", "http://www.w3.org/2002/07/owl#onProperty", "urn:p"),
+        quad("urn:r", "http://www.w3.org/2002/07/owl#onClass", "urn:f"),
+        bnode_quad(
+            "urn:r",
+            "http://www.w3.org/2002/07/owl#qualifiedCardinality",
+            RdfTerm::Literal(RdfLiteral::typed(
+                "1",
+                "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+            )),
+        ),
+    ];
+    assert!(is_consistent(&dataset(rows.clone())));
+    rows.push(quad("urn:x", RDF_TYPE, "urn:c"));
+    assert!(withholds(&dataset(rows.clone())));
+    rows.pop();
+    rows.push(quad(OWL_THING, RDFS_SUBCLASSOF, "urn:c"));
+    assert!(withholds(&dataset(rows)));
 }
 
 #[test]
@@ -613,15 +657,14 @@ fn universal_obligations_without_an_individual_are_tested_on_an_element() {
     }
 }
 
-/// A general axiom with a negated union is decided. `N ≡ A ⊔ B` gives every inhabitant
-/// `(¬A ⊓ ¬B) ⊔ N`; once a branch adds both conjuncts the disjunction holds, so the search
-/// must not offer it again. With `y ∈ D` the world is consistent.
+/// `N ≡ A ⊔ B` gives every inhabitant `(¬A ⊓ ¬B) ⊔ N`. An interpretation
+/// with empty A and B satisfies it simultaneously for more individuals
+/// than there are search levels.
 #[test]
 fn a_conjunctive_disjunct_satisfies_its_disjunction() {
     let mut quads = vec![
         quad("http://ex/U", OWL_UNION_OF, "http://ex/u0"),
         quad("http://ex/N", OWL_EQUIVALENT_CLASS, "http://ex/U"),
-        quad("http://ex/y", RDF_TYPE, "http://ex/D"),
         quad("http://ex/notD", OWL_COMPLEMENT_OF, "http://ex/D"),
     ];
     quads.extend(list2(
@@ -630,6 +673,9 @@ fn a_conjunctive_disjunct_satisfies_its_disjunction() {
         "http://ex/B",
         "http://ex/u1",
     ));
+    for index in 0..=SEARCH_DEPTH {
+        quads.push(quad(&format!("urn:y:{index}"), RDF_TYPE, "http://ex/D"));
+    }
     assert!(is_consistent(dataset(quads).as_ref()));
 }
 

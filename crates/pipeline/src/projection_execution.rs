@@ -62,9 +62,16 @@ impl AdmittedProjection<'_> {
 
 impl PreparedProjectionProfile {
     pub fn from_bundle(bytes: &[u8], profile: &str) -> gmeow_errors::Result<Self> {
-        prepared_from_bundle(bytes, &[profile])
-            .with_ctx(|| format!("prepare required installed projection {profile:?} from {profile}.projection.json"))?.into_iter().next()
-            .ok_or_else(|| Diag::of_kind(crate::error::Projection::new(format!("selected projection {profile:?} lost its required typed product"))))
+        let prepared = prepared_from_bundle(bytes, &[profile]).with_ctx(|| {
+            format!(
+                "prepare required installed projection {profile:?} from {profile}.projection.json"
+            )
+        })?;
+        prepared.profiles.into_iter().next().ok_or_else(|| {
+            Diag::of_kind(crate::error::Projection::new(format!(
+                "selected projection {profile:?} lost its required typed product"
+            )))
+        })
     }
 
     pub fn prepare(
@@ -257,12 +264,22 @@ pub fn programs_from_archive(
         .collect()
 }
 
-/// Installed consumers load exact native catalog evidence and explicitly named
-/// typed products from the same authenticated bundle bytes.
+/// Forward profiles and recovery permissions from one admitted catalog.
+pub struct PreparedProjections {
+    /// Requested profiles in caller order.
+    pub profiles: Vec<PreparedProjectionProfile>,
+    /// Source mapping IRIs with executed recovery evidence.
+    pub discharged_section_cells: std::collections::BTreeSet<String>,
+}
+
+/// Load the selected profiles and source recovery evidence from one bundle.
+///
+/// # Errors
+/// Reject missing or malformed catalog evidence, bindings and required profiles.
 pub fn prepared_from_bundle(
     bytes: &[u8],
     profiles: &[&str],
-) -> gmeow_errors::Result<Vec<PreparedProjectionProfile>> {
+) -> gmeow_errors::Result<PreparedProjections> {
     let graph = purrdf::gts::read_graph(bytes, true)?;
     let catalog = GroundingCatalog::from_graph(&graph)?;
     let archive = gmeow_gts_profile::archive::required_blob(&graph, "queries-archive").map_err(
@@ -279,10 +296,16 @@ pub fn prepared_from_bundle(
             diagnostic.with_context(operation)
         },
     )?;
-    programs_from_required_archive(&archive, profiles, &catalog)?
+    let profiles = programs_from_required_archive(&archive, profiles, &catalog)?
         .iter()
         .map(|program| PreparedProjectionProfile::prepare(program, &catalog))
-        .collect()
+        .collect::<gmeow_errors::Result<_>>()?;
+    Ok(PreparedProjections {
+        profiles,
+        discharged_section_cells: crate::up_projection_gates::discharged_section_cells(
+            catalog.program(),
+        )?,
+    })
 }
 
 /// Select exact shipped product occurrences through the existing bounded native

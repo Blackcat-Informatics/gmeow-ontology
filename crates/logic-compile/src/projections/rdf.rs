@@ -38,7 +38,8 @@ fn logic(local: &str) -> String {
 
 /// Lower only the canonical top and bottom classes at an OWL class position.
 /// The same IRIs in individual, property, annotation or data roles retain their identity.
-fn owl_class_iri(iri: &str) -> &str {
+#[must_use]
+pub fn owl_class_iri(iri: &str) -> &str {
     match iri {
         gmeow_ns::LOGIC_THING | gmeow_ns::LOGIC_NOTHING => gmeow_ns::to_owl_view(iri),
         _ => iri,
@@ -995,11 +996,13 @@ struct LiftedDatarange {
 /// Each facet list is sorted + deduped locally so the emitted `owl:withRestrictions` list
 /// is deterministic (the enumeration collector's discipline), and the `BTreeMap` gives a
 /// deterministic emission order.
-fn collect_lifted_dataranges(program: &LogicProgram) -> BTreeMap<String, LiftedDatarange> {
+fn collect_lifted_dataranges<'a>(
+    axioms: impl IntoIterator<Item = &'a LogicAxiom>,
+) -> BTreeMap<String, LiftedDatarange> {
     let datarange_ty = logic(restriction::DATARANGE_CLASS_LOCAL);
     let on_datatype = logic(restriction::ON_DATATYPE_LOCAL);
     let mut out: BTreeMap<String, LiftedDatarange> = BTreeMap::new();
-    for axiom in &program.axioms {
+    for axiom in axioms {
         let pred = axiom.predicate.as_str();
         if pred == RDF_TYPE && axiom.obj.as_iri() == Some(datarange_ty.as_str()) {
             out.entry(axiom.subject.clone()).or_default();
@@ -1127,7 +1130,7 @@ pub fn project_owl_dl_dataset(
             dropped_class_exprs.insert(node);
         }
     }
-    let dataranges = collect_lifted_dataranges(program);
+    let dataranges = collect_lifted_dataranges(&program.axioms);
     for (node, dr) in &dataranges {
         emit_datarange(&mut g, node, dr)?;
     }
@@ -1406,7 +1409,7 @@ pub fn project_owl_el_dataset(
     }
     // Datatype facets are not OWL 2 EL either. Every datarange drops whole, along with the
     // subClassOf/equivalentClass edges into it.
-    let dataranges = collect_lifted_dataranges(program);
+    let dataranges = collect_lifted_dataranges(&program.axioms);
     for node in dataranges.keys() {
         dropped_class_exprs.insert(node.clone());
         actual_drops.push(format!(
@@ -1712,9 +1715,35 @@ pub fn project_canonical_rdf12_dataset(
         logic("distinctBody"),
     ];
 
+    // The compiler stores a lifted range's facets as flat atoms. Its native
+    // reader needs the complete facet list alongside the base datatype.
+    let lifted_prefix = logic("datarange/");
+    let lifted = |axiom: &LogicAxiom| {
+        axiom.subject.starts_with(&lifted_prefix)
+            && axiom.node_kind == NodeKind::ObjectLevelFormula
+            && !axiom.negated
+            && !axiom.load_bearing
+            && !is_modal_or_scoped(axiom)
+    };
+    let mut ranges = collect_lifted_dataranges(program.axioms.iter().filter(|ax| lifted(ax)));
+    ranges.retain(|_, range| range.on_datatype.is_some() && !range.facets.is_empty());
+    for (node, range) in &ranges {
+        let head = emit_facet_list(&mut g, node, &range.facets)?;
+        g.add_iri(node, &logic(restriction::WITH_RESTRICTIONS_LOCAL), &head)?;
+    }
+
     // Axioms (skipping rule-structural predicates — re-emitted as Rule nodes).
     for axiom in &program.axioms {
         if rule_struct_preds.contains(&axiom.predicate) {
+            continue;
+        }
+        if lifted(axiom)
+            && ranges.contains_key(&axiom.subject)
+            && axiom
+                .predicate
+                .strip_prefix(XSD_NS)
+                .is_some_and(|local| restriction::FACET_LOCALS.contains(&local))
+        {
             continue;
         }
         // The complete annotation value, including its native carrier tag, is preserved.

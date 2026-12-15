@@ -1,22 +1,11 @@
 <!-- SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca> -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 
-# Schema projections — one compiled schema, five closed-world surfaces
+# Schema projections from one compilation
 
-> **Status.**
-> **JSON Schema** (`gmeow.schema.json`), **OpenAPI** (`gmeow.openapi.json`), **LinkML**
-> (`gmeow.linkml.yaml`), **TypeScript** (`gmeow.ts`), **GraphQL** (`gmeow.graphql` +
-> `gmeow.graphql.name-map.json`), and **Pydantic** (`gmeow_models/`) are ALL compiled
-> **natively in Rust from the SHACL shapes**, through purrdf's shared
-> `CompiledSchema`. They are ALL *closed-world* structural
-> surfaces — `required` on every one of them is real, derived from `sh:minCount ≥ 1`,
-> not a stub.
-> There is no separate "OWL → LinkML" projection anymore: the former hand-rolled
-> OWL-ABox-reading LinkML/TypeScript/GraphQL emitter was deleted, and LinkML is no
-> longer an intermediate step the TypeScript/GraphQL/Pydantic surfaces are derived
-> through. All six artifacts are independent renderings of the SAME compiled `$defs`.
-> Update: `make check-sync SYNC_MODE=update`.
-> CI gate: `make check-sync SYNC_MODE=check`, using the authenticated producer.
+JSON Schema, OpenAPI, LinkML, TypeScript, GraphQL and Pydantic share one native
+PurRDF compilation. Run `make check-sync SYNC_MODE=update` to update the artifacts.
+CI checks drift with `make check-sync` using the authenticated producer.
 
 GMEOW's canonical **logic:** ontology projects an OWL 2 DL view and **SHACL** shapes
 *derived* from the EL-safe cardinality/class/datatype/node-kind/value-set axioms
@@ -35,33 +24,37 @@ schema.
 
 ## 1. The shared compiled schema
 
-Every developer schema surface compiles through ONE builder,
-[`crate::stages::schema_compile::enriched_compiled_schema`]
-(`crates/pipeline/src/stages/schema_compile.rs`):
+The [JSON Schema stage](../crates/pipeline/src/stages/json_schema.rs) owns the
+[compilation](../crates/pipeline/src/stages/schema_compile.rs). It combines the
+authored SHACL files with the current run's generated shapes and OWL 2 DL
+projection. PurRDF emits JSON Schema draft 2020-12 and OpenAPI 3.1.
+GMEOW adds the ontology's open value vocabularies as enum definitions in the
+JSON Schema. The live validator keeps those vocabularies open.
 
-1. `purrdf::shapes::json_schema::compile` compiles
-   the fresh SHACL shape union into a closed-world JSON Schema (draft 2020-12) +
-   OpenAPI 3.1 pair — the SAME shape union the live SHACL validator enforces.
-2. gmeow's own `crate::stages::value_vocab::enrich_value_vocab_enums` folds in the
-   ontology's open value vocabularies (an `owl:Class` whose members are seeded named
-   individuals) as closed `enum` `$defs`, WITHOUT mutating the live SHACL shapes
-   (those vocabularies stay deliberately open — "anchor, not a fence" — in the
-   validator).
+The schema compiler resolves domains and ranges of projected properties
+from the authored modules, including signatures expressed in RDFS. A union
+remains a single expression. Properties with no domain or a universal domain
+admit every eligible class unless another constraint applies.
+The OWL compiler gives anonymous
+restrictions, class expressions, enumerations, data ranges and covering unions
+content-addressed identifiers. Within the schema input only, these identifiers
+use a private namespace outside the vocabulary prefixes. This preserves the
+axioms and shared references without creating a public record type for each
+anonymous expression. The published OWL graph keeps its original identifiers.
 
-The result — one enriched [`purrdf::shapes::json_schema::CompiledSchema`] — is the
-SINGLE `$defs` every downstream emitter renders:
+The stage publishes both documents and records compilation losses in the
+diagnostics graph. It also publishes `pipeline/schema-classes.json` for internal
+use. This artifact lists active class targets and synthesized open classes
+separately so Pydantic can enforce their documentation rules without retaining
+the property-by-class coverage report.
 
-* `crate::stages::json_schema` (`stage-export-json-schema`) — emits the JSON Schema
-  and OpenAPI documents directly.
-* `crate::stages::schemas` (`stage-export-schemas`) — renders LinkML, TypeScript, and
-  GraphQL via `purrdf::shapes::{linkml,typescript,graphql}::emit_*`.
-* `crate::stages::pydantic` (`stage-export-pydantic`) — renders the Pydantic v2
-  package via `purrdf::shapes::pydantic::emit_pydantic`.
-
-Because all six artifacts share the same compiled `$defs`, they agree by
-construction: a Pydantic model's `model_json_schema()` matches `gmeow.schema.json`,
-and a LinkML slot's `required` matches the same property's `required` entry in the
-JSON Schema.
+The [developer schema stage](../crates/pipeline/src/stages/schemas.rs) renders
+TypeScript and GraphQL from the enriched definitions and adjusts property names
+only for LinkML. The [Pydantic stage](../crates/pipeline/src/stages/pydantic.rs)
+joins those same definitions and class identities with the current term manifest,
+constraint catalog and documentation. Neither stage reads the generated schema
+files from disk. The three stages share the serialization buffer resource to
+keep their peak allocations from overlapping.
 
 ### JSON Schema construct → representation
 
@@ -127,7 +120,7 @@ entry `ex:shaclJsonSchemaReport`.
 
 `gmeow.linkml.yaml`, `gmeow.ts`, `gmeow.graphql` (+ `gmeow.graphql.name-map.json`), and
 the `gmeow_models/` Pydantic v2 package are ALL rendered from the shared
-[`CompiledSchema`](#1-the-shared-compiled-schema) above by `purrdf::shapes::linkml`,
+`CompiledSchema` above by `purrdf::shapes::linkml`,
 `purrdf::shapes::typescript`, `purrdf::shapes::graphql`, and `purrdf::shapes::pydantic`
 respectively — filesystem-free, deterministic emitters that consume the compiled
 `$defs` and return an in-memory artifact package. None of them reads the OWL ontology
@@ -146,22 +139,12 @@ a silent drop.
 
 ### 2.1 LinkML (`gmeow.linkml.yaml`)
 
-`purrdf::shapes::linkml::emit_linkml` (LinkML 1.11 metamodel) maps each compiled
-`$def` to a `classes` entry and each property to a `slots` entry, with `required`
-copied verbatim from the compiled schema's `required` array — a LinkML slot's
-`required: true` really does mean the underlying SHACL shape has `sh:minCount ≥ 1`.
-
-**gmeow-side pre-pass (not a purrdf loss):** LinkML slot names double as
-code-generation identifiers, so `emit_linkml` requires every property to resolve
-under a caller-registered CURIE prefix with a valid NCName local part, and hard-fails
-the WHOLE document on the first violation. `crate::stages::schemas::sanitize_linkml_property_names`
-renames the small set of properties that don't qualify — e.g. an openEHR OPT-lifted
-cardinality helper property whose local part embeds `/`-separated archetype path
-segments (`gmeow:openehr/bloodpressure/occurrences/at0005`), or a property riding in
-under an unregistered prefix — on a PRIVATE copy of the schema used only for the
-LinkML render; TypeScript, GraphQL, and Pydantic render the UNMODIFIED shared schema,
-so their property names are never affected. Every rename is logged (`tracing` target
-`schemas_loss`, `surface = "linkml"`, `construct = "property-name"`) — never silent.
+The LinkML 1.11 emitter receives the same enriched schema as TypeScript and
+GraphQL. GMEOW selects PurRDF's `SanitizePolicy::Rename`. It preserves the
+source name as an alias and reports the mapping to each generated slot name.
+GMEOW logs the count and examples under `schemas_loss` with `surface = "linkml"`
+and `construct = "property-name"`. Required slots follow the compiled schema's
+`required` array, including requirements from ontology restrictions.
 
 ### 2.2 TypeScript (`gmeow.ts`)
 
@@ -198,15 +181,23 @@ no-optionality forbids silently discarding a produced artifact.
 `model_json_schema()` hook onto the SAME compiled `$defs` — so `model_json_schema(by_alias=True)`
 reconstructs the originating JSON Schema definition. JSON Schema assertions with no
 exact Pydantic runtime-annotation equivalent are recorded on the package's loss
-ledger the same way. GMEOW supplies PurRDF's routed topology: ontology models live
-in their owning slice modules; generated envelopes, enums and structural helpers
-have an explicit `schema_helpers` module. Each ontology model's
+ledger the same way. GMEOW routes slice terms to their owning modules and places
+generated envelopes, enums and structural helpers in `schema_helpers`. Each slice model's
 `model_config["json_schema_extra"]` carries its IRI, CURIE, `definitionDigest` and
 documentation URL. The class docstring carries its definition and usage coat;
 the module identifies the slice, tier and DOI, and the package README indexes the
 same topology. Definition digests come from the current pipeline run's term
-manifest, including all four registered ontology namespaces. Missing documentation,
-ownership or a required digest fails the export rather than inventing a link.
+manifest, including all four registered ontology namespaces. The manifest and term
+pages include named, documented `logic:QualityValue`, `logic:Situation` and `logic:Type`
+individuals that project to classes. An explicit class or property declaration
+determines the page category when a term also carries one of these sorts.
+Missing documentation, ownership or a required digest fails the export.
+
+The [slice manifest vocabulary](../slices/vocabulary.ttl) defines its own classes,
+including `gmeow:Slice`. A model for one of these classes belongs in `schema_helpers`.
+Its class declaration must match the target IRI and identify the manifest ontology
+as its owner. The vocabulary supplies the label and definition. The model records
+the class IRI in `sourceClass` and the vocabulary path in `sourceArtifact`.
 
 The openEHR importer owns two source-specific template namespaces. Its generated
 validation classes are routed to `schema_helpers`, with `sourceClass` retaining
@@ -233,14 +224,11 @@ negation — so it could never mark a slot `required`, dropped every OWL restric
 layer, and collapsed multiple `rdfs:domain`/`rdfs:range` values to "keep the first,
 warn about the rest."
 
-None of that applies anymore. All four target-language surfaces (§2) compile from
-the closed-world SHACL-derived `CompiledSchema` (§1), directly, in parallel — never
-through each other, and never by re-reading the OWL ontology. `required` is real
-everywhere; the losses in §2 are purely target-language expressiveness gaps (a
-TypeScript type alias can't carry `pattern`; a GraphQL identifier can't carry `-`),
-not open-world-vs-closed-world gaps.
+Each target renders from the same compiled definitions. Target-language
+limitations still apply. A TypeScript type alias cannot express `pattern`,
+and a GraphQL identifier cannot contain a hyphen.
 
-**Scope: ontology-complete.** Every developer schema is compiled in
+**Ontology coverage.** Every developer schema is compiled in
 `SchemaSurfaceMode::OntologyComplete` from the SHACL shape union and the run's OWL 2 DL
 projection. Properties that an active SHACL property shape declares keep their shape
 constraints. A property that the ontology declares only through OWL or RDFS axioms (for
@@ -249,9 +237,9 @@ surfaced, as an optional field typed from its effective domain and range. No
 closed-world constraint is invented for such a property: it is never required, and
 only forward functionality makes it scalar. An ontology class with no SHACL target
 class receives an open carrier definition, and the Pydantic package routes every
-carrier class to its owning slice module or refuses to build. PurRDF's coverage
+carrier class to a documented source as described in section 2.4. PurRDF's coverage
 manifest accounts for every ontology property, including those excluded by namespace,
-domain or an authoritative closed shape, and the stages report it under the
+domain or an authoritative closed shape, and the compiler reports it under the
 `schema_coverage` tracing target.
 
 ---

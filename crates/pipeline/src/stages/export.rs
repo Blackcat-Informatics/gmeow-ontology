@@ -55,18 +55,11 @@ pub(crate) fn modeled_defs_from_upstream(
                     .to_string(),
             })
         })?;
-    let parsed: serde_json::Value = serde_json::from_slice(bytes).map_err(|e| {
-        gmeow_errors::Diag::of_kind(crate::error::StageFailed {
-            cause: None,
-            stage: "stage-export-export".to_string(),
-            message: format!("parse gmeow.schema.json for the model-existence gate: {e}"),
-        })
-    })?;
-    Ok(parsed
-        .get("$defs")
-        .and_then(|v| v.as_object())
-        .map(|d| d.keys().cloned().collect())
-        .unwrap_or_default())
+    Ok(
+        crate::stages::schema_compile::definitions(bytes, &["$defs"])?
+            .into_keys()
+            .collect(),
+    )
 }
 
 /// The `stage-export-export` export-leaf stage.

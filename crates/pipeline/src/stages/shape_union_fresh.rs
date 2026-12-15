@@ -15,7 +15,7 @@
 //! already enforces the freshness law for its REP_SHAPES fold
 //! (`carrier.rs::build_archive_blobs`: "The `generated/shapes/*.ttl` members are NEVER
 //! read off disk"); this module extends the SAME law to the shape-union consumers —
-//! `stage-export-json-schema`, `stage-export-pydantic`, and `stage-validate` — through
+//! `stage-export-json-schema` and `stage-validate` — through
 //! ONE fresh-union implementation, so a shape-source edit reaches every derived
 //! surface in a single `make check`.
 //!

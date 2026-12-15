@@ -14,7 +14,7 @@
 //! the closure shipped in `gmeow.gts` and the committed files agree by construction —
 //! there is no separate full-fold export leaf. Reasoning requires the exclusive
 //! [`ENGINE_RESOURCE`], so the scheduler serializes it against any stage competing
-//! for the reasoning engine (this is the sole resource-bearing build stage).
+//! for the reasoning engine.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::ops::Deref;
@@ -693,8 +693,8 @@ impl ReasonStage {
     /// Construct the stage. It reasons over the object-level EDB assembled from the
     /// compile-logic / source-load / statements producers; the slice DAG's `stage-reason`
     /// `dataflowConsumes` mirrors this set. It requires the exclusive
-    /// [`ENGINE_RESOURCE`] (the sole resource-bearing build stage), so the scheduler
-    /// serializes it against any stage competing for the reasoning engine.
+    /// [`ENGINE_RESOURCE`] and the shared materialization permit for closure
+    /// construction and proof publication.
     ///
     /// There is no `stage-math-producers` edge: every graph that stage attaches is a
     /// COMPUTED producer graph the presenter folds into the bundle, and none of them is
@@ -716,7 +716,10 @@ impl ReasonStage {
                 "stage-source-load".to_string(),
                 "stage-statements".to_string(),
             ],
-            resources: vec![ENGINE_RESOURCE.to_string()],
+            resources: vec![
+                ENGINE_RESOURCE.to_string(),
+                crate::node::SERIALIZATION_BUFFER_RESOURCE.to_string(),
+            ],
             entities: vec![(
                 "stage-compile-logic".to_string(),
                 crate::stages::compile_logic::object_level_entity_list(),

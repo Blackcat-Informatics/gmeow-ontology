@@ -1,23 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! The `json-schema` export leaf: native SHACL → JSON Schema + OpenAPI.
-//!
-//! Replaces the Python LinkML `JsonSchemaGenerator` + OpenAPI derivation (which
-//! went through the LinkML toolkit). This leaf compiles the SAME SHACL shape
-//! union the live validator enforces (`purrdf::shapes::shape_union::load_shapes`)
-//! into a closed-world JSON Schema (draft 2020-12) and an OpenAPI 3.1 document
-//! via the native emitter (`purrdf::shapes::json_schema::compile`) — no external
-//! toolkit, no Python.
-//!
-//! A fresh-union export leaf: it declares the AUTHORED shape files as cache
-//! inputs and `consumes()` the four generated-shape producers
-//! ([`crate::stages::shape_union_fresh::GENERATED_SHAPE_PRODUCERS`]) so the
-//! union's `generated/shapes/*.ttl` members are THIS run's product bytes, never
-//! the previous run's committed files (the stale-disk-fold class). Output is
-//! byte-deterministic (the emitter sorts every collection), so it is compared
-//! byte-for-byte to the committed `generated/schemas/gmeow.schema.json` /
-//! `gmeow.openapi.json`.
+//! Compile the fresh SHACL union and OWL projection for all developer schemas.
+//! Publish enriched JSON Schema, OpenAPI and the internal class identities used
+//! to route Pydantic models. The compiler owns the shared projection diagnostics.
 //!
 //! SHACL constructs with no JSON Schema equivalent (`sh:sparql` etc.) are never
 //! silently skipped: the emitter records each as a `LossRecord`, which this leaf
@@ -26,6 +12,7 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
+use super::schema_compile::{CLASSES_PATH, SCHEMA_STAGE, SchemaClasses};
 use crate::node::{Stage, StageInput, StageOutput, StageProduct};
 
 /// Committed logical path of the native JSON Schema (draft 2020-12).
@@ -97,7 +84,7 @@ impl Default for JsonSchemaStage {
 
 impl Stage for JsonSchemaStage {
     fn id(&self) -> &str {
-        "stage-export-json-schema"
+        SCHEMA_STAGE
     }
     fn output_family(&self) -> crate::node::OutputFamily {
         crate::node::OutputFamily::Generated
@@ -114,8 +101,11 @@ impl Stage for JsonSchemaStage {
     fn attaches_blob_reps(&self) -> &[String] {
         crate::stages::attach::blob_reps(self.id())
     }
+    fn resources(&self) -> &[String] {
+        &*crate::node::MATERIALIZATION_RESOURCES
+    }
     fn impl_version(&self) -> &str {
-        "json_schema.v4-ontology-complete-surface"
+        "json_schema.v5-shared-class-identities"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // The AUTHORED half of the shape union (`shapes/*.ttl` minus lints +
@@ -140,21 +130,18 @@ impl Stage for JsonSchemaStage {
         )?;
         let (_store, shapes) =
             crate::stages::shape_union_fresh::load_shapes_fresh(input.root, &fresh)?;
-        // Compile + enrich via the ONE shared builder json-schema and schemas (LinkML/
-        // TypeScript/GraphQL) both compile through, so their `$defs` stay byte-identical.
-        // Already serialized via the exact `schema_bytes` convention (serde pretty +
-        // trailing LF), so the artifact bytes are used as-is — no re-parse round trip.
         let owl = crate::stages::schema_compile::fresh_owl_projection(self.id(), input.upstream)?;
         let enriched =
             crate::stages::schema_compile::enriched_compiled_schema(input.root, &shapes, owl)?;
-        publish_schema(self.id(), enriched.compiled)
+        publish_schema(self.id(), enriched.compiled, &enriched.classes)
     }
 }
 
 /// Publish the native compilation's schemas and complete located loss witnesses.
-fn publish_schema(
+pub(super) fn publish_schema(
     stage: &str,
     compiled: purrdf::shapes::json_schema::CompiledSchema,
+    classes: &SchemaClasses,
 ) -> Result<StageOutput, gmeow_errors::Diag> {
     let mut ledger = gmeow_errors::DiagLedger::new();
     for loss in compiled.losses.entries() {
@@ -185,6 +172,14 @@ fn publish_schema(
         compiled.schema_json.into_bytes(),
     );
     artifacts.insert(OPENAPI_PATH.to_string(), compiled.openapi_json.into_bytes());
+    artifacts.insert(
+        CLASSES_PATH.into(),
+        serde_json::to_vec(classes).map_err(|e| {
+            gmeow_errors::Diag::of_kind(crate::error::Parse {
+                message: format!("serialize {CLASSES_PATH}: {e}"),
+            })
+        })?,
+    );
     // The two hand-authored self-describing schemas, co-located with their Rust
     // types (drift-resistance). They ride REP_SCHEMAS so a repo-free consumer can
     // validate a `card.json` / a `validate_local` envelope straight from the

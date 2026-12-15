@@ -9,6 +9,7 @@
 //! receipts, immutable content-addressed blobs, atomic publication, process-wide
 //! build election, reader-safe reachability GC, and explicit store quotas.
 
+pub mod capacity;
 pub mod executable;
 pub mod selection;
 
@@ -17,7 +18,7 @@ mod receipt_json;
 
 pub use receipt_json::EmptyPayload;
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 use std::fs::{self, File, OpenOptions, TryLockError};
 use std::io::{self, BufWriter, Read, Seek, Write};
 use std::path::{Path, PathBuf};
@@ -383,9 +384,7 @@ impl ActionStore {
         // An outer CI cache restore can materialize more entries than the current
         // limits without executing a publication. Enforce the bound on admission so
         // an all-hit process cannot leave an oversized store indefinitely.
-        if store.quota_exceeded()? {
-            store.prune(None)?;
-        }
+        store.enforce_quota(None)?;
         Ok(store)
     }
 
@@ -612,7 +611,7 @@ impl ActionStore {
             })?;
         drop(lease);
         if inserted {
-            self.prune(Some(&receipt.action_key))?;
+            self.enforce_quota(Some(&receipt.action_key))?;
         }
         Ok(receipt)
     }
@@ -673,7 +672,7 @@ impl ActionStore {
             })?;
         drop(lease);
         if inserted {
-            self.prune(Some(&receipt.action_key))?;
+            self.enforce_quota(Some(&receipt.action_key))?;
         }
         Ok(receipt)
     }
@@ -932,11 +931,13 @@ impl ActionStore {
         )
     }
 
-    fn quota_exceeded(&self) -> Result<bool, ActionCacheError> {
+    fn enforce_quota(&self, protected: Option<&ActionKey>) -> Result<(), ActionCacheError> {
         // Publishers rename and remove temporary paths under a shared lock.
         // Enumeration and metadata reads require one stable inventory, so a
         // publisher cannot remove an entry between those two operations.
         let _store = self.lock_store(true)?;
+        // A metadata census counts each blob once, including any orphan left by a
+        // failed publication. Decode unrelated receipts only for reachability GC.
         let mut entries = 0_usize;
         let mut bytes = 0_u64;
         for (lane, count_receipts) in [("receipts", true), ("blobs", false)] {
@@ -949,17 +950,26 @@ impl ActionStore {
                         entry.path().display()
                     )));
                 }
-                bytes = bytes.saturating_add(entry.metadata()?.len());
-                if count_receipts && receipt_key(&entry.path()).is_some() {
+                let len = entry.metadata()?.len();
+                if count_receipts {
+                    if receipt_key(&entry.path()).is_none() || len > self.limits.max_receipt_bytes {
+                        return self.prune_locked(protected);
+                    }
                     entries = entries.saturating_add(1);
+                } else if len > self.limits.max_entry_bytes {
+                    return self.prune_locked(protected);
+                }
+                bytes = bytes.saturating_add(len);
+                if entries > self.limits.max_entries || bytes > self.limits.max_total_bytes {
+                    return self.prune_locked(protected);
                 }
             }
         }
-        Ok(entries > self.limits.max_entries || bytes > self.limits.max_total_bytes)
+        Ok(())
     }
 
-    fn prune(&self, protected: Option<&ActionKey>) -> Result<(), ActionCacheError> {
-        let _store = self.lock_store(true)?;
+    // The caller retains the exclusive store lock from census through collection.
+    fn prune_locked(&self, protected: Option<&ActionKey>) -> Result<(), ActionCacheError> {
         let receipts_dir = self.dir.join("receipts");
         let mut roots = Vec::new();
         for entry in fs::read_dir(&receipts_dir)? {
@@ -976,34 +986,34 @@ impl ActionStore {
                 fs::remove_file(path)?;
                 continue;
             }
-            let modified = entry
-                .metadata()?
-                .modified()
-                .unwrap_or(std::time::SystemTime::UNIX_EPOCH);
-            let bytes = read_bounded(&path, self.limits.max_receipt_bytes, "action receipt")?;
+            let metadata = entry.metadata()?;
             let receipt = self.read_receipt::<json::Value>(&path)?;
+            // Release the decoded payload and input inventory before the next root.
             roots.push((
                 path,
-                modified,
-                u64::try_from(bytes.len()).unwrap_or(u64::MAX),
-                receipt,
+                metadata.modified()?,
+                metadata.len(),
+                receipt.action_key,
+                receipt.product_blob,
             ));
         }
         roots.sort_by(|left, right| (&left.1, &left.0).cmp(&(&right.1, &right.0)));
         let mut referenced = BTreeMap::<String, (usize, u64)>::new();
-        for (_, _, _, receipt) in &roots {
+        for (_, _, _, _, blob) in &roots {
             let reference = referenced
-                .entry(receipt.product_blob.digest.clone())
-                .or_insert((0, receipt.product_blob.bytes));
-            if reference.1 != receipt.product_blob.bytes {
+                .entry(blob.digest.clone())
+                .or_insert((0, blob.bytes));
+            if reference.1 != blob.bytes {
                 return Err(ActionCacheError::message(format!(
                     "action receipts disagree on blob {} byte length",
-                    receipt.product_blob.digest
+                    blob.digest
                 )));
             }
             reference.0 += 1;
         }
-        let mut blob_sizes = BTreeMap::new();
+        let mut bytes = roots
+            .iter()
+            .fold(0_u64, |sum, (_, _, len, _, _)| sum.saturating_add(*len));
         for (digest, (_, declared_bytes)) in &referenced {
             let path = self.blob_path(digest);
             let metadata = fs::symlink_metadata(&path)?;
@@ -1019,41 +1029,31 @@ impl ActionStore {
                     "action blob {digest} length mismatch: declared={declared_bytes} actual={actual_bytes}"
                 )));
             }
-            blob_sizes.insert(digest.clone(), actual_bytes);
+            bytes = bytes.saturating_add(actual_bytes);
         }
-        let mut bytes = roots
-            .iter()
-            .fold(0_u64, |sum, (_, _, receipt_bytes, _)| {
-                sum.saturating_add(*receipt_bytes)
-            })
-            .saturating_add(blob_sizes.values().copied().sum::<u64>());
         let mut retained = roots.len();
-        for (path, _, receipt_bytes, receipt) in &roots {
+        for (path, _, receipt_bytes, action_key, blob) in &roots {
             if retained <= self.limits.max_entries && bytes <= self.limits.max_total_bytes {
                 break;
             }
-            if protected.is_some_and(|key| key == &receipt.action_key) {
+            if protected == Some(action_key) {
                 continue;
             }
             let action_file = open_file_lock(&self.dir.join("locks").join(format!(
                 "action-{}.lock",
-                receipt.action_key.as_str().get(..2).unwrap_or("00")
+                action_key.as_str().get(..2).unwrap_or("00")
             )))?;
             match action_file.try_lock() {
                 Ok(()) => {
                     fs::remove_file(path)?;
                     retained = retained.saturating_sub(1);
                     bytes = bytes.saturating_sub(*receipt_bytes);
-                    if let Some((count, _)) = referenced.get_mut(&receipt.product_blob.digest) {
-                        *count = count.saturating_sub(1);
-                        if *count == 0 {
-                            bytes = bytes.saturating_sub(
-                                blob_sizes
-                                    .get(&receipt.product_blob.digest)
-                                    .copied()
-                                    .unwrap_or(0),
-                            );
-                        }
+                    let (count, size) = referenced.get_mut(&blob.digest).expect(
+                        "each receipt contributed a reference under the exclusive store lock",
+                    );
+                    *count -= 1;
+                    if *count == 0 {
+                        bytes = bytes.saturating_sub(*size);
                     }
                     action_file.unlock()?;
                 }
@@ -1067,21 +1067,7 @@ impl ActionStore {
                 self.limits.max_entries, self.limits.max_total_bytes
             )));
         }
-        let mut live = BTreeSet::new();
-        for entry in fs::read_dir(&receipts_dir)? {
-            let entry = entry?;
-            if receipt_key(&entry.path()).is_none() {
-                continue;
-            }
-            let bytes = read_bounded(
-                &entry.path(),
-                self.limits.max_receipt_bytes,
-                "action receipt",
-            )?;
-            let envelope: ReceiptEnvelope<json::Value> =
-                json::record::from_slice(&bytes).map_err(receipt_json::decode_error)?;
-            live.insert(envelope.receipt.product_blob.digest);
-        }
+        referenced.retain(|_, (count, _)| *count > 0);
         for entry in fs::read_dir(self.dir.join("blobs"))? {
             let entry = entry?;
             let path = entry.path();
@@ -1092,7 +1078,7 @@ impl ActionStore {
                     path.display()
                 )));
             }
-            if !live.contains(entry.file_name().to_string_lossy().as_ref()) {
+            if !referenced.contains_key(entry.file_name().to_string_lossy().as_ref()) {
                 fs::remove_file(path)?;
             }
         }

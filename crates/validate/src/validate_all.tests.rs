@@ -828,10 +828,7 @@ fn deep_pass_forbidden_glut_fails_and_release_refuses() {
     let outcome = gmeow_logic::certificate::CoherenceOutcome::from_reasoning_result(
         &result,
         purrdf::gts::writer::digest_string(&bytes),
-        gmeow_logic::certificate::per_graph_axiom_hashes(
-            bundle.dataset.as_ref(),
-            purrdf::gts::writer::digest_string,
-        ),
+        gmeow_logic::certificate::per_graph_axiom_hashes(bundle.dataset.as_ref()),
         policy,
         "2026-06-28T00:00:00Z",
         projection_loss_codes,

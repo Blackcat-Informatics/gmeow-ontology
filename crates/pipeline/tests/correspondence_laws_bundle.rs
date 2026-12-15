@@ -81,33 +81,46 @@ fn is_discharged_section_law(triples: &[(String, String, String)], claim: &str) 
         && verdict.contains(&format!("{LOGIC}ObligationDischarged").as_str())
 }
 
-/// Correspondence subjects whose `logic:getLeg` is `cell` (the pattern-bearing cell IRI).
-fn correspondences_for_cell<'a>(
-    triples: &'a [(String, String, String)],
-    cell: &str,
-) -> Vec<&'a str> {
-    triples
-        .iter()
-        .filter(|(_, p, o)| p == &format!("{LOGIC}getLeg") && o == cell)
-        .map(|(s, _, _)| s.as_str())
-        .collect()
-}
-
-/// Every discharged `logic:SectionLaw` claim reachable from a correspondence whose `getLeg`
-/// is `cell` (via `logic:hasLawClaim`).
+/// Resolve each source through its compiled bindings, including unsupported ones.
 fn discharged_section_claims_for_cell(
     triples: &[(String, String, String)],
     cell: &str,
 ) -> Vec<String> {
+    let bindings = shipped_program()
+        .projection_bindings
+        .iter()
+        .filter(|binding| binding.source_mapping == cell);
+    let mut matched = false;
     let mut claims = Vec::new();
-    for corr in correspondences_for_cell(triples, cell) {
+    for binding in bindings {
+        matched = true;
+        let corr = &binding.correspondence;
+        assert_eq!(
+            objects_of(triples, corr, &format!("{LOGIC}getLeg")),
+            [binding.id.as_str()]
+        );
         for claim in objects_of(triples, corr, &format!("{LOGIC}hasLawClaim")) {
             if is_discharged_section_law(triples, claim) {
                 claims.push(claim.to_owned());
             }
         }
     }
+    assert!(matched, "{cell} has no compiled binding in the bundle");
     claims
+}
+
+fn shipped_program()
+-> &'static gmeow_logic_compile::projections::correspondence::CorrespondenceProgram {
+    use gmeow_logic_compile::projections::correspondence::{
+        CorrespondenceProgram, parse_correspondence,
+    };
+    static PROGRAM: std::sync::OnceLock<CorrespondenceProgram> = std::sync::OnceLock::new();
+    PROGRAM.get_or_init(|| {
+        let graph = authenticated_bundle::dataset()
+            .project_graph(Some(&purrdf::RdfTerm::iri(CORRESPONDENCE_LAWS_GRAPH)))
+            .expect("selected correspondence graph");
+        parse_correspondence(&graph).expect("typed correspondence program")
+    })
 }
 
 #[test]
@@ -133,16 +146,10 @@ fn shipped_bundle_carries_the_complete_grounding_correspondence_catalog() {
     let registry = authenticated_registry(&repo_root())
         .expect("authenticated catalog-family registry and native kernel proof");
     let shipped = authenticated_bundle::dataset();
-    let correspondence_graph = shipped
-        .project_graph(Some(&purrdf::RdfTerm::iri(CORRESPONDENCE_LAWS_GRAPH)))
-        .unwrap();
-    let program = gmeow_logic_compile::projections::correspondence::parse_correspondence(
-        &correspondence_graph,
-    )
-    .unwrap();
+    let program = shipped_program();
     let ontology = shipped.project_graph(None).unwrap();
     registry
-        .verify_native_kernel_program(&ontology, &program)
+        .verify_native_kernel_program(&ontology, program)
         .expect("complete native kernel source envelopes survive the shipped bundle");
     let families = registry.registry.families;
     let mut source_namespaces = std::collections::BTreeMap::<&str, usize>::new();

@@ -38,8 +38,11 @@ Each `gmeow:PipelineStage` is a `logic:ActionSchema` and declares:
 | `gmeow:stageOutputFamily` | Required scope-root classification, admitted against the selected executable registry before filtering. |
 
 Reified `gmeow:BuildDataFlow` edges (`gmeow:buildFlowFrom` / `gmeow:buildFlowTo` / `gmeow:flowEntity`)
-narrow a consumer's dependency to the specific named graphs it reads, so the executor keys that
-stage's cache on only those graphs' digests — artifact-level incremental rebuild.
+narrow the graph inputs to the named graphs and typed handles the consumer reads.
+When an edge also declares `gmeow:flowReadsArtifact`, each named artifact contributes
+its path and content digest to the cache key. Live products and authenticated receipts
+must agree on these inputs. An edge without graph selection or with a whole artifact
+lane read commits to the full product.
 
 ## Output families and scope selection
 
@@ -94,15 +97,13 @@ profile, build identity, exact declared source inputs and stage receipt root.
 unless exactly one stage holds it) and `gmeow:sourceOrigin` (the authored-source loader, whose emitted
 quads' provenance origin is `Source`). A stage holding no capability is a plain transform / validate /
 export leaf — provenance-`Generated`, non-sink, and eligible as soon as its own producers publish on the completion-driven ready frontier.
-Serialization treatment is not a kind either — it is a declared resource conflict. Two resources are
-minted, for two different reasons. The reasoning stage `gmeow:requiresResource` `gmeow:engineResource`
-because the process-wide reasoning state is shared mutable state. The two whole-dataset serialization
-leaves (`gmeow:stage-export-export`, `gmeow:stage-export-yaml-ld`) `gmeow:requiresResource`
-`gmeow:serializationBufferResource` because their PEAK RESIDENCY is exclusive: each turns the entire
-carrier into in-memory documents (9.06 GiB and 8.37 GiB of measured peak allocation, an order of
-magnitude above any other export leaf), so concurrently they add their peaks and exhaust a 16 GB build
-host. Stages holding a resource serialize against every other stage holding it; every other leaf in
-the level keeps full parallelism.
+The scheduler grants a stage all of its declared resources before it runs.
+The reasoning stage holds `gmeow:engineResource` for the shared reasoning state.
+It also holds `gmeow:serializationBufferResource` while constructing the closure
+and publishing proof data. Mapping compilation, schema export, documentation,
+archive assembly, snapshot assembly and hashing, dataset serialization and dictionary training share that
+second resource. Their large allocations occur in separate stages. Other
+ready work can proceed in parallel.
 
 ## Invariants (HARD-failed before any stage runs)
 

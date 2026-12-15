@@ -3,6 +3,133 @@
 
 use super::*;
 
+/// A lifted restriction still constrains the named class and exposes its property.
+/// An authored domain excludes unrelated classes, while a domainless field stays open.
+#[test]
+fn schema_publication_preserves_restrictions_and_authored_property_scope() {
+    let root = tempfile::tempdir().expect("isolated schema sources");
+    let slice = root.path().join("slices/core/example");
+    std::fs::create_dir_all(&slice).expect("synthetic slice");
+    std::fs::write(
+        slice.join("module.ttl"),
+        br#"
+        @prefix g: <https://blackcatinformatics.ca/gmeow/> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix l: <https://blackcatinformatics.ca/logic/> .
+        g:owner rdfs:domain g:Cat ; rdfs:range g:Person .
+        g:tag l:domain l:Thing .
+        g:member rdfs:domain [ a l:Class ; l:unionOf ( g:Cat g:Person ) ] .
+    "#,
+    )
+    .expect("authored property signature");
+    let owl = br#"
+        @prefix g: <https://blackcatinformatics.ca/gmeow/> .
+        @prefix r: <https://blackcatinformatics.ca/logic/restriction/> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        g:Cat a owl:Class ; rdfs:subClassOf r:012345abcdef .
+        r:012345abcdef a owl:Restriction ; owl:onProperty g:owner ; owl:someValuesFrom g:Person .
+        g:Person a owl:Class .
+        g:Place a owl:Class .
+        g:friend a owl:ObjectProperty .
+        g:tag a owl:ObjectProperty ; rdfs:domain owl:Thing ; owl:inverseOf g:taggedBy .
+        g:taggedBy a owl:ObjectProperty ; rdfs:range owl:Thing .
+        g:member a owl:ObjectProperty .
+    "#;
+    let result = crate::stages::schema_compile::enriched_compiled_schema(
+        root.path(),
+        &purrdf::shapes::shapes::Shapes::default(),
+        owl,
+    )
+    .expect("compile the synthetic ontology");
+    assert_eq!(result.classes.synthesized.len(), 3);
+    let schema: serde_json::Value =
+        serde_json::from_str(&result.compiled.schema_json).expect("valid schema");
+    let defs = &schema["$defs"];
+    assert!(defs["Cat"]["properties"].get("gmeow:owner").is_some());
+    assert!(defs["Person"]["properties"].get("gmeow:owner").is_none());
+    for class in ["Cat", "Person", "Place"] {
+        let fields = &defs[class]["properties"];
+        assert!(fields.get("gmeow:friend").is_some());
+        assert!(fields.get("gmeow:tag").is_some());
+        assert_eq!(fields.get("gmeow:member").is_some(), class != "Place");
+    }
+}
+
+/// Changing only the OWL bytes invalidates schema compilation on both live and
+/// receipt-only admission. Unrelated reports from the same producer stay out of the key.
+#[test]
+fn schema_publication_keys_the_fresh_owl_projection() {
+    use crate::cache::{PipelineCache, ReceiptOutputSelection, StageKeyContext};
+    use crate::node::{CachePolicy, StageStability};
+    use crate::scheduler::{action_key_context, action_key_context_from_receipts};
+    use crate::stages::compile_logic::{
+        OWL_DL_PATH, PROCEDURAL_CONSTRAINTS_PATH, VALIDATION_SHAPES_TTL_PATH,
+    };
+
+    let spec = crate::run::full_spec();
+    let bound = crate::loader::bind(
+        &spec,
+        &spec.validate().expect("valid pipeline"),
+        &crate::registry::default_registry(),
+    )
+    .expect("the production stages agree with the dataflow");
+    let stage = bound
+        .iter()
+        .find(|stage| stage.id() == SCHEMA_STAGE)
+        .expect("schema stage");
+    let root = tempfile::tempdir().expect("scratch input tree");
+    std::fs::create_dir(root.path().join("slices")).expect("empty ontology sources");
+    let graphs = crate::stages::compile_logic::carrier_entity_list();
+    let mut builder = purrdf::RdfDatasetBuilder::new();
+    for graph in &graphs {
+        let name = builder.intern_iri(graph).expect("carrier graph name");
+        builder.declare_named_graph(name).expect("carrier graph");
+    }
+    let dataset = builder.freeze().expect("fixed logical graphs");
+    let context = |owl: u8, report: u8| {
+        let producer = "stage-compile-logic";
+        let artifacts = BTreeMap::from([
+            (OWL_DL_PATH.to_owned(), vec![owl]),
+            (PROCEDURAL_CONSTRAINTS_PATH.to_owned(), vec![]),
+            (VALIDATION_SHAPES_TTL_PATH.to_owned(), vec![]),
+            ("generated/report.txt".to_owned(), vec![report]),
+        ]);
+        let selection = ReceiptOutputSelection {
+            graphs: graphs.clone(),
+            logical_artifacts: artifacts.keys().cloned().collect(),
+            ..Default::default()
+        };
+        let product = StageProduct::from_artifacts_over(producer, dataset.clone(), artifacts)
+            .expect("logic product");
+        let receipt = PipelineCache::receipt_only(
+            &StageKeyContext::new(producer, "test", Vec::new(), Vec::new()),
+            StageStability::StablePrefix.iri(),
+            CachePolicy::Persistent.iri(),
+            &selection,
+            &product,
+        )
+        .expect("authenticated logic receipt");
+        let live = action_key_context(
+            stage.as_ref(),
+            root.path(),
+            &BTreeMap::from([(producer.into(), product)]),
+        )
+        .expect("live key");
+        let stored = action_key_context_from_receipts(
+            stage.as_ref(),
+            root.path(),
+            &BTreeMap::from([(producer.into(), receipt)]),
+        )
+        .expect("receipt key");
+        assert_eq!(live, stored);
+        live
+    };
+    let initial = context(1, 1);
+    assert_ne!(initial, context(2, 1));
+    assert_eq!(initial, context(1, 2));
+}
+
 #[test]
 fn schema_publication_carries_located_losses_and_exact_artifacts() {
     use std::borrow::Cow;
@@ -28,6 +155,10 @@ fn schema_publication_carries_located_losses_and_exact_artifacts() {
             schema_json: "{\"$defs\":{}}\n".into(),
             openapi_json: "{\"openapi\":\"3.1.0\"}\n".into(),
             losses,
+        },
+        &SchemaClasses {
+            targets: Default::default(),
+            synthesized: Default::default(),
         },
     )
     .unwrap();
@@ -103,6 +234,10 @@ fn schema_publication_attests_empty_diagnostics_without_synthetic_findings() {
             openapi_json: "{}\n".into(),
             losses: purrdf::LossLedger::new(),
         },
+        &SchemaClasses {
+            targets: Default::default(),
+            synthesized: Default::default(),
+        },
     )
     .unwrap();
     assert!(output.diags.is_empty());
@@ -175,6 +310,10 @@ fn schema_publication_preserves_distinct_loss_targets_in_rdf() {
             schema_json: "{}\n".into(),
             openapi_json: "{}\n".into(),
             losses,
+        },
+        &SchemaClasses {
+            targets: Default::default(),
+            synthesized: Default::default(),
         },
     )
     .unwrap();

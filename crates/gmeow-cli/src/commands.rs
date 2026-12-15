@@ -1604,24 +1604,18 @@ fn assemble_transpile_inputs() -> gmeow_errors::Result<(
         .filter(|(k, _)| k.ends_with(".ttl"))
         .map(|(_, v)| String::from_utf8_lossy(&v).into_owned())
         .collect();
-    // The A→B authorization channel: the discharged mnemomorphic `=` cells (Deliverable A),
-    // read from the bundle's `graph/correspondence-laws`.
-    let discharged_section_cells =
-        gmeow_pipeline::projections::discharged_section_cells_from_bundle(BUNDLE_GTS).map_err(
-            |e| {
-                Diag::of_kind(crate::error::BundleReadFailed {
-                    detail: format!("cannot read discharged section cells: {e}"),
-                })
-            },
-        )?;
     let base = gmeow_pipeline::projections::gts_base_graph(BUNDLE_GTS).map_err(|e| {
         Diag::of_kind(crate::error::RdfPipelineFailed {
             detail: format!("cannot read bundled base graph: {e}"),
         })
     })?;
     let ontology_nt = quads_to_nt(&base)?;
+    drop(base);
 
-    let projection_programs = gmeow_pipeline::projection_execution::prepared_from_bundle(
+    let gmeow_pipeline::projection_execution::PreparedProjections {
+        profiles: projection_programs,
+        discharged_section_cells,
+    } = gmeow_pipeline::projection_execution::prepared_from_bundle(
         BUNDLE_GTS,
         gmeow_logic_compile::projections::get_leg::PROFILES,
     )?;

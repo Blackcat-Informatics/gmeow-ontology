@@ -620,30 +620,27 @@ fn datarange_skolem_iri(content_key: &str) -> String {
     format!("{LOGIC_NAMESPACE}datarange/{}", sha256_12(content_key))
 }
 
-/// Every datatype-restriction (datarange) node under `vocab`: a subject that is
-/// `rdf:type rdfs:Datatype` AND carries `<ns>withRestrictions`.  The `withRestrictions`
-/// requirement is load-bearing — it keeps a plain `rdfs:Datatype` *declaration* (no facet
-/// list) off the lift path.  Such a node holds only datarange internals, so the generic
-/// extractors skip it wholesale via [`datarange_node_labels`].
+/// Only faceted `logic:Datarange` and `rdfs:Datatype` records own facet lists.
+/// Plain declarations remain available to the generic extractors.
 fn datarange_nodes(store: &RdfDataset, vocab: &RestrictionVocab) -> Vec<Subject> {
-    let with_restrictions = vocab.iri(WITH_RESTRICTIONS_LOCAL);
-    let mut typed: BTreeSet<String> = BTreeSet::new();
-    let mut has_facets: BTreeSet<String> = BTreeSet::new();
-    let mut subjects: BTreeMap<String, Subject> = BTreeMap::new();
-    for q in default_graph_quads(store) {
-        let label = subject_str(&q.subject);
-        if q.predicate.as_str() == RDF_TYPE && term_str(&q.object) == RDFS_DATATYPE {
-            typed.insert(label.clone());
-            subjects.entry(label).or_insert_with(|| q.subject.clone());
-        } else if q.predicate.as_str() == with_restrictions {
-            has_facets.insert(label.clone());
-            subjects.entry(label).or_insert_with(|| q.subject.clone());
+    let Some(predicate) = store.term_id_by_iri(&vocab.iri(WITH_RESTRICTIONS_LOCAL)) else {
+        return Vec::new();
+    };
+    let classes = [
+        Node::iri(vocab.iri(DATARANGE_CLASS_LOCAL)),
+        Node::iri(RDFS_DATATYPE),
+    ];
+    let mut subjects = BTreeMap::new();
+    for row in crate::graphutil::default_graph_pattern(store, None, Some(predicate), None) {
+        let subject = crate::graphutil::subject_of(store, row.s);
+        if classes
+            .iter()
+            .any(|class| crate::graphutil::has_structural_class(store, &subject, class))
+        {
+            subjects.insert(subject_str(&subject), subject);
         }
     }
-    typed
-        .intersection(&has_facets)
-        .filter_map(|label| subjects.get(label).cloned())
-        .collect()
+    subjects.into_values().collect()
 }
 
 /// The set of datarange-node labels (for the generic extractors' skip filter).

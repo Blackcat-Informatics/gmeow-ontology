@@ -20,6 +20,36 @@ use std::path::Path;
 
 use gmeow_slice_brief::{BriefInputs, ShapeUnion, assemble_packet, exemplar_tiers};
 
+/// Sharing a slice across batches must preserve each packet's partition,
+/// exemplars and canonical bytes, including a final partial batch.
+#[test]
+fn shared_slice_batches_match_individual_packets() {
+    let temp = tempfile::tempdir().expect("scratch slice");
+    write_slice(temp.path());
+    let mut module = MODULE_TTL.to_owned();
+    for index in 0..gmeow_slice_brief::CHUNK {
+        module.push_str(&format!("\nex:Extra{index} rdfs:isDefinedBy ex:TheSlice ."));
+    }
+    std::fs::write(temp.path().join("module.ttl"), module).expect("multi-batch module");
+    let shapes = shapes();
+    let tiers = exemplar_tiers(temp.path(), &shapes).expect("validate the synthetic slice");
+    let mut seen = Vec::new();
+    gmeow_slice_brief::visit_slice_batches(temp.path(), &shapes, 3, |packet| {
+        let individual = assemble_packet(&BriefInputs {
+            slice_dir: temp.path(),
+            axis: None,
+            batch: Some(packet.batch),
+            exemplar_tiers: &tiers,
+            exemplar_target: 3,
+        })?;
+        assert_eq!(packet.to_turtle(), individual.to_turtle());
+        seen.push((packet.batch, packet.term_count));
+        Ok(())
+    })
+    .expect("visit all synthetic batches");
+    assert_eq!(seen, [(0, gmeow_slice_brief::CHUNK), (1, 3)]);
+}
+
 const ALPHA: &str = "https://example.org/Alpha";
 const BRAVO: &str = "https://example.org/Bravo";
 const CHARLIE: &str = "https://example.org/Charlie";

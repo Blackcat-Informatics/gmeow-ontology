@@ -36,7 +36,10 @@ receipt binds the same selector and the optimized executable's receipt. Cache
 keys never stand in for those checks.
 
 Source-artifact exports bind the exact parent stage action, receipt, product,
-implementation and artifact commitment. Prefix completion retains those selected
+implementation and artifact commitment. The compact export lane admits at most
+16 MiB per artifact. The schema tests read LinkML from the authenticated
+schema stage product and share one read for enum and multiplicity checks.
+Prefix completion retains the selected
 exports alongside documentation and bundle actions. Every selected operation,
 including exhaustive conformance production, prepares its complete selector in
 memory and publishes once after all work and requested telemetry succeed. A failed

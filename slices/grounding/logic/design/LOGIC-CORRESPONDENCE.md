@@ -308,6 +308,12 @@ tracking, no provenance, and it fails silently on non-injective `get`. It is the
 mode/tabling/minting declarations and a declared law status. Naive backward-execution is a named
 anti-pattern, never the architecture.
 
+For a projection binding with relation `=`, a declaration of
+`gmeow:mnemomorphic true` requests a `SectionRetraction` by default.
+An explicit morphism class takes precedence. The native executor tests
+the candidate inverse on the binding's own source and edited view.
+The declaration alone supplies no evidence of recovery.
+
 ### Genuine recovery cases
 
 `logic:RecoveryCase` is the executable evidence for source recovery.  A correspondence links zero or
@@ -453,8 +459,13 @@ The native executor checks GetPut, PutGet, PutPut and SectionLaw separately.
 For resolved atomic pairs, the synthetic domain includes a source assertion,
 an independent prior and two edits. Recovery starts with the fixed graph
 catalogue or the selected residual. Each execution uses the resolved candidate
-put. A formula case supplies only the source-recovery domain. The producer
-records these bounded observations in `generated/logic/correspondence-laws.json`.
+put. For a formula isomorphism, the source seed tests SectionLaw. Once
+recovery succeeds, the executor instantiates the view pattern separately
+with fresh bindings and checks PutGet on that edit. If the view is
+unchanged, PutGet remains unknown. The formula replaces the source,
+so GetPut and PutPut with prior state remain unknown.
+The producer records the separate inputs and bounded verdicts in
+`generated/logic/correspondence-laws.json`.
 No observation on this finite domain certifies unrestricted rewriting.
 
 Native atomic composition executes get left to right and put right to left. Each

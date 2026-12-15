@@ -470,7 +470,7 @@ fn per_graph_axiom_hashes_match_the_line_per_quad_reference() {
             render(dataset.resolve(q.o)),
         ));
     }
-    let digest = |bytes: &[u8]| String::from_utf8_lossy(bytes).into_owned();
+    let digest = purrdf::gts::writer::digest_string;
     let mut expected: Vec<String> = reference
         .into_values()
         .map(|mut lines| {
@@ -481,5 +481,5 @@ fn per_graph_axiom_hashes_match_the_line_per_quad_reference() {
     expected.sort_unstable();
 
     assert_eq!(expected.len(), 4);
-    assert_eq!(per_graph_axiom_hashes(dataset.as_ref(), digest), expected);
+    assert_eq!(per_graph_axiom_hashes(dataset.as_ref()), expected);
 }

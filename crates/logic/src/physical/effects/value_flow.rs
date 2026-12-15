@@ -425,7 +425,7 @@ impl std::hash::Hash for SupportContent<'_> {
 }
 
 /// One step of `AdaptiveDomain::content_fold`: absorb a nonzero bitset word and
-/// its position through the SplitMix64 finaliser.
+/// its position through the `SplitMix64` finaliser.
 #[inline]
 fn fold_step(fold: u64, index: usize, word: u64) -> u64 {
     purrdf_hash::mix::splitmix64_finalize(
@@ -876,15 +876,21 @@ impl Universe {
         result
     }
     fn predicates(&self, domain: &Domain) -> Domain {
-        let mut result = self.iri_values(domain);
+        let mut result = Domain::empty(self.size());
         for index in domain.indices() {
-            if let Some(TermValue::Iri(iri)) = self.values.get(index)
-                && let Some(alternate) = self.semantics.alternate_predicate(iri)
-            {
-                result.insert(self.iri(alternate));
-            }
+            self.include_predicate(&mut result, index);
         }
         result
+    }
+    fn include_predicate(&self, result: &mut Domain, index: usize) {
+        if let Some(TermValue::Iri(iri)) = self.values.get(index) {
+            result.insert(index);
+            if let Some(alternate) = self.semantics.alternate_predicate(iri) {
+                result.insert(self.iri(alternate));
+            }
+        } else if index == self.other() {
+            result.insert(index);
+        }
     }
     fn marker(&self, value: usize, predicates: &Domain) -> Domain {
         let mut result = Domain::one(self.size(), value);
@@ -1329,12 +1335,25 @@ impl RelationSummary {
             &self.by_object
         };
         let mut present = Domain::empty(size);
-        for value in values.indices() {
-            if supports
-                .get(&value)
-                .is_some_and(|support| support.intersect_union_into(filter, output))
-            {
-                present.insert(value);
+        // A seeded range join often tests one object against many subjects.
+        // Probe that bit in each support instead of scanning a full bitset per row.
+        if let Some(only) = filter.singleton() {
+            for value in values.indices() {
+                if supports.get(&value).is_some_and(|support| {
+                    support.contains_all(Members::Sparse(std::slice::from_ref(&only)))
+                }) {
+                    present.insert(value);
+                    output.insert(only);
+                }
+            }
+        } else {
+            for value in values.indices() {
+                if supports
+                    .get(&value)
+                    .is_some_and(|support| support.intersect_union_into(filter, output))
+                {
+                    present.insert(value);
+                }
             }
         }
         for rectangle in &self.rectangles {
@@ -2569,26 +2588,34 @@ impl ValueFlow {
                     let Some(relation) = state.relations.get(&predicate) else {
                         continue;
                     };
-                    let mut row = [
-                        relation.columns[0].intersected(&required[0]),
-                        self.universe.predicates(&Domain::one(size, predicate)),
-                        relation.columns[1].intersected(&required[2]),
-                    ];
-                    row[1].intersect(&required[1]);
-                    if !row[0].is_empty() && row[0].is_subset_of(&self.conditioned) {
+                    let subjects = relation.columns[0].intersected(&required[0]);
+                    if subjects.is_empty() {
+                        continue;
+                    }
+                    let objects = relation.columns[1].intersected(&required[2]);
+                    if objects.is_empty() {
+                        continue;
+                    }
+                    let mut row = [subjects, Domain::empty(size), objects];
+                    if row[0].is_subset_of(&self.conditioned) {
                         let mut objects = Domain::empty(size);
                         let subjects =
                             relation.supports_into(0, &row[0], &row[2], &mut objects, size);
+                        if subjects.is_empty() {
+                            continue;
+                        }
                         row[0] = subjects;
                         row[2] = objects;
                     }
-                    if !row[2].is_empty() && row[2].is_subset_of(&self.conditioned) {
+                    if row[2].is_subset_of(&self.conditioned) {
                         let mut subjects = Domain::empty(size);
                         let objects =
                             relation.supports_into(1, &row[2], &row[0], &mut subjects, size);
                         row[0] = subjects;
                         row[2] = objects;
                     }
+                    self.universe.include_predicate(&mut row[1], predicate);
+                    row[1].intersect(&required[1]);
                     // Repeated variables in a single atom still denote one value.
                     for left in 0..3 {
                         for right in 0..left {

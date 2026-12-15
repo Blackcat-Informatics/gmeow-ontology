@@ -1587,6 +1587,8 @@ fn oneof_enumeration_round_trips_dl_and_drops_in_el() {
     );
 }
 
+/// Facets under either admitted datatype declaration have one canonical
+/// identity, survive DL projection and produce an explicit loss in EL.
 #[test]
 fn withrestrictions_datarange_round_trips_dl_and_drops_in_el() {
     // A datatype restriction round-trips to DL as rdfs:Datatype + owl:onDatatype +
@@ -1604,6 +1606,19 @@ fn withrestrictions_datarange_round_trips_dl_and_drops_in_el() {
                                  [ xsd:maxInclusive \"1.0\"^^xsd:decimal ] ) ] .";
     let (program, _) = parse_logic_str(&format!("{prefixes}{ttl}"), None).expect("parse ok");
 
+    for declaration in ["a logic:Datarange", "logic:instanceOf logic:Datarange"] {
+        let native = ttl.replace("a rdfs:Datatype", declaration);
+        let (lifted, diagnostics) =
+            parse_logic_str(&format!("{prefixes}{native}"), None).expect("canonical datarange");
+        assert!(diagnostics.is_empty(), "{diagnostics:?}");
+        assert_eq!(lifted.axioms, program.axioms);
+    }
+    let canonical = rdf::project_canonical_rdf12(&program).expect("canonical facet list");
+    assert!(canonical.content.contains("withRestrictions"));
+    let (reparsed, diagnostics) =
+        parse_logic_str(&canonical.content, None).expect("read the canonical facet list");
+    assert!(diagnostics.is_empty(), "{diagnostics:?}");
+    assert_eq!(reparsed.axioms, program.axioms);
     let dl = rdf::project_owl_dl(&program, &mut LossLedger::new()).unwrap();
     for needle in [
         "http://www.w3.org/2000/01/rdf-schema#Datatype",

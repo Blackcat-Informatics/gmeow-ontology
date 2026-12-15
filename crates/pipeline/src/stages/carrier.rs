@@ -3636,6 +3636,10 @@ impl Default for SnapshotStage {
 }
 
 impl Stage for SnapshotStage {
+    fn resources(&self) -> &[String] {
+        &*crate::node::MATERIALIZATION_RESOURCES
+    }
+
     fn id(&self) -> &str {
         "stage-snapshot"
     }

@@ -34,7 +34,7 @@ fn pydantic_stage_emits_all_authenticated_artifacts() {
 
     assert!(!first.contains_key(&format!("{PACKAGE_DISK_PREFIX}gmeow_models/models.py")));
     let models_py =
-        String::from_utf8(first[&format!("{PACKAGE_DISK_PREFIX}gmeow_models/tags.py")].clone())
+        std::str::from_utf8(&first[&format!("{PACKAGE_DISK_PREFIX}gmeow_models/tags.py")])
             .expect("tags.py utf8");
     assert!(
         models_py.contains("class Tagging"),
@@ -47,10 +47,9 @@ fn pydantic_stage_emits_all_authenticated_artifacts() {
         "models.py does not use the purrdf base class"
     );
 
-    let about_py = String::from_utf8(
-        first[&format!("{PACKAGE_DISK_PREFIX}gmeow_models/__about__.py")].clone(),
-    )
-    .expect("about.py utf8");
+    let about_py =
+        std::str::from_utf8(&first[&format!("{PACKAGE_DISK_PREFIX}gmeow_models/__about__.py")])
+            .expect("about.py utf8");
     assert!(
         about_py.contains("__version__"),
         "__about__.py does not carry a version binding:\n{about_py}"
@@ -122,7 +121,7 @@ fn pydantic_routed_models_carry_ontology_metadata_and_cross_slice_references() {
         cats[0].owner_slice,
         "https://blackcatinformatics.ca/gmeow/slices/tags"
     );
-    let config = topology::config(&compiled, &shapes, &model, &no_coverage()).unwrap();
+    let config = topology::config(&compiled, &model, &targets(&shapes), &BTreeMap::new()).unwrap();
     let package = emit_pydantic(&compiled, &config).unwrap();
     assert!(!package.artifacts.contains_key("gmeow_models/models.py"));
     for module in ["tags", "people", "schema_helpers"] {
@@ -228,7 +227,7 @@ fn pydantic_imported_opt_targets_keep_their_source_in_shared_models() {
     shapes.node_shapes.extend(imported.node_shapes);
     let ns = gmeow_ns::gmeow_json_schema_namespaces();
     let compiled = purrdf::shapes::json_schema::compile(&shapes, &ns).unwrap();
-    let config = topology::config(&compiled, &shapes, &model, &no_coverage()).unwrap();
+    let config = topology::config(&compiled, &model, &targets(&shapes), &BTreeMap::new()).unwrap();
     for (iri, source) in expected {
         let class = &config.topology().unwrap().classes()[&ns.def_key(&iri)];
         assert_eq!(class.module_path(), "schema_helpers");
@@ -255,6 +254,53 @@ fn pydantic_imported_opt_targets_keep_their_source_in_shared_models() {
     );
 }
 
+/// A manifest class uses the exact declaration and definition from the DSL.
+/// Missing prose, another owner and lookalike IRIs cannot authorize a model.
+#[test]
+fn pydantic_manifest_carriers_require_their_source_definition() {
+    let (mut compiled, shapes, model) = synthetic_models();
+    let mut classes = targets(&shapes);
+    let iri = "https://blackcatinformatics.ca/gmeow/Slice";
+    classes.synthesized.insert(iri.to_owned());
+    let mut schema: serde_json::Value =
+        serde_json::from_str(&compiled.schema_json).expect("schema");
+    schema["$defs"]["Slice"] = serde_json::json!({"type": "object"});
+    compiled.schema_json = schema.to_string();
+    let source = r#"
+        @prefix g: <https://blackcatinformatics.ca/gmeow/> .
+        @prefix l: <https://blackcatinformatics.ca/logic/> .
+        @prefix r: <http://www.w3.org/2000/01/rdf-schema#> .
+        g:slice-dsl a l:Ontology .
+        g:Slice a l:Class ; r:isDefinedBy g:slice-dsl ; r:label "slice" ;
+            <http://www.w3.org/2004/02/skos/core#definition> "A catalog unit." .
+    "#;
+    let route = |source: &str| {
+        let declared = topology::manifest_classes(source.as_bytes())?;
+        topology::config(&compiled, &model, &classes, &declared)
+    };
+    let config = route(source).expect("manifest vocabulary");
+    let class = &config.topology().expect("routed models").classes()["Slice"];
+    assert_eq!(class.module_path(), "schema_helpers");
+    assert_eq!(class.json_schema_extra()["sourceClass"].as_str(), Some(iri));
+    assert_eq!(
+        class.json_schema_extra()["sourceArtifact"].as_str(),
+        Some(topology::MANIFEST_VOCABULARY)
+    );
+    assert!(!class.json_schema_extra().contains_key("definitionDigest"));
+    let package = emit_pydantic(&compiled, &config).expect("manifest class model");
+    let helpers = std::str::from_utf8(&package.artifacts["gmeow_models/schema_helpers.py"])
+        .expect("class source");
+    assert!(helpers.contains("A catalog unit."));
+    for refused in [
+        source.replace("A catalog unit.", ""),
+        source.replace("r:isDefinedBy g:slice-dsl", "r:isDefinedBy g:other"),
+        source.replace("g:Slice ", "g:SliceLike "),
+        source.replace("l:Class", "l:ObjectProperty"),
+    ] {
+        assert!(route(&refused).is_err(), "{refused}");
+    }
+}
+
 #[test]
 fn pydantic_import_scopes_do_not_hide_missing_ontology_documentation() {
     use purrdf::shapes::shapes::Target;
@@ -278,7 +324,7 @@ fn pydantic_import_scopes_do_not_hide_missing_ontology_documentation() {
             &gmeow_ns::gmeow_json_schema_namespaces(),
         )
         .unwrap();
-        let error = topology::config(&compiled, &selected, &model, &no_coverage())
+        let error = topology::config(&compiled, &model, &targets(&selected), &BTreeMap::new())
             .unwrap_err()
             .to_string();
         assert!(error.contains("no term documentation"), "{iri}: {error}");
@@ -287,7 +333,7 @@ fn pydantic_import_scopes_do_not_hide_missing_ontology_documentation() {
             "{iri}: {error}"
         );
     }
-    assert!(topology::config(&compiled, &shapes, &model, &no_coverage()).is_err());
+    assert!(topology::config(&compiled, &model, &targets(&shapes), &BTreeMap::new()).is_err());
 }
 
 #[test]
@@ -309,7 +355,7 @@ fn pydantic_routing_refuses_target_and_documentation_identity_collisions() {
         .unwrap();
     cat.targets.push(Target::Class(imported.as_str().into()));
     assert!(
-        topology::config(&compiled, &shapes, &model, &no_coverage())
+        topology::config(&compiled, &model, &targets(&shapes), &BTreeMap::new())
             .unwrap_err()
             .to_string()
             .contains("model target identity collision")
@@ -326,7 +372,7 @@ fn pydantic_routing_refuses_target_and_documentation_identity_collisions() {
         .unwrap();
     cat.targets = vec![Target::Class(imported.as_str().into())];
     assert!(
-        topology::config(&compiled, &shapes, &model, &no_coverage())
+        topology::config(&compiled, &model, &targets(&shapes), &BTreeMap::new())
             .unwrap_err()
             .to_string()
             .contains("model documentation identity mismatch")
@@ -345,7 +391,7 @@ fn pydantic_routing_refuses_conflicting_term_owners() {
     conflicting.owner_slice = "https://blackcatinformatics.ca/gmeow/slices/people".into();
     model.terms.push(conflicting);
     assert!(
-        topology::config(&compiled, &shapes, &model, &no_coverage())
+        topology::config(&compiled, &model, &targets(&shapes), &BTreeMap::new())
             .unwrap_err()
             .to_string()
             .contains("model definition identity collision")
@@ -358,7 +404,7 @@ fn pydantic_routing_refuses_missing_digest_owner_and_class_documentation() {
     let saved = model.clone();
     model.terms[0].content_digest.clear();
     assert!(
-        topology::config(&compiled, &shapes, &model, &no_coverage())
+        topology::config(&compiled, &model, &targets(&shapes), &BTreeMap::new())
             .unwrap_err()
             .to_string()
             .contains("definition digest")
@@ -366,7 +412,7 @@ fn pydantic_routing_refuses_missing_digest_owner_and_class_documentation() {
     model = saved.clone();
     model.slices.clear();
     assert!(
-        topology::config(&compiled, &shapes, &model, &no_coverage())
+        topology::config(&compiled, &model, &targets(&shapes), &BTreeMap::new())
             .unwrap_err()
             .to_string()
             .contains("owning slice")
@@ -374,7 +420,7 @@ fn pydantic_routing_refuses_missing_digest_owner_and_class_documentation() {
     model = saved;
     model.terms.clear();
     assert!(
-        topology::config(&compiled, &shapes, &model, &no_coverage())
+        topology::config(&compiled, &model, &targets(&shapes), &BTreeMap::new())
             .unwrap_err()
             .to_string()
             .contains("no term documentation")
@@ -420,7 +466,7 @@ fn pydantic_routing_refuses_colliding_slice_modules() {
         }
     }
     assert!(
-        topology::config(&compiled, &shapes, &model, &no_coverage())
+        topology::config(&compiled, &model, &targets(&shapes), &BTreeMap::new())
             .unwrap_err()
             .to_string()
             .contains("collide at model module")
@@ -458,10 +504,10 @@ fn ontology_version_stamp_enforces_the_public_exact_policy() {
     assert!(stamp_for(None).is_err());
 }
 
-fn no_coverage() -> purrdf::shapes::json_schema::SchemaCoverageReport {
-    purrdf::shapes::json_schema::SchemaCoverageReport {
-        mode: purrdf::shapes::json_schema::SchemaSurfaceMode::ShapedOnly,
-        properties: Vec::new(),
+fn targets(shapes: &purrdf::shapes::shapes::Shapes) -> SchemaClasses {
+    SchemaClasses {
+        targets: SchemaClasses::targets(shapes).expect("synthetic shape targets are named"),
+        synthesized: Default::default(),
     }
 }
 
@@ -492,27 +538,33 @@ fn pydantic_routes_synthesized_carrier_classes_or_refuses() {
         &ontology,
         purrdf::shapes::json_schema::SchemaSurfaceMode::OntologyComplete,
     );
-    let compilation = purrdf::shapes::json_schema::compile_schema(
+    let coverage = request
+        .sparse_coverage_report()
+        .expect("synthetic coverage");
+    let compilation = purrdf::shapes::json_schema::compile_schema_relation(
         &request,
         &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .expect("ontology-complete compilation of the synthetic surface");
     assert!(
-        compilation
-            .coverage
-            .properties
+        coverage
+            .classes()
             .iter()
-            .flat_map(|property| &property.classes)
             .any(|class| class.synthesized_open_class),
         "the unshaped class is synthesized as a carrier"
     );
-    let refusal = topology::config(
-        &compilation.compiled,
-        &shapes,
-        &model,
-        &compilation.coverage,
-    )
-    .expect_err("undocumented carrier class is refused");
+    let identities = SchemaClasses::collect(
+        SchemaClasses::targets(&shapes).expect("collect model classes"),
+        &coverage,
+    );
+    let output =
+        crate::stages::json_schema::publish_schema(SCHEMA_STAGE, compilation.compiled, &identities)
+            .expect("publish schema and class identities");
+    let upstream = BTreeMap::from([(SCHEMA_STAGE.to_owned(), output.product)]);
+    let classes = schema_compile::fresh_classes(&upstream).expect("read current classes");
+    let compiled = schema_compile::fresh_schema(&upstream).expect("read current schema");
+    let refusal = topology::config(&compiled, &model, &classes, &BTreeMap::new())
+        .expect_err("undocumented carrier class is refused");
     assert!(refusal.to_string().contains("has no term documentation"));
 
     let mut dog = model
@@ -524,13 +576,36 @@ fn pydantic_routes_synthesized_carrier_classes_or_refuses() {
     dog.iri = "https://blackcatinformatics.ca/gmeow/Dog".into();
     dog.curie = "gmeow:Dog".into();
     model.terms.push(dog);
-    let config = topology::config(
-        &compilation.compiled,
-        &shapes,
-        &model,
-        &compilation.coverage,
-    )
-    .expect("documented carrier class routes");
+    let fragments =
+        crate::stages::docs_render::schema_fragments_from_upstream(&upstream, &model.terms)
+            .expect("join fresh schema and OpenAPI definitions");
+    let iri = "https://blackcatinformatics.ca/gmeow/Dog";
+    for (document, pointer, joined) in [
+        (
+            &compiled.schema_json,
+            "/$defs/Dog",
+            &fragments.schema_by_term,
+        ),
+        (
+            &compiled.openapi_json,
+            "/components/schemas/Dog",
+            &fragments.openapi_by_term,
+        ),
+    ] {
+        let parsed: serde_json::Value = serde_json::from_str(document).expect("compiled JSON");
+        let dog = parsed.pointer(pointer).expect("model definition");
+        assert_eq!(
+            joined[iri],
+            serde_json::to_string_pretty(dog).expect("formatted definition")
+        );
+    }
+    assert!(
+        crate::stages::export::modeled_defs_from_upstream(&upstream)
+            .expect("fresh definition inventory")
+            .contains("Dog")
+    );
+    let config = topology::config(&compiled, &model, &classes, &BTreeMap::new())
+        .expect("documented carrier class routes");
     let class = &config.topology().expect("routed topology").classes()
         [&ns.def_key("https://blackcatinformatics.ca/gmeow/Dog")];
     assert_ne!(class.module_path(), "schema_helpers");

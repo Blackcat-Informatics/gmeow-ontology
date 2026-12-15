@@ -32,9 +32,7 @@ use gmeow_errors::{Finding, Location, Report, Severity};
 use gmeow_logic_compile::ir::{Correspondence, DischargeVerdict};
 use gmeow_logic_compile::loss_ledger::LossLedger;
 use gmeow_logic_compile::projections::ProjectionResult;
-use gmeow_logic_compile::projections::correspondence::{
-    CorrespondenceProgram, project_correspondence_dataset,
-};
+use gmeow_logic_compile::projections::correspondence::CorrespondenceProgram;
 use gmeow_logic_compile::projections::report::{
     ProjectionReportRowRef, ReportHeader, build_projection_report_rows,
 };
@@ -410,9 +408,7 @@ fn compile_mappings_with_sources(
     for (filename, program) in aligned.projection_profiles {
         artifacts.insert(format!("{QUERIES_DIR}/{filename}"), program.to_bytes());
     }
-    // The inverse ingest leg: each `<profile>.put.rq` SPARQL CONSTRUCT emitted alongside
-    // its forward `.rq`. ml-schema authors the ingest-claim terms today, so this writes the
-    // ml-schema put leg and automatically tracks the emitter (the sole authority for the set).
+    // Emit each admitted recovery or claim query alongside its forward profile.
     for (filename, put) in aligned.sparql_put {
         artifacts.insert(format!("{QUERIES_DIR}/{filename}"), put.into_bytes());
     }
@@ -737,9 +733,7 @@ fn discharge_correspondence_laws(
 ///
 /// This drives the SAME [`discharge_correspondence_laws`] the mappings stage folds into
 /// `graph/correspondence-laws`, so the set the up-projection executor consumes agrees with the
-/// shipped bundle by construction (single source of truth). The consumer that reads the folded
-/// bundle graph ([`crate::projections::discharged_section_cells_from_bundle`]) yields the identical
-/// set; this root-recompute path is for the acceptance harness, which reads fresh `root` inputs.
+/// shipped bundle. Both paths resolve the declared mapping through its compiled binding.
 pub fn discharged_section_cells_from_root(
     root: &Path,
 ) -> gmeow_errors::Result<std::collections::BTreeSet<String>> {
@@ -772,8 +766,7 @@ pub fn discharged_section_cells_from_root(
         })
     })?;
     let program = discharge_correspondence_laws(&aligned)?;
-    let graph = project_correspondence_dataset(&program)?;
-    Ok(crate::up_projection_gates::discharged_section_cells_from_dataset(&graph))
+    crate::up_projection_gates::discharged_section_cells(&program)
 }
 
 /// Emit a Turtle RDF projection as EXACTLY the canonical fold (shared prefix
@@ -1262,6 +1255,9 @@ fn collect_files_recursive(
 pub struct MappingsStage;
 
 impl Stage for MappingsStage {
+    fn resources(&self) -> &[String] {
+        &*crate::node::MATERIALIZATION_RESOURCES
+    }
     fn id(&self) -> &str {
         "stage-mappings"
     }
@@ -1300,7 +1296,7 @@ impl Stage for MappingsStage {
         crate::stages::attach::blob_reps(self.id())
     }
     fn impl_version(&self) -> &str {
-        "mappings.v29-checked-role-projection"
+        "mappings.v30-binding-section"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // Raw source read: the alignment artifacts compile from the `dsl/mappings/`

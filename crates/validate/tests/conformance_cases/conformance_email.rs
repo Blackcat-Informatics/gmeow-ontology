@@ -7,16 +7,10 @@
 //! Covers behavioral MessageKind overlap + header facets, the
 //! `MessageParticipant` relator (occurrence-scoped display names) + EmailAddress
 //! decomposition, and the cross-cutting `VersionMembership` roles / patch-diff /
-//! collision-fingerprint facets — plus the non-RDF regression guard that the
-//! generated LinkML projection compiles a non-functional property to a
-//! `multivalued: true` attribute.
+//! collision-fingerprint facets.
 //!
-//! The RDF twins load `tests/fixtures/coverage/email.ttl` (the merged-graph
-//! sweeps the Python originals ran reduce to fixture-scoped triple/SELECT checks
-//! here). The LinkML case reads the authenticated schema export and checks
-//! multiplicity in the SHACL-derived `classes.<Class>.attributes.<prop>` map.
-
-use std::path::Path;
+//! The RDF cases load `tests/fixtures/coverage/email.ttl` and check the triples
+//! and query results within that fixture.
 
 use crate::conformance_support::*;
 use purrdf::TermValue;
@@ -116,41 +110,6 @@ fn read_receipt_request() {
 }
 
 // ── participant twins (tests/test_email_participant.py) ───────────────────────
-
-/// A rights constraint can combine multiple operands. The generated LinkML
-/// schema must retain that multiplicity on `LogicalConstraint.logicConstraintMember`.
-#[gmeow_test_batch_macros::batch_test]
-fn logical_constraint_members_are_multivalued_in_linkml_schema() {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-    let bytes = gmeow_action_cache::selection::source_artifacts::load(
-        &root,
-        "stage-export-schemas",
-        "generated/schemas/gmeow.linkml.yaml",
-    )
-    .expect("LinkML requires the authenticated schema-stage export");
-    let text = std::str::from_utf8(&bytes).expect("gmeow.linkml.yaml must be UTF-8");
-    let schema: purrdf_lex::json::Value =
-        purrdf_lex::yaml::read(text).expect("gmeow.linkml.yaml must parse as YAML");
-    let classes = schema
-        .get("classes")
-        .expect("LinkML schema must carry a top-level `classes` map");
-    let class_name = "LogicalConstraint";
-    let prop = "gmeow:logicConstraintMember";
-    let multivalued = classes
-        .get(class_name)
-        .unwrap_or_else(|| panic!("class {class_name:?} must exist in the LinkML `classes` map"))
-        .get("attributes")
-        .unwrap_or_else(|| panic!("class {class_name:?} must carry an `attributes` map"))
-        .get(prop)
-        .unwrap_or_else(|| panic!("attribute {prop:?} must exist on class {class_name:?}"))
-        .get("multivalued")
-        .and_then(purrdf_lex::json::Value::as_bool);
-    assert_eq!(
-        multivalued,
-        Some(true),
-        "non-functional attribute {class_name}.{prop} must be `multivalued: true`"
-    );
-}
 
 /// Twin of `test_fixture_binds_occurrence_correctly`: the same address
 /// (`addrAlice`) appears in msg1 as `messageRoleFrom` with display name

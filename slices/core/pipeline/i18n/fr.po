@@ -577,13 +577,13 @@ msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-metadata-
 msgid "The dataflow edge from gmeow:stage-snapshot to gmeow:stage-export-metadata: export-metadata reads the frozen dataset of the producer's product."
 msgstr "L'arête de flux de données de gmeow:stage-snapshot à gmeow:stage-export-metadata : export-metadata lit le jeu de données figé du produit du producteur."
 
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-compile-logic|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "dataflow: compile-logic → export-pydantic"
-msgstr "flux de données : compile-logic → export-pydantic"
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-export-json-schema|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: export-json-schema → export-pydantic"
+msgstr "flux de données : export-json-schema → export-pydantic"
 
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-compile-logic|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-pydantic: export-pydantic reads the artifact 'generated/shapes/procedural-constraints.ttl', the artifact 'generated/shapes/validation-shapes.ttl' of the producer's product."
-msgstr "L'arête de flux de données de gmeow:stage-compile-logic à gmeow:stage-export-pydantic : export-pydantic lit l'artefact « generated/shapes/procedural-constraints.ttl », l'artefact « generated/shapes/validation-shapes.ttl » du produit du producteur."
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-export-json-schema|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The Pydantic exporter reads the compiled schema documents and the active target and synthesized class identifiers for model routing."
+msgstr "L’exportateur Pydantic lit les schémas compilés et les identifiants des cibles actives et des classes synthétisées pour répartir les modèles entre les modules."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-constraint-catalog|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: constraint-catalog → export-pydantic"
@@ -592,30 +592,6 @@ msgstr "flux de données : constraint-catalog → export-pydantic"
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-constraint-catalog|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The dataflow edge from gmeow:stage-constraint-catalog to gmeow:stage-export-pydantic: export-pydantic reads the artifact 'generated/catalog/constraint-catalog.nq' of the producer's product."
 msgstr "L'arête de flux de données de gmeow:stage-constraint-catalog à gmeow:stage-export-pydantic : export-pydantic lit l'artefact « generated/catalog/constraint-catalog.nq » du produit du producteur."
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-export-constraint-shapes|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "dataflow: export-constraint-shapes → export-pydantic"
-msgstr "flux de données : export-constraint-shapes → export-pydantic"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-export-constraint-shapes|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-export-constraint-shapes to gmeow:stage-export-pydantic: export-pydantic reads the artifact 'generated/shapes/constraint-shapes.ttl' of the producer's product."
-msgstr "L'arête de flux de données de gmeow:stage-export-constraint-shapes à gmeow:stage-export-pydantic : export-pydantic lit l'artefact « generated/shapes/constraint-shapes.ttl » du produit du producteur."
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-export-frame-shapes|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "dataflow: export-frame-shapes → export-pydantic"
-msgstr "flux de données : export-frame-shapes → export-pydantic"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-export-frame-shapes|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-export-frame-shapes to gmeow:stage-export-pydantic: export-pydantic reads the artifact 'generated/shapes/frame-shapes.ttl' of the producer's product."
-msgstr "L'arête de flux de données de gmeow:stage-export-frame-shapes à gmeow:stage-export-pydantic : export-pydantic lit l'artefact « generated/shapes/frame-shapes.ttl » du produit du producteur."
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-export-result-shapes|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "dataflow: export-result-shapes → export-pydantic"
-msgstr "flux de données : export-result-shapes → export-pydantic"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-export-result-shapes|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-export-result-shapes to gmeow:stage-export-pydantic: export-pydantic reads the artifact 'generated/shapes/result-shapes.ttl' of the producer's product."
-msgstr "L'arête de flux de données de gmeow:stage-export-result-shapes à gmeow:stage-export-pydantic : export-pydantic lit l'artefact « generated/shapes/result-shapes.ttl » du produit du producteur."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-term-manifest|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: term-manifest → export-pydantic"
@@ -641,37 +617,13 @@ msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-research-
 msgid "The dataflow edge from gmeow:stage-mappings to gmeow:stage-export-research-objects: export-research-objects reads the artifact 'generated/queries/dcat.projection.json', the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/correspondence-laws> of the producer's product."
 msgstr "L'arête de flux de données de gmeow:stage-mappings à gmeow:stage-export-research-objects : export-research-objects lit l'artefact « generated/queries/dcat.projection.json », le handle typé épinglé à <https://blackcatinformatics.ca/gmeow/graph/correspondence-laws> du produit du producteur."
 
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-schemas-compile-logic|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "dataflow: compile-logic → export-schemas"
-msgstr "flux de données : compile-logic → export-schemas"
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-schemas-export-json-schema|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: export-json-schema → export-schemas"
+msgstr "flux de données : export-json-schema → export-schemas"
 
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-schemas-compile-logic|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-schemas: export-schemas reads the artifact 'generated/shapes/procedural-constraints.ttl', the artifact 'generated/shapes/validation-shapes.ttl' of the producer's product."
-msgstr "L'arête de flux de données de gmeow:stage-compile-logic à gmeow:stage-export-schemas : export-schemas lit l'artefact « generated/shapes/procedural-constraints.ttl », l'artefact « generated/shapes/validation-shapes.ttl » du produit du producteur."
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-schemas-export-constraint-shapes|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "dataflow: export-constraint-shapes → export-schemas"
-msgstr "flux de données : export-constraint-shapes → export-schemas"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-schemas-export-constraint-shapes|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-export-constraint-shapes to gmeow:stage-export-schemas: export-schemas reads the artifact 'generated/shapes/constraint-shapes.ttl' of the producer's product."
-msgstr "L'arête de flux de données de gmeow:stage-export-constraint-shapes à gmeow:stage-export-schemas : export-schemas lit l'artefact « generated/shapes/constraint-shapes.ttl » du produit du producteur."
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-schemas-export-frame-shapes|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "dataflow: export-frame-shapes → export-schemas"
-msgstr "flux de données : export-frame-shapes → export-schemas"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-schemas-export-frame-shapes|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-export-frame-shapes to gmeow:stage-export-schemas: export-schemas reads the artifact 'generated/shapes/frame-shapes.ttl' of the producer's product."
-msgstr "L'arête de flux de données de gmeow:stage-export-frame-shapes à gmeow:stage-export-schemas : export-schemas lit l'artefact « generated/shapes/frame-shapes.ttl » du produit du producteur."
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-schemas-export-result-shapes|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "dataflow: export-result-shapes → export-schemas"
-msgstr "flux de données : export-result-shapes → export-schemas"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-schemas-export-result-shapes|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-export-result-shapes to gmeow:stage-export-schemas: export-schemas reads the artifact 'generated/shapes/result-shapes.ttl' of the producer's product."
-msgstr "L'arête de flux de données de gmeow:stage-export-result-shapes à gmeow:stage-export-schemas : export-schemas lit l'artefact « generated/shapes/result-shapes.ttl » du produit du producteur."
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-schemas-export-json-schema|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The LinkML, TypeScript and GraphQL exporters share the compiled JSON Schema and OpenAPI documents."
+msgstr "Les exportateurs LinkML, TypeScript et GraphQL partagent les documents JSON Schema et OpenAPI compilés."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-gmn-training-corpus-compile-logic|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: compile-logic → gmn-training-corpus"
@@ -2598,8 +2550,8 @@ msgid "The process-wide reasoning resource covering native EL/DL closure. A stag
 msgstr "La ressource de raisonnement du processus entier couvrant la clôture native EL/DL. Une étape qui la gmeow:requiresResource s’exécute sérialisée par rapport à toute autre étape qui la requiert — la sérialisation par conflit de ressource qui remplace l’ancien indicateur de verrou de moteur dérivé. L’unique étape de raisonnement (gmeow:stage-reason) la déclare."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/serializationBufferResource|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The in-memory buffer a stage occupies while it materializes a carrier-scale canonical or serialized representation. Unlike gmeow:engineResource it guards no shared mutable state — the carrier is a read-only handle its consumers share — so it is exclusive for a different reason: PEAK RESIDENCY. The two whole-dataset export leaves materialize N-Quads/TriG and JSON-LD-star/YAML-LD-star documents; gmeow:stage-medium-dictionaries canonicalizes selected named-graph corpora and materializes compression candidates. Each is independently bounded, but a measured cold production run placed them in one scheduling wave and their overlapping transient live sets exceeded a 16 GiB build host. Declaring the buffer as a shared resource makes the scheduler run at most one carrier-scale materializer at a time while every cheap leaf in the same level keeps full parallelism — the peak becomes the largest individual materializer instead of their sum, with no scheduler special case or fixed thread cap. It is a permit for a real cost, not a repair: removing each peak instead means streaming its serializer, canonicalizer, or trainer into a sink rather than retaining a finished whole representation."
-msgstr "Le tampon en mémoire qu’une étape occupe pendant qu’elle matérialise une représentation canonique ou sérialisée à l’échelle du porteur. Contrairement à gmeow:engineResource, il ne garde aucun état mutable partagé — le porteur est un descripteur en lecture seule que ses consommateurs partagent — il est donc exclusif pour une autre raison : la RÉSIDENCE DE PIC. Les deux feuilles d’export du jeu de données entier matérialisent des documents N-Quads/TriG et JSON-LD-star/YAML-LD-star ; gmeow:stage-medium-dictionaries canonicalise des corpus de graphes nommés sélectionnés et matérialise des candidats de compression. Chacune est bornée indépendamment, mais une exécution de production à froid mesurée les a placées dans une même vague d’ordonnancement et leurs ensembles vifs transitoires qui se recouvraient ont dépassé un hôte de construction de 16 GiB. Déclarer le tampon comme ressource partagée fait que l’ordonnanceur exécute au plus un matérialiseur à l’échelle du porteur à la fois, tandis que chaque feuille peu coûteuse du même niveau garde son plein parallélisme — le pic devient le plus grand matérialiseur individuel au lieu de leur somme, sans cas particulier dans l’ordonnanceur ni plafond fixe de threads. C’est un permis pour un coût réel, non une réparation : supprimer chaque pic consiste plutôt à diffuser en flux son sérialiseur, son canonicaliseur ou son entraîneur vers un puits au lieu de retenir une représentation complète achevée."
+msgid "An exclusive permit for stages that materialize a reasoning closure, mapping ledger, schema, document archive, dataset or training buffer in memory. These stages take turns to prevent overlapping peaks. Other stages can run in parallel."
+msgstr "Une autorisation exclusive pour les étapes qui construisent en mémoire une clôture de raisonnement, un registre de correspondances, un schéma, une archive de documents, un jeu de données ou un tampon d’entraînement. Ces étapes se succèdent pour éviter le cumul des pics de mémoire. Les autres étapes peuvent s’exécuter en parallèle."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stageInputsAvailable|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The situation gate every gmeow:PipelineStage grounds on as a logic:ActionSchema: the products of the stages it gmeow:dataflowConsumes (and any raw source files it reads) are available in memory. The elementary state transition the stage's run effects applies only once this situation obtains — the shared logic:precondition of the build's action schemas."
@@ -2626,8 +2578,8 @@ msgid "The typed dataflow edge from gmeow:stage-compile-logic to gmeow:stage-val
 msgstr "L’arête typée de flux de données de gmeow:stage-compile-logic vers gmeow:stage-validate : le validateur lit les artefacts d’octets de formes de validation projetées du produit de compile-logic (les membres d’union generated/shapes frais), indexés par l’ensemble complet des graphes du porteur de logique, de noyau relationnel et de correspondances — le condensat au niveau du programme dont ces projections sont des fonctions. Ce rétrécissement garde le rattachement graph/diagnostics du validateur comme un véritable delta par rapport à ses entrées, tandis que la validation couvre encore le programme de correspondances de méta-niveau."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-json-schema-compile-logic|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The typed dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-json-schema: the JSON Schema exporter reads the compile-logic product's projected validation-shape byte artifacts (the fresh generated/shapes union members), keyed by the complete logic, relational-core, and correspondence carrier graph set — the program-level digest those projections are functions of. The narrowing keeps the exporter's graph/diagnostics attachment a genuine delta over its inputs while source projections retain the complete compiled program identity."
-msgstr "L’arête typée de flux de données de gmeow:stage-compile-logic vers gmeow:stage-export-json-schema : l’exporteur JSON Schema lit les artefacts d’octets de formes de validation projetées du produit de compile-logic (les membres d’union generated/shapes frais), indexés par l’ensemble complet des graphes du porteur de logique, de noyau relationnel et de correspondances — le condensat au niveau du programme dont ces projections sont des fonctions. Ce rétrécissement garde le rattachement graph/diagnostics de l’exporteur comme un véritable delta par rapport à ses entrées, tandis que les projections de sources conservent l’identité complète du programme compilé."
+msgid "The JSON Schema compiler reads the OWL 2 DL projection and the validation and procedural shapes from the logic compiler. Its graph inputs cover logic, relational core and correspondence. The exporter contributes its own diagnostics."
+msgstr "Le compilateur JSON Schema lit la projection OWL 2 DL ainsi que les formes de validation et les formes procédurales du compilateur logique. Ses graphes d’entrée couvrent la logique, le noyau relationnel et les correspondances. L’exportateur produit ses propres diagnostics."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-validate-reason|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The typed dataflow edge from gmeow:stage-reason to gmeow:stage-validate: the validator reads the reason product's graph/reasoning named graph so the abductive (constructive-advice) wing sees the reasoned graph — entailed types and relata, not only asserted ones — by unioning the derived closure with the authored source graph. Narrowed to graph/reasoning, whose reified derived axioms are a faithful cache key for the folded closure and keep the validator's graph/diagnostics attachment a genuine delta."
@@ -2706,16 +2658,16 @@ msgid "Assemble the structured multi-named-graph dist snapshot (gmeow.gts bytes)
 msgstr "Assembler en mémoire l’instantané dist structuré à graphes nommés multiples (octets de gmeow.gts) : le graphe par défaut rédigé plus la clôture d’imports, les métadonnées, l’alignement, les énoncés RDF 1.2, l’analyse de slices, l’attestation de vérification et le graphe de métadonnées de documentation. Les charges de documentation dérivées restent externes et sont régénérées par make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs. Séparée du puits afin que chaque feuille d’export qui lit le repli consomme le repli fraîchement composé de CETTE exécution plutôt que de relire le fichier versionné sur disque (l’invariant de passe unique)."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-json-schema|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Compile the SHACL shape union into a closed-world JSON Schema (draft 2020-12) and an OpenAPI 3.1 document via the native emitter (crates/shacl), retiring the LinkML-derived JSON Schema. A fresh-union leaf: it reads the AUTHORED shape files (shapes/*.ttl, slices/*/*/shapes.ttl) from disk and consumes the four generated-shape producers — gmeow:stage-compile-logic (validation-shapes.ttl + procedural-constraints.ttl), gmeow:stage-export-result-shapes, gmeow:stage-export-frame-shapes, and gmeow:stage-export-constraint-shapes — so the union's generated/shapes/*.ttl members are THIS run's product bytes, never the previous run's committed files (the stale-disk-fold class). The snapshot stage folds its fresh output into the schemas-archive blob."
-msgstr "Compiler l’union de formes SHACL en un JSON Schema en monde clos (draft 2020-12) et un document OpenAPI 3.1 par l’émetteur natif (crates/shacl), en retirant le JSON Schema dérivé de LinkML. Une feuille à union fraîche : elle lit sur disque les fichiers de formes RÉDIGÉS (shapes/*.ttl, slices/*/*/shapes.ttl) et consomme les quatre producteurs de formes engendrées — gmeow:stage-compile-logic (validation-shapes.ttl + procedural-constraints.ttl), gmeow:stage-export-result-shapes, gmeow:stage-export-frame-shapes et gmeow:stage-export-constraint-shapes — de sorte que les membres generated/shapes/*.ttl de l’union sont les octets de produit de CETTE exécution, jamais les fichiers versionnés de l’exécution précédente (la classe du repli de disque périmé). L’étape d’instantané replie sa sortie fraîche dans le blob schemas-archive."
+msgid "Compile the current SHACL union and OWL 2 DL projection once. Publish JSON Schema, OpenAPI and the class identifiers needed for model routing. Enrich JSON Schema with the ontology’s value vocabularies."
+msgstr "Compiler une seule fois l’union SHACL et la projection OWL 2 DL courantes. Publier JSON Schema, OpenAPI et les identifiants de classes nécessaires à la répartition des modèles. Enrichir JSON Schema avec les vocabulaires de valeurs de l’ontologie."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-pydantic|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Render the Pydantic v2 model package (gmeow_models/<slice>.py) — a functional documentation surface — from the same SHACL shape compilation the JSON-Schema leaf runs, joined with the documentation model for docstrings, so a model's model_json_schema() agrees with the packed JSON Schema by construction. A fresh-union leaf: it reads the AUTHORED shape files and the documentation sources from disk and consumes the same four generated-shape producers as the JSON-Schema leaf — gmeow:stage-compile-logic, gmeow:stage-export-result-shapes, gmeow:stage-export-frame-shapes, and gmeow:stage-export-constraint-shapes — so the union's generated/shapes/*.ttl members are THIS run's product bytes, never the previous run's committed files (the stale-disk-fold class). The sink folds its fresh output into the models-python blob and the package tree ships as the gmeow-ontology wheel source."
-msgstr "Rendre le paquet de modèles Pydantic v2 (gmeow_models/<slice>.py) — une surface de documentation fonctionnelle — à partir de la même compilation de formes SHACL que celle de la feuille JSON-Schema, jointe au modèle de documentation pour les docstrings, de sorte que le model_json_schema() d’un modèle concorde par construction avec le JSON Schema empaqueté. Une feuille à union fraîche : elle lit sur disque les fichiers de formes RÉDIGÉS et les sources de documentation, et consomme les quatre mêmes producteurs de formes engendrées que la feuille JSON-Schema — gmeow:stage-compile-logic, gmeow:stage-export-result-shapes, gmeow:stage-export-frame-shapes et gmeow:stage-export-constraint-shapes — de sorte que les membres generated/shapes/*.ttl de l’union sont les octets de produit de CETTE exécution, jamais les fichiers versionnés de l’exécution précédente (la classe du repli de disque périmé). Le puits replie sa sortie fraîche dans le blob models-python et l’arbre du paquet est livré comme source de la roue gmeow-ontology."
+msgid "Render the Pydantic v2 package from the shared schema and class identities. Join the term manifest, constraint catalog and documentation sources to route models to their owning slices."
+msgstr "Produire le paquet Pydantic v2 à partir du schéma partagé et des identifiants de classes. Joindre le manifeste des termes, le catalogue des contraintes et les sources documentaires pour affecter les modèles à leurs tranches respectives."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-schemas|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Render the LinkML YAML, TypeScript declaration, and GraphQL SDL developer schema surfaces (plus the GraphQL canonical name map) via purrdf's native SHACL-derived emitters (purrdf::shapes::linkml/typescript/graphql), retiring the hand-rolled OWL→LinkML model. A fresh-union leaf: it reads the AUTHORED shape files from disk and consumes the same four generated-shape producers as the JSON-Schema/Pydantic leaves — gmeow:stage-compile-logic, gmeow:stage-export-result-shapes, gmeow:stage-export-frame-shapes, and gmeow:stage-export-constraint-shapes — so the union's generated/shapes/*.ttl members are THIS run's product bytes, never the previous run's committed files (the stale-disk-fold class), and the compiled `$defs` agree with the packed JSON Schema/Pydantic package by construction (the shared schema_compile builder). The sink folds its fresh output into REP_GENERATED."
-msgstr "Rendre les surfaces de schémas pour développeurs LinkML YAML, déclarations TypeScript et GraphQL SDL (ainsi que la carte canonique des noms GraphQL) par les émetteurs natifs dérivés de SHACL de purrdf (purrdf::shapes::linkml/typescript/graphql), en retirant le modèle OWL→LinkML écrit à la main. Une feuille à union fraîche : elle lit sur disque les fichiers de formes RÉDIGÉS et consomme les quatre mêmes producteurs de formes engendrées que les feuilles JSON-Schema/Pydantic — gmeow:stage-compile-logic, gmeow:stage-export-result-shapes, gmeow:stage-export-frame-shapes et gmeow:stage-export-constraint-shapes — de sorte que les membres generated/shapes/*.ttl de l’union sont les octets de produit de CETTE exécution, jamais les fichiers versionnés de l’exécution précédente (la classe du repli de disque périmé), et que les `$defs` compilés concordent par construction avec le JSON Schema/paquet Pydantic empaquetés (le constructeur partagé schema_compile). Le puits replie sa sortie fraîche dans REP_GENERATED."
+msgid "Render LinkML YAML, TypeScript declarations, GraphQL SDL and the GraphQL name map from the shared schema. Only the LinkML projection rewrites property names to satisfy its identifier rules."
+msgstr "Produire le YAML LinkML, les déclarations TypeScript, le SDL GraphQL et la table des noms GraphQL à partir du schéma partagé. Seule la projection LinkML adapte les noms des propriétés à ses règles d’identification."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-catalog|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Emit the OWL import catalog (catalog-v001.xml) from the slice manifests."

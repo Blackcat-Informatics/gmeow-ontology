@@ -220,7 +220,6 @@
     "gmeow_conformance::divergence::nq_escape",
     "gmeow_docs_model::rdf::nq_escape",
     "gmeow_errors::render::nq_escape",
-    "gmeow_logic::certificate::nq_escape",
     "gmeow_slice_quality::report::nq_escape"
    ]
   },
@@ -1185,13 +1184,6 @@
   {
    "kind": "body",
    "members": [
-    "gmeow_pipeline::stages::json_schema::JsonSchemaStage::input_files",
-    "gmeow_pipeline::stages::schemas::SchemasStage::input_files"
-   ]
-  },
-  {
-   "kind": "body",
-   "members": [
     "gmeow_pipeline::stages::lang_docs_rendering::rendering_ledger_row",
     "gmeow_pipeline::stages::lang_docs_rendering::translation_ledger_row"
    ]
@@ -1989,7 +1981,6 @@
     "gmeow_lang_bridge::ontolex::local_name",
     "gmeow_lang_bridge::rdf_scan::local_name",
     "gmeow_pipeline::scoreboards::local_name",
-    "gmeow_pipeline::stages::schema_ident::local_name",
     "gmeow_slice_brief::ns::local_name"
    ]
   },
@@ -2487,13 +2478,6 @@
   {
    "kind": "shim",
    "members": [
-    "gmeow_pipeline::stages::schemas::SchemasStage::new",
-    "gmeow_pipeline::stages::slice_brief::SliceBriefStage::new"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
     "gmeow_pipeline::test_crate::correspondence_laws_bundle::graph_triples",
     "gmeow_pipeline::test_crate::goal_directed_bundle::graph_triples",
     "gmeow_pipeline::test_crate::norm_claims_bundle::graph_triples"
@@ -2658,7 +2642,7 @@
   "cli-shared-stdin": 1,
   "counting-allocator": 2,
   "escape-decode": 8,
-  "fixed-hasher-everywhere": 680,
+  "fixed-hasher-everywhere": 678,
   "fnv1a64": 5,
   "frame-le": 52,
   "grammar-ws": 13,

@@ -597,7 +597,9 @@ fn sioc_run() -> &'static SiocRun {
         let base = gts_base_graph(&gts).expect("base graph");
         let ontology_nt = quads_to_nt(&base).expect("ontology nt");
         let discharged_section_cells =
-            discharged_section_cells_from_bundle(&gts).expect("discharged cells");
+            crate::projection_execution::prepared_from_bundle(&gts, &["sioc"])
+                .expect("prepare SIOC and its recovery evidence")
+                .discharged_section_cells;
         let source_nt = format!(
             "{}{}",
             nt(SIOC_X, SIOC_HAS_CONTAINER, SIOC_THREAD),

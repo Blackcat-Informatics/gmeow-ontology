@@ -265,7 +265,7 @@ pub(crate) fn build_coherence_outcome<
     // Real per-axiom-bearing-graph digests, computed with the SAME digest primitive
     // as the bundle hash and sorted for determinism, so the certificate pins exactly
     // which axiom sets it ranged over. Shared with the validate `--deep` lane.
-    let axiom_hashes = gmeow_logic::certificate::per_graph_axiom_hashes(dataset, digest_string);
+    let axiom_hashes = gmeow_logic::certificate::per_graph_axiom_hashes(dataset);
     // Compute genuine projection-loss codes from the static loss ledger: for each
     // canonical projection target, fold `pair_loss_ledger("gts", to).entries()`
     // into a sorted set of unique loss codes. This is what actually belongs in

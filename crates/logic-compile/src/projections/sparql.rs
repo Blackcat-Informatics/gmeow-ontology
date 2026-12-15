@@ -183,9 +183,13 @@ pub(super) fn lower_cells(
                     residue,
                     None,
                 ));
-                if let Some(lowered) =
-                    super::sparql_put::lower_binding(cell, binding, &mut claim_index, &names)?
-                {
+                if let Some(lowered) = super::sparql_put::lower_binding(
+                    cell,
+                    binding,
+                    typed.morphism_class,
+                    &mut claim_index,
+                    &names,
+                )? {
                     let lowered = hygiene::admit(lowered, &key)?;
                     put.push(&lowered.template, &lowered.pattern);
                     own_put.push(&lowered.template, &lowered.pattern);

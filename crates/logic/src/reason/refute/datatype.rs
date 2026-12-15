@@ -30,6 +30,9 @@ const SOME: &str = "http://www.w3.org/2002/07/owl#someValuesFrom";
 const ALL: &str = "http://www.w3.org/2002/07/owl#allValuesFrom";
 const QUALIFIER: &str = "http://www.w3.org/2002/07/owl#onDataRange";
 const ONE_OF: &str = "http://www.w3.org/2002/07/owl#oneOf";
+const INTERSECTION: &str = "http://www.w3.org/2002/07/owl#intersectionOf";
+const UNION: &str = "http://www.w3.org/2002/07/owl#unionOf";
+const WITH_RESTRICTIONS: &str = "http://www.w3.org/2002/07/owl#withRestrictions";
 const ON_DATATYPE: &str = "http://www.w3.org/2002/07/owl#onDatatype";
 const DATATYPE_COMPLEMENT: &str = "http://www.w3.org/2002/07/owl#datatypeComplementOf";
 const DATATYPE: &str = "http://www.w3.org/2000/01/rdf-schema#Datatype";
@@ -48,11 +51,11 @@ const SAME_AS: &str = "http://www.w3.org/2002/07/owl#sameAs";
 const RULE_NAME: &str = "refute:datatype-value-space";
 const DEFINITION_FIELDS: &[&str] = &[
     ON_DATATYPE,
-    "http://www.w3.org/2002/07/owl#withRestrictions",
+    WITH_RESTRICTIONS,
     DATATYPE_COMPLEMENT,
     ONE_OF,
-    "http://www.w3.org/2002/07/owl#intersectionOf",
-    "http://www.w3.org/2002/07/owl#unionOf",
+    INTERSECTION,
+    UNION,
 ];
 const RESTRICTION_FIELDS: &[&str] = &[
     PROPERTY,
@@ -75,6 +78,7 @@ struct Model<'a> {
     values: &'a mut NativeValues,
     types: BTreeMap<TermId, BTreeSet<TermId>>,
     properties: BTreeSet<TermId>,
+    related_data_properties: std::cell::OnceCell<BTreeSet<TermId>>,
     restrictions: BTreeSet<TermId>,
     definitions: BTreeSet<TermId>,
     enumerations: BTreeSet<TermId>,
@@ -96,6 +100,7 @@ impl<'a> Model<'a> {
             values,
             types: BTreeMap::new(),
             properties: BTreeSet::new(),
+            related_data_properties: std::cell::OnceCell::new(),
             restrictions: BTreeSet::new(),
             definitions: BTreeSet::new(),
             enumerations: BTreeSet::new(),
@@ -200,28 +205,55 @@ impl<'a> Model<'a> {
         }
     }
 
-    /// True when `root` enumerates resources with `owl:oneOf` over a complete, nonempty
-    /// list and is not a data range (see `Model::is_data_range`). A data range enumerates
-    /// literals, so such a root is a nominal class: the class model owns it with every
-    /// other definition it has, and it is not a datatype definition. A data range is still
-    /// prepared as one, so its resource enumeration is refused.
-    fn class_enumeration(&mut self, root: TermId) -> bool {
-        let heads = self.objects(root, ONE_OF);
-        let (Some(head), 1) = (heads.first(), heads.len()) else {
-            return false;
-        };
-        let head = self.rel.interner().resolve(*head).clone();
-        let Ok(Some(list)) = self.lists.read(self.rel, &head) else {
-            return false;
-        };
-        !list.members.is_empty()
-            && list.members.iter().all(|member| {
-                matches!(
-                    self.rel.interner().resolve(*member),
-                    TermValue::Iri(_) | TermValue::Blank { .. }
-                )
-            })
-            && !self.is_data_range(root)
+    /// Class and datatype expressions share three list constructors. Follow
+    /// Boolean operands, but treat nominal members as individuals. A datatype
+    /// use, explicit datatype constructor or defective list still requires
+    /// datatype admission, even inside a nested expression.
+    fn class_definition(&mut self, root: TermId) -> bool {
+        let mut pending = vec![root];
+        let mut seen = BTreeSet::new();
+        while let Some(node) = pending.pop() {
+            if !seen.insert(node) {
+                continue;
+            }
+            if self.is_data_range(node) {
+                return false;
+            }
+            if !self.definitions.contains(&node) {
+                continue;
+            }
+            if [ON_DATATYPE, WITH_RESTRICTIONS, DATATYPE_COMPLEMENT]
+                .into_iter()
+                .any(|field| !self.objects(node, field).is_empty())
+            {
+                return false;
+            }
+            for field in [ONE_OF, INTERSECTION, UNION] {
+                let heads = self.objects(node, field);
+                let Some(head) = heads.first() else { continue };
+                if heads.len() != 1 {
+                    return false;
+                }
+                let head = self.rel.interner().resolve(*head);
+                let Ok(Some(list)) = self.lists.read(self.rel, head) else {
+                    return false;
+                };
+                if list.members.is_empty()
+                    || !list.members.iter().all(|member| {
+                        matches!(
+                            self.rel.interner().resolve(*member),
+                            TermValue::Iri(_) | TermValue::Blank { .. }
+                        )
+                    })
+                {
+                    return false;
+                }
+                if field != ONE_OF {
+                    pending.extend(list.members.iter().copied());
+                }
+            }
+        }
+        true
     }
 
     /// True when `root` is a data range: an intrinsic datatype, or a resource that a source
@@ -235,7 +267,9 @@ impl<'a> Model<'a> {
     /// on a data property. A data range nested in a list is checked where its enclosing
     /// data range is prepared.
     fn is_data_range(&self, root: TermId) -> bool {
-        let data_properties = self.data_properties();
+        let data_properties = self
+            .related_data_properties
+            .get_or_init(|| self.data_properties());
         let data_property = |property: &TermId| data_properties.contains(property);
         let subjects = |node: TermId, predicate: &str| {
             let mut result = BTreeSet::new();
@@ -248,7 +282,7 @@ impl<'a> Model<'a> {
         let used = |node: TermId| {
             matches!(self.term(node), TermValue::Iri(iri) if NativeValues::is_named_datatype(iri))
                 || self.objects(node, TYPE).iter().any(
-                    |class| matches!(self.term(*class), TermValue::Iri(iri) if iri == DATATYPE),
+                    |class| matches!(self.term(*class), TermValue::Iri(iri) if iri == DATATYPE || iri == "https://blackcatinformatics.ca/logic/Datarange"),
                 )
                 || subjects(node, RANGE).iter().any(data_property)
                 || [QUALIFIER, ON_DATATYPE, DATATYPE_COMPLEMENT]
@@ -776,17 +810,7 @@ impl Obligation {
             output.obstruct(NativeObstructionKind::UnsupportedCombination, "interacting qualified existence and exact bounds require a joint value-space model",
                 model.input.support(&self.premises(model, &plans, None), ledger)?);
         }
-        // A maximum is inert only when it cannot be exceeded: no lower bound
-        // forces further fillers, no filler can arrive through a sub-property,
-        // equivalent property or identified individual, and the value-distinct
-        // asserted fillers already fit. Lexically distinct literals count as
-        // distinct, which over-approximates and so only ever withholds.
-        let upper_live = upper.is_some_and(|limit| {
-            let distinct = model.objects(self.individual, &property).len();
-            !requests.is_empty()
-                || usize::try_from(limit).is_ok_and(|limit| distinct > limit)
-                || model.fillers_may_be_hidden(self.individual, self.property)
-        });
+        let mut needs_filler = false;
         for (count, qualifier, _) in requests {
             if !ledger.charge(1) {
                 break;
@@ -823,6 +847,24 @@ impl Obligation {
                     }
                 }
             }
+            // One admitted literal can witness a singleton minimum even when
+            // the combined capacity of the range and qualifier is unknown.
+            // A witness must satisfy every selected plan on the same value.
+            if count == 1
+                && values.iter().any(|fact| {
+                    if !ledger.charge(1) || !matches!(fact.object, TermValue::Literal { .. }) {
+                        return false;
+                    }
+                    let value = model.values.literal(&fact.object);
+                    !matches!(value.meaning, LiteralMeaning::Opaque(_))
+                        && selected
+                            .iter()
+                            .all(|plan| plan.contains_value(&value) == Some(true))
+                })
+            {
+                continue;
+            }
+            needs_filler = true;
             let mut capacity = selected.is_empty().then_some(true);
             for plan in &selected {
                 match plan.admits_count(count) {
@@ -843,6 +885,14 @@ impl Obligation {
                 ),
             }
         }
+        // A maximum is inert when the asserted set already witnesses every
+        // minimum, fits the bound and has no hidden fillers. Counting lexical
+        // variants separately gives a conservative upper bound.
+        let upper_live = upper.is_some_and(|limit| {
+            needs_filler
+                || usize::try_from(limit).is_ok_and(|limit| values.len() > limit)
+                || model.fillers_may_be_hidden(self.individual, self.property)
+        });
         if upper_live || (!exact_limits.is_empty() && !values.is_empty()) {
             output.obstruct(NativeObstructionKind::UnsupportedCombination, "datatype upper-bound consistency requires the complete native cardinality obligation",
                 model.input.support(&self.premises(model, &plans, None), ledger)?);
@@ -898,13 +948,9 @@ pub(crate) fn analyze(
         if ready
             && admitted
             && ledger.charge(1)
-            && !model.class_enumeration(root)
+            && !model.class_definition(root)
             && let Err(error) = model.prepare(root)
         {
-            let fields = DEFINITION_FIELDS
-                .iter()
-                .flat_map(|field| model.facts(root, field))
-                .collect::<Vec<_>>();
             outcome.obstruct(
                 NativeObstructionKind::IncompleteDefinition,
                 error.message(),

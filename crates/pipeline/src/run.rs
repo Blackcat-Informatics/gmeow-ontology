@@ -437,8 +437,8 @@ pub fn run_full_scoped_with_progress(
     profile: BuildProfile,
     progress: Option<Arc<dyn Reporter>>,
 ) -> Result<RunReport, gmeow_errors::Diag> {
-    let ready_order = crate::scheduler::ReadyOrder::from_environment()?;
     let total_started = Instant::now();
+    let mut ctx = RunContext::open(root, jobs)?;
 
     // The abstract fields are producer-owned inputs to `source_load`, so this
     // field-level projection must reach its fixed point before the DAG reads the
@@ -492,7 +492,6 @@ pub fn run_full_scoped_with_progress(
     // contributions to the structural cache while the four cumulative carrier
     // aggregates recompute from the live frontier. Cache misses still execute every
     // selected stage and all attach/receipt/provenance gates remain mandatory.
-    let mut ctx = RunContext::open(root, jobs)?;
     // Bound peak residency: release each stage's carrier once its last declared carrier
     // consumer has run and no artifact-only consumer is still reading it by reference
     // (after production when every later edge is artifact-only).
@@ -506,7 +505,6 @@ pub fn run_full_scoped_with_progress(
     if mode == RunMode::Update {
         ctx.fanout_paths = authored_pipeline().fanout_paths.clone();
     }
-    ctx.ready_order = ready_order;
     let gmn_observation_key = (
         "stage-conformance".to_owned(),
         crate::stages::conformance::gmn_grounding::CHANNEL.to_owned(),
@@ -563,7 +561,8 @@ pub fn run_full_scoped_with_progress(
         phase: "pipeline-scheduler".to_string(),
         elapsed_ms: scheduler_elapsed,
         metadata: Some(format!(
-            "jobs={jobs};stages={};levels={}",
+            "jobs={};stages={};levels={}",
+            result.rayon_workers,
             result.stage_timings.len(),
             result.level_timings.len()
         )),

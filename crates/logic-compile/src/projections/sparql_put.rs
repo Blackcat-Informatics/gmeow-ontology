@@ -62,12 +62,13 @@ fn claim_of_atom(
 pub(super) fn lower_binding(
     cell: &ProjectionCell,
     binding: &ProfileBinding,
+    morphism_class: crate::ir::MorphismClass,
     claim_index: &mut usize,
     names: &HelperNames,
 ) -> gmeow_errors::Result<Option<LoweredLeg>> {
     let class = classify_put(
         binding.mnemomorphic,
-        binding.lattice().1,
+        morphism_class,
         binding.ingest_claim.as_slice(),
     );
     let polarity = AssertionPolarity::of(class);

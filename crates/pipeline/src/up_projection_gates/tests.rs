@@ -13,6 +13,32 @@ use gmeow_logic_compile::projections::correspondence_gates::evaluate_gates;
 use super::*;
 use crate::up_projection_corpus::{AuditReport, FileBaseline};
 
+/// The inverse reader must authorize source mappings through their compiled
+/// binding IDs and leave the lossy SIOC topic outside the recovery set.
+#[test]
+fn mapping_laws_authorize_only_the_recovered_sources() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let fixture = crate::fixture::mappings_fixture(&root, 1).expect("selected mapping product");
+    let evidence = fixture
+        .outcome
+        .product
+        .handle(crate::stages::carrier::GRAPH_CORRESPONDENCE_LAWS)
+        .expect("mapping laws");
+    let crate::bundle::PipelineHandle::GroundingCatalog(catalog) = &evidence.payload else {
+        panic!("expected the admitted grounding catalog");
+    };
+    let sources = discharged_section_cells(catalog.program()).expect("resolved mapping bindings");
+    let gm = "https://blackcatinformatics.ca/gmeow/";
+    for name in ["mapSiocContainer", "mapSiocHasContainer", "mapSiocReplyOf"] {
+        assert!(sources.contains(&format!("{gm}{name}")), "{name}");
+    }
+    assert!(!sources.contains(&format!("{gm}mapSiocTopic")));
+    for index in 1..=9 {
+        let source = format!("{gm}eqOntoUml{index:03}");
+        assert!(sources.contains(&source), "{source}");
+    }
+}
+
 // --------------------------------------------------------------------------- //
 // classify_term — the evidence → shape policy (isolated, no gates)
 // --------------------------------------------------------------------------- //

@@ -175,7 +175,7 @@ fn memory_ready_order_uses_last_reader_credit() {
     };
     let execute = |order| execute_frontier(&pipeline, directory.path(), order);
     let (stage_id_order, digest, receipts) = execute(ReadyOrder::StageId);
-    let (memory_order, memory_digest, memory_receipts) = execute(ReadyOrder::Memory);
+    let (memory_order, memory_digest, memory_receipts) = execute(ReadyOrder::default());
     assert_eq!(stage_id_order, ["producer", "a-peer", "z-reader", "sink"]);
     assert_eq!(memory_order, ["producer", "z-reader", "a-peer", "sink"]);
     assert_eq!(memory_digest, digest);

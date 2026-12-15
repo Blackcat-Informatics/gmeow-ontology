@@ -805,61 +805,46 @@ fn resolve_rename(
     }))
 }
 
-/// The set of `gmeow:ProjectionMapping` cell IRIs whose EXECUTED lens-law discharge carried a
-/// `logic:SectionLaw` verdict of `ObligationDischarged`, extracted from the `graph/correspondence-laws`
-/// projection (the mappings stage's `discharge_correspondence_laws`
-/// output) presented as `(subject, predicate, object)` value-string triples. A correspondence's
-/// `logic:getLeg` IS its cell IRI; a discharged section-law claim is a `logic:lawClaimed =
-/// logic:SectionLaw` node whose `logic:lawDischargeVerdict` is `logic:ObligationDischarged`. This is
-/// the single extractor both the production bundle consumer and the acceptance harness route
-/// through, so the A→B channel has one shape.
-pub fn discharged_section_cells_from_triples(
-    triples: &[(String, String, String)],
-) -> BTreeSet<String> {
-    let get_leg = format!("{LOGIC_NS}getLeg");
-    let has_law_claim = format!("{LOGIC_NS}hasLawClaim");
-    let law_claimed = format!("{LOGIC_NS}lawClaimed");
-    let discharge_verdict = format!("{LOGIC_NS}lawDischargeVerdict");
-    let section_law = format!("{LOGIC_NS}SectionLaw");
-    let obligation_discharged = format!("{LOGIC_NS}ObligationDischarged");
-
-    let objects_of = |subject: &str, predicate: &str| -> Vec<&str> {
-        triples
-            .iter()
-            .filter(|(s, p, _)| s == subject && p == predicate)
-            .map(|(_, _, o)| o.as_str())
-            .collect()
-    };
-    let is_discharged_section = |claim: &str| -> bool {
-        objects_of(claim, &law_claimed).contains(&section_law.as_str())
-            && objects_of(claim, &discharge_verdict).contains(&obligation_discharged.as_str())
-    };
-
-    let mut cells = BTreeSet::new();
-    for (corr, p, claim) in triples {
-        if p != &has_law_claim || !is_discharged_section(claim) {
+/// Return the source mappings whose recoverable equivalence bindings all
+/// discharge the section law. A proof for one binding cannot cover a sibling.
+///
+/// # Errors
+/// Reject a binding detached from its owning correspondence or get leg.
+pub fn discharged_section_cells(
+    program: &CorrespondenceProgram,
+) -> gmeow_errors::Result<BTreeSet<String>> {
+    let mut cells = BTreeMap::new();
+    for binding in &program.projection_bindings {
+        let cell = program
+            .correspondences
+            .binary_search_by(|c| c.iri.cmp(&binding.correspondence))
+            .ok()
+            .map(|index| &program.correspondences[index])
+            .filter(|c| c.get_leg.as_deref() == Some(binding.id.as_str()))
+            .ok_or_else(|| {
+                gmeow_errors::Diag::of_kind(crate::error::UpProjection {
+                    message: format!(
+                        "projection binding <{}> has no matching get leg on <{}>",
+                        binding.id, binding.correspondence
+                    ),
+                })
+            })?;
+        if !cell.mnemomorphic || cell.relation != CorrespondenceRelation::Equiv {
             continue;
         }
-        for cell in objects_of(corr, &get_leg) {
-            cells.insert(cell.to_owned());
-        }
+        let discharged = cell.morphism_class.is_injective_rung()
+            && cell.law_claims.iter().any(|claim| {
+                claim.law == CorrespondenceLaw::SectionLaw
+                    && claim.verdict == DischargeVerdict::ObligationDischarged
+                    && claim.condition.is_some()
+            });
+        *cells.entry(binding.source_mapping.as_str()).or_insert(true) &= discharged;
     }
-    cells
-}
-
-/// Extract named law evidence directly from the native projection. A literal
-/// spelling an IRI cannot confer authority on another cell.
-pub fn discharged_section_cells_from_dataset(graph: &purrdf::RdfDataset) -> BTreeSet<String> {
-    let triples = graph
-        .owned_quads()
-        .filter_map(|row| {
-            let (RdfTerm::Iri(subject), RdfTerm::Iri(object)) = (row.subject, row.object) else {
-                return None;
-            };
-            Some((subject, row.predicate, object))
-        })
-        .collect::<Vec<_>>();
-    discharged_section_cells_from_triples(&triples)
+    Ok(cells
+        .into_iter()
+        .filter(|(_, passed)| *passed)
+        .map(|(source, _)| source.to_owned())
+        .collect())
 }
 
 /// The gate tier for a single term's correspondence shape, computed through the EXACT gate

@@ -1402,7 +1402,21 @@ fn completed_stage_publishes_before_an_unrelated_sibling_finishes() {
     let dir = tempfile::tempdir().expect("scratch");
     let mut context = RunContext::open_uncached(dir.path(), 4);
 
-    run(&graph, &bound, &mut context).expect("completion-driven run");
+    let result = run(&graph, &bound, &mut context).expect("completion-driven run");
+    let timings = result
+        .stage_timings
+        .iter()
+        .map(|timing| (timing.stage_id.as_str(), timing))
+        .collect::<std::collections::BTreeMap<_, _>>();
+    assert_eq!(
+        timings["sink"].dependency_path_ms,
+        timings["source"].elapsed_ms
+            + timings["slow"]
+                .elapsed_ms
+                .max(timings["fast"].elapsed_ms + timings["fast-child"].elapsed_ms)
+            + timings["sink"].elapsed_ms,
+        "the critical path can follow either branch, but cannot jump between them"
+    );
 
     assert!(slow_finished.load(Ordering::SeqCst));
     assert!(
@@ -3125,6 +3139,22 @@ fn carrier_release_preserves_fanout_inventory_and_pending_reads() {
         update.products["source"].artifact("generated/retention/source.report"),
         Some(b"report for source".as_slice())
     );
+
+    // Fixture production must retain the keyed reader's inputs until it
+    // finishes, then discard even the leaf bytes without changing receipts.
+    let mut fixtures = RunContext::open(dir.path(), 2).expect("open the fixture cache");
+    fixtures.carrier_retention = crate::scheduler::CarrierRetention::ReceiptsOnly;
+    let output = ("late".to_owned(), released.to_owned());
+    fixtures.retained_artifacts.insert(output.clone());
+    let run = run(&graph, &bound, &mut fixtures).expect("publish fixture observations");
+    assert_eq!(run.combined_digest, check.combined_digest);
+    assert_eq!(run.receipt_root, check.receipt_root);
+    assert_eq!(run.retained_artifacts[&output], b"metadata for source");
+    assert!(run.released_fanout_paths.is_empty());
+    for product in run.products.values() {
+        assert!(product.carrier_released);
+        assert!(product.artifact_refs().expect("valid residue").is_empty());
+    }
 }
 
 /// An artifact-only consumer is served an internal artifact only when it declares the

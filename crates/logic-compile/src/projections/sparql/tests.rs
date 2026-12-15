@@ -86,6 +86,8 @@ const SIMPLE: &str = r#"
   gm:hasBinding [gm:profile "test"; gm:toPredicate <urn:view>; gm:relation "="; gm:mnemomorphic true].
 "#;
 
+/// Recovery requires a declared witness and must respect an explicit class.
+/// Suppression applies to the forward leg while the inverse accepts an independent edit.
 #[test]
 fn typed_and_emitted_binding_preserve_get_suppression_and_unguarded_put() {
     let lowered = compile(SIMPLE, "");
@@ -120,6 +122,13 @@ fn typed_and_emitted_binding_preserve_get_suppression_and_unguarded_put() {
         1,
         "isolated leg preparation must not duplicate losses"
     );
+    let explicit = SIMPLE.replace(
+        "gm:mnemomorphic true",
+        "gm:mnemomorphic true; gm:morphismClass \"WellBehavedLens\"",
+    );
+    let weaker = compile(&explicit, "");
+    assert!(weaker.put_queries.is_empty());
+    assert!(source_legs(&weaker, &explicit, "urn:cell").put.is_none());
 }
 
 #[test]

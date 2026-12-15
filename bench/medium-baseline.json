@@ -3,226 +3,256 @@
   "engine_identity": [
     {
       "name": "purrdf",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "d4f63b666f7216280470bfb72ae709e3cc2db2a3dfff222b8e249ddd6dd1319c"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
+    },
+    {
+      "name": "purrdf-aes",
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-cdt",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "f2570fe43e5f3931143c4d2d9f693d42dd7bd2a0c4716ceafe539c8540ffa8a1"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-columnar",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "0cb6c269565bd954a18883886cf57d42f670e205f8a7b0171c8bbfcc39415820"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-core",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "789cd1659a7c51efc5b824994b4928d22d95f8444ddbf1b2a6bb2b34fa09d261"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-datalog",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "382df1e9ea1645070a31740726717821c2aa74f1585e6e30ada4c553881a779f"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-deflate",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "becef6ed1e983da8d4573f3a569ef2e464d4a913f6a1a9c9d23564ed1b9e5ff9"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-ed25519",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "6d4cdcf745b07dbe33b3231886ebb734d72b0342aa0b2c30fab4dce9c8fd4cb8"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-entail",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "e949202e0646e857f4aa953fab4c99abf30e6577eeca6a55d2601d34e0b21272"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-events",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "0590072788d2be52249927e59f33f1c3990b6e75c20b805cfce94d090d79287c"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-geo",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "52a4776b9105f06e82edbca30532f7768cb45d804b5caa95e37e4dc9077b6199"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-geo-kernel",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "4709968d65a03fa5ac4ecc08beceed276a378b2bae6cf3a571ab6d834b86bcbc"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-glob",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "a0cf49d47fe99e5b529fed932eec80e2997275ee5b6fb4768d9e2d9401f6bb6b"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-gts",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "1ce7ce41e2c419105689f1cbb923dde7b1ebabadfcc0a19052126d227f10dbc9"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-hash",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "731d6673f48a173b19ea53c77d844566bc79cea29bb62bf172f9cdd93a5868f4"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-hnsw",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "8da03868ee0d31ca2f00e9b875daad90f374f219025be05dc8981b127967a1b3"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-iri",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "cf2172146a4172262177da27785f9df3917c2ffaf726d10a6323030eb6baa97d"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-json",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "6c7ca6f8cf4d01b646b799dfae4da642c3d21107b3f2ac568e65304707fcc305"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-jsonschema",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "47e625340af86b8dc2b5c45821469f8dc05c65ad4a80e437f0308c98b71b4bf6"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-lex",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "29c1ddc7b0e7c0df79597115d1dd6eaa018a7f12e78b39d89f9bd6cf2aa49c05"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-markdown",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "21641f1824fd5723a6f4bf9bbac3b8ead3c84a5d40e5e3e24e84367426473660"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-mime",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "31dce4e9dd93f80f725db9c2a44dcd3a1333875ad649089b2fd92effec8f93d8"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
+    },
+    {
+      "name": "purrdf-model",
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
+    },
+    {
+      "name": "purrdf-model-derive",
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
+    },
+    {
+      "name": "purrdf-par",
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-rdf",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "8921a915b893d1bb8b633e32253973218f13ffa618c8d280f0445a5ccfb2b9d6"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
+    },
+    {
+      "name": "purrdf-regex",
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-retrieval",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "c8a12a2535b55a2a787f297ee10b51b19aeb3913158f06e4c574fcb96701624e"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-shapes",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "77e8fa31c027f81c5710115aed1845586905273bc29d46e747c3dbb68754cbf2"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-shex",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "a75176c0403d54bd8fb0e4df4e7b5dcc88d69b9dd4873ba08dabe039f3bb8993"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-slice",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "ea8e1104ff05a329996ab5e98b464b01d129b14bad04959d76812bc21652ff41"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-sparql-algebra",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "40920c66a90dc424375617cd95a1341cfc38e13af795e0393b11222dcf73255d"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-sparql-eval",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "3479a68fc2c92de5260abf53c13d00f9f74453acea7095f37098c7b11a6eb245"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-sparql-results",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "b897df271a101cf02fc8338add257c70df17ce6f4ad21b9966e8177d1247730b"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-stack",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "388d15451e5fce1c68c3efefa6d865339617de739a210fd17303aaeda8018eea"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-text",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "c7daebc2e381b73d3be05f2cd74e339ed10bada66e7174aaa5c2d1d42d6a26b4"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-toml",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "394cc06671d27faf03d084452fd0f34e41ba9e7c33d0099e4812a44000afb32f"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-validate",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "02eef3853efccc199de9014b782bf8c44f13ab3f1ab96cc8728a7b4669406908"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-xsd",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "e92bf394b72278e1fe679bc8b640c2991dba23758844f4b1725de12c784a44d9"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-yaml",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "7717c74a6fb037ffab6b272f861d6f9a19bbc85deb4788592023ace1e67ef0c2"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     },
     {
       "name": "purrdf-zstd",
-      "version": "5.1.1",
-      "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "checksum": "a25a7d75ea54c3185c1f73f98086087f9131465308450fa6453b9b500b7f102f"
+      "version": "5.1.2",
+      "source": "git+https://github.com/Blackcat-Informatics/purrdf?rev=086130f16752d5088d2dcd09ec70ba78806a31e3#086130f16752d5088d2dcd09ec70ba78806a31e3",
+      "checksum": ""
     }
   ],
   "codec_sweep": {
     "mandated_codec": "zstd-rsyncable",
     "mandated_level": 12,
     "corpus_frame_count": 23,
-    "corpus_bytes": 2149564857,
+    "corpus_bytes": 2838601890,
     "excluded_reps": [
       "docs-book",
       "docs-print",
@@ -233,42 +263,42 @@
       {
         "codec": "zstd",
         "level": 3,
-        "bytes": 261880069
+        "bytes": 154583260
       },
       {
         "codec": "zstd",
         "level": 9,
-        "bytes": 240344372
+        "bytes": 138495832
       },
       {
         "codec": "zstd",
         "level": 12,
-        "bytes": 238138609
+        "bytes": 137510092
       },
       {
         "codec": "zstd",
         "level": 19,
-        "bytes": 204226168
+        "bytes": 114349414
       },
       {
         "codec": "zstd-rsyncable",
         "level": 3,
-        "bytes": 307927300
+        "bytes": 306953098
       },
       {
         "codec": "zstd-rsyncable",
         "level": 9,
-        "bytes": 292448150
+        "bytes": 290156884
       },
       {
         "codec": "zstd-rsyncable",
         "level": 12,
-        "bytes": 292988037
+        "bytes": 288717394
       },
       {
         "codec": "zstd-rsyncable",
         "level": 19,
-        "bytes": 278823704
+        "bytes": 274809269
       }
     ],
     "mandated_is_argmin": false
@@ -282,87 +312,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 262144,
       "declared_is_argmin": true,
-      "bytes_on_disk": 134518997,
-      "bytes_on_disk_baseline": 142268084,
+      "bytes_on_disk": 157792591,
+      "bytes_on_disk_baseline": 177438036,
       "dictionary_in_band_bytes": 262144,
-      "two_part_code_bytes": 134781141,
-      "dictionary_gain_fraction": "0.052626",
-      "corpus_sample_count": 1056,
+      "two_part_code_bytes": 158054735,
+      "dictionary_gain_fraction": "0.109240",
+      "corpus_sample_count": 1054,
       "held_out_sample_count": 18,
-      "corpus_digest": "blake3:3e7fe6b07310356a650929a303837cc2a95d752076e8d7a05d09732fff80debf",
+      "corpus_digest": "blake3:5ebcccf0b601ad4f7a20fa578f871ceb4daea97fddeef7ee8fd090e3ee3f3c47",
       "evaluated_frame_count": 7,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 139321838
+          "two_part_code_bytes": 172123774
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 137009736
+          "two_part_code_bytes": 166053824
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 135073072
+          "two_part_code_bytes": 159890686
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 134781141
+          "two_part_code_bytes": 158054735
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 141434041
+          "two_part_code_bytes": 175708622
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 140972856
+          "two_part_code_bytes": 174301670
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 139011923
+          "two_part_code_bytes": 170763353
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 138760025
+          "two_part_code_bytes": 170209236
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 143082030
+          "two_part_code_bytes": 178098887
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 144454913
+          "two_part_code_bytes": 179414820
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 145113472
+          "two_part_code_bytes": 180044550
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 143815384
+          "two_part_code_bytes": 173115822
         }
       ]
     },
@@ -374,87 +404,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 262144,
       "declared_is_argmin": true,
-      "bytes_on_disk": 15855035,
-      "bytes_on_disk_baseline": 19729063,
+      "bytes_on_disk": 16033171,
+      "bytes_on_disk_baseline": 19943197,
       "dictionary_in_band_bytes": 262144,
-      "two_part_code_bytes": 16117179,
-      "dictionary_gain_fraction": "0.183074",
-      "corpus_sample_count": 252,
-      "held_out_sample_count": 6,
-      "corpus_digest": "blake3:bc32e4cba8b18679f5a39d3471e3ceb13c4de13bd03826d16856ebcd6ed77ab8",
+      "two_part_code_bytes": 16295315,
+      "dictionary_gain_fraction": "0.182914",
+      "corpus_sample_count": 267,
+      "held_out_sample_count": 7,
+      "corpus_digest": "blake3:18cb35b97aec2d4234e6baf9fbe59d0fb6b2142897f3162cfa3a4741e50bb8c3",
       "evaluated_frame_count": 3,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 18860513
+          "two_part_code_bytes": 19041762
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 17713378
+          "two_part_code_bytes": 17849776
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 16390761
+          "two_part_code_bytes": 16589161
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 16117179
+          "two_part_code_bytes": 16295315
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 19636322
+          "two_part_code_bytes": 19875233
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 19600044
+          "two_part_code_bytes": 19825831
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 19485299
+          "two_part_code_bytes": 19719329
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 18290297
+          "two_part_code_bytes": 18716900
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 19717587
+          "two_part_code_bytes": 19930997
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 19714568
+          "two_part_code_bytes": 19927748
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 19711608
+          "two_part_code_bytes": 19924754
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 19697050
+          "two_part_code_bytes": 19909876
         }
       ]
     },
@@ -466,87 +496,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 65536,
       "declared_is_argmin": true,
-      "bytes_on_disk": 6019652,
-      "bytes_on_disk_baseline": 7022577,
-      "dictionary_in_band_bytes": 65536,
-      "two_part_code_bytes": 6085188,
-      "dictionary_gain_fraction": "0.133482",
-      "corpus_sample_count": 167,
+      "bytes_on_disk": 6071023,
+      "bytes_on_disk_baseline": 7066526,
+      "dictionary_in_band_bytes": 65534,
+      "two_part_code_bytes": 6136557,
+      "dictionary_gain_fraction": "0.131602",
+      "corpus_sample_count": 171,
       "held_out_sample_count": 1,
-      "corpus_digest": "blake3:051a6af21a1ed742c947959d02d1bb34f9b839cbf49a9bbc2d3940ba7f8aeb3a",
+      "corpus_digest": "blake3:776cc7088a67120134e74918c081cdfca3d1e59ad01595ccde64ab308c55700b",
       "evaluated_frame_count": 6,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 6666805
+          "two_part_code_bytes": 6713967
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 6374374
+          "two_part_code_bytes": 6435444
         },
         {
           "strategy": "trained",
           "target_length": 65536,
-          "dictionary_bytes": 65536,
-          "two_part_code_bytes": 6085188
+          "dictionary_bytes": 65534,
+          "two_part_code_bytes": 6136557
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 6123410
+          "two_part_code_bytes": 6174186
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 6944782
+          "two_part_code_bytes": 6988579
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 6827716
+          "two_part_code_bytes": 6864368
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 6636340
+          "two_part_code_bytes": 6683750
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 6758487
+          "two_part_code_bytes": 6806952
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 7023085
+          "two_part_code_bytes": 7066664
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 7039404
+          "two_part_code_bytes": 7082966
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 7088374
+          "two_part_code_bytes": 7131983
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 7187079
+          "two_part_code_bytes": 7232974
         }
       ]
     },
@@ -558,87 +588,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 4096,
       "declared_is_argmin": true,
-      "bytes_on_disk": 393408,
-      "bytes_on_disk_baseline": 421861,
+      "bytes_on_disk": 392616,
+      "bytes_on_disk_baseline": 421736,
       "dictionary_in_band_bytes": 4096,
-      "two_part_code_bytes": 397504,
-      "dictionary_gain_fraction": "0.057737",
+      "two_part_code_bytes": 396712,
+      "dictionary_gain_fraction": "0.059336",
       "corpus_sample_count": 1,
       "held_out_sample_count": 0,
-      "corpus_digest": "blake3:c50a6540fa3c76accafd9c8e907554d27a3cc97f590b5a1c8e66c79be3d4146f",
+      "corpus_digest": "blake3:70dbc3818808213b6f2bfd4b75313594f8ab2b3e4025b8f5b62a7088c69be431",
       "evaluated_frame_count": 512,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 397504
+          "two_part_code_bytes": 396712
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 403253
+          "two_part_code_bytes": 404060
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 448265
+          "two_part_code_bytes": 446683
         },
         {
           "strategy": "trained",
           "target_length": 262144,
-          "dictionary_bytes": 262142,
-          "two_part_code_bytes": 643400
+          "dictionary_bytes": 262144,
+          "two_part_code_bytes": 641481
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 407400
+          "two_part_code_bytes": 407419
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 419653
+          "two_part_code_bytes": 419667
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 468850
+          "two_part_code_bytes": 468831
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 664768
+          "two_part_code_bytes": 663886
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 434493
+          "two_part_code_bytes": 434864
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 447657
+          "two_part_code_bytes": 448228
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 498276
+          "two_part_code_bytes": 498992
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 675643
+          "two_part_code_bytes": 676307
         }
       ]
     },
@@ -650,87 +680,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 4096,
       "declared_is_argmin": true,
-      "bytes_on_disk": 393447,
-      "bytes_on_disk_baseline": 421837,
+      "bytes_on_disk": 394441,
+      "bytes_on_disk_baseline": 421797,
       "dictionary_in_band_bytes": 4096,
-      "two_part_code_bytes": 397543,
-      "dictionary_gain_fraction": "0.057591",
+      "two_part_code_bytes": 398537,
+      "dictionary_gain_fraction": "0.055145",
       "corpus_sample_count": 3,
       "held_out_sample_count": 0,
-      "corpus_digest": "blake3:24565293648c25e4bd030e32ed65da1521ac09c60b96e7e3ab65a594357e0725",
+      "corpus_digest": "blake3:56d6e886ce8878b36fdab2b5a204b60038ec28f250feb17a393f8593e6e3c37d",
       "evaluated_frame_count": 512,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 397543
+          "two_part_code_bytes": 398537
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 401559
+          "two_part_code_bytes": 401883
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 447012
+          "two_part_code_bytes": 446889
         },
         {
           "strategy": "trained",
           "target_length": 262144,
-          "dictionary_bytes": 262142,
-          "two_part_code_bytes": 635495
+          "dictionary_bytes": 262144,
+          "two_part_code_bytes": 635732
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 407350
+          "two_part_code_bytes": 407368
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 419614
+          "two_part_code_bytes": 419689
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 468790
+          "two_part_code_bytes": 468836
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 664710
+          "two_part_code_bytes": 663910
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 434688
+          "two_part_code_bytes": 434871
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 448056
+          "two_part_code_bytes": 448245
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 498614
+          "two_part_code_bytes": 498963
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 675582
+          "two_part_code_bytes": 676323
         }
       ]
     },
@@ -740,89 +770,89 @@
       "declared_strategy": "trained",
       "declared_target_length": 4096,
       "winning_strategy": "trained",
-      "winning_target_length": 16384,
-      "declared_is_argmin": false,
-      "bytes_on_disk": 119544088,
-      "bytes_on_disk_baseline": 123946099,
-      "dictionary_in_band_bytes": 16382,
-      "two_part_code_bytes": 119560470,
-      "dictionary_gain_fraction": "0.035383",
+      "winning_target_length": 4096,
+      "declared_is_argmin": true,
+      "bytes_on_disk": 81403908,
+      "bytes_on_disk_baseline": 84247421,
+      "dictionary_in_band_bytes": 4095,
+      "two_part_code_bytes": 81408003,
+      "dictionary_gain_fraction": "0.033703",
       "corpus_sample_count": 3,
       "held_out_sample_count": 0,
-      "corpus_digest": "blake3:78456a9381a6ba8ee61407fa45532b39b553ac846246072554f54ad3f90d4b89",
+      "corpus_digest": "blake3:4f7a137e96d5f20562fa261a0d1525b17be46501013321b47c557da39e7b1f20",
       "evaluated_frame_count": 5,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
-          "dictionary_bytes": 4096,
-          "two_part_code_bytes": 119940600
+          "dictionary_bytes": 4095,
+          "two_part_code_bytes": 81408003
         },
         {
           "strategy": "trained",
           "target_length": 16384,
-          "dictionary_bytes": 16382,
-          "two_part_code_bytes": 119560470
+          "dictionary_bytes": 16383,
+          "two_part_code_bytes": 81824170
         },
         {
           "strategy": "trained",
           "target_length": 65536,
-          "dictionary_bytes": 65534,
-          "two_part_code_bytes": 119997060
+          "dictionary_bytes": 65535,
+          "two_part_code_bytes": 82471944
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 121191079
+          "two_part_code_bytes": 83023684
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 121539979
+          "two_part_code_bytes": 82696764
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 121634741
+          "two_part_code_bytes": 82793212
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 121930314
+          "two_part_code_bytes": 83097563
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 123280752
+          "two_part_code_bytes": 84482280
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 123866773
+          "two_part_code_bytes": 84997697
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 125125902
+          "two_part_code_bytes": 86243144
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 125768990
+          "two_part_code_bytes": 86860732
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 124990400
+          "two_part_code_bytes": 86135270
         }
       ]
     }

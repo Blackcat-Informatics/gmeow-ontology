@@ -528,7 +528,7 @@ fn store_inventory_waits_for_atomic_publication_before_scanning_temporary_paths(
         let cache = &cache;
         let inspector = scope.spawn(move || {
             started_tx.send(()).unwrap();
-            result_tx.send(cache.quota_exceeded()).unwrap();
+            result_tx.send(cache.enforce_quota(None)).unwrap();
         });
         started_rx.recv().unwrap();
         let before_publication = result_rx.recv_timeout(Duration::from_millis(100));
@@ -544,7 +544,7 @@ fn store_inventory_waits_for_atomic_publication_before_scanning_temporary_paths(
             matches!(before_publication, Err(mpsc::RecvTimeoutError::Timeout)),
             "the inventory inspected a publisher's transient paths instead of waiting for a stable store"
         );
-        assert!(!after_publication.unwrap().unwrap());
+        after_publication.unwrap().unwrap();
     });
 }
 
@@ -600,6 +600,45 @@ fn quota_gc_waits_for_live_reader_and_collects_only_unreachable_blobs() {
             .count(),
         1,
     );
+}
+
+/// Evicting one receipt keeps a shared blob live. A later collection removes
+/// the blob once the last referencing receipt has expired.
+#[test]
+fn quota_gc_tracks_shared_blobs_across_streamed_publications() {
+    let temp = tempfile::tempdir().expect("temporary store");
+    let limits = StoreLimits {
+        max_entries: 1,
+        ..StoreLimits::default()
+    };
+    let cache = ActionStore::open(temp.path(), STORE_FORMAT_VERSION, limits).expect("open store");
+    let first = context("first", vec![]);
+    let second = context("second", vec![]);
+    let receipt = cache
+        .publish(&first, "first", 1_u32, b"shared")
+        .expect("first receipt");
+    let path = cache.blob_path(&receipt.product_blob.digest);
+    cache
+        .publish_stream::<_, ActionCacheError>(
+            &second,
+            "second",
+            |writer| Ok(writer.write_all(b"shared")?),
+            |_| Ok(2_u32),
+        )
+        .expect("streamed receipt");
+    assert!(cache.get::<u32>(&first).expect("evicted key").is_none());
+    assert_eq!(
+        cache
+            .get::<u32>(&second)
+            .expect("read")
+            .expect("retained key")
+            .bytes,
+        b"shared"
+    );
+    cache
+        .publish(&context("third", vec![]), "third", 3_u32, b"other")
+        .expect("replacement");
+    assert!(!path.exists());
 }
 
 #[test]

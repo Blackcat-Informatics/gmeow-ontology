@@ -295,10 +295,18 @@ pub struct ProfileBinding {
 impl ProfileBinding {
     /// The `(relation, morphism class, morphism kind)` lattice triple the overclaim gate
     /// enforces: the relation + kind are derived from the EDOAL relation token; the class
-    /// is the authored `gmeow:morphismClass` when present, else the lattice default.
+    /// is the authored `gmeow:morphismClass` when present. An equivalence that declares
+    /// a retained witness requests a section check. Only execution can prove recovery.
     pub fn lattice(&self) -> (CorrespondenceRelation, MorphismClass, MorphismKind) {
         let (relation, derived_class, kind) = relation_lattice(&self.relation);
-        (relation, self.morphism_class.unwrap_or(derived_class), kind)
+        let class = match self.morphism_class {
+            Some(class) => class,
+            None if self.mnemomorphic && relation == CorrespondenceRelation::Equiv => {
+                MorphismClass::SectionRetraction
+            }
+            None => derived_class,
+        };
+        (relation, class, kind)
     }
 }
 

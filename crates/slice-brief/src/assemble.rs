@@ -14,7 +14,7 @@ use std::path::{Path, PathBuf};
 use gmeow_docs::i18n::Translations;
 use gmeow_docs::i18n_compile::LOCALIZABLE_PREDICATES;
 use gmeow_logic_compile::ingest::DslView;
-use gmeow_logic_compile::projections::sssom::equivalence_cells;
+use gmeow_logic_compile::projections::sssom::{EquivalenceCell, equivalence_cells};
 use gmeow_slice_quality::dataset_from_paths;
 use gmeow_slice_quality::graph;
 use purrdf::{DatasetView, GraphMatch, RdfDataset, TermRef};
@@ -107,7 +107,9 @@ pub fn assemble_packet(inputs: &BriefInputs) -> gmeow_errors::Result<AuthoringPa
     // and this assembly read byte-identical inputs.
     let ds = load_slice_dataset(inputs.slice_dir, &[])?;
     let slice_iri = slice_identity(inputs.slice_dir)?;
-    assemble_packet_from_source(inputs, &ds, slice_iri)
+    let terms = defined_terms(&ds, &slice_iri);
+    let source = PacketSource::prepare(inputs, &ds, slice_iri, terms)?;
+    assemble_packet_from_source(inputs, &source)
 }
 
 /// Assemble a packet and retain its native, source-scoped candidate theory.
@@ -120,29 +122,137 @@ pub fn assemble_candidate_packet(
 ) -> gmeow_errors::Result<crate::knowledge_base::CandidatePacket> {
     let ds = load_slice_dataset(inputs.slice_dir, &[inputs.slice_dir.join("module.ttl")])?;
     let slice_iri = slice_identity(inputs.slice_dir)?;
-    let packet = assemble_packet_from_source(inputs, &ds, slice_iri)?;
+    let terms = defined_terms(&ds, &slice_iri);
+    let source = PacketSource::prepare(inputs, &ds, slice_iri, terms)?;
+    let packet = assemble_packet_from_source(inputs, &source)?;
     crate::knowledge_base::CandidatePacket::from_source(packet, &ds)
 }
 
-fn assemble_packet_from_source(
-    inputs: &BriefInputs,
-    ds: &RdfDataset,
-    slice_iri: String,
-) -> gmeow_errors::Result<AuthoringPacket> {
-    let slice_dir = inputs.slice_dir;
+/// Emit all batches of a slice in canonical order. Validation also runs for
+/// empty slices, which emit no packets. The caller can consume each packet
+/// immediately while the slice's inputs stay shared across batches.
+///
+/// # Errors
+/// Propagates failures reading the slice, validating terms, assembling a
+/// packet or consuming it. No later batch is emitted after a failure.
+pub fn visit_slice_batches(
+    slice_dir: &Path,
+    shapes: &ShapeUnion,
+    exemplar_target: usize,
+    mut visit: impl FnMut(AuthoringPacket) -> gmeow_errors::Result<()>,
+) -> gmeow_errors::Result<()> {
+    let ds = load_slice_dataset(slice_dir, &[])?;
+    let slice_iri = slice_identity(slice_dir)?;
+    let terms = defined_terms(&ds, &slice_iri);
+    let tiers = tiers_for_terms(slice_dir, shapes, &ds, &terms)?;
+    if terms.is_empty() {
+        return Ok(());
+    }
+    let mut inputs = BriefInputs {
+        slice_dir,
+        axis: None,
+        batch: None,
+        exemplar_tiers: &tiers,
+        exemplar_target,
+    };
+    let source = PacketSource::prepare(&inputs, &ds, slice_iri, terms)?;
+    for batch in 0..batch_count(source.terms.len()) {
+        inputs.batch = Some(u32::try_from(batch).map_err(|_| {
+            gmeow_errors::Diag::of_kind(error::Partition {
+                detail: format!("batch {batch} exceeds the packet index range"),
+            })
+        })?);
+        visit(assemble_packet_from_source(&inputs, &source)?)?;
+    }
+    Ok(())
+}
 
-    // 1. PARTITION.
-    let terms_all = defined_terms(ds, &slice_iri);
-    let filtered: Vec<String> = match inputs.axis {
-        Some(ax) => terms_all
+struct PacketSource<'a> {
+    ds: &'a RdfDataset,
+    slice_iri: String,
+    terms: Vec<String>,
+    exemplars: Vec<String>,
+    exemplar_shortfall: usize,
+    cells: Vec<EquivalenceCell>,
+    translations: Translations,
+}
+
+impl<'a> PacketSource<'a> {
+    fn prepare(
+        inputs: &BriefInputs<'_>,
+        ds: &'a RdfDataset,
+        slice_iri: String,
+        terms_all: Vec<String>,
+    ) -> gmeow_errors::Result<Self> {
+        let slice_dir = inputs.slice_dir;
+        // 3. EXEMPLARS (injected tiers; no scoring authority in the library).
+        let mut cand: Vec<(i64, &str)> = terms_all
+            .iter()
+            .filter_map(|t| {
+                inputs
+                    .exemplar_tiers
+                    .get(t)
+                    .filter(|&&r| r > 0)
+                    .map(|&r| (r, t.as_str()))
+            })
+            .collect();
+        cand.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(b.1)));
+        let found = cand.len().min(inputs.exemplar_target);
+        let exemplars: Vec<String> = cand
+            .into_iter()
+            .take(inputs.exemplar_target)
+            .map(|(_, t)| t.to_owned())
+            .collect();
+        let exemplar_shortfall = inputs.exemplar_target.saturating_sub(found);
+
+        // Alignment linkage (external + relations for the disagreement check).
+        let view = DslView::new(ds);
+        let cells = equivalence_cells(&view)?;
+
+        let catalog = purrdf::slice::SliceCatalog::discover(
+            slice_dir,
+            gmeow_ns::gmeow_slice_vocab(),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+        )
+        .map_err(|e| {
+            gmeow_errors::Diag::of_kind(error::Io {
+                detail: format!(
+                    "{}: slice-catalog discovery failed: {e}",
+                    slice_dir.display()
+                ),
+            })
+        })?;
+        let translations = Translations::from_catalog(&catalog)?;
+
+        Ok(Self {
+            ds,
+            slice_iri,
+            terms: terms_all,
+            exemplars,
+            exemplar_shortfall,
+            cells,
+            translations,
+        })
+    }
+}
+
+fn assemble_packet_from_source(
+    inputs: &BriefInputs<'_>,
+    source: &PacketSource<'_>,
+) -> gmeow_errors::Result<AuthoringPacket> {
+    let ds = source.ds;
+    let slice_iri = &source.slice_iri;
+    let filtered: std::borrow::Cow<'_, [String]> = match inputs.axis {
+        Some(ax) => source
+            .terms
             .iter()
             .filter(|t| ns::local_name(t).starts_with(ax))
             .cloned()
             .collect(),
-        None => terms_all.clone(),
+        None => std::borrow::Cow::Borrowed(&source.terms),
     };
-    let (batch_index, covered_iris): (u32, Vec<String>) = match (inputs.axis, inputs.batch) {
-        (None, None) => (0, filtered.clone()),
+    let (batch_index, covered_iris): (u32, &[String]) = match (inputs.axis, inputs.batch) {
+        (None, None) => (0, &filtered),
         _ => {
             let b = inputs.batch.unwrap_or(0);
             let Some(range) = batch_range(b as usize, filtered.len()) else {
@@ -159,7 +269,7 @@ fn assemble_packet_from_source(
                     ),
                 }));
             };
-            (b, filtered[range].to_vec())
+            (b, &filtered[range])
         }
     };
     let covered_set: BTreeSet<&String> = covered_iris.iter().collect();
@@ -170,33 +280,10 @@ fn assemble_packet_from_source(
         .map(|iri| build_covered_term(ds, iri))
         .collect();
 
-    // 3. EXEMPLARS (injected tiers; no scoring authority in the library).
-    let mut cand: Vec<(i64, String)> = terms_all
-        .iter()
-        .filter_map(|t| {
-            inputs
-                .exemplar_tiers
-                .get(t)
-                .filter(|&&r| r > 0)
-                .map(|&r| (r, t.clone()))
-        })
-        .collect();
-    cand.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
-    let found = cand.len().min(inputs.exemplar_target);
-    let exemplars: Vec<String> = cand
-        .into_iter()
-        .take(inputs.exemplar_target)
-        .map(|(_, t)| t)
-        .collect();
-    let exemplar_shortfall = inputs.exemplar_target.saturating_sub(found);
-
-    // Alignment linkage (external + relations for the disagreement check).
-    let view = DslView::new(ds);
-    let cells = equivalence_cells(&view)?;
     let mut ext_by_subject: BTreeMap<String, Vec<ExtCell>> = BTreeMap::new();
     let mut by_ext_target: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     let mut related: BTreeSet<(String, String)> = BTreeSet::new();
-    for c in &cells {
+    for c in &source.cells {
         let subj_covered = covered_set.contains(&c.subject);
         if ns::is_internal(&c.obj) {
             if subj_covered && covered_set.contains(&c.obj) {
@@ -242,20 +329,7 @@ fn assemble_packet_from_source(
     }
 
     // 5/6. CROSS-LINGUAL JOIN inputs.
-    let catalog = purrdf::slice::SliceCatalog::discover(
-        slice_dir,
-        gmeow_ns::gmeow_slice_vocab(),
-        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
-    )
-    .map_err(|e| {
-        gmeow_errors::Diag::of_kind(error::Io {
-            detail: format!(
-                "{}: slice-catalog discovery failed: {e}",
-                slice_dir.display()
-            ),
-        })
-    })?;
-    let translations = Translations::from_catalog(&catalog)?;
+    let translations = &source.translations;
     let langs = [GroundingAttribute::Fr, GroundingAttribute::Zh];
 
     // Translation-disagreement map: (term, lang, predicate-curie) -> counterpart term.
@@ -388,7 +462,7 @@ fn assemble_packet_from_source(
         }
     }
     // exemplar attribute cells: one present cell per exemplar term.
-    for ex in &exemplars {
+    for ex in &source.exemplars {
         let seg = ns::safe_segment(ns::local_name(ex));
         grounding.push(GroundingCell {
             cell_iri: format!("{packet_iri}/cell/{seg}/exemplar"),
@@ -424,26 +498,26 @@ fn assemble_packet_from_source(
     //    the DIGEST over the same semantic body the sparse turtle emits.
     let margins = GroundingMargins::from_cells(&grounding);
     let digest = digest::packet_digest(
-        &slice_iri,
+        slice_iri,
         inputs.axis,
         batch_index,
         &terms,
-        &exemplars,
+        &source.exemplars,
         &margins,
         &grounding,
     );
 
     Ok(AuthoringPacket {
         packet_iri,
-        source_slice: slice_iri,
+        source_slice: slice_iri.to_owned(),
         axis: inputs.axis.map(str::to_string),
         batch: batch_index,
         digest,
         term_count: terms.len(),
-        exemplar_shortfall,
+        exemplar_shortfall: source.exemplar_shortfall,
         margins,
         terms,
-        exemplars,
+        exemplars: source.exemplars.clone(),
         grounding,
     })
 }
@@ -600,14 +674,22 @@ pub fn exemplar_tiers(
     let ds = load_slice_dataset(slice_dir, &[])?;
     let slice_iri = slice_identity(slice_dir)?;
     let terms = defined_terms(&ds, &slice_iri);
+    tiers_for_terms(slice_dir, shapes, &ds, &terms)
+}
 
+fn tiers_for_terms(
+    slice_dir: &Path,
+    shapes: &ShapeUnion,
+    ds: &RdfDataset,
+    terms: &[String],
+) -> gmeow_errors::Result<BTreeMap<String, i64>> {
     // The SHACL per-term conformance gate: validate the slice's authoring dataset
     // against the repo shape union and collect the focus-node term IRIs that carry a
     // Violation-severity result. A term "passed the gate" iff it is NOT in this set.
     // Through the statement-lowering view, like every SHACL data view: a constraint over a
     // reified statement's components joins on the lowered edges. A nested statement's
     // residue names a reifier, never a defined term, so it cannot move a term's tier.
-    let view = gmeow_logic_compile::statement_lowering::validation_view(&ds)?;
+    let view = gmeow_logic_compile::statement_lowering::validation_view(ds)?;
     let report = purrdf::shapes::engine::validate_dataset(view.dataset(), shapes).map_err(|e| {
         gmeow_errors::Diag::of_kind(error::Io {
             detail: format!("{}: SHACL validation failed: {e}", slice_dir.display()),
@@ -621,17 +703,17 @@ pub fn exemplar_tiers(
         .collect();
 
     let pred_ids: Vec<Option<purrdf::TermId>> =
-        COAT_PREDICATES.iter().map(|p| graph::id(&ds, p)).collect();
+        COAT_PREDICATES.iter().map(|p| graph::id(ds, p)).collect();
     let mut tiers: BTreeMap<String, i64> = BTreeMap::new();
-    for term in &terms {
+    for term in terms {
         // A violating term is ineligible (rank 0) regardless of coat completeness; a
         // conforming term ranks by the count of coat predicates present.
         let rank = if violating.contains(term) {
             0
-        } else if let Some(tid) = graph::id(&ds, term) {
+        } else if let Some(tid) = graph::id(ds, term) {
             let mut count = 0i64;
             for pid in pred_ids.iter().flatten() {
-                if graph::has_any(&ds, tid, *pid) {
+                if graph::has_any(ds, tid, *pid) {
                     count += 1;
                 }
             }

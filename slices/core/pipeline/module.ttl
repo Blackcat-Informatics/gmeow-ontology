@@ -457,7 +457,7 @@ gmeow:serializationBufferResource
     a gmeow:Resource ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "carrier materialization buffer"@x-gmeow-english ;
-    skos:definition "The in-memory buffer a stage occupies while it materializes a carrier-scale canonical or serialized representation. Unlike gmeow:engineResource it guards no shared mutable state — the carrier is a read-only handle its consumers share — so it is exclusive for a different reason: PEAK RESIDENCY. The two whole-dataset export leaves materialize N-Quads/TriG and JSON-LD-star/YAML-LD-star documents; gmeow:stage-medium-dictionaries canonicalizes selected named-graph corpora and materializes compression candidates. Each is independently bounded, but a measured cold production run placed them in one scheduling wave and their overlapping transient live sets exceeded a 16 GiB build host. Declaring the buffer as a shared resource makes the scheduler run at most one carrier-scale materializer at a time while every cheap leaf in the same level keeps full parallelism — the peak becomes the largest individual materializer instead of their sum, with no scheduler special case or fixed thread cap. It is a permit for a real cost, not a repair: removing each peak instead means streaming its serializer, canonicalizer, or trainer into a sink rather than retaining a finished whole representation."@x-gmeow-english ;
+    skos:definition "An exclusive permit for stages that materialize a reasoning closure, mapping ledger, schema, document archive, dataset or training buffer in memory. These stages take turns to prevent overlapping peaks. Other stages can run in parallel."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox .
 
 # =========================================================================== #
@@ -604,7 +604,7 @@ gmeow:pipeline-dataflow-json-schema-compile-logic
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "dataflow: compile-logic → json-schema"@x-gmeow-english ;
     gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The typed dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-json-schema: the JSON Schema exporter reads the compile-logic product's projected validation-shape byte artifacts (the fresh generated/shapes union members), keyed by the complete logic, relational-core, and correspondence carrier graph set — the program-level digest those projections are functions of. The narrowing keeps the exporter's graph/diagnostics attachment a genuine delta over its inputs while source projections retain the complete compiled program identity."@x-gmeow-english ;
+    skos:definition "The JSON Schema compiler reads the OWL 2 DL projection and the validation and procedural shapes from the logic compiler. Its graph inputs cover logic, relational core and correspondence. The exporter contributes its own diagnostics."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     gmeow:buildFlowFrom gmeow:stage-compile-logic ;
     gmeow:buildFlowTo gmeow:stage-export-json-schema ;
@@ -612,6 +612,7 @@ gmeow:pipeline-dataflow-json-schema-compile-logic
         <https://blackcatinformatics.ca/gmeow/graph/correspondence> ,
         <https://blackcatinformatics.ca/gmeow/graph/logic> ,
         <https://blackcatinformatics.ca/gmeow/graph/relational-core> ;
+    gmeow:flowReadsArtifact "generated/owl/gmeow-dl.ttl" ;
     gmeow:flowReadsArtifact "generated/shapes/procedural-constraints.ttl" ;
     gmeow:flowReadsArtifact "generated/shapes/validation-shapes.ttl" .
 
@@ -940,17 +941,18 @@ gmeow:pipeline-dataflow-export-metadata-snapshot
     gmeow:buildFlowTo gmeow:stage-export-metadata ;
     gmeow:flowReadsLane gmeow:laneDataset .
 
-gmeow:pipeline-dataflow-export-pydantic-compile-logic
+gmeow:pipeline-dataflow-export-pydantic-export-json-schema
     a gmeow:BuildDataFlow ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
-    rdfs:label "dataflow: compile-logic → export-pydantic"@x-gmeow-english ;
+    rdfs:label "dataflow: export-json-schema → export-pydantic"@x-gmeow-english ;
     gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-pydantic: export-pydantic reads the artifact 'generated/shapes/procedural-constraints.ttl', the artifact 'generated/shapes/validation-shapes.ttl' of the producer's product."@x-gmeow-english ;
+    skos:definition "The Pydantic exporter reads the compiled schema documents and the active target and synthesized class identifiers for model routing."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
-    gmeow:buildFlowFrom gmeow:stage-compile-logic ;
+    gmeow:buildFlowFrom gmeow:stage-export-json-schema ;
     gmeow:buildFlowTo gmeow:stage-export-pydantic ;
-    gmeow:flowReadsArtifact "generated/shapes/procedural-constraints.ttl" ;
-    gmeow:flowReadsArtifact "generated/shapes/validation-shapes.ttl" .
+    gmeow:flowReadsArtifact "generated/schemas/gmeow.schema.json" ;
+    gmeow:flowReadsArtifact "generated/schemas/gmeow.openapi.json" ;
+    gmeow:flowReadsArtifact "pipeline/schema-classes.json" .
 
 gmeow:pipeline-dataflow-export-pydantic-constraint-catalog
     a gmeow:BuildDataFlow ;
@@ -962,39 +964,6 @@ gmeow:pipeline-dataflow-export-pydantic-constraint-catalog
     gmeow:buildFlowFrom gmeow:stage-constraint-catalog ;
     gmeow:buildFlowTo gmeow:stage-export-pydantic ;
     gmeow:flowReadsArtifact "generated/catalog/constraint-catalog.nq" .
-
-gmeow:pipeline-dataflow-export-pydantic-export-constraint-shapes
-    a gmeow:BuildDataFlow ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
-    rdfs:label "dataflow: export-constraint-shapes → export-pydantic"@x-gmeow-english ;
-    gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The dataflow edge from gmeow:stage-export-constraint-shapes to gmeow:stage-export-pydantic: export-pydantic reads the artifact 'generated/shapes/constraint-shapes.ttl' of the producer's product."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox ;
-    gmeow:buildFlowFrom gmeow:stage-export-constraint-shapes ;
-    gmeow:buildFlowTo gmeow:stage-export-pydantic ;
-    gmeow:flowReadsArtifact "generated/shapes/constraint-shapes.ttl" .
-
-gmeow:pipeline-dataflow-export-pydantic-export-frame-shapes
-    a gmeow:BuildDataFlow ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
-    rdfs:label "dataflow: export-frame-shapes → export-pydantic"@x-gmeow-english ;
-    gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The dataflow edge from gmeow:stage-export-frame-shapes to gmeow:stage-export-pydantic: export-pydantic reads the artifact 'generated/shapes/frame-shapes.ttl' of the producer's product."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox ;
-    gmeow:buildFlowFrom gmeow:stage-export-frame-shapes ;
-    gmeow:buildFlowTo gmeow:stage-export-pydantic ;
-    gmeow:flowReadsArtifact "generated/shapes/frame-shapes.ttl" .
-
-gmeow:pipeline-dataflow-export-pydantic-export-result-shapes
-    a gmeow:BuildDataFlow ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
-    rdfs:label "dataflow: export-result-shapes → export-pydantic"@x-gmeow-english ;
-    gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The dataflow edge from gmeow:stage-export-result-shapes to gmeow:stage-export-pydantic: export-pydantic reads the artifact 'generated/shapes/result-shapes.ttl' of the producer's product."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox ;
-    gmeow:buildFlowFrom gmeow:stage-export-result-shapes ;
-    gmeow:buildFlowTo gmeow:stage-export-pydantic ;
-    gmeow:flowReadsArtifact "generated/shapes/result-shapes.ttl" .
 
 gmeow:pipeline-dataflow-export-pydantic-term-manifest
     a gmeow:BuildDataFlow ;
@@ -1030,50 +999,17 @@ gmeow:pipeline-dataflow-export-research-objects-mappings
     gmeow:flowReadsArtifact "generated/queries/dcat.projection.json" ;
     gmeow:flowReadsHandle <https://blackcatinformatics.ca/gmeow/graph/correspondence-laws> .
 
-gmeow:pipeline-dataflow-export-schemas-compile-logic
+gmeow:pipeline-dataflow-export-schemas-export-json-schema
     a gmeow:BuildDataFlow ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
-    rdfs:label "dataflow: compile-logic → export-schemas"@x-gmeow-english ;
+    rdfs:label "dataflow: export-json-schema → export-schemas"@x-gmeow-english ;
     gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-schemas: export-schemas reads the artifact 'generated/shapes/procedural-constraints.ttl', the artifact 'generated/shapes/validation-shapes.ttl' of the producer's product."@x-gmeow-english ;
+    skos:definition "The LinkML, TypeScript and GraphQL exporters share the compiled JSON Schema and OpenAPI documents."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
-    gmeow:buildFlowFrom gmeow:stage-compile-logic ;
+    gmeow:buildFlowFrom gmeow:stage-export-json-schema ;
     gmeow:buildFlowTo gmeow:stage-export-schemas ;
-    gmeow:flowReadsArtifact "generated/shapes/procedural-constraints.ttl" ;
-    gmeow:flowReadsArtifact "generated/shapes/validation-shapes.ttl" .
-
-gmeow:pipeline-dataflow-export-schemas-export-constraint-shapes
-    a gmeow:BuildDataFlow ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
-    rdfs:label "dataflow: export-constraint-shapes → export-schemas"@x-gmeow-english ;
-    gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The dataflow edge from gmeow:stage-export-constraint-shapes to gmeow:stage-export-schemas: export-schemas reads the artifact 'generated/shapes/constraint-shapes.ttl' of the producer's product."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox ;
-    gmeow:buildFlowFrom gmeow:stage-export-constraint-shapes ;
-    gmeow:buildFlowTo gmeow:stage-export-schemas ;
-    gmeow:flowReadsArtifact "generated/shapes/constraint-shapes.ttl" .
-
-gmeow:pipeline-dataflow-export-schemas-export-frame-shapes
-    a gmeow:BuildDataFlow ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
-    rdfs:label "dataflow: export-frame-shapes → export-schemas"@x-gmeow-english ;
-    gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The dataflow edge from gmeow:stage-export-frame-shapes to gmeow:stage-export-schemas: export-schemas reads the artifact 'generated/shapes/frame-shapes.ttl' of the producer's product."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox ;
-    gmeow:buildFlowFrom gmeow:stage-export-frame-shapes ;
-    gmeow:buildFlowTo gmeow:stage-export-schemas ;
-    gmeow:flowReadsArtifact "generated/shapes/frame-shapes.ttl" .
-
-gmeow:pipeline-dataflow-export-schemas-export-result-shapes
-    a gmeow:BuildDataFlow ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
-    rdfs:label "dataflow: export-result-shapes → export-schemas"@x-gmeow-english ;
-    gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The dataflow edge from gmeow:stage-export-result-shapes to gmeow:stage-export-schemas: export-schemas reads the artifact 'generated/shapes/result-shapes.ttl' of the producer's product."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox ;
-    gmeow:buildFlowFrom gmeow:stage-export-result-shapes ;
-    gmeow:buildFlowTo gmeow:stage-export-schemas ;
-    gmeow:flowReadsArtifact "generated/shapes/result-shapes.ttl" .
+    gmeow:flowReadsArtifact "generated/schemas/gmeow.schema.json" ;
+    gmeow:flowReadsArtifact "generated/schemas/gmeow.openapi.json" .
 
 gmeow:pipeline-dataflow-gmn-training-corpus-compile-logic
     a gmeow:BuildDataFlow ;
@@ -2050,18 +1986,12 @@ gmeow:pipeline-build
         gmeow:pipeline-dataflow-export-json-schema-export-result-shapes ,
         gmeow:pipeline-dataflow-export-lpg-snapshot ,
         gmeow:pipeline-dataflow-export-metadata-snapshot ,
-        gmeow:pipeline-dataflow-export-pydantic-compile-logic ,
         gmeow:pipeline-dataflow-export-pydantic-constraint-catalog ,
-        gmeow:pipeline-dataflow-export-pydantic-export-constraint-shapes ,
-        gmeow:pipeline-dataflow-export-pydantic-export-frame-shapes ,
-        gmeow:pipeline-dataflow-export-pydantic-export-result-shapes ,
+        gmeow:pipeline-dataflow-export-pydantic-export-json-schema ,
         gmeow:pipeline-dataflow-export-pydantic-term-manifest ,
         gmeow:pipeline-dataflow-export-research-objects-export-evals ,
         gmeow:pipeline-dataflow-export-research-objects-mappings ,
-        gmeow:pipeline-dataflow-export-schemas-compile-logic ,
-        gmeow:pipeline-dataflow-export-schemas-export-constraint-shapes ,
-        gmeow:pipeline-dataflow-export-schemas-export-frame-shapes ,
-        gmeow:pipeline-dataflow-export-schemas-export-result-shapes ,
+        gmeow:pipeline-dataflow-export-schemas-export-json-schema ,
         gmeow:pipeline-dataflow-gmn-training-corpus-compile-logic ,
         gmeow:pipeline-dataflow-gmn-training-corpus-mappings ,
         gmeow:pipeline-dataflow-gmn-training-corpus-parse-sources ,
@@ -2306,6 +2236,7 @@ gmeow:stage-mappings
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "mappings" ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
     gmeow:dataflowConsumes gmeow:stage-compile-logic ,
         gmeow:stage-export-constraint-shapes ,
         gmeow:stage-parse-sources .
@@ -2363,7 +2294,7 @@ gmeow:stage-reason
         gmeow:stage-source-load ,
         gmeow:stage-statements ;
     gmeow:producesFormat "rdf12-turtle" ;
-    gmeow:requiresResource gmeow:engineResource .
+    gmeow:requiresResource gmeow:engineResource , gmeow:serializationBufferResource .
 
 gmeow:stage-verify-attestation
     a gmeow:PipelineStage ;
@@ -2438,6 +2369,7 @@ gmeow:stage-docs-render
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "docs_render" ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
     gmeow:dataflowConsumes gmeow:stage-compile-logic ,
         gmeow:stage-export-json-schema ,
         gmeow:stage-mappings ,
@@ -2478,6 +2410,7 @@ gmeow:stage-snapshot
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "snapshot" ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
     gmeow:dataflowConsumes
         gmeow:stage-compile-logic ,
         gmeow:stage-conformance ,
@@ -2507,11 +2440,12 @@ gmeow:stage-export-json-schema
     a gmeow:PipelineStage ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "export: json schema"@x-gmeow-english ;
-    skos:definition "Compile the SHACL shape union into a closed-world JSON Schema (draft 2020-12) and an OpenAPI 3.1 document via the native emitter (crates/shacl), retiring the LinkML-derived JSON Schema. A fresh-union leaf: it reads the AUTHORED shape files (shapes/*.ttl, slices/*/*/shapes.ttl) from disk and consumes the four generated-shape producers — gmeow:stage-compile-logic (validation-shapes.ttl + procedural-constraints.ttl), gmeow:stage-export-result-shapes, gmeow:stage-export-frame-shapes, and gmeow:stage-export-constraint-shapes — so the union's generated/shapes/*.ttl members are THIS run's product bytes, never the previous run's committed files (the stale-disk-fold class). The snapshot stage folds its fresh output into the schemas-archive blob."@x-gmeow-english ;
+    skos:definition "Compile the current SHACL union and OWL 2 DL projection once. Publish JSON Schema, OpenAPI and the class identifiers needed for model routing. Enrich JSON Schema with the ontology’s value vocabularies."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "json_schema" ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
     gmeow:dataflowConsumes
         gmeow:stage-compile-logic ,
         gmeow:stage-export-constraint-shapes ,
@@ -2523,17 +2457,15 @@ gmeow:stage-export-pydantic
     a gmeow:PipelineStage ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "export: pydantic models"@x-gmeow-english ;
-    skos:definition "Render the Pydantic v2 model package (gmeow_models/<slice>.py) — a functional documentation surface — from the same SHACL shape compilation the JSON-Schema leaf runs, joined with the documentation model for docstrings, so a model's model_json_schema() agrees with the packed JSON Schema by construction. A fresh-union leaf: it reads the AUTHORED shape files and the documentation sources from disk and consumes the same four generated-shape producers as the JSON-Schema leaf — gmeow:stage-compile-logic, gmeow:stage-export-result-shapes, gmeow:stage-export-frame-shapes, and gmeow:stage-export-constraint-shapes — so the union's generated/shapes/*.ttl members are THIS run's product bytes, never the previous run's committed files (the stale-disk-fold class). The sink folds its fresh output into the models-python blob and the package tree ships as the gmeow-ontology wheel source."@x-gmeow-english ;
+    skos:definition "Render the Pydantic v2 package from the shared schema and class identities. Join the term manifest, constraint catalog and documentation sources to route models to their owning slices."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "pydantic" ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
     gmeow:dataflowConsumes
-        gmeow:stage-compile-logic ,
         gmeow:stage-constraint-catalog ,
-        gmeow:stage-export-constraint-shapes ,
-        gmeow:stage-export-frame-shapes ,
-        gmeow:stage-export-result-shapes ,
+        gmeow:stage-export-json-schema ,
         gmeow:stage-term-manifest ;
     gmeow:producesFormat "pydantic" .
 
@@ -2541,16 +2473,13 @@ gmeow:stage-export-schemas
     a gmeow:PipelineStage ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "export: schemas"@x-gmeow-english ;
-    skos:definition "Render the LinkML YAML, TypeScript declaration, and GraphQL SDL developer schema surfaces (plus the GraphQL canonical name map) via purrdf's native SHACL-derived emitters (purrdf::shapes::linkml/typescript/graphql), retiring the hand-rolled OWL→LinkML model. A fresh-union leaf: it reads the AUTHORED shape files from disk and consumes the same four generated-shape producers as the JSON-Schema/Pydantic leaves — gmeow:stage-compile-logic, gmeow:stage-export-result-shapes, gmeow:stage-export-frame-shapes, and gmeow:stage-export-constraint-shapes — so the union's generated/shapes/*.ttl members are THIS run's product bytes, never the previous run's committed files (the stale-disk-fold class), and the compiled `$defs` agree with the packed JSON Schema/Pydantic package by construction (the shared schema_compile builder). The sink folds its fresh output into REP_GENERATED."@x-gmeow-english ;
+    skos:definition "Render LinkML YAML, TypeScript declarations, GraphQL SDL and the GraphQL name map from the shared schema. Only the LinkML projection rewrites property names to satisfy its identifier rules."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "schemas" ;
-    gmeow:dataflowConsumes
-        gmeow:stage-compile-logic ,
-        gmeow:stage-export-constraint-shapes ,
-        gmeow:stage-export-frame-shapes ,
-        gmeow:stage-export-result-shapes ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
+    gmeow:dataflowConsumes gmeow:stage-export-json-schema ;
     gmeow:producesFormat "linkml" .
 
 gmeow:stage-export-catalog
@@ -2835,6 +2764,7 @@ gmeow:stage-archive-blobs
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "archive-blobs" ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
     gmeow:dataflowConsumes
         gmeow:stage-compile-logic ,
         gmeow:stage-export-constraint-shapes ,

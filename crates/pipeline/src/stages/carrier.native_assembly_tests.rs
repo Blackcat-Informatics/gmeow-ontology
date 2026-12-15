@@ -221,7 +221,7 @@ fn rooted_documentation_reuse_preserves_snapshot_identity() {
         .expect("canonicalize the documentation carrier")
     };
     let hashes = |view: &purrdf::CompositeDatasetView| {
-        gmeow_logic::certificate::per_graph_axiom_hashes(view, purrdf::gts::writer::digest_string)
+        gmeow_logic::certificate::per_graph_axiom_hashes(view)
     };
     let content = |view: &purrdf::CompositeDatasetView| {
         let carrier = view

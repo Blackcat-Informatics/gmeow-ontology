@@ -3232,6 +3232,30 @@ fn is_documented_subject(subject: &str, grounding_ns: Option<&str>) -> bool {
     subject.starts_with(GMEOW_NS) || grounding_ns.is_some_and(|ns| subject.starts_with(ns))
 }
 
+/// Named individuals with these sorts can acquire a class in the OWL view.
+/// Their source definition supplies both the term page and the manifest digest.
+pub const PROJECTED_INDIVIDUAL_SORTS: [&str; 3] = [
+    "https://blackcatinformatics.ca/logic/QualityValue",
+    "https://blackcatinformatics.ca/logic/Situation",
+    "https://blackcatinformatics.ca/logic/Type",
+];
+
+/// Return the declared owner of a documented sort instance. A sort assertion
+/// alone can also describe a worked example or reference a foreign term.
+#[must_use]
+pub fn sort_instance_owner(source: &DslView<'_>, subject: &str) -> Option<String> {
+    let owners = source.object_iris(subject, gmeow_errors::abox::RDFS_IS_DEFINED_BY);
+    let [owner] = owners.as_slice() else {
+        return None;
+    };
+    for predicate in [RDFS_LABEL, SKOS_DEFINITION] {
+        source
+            .object_literal(subject, predicate)
+            .filter(|text| !text.trim().is_empty())?;
+    }
+    Some(owner.clone())
+}
+
 fn extract_terms(
     store: &Store,
     owner_slice: &str,
@@ -3241,6 +3265,7 @@ fn extract_terms(
     // type, keyed by IRI, recording the strongest category seen. A grounding slice
     // also admits its own-namespace vocabulary (`math:` / `logic:` / `lang:`).
     let grounding_ns = grounding_namespace(owner_slice);
+    let source = DslView::new(store.dataset());
     let mut categories: BTreeMap<String, DocTermCategory> = BTreeMap::new();
 
     for (subject, object) in store.pattern_subjects_objects(RDF_TYPE) {
@@ -3253,7 +3278,13 @@ fn extract_terms(
         let Object::Named(type_node) = &object else {
             continue;
         };
-        let Some(category) = category_for_type(type_node.as_str()) else {
+        let category = if let Some(category) = category_for_type(type_node.as_str()) {
+            category
+        } else if PROJECTED_INDIVIDUAL_SORTS.contains(&type_node.as_str())
+            && sort_instance_owner(&source, subject).as_deref() == Some(owner_slice)
+        {
+            DocTermCategory::Individual
+        } else {
             continue;
         };
         let entry = categories.entry(subject.to_string()).or_insert(category);

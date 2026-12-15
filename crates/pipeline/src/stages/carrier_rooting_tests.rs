@@ -453,8 +453,8 @@ fn composed_carrier_certifies_exactly_what_the_rooted_union_did() {
     assert_eq!(view_canonical.nquads(), owned_canonical);
     let digest = purrdf::gts::writer::digest_string;
     assert_eq!(
-        gmeow_logic::certificate::per_graph_axiom_hashes(&view, digest),
-        gmeow_logic::certificate::per_graph_axiom_hashes(composed.as_ref(), digest),
+        gmeow_logic::certificate::per_graph_axiom_hashes(&view),
+        gmeow_logic::certificate::per_graph_axiom_hashes(composed.as_ref()),
         "scope-bearing axiom hashes must match exactly, including duplicate contributions"
     );
     let reasoned = crate::stages::reason::reason_artifacts(
@@ -615,24 +615,13 @@ fn axiom_hashes_distinguish_producers_blank_nodes_that_share_a_label() {
         let view = parts.view().expect("pre-certificate view");
         let owned = parts.materialize().expect("composed carrier");
         assert_eq!(
-            gmeow_logic::certificate::per_graph_axiom_hashes(
-                &view,
-                purrdf::gts::writer::digest_string,
-            ),
-            gmeow_logic::certificate::per_graph_axiom_hashes(
-                owned.as_ref(),
-                purrdf::gts::writer::digest_string,
-            ),
+            gmeow_logic::certificate::per_graph_axiom_hashes(&view),
+            gmeow_logic::certificate::per_graph_axiom_hashes(owned.as_ref()),
             "view and materialized carrier must preserve digest-bearing labels and scopes"
         );
         owned
     };
-    let hashes = |dataset: &RdfDataset| {
-        gmeow_logic::certificate::per_graph_axiom_hashes(
-            dataset,
-            purrdf::gts::writer::digest_string,
-        )
-    };
+    let hashes = |dataset: &RdfDataset| gmeow_logic::certificate::per_graph_axiom_hashes(dataset);
     let canonical = |dataset: &RdfDataset| {
         purrdf::canonical_flat_nquads(
             dataset,

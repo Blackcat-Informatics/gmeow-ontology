@@ -23,6 +23,10 @@
 //!   or existential (it holds for no element when `p` is empty) and occurs only negatively.
 //!   A positive occurrence is a `rdfs:subClassOf` target or an `rdf:type` object; a
 //!   negative occurrence is a `rdfs:subClassOf` subject or an `owl:disjointWith` operand.
+//!   An existential restriction may also be a superclass or a member of a class
+//!   union when it is already empty in a complete open model, including any
+//!   element tested outside all enumerations. Making the property empty then
+//!   preserves the restriction's extension exactly.
 //!
 //! The set is the greatest such set, so mutually dependent properties enter together.
 //!
@@ -181,7 +185,11 @@ impl WorldData {
     /// The greatest set of properties that admit the empty interpretation, with the
     /// restriction nodes over them.
     #[must_use]
-    pub(super) fn empty_interpretation(&self, resolver: &Resolver<'_>) -> EmptyInterpretation {
+    pub(super) fn empty_interpretation(
+        &self,
+        resolver: &Resolver<'_>,
+        populated: Option<&BTreeSet<String>>,
+    ) -> EmptyInterpretation {
         let mut by_term = BTreeMap::<&str, Vec<(&str, &str, &TermValue)>>::new();
         for (subject, predicate, object) in self.source_premises.keys() {
             let premise = (subject.as_str(), predicate.as_str(), object);
@@ -226,7 +234,7 @@ impl WorldData {
                                 true
                             }
                             ON_PROPERTY => {
-                                let fits = self.restriction_fits(s, &by_term, resolver);
+                                let fits = self.restriction_fits(s, &by_term, resolver, populated);
                                 if fits {
                                     restrictions.entry(property).or_default().insert(s);
                                 }
@@ -280,8 +288,12 @@ impl WorldData {
         node: &str,
         by_term: &BTreeMap<&str, Vec<(&str, &str, &TermValue)>>,
         resolver: &Resolver<'_>,
+        populated: Option<&BTreeSet<String>>,
     ) -> bool {
-        if resolver.is_expression(node) {
+        if resolver.is_expression(node)
+            || super::is_class_marker(node)
+            || crate::reason::value::NativeValues::is_named_datatype(node)
+        {
             return false;
         }
         let premises = by_term.get(node).map_or(&[][..], Vec::as_slice);
@@ -325,10 +337,13 @@ impl WorldData {
             },
             _ => return false,
         };
-        let qualified = qualifier.ends_with("QualifiedCardinality");
+        let qualified = qualifier.ends_with("QualifiedCardinality")
+            || qualifier.ends_with("#qualifiedCardinality");
         if own(ON_CLASS) + own(ON_DATA_RANGE) != usize::from(qualified) {
             return false;
         }
+        let already_empty =
+            under == Under::Nothing && populated.is_some_and(|classes| !classes.contains(node));
         premises.iter().all(|&(s, p, o)| {
             if s == node {
                 match p {
@@ -340,7 +355,15 @@ impl WorldData {
                 }
             } else {
                 match p {
-                    RDFS_SUBCLASSOF | RDF_TYPE => under == Under::Everything,
+                    RDFS_SUBCLASSOF => under == Under::Everything || already_empty,
+                    RDF_TYPE => under == Under::Everything,
+                    super::RDF_FIRST if already_empty => self.union_of.values().any(|head| {
+                        self.lists.contains_key(head)
+                            && self
+                                .list_nodes
+                                .get(head)
+                                .is_some_and(|nodes| nodes.contains(s))
+                    }),
                     OWL_DISJOINT_WITH => under == Under::Nothing,
                     _ => false,
                 }

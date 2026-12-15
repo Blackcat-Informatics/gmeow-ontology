@@ -4,22 +4,21 @@
 //! A native DAG runner for the full host gate. It owns the
 //! HOST-GLOBAL gate lock (`make check` and a standalone `make check-sync` mutually
 //! exclude across every worktree on the machine — see [`host_lock_path`]), and
-//! schedules the gate's tasks
-//! concurrently under their ACCURATE dependencies, without imposing a thread cap on
-//! any child tool.
+//! schedules ready tasks within the available CPU and memory budget. Each
+//! child tool controls its own internal workers.
 //!
 //! # Dependency doctrine
 //!
 //! A task depends on `sync` if and only if it READS a `generated/` artifact. Every
 //! edge in [`CHECK_DAG`] is justified in a comment naming the exact read. Tasks that
 //! only read authored sources (`slices/`, `crates/`, `docs/`, `i18n/`, `shapes/`)
-//! are [`ROOT`] and start immediately, concurrently with the synchronization pass
-//! itself.
+//! are [`ROOT`] and can start alongside synchronization when capacity permits.
 
 mod cli;
 mod evidence;
 mod producer;
 
+use gmeow_action_cache::capacity::{Capacity, WorkingSet};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs::{File, Metadata, OpenOptions, TryLockError};
 use std::io::{Read, Seek, SeekFrom, Write};
@@ -38,13 +37,8 @@ const LOCK_TOKEN_ENV: &str = "GMEOW_TASK_LOCK_TOKEN";
 /// contention, disk pressure, or a mid-flight bundle regeneration another worktree
 /// reads).
 ///
-/// There is deliberately NO override. A gate takes every CPU on the box by design, so
-/// two concurrent gates are slower in aggregate than two serialized ones, and a gate
-/// starved of CPU goes red on timing rather than on content — which teaches everyone to
-/// re-run reds instead of reading them. On a shared machine this lock is the QUEUE, and
-/// an escape hatch from it is a way for one worktree to take the host from everybody
-/// else. CI needs no hatch either: a runner is single-tenant, so it acquires this lock
-/// uncontended. Kept byte-identical to the `gmeow-dev` copy so both agree.
+/// Each gate can use the full capacity visible to its processes. The lock
+/// serializes those gates across worktrees. Its path must agree with `gmeow-dev`.
 ///
 /// # Why `/var/tmp`, not `/tmp`
 ///
@@ -81,8 +75,20 @@ struct Task {
     dependencies: &'static [&'static str],
 }
 
-/// No dependency: the task reads only authored sources, so it starts in the first
-/// scheduling wave — concurrently with `sync` itself.
+impl Task {
+    fn working_set(self) -> WorkingSet {
+        match self.name {
+            "sync" | "rust-build" | "test-fixtures" | "clippy" | "nextest" | "doctests" => {
+                WorkingSet::Materialization
+            }
+            "medium-gate" | "reason-verify" | "console" | "console-test" | "validate"
+            | "doc-lint" => WorkingSet::Dataset,
+            _ => WorkingSet::Small,
+        }
+    }
+}
+
+/// The task reads only authored sources and is eligible in the first wave.
 const ROOT: &[&str] = &[];
 
 /// The task reads a `generated/` artifact and therefore cannot start until the
@@ -523,7 +529,14 @@ fn main() -> ExitCode {
         // through the same producer runner, which takes the host gate lock itself.
         "cli" => cli::command(args.collect()),
         "check" => {
-            let mut jobs = std::thread::available_parallelism().map_or(1, std::num::NonZero::get);
+            let capacity = match Capacity::detect() {
+                Ok(capacity) => capacity,
+                Err(error) => {
+                    eprintln!("xtask check: cannot determine host capacity: {error}");
+                    return ExitCode::FAILURE;
+                }
+            };
+            let mut jobs = capacity.cpus;
             let mut explain = false;
             let mut timings_json = None;
             while let Some(arg) = args.next() {
@@ -534,7 +547,7 @@ fn main() -> ExitCode {
                             return ExitCode::from(2);
                         };
                         jobs = match value.parse::<usize>() {
-                            Ok(value) if value > 0 => value,
+                            Ok(value) if value > 0 => value.min(capacity.cpus),
                             _ => {
                                 eprintln!("xtask check: invalid jobs value {value:?}");
                                 return ExitCode::from(2);
@@ -559,6 +572,10 @@ fn main() -> ExitCode {
             // spawning a single child. It therefore does NOT take the host gate lock —
             // taking the machine's one gate slot to print a plan is pure queue theft.
             if explain {
+                println!(
+                    "CPU slots {jobs}, host available bytes {:?}, cgroup headroom bytes {:?}",
+                    capacity.host_bytes, capacity.group_bytes
+                );
                 explain_plan(jobs);
                 return ExitCode::SUCCESS;
             }
@@ -664,6 +681,35 @@ fn explain_plan(jobs: usize) {
     println!("(dry run: no host gate lock taken, no task executed)");
 }
 
+/// Walk in declaration order so the producer can start before independent
+/// checks. A waiting task leaves room for smaller ready work.
+fn admit_ready<'a>(
+    capacity: Capacity,
+    jobs: usize,
+    running: impl Iterator<Item = &'a str>,
+    ready: impl Iterator<Item = &'static Task>,
+) -> Vec<&'static str> {
+    let mut slots = jobs.min(capacity.cpus);
+    let mut reserved = 0;
+    for name in running {
+        slots = slots.saturating_sub(1);
+        reserved += task(name).working_set().bytes();
+    }
+    let mut selected = Vec::new();
+    for task in ready {
+        if slots == 0 {
+            break;
+        }
+        let demand = task.working_set();
+        if capacity.admits(reserved, demand) {
+            reserved += demand.bytes();
+            selected.push(task.name);
+            slots -= 1;
+        }
+    }
+    selected
+}
+
 /// Execute the complete dependency graph under the host gate lock with at most `jobs` children.
 ///
 /// After sync succeeds, downstream tasks use the staged producer directly. Failed
@@ -684,6 +730,7 @@ fn run_check(jobs: usize, timings_json: Option<&Path>) -> ExitCode {
     let mut passed = BTreeSet::new();
     let mut failed = BTreeSet::new();
     let mut timings: BTreeMap<&str, (&str, u128)> = BTreeMap::new();
+    let mut frontier_changed = true;
 
     while !pending.is_empty() || !running.is_empty() {
         let blocked = pending
@@ -703,17 +750,34 @@ fn run_check(jobs: usize, timings_json: Option<&Path>) -> ExitCode {
             eprintln!("xtask: SKIP {name} (dependency failed)");
         }
 
-        let ready = pending
-            .iter()
-            .copied()
-            .filter(|name| {
-                task(name)
-                    .dependencies
-                    .iter()
-                    .all(|dependency| passed.contains(dependency))
-            })
-            .take(jobs.saturating_sub(running.len()))
-            .collect::<Vec<_>>();
+        let ready = if frontier_changed && !pending.is_empty() {
+            frontier_changed = false;
+            match Capacity::detect() {
+                Ok(capacity) => admit_ready(
+                    capacity,
+                    jobs,
+                    running.keys().copied(),
+                    CHECK_DAG.iter().filter(|task| {
+                        pending.contains(task.name)
+                            && task
+                                .dependencies
+                                .iter()
+                                .all(|dependency| passed.contains(dependency))
+                    }),
+                ),
+                Err(error) => {
+                    eprintln!("xtask: cannot sample capacity: {error}");
+                    // Reap all running children before releasing the host lock.
+                    for name in std::mem::take(&mut pending) {
+                        failed.insert(name);
+                        timings.insert(name, ("skipped", 0));
+                    }
+                    Vec::new()
+                }
+            }
+        } else {
+            Vec::new()
+        };
         for name in ready {
             pending.remove(name);
             let spec = task(name);
@@ -744,6 +808,7 @@ fn run_check(jobs: usize, timings_json: Option<&Path>) -> ExitCode {
                 }
                 Err(e) => {
                     eprintln!("xtask: FAIL {name}: cannot spawn make: {e}");
+                    frontier_changed = true;
                     failed.insert(name);
                     timings.insert(name, ("failed", 0));
                 }
@@ -764,6 +829,7 @@ fn run_check(jobs: usize, timings_json: Option<&Path>) -> ExitCode {
             }
         }
         for (name, success, elapsed_ms) in finished {
+            frontier_changed = true;
             running.remove(name);
             if success {
                 passed.insert(name);

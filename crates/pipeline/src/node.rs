@@ -58,24 +58,15 @@ pub const ENGINE_RESOURCE: &str = "https://blackcatinformatics.ca/gmeow/engineRe
 /// The `gmeow:serializationBufferResource` IRI: the whole-dataset serialization
 /// buffer.
 ///
-/// Unlike [`ENGINE_RESOURCE`] this guards no shared mutable state — the carrier is a
-/// read-only `Arc` every consumer shares. It is exclusive because of PEAK RESIDENCY:
-/// a stage that declares it materializes a carrier-scale canonical or serialized
-/// representation, so its transient footprint is a multiple of the dataset and two
-/// such stages running concurrently add their peaks. The two whole-dataset export
-/// leaves and the dictionary trainer's canonical selected-graph/training buffers are
-/// the measured production holders. Declaring this resource makes them serialize
-/// against each other while every cheap leaf keeps full parallelism — the same
-/// declarative permit the reasoning engine uses, with no scheduler special case.
-///
-/// This is a permit, not a fix for the underlying shape: the exporters ask purrdf for a
-/// whole-document `String`/`Vec<u8>`
-/// (`purrdf::serialize_dataset`, `purrdf::native_codecs::jsonld::serialize_dataset_to_jsonld`
-/// / `serialize_dataset_to_yamlld`). Removing the peak rather than scheduling around it
-/// needs those codecs to grow an incremental `io::Write` sink so the document never
-/// exists in memory at once — a purrdf API, never a second gmeow-side serializer.
+/// A closure, mapping ledger, schema, document archive or training buffer can
+/// occupy most of the memory available to a producer. Acquire this permit for
+/// the lifetime of the stage so independent materializations cannot overlap.
+/// Other ready work remains eligible for parallel execution.
 pub const SERIALIZATION_BUFFER_RESOURCE: &str =
     "https://blackcatinformatics.ca/gmeow/serializationBufferResource";
+
+pub(crate) static MATERIALIZATION_RESOURCES: std::sync::LazyLock<[String; 1]> =
+    std::sync::LazyLock::new(|| [SERIALIZATION_BUFFER_RESOURCE.to_owned()]);
 
 /// The `gmeow:sinkCapability` IRI: the single narrow-waist serialization exit. Held
 /// (via [`Stage::capabilities`] / RDF `gmeow:hasCapability`) by exactly ONE stage in
@@ -1053,7 +1044,7 @@ pub trait Stage: Send + Sync {
     fn resources(&self) -> &[String] {
         &[]
     }
-    /// The authored memory reservation in bytes for explicitly capped scheduling.
+    /// Advisory bound on the bytes retained by the published product.
     /// A bound stage returns the RDF value after verifying its Rust twin.
     fn memory_budget_bytes(&self) -> Option<u64> {
         None
@@ -1077,11 +1068,12 @@ pub trait Stage: Send + Sync {
     /// producer id. A producer ABSENT here (the default for every producer) is a
     /// WHOLE-PRODUCT dependency — the cache key folds that producer's entire bundle
     /// digest, so any change re-runs this stage. A producer PRESENT narrows the
-    /// dependency to those named graphs' content digests, so a change to a graph this
-    /// stage does NOT read no longer re-runs it (artifact-level incremental rebuild).
+    /// graph inputs to the selected graphs. If the same edge also reads byte
+    /// artifacts, the action key includes their content digests. A whole-lane
+    /// artifact read includes the product digest.
     ///
     /// Narrowing is a CORRECTNESS ASSERTION: declare an entity set only when the stage
-    /// provably reads nothing else from that producer's product — a too-small set would
+    /// reads no other graphs from that producer's product — a too-small set would
     /// serve a stale build. The loader HARD-fails if this disagrees with the RDF
     /// `gmeow:BuildDataFlow` declaration (single source of truth).
     fn consumed_entities(&self) -> &[(String, Vec<String>)] {

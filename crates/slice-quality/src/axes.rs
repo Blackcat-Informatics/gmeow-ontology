@@ -506,10 +506,8 @@ fn correspondence_surface(ctx: &ScoreContext) -> Option<std::sync::Arc<RdfDatase
     crate::dataset_from_documents(&docs).ok()
 }
 
-/// True if the `gmeow:hasBinding` object `binding` is a lawful FACT-rename binding — its
-/// `gmeow:relation` is `"="` or it is flagged `gmeow:mnemomorphic true`. Exactly the
-/// bindings the mappings stage promotes to a discharged `logic:SectionLaw` (the numerator
-/// condition `discharged_section_cells_from_triples` credits, read at the authoring surface).
+/// Count authored equality or witness declarations for slice scoring.
+/// Source recovery additionally requires an executed section law.
 fn binding_is_mnemomorphic(ds: &RdfDataset, binding: purrdf::TermId) -> bool {
     let relation_eq = id(ds, &g("relation"))
         .into_iter()

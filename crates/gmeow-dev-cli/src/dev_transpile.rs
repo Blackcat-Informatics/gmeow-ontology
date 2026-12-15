@@ -146,15 +146,14 @@ fn assemble_inputs(bytes: &[u8]) -> gmeow_errors::Result<(UpProjectionInputs, Ma
         .filter(|(k, _)| k.ends_with(".ttl"))
         .map(|(_, v)| String::from_utf8_lossy(&v).into_owned())
         .collect();
-    // The A→B authorization channel: the mnemomorphic `=` cells whose executed lens law
-    // discharged (Deliverable A), read from the bundle's `graph/correspondence-laws`. The
-    // lift program consumes this to promote those cells to lawful FACT renames.
-    let discharged_section_cells = projections::discharged_section_cells_from_bundle(bytes)
-        .map_err(|e| error::bundle(format!("cannot read discharged section cells: {e}")))?;
     let base = projections::gts_base_graph(bytes)
         .map_err(|e| error::rdf(format!("cannot read base graph: {e}")))?;
     let ontology_nt = quads_to_nt(&base)?;
-    let projection_programs = gmeow_pipeline::projection_execution::prepared_from_bundle(
+    drop(base);
+    let gmeow_pipeline::projection_execution::PreparedProjections {
+        profiles: projection_programs,
+        discharged_section_cells,
+    } = gmeow_pipeline::projection_execution::prepared_from_bundle(
         bytes,
         gmeow_logic_compile::projections::get_leg::PROFILES,
     )?;

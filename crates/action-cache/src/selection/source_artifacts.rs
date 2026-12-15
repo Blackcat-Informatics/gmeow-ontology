@@ -78,11 +78,16 @@ impl Payload {
             || !digest(&self.source.product_digest)
             || !digest(&self.digest)
             || self.source.implementation.digest.is_empty()
-            || self.bytes > MAX_SOURCE_ARTIFACT_BYTES
         {
             return Err(ActionCacheError::message(
                 "invalid selected source-artifact commitment",
             ));
+        }
+        if self.bytes > MAX_SOURCE_ARTIFACT_BYTES {
+            return Err(ActionCacheError::message(format!(
+                "source artifact {}/{} is {} bytes, above the {MAX_SOURCE_ARTIFACT_BYTES}-byte export limit. Read large artifacts from their authenticated stage product",
+                self.source.stage, self.artifact, self.bytes
+            )));
         }
         Ok(())
     }

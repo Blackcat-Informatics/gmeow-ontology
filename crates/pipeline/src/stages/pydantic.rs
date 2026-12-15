@@ -3,15 +3,9 @@
 
 //! The SHACL-derived Pydantic v2 model package (`gmeow_models/`).
 //!
-//! This emitter is CO-DERIVED from the SAME shape compilation the JSON-Schema
-//! stage runs ([`crate::stages::json_schema`]) and the developer-schema stage
-//! ([`crate::stages::schemas`]): it loads the fresh shape union, compiles +
-//! value-vocab-enriches it via the ONE shared
-//! [`crate::stages::schema_compile::enriched_compiled_schema`] builder, and
-//! renders the result with `purrdf::shapes::pydantic::emit_pydantic` — the
-//! native, filesystem-free Pydantic v2 package emitter. Because every schema
-//! surface compiles through the SAME enriched `$defs`, a class's Pydantic
-//! `model_json_schema()` agrees with the packed JSON Schema by construction.
+//! The pipeline reads the same enriched JSON Schema as the other developer
+//! surfaces. The schema producer also supplies the SHACL target identities and
+//! synthesized classes that require documentation.
 //!
 //! # Package layout
 //!
@@ -37,13 +31,7 @@
 //! whitespace and local (`+...`) versions. `packages/python/pyproject.toml`'s
 //! `[tool.hatch.version]` reads the module.
 //!
-//! The [`PydanticStage`] production leaf (`stage-export-pydantic`) renders
-//! through [`render_pydantic_package`] over the FRESH shape union
-//! ([`crate::stages::shape_union_fresh`] — the generated members are THIS
-//! run's consumed product bytes, never a stale disk read); the standalone
-//! `gmeow-dev sync --mode update --outputs docs` entry
-//! ([`render_models_python_package`]) reads the committed union. The carrier
-//! folds the stage output into the `models-python` blob and writes the
+//! The carrier folds the stage output into the `models-python` blob and writes the
 //! package tree to [`PACKAGE_DISK_PREFIX`] on disk.
 
 use std::collections::BTreeMap;
@@ -52,6 +40,8 @@ use std::path::Path;
 use purrdf::shapes::pydantic::{PydanticVersionStamp, emit_pydantic};
 
 mod topology;
+
+use super::schema_compile::{self, SCHEMA_STAGE, SchemaClasses};
 
 use crate::node::{Stage, StageInput, StageOutput, StageProduct};
 
@@ -196,27 +186,21 @@ fn report_losses(losses: &purrdf::LossLedger) {
     }
 }
 
-/// Compile + enrich the fresh shape union through the ONE shared builder, emit
-/// the Pydantic package via `purrdf::shapes::pydantic::emit_pydantic`, report
-/// its loss ledger, and stamp the ontology-sourced `__about__.py` wheel
-/// version alongside purrdf's artifacts.
-///
-/// Deterministic: `emit_pydantic` sorts every collection, and the version stamp
-/// is a pure function of the authored `owl:versionInfo` — no timestamps.
+/// Render the routed models and stamp the package with the ontology version.
 fn render_pydantic_package(
     root: &Path,
-    shapes: &purrdf::shapes::shapes::Shapes,
+    compiled: &purrdf::shapes::json_schema::CompiledSchema,
     model: &gmeow_docs::DocsModel,
-    owl_projection: &[u8],
+    classes: &SchemaClasses,
 ) -> Result<BTreeMap<String, Vec<u8>>, gmeow_errors::Diag> {
-    let enriched =
-        crate::stages::schema_compile::enriched_compiled_schema(root, shapes, owl_projection)?;
-    let compiled = enriched.compiled;
-    let config = topology::config(&compiled, shapes, model, &enriched.coverage)?
+    let vocabulary = std::fs::read(root.join(topology::MANIFEST_VOCABULARY))
+        .map_err(|e| err(format!("read {}: {e}", topology::MANIFEST_VOCABULARY)))?;
+    let manifest_classes = topology::manifest_classes(&vocabulary)?;
+    let config = topology::config(compiled, model, classes, &manifest_classes)?
         .with_version_stamp(ontology_version_stamp(root)?)
         .map_err(|e| err(format!("stamp wheel version: {e}")))?;
     let package =
-        emit_pydantic(&compiled, &config).map_err(|e| err(format!("emit_pydantic: {e}")))?;
+        emit_pydantic(compiled, &config).map_err(|e| err(format!("emit_pydantic: {e}")))?;
     report_losses(&package.losses);
 
     let mut artifacts = package.artifacts;
@@ -224,12 +208,10 @@ fn render_pydantic_package(
     Ok(artifacts)
 }
 
-/// Render the Pydantic package from the COMMITTED (on-disk) shape union — the
-/// standalone `make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs` entry, which runs post-pipeline against
-/// the fanout-refreshed committed files. The in-DAG [`PydanticStage`] must NOT use
-/// this: it routes through [`crate::stages::shape_union_fresh::load_shapes_fresh`]
-/// so the union's generated members are THIS run's product bytes (the
-/// stale-disk-fold class).
+/// Render standalone models from the refreshed shape union and OWL projection.
+///
+/// # Errors
+/// Returns a diagnostic for missing or invalid inputs, routing or emission failures.
 pub fn render_models_python_package(
     root: &Path,
 ) -> Result<BTreeMap<String, Vec<u8>>, gmeow_errors::Diag> {
@@ -238,35 +220,27 @@ pub fn render_models_python_package(
     let model = gmeow_docs::DocsModel::discover(root)
         .map_err(|e| err(format!("read model documentation: {e}")))?;
     let owl = crate::stages::schema_compile::committed_owl_projection(root)?;
-    render_pydantic_package(root, &shapes, &model, &owl)
+    let enriched = schema_compile::enriched_compiled_schema(root, &shapes, &owl)?;
+    render_pydantic_package(root, &enriched.compiled, &model, &enriched.classes)
 }
 
 // ── Pipeline stage ───────────────────────────────────────────────────────────
 
-/// The `stage-export-pydantic` export-leaf stage: a fresh-union leaf (like
-/// `stage-export-json-schema` / `stage-export-schemas`) that renders the
-/// Pydantic model package from the shape union via `purrdf::shapes::pydantic`,
-/// with the union's `generated/shapes/*.ttl` members sourced from THIS run's
-/// consumed producer products (never the stale committed files — the
-/// stale-disk-fold class). Its artifacts are written to disk under
-/// [`PACKAGE_DISK_PREFIX`] (the wheel source) and folded into the
-/// `models-python` blob by the carrier.
+/// Render the wheel source and the models-python blob from fresh schema and documentation products.
 pub struct PydanticStage {
     consumes: Vec<String>,
 }
 
 impl PydanticStage {
-    /// Construct the stage. It reads the AUTHORED shape/ontology sources from disk
-    /// and consumes the four generated-shape producers so the compiled union folds
-    /// THIS run's fresh `generated/shapes/*.ttl` bytes.
+    /// Consume the shared schema, constraint catalog and term manifest.
     pub fn new() -> Self {
-        let mut consumes = crate::stages::shape_union_fresh::producer_consumes();
-        consumes.extend([
-            "stage-constraint-catalog".into(),
-            "stage-term-manifest".into(),
-        ]);
-        consumes.sort();
-        Self { consumes }
+        Self {
+            consumes: vec![
+                "stage-constraint-catalog".into(),
+                SCHEMA_STAGE.into(),
+                "stage-term-manifest".into(),
+            ],
+        }
     }
 }
 
@@ -286,22 +260,14 @@ impl Stage for PydanticStage {
     fn consumes(&self) -> &[String] {
         &self.consumes
     }
+    fn resources(&self) -> &[String] {
+        &*crate::node::MATERIALIZATION_RESOURCES
+    }
     fn impl_version(&self) -> &str {
-        "pydantic.v7-ontology-complete-surface"
+        "pydantic.v9-manifest-vocabulary"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
-        // The AUTHORED half of the shape union (`shapes/*.ttl` minus lints +
-        // `slices/*/*/shapes.ttl`) is the disk source set the emitter reads — declared
-        // as cache inputs so an authored-shape edit busts the cache. The GENERATED
-        // members are NOT declared: they are product-sourced off the consumed producer
-        // stages, whose product digests already key the cache (a `generated/` path here
-        // would itself be the stale-disk-fold bug class). The value-vocabulary
-        // enrichment ALSO reads the ontology ABox (`slices/**/module.ttl`), so those
-        // sources bust the cache too — a new vocabulary member must reflow the schema.
-        // The ontology header (`ontology/gmeow.ttl`) sources the `__about__.py`
-        // version stamp, so it busts the cache too.
-        let mut files = crate::stages::shape_union_fresh::authored_shape_files(root)?;
-        files.extend(crate::stages::docs_render::docs_source_files(root)?);
+        let mut files = crate::stages::docs_render::docs_source_files(root)?;
         files.extend(crate::stages::value_vocab::ontology_module_files(root)?);
         for module in crate::stages::source_load::module_files(root)? {
             if let Some(dir) = module.parent() {
@@ -309,17 +275,12 @@ impl Stage for PydanticStage {
             }
         }
         files.push(root.join("ontology").join("gmeow.ttl"));
+        files.push(root.join(topology::MANIFEST_VOCABULARY));
         files.sort();
         files.dedup();
         Ok(files)
     }
     fn run(&self, input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
-        let fresh = crate::stages::shape_union_fresh::fresh_generated_shape_members(
-            self.id(),
-            input.upstream,
-        )?;
-        let (_store, shapes) =
-            crate::stages::shape_union_fresh::load_shapes_fresh(input.root, &fresh)?;
         let artifact = |stage: &str, path: &str| {
             input
                 .upstream
@@ -343,8 +304,9 @@ impl Stage for PydanticStage {
             input.root, manifest, catalog,
         )
         .map_err(|e| err(format!("read fresh model documentation: {e}")))?;
-        let owl = crate::stages::schema_compile::fresh_owl_projection(self.id(), input.upstream)?;
-        let rendered = render_pydantic_package(input.root, &shapes, &model, owl)?;
+        let classes = schema_compile::fresh_classes(input.upstream)?;
+        let compiled = schema_compile::fresh_schema(input.upstream)?;
+        let rendered = render_pydantic_package(input.root, &compiled, &model, &classes)?;
         // Key every member at its on-disk package path (the wheel source tree); the
         // carrier strips the prefix back to the package-relative blob member key.
         let artifacts: BTreeMap<String, Vec<u8>> = rendered

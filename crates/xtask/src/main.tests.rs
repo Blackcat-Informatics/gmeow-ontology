@@ -3,6 +3,39 @@
 
 use super::*;
 
+/// Constrained gates leave room for small siblings and release reservations
+/// after each completion. Neither CPU nor memory pressure drops required tasks.
+#[test]
+fn gate_admission_limits_overlap_without_starving_a_large_task() {
+    let capacity = Capacity {
+        cpus: 2,
+        host_bytes: Some(64 << 30),
+        group_bytes: Some(24 << 30),
+    };
+    let eligible = || {
+        ["rust-build", "test-fixtures", "audit"]
+            .into_iter()
+            .map(task)
+    };
+    assert_eq!(
+        admit_ready(capacity, 8, std::iter::empty(), eligible()),
+        ["rust-build", "audit"]
+    );
+    assert_eq!(
+        admit_ready(capacity, 1, std::iter::empty(), eligible()),
+        ["rust-build"]
+    );
+    let tight = Capacity {
+        host_bytes: Some(1 << 30),
+        ..capacity
+    };
+    assert!(admit_ready(tight, 8, ["rust-build"].into_iter(), eligible().skip(1)).is_empty());
+    assert_eq!(
+        admit_ready(tight, 8, std::iter::empty(), eligible().skip(1)),
+        ["test-fixtures"]
+    );
+}
+
 #[test]
 fn every_dependency_names_a_real_task() {
     let names = CHECK_DAG
@@ -33,8 +66,8 @@ fn the_plan_is_acyclic_and_covers_every_task() {
 }
 
 /// `sync` is the gate's longest single stage, so it must NOT be a blanket
-/// prerequisite. Every task that reads only authored sources starts in wave 0,
-/// concurrently with `sync` itself.
+/// prerequisite. Every task that reads only authored sources is eligible in
+/// wave 0 alongside `sync`.
 #[test]
 fn sync_is_not_a_blanket_prerequisite() {
     let wave_zero = plan_waves()

@@ -164,16 +164,16 @@ pub fn resolve_console(flag: Option<ConsoleMode>) -> ConsoleMode {
     ConsoleMode::resolve(flag, env_val.as_deref(), std::io::stderr().is_terminal())
 }
 
-/// Reject a non-positive `--jobs` before it reaches the native `usize` boundary
-/// (mirrors the Python `_validate_jobs`). `None` means every available CPU.
+/// Limit the requested width to the available CPU slots.
+///
+/// # Errors
+/// Reports a zero request or a failure to read the current limits.
 pub fn resolve_jobs(jobs: Option<usize>) -> Result<usize, i32> {
-    match jobs {
-        Some(0) => Err(fail("number of jobs must be at least 1")),
-        Some(n) => Ok(n),
-        None => Ok(std::thread::available_parallelism()
-            .map(|n| n.get())
-            .unwrap_or(1)),
+    if jobs == Some(0) {
+        return Err(fail("number of jobs must be at least 1"));
     }
+    let capacity = gmeow_action_cache::capacity::Capacity::detect().map_err(fail)?;
+    Ok(jobs.unwrap_or(capacity.cpus).min(capacity.cpus))
 }
 
 /// Elapsed milliseconds since `started`.

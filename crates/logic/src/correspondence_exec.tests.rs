@@ -1063,28 +1063,45 @@ fn program_requires_both_recovery_evidence_and_the_resolved_leg_bodies() {
     );
 }
 
+/// A formula isomorphism must preserve an independent edit and recover its
+/// source. A mismatched leg must still refute the source obligation.
 #[test]
-fn mutating_only_the_resolved_get_body_refutes_a_fixed_recovery_case() {
+fn formula_isomorphism_checks_independent_edits_and_the_resolved_get_body() {
     let source_detail = step("https://example.org/sourceDetail");
-    let program = CorrespondenceProgram::new(
-        vec![recovery_correspondence(recovery_case(true))],
-        PreservationKind::SoundUnder,
-    )
-    .with_leg_programs(vec![
-        TransactionProgramIr {
-            iri: "https://example.org/get".to_owned(),
-            body: source_detail.clone(),
-        },
-        TransactionProgramIr {
-            iri: "https://example.org/put".to_owned(),
-            body: source_detail.invert(),
-        },
-    ]);
+    let mut cell = recovery_correspondence(recovery_case(true));
+    cell.morphism_class = MorphismClass::Isomorphism;
+    let program = CorrespondenceProgram::new(vec![cell], PreservationKind::SoundUnder)
+        .with_leg_programs(vec![
+            TransactionProgramIr {
+                iri: "https://example.org/get".to_owned(),
+                body: source_detail.clone(),
+            },
+            TransactionProgramIr {
+                iri: "https://example.org/put".to_owned(),
+                body: source_detail.invert(),
+            },
+        ]);
+    let execution = program_execution(&program).expect("execute the formula isomorphism");
+    let iri = "https://example.org/correspondence";
+    let laws = &execution.verdicts[iri];
+    assert_eq!(laws.section.verdict, DischargeVerdict::ObligationDischarged);
+    assert_eq!(laws.put_get.verdict, DischargeVerdict::ObligationDischarged);
+    assert_eq!(laws.get_put.verdict, DischargeVerdict::ObligationUnknown);
+    assert_eq!(laws.put_put.verdict, DischargeVerdict::ObligationUnknown);
+    let receipt = |law| {
+        execution.receipts[iri]
+            .iter()
+            .find(|record| record.law == law)
+            .expect("each executed law records its own inputs")
+    };
+    let edit = receipt(CorrespondenceLaw::PutGet);
     assert_eq!(
-        program_verdicts(&program).unwrap()["https://example.org/correspondence"]
-            .section
-            .verdict,
-        DischargeVerdict::ObligationDischarged
+        edit.condition,
+        Some(DischargeCondition::DischargeBoundedCorpus)
+    );
+    assert_ne!(
+        edit.carriers["edited-view"],
+        receipt(CorrespondenceLaw::SectionLaw).carriers["augmented-view"]
     );
 
     let mut mutated = program.clone();

@@ -84,10 +84,7 @@ const PROVENANCE_PREDICATES: [&str; 7] = [
     TERM_STABILITY,
 ];
 
-/// The `rdf:type` values that make a subject a documented term. This is a SUPERSET
-/// of the docs model's `category_for_type` selection (which additionally documents
-/// `rdfs:Datatype` terms such as `gmeow:markdown`), so every documented term is
-/// guaranteed a manifest entry.
+/// Vocabulary types that declare a term directly.
 const TERM_TYPE_IRIS: [&str; 13] = [
     gmeow_ns::LOGIC_CLASS,
     gmeow_ns::OWL_CLASS,
@@ -146,17 +143,21 @@ fn release_version(dataset: &Dataset) -> Result<String, gmeow_errors::Diag> {
         })
 }
 
-/// Every documented-term IRI: a registered-namespace subject typed as one
-/// of [`TERM_TYPE_IRIS`], sorted + deduped.
+/// Include named sort instances whose definitions also supply term pages.
 fn documented_terms(dataset: &Dataset) -> Result<BTreeSet<String>, gmeow_errors::Diag> {
+    use gmeow_docs::model::{PROJECTED_INDIVIDUAL_SORTS, sort_instance_owner};
+    let source = gmeow_logic_compile::ingest::DslView::new(dataset.inner());
     let mut terms: BTreeSet<String> = BTreeSet::new();
-    for type_iri in TERM_TYPE_IRIS {
+    for type_iri in TERM_TYPE_IRIS.into_iter().chain(PROJECTED_INDIVIDUAL_SORTS) {
         for subject in dataset.subjects_of_type(type_iri).map_err(|e| {
             gmeow_errors::Diag::of_kind(crate::error::Parse {
                 message: e.to_string(),
             })
         })? {
-            if gmeow_ns::registered_term_namespace(&subject).is_some() {
+            if gmeow_ns::registered_term_namespace(&subject).is_some()
+                && (!PROJECTED_INDIVIDUAL_SORTS.contains(&type_iri)
+                    || sort_instance_owner(&source, &subject).is_some())
+            {
                 terms.insert(subject);
             }
         }
@@ -711,7 +712,7 @@ impl Stage for TermManifestStage {
         &self.consumes
     }
     fn impl_version(&self) -> &str {
-        "term_manifest.v4-registered-term-namespaces"
+        "term_manifest.v5-documented-sort-instances"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // The digests are computed over the authored default graph (root ontology +

@@ -235,6 +235,8 @@ fn discharge_cases(
 pub struct RecoveryExecution {
     /// Deterministically instantiated complete source graph.
     pub seed: SeedGraph,
+    /// View pattern instantiated independently of the source and its forward image.
+    pub edited_view: SeedGraph,
     /// Source-to-view native `CONSTRUCT` algebra.
     pub get: Query,
     /// View-to-source candidate inverse native `CONSTRUCT` algebra.
@@ -799,13 +801,17 @@ fn instantiate_term(term: &PatternTerm, bindings: &BTreeMap<String, String>) -> 
         PatternTerm::Iri(iri) => iri.clone(),
         PatternTerm::Var(variable) => bindings
             .get(variable)
-            .expect("all source variables were bound before instantiation")
+            .expect("all pattern variables were bound before instantiation")
             .clone(),
     }
 }
 
-/// Lower one canonical `logic:RecoveryCase` formula to native get/put algebra and a
-/// deterministic complete source seed.
+/// Lower one canonical `logic:RecoveryCase` formula to native get/put algebra and
+/// separate source and view seeds.
+///
+/// # Errors
+/// Rejects malformed patterns, reserved seed IRIs, invalid variable bindings
+/// and terms that cannot be represented in the native algebra.
 pub fn lower_recovery_case(case: &RecoveryCaseIr) -> gmeow_errors::Result<RecoveryExecution> {
     let Formula::Forall { vars, body } = &case.transform else {
         return Err(exec_error(
@@ -857,26 +863,31 @@ pub fn lower_recovery_case(case: &RecoveryCaseIr) -> gmeow_errors::Result<Recove
         )));
     }
 
-    let bindings: BTreeMap<String, String> = vars
-        .iter()
-        .enumerate()
-        .map(|(index, variable)| (variable.clone(), format!("{RECOVERY_SEED_BASE}{index:04}")))
-        .collect();
-    let atoms: Vec<(String, String, String)> = source_patterns
-        .iter()
-        .map(|pattern| {
-            (
-                instantiate_term(&pattern.subject, &bindings),
-                pattern.predicate.clone(),
-                instantiate_term(&pattern.object, &bindings),
-            )
-        })
-        .collect();
-    let seed = SeedGraph::from_iri_atoms(case.iri.clone(), atoms);
+    let instantiate = |patterns: &[TriplePattern], base: &str| {
+        let bindings = vars
+            .iter()
+            .enumerate()
+            .map(|(index, variable)| (variable.clone(), format!("{base}{index:04}")))
+            .collect();
+        let atoms = patterns
+            .iter()
+            .map(|pattern| {
+                (
+                    instantiate_term(&pattern.subject, &bindings),
+                    pattern.predicate.clone(),
+                    instantiate_term(&pattern.object, &bindings),
+                )
+            })
+            .collect();
+        SeedGraph::from_iri_atoms(case.iri.clone(), atoms)
+    };
+    let seed = instantiate(&source_patterns, RECOVERY_SEED_BASE);
+    let edited_view = instantiate(&view_patterns, &format!("{RECOVERY_SEED_NS}edit/"));
     let source = algebra_patterns(&source_patterns)?;
     let view = algebra_patterns(&view_patterns)?;
     Ok(RecoveryExecution {
         seed,
+        edited_view,
         get: construct_algebra(view.clone(), source.clone()),
         put: construct_algebra(source, view),
     })
@@ -1056,22 +1067,13 @@ impl PreparedRecoveryLegs {
             Some(source) => source,
             None => execution.seed.dataset()?,
         };
-        let get = self
-            .engine
-            .prepare_algebra(execution.get, &QueryOptions::EMPTY)
-            .map_err(|error| {
-                gmeow_errors::Diag::from(error).with_context("prepare recovery get")
-            })?;
-        let put = self
-            .engine
-            .prepare_algebra(execution.put, &QueryOptions::EMPTY)
-            .map_err(|error| {
-                gmeow_errors::Diag::from(error).with_context("prepare recovery put")
-            })?;
-        let view = run_construct(&self.engine, &source, &get)?;
-        let recovered = run_construct(&self.engine, &view, &put)?;
+        let formula = PreparedLawExecution::from_algebra(execution.get, execution.put)?;
+        let view = run_construct(&formula.engine, &source, &formula.get)?;
+        let recovered = run_construct(&formula.engine, &view, &formula.put)?;
         let outcome = self.check(&execution.seed, &source, &view, &recovered)?;
         Ok(FormulaObservation {
+            formula,
+            edited_view: execution.edited_view,
             source,
             view,
             recovered,
@@ -1153,6 +1155,8 @@ impl PreparedRecoveryLegs {
 }
 
 struct FormulaObservation {
+    formula: PreparedLawExecution,
+    edited_view: SeedGraph,
     source: Arc<RdfDataset>,
     view: purrdf::backend::DatasetHandle,
     recovered: purrdf::backend::DatasetHandle,

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 use super::*;
+use gmeow_slice_quality::graph;
 
 /// The stage attaches EXACTLY the authoring-briefs graph, carrying real
 /// `gmeow:AuthoringPacket` triples — the proof the packet corpus reaches the carrier

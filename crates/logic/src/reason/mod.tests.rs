@@ -1789,6 +1789,15 @@ fn reason_all_budgeted_with_ample_budget_is_byte_identical_to_unbudgeted() {
     assert_eq!(ample.provenance.consumed_budget.allowance, Some(100_000));
     let mut same_allowance = ample.clone();
     same_allowance.provenance.consumed_budget.allowance = None;
+    let evidence = same_allowance
+        .provenance
+        .native_execution
+        .as_mut()
+        .expect("native reasoning records its analysis allowance");
+    for family in &mut std::sync::Arc::make_mut(evidence).families {
+        assert_eq!(family.work.allowance, Some(100_000));
+        family.work.allowance = None;
+    }
     assert_eq!(
         same_allowance, full,
         "all native facts, proofs and completion evidence are identical; only the requested allowance differs"

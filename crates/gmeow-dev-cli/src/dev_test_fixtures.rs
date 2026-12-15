@@ -207,9 +207,7 @@ fn verify_wasm_codebook(root: &Path) -> FixtureResult<()> {
 fn produce_wasm_codebook(root: &Path, timings_path: Option<&Path>) -> FixtureResult<()> {
     use gmeow_lang_bridge::gmn1_codec::native;
     let started = Instant::now();
-    let jobs = std::thread::available_parallelism()
-        .map(std::num::NonZeroUsize::get)
-        .unwrap_or(1);
+    let jobs = gmeow_action_cache::capacity::Capacity::detect()?.cpus;
     let (selection, codebook) =
         gmeow_pipeline::fixture::prepare_wasm_codebook_fixtures(root, jobs)?;
     native::decode(&codebook, native::SOURCE_BLAKE3)?;
@@ -242,9 +240,7 @@ fn produce_wasm_codebook(root: &Path, timings_path: Option<&Path>) -> FixtureRes
 /// Publish compiler-owner credentials only after its selected output and telemetry succeed.
 fn produce_compiler_owner(root: &Path, timings_path: Option<&Path>) -> FixtureResult<()> {
     let started = Instant::now();
-    let jobs = std::thread::available_parallelism()
-        .map(std::num::NonZeroUsize::get)
-        .unwrap_or(1);
+    let jobs = gmeow_action_cache::capacity::Capacity::detect()?.cpus;
     let selection = gmeow_pipeline::fixture::prepare_compiler_owner_fixtures(root, jobs)?;
     let prepared = prepare_compiler_owner_selector(root, selection)?;
     if let Some(path) = timings_path {
@@ -270,9 +266,7 @@ fn produce_compiler_owner(root: &Path, timings_path: Option<&Path>) -> FixtureRe
 
 fn produce_docs_fixtures(root: &Path, timings_path: Option<&Path>) -> FixtureResult<()> {
     let started = Instant::now();
-    let jobs = std::thread::available_parallelism()
-        .map(std::num::NonZeroUsize::get)
-        .unwrap_or(1);
+    let jobs = gmeow_action_cache::capacity::Capacity::detect()?.cpus;
     let catalogs = gmeow_pipeline::fixture::prepare_docs_catalog_fixtures(root, jobs)?;
     let prime = gmeow_docs::fixture::prime_from_catalogs(
         root,
@@ -364,9 +358,7 @@ fn produce(
         );
         return Ok(());
     }
-    let jobs = std::thread::available_parallelism()
-        .map(std::num::NonZeroUsize::get)
-        .unwrap_or(1);
+    let jobs = gmeow_action_cache::capacity::Capacity::detect()?.cpus;
     let mut stage_observations = Vec::new();
     let mut stage_selection = None;
     let mut docs_selector = None;

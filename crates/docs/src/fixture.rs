@@ -378,7 +378,8 @@ fn prime_selected_model(
     languages.dedup();
     let mut tasks = languages.into_iter().map(Some).collect::<Vec<_>>();
     tasks.push(None);
-    let parallelism = render_parallelism(tasks.len());
+    let parallelism = gmeow_action_cache::capacity::Capacity::detect()?
+        .workers(tasks.len(), MIN_RENDER_WORKER_BYTES);
     let mut built = 0;
     let mut renders = BTreeMap::new();
     let store = open_render_store(root)?;
@@ -464,31 +465,6 @@ pub struct PrimeObservation {
 }
 
 const MIN_RENDER_WORKER_BYTES: u64 = 4 * 1024 * 1024 * 1024;
-
-fn render_parallelism(task_count: usize) -> usize {
-    let cpus = std::thread::available_parallelism()
-        .map(std::num::NonZeroUsize::get)
-        .unwrap_or(1);
-    let by_memory = available_memory_bytes()
-        .map(|bytes| {
-            usize::try_from((bytes / 2) / MIN_RENDER_WORKER_BYTES)
-                .unwrap_or(usize::MAX)
-                .max(1)
-        })
-        .unwrap_or(1);
-    task_count.max(1).min(cpus).min(by_memory)
-}
-
-fn available_memory_bytes() -> Option<u64> {
-    let meminfo = std::fs::read_to_string("/proc/meminfo").ok()?;
-    meminfo.lines().find_map(|line| {
-        let mut fields = line.split_whitespace();
-        if fields.next()? != "MemAvailable:" {
-            return None;
-        }
-        fields.next()?.parse::<u64>().ok()?.checked_mul(1024)
-    })
-}
 
 fn render_cache_path(root: &Path, context: &ActionContext) -> PathBuf {
     ActionStore::default_root(root)
