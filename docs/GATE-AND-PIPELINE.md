@@ -53,7 +53,7 @@ base for each bad reference.
 
 The PurRDF manifests constrain the version to major 5 and pin the official Git
 repository. The root, fuzz and CLIF lockfiles resolve version `5.1.2` at revision
-`78804215cd3590084dd786f100bdb0d2e125e574`. Every `purrdf*` requirement and
+`3e34a5c0893600f0ce405c0480cb55ba08ea6874`. Every `purrdf*` requirement and
 locked package must satisfy the major 3 floor (`PURRDF_MAJOR_FLOOR`).
 JSON source-input macro expansion requires the exact `purrdf-lex` package owner.
 Git dependencies must resolve to the declared commit in the official repository.
