@@ -28007,7 +28007,7 @@ msgid "math:opinion-sheaf-1 math:hasStalk math:node-stalk-1 ."
 msgstr "math:opinion-sheaf-1 math:hasStalk math:node-stalk-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/hausdorffLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The formula states the Hausdorff separation axiom: any two distinct points have disjoint open neighbourhoods. A space references it through its structure preservation, so the axiom is checked against this law rather than asserted as a flag."
+msgid "The formula states the Hausdorff separation axiom: any two distinct points have disjoint open neighbourhoods. A space references it through its structure preservation, so the claim is backed by this law rather than asserted as a flag."
 msgstr "La formule énonce l’axiome de séparation de Hausdorff : deux points distincts quelconques ont des voisinages ouverts disjoints. Un espace s’y réfère par sa préservation de structure ; l’affirmation est donc fondée sur cette loi plutôt que posée comme simple drapeau."
 
 msgctxt "https://blackcatinformatics.ca/math/hausdorffLaw|http://www.w3.org/2004/02/skos/core#example"
