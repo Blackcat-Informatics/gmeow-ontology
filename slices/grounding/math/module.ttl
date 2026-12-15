@@ -12241,7 +12241,7 @@ math:referenceDistribution
 
 math:informationBase
     skos:scopeNote "The property names the logarithm base used to compute a logarithmic information measure. A measure whose class requires a base must declare it explicitly."@x-gmeow-english ;
-    skos:example "math:entropy-measure-1 math:informationBase math:base-two-1 ."@x-gmeow-english ;
+    skos:example "math:entropy-measure-1 math:informationBase math:logBaseTwo ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "information base"@x-gmeow-english ;
     skos:definition "Relates a logarithmic information measure to the math:LogarithmBase used to compute it. A measure whose class requires a base must declare it explicitly."@x-gmeow-english ;
@@ -12249,7 +12249,7 @@ math:informationBase
 
 math:informationUnit
     skos:scopeNote "The property names the information unit that gives the magnitude of a logarithmic information measure. The unit should correspond to the base used in the calculation."@x-gmeow-english ;
-    skos:example "math:entropy-measure-1 math:informationUnit math:bit-unit-1 ."@x-gmeow-english ;
+    skos:example "math:entropy-measure-1 math:informationUnit math:bit ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "information unit"@x-gmeow-english ;
     skos:definition "Relates a logarithmic information measure to the declared math:InformationUnit for its magnitude. Choose the unit that corresponds to the base used in the calculation."@x-gmeow-english ;

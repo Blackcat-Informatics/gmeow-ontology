@@ -28331,16 +28331,16 @@ msgid "The property names the logarithm base used to compute a logarithmic infor
 msgstr "La propriété nomme la base du logarithme utilisée pour calculer une mesure d’information logarithmique. Une mesure dont la classe exige une base doit la déclarer explicitement."
 
 msgctxt "https://blackcatinformatics.ca/math/informationBase|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:entropy-measure-1 math:informationBase math:base-two-1 ."
-msgstr "math:entropy-measure-1 math:informationBase math:base-two-1 ."
+msgid "math:entropy-measure-1 math:informationBase math:logBaseTwo ."
+msgstr "math:entropy-measure-1 math:informationBase math:logBaseTwo ."
 
 msgctxt "https://blackcatinformatics.ca/math/informationUnit|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property names the information unit that gives the magnitude of a logarithmic information measure. The unit should correspond to the base used in the calculation."
-msgstr "La propriété nomme l’unité d’information qui donne la magnitude d’une mesure d’information logarithmique. L’unité doit correspondre à la base utilisée dans le calcul."
+msgstr "La propriété nomme l’unité d’information qui donne la magnitude d’une mesure d’information logarithmique. L’unité devrait correspondre à la base utilisée dans le calcul."
 
 msgctxt "https://blackcatinformatics.ca/math/informationUnit|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:entropy-measure-1 math:informationUnit math:bit-unit-1 ."
-msgstr "math:entropy-measure-1 math:informationUnit math:bit-unit-1 ."
+msgid "math:entropy-measure-1 math:informationUnit math:bit ."
+msgstr "math:entropy-measure-1 math:informationUnit math:bit ."
 
 msgctxt "https://blackcatinformatics.ca/math/ingestCorrespondence|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property attaches an ingest run to the single correspondence node it carries, which is the point where the law of the lift is attached. Facts that are laws rather than facets live on that node."
