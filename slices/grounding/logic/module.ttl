@@ -5721,6 +5721,7 @@ logic:StrategyFrameDeclaration
 
 logic:repairsDiscipline
     a logic:ObjectProperty ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     gmeow:useWhen "Use to record which modeling discipline a constructive repair schema addresses."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid following this provenance link as a substitute for the schema's completeness formula or assuming the linked discipline has an integrity formula."@x-gmeow-english ;
@@ -5732,6 +5733,7 @@ logic:repairsDiscipline
 
 logic:repairStrategy
     a logic:ObjectProperty ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     gmeow:useWhen "Use on a schema to select the supported candidate-derivation mechanism appropriate to its declared completeness structure."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid reading the strategy link as the repair itself or as an instruction to assert every possible candidate."@x-gmeow-english ;
@@ -5744,6 +5746,7 @@ logic:repairStrategy
 
 logic:completenessFormula
     a logic:ObjectProperty ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     gmeow:useWhen "Use to attach a schema-owned formula describing the condition that the modeled subject should satisfy after repair."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid asserting the formula as a live-model axiom or confusing satisfaction of one repaired conjunct with satisfaction of an entire multi-part target."@x-gmeow-english ;

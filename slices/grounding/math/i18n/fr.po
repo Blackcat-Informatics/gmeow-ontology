@@ -26617,3 +26617,39 @@ msgstr "Utilisez math:DirectSumDecomposition lorsque des sous-objets nommés eng
 msgctxt "https://blackcatinformatics.ca/math/DirectSumDecomposition|http://www.w3.org/2004/02/skos/core#example"
 msgid "Assume a real vector space with basis exf:a and exf:b (two basis vectors). Let exf:Sa be the subspace spanned by exf:a and exf:Sb the subspace spanned by exf:b. They meet only in the zero vector and together span the whole space, so exf:D, an instance of math:DirectSumDecomposition, has summands exf:Sa and exf:Sb. With coefficient 3 on exf:a and 5 on exf:b, the vector exf:x = 3 exf:a + 5 exf:b splits as 3 exf:a in exf:Sa and 5 exf:b in exf:Sb. No inner product is declared. The focus is exf:D."
 msgstr "Supposons un espace vectoriel réel de base exf:a et exf:b (deux vecteurs de base). Soit exf:Sa le sous-espace engendré par exf:a et exf:Sb le sous-espace engendré par exf:b. Leur intersection est réduite au vecteur nul et ils engendrent ensemble tout l’espace, donc exf:D, une instance de math:DirectSumDecomposition, a pour facteurs directs exf:Sa et exf:Sb. Avec les coefficients 3 sur exf:a et 5 sur exf:b, le vecteur exf:x = 3 exf:a + 5 exf:b se scinde en 3 exf:a dans exf:Sa et 5 exf:b dans exf:Sb. Aucun produit scalaire n’est déclaré. Le focus est exf:D."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an activity that computes homology over an indexed system of spaces and maps."
+msgstr "Utiliser pour une activité qui calcule l’homologie sur un système indexé d’espaces et d’applications."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using the activity class for a resulting module or a display of lifetimes."
+msgstr "Éviter d’utiliser la classe d’activité pour le module obtenu ou pour une représentation des durées de vie."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Choose the scalar, multiparameter, or zigzag activity type from the index and the orientation of its structure maps. Link the input and output using the chosen type's declared roles."
+msgstr "Choisir le type d’activité scalaire, multiparamétrée ou en zigzag selon l’indice et l’orientation des applications de structure. Relier l’entrée et le résultat par les rôles déclarés du type retenu."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceModule|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an indexed functor that assigns vector spaces and linear transition maps."
+msgstr "Utiliser pour un foncteur indexé qui associe des espaces vectoriels et des applications linéaires de transition."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceModule|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using the module class for one feature's lifetime or the activity that computes the module."
+msgstr "Éviter d’utiliser la classe de module pour la durée de vie d’une caractéristique ou pour l’activité qui calcule le module."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceModule|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the index poset with math:moduleIndex and the comparable-pair transition maps with math:structureMap."
+msgstr "Nommer le poset d’indices avec math:moduleIndex et les applications de transition entre indices comparables avec math:structureMap."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceMorphism|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a natural transformation between persistence modules whose components commute with the structure maps."
+msgstr "Utiliser pour une transformation naturelle entre modules de persistance dont les composantes commutent avec les applications de structure."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceMorphism|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using a persistence morphism to record an unindexed linear map or the computed module itself."
+msgstr "Éviter d’utiliser un morphisme de persistance pour consigner une application linéaire non indexée ou le module calculé lui-même."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceMorphism|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name both modules through math:morphismSource and math:morphismTarget. Retain any supplied component maps and their naturality equations."
+msgstr "Nommer les deux modules avec math:morphismSource et math:morphismTarget. Conserver les applications composantes et leurs équations de naturalité lorsqu’elles sont fournies."

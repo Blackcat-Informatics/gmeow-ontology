@@ -2383,3 +2383,15 @@ msgstr "Le plafond du vocabulaire de projection encadre OBI. Son ossature de pro
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-pplan|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The P-Plan plan/step/variable vocabulary guarded by the projection-vocabulary ratchet — a process-model surface the logic: prescription/enactment spine bridges onto by reference, owned by the logic: grounding slice (the owner slices/grounding/README.md's domain table assigns to process and upper-ontology formalisms, and the slice that authors the bridge). Counted by TYPED AXIOM over the P-Plan namespace. Its alignment predicates exempt only complete by-reference grounding correspondences to an EXTERNAL P-Plan object, and only on that owner surface; a domain slice that re-mints a P-Plan alignment keeps it in the residue."
 msgstr "Le plafond du vocabulaire de projection encadre les plans, étapes et variables de P-Plan. Le modèle de prescription et d’exécution de `logic:` s’y rattache par référence. La tranche `logic:` détient cette correspondance conformément au tableau des processus et ontologies de haut niveau de slices/grounding/README.md. Le décompte porte sur les axiomes typés de l’espace de noms P-Plan. Pour les prédicats d’alignement, seules les correspondances complètes par référence vers un objet P-Plan externe dans la tranche responsable sont exemptées. Un alignement recréé dans une tranche métier reste comptabilisé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionVocabulary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The descriptor fixes how the counter recognizes residue across slices. A ceiling commitment applies that descriptor to one slice and sets the maximum there."
+msgstr "Le descripteur fixe la façon dont le compteur reconnaît les résidus dans les tranches. Un engagement de plafond applique ce descripteur à une tranche et y fixe le maximum."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyOwner|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The set names the grounding slices authorized to author correspondences for the guarded vocabulary. The exemption applies only when the correspondence itself passes validation."
+msgstr "L’ensemble désigne les tranches de fondement habilitées à formuler les correspondances pour le vocabulaire contrôlé. L’exemption s’applique uniquement si la correspondance elle-même passe la validation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyCountKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The selector determines which authored constructs enter the residue count. Its meaning stays fixed when a slice lowers its committed ceiling."
+msgstr "Le sélecteur détermine quelles constructions rédigées entrent dans le décompte des résidus. Son sens reste fixe lorsqu’une tranche abaisse son plafond engagé."
