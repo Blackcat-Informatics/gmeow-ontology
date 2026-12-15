@@ -26801,3 +26801,67 @@ msgstr "当一个 math:HomomorphicEncryptionScheme 缺少 math:homomorphicOver �
 msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedEncryptionScheme|http://www.w3.org/2004/02/skos/core#example"
 msgid "The scheme exf:partialScheme, an individual of math:HomomorphicEncryptionScheme, names exf:addition through math:homomorphicOver and math:learningWithErrors through math:securityAssumption but names no math:noiseModel. It is therefore a math:UnderspecifiedEncryptionScheme finding."
 msgstr "方案 exf:partialScheme 是 math:HomomorphicEncryptionScheme 的个体，它通过 math:homomorphicOver 指明 exf:addition，通过 math:securityAssumption 指明 math:learningWithErrors，但未指明任何 math:noiseModel。因此它构成一项 math:UnderspecifiedEncryptionScheme 发现。"
+
+msgctxt "https://blackcatinformatics.ca/math/adjointIncidence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation holds between a boundary incidence and its coboundary transpose entry. It names no new incidence, so the adjunction is a link between two existing records."
+msgstr "该关系连接一条边界关联与其上边界转置项。它不新命名任何关联，因此伴随关系只是两条既有记录之间的链接。"
+
+msgctxt "https://blackcatinformatics.ca/math/adjointIncidence|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:incidence-boundary-1 math:adjointIncidence math:incidence-coboundary-1 ."
+msgstr "math:incidence-boundary-1 math:adjointIncidence math:incidence-coboundary-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/adjointIncidenceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The binary relation individual is the reflection of the adjoint incidence property. It exists so a formula can predicate the transpose relation, and it adds no second source for that property."
+msgstr "二元关系个体是伴随关联属性的反映。它使公式能够对转置关系作出断言，且不为该属性引入第二来源。"
+
+msgctxt "https://blackcatinformatics.ca/math/adjointIncidenceRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:adjointIncidenceRel a logic:Type ."
+msgstr "math:adjointIncidenceRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/algebraicNormalization|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Names the normalization strength where two expressions agree under the algebraic laws of their structure. A rewrite reaches this strength only when a certified procedure, such as a Gröbner basis reduction, attests it."
+msgstr "命名这样一个规范化强度：两个表达式依其结构的代数定律一致。只有经由认证过程（如格罗布纳基约化）证明的重写才能达到此强度。"
+
+msgctxt "https://blackcatinformatics.ca/math/algebraicNormalization|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:algebraicNormalization a math:NormalizationStrength ."
+msgstr "math:algebraicNormalization a math:NormalizationStrength ."
+
+msgctxt "https://blackcatinformatics.ca/math/alphaEquivalenceClass|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is content-addressed: it is named by the same digest that a mathematical expression carries as its structural key. Expressions that differ only in bound-variable names share one class."
+msgstr "该类按内容寻址：其名称即为数学表达式作为结构键所携带的同一摘要。仅在约束变量名称上不同的表达式共享同一类。"
+
+msgctxt "https://blackcatinformatics.ca/math/alphaEquivalenceClass|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:expression-1 math:alphaEquivalenceClass math:alpha-class-1 ."
+msgstr "math:expression-1 math:alphaEquivalenceClass math:alpha-class-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/analysisInput|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the object an analysis activity examines, such as a data matrix or a subspace. An analysis that requires an input is ill-formed without this edge."
+msgstr "该边指明分析活动所考察的对象，例如数据矩阵或子空间。若分析类要求输入而缺少此边，则该分析构造不合法。"
+
+msgctxt "https://blackcatinformatics.ca/math/analysisInput|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:pca-run-1 math:analysisInput math:data-matrix-1 ."
+msgstr "math:pca-run-1 math:analysisInput math:data-matrix-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/analysisOutput|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names a result object that an analysis activity produced. Interpreting that result is a separate, standpoint-indexed claim and is not carried by this edge."
+msgstr "该边指明分析活动所产生的结果对象。对该结果的解释是一项独立的、按立场索引的断言，不由此边承载。"
+
+msgctxt "https://blackcatinformatics.ca/math/analysisOutput|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:pca-run-1 math:analysisOutput math:principal-components-1 ."
+msgstr "math:pca-run-1 math:analysisOutput math:principal-components-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/anticommutationVerified|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is the boolean outcome of an exact check of one named anticommutation witness between distinct generators. A false value is a finding about the witness, not a missing value."
+msgstr "该值是对一个指定的、作用于相异生成元之间的反交换见证进行精确检验的布尔结果。假值是关于该见证的结论，而非缺失值。"
+
+msgctxt "https://blackcatinformatics.ca/math/anticommutationVerified|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:witness-1 math:anticommutationVerified true ."
+msgstr "math:witness-1 math:anticommutationVerified true ."
+
+msgctxt "https://blackcatinformatics.ca/math/architectureOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The graph is the model’s architecture. The edge names the learned model whose forward computation the graph describes, and does not add a separate architecture record."
+msgstr "该图即为模型的架构。该边指明图所描述其前向计算的已学习模型，不另外增加架构记录。"
+
+msgctxt "https://blackcatinformatics.ca/math/architectureOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:forward-graph-1 math:architectureOf math:model-1 ."
+msgstr "math:forward-graph-1 math:architectureOf math:model-1 ."
