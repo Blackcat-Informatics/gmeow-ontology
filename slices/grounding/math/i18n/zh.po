@@ -21383,8 +21383,8 @@ msgid "The failure raised when a math:Embedding does not name its math:embedding
 msgstr "当 math:Embedding 未命名其 math:embeddingSource、math:targetSpace、math:embeddingFunction 或 math:embeddingModel 时所报告的失败。嵌入是由具名函数和具名模型，从具名源到具名潜空间的已声明映射；缺少其中任何一项，即属不良构造。"
 
 msgctxt "https://blackcatinformatics.ca/math/MalformedTensorComputationGraph|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The failure raised when a math:TensorComputationGraph declares no math:computationNode, or a node is not a well-formed math:ApplicationExpression over indexed math:ArgumentSlot operands. The graph reuses the expression AST wholesale, so a node with more than one operator or a malformed slot raises the inherited application/slot failures; a graph with no nodes is malformed here."
-msgstr "当 math:TensorComputationGraph 未声明任何 math:computationNode，或某个节点不是基于带指标 math:ArgumentSlot 操作数的良构 math:ApplicationExpression 时所报告的失败。该图整体复用表达式抽象语法树，因此具有多个算子或槽位畸形的节点会引发继承的应用／槽位失败；没有节点的图在此属于畸形。"
+msgid "The failure raised when a math:TensorComputationGraph declares no math:computationNode. The graph reuses the expression AST wholesale, so a node that is not a well-formed math:ApplicationExpression over indexed math:ArgumentSlot operands, or that has more than one operator or a malformed slot, raises the inherited application and slot failures rather than this one."
+msgstr "当 math:TensorComputationGraph 未声明任何 math:computationNode 时所报告的失败。该图整体复用表达式抽象语法树；不是基于带指标 math:ArgumentSlot 操作数的良构 math:ApplicationExpression 的节点，或具有多个算子或错误槽位的节点，会引发所继承的应用与槽位失败，而非本失败。"
 
 msgctxt "https://blackcatinformatics.ca/math/UnframedWeightTensor|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The failure raised when a math:WeightTensor does not name the math:ParameterSpace it lives in through math:inParameterSpace. Weights live in a declared parameter space over which optimization searches; a weight tensor without one is ill-formed."

@@ -7966,7 +7966,7 @@ math:MalformedTensorComputationGraph
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Malformed Tensor Computation Graph"@x-gmeow-english ;
-    skos:definition "The failure raised when a math:TensorComputationGraph declares no math:computationNode, or a node is not a well-formed math:ApplicationExpression over indexed math:ArgumentSlot operands. The graph reuses the expression AST wholesale, so a node with more than one operator or a malformed slot raises the inherited application/slot failures; a graph with no nodes is malformed here."@x-gmeow-english ;
+    skos:definition "The failure raised when a math:TensorComputationGraph declares no math:computationNode. The graph reuses the expression AST wholesale, so a node that is not a well-formed math:ApplicationExpression over indexed math:ArgumentSlot operands, or that has more than one operator or a malformed slot, raises the inherited application and slot failures rather than this one."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:UnframedWeightTensor
