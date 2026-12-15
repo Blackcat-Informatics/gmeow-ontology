@@ -7961,7 +7961,7 @@ math:UnderspecifiedEmbedding
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:MalformedTensorComputationGraph
-    skos:scopeNote "The class is the failure raised when a tensor computation graph declares no computation node, or when a node is not a well-formed application expression over indexed argument slots."@x-gmeow-english ;
+    skos:scopeNote "The class is the failure raised when a tensor computation graph declares no computation node. A malformed node is reported by the application-expression and argument-slot failures it inherits, not by this class."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;

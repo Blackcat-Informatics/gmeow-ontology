@@ -28572,19 +28572,19 @@ msgstr "该类是当绑定表达式未指明其所绑定的变量声明或其主
 
 msgctxt "https://blackcatinformatics.ca/math/MalformedStalkAssignment|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The class is the failure raised when an assignment does not name a single stalk with an exact integer, or when a section gives different integers for the same stalk."
-msgstr "该类是当赋值未对一个茎指定唯一的精确整数，或截面为同一茎给出不同整数时所引发的失败。"
+msgstr "该类是当赋值未恰好指明一个茎及一个精确整数，或截面为同一茎给出不同整数时所引发的失败。"
 
 msgctxt "https://blackcatinformatics.ca/math/MalformedTensorComputationGraph|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The class is the failure raised when a tensor computation graph declares no computation node, or when a node is not a well-formed application expression over indexed argument slots."
-msgstr "该类是当张量计算图未声明任何计算节点，或某节点不是对带索引实参槽的格式良好应用表达式时所引发的失败。"
+msgid "The class is the failure raised when a tensor computation graph declares no computation node. A malformed node is reported by the application-expression and argument-slot failures it inherits, not by this class."
+msgstr "该类是当张量计算图未声明任何计算节点时所引发的失败。格式错误的节点由其继承的应用表达式与参数槽位失败报告，而非由该类报告。"
 
 msgctxt "https://blackcatinformatics.ca/math/manifoldDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property gives the dimension of a manifold, the number n such that the manifold is locally like n-dimensional real space. A manifold with no declared dimension is ill-formed."
-msgstr "该属性给出流形的维数，即使该流形局部类似于 n 维实空间的数 n。未声明维数的流形格式不良。"
+msgstr "该属性给出流形的维数，即使该流形局部类似于 n 维实空间的数 n。未声明维数的流形格式错误。"
 
 msgctxt "https://blackcatinformatics.ca/math/MatrixEntry|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Each member of this class is an indexed cell of a matrix, pairing a zero-based row and column with an exact rational value. A matrix names its entries through the has-entry property."
-msgstr "该类的每个成员是矩阵的一个带索引单元，将从零开始编号的行与列配对于一个精确有理数值。矩阵通过“含元素”属性指明其元素。"
+msgstr "该类的每个成员是矩阵的一个带索引单元，将从零开始编号的行与列配对于一个精确有理数值。矩阵通过“具有条目”属性指明其元素。"
 
 msgctxt "https://blackcatinformatics.ca/math/matrixProduct|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The individual is the matrix-product operator, the non-commutative multiplication of two matrices or tensors along a shared axis. It is applied within an application expression that has two indexed argument slots."
@@ -28604,8 +28604,8 @@ msgstr "该约束要求测度求值的每个结果都是有限非负数值字面
 
 msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassValueConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The constraint requires the total mass of a measure to be a non-negative numeric literal or the positive-infinity individual. Any other value is ill-formed."
-msgstr "该约束要求测度的总质量为非负数值字面量或正无穷个体。任何其他值均格式不良。"
+msgstr "该约束要求测度的总质量为非负数值字面量或正无穷个体。任何其他值均格式错误。"
 
 msgctxt "https://blackcatinformatics.ca/math/measureValue|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property relates an information measure to an exact magnitude on the scale its frame fixes, carried as an exact rational. The entropy of a two-outcome uniform distribution in base two has magnitude one bit."
-msgstr "该属性将信息测度与其框架所确定刻度上的精确量值相关联，该量值以精确有理数表示。以二为底的两结局均匀分布的熵，其量值为一比特。"
+msgstr "该属性将信息测度与其框架所确定刻度上的精确量值相关联，该量值以精确有理数表示。以二为底的两个结果均匀分布的熵，其量值为一比特。"

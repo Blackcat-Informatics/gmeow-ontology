@@ -28575,8 +28575,8 @@ msgid "The class is the failure raised when an assignment does not name a single
 msgstr "La classe est l’échec levé lorsqu’une affectation ne désigne pas une fibre unique avec un entier exact, ou lorsqu’une section donne des entiers différents pour une même fibre."
 
 msgctxt "https://blackcatinformatics.ca/math/MalformedTensorComputationGraph|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The class is the failure raised when a tensor computation graph declares no computation node, or when a node is not a well-formed application expression over indexed argument slots."
-msgstr "La classe est l’échec levé lorsqu’un graphe de calcul tensoriel ne déclare aucun nœud de calcul, ou lorsqu’un nœud n’est pas une expression d’application bien formée sur des emplacements d’argument indexés."
+msgid "The class is the failure raised when a tensor computation graph declares no computation node. A malformed node is reported by the application-expression and argument-slot failures it inherits, not by this class."
+msgstr "La classe est l’échec levé lorsqu’un graphe de calcul tensoriel ne déclare aucun nœud de calcul. Un nœud mal formé est signalé par les échecs d’expression d’application et d’emplacement d’argument dont il hérite, et non par cette classe."
 
 msgctxt "https://blackcatinformatics.ca/math/manifoldDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property gives the dimension of a manifold, the number n such that the manifold is locally like n-dimensional real space. A manifold with no declared dimension is ill-formed."
