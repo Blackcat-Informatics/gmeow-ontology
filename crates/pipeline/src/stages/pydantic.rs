@@ -212,9 +212,20 @@ fn render_pydantic_package(
     let enriched =
         crate::stages::schema_compile::enriched_compiled_schema(root, shapes, owl_projection)?;
     let compiled = enriched.compiled;
-    let config = topology::config(&compiled, shapes, model, &enriched.coverage)?
-        .with_version_stamp(ontology_version_stamp(root)?)
-        .map_err(|e| err(format!("stamp wheel version: {e}")))?;
+    let manifest_path = root.join(topology::MANIFEST_VOCABULARY);
+    let manifest = std::fs::read(&manifest_path).map_err(|e| {
+        gmeow_errors::Diag::from(e).with_context(format!("read {}", manifest_path.display()))
+    })?;
+    let manifest_classes = topology::manifest_classes(&manifest)?;
+    let config = topology::config(
+        &compiled,
+        shapes,
+        model,
+        &enriched.classes,
+        &manifest_classes,
+    )?
+    .with_version_stamp(ontology_version_stamp(root)?)
+    .map_err(|e| err(format!("stamp wheel version: {e}")))?;
     let package =
         emit_pydantic(&compiled, &config).map_err(|e| err(format!("emit_pydantic: {e}")))?;
     report_losses(&package.losses);
@@ -294,7 +305,7 @@ impl Stage for PydanticStage {
         &self.resources
     }
     fn impl_version(&self) -> &str {
-        "pydantic.v7-ontology-complete-surface"
+        "pydantic.v8-authored-class-surface"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // The AUTHORED half of the shape union (`shapes/*.ttl` minus lints +
@@ -316,6 +327,7 @@ impl Stage for PydanticStage {
             }
         }
         files.push(root.join("ontology").join("gmeow.ttl"));
+        files.push(root.join(topology::MANIFEST_VOCABULARY));
         files.sort();
         files.dedup();
         Ok(files)
@@ -325,8 +337,7 @@ impl Stage for PydanticStage {
             self.id(),
             input.upstream,
         )?;
-        let (_store, shapes) =
-            crate::stages::shape_union_fresh::load_shapes_fresh(input.root, &fresh)?;
+        let (_, shapes) = crate::stages::shape_union_fresh::load_shapes_fresh(input.root, &fresh)?;
         let artifact = |stage: &str, path: &str| {
             input
                 .upstream

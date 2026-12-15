@@ -13,6 +13,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "canon proof request refusal"
+msgstr "refus d’une demande de preuve sur le canon"
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A refusal raised when a caller's premise or goal fails the native canon proof profile, or when a premise targets a source-owned definition or uses its reserved grammar."
+msgstr "Refus émis lorsqu’une prémisse ou un objectif fourni par l’appelant enfreint le profil natif de preuve sur le canon, ou lorsqu’une prémisse vise une définition qui relève de la source ou utilise la grammaire réservée à ces définitions."
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The refusal applies to admission of the typed proof request before goal evaluation."
+msgstr "Le refus porte sur l’admission de la demande de preuve typée avant l’évaluation de l’objectif."
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "The proof request is refused when a caller premise declares a new existential rule."
+msgstr "La demande de preuve est refusée lorsqu’une prémisse de l’appelant déclare une nouvelle règle existentielle."
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a refusal issued by logic:CanonProofRequestBoundary."
+msgstr "Utilisez cette classe pour un refus émis par logic:CanonProofRequestBoundary."
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Use the evaluation result for an admitted request whose goal remains undecided."
+msgstr "Utilisez le résultat de l’évaluation lorsqu’une demande admise laisse l’objectif indécidé."
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Identify the refused premise or goal and retain any original diagnostic cause."
+msgstr "Identifiez la prémisse ou l’objectif refusé et conservez la cause d’origine si le diagnostic en fournit une."
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "canon proof request boundary"
+msgstr "limite d’admission des demandes de preuve sur le canon"
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native admission boundary that checks caller premises and a goal against the positive ground binary proof profile and preserves the authenticated canon's authority over its definitions."
+msgstr "Limite native d’admission qui vérifie les prémisses et l’objectif de l’appelant selon le profil de preuve binaire positif sans variable et préserve l’autorité du canon authentifié sur ses définitions."
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Admitted atoms have a named subject, an admitted predicate, and a named or literal object."
+msgstr "Un atome admis a un sujet nommé, un prédicat admis et un objet nommé ou littéral."
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestBoundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "A goal with a variable object is refused before native goal evaluation."
+msgstr "Un objectif dont l’objet est une variable est refusé avant l’évaluation native de l’objectif."
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestBoundary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the native checks that admit caller facts for proving a goal over the prepared canon."
+msgstr "Utilisez cette limite pour identifier les vérifications natives qui admettent les faits de l’appelant en vue de prouver un objectif à partir du canon préparé."
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading request admission as evidence for the goal."
+msgstr "Évitez d’interpréter l’admission de la demande comme une preuve de l’objectif."
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Validate each atom, then reject any premise that targets a source-owned definition or uses reserved definition grammar."
+msgstr "Validez chaque atome, puis refusez toute prémisse qui vise une définition relevant de la source ou utilise la grammaire réservée à ces définitions."
+
 msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Blood Pressure Correspondence Refusal"
 msgstr "Refus de la correspondance de pression artérielle"

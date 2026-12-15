@@ -149,10 +149,10 @@ fn schema_publication_matches_authored_dataflow_and_attachments() {
     );
 }
 
-/// Schema exporters contend for one serialization buffer in the authored DAG
-/// and in the registry's implementations.
+/// Reasoning and schema exporters contend for one serialization buffer in the
+/// authored DAG and in the stage implementations.
 #[test]
-fn schema_exporters_share_serialization_buffer() {
+fn reasoning_and_schema_exporters_share_serialization_buffer() {
     let spec = crate::loader::PipelineSpec::from_turtle(&[include_str!(
         "../../../../slices/core/pipeline/module.ttl"
     )])
@@ -168,6 +168,18 @@ fn schema_exporters_share_serialization_buffer() {
         );
         assert_eq!(declared.resources.as_slice(), stage.resources());
     }
+    let reason = crate::stages::reason::ReasonStage::new();
+    let declared = spec
+        .stage(reason.id())
+        .expect("the reasoning stage is declared");
+    assert_eq!(
+        reason.resources(),
+        [
+            crate::node::ENGINE_RESOURCE,
+            crate::node::SERIALIZATION_BUFFER_RESOURCE,
+        ]
+    );
+    assert_eq!(declared.resources.as_slice(), reason.resources());
 }
 
 #[test]

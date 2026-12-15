@@ -1731,7 +1731,7 @@ ex:ecGlobalSectionComplete a gmeow:ExampleConformance ;
 ex:ecGlobalSectionNonidentityRestrictionComplete a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/conformance-fixtures/global-section-nonidentity-restriction-complete.ttl" ;
     gmeow:expectedOutcome gmeow:conforms ;
-    gmeow:conformanceRationale "A math:GlobalSection glues over a GENUINELY NON-IDENTITY math:SheafRestrictionMap: the map's declared math:RestrictionImage sends the source stalk's value 3 to 6 (a doubling, not the identity), and the target stalk's declared math:stalkValue is 6 — restriction(3) = 6 agrees with the target even though the raw source and target values (3 and 6) disagree, proving math:SectionGluingConsistencyConstraint checks the TRANSPORTED value against the target rather than comparing source and target raw. It validates with no findings." .
+    gmeow:conformanceRationale "Two global sections of the same sheaf assign different integers to the same stalks. Each agrees with the doubling restriction on its own values, from 3 to 6 and from 5 to 10." .
 
 ex:ecLocalSectionAsGlobal a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/local-section-as-global.ttl" ;
@@ -1749,7 +1749,15 @@ ex:ecGlobalSectionInconsistentGluing a gmeow:ExampleConformance ;
     gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
     gmeow:expectedSourceShape math:SectionGluingConsistencyConstraintProceduralConstraintShape ;
     gmeow:expectedSoleFinding true ;
-    gmeow:conformanceRationale "The counter-example is a correctly-scoped math:GlobalSection (math:sectionRegion = the whole base) whose restriction map's declared math:RestrictionImage sends the source stalk's value 1 to 1 (an identity action), but the target stalk's declared math:stalkValue is 2, so the general gluing condition restriction(1) = 2 fails (the per-restriction-map equality constraint math:SectionGluingConsistencyConstraint). Scope and frame are complete, isolating the gluing failure; validation MUST emit shacl.SPARQLConstraintComponent and NO other finding (math:SectionGluingInconsistency)." .
+    gmeow:conformanceRationale "The source assignment and the restriction image input use different lexical forms of the integer 1. The image gives 1 and the section assigns 2 at the target stalk, so the gluing-consistency constraint records the disagreement." .
+
+ex:ecSectionConflictingStalkAssignments a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/section-conflicting-stalk-assignments.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape math:StalkAssignmentConsistencyConstraintProceduralConstraintShape ;
+    gmeow:expectedSoleFinding true ;
+    gmeow:conformanceRationale "One section assigns two different integers at the same stalk. Each assignment names its stalk and integer, so the only violation is the conflicting choice of value." .
 
 ex:ecSheafSectionNoStalkOrRestriction a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/sheaf-section-no-stalk-or-restriction.ttl" ;

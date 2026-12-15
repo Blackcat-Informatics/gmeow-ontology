@@ -85,6 +85,7 @@ define_diag_kind! {
     code = "logic.canon-proof-request";
     grade = logic_grade!();
     message = "{}", detail;
+    failure_class = "https://blackcatinformatics.ca/logic/CanonProofRequestRefusal";
 }
 
 define_diag_kind! {

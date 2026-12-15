@@ -3031,6 +3031,7 @@ fn the_live_bound_kinds_resolve_to_their_ontology_classes() {
             "logic-compile.formula-admission",
             "logic-compile.source-parse",
             "logic-compile.source-read",
+            "logic.canon-proof-request",
             "logic.contextual-fragment",
             "logic.dl-service",
             "logic.finance.unit-price-currency-mismatch",

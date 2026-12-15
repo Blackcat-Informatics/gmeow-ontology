@@ -1818,13 +1818,69 @@ msgctxt "https://blackcatinformatics.ca/math/CellularSheaf|skos:definition"
 msgid "A sheaf on a cell complex assigning a stalk to each cell and a compatible restriction map to each face relation. Unlike a constant sheaf, its stalks and restriction maps may differ from cell to cell, and it is not merely the underlying cell complex, which carries no stalk data."
 msgstr "Un faisceau sur un complexe cellulaire qui attribue une fibre à chaque cellule et une application de restriction compatible à chaque relation de face. Contrairement à un faisceau constant, ses fibres et ses applications de restriction peuvent varier d’une cellule à l’autre ; il ne se réduit pas au complexe cellulaire sous-jacent, qui ne porte aucune donnée de fibre."
 
+msgctxt "https://blackcatinformatics.ca/math/SheafStalk|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:SheafStalk for the local value space. Record an integer chosen by one section on a math:StalkAssignment."
+msgstr "Utiliser math:SheafStalk pour l’espace local des valeurs. Enregistrer l’entier choisi par une section dans une math:StalkAssignment."
+
+msgctxt "https://blackcatinformatics.ca/math/SheafStalk|http://www.w3.org/2004/02/skos/core#example"
+msgid "The stalk over a vertex of a cellular sheaf admits integer values. Two sections of that sheaf can assign different integers to the same vertex stalk through their own assignment records."
+msgstr "La fibre au-dessus d’un sommet d’un faisceau cellulaire admet des valeurs entières. Deux sections de ce faisceau peuvent affecter des entiers différents à cette même fibre au moyen de leurs propres enregistrements."
+
+msgctxt "https://blackcatinformatics.ca/math/SheafSection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:overSheaf to name the carrier and math:sectionRegion to name the region. Link each disclosed integer-valued assignment through math:sectionAssignment."
+msgstr "Utiliser math:overSheaf pour désigner le faisceau porteur et math:sectionRegion pour désigner la région. Relier chaque affectation entière déclarée par math:sectionAssignment."
+
+msgctxt "https://blackcatinformatics.ca/math/SheafSection|http://www.w3.org/2004/02/skos/core#example"
+msgid "A section over a vertex and an incident edge assigns 3 to the vertex stalk and 6 to the edge stalk. The restriction map sends 3 to 6, so those assignments agree along the incidence."
+msgstr "Une section au-dessus d’un sommet et d’une arête incidente affecte 3 à la fibre du sommet et 6 à celle de l’arête. L’application de restriction envoie 3 sur 6, donc les affectations concordent le long de l’incidence."
+
+msgctxt "https://blackcatinformatics.ca/math/StalkAssignment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stalk Assignment"
+msgstr "Affectation à une fibre"
+
+msgctxt "https://blackcatinformatics.ca/math/StalkAssignment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A record of the exact integer value a section assigns to one stalk. The section names the record through math:sectionAssignment. The record names its stalk through math:assignedStalk and its value through math:stalkValue."
+msgstr "Enregistrement de l’entier exact qu’une section affecte à une fibre. La section le désigne par math:sectionAssignment. L’enregistrement désigne sa fibre par math:assignedStalk et sa valeur par math:stalkValue."
+
+msgctxt "https://blackcatinformatics.ca/math/sectionAssignment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "section assignment"
+msgstr "affectation de section"
+
+msgctxt "https://blackcatinformatics.ca/math/sectionAssignment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a section to a disclosed integer assignment at one of its stalks."
+msgstr "Relie une section à une affectation entière déclarée sur l’une de ses fibres."
+
+msgctxt "https://blackcatinformatics.ca/math/assignedStalk|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assigned stalk"
+msgstr "fibre affectée"
+
+msgctxt "https://blackcatinformatics.ca/math/assignedStalk|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the stalk at which a math:StalkAssignment records a section's value."
+msgstr "Désigne la fibre à laquelle une math:StalkAssignment affecte la valeur de la section."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedStalkAssignment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Malformed Stalk Assignment"
+msgstr "Affectation à une fibre mal formée"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedStalkAssignment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when an assignment lacks a single stalk or exact integer, or when a section declares different integers for the same stalk."
+msgstr "Défaillance signalée si une affectation ne désigne pas une unique fibre ou un unique entier exact, ou si une section déclare des entiers différents pour la même fibre."
+
+msgctxt "https://blackcatinformatics.ca/math/StalkAssignmentConsistencyConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stalk assignment consistency constraint"
+msgstr "contrainte de cohérence des affectations aux fibres"
+
+msgctxt "https://blackcatinformatics.ca/math/StalkAssignmentConsistencyConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The integer assignments of one section agree at every stalk they share."
+msgstr "Les affectations entières d’une section concordent à chaque fibre qu’elles ont en commun."
+
 msgctxt "https://blackcatinformatics.ca/math/SheafStalk|rdfs:label"
 msgid "Sheaf Stalk"
 msgstr "Fibre de faisceau"
 
 msgctxt "https://blackcatinformatics.ca/math/SheafStalk|skos:definition"
-msgid "The local value object assigned by a sheaf to a point or cell of its base space."
-msgstr "L'objet de valeur locale attribué par un faisceau à un point ou une cellule de son espace de base."
+msgid "The local space of possible values that a sheaf assigns to a point or cell of its base."
+msgstr "L’espace local des valeurs possibles qu’un faisceau associe à un point ou à une cellule de sa base."
 
 msgctxt "https://blackcatinformatics.ca/math/SheafRestrictionMap|rdfs:label"
 msgid "Restriction Map"
@@ -1839,8 +1895,8 @@ msgid "Sheaf Section"
 msgstr "Section de faisceau"
 
 msgctxt "https://blackcatinformatics.ca/math/SheafSection|skos:definition"
-msgid "A compatible assignment of local stalk values over a region of a sheaf's base space."
-msgstr "Une attribution compatible de valeurs locales des fibres sur une région de l'espace de base d'un faisceau."
+msgid "A compatible assignment of values to the stalks over a region of a sheaf's base space."
+msgstr "Une affectation compatible de valeurs aux fibres au-dessus d’une région de la base d’un faisceau."
 
 msgctxt "https://blackcatinformatics.ca/math/SheafCohomology|rdfs:label"
 msgid "Sheaf Cohomology"
@@ -2135,8 +2191,8 @@ msgid "over sheaf"
 msgstr "sur faisceau"
 
 msgctxt "https://blackcatinformatics.ca/math/overSheaf|skos:definition"
-msgid "Relates a Hodge decomposition to the cellular sheaf whose sheaf Laplacian and coboundary maps define its exact, coexact, and harmonic subspaces. Domain math:HodgeDecomposition, range math:CellularSheaf (stated in prose). The carrier is part of the decomposition's frame, never implicit; a decomposition missing it is ill-formed (math:IncompleteHodgeDecomposition)."
-msgstr "Relie une décomposition de Hodge au faisceau cellulaire dont le laplacien de faisceau et les applications de cobord définissent ses sous-espaces exact, coexact et harmonique. Domaine math:HodgeDecomposition, portée math:CellularSheaf (énoncé en prose). Le support fait partie du cadre de la décomposition, jamais implicite ; une décomposition qui en manque est mal formée (math:IncompleteHodgeDecomposition)."
+msgid "Names the math:CellularSheaf that carries a math:SheafSection or supplies the sheaf operators for a math:HodgeDecomposition."
+msgstr "Désigne le math:CellularSheaf qui porte une math:SheafSection ou fournit les opérateurs de faisceau d’une math:HodgeDecomposition."
 
 msgctxt "https://blackcatinformatics.ca/math/hodgeBoundaryOperator|rdfs:label"
 msgid "Hodge boundary operator"
@@ -20307,8 +20363,8 @@ msgid "Misscoped global-section constraint (region = whole base)"
 msgstr "Contrainte de section globale mal étendue (région = base entière)"
 
 msgctxt "https://blackcatinformatics.ca/math/SectionGluingConsistencyConstraint|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "Global-section gluing-consistency constraint (H¹ obstruction, executable)"
-msgstr "Contrainte de cohérence de recollement de sections globales (obstruction H¹, exécutable)"
+msgid "Global-section gluing-consistency constraint"
+msgstr "Contrainte de cohérence du recollement des sections globales"
 
 msgctxt "https://blackcatinformatics.ca/math/CollapsedMultiparameterFiltrationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Collapsed-multiparameter-filtration constraint (a stage must carry a multi-index)"
@@ -21899,8 +21955,8 @@ msgid "The first-cohomology (H¹) witness recording WHY a family of math:LocalSe
 msgstr "Le témoin de première cohomologie (H¹) qui consigne POURQUOI une famille de math:LocalSection d’un math:CellularSheaf peut ne pas se relever en une unique math:GlobalSection : la classe d’obstruction au recollement dont la non-annulation certifie que des données locales cohérentes ne s’assemblent pas en vérité globale. Elle nomme le faisceau qu’elle obstrue par math:obstructionOf. Ce n’est PAS une math:SheafRestrictionMap (elle ne transporte pas de données ; elle mesure l’échec des données transportées à s’accorder), PAS un simple désaccord local sur un recouvrement (un unique désaccord deux à deux est un cobord, pas nécessairement une classe de cohomologie), et PAS elle-même une section : c’est la raison cohomologique pour laquelle une section globale peut ne pas exister."
 
 msgctxt "https://blackcatinformatics.ca/math/RestrictionImage|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A reified entry of a math:SheafRestrictionMap's transport action: the declared exact-integer value the map sends ONE named source stalk value to, named through math:imageSourceValue and math:imageTargetValue. Cellular-sheaf gluing compatibility is restriction(sourceValue) = targetValue, not raw equality of the two endpoint stalk values — raw equality is the special case where the map is the identity (as for a math:ConstantSheaf); a non-identity restriction map (a sign flip, a scale, a projection) sends its source to a genuinely different target value, and math:SectionGluingConsistencyConstraint checks the section's declared target stalk value against THIS recorded image rather than against the raw source. A subclass of math:MathematicalObject reifying one input↦output pair of the map's action, exactly as math:CellIncidence reifies one signed boundary coefficient rather than inlining it. It is NOT the math:SheafRestrictionMap itself (a map may act on many source values; each gets its own image record) and NOT a math:SheafStalk (it records a TRANSPORTED value, not a stalk's own assignment). A restriction image missing its source or target value says nothing about the map's action and is ill-formed (math:IncompleteRestrictionImage)."
-msgstr "Une entrée réifiée de l’action de transport d’une math:SheafRestrictionMap : la valeur entière exacte déclarée vers laquelle l’application envoie UNE valeur de tige source nommée, nommées par math:imageSourceValue et math:imageTargetValue. La compatibilité de recollement d’un faisceau cellulaire est restriction(valeurSource) = valeurCible, et non l’égalité brute des deux valeurs de tige aux extrémités — l’égalité brute est le cas particulier où l’application est l’identité (comme pour un math:ConstantSheaf) ; une application de restriction non identité (un changement de signe, une mise à l’échelle, une projection) envoie sa source vers une valeur cible réellement différente, et math:SectionGluingConsistencyConstraint vérifie la valeur de tige cible déclarée de la section par rapport à CETTE image enregistrée plutôt que par rapport à la source brute. Une sous-classe de math:MathematicalObject qui réifie un couple entrée↦sortie de l’action de l’application, exactement comme math:CellIncidence réifie un coefficient de bord signé au lieu de l’incorporer. Ce n’est PAS la math:SheafRestrictionMap elle-même (une application peut agir sur de nombreuses valeurs sources ; chacune reçoit son propre enregistrement d’image) et PAS une math:SheafStalk (elle consigne une valeur TRANSPORTÉE, et non l’assignation propre d’une tige). Une image de restriction dépourvue de valeur source ou cible ne dit rien de l’action de l’application et est mal formée (math:IncompleteRestrictionImage)."
+msgid "A record of one exact-integer input and output pair of a math:SheafRestrictionMap. The map sends the value named by math:imageSourceValue to the value named by math:imageTargetValue. The two values support comparison of a section's assignments along that map."
+msgstr "Enregistrement d’un couple d’entrée et de sortie entières d’une math:SheafRestrictionMap. L’application envoie la valeur désignée par math:imageSourceValue sur celle que désigne math:imageTargetValue. Ces deux valeurs permettent de comparer les affectations d’une section le long de cette application."
 
 msgctxt "https://blackcatinformatics.ca/math/MultiparameterFiltration|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A filtration indexed by a POSET of dimension ≥ 2: a monotone family of substructures of an ambient object indexed not by a single real threshold ε but by a partially ordered parameter space (a distance × density grid, a scale × codensity plane), named through math:filtrationIndexPoset. A subclass of math:MathematicalObject. Its stages are the EXISTING math:FiltrationStage cells reached through the EXISTING math:hasFiltrationStage, but each stage carries a math:multiIndex — a math:Vector giving the stage's coordinates in the parameter poset — RATHER than the single real math:filtrationThreshold that a one-parameter math:Filtration's stages carry. It is NOT the analysis activity math:MultiparameterPersistence (rdfs:seeAlso) that ranges over it — that is a gmeow:Activity, this is the mathematical object it filters. It is NOT a single-parameter math:Filtration: a multiparameter filtration whose stages carry only a real math:filtrationThreshold and no math:multiIndex has collapsed to one parameter (math:CollapsedMultiparameterFiltration), and a declaration with two or more stages must exhibit a pair of coordinate positions with a fixed-coordinate witness in each direction (math:MultiparameterFunctionalDependenceConstraint). Carlsson–Zomorodian proved there is NO complete discrete invariant of multiparameter persistence (math:multiparameterInvariantBoundary), the principled reason it cannot be reduced to a family of one-parameter runs."
@@ -22031,20 +22087,20 @@ msgid "Relates a math:GluingObstruction to the math:CellularSheaf whose local-to
 msgstr "Relie une math:GluingObstruction au math:CellularSheaf dont elle obstrue le relèvement du local au global — le faisceau dont la classe d’obstruction habite le H¹. Domaine math:GluingObstruction, codomaine math:CellularSheaf (énoncé en prose). Le faisceau d’ancrage est constitutif : une obstruction ne nomme pas une cohomologie flottante mais le faisceau précis dont les sections peuvent ne pas se recoller ; une obstruction au recollement ne nommant aucun faisceau est mal formée (math:UnanchoredGluingObstruction)."
 
 msgctxt "https://blackcatinformatics.ca/math/stalkValue|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a math:SheafStalk to the exact integer value a math:GlobalSection of the sheaf assigns to it, carried as an xsd:integer so the gluing condition is checkable rather than asserted. Domain math:SheafStalk, range xsd:integer (stated in prose). For a sheaf carrying a single global section (the demonstrator case), applying the map's declared math:RestrictionImage to the value at a math:SheafRestrictionMap's source stalk must yield the value at its target stalk — restriction(sourceValue) = targetValue, of which raw source/target agreement is only the identity-map special case; a declared assignment whose transported value disagrees with the target witnesses the H¹ obstruction executably (math:SectionGluingInconsistency). It is NOT a general vector-valued stalk assignment (the exact-integer form is the executable case) and NOT a decimal approximation."
-msgstr "Relie une math:SheafStalk à la valeur entière exacte qu’une math:GlobalSection du faisceau lui assigne, portée comme xsd:integer afin que la condition de recollement soit vérifiable plutôt qu’affirmée. Domaine math:SheafStalk, codomaine xsd:integer (énoncé en prose). Pour un faisceau portant une unique section globale (le cas de démonstration), appliquer la math:RestrictionImage déclarée de l’application à la valeur sur la tige source d’une math:SheafRestrictionMap doit donner la valeur sur sa tige cible — restriction(valeurSource) = valeurCible, dont l’accord brut source/cible n’est que le cas particulier de l’application identité ; une assignation déclarée dont la valeur transportée diffère de la cible témoigne de l’obstruction H¹ de manière exécutable (math:SectionGluingInconsistency). Ce n’est PAS une assignation générale de tige à valeurs vectorielles (la forme entière exacte est le cas exécutable) et PAS une approximation décimale."
+msgid "Names the exact xsd:integer that a math:StalkAssignment records for its section and stalk."
+msgstr "Désigne le xsd:integer exact qu’une math:StalkAssignment enregistre pour sa section et sa fibre."
 
 msgctxt "https://blackcatinformatics.ca/math/restrictionImage|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a math:SheafRestrictionMap to one math:RestrictionImage record of its transport action — one declared (input, output) pair the map realizes. Domain math:SheafRestrictionMap, range math:RestrictionImage (stated in prose). A map may name several, one per source value actually exercised by a demonstrator; a map naming none glues vacuously (no source value it covers is ever checked against a target)."
-msgstr "Relie une math:SheafRestrictionMap à un enregistrement math:RestrictionImage de son action de transport — un couple (entrée, sortie) déclaré que l’application réalise. Domaine math:SheafRestrictionMap, codomaine math:RestrictionImage (énoncé en prose). Une application peut en nommer plusieurs, une par valeur source effectivement exercée par une démonstration ; une application n’en nommant aucune se recolle de façon vide (aucune valeur source qu’elle couvre n’est jamais vérifiée par rapport à une cible)."
+msgid "Relates a math:SheafRestrictionMap to one recorded input and output pair of its transport action. An assignment with no declared image supplies no comparison."
+msgstr "Relie une math:SheafRestrictionMap à un couple d’entrée et de sortie enregistré pour son action de transport. Une affectation sans image déclarée ne fournit aucune comparaison."
 
 msgctxt "https://blackcatinformatics.ca/math/imageSourceValue|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a math:RestrictionImage to the exact integer INPUT value of the recorded (input, output) pair — the source stalk value the math:SheafRestrictionMap's action is applied to. Domain math:RestrictionImage, range xsd:integer (stated in prose). Joined against a math:GlobalSection's math:stalkValue at the map's source stalk to select the matching recorded image; a restriction image naming none is ill-formed (math:IncompleteRestrictionImage)."
-msgstr "Relie une math:RestrictionImage à la valeur d’ENTRÉE entière exacte du couple (entrée, sortie) enregistré — la valeur de tige source à laquelle s’applique l’action de la math:SheafRestrictionMap. Domaine math:RestrictionImage, codomaine xsd:integer (énoncé en prose). Jointe à la math:stalkValue d’une math:GlobalSection sur la tige source de l’application pour sélectionner l’image enregistrée correspondante ; une image de restriction n’en nommant aucune est mal formée (math:IncompleteRestrictionImage)."
+msgid "Names the exact integer input of a math:RestrictionImage. The gluing check selects the image whose input is the value the section assigns to the source stalk."
+msgstr "Désigne l’entier exact en entrée d’une math:RestrictionImage. Le contrôle de recollement sélectionne l’image dont l’entrée est la valeur que la section affecte à la fibre source."
 
 msgctxt "https://blackcatinformatics.ca/math/imageTargetValue|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a math:RestrictionImage to the exact integer OUTPUT value of the recorded (input, output) pair — the value the math:SheafRestrictionMap's action sends its math:imageSourceValue to. Domain math:RestrictionImage, range xsd:integer (stated in prose). Compared against the math:GlobalSection's math:stalkValue at the map's target stalk; a mismatch is math:SectionGluingInconsistency. A restriction image naming none is ill-formed (math:IncompleteRestrictionImage)."
-msgstr "Relie une math:RestrictionImage à la valeur de SORTIE entière exacte du couple (entrée, sortie) enregistré — la valeur vers laquelle l’action de la math:SheafRestrictionMap envoie sa math:imageSourceValue. Domaine math:RestrictionImage, codomaine xsd:integer (énoncé en prose). Comparée à la math:stalkValue de la math:GlobalSection sur la tige cible de l’application ; un désaccord est une math:SectionGluingInconsistency. Une image de restriction n’en nommant aucune est mal formée (math:IncompleteRestrictionImage)."
+msgid "Names the exact integer output of a math:RestrictionImage. The gluing check compares it with the integer that the same section assigns to the target stalk."
+msgstr "Désigne l’entier exact en sortie d’une math:RestrictionImage. Le contrôle de recollement le compare à l’entier que la même section affecte à la fibre cible."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexPoset|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a math:MultiparameterFiltration to the partially ordered PARAMETER SPACE its stages are indexed by — the poset of dimension ≥ 2 (a distance × density grid, a scale × codensity plane) whose points the math:multiIndex tuples name. Domain math:MultiparameterFiltration, range math:MathematicalObject (the parameter poset, stated in prose). It is what makes a multiparameter filtration more than a bag of one-parameter runs: the index is a genuine poset, not a single real line. A multiparameter filtration naming no index poset is ill-formed (math:IncompleteMultiparameterFiltration)."
@@ -22143,8 +22199,8 @@ msgid "The failure raised when a math:GlobalSection's math:sectionRegion is a PR
 msgstr "L’échec signalé lorsque la math:sectionRegion d’une math:GlobalSection est un sous-complexe PROPRE plutôt que la math:sheafBaseComplex ENTIÈRE de son math:overSheaf — une section typée globale mais d’étendue locale. Une section globale est par définition sur la base ENTIÈRE ; une section dont la région déclarée diffère de la base confond la lecture globale H⁰ avec une donnée locale et est mal formée. Appliqué par la logic:Constraint d’égalité entre nœuds math:MisscopedSectionConstraint (la région doit égaler la base), abaissée en une contrainte SHACL sh:sparql. Ce n’est PAS math:IncompleteGlobalSection (qui est la porte de cadre manquant) — ici la région est présente mais erronée."
 
 msgctxt "https://blackcatinformatics.ca/math/SectionGluingInconsistency|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The failure raised when a declared math:GlobalSection does NOT restrict consistently along a math:SheafRestrictionMap of its sheaf: applying the map's declared math:RestrictionImage to the value its source stalk carries yields a value that DISAGREES with the exact integer math:stalkValue the section assigns to the target stalk, so the local data do not glue and the claimed global section is a fiction. Presence of a global section is insufficient — the gluing condition restriction(sourceValue) = targetValue is the real hazard (raw source/target equality is only the identity-map special case), and this failure makes the H¹ obstruction executable. Enforced per-restriction-map (not by aggregation) by the cross-node equality logic:Constraint math:SectionGluingConsistencyConstraint, lowered to a SHACL sh:sparql constraint. It is NOT math:MisscopedSection (a scope error) — here the scope is right but the transported values fail to agree."
-msgstr "L’échec signalé lorsqu’une math:GlobalSection déclarée NE se restreint PAS de façon cohérente le long d’une math:SheafRestrictionMap de son faisceau : appliquer la math:RestrictionImage déclarée de l’application à la valeur que porte sa tige source donne une valeur qui est EN DÉSACCORD avec la math:stalkValue entière exacte que la section assigne à la tige cible, de sorte que les données locales ne se recollent pas et que la prétendue section globale est une fiction. La présence d’une section globale est insuffisante — la condition de recollement restriction(valeurSource) = valeurCible est le véritable danger (l’égalité brute source/cible n’est que le cas particulier de l’application identité), et cet échec rend exécutable l’obstruction H¹. Appliqué application de restriction par application de restriction (non par agrégation) par la logic:Constraint d’égalité entre nœuds math:SectionGluingConsistencyConstraint, abaissée en une contrainte SHACL sh:sparql. Ce n’est PAS math:MisscopedSection (une erreur de portée) — ici la portée est juste mais les valeurs transportées ne concordent pas."
+msgid "The failure raised when the declared restriction image of a global section's source-stalk assignment disagrees with that same section's target-stalk assignment."
+msgstr "Défaillance signalée quand l’image de restriction déclarée de l’affectation à la fibre source d’une section globale diffère de l’affectation à la fibre cible de cette même section."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteRestrictionImage|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The failure raised when a math:RestrictionImage lacks its math:imageSourceValue or its math:imageTargetValue: a reified map-application record naming no input or no output value says nothing about the math:SheafRestrictionMap's transport action and cannot ground a gluing check. Both are constitutive — a restriction image is exactly the pair (input, output) the map realizes for one declared source value."
@@ -22307,8 +22363,8 @@ msgid "A closed-world integrity constraint enforcing that a math:GlobalSection i
 msgstr "Une contrainte d’intégrité en monde clos qui impose qu’une math:GlobalSection soit étendue à la base ENTIÈRE : pour une section globale de math:overSheaf S, de math:sheafBaseComplex(S) = B et de math:sectionRegion R, la région R doit égaler la base B. Une section globale dont la région est un sous-complexe propre R ≠ B confond la lecture globale H⁰ avec une donnée locale et est mal formée (math:MisscopedSection). Le cas de cadre manquant (aucune région) est le cadre déclaratif distinct math:IncompleteGlobalSection ; cette contrainte est la moitié de portée erronée, région présente."
 
 msgctxt "https://blackcatinformatics.ca/math/SectionGluingConsistencyConstraint|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A closed-world integrity constraint making the H¹ gluing obstruction executable: a math:GlobalSection with math:overSheaf S must, along every math:SheafRestrictionMap r of S with source stalk ss (math:sourceObject) and target stalk ts (math:targetObject), have r's declared math:RestrictionImage of the section's exact integer math:stalkValue vs at ss agree with the section's math:stalkValue vt at ts — the general gluing condition restriction(vs) = vt (vimg = vt), APPLYING the map's action rather than comparing vs and vt raw (raw equality is only the identity/constant-transport special case, e.g. a math:ConstantSheaf). A per-restriction-map equality (never an aggregation): a single map whose declared image of the source value disagrees with the declared target value witnesses that consistent-looking local data fail to glue into a global truth (math:SectionGluingInconsistency), the executable reading of the first sheaf cohomology math:GluingObstruction. A section declaring no stalk values, or a map declaring no math:RestrictionImage matching the exact source value assigned, glues vacuously. Modelled on math:BoundaryCoboundaryAdjunctionConstraint (a cross-node sign/value equality), not on an aggregation like math:GeneralBoundarySquareZeroConstraint."
-msgstr "Une contrainte d’intégrité en monde clos qui rend exécutable l’obstruction de recollement H¹ : une math:GlobalSection de math:overSheaf S doit, le long de toute math:SheafRestrictionMap r de S de tige source ss (math:sourceObject) et de tige cible ts (math:targetObject), faire concorder la math:RestrictionImage déclarée de r appliquée à la math:stalkValue entière exacte vs de la section en ss avec la math:stalkValue vt de la section en ts — la condition générale de recollement restriction(vs) = vt (vimg = vt), en APPLIQUANT l’action de l’application plutôt qu’en comparant vs et vt bruts (l’égalité brute n’est que le cas particulier de transport identité ou constant, par exemple une math:ConstantSheaf). Une égalité par application de restriction (jamais une agrégation) : une seule application dont l’image déclarée de la valeur source diffère de la valeur cible déclarée témoigne que des données locales d’apparence cohérente ne se recollent pas en une vérité globale (math:SectionGluingInconsistency), la lecture exécutable de la première cohomologie de faisceau math:GluingObstruction. Une section ne déclarant aucune valeur de tige, ou une application ne déclarant aucune math:RestrictionImage correspondant à la valeur source exacte assignée, se recolle trivialement. Modélisée sur math:BoundaryCoboundaryAdjunctionConstraint (une égalité de signe ou de valeur entre nœuds), non sur une agrégation comme math:GeneralBoundarySquareZeroConstraint."
+msgid "Checks each declared restriction image against the source and target values assigned by the same math:GlobalSection. If the image carries that section's source assignment to a different value from its target assignment, the check raises math:SectionGluingInconsistency. A comparison requires both assignments and a restriction image for the source value."
+msgstr "Compare chaque image de restriction déclarée aux valeurs source et cible affectées par la même math:GlobalSection. Si l’image envoie l’affectation source de cette section sur une valeur différente de son affectation cible, le contrôle signale math:SectionGluingInconsistency. Une comparaison exige les deux affectations et une image de restriction pour la valeur source."
 
 msgctxt "https://blackcatinformatics.ca/math/CollapsedMultiparameterFiltrationConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint enforcing non-collapse of a math:MultiparameterFiltration: for every multiparameter filtration that already has at least one math:hasFiltrationStage, there MUST exist a math:hasFiltrationStage whose math:multiIndex names a tuple in the parameter poset. A filtration whose stages carry only a single real math:filtrationThreshold and no math:multiIndex has collapsed to the one-parameter case (math:CollapsedMultiparameterFiltration). A positive existential consequent modelled on math:BoundarySquareZeroConstraint; the missing-frame case (no poset, no stage) is math:IncompleteMultiparameterFiltration. This constraint only applies once at least one stage exists; a filtration with zero stages is exclusively covered by math:IncompleteMultiparameterFiltration — the guard's own stage-existence conjunct keeps this constraint from vacuously double-firing on a zero-stage filtration."
@@ -25707,8 +25763,8 @@ msgid "A global section of a cellular sheaf over a cell complex names that sheaf
 msgstr "Une section globale d'un faisceau cellulaire sur un complexe cellulaire nomme ce faisceau comme porteur et le complexe comme région. Une section qui nomme un faisceau sans région isole math:IncompleteGlobalSection."
 
 msgctxt "https://blackcatinformatics.ca/math/LocalSection|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The frame requires exactly one carrier sheaf and at least one section region. It applies only to the local-section subclass, not to the general sheaf section, whose instances also serve as Hodge signals."
-msgstr "Le cadre exige exactement un faisceau porteur et au moins une région de section. Il ne s'applique qu'à la sous-classe des sections locales, non à la section de faisceau générale, dont les instances servent aussi de signaux de Hodge."
+msgid "A local section declares exactly one carrier sheaf and at least one section region."
+msgstr "Une section locale déclare exactement un faisceau porteur et au moins une région de section."
 
 msgctxt "https://blackcatinformatics.ca/math/LocalSection|http://www.w3.org/2004/02/skos/core#example"
 msgid "A local section over a declared cellular sheaf that covers a subcomplex names the sheaf and the region. A local section with no carrier sheaf isolates math:IncompleteSheafSection."

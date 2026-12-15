@@ -322,6 +322,13 @@ declares = [
 resolves = { "https://blackcatinformatics.ca/gmeow/confidence" = "https://blackcatinformatics.ca/gmeow/slices/provenance" }
 
 [[document]]
+path = "docs/schema-projections.md"
+imports = [
+    "https://blackcatinformatics.ca/gmeow/slices/email",
+]
+declares = []
+
+[[document]]
 path = "docs/temporal-queries.md"
 imports = [
     "https://blackcatinformatics.ca/gmeow/slices/events",

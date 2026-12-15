@@ -35,7 +35,9 @@ const CODEC: &str = "gmeow-slice-spec-verdict-json-v3";
 const TASK_CODEC: &str = "gmeow-slice-spec-task-verdict-json-v2";
 const VERDICT_SCHEMA_VERSION: u32 = 4;
 const TASK_VERDICT_SCHEMA_VERSION: u32 = 2;
+mod authored_paths;
 mod verdict_json;
+pub use authored_paths::check_authored_source_paths;
 static WORKER_SNAPSHOT_SEQUENCE: AtomicU64 = AtomicU64::new(0);
 
 /// Deterministic census carried by the authenticated all-specs verdict.
@@ -442,23 +444,25 @@ fn competency_sources(
             .chain(&cq.import_files)
             .map(|file| slice_dir.join(file));
         for input in queries.chain(data) {
-            let selected = input.canonicalize().map_err(|error| {
-                fail(format!(
-                    "resolve selected competency input {} for <{}>: {error}",
-                    input.display(),
-                    cq.iri
-                ))
-            })?;
-            if !selected.starts_with(repo_root) || !selected.is_file() {
-                return Err(fail(format!(
-                    "{} is not a file within the selected repository",
-                    input.display()
-                )));
-            }
+            let selected = resolve_source_input(repo_root, &input)
+                .map_err(|error| error.with_context(format!("competency question <{}>", cq.iri)))?;
             inputs.push(selected);
         }
     }
     Ok(inputs)
+}
+
+fn resolve_source_input(repo_root: &Path, input: &Path) -> Result<PathBuf> {
+    let selected = input.canonicalize().map_err(|error| {
+        Diag::from(error).with_context(format!("resolve selected input {}", input.display()))
+    })?;
+    if !selected.starts_with(repo_root) || !selected.is_file() {
+        return Err(fail(format!(
+            "{} is not a regular file within the selected repository",
+            input.display()
+        )));
+    }
+    Ok(selected)
 }
 
 fn repository_inputs(repo_root: &Path) -> Result<Vec<ActionInput>> {
@@ -1112,8 +1116,8 @@ fn worker_command(
 
 const MANIFEST_COUNT: usize = 3;
 
-fn validate_flagship_manifests(repo_root: &Path) -> Result<Vec<gmeow_logic::flagship::Receipt>> {
-    let manifests: [(&str, [&str; 5]); MANIFEST_COUNT] = [
+fn flagship_manifests() -> [(&'static str, [&'static str; 5]); MANIFEST_COUNT] {
+    [
         (
             "lang",
             [
@@ -1138,10 +1142,12 @@ fn validate_flagship_manifests(repo_root: &Path) -> Result<Vec<gmeow_logic::flag
                 "https://blackcatinformatics.ca/gmeow/examples/math/acceptance/aiSelfStructure",
             ],
         ),
-    ];
+    ]
+}
 
+fn validate_flagship_manifests(repo_root: &Path) -> Result<Vec<gmeow_logic::flagship::Receipt>> {
     let mut receipts = Vec::new();
-    for (slice, canonical) in manifests {
+    for (slice, canonical) in flagship_manifests() {
         let slice_dir = repo_root.join("slices/grounding").join(slice);
         receipts.extend(
             crate::flagship::validate_flagship_manifest(&slice_dir, &canonical)
@@ -1151,20 +1157,23 @@ fn validate_flagship_manifests(repo_root: &Path) -> Result<Vec<gmeow_logic::flag
     Ok(receipts)
 }
 
-fn discover_specs(repo_root: &Path) -> Result<Vec<SpecTask>> {
+fn slice_test_sources(repo_root: &Path) -> Result<Vec<PathBuf>> {
     let slices = repo_root.join("slices");
     let mut paths = Vec::new();
     collect_matching(&slices, &mut paths, &|relative| {
         relative
             .parent()
             .is_some_and(|parent| parent.file_name().is_some_and(|name| name == "tests"))
-            && matches!(
-                relative.file_name().and_then(OsStr::to_str),
-                Some("competency.ttl" | "structural.ttl" | "example-conformance.ttl")
-            )
+            && relative
+                .extension()
+                .is_some_and(|extension| extension == "ttl")
     })?;
     paths.sort();
-    let tasks = paths
+    Ok(paths)
+}
+
+fn discover_specs(repo_root: &Path) -> Result<Vec<SpecTask>> {
+    let tasks = slice_test_sources(repo_root)?
         .into_iter()
         .filter_map(|path| {
             let kind = match path.file_name().and_then(OsStr::to_str)? {

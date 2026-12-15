@@ -13,6 +13,7 @@ use crate::ir::AtomicTerm;
 use std::collections::HashSet;
 
 use purrdf::{RdfDatasetBuilder, RdfLiteral, SerializeGraph, serialize_dataset};
+use purrdf_hash::fixed::FixedState;
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -38,7 +39,8 @@ fn logic(local: &str) -> String {
 
 /// Lower only the canonical top and bottom classes at an OWL class position.
 /// The same IRIs in individual, property, annotation or data roles retain their identity.
-fn owl_class_iri(iri: &str) -> &str {
+#[must_use]
+pub fn owl_class_iri(iri: &str) -> &str {
     match iri {
         gmeow_ns::LOGIC_THING | gmeow_ns::LOGIC_NOTHING => gmeow_ns::to_owl_view(iri),
         _ => iri,
@@ -94,10 +96,10 @@ fn facet_value_iri(value: &str) -> String {
 // Projection-side mapping tables (the authoritative logic: → OWL/gUFO maps)
 // --------------------------------------------------------------------------- //
 
-/// logic: sort IRI → gUFO class IRI (the 37 faithful down-projection targets).
-fn gufo_for_sort(obj: &str) -> Option<String> {
+/// Map a canonical sort to the local name of its gUFO type.
+fn gufo_for_sort(obj: &str) -> Option<&'static str> {
     let local = obj.strip_prefix(LOGIC_NS)?;
-    let g = match local {
+    Some(match local {
         "Kind" => "Kind",
         "SubKind" => "SubKind",
         "Phase" => "Phase",
@@ -137,8 +139,84 @@ fn gufo_for_sort(obj: &str) -> Option<String> {
         "SemiRigidType" => "SemiRigidType",
         "NonRigidType" => "NonRigidType",
         _ => return None,
-    };
-    Some(format!("{GUFO_NS}{g}"))
+    })
+}
+
+fn asserted_classes(program: &LogicProgram) -> HashSet<&str, FixedState> {
+    program
+        .axioms
+        .iter()
+        .filter(|axiom| {
+            axiom.predicate == RDF_TYPE
+                && axiom.obj.as_iri() == Some(gmeow_ns::LOGIC_CLASS)
+                && axiom.node_kind != NodeKind::Annotation
+                && !axiom.negated
+                && !is_modal_or_scoped(axiom)
+        })
+        .map(|axiom| axiom.subject.as_str())
+        .collect()
+}
+
+/// Select the gUFO type and whether the canonical typing gives the subject a
+/// class role. Instance membership can coexist with a separate class declaration.
+fn gufo_subject_role(sort: &str, class_declared: bool) -> (&str, bool) {
+    match sort {
+        "EventType" if !class_declared => ("Event", false),
+        "SituationType" if !class_declared => ("Situation", false),
+        "Kind"
+        | "SubKind"
+        | "Phase"
+        | "Role"
+        | "Category"
+        | "Mixin"
+        | "RoleMixin"
+        | "PhaseMixin"
+        | "EndurantType"
+        | "AbstractIndividualType"
+        | "ConcreteIndividualType"
+        | "Sortal"
+        | "NonSortal"
+        | "RigidType"
+        | "AntiRigidType"
+        | "SemiRigidType"
+        | "NonRigidType" => (sort, true),
+        _ => (sort, class_declared),
+    }
+}
+
+fn admit_gufo_typing(
+    axiom: &LogicAxiom,
+    drops: &mut Vec<String>,
+    attributed: &mut BTreeMap<String, String>,
+) -> bool {
+    if !axiom.negated && !is_modal_or_scoped(axiom) {
+        return true;
+    }
+    let note = format!(
+        "contextual or negated typing on <{}> is outside the flat gUFO projection",
+        axiom.subject
+    );
+    if let Some(source) = super::gmeow_term(&axiom.subject) {
+        attributed.insert(note.clone(), source);
+    }
+    drops.push(note);
+    false
+}
+
+fn emit_owl_gufo_type(
+    sink: &mut TripleSink,
+    subject: &str,
+    gufo_type: &str,
+    declared_classes: &HashSet<&str, FixedState>,
+) -> gmeow_errors::Result<()> {
+    let (local, is_class) = gufo_subject_role(gufo_type, declared_classes.contains(subject));
+    let gufo_iri = format!("{GUFO_NS}{local}");
+    if is_class {
+        let class = owl_class_iri(subject);
+        sink.add_iri(class, RDF_TYPE, &gufo_iri)?;
+        return sink.add_iri(class, RDF_TYPE, &owl("Class"));
+    }
+    sink.add_iri(subject, RDF_TYPE, &gufo_iri)
 }
 
 /// logic: structural predicate IRI → OWL/RDFS predicate IRI.
@@ -1091,6 +1169,7 @@ pub fn project_owl_dl_dataset(
     loss: &mut crate::loss_ledger::LossLedger,
 ) -> gmeow_errors::Result<RdfProjectionResult> {
     let mut g = TripleSink::default();
+    let declared_classes = asserted_classes(program);
     let mut actual_drops: Vec<String> = Vec::new();
     // Per-drop attribution to a DOCUMENTED gmeow: source term (by exact note string).
     let mut attributed: std::collections::BTreeMap<String, String> =
@@ -1168,9 +1247,9 @@ pub fn project_owl_dl_dataset(
                 continue;
             }
             if let Some(gufo_type) = obj.as_iri().and_then(gufo_for_sort) {
-                let class = owl_class_iri(&axiom.subject);
-                g.add_iri(class, RDF_TYPE, &gufo_type)?;
-                g.add_iri(class, RDF_TYPE, &owl("Class"))?;
+                if admit_gufo_typing(axiom, &mut actual_drops, &mut attributed) {
+                    emit_owl_gufo_type(&mut g, &axiom.subject, gufo_type, &declared_classes)?;
+                }
                 continue;
             }
             if let Some(owl_char) = obj.as_iri().and_then(owl_for_char) {
@@ -1330,6 +1409,7 @@ pub fn project_owl_el_dataset(
     loss: &mut crate::loss_ledger::LossLedger,
 ) -> gmeow_errors::Result<RdfProjectionResult> {
     let mut g = TripleSink::default();
+    let declared_classes = asserted_classes(program);
     let mut actual_drops: Vec<String> = Vec::new();
     let mut attributed: std::collections::BTreeMap<String, String> =
         std::collections::BTreeMap::new();
@@ -1451,9 +1531,9 @@ pub fn project_owl_el_dataset(
                 continue;
             }
             if let Some(gufo_type) = obj.as_iri().and_then(gufo_for_sort) {
-                let class = owl_class_iri(&axiom.subject);
-                g.add_iri(class, RDF_TYPE, &gufo_type)?;
-                g.add_iri(class, RDF_TYPE, &owl("Class"))?;
+                if admit_gufo_typing(axiom, &mut actual_drops, &mut attributed) {
+                    emit_owl_gufo_type(&mut g, &axiom.subject, gufo_type, &declared_classes)?;
+                }
                 continue;
             }
             if obj.as_iri().is_some_and(is_el_safe_char) {
@@ -1590,6 +1670,7 @@ pub fn project_gufo_dataset(
     loss: &mut crate::loss_ledger::LossLedger,
 ) -> gmeow_errors::Result<RdfProjectionResult> {
     let mut g = TripleSink::default();
+    let declared_classes = asserted_classes(program);
     let mut actual_drops: Vec<String> = Vec::new();
     let mut attributed: std::collections::BTreeMap<String, String> =
         std::collections::BTreeMap::new();
@@ -1605,7 +1686,13 @@ pub fn project_gufo_dataset(
         let obj = &axiom.obj;
         if pred == RDF_TYPE {
             if let Some(gufo_type) = obj.as_iri().and_then(gufo_for_sort) {
-                g.add_iri(&axiom.subject, RDF_TYPE, &gufo_type)?;
+                if admit_gufo_typing(axiom, &mut actual_drops, &mut attributed) {
+                    let (local, _) = gufo_subject_role(
+                        gufo_type,
+                        declared_classes.contains(axiom.subject.as_str()),
+                    );
+                    g.add_iri(&axiom.subject, RDF_TYPE, &format!("{GUFO_NS}{local}"))?;
+                }
                 continue;
             }
             if let Some(local) = obj.as_iri().and_then(|iri| iri.strip_prefix(LOGIC_NS)) {

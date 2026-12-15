@@ -1818,13 +1818,69 @@ msgctxt "https://blackcatinformatics.ca/math/CellularSheaf|skos:definition"
 msgid "A sheaf on a cell complex assigning a stalk to each cell and a compatible restriction map to each face relation. Unlike a constant sheaf, its stalks and restriction maps may differ from cell to cell, and it is not merely the underlying cell complex, which carries no stalk data."
 msgstr "胞腔复形上的层，为每个胞腔赋予茎，并为每个面关系赋予兼容的限制映射。与常值层不同，其茎和限制映射可以随胞腔而异；它也不只是底层胞腔复形，因为后者不携带茎数据。"
 
+msgctxt "https://blackcatinformatics.ca/math/SheafStalk|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:SheafStalk for the local value space. Record an integer chosen by one section on a math:StalkAssignment."
+msgstr "使用 math:SheafStalk 表示局部取值空间。截面选择的整数记录在 math:StalkAssignment 中。"
+
+msgctxt "https://blackcatinformatics.ca/math/SheafStalk|http://www.w3.org/2004/02/skos/core#example"
+msgid "The stalk over a vertex of a cellular sheaf admits integer values. Two sections of that sheaf can assign different integers to the same vertex stalk through their own assignment records."
+msgstr "胞腔层在一个顶点处的茎允许整数值。该层的两个截面可通过各自的赋值记录为同一个顶点茎赋予不同整数。"
+
+msgctxt "https://blackcatinformatics.ca/math/SheafSection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:overSheaf to name the carrier and math:sectionRegion to name the region. Link each disclosed integer-valued assignment through math:sectionAssignment."
+msgstr "使用 math:overSheaf 指定载体层，使用 math:sectionRegion 指定区域。通过 math:sectionAssignment 链接每条已声明的整数赋值。"
+
+msgctxt "https://blackcatinformatics.ca/math/SheafSection|http://www.w3.org/2004/02/skos/core#example"
+msgid "A section over a vertex and an incident edge assigns 3 to the vertex stalk and 6 to the edge stalk. The restriction map sends 3 to 6, so those assignments agree along the incidence."
+msgstr "一个截面定义在顶点及与其关联的边上，将 3 赋给顶点茎，将 6 赋给边茎。限制映射将 3 映为 6，因此这些赋值沿关联相容。"
+
+msgctxt "https://blackcatinformatics.ca/math/StalkAssignment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Stalk Assignment"
+msgstr "茎赋值"
+
+msgctxt "https://blackcatinformatics.ca/math/StalkAssignment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A record of the exact integer value a section assigns to one stalk. The section names the record through math:sectionAssignment. The record names its stalk through math:assignedStalk and its value through math:stalkValue."
+msgstr "记录截面赋给单个茎的精确整数。截面通过 math:sectionAssignment 指定该记录。记录通过 math:assignedStalk 指定茎，通过 math:stalkValue 指定值。"
+
+msgctxt "https://blackcatinformatics.ca/math/sectionAssignment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "section assignment"
+msgstr "截面赋值"
+
+msgctxt "https://blackcatinformatics.ca/math/sectionAssignment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a section to a disclosed integer assignment at one of its stalks."
+msgstr "将截面关联到其某个茎上的一条已声明整数赋值。"
+
+msgctxt "https://blackcatinformatics.ca/math/assignedStalk|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assigned stalk"
+msgstr "赋值所在的茎"
+
+msgctxt "https://blackcatinformatics.ca/math/assignedStalk|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the stalk at which a math:StalkAssignment records a section's value."
+msgstr "指定 math:StalkAssignment 为截面记录其值的茎。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedStalkAssignment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Malformed Stalk Assignment"
+msgstr "格式错误的茎赋值"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedStalkAssignment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure raised when an assignment lacks a single stalk or exact integer, or when a section declares different integers for the same stalk."
+msgstr "当一条赋值没有指定唯一的茎或精确整数，或当一个截面为同一个茎声明不同整数时报告的错误。"
+
+msgctxt "https://blackcatinformatics.ca/math/StalkAssignmentConsistencyConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stalk assignment consistency constraint"
+msgstr "茎赋值一致性约束"
+
+msgctxt "https://blackcatinformatics.ca/math/StalkAssignmentConsistencyConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The integer assignments of one section agree at every stalk they share."
+msgstr "同一截面在其赋值记录共同指向的每个茎上给出相同的整数。"
+
 msgctxt "https://blackcatinformatics.ca/math/SheafStalk|rdfs:label"
 msgid "Sheaf Stalk"
 msgstr "层茎"
 
 msgctxt "https://blackcatinformatics.ca/math/SheafStalk|skos:definition"
-msgid "The local value object assigned by a sheaf to a point or cell of its base space."
-msgstr "层赋予其基空间某个点或胞腔的局部值对象。"
+msgid "The local space of possible values that a sheaf assigns to a point or cell of its base."
+msgstr "层为其底空间中的一个点或胞腔配备的局部取值空间。"
 
 msgctxt "https://blackcatinformatics.ca/math/SheafRestrictionMap|rdfs:label"
 msgid "Restriction Map"
@@ -1839,8 +1895,8 @@ msgid "Sheaf Section"
 msgstr "层截面"
 
 msgctxt "https://blackcatinformatics.ca/math/SheafSection|skos:definition"
-msgid "A compatible assignment of local stalk values over a region of a sheaf's base space."
-msgstr "在层的基空间某一区域上对局部茎值的兼容赋值。"
+msgid "A compatible assignment of values to the stalks over a region of a sheaf's base space."
+msgstr "在层的底空间某一区域上，对各茎给出的一组相容赋值。"
 
 msgctxt "https://blackcatinformatics.ca/math/SheafCohomology|rdfs:label"
 msgid "Sheaf Cohomology"
@@ -2135,8 +2191,8 @@ msgid "over sheaf"
 msgstr "在层上"
 
 msgctxt "https://blackcatinformatics.ca/math/overSheaf|skos:definition"
-msgid "Relates a Hodge decomposition to the cellular sheaf whose sheaf Laplacian and coboundary maps define its exact, coexact, and harmonic subspaces. Domain math:HodgeDecomposition, range math:CellularSheaf (stated in prose). The carrier is part of the decomposition's frame, never implicit; a decomposition missing it is ill-formed (math:IncompleteHodgeDecomposition)."
-msgstr "将霍奇分解关联到其所在的胞腔层，该层的层拉普拉斯算子与上边缘映射定义其恰当、余恰当与调和子空间。定义域 math:HodgeDecomposition，值域 math:CellularSheaf（以散文陈述）。该载体是分解框架的组成部分，绝非隐式；缺少它的分解是不良构成的（math:IncompleteHodgeDecomposition）。"
+msgid "Names the math:CellularSheaf that carries a math:SheafSection or supplies the sheaf operators for a math:HodgeDecomposition."
+msgstr "指定承载 math:SheafSection 的 math:CellularSheaf，或为 math:HodgeDecomposition 提供层算子的 math:CellularSheaf。"
 
 msgctxt "https://blackcatinformatics.ca/math/hodgeBoundaryOperator|rdfs:label"
 msgid "Hodge boundary operator"
@@ -20307,8 +20363,8 @@ msgid "Misscoped global-section constraint (region = whole base)"
 msgstr "范围错误的整体截面约束（区域 = 整个基空间）"
 
 msgctxt "https://blackcatinformatics.ca/math/SectionGluingConsistencyConstraint|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "Global-section gluing-consistency constraint (H¹ obstruction, executable)"
-msgstr "整体截面黏合一致性约束（H¹ 障碍，可执行）"
+msgid "Global-section gluing-consistency constraint"
+msgstr "整体截面黏合一致性约束"
 
 msgctxt "https://blackcatinformatics.ca/math/CollapsedMultiparameterFiltrationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Collapsed-multiparameter-filtration constraint (a stage must carry a multi-index)"
@@ -21899,8 +21955,8 @@ msgid "The first-cohomology (H¹) witness recording WHY a family of math:LocalSe
 msgstr "一次上同调（H¹）见证，记录为什么 math:CellularSheaf 的一族 math:LocalSection 可能无法提升为单个 math:GlobalSection：黏合障碍类，其非零性证明一致的局部数据并不能装配成全局真理。它通过 math:obstructionOf 指明其所阻碍的层。它不是 math:SheafRestrictionMap（它不传输数据；它度量被传输数据未能一致的失败），不是某一个重叠上的单纯局部分歧（单个两两失配是上边界，不一定是上同调类），其本身也不是截面——它是整体截面可能不存在的上同调缘由。"
 
 msgctxt "https://blackcatinformatics.ca/math/RestrictionImage|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A reified entry of a math:SheafRestrictionMap's transport action: the declared exact-integer value the map sends ONE named source stalk value to, named through math:imageSourceValue and math:imageTargetValue. Cellular-sheaf gluing compatibility is restriction(sourceValue) = targetValue, not raw equality of the two endpoint stalk values — raw equality is the special case where the map is the identity (as for a math:ConstantSheaf); a non-identity restriction map (a sign flip, a scale, a projection) sends its source to a genuinely different target value, and math:SectionGluingConsistencyConstraint checks the section's declared target stalk value against THIS recorded image rather than against the raw source. A subclass of math:MathematicalObject reifying one input↦output pair of the map's action, exactly as math:CellIncidence reifies one signed boundary coefficient rather than inlining it. It is NOT the math:SheafRestrictionMap itself (a map may act on many source values; each gets its own image record) and NOT a math:SheafStalk (it records a TRANSPORTED value, not a stalk's own assignment). A restriction image missing its source or target value says nothing about the map's action and is ill-formed (math:IncompleteRestrictionImage)."
-msgstr "math:SheafRestrictionMap 的传输作用的一个被具体化的条目：该映射把某一个指明的源茎值送往的、所声明的精确整数值，通过 math:imageSourceValue 与 math:imageTargetValue 指明。胞腔层的黏合相容性是 restriction(源值) = 目标值，而不是两个端点茎值的原始相等——原始相等是映射为恒等映射时的特例（如 math:ConstantSheaf）；非恒等的限制映射（变号、缩放、投影）把其源送往真正不同的目标值，而 math:SectionGluingConsistencyConstraint 是将截面所声明的目标茎值与这一已记录的像相核对，而不是与原始源相核对。它是 math:MathematicalObject 的子类，具体化映射作用的一个输入↦输出对，正如 math:CellIncidence 具体化一个带符号边界系数而不是将其内联。它不是 math:SheafRestrictionMap 本身（一个映射可作用于许多源值；每个都有自己的像记录），也不是 math:SheafStalk（它记录的是被传输的值，而非茎自身的指派）。缺少源值或目标值的限制像对映射的作用没有任何说明，是不良构的（math:IncompleteRestrictionImage）。"
+msgid "A record of one exact-integer input and output pair of a math:SheafRestrictionMap. The map sends the value named by math:imageSourceValue to the value named by math:imageTargetValue. The two values support comparison of a section's assignments along that map."
+msgstr "一条 math:SheafRestrictionMap 的精确整数输入与输出对的记录。映射将 math:imageSourceValue 指定的值映为 math:imageTargetValue 指定的值。可用这两个值沿该映射比较同一截面的赋值。"
 
 msgctxt "https://blackcatinformatics.ca/math/MultiparameterFiltration|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A filtration indexed by a POSET of dimension ≥ 2: a monotone family of substructures of an ambient object indexed not by a single real threshold ε but by a partially ordered parameter space (a distance × density grid, a scale × codensity plane), named through math:filtrationIndexPoset. A subclass of math:MathematicalObject. Its stages are the EXISTING math:FiltrationStage cells reached through the EXISTING math:hasFiltrationStage, but each stage carries a math:multiIndex — a math:Vector giving the stage's coordinates in the parameter poset — RATHER than the single real math:filtrationThreshold that a one-parameter math:Filtration's stages carry. It is NOT the analysis activity math:MultiparameterPersistence (rdfs:seeAlso) that ranges over it — that is a gmeow:Activity, this is the mathematical object it filters. It is NOT a single-parameter math:Filtration: a multiparameter filtration whose stages carry only a real math:filtrationThreshold and no math:multiIndex has collapsed to one parameter (math:CollapsedMultiparameterFiltration), and a declaration with two or more stages must exhibit a pair of coordinate positions with a fixed-coordinate witness in each direction (math:MultiparameterFunctionalDependenceConstraint). Carlsson–Zomorodian proved there is NO complete discrete invariant of multiparameter persistence (math:multiparameterInvariantBoundary), the principled reason it cannot be reduced to a family of one-parameter runs."
@@ -22031,20 +22087,20 @@ msgid "Relates a math:GluingObstruction to the math:CellularSheaf whose local-to
 msgstr "将 math:GluingObstruction 关联到其局部到整体的提升受其阻碍的 math:CellularSheaf——障碍类所居于其 H¹ 中的层。定义域为 math:GluingObstruction，值域为 math:CellularSheaf（以行文陈述）。锚定层是构成性的：障碍所指明的不是游离的上同调，而是其截面可能无法黏合的那个特定的层；未指明任何层的黏合障碍是不良构的（math:UnanchoredGluingObstruction）。"
 
 msgctxt "https://blackcatinformatics.ca/math/stalkValue|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a math:SheafStalk to the exact integer value a math:GlobalSection of the sheaf assigns to it, carried as an xsd:integer so the gluing condition is checkable rather than asserted. Domain math:SheafStalk, range xsd:integer (stated in prose). For a sheaf carrying a single global section (the demonstrator case), applying the map's declared math:RestrictionImage to the value at a math:SheafRestrictionMap's source stalk must yield the value at its target stalk — restriction(sourceValue) = targetValue, of which raw source/target agreement is only the identity-map special case; a declared assignment whose transported value disagrees with the target witnesses the H¹ obstruction executably (math:SectionGluingInconsistency). It is NOT a general vector-valued stalk assignment (the exact-integer form is the executable case) and NOT a decimal approximation."
-msgstr "将 math:SheafStalk 关联到层的 math:GlobalSection 指派给它的精确整数值，以 xsd:integer 承载，使黏合条件可被检验而非仅被断言。定义域为 math:SheafStalk，值域为 xsd:integer（以行文陈述）。对于只带单个整体截面的层（演示情形），把映射所声明的 math:RestrictionImage 施用于 math:SheafRestrictionMap 源茎处的值，必须得到其目标茎处的值——restriction(源值) = 目标值，源/目标的原始一致只是恒等映射的特例；所声明的指派若其被传输的值与目标不一致，则以可执行方式见证了 H¹ 障碍（math:SectionGluingInconsistency）。它不是一般的向量值茎指派（精确整数形式是可执行的情形），也不是小数近似。"
+msgid "Names the exact xsd:integer that a math:StalkAssignment records for its section and stalk."
+msgstr "指定 math:StalkAssignment 为其截面和茎记录的精确 xsd:integer 值。"
 
 msgctxt "https://blackcatinformatics.ca/math/restrictionImage|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a math:SheafRestrictionMap to one math:RestrictionImage record of its transport action — one declared (input, output) pair the map realizes. Domain math:SheafRestrictionMap, range math:RestrictionImage (stated in prose). A map may name several, one per source value actually exercised by a demonstrator; a map naming none glues vacuously (no source value it covers is ever checked against a target)."
-msgstr "将 math:SheafRestrictionMap 关联到其传输作用的一条 math:RestrictionImage 记录——该映射所实现的一个所声明的（输入，输出）对。定义域为 math:SheafRestrictionMap，值域为 math:RestrictionImage（以行文陈述）。一个映射可以指明多条，每条对应演示实际用到的一个源值；未指明任何一条的映射是平凡地黏合的（它所覆盖的源值从未与目标相核对）。"
+msgid "Relates a math:SheafRestrictionMap to one recorded input and output pair of its transport action. An assignment with no declared image supplies no comparison."
+msgstr "将 math:SheafRestrictionMap 关联到其传输作用的一条已记录输入与输出对。缺少声明像的赋值不参与比较。"
 
 msgctxt "https://blackcatinformatics.ca/math/imageSourceValue|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a math:RestrictionImage to the exact integer INPUT value of the recorded (input, output) pair — the source stalk value the math:SheafRestrictionMap's action is applied to. Domain math:RestrictionImage, range xsd:integer (stated in prose). Joined against a math:GlobalSection's math:stalkValue at the map's source stalk to select the matching recorded image; a restriction image naming none is ill-formed (math:IncompleteRestrictionImage)."
-msgstr "将 math:RestrictionImage 关联到所记录的（输入，输出）对的精确整数输入值——math:SheafRestrictionMap 的作用所施用的源茎值。定义域为 math:RestrictionImage，值域为 xsd:integer（以行文陈述）。它与 math:GlobalSection 在映射源茎处的 math:stalkValue 相连接，以选出匹配的已记录像；未指明任何输入值的限制像是不良构的（math:IncompleteRestrictionImage）。"
+msgid "Names the exact integer input of a math:RestrictionImage. The gluing check selects the image whose input is the value the section assigns to the source stalk."
+msgstr "指定 math:RestrictionImage 的精确整数输入。黏合检查选取输入等于截面赋给源茎的值的像。"
 
 msgctxt "https://blackcatinformatics.ca/math/imageTargetValue|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a math:RestrictionImage to the exact integer OUTPUT value of the recorded (input, output) pair — the value the math:SheafRestrictionMap's action sends its math:imageSourceValue to. Domain math:RestrictionImage, range xsd:integer (stated in prose). Compared against the math:GlobalSection's math:stalkValue at the map's target stalk; a mismatch is math:SectionGluingInconsistency. A restriction image naming none is ill-formed (math:IncompleteRestrictionImage)."
-msgstr "将 math:RestrictionImage 关联到所记录的（输入，输出）对的精确整数输出值——math:SheafRestrictionMap 的作用把其 math:imageSourceValue 所送往的值。定义域为 math:RestrictionImage，值域为 xsd:integer（以行文陈述）。它与 math:GlobalSection 在映射目标茎处的 math:stalkValue 相比较；不一致即为 math:SectionGluingInconsistency。未指明任何输出值的限制像是不良构的（math:IncompleteRestrictionImage）。"
+msgid "Names the exact integer output of a math:RestrictionImage. The gluing check compares it with the integer that the same section assigns to the target stalk."
+msgstr "指定 math:RestrictionImage 的精确整数输出。黏合检查将它与同一个截面赋给目标茎的整数比较。"
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexPoset|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a math:MultiparameterFiltration to the partially ordered PARAMETER SPACE its stages are indexed by — the poset of dimension ≥ 2 (a distance × density grid, a scale × codensity plane) whose points the math:multiIndex tuples name. Domain math:MultiparameterFiltration, range math:MathematicalObject (the parameter poset, stated in prose). It is what makes a multiparameter filtration more than a bag of one-parameter runs: the index is a genuine poset, not a single real line. A multiparameter filtration naming no index poset is ill-formed (math:IncompleteMultiparameterFiltration)."
@@ -22143,8 +22199,8 @@ msgid "The failure raised when a math:GlobalSection's math:sectionRegion is a PR
 msgstr "当 math:GlobalSection 的 math:sectionRegion 是真子复形而非其 math:overSheaf 的整个 math:sheafBaseComplex 时所引发的失败——被标注为整体、范围却是局部的截面。整体截面按定义定义在整个基上；其所声明的区域与基不同的截面，把 H⁰ 的整体读法与局部数据相混淆，属于不良构造。由跨节点相等 logic:Constraint math:MisscopedSectionConstraint（区域必须等于基）强制执行，降级为 SHACL sh:sparql 约束。它不是 math:IncompleteGlobalSection（后者是框架缺失门禁）——此处区域存在但有误。"
 
 msgctxt "https://blackcatinformatics.ca/math/SectionGluingInconsistency|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The failure raised when a declared math:GlobalSection does NOT restrict consistently along a math:SheafRestrictionMap of its sheaf: applying the map's declared math:RestrictionImage to the value its source stalk carries yields a value that DISAGREES with the exact integer math:stalkValue the section assigns to the target stalk, so the local data do not glue and the claimed global section is a fiction. Presence of a global section is insufficient — the gluing condition restriction(sourceValue) = targetValue is the real hazard (raw source/target equality is only the identity-map special case), and this failure makes the H¹ obstruction executable. Enforced per-restriction-map (not by aggregation) by the cross-node equality logic:Constraint math:SectionGluingConsistencyConstraint, lowered to a SHACL sh:sparql constraint. It is NOT math:MisscopedSection (a scope error) — here the scope is right but the transported values fail to agree."
-msgstr "当一个已声明的 math:GlobalSection 沿其层的某个 math:SheafRestrictionMap 不能一致地限制时所引发的失败：把该映射所声明的 math:RestrictionImage 作用于其源茎所携带的值，所得的值与该截面赋予目标茎的精确整数 math:stalkValue 不一致，于是局部数据不能黏合，所声称的整体截面纯属虚构。仅有整体截面的存在并不充分——黏合条件 restriction(sourceValue) = targetValue 才是真正的隐患（源与目标的直接相等只是恒等映射的特例），而此失败使 H¹ 障碍成为可执行的。由跨节点相等 logic:Constraint math:SectionGluingConsistencyConstraint 逐个限制映射（而非通过聚合）强制执行，降级为 SHACL sh:sparql 约束。它不是 math:MisscopedSection（范围错误）——此处范围正确，但被传输的值不一致。"
+msgid "The failure raised when the declared restriction image of a global section's source-stalk assignment disagrees with that same section's target-stalk assignment."
+msgstr "当整体截面在源茎处的赋值的已声明限制像，与同一截面在目标茎处的赋值不一致时报告的错误。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteRestrictionImage|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The failure raised when a math:RestrictionImage lacks its math:imageSourceValue or its math:imageTargetValue: a reified map-application record naming no input or no output value says nothing about the math:SheafRestrictionMap's transport action and cannot ground a gluing check. Both are constitutive — a restriction image is exactly the pair (input, output) the map realizes for one declared source value."
@@ -22307,8 +22363,8 @@ msgid "A closed-world integrity constraint enforcing that a math:GlobalSection i
 msgstr "封闭世界完整性约束：强制 math:GlobalSection 的范围为整个基：对于 math:overSheaf 为 S、math:sheafBaseComplex(S) = B、math:sectionRegion 为 R 的整体截面，区域 R 必须等于基 B。区域为真子复形 R ≠ B 的整体截面，把 H⁰ 的整体读法与局部数据相混淆，属于不良构造（math:MisscopedSection）。框架缺失的情形（根本没有区域）是另一个声明式框架 math:IncompleteGlobalSection；本约束是范围错误、区域存在的那一半。"
 
 msgctxt "https://blackcatinformatics.ca/math/SectionGluingConsistencyConstraint|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A closed-world integrity constraint making the H¹ gluing obstruction executable: a math:GlobalSection with math:overSheaf S must, along every math:SheafRestrictionMap r of S with source stalk ss (math:sourceObject) and target stalk ts (math:targetObject), have r's declared math:RestrictionImage of the section's exact integer math:stalkValue vs at ss agree with the section's math:stalkValue vt at ts — the general gluing condition restriction(vs) = vt (vimg = vt), APPLYING the map's action rather than comparing vs and vt raw (raw equality is only the identity/constant-transport special case, e.g. a math:ConstantSheaf). A per-restriction-map equality (never an aggregation): a single map whose declared image of the source value disagrees with the declared target value witnesses that consistent-looking local data fail to glue into a global truth (math:SectionGluingInconsistency), the executable reading of the first sheaf cohomology math:GluingObstruction. A section declaring no stalk values, or a map declaring no math:RestrictionImage matching the exact source value assigned, glues vacuously. Modelled on math:BoundaryCoboundaryAdjunctionConstraint (a cross-node sign/value equality), not on an aggregation like math:GeneralBoundarySquareZeroConstraint."
-msgstr "封闭世界完整性约束，使 H¹ 黏合障碍成为可执行的：math:overSheaf 为 S 的 math:GlobalSection，沿 S 的每个源茎为 ss（math:sourceObject）、目标茎为 ts（math:targetObject）的 math:SheafRestrictionMap r，必须使 r 所声明的 math:RestrictionImage 作用于该截面在 ss 处的精确整数 math:stalkValue vs 所得的值，与该截面在 ts 处的 math:stalkValue vt 一致——即一般黏合条件 restriction(vs) = vt（vimg = vt），应用映射的作用，而非直接比较 vs 与 vt（直接相等只是恒等或常值传输的特例，例如 math:ConstantSheaf）。这是逐限制映射的相等（绝非聚合）：只要有一个映射所声明的源值之像与所声明的目标值不一致，就见证了看似一致的局部数据不能黏合成整体真理（math:SectionGluingInconsistency），这是第一层上同调 math:GluingObstruction 的可执行读法。未声明任何茎值的截面，或未声明与所赋精确源值相匹配的 math:RestrictionImage 的映射，平凡地黏合。它以 math:BoundaryCoboundaryAdjunctionConstraint（跨节点符号或值相等）为模型，而非以 math:GeneralBoundarySquareZeroConstraint 这样的聚合为模型。"
+msgid "Checks each declared restriction image against the source and target values assigned by the same math:GlobalSection. If the image carries that section's source assignment to a different value from its target assignment, the check raises math:SectionGluingInconsistency. A comparison requires both assignments and a restriction image for the source value."
+msgstr "将每个已声明的限制像与同一 math:GlobalSection 的源值和目标值进行比较。若限制像将该截面的源赋值送到与其目标赋值不同的值，检查报告 math:SectionGluingInconsistency。比较要求两条赋值和源值的限制像。"
 
 msgctxt "https://blackcatinformatics.ca/math/CollapsedMultiparameterFiltrationConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint enforcing non-collapse of a math:MultiparameterFiltration: for every multiparameter filtration that already has at least one math:hasFiltrationStage, there MUST exist a math:hasFiltrationStage whose math:multiIndex names a tuple in the parameter poset. A filtration whose stages carry only a single real math:filtrationThreshold and no math:multiIndex has collapsed to the one-parameter case (math:CollapsedMultiparameterFiltration). A positive existential consequent modelled on math:BoundarySquareZeroConstraint; the missing-frame case (no poset, no stage) is math:IncompleteMultiparameterFiltration. This constraint only applies once at least one stage exists; a filtration with zero stages is exclusively covered by math:IncompleteMultiparameterFiltration — the guard's own stage-existence conjunct keeps this constraint from vacuously double-firing on a zero-stage filtration."
@@ -25707,8 +25763,8 @@ msgid "A global section of a cellular sheaf over a cell complex names that sheaf
 msgstr "胞腔层在胞腔复形上的整体截面，以该层为载体、以该复形为区域。只命名层而无区域的截面会隔离 math:IncompleteGlobalSection。"
 
 msgctxt "https://blackcatinformatics.ca/math/LocalSection|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The frame requires exactly one carrier sheaf and at least one section region. It applies only to the local-section subclass, not to the general sheaf section, whose instances also serve as Hodge signals."
-msgstr "该框架要求恰好一个载体层，以及至少一个截面区域。它只适用于局部截面子类，不适用于一般层截面，后者的实例还用作 Hodge 信号。"
+msgid "A local section declares exactly one carrier sheaf and at least one section region."
+msgstr "局部截面声明恰好一个载体层和至少一个截面区域。"
 
 msgctxt "https://blackcatinformatics.ca/math/LocalSection|http://www.w3.org/2004/02/skos/core#example"
 msgid "A local section over a declared cellular sheaf that covers a subcomplex names the sheaf and the region. A local section with no carrier sheaf isolates math:IncompleteSheafSection."
