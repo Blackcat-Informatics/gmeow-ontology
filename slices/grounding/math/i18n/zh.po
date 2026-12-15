@@ -27647,8 +27647,8 @@ msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 mat
 msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:filtrationThreshold math:threshold-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint applies to each stage structure reached from a filtration, so each must name a set through the topological-carrier edge. It covers the stages of a filtration only, not sets reached by other routes."
-msgstr "该约束适用于从滤过出发所到达的每个阶段结构，因此每个结构都须经由拓扑载体边指明一个集合。它仅覆盖滤过的阶段，不覆盖经由其他路径到达的集合。"
+msgid "The constraint applies to the stage structure of each stage a filtration reaches, and requires its carrier to be a set through the topological-carrier edge. It does not cover a topological space that is not a stage structure of a filtration."
+msgstr "该约束适用于滤过所到达的每个阶段的阶段结构，并要求其拓扑载体经由拓扑载体边为一个集合。它不覆盖并非滤过阶段结构的拓扑空间。"
 
 msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:stageStructure math:complex-1 . math:complex-1 math:topologicalCarrier math:points-1 ."
@@ -27663,8 +27663,8 @@ msgid "math:stage-1 math:filtrationThreshold math:threshold-1 ."
 msgstr "math:stage-1 math:filtrationThreshold math:threshold-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/FlagshipScenarioFailureClassConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint applies to a flagship scenario whose failure class lies in the math namespace. Such a scenario must name a subclass of the math conformance failure, not a failure from another slice."
-msgstr "该约束适用于其失败类位于 math 命名空间的旗舰场景。此类场景必须指明数学规范违例的子类，而不能指明其他切片中的失败。"
+msgid "The constraint applies to each math failure class a flagship scenario names. Each such class must be a subclass of the math conformance failure, so a math class outside that hierarchy is rejected, while failure classes of other slices fall outside this constraint."
+msgstr "该约束适用于旗舰场景所指明的每个 math 失败类。每个此类失败类都须为数学规范违例的子类，因此 math 命名空间中不在该层级内的类被拒绝；其他切片的失败类不属于本约束。"
 
 msgctxt "https://blackcatinformatics.ca/math/FlagshipScenarioFailureClassConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:flagship-scenario-1 a gmeow:FlagshipScenario ; gmeow:enforcesFailureClass math:DimensionMismatch ."
@@ -27679,40 +27679,40 @@ msgid "math:flow-1 a math:Flow ."
 msgstr "math:flow-1 a math:Flow ."
 
 msgctxt "https://blackcatinformatics.ca/math/forceDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use this individual as the dimension of a quantity measured in newtons. Its three exponent cells are the only record of its base dimensions, so the individual must be linked to them rather than inferred from its label."
-msgstr "将该个体用作以牛顿计量的量的量纲。其三个指数单元是其基本量纲的唯一记录，因此该个体须与之相连，而不能从其标签推出。"
+msgid "Use this individual as the dimension of any quantity of force, whatever its unit. Its three exponent cells are the only record of its base dimensions, so its base exponents are read from those cells, not inferred from its label."
+msgstr "将该个体用作任何力的量的量纲，而不论其单位。其三个指数单元是其基本量纲的唯一记录，因此其基本指数应从这些单元读取，而非从其标签推出。"
 
 msgctxt "https://blackcatinformatics.ca/math/forceDimension|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:newton-force-1 math:hasDimension math:forceDimension ."
 msgstr "math:newton-force-1 math:hasDimension math:forceDimension ."
 
 msgctxt "https://blackcatinformatics.ca/math/forceLengthExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The cell is one of the three base exponent cells of the force dimension, one per base dimension. A single cell does not name a dimension, so the vector is complete only with the mass and time cells as well."
-msgstr "该单元是力量纲的三个基本指数单元之一，每个基本量纲一个。单个单元并不指明量纲，只有与质量单元和时间单元一起，向量才完整。"
+msgid "The cell is one of the three base exponent cells of the force dimension, one for each of mass, length and time. It records the length exponent, but one cell does not fix the derived dimension, so all three are needed."
+msgstr "该单元是力的量纲的三个基本指数单元之一，分别对应质量、长度与时间。它记录长度的指数，但单个单元并不确定派生量纲，因此三者缺一不可。"
 
 msgctxt "https://blackcatinformatics.ca/math/forceLengthExponent|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:forceDimension math:baseDimensionExponent math:forceLengthExponent ."
 msgstr "math:forceDimension math:baseDimensionExponent math:forceLengthExponent ."
 
 msgctxt "https://blackcatinformatics.ca/math/forceMassExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "This cell records the exponent of mass in the force dimension. It is one of the three base exponent cells that together give the dimension its vector."
-msgstr "该单元记录力量纲中质量的指数，是共同给出该量纲向量的三个基本指数单元之一。"
+msgid "Use this cell only for a quantity whose dimension is force, where the mass exponent is one. For another derived dimension the mass role is held by a different cell."
+msgstr "该单元仅用于量纲为力的量，其中质量指数为一。对于其他派生量纲，质量角色由另一单元承担。"
 
 msgctxt "https://blackcatinformatics.ca/math/forceMassExponent|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:forceDimension math:baseDimensionExponent math:forceMassExponent ."
 msgstr "math:forceDimension math:baseDimensionExponent math:forceMassExponent ."
 
 msgctxt "https://blackcatinformatics.ca/math/forceTimeExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "This cell records the exponent of time, minus two, in the force dimension. With the mass and length cells it gives the full vector of the force dimension."
-msgstr "该单元记录力量纲中时间的指数，即负二。与质量单元和长度单元一起，它给出力量纲的完整向量。"
+msgid "Use this cell only for a quantity whose dimension is force, where the time exponent is minus two. For another derived dimension the time role is held by a different cell."
+msgstr "该单元仅用于量纲为力的量，其中时间指数为负二。对于其他派生量纲，时间角色由另一单元承担。"
 
 msgctxt "https://blackcatinformatics.ca/math/forceTimeExponent|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:forceDimension math:baseDimensionExponent math:forceTimeExponent ."
 msgstr "math:forceDimension math:baseDimensionExponent math:forceTimeExponent ."
 
 msgctxt "https://blackcatinformatics.ca/math/formalArgument|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the abstraction variable of a closed-form function, the x in f(x). A closed form that omits it is ill-formed, because its body would have no variable to refer to."
-msgstr "该边指明闭形式函数的抽象变量，即 f(x) 中的 x。省略该变量的闭形式是不良构的，因为其函数体将无变量可指。"
+msgid "The edge names the abstraction variable of a closed-form function, the x in f(x). A closed form that omits it is ill-formed, because it does not say which variable it abstracts over."
+msgstr "该边指明闭形式函数的抽象变量，即 f(x) 中的 x。省略该变量的闭形式是不良构的，因为它未说明抽象于哪个变量。"
 
 msgctxt "https://blackcatinformatics.ca/math/formalArgument|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:square-function-1 math:formalArgument math:x-argument-1 ."
