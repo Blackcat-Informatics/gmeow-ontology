@@ -49,6 +49,7 @@ pub(crate) fn requires_admission(command: &Commands) -> bool {
         | Commands::DocsMeasure
         | Commands::DocsMeasureVerify
         | Commands::DocsPackage(_)
+        | Commands::DocsSeal
         | Commands::DocLint
         | Commands::Normalize
         | Commands::Transform(_)

@@ -342,23 +342,18 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
         ("yamlld", &yamlld),
     ]);
 
-    // Content-address every declared distribution and build the release-time DCAT
-    // manifest linking each to its distribution-catalog subject. Rendered in memory
-    // unconditionally (even in check mode) — no-optionality forbids a silent skip of the
-    // manifest.
-    let entries = content_address_distributions(&rendered).map_err(fail)?;
-    let sub_asset_entries = price_sub_assets(&rendered).map_err(fail)?;
-    let manifest_nt = gmeow_pipeline::docs_distribution::build_docs_distribution_manifest(
-        &entries,
-        &sub_asset_entries,
-        &gts_bytes,
-    )
-    .map_err(|e| fail(format!("cannot build the docs distribution manifest: {e}")))?;
-    let manifest = BTreeMap::from([("docs-manifest.ttl".to_string(), manifest_nt.into_bytes())]);
+    let declared = gmeow_pipeline::stages::distribution_catalog::declared_distribution_slugs();
+    if let Some(slug) = rendered.keys().find(|slug| !declared.contains(**slug)) {
+        return Err(fail(format!(
+            "sync_docs rendered a tree for {slug:?}, which the distribution catalog does not \
+             declare — add it to `gmeow_pipeline::stages::distribution_catalog::DISTRIBUTIONS`"
+        )));
+    }
 
     // The reconciliation destinations, DERIVED from the same catalog table: `ontology-docs`
     // (the Pages upload root, which is the site tree under a second base), then one base
-    // per declared distribution at its declared `rel_path`, then the manifest.
+    // per declared distribution at its declared `rel_path`. The release manifest is sealed
+    // by `gmeow-dev docs-seal` once the PDF exists, so it is not written here.
     let mut destinations: Vec<(&str, &BTreeMap<String, Vec<u8>>)> = vec![("ontology-docs", &site)];
     for row in gmeow_pipeline::stages::distribution_catalog::DISTRIBUTIONS {
         let tree = rendered.get(row.slug).copied().ok_or_else(|| {
@@ -370,10 +365,6 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
         })?;
         destinations.push((row.rel_path, tree));
     }
-    // The manifest gets its OWN subdir base — never the shared `dist/gmeow-docs`
-    // parent, which `reconcile_docs_projection_tree` would otherwise prune of
-    // every sibling format's files not present in THIS tree.
-    destinations.push(("dist/gmeow-docs/manifest", &manifest));
 
     let mut outputs = Vec::new();
     let mut reconciliation = DocsProjectionReport::default();
@@ -399,7 +390,7 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
 }
 
 /// The rendered documentation trees `sync_docs` produced, keyed by distribution slug.
-type RenderedTrees<'a> = BTreeMap<&'a str, &'a BTreeMap<String, Vec<u8>>>;
+pub(crate) type RenderedTrees<'a> = BTreeMap<&'a str, &'a BTreeMap<String, Vec<u8>>>;
 
 /// Content-address every distribution the catalog DECLARES against the trees `sync_docs`
 /// rendered, producing the release-manifest rows.
@@ -630,12 +621,11 @@ fn render_source_print(
         .into_iter()
         .map(gmeow_docs::formats::format_capabilities)
         .collect::<Vec<_>>();
-    let typ = docs_print::render_typ(model, &axioms, &bib, &losses);
-    let pdf = docs_print::compile_pdf(&typ, &bib)?;
-    Ok(BTreeMap::from([
-        ("gmeow.pdf".to_string(), pdf),
-        ("gmeow.typ".to_string(), typ.into_bytes()),
-    ]))
+    let typ = docs_print_source::render_typ(model, &axioms, &bib, &losses);
+    Ok(BTreeMap::from([(
+        "gmeow.typ".to_string(),
+        typ.into_bytes(),
+    )]))
 }
 
 fn source_snippets(

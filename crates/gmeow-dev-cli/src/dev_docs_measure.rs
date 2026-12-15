@@ -5,12 +5,43 @@
 //! documentation byte sizes and the three external-distribution design
 //! totals (`gmeow_pipeline::docs_measure::measure_docs_designs`).
 
+use std::path::Path;
+
 use gmeow_dev_support::dev_common::{fail, project_root};
+use gmeow_pipeline::docs_measure::PrintTree;
+
+/// The materialized print distribution the measurement reads: `gmeow.typ` from the
+/// docs sync and `gmeow.pdf` from `docs-print-pdf`. Both are mandatory; the print
+/// row is never dropped from a measurement.
+const PRINT_DIST_REL: &str = "dist/gmeow-docs/pdf";
+const PRINT_MEMBERS: [&str; 2] = ["gmeow.pdf", "gmeow.typ"];
+
+fn read_print_tree(root: &Path) -> Result<PrintTree, gmeow_errors::Diag> {
+    let dir = root.join(PRINT_DIST_REL);
+    PRINT_MEMBERS
+        .into_iter()
+        .map(|name| {
+            std::fs::read(dir.join(name))
+                .map(|bytes| (name.to_string(), bytes))
+                .map_err(|e| {
+                    gmeow_dev_support::error::sync(format!(
+                        "cannot read {}/{name} ({e}); run `make check-sync SYNC_MODE=update \
+                         SYNC_OUTPUTS=docs` and then `make docs-finish`",
+                        dir.display()
+                    ))
+                })
+        })
+        .collect()
+}
 
 /// `gmeow-dev docs-measure`.
 pub fn docs_measure() -> i32 {
     let root = project_root();
-    let measurements = match gmeow_pipeline::docs_measure::measure_docs_designs(&root) {
+    let print = match read_print_tree(&root) {
+        Ok(print) => print,
+        Err(e) => return fail(format!("docs-measure failed: {e}")),
+    };
+    let measurements = match gmeow_pipeline::docs_measure::measure_docs_designs(&root, &print) {
         Ok(measurements) => measurements,
         Err(e) => return fail(format!("docs-measure failed: {e}")),
     };
@@ -46,7 +77,12 @@ pub fn docs_measure() -> i32 {
 
 /// Verify two independent documentation measurements on the admitted producer.
 pub fn docs_measure_verify() -> i32 {
-    match gmeow_pipeline::docs_measure::verify_docs_measurement_determinism(&project_root()) {
+    let root = project_root();
+    let print = match read_print_tree(&root) {
+        Ok(print) => print,
+        Err(e) => return fail(format!("documentation measurement determinism failed: {e}")),
+    };
+    match gmeow_pipeline::docs_measure::verify_docs_measurement_determinism(&root, &print) {
         Ok(()) => {
             println!("independent documentation measurements agree");
             0

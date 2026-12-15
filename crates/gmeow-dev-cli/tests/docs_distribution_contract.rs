@@ -906,22 +906,3 @@ fn docs_package_rejects_a_test_executable_before_writing_assets() {
         );
     }
 }
-
-// ── Determinism — PDF cross-environment ─────────────────────────────────────────────
-
-#[test]
-fn determinism_embedded_font_digest_is_stable_and_nonempty() {
-    let d1 = docs_print::embedded_font_digest();
-    let d2 = docs_print::embedded_font_digest();
-    assert!(
-        !d1.is_empty(),
-        "PDF cross-environment determinism (AC4 sibling guarantee): \
-         docs_print::embedded_font_digest() must be non-empty — it pins the exact embedded font \
-         set a compiled PDF draws from"
-    );
-    assert_eq!(
-        d1, d2,
-        "PDF cross-environment determinism: docs_print::embedded_font_digest() must be stable \
-         across calls — a byte-reproducible PDF requires a byte-stable embedded font set"
-    );
-}

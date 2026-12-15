@@ -21,6 +21,7 @@ mod dev_build;
 mod dev_conformance;
 mod dev_docs_measure;
 mod dev_docs_package;
+mod dev_docs_seal;
 mod dev_feedback;
 mod dev_gates;
 mod dev_i18n;
@@ -893,6 +894,10 @@ pub enum Commands {
     /// alongside a `.blake3` sidecar for the DCAT release manifest.
     #[command(name = "docs-package")]
     DocsPackage(DocsPackageArgs),
+    /// Content-address the materialized `dist/gmeow-docs/` trees (including the
+    /// compiled `gmeow.pdf`) and write the DCAT release manifest over them.
+    #[command(name = "docs-seal")]
+    DocsSeal,
     /// Fold evidence into a signed GTS output with its mandatory ingestion companion.
     #[command(name = "release-bundle")]
     ReleaseBundle(ReleaseBundleArgs),
@@ -1336,6 +1341,7 @@ pub fn run() -> i32 {
             dev_project::console_assemble(&out)
         }
         Commands::DocsPackage(DocsPackageArgs { out }) => dev_docs_package::docs_package(&out),
+        Commands::DocsSeal => dev_docs_seal::docs_seal(),
         Commands::ReleaseBundle(ReleaseBundleArgs {
             out,
             sign_key,

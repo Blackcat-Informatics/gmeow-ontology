@@ -18,10 +18,10 @@ use typst::syntax::{FileId, Source, VirtualPath};
 use typst::text::{Font, FontBook};
 use typst::utils::LazyHash;
 
+use crate::BIB_PATH;
+
 /// The virtual path of the main Typst source in the world.
 pub const MAIN_PATH: &str = "main.typ";
-/// The virtual path of the bibliography database in the world.
-pub const BIB_PATH: &str = "references.bib";
 
 /// The embedded font set, parsed once. Both the world and the digest reader read
 /// this, so a compiled document and its `embedded_font_digest()` are always over

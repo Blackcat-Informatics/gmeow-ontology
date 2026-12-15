@@ -15,8 +15,13 @@ keywords = ["documentation", "ontology", "typst", "pdf", "gmeow"]
 crate-type = ["rlib"]
 path = "src/lib.rs"
 
+[[bin]]
+name = "docs-print-pdf"
+path = "src/bin/docs-print-pdf.rs"
+
 [dependencies]
 gmeow-docs = { path = "../docs" }
+docs-print-source = { path = "../docs-print-source" }
 gmeow-errors = { path = "../errors" }
 # The embedded Typst stack, pinned EXACTLY. typst / typst-pdf / typst-assets are
 # published in lockstep on one version line, so the identical `=0.13.1` pin on

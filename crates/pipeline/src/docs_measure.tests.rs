@@ -42,3 +42,20 @@ fn blob_row_is_stable_across_repeated_calls() {
     assert_eq!(first.media_type, second.media_type);
     assert_eq!(first.rep, second.rep);
 }
+
+/// The print format is a mandatory row of every measurement: a tree without the
+/// compiled PDF, with a non-PDF, or without its source fails instead of shrinking
+/// the reported distribution.
+#[test]
+fn print_tree_must_carry_a_compiled_pdf_and_its_source() {
+    let tree = |members: &[(&str, &[u8])]| -> PrintTree {
+        members
+            .iter()
+            .map(|(name, bytes)| ((*name).to_string(), bytes.to_vec()))
+            .collect()
+    };
+    assert!(check_print_tree(&tree(&[("gmeow.pdf", b"%PDF-1.7"), ("gmeow.typ", b"= t")])).is_ok());
+    assert!(check_print_tree(&tree(&[("gmeow.typ", b"= t")])).is_err());
+    assert!(check_print_tree(&tree(&[("gmeow.pdf", b"nope"), ("gmeow.typ", b"= t")])).is_err());
+    assert!(check_print_tree(&tree(&[("gmeow.pdf", b"%PDF-1.7")])).is_err());
+}
