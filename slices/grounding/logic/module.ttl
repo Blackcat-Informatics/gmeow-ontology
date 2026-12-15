@@ -5741,7 +5741,7 @@ logic:repairStrategy
     skos:scopeNote "The strategy link selects how candidates are read from a schema. It does not replace the guard, the completeness consequent, or the individual warrant attached to a suggestion."@x-gmeow-english ;
     skos:example "In Turtle, logic:WemiChainAbductiveSchema logic:repairStrategy logic:StrategyChainCompletion . chooses chain completion; the schema's formula identifies gmeow:exemplifies as the required relation."@x-gmeow-english ;
     rdfs:label "repair strategy"@x-gmeow-english ;
-    rdfs:range logic:AbductiveRepairStrategy ;
+    logic:range logic:AbductiveRepairStrategy ;
     skos:definition "Names, on a logic:AbductiveSchema, the logic:AbductiveRepairStrategy by which the abductive producer reads the candidate addition off the governed subject's declared structure — the single knob that lets a further discipline of an existing kind be registered as data rather than code."@x-gmeow-english .
 
 logic:completenessFormula
@@ -5754,7 +5754,7 @@ logic:completenessFormula
     skos:scopeNote "The formula is an advisory target reached through its schema. Current candidate warranting uses fresh-witness construction for missing relations or disjointness filtering for sortals; this link does not itself request a separate reasoning run."@x-gmeow-english ;
     skos:example "In Turtle, logic:ReferenceFrameAbductiveSchema logic:completenessFormula logic:referenceFrameComplete . identifies the expression-frame target without asserting that every expression already has a frame."@x-gmeow-english ;
     rdfs:label "completeness formula"@x-gmeow-english ;
-    rdfs:range logic:Formula ;
+    logic:range logic:Formula ;
     skos:definition "Relates a logic:AbductiveSchema to its discipline-satisfied target, authored as a logic:Formula over the subject variable this. The formula supplies the guard and the conjunctive missing-relation or disjunctive sortal structure consumed by the advice producer. Current warranting constructs a fresh witness for each missing relation in the supported conjunctive cases or filters supported sortal candidates through supplied type and disjointness information; it does not run a conjecture engine for each addition. A per-conjunct suggestion need not satisfy the whole target when other conjuncts remain missing. Reaching this formula through the schema does not assert it as a free-standing axiom or change the live model."@x-gmeow-english .
 
 # The five abductive schemas — one per canonical case. Each logic:formalizes the governed term

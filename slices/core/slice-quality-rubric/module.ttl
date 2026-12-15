@@ -515,10 +515,10 @@ gmeow:vocabularySubsumedBy
 
 gmeow:vocabularyOwner
     a logic:ObjectProperty ;
-    rdfs:domain gmeow:ProjectionVocabulary ;
+    logic:domain gmeow:ProjectionVocabulary ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "vocabulary owner"@x-gmeow-english ;
-    rdfs:range gmeow:Slice ;
+    logic:range gmeow:Slice ;
     skos:scopeNote "The set names the grounding slices authorized to author correspondences for the guarded vocabulary. The exemption applies only when the correspondence itself passes validation."@x-gmeow-english ;
     skos:definition "A grounding slice holding declared external-authoring authority for a guarded projection vocabulary. Each vocabulary has an explicit nonempty set drawn only from logic:, math:, and lang:. A cross-domain surface may name multiple owners when their canonical grounding terms carry distinct meanings; this grants no exemption to arbitrary external assertions. Only complete validated grounding correspondences receive the existing owner-boundary exemption. This authority set is distinct from vocabularySubsumedBy, the logic: projection-direction witness. Adding an owner to an existing guard is forbidden by the registry ratchet."@x-gmeow-english ;
     skos:example "gmeow:projVocab-qudt gmeow:vocabularyOwner <https://blackcatinformatics.ca/gmeow/slices/math> ."@x-gmeow-english ;
@@ -544,7 +544,7 @@ gmeow:ProjectionVocabulary logic:subClassOf [
 
 gmeow:vocabularyCountKind
     a logic:DatatypeProperty ;
-    rdfs:domain gmeow:ProjectionVocabulary ;
+    logic:domain gmeow:ProjectionVocabulary ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "vocabulary count kind"@x-gmeow-english ;
     logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] ;
