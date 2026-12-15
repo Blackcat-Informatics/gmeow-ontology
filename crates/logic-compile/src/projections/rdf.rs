@@ -13,6 +13,7 @@ use crate::ir::AtomicTerm;
 use std::collections::HashSet;
 
 use purrdf::{RdfDatasetBuilder, RdfLiteral, SerializeGraph, serialize_dataset};
+use purrdf_hash::fixed::FixedState;
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -141,7 +142,7 @@ fn gufo_for_sort(obj: &str) -> Option<&'static str> {
     })
 }
 
-fn asserted_classes(program: &LogicProgram) -> HashSet<&str> {
+fn asserted_classes(program: &LogicProgram) -> HashSet<&str, FixedState> {
     program
         .axioms
         .iter()
@@ -206,7 +207,7 @@ fn emit_owl_gufo_type(
     sink: &mut TripleSink,
     subject: &str,
     gufo_type: &str,
-    declared_classes: &HashSet<&str>,
+    declared_classes: &HashSet<&str, FixedState>,
 ) -> gmeow_errors::Result<()> {
     let (local, is_class) = gufo_subject_role(gufo_type, declared_classes.contains(subject));
     let gufo_iri = format!("{GUFO_NS}{local}");
