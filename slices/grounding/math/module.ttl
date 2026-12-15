@@ -5641,6 +5641,8 @@ math:t1NotMemYBody a logic:Formula ; logic:relation math:membershipRel ;
 # space requires so limits are unique.
 
 math:hausdorffLaw
+    skos:scopeNote "The formula states the Hausdorff separation axiom: any two distinct points have disjoint open neighbourhoods. A space references it through its structure preservation, so the axiom is checked against this law rather than asserted as a flag."@x-gmeow-english ;
+    skos:example "math:hausdorff-space-1 math:preservesStructure math:hausdorffLaw ."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "T2 (Hausdorff): distinct points have disjoint open neighbourhoods"@x-gmeow-english ;
@@ -8908,6 +8910,8 @@ math:proofStep
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hasPremise
+    skos:scopeNote "The property names a premise that a statement or a proof step draws on. It is the companion of the conclusion property, and one step can list several premises before it reaches a conclusion."@x-gmeow-english ;
+    skos:example "math:proof-step-2 math:hasPremise math:lemma-statement-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has premise"@x-gmeow-english ;
@@ -9759,6 +9763,7 @@ math:FunctionPiece
     skos:example "exf:negPiece a math:FunctionPiece ; math:pieceDomain exf:negReals ; math:pieceExpression exf:xSquared ."@x-gmeow-english .
 
 math:hasPiece
+    skos:scopeNote "The property attaches one piece to a piecewise function, one for each case of the split. A piecewise function needs at least one piece, and its pieces should together cover the declared domain."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has piece"@x-gmeow-english ;
@@ -9805,6 +9810,7 @@ math:MonotonicityKind
     skos:example "exf:decay math:hasMonotonicity math:strictlyDecreasing ."@x-gmeow-english .
 
 math:hasMonotonicity
+    skos:scopeNote "The property declares the monotonic behaviour of a function or function piece over its ordered domain. The named kind carries the law that fixes its meaning, so a bare flag with no defining law is not enough."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has monotonicity"@x-gmeow-english ;
@@ -9952,6 +9958,8 @@ math:boundOnInterval
 # math:boundOnIntervalRel reflect the asserted properties they name (rdfs:seeAlso).
 
 math:hasMonotonicityRel
+    skos:scopeNote "The relation is used as a formula relation in the monotonicity laws, which predicate that a function declares a monotonicity kind. The kind is supplied as a constant, and no data is asserted through the relation itself."@x-gmeow-english ;
+    skos:example "math:monotonicity-atom-1 logic:relation math:hasMonotonicityRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "hasMonotonicity(f, k) ⟺ function f is declared to have monotonicity kind k"@x-gmeow-english ;
@@ -12408,6 +12416,8 @@ math:sheafBaseComplex
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hasStalk
+    skos:scopeNote "The property attaches to a sheaf one of its local stalk objects. A stalk sits over one point or cell, so list one stalk for each place where the sheaf has local data."@x-gmeow-english ;
+    skos:example "math:opinion-sheaf-1 math:hasStalk math:node-stalk-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has stalk"@x-gmeow-english ;
     skos:definition "Relates a sheaf to one of its local stalk objects."@x-gmeow-english ;
@@ -12426,12 +12436,16 @@ math:restrictionMap
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hasSection
+    skos:scopeNote "The property attaches to a sheaf a compatible section, which may be local or global. Use the narrower global-section property when the section glues over the whole base, and this one for any other section."@x-gmeow-english ;
+    skos:example "math:opinion-sheaf-1 math:hasSection math:local-section-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has section"@x-gmeow-english ;
     skos:definition "Relates a sheaf to a local or global compatible section."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hasGlobalSection
+    skos:scopeNote "The property names a section that glues over the entire base complex of a cellular sheaf. It refines the general section property, so use it only for a global section and use the general property for local ones."@x-gmeow-english ;
+    skos:example "math:opinion-sheaf-1 math:hasGlobalSection math:consensus-section-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; logic:subPropertyOf math:hasSection ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has global section"@x-gmeow-english ;
@@ -12546,6 +12560,8 @@ math:arrowDirection
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hasLaplacian
+    skos:scopeNote "The property attaches to a complex, a sheaf or a graded space the Laplacian operator defined on it. Name the operator itself here, not a matrix or a spectrum computed from it."@x-gmeow-english ;
+    skos:example "math:cell-complex-1 math:hasLaplacian math:hodge-laplacian-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has Laplacian"@x-gmeow-english ;
     skos:definition "Relates a complex, sheaf, or graded space to the Laplacian operator defined on it."@x-gmeow-english ;
@@ -12586,6 +12602,8 @@ math:decomposesFlow
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hasQuadraticForm
+    skos:scopeNote "The property attaches the quadratic form that governs the metric relation of a quadratic space or a Clifford algebra. Name the form here, because the algebra’s generator relations are defined relative to it."@x-gmeow-english ;
+    skos:example "math:clifford-algebra-1 math:hasQuadraticForm math:signature-form-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has quadratic form"@x-gmeow-english ;
     skos:definition "Relates a quadratic space or Clifford algebra to the quadratic form governing its metric relation."@x-gmeow-english ;

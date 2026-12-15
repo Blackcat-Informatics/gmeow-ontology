@@ -27949,3 +27949,75 @@ msgstr "La propriété énumère une étape d’une filtration, un couple formé
 msgctxt "https://blackcatinformatics.ca/math/hasFiltrationStage|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:rips-filtration-1 math:hasFiltrationStage math:rips-stage-1 ."
 msgstr "math:rips-filtration-1 math:hasFiltrationStage math:rips-stage-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasGlobalSection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names a section that glues over the entire base complex of a cellular sheaf. It refines the general section property, so use it only for a global section and use the general property for local ones."
+msgstr "La propriété nomme une section qui se recolle sur tout le complexe de base d’un faisceau cellulaire. Elle raffine la propriété générale de section ; ne l’employer que pour une section globale et réserver la propriété générale aux sections locales."
+
+msgctxt "https://blackcatinformatics.ca/math/hasGlobalSection|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:opinion-sheaf-1 math:hasGlobalSection math:consensus-section-1 ."
+msgstr "math:opinion-sheaf-1 math:hasGlobalSection math:consensus-section-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasLaplacian|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches to a complex, a sheaf or a graded space the Laplacian operator defined on it. Name the operator itself here, not a matrix or a spectrum computed from it."
+msgstr "La propriété rattache à un complexe, un faisceau ou un espace gradué le laplacien qui y est défini. Y nommer l’opérateur lui-même, non une matrice ou un spectre qui en est calculé."
+
+msgctxt "https://blackcatinformatics.ca/math/hasLaplacian|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:cell-complex-1 math:hasLaplacian math:hodge-laplacian-1 ."
+msgstr "math:cell-complex-1 math:hasLaplacian math:hodge-laplacian-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasMonotonicityRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the monotonicity laws, which predicate that a function declares a monotonicity kind. The kind is supplied as a constant, and no data is asserted through the relation itself."
+msgstr "La relation sert de relation de formule dans les lois de monotonie, qui énoncent qu’une fonction déclare un genre de monotonie. Le genre est fourni comme constante, et aucune donnée n’est affirmée par la relation elle-même."
+
+msgctxt "https://blackcatinformatics.ca/math/hasMonotonicityRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:monotonicity-atom-1 logic:relation math:hasMonotonicityRel ."
+msgstr "math:monotonicity-atom-1 logic:relation math:hasMonotonicityRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasPremise|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names a premise that a statement or a proof step draws on. It is the companion of the conclusion property, and one step can list several premises before it reaches a conclusion."
+msgstr "La propriété nomme une prémisse sur laquelle s’appuie un énoncé ou une étape de preuve. Elle est la propriété compagne de la propriété de conclusion, et une étape peut énumérer plusieurs prémisses avant d’atteindre une conclusion."
+
+msgctxt "https://blackcatinformatics.ca/math/hasPremise|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:proof-step-2 math:hasPremise math:lemma-statement-1 ."
+msgstr "math:proof-step-2 math:hasPremise math:lemma-statement-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasQuadraticForm|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches the quadratic form that governs the metric relation of a quadratic space or a Clifford algebra. Name the form here, because the algebra’s generator relations are defined relative to it."
+msgstr "La propriété rattache la forme quadratique qui gouverne la relation métrique d’un espace quadratique ou d’une algèbre de Clifford. Y nommer la forme, car les relations des générateurs de l’algèbre sont définies relativement à elle."
+
+msgctxt "https://blackcatinformatics.ca/math/hasQuadraticForm|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:clifford-algebra-1 math:hasQuadraticForm math:signature-form-1 ."
+msgstr "math:clifford-algebra-1 math:hasQuadraticForm math:signature-form-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasSection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches to a sheaf a compatible section, which may be local or global. Use the narrower global-section property when the section glues over the whole base, and this one for any other section."
+msgstr "La propriété rattache à un faisceau une section compatible, locale ou globale. Employer la propriété plus étroite de section globale lorsque la section se recolle sur toute la base, et celle-ci pour toute autre section."
+
+msgctxt "https://blackcatinformatics.ca/math/hasSection|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:opinion-sheaf-1 math:hasSection math:local-section-1 ."
+msgstr "math:opinion-sheaf-1 math:hasSection math:local-section-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasStalk|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches to a sheaf one of its local stalk objects. A stalk sits over one point or cell, so list one stalk for each place where the sheaf has local data."
+msgstr "La propriété rattache à un faisceau l’une de ses fibres locales. Une fibre se situe au-dessus d’un point ou d’une cellule ; énumérer donc une fibre pour chaque endroit où le faisceau porte des données locales."
+
+msgctxt "https://blackcatinformatics.ca/math/hasStalk|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:opinion-sheaf-1 math:hasStalk math:node-stalk-1 ."
+msgstr "math:opinion-sheaf-1 math:hasStalk math:node-stalk-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hausdorffLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The formula states the Hausdorff separation axiom: any two distinct points have disjoint open neighbourhoods. A space references it through its structure preservation, so the axiom is checked against this law rather than asserted as a flag."
+msgstr "La formule énonce l’axiome de séparation de Hausdorff : deux points distincts quelconques ont des voisinages ouverts disjoints. Un espace s’y réfère par sa préservation de structure ; l’axiome est donc vérifié contre cette loi plutôt qu’affirmé comme drapeau."
+
+msgctxt "https://blackcatinformatics.ca/math/hausdorffLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hausdorff-space-1 math:preservesStructure math:hausdorffLaw ."
+msgstr "math:hausdorff-space-1 math:preservesStructure math:hausdorffLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasMonotonicity|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property declares the monotonic behaviour of a function or function piece over its ordered domain. The named kind carries the law that fixes its meaning, so a bare flag with no defining law is not enough."
+msgstr "La propriété déclare le comportement monotone d’une fonction ou d’un morceau de fonction sur son domaine ordonné. Le genre nommé porte la loi qui fixe son sens ; un simple drapeau sans loi définitoire ne suffit donc pas."
+
+msgctxt "https://blackcatinformatics.ca/math/hasPiece|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches one piece to a piecewise function, one for each case of the split. A piecewise function needs at least one piece, and its pieces should together cover the declared domain."
+msgstr "La propriété rattache un morceau à une fonction définie par morceaux, un pour chaque cas de la partition. Une telle fonction exige au moins un morceau, et ses morceaux doivent couvrir ensemble le domaine déclaré."
