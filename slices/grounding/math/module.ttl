@@ -1615,7 +1615,7 @@ math:formalArgument
     skos:example "exf:tCurve math:formalArgument exf:xArg ."@x-gmeow-english .
 
 math:functionParameter
-    skos:scopeNote "Choose this edge over math:hasDistributionParameter when the parameter tunes the formula of a math:ClosedFormFunction; a parameter of a math:Distribution is a math:DistributionParameter object with its own role. Do not name the math:formalArgument declaration here as well; the function keeps its argument and each parameter as separate declarations."@x-gmeow-english ;
+    skos:scopeNote "Choose this edge over math:formalArgument for each free symbol of the math:definingExpression other than the one math:formalArgument names, such as p in A·x⁻ᵖ; a math:ClosedFormFunction admits only one math:formalArgument. Do not name the math:formalArgument declaration here as well; the function keeps its argument and each parameter as separate declarations."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "function parameter"@x-gmeow-english ;
@@ -11495,7 +11495,7 @@ math:ArrowDirection
     gmeow:howToUse "Attach one of its members to a math:zigzagArrow through math:arrowDirection."@x-gmeow-english .
 
 math:forwardArrow
-    skos:scopeNote "Choose this individual over math:backwardArrow for a map that records an addition to the complex; a diagram whose arrows all carry it is a math:DegenerateZigzagDiagram. Do not use it as a +1 math:incidenceSign; a boundary incidence takes an integer sign, not an arrow direction."@x-gmeow-english ;
+    skos:scopeNote "Choose this individual over math:backwardArrow for a map whose source has the lower index, such as V₂ → V₃. A diagram in which every math:zigzagArrow carries this individual raises math:DegenerateZigzagDiagram and is better stated as a math:Filtration; do not use it as a +1 math:incidenceSign, because a boundary incidence takes an integer sign, not an arrow direction."@x-gmeow-english ;
     skos:example "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."@x-gmeow-english ;
     a logic:NamedIndividual , math:ArrowDirection ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -12478,7 +12478,7 @@ math:coexactComponent
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:harmonicComponent
-    skos:scopeNote "Use this property for the kernel part of a decomposition, and math:exactComponent for the part reached through the decomposition’s own operator. Do not point it at a math:HodgeLaplacian, because the object is the harmonic part itself, not the operator whose kernel defines it."@x-gmeow-english ;
+    skos:scopeNote "Choose this edge over math:exactComponent for the summand left when the values of math:exactComponent and math:coexactComponent are subtracted from the signal, such as a unit flow around an unfilled triangle; the math:HodgeDecomposition frame requires exactly one value. Do not point it at a math:HodgeLaplacian; that operator is a math:Operation, and the frame requires the value to be a math:HarmonicComponent."@x-gmeow-english ;
     skos:example "math:hodge-decomposition-1 math:harmonicComponent math:harmonic-part-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "harmonic component"@x-gmeow-english ;
