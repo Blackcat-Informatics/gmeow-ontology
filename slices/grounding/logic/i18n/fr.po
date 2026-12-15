@@ -24631,8 +24631,8 @@ msgid "The schema supplies advisory candidate structure. Its completeness formul
 msgstr "Le schéma fournit la structure des candidats à titre de conseil. Sa formule de complétude est une cible lue par le producteur de conseils, non un axiome autonome ; produire un conseil ne modifie pas le graphe fourni. Les sujets candidats doivent porter gmeow:graphBoxRole gmeow:boxABox."
 
 msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchema|http://www.w3.org/2004/02/skos/core#example"
-msgid "A schema for an incomplete commitment names logic:StrategyRelatumCompletion and a formula describing its required relata; the resulting missing-party suggestion remains advice until deliberately applied."
-msgstr "Un schéma pour un engagement incomplet nomme logic:StrategyRelatumCompletion et une formule décrivant ses relata requis ; la suggestion de partie manquante reste un conseil jusqu’à son application délibérée."
+msgid "The record logic:RelatorMediationAbductiveSchema links logic:StrategyRelatumCompletion through logic:repairStrategy and logic:relatorMediationComplete through logic:completenessFormula. The formula names gmeow:committedAgent, gmeow:commitmentBeneficiary, and gmeow:intentionGoal. For an eligible commitment, the advice producer considers each missing relation separately."
+msgstr "L’enregistrement logic:RelatorMediationAbductiveSchema relie logic:StrategyRelatumCompletion par logic:repairStrategy et logic:relatorMediationComplete par logic:completenessFormula. La formule nomme gmeow:committedAgent, gmeow:commitmentBeneficiary et gmeow:intentionGoal. Pour un engagement admissible, le producteur de conseils examine chaque relation manquante séparément."
 
 msgctxt "https://blackcatinformatics.ca/logic/AbductiveRepairStrategy|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "A strategy names candidate derivation, not a confidence level or permission to repair. The existing strategies distinguish missing relation targets from candidate sortal types."
@@ -24671,8 +24671,8 @@ msgid "The strategy is shared by distinct frame disciplines; the completeness fo
 msgstr "La stratégie est partagée par des disciplines de cadre distinctes ; la formule de complétude détermine quel prédicat de cadre manque. Une proposition de cadre ne prouve pas que la valeur a déjà été interprétée dans ce cadre."
 
 msgctxt "https://blackcatinformatics.ca/logic/StrategyFrameDeclaration|http://www.w3.org/2004/02/skos/core#example"
-msgid "An expression may need gmeow:hasReferenceFrame, while a value with logic:unit may need logic:referenceFrame; using one strategy does not make these relations interchangeable."
-msgstr "Une expression peut nécessiter gmeow:hasReferenceFrame, tandis qu’une valeur portant logic:unit peut nécessiter logic:referenceFrame ; employer la même stratégie ne rend pas ces relations interchangeables."
+msgid "The schema logic:ReferenceFrameAbductiveSchema uses this strategy with logic:referenceFrameComplete to identify a missing gmeow:hasReferenceFrame link for an expression. The schema logic:MeasurementFrameAbductiveSchema uses it with logic:measurementFrameComplete to identify a missing logic:referenceFrame link for a subject with logic:unit. Each proposal follows its own formula."
+msgstr "Le schéma logic:ReferenceFrameAbductiveSchema utilise cette stratégie avec logic:referenceFrameComplete pour repérer une relation gmeow:hasReferenceFrame manquante sur une expression. Le schéma logic:MeasurementFrameAbductiveSchema l’utilise avec logic:measurementFrameComplete pour repérer une relation logic:referenceFrame manquante sur un sujet doté de logic:unit. Chaque proposition suit sa propre formule."
 
 msgctxt "https://blackcatinformatics.ca/logic/repairsDiscipline|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "This link explains the repair's disciplinary provenance. It neither imports the discipline's constraints nor makes a candidate addition satisfy all obligations of that discipline."

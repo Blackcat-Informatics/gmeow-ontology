@@ -26653,3 +26653,39 @@ msgstr "避免用持久态射表示不带索引的线性映射或计算所得的
 msgctxt "https://blackcatinformatics.ca/math/PersistenceMorphism|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Name both modules through math:morphismSource and math:morphismTarget. Retain any supplied component maps and their naturality equations."
 msgstr "用 math:morphismSource 和 math:morphismTarget 指明两个模。保留已提供的分量映射及其自然性等式。"
+
+msgctxt "https://blackcatinformatics.ca/math/ScalarPersistentHomology|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for homology across a filtration indexed by one real threshold."
+msgstr "用于在由单个实数阈值索引的滤过上计算同调。"
+
+msgctxt "https://blackcatinformatics.ca/math/ScalarPersistentHomology|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this activity type when the run needs several independent parameters or a backward map between indexed spaces."
+msgstr "计算需要多个独立参数或索引空间之间的反向映射时，避免使用此活动类型。"
+
+msgctxt "https://blackcatinformatics.ca/math/ScalarPersistentHomology|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the mathematical input with math:analysisInput, the scalar filtration with math:overFiltration, and a persistence diagram with math:analysisOutput."
+msgstr "用 math:analysisInput 指明数学输入，用 math:overFiltration 指明标量滤过，并用 math:analysisOutput 指明持久图。"
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterPersistence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the analysis preserves how homology changes across a partially ordered space of several parameters."
+msgstr "用于保留同调在多参数偏序空间中如何变化的分析。"
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterPersistence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating separate scalar runs or a diagram alone as the module over the parameter poset."
+msgstr "避免把彼此独立的标量计算或单独一张持久图当作参数偏序集上的模。"
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterPersistence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name one multiparameter filtration with math:analysisInput and a persistence module with math:analysisOutput. Identify the module's parameter poset with math:moduleIndex."
+msgstr "用 math:analysisInput 指明一个多参数滤过，并用 math:analysisOutput 指明一个持久模。用 math:moduleIndex 指明该模的参数偏序集。"
+
+msgctxt "https://blackcatinformatics.ca/math/ZigzagPersistence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for persistence along an indexed sequence with a backward structure map, such as when a subspace is removed."
+msgstr "用于沿含有反向结构映射的索引序列计算持久同调，例如移除子空间的情形。"
+
+msgctxt "https://blackcatinformatics.ca/math/ZigzagPersistence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this activity type for a forward-only scalar filtration or for the input diagram itself."
+msgstr "对于仅含正向映射的标量滤过，或需指称输入图本身时，避免使用此活动类型。"
+
+msgctxt "https://blackcatinformatics.ca/math/ZigzagPersistence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the zigzag diagram with math:analysisInput and a barcode with math:analysisOutput. The diagram names its maps with math:zigzagArrow, and each map declares its direction with math:arrowDirection."
+msgstr "用 math:analysisInput 指明之字形图，并用 math:analysisOutput 指明一个条形码。图用 math:zigzagArrow 指明其映射，各映射用 math:arrowDirection 声明自身方向。"
