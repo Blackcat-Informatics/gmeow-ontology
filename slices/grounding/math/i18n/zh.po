@@ -28623,8 +28623,8 @@ msgid "Apply this property to the reconstructed object, not to the approximation
 msgstr "应将本属性用于重构对象，而非近似误差。若要命名产生该对象的映射，应使用 math:ReconstructionMap。不可用它记录恢复已成功。"
 
 msgctxt "https://blackcatinformatics.ca/math/reconstructionResidual|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use this property only on a Hodge decomposition. Choose it over math:ProjectionResidual, which measures a projection, when the decomposition’s own reconstruction is what is checked. Do not record a non-zero value as a tolerance-level approximation of a valid decomposition."
-msgstr "本属性仅用于 Hodge 分解。当要检验的是分解自身的重构时，应选用本属性而非度量投影残差的 math:ProjectionResidual。不可将非零值记为有效 Hodge 分解的容差级近似。"
+msgid "Choose it over math:ProjectionResidual, which is the component a subspace projection leaves behind, when the exact norm of the decomposition’s reconstruction error is what is recorded. Do not record a non-zero value as a tolerance-level approximation of a valid decomposition."
+msgstr "当要记录的是分解重构误差的精确范数时，应选用本属性而非 math:ProjectionResidual（即子空间投影留下的分量）。不可将非零值记为有效 Hodge 分解的容差级近似。"
 
 msgctxt "https://blackcatinformatics.ca/math/recoveredOperand|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Apply this property to the output of an unbinding, whose inputs are math:boundVector and math:unbindingKey. Do not use it on a math:VectorBinding or a math:VectorBundling, whose inputs are math:vsaOperand."
@@ -28635,8 +28635,8 @@ msgid "Do not use it when the restriction maps are not identities, even if every
 msgstr "当限制映射不是恒等映射时不可使用本属性，即使每个茎都是同一个域。仅当需要记录同调对应本身而非仅共享维数时，才应选用本属性而非 math:BettiNumber。"
 
 msgctxt "https://blackcatinformatics.ca/math/recoveryLossContract|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Attach this property to the operation rather than to one retrieved vector; a single retrieval inherits the contract of its operation. Choose math:operationCapacity for the number of superposable representations, which this property does not record."
-msgstr "应将本属性附于运算本身，而非某个单独取回的向量；单次取回继承其运算的契约。运算可叠加的表示数目由 math:operationCapacity 表示，本属性不记录该数目。"
+msgid "Attach this property to the operation rather than to one retrieved vector; each math:VectorUnbinding carries its own contract, separate from the contract of the binding it reverses. Choose math:operationCapacity for the number of superposable representations, which this property does not record."
+msgstr "应将本属性附于运算本身，而非某个单独检索的向量；每个 math:VectorUnbinding 承载其自身的契约，与其所逆转的绑定之契约相互独立。运算可叠加的表示数目由 math:operationCapacity 表示，本属性不记录该数目。"
 
 msgctxt "https://blackcatinformatics.ca/math/RecoveryLossContract|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use this class for the contract object that a vector-symbolic operation reaches through math:recoveryLossContract, not for the operation itself. Choose it over math:VectorSymbolicCapacity when the bound concerns recovery fidelity rather than how many representations can be superposed."
@@ -28647,5 +28647,5 @@ msgid "Use this class when the intermediate stages of a reduction must be kept, 
 msgstr "当须保留降维的中间阶段时使用本类，因为单个 math:DimensionalReduction 个体并不记录这些阶段。不可用于一步完成的降维。"
 
 msgctxt "https://blackcatinformatics.ca/math/referenceDistribution|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use this property on the reference distribution that the scored distribution is compared with; the scored distribution goes on math:overDistribution. Do not use it on math:Entropy, math:Surprisal or math:MutualInformation, which take no second distribution."
+msgid "Use this property for the reference distribution that the scored distribution is compared with; the scored distribution goes on math:overDistribution. Do not use it on math:Entropy, math:Surprisal or math:MutualInformation, which take no second distribution."
 msgstr "本属性用于被比较的参考分布；被评分的分布应置于 math:overDistribution。不可用于 math:Entropy、math:Surprisal 或 math:MutualInformation，它们不接受第二个分布。"

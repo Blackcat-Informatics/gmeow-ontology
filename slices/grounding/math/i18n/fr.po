@@ -28623,8 +28623,8 @@ msgid "Apply this property to the reconstructed object, not to the approximation
 msgstr "Appliquez cette propriété à l’objet reconstruit, et non à l’erreur d’approximation. Utilisez math:ReconstructionMap pour nommer l’application qui produit l’objet. Ne l’utilisez pas pour enregistrer qu’une récupération a réussi."
 
 msgctxt "https://blackcatinformatics.ca/math/reconstructionResidual|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use this property only on a Hodge decomposition. Choose it over math:ProjectionResidual, which measures a projection, when the decomposition’s own reconstruction is what is checked. Do not record a non-zero value as a tolerance-level approximation of a valid decomposition."
-msgstr "Utilisez cette propriété seulement sur une décomposition de Hodge. Choisissez-la plutôt que math:ProjectionResidual, qui mesure une projection, lorsque c’est la reconstruction de la décomposition elle-même qui est vérifiée. N’enregistrez pas une valeur non nulle comme une approximation tolérée d’une décomposition valide."
+msgid "Choose it over math:ProjectionResidual, which is the component a subspace projection leaves behind, when the exact norm of the decomposition’s reconstruction error is what is recorded. Do not record a non-zero value as a tolerance-level approximation of a valid decomposition."
+msgstr "Choisissez-la plutôt que math:ProjectionResidual, qui est la composante laissée par une projection sur un sous-espace, lorsque la norme exacte de l’erreur de reconstruction de la décomposition est ce qui est enregistré. N’enregistrez pas une valeur non nulle comme une approximation tolérée d’une décomposition valide."
 
 msgctxt "https://blackcatinformatics.ca/math/recoveredOperand|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Apply this property to the output of an unbinding, whose inputs are math:boundVector and math:unbindingKey. Do not use it on a math:VectorBinding or a math:VectorBundling, whose inputs are math:vsaOperand."
@@ -28635,8 +28635,8 @@ msgid "Do not use it when the restriction maps are not identities, even if every
 msgstr "Ne l’utilisez pas lorsque les applications de restriction ne sont pas des identités, même si chaque fibre est le même corps. Choisissez-la plutôt que math:BettiNumber seulement lorsque la correspondance d’homologie elle-même est enregistrée, et non seulement la dimension commune."
 
 msgctxt "https://blackcatinformatics.ca/math/recoveryLossContract|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Attach this property to the operation rather than to one retrieved vector; a single retrieval inherits the contract of its operation. Choose math:operationCapacity for the number of superposable representations, which this property does not record."
-msgstr "Attachez cette propriété à l’opération plutôt qu’à un vecteur récupéré isolé ; une récupération isolée hérite du contrat de son opération. Choisissez math:operationCapacity pour le nombre de représentations superposables, que cette propriété n’enregistre pas."
+msgid "Attach this property to the operation rather than to one retrieved vector; each math:VectorUnbinding carries its own contract, separate from the contract of the binding it reverses. Choose math:operationCapacity for the number of superposable representations, which this property does not record."
+msgstr "Attachez cette propriété à l’opération plutôt qu’à un vecteur récupéré isolé ; chaque math:VectorUnbinding porte son propre contrat, distinct du contrat de la liaison qu’il inverse. Choisissez math:operationCapacity pour le nombre de représentations superposables, que cette propriété n’enregistre pas."
 
 msgctxt "https://blackcatinformatics.ca/math/RecoveryLossContract|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use this class for the contract object that a vector-symbolic operation reaches through math:recoveryLossContract, not for the operation itself. Choose it over math:VectorSymbolicCapacity when the bound concerns recovery fidelity rather than how many representations can be superposed."
@@ -28647,5 +28647,5 @@ msgid "Use this class when the intermediate stages of a reduction must be kept, 
 msgstr "Utilisez cette classe lorsque les étapes intermédiaires d’une réduction doivent être conservées, car un individu math:DimensionalReduction seul ne les enregistre pas. Ne l’utilisez pas pour une réduction en une seule étape."
 
 msgctxt "https://blackcatinformatics.ca/math/referenceDistribution|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use this property on the reference distribution that the scored distribution is compared with; the scored distribution goes on math:overDistribution. Do not use it on math:Entropy, math:Surprisal or math:MutualInformation, which take no second distribution."
+msgid "Use this property for the reference distribution that the scored distribution is compared with; the scored distribution goes on math:overDistribution. Do not use it on math:Entropy, math:Surprisal or math:MutualInformation, which take no second distribution."
 msgstr "Utilisez cette propriété pour la loi de référence à laquelle la loi évaluée est comparée ; la loi évaluée va sur math:overDistribution. Ne l’utilisez pas sur math:Entropy, math:Surprisal ni math:MutualInformation, qui ne prennent aucune seconde loi."

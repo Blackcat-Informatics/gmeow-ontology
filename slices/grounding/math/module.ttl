@@ -12284,7 +12284,7 @@ math:overDistribution
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:referenceDistribution
-    skos:scopeNote "Use this property on the reference distribution that the scored distribution is compared with; the scored distribution goes on math:overDistribution. Do not use it on math:Entropy, math:Surprisal or math:MutualInformation, which take no second distribution."@x-gmeow-english ;
+    skos:scopeNote "Use this property for the reference distribution that the scored distribution is compared with; the scored distribution goes on math:overDistribution. Do not use it on math:Entropy, math:Surprisal or math:MutualInformation, which take no second distribution."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "reference distribution"@x-gmeow-english ;
     skos:definition "Relates a divergence or cross entropy to its reference (second) distribution Q — the model distribution against which the primary distribution P is scored. Domain math:InformationMeasure, range math:Distribution (stated in prose). The direction P→Q is fixed, so a Kullback–Leibler divergence is not symmetric."@x-gmeow-english ;
@@ -12435,7 +12435,7 @@ math:operationCapacity
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:recoveryLossContract
-    skos:scopeNote "Attach this property to the operation rather than to one retrieved vector; a single retrieval inherits the contract of its operation. Choose math:operationCapacity for the number of superposable representations, which this property does not record."@x-gmeow-english ;
+    skos:scopeNote "Attach this property to the operation rather than to one retrieved vector; each math:VectorUnbinding carries its own contract, separate from the contract of the binding it reverses. Choose math:operationCapacity for the number of superposable representations, which this property does not record."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "recovery-loss contract"@x-gmeow-english ;
     skos:definition "Relates a vector-symbolic operation to the math:RecoveryLossContract stating the exact fidelity of retrieval — loss 0/1 when an exact algebra makes it invertible, a stated positive rational otherwise. Domain math:VectorSymbolicOperation, range math:RecoveryLossContract (stated in prose). Recovery is approximate unless an exact algebra proves otherwise, so the contract is constitutive; an operation missing it is ill-formed (math:IncompleteVectorSymbolicOperation)."@x-gmeow-english ;
@@ -12496,7 +12496,7 @@ math:harmonicComponent
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:reconstructionResidual
-    skos:scopeNote "Use this property only on a Hodge decomposition. Choose it over math:ProjectionResidual, which measures a projection, when the decomposition’s own reconstruction is what is checked. Do not record a non-zero value as a tolerance-level approximation of a valid decomposition."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:ProjectionResidual, which is the component a subspace projection leaves behind, when the exact norm of the decomposition’s reconstruction error is what is recorded. Do not record a non-zero value as a tolerance-level approximation of a valid decomposition."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "reconstruction residual"@x-gmeow-english ;
     skos:definition "Relates a Hodge decomposition to the exact math:RationalValue of the residual norm of its reconstruction — the signal minus the sum of its exact, coexact, and harmonic components. The Hodge decomposition theorem makes this residual exactly zero, carried as the exact pair 0/1, never a decimal; a non-zero residual would witness a failed reconstruction. Domain math:HodgeDecomposition, range math:RationalValue (stated in prose)."@x-gmeow-english ;
