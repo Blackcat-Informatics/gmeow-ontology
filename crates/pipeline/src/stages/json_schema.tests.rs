@@ -149,10 +149,10 @@ fn schema_publication_matches_authored_dataflow_and_attachments() {
     );
 }
 
-/// Reasoning and schema exporters contend for one serialization buffer in the
-/// authored DAG and in the stage implementations.
+/// Carrier materializers contend for one serialization buffer in the authored
+/// DAG and in the stage implementations.
 #[test]
-fn reasoning_and_schema_exporters_share_serialization_buffer() {
+fn carrier_materializers_share_serialization_buffer() {
     let spec = crate::loader::PipelineSpec::from_turtle(&[include_str!(
         "../../../../slices/core/pipeline/module.ttl"
     )])
@@ -160,8 +160,16 @@ fn reasoning_and_schema_exporters_share_serialization_buffer() {
     let json = JsonSchemaStage::new();
     let pydantic = crate::stages::pydantic::PydanticStage::new();
     let schemas = crate::stages::schemas::SchemasStage::new();
-    for stage in [&json as &dyn Stage, &pydantic, &schemas] {
-        let declared = spec.stage(stage.id()).expect("schema exporter is declared");
+    let archive = crate::stages::archive_blobs::ArchiveBlobsStage::new();
+    let snapshot = crate::stages::carrier::SnapshotStage::new();
+    for stage in [
+        &json as &dyn Stage,
+        &pydantic,
+        &schemas,
+        &archive,
+        &snapshot,
+    ] {
+        let declared = spec.stage(stage.id()).expect("materializer is declared");
         assert_eq!(
             stage.resources(),
             [crate::node::SERIALIZATION_BUFFER_RESOURCE]

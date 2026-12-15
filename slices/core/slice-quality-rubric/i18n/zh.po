@@ -1257,3 +1257,31 @@ msgstr "对象是计数器应用于承诺所指切片的注册表描述符。该
 msgctxt "https://blackcatinformatics.ca/gmeow/ceilingCount|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The gate compares the current measured residue with this stored maximum. It separately compares this maximum against the merge base to enforce the lower-only rule."
 msgstr "门禁将当前测得的残余与已存储的最大值比较。它另将该最大值与合并基点中的值比较，以执行只降不升的规则。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyPrefix|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The prefix is a join key, not a display label. Two vocabularies never share one, and changing it detaches every ceiling commitment that names the vocabulary."
+msgstr "前缀是连接键，而不是显示标签。两个词表绝不共用同一个前缀；修改前缀会使所有指向该词表的上限承诺失去关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyNamespace|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A vocabulary needs at least one namespace for the counter to see it. Each alias is its own value, and a match on any one of them counts the triple."
+msgstr "词表至少需要一个命名空间，计数器才能识别它。每个别名都是单独的取值，匹配其中任意一个即会计入该三元组。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularySubsumedBy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is always the logic: slice. It records the direction of projection, not who may author correspondences; that authority is the owner set."
+msgstr "取值始终是 logic: 切片。它记录投影的方向，而不是谁有权编写对应关系；该权限由所有者集合决定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyDefaultCeiling|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is zero for every guarded vocabulary. A slice's explicit commitment overrides it, so it applies only where no commitment exists."
+msgstr "所有受监控词表的取值均为零。切片的显式承诺会覆盖它，因此它仅在没有承诺时适用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyPreservation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The judgment describes the lowering from logic: to the vocabulary as a whole, not the quality of any one authored triple."
+msgstr "该判断描述的是从 logic: 到整个词表的下行投影，而不是某个人工编写三元组的质量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyAlignmentPredicate|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The exemption needs both conditions: the predicate is listed and the object lies outside the gmeow namespace. A listed predicate with an internal object stays in the residue."
+msgstr "豁免需同时满足两个条件：谓词已列出，且对象位于 gmeow 命名空间之外。已列出的谓词若对象为内部项，仍计入残余。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyCountPredicate|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The allowlist applies only under the structural-axiom count kind. It selects which predicates count toward the residue; it never exempts anything."
+msgstr "允许列表仅适用于结构公理计数类型。它选择哪些谓词计入残余，绝不会豁免任何内容。"

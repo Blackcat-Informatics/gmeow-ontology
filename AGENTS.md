@@ -8,6 +8,23 @@ file and adds nothing of its own. Order of authority: [CONSTITUTION.md](./CONSTI
 this file, then the rest of it. Cite Constitution principles by number (for example "Principle 4") in
 commit messages, pull requests and reviews.
 
+### Before you state a result
+
+A statement about the repository is made from the command that proves it, run in the same turn.
+
+* **"Nothing unique is left in this worktree"** comes from `git status --short --ignored` showing no
+  untracked source file. Run it before every `git worktree remove`.
+* **A snapshot commit takes everything:** `git add -A`, never `git add -u`, which leaves untracked
+  files behind.
+* **"This branch holds unique work"** or **"this branch is already on `main`"** comes from
+  `git cherry main <branch>` or a trial cherry-pick, never from the branch name or its age.
+* **"Merged"** comes from `git merge-base --is-ancestor <commit> main` in the top-level checkout,
+  with the commit named.
+* **Where a tool or a pinned version comes from** is read from the `Makefile` pin and the CI
+  workflow that provisions it before anyone is asked.
+
+A result that was not checked is reported as not checked.
+
 ---
 
 ## 1. Goals and standing rules
@@ -237,6 +254,9 @@ A call that raises a permission prompt stops the session until a person looks.
 * **Measure once.** A measurement taken for one change is the baseline for the next and is retaken
   only when a named merge affects it. Before a long run, say what decision its result changes; if
   none, do not run it.
+* **A measurement is not a merge condition** unless the issue's acceptance names it. A change whose
+  review and gate pass merges; a measurement the issue asks for is taken on `main` afterwards and
+  the issue stays open until its figures are recorded.
 
 ### Delegating
 

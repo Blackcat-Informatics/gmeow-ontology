@@ -761,6 +761,8 @@ math:AlphaEquivalenceClass
     skos:scopeNote "A minted, content-addressed individual, never hand-authored: it exists so two α-equivalent expressions JOIN through one shared node instead of being compared by string equality on two math:structuralKey literals. It names an equivalence class, not a normal form — membership says the two expressions are structurally identical up to bound-variable naming, and says nothing about which of them any normalization prefers."@x-gmeow-english .
 
 math:alphaEquivalenceClass
+    skos:scopeNote "The class is content-addressed: it is named by the same digest that a mathematical expression carries as its structural key. Expressions that differ only in bound-variable names share one class."@x-gmeow-english ;
+    skos:example "math:expression-1 math:alphaEquivalenceClass math:alpha-class-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "alpha-equivalence class"@x-gmeow-english ;
@@ -2669,6 +2671,8 @@ math:HomomorphicEncryptionScheme
     a logic:Class ;
     rdfs:subClassOf math:EncryptionScheme , math:Homomorphism ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Choose math:HomomorphicEncryptionScheme for a scheme whose computation on ciphertexts corresponds to a named plaintext operation, and math:EncryptionScheme for a scheme that preserves no operation. The class records which operation is preserved; it does not assert that the scheme is secure or that it preserves both ring operations."@x-gmeow-english ;
+    skos:example "The focus is exf:heScheme, an individual of math:HomomorphicEncryptionScheme. It names exf:addition, an individual of math:Operation, through math:homomorphicOver, exf:additionLaw through math:preservationLaw, math:ringLearningWithErrors through math:securityAssumption and exf:noise through math:noiseModel. The example gives no key, plaintext or ciphertext, because the module gives none."@x-gmeow-english ;
     rdfs:label "Homomorphic Encryption Scheme"@x-gmeow-english ;
     skos:definition "An encryption scheme that is a math:Homomorphism over the operation it is math:homomorphicOver: computation on ciphertexts corresponds to the named plaintext operation. It names that operation, its math:securityAssumption (a math:LatticeHardnessAssumption), and its math:noiseModel; its math:preservationLaw is the logic: formula stating that preservation for the selected operation; and its encrypt/evaluate/decrypt steps are gmeow:Activity processes. A scheme that preserves both ring operations is a math:RingHomomorphism, and the class does not assert that."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -2676,6 +2680,8 @@ math:HomomorphicEncryptionScheme
 math:LatticeHardnessAssumption
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Choose math:LatticeHardnessAssumption to classify the lattice problem a scheme's security rests on, and math:securityAssumption to link a scheme to it. An instance names a conjectured-hard problem; classifying it does not establish the conjecture or the parameters that make an instance hard."@x-gmeow-english ;
+    skos:example "The class has two individuals, math:learningWithErrors and math:ringLearningWithErrors. The scheme exf:cipher names math:ringLearningWithErrors through math:securityAssumption. The example gives no modulus, dimension or error distribution, because the module gives none."@x-gmeow-english ;
     rdfs:label "Lattice Hardness Assumption"@x-gmeow-english ;
     skos:definition "A computational-hardness assumption over lattices on which a scheme's security rests — Learning With Errors (LWE) or its ring variant (RLWE). Its instances are math:learningWithErrors and math:ringLearningWithErrors. A homomorphic-encryption scheme names one through math:securityAssumption."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -2683,6 +2689,8 @@ math:LatticeHardnessAssumption
 math:learningWithErrors
     a logic:NamedIndividual , math:LatticeHardnessAssumption ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Choose math:learningWithErrors for the unstructured formulation over integer vectors mod q, and math:ringLearningWithErrors for the formulation over a quotient of a polynomial ring. The individual names the problem; it records no modulus, dimension or error distribution, and it does not assert that a given parameter set is hard."@x-gmeow-english ;
+    skos:example "The encryption scheme exf:cipher names math:learningWithErrors through math:securityAssumption, recording that its security rests on the assumed difficulty of recovering a secret from noisy linear equations mod q, not on any recovery itself. The example gives no parameters, because the module gives none."@x-gmeow-english ;
     rdfs:label "Learning With Errors (LWE)"@x-gmeow-english ;
     skos:definition "The Learning With Errors problem: recovering a secret from noisy linear equations mod q, conjectured hard even for quantum computers. The hardness assumption of many lattice-based schemes."@x-gmeow-english .
 
@@ -2700,6 +2708,8 @@ math:homomorphicOver
     a logic:ObjectProperty ;
     rdfs:subPropertyOf math:preservedOperation ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Choose math:homomorphicOver for the operation a homomorphic-encryption scheme preserves, and its parent math:preservedOperation for the operation any homomorphism preserves. Name each preserved operation with its own edge. The link records which operation is preserved; it does not assert that any number of operations can be evaluated on ciphertexts before decryption fails."@x-gmeow-english ;
+    skos:example "The focus is math:homomorphicOver, whose domain is math:HomomorphicEncryptionScheme and whose range is math:Operation. The scheme exf:heScheme names exf:addition through math:homomorphicOver, so adding two ciphertexts corresponds to adding their plaintexts. Because the property refines math:preservedOperation, the same edge also states that exf:heScheme preserves exf:addition."@x-gmeow-english ;
     rdfs:label "homomorphic over"@x-gmeow-english ;
     skos:definition "Names the ring operation a homomorphic-encryption scheme carries from plaintext to ciphertext — the operation the homomorphic property holds for. Domain math:HomomorphicEncryptionScheme, range math:Operation (stated in prose). A refinement of math:preservedOperation: being homomorphic over an operation is preserving it."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
@@ -2734,6 +2744,8 @@ math:encryptOperation
 math:evaluateOperation
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Choose math:evaluateOperation for the process that computes on ciphertexts without decrypting them, math:encryptOperation for the forward mapping and math:decryptOperation for the reverse mapping. The link names the process; it does not record a performed run, its result or the noise the run added."@x-gmeow-english ;
+    skos:example "The focus is exf:heScheme, an individual of math:HomomorphicEncryptionScheme. It names exf:evalProcess, an individual of gmeow:Activity, through math:evaluateOperation. The activity computes on ciphertexts under the operation that exf:heScheme is math:homomorphicOver; the example gives no ciphertext or result."@x-gmeow-english ;
     rdfs:label "evaluate operation"@x-gmeow-english ;
     skos:definition "Relates a homomorphic-encryption scheme to its homomorphic-evaluation process — a gmeow:Activity computing on ciphertexts. Domain math:HomomorphicEncryptionScheme, range gmeow:Activity (stated in prose)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
@@ -2741,6 +2753,8 @@ math:evaluateOperation
 math:decryptOperation
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "Choose math:decryptOperation for the reverse mapping of a scheme and math:encryptOperation for the forward mapping. Do not use math:decryptOperation for the plaintext a run recovers, since that is the result, or as a statement that decryption succeeded."@x-gmeow-english ;
+    skos:example "The focus is exf:cipher, an individual of math:EncryptionScheme. It names exf:decProcess, an individual of gmeow:Activity, through math:decryptOperation. The activity maps ciphertext back to plaintext; the edge runs from the scheme to the activity, and the example gives no ciphertext, key or recovered plaintext."@x-gmeow-english ;
     rdfs:label "decrypt operation"@x-gmeow-english ;
     skos:definition "Relates an encryption scheme to its decryption process — a gmeow:Activity mapping ciphertext back to plaintext. Domain math:EncryptionScheme, range gmeow:Activity (stated in prose)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
@@ -2751,6 +2765,8 @@ math:UnderspecifiedEncryptionScheme
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    skos:scopeNote "This failure applies when a math:HomomorphicEncryptionScheme lacks a math:homomorphicOver operation, a math:securityAssumption that is a math:LatticeHardnessAssumption, or a math:noiseModel. It concerns missing declarations only; it does not judge whether the stated assumption holds or whether the noise stays below the decryption threshold."@x-gmeow-english ;
+    skos:example "The scheme exf:partialScheme, an individual of math:HomomorphicEncryptionScheme, names exf:addition through math:homomorphicOver and math:learningWithErrors through math:securityAssumption but names no math:noiseModel. It is therefore a math:UnderspecifiedEncryptionScheme finding."@x-gmeow-english ;
     rdfs:label "Underspecified Encryption Scheme"@x-gmeow-english ;
     skos:definition "The failure raised when a math:HomomorphicEncryptionScheme does not declare the operation it is math:homomorphicOver, its math:securityAssumption, and its math:noiseModel. These are what make the homomorphic claim meaningful and its security stateable; a scheme asserted without them is ill-formed."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -3968,6 +3984,8 @@ math:commutativeNormalization
     skos:definition "The normalization strength one rung coarser than structural: the source and target agree once a commutative operator's slot-indexed operands are considered unordered — a·b and b·a are commutatively but not structurally equal. A declared, attributed equivalence layered on top of structural identity (math:coarserNormalizationThan math:structuralNormalization)."@x-gmeow-english .
 
 math:algebraicNormalization
+    skos:scopeNote "Names the normalization strength where two expressions agree under the algebraic laws of their structure. A rewrite reaches this strength only when a certified procedure, such as a Gröbner basis reduction, attests it."@x-gmeow-english ;
+    skos:example "math:algebraicNormalization a math:NormalizationStrength ."@x-gmeow-english ;
     a logic:NamedIndividual , math:NormalizationStrength ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "algebraic normalization"@x-gmeow-english ;
@@ -6974,6 +6992,8 @@ math:unscaled
     skos:definition "The unscaled policy: features keep their original units (covariance-matrix PCA), so high-variance features dominate the leading components — a distinct analysis, declared rather than assumed."@x-gmeow-english .
 
 math:analysisInput
+    skos:scopeNote "The edge names the object an analysis activity examines, such as a data matrix or a subspace. An analysis that requires an input is ill-formed without this edge."@x-gmeow-english ;
+    skos:example "math:pca-run-1 math:analysisInput math:data-matrix-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "analysis input"@x-gmeow-english ;
@@ -7590,6 +7610,8 @@ math:parameterSpaceOf
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:architectureOf
+    skos:scopeNote "The graph is the model’s architecture. The edge names the learned model whose forward computation the graph describes, and does not add a separate architecture record."@x-gmeow-english ;
+    skos:example "math:forward-graph-1 math:architectureOf math:model-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "architecture of"@x-gmeow-english ;
@@ -10522,6 +10544,8 @@ math:coboundaryAdjoint
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:adjointIncidence
+    skos:scopeNote "The relation holds between a boundary incidence and its coboundary transpose entry. It names no new incidence, so the adjunction is a link between two existing records."@x-gmeow-english ;
+    skos:example "math:incidence-boundary-1 math:adjointIncidence math:incidence-coboundary-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "adjoint incidence"@x-gmeow-english ;
     skos:definition "Links a boundary math:CellIncidence for a coface c and its face a to the coboundary math:CellIncidence for the transpose matrix entry. Both records name c through math:incidenceCoface and a through math:incidenceFace. Boundary maps from c to a, and coboundary maps from a to c in the dual bases. The two entries have equal math:incidenceSign values by math:boundaryCoboundaryAdjunctionLaw."@x-gmeow-english ;
@@ -10586,6 +10610,8 @@ math:oppositeIncidenceProductRel
     skos:definition "The derived arithmetic over math:incidenceSign the square-zero law joins on: oppositeProduct(b,b′) holds exactly when the incidence-sign product [c:b]·[b:a] along the composition through b is the negation of the product [c:b′]·[b′:a] through b′ (one +1, one −1), so the two diamond paths cancel. A binary HiLog relation individual reflecting a derived computation over the ±1 math:incidenceSign integers; no property is minted, because the product is arithmetic over existing signs, not authored data."@x-gmeow-english .
 
 math:adjointIncidenceRel
+    skos:scopeNote "The binary relation individual is the reflection of the adjoint incidence property. It exists so a formula can predicate the transpose relation, and it adds no second source for that property."@x-gmeow-english ;
+    skos:example "math:adjointIncidenceRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "adjointIncidence(i,j) ⟺ j is the transpose entry of boundary incidence i"@x-gmeow-english ;
@@ -11887,6 +11913,8 @@ math:EquivariantMap
 # --- Cross-family properties ------------------------------------------------ #
 
 math:analysisOutput
+    skos:scopeNote "The edge names a result object that an analysis activity produced. Interpreting that result is a separate, standpoint-indexed claim and is not carried by this edge."@x-gmeow-english ;
+    skos:example "math:pca-run-1 math:analysisOutput math:principal-components-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "analysis output"@x-gmeow-english ;
     skos:definition "Relates a mathematical analysis activity to an explicit result object it produced; interpretation of that result remains a separate standpoint-indexed claim."@x-gmeow-english ;
@@ -12432,6 +12460,8 @@ math:pseudoscalarSquare
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:anticommutationVerified
+    skos:scopeNote "The value is the boolean outcome of an exact check of one named anticommutation witness between distinct generators. A false value is a finding about the witness, not a missing value."@x-gmeow-english ;
+    skos:example "math:witness-1 math:anticommutationVerified true ."@x-gmeow-english ;
     a logic:DatatypeProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "anticommutation verified"@x-gmeow-english ;
     skos:definition "The boolean result of exactly checking the named distinct-generator anticommutation witness."@x-gmeow-english ;

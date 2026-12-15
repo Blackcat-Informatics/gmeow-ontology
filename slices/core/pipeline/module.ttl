@@ -2481,6 +2481,7 @@ gmeow:stage-snapshot
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "snapshot" ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
     gmeow:dataflowConsumes
         gmeow:stage-compile-logic ,
         gmeow:stage-conformance ,
@@ -2841,6 +2842,7 @@ gmeow:stage-archive-blobs
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "archive-blobs" ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
     gmeow:dataflowConsumes
         gmeow:stage-compile-logic ,
         gmeow:stage-export-constraint-shapes ,

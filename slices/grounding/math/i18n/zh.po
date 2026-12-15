@@ -26745,3 +26745,123 @@ msgstr "对于仅含正向映射的标量滤过，或需指称输入图本身时
 msgctxt "https://blackcatinformatics.ca/math/ZigzagPersistence|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Name the zigzag diagram with math:analysisInput and a barcode with math:analysisOutput. The diagram names its maps with math:zigzagArrow, and each map declares its direction with math:arrowDirection."
 msgstr "用 math:analysisInput 指明之字形图，并用 math:analysisOutput 指明一个条形码。图用 math:zigzagArrow 指明其映射，各映射用 math:arrowDirection 声明自身方向。"
+
+msgctxt "https://blackcatinformatics.ca/math/HomomorphicEncryptionScheme|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:HomomorphicEncryptionScheme for a scheme whose computation on ciphertexts corresponds to a named plaintext operation, and math:EncryptionScheme for a scheme that preserves no operation. The class records which operation is preserved; it does not assert that the scheme is secure or that it preserves both ring operations."
+msgstr "对于在密文上的计算对应于明文上某一具名运算的方案，选用 math:HomomorphicEncryptionScheme；对于不保持任何运算的方案，选用 math:EncryptionScheme。该类记录被保持的是哪一个运算；它既不断言方案是安全的，也不断言方案保持两种环运算。"
+
+msgctxt "https://blackcatinformatics.ca/math/HomomorphicEncryptionScheme|http://www.w3.org/2004/02/skos/core#example"
+msgid "The focus is exf:heScheme, an individual of math:HomomorphicEncryptionScheme. It names exf:addition, an individual of math:Operation, through math:homomorphicOver, exf:additionLaw through math:preservationLaw, math:ringLearningWithErrors through math:securityAssumption and exf:noise through math:noiseModel. The example gives no key, plaintext or ciphertext, because the module gives none."
+msgstr "焦点是 exf:heScheme，它是 math:HomomorphicEncryptionScheme 的个体。它通过 math:homomorphicOver 指明 exf:addition（math:Operation 的个体），通过 math:preservationLaw 指明 exf:additionLaw，通过 math:securityAssumption 指明 math:ringLearningWithErrors，并通过 math:noiseModel 指明 exf:noise。由于模块未给出密钥、明文或密文，示例也不给出。"
+
+msgctxt "https://blackcatinformatics.ca/math/LatticeHardnessAssumption|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:LatticeHardnessAssumption to classify the lattice problem a scheme's security rests on, and math:securityAssumption to link a scheme to it. An instance names a conjectured-hard problem; classifying it does not establish the conjecture or the parameters that make an instance hard."
+msgstr "用 math:LatticeHardnessAssumption 对方案安全性所依赖的格问题进行分类，用 math:securityAssumption 将方案与之关联。一个实例指称一个被猜想为困难的问题；对其分类并不确立该猜想，也不确立使实例困难的参数。"
+
+msgctxt "https://blackcatinformatics.ca/math/LatticeHardnessAssumption|http://www.w3.org/2004/02/skos/core#example"
+msgid "The class has two individuals, math:learningWithErrors and math:ringLearningWithErrors. The scheme exf:cipher names math:ringLearningWithErrors through math:securityAssumption. The example gives no modulus, dimension or error distribution, because the module gives none."
+msgstr "该类有两个个体：math:learningWithErrors 和 math:ringLearningWithErrors。方案 exf:cipher 通过 math:securityAssumption 指明 math:ringLearningWithErrors。由于模块未给出模数、维数或误差分布，示例也不给出。"
+
+msgctxt "https://blackcatinformatics.ca/math/learningWithErrors|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:learningWithErrors for the unstructured formulation over integer vectors mod q, and math:ringLearningWithErrors for the formulation over a quotient of a polynomial ring. The individual names the problem; it records no modulus, dimension or error distribution, and it does not assert that a given parameter set is hard."
+msgstr "对于模 q 整数向量上的非结构化表述，选用 math:learningWithErrors；对于多项式环商环上的表述，选用 math:ringLearningWithErrors。该个体指称这一问题；它不记录模数、维数或误差分布，也不断言某一给定参数集是困难的。"
+
+msgctxt "https://blackcatinformatics.ca/math/learningWithErrors|http://www.w3.org/2004/02/skos/core#example"
+msgid "The encryption scheme exf:cipher names math:learningWithErrors through math:securityAssumption, recording that its security rests on the assumed difficulty of recovering a secret from noisy linear equations mod q, not on any recovery itself. The example gives no parameters, because the module gives none."
+msgstr "加密方案 exf:cipher 通过 math:securityAssumption 指明 math:learningWithErrors，记录其安全性依赖于从模 q 的带噪线性方程中恢复秘密这一假定的困难性，而不依赖于任何实际的恢复。由于模块未给出参数，示例也不给出。"
+
+msgctxt "https://blackcatinformatics.ca/math/homomorphicOver|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:homomorphicOver for the operation a homomorphic-encryption scheme preserves, and its parent math:preservedOperation for the operation any homomorphism preserves. Name each preserved operation with its own edge. The link records which operation is preserved; it does not assert that any number of operations can be evaluated on ciphertexts before decryption fails."
+msgstr "对于同态加密方案所保持的运算，选用 math:homomorphicOver；对于任一同态所保持的运算，选用其父属性 math:preservedOperation。每个被保持的运算用各自的边指明。该关系记录被保持的是哪一个运算；它不断言在解密失败之前可以对密文求值任意多次运算。"
+
+msgctxt "https://blackcatinformatics.ca/math/homomorphicOver|http://www.w3.org/2004/02/skos/core#example"
+msgid "The focus is math:homomorphicOver, whose domain is math:HomomorphicEncryptionScheme and whose range is math:Operation. The scheme exf:heScheme names exf:addition through math:homomorphicOver, so adding two ciphertexts corresponds to adding their plaintexts. Because the property refines math:preservedOperation, the same edge also states that exf:heScheme preserves exf:addition."
+msgstr "焦点是 math:homomorphicOver，其定义域为 math:HomomorphicEncryptionScheme，值域为 math:Operation。方案 exf:heScheme 通过 math:homomorphicOver 指明 exf:addition，因此两个密文相加对应于其明文相加。由于该属性细化了 math:preservedOperation，同一条边也表明 exf:heScheme 保持 exf:addition。"
+
+msgctxt "https://blackcatinformatics.ca/math/evaluateOperation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:evaluateOperation for the process that computes on ciphertexts without decrypting them, math:encryptOperation for the forward mapping and math:decryptOperation for the reverse mapping. The link names the process; it does not record a performed run, its result or the noise the run added."
+msgstr "对于在不解密的情况下对密文进行计算的过程，选用 math:evaluateOperation；对于正向映射，选用 math:encryptOperation；对于反向映射，选用 math:decryptOperation。该关系指称过程；它不记录已执行的运行、其结果或运行所增加的噪声。"
+
+msgctxt "https://blackcatinformatics.ca/math/evaluateOperation|http://www.w3.org/2004/02/skos/core#example"
+msgid "The focus is exf:heScheme, an individual of math:HomomorphicEncryptionScheme. It names exf:evalProcess, an individual of gmeow:Activity, through math:evaluateOperation. The activity computes on ciphertexts under the operation that exf:heScheme is math:homomorphicOver; the example gives no ciphertext or result."
+msgstr "焦点是 exf:heScheme，它是 math:HomomorphicEncryptionScheme 的个体。它通过 math:evaluateOperation 指明 exf:evalProcess（gmeow:Activity 的个体）。该活动按照 exf:heScheme 通过 math:homomorphicOver 所关联的运算对密文进行计算；示例不给出密文或结果。"
+
+msgctxt "https://blackcatinformatics.ca/math/decryptOperation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:decryptOperation for the reverse mapping of a scheme and math:encryptOperation for the forward mapping. Do not use math:decryptOperation for the plaintext a run recovers, since that is the result, or as a statement that decryption succeeded."
+msgstr "对于方案的反向映射，选用 math:decryptOperation；对于正向映射，选用 math:encryptOperation。不要用 math:decryptOperation 表示某次运行恢复出的明文，因为那是结果；也不要用它表示解密已成功。"
+
+msgctxt "https://blackcatinformatics.ca/math/decryptOperation|http://www.w3.org/2004/02/skos/core#example"
+msgid "The focus is exf:cipher, an individual of math:EncryptionScheme. It names exf:decProcess, an individual of gmeow:Activity, through math:decryptOperation. The activity maps ciphertext back to plaintext; the edge runs from the scheme to the activity, and the example gives no ciphertext, key or recovered plaintext."
+msgstr "焦点是 exf:cipher，它是 math:EncryptionScheme 的个体。它通过 math:decryptOperation 指明 exf:decProcess（gmeow:Activity 的个体）。该活动把密文映射回明文；边从方案指向活动，示例不给出密文、密钥或恢复的明文。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedEncryptionScheme|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "This failure applies when a math:HomomorphicEncryptionScheme lacks a math:homomorphicOver operation, a math:securityAssumption that is a math:LatticeHardnessAssumption, or a math:noiseModel. It concerns missing declarations only; it does not judge whether the stated assumption holds or whether the noise stays below the decryption threshold."
+msgstr "当一个 math:HomomorphicEncryptionScheme 缺少 math:homomorphicOver 运算、缺少作为 math:LatticeHardnessAssumption 的 math:securityAssumption，或缺少 math:noiseModel 时，适用此失败。它只涉及缺失的声明；它不判断所述假设是否成立，也不判断噪声是否保持在解密阈值之下。"
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedEncryptionScheme|http://www.w3.org/2004/02/skos/core#example"
+msgid "The scheme exf:partialScheme, an individual of math:HomomorphicEncryptionScheme, names exf:addition through math:homomorphicOver and math:learningWithErrors through math:securityAssumption but names no math:noiseModel. It is therefore a math:UnderspecifiedEncryptionScheme finding."
+msgstr "方案 exf:partialScheme 是 math:HomomorphicEncryptionScheme 的个体，它通过 math:homomorphicOver 指明 exf:addition，通过 math:securityAssumption 指明 math:learningWithErrors，但未指明任何 math:noiseModel。因此它构成一项 math:UnderspecifiedEncryptionScheme 发现。"
+
+msgctxt "https://blackcatinformatics.ca/math/adjointIncidence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation holds between a boundary incidence and its coboundary transpose entry. It names no new incidence, so the adjunction is a link between two existing records."
+msgstr "该关系连接一条边界关联与其上边界转置项。它不新命名任何关联，因此伴随关系只是两条既有记录之间的链接。"
+
+msgctxt "https://blackcatinformatics.ca/math/adjointIncidence|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:incidence-boundary-1 math:adjointIncidence math:incidence-coboundary-1 ."
+msgstr "math:incidence-boundary-1 math:adjointIncidence math:incidence-coboundary-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/adjointIncidenceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The binary relation individual is the reflection of the adjoint incidence property. It exists so a formula can predicate the transpose relation, and it adds no second source for that property."
+msgstr "二元关系个体是伴随关联属性的反映。它使公式能够对转置关系作出断言，且不为该属性引入第二来源。"
+
+msgctxt "https://blackcatinformatics.ca/math/adjointIncidenceRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:adjointIncidenceRel a logic:Type ."
+msgstr "math:adjointIncidenceRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/algebraicNormalization|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Names the normalization strength where two expressions agree under the algebraic laws of their structure. A rewrite reaches this strength only when a certified procedure, such as a Gröbner basis reduction, attests it."
+msgstr "命名这样一个规范化强度：两个表达式依其结构的代数定律一致。只有经由认证过程（如格罗布纳基约化）证明的重写才能达到此强度。"
+
+msgctxt "https://blackcatinformatics.ca/math/algebraicNormalization|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:algebraicNormalization a math:NormalizationStrength ."
+msgstr "math:algebraicNormalization a math:NormalizationStrength ."
+
+msgctxt "https://blackcatinformatics.ca/math/alphaEquivalenceClass|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is content-addressed: it is named by the same digest that a mathematical expression carries as its structural key. Expressions that differ only in bound-variable names share one class."
+msgstr "该类按内容寻址：其名称即为数学表达式作为结构键所携带的同一摘要。仅在约束变量名称上不同的表达式共享同一类。"
+
+msgctxt "https://blackcatinformatics.ca/math/alphaEquivalenceClass|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:expression-1 math:alphaEquivalenceClass math:alpha-class-1 ."
+msgstr "math:expression-1 math:alphaEquivalenceClass math:alpha-class-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/analysisInput|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the object an analysis activity examines, such as a data matrix or a subspace. An analysis that requires an input is ill-formed without this edge."
+msgstr "该边指明分析活动所考察的对象，例如数据矩阵或子空间。若分析类要求输入而缺少此边，则该分析构造不合法。"
+
+msgctxt "https://blackcatinformatics.ca/math/analysisInput|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:pca-run-1 math:analysisInput math:data-matrix-1 ."
+msgstr "math:pca-run-1 math:analysisInput math:data-matrix-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/analysisOutput|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names a result object that an analysis activity produced. Interpreting that result is a separate, standpoint-indexed claim and is not carried by this edge."
+msgstr "该边指明分析活动所产生的结果对象。对该结果的解释是一项独立的、按立场索引的断言，不由此边承载。"
+
+msgctxt "https://blackcatinformatics.ca/math/analysisOutput|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:pca-run-1 math:analysisOutput math:principal-components-1 ."
+msgstr "math:pca-run-1 math:analysisOutput math:principal-components-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/anticommutationVerified|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is the boolean outcome of an exact check of one named anticommutation witness between distinct generators. A false value is a finding about the witness, not a missing value."
+msgstr "该值是对一个指定的、作用于相异生成元之间的反交换见证进行精确检验的布尔结果。假值是关于该见证的结论，而非缺失值。"
+
+msgctxt "https://blackcatinformatics.ca/math/anticommutationVerified|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:witness-1 math:anticommutationVerified true ."
+msgstr "math:witness-1 math:anticommutationVerified true ."
+
+msgctxt "https://blackcatinformatics.ca/math/architectureOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The graph is the model’s architecture. The edge names the learned model whose forward computation the graph describes, and does not add a separate architecture record."
+msgstr "该图即为模型的架构。该边指明图所描述其前向计算的已学习模型，不另外增加架构记录。"
+
+msgctxt "https://blackcatinformatics.ca/math/architectureOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:forward-graph-1 math:architectureOf math:model-1 ."
+msgstr "math:forward-graph-1 math:architectureOf math:model-1 ."
