@@ -27241,3 +27241,79 @@ msgstr "该边指明授权投影记录由置信度转为概率之转换的显式
 msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."
 msgstr "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/decomposedObject|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge runs from a decomposition record to the object that was decomposed. A Clifford module decomposition names exactly one Clifford algebra, and the record is not the algebra itself."
+msgstr "该边从分解记录指向被分解的对象。克利福德模分解恰好指明一个克利福德代数，而该记录并非代数本身。"
+
+msgctxt "https://blackcatinformatics.ca/math/decomposedObject|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:module-decomposition-1 math:decomposedObject math:clifford-algebra-1 ."
+msgstr "math:module-decomposition-1 math:decomposedObject math:clifford-algebra-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/decomposesFlow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge runs from a Hodge decomposition to the flow, chain or cochain it separates into exact, coexact and harmonic parts. A Hodge decomposition names exactly one such object, and it is the signal, not one of its components."
+msgstr "该边从 Hodge 分解指向它分解为恰当、余恰当与调和三部分的流、链或上链。一个 Hodge 分解恰好指明一个这样的对象，它是信号本身，而非其某个分量。"
+
+msgctxt "https://blackcatinformatics.ca/math/decomposesFlow|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 math:decomposesFlow math:edge-flow-1 ."
+msgstr "math:hodge-decomposition-1 math:decomposesFlow math:edge-flow-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/definingExpression|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge gives a closed-form function its body as a structured expression tree. A closed form without a body is ill-formed, and a display string is not a body."
+msgstr "该边以结构化表达式树的形式给出闭式函数的函数体。没有函数体的闭式是不良构的，显示字符串也不是函数体。"
+
+msgctxt "https://blackcatinformatics.ca/math/definingLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge attaches a declared property concept to the formula that defines it, or to a recorded boundary where no formula can be written. It is declared on the concept, not on each instance of it."
+msgstr "该边把已声明的性质概念连接到定义它的公式，或在无法写出公式时连接到已记录的边界。它声明在概念上，而不是声明在概念的每个实例上。"
+
+msgctxt "https://blackcatinformatics.ca/math/definingLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:convexity math:definingLaw math:convexityLaw ."
+msgstr "math:convexity math:definingLaw math:convexityLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/definiteness|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge gives the sign structure of a bilinear form or a matrix as one of four definiteness kinds. A form must be positive-definite before it can induce a norm, so the edge does not substitute for the check."
+msgstr "该边以四种定性类别之一给出双线性形式或矩阵的符号结构。形式必须正定才能诱导范数，因此该边不能代替这一检验。"
+
+msgctxt "https://blackcatinformatics.ca/math/definiteness|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:intensity-form-1 math:definiteness math:positiveDefinite ."
+msgstr "math:intensity-form-1 math:definiteness math:positiveDefinite ."
+
+msgctxt "https://blackcatinformatics.ca/math/DefinitenessKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class holds the four definiteness values of a bilinear form or matrix. The values are individuals, so a further kind is added by declaring one, and a kind is named through the definiteness edge."
+msgstr "该类收纳双线性形式或矩阵的四种定性取值。这些取值是个体，因此新增类别只需声明一个个体，类别通过定性边来指明。"
+
+msgctxt "https://blackcatinformatics.ca/math/DefinitenessKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:gram-matrix-1 math:definiteness math:indefinite ."
+msgstr "math:gram-matrix-1 math:definiteness math:indefinite ."
+
+msgctxt "https://blackcatinformatics.ca/math/denominatorFrame|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the reference frame of the denominator of a quotient reference frame. For a unit price it is the frame of the counted unit, and equal physical dimensions alone do not identify it."
+msgstr "该边指明商参考系分母所在的参考系。对单价而言，它是被计数单位的参考系，仅凭物理量纲相同并不能确定它。"
+
+msgctxt "https://blackcatinformatics.ca/math/denominatorFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:unit-price-frame-1 math:denominatorFrame math:counted-unit-frame-1 ."
+msgstr "math:unit-price-frame-1 math:denominatorFrame math:counted-unit-frame-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotationKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge records what a mathematical expression denotes when it enters reasoning: an object, a proposition, a type, an operator or a proof. A truth-valued expression declares it before it is lowered to a formula."
+msgstr "该边记录数学表达式进入推理时所指称之物：对象、命题、类型、算子或证明。具有真值的表达式须在降为公式之前声明它。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotationKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:statement-1 math:denotationKind math:denotesProposition ."
+msgstr "math:statement-1 math:denotationKind math:denotesProposition ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesObject|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual names an expression that stands for an object or a value, such as a number, a limit or a tensor. It is the default kind of a computed value expression and lowers to a term."
+msgstr "该个体指称代表对象或值的表达式，例如数、极限或张量。它是计算所得值表达式的默认类别，并降为项。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesObject|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:expression-1 math:denotationKind math:denotesObject ."
+msgstr "math:expression-1 math:denotationKind math:denotesObject ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesOperator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual names an expression that stands for a function, a relation or an operator, such as the differentiation operator or a continuous map. It lowers to a predicate or function symbol, not to a term."
+msgstr "该个体指称代表函数、关系或算子的表达式，例如微分算子或连续映射。它降为谓词或函数符号，而不是项。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesOperator|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:expression-2 math:denotationKind math:denotesOperator ."
+msgstr "math:expression-2 math:denotationKind math:denotesOperator ."

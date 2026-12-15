@@ -27241,3 +27241,79 @@ msgstr "L’arête nomme la correspondance déclarée explicitement qui autorise
 msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."
 msgstr "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/decomposedObject|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge runs from a decomposition record to the object that was decomposed. A Clifford module decomposition names exactly one Clifford algebra, and the record is not the algebra itself."
+msgstr "L’arête va d’un enregistrement de décomposition vers l’objet décomposé. Une décomposition de module de Clifford nomme exactement une algèbre de Clifford, et l’enregistrement n’est pas l’algèbre elle-même."
+
+msgctxt "https://blackcatinformatics.ca/math/decomposedObject|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:module-decomposition-1 math:decomposedObject math:clifford-algebra-1 ."
+msgstr "math:module-decomposition-1 math:decomposedObject math:clifford-algebra-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/decomposesFlow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge runs from a Hodge decomposition to the flow, chain or cochain it separates into exact, coexact and harmonic parts. A Hodge decomposition names exactly one such object, and it is the signal, not one of its components."
+msgstr "L’arête va d’une décomposition de Hodge vers le flot, la chaîne ou la cochaîne qu’elle sépare en parties exacte, coexacte et harmonique. Une décomposition de Hodge nomme exactement un tel objet, qui est le signal et non l’une de ses composantes."
+
+msgctxt "https://blackcatinformatics.ca/math/decomposesFlow|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 math:decomposesFlow math:edge-flow-1 ."
+msgstr "math:hodge-decomposition-1 math:decomposesFlow math:edge-flow-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/definingExpression|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge gives a closed-form function its body as a structured expression tree. A closed form without a body is ill-formed, and a display string is not a body."
+msgstr "L’arête donne à une fonction en forme close son corps sous la forme d’un arbre d’expression structuré. Une forme close sans corps est mal formée, et une chaîne d’affichage n’est pas un corps."
+
+msgctxt "https://blackcatinformatics.ca/math/definingLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge attaches a declared property concept to the formula that defines it, or to a recorded boundary where no formula can be written. It is declared on the concept, not on each instance of it."
+msgstr "L’arête rattache un concept de propriété déclaré à la formule qui le définit, ou à une frontière enregistrée lorsqu’aucune formule ne peut être écrite. Elle est déclarée sur le concept, non sur chacune de ses instances."
+
+msgctxt "https://blackcatinformatics.ca/math/definingLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:convexity math:definingLaw math:convexityLaw ."
+msgstr "math:convexity math:definingLaw math:convexityLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/definiteness|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge gives the sign structure of a bilinear form or a matrix as one of four definiteness kinds. A form must be positive-definite before it can induce a norm, so the edge does not substitute for the check."
+msgstr "L’arête donne la structure de signe d’une forme bilinéaire ou d’une matrice parmi quatre types de définitude. Une forme doit être définie positive avant de pouvoir induire une norme ; l’arête ne remplace donc pas la vérification."
+
+msgctxt "https://blackcatinformatics.ca/math/definiteness|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:intensity-form-1 math:definiteness math:positiveDefinite ."
+msgstr "math:intensity-form-1 math:definiteness math:positiveDefinite ."
+
+msgctxt "https://blackcatinformatics.ca/math/DefinitenessKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class holds the four definiteness values of a bilinear form or matrix. The values are individuals, so a further kind is added by declaring one, and a kind is named through the definiteness edge."
+msgstr "La classe regroupe les quatre valeurs de définitude d’une forme bilinéaire ou d’une matrice. Les valeurs sont des individus ; un autre type s’ajoute donc en le déclarant, et un type est désigné par l’arête de définitude."
+
+msgctxt "https://blackcatinformatics.ca/math/DefinitenessKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:gram-matrix-1 math:definiteness math:indefinite ."
+msgstr "math:gram-matrix-1 math:definiteness math:indefinite ."
+
+msgctxt "https://blackcatinformatics.ca/math/denominatorFrame|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the reference frame of the denominator of a quotient reference frame. For a unit price it is the frame of the counted unit, and equal physical dimensions alone do not identify it."
+msgstr "L’arête nomme le référentiel du dénominateur d’un référentiel quotient. Pour un prix unitaire, c’est le référentiel de l’unité comptée, et l’égalité des dimensions physiques ne suffit pas à l’identifier."
+
+msgctxt "https://blackcatinformatics.ca/math/denominatorFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:unit-price-frame-1 math:denominatorFrame math:counted-unit-frame-1 ."
+msgstr "math:unit-price-frame-1 math:denominatorFrame math:counted-unit-frame-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotationKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge records what a mathematical expression denotes when it enters reasoning: an object, a proposition, a type, an operator or a proof. A truth-valued expression declares it before it is lowered to a formula."
+msgstr "L’arête consigne ce qu’une expression mathématique dénote lorsqu’elle entre dans le raisonnement : un objet, une proposition, un type, un opérateur ou une preuve. Une expression à valeur de vérité la déclare avant d’être abaissée en formule."
+
+msgctxt "https://blackcatinformatics.ca/math/denotationKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:statement-1 math:denotationKind math:denotesProposition ."
+msgstr "math:statement-1 math:denotationKind math:denotesProposition ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesObject|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual names an expression that stands for an object or a value, such as a number, a limit or a tensor. It is the default kind of a computed value expression and lowers to a term."
+msgstr "L’individu nomme une expression qui représente un objet ou une valeur, tel qu’un nombre, une limite ou un tenseur. C’est le type par défaut d’une expression de valeur calculée, et elle s’abaisse en terme."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesObject|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:expression-1 math:denotationKind math:denotesObject ."
+msgstr "math:expression-1 math:denotationKind math:denotesObject ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesOperator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual names an expression that stands for a function, a relation or an operator, such as the differentiation operator or a continuous map. It lowers to a predicate or function symbol, not to a term."
+msgstr "L’individu nomme une expression qui représente une fonction, une relation ou un opérateur, tel que l’opérateur de dérivation ou une application continue. Elle s’abaisse en symbole de prédicat ou de fonction, non en terme."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesOperator|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:expression-2 math:denotationKind math:denotesOperator ."
+msgstr "math:expression-2 math:denotationKind math:denotesOperator ."

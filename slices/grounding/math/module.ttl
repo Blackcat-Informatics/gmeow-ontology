@@ -1591,6 +1591,7 @@ math:image
 # --- Closed-form function properties (body, formal argument, parameters) ----- #
 
 math:definingExpression
+    skos:scopeNote "The edge gives a closed-form function its body as a structured expression tree. A closed form without a body is ill-formed, and a display string is not a body."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "defining expression"@x-gmeow-english ;
@@ -1729,6 +1730,8 @@ math:formalizes
     skos:definition "A bridge annotation from a math: grounding term to the gmeow: domain concept it formalizes, so the domain term's documentation can surface the formalization without the domain slice ever asserting a math: triple. Subject a math: term, object a gmeow: term, both stated in prose; an annotation property, never a reasoned axiom, so it carries no DL or EL profile weight."@x-gmeow-english .
 
 math:definingLaw
+    skos:scopeNote "The edge attaches a declared property concept to the formula that defines it, or to a recorded boundary where no formula can be written. It is declared on the concept, not on each instance of it."@x-gmeow-english ;
+    skos:example "math:convexity math:definingLaw math:convexityLaw ."@x-gmeow-english ;
     a logic:AnnotationProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "defining law"@x-gmeow-english ;
@@ -3706,6 +3709,8 @@ math:DenotationKind
 # --- Denotation-kind individuals (the five lowering targets) ---------------- #
 
 math:denotesObject
+    skos:scopeNote "The individual names an expression that stands for an object or a value, such as a number, a limit or a tensor. It is the default kind of a computed value expression and lowers to a term."@x-gmeow-english ;
+    skos:example "math:expression-1 math:denotationKind math:denotesObject ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DenotationKind ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "denotes object / value"@x-gmeow-english ;
@@ -3724,6 +3729,8 @@ math:denotesType
     skos:definition "The denotation kind of an expression standing for a type, class, or sort — a function space, a manifold's structure kind. It lowers to a logic: type through math:compilesToLogicType."@x-gmeow-english .
 
 math:denotesOperator
+    skos:scopeNote "The individual names an expression that stands for a function, a relation or an operator, such as the differentiation operator or a continuous map. It lowers to a predicate or function symbol, not to a term."@x-gmeow-english ;
+    skos:example "math:expression-2 math:denotationKind math:denotesOperator ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DenotationKind ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "denotes operator / function / relation"@x-gmeow-english ;
@@ -4263,6 +4270,8 @@ math:variableOccurrence
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:denotationKind
+    skos:scopeNote "The edge records what a mathematical expression denotes when it enters reasoning: an object, a proposition, a type, an operator or a proof. A truth-valued expression declares it before it is lowered to a formula."@x-gmeow-english ;
+    skos:example "math:statement-1 math:denotationKind math:denotesProposition ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "denotation kind"@x-gmeow-english ;
@@ -6627,6 +6636,8 @@ math:Distance
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:DefinitenessKind
+    skos:scopeNote "The class holds the four definiteness values of a bilinear form or matrix. The values are individuals, so a further kind is added by declaring one, and a kind is named through the definiteness edge."@x-gmeow-english ;
+    skos:example "math:gram-matrix-1 math:definiteness math:indefinite ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Definiteness Kind"@x-gmeow-english ;
@@ -6825,6 +6836,8 @@ math:inBasis
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:definiteness
+    skos:scopeNote "The edge gives the sign structure of a bilinear form or a matrix as one of four definiteness kinds. A form must be positive-definite before it can induce a norm, so the edge does not substitute for the check."@x-gmeow-english ;
+    skos:example "math:intensity-form-1 math:definiteness math:positiveDefinite ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "definiteness"@x-gmeow-english ;
@@ -12435,6 +12448,8 @@ math:lowerBoundaryOperator
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:decomposesFlow
+    skos:scopeNote "The edge runs from a Hodge decomposition to the flow, chain or cochain it separates into exact, coexact and harmonic parts. A Hodge decomposition names exactly one such object, and it is the signal, not one of its components."@x-gmeow-english ;
+    skos:example "math:hodge-decomposition-1 math:decomposesFlow math:edge-flow-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "decomposes flow"@x-gmeow-english ;
     skos:definition "Relates a Hodge decomposition to the flow, chain, or cochain it separates into exact, coexact, and harmonic components."@x-gmeow-english ;
@@ -12558,6 +12573,8 @@ math:anticommutationVerified
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:decomposedObject
+    skos:scopeNote "The edge runs from a decomposition record to the object that was decomposed. A Clifford module decomposition names exactly one Clifford algebra, and the record is not the algebra itself."@x-gmeow-english ;
+    skos:example "math:module-decomposition-1 math:decomposedObject math:clifford-algebra-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "decomposed object"@x-gmeow-english ;
     skos:definition "Relates a decomposition record to the mathematical object decomposed."@x-gmeow-english ;
@@ -20655,6 +20672,8 @@ math:numeratorFrame
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:denominatorFrame
+    skos:scopeNote "The edge names the reference frame of the denominator of a quotient reference frame. For a unit price it is the frame of the counted unit, and equal physical dimensions alone do not identify it."@x-gmeow-english ;
+    skos:example "math:unit-price-frame-1 math:denominatorFrame math:counted-unit-frame-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "denominator frame"@x-gmeow-english ;
