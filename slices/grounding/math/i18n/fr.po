@@ -26876,7 +26876,7 @@ msgstr "math:zigzag-map-1 math:arrowDirection math:backwardArrow ."
 
 msgctxt "https://blackcatinformatics.ca/math/assignedStalk|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the one stalk at which a stalk assignment records its section value. It names the location and carries no value, so the value stays on the assignment."
-msgstr "L’arête nomme l’unique germe auquel une affectation de germe enregistre la valeur de sa section. Elle désigne l’emplacement sans porter de valeur : la valeur reste sur l’affectation."
+msgstr "L’arête nomme l’unique fibre à laquelle une affectation de fibre enregistre la valeur de sa section. Elle désigne l’emplacement sans porter de valeur : la valeur reste sur l’affectation."
 
 msgctxt "https://blackcatinformatics.ca/math/assignedStalk|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:assignment-1 math:assignedStalk math:stalk-at-vertex-1 ."
@@ -26916,7 +26916,7 @@ msgstr "math:boundOnIntervalRel a logic:Type ."
 
 msgctxt "https://blackcatinformatics.ca/math/boundVector|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the composite vector an unbinding recovers an operand from. The bound vector is part of the unbinding’s frame, so an unbinding without it is ill-formed."
-msgstr "L’arête nomme le vecteur composite dont un désancrage récupère un opérande. Le vecteur lié fait partie du cadre du désancrage ; un désancrage sans lui est mal formé."
+msgstr "L’arête nomme le vecteur composite dont une déliaison récupère un opérande. Le vecteur lié fait partie du cadre de la déliaison ; une déliaison sans lui est mal formée."
 
 msgctxt "https://blackcatinformatics.ca/math/boundVector|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:unbinding-1 math:boundVector math:composite-vector-1 ."
@@ -26924,7 +26924,7 @@ msgstr "math:unbinding-1 math:boundVector math:composite-vector-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/calibrationEvidence|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the persistence lifetime whose length produced a calibrated credence. It carries the evidence only, and the credence itself stays on the calibration record."
-msgstr "L’arête nomme la durée de persistance dont la longueur a produit une crédibilité calibrée. Elle ne porte que la preuve ; la crédibilité elle-même reste sur l’enregistrement de calibrage."
+msgstr "L’arête nomme la durée de vie de persistance dont la longueur a produit une crédence étalonnée. Elle ne porte que la preuve ; la crédence elle-même reste sur l’enregistrement de calibrage."
 
 msgctxt "https://blackcatinformatics.ca/math/calibrationEvidence|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:calibration-1 math:calibrationEvidence math:lifetime-1 ."
@@ -26995,8 +26995,8 @@ msgid "math:closedSetRel a logic:Type ."
 msgstr "math:closedSetRel a logic:Type ."
 
 msgctxt "https://blackcatinformatics.ca/math/clusteringRule|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The rule is deterministic and is part of the Mapper construction’s identity. Two constructions that differ only in this rule produce different nerves and are different constructions."
-msgstr "La règle est déterministe et fait partie de l’identité de la construction Mapper. Deux constructions qui ne diffèrent que par cette règle produisent des nerfs différents et sont des constructions différentes."
+msgid "The rule is deterministic and is part of the Mapper construction’s identity. Two constructions that differ in this rule may produce different nerves, and are then different constructions."
+msgstr "La règle est déterministe et fait partie de l’identité de la construction Mapper. Deux constructions qui diffèrent par cette règle peuvent produire des nerfs différents, et sont alors des constructions différentes."
 
 msgctxt "https://blackcatinformatics.ca/math/clusteringRule|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:mapper-1 math:clusteringRule math:single-linkage-1 ."

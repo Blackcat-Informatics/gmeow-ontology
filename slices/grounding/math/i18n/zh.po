@@ -26995,8 +26995,8 @@ msgid "math:closedSetRel a logic:Type ."
 msgstr "math:closedSetRel a logic:Type ."
 
 msgctxt "https://blackcatinformatics.ca/math/clusteringRule|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The rule is deterministic and is part of the Mapper construction’s identity. Two constructions that differ only in this rule produce different nerves and are different constructions."
-msgstr "该规则是确定性的，并且是 Mapper 构造身份的一部分。仅在此规则上不同的两个构造会产生不同的神经，因而是不同的构造。"
+msgid "The rule is deterministic and is part of the Mapper construction’s identity. Two constructions that differ in this rule may produce different nerves, and are then different constructions."
+msgstr "该规则是确定性的，并且是 Mapper 构造身份的一部分。在此规则上不同的两个构造可能产生不同的神经，此时它们是不同的构造。"
 
 msgctxt "https://blackcatinformatics.ca/math/clusteringRule|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:mapper-1 math:clusteringRule math:single-linkage-1 ."
