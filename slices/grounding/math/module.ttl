@@ -2642,7 +2642,7 @@ math:representationOf
 # --- Lie conformance failure ----------------------------------------------- #
 
 math:IncompleteLieStructure
-    skos:scopeNote "The failure class is raised when a Lie group lacks its root system, a Weyl group lacks its typed root-system anchor, or a root system lacks its Cartan matrix, Weyl group or rank. The root-system data is what makes the Lie and reflection-group structure checkable."@x-gmeow-english ;
+    skos:scopeNote "Choose this class rather than math:LieAlgebra when the defect is the root anchor of a Lie group or Weyl group, not the bracket. Storing a math:CartanMatrix on a math:LieAlgebra rather than on its math:RootSystem is a misuse, because math:RootSystem declares that matrix."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -11692,7 +11692,7 @@ math:holonomyOf
 # --- Connection / transport / holonomy conformance failures ---------------- #
 
 math:IncompleteConnection
-    skos:scopeNote "The failure class is raised when a connection names neither a cellular sheaf nor an atlas or bundle that it is a connection on. A connection is a transport rule on some base, so one that names no base is ill-formed."@x-gmeow-english ;
+    skos:scopeNote "Choose this class rather than math:IncompleteHolonomy when the missing part is the base that the connection acts on, not a loop around that base. Recording a single carried result as a math:Connection is a misuse, because math:ParallelTransport holds that result."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Connection"@x-gmeow-english ;
@@ -11708,7 +11708,7 @@ math:IncompleteParallelTransport
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteHolonomy
-    skos:scopeNote "The failure class is raised when a holonomy does not name both its loop and its connection. Holonomy is transport around a loop, so a holonomy missing either one measures nothing and is ill-formed."@x-gmeow-english ;
+    skos:scopeNote "Choose this class rather than math:IncompleteConnection when the connection is declared and only its loop is absent. Typing a single carried result as a math:Holonomy is a misuse, because math:ParallelTransport is the class for that result."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Holonomy"@x-gmeow-english ;
@@ -12936,7 +12936,7 @@ math:IncompletePersistentHomologyAnalysis
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteDimensionalityReductionAnalysis
-    skos:scopeNote "The failure class is raised when a dimensionality-reduction analysis lacks its input, its target dimension or its output embedding. Each of these three parts is needed to state what the analysis maps and to where."@x-gmeow-english ;
+    skos:scopeNote "Choose this class rather than math:IntrinsicDimension when the record is an analysis that maps data to a lower-dimensional output. Typing a coordinate-count estimate with this class is a misuse, because math:IntrinsicDimension records only the count and has no output embedding."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Dimensionality-Reduction Analysis"@x-gmeow-english ;
@@ -12944,7 +12944,7 @@ math:IncompleteDimensionalityReductionAnalysis
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteHamiltonianSystem
-    skos:scopeNote "The failure class is raised when a Hamiltonian system lacks its smooth state space, symplectic form, Hamiltonian function or generated Hamiltonian flow. A system needs all four parts to be complete."@x-gmeow-english ;
+    skos:scopeNote "Choose this class rather than math:HamiltonianFlow when the flow is present and the defect lies in the system’s own frame. Typing a potential or density as a math:HamiltonianFunction is a misuse, because math:ScalarField is the class for those."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Hamiltonian System"@x-gmeow-english ;
@@ -12991,7 +12991,7 @@ math:IncompleteCliffordExtension
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteInformationMeasure
-    skos:scopeNote "Required components depend on the class; for example, an entropy needs a distribution, an information base and an information unit, a divergence needs a distribution, a reference distribution and an information base, and a surprisal needs an outcome, a distribution and an information base. A measure is complete only when every component its class requires is present; a component belonging to another class does not stand in for a missing one."@x-gmeow-english ;
+    skos:scopeNote "Choose this class rather than math:Entropy when the record is missing a component its class requires, such as the distribution of an entropy. Naming a math:InformationUnit in place of a math:LogarithmBase is a misuse, because the unit only labels a reported magnitude and fixes no computation."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Information Measure"@x-gmeow-english ;
@@ -12999,7 +12999,7 @@ math:IncompleteInformationMeasure
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteHodgeDecomposition
-    skos:scopeNote "The failure class is raised when a Hodge decomposition lacks one of its frame components, such as its signal, its exact, coexact or harmonic component, its boundary operator or its carrier sheaf. The decomposition is complete only with all of them."@x-gmeow-english ;
+    skos:scopeNote "Choose this class rather than math:IncompleteCombinatorialLaplacian when the defect is a missing component of a split, not a missing frame of one operator. Typing a math:HodgeLaplacian with this class is a misuse, because the Laplacian is the source of the harmonic component and does not split a signal itself."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Hodge Decomposition"@x-gmeow-english ;
@@ -13007,7 +13007,7 @@ math:IncompleteHodgeDecomposition
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteCombinatorialLaplacian
-    skos:scopeNote "The failure class is raised when a combinatorial Laplacian lacks a required frame component: its cell complex, its degree, or either of its two constitutive boundary operators."@x-gmeow-english ;
+    skos:scopeNote "Choose this class rather than math:IncompleteHodgeDecomposition when the failing record is a single degree-k math:CombinatorialLaplacian. Typing a math:SheafLaplacian with this class is a misuse, because the sheaf operator takes its maps from the restriction maps of a math:CellularSheaf."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Combinatorial Laplacian"@x-gmeow-english ;
@@ -13015,7 +13015,7 @@ math:IncompleteCombinatorialLaplacian
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteMapperConstruction
-    skos:scopeNote "The failure class is raised when a Mapper construction lacks a frame component: its source metric space, its filter function, the cover of the filter codomain, the clustering rule, or the output nerve complex. Each is required, so the construction is complete only with all of them."@x-gmeow-english ;
+    skos:scopeNote "Choose this class rather than math:NerveComplex when the nerve exists but the cover-and-cluster pipeline that produced its vertices is incomplete. Typing a math:CechComplex as this failure is a misuse, because a cluster nerve whose vertices come from a Mapper run is a math:NerveComplex."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Mapper Construction"@x-gmeow-english ;
@@ -13120,7 +13120,7 @@ math:UngroundedCycle
 # --- Global/local section and H¹ gluing-obstruction failures ---------------- #
 
 math:IncompleteGlobalSection
-    skos:scopeNote "The failure class is raised when a global section lacks its carrier sheaf or its section region. A global section is defined only relative to a declared sheaf and region, so a bare section token with neither is incomplete."@x-gmeow-english ;
+    skos:scopeNote "Choose this class rather than math:MisscopedSection when the section has no declared region at all. Typing a math:LocalSection with this class is a misuse, because math:IncompleteSheafSection covers local sections."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Global Section"@x-gmeow-english ;
