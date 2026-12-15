@@ -14,6 +14,8 @@ use std::path::Path;
 
 use gmeow_errors::PreservedDiagnostic;
 use gmeow_logic_compile::ingest::DslView;
+pub use gmeow_validate::dsl_coverage::COMPETENCY_QUERY_ROOTS;
+use gmeow_validate::dsl_coverage::is_competency_query_path;
 use serde::{Deserialize, Serialize};
 
 use purrdf::slice::{
@@ -2823,30 +2825,6 @@ fn apply_fixture_catalog_slugs(model: &mut DocsModel) {
             .and_then(|code| by_code.get(code))
             .cloned();
     }
-}
-
-/// The repo-root-relative directory roots a `gmeow:cqQueryFile` may resolve into:
-/// the shared root-level SPARQL tree and a slice's own committed queries.
-///
-/// Both are content-addressed by [`crate::fixture::cache_key`] (which walks `queries`
-/// and `slices` in full), which is what makes the documentation-model fixture cache
-/// sound with respect to competency-query text. That key reads THIS constant directly
-/// — the boundary the model enforces and the roots the key walks are one constant, so
-/// they cannot drift.
-pub const COMPETENCY_QUERY_ROOTS: &[&str] = &["queries/", "slices/"];
-
-/// Whether `rel` is a legal `gmeow:cqQueryFile` value: repo-root-relative (never
-/// absolute), free of any `..` component (which could escape the hashed roots
-/// while still passing a naive prefix test), and under one of
-/// [`COMPETENCY_QUERY_ROOTS`].
-fn is_competency_query_path(rel: &str) -> bool {
-    if rel.starts_with('/') || rel.starts_with('\\') {
-        return false;
-    }
-    if rel.split(['/', '\\']).any(|seg| seg == "..") {
-        return false;
-    }
-    COMPETENCY_QUERY_ROOTS.iter().any(|r| rel.starts_with(r))
 }
 
 /// Resolve each [`DocCompetency::query_file`] to its [`DocCompetency::query_text`]

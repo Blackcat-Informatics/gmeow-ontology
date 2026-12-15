@@ -28,7 +28,9 @@
 //! sound. For an open branch, take its roots as elements and interpret each atom as the
 //! roots whose label holds it. Every root labelled `C` is merged with some `mi` and every
 //! `mi` carries `C`, so `C` is exactly `{m1, …, mn}`; every other axiom holds at each root
-//! as for any atom, including those that use `¬C`. Two more conditions make this a model of
+//! as for any atom, including those that use `¬C`. When that simultaneous interpretation
+//! already satisfies every label of a saturated tableau, it witnesses the same open model
+//! without further alternatives. Two more conditions make this a model of
 //! the world. The domain must be nonempty, and each isolated restriction atom the class
 //! model decides needs fresh property successors. Both hold when some element outside
 //! every enumeration satisfies the universal obligations: copies of it are
@@ -210,7 +212,7 @@ const RESOLVE_DEPTH: u32 = 64;
 /// Maximum concept nodes one resolution materializes. A resolution expands each node once
 /// and builds conjunctions and disjunctions in canonical form, but a definition that names
 /// a shared child in positions that do not simplify still unfolds into a tree that grows
-/// with every such level. The search clones a label set per branch and walks each concept,
+/// with every such level. The search visits the concepts in each active label set,
 /// so the allowance bounds that work before any search step. Exceeding it is an
 /// unsupported model construct, like exceeding [`RESOLVE_DEPTH`]. The value is far above
 /// the size of an authored definition.
@@ -1175,7 +1177,7 @@ impl Scan {
         // model needs an element outside every enumeration.
         let unnamed = w.types.is_empty() && w.same_as.is_empty() && ctx.different.is_empty();
         if (unnamed || !ctx.nominals.is_empty())
-            && let Some(support) = ctx.fresh_element_gap(budget)
+            && let Some(support) = ctx.fresh_element_gap(world, budget)
         {
             let detail = if ctx.nominals.is_empty() {
                 "universal class obligations admit no element".to_owned()
@@ -1279,7 +1281,8 @@ impl Scan {
             );
             let search_started = crate::timing::Instant::now();
             trace_class_phase(world, "search-native-class-tableau", "start", 0);
-            let searched = search(&mut state, &ctx, budget, 0);
+            let mut progress = SearchProgress::new(world, "named-elements");
+            let searched = search(&mut state, &ctx, budget, 0, &mut progress);
             trace_class_phase(
                 world,
                 "search-native-class-tableau",
@@ -1701,7 +1704,7 @@ impl Ctx {
     /// model distinguishes a copy from its original. An element inside an enumeration has
     /// no copy, so when the obligations force every element into one the domain is bounded
     /// and neither holds.
-    fn fresh_element_gap(&self, budget: &mut u64) -> Option<Support> {
+    fn fresh_element_gap(&self, world: &str, budget: &mut u64) -> Option<Support> {
         let mut state = State::default();
         let mut support = Support::default();
         let obligations = self.universal.iter().cloned().chain(
@@ -1715,7 +1718,8 @@ impl Ctx {
                 return Some(support.merge(&Support::of_proof(&closing)));
             }
         }
-        match search(&mut state, self, budget, 0) {
+        let mut progress = SearchProgress::new(world, "fresh-element");
+        match search(&mut state, self, budget, 0, &mut progress) {
             SearchResult::Sat => None,
             SearchResult::Unsat(closing) => Some(support.merge(&Support::of_proof(&closing))),
             SearchResult::Bound(_) => Some(support),
@@ -1941,11 +1945,21 @@ fn is_class_marker(node: &str) -> bool {
 
 // ── The bounded tableau ──────────────────────────────────────────────────────────
 
-#[derive(Clone, Default)]
+type Labels = BTreeMap<Concept, Support>;
+
+/// A branch owns the edits needed to restore its parent tableau.
+enum Undo {
+    Individual(String),
+    Merge(String, Labels),
+    Label(String, Concept, Option<Support>),
+}
+
+#[derive(Default)]
 struct State {
     parent: BTreeMap<String, String>,
     parent_support: BTreeMap<String, Support>,
-    labels: BTreeMap<String, BTreeMap<Concept, Support>>,
+    labels: BTreeMap<String, Labels>,
+    trail: Option<Vec<Undo>>,
 }
 
 #[derive(Clone)]
@@ -1987,6 +2001,47 @@ enum SearchResult {
     Bound(SearchBound),
 }
 
+/// Periodic observations of search work, independent of the reasoning allowance.
+struct SearchProgress<'a> {
+    world: &'a str,
+    domain: &'static str,
+    last_report: crate::timing::Instant,
+    alternatives: u64,
+    saturation_rounds: u64,
+}
+
+impl<'a> SearchProgress<'a> {
+    fn new(world: &'a str, domain: &'static str) -> Self {
+        Self {
+            world,
+            domain,
+            last_report: crate::timing::Instant::now(),
+            alternatives: 0,
+            saturation_rounds: 0,
+        }
+    }
+
+    fn saturation_round(&mut self, depth: u32) {
+        self.saturation_rounds = self.saturation_rounds.saturating_add(1);
+        if self.saturation_rounds.is_multiple_of(1024)
+            && self.last_report.elapsed() >= std::time::Duration::from_secs(15)
+        {
+            tracing::info!(
+                target: "pipeline_reasoning_detail",
+                world = self.world,
+                domain = self.domain,
+                phase = "search-native-class-tableau",
+                event = "progress",
+                depth,
+                alternatives = self.alternatives,
+                saturation_rounds = self.saturation_rounds,
+                "native class analysis progress",
+            );
+            self.last_report = crate::timing::Instant::now();
+        }
+    }
+}
+
 #[derive(Clone, Copy)]
 enum SearchBound {
     Steps,
@@ -2006,25 +2061,84 @@ impl SearchBound {
 }
 
 impl State {
+    fn checkpoint(&mut self) -> usize {
+        self.trail.get_or_insert_with(Vec::new).len()
+    }
+
+    fn restore(&mut self, checkpoint: usize) {
+        let trail = self.trail.as_mut().expect("a branch records its changes");
+        while trail.len() > checkpoint {
+            match trail.pop().expect("the trail extends past the checkpoint") {
+                Undo::Individual(name) => {
+                    self.parent.remove(&name);
+                    self.labels.remove(&name);
+                }
+                Undo::Merge(child, labels) => {
+                    self.parent.insert(child.clone(), child.clone());
+                    self.parent_support.remove(&child);
+                    self.labels.insert(child, labels);
+                }
+                Undo::Label(root, concept, prior) => {
+                    let labels = self
+                        .labels
+                        .get_mut(&root)
+                        .expect("merges unwind in reverse order");
+                    if let Some(support) = prior {
+                        labels.insert(concept, support);
+                    } else {
+                        labels.remove(&concept);
+                    }
+                }
+            }
+        }
+    }
+
     fn make(&mut self, individual: &str) {
+        if self.parent.contains_key(individual) {
+            return;
+        }
+        if let Some(trail) = &mut self.trail {
+            trail.push(Undo::Individual(individual.to_owned()));
+        }
         self.parent
-            .entry(individual.to_owned())
-            .or_insert_with(|| individual.to_owned());
-        self.labels.entry(individual.to_owned()).or_default();
+            .insert(individual.to_owned(), individual.to_owned());
+        self.labels.insert(individual.to_owned(), Labels::new());
+    }
+
+    fn insert_label(&mut self, root: &str, concept: Concept, support: Support) -> bool {
+        let labels = self
+            .labels
+            .get_mut(root)
+            .expect("every root owns its labels");
+        let prior = labels.get(&concept);
+        if prior.is_some_and(|current| *current <= support) {
+            return false;
+        }
+        if let Some(trail) = &mut self.trail {
+            trail.push(Undo::Label(
+                root.to_owned(),
+                concept.clone(),
+                prior.cloned(),
+            ));
+        }
+        labels.insert(concept, support).is_none()
     }
 
     // Keep the union forest's supporting edges. Path compression without carrying
     // their proof would destroy the source of a nominal/equality contradiction.
     fn find(&mut self, individual: &str) -> String {
         self.make(individual);
-        let mut root = individual.to_owned();
-        while let Some(parent) = self.parent.get(&root) {
-            if parent == &root {
+        self.root(individual).to_owned()
+    }
+
+    fn root<'a>(&'a self, mut individual: &'a str) -> &'a str {
+        while let Some(parent) = self.parent.get(individual) {
+            if parent == individual {
                 break;
             }
-            root = parent.clone();
+            individual = parent;
         }
-        root
+        individual
     }
 
     fn equality_support(&self, individual: &str) -> Support {
@@ -2054,20 +2168,17 @@ impl State {
             .merge(&self.equality_support(left))
             .merge(&self.equality_support(right));
         let (root, child) = if a <= b { (a, b) } else { (b, a) };
-        let moved = self.labels.remove(&child).unwrap_or_default();
+        let moved = self
+            .labels
+            .remove(&child)
+            .expect("a merged root owns its labels");
         self.parent.insert(child.clone(), root.clone());
-        self.parent_support.insert(child, support.clone());
-        let labels = self.labels.entry(root).or_default();
-        for (concept, prior) in moved {
-            let proof = prior.merge(&support);
-            labels
-                .entry(concept)
-                .and_modify(|current| {
-                    if proof < *current {
-                        *current = proof.clone();
-                    }
-                })
-                .or_insert(proof);
+        self.parent_support.insert(child.clone(), support.clone());
+        for (concept, prior) in &moved {
+            self.insert_label(&root, concept.clone(), prior.merge(&support));
+        }
+        if let Some(trail) = &mut self.trail {
+            trail.push(Undo::Merge(child, moved));
         }
         true
     }
@@ -2095,17 +2206,15 @@ impl State {
         }
     }
 
-    fn current_conflict(&mut self, individual: &str) -> Option<RefutationProof> {
-        let labels = self.labels_of(individual);
-        for (concept, support) in &labels {
+    fn current_conflict(&mut self, root: &str) -> Option<RefutationProof> {
+        let labels = self.labels_of(root);
+        for (concept, support) in labels {
             if let Concept::Pos(class) = concept
                 && let Some(opposed) = labels.get(&Concept::Neg(class.clone()))
             {
-                return Some(self.conflict(
-                    individual,
-                    RefutationClash::OpposedClass(class.clone()),
-                    support.merge(opposed),
-                ));
+                let kind = RefutationClash::OpposedClass(class.clone());
+                let support = support.merge(opposed);
+                return Some(self.conflict(root, kind, support));
             }
         }
         None
@@ -2143,33 +2252,81 @@ impl State {
                 if let Some((class, opposite)) = opposite
                     && let Some(prior) = self.labels_of(&root).get(&opposite)
                 {
-                    return Err(self.conflict(
-                        &root,
-                        RefutationClash::OpposedClass(class.clone()),
-                        support.merge(prior),
-                    ));
+                    let kind = RefutationClash::OpposedClass(class.clone());
+                    let support = support.merge(prior);
+                    return Err(self.conflict(&root, kind, support));
                 }
-                let labels = self.labels.entry(root).or_default();
-                match labels.entry(other) {
-                    std::collections::btree_map::Entry::Vacant(entry) => {
-                        entry.insert(support);
-                        Ok(true)
-                    }
-                    std::collections::btree_map::Entry::Occupied(mut entry) => {
-                        if support < *entry.get() {
-                            entry.insert(support);
-                        }
-                        Ok(false)
-                    }
-                }
+                Ok(self.insert_label(&root, other, support))
             }
         }
     }
 
-    fn labels_of(&mut self, individual: &str) -> BTreeMap<Concept, Support> {
-        let root = self.find(individual);
-        self.labels.get(&root).cloned().unwrap_or_default()
+    fn labels_of(&self, root: &str) -> &Labels {
+        self.labels.get(root).expect("every root owns its labels")
     }
+
+    /// Check one simultaneous interpretation of the saturated tableau. Positive
+    /// names hold at their labelled roots, and every admitted concept is then
+    /// evaluated in that same interpretation.
+    fn has_candidate_model(&self, budget: &mut u64) -> Result<bool, SearchBound> {
+        for (root, labels) in &self.labels {
+            for concept in labels.keys() {
+                if !self.candidate_satisfies(root, labels, concept, budget)? {
+                    return Ok(false);
+                }
+            }
+        }
+        Ok(true)
+    }
+
+    fn candidate_satisfies(
+        &self,
+        root: &str,
+        labels: &Labels,
+        concept: &Concept,
+        budget: &mut u64,
+    ) -> Result<bool, SearchBound> {
+        charge_candidate_step(budget)?;
+        Ok(match concept {
+            Concept::Top => true,
+            Concept::Bottom | Concept::Blocked => false,
+            Concept::Pos(_) => labels.contains_key(concept),
+            Concept::Neg(name) => !labels.contains_key(&Concept::Pos(name.clone())),
+            Concept::And(conjuncts) => {
+                for conjunct in conjuncts {
+                    if !self.candidate_satisfies(root, labels, conjunct, budget)? {
+                        return Ok(false);
+                    }
+                }
+                true
+            }
+            Concept::Or(disjuncts) => {
+                for disjunct in disjuncts {
+                    if self.candidate_satisfies(root, labels, disjunct, budget)? {
+                        return Ok(true);
+                    }
+                }
+                false
+            }
+            Concept::Nominals(members) => {
+                for member in members {
+                    charge_candidate_step(budget)?;
+                    if self.root(member) == root {
+                        return Ok(true);
+                    }
+                }
+                false
+            }
+        })
+    }
+}
+
+fn charge_candidate_step(budget: &mut u64) -> Result<(), SearchBound> {
+    let Some(remaining) = budget.checked_sub(1) else {
+        return Err(SearchBound::Steps);
+    };
+    *budget = remaining;
+    Ok(())
 }
 
 /// True when the labels already hold `disjunct`. A conjunction is never a label itself (`add`
@@ -2241,7 +2398,13 @@ fn identity_conflict(state: &mut State, ctx: &Ctx) -> Option<RefutationProof> {
     None
 }
 
-fn saturate(state: &mut State, ctx: &Ctx, budget: &mut u64) -> Saturation {
+fn saturate(
+    state: &mut State,
+    ctx: &Ctx,
+    budget: &mut u64,
+    depth: u32,
+    progress: &mut SearchProgress<'_>,
+) -> Saturation {
     let mut dirty: BTreeSet<_> = distinct_roots(state).into_iter().collect();
     while let Some(first) = dirty.pop_first() {
         if *budget == 0 {
@@ -2252,12 +2415,14 @@ fn saturate(state: &mut State, ctx: &Ctx, budget: &mut u64) -> Saturation {
             if *budget == 0 {
                 return Saturation::Bound;
             }
+            progress.saturation_round(depth);
             if let Some(proof) = state.current_conflict(&root) {
                 return Saturation::Closed(proof);
             }
             let mut local_changed = false;
             let mut merged = false;
-            let current = state.labels_of(&root);
+            // Retain this round's work while rules update the live labels.
+            let current = state.labels_of(&root).clone();
             for (concept, support) in &current {
                 match concept {
                     Concept::Pos(name) => {
@@ -2305,11 +2470,11 @@ fn saturate(state: &mut State, ctx: &Ctx, budget: &mut u64) -> Saturation {
                         let labels = state.labels_of(&root);
                         if disjuncts
                             .iter()
-                            .any(|disjunct| disjunct_satisfied(&labels, disjunct))
+                            .any(|disjunct| disjunct_satisfied(labels, disjunct))
                         {
                             continue;
                         }
-                        let (live, proof) = live_disjuncts(&labels, disjuncts, support);
+                        let (live, proof) = live_disjuncts(labels, disjuncts, support);
                         if live.is_empty() {
                             return Saturation::Closed(state.conflict(
                                 &root,
@@ -2348,18 +2513,18 @@ fn saturate(state: &mut State, ctx: &Ctx, budget: &mut u64) -> Saturation {
     pick_branch(state, &roots).map_or(Saturation::Open, Saturation::Branch)
 }
 
-fn pick_branch(state: &mut State, roots: &[String]) -> Option<Choice> {
+fn pick_branch(state: &State, roots: &[String]) -> Option<Choice> {
     for root in roots {
         let labels = state.labels_of(root);
-        for (concept, support) in &labels {
+        for (concept, support) in labels {
             if let Concept::Or(disjuncts) = concept {
                 if disjuncts
                     .iter()
-                    .any(|disjunct| disjunct_satisfied(&labels, disjunct))
+                    .any(|disjunct| disjunct_satisfied(labels, disjunct))
                 {
                     continue;
                 }
-                let (live, proof) = live_disjuncts(&labels, disjuncts, support);
+                let (live, proof) = live_disjuncts(labels, disjuncts, support);
                 if live.len() >= 2 {
                     return Some(Choice {
                         support: proof.clone(),
@@ -2374,10 +2539,9 @@ fn pick_branch(state: &mut State, roots: &[String]) -> Option<Choice> {
     }
     for root in roots {
         let labels = state.labels_of(root);
-        let root_of = state.find(root);
-        for (concept, support) in &labels {
+        for (concept, support) in labels {
             if let Concept::Nominals(members) = concept {
-                if members.iter().any(|member| state.find(member) == root_of) {
+                if members.iter().any(|member| state.root(member) == root) {
                     continue;
                 }
                 if members.len() >= 2 {
@@ -2397,18 +2561,29 @@ fn pick_branch(state: &mut State, roots: &[String]) -> Option<Choice> {
     None
 }
 
-fn search(state: &mut State, ctx: &Ctx, budget: &mut u64, depth: u32) -> SearchResult {
+fn search(
+    state: &mut State,
+    ctx: &Ctx,
+    budget: &mut u64,
+    depth: u32,
+    progress: &mut SearchProgress<'_>,
+) -> SearchResult {
     if *budget == 0 {
         return SearchResult::Bound(SearchBound::Steps);
     }
     if depth >= SEARCH_DEPTH {
         return SearchResult::Bound(SearchBound::Depth);
     }
-    match saturate(state, ctx, budget) {
+    match saturate(state, ctx, budget, depth, progress) {
         Saturation::Closed(proof) => SearchResult::Unsat(proof),
         Saturation::Open => SearchResult::Sat,
         Saturation::Bound => SearchResult::Bound(SearchBound::Steps),
         Saturation::Branch(choice) => {
+            match state.has_candidate_model(budget) {
+                Ok(true) => return SearchResult::Sat,
+                Ok(false) => {}
+                Err(bound) => return SearchResult::Bound(bound),
+            }
             let alternatives = choice.alternatives.iter().map(Action::assumption).collect();
             let mut branches = Vec::with_capacity(choice.alternatives.len());
             for action in choice.alternatives {
@@ -2416,31 +2591,29 @@ fn search(state: &mut State, ctx: &Ctx, budget: &mut u64, depth: u32) -> SearchR
                 if *budget == 0 {
                     return SearchResult::Bound(SearchBound::Steps);
                 }
-                let mut child = state.clone();
+                progress.alternatives = progress.alternatives.saturating_add(1);
+                let checkpoint = state.checkpoint();
                 let assumption = action.assumption();
-                match action {
+                let result = match action {
                     Action::Add(root, concept, support) => {
-                        match child.add(&root, concept, support, budget) {
-                            Err(proof) => {
-                                branches.push(RefutationBranch { assumption, proof });
-                                continue;
-                            }
+                        match state.add(&root, concept, support, budget) {
+                            Err(proof) => SearchResult::Unsat(proof),
                             // A non-progressing recursive source choice cannot certify either result.
-                            Ok(false) => {
-                                return SearchResult::Bound(if *budget == 0 {
-                                    SearchBound::Steps
-                                } else {
-                                    SearchBound::NonProgress
-                                });
-                            }
-                            Ok(true) => {}
+                            Ok(false) => SearchResult::Bound(if *budget == 0 {
+                                SearchBound::Steps
+                            } else {
+                                SearchBound::NonProgress
+                            }),
+                            Ok(true) => search(state, ctx, budget, depth + 1, progress),
                         }
                     }
                     Action::Merge(root, member, support) => {
-                        child.union(&root, &member, support);
+                        state.union(&root, &member, support);
+                        search(state, ctx, budget, depth + 1, progress)
                     }
-                }
-                match search(&mut child, ctx, budget, depth + 1) {
+                };
+                state.restore(checkpoint);
+                match result {
                     SearchResult::Sat => return SearchResult::Sat,
                     SearchResult::Bound(bound) => return SearchResult::Bound(bound),
                     SearchResult::Unsat(proof) => {

@@ -230,8 +230,19 @@ manifest accounts for every ontology property, including those excluded by names
 domain or an authoritative closed shape, and the stages report it under the
 `schema_coverage` tracing target.
 
-Schema export stages share the carrier serialization buffer resource. Within
-one pipeline run, the scheduler reserves it until the stage product is published.
+The schema input preserves authored property declarations and signatures,
+including domains and ranges expressed in RDFS. It restores the blank nodes of
+referenced anonymous OWL expressions so the emitter can read their structure.
+Detached expressions use private names, which preserves their property
+declarations. The published OWL projection keeps its original identifiers.
+
+Schema export and reasoning share the carrier serialization buffer resource.
+Reasoning materializes a canonical EDB and closure. Within one pipeline run,
+the scheduler reserves the buffer until the stage product is published.
+
+Pydantic obtains documentation for manifest classes from the authored
+[slice manifest vocabulary](../slices/vocabulary.ttl). The classes carry their
+vocabulary source identity in the shared schema module.
 
 ---
 

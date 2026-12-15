@@ -507,6 +507,7 @@ enum Misbehaviour {
 struct MisbehavingStage {
     id: String,
     consumes: Vec<String>,
+    resources: Vec<String>,
     how: Misbehaviour,
 }
 
@@ -519,6 +520,9 @@ impl Stage for MisbehavingStage {
     }
     fn consumes(&self) -> &[String] {
         &self.consumes
+    }
+    fn resources(&self) -> &[String] {
+        &self.resources
     }
     fn impl_version(&self) -> &str {
         "v1"
@@ -545,19 +549,20 @@ impl Stage for MisbehavingStage {
     }
 }
 
-/// Run the diamond with `a` misbehaving as `how`, and return the error the run ends with.
-fn run_diamond_with_misbehaving_a(how: Misbehaviour) -> String {
-    let s = diamond();
+fn run_diamond_with_a(a: Arc<dyn Stage>) -> Result<usize, gmeow_errors::Diag> {
+    let mut s = diamond();
+    let replacement = s
+        .stages
+        .iter_mut()
+        .find(|stage| stage.id == "a")
+        .expect("the diamond contains stage a");
+    replacement.resources = a.resources().to_vec();
     let g = s.validate().unwrap();
     let reg = registry_for(
         &s,
         vec![
             fake("source", &[]),
-            Arc::new(MisbehavingStage {
-                id: "a".to_string(),
-                consumes: vec!["source".to_string()],
-                how,
-            }) as Arc<dyn Stage>,
+            a,
             fake("b", &["source"]),
             fake("sink", &["a", "b"]),
         ],
@@ -565,10 +570,19 @@ fn run_diamond_with_misbehaving_a(how: Misbehaviour) -> String {
     let bound = bind(&s, &g, &reg).unwrap();
     let dir = tempfile::tempdir().unwrap();
     let mut ctx = RunContext::open_uncached(dir.path(), 2);
-    run(&g, &bound, &mut ctx)
-        .map(|result| result.products.len())
-        .expect_err("the misbehaving stage fails the run")
-        .to_string()
+    run(&g, &bound, &mut ctx).map(|result| result.products.len())
+}
+
+/// Run the diamond with `a` misbehaving as `how`, and return the error the run ends with.
+fn run_diamond_with_misbehaving_a(how: Misbehaviour) -> String {
+    run_diamond_with_a(Arc::new(MisbehavingStage {
+        id: "a".to_owned(),
+        consumes: vec!["source".to_owned()],
+        resources: Vec::new(),
+        how,
+    }))
+    .expect_err("the misbehaving stage fails the run")
+    .to_string()
 }
 
 /// An undeclared dataset read of a released producer is reported as a read difference
@@ -605,16 +619,30 @@ fn a_failing_stage_still_reports_its_undeclared_reads() {
     );
 }
 
-/// A panic in a stage body must reach the coordinator as a failure. The coordinator holds
-/// its own sender, so a worker that died without sending would leave the run waiting for
-/// ever; this test returns only if the worker delivered its result.
+/// A panicking stage fails its run and releases its process-wide permit for the next run.
 #[test]
-fn a_panicking_stage_fails_the_run_instead_of_hanging_it() {
-    let text = run_diamond_with_misbehaving_a(Misbehaviour::Panic);
+fn a_panicking_stage_fails_the_run_and_releases_its_resource() {
+    let resources = vec!["https://example.test/panic-recovery".to_owned()];
+    let text = run_diamond_with_a(Arc::new(MisbehavingStage {
+        id: "a".to_owned(),
+        consumes: vec!["source".to_owned()],
+        resources: resources.clone(),
+        how: Misbehaviour::Panic,
+    }))
+    .expect_err("the panicking stage fails the run")
+    .to_string();
     assert!(
         text.contains("stage body panicked: deliberate stage panic"),
         "{text}"
     );
+    run_diamond_with_a(Arc::new(FakeStage {
+        id: "a".to_owned(),
+        capabilities: capabilities_for("a"),
+        consumes: vec!["source".to_owned()],
+        carrier_consumes: None,
+        resources,
+    }))
+    .expect("the next run can acquire the failed stage's permit");
 }
 
 #[test]

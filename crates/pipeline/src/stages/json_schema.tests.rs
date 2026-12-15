@@ -176,6 +176,18 @@ fn carrier_materializers_share_serialization_buffer() {
         );
         assert_eq!(declared.resources.as_slice(), stage.resources());
     }
+    let reason = crate::stages::reason::ReasonStage::new();
+    let declared = spec
+        .stage(reason.id())
+        .expect("the reasoning stage is declared");
+    assert_eq!(
+        reason.resources(),
+        [
+            crate::node::ENGINE_RESOURCE,
+            crate::node::SERIALIZATION_BUFFER_RESOURCE,
+        ]
+    );
+    assert_eq!(declared.resources.as_slice(), reason.resources());
 }
 
 #[test]

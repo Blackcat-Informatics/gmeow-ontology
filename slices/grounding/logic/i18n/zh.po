@@ -13,6 +13,62 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "canon proof request refusal"
+msgstr "规范理论证明请求拒绝"
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A refusal raised when a caller's premise or goal fails the native canon proof profile, or when a premise targets a source-owned definition or uses its reserved grammar."
+msgstr "调用方的前提或目标不符合规范理论的原生证明配置，或者前提针对由源拥有的定义或使用其保留语法时发出的拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The refusal applies to admission of the typed proof request before goal evaluation."
+msgstr "该拒绝适用于目标求值之前对带类型的证明请求进行的接纳检查。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "The proof request is refused when a caller premise declares a new existential rule."
+msgstr "当调用方的前提声明新的存在规则时，证明请求会被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a refusal issued by logic:CanonProofRequestBoundary."
+msgstr "用此类标识由 logic:CanonProofRequestBoundary 发出的拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Use the evaluation result for an admitted request whose goal remains undecided."
+msgstr "对于已经接纳但目标仍未判定的请求，使用求值结果。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Identify the refused premise or goal and retain any original diagnostic cause."
+msgstr "指出被拒绝的前提或目标，并保留诊断中已有的原始原因。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "canon proof request boundary"
+msgstr "规范理论证明请求接纳边界"
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The native admission boundary that checks caller premises and a goal against the positive ground binary proof profile and preserves the authenticated canon's authority over its definitions."
+msgstr "依据正二元基原子的证明配置检查调用方的前提和目标，并维护已认证规范理论对其定义的权威性的原生接纳边界。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Admitted atoms have a named subject, an admitted predicate, and a named or literal object."
+msgstr "已接纳的原子具有具名主语、获准的谓词，以及具名宾语或字面量宾语。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestBoundary|http://www.w3.org/2004/02/skos/core#example"
+msgid "A goal with a variable object is refused before native goal evaluation."
+msgstr "宾语为变量的目标会在原生目标求值开始前被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestBoundary|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the native checks that admit caller facts for proving a goal over the prepared canon."
+msgstr "用此边界标识接纳调用方事实的原生检查，这些事实用于在已准备的规范理论上证明目标。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestBoundary|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading request admission as evidence for the goal."
+msgstr "避免将请求获准视为支持目标的证据。"
+
+msgctxt "https://blackcatinformatics.ca/logic/CanonProofRequestBoundary|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Validate each atom, then reject any premise that targets a source-owned definition or uses reserved definition grammar."
+msgstr "验证每个原子，然后拒绝针对由源拥有的定义或使用保留定义语法的任何前提。"
+
 msgctxt "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Blood Pressure Correspondence Refusal"
 msgstr "血压对应转换拒绝"

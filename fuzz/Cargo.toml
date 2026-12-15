@@ -23,7 +23,7 @@ cargo-fuzz = true
 [dependencies]
 libfuzzer-sys = "0.4"
 # The requirement matches the root; every fuzz-selected PurRDF package matches its root identity.
-purrdf = { version = "=5" }
+purrdf = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
 gmeow-logic = { path = "../crates/logic" }
 gmeow-logic-compile = { path = "../crates/logic-compile" }
 
