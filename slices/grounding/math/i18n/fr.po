@@ -27259,8 +27259,8 @@ msgid "math:hodge-decomposition-1 math:decomposesFlow math:edge-flow-1 ."
 msgstr "math:hodge-decomposition-1 math:decomposesFlow math:edge-flow-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/definingExpression|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge gives a closed-form function its body as a structured expression tree. A closed form without a body is ill-formed, and a display string is not a body."
-msgstr "L’arête donne à une fonction en forme close son corps sous la forme d’un arbre d’expression structuré. Une forme close sans corps est mal formée, et une chaîne d’affichage n’est pas un corps."
+msgid "The edge applies to a closed-form function and gives it its body as a structured expression tree. A piecewise function takes its behaviour from its pieces instead, and a display string is not a body."
+msgstr "L’arête s’applique à une fonction en forme close et lui donne son corps sous la forme d’un arbre d’expression structuré. Une fonction par morceaux tire son comportement de ses morceaux, et une chaîne d’affichage n’est pas un corps."
 
 msgctxt "https://blackcatinformatics.ca/math/definingLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge attaches a declared property concept to the formula that defines it, or to a recorded boundary where no formula can be written. It is declared on the concept, not on each instance of it."
@@ -27271,8 +27271,8 @@ msgid "math:convexity math:definingLaw math:convexityLaw ."
 msgstr "math:convexity math:definingLaw math:convexityLaw ."
 
 msgctxt "https://blackcatinformatics.ca/math/definiteness|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge gives the sign structure of a bilinear form or a matrix as one of four definiteness kinds. A form must be positive-definite before it can induce a norm, so the edge does not substitute for the check."
-msgstr "L’arête donne la structure de signe d’une forme bilinéaire ou d’une matrice parmi quatre types de définitude. Une forme doit être définie positive avant de pouvoir induire une norme ; l’arête ne remplace donc pas la vérification."
+msgid "The edge gives the sign structure of a bilinear form or a matrix as a definiteness kind. A form from which a norm is induced must carry the positive-definite kind here, because the norm constraint reads this edge."
+msgstr "L’arête donne la structure de signe d’une forme bilinéaire ou d’une matrice sous la forme d’un type de définitude. Une forme dont on induit une norme doit porter ici le type définie positive, car la contrainte de norme lit cette arête."
 
 msgctxt "https://blackcatinformatics.ca/math/definiteness|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:intensity-form-1 math:definiteness math:positiveDefinite ."
@@ -27287,24 +27287,24 @@ msgid "math:gram-matrix-1 math:definiteness math:indefinite ."
 msgstr "math:gram-matrix-1 math:definiteness math:indefinite ."
 
 msgctxt "https://blackcatinformatics.ca/math/denominatorFrame|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the reference frame of the denominator of a quotient reference frame. For a unit price it is the frame of the counted unit, and equal physical dimensions alone do not identify it."
-msgstr "L’arête nomme le référentiel du dénominateur d’un référentiel quotient. Pour un prix unitaire, c’est le référentiel de l’unité comptée, et l’égalité des dimensions physiques ne suffit pas à l’identifier."
+msgid "The edge names the reference frame of the denominator of a quotient reference frame, at most once. A missing denominator frame leaves the ratio frame incomplete, and no scale factor or conversion is implied."
+msgstr "L’arête nomme le référentiel du dénominateur d’un référentiel quotient, au plus une fois. L’absence de référentiel du dénominateur laisse le référentiel du rapport incomplet, et aucun facteur d’échelle ni conversion n’est sous-entendu."
 
 msgctxt "https://blackcatinformatics.ca/math/denominatorFrame|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:unit-price-frame-1 math:denominatorFrame math:counted-unit-frame-1 ."
 msgstr "math:unit-price-frame-1 math:denominatorFrame math:counted-unit-frame-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/denotationKind|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge records what a mathematical expression denotes when it enters reasoning: an object, a proposition, a type, an operator or a proof. A truth-valued expression declares it before it is lowered to a formula."
-msgstr "L’arête consigne ce qu’une expression mathématique dénote lorsqu’elle entre dans le raisonnement : un objet, une proposition, un type, un opérateur ou une preuve. Une expression à valeur de vérité la déclare avant d’être abaissée en formule."
+msgid "The edge records what a mathematical expression denotes when it enters reasoning, and the declared kind selects the lowering that applies. A truth-valued expression declares it before it is lowered to a formula."
+msgstr "L’arête consigne ce qu’une expression mathématique dénote lorsqu’elle entre dans le raisonnement, et le type déclaré sélectionne l’abaissement applicable. Une expression à valeur de vérité le déclare avant d’être abaissée en formule."
 
 msgctxt "https://blackcatinformatics.ca/math/denotationKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:statement-1 math:denotationKind math:denotesProposition ."
 msgstr "math:statement-1 math:denotationKind math:denotesProposition ."
 
 msgctxt "https://blackcatinformatics.ca/math/denotesObject|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The individual names an expression that stands for an object or a value, such as a number, a limit or a tensor. It is the default kind of a computed value expression and lowers to a term."
-msgstr "L’individu nomme une expression qui représente un objet ou une valeur, tel qu’un nombre, une limite ou un tenseur. C’est le type par défaut d’une expression de valeur calculée, et elle s’abaisse en terme."
+msgid "The individual is the default kind of a computed value expression. It lowers through the term compilation edge, and the formula lowering applies only to the proposition kind."
+msgstr "L’individu est le type par défaut d’une expression de valeur calculée. Il s’abaisse par l’arête de compilation en terme, et l’abaissement en formule ne vaut que pour le type proposition."
 
 msgctxt "https://blackcatinformatics.ca/math/denotesObject|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:expression-1 math:denotationKind math:denotesObject ."

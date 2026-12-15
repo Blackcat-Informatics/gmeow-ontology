@@ -1591,7 +1591,7 @@ math:image
 # --- Closed-form function properties (body, formal argument, parameters) ----- #
 
 math:definingExpression
-    skos:scopeNote "The edge gives a closed-form function its body as a structured expression tree. A closed form without a body is ill-formed, and a display string is not a body."@x-gmeow-english ;
+    skos:scopeNote "The edge applies to a closed-form function and gives it its body as a structured expression tree. A piecewise function takes its behaviour from its pieces instead, and a display string is not a body."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "defining expression"@x-gmeow-english ;
@@ -3709,7 +3709,7 @@ math:DenotationKind
 # --- Denotation-kind individuals (the five lowering targets) ---------------- #
 
 math:denotesObject
-    skos:scopeNote "The individual names an expression that stands for an object or a value, such as a number, a limit or a tensor. It is the default kind of a computed value expression and lowers to a term."@x-gmeow-english ;
+    skos:scopeNote "The individual is the default kind of a computed value expression. It lowers through the term compilation edge, and the formula lowering applies only to the proposition kind."@x-gmeow-english ;
     skos:example "math:expression-1 math:denotationKind math:denotesObject ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DenotationKind ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -4270,7 +4270,7 @@ math:variableOccurrence
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:denotationKind
-    skos:scopeNote "The edge records what a mathematical expression denotes when it enters reasoning: an object, a proposition, a type, an operator or a proof. A truth-valued expression declares it before it is lowered to a formula."@x-gmeow-english ;
+    skos:scopeNote "The edge records what a mathematical expression denotes when it enters reasoning, and the declared kind selects the lowering that applies. A truth-valued expression declares it before it is lowered to a formula."@x-gmeow-english ;
     skos:example "math:statement-1 math:denotationKind math:denotesProposition ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -6836,7 +6836,7 @@ math:inBasis
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:definiteness
-    skos:scopeNote "The edge gives the sign structure of a bilinear form or a matrix as one of four definiteness kinds. A form must be positive-definite before it can induce a norm, so the edge does not substitute for the check."@x-gmeow-english ;
+    skos:scopeNote "The edge gives the sign structure of a bilinear form or a matrix as a definiteness kind. A form from which a norm is induced must carry the positive-definite kind here, because the norm constraint reads this edge."@x-gmeow-english ;
     skos:example "math:intensity-form-1 math:definiteness math:positiveDefinite ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -20672,7 +20672,7 @@ math:numeratorFrame
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:denominatorFrame
-    skos:scopeNote "The edge names the reference frame of the denominator of a quotient reference frame. For a unit price it is the frame of the counted unit, and equal physical dimensions alone do not identify it."@x-gmeow-english ;
+    skos:scopeNote "The edge names the reference frame of the denominator of a quotient reference frame, at most once. A missing denominator frame leaves the ratio frame incomplete, and no scale factor or conversion is implied."@x-gmeow-english ;
     skos:example "math:unit-price-frame-1 math:denominatorFrame math:counted-unit-frame-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
