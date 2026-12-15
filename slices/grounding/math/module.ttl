@@ -12919,7 +12919,7 @@ math:IncompleteCliffordExtension
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteInformationMeasure
-    skos:scopeNote "The failure class is raised when an information measure lacks a frame component its class requires. The required component depends on the class: a distribution for an entropy, a reference distribution for a divergence, an outcome for a surprisal, or a sampling distribution and score parameter for Fisher information."@x-gmeow-english ;
+    skos:scopeNote "The failure class is raised when an information measure lacks a frame component its class requires. The required components depend on the class; for example, an entropy needs its distribution, base and unit, a divergence needs its distribution, reference distribution and base, and a surprisal needs its outcome, distribution and base."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Information Measure"@x-gmeow-english ;

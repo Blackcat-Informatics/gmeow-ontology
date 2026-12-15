@@ -28240,15 +28240,15 @@ msgstr "La classe d’échec est levée lorsqu’un système hamiltonien ne port
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteHodgeDecomposition|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a Hodge decomposition lacks one of its frame components, such as its signal, its exact, coexact or harmonic component, its boundary operator or its carrier sheaf. The decomposition is complete only with all of them."
-msgstr "La classe d’échec est levée lorsqu’une décomposition de Hodge ne porte pas l’une de ses composantes de cadre, comme son signal, ses composantes exacte, coexacte ou harmonique, son opérateur de bord ou son faisceau porteur. La décomposition n’est complète qu’avec toutes."
+msgstr "La classe d’échec est levée lorsqu’une décomposition de Hodge ne porte pas l’une de ses composantes de cadre, comme son signal, ses composantes exacte, coexacte ou harmonique, son opérateur de bord ou son faisceau porteur. La décomposition n’est complète qu’avec toutes ses composantes."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteHolonomy|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a holonomy does not name both its loop and its connection. Holonomy is transport around a loop, so a holonomy missing either one measures nothing and is ill-formed."
 msgstr "La classe d’échec est levée lorsqu’une holonomie ne nomme pas à la fois son lacet et sa connexion. L’holonomie est un transport le long d’un lacet ; une holonomie qui manque de l’un ou de l’autre ne mesure rien et est mal formée."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteInformationMeasure|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The failure class is raised when an information measure lacks a frame component its class requires. The required component depends on the class: a distribution for an entropy, a reference distribution for a divergence, an outcome for a surprisal, or a sampling distribution and score parameter for Fisher information."
-msgstr "La classe d’échec est levée lorsqu’une mesure d’information ne porte pas une composante de cadre requise par sa classe. La composante requise dépend de la classe : une distribution pour une entropie, une distribution de référence pour une divergence, une issue pour une surprisal, ou une distribution d’échantillonnage et un score pour l’information de Fisher."
+msgid "The failure class is raised when an information measure lacks a frame component its class requires. The required components depend on the class; for example, an entropy needs its distribution, base and unit, a divergence needs its distribution, reference distribution and base, and a surprisal needs its outcome, distribution and base."
+msgstr "La classe d’échec est levée lorsqu’une mesure d’information ne porte pas une composante de cadre requise par sa classe. Les composantes requises dépendent de la classe ; par exemple, une entropie exige sa distribution, sa base d’information et son unité d’information, une divergence exige sa distribution, sa distribution de référence et sa base d’information, et une surprise informationnelle exige son résultat, sa distribution et sa base d’information."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteLieStructure|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a Lie group lacks its root system, a Weyl group lacks its typed root-system anchor, or a root system lacks its Cartan matrix, Weyl group or rank. The root-system data is what makes the Lie and reflection-group structure checkable."
@@ -28256,4 +28256,4 @@ msgstr "La classe d’échec est levée lorsqu’un groupe de Lie ne porte pas s
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteMapperConstruction|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a Mapper construction lacks a frame component: its source metric space, its filter function, the cover of the filter codomain, the clustering rule, or the output nerve complex. Each is required, so the construction is complete only with all of them."
-msgstr "La classe d’échec est levée lorsqu’une construction Mapper ne porte pas une composante de cadre : son espace métrique source, sa fonction de filtre, le recouvrement du codomaine du filtre, la règle de regroupement, ou le complexe nerveux de sortie. Chacune est requise ; la construction n’est donc complète qu’avec toutes."
+msgstr "La classe d’échec est levée lorsqu’une construction Mapper ne porte pas une composante de cadre : son espace métrique source, sa fonction filtre, le recouvrement du codomaine du filtre, la règle de regroupement, ou le complexe nerf de sortie. Chacune est requise ; la construction n’est donc complète qu’avec toutes ses composantes."

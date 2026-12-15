@@ -28247,12 +28247,12 @@ msgid "The failure class is raised when a holonomy does not name both its loop a
 msgstr "当和乐未同时指明其回路与其联络时引发该失效类。和乐是沿回路的移动，缺少其中任一者的和乐不度量任何东西，属于不良构造。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteInformationMeasure|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The failure class is raised when an information measure lacks a frame component its class requires. The required component depends on the class: a distribution for an entropy, a reference distribution for a divergence, an outcome for a surprisal, or a sampling distribution and score parameter for Fisher information."
-msgstr "当信息测度缺少其所属类别要求的框架组成部分时引发该失效类。所需组成部分取决于类别：熵需要分布，散度需要参考分布，惊异需要结果，费希尔信息需要抽样分布与得分参数。"
+msgid "The failure class is raised when an information measure lacks a frame component its class requires. The required components depend on the class; for example, an entropy needs its distribution, base and unit, a divergence needs its distribution, reference distribution and base, and a surprisal needs its outcome, distribution and base."
+msgstr "当信息测度缺少其所属类别要求的框架组成部分时引发该失效类。所需组成部分取决于类别；例如，信息熵需要其分布、信息底与信息单位，散度需要其分布、参考分布与信息底，自信息量需要其结果、分布与信息底。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteLieStructure|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a Lie group lacks its root system, a Weyl group lacks its typed root-system anchor, or a root system lacks its Cartan matrix, Weyl group or rank. The root-system data is what makes the Lie and reflection-group structure checkable."
-msgstr "当李群缺少其根系统、外尔群缺少其带类型的根系统锚，或根系统缺少其嘉当矩阵、外尔群或秩时引发该失效类。正是根系统数据使李结构与反射群结构可被检验。"
+msgstr "当李群缺少其根系、外尔群缺少其带类型的根系锚，或根系缺少其嘉当矩阵、外尔群或秩时引发该失效类。正是根系数据使李结构与反射群结构可被检验。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteMapperConstruction|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a Mapper construction lacks a frame component: its source metric space, its filter function, the cover of the filter codomain, the clustering rule, or the output nerve complex. Each is required, so the construction is complete only with all of them."
