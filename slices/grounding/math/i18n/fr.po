@@ -27869,3 +27869,83 @@ msgstr "math:clifford-algebra-1 math:hasAnticommutationWitness math:witness-e1-e
 msgctxt "https://blackcatinformatics.ca/math/hasBound|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property gives the bound on the magnitude of a function or function piece as a finite non-negative number, never a pole. State the interval over which the bound holds with math:boundOnInterval, since a bound without an interval is incomplete."
 msgstr "La propriété donne la borne sur la magnitude d’une fonction ou d’un morceau de fonction sous la forme d’un nombre fini non négatif, jamais d’un pôle. Indiquer l’intervalle sur lequel la borne vaut par math:boundOnInterval, car une borne sans intervalle est incomplète."
+
+msgctxt "https://blackcatinformatics.ca/math/hasBoundRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the boundedness law, which predicates that a function declares a magnitude bound. No data is asserted through the relation itself; the bound is declared with the has-bound property."
+msgstr "La relation sert de relation de formule dans la loi de bornitude, qui énonce qu’une fonction déclare une borne sur sa magnitude. Aucune donnée n’est affirmée par la relation elle-même ; la borne se déclare par la propriété de borne."
+
+msgctxt "https://blackcatinformatics.ca/math/hasBoundRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:boundedness-atom-1 logic:relation math:hasBoundRel ."
+msgstr "math:boundedness-atom-1 logic:relation math:hasBoundRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasCell|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property lists a cell of a cell complex, so each cell is named explicitly instead of being left implicit in a mesh or partition. Repeat it once for every cell the complex is assembled from."
+msgstr "La propriété énumère une cellule d’un complexe cellulaire, de sorte que chaque cellule soit nommée explicitement au lieu de rester implicite dans un maillage ou une partition. La répéter pour chaque cellule dont le complexe est assemblé."
+
+msgctxt "https://blackcatinformatics.ca/math/hasCell|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:mesh-complex-1 math:hasCell math:triangle-cell-1 ."
+msgstr "math:mesh-complex-1 math:hasCell math:triangle-cell-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasChart|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches a chart to a manifold or to an atlas. A chart covers only part of the manifold, so an atlas lists several charts whose coverage together makes up the whole."
+msgstr "La propriété rattache une carte à une variété ou à un atlas. Une carte ne couvre qu’une partie de la variété ; un atlas énumère donc plusieurs cartes dont les couvertures réunies recouvrent l’ensemble."
+
+msgctxt "https://blackcatinformatics.ca/math/hasChart|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:sphere-atlas-1 math:hasChart math:north-chart-1 ."
+msgstr "math:sphere-atlas-1 math:hasChart math:north-chart-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasComponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches one indexed component to a vector. The vector is the family of its components, so give each component its index and value rather than listing bare numbers."
+msgstr "La propriété rattache une composante indexée à un vecteur. Le vecteur est la famille de ses composantes ; donner donc à chaque composante son indice et sa valeur plutôt que d’énumérer des nombres nus."
+
+msgctxt "https://blackcatinformatics.ca/math/hasComponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:velocity-vector-1 math:hasComponent math:velocity-x-1 ."
+msgstr "math:velocity-vector-1 math:hasComponent math:velocity-x-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasConclusion|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the conclusion that a statement or a proof step draws. It is the companion of the premise property, and the conclusion of one step may serve as a premise of a later step."
+msgstr "La propriété nomme la conclusion que tire un énoncé ou une étape de preuve. Elle est la propriété compagne de la propriété de prémisse, et la conclusion d’une étape peut servir de prémisse à une étape ultérieure."
+
+msgctxt "https://blackcatinformatics.ca/math/hasConclusion|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:proof-step-2 math:hasConclusion math:lemma-statement-1 ."
+msgstr "math:proof-step-2 math:hasConclusion math:lemma-statement-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasCounterexample|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches a counterexample to the statement it refutes. A refuted conjecture carries its refutation through this edge, and the edge may point at the same witness node that the logic projection exposes."
+msgstr "La propriété rattache un contre-exemple à l’énoncé qu’il réfute. Une conjecture réfutée porte sa réfutation par cette arête, et l’arête peut pointer vers le même nœud témoin que la projection logique expose."
+
+msgctxt "https://blackcatinformatics.ca/math/hasCounterexample|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:conjecture-1 math:hasCounterexample math:counterexample-1 ."
+msgstr "math:conjecture-1 math:hasCounterexample math:counterexample-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasCoverElement|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property lists one member of a cover, a single overlapping set of the covering family. Enumerate every member, because the cover is deterministic only when its family is listed explicitly."
+msgstr "La propriété énumère un membre d’un recouvrement, un ensemble unique, chevauchant, de la famille recouvrante. Énumérer chaque membre, car le recouvrement n’est déterministe que si sa famille est listée explicitement."
+
+msgctxt "https://blackcatinformatics.ca/math/hasCoverElement|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:window-cover-1 math:hasCoverElement math:window-element-1 ."
+msgstr "math:window-cover-1 math:hasCoverElement math:window-element-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasDimensionRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the dimensional laws, which predicate that an object carries a given dimension. No data is asserted through the relation itself; a dimension is attached with the has-dimension property."
+msgstr "La relation sert de relation de formule dans les lois dimensionnelles, qui énoncent qu’un objet porte une dimension donnée. Aucune donnée n’est affirmée par la relation elle-même ; une dimension se rattache par la propriété de dimension."
+
+msgctxt "https://blackcatinformatics.ca/math/hasDimensionRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:dimension-atom-1 logic:relation math:hasDimensionRel ."
+msgstr "math:dimension-atom-1 logic:relation math:hasDimensionRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasEntry|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches one indexed entry to a matrix. Each entry names its row, column and value, and the matrix is the family of its entries, so a symmetry check compares an entry with its transpose entry."
+msgstr "La propriété rattache une entrée indexée à une matrice. Chaque entrée nomme sa ligne, sa colonne et sa valeur, et la matrice est la famille de ses entrées ; un contrôle de symétrie compare donc une entrée à son entrée transposée."
+
+msgctxt "https://blackcatinformatics.ca/math/hasEntry|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:gram-matrix-1 math:hasEntry math:gram-entry-00 ."
+msgstr "math:gram-matrix-1 math:hasEntry math:gram-entry-00 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasFiltrationStage|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property lists one stage of a filtration, a pair of a threshold and a substructure. Declare at least one stage, because a filtration with no stage is ill-formed."
+msgstr "La propriété énumère une étape d’une filtration, un couple formé d’un seuil et d’une sous-structure. Déclarer au moins une étape, car une filtration sans étape est mal formée."
+
+msgctxt "https://blackcatinformatics.ca/math/hasFiltrationStage|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:rips-filtration-1 math:hasFiltrationStage math:rips-stage-1 ."
+msgstr "math:rips-filtration-1 math:hasFiltrationStage math:rips-stage-1 ."

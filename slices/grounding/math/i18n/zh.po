@@ -27869,3 +27869,83 @@ msgstr "math:clifford-algebra-1 math:hasAnticommutationWitness math:witness-e1-e
 msgctxt "https://blackcatinformatics.ca/math/hasBound|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property gives the bound on the magnitude of a function or function piece as a finite non-negative number, never a pole. State the interval over which the bound holds with math:boundOnInterval, since a bound without an interval is incomplete."
 msgstr "该属性以有限非负数而非极点给出函数或函数分段量值的界。须用 math:boundOnInterval 指明该界成立的区间，因为没有区间的界是不完整的。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasBoundRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the boundedness law, which predicates that a function declares a magnitude bound. No data is asserted through the relation itself; the bound is declared with the has-bound property."
+msgstr "该关系在有界性定律中用作公式关系，该定律断言某函数声明了量值上的界。关系本身不断言任何数据；界通过具有界属性来声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasBoundRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:boundedness-atom-1 logic:relation math:hasBoundRel ."
+msgstr "math:boundedness-atom-1 logic:relation math:hasBoundRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasCell|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property lists a cell of a cell complex, so each cell is named explicitly instead of being left implicit in a mesh or partition. Repeat it once for every cell the complex is assembled from."
+msgstr "该属性列出胞腔复形的一个胞腔，使每个胞腔被显式命名，而不是隐含在网格或剖分之中。复形所由构成的每个胞腔都应各重复一次。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasCell|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:mesh-complex-1 math:hasCell math:triangle-cell-1 ."
+msgstr "math:mesh-complex-1 math:hasCell math:triangle-cell-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasChart|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches a chart to a manifold or to an atlas. A chart covers only part of the manifold, so an atlas lists several charts whose coverage together makes up the whole."
+msgstr "该属性将坐标图附加到流形或图册上。一个坐标图只覆盖流形的一部分，因此图册列出多个坐标图，其覆盖范围合起来构成整体。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasChart|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:sphere-atlas-1 math:hasChart math:north-chart-1 ."
+msgstr "math:sphere-atlas-1 math:hasChart math:north-chart-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasComponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches one indexed component to a vector. The vector is the family of its components, so give each component its index and value rather than listing bare numbers."
+msgstr "该属性为向量附加一个带索引的分量。向量就是其分量之族，因此应给每个分量指定其索引与取值，而不是列出光秃秃的数字。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasComponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:velocity-vector-1 math:hasComponent math:velocity-x-1 ."
+msgstr "math:velocity-vector-1 math:hasComponent math:velocity-x-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasConclusion|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the conclusion that a statement or a proof step draws. It is the companion of the premise property, and the conclusion of one step may serve as a premise of a later step."
+msgstr "该属性指明陈述或证明步骤所得出的结论。它是前提属性的对偶，一个步骤的结论可以充当后一步骤的前提。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasConclusion|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:proof-step-2 math:hasConclusion math:lemma-statement-1 ."
+msgstr "math:proof-step-2 math:hasConclusion math:lemma-statement-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasCounterexample|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches a counterexample to the statement it refutes. A refuted conjecture carries its refutation through this edge, and the edge may point at the same witness node that the logic projection exposes."
+msgstr "该属性将反例附加到它所反驳的陈述上。被反驳的猜想经这条边承载其反驳，这条边可以指向逻辑投影所暴露的同一个见证节点。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasCounterexample|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:conjecture-1 math:hasCounterexample math:counterexample-1 ."
+msgstr "math:conjecture-1 math:hasCounterexample math:counterexample-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasCoverElement|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property lists one member of a cover, a single overlapping set of the covering family. Enumerate every member, because the cover is deterministic only when its family is listed explicitly."
+msgstr "该属性列出覆盖的一个成员，即覆盖族中单个相互重叠的集合。应枚举每个成员，因为只有显式列出其族，覆盖才是确定的。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasCoverElement|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:window-cover-1 math:hasCoverElement math:window-element-1 ."
+msgstr "math:window-cover-1 math:hasCoverElement math:window-element-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasDimensionRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the dimensional laws, which predicate that an object carries a given dimension. No data is asserted through the relation itself; a dimension is attached with the has-dimension property."
+msgstr "该关系在量纲定律中用作公式关系，这些定律断言某对象具有给定量纲。关系本身不断言任何数据；量纲通过具有量纲属性来附加。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasDimensionRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:dimension-atom-1 logic:relation math:hasDimensionRel ."
+msgstr "math:dimension-atom-1 logic:relation math:hasDimensionRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasEntry|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches one indexed entry to a matrix. Each entry names its row, column and value, and the matrix is the family of its entries, so a symmetry check compares an entry with its transpose entry."
+msgstr "该属性为矩阵附加一个带指标的元素。每个元素指明其行、列与取值，矩阵就是其元素族，因此对称性检验是把一个元素与其转置元素相比较。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasEntry|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:gram-matrix-1 math:hasEntry math:gram-entry-00 ."
+msgstr "math:gram-matrix-1 math:hasEntry math:gram-entry-00 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasFiltrationStage|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property lists one stage of a filtration, a pair of a threshold and a substructure. Declare at least one stage, because a filtration with no stage is ill-formed."
+msgstr "该属性列出滤过的一个阶段，即由阈值与子结构构成的一对。至少应声明一个阶段，因为没有任何阶段的滤过是不良构造。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasFiltrationStage|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:rips-filtration-1 math:hasFiltrationStage math:rips-stage-1 ."
+msgstr "math:rips-filtration-1 math:hasFiltrationStage math:rips-stage-1 ."

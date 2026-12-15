@@ -3308,6 +3308,8 @@ math:homogeneousOperandRel
     skos:definition "The HiLog reflection of math:homogeneousOperand as a binary relation individual, so the homogeneity law can predicate over it inside a logic:Formula atom. It reflects the existing property (rdfs:seeAlso), keeping the object level first-order rather than minting a second relation."@x-gmeow-english .
 
 math:hasDimensionRel
+    skos:scopeNote "The relation is used as a formula relation in the dimensional laws, which predicate that an object carries a given dimension. No data is asserted through the relation itself; a dimension is attached with the has-dimension property."@x-gmeow-english ;
+    skos:example "math:dimension-atom-1 logic:relation math:hasDimensionRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "hasDimension(x,d) ⟺ dimensioned object x carries dimension d"@x-gmeow-english ;
@@ -6024,6 +6026,8 @@ math:spaceDimension
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hasChart
+    skos:scopeNote "The property attaches a chart to a manifold or to an atlas. A chart covers only part of the manifold, so an atlas lists several charts whose coverage together makes up the whole."@x-gmeow-english ;
+    skos:example "math:sphere-atlas-1 math:hasChart math:north-chart-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has chart"@x-gmeow-english ;
@@ -6881,6 +6885,8 @@ math:definiteness
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hasComponent
+    skos:scopeNote "The property attaches one indexed component to a vector. The vector is the family of its components, so give each component its index and value rather than listing bare numbers."@x-gmeow-english ;
+    skos:example "math:velocity-vector-1 math:hasComponent math:velocity-x-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has component"@x-gmeow-english ;
@@ -6897,6 +6903,8 @@ math:componentValue
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hasEntry
+    skos:scopeNote "The property attaches one indexed entry to a matrix. Each entry names its row, column and value, and the matrix is the family of its entries, so a symmetry check compares an entry with its transpose entry."@x-gmeow-english ;
+    skos:example "math:gram-matrix-1 math:hasEntry math:gram-entry-00 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has entry"@x-gmeow-english ;
@@ -7419,6 +7427,8 @@ math:StabilityCalibrationRecord
     gmeow:enforcesFailureClass math:UngroundedStabilityCalibration .
 
 math:hasFiltrationStage
+    skos:scopeNote "The property lists one stage of a filtration, a pair of a threshold and a substructure. Declare at least one stage, because a filtration with no stage is ill-formed."@x-gmeow-english ;
+    skos:example "math:rips-filtration-1 math:hasFiltrationStage math:rips-stage-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has filtration stage"@x-gmeow-english ;
@@ -8905,6 +8915,8 @@ math:hasPremise
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hasConclusion
+    skos:scopeNote "The property names the conclusion that a statement or a proof step draws. It is the companion of the premise property, and the conclusion of one step may serve as a premise of a later step."@x-gmeow-english ;
+    skos:example "math:proof-step-2 math:hasConclusion math:lemma-statement-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has conclusion"@x-gmeow-english ;
@@ -9088,6 +9100,8 @@ math:Counterexample
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:hasCounterexample
+    skos:scopeNote "The property attaches a counterexample to the statement it refutes. A refuted conjecture carries its refutation through this edge, and the edge may point at the same witness node that the logic projection exposes."@x-gmeow-english ;
+    skos:example "math:conjecture-1 math:hasCounterexample math:counterexample-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has counterexample"@x-gmeow-english ;
@@ -10024,6 +10038,8 @@ math:inIntervalRel
     skos:definition "The interval-membership relation the boundedness law quantifies over: inInterval(x, I) holds exactly when the point x belongs to the math:Interval I, respecting its endpoint inclusions. A binary HiLog relation individual so the boundedness law can scope its bound to the interval's points inside a logic:Formula atom; no first-class asserted property is minted, because membership in an ordered interval is a derived construction over its endpoints, not authored data."@x-gmeow-english .
 
 math:hasBoundRel
+    skos:scopeNote "The relation is used as a formula relation in the boundedness law, which predicates that a function declares a magnitude bound. No data is asserted through the relation itself; the bound is declared with the has-bound property."@x-gmeow-english ;
+    skos:example "math:boundedness-atom-1 logic:relation math:hasBoundRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "hasBound(f, ε) ⟺ function f declares magnitude bound ε"@x-gmeow-english ;
@@ -10508,6 +10524,8 @@ math:cellDimension
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hasCell
+    skos:scopeNote "The property lists a cell of a cell complex, so each cell is named explicitly instead of being left implicit in a mesh or partition. Repeat it once for every cell the complex is assembled from."@x-gmeow-english ;
+    skos:example "math:mesh-complex-1 math:hasCell math:triangle-cell-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has cell"@x-gmeow-english ;
     skos:definition "Relates a math:CellComplex to one of the math:Cells it is assembled from. Domain math:CellComplex, range math:Cell (stated in prose). The complex names its cells explicitly rather than leaving them implicit in a mesh or partition, so each cell's grade and incidences are first-class and inspectable."@x-gmeow-english ;
@@ -12236,6 +12254,8 @@ math:outputNerve
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hasCoverElement
+    skos:scopeNote "The property lists one member of a cover, a single overlapping set of the covering family. Enumerate every member, because the cover is deterministic only when its family is listed explicitly."@x-gmeow-english ;
+    skos:example "math:window-cover-1 math:hasCoverElement math:window-element-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has cover element"@x-gmeow-english ;
     skos:definition "Relates a math:Cover to one of its math:CoverElement members — a single overlapping set of the covering family. Domain math:Cover, range math:CoverElement (stated in prose). Enumerating the cover elements is what makes a cover deterministic: the family is listed explicitly, not summarized by a resolution and gain."@x-gmeow-english ;
