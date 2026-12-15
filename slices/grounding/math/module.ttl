@@ -3817,7 +3817,7 @@ math:Integral rdfs:subClassOf math:BindingExpression .
 # --- Binder AST conformance failures ---------------------------------------- #
 
 math:MalformedArgumentSlot
-    skos:scopeNote "The class is the failure raised when an argument slot lacks an index or an expression. Operand order is carried by unique indexed slots, so a slot missing either part is ill-formed."@x-gmeow-english ;
+    skos:scopeNote "The class is the failure raised when an argument slot does not carry exactly one non-negative integer index and exactly one expression. Operand order is carried by unique indexed slots, so a slot with a missing, repeated or invalid part is ill-formed."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -4346,7 +4346,7 @@ math:compilesToLogicType
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:logicLoweringPreservation
-    skos:scopeNote "The property relates a mathematical expression to the preservation polarity of its lowering into logic, using the shared loss-ledger vocabulary of logic preservation kinds. It records how faithfully the lowering keeps the expression’s meaning."@x-gmeow-english ;
+    skos:scopeNote "The property relates a mathematical expression to the preservation polarity of its lowering into logic, reusing the shared loss-ledger vocabulary of logic preservation kinds. It records how faithfully the lowering keeps the expression’s meaning."@x-gmeow-english ;
     skos:example "math:expression-1 math:logicLoweringPreservation logic:ExactPreservation ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7220,7 +7220,7 @@ math:LearnedModel
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:LossFunction
-    skos:scopeNote "The class is the set of scalar-valued functions that an optimization problem minimizes, measuring the discrepancy between prediction and target. Each member is named by an optimization problem through its objective function."@x-gmeow-english ;
+    skos:scopeNote "The class is the set of scalar-valued functions that an optimization problem minimizes, measuring the discrepancy between prediction and target. An optimization problem names its loss function through the objective function property."@x-gmeow-english ;
     skos:example "math:optimization-1 math:objectiveFunction math:loss-function-1 ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:Function ;
@@ -11875,7 +11875,7 @@ math:JointDistribution
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:logBaseTwo
-    skos:scopeNote "The individual is the base-2 logarithm convention, which measures information in bits. It is the canonical base of Shannon entropy in digital contexts, where each binary decision carries one bit."@x-gmeow-english ;
+    skos:scopeNote "The individual is the base-2 logarithm convention, which measures information in bits. It is the canonical base of Shannon entropy in digital contexts, where one choice between two equally likely outcomes carries one bit."@x-gmeow-english ;
     skos:example "math:entropy-measure-1 math:informationBase math:logBaseTwo ."@x-gmeow-english ;
     a logic:NamedIndividual , math:LogarithmBase ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -11891,8 +11891,8 @@ math:logBaseE
     skos:definition "The natural-logarithm convention: information measured in nats. The canonical base in analytic and statistical settings, where derivatives of the log-likelihood are simplest."@x-gmeow-english .
 
 math:logBaseTen
-    skos:scopeNote "The individual is the base-10 logarithm convention, which measures information in hartleys. It is the historical base of Hartley’s measure, and it is the canonical choice when a dataset is stated in decimal digits."@x-gmeow-english ;
-    skos:example "math:entropy-measure-1 math:informationBase math:logBaseTen ."@x-gmeow-english ;
+    skos:scopeNote "The individual is the base-10 logarithm convention, which measures information in hartleys. It is the historical base of Hartley’s measure, in which one choice among ten equally likely digits carries one hartley."@x-gmeow-english ;
+    skos:example "math:entropy-measure-3 math:informationBase math:logBaseTen ."@x-gmeow-english ;
     a logic:NamedIndividual , math:LogarithmBase ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "logarithm base 10"@x-gmeow-english ;
@@ -12695,7 +12695,7 @@ math:upperBoundaryOperator
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:lowerBoundaryOperator
-    skos:scopeNote "The property relates a degree-k combinatorial Laplacian to the degree-k boundary operator whose adjoint composed with itself forms the down term of the Laplacian. The up and down terms together make up the Laplacian."@x-gmeow-english ;
+    skos:scopeNote "The property relates a degree-k combinatorial Laplacian to the degree-k boundary operator, whose adjoint composed with the operator forms the down term of the Laplacian. The up and down terms together make up the Laplacian."@x-gmeow-english ;
     skos:example "math:combinatorial-laplacian-1 math:lowerBoundaryOperator math:boundary-operator-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "lower boundary operator"@x-gmeow-english ;
@@ -16648,7 +16648,7 @@ math:gpdConsequent a logic:Formula ; logic:relation math:definiteness ;
 # The domain restrictions require both companion edges. Check each supplied
 # denotation, judgment and target, including mixed valid and invalid values.
 math:LogicLoweringDeclaredConstraint
-    skos:scopeNote "The constraint requires that every edge recording a lowering of a propositional mathematical expression into a logic formula carries a declared preservation judgment for that lowering."@x-gmeow-english ;
+    skos:scopeNote "The constraint checks each lowering of a mathematical expression into a logic formula. The subject must be a mathematical expression and not a mathematical statement, its denotation kind must be a proposition, the target must be a logic formula, and the expression’s preservation judgment must be a logic preservation kind. The domain restrictions on the lowering property require the denotation kind and the judgment to be present."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Formula lowering constraint"@x-gmeow-english ;
@@ -18336,7 +18336,7 @@ math:tsdA4 a logic:Formula ; logic:relation logic:termDistinct ;
 # Its negation (neither equals 1) over the metricSignature/metricTensor/structure-
 # kind join is the violation — a raw formula preserving the disjunction.
 math:LorentzianSignatureConstraint
-    skos:scopeNote "The constraint checks that the metric signature of a Lorentzian manifold has exactly one timelike direction, so that either the positive or the negative count equals one. A signature with neither count equal to one is flagged as ill-formed."@x-gmeow-english ;
+    skos:scopeNote "The constraint checks that the metric signature of a Lorentzian manifold has exactly one timelike direction, so that either the positive or the negative count equals one. It applies only when both counts are declared, and a signature with neither count equal to one is flagged as ill-formed."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "Lorentzian metric-signature timelike-direction constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
