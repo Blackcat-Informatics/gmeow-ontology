@@ -26745,3 +26745,59 @@ msgstr "Éviter ce type d’activité pour une filtration scalaire dont les appl
 msgctxt "https://blackcatinformatics.ca/math/ZigzagPersistence|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Name the zigzag diagram with math:analysisInput and a barcode with math:analysisOutput. The diagram names its maps with math:zigzagArrow, and each map declares its direction with math:arrowDirection."
 msgstr "Nommer le diagramme en zigzag avec math:analysisInput et un code-barres avec math:analysisOutput. Le diagramme désigne ses applications avec math:zigzagArrow, et chaque application déclare sa direction avec math:arrowDirection."
+
+msgctxt "https://blackcatinformatics.ca/math/HomomorphicEncryptionScheme|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:HomomorphicEncryptionScheme for a scheme whose computation on ciphertexts corresponds to a named plaintext operation, and math:EncryptionScheme for a scheme that preserves no operation. The class records which operation is preserved; it does not assert that the scheme is secure or that it preserves both ring operations."
+msgstr "Choisir math:HomomorphicEncryptionScheme pour un schéma dont le calcul sur les chiffrés correspond à une opération nommée sur les clairs, et math:EncryptionScheme pour un schéma qui ne préserve aucune opération. La classe indique quelle opération est préservée ; elle n’affirme ni que le schéma est sûr ni qu’il préserve les deux opérations d’anneau."
+
+msgctxt "https://blackcatinformatics.ca/math/HomomorphicEncryptionScheme|http://www.w3.org/2004/02/skos/core#example"
+msgid "The focus is exf:heScheme, an individual of math:HomomorphicEncryptionScheme. It names exf:addition, an individual of math:Operation, through math:homomorphicOver, exf:additionLaw through math:preservationLaw, math:ringLearningWithErrors through math:securityAssumption and exf:noise through math:noiseModel. The example gives no key, plaintext or ciphertext, because the module gives none."
+msgstr "L’objet considéré est exf:heScheme, un individu de math:HomomorphicEncryptionScheme. Il nomme exf:addition, un individu de math:Operation, par math:homomorphicOver, exf:additionLaw par math:preservationLaw, math:ringLearningWithErrors par math:securityAssumption et exf:noise par math:noiseModel. L’exemple ne donne ni clé, ni clair, ni chiffré, car le module n’en donne pas."
+
+msgctxt "https://blackcatinformatics.ca/math/LatticeHardnessAssumption|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:LatticeHardnessAssumption to classify the lattice problem a scheme's security rests on, and math:securityAssumption to link a scheme to it. An instance names a conjectured-hard problem; classifying it does not establish the conjecture or the parameters that make an instance hard."
+msgstr "Choisir math:LatticeHardnessAssumption pour classer le problème de réseau sur lequel repose la sécurité d’un schéma, et math:securityAssumption pour y relier un schéma. Une instance nomme un problème conjecturé difficile ; la classer n’établit ni la conjecture ni les paramètres qui rendent une instance difficile."
+
+msgctxt "https://blackcatinformatics.ca/math/LatticeHardnessAssumption|http://www.w3.org/2004/02/skos/core#example"
+msgid "The class has two individuals, math:learningWithErrors and math:ringLearningWithErrors. The scheme exf:cipher names math:ringLearningWithErrors through math:securityAssumption. The example gives no modulus, dimension or error distribution, because the module gives none."
+msgstr "La classe a deux individus, math:learningWithErrors et math:ringLearningWithErrors. Le schéma exf:cipher nomme math:ringLearningWithErrors par math:securityAssumption. L’exemple ne donne ni module, ni dimension, ni distribution d’erreur, car le module n’en donne pas."
+
+msgctxt "https://blackcatinformatics.ca/math/learningWithErrors|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:learningWithErrors for the unstructured formulation over integer vectors mod q, and math:ringLearningWithErrors for the formulation over a quotient of a polynomial ring. The individual names the problem; it records no modulus, dimension or error distribution, and it does not assert that a given parameter set is hard."
+msgstr "Choisir math:learningWithErrors pour la formulation non structurée sur des vecteurs d’entiers modulo q, et math:ringLearningWithErrors pour la formulation sur un quotient d’un anneau de polynômes. L’individu nomme le problème ; il n’enregistre ni module, ni dimension, ni distribution d’erreur, et n’affirme pas qu’un jeu de paramètres donné est difficile."
+
+msgctxt "https://blackcatinformatics.ca/math/learningWithErrors|http://www.w3.org/2004/02/skos/core#example"
+msgid "The encryption scheme exf:cipher names math:learningWithErrors through math:securityAssumption, recording that its security rests on recovering a secret from noisy linear equations mod q. The example gives no parameters, because the module gives none."
+msgstr "Le schéma de chiffrement exf:cipher nomme math:learningWithErrors par math:securityAssumption, ce qui indique que sa sécurité repose sur la récupération d’un secret à partir d’équations linéaires bruitées modulo q. L’exemple ne donne aucun paramètre, car le module n’en donne pas."
+
+msgctxt "https://blackcatinformatics.ca/math/homomorphicOver|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:homomorphicOver for the operation a homomorphic-encryption scheme preserves, and its parent math:preservedOperation for the operation any homomorphism preserves. Name each preserved operation with its own edge. The link records which operation is preserved; it does not assert that any number of operations can be evaluated on ciphertexts before decryption fails."
+msgstr "Choisir math:homomorphicOver pour l’opération qu’un schéma de chiffrement homomorphe préserve, et sa propriété mère math:preservedOperation pour l’opération que préserve tout homomorphisme. Nommer chaque opération préservée par son propre lien. Le lien indique quelle opération est préservée ; il n’affirme pas qu’un nombre quelconque d’opérations peut être évalué sur les chiffrés avant que le déchiffrement n’échoue."
+
+msgctxt "https://blackcatinformatics.ca/math/homomorphicOver|http://www.w3.org/2004/02/skos/core#example"
+msgid "The focus is math:homomorphicOver, whose domain is math:HomomorphicEncryptionScheme and whose range is math:Operation. The scheme exf:heScheme names exf:addition through math:homomorphicOver, so adding two ciphertexts corresponds to adding their plaintexts. Because the property refines math:preservedOperation, the same edge also states that exf:heScheme preserves exf:addition."
+msgstr "L’objet considéré est math:homomorphicOver, dont le domaine est math:HomomorphicEncryptionScheme et la portée math:Operation. Le schéma exf:heScheme nomme exf:addition par math:homomorphicOver, de sorte qu’additionner deux chiffrés correspond à additionner leurs clairs. Comme la propriété affine math:preservedOperation, le même lien indique aussi que exf:heScheme préserve exf:addition."
+
+msgctxt "https://blackcatinformatics.ca/math/evaluateOperation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:evaluateOperation for the process that computes on ciphertexts without decrypting them, math:encryptOperation for the forward mapping and math:decryptOperation for the reverse mapping. The link names the process; it does not record a performed run, its result or the noise the run added."
+msgstr "Choisir math:evaluateOperation pour le processus qui calcule sur des chiffrés sans les déchiffrer, math:encryptOperation pour l’application directe et math:decryptOperation pour l’application inverse. Le lien nomme le processus ; il n’enregistre ni une exécution effectuée, ni son résultat, ni le bruit que l’exécution a ajouté."
+
+msgctxt "https://blackcatinformatics.ca/math/evaluateOperation|http://www.w3.org/2004/02/skos/core#example"
+msgid "The focus is exf:heScheme, an individual of math:HomomorphicEncryptionScheme. It names exf:evalProcess, an individual of gmeow:Activity, through math:evaluateOperation. The activity computes on ciphertexts under the operation that exf:heScheme is math:homomorphicOver; the example gives no ciphertext or result."
+msgstr "L’objet considéré est exf:heScheme, un individu de math:HomomorphicEncryptionScheme. Il nomme exf:evalProcess, un individu de gmeow:Activity, par math:evaluateOperation. L’activité calcule sur des chiffrés selon l’opération pour laquelle exf:heScheme est math:homomorphicOver ; l’exemple ne donne ni chiffré ni résultat."
+
+msgctxt "https://blackcatinformatics.ca/math/decryptOperation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:decryptOperation for the reverse mapping of a scheme and math:encryptOperation for the forward mapping. Do not use math:decryptOperation for the plaintext a run recovers, since that is the result, or as a statement that decryption succeeded."
+msgstr "Choisir math:decryptOperation pour l’application inverse d’un schéma et math:encryptOperation pour l’application directe. Ne pas utiliser math:decryptOperation pour le clair qu’une exécution récupère, car c’est le résultat, ni comme affirmation que le déchiffrement a réussi."
+
+msgctxt "https://blackcatinformatics.ca/math/decryptOperation|http://www.w3.org/2004/02/skos/core#example"
+msgid "The focus is exf:cipher, an individual of math:EncryptionScheme. It names exf:decProcess, an individual of gmeow:Activity, through math:decryptOperation. The activity maps ciphertext back to plaintext; the edge runs from the scheme to the activity, and the example gives no ciphertext, key or recovered plaintext."
+msgstr "L’objet considéré est exf:cipher, un individu de math:EncryptionScheme. Il nomme exf:decProcess, un individu de gmeow:Activity, par math:decryptOperation. L’activité ramène le chiffré au clair ; le lien va du schéma à l’activité, et l’exemple ne donne ni chiffré, ni clé, ni clair récupéré."
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedEncryptionScheme|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "This failure applies when a math:HomomorphicEncryptionScheme lacks a math:homomorphicOver operation, a math:securityAssumption that is a math:LatticeHardnessAssumption, or a math:noiseModel. It concerns missing declarations only; it does not judge whether the stated assumption holds or whether the noise stays below the decryption threshold."
+msgstr "Cet échec s’applique lorsqu’un math:HomomorphicEncryptionScheme n’a pas d’opération math:homomorphicOver, pas de math:securityAssumption qui soit un math:LatticeHardnessAssumption, ou pas de math:noiseModel. Il ne concerne que les déclarations manquantes ; il ne juge ni si l’hypothèse énoncée est vraie ni si le bruit reste sous le seuil de déchiffrement."
+
+msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedEncryptionScheme|http://www.w3.org/2004/02/skos/core#example"
+msgid "The scheme exf:partialScheme, an individual of math:HomomorphicEncryptionScheme, names exf:addition through math:homomorphicOver and math:learningWithErrors through math:securityAssumption but names no math:noiseModel. It is therefore a math:UnderspecifiedEncryptionScheme finding."
+msgstr "Le schéma exf:partialScheme, un individu de math:HomomorphicEncryptionScheme, nomme exf:addition par math:homomorphicOver et math:learningWithErrors par math:securityAssumption, mais ne nomme aucun math:noiseModel. Il donne donc lieu à un constat math:UnderspecifiedEncryptionScheme."
