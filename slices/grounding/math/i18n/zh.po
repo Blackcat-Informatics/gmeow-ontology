@@ -27557,3 +27557,79 @@ msgstr "该边指明在添加所声明生成元之后得到的 Clifford 代数�
 msgctxt "https://blackcatinformatics.ca/math/extendedAlgebra|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 ."
 msgstr "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 ."
+
+msgctxt "https://blackcatinformatics.ca/math/ExtendedRealValueConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to values of the signed extended-real edge, so a finite numeric value or one of the two poles is accepted. Text, NaN and floating infinities are rejected, and the poles are named as individuals, never written as floating-point infinities."
+msgstr "该约束适用于带符号扩展实值边的取值：接受有限数值或两个极点之一。文本、NaN 与浮点无穷被拒绝；极点以个体命名，绝不写作浮点无穷。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExtendedRealValueConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:field math:extendedRealValue math:PositiveInfinity ."
+msgstr "exf:field math:extendedRealValue math:PositiveInfinity ."
+
+msgctxt "https://blackcatinformatics.ca/math/extensionGenerator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the basis blade that a Clifford extension adjoins, with its grade and exact square. An extension names exactly one generator, and that generator is a basis blade, not an element of the base algebra."
+msgstr "该边指明 Clifford 扩展所添加的基刃，包括其次数与精确平方。一个扩展恰好指明一个生成元，该生成元是基刃，而非基代数中的元素。"
+
+msgctxt "https://blackcatinformatics.ca/math/extensionGenerator|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
+msgstr "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
+
+msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the external theorem that warrants a stability claim, here the bottleneck stability theorem. The theorem is cited, not re-proved in this module, so a claim that rests on it names it."
+msgstr "该边指明为某一稳定性断言提供保证的外部定理，此处为瓶颈稳定性定理。该定理被引用而非在本模块中重新证明；依赖它的断言须指明它。"
+
+msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:bottleneck-stability-1 math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."
+msgstr "math:bottleneck-stability-1 math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."
+
+msgctxt "https://blackcatinformatics.ca/math/FaithfulRepresentation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is for a group representation whose kernel is trivial, so it is injective on group elements. A representation with a nontrivial kernel is not in this class, however much of the group it still represents."
+msgstr "该类用于核平凡的群表示，因此它在群元素上是单射的。核非平凡的表示不属于该类，无论它仍表示群的多大部分。"
+
+msgctxt "https://blackcatinformatics.ca/math/FaithfulRepresentation|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:representation-1 a math:FaithfulRepresentation ."
+msgstr "math:representation-1 a math:FaithfulRepresentation ."
+
+msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to a normalization declaration held at the structural-normalization edge. It fires when the source and target keys differ, or when either end has no key, so a declaration cannot claim structural equivalence without matching keys."
+msgstr "该约束适用于挂在结构规范化边上的规范化声明。当源与目标的键不同，或任一端缺少键时触发；因此声明不能在键不匹配的情况下宣称结构等价。"
+
+msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:normalization-declaration-1 math:normalizes math:source-1 ; math:normalizesTo math:target-1 ."
+msgstr "math:normalization-declaration-1 math:normalizes math:source-1 ; math:normalizesTo math:target-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/filterFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the function on the source whose values the Mapper cover is taken over. A Mapper construction names at least one, and the cover is built from its values."
+msgstr "该边指明源上的函数，Mapper 覆盖即取在其陪域上。Mapper 构造须至少指明一个，覆盖由其取值构成。"
+
+msgctxt "https://blackcatinformatics.ca/math/filterFunction|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:mapper-1 math:filterFunction math:height-function-1 ."
+msgstr "math:mapper-1 math:filterFunction math:height-function-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationAmbient|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the ambient object whose substructures the filtration stages are. Each stage is a subset of it, so the object is the space of the filtration, not one of its stages."
+msgstr "该边指明滤过各阶段所是的子结构所在的环境对象。每一阶段都是它的子集，因此该对象是滤过的空间，而不是其中某一阶段。"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationAmbient|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:filtration-1 math:filtrationAmbient math:point-cloud-1 ."
+msgstr "math:filtration-1 math:filtrationAmbient math:point-cloud-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationIndexKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the type of quantity over which the filtration threshold varies, such as a distance or a density. It names the kind of the index, not the values the stages take."
+msgstr "该边指明滤过阈值所变动之量的类别，例如距离或密度。它指明索引的种类，而非各阶段所取的值。"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationIndexKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:filtration-1 math:filtrationIndexKind math:distance-dimension-1 ."
+msgstr "math:filtration-1 math:filtrationIndexKind math:distance-dimension-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationIndexPoset|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the partially ordered parameter space by which a multiparameter filtration is indexed. The poset has dimension two or more, and the multi-index tuples name its points."
+msgstr "该边指明多参数滤过所索引的偏序参数空间。该偏序集的维数至少为二，多指标元组指明其中的点。"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationIndexPoset|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:multiparameter-filtration-1 math:filtrationIndexPoset math:scale-density-grid-1 ."
+msgstr "math:multiparameter-filtration-1 math:filtrationIndexPoset math:scale-density-grid-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The law compares stages of one filtration by the order of their thresholds. It says nothing about stages of different filtrations, which share no threshold order."
+msgstr "该定律依阈值的次序比较同一滤过的各阶段。它不涉及不同滤过的阶段，二者并无共同的阈值次序。"

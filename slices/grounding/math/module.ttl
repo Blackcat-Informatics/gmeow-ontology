@@ -7424,6 +7424,8 @@ math:stageStructure
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:filtrationIndexKind
+    skos:scopeNote "The edge names the type of quantity over which the filtration threshold varies, such as a distance or a density. It names the kind of the index, not the values the stages take."@x-gmeow-english ;
+    skos:example "math:filtration-1 math:filtrationIndexKind math:distance-dimension-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "filtration index kind"@x-gmeow-english ;
@@ -7431,6 +7433,8 @@ math:filtrationIndexKind
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:filtrationAmbient
+    skos:scopeNote "The edge names the ambient object whose substructures the filtration stages are. Each stage is a subset of it, so the object is the space of the filtration, not one of its stages."@x-gmeow-english ;
+    skos:example "math:filtration-1 math:filtrationAmbient math:point-cloud-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "filtration ambient"@x-gmeow-english ;
@@ -7503,6 +7507,7 @@ math:thresholdOrderRel
 # --- Law: scalar filtration monotonicity of point sets --------------------- #
 
 math:filtrationMonotonicityLaw
+    skos:scopeNote "The law compares stages of one filtration by the order of their thresholds. It says nothing about stages of different filtrations, which share no threshold order."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "filtration monotonicity of point sets"@x-gmeow-english ;
@@ -8989,6 +8994,8 @@ math:roleInTheory
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:externalWarrant
+    skos:scopeNote "The edge names the external theorem that warrants a stability claim, here the bottleneck stability theorem. The theorem is cited, not re-proved in this module, so a claim that rests on it names it."@x-gmeow-english ;
+    skos:example "math:bottleneck-stability-1 math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "external warrant"@x-gmeow-english ;
@@ -12022,6 +12029,8 @@ math:CliffordExtension
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:FaithfulRepresentation
+    skos:scopeNote "The class is for a group representation whose kernel is trivial, so it is injective on group elements. A representation with a nontrivial kernel is not in this class, however much of the group it still represents."@x-gmeow-english ;
+    skos:example "math:representation-1 a math:FaithfulRepresentation ."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:GroupRepresentation ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Faithful Representation"@x-gmeow-english ;
@@ -12150,6 +12159,8 @@ math:sourceMetricSpace
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:filterFunction
+    skos:scopeNote "The edge names the function on the source whose values the Mapper cover is taken over. A Mapper construction names at least one, and the cover is built from its values."@x-gmeow-english ;
+    skos:example "math:mapper-1 math:filterFunction math:height-function-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "filter function"@x-gmeow-english ;
     skos:definition "Relates a Mapper construction to the filter (lens) function that maps its source metric space to a codomain the cover is taken of — a real-valued height, an eccentricity, or a density estimate. Domain math:MapperConstruction, range math:Function (stated in prose). The filter is constitutive: the whole cover/clustering pipeline is pulled back through it, so a construction whose filter function is omitted has no cover to pull back and is ill-formed (math:IncompleteMapperConstruction)."@x-gmeow-english ;
@@ -12414,6 +12425,8 @@ math:imageTargetValue
 # --- Multiparameter / zigzag persistence relations --------------------------- #
 
 math:filtrationIndexPoset
+    skos:scopeNote "The edge names the partially ordered parameter space by which a multiparameter filtration is indexed. The poset has dimension two or more, and the multi-index tuples name its points."@x-gmeow-english ;
+    skos:example "math:multiparameter-filtration-1 math:filtrationIndexPoset math:scale-density-grid-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "filtration index poset"@x-gmeow-english ;
     skos:definition "Relates a math:MultiparameterFiltration to the partially ordered PARAMETER SPACE its stages are indexed by — the poset of dimension ≥ 2 (a distance × density grid, a scale × codensity plane) whose points the math:multiIndex tuples name. Domain math:MultiparameterFiltration, range math:MathematicalObject (the parameter poset, stated in prose). It is what makes a multiparameter filtration more than a bag of one-parameter runs: the index is a genuine poset, not a single real line. A multiparameter filtration naming no index poset is ill-formed (math:IncompleteMultiparameterFiltration)."@x-gmeow-english ;
@@ -12671,6 +12684,8 @@ math:extendedAlgebra
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:extensionGenerator
+    skos:scopeNote "The edge names the basis blade that a Clifford extension adjoins, with its grade and exact square. An extension names exactly one generator, and that generator is a basis blade, not an element of the base algebra."@x-gmeow-english ;
+    skos:example "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "extension generator"@x-gmeow-english ;
     skos:definition "Relates a Clifford extension to the additional basis generator, including its grade and exact square."@x-gmeow-english ;
@@ -17701,6 +17716,8 @@ math:unfDeclTarget a logic:Formula ; logic:relation math:normalizesTo ;
 # judgment call — mirroring how math:RiemannianSignatureConstraint's rieExists idiom
 # conjoins several existence atoms with the property they must jointly satisfy).
 math:FalseStructuralNormalizationClaimConstraint
+    skos:scopeNote "The constraint applies to a normalization declaration held at the structural-normalization edge. It fires when the source and target keys differ, or when either end has no key, so a declaration cannot claim structural equivalence without matching keys."@x-gmeow-english ;
+    skos:example "math:normalization-declaration-1 math:normalizes math:source-1 ; math:normalizesTo math:target-1 ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "False structural-normalization claim constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -17792,6 +17809,8 @@ math:uanPres a logic:Formula ; logic:relation logic:preservationKind ;
 # the guard math:extendedRealValue(?s, this) puts the slot value (this) in object position
 # so the projected twin targets sh:targetObjectsOf math:extendedRealValue.
 math:ExtendedRealValueConstraint
+    skos:scopeNote "The constraint applies to values of the signed extended-real edge, so a finite numeric value or one of the two poles is accepted. Text, NaN and floating infinities are rejected, and the poles are named as individuals, never written as floating-point infinities."@x-gmeow-english ;
+    skos:example "exf:field math:extendedRealValue math:PositiveInfinity ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "Signed extended-real value constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
