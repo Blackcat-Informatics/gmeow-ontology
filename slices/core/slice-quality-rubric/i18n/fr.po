@@ -2435,3 +2435,723 @@ msgstr "L’exemption exige deux conditions : le prédicat est listé et l’obj
 msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyCountPredicate|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The allowlist applies only under the structural-axiom count kind. It selects which predicates count toward the residue; it never exempts anything."
 msgstr "La liste d’autorisation ne s’applique que sous le mode de comptage des axiomes structurels. Elle sélectionne les prédicats qui comptent dans le résidu ; elle n’exempte jamais rien."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sh|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The count covers hand-authored SHACL shape structure. A shape with a resolvable logic:formalizes back-reference is grounded and leaves the residue."
+msgstr "Le décompte porte sur la structure des formes SHACL rédigées à la main. Une forme dotée d’un renvoi logic:formalizes résolu est ancrée et sort du résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sh|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid new sh:NodeShape or sh:PropertyShape blocks without a logic:formalizes back-reference. Each one is second-source authoring, and the ratchet counts it."
+msgstr "Éviter les nouveaux blocs sh:NodeShape ou sh:PropertyShape sans renvoi logic:formalizes. Chacun constitue une rédaction de seconde source que le cliquet compte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sh|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the SHACL vocabulary once with its prefix, namespace, subsumer, owner, count kind and preservation judgment. The counter applies structural-role counting from the count kind."
+msgstr "Déclarer le vocabulaire SHACL une seule fois avec son préfixe, son espace de noms, son subsumant, son propriétaire, son mode de comptage et son jugement de préservation. Le compteur applique le comptage par rôle structurel selon le mode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sh|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the SHACL guarded vocabulary to record how its hand-authored shapes are counted and what its ceiling measures."
+msgstr "Utiliser sur le vocabulaire SHACL sous garde pour consigner comme donnée la façon dont ses formes rédigées à la main sont comptées et ce que mesure son plafond."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sh|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-sh gmeow:vocabularyCountKind \"countKindShape\" ."
+msgstr "gmeow:projVocab-sh gmeow:vocabularyCountKind \"countKindShape\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-gufo|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The count is by typed axiom: a triple counts when its predicate or object lies in the gufo namespace. An external gufo object under a declared alignment predicate is exempt."
+msgstr "Le décompte se fait par axiome typé : un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms gufo. Un objet gufo externe sous un prédicat d’alignement déclaré est exempté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-gufo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hand-authoring gUFO axioms in a slice without a grounded back-reference. gUFO is a projection of logic:, so each such axiom is counted as second-source residue."
+msgstr "Éviter de rédiger à la main des axiomes gUFO dans une tranche sans renvoi ancré. gUFO est une projection de logic:, donc chacun de ces axiomes compte comme résidu de seconde source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-gufo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the gUFO vocabulary once with its prefix, namespace and alignment predicates. The counter subtracts a matched triple only when its object lies outside gmeow."
+msgstr "Déclarer le vocabulaire gUFO une seule fois avec son préfixe, son espace de noms et ses prédicats d’alignement. Le compteur ne soustrait un triplet apparié que si son objet se trouve hors de gmeow."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-gufo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the gUFO guarded vocabulary to record how its hand-authored axioms are counted and which bridge predicates it exempts."
+msgstr "Utiliser sur le vocabulaire gUFO sous garde pour consigner comment ses axiomes rédigés à la main sont comptés et quels prédicats de pont il exempte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-gufo|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-gufo gmeow:vocabularyPrefix \"gufo\" ."
+msgstr "gmeow:projVocab-gufo gmeow:vocabularyPrefix \"gufo\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-bfo|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The count is by typed axiom over the OBO BFO namespace. An external bfo object under a declared alignment predicate is exempt."
+msgstr "Le décompte se fait par axiome typé sur l’espace de noms OBO de BFO. Un objet bfo externe sous un prédicat d’alignement déclaré est exempté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-bfo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting a BFO class as a local stand-in for a foundational category. Bridge to the external BFO term by reference, or the axiom counts as residue."
+msgstr "Éviter d’affirmer une classe BFO comme substitut local d’une catégorie fondamentale. Relier au terme BFO externe par référence, sinon l’axiome compte comme résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-bfo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the BFO vocabulary once with its prefix and OBO namespace. Its alignment predicates exempt by-reference bridges to external bfo: objects."
+msgstr "Déclarer le vocabulaire BFO une seule fois avec son préfixe et son espace de noms OBO. Ses prédicats d’alignement exemptent les ponts par référence vers des objets bfo: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-bfo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the BFO guarded vocabulary to record its foundational namespace and the bridge predicates that exempt by-reference alignment."
+msgstr "Utiliser sur le vocabulaire BFO sous garde pour consigner son espace de noms fondamental et les prédicats de pont qui exemptent l’alignement par référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-bfo|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-bfo gmeow:vocabularyPrefix \"bfo\" ."
+msgstr "gmeow:projVocab-bfo gmeow:vocabularyPrefix \"bfo\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-dul|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "DOLCE may be authored under aliased namespaces, so its namespace is a list. A triple counts when its predicate or object falls in any one of them."
+msgstr "DOLCE peut être rédigé sous des espaces de noms alias, donc son espace de noms est une liste. Un triplet compte lorsque son prédicat ou son objet tombe dans l’un d’eux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-dul|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid leaving DOLCE with no namespace value. The counter would match nothing, and the ratchet would be silently empty for it."
+msgstr "Éviter de laisser DOLCE sans valeur d’espace de noms. Le compteur ne trouverait rien, et le cliquet serait silencieusement vide pour lui."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-dul|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one vocabularyNamespace per alias under which DOLCE is authored. A candidate IRI counts as in-vocabulary if it starts with any asserted value."
+msgstr "Affirmer un vocabularyNamespace par alias sous lequel DOLCE est rédigé. Un IRI candidat est compté dans le vocabulaire s’il commence par une valeur affirmée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-dul|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the DOLCE guarded vocabulary to name each namespace alias whose triples the counter should recognize as its constructs."
+msgstr "Utiliser sur le vocabulaire DOLCE sous garde pour nommer chaque alias d’espace de noms dont le compteur doit reconnaître les triplets comme ses constructions."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-dul|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-dul gmeow:vocabularyPrefix \"dul\" ."
+msgstr "gmeow:projVocab-dul gmeow:vocabularyPrefix \"dul\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-fno|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Callable signatures live in their owning slices and lower to the generated FnO catalog. The FnO vocabulary holds no hand-authored catalog exception."
+msgstr "Les signatures appelables résident dans leurs tranches propriétaires et s’abaissent vers le catalogue FnO généré. Le vocabulaire FnO ne comporte aucune exception de catalogue rédigée à la main."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-fno|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hand-authoring an FnO catalog in a slice. Declare the callable signature in its owning slice, so the generator produces the catalog."
+msgstr "Éviter de rédiger à la main un catalogue FnO dans une tranche. Déclarer la signature appelable dans sa tranche propriétaire, afin que le générateur produise le catalogue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-fno|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the FnO vocabulary once with its prefix and namespace. Its alignment predicates exempt by-reference bridges to external fno: objects."
+msgstr "Déclarer le vocabulaire FnO une seule fois avec son préfixe et son espace de noms. Ses prédicats d’alignement exemptent les ponts par référence vers des objets fno: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-fno|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the FnO guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment to external function objects."
+msgstr "Utiliser sur le vocabulaire FnO sous garde pour consigner son espace de noms et les prédicats de pont qui exemptent l’alignement par référence vers des objets de fonction externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-fno|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-fno gmeow:vocabularyPrefix \"fno\" ."
+msgstr "gmeow:projVocab-fno gmeow:vocabularyPrefix \"fno\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-edoal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the edoal namespace. An external edoal object under a declared alignment predicate is exempt."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms edoal. Un objet edoal externe sous un prédicat d’alignement déclaré est exempté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-edoal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hand-authoring EDOAL cells outside the grounding slice that owns them. Each cell authored elsewhere is second-source residue."
+msgstr "Éviter de rédiger des cellules EDOAL hors de la tranche de fondement qui les possède. Chaque cellule rédigée ailleurs constitue un résidu de seconde source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-edoal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the EDOAL vocabulary once with its prefix and namespace. Its alignment predicates exempt by-reference bridges to external edoal: objects."
+msgstr "Déclarer le vocabulaire EDOAL une seule fois avec son préfixe et son espace de noms. Ses prédicats d’alignement exemptent les ponts par référence vers des objets edoal: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-edoal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the EDOAL guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."
+msgstr "Utiliser sur le vocabulaire EDOAL sous garde pour consigner son espace de noms et les prédicats de pont qui exemptent l’alignement par référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-edoal|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-edoal gmeow:vocabularyPrefix \"edoal\" ."
+msgstr "gmeow:projVocab-edoal gmeow:vocabularyPrefix \"edoal\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sssom|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the sssom namespace. An external sssom object under a declared alignment predicate is exempt."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms sssom. Un objet sssom externe sous un prédicat d’alignement déclaré est exempté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sssom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hand-authoring SSSOM mapping rows in a slice. SSSOM is a generated view of the alignment cells, so authored rows are second-source residue."
+msgstr "Éviter de rédiger à la main des lignes de correspondance SSSOM dans une tranche. SSSOM est une vue générée des cellules d’alignement, donc les lignes rédigées sont un résidu de seconde source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sssom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the SSSOM vocabulary once with its prefix and namespace. Its alignment predicates exempt by-reference bridges to external sssom: objects."
+msgstr "Déclarer le vocabulaire SSSOM une seule fois avec son préfixe et son espace de noms. Ses prédicats d’alignement exemptent les ponts par référence vers des objets sssom: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sssom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the SSSOM guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."
+msgstr "Utiliser sur le vocabulaire SSSOM sous garde pour consigner son espace de noms et les prédicats de pont qui exemptent l’alignement par référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sssom|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-sssom gmeow:vocabularyPrefix \"sssom\" ."
+msgstr "gmeow:projVocab-sssom gmeow:vocabularyPrefix \"sssom\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-datalog|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Datalog is documentary only. Its residue is zero by construction, because Datalog syntax is not RDF and cannot appear as a triple."
+msgstr "Datalog est seulement documentaire. Son résidu est nul par construction, car la syntaxe Datalog n’est pas du RDF et ne peut pas apparaître comme triplet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-datalog|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid enforcing a Datalog rule through this vocabulary. It is a registry row only, and no counter-example fixture reds on it."
+msgstr "Éviter d’appliquer une règle Datalog par ce vocabulaire. Il ne s’agit que d’une ligne de registre, et aucun exemple contraire ne le fait échouer."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-datalog|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the Datalog registry row once with its documentary marker namespace and the nonrdf count kind. The counter then enumerates nothing for it."
+msgstr "Déclarer la ligne de registre Datalog une seule fois avec son espace de noms marqueur documentaire et le mode de comptage non RDF. Le compteur n’énumère alors rien pour elle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-datalog|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record Datalog as a documentary projection surface, so its absence from the enforceable ratchet is explicit."
+msgstr "Utiliser pour consigner Datalog comme surface de projection documentaire, afin que son absence du cliquet exécutoire soit explicite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-datalog|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-datalog gmeow:vocabularyCountKind \"countKindNonRdfSurface\" ."
+msgstr "gmeow:projVocab-datalog gmeow:vocabularyCountKind \"countKindNonRdfSurface\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-prolog|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Prolog is documentary only. Its residue is zero by construction, because Prolog clause syntax is not RDF and cannot appear as a triple."
+msgstr "Prolog est seulement documentaire. Son résidu est nul par construction, car la syntaxe des clauses Prolog n’est pas du RDF et ne peut pas apparaître comme triplet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-prolog|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid enforcing a Prolog clause through this vocabulary. It is a registry row only, and no counter-example fixture reds on it."
+msgstr "Éviter d’appliquer une clause Prolog par ce vocabulaire. Il ne s’agit que d’une ligne de registre, et aucun exemple contraire ne le fait échouer."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-prolog|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the Prolog registry row once with its documentary marker namespace and the nonrdf count kind. The counter then enumerates nothing for it."
+msgstr "Déclarer la ligne de registre Prolog une seule fois avec son espace de noms marqueur documentaire et le mode de comptage non RDF. Le compteur n’énumère alors rien pour elle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-prolog|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record Prolog as a documentary projection surface, so its absence from the enforceable ratchet is explicit."
+msgstr "Utiliser pour consigner Prolog comme surface de projection documentaire, afin que son absence du cliquet exécutoire soit explicite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-prolog|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-prolog gmeow:vocabularyCountKind \"countKindNonRdfSurface\" ."
+msgstr "gmeow:projVocab-prolog gmeow:vocabularyCountKind \"countKindNonRdfSurface\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-n3|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Notation3 is documentary only. Its residue is zero by construction, because log: rules and formulae are not plain RDF triples."
+msgstr "Notation3 est seulement documentaire. Son résidu est nul par construction, car les règles et formules log: ne sont pas des triplets RDF simples."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-n3|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid enforcing an N3 formula through this vocabulary. It is a registry row only, and no counter-example fixture reds on it."
+msgstr "Éviter d’appliquer une formule N3 par ce vocabulaire. Il ne s’agit que d’une ligne de registre, et aucun exemple contraire ne le fait échouer."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-n3|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the Notation3 registry row once with its documentary marker namespace and the nonrdf count kind. The counter then enumerates nothing for it."
+msgstr "Déclarer la ligne de registre Notation3 une seule fois avec son espace de noms marqueur documentaire et le mode de comptage non RDF. Le compteur n’énumère alors rien pour elle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-n3|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record Notation3 as a documentary projection surface, so its absence from the enforceable ratchet is explicit."
+msgstr "Utiliser pour consigner Notation3 comme surface de projection documentaire, afin que son absence du cliquet exécutoire soit explicite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-n3|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-n3 gmeow:vocabularyCountKind \"countKindNonRdfSurface\" ."
+msgstr "gmeow:projVocab-n3 gmeow:vocabularyCountKind \"countKindNonRdfSurface\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-rdfs|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Only the allowlisted structural predicates count. Annotation predicates such as rdfs:label and rdfs:comment never count."
+msgstr "Seuls les prédicats structurels de la liste d’autorisation comptent. Les prédicats d’annotation comme rdfs:label et rdfs:comment ne comptent jamais."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-rdfs|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid adding a pure annotation predicate to the allowlist. The ratchet caps reasoning axioms, and an annotation is not one."
+msgstr "Éviter d’ajouter un prédicat d’annotation pur à la liste d’autorisation. Le cliquet plafonne les axiomes de raisonnement, et une annotation n’en est pas un."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-rdfs|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one vocabularyCountPredicate per structural predicate the RDFS surface counts. The counter treats a triple as a construct only when its predicate is on this list."
+msgstr "Affirmer un vocabularyCountPredicate par prédicat structurel compté par la surface RDFS. Le compteur ne traite un triplet comme construction que si son prédicat figure sur cette liste."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-rdfs|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the RDFS guarded vocabulary to declare the structural predicate set the ratchet counts, excluding annotations."
+msgstr "Utiliser sur le vocabulaire RDFS sous garde pour déclarer l’ensemble des prédicats structurels que compte le cliquet, à l’exclusion des annotations."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-rdfs|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-rdfs gmeow:vocabularyCountKind \"countKindStructuralAxiom\" ."
+msgstr "gmeow:projVocab-rdfs gmeow:vocabularyCountKind \"countKindStructuralAxiom\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ro|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the OBO RO namespace. An external RO object under a declared alignment predicate is exempt."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms OBO RO. Un objet RO externe sous un prédicat d’alignement déclaré est exempté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ro|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid defining a local relation that duplicates an RO relation. Bridge to the external RO term by reference, or the axiom counts as residue."
+msgstr "Éviter de définir une relation locale qui duplique une relation RO. Relier au terme RO externe par référence, sinon l’axiome compte comme résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ro|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the RO vocabulary once with its prefix and OBO namespace. Its alignment predicates exempt by-reference bridges to external ro: objects."
+msgstr "Déclarer le vocabulaire RO une seule fois avec son préfixe et son espace de noms OBO. Ses prédicats d’alignement exemptent les ponts par référence vers des objets ro: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ro|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the RO guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference relation alignment."
+msgstr "Utiliser sur le vocabulaire RO sous garde pour consigner son espace de noms et les prédicats de pont qui exemptent l’alignement de relations par référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ro|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-ro gmeow:vocabularyPrefix \"ro\" ."
+msgstr "gmeow:projVocab-ro gmeow:vocabularyPrefix \"ro\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sumo|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the SUMO namespace. An external sumo object under a declared alignment predicate is exempt."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms SUMO. Un objet sumo externe sous un prédicat d’alignement déclaré est exempté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sumo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting a SUMO class as a local stand-in for an upper-ontology category. Bridge to the external SUMO term by reference, or the axiom counts as residue."
+msgstr "Éviter d’affirmer une classe SUMO comme substitut local d’une catégorie d’ontologie supérieure. Relier au terme SUMO externe par référence, sinon l’axiome compte comme résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sumo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the SUMO vocabulary once with its prefix and namespace. Its alignment predicates exempt by-reference bridges to external sumo: objects."
+msgstr "Déclarer le vocabulaire SUMO une seule fois avec son préfixe et son espace de noms. Ses prédicats d’alignement exemptent les ponts par référence vers des objets sumo: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sumo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the SUMO guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."
+msgstr "Utiliser sur le vocabulaire SUMO sous garde pour consigner son espace de noms et les prédicats de pont qui exemptent l’alignement par référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sumo|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-sumo gmeow:vocabularyPrefix \"sumo\" ."
+msgstr "gmeow:projVocab-sumo gmeow:vocabularyPrefix \"sumo\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-yamato|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The namespace is pinned to the 2021-08-08 release. A triple under any other YAMATO release does not count."
+msgstr "L’espace de noms est fixé à la version du 2021-08-08. Un triplet provenant d’une autre version de YAMATO ne compte pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-yamato|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid repointing the namespace to a newer YAMATO release without re-counting. The ceiling was measured against the pinned release."
+msgstr "Éviter de repointer l’espace de noms vers une version plus récente de YAMATO sans recompter. Le plafond a été mesuré sur la version figée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-yamato|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the YAMATO vocabulary once with its prefix and the pinned release namespace. Its alignment predicates exempt by-reference bridges to external yamato: objects."
+msgstr "Déclarer le vocabulaire YAMATO une seule fois avec son préfixe et l’espace de noms de la version figée. Ses prédicats d’alignement exemptent les ponts par référence vers des objets yamato: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-yamato|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the YAMATO guarded vocabulary to record which release its residue is counted against."
+msgstr "Utiliser sur le vocabulaire YAMATO sous garde pour consigner la version sur laquelle son résidu est compté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-yamato|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-yamato gmeow:vocabularyPrefix \"yamato\" ."
+msgstr "gmeow:projVocab-yamato gmeow:vocabularyPrefix \"yamato\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-opencyc|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Only the permanent identifier namespace counts. A triple with an OpenCyc concept IRI under that namespace is counted; other OpenCyc IRIs are not."
+msgstr "Seul l’espace de noms des identifiants permanents compte. Un triplet dont l’IRI de concept OpenCyc appartient à cet espace est compté ; les autres IRI OpenCyc ne le sont pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-opencyc|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid counting OpenCyc concepts through a non-permanent IRI. Those names change between releases and would make the residue unstable."
+msgstr "Éviter de compter des concepts OpenCyc par un IRI non permanent. Ces noms changent d’une version à l’autre et rendraient le résidu instable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-opencyc|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the OpenCyc vocabulary once with its prefix and permanent-identifier namespace. Its alignment predicates exempt by-reference bridges to external opencyc: objects."
+msgstr "Déclarer le vocabulaire OpenCyc une seule fois avec son préfixe et l’espace de noms des identifiants permanents. Ses prédicats d’alignement exemptent les ponts par référence vers des objets opencyc: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-opencyc|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the OpenCyc guarded vocabulary to record the permanent-identifier namespace its residue is counted under."
+msgstr "Utiliser sur le vocabulaire OpenCyc sous garde pour consigner l’espace de noms des identifiants permanents sous lequel son résidu est compté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-opencyc|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-opencyc gmeow:vocabularyPrefix \"opencyc\" ."
+msgstr "gmeow:projVocab-opencyc gmeow:vocabularyPrefix \"opencyc\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-qb|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the Data Cube namespace. Data Cube is owned by the math slice, not the logic slice."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms Data Cube. Data Cube appartient à la tranche math, non à la tranche logic."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-qb|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hand-authoring Data Cube structure in the logic slice. Its owner is the math slice, and a logic-side copy is second-source residue."
+msgstr "Éviter de rédiger la structure Data Cube dans la tranche logic. Son propriétaire est la tranche math, et une copie côté logic est un résidu de seconde source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-qb|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the Data Cube vocabulary once with its prefix, namespace and the math owner set. Its alignment predicates exempt by-reference bridges to external qb: objects."
+msgstr "Déclarer le vocabulaire Data Cube une seule fois avec son préfixe, son espace de noms et l’ensemble des propriétaires math. Ses prédicats d’alignement exemptent les ponts par référence vers des objets qb: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-qb|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the Data Cube guarded vocabulary to record its namespace and the math owner set that may author its correspondences."
+msgstr "Utiliser sur le vocabulaire Data Cube sous garde pour consigner son espace de noms et l’ensemble des propriétaires math pouvant rédiger ses correspondances."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-qb|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-qb gmeow:vocabularyPrefix \"qb\" ."
+msgstr "gmeow:projVocab-qb gmeow:vocabularyPrefix \"qb\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-qudt|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The namespace may be asserted under the QUDT schema, unit or quantitykind namespaces. A triple in any of them counts, and the math owner governs all of them."
+msgstr "L’espace de noms peut être déclaré sous les espaces de noms QUDT du schéma, des unités ou des genres de quantité. Un triplet dans l’un d’eux compte, et le propriétaire math régit tous ces espaces."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-qudt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid adding a QUDT namespace outside its schema, unit and quantitykind vocabularies. An unrelated namespace would widen the count without reason."
+msgstr "Éviter d’ajouter un espace de noms QUDT hors de ses vocabulaires de schéma, d’unités et de genres de quantité. Un espace sans rapport élargirait le décompte sans raison."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-qudt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one vocabularyNamespace per QUDT namespace that the vocabulary is authored under. Its alignment predicates exempt by-reference bridges to external qudt: objects."
+msgstr "Affirmer un vocabularyNamespace par espace de noms QUDT sous lequel le vocabulaire est rédigé. Ses prédicats d’alignement exemptent les ponts par référence vers des objets qudt: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-qudt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the QUDT guarded vocabulary to name the schema and unit namespaces whose triples the counter should recognize."
+msgstr "Utiliser sur le vocabulaire QUDT sous garde pour nommer les espaces de noms de schéma et d’unités dont le compteur doit reconnaître les triplets."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-qudt|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-qudt gmeow:vocabularyPrefix \"qudt\" ."
+msgstr "gmeow:projVocab-qudt gmeow:vocabularyPrefix \"qudt\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-openmath|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The namespace covers the content dictionaries under the OpenMath CD root. A triple whose predicate or object lies under that root counts."
+msgstr "L’espace de noms couvre les dictionnaires de contenu sous la racine OpenMath CD. Un triplet dont le prédicat ou l’objet se trouve sous cette racine compte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-openmath|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid counting a content dictionary outside the OpenMath CD root. Those symbols are not OpenMath, and counting them mixes two vocabularies."
+msgstr "Éviter de compter un dictionnaire de contenu hors de la racine OpenMath CD. Ces symboles ne sont pas OpenMath, et les compter mélangerait deux vocabulaires."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-openmath|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the OpenMath vocabulary once with its prefix and the CD root namespace. Its alignment predicates exempt by-reference bridges to external openmath: objects."
+msgstr "Déclarer le vocabulaire OpenMath une seule fois avec son préfixe et l’espace de noms racine des CD. Ses prédicats d’alignement exemptent les ponts par référence vers des objets openmath: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-openmath|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the OpenMath guarded vocabulary to record the content-dictionary root its residue is counted under."
+msgstr "Utiliser sur le vocabulaire OpenMath sous garde pour consigner la racine des dictionnaires de contenu sous laquelle son résidu est compté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-openmath|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-openmath gmeow:vocabularyPrefix \"openmath\" ."
+msgstr "gmeow:projVocab-openmath gmeow:vocabularyPrefix \"openmath\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-mathml|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The namespace is the MathML 1998 namespace. A MathML element counts only when it appears as a predicate or object IRI in the triple surface."
+msgstr "L’espace de noms est celui de MathML 1998. Un élément MathML ne compte que lorsqu’il apparaît comme IRI de prédicat ou d’objet dans la surface des triplets."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-mathml|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid embedding MathML markup as literal text in a triple. The counter sees only IRIs, so an embedded string is not counted and is not checked."
+msgstr "Éviter d’intégrer du balisage MathML comme texte littéral dans un triplet. Le compteur ne voit que les IRI, donc une chaîne intégrée n’est ni comptée ni vérifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-mathml|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the MathML vocabulary once with its prefix and namespace. Its alignment predicates exempt by-reference bridges to external mathml: objects."
+msgstr "Déclarer le vocabulaire MathML une seule fois avec son préfixe et son espace de noms. Ses prédicats d’alignement exemptent les ponts par référence vers des objets mathml: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-mathml|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the MathML guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."
+msgstr "Utiliser sur le vocabulaire MathML sous garde pour consigner son espace de noms et les prédicats de pont qui exemptent l’alignement par référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-mathml|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-mathml gmeow:vocabularyPrefix \"mathml\" ."
+msgstr "gmeow:projVocab-mathml gmeow:vocabularyPrefix \"mathml\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-om2|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the OM-2 namespace. The namespace is the units-of-measure ontology, owned by the math slice."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms OM-2. Cet espace est l’ontologie des unités de mesure, propriété de la tranche math."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-om2|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hand-authoring unit-of-measure terms in the logic slice. Quantity and unit structure belongs to the math owner."
+msgstr "Éviter de rédiger des termes d’unités de mesure dans la tranche logic. La structure des grandeurs et des unités relève du propriétaire math."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-om2|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the OM-2 vocabulary once with its prefix and namespace. Its alignment predicates exempt by-reference bridges to external om2: objects."
+msgstr "Déclarer le vocabulaire OM-2 une seule fois avec son préfixe et son espace de noms. Ses prédicats d’alignement exemptent les ponts par référence vers des objets om2: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-om2|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the OM-2 guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."
+msgstr "Utiliser sur le vocabulaire OM-2 sous garde pour consigner son espace de noms et les prédicats de pont qui exemptent l’alignement par référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-om2|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-om2 gmeow:vocabularyPrefix \"om2\" ."
+msgstr "gmeow:projVocab-om2 gmeow:vocabularyPrefix \"om2\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ucum|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The namespace is the UCUM host. A triple whose predicate or object lies under it counts, and the math owner governs the unit codes."
+msgstr "L’espace de noms est l’hôte UCUM. Un triplet dont le prédicat ou l’objet s’y trouve compte, et le propriétaire math régit les codes d’unité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ucum|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inventing a UCUM unit code that is not in the UCUM registry. An invented code is second-source residue."
+msgstr "Éviter d’inventer un code d’unité UCUM absent du registre UCUM. Un code inventé est un résidu de seconde source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ucum|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the UCUM vocabulary once with its prefix and namespace. Its alignment predicates exempt by-reference bridges to external ucum: objects."
+msgstr "Déclarer le vocabulaire UCUM une seule fois avec son préfixe et son espace de noms. Ses prédicats d’alignement exemptent les ponts par référence vers des objets ucum: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ucum|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the UCUM guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference unit alignment."
+msgstr "Utiliser sur le vocabulaire UCUM sous garde pour consigner son espace de noms et les prédicats de pont qui exemptent l’alignement d’unités par référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ucum|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-ucum gmeow:vocabularyPrefix \"ucum\" ."
+msgstr "gmeow:projVocab-ucum gmeow:vocabularyPrefix \"ucum\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sio|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the SIO_ namespace. SIO is owned by the math slice."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms SIO_. SIO appartient à la tranche math."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sio|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring SIO classes as local duplicates of the external SIO terms. Bridge by reference instead, or each duplicate counts as residue."
+msgstr "Éviter de rédiger des classes SIO comme doublons locaux des termes SIO externes. Relier plutôt par référence, sinon chaque doublon compte comme résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sio|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the SIO vocabulary once with its prefix and SIO_ namespace. Its alignment predicates exempt by-reference bridges to external sio: objects."
+msgstr "Déclarer le vocabulaire SIO une seule fois avec son préfixe et son espace de noms SIO_. Ses prédicats d’alignement exemptent les ponts par référence vers des objets sio: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sio|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the SIO guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."
+msgstr "Utiliser sur le vocabulaire SIO sous garde pour consigner son espace de noms et les prédicats de pont qui exemptent l’alignement par référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-sio|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-sio gmeow:vocabularyPrefix \"sio\" ."
+msgstr "gmeow:projVocab-sio gmeow:vocabularyPrefix \"sio\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-obi|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the OBI_ namespace. The logic slice owns OBI, so the owner set is logic."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms OBI_. La tranche logic possède OBI, donc l’ensemble des propriétaires est logic."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-obi|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid hand-authoring OBI investigation classes outside the logic slice. A copy elsewhere is second-source residue."
+msgstr "Éviter de rédiger des classes d’investigation OBI hors de la tranche logic. Une copie ailleurs est un résidu de seconde source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-obi|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the OBI vocabulary once with its prefix and OBI_ namespace. Its alignment predicates exempt by-reference bridges to external obi: objects only when the bridge is a complete, validated grounding correspondence on the logic: owner surface. An off-owner bridge stays in the residue."
+msgstr "Déclarer le vocabulaire OBI une seule fois avec son préfixe et son espace de noms OBI_. Ses prédicats d’alignement exemptent les ponts par référence vers des objets obi: externes uniquement lorsque le pont est une correspondance de fondement complète et validée sur la surface propriétaire logic:. Un pont hors propriétaire reste dans le résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-obi|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the OBI guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."
+msgstr "Utiliser sur le vocabulaire OBI sous garde pour consigner son espace de noms et les prédicats de pont qui exemptent l’alignement par référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-obi|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-obi gmeow:vocabularyPrefix \"obi\" ."
+msgstr "gmeow:projVocab-obi gmeow:vocabularyPrefix \"obi\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ontolex|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the OntoLex namespace. The lang slice owns OntoLex, so the owner set is lang."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms OntoLex. La tranche lang possède OntoLex, donc l’ensemble des propriétaires est lang."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ontolex|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring OntoLex lexical entries in a domain slice. Lexical grounding belongs to the lang owner, and a domain copy is residue."
+msgstr "Éviter de rédiger des entrées lexicales OntoLex dans une tranche métier. Le fondement lexical relève du propriétaire lang, et une copie métier est un résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ontolex|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the OntoLex vocabulary once with its prefix and ontolex namespace. Its alignment predicates exempt by-reference bridges to external ontolex: objects."
+msgstr "Déclarer le vocabulaire OntoLex une seule fois avec son préfixe et son espace de noms ontolex. Ses prédicats d’alignement exemptent les ponts par référence vers des objets ontolex: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ontolex|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the OntoLex guarded vocabulary to record its namespace and the lang owner set that may author its correspondences."
+msgstr "Utiliser sur le vocabulaire OntoLex sous garde pour consigner son espace de noms et l’ensemble des propriétaires lang pouvant rédiger ses correspondances."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ontolex|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-ontolex gmeow:vocabularyPrefix \"ontolex\" ."
+msgstr "gmeow:projVocab-ontolex gmeow:vocabularyPrefix \"ontolex\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-iao|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the OBO IAO namespace. An external IAO object under a declared alignment predicate is exempt."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms OBO IAO. Un objet IAO externe sous un prédicat d’alignement déclaré est exempté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-iao|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid defining a local information-artifact class that duplicates an IAO term. Bridge by reference, or the duplicate counts as residue."
+msgstr "Éviter de définir une classe locale d’artefact informationnel qui duplique un terme IAO. Relier par référence, sinon le doublon compte comme résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-iao|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the IAO vocabulary once with its prefix and OBO IAO_ namespace. Its alignment predicates exempt by-reference bridges to external iao: objects."
+msgstr "Déclarer le vocabulaire IAO une seule fois avec son préfixe et son espace de noms OBO IAO_. Ses prédicats d’alignement exemptent les ponts par référence vers des objets iao: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-iao|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the IAO guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."
+msgstr "Utiliser sur le vocabulaire IAO sous garde pour consigner son espace de noms et les prédicats de pont qui exemptent l’alignement par référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-iao|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-iao gmeow:vocabularyPrefix \"iao\" ."
+msgstr "gmeow:projVocab-iao gmeow:vocabularyPrefix \"iao\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-pato|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the OBO PATO namespace. An external PATO object under a declared alignment predicate is exempt."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms OBO PATO. Un objet PATO externe sous un prédicat d’alignement déclaré est exempté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-pato|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid defining a local quality class that duplicates a PATO term. Bridge to the external term by reference, or the duplicate counts as residue."
+msgstr "Éviter de définir une classe de qualité locale qui duplique un terme PATO. Relier au terme externe par référence, sinon le doublon compte comme résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-pato|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the PATO vocabulary once with its prefix and OBO PATO_ namespace. Its alignment predicates exempt by-reference bridges to external pato: objects."
+msgstr "Déclarer le vocabulaire PATO une seule fois avec son préfixe et son espace de noms OBO PATO_. Ses prédicats d’alignement exemptent les ponts par référence vers des objets pato: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-pato|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the PATO guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."
+msgstr "Utiliser sur le vocabulaire PATO sous garde pour consigner son espace de noms et les prédicats de pont qui exemptent l’alignement par référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-pato|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-pato gmeow:vocabularyPrefix \"pato\" ."
+msgstr "gmeow:projVocab-pato gmeow:vocabularyPrefix \"pato\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-so|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the OBO SO namespace. An external SO object under a declared alignment predicate is exempt."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms OBO SO. Un objet SO externe sous un prédicat d’alignement déclaré est exempté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-so|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid defining a local sequence-feature class that duplicates an SO term. Bridge by reference, or the duplicate counts as residue."
+msgstr "Éviter de définir une classe locale de caractéristique de séquence qui duplique un terme SO. Relier par référence, sinon le doublon compte comme résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-so|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the SO vocabulary once with its prefix and OBO SO_ namespace. Its alignment predicates exempt by-reference bridges to external so: objects."
+msgstr "Déclarer le vocabulaire SO une seule fois avec son préfixe et son espace de noms OBO SO_. Ses prédicats d’alignement exemptent les ponts par référence vers des objets so: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-so|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the SO guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."
+msgstr "Utiliser sur le vocabulaire SO sous garde pour consigner son espace de noms et les prédicats de pont qui exemptent l’alignement par référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-so|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-so gmeow:vocabularyPrefix \"so\" ."
+msgstr "gmeow:projVocab-so gmeow:vocabularyPrefix \"so\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-mfoem|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the OBO MFOEM namespace. An external MFOEM object under a declared alignment predicate is exempt."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms OBO MFOEM. Un objet MFOEM externe sous un prédicat d’alignement déclaré est exempté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-mfoem|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid defining a local emotion class that duplicates an MFOEM term. Bridge by reference, or the duplicate counts as residue."
+msgstr "Éviter de définir une classe locale d’émotion qui duplique un terme MFOEM. Relier par référence, sinon le doublon compte comme résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-mfoem|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the MFOEM vocabulary once with its prefix and OBO MFOEM_ namespace. Its alignment predicates exempt by-reference bridges to external mfoem: objects."
+msgstr "Déclarer le vocabulaire MFOEM une seule fois avec son préfixe et son espace de noms OBO MFOEM_. Ses prédicats d’alignement exemptent les ponts par référence vers des objets mfoem: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-mfoem|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the MFOEM guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."
+msgstr "Utiliser sur le vocabulaire MFOEM sous garde pour consigner son espace de noms et les prédicats de pont qui exemptent l’alignement par référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-mfoem|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-mfoem gmeow:vocabularyPrefix \"mfoem\" ."
+msgstr "gmeow:projVocab-mfoem gmeow:vocabularyPrefix \"mfoem\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-stato|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the OBO STATO namespace. The math slice owns STATO, so the owner set is math."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms OBO STATO. La tranche math possède STATO, donc l’ensemble des propriétaires est math."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-stato|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring STATO statistical classes in a domain slice. The math owner holds that grounding, and a copy elsewhere is residue."
+msgstr "Éviter de rédiger des classes statistiques STATO dans une tranche métier. Le propriétaire math détient ce fondement, et une copie ailleurs est un résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-stato|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the STATO vocabulary once with its prefix, OBO STATO_ namespace and the math owner. Its alignment predicates exempt by-reference bridges to external stato: objects."
+msgstr "Déclarer le vocabulaire STATO une seule fois avec son préfixe, son espace de noms OBO STATO_ et le propriétaire math. Ses prédicats d’alignement exemptent les ponts par référence vers des objets stato: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-stato|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the STATO guarded vocabulary to record its namespace and the math owner that may author its correspondences."
+msgstr "Utiliser sur le vocabulaire STATO sous garde pour consigner son espace de noms et le propriétaire math pouvant rédiger ses correspondances."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-stato|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-stato gmeow:vocabularyPrefix \"stato\" ."
+msgstr "gmeow:projVocab-stato gmeow:vocabularyPrefix \"stato\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-obcs|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the OBO OBCS namespace. The math slice owns OBCS, so the owner set is math."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms OBO OBCS. La tranche math possède OBCS, donc l’ensemble des propriétaires est math."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-obcs|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring OBCS clinical-statistics classes in a domain slice. The math owner holds that grounding, and a copy elsewhere is residue."
+msgstr "Éviter de rédiger des classes de statistiques cliniques OBCS dans une tranche métier. Le propriétaire math détient ce fondement, et une copie ailleurs est un résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-obcs|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the OBCS vocabulary once with its prefix, OBO OBCS_ namespace and the math owner. Its alignment predicates exempt by-reference bridges to external obcs: objects."
+msgstr "Déclarer le vocabulaire OBCS une seule fois avec son préfixe, son espace de noms OBO OBCS_ et le propriétaire math. Ses prédicats d’alignement exemptent les ponts par référence vers des objets obcs: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-obcs|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the OBCS guarded vocabulary to record its namespace and the math owner that may author its correspondences."
+msgstr "Utiliser sur le vocabulaire OBCS sous garde pour consigner son espace de noms et le propriétaire math pouvant rédiger ses correspondances."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-obcs|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-obcs gmeow:vocabularyPrefix \"obcs\" ."
+msgstr "gmeow:projVocab-obcs gmeow:vocabularyPrefix \"obcs\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-lexinfo|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the LexInfo namespace. The lang slice owns LexInfo, so the owner set is lang."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms LexInfo. La tranche lang possède LexInfo, donc l’ensemble des propriétaires est lang."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-lexinfo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring LexInfo linguistic categories in a domain slice. Lexical grounding belongs to the lang owner, and a domain copy is residue."
+msgstr "Éviter de rédiger des catégories linguistiques LexInfo dans une tranche métier. Le fondement lexical relève du propriétaire lang, et une copie métier est un résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-lexinfo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the LexInfo vocabulary once with its prefix, namespace and the lang owner. Its alignment predicates exempt by-reference bridges to external lexinfo: objects."
+msgstr "Déclarer le vocabulaire LexInfo une seule fois avec son préfixe, son espace de noms et le propriétaire lang. Ses prédicats d’alignement exemptent les ponts par référence vers des objets lexinfo: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-lexinfo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the LexInfo guarded vocabulary to record its namespace and the lang owner that may author its correspondences."
+msgstr "Utiliser sur le vocabulaire LexInfo sous garde pour consigner son espace de noms et le propriétaire lang pouvant rédiger ses correspondances."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-lexinfo|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-lexinfo gmeow:vocabularyPrefix \"lexinfo\" ."
+msgstr "gmeow:projVocab-lexinfo gmeow:vocabularyPrefix \"lexinfo\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-wordnet|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The namespaces are the Global WordNet schema and the Princeton WordNet RDF ontology. A triple in either counts when its predicate or object lies in it. The lang slice owns WordNet."
+msgstr "Les espaces de noms sont le schéma Global WordNet et l’ontologie RDF de Princeton WordNet. Un triplet dans l’un ou l’autre compte lorsque son prédicat ou son objet s’y trouve. La tranche lang possède WordNet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-wordnet|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting synsets that duplicate WordNet entries. Reference the external synset by IRI, or each duplicate counts as residue."
+msgstr "Éviter de créer des synsets qui dupliquent les entrées WordNet. Référencer le synset externe par IRI, sinon chaque doublon compte comme résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-wordnet|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the WordNet vocabulary once with its prefix, namespace and the lang owner. Its alignment predicates exempt by-reference bridges to external wordnet: objects."
+msgstr "Déclarer le vocabulaire WordNet une seule fois avec son préfixe, son espace de noms et le propriétaire lang. Ses prédicats d’alignement exemptent les ponts par référence vers des objets wordnet: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-wordnet|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the WordNet guarded vocabulary to record its namespace and the lang owner that may author its correspondences."
+msgstr "Utiliser sur le vocabulaire WordNet sous garde pour consigner son espace de noms et le propriétaire lang pouvant rédiger ses correspondances."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-wordnet|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-wordnet gmeow:vocabularyPrefix \"wordnet\" ."
+msgstr "gmeow:projVocab-wordnet gmeow:vocabularyPrefix \"wordnet\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-nif|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the NIF core namespace. The lang slice owns NIF, so the owner set is lang."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms NIF core. La tranche lang possède NIF, donc l’ensemble des propriétaires est lang."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-nif|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring NIF text-offset classes in a domain slice. Annotation grounding belongs to the lang owner, and a domain copy is residue."
+msgstr "Éviter de rédiger des classes de décalage textuel NIF dans une tranche métier. Le fondement des annotations relève du propriétaire lang, et une copie métier est un résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-nif|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the NIF vocabulary once with its prefix, namespace and the lang owner. Its alignment predicates exempt by-reference bridges to external nif: objects."
+msgstr "Déclarer le vocabulaire NIF une seule fois avec son préfixe, son espace de noms et le propriétaire lang. Ses prédicats d’alignement exemptent les ponts par référence vers des objets nif: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-nif|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the NIF guarded vocabulary to record its namespace and the lang owner that may author its correspondences."
+msgstr "Utiliser sur le vocabulaire NIF sous garde pour consigner son espace de noms et le propriétaire lang pouvant rédiger ses correspondances."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-nif|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-nif gmeow:vocabularyPrefix \"nif\" ."
+msgstr "gmeow:projVocab-nif gmeow:vocabularyPrefix \"nif\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-oa|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the W3C Web Annotation namespace. The lang slice owns Web Annotation."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms W3C Web Annotation. La tranche lang possède Web Annotation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-oa|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring annotation-target classes in a domain slice. Web Annotation grounding belongs to the lang owner, and a domain copy is residue."
+msgstr "Éviter de rédiger des classes de cible d’annotation dans une tranche métier. Le fondement Web Annotation relève du propriétaire lang, et une copie métier est un résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-oa|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the Web Annotation vocabulary once with its prefix, namespace and the lang owner. Its alignment predicates exempt by-reference bridges to external oa: objects."
+msgstr "Déclarer le vocabulaire Web Annotation une seule fois avec son préfixe, son espace de noms et le propriétaire lang. Ses prédicats d’alignement exemptent les ponts par référence vers des objets oa: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-oa|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the Web Annotation guarded vocabulary to record its namespace and the lang owner that may author its correspondences."
+msgstr "Utiliser sur le vocabulaire Web Annotation sous garde pour consigner son espace de noms et le propriétaire lang pouvant rédiger ses correspondances."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-oa|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-oa gmeow:vocabularyPrefix \"oa\" ."
+msgstr "gmeow:projVocab-oa gmeow:vocabularyPrefix \"oa\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ud|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A triple counts when its predicate or object lies in the Universal Dependencies namespace. The lang slice owns it, so the owner set is lang."
+msgstr "Un triplet compte lorsque son prédicat ou son objet appartient à l’espace de noms Universal Dependencies. La tranche lang le possède, donc l’ensemble des propriétaires est lang."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ud|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring dependency-relation labels in a domain slice. Those labels are lang grounding, and a domain copy is residue."
+msgstr "Éviter de rédiger des étiquettes de relation de dépendance dans une tranche métier. Ces étiquettes relèvent du fondement lang, et une copie métier est un résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ud|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the Universal Dependencies vocabulary once with its prefix, namespace and the lang owner. Its alignment predicates exempt by-reference bridges to external ud: objects."
+msgstr "Déclarer le vocabulaire Universal Dependencies une seule fois avec son préfixe, son espace de noms et le propriétaire lang. Ses prédicats d’alignement exemptent les ponts par référence vers des objets ud: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ud|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the Universal Dependencies guarded vocabulary to record its namespace and the lang owner that may author its correspondences."
+msgstr "Utiliser sur le vocabulaire Universal Dependencies sous garde pour consigner son espace de noms et le propriétaire lang pouvant rédiger ses correspondances."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ud|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-ud gmeow:vocabularyPrefix \"ud\" ."
+msgstr "gmeow:projVocab-ud gmeow:vocabularyPrefix \"ud\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-lexvo|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The namespace may be asserted under more than one alias. A triple in any asserted namespace counts, and the lang owner governs all of them."
+msgstr "L’espace de noms peut être déclaré sous plusieurs alias. Un triplet dans n’importe quel espace déclaré compte, et le propriétaire lang régit tous les alias."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-lexvo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting a Lexvo namespace that is not one of its real aliases. An unrelated namespace would widen the count without reason."
+msgstr "Éviter de déclarer un espace de noms Lexvo qui n’est pas un de ses alias réels. Un espace sans rapport élargirait le décompte sans raison."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-lexvo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one vocabularyNamespace per real Lexvo alias. Its alignment predicates exempt by-reference bridges to external lexvo: objects."
+msgstr "Affirmer un vocabularyNamespace par alias réel de Lexvo. Ses prédicats d’alignement exemptent les ponts par référence vers des objets lexvo: externes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-lexvo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on the Lexvo guarded vocabulary to name each real alias whose triples the counter should recognize."
+msgstr "Utiliser sur le vocabulaire Lexvo sous garde pour nommer chaque alias réel dont le compteur doit reconnaître les triplets."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-lexvo|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:projVocab-lexvo gmeow:vocabularyPrefix \"lexvo\" ."
+msgstr "gmeow:projVocab-lexvo gmeow:vocabularyPrefix \"lexvo\" ."
