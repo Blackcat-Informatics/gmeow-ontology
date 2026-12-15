@@ -12664,7 +12664,7 @@ math:baseAlgebra
 
 math:extendedAlgebra
     skos:scopeNote "The edge names the Clifford algebra obtained after adjoining the declared generator, and a Clifford extension names exactly one. It is the algebra after the extension, not the algebra before it."@x-gmeow-english ;
-    skos:example "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-2 ."@x-gmeow-english ;
+    skos:example "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "extended algebra"@x-gmeow-english ;
     skos:definition "Relates a Clifford extension to the Clifford algebra obtained after adjoining the declared generator."@x-gmeow-english ;

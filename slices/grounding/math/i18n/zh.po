@@ -27555,5 +27555,5 @@ msgid "The edge names the Clifford algebra obtained after adjoining the declared
 msgstr "该边指明在添加所声明生成元之后得到的 Clifford 代数，一个 Clifford 扩展恰好指明一个。它是扩展之后的代数，而不是扩展之前的代数。"
 
 msgctxt "https://blackcatinformatics.ca/math/extendedAlgebra|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-2 ."
-msgstr "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-2 ."
+msgid "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 ."
+msgstr "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 ."

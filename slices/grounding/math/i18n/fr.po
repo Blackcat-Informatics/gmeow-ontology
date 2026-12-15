@@ -27555,5 +27555,5 @@ msgid "The edge names the Clifford algebra obtained after adjoining the declared
 msgstr "L’arête nomme l’algèbre de Clifford obtenue après adjonction du générateur déclaré, et une extension de Clifford en nomme exactement une. C’est l’algèbre après l’extension, non celle d’avant."
 
 msgctxt "https://blackcatinformatics.ca/math/extendedAlgebra|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-2 ."
-msgstr "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-2 ."
+msgid "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 ."
+msgstr "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 ."
