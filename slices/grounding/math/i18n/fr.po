@@ -27477,3 +27477,83 @@ msgstr "L’arête nomme la fonction qui envoie les éléments de la source vers
 msgctxt "https://blackcatinformatics.ca/math/embeddingFunction|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:embedding-1 math:embeddingFunction math:embedding-map-1 ."
 msgstr "math:embedding-1 math:embeddingFunction math:embedding-map-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingModel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the learned model that produced an embedding, and an embedding must name at least one. It names the producer, not the function that maps source elements to vectors."
+msgstr "L’arête nomme le modèle appris qui a produit un plongement, et un plongement doit en nommer au moins un. Elle nomme le producteur, non la fonction qui envoie les éléments de la source vers des vecteurs."
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingModel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:embedding-1 math:embeddingModel math:learned-model-1 ."
+msgstr "math:embedding-1 math:embeddingModel math:learned-model-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingSource|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names what is embedded, such as a graph, a corpus or a set of entities, and an embedding must name at least one. It does not name the latent space the embedding maps into."
+msgstr "L’arête nomme ce qui est plongé, par exemple un graphe, un corpus ou un ensemble d’entités, et un plongement doit en nommer au moins un. Elle ne nomme pas l’espace latent vers lequel le plongement s’applique."
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingSource|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:embedding-1 math:embeddingSource math:knowledge-graph-1 ."
+msgstr "math:embedding-1 math:embeddingSource math:knowledge-graph-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/entryValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge gives the value of one matrix entry as an exact rational, never a decimal literal, and an entry has exactly one value. The position of the entry comes from its row and column edges, not from the value."
+msgstr "L’arête donne la valeur d’une entrée de matrice sous forme de rationnel exact, jamais de littéral décimal, et une entrée a exactement une valeur. La position de l’entrée provient de ses arêtes de ligne et de colonne, non de la valeur."
+
+msgctxt "https://blackcatinformatics.ca/math/entryValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:g00 math:entryValue math:rational-one ."
+msgstr "math:g00 math:entryValue math:rational-one ."
+
+msgctxt "https://blackcatinformatics.ca/math/equivariantMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names an explicit map that is proved, not assumed, to commute with the declared group actions. The actions themselves are named through the equivariant-under edge on that map."
+msgstr "L’arête nomme une application explicite dont on a prouvé, et non supposé, qu’elle commute avec les actions de groupe déclarées. Les actions elles-mêmes sont nommées par l’arête d’équivariance sur cette application."
+
+msgctxt "https://blackcatinformatics.ca/math/equivariantMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:representation-comparison-1 math:equivariantMap math:equivariant-map-1 ."
+msgstr "math:representation-comparison-1 math:equivariantMap math:equivariant-map-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/EquivariantMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is for a morphism whose commutation with declared group actions is part of what it is. The actions are named through the equivariant-under edge, and a map that commutes only under an undeclared action is not one."
+msgstr "La classe désigne un morphisme dont la commutation avec des actions de groupe déclarées fait partie de ce qu’il est. Les actions sont nommées par l’arête d’équivariance, et une application qui ne commute que sous une action non déclarée n’en est pas une."
+
+msgctxt "https://blackcatinformatics.ca/math/EquivariantMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:equivariant-map-1 a math:EquivariantMap ."
+msgstr "math:equivariant-map-1 a math:EquivariantMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/equivariantUnder|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge runs from an equivariant map to the group action or symmetry it commutes with. It records which action is meant, and it does not record that the commutation was proved."
+msgstr "L’arête va d’une application équivariante vers l’action de groupe ou la symétrie avec laquelle elle commute. Elle consigne l’action visée, non le fait que la commutation a été prouvée."
+
+msgctxt "https://blackcatinformatics.ca/math/equivariantUnder|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:equivariant-map-1 math:equivariantUnder math:rotation-action-1 ."
+msgstr "math:equivariant-map-1 math:equivariantUnder math:rotation-action-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/exactCoexactInnerProduct|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge carries the inner product of the exact and coexact components as an exact rational, and a Hodge decomposition names exactly one. For orthogonal components it is the exact pair 0/1, not a floating-point value near zero."
+msgstr "L’arête porte le produit scalaire des composantes exacte et coexacte sous forme de rationnel exact, et une décomposition de Hodge en nomme exactement un. Pour des composantes orthogonales, c’est le couple exact 0/1, non une valeur flottante proche de zéro."
+
+msgctxt "https://blackcatinformatics.ca/math/exactCoexactInnerProduct|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 math:exactCoexactInnerProduct math:rational-zero-1 ."
+msgstr "math:hodge-decomposition-1 math:exactCoexactInnerProduct math:rational-zero-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/exactComponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the exact part of a Hodge decomposition, and a decomposition names exactly one. It is the part of the signal in the image of the boundary or coboundary operator, not the whole signal."
+msgstr "L’arête nomme la partie exacte d’une décomposition de Hodge, et une décomposition en nomme exactement une. C’est la partie du signal située dans l’image de l’opérateur de bord ou de cobord, non le signal entier."
+
+msgctxt "https://blackcatinformatics.ca/math/exactComponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 math:exactComponent math:exact-part-1 ."
+msgstr "math:hodge-decomposition-1 math:exactComponent math:exact-part-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/exactHarmonicInnerProduct|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge carries the inner product of the exact and harmonic components as an exact rational, and a Hodge decomposition names exactly one. For orthogonal components it is the exact pair 0/1, not a floating-point value near zero."
+msgstr "L’arête porte le produit scalaire des composantes exacte et harmonique sous forme de rationnel exact, et une décomposition de Hodge en nomme exactement un. Pour des composantes orthogonales, c’est le couple exact 0/1, non une valeur flottante proche de zéro."
+
+msgctxt "https://blackcatinformatics.ca/math/exactHarmonicInnerProduct|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 math:exactHarmonicInnerProduct math:rational-zero-1 ."
+msgstr "math:hodge-decomposition-1 math:exactHarmonicInnerProduct math:rational-zero-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/extendedAlgebra|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the Clifford algebra obtained after adjoining the declared generator, and a Clifford extension names exactly one. It is the algebra after the extension, not the algebra before it."
+msgstr "L’arête nomme l’algèbre de Clifford obtenue après adjonction du générateur déclaré, et une extension de Clifford en nomme exactement une. C’est l’algèbre après l’extension, non celle d’avant."
+
+msgctxt "https://blackcatinformatics.ca/math/extendedAlgebra|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-2 ."
+msgstr "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-2 ."
