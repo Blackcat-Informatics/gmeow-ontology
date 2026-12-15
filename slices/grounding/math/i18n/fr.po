@@ -27455,160 +27455,160 @@ msgid "math:embedding-1 math:embeddingFunction math:embedding-map-1 ."
 msgstr "math:embedding-1 math:embeddingFunction math:embedding-map-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/embeddingModel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the learned model that produced an embedding, and an embedding must name at least one. It names the producer, not the function that maps source elements to vectors."
-msgstr "L’arête nomme le modèle appris qui a produit un plongement, et un plongement doit en nommer au moins un. Elle nomme le producteur, non la fonction qui envoie les éléments de la source vers des vecteurs."
+msgid "Choose it for the trained artefact behind an embedding, and math:embeddingFunction for the map taking each source element to its vector. Do not point it at a math:LatentSpace, which belongs on math:targetSpace."
+msgstr "Choisissez-la pour l’artefact entraîné derrière un plongement, et math:embeddingFunction pour l’application qui envoie chaque élément de la source vers son vecteur. Ne la dirigez pas vers un math:LatentSpace, qui relève de math:targetSpace."
 
 msgctxt "https://blackcatinformatics.ca/math/embeddingModel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:embedding-1 math:embeddingModel math:learned-model-1 ."
 msgstr "math:embedding-1 math:embeddingModel math:learned-model-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/embeddingSource|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names what is embedded, such as a graph, a corpus or a set of entities, and an embedding must name at least one. It does not name the latent space the embedding maps into."
-msgstr "L’arête nomme ce qui est plongé, par exemple un graphe, un corpus ou un ensemble d’entités, et un plongement doit en nommer au moins un. Elle ne nomme pas l’espace latent vers lequel le plongement s’applique."
+msgid "Choose it for the input an embedding starts from, and math:targetSpace for the space where the vectors end up. Do not record the target space here, even when the source is itself a math:LatentSpace, since the target space is the value of math:targetSpace."
+msgstr "Choisissez-la pour l’entrée dont part un plongement, et math:targetSpace pour l’espace où aboutissent les vecteurs. N’enregistrez pas ici l’espace cible, même lorsque la source est elle-même un math:LatentSpace, car l’espace cible est la valeur de math:targetSpace."
 
 msgctxt "https://blackcatinformatics.ca/math/embeddingSource|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:embedding-1 math:embeddingSource math:knowledge-graph-1 ."
 msgstr "math:embedding-1 math:embeddingSource math:knowledge-graph-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/entryValue|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge gives the value of one matrix entry as an exact rational, never a decimal literal, and an entry has exactly one value. The position of the entry comes from its row and column edges, not from the value."
-msgstr "L’arête donne la valeur d’une entrée de matrice sous forme de rationnel exact, jamais de littéral décimal, et une entrée a exactement une valeur. La position de l’entrée provient de ses arêtes de ligne et de colonne, non de la valeur."
+msgid "Choose it for the number stored at a position, and math:atRow with math:atColumn for the position itself. Do not put a row or column index here; an index is an xsd:nonNegativeInteger, not a math:RationalValue."
+msgstr "Choisissez-la pour le nombre rangé à une position, et math:atRow avec math:atColumn pour la position elle-même. N’y placez pas un indice de ligne ou de colonne ; un indice est un xsd:nonNegativeInteger, non un math:RationalValue."
 
 msgctxt "https://blackcatinformatics.ca/math/entryValue|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:g00 math:entryValue math:rational-one ."
 msgstr "math:g00 math:entryValue math:rational-one ."
 
 msgctxt "https://blackcatinformatics.ca/math/equivariantMap|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names an explicit map that is proved, not assumed, to commute with the declared group actions. The actions themselves are named through the equivariant-under edge on that map."
-msgstr "L’arête nomme une application explicite dont on a prouvé, et non supposé, qu’elle commute avec les actions de groupe déclarées. Les actions elles-mêmes sont nommées par l’arête d’équivariance sur cette application."
+msgid "Choose it over math:representationMap when the map must commute with a group action named on it through math:equivariantUnder, and keep math:representationMap for the morphism that realizes the representation. Do not give it a symmetry as its value, since that value belongs on math:equivariantUnder."
+msgstr "Choisissez-la plutôt que math:representationMap lorsque l’application équivariante doit commuter avec une action de groupe nommée sur elle par math:equivariantUnder, et gardez math:representationMap pour le morphisme qui réalise la représentation. Ne lui donnez pas une symétrie pour valeur, car cette valeur relève de math:equivariantUnder."
 
 msgctxt "https://blackcatinformatics.ca/math/equivariantMap|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:representation-comparison-1 math:equivariantMap math:equivariant-map-1 ."
 msgstr "math:representation-comparison-1 math:equivariantMap math:equivariant-map-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/EquivariantMap|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The class is for a morphism whose commutation with declared group actions is part of what it is. The actions are named through the equivariant-under edge, and a map that commutes only under an undeclared action is not one."
-msgstr "La classe désigne un morphisme dont la commutation avec des actions de groupe déclarées fait partie de ce qu’il est. Les actions sont nommées par l’arête d’équivariance, et une application qui ne commute que sous une action non déclarée n’en est pas une."
+msgid "Choose it over math:Morphism only when the map names its group action through math:equivariantUnder, and keep math:Morphism for a map whose action is left unnamed. Do not type a math:GroupRepresentation as one; a representation is the subject of math:equivariantMap, not a map."
+msgstr "Choisissez-la plutôt que math:Morphism seulement lorsque l’application équivariante nomme son action de groupe par math:equivariantUnder, et gardez math:Morphism pour une application dont l’action reste non nommée. Ne typez pas une math:GroupRepresentation ainsi ; une représentation est le sujet de math:equivariantMap, non une application."
 
 msgctxt "https://blackcatinformatics.ca/math/EquivariantMap|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:equivariant-map-1 a math:EquivariantMap ."
 msgstr "math:equivariant-map-1 a math:EquivariantMap ."
 
 msgctxt "https://blackcatinformatics.ca/math/equivariantUnder|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge runs from an equivariant map to the group action or symmetry it commutes with. It records which action is meant, and it does not record that the commutation was proved."
-msgstr "L’arête va d’une application équivariante vers l’action de groupe ou la symétrie avec laquelle elle commute. Elle consigne l’action visée, non le fait que la commutation a été prouvée."
+msgid "Use it from the map to the symmetry, and math:equivariantMap from the representation or comparison record to the map. Do not write it from the symmetry to the map, since its subject is the map."
+msgstr "Utilisez-la de l’application équivariante vers la symétrie, et math:equivariantMap de l’enregistrement de représentation ou de comparaison vers l’application. Ne l’écrivez pas de la symétrie vers l’application, car son sujet est l’application."
 
 msgctxt "https://blackcatinformatics.ca/math/equivariantUnder|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:equivariant-map-1 math:equivariantUnder math:rotation-action-1 ."
 msgstr "math:equivariant-map-1 math:equivariantUnder math:rotation-action-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/exactCoexactInnerProduct|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge carries the inner product of the exact and coexact components as an exact rational, and a Hodge decomposition names exactly one. Because the components are orthogonal it is the exact pair 0/1, not a floating-point value near zero."
-msgstr "L’arête porte le produit scalaire des composantes exacte et coexacte sous forme de rationnel exact, et une décomposition de Hodge en nomme exactement un. Les composantes étant orthogonales, c’est le couple exact 0/1, non une valeur flottante proche de zéro."
+msgid "Choose it for the pairing of the exact part with the coexact part, and math:exactHarmonicInnerProduct when the second part is the harmonic one. Do not point it at a component individual; its value is a math:RationalValue, not a math:ExactComponent."
+msgstr "Choisissez-la pour l’appariement de la partie exacte avec la partie coexacte, et math:exactHarmonicInnerProduct lorsque la seconde partie est la partie harmonique. Ne la dirigez pas vers un individu de composante ; sa valeur est un math:RationalValue, non un math:ExactComponent."
 
 msgctxt "https://blackcatinformatics.ca/math/exactCoexactInnerProduct|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:hodge-decomposition-1 math:exactCoexactInnerProduct math:rational-zero-1 ."
 msgstr "math:hodge-decomposition-1 math:exactCoexactInnerProduct math:rational-zero-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/exactComponent|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the exact part of a Hodge decomposition, and a decomposition names exactly one. It is the part of the signal in the image of the boundary or coboundary operator, not the whole signal."
-msgstr "L’arête nomme la partie exacte d’une décomposition de Hodge, et une décomposition en nomme exactement une. C’est la partie du signal située dans l’image de l’opérateur de bord ou de cobord, non le signal entier."
+msgid "Choose it for the part that the operator itself produces, and math:coexactComponent for the part that its adjoint produces. Do not use it for the harmonic part, which is math:harmonicComponent."
+msgstr "Choisissez-la pour la partie que produit l’opérateur lui-même, et math:coexactComponent pour celle que produit son adjoint. Ne l’employez pas pour la partie harmonique, qui est math:harmonicComponent."
 
 msgctxt "https://blackcatinformatics.ca/math/exactComponent|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:hodge-decomposition-1 math:exactComponent math:exact-part-1 ."
 msgstr "math:hodge-decomposition-1 math:exactComponent math:exact-part-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/exactHarmonicInnerProduct|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge carries the inner product of the exact and harmonic components as an exact rational, and a Hodge decomposition names exactly one. Because the components are orthogonal it is the exact pair 0/1, not a floating-point value near zero."
-msgstr "L’arête porte le produit scalaire des composantes exacte et harmonique sous forme de rationnel exact, et une décomposition de Hodge en nomme exactement un. Les composantes étant orthogonales, c’est le couple exact 0/1, non une valeur flottante proche de zéro."
+msgid "Choose it when the first part paired is the exact one, and math:coexactHarmonicInnerProduct when the first part is the coexact one. Do not use it for pairing exact with coexact, which is math:exactCoexactInnerProduct."
+msgstr "Choisissez-la lorsque la première partie appariée est la partie exacte, et math:coexactHarmonicInnerProduct lorsque c’est la partie coexacte. Ne l’employez pas pour apparier exacte et coexacte, ce que fait math:exactCoexactInnerProduct."
 
 msgctxt "https://blackcatinformatics.ca/math/exactHarmonicInnerProduct|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:hodge-decomposition-1 math:exactHarmonicInnerProduct math:rational-zero-1 ."
 msgstr "math:hodge-decomposition-1 math:exactHarmonicInnerProduct math:rational-zero-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/extendedAlgebra|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the Clifford algebra obtained after adjoining the declared generator, and a Clifford extension names exactly one. It is the algebra after the extension, not the algebra before it."
-msgstr "L’arête nomme l’algèbre de Clifford obtenue après adjonction du générateur déclaré, et une extension de Clifford en nomme exactement une. C’est l’algèbre après l’extension, non celle d’avant."
+msgid "Choose it for the larger algebra, and math:baseAlgebra for the one being extended. Do not use it for the summand of a module decomposition, which is math:moduleExtensionSummand."
+msgstr "Choisissez-la pour l’algèbre la plus grande, et math:baseAlgebra pour celle qui est étendue. Ne l’employez pas pour le facteur d’une décomposition de module, qui est math:moduleExtensionSummand."
 
 msgctxt "https://blackcatinformatics.ca/math/extendedAlgebra|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 ."
 msgstr "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 ."
 
 msgctxt "https://blackcatinformatics.ca/math/ExtendedRealValueConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint applies to values of the signed extended-real edge, so a finite numeric value or one of the two poles is accepted. Text, NaN and floating infinities are rejected, and the poles are named as individuals, never written as floating-point infinities."
-msgstr "La contrainte s’applique aux valeurs de l’arête de valeur réelle étendue signée : une valeur numérique finie ou l’un des deux pôles est admis. Le texte, NaN et les infinis flottants sont rejetés ; les pôles sont nommés comme individus, jamais écrits comme infinis flottants."
+msgid "Choose it for a slot that carries a sign and may reach math:NegativeInfinity, and math:MeasureTotalMassValueConstraint for a total mass. Do not rely on it to reject a negative total mass, since it accepts finite numeric values of either sign."
+msgstr "Choisissez-la pour un emplacement qui porte un signe et peut atteindre math:NegativeInfinity, et math:MeasureTotalMassValueConstraint pour une masse totale. Ne comptez pas sur elle pour rejeter une masse totale négative, car elle accepte des valeurs numériques finies de l’un ou l’autre signe."
 
 msgctxt "https://blackcatinformatics.ca/math/ExtendedRealValueConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "exf:field math:extendedRealValue math:PositiveInfinity ."
 msgstr "exf:field math:extendedRealValue math:PositiveInfinity ."
 
 msgctxt "https://blackcatinformatics.ca/math/extensionGenerator|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the basis blade that a Clifford extension adjoins, with its grade and exact square. An extension names exactly one generator, and that generator is a basis blade, not an element of the base algebra."
-msgstr "L’arête nomme la lame de base qu’une extension de Clifford adjoint, avec son degré et son carré exact. Une extension nomme exactement un générateur, et ce générateur est une lame de base, non un élément de l’algèbre de base."
+msgid "Choose it for the blade being added, and math:extendedAlgebra for the algebra that results from adding it. Do not give it an algebra; an algebra is the value of math:baseAlgebra or math:extendedAlgebra."
+msgstr "Choisissez-la pour la lame ajoutée, et math:extendedAlgebra pour l’algèbre qui résulte de son ajout. Ne lui donnez pas une algèbre ; une algèbre est la valeur de math:baseAlgebra ou de math:extendedAlgebra."
 
 msgctxt "https://blackcatinformatics.ca/math/extensionGenerator|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
 msgstr "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
 
 msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge is the alternative to a proof: it names the attested basis that warrants a theorem claim the module does not prove itself. A theorem claim with a theory context but neither a proof nor a warrant is an ungrounded theorem claim."
-msgstr "L’arête est l’alternative à une preuve : elle nomme la base attestée qui garantit une affirmation de théorème que le module ne démontre pas lui-même. Une affirmation de théorème avec contexte de théorie, sans preuve ni garantie, est une affirmation de théorème non fondée."
+msgid "Choose it over math:provesStatement when the basis is a citation with no math:proofStep records in the graph, since it attaches to the statement while math:provesStatement attaches to the math:Proof. Do not use it to name a theory, which belongs on math:roleInTheory."
+msgstr "Choisissez-la plutôt que math:provesStatement lorsque la base est une citation sans enregistrement math:proofStep dans le graphe, car elle se rattache à l’énoncé tandis que math:provesStatement se rattache à la math:Proof. Ne l’employez pas pour nommer une théorie, ce qui relève de math:roleInTheory."
 
 msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:bottleneckStabilityTheorem math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."
 msgstr "math:bottleneckStabilityTheorem math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."
 
 msgctxt "https://blackcatinformatics.ca/math/FaithfulRepresentation|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The class is for a group representation whose kernel is trivial, so it is injective on group elements. A representation with a nontrivial kernel represents a quotient of the group rather than the group itself, and is not in this class."
-msgstr "La classe désigne une représentation de groupe dont le noyau est trivial, donc injective sur les éléments du groupe. Une représentation au noyau non trivial représente un quotient du groupe plutôt que le groupe lui-même, et n’appartient pas à cette classe."
+msgid "Choose it over math:GroupRepresentation only when injectivity is shown by independent evidence, and keep math:GroupRepresentation while injectivity is unproven. Do not use it for a bare math:Homomorphism, since a representation targets linear maps."
+msgstr "Choisissez-la plutôt que math:GroupRepresentation seulement lorsque l’injectivité est établie par un moyen indépendant, et gardez math:GroupRepresentation tant que l’injectivité n’est pas établie. Ne l’employez pas pour un simple math:Homomorphism, car une représentation vise des applications linéaires."
 
 msgctxt "https://blackcatinformatics.ca/math/FaithfulRepresentation|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:representation-1 a math:FaithfulRepresentation ."
 msgstr "math:representation-1 a math:FaithfulRepresentation ."
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint applies to a normalization declaration whose normalization strength is the structural-normalization individual. It fires when the source and target keys differ, or when either end has no key, so such a declaration cannot claim structural equivalence without matching keys."
-msgstr "La contrainte s’applique à une déclaration de normalisation dont la force de normalisation est l’individu de normalisation structurelle. Elle se déclenche lorsque les clés des deux extrémités diffèrent ou qu’une extrémité n’en porte aucune ; une telle déclaration ne peut donc affirmer l’équivalence structurelle sans clés concordantes."
+msgid "Choose it for a declaration whose strength is math:structuralNormalization, and math:UnattributedNormalizationConstraint for a coarser strength. Do not cite it against a declaration that names no math:normalizationStrength, since its guard then does not match."
+msgstr "Choisissez-la pour une déclaration dont la force est math:structuralNormalization, et math:UnattributedNormalizationConstraint pour une force plus grossière. Ne l’invoquez pas contre une déclaration qui ne nomme aucun math:normalizationStrength, car sa garde ne correspond alors pas."
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:normalization-declaration-1 a math:NormalizationDeclaration ; math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey 'k1' . math:target-1 math:structuralKey 'k2' ."
 msgstr "math:normalization-declaration-1 a math:NormalizationDeclaration ; math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey 'k1' . math:target-1 math:structuralKey 'k2' ."
 
 msgctxt "https://blackcatinformatics.ca/math/filterFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the one function on the source whose codomain is the one the cover is taken of. A Mapper construction names exactly one, and the cover is pulled back through it."
-msgstr "L’arête nomme l’unique fonction sur la source dont le codomaine est celui sur lequel le recouvrement est pris. Une construction Mapper en nomme exactement une, et le recouvrement se prend par son image réciproque."
+msgid "Choose it for the function that sends the data to a range, and math:coverScheme for the family of sets covering that range. Do not give it a math:Cover; that is the value of math:coverScheme."
+msgstr "Choisissez-la pour la fonction qui envoie les données vers un espace d’arrivée, et math:coverScheme pour la famille d’ensembles qui recouvre cet espace. Ne lui donnez pas un math:Cover ; c’est la valeur de math:coverScheme."
 
 msgctxt "https://blackcatinformatics.ca/math/filterFunction|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:mapper-1 math:filterFunction math:height-function-1 ."
 msgstr "math:mapper-1 math:filterFunction math:height-function-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationAmbient|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the object the filtration is defined on, not one of its stages. A stage is a substructure of this object, so the object is the space the filtration filters."
-msgstr "L’arête nomme l’objet sur lequel la filtration est définie, non l’une de ses étapes. Une étape en est une sous-structure ; l’objet est donc l’espace que la filtration filtre."
+msgid "Choose it for the whole object that every stage lies inside, and math:stageStructure for the space present at a single stage. Do not point it at a math:FiltrationStage, which is one cell of the family."
+msgstr "Choisissez-la pour l’objet entier dans lequel se situent toutes les étapes, et math:stageStructure pour l’espace présent à une seule étape. Ne la dirigez pas vers une math:FiltrationStage, qui est une cellule de la famille."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationAmbient|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:filtration-1 math:filtrationAmbient math:point-cloud-1 ."
 msgstr "math:filtration-1 math:filtrationAmbient math:point-cloud-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexKind|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the type of quantity over which the filtration threshold varies, such as a distance or a density. It names the kind of the index, not the threshold values the stages carry."
-msgstr "L’arête nomme le type de grandeur sur lequel varie le seuil de la filtration, par exemple une distance ou une densité. Elle nomme la nature de l’indice, non les valeurs de seuil que portent les étapes."
+msgid "Choose it for a one-parameter filtration, whose single threshold has a kind, and math:filtrationIndexPoset for a math:MultiparameterFiltration. Do not give it a threshold value; a threshold is the value of math:filtrationThreshold."
+msgstr "Choisissez-la pour une filtration à un paramètre, dont le seuil unique a une nature, et math:filtrationIndexPoset pour une math:MultiparameterFiltration. Ne lui donnez pas une valeur de seuil ; un seuil est la valeur de math:filtrationThreshold."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:filtration-1 math:filtrationIndexKind math:distance-dimension-1 ."
 msgstr "math:filtration-1 math:filtrationIndexKind math:distance-dimension-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexPoset|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the partially ordered parameter space by which a multiparameter filtration is indexed. Use it for a multiparameter filtration, whose stages carry multi-index tuples in place of a single threshold; a single-parameter filtration names its index kind instead."
-msgstr "L’arête nomme l’espace de paramètres partiellement ordonné par lequel une filtration multiparamétrique est indexée. À utiliser pour une filtration multiparamétrique, dont les étapes portent des tuples multi-indices à la place d’un seuil unique ; une filtration à un seul paramètre nomme plutôt sa nature d’indice."
+msgid "Choose it over math:filtrationIndexKind when stages are located by math:multiIndex vectors instead of one real threshold. Do not give it a math:Dimension; that is the value of math:filtrationIndexKind."
+msgstr "Choisissez-la plutôt que math:filtrationIndexKind lorsque les étapes sont repérées par des vecteurs math:multiIndex au lieu d’un seul seuil réel. Ne lui donnez pas une math:Dimension ; c’est la valeur de math:filtrationIndexKind."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexPoset|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:multiparameter-filtration-1 math:filtrationIndexPoset math:scale-density-grid-1 ."
 msgstr "math:multiparameter-filtration-1 math:filtrationIndexPoset math:scale-density-grid-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The law compares two stages of one filtration by the order of their thresholds. It relates no stages of different filtrations, even when their thresholds are comparable."
-msgstr "La loi compare deux étapes d’une même filtration selon l’ordre de leurs seuils. Elle ne relie aucune étape de filtrations différentes, même lorsque leurs seuils sont comparables."
+msgid "Use math:FiltrationStageCarrierConstraint to demand that each stage name its carrier, and this law to compare two carriers once named. Do not apply it to a math:MultiparameterFiltration, whose stages carry math:multiIndex tuples rather than thresholds."
+msgstr "Utilisez math:FiltrationStageCarrierConstraint pour exiger que chaque étape nomme son support, et cette loi pour comparer deux supports une fois nommés. Ne l’appliquez pas à une math:MultiparameterFiltration, dont les étapes portent des tuples math:multiIndex et non des seuils."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 , math:stage-2 . math:stage-1 math:filtrationThreshold math:threshold-1 . math:stage-2 math:filtrationThreshold math:threshold-2 ."

@@ -6935,7 +6935,7 @@ math:hasEntry
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:entryValue
-    skos:scopeNote "The edge gives the value of one matrix entry as an exact rational, never a decimal literal, and an entry has exactly one value. The position of the entry comes from its row and column edges, not from the value."@x-gmeow-english ;
+    skos:scopeNote "Choose it for the number stored at a position, and math:atRow with math:atColumn for the position itself. Do not put a row or column index here; an index is an xsd:nonNegativeInteger, not a math:RationalValue."@x-gmeow-english ;
     skos:example "math:g00 math:entryValue math:rational-one ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7274,7 +7274,7 @@ math:EmbeddingDimension
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:embeddingSource
-    skos:scopeNote "The edge names what is embedded, such as a graph, a corpus or a set of entities, and an embedding must name at least one. It does not name the latent space the embedding maps into."@x-gmeow-english ;
+    skos:scopeNote "Choose it for the input an embedding starts from, and math:targetSpace for the space where the vectors end up. Do not record the target space here, even when the source is itself a math:LatentSpace, since the target space is the value of math:targetSpace."@x-gmeow-english ;
     skos:example "math:embedding-1 math:embeddingSource math:knowledge-graph-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7299,7 +7299,7 @@ math:embeddingFunction
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:embeddingModel
-    skos:scopeNote "The edge names the learned model that produced an embedding, and an embedding must name at least one. It names the producer, not the function that maps source elements to vectors."@x-gmeow-english ;
+    skos:scopeNote "Choose it for the trained artefact behind an embedding, and math:embeddingFunction for the map taking each source element to its vector. Do not point it at a math:LatentSpace, which belongs on math:targetSpace."@x-gmeow-english ;
     skos:example "math:embedding-1 math:embeddingModel math:learned-model-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7485,7 +7485,7 @@ math:stageStructure
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:filtrationIndexKind
-    skos:scopeNote "The edge names the type of quantity over which the filtration threshold varies, such as a distance or a density. It names the kind of the index, not the threshold values the stages carry."@x-gmeow-english ;
+    skos:scopeNote "Choose it for a one-parameter filtration, whose single threshold has a kind, and math:filtrationIndexPoset for a math:MultiparameterFiltration. Do not give it a threshold value; a threshold is the value of math:filtrationThreshold."@x-gmeow-english ;
     skos:example "math:filtration-1 math:filtrationIndexKind math:distance-dimension-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7494,7 +7494,7 @@ math:filtrationIndexKind
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:filtrationAmbient
-    skos:scopeNote "The edge names the object the filtration is defined on, not one of its stages. A stage is a substructure of this object, so the object is the space the filtration filters."@x-gmeow-english ;
+    skos:scopeNote "Choose it for the whole object that every stage lies inside, and math:stageStructure for the space present at a single stage. Do not point it at a math:FiltrationStage, which is one cell of the family."@x-gmeow-english ;
     skos:example "math:filtration-1 math:filtrationAmbient math:point-cloud-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7568,7 +7568,7 @@ math:thresholdOrderRel
 # --- Law: scalar filtration monotonicity of point sets --------------------- #
 
 math:filtrationMonotonicityLaw
-    skos:scopeNote "The law compares two stages of one filtration by the order of their thresholds. It relates no stages of different filtrations, even when their thresholds are comparable."@x-gmeow-english ;
+    skos:scopeNote "Use math:FiltrationStageCarrierConstraint to demand that each stage name its carrier, and this law to compare two carriers once named. Do not apply it to a math:MultiparameterFiltration, whose stages carry math:multiIndex tuples rather than thresholds."@x-gmeow-english ;
     skos:example "math:filtration-1 math:hasFiltrationStage math:stage-1 , math:stage-2 . math:stage-1 math:filtrationThreshold math:threshold-1 . math:stage-2 math:filtrationThreshold math:threshold-2 ."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -9069,7 +9069,7 @@ math:roleInTheory
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:externalWarrant
-    skos:scopeNote "The edge is the alternative to a proof: it names the attested basis that warrants a theorem claim the module does not prove itself. A theorem claim with a theory context but neither a proof nor a warrant is an ungrounded theorem claim."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:provesStatement when the basis is a citation with no math:proofStep records in the graph, since it attaches to the statement while math:provesStatement attaches to the math:Proof. Do not use it to name a theory, which belongs on math:roleInTheory."@x-gmeow-english ;
     skos:example "math:bottleneckStabilityTheorem math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -12192,7 +12192,7 @@ math:CliffordExtension
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:FaithfulRepresentation
-    skos:scopeNote "The class is for a group representation whose kernel is trivial, so it is injective on group elements. A representation with a nontrivial kernel represents a quotient of the group rather than the group itself, and is not in this class."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:GroupRepresentation only when injectivity is shown by independent evidence, and keep math:GroupRepresentation while injectivity is unproven. Do not use it for a bare math:Homomorphism, since a representation targets linear maps."@x-gmeow-english ;
     skos:example "math:representation-1 a math:FaithfulRepresentation ."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:GroupRepresentation ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -12201,7 +12201,7 @@ math:FaithfulRepresentation
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:EquivariantMap
-    skos:scopeNote "The class is for a morphism whose commutation with declared group actions is part of what it is. The actions are named through the equivariant-under edge, and a map that commutes only under an undeclared action is not one."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:Morphism only when the map names its group action through math:equivariantUnder, and keep math:Morphism for a map whose action is left unnamed. Do not type a math:GroupRepresentation as one; a representation is the subject of math:equivariantMap, not a map."@x-gmeow-english ;
     skos:example "math:equivariant-map-1 a math:EquivariantMap ."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:Morphism ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -12333,7 +12333,7 @@ math:sourceMetricSpace
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:filterFunction
-    skos:scopeNote "The edge names the one function on the source whose codomain is the one the cover is taken of. A Mapper construction names exactly one, and the cover is pulled back through it."@x-gmeow-english ;
+    skos:scopeNote "Choose it for the function that sends the data to a range, and math:coverScheme for the family of sets covering that range. Do not give it a math:Cover; that is the value of math:coverScheme."@x-gmeow-english ;
     skos:example "math:mapper-1 math:filterFunction math:height-function-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "filter function"@x-gmeow-english ;
@@ -12462,7 +12462,7 @@ math:hodgeBoundaryOperator
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:exactComponent
-    skos:scopeNote "The edge names the exact part of a Hodge decomposition, and a decomposition names exactly one. It is the part of the signal in the image of the boundary or coboundary operator, not the whole signal."@x-gmeow-english ;
+    skos:scopeNote "Choose it for the part that the operator itself produces, and math:coexactComponent for the part that its adjoint produces. Do not use it for the harmonic part, which is math:harmonicComponent."@x-gmeow-english ;
     skos:example "math:hodge-decomposition-1 math:exactComponent math:exact-part-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "exact component"@x-gmeow-english ;
@@ -12493,7 +12493,7 @@ math:reconstructionResidual
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:exactCoexactInnerProduct
-    skos:scopeNote "The edge carries the inner product of the exact and coexact components as an exact rational, and a Hodge decomposition names exactly one. Because the components are orthogonal it is the exact pair 0/1, not a floating-point value near zero."@x-gmeow-english ;
+    skos:scopeNote "Choose it for the pairing of the exact part with the coexact part, and math:exactHarmonicInnerProduct when the second part is the harmonic one. Do not point it at a component individual; its value is a math:RationalValue, not a math:ExactComponent."@x-gmeow-english ;
     skos:example "math:hodge-decomposition-1 math:exactCoexactInnerProduct math:rational-zero-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "exact–coexact inner product"@x-gmeow-english ;
@@ -12501,7 +12501,7 @@ math:exactCoexactInnerProduct
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:exactHarmonicInnerProduct
-    skos:scopeNote "The edge carries the inner product of the exact and harmonic components as an exact rational, and a Hodge decomposition names exactly one. Because the components are orthogonal it is the exact pair 0/1, not a floating-point value near zero."@x-gmeow-english ;
+    skos:scopeNote "Choose it when the first part paired is the exact one, and math:coexactHarmonicInnerProduct when the first part is the coexact one. Do not use it for pairing exact with coexact, which is math:exactCoexactInnerProduct."@x-gmeow-english ;
     skos:example "math:hodge-decomposition-1 math:exactHarmonicInnerProduct math:rational-zero-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "exact–harmonic inner product"@x-gmeow-english ;
@@ -12619,7 +12619,7 @@ math:imageTargetValue
 # --- Multiparameter / zigzag persistence relations --------------------------- #
 
 math:filtrationIndexPoset
-    skos:scopeNote "The edge names the partially ordered parameter space by which a multiparameter filtration is indexed. Use it for a multiparameter filtration, whose stages carry multi-index tuples in place of a single threshold; a single-parameter filtration names its index kind instead."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:filtrationIndexKind when stages are located by math:multiIndex vectors instead of one real threshold. Do not give it a math:Dimension; that is the value of math:filtrationIndexKind."@x-gmeow-english ;
     skos:example "math:multiparameter-filtration-1 math:filtrationIndexPoset math:scale-density-grid-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "filtration index poset"@x-gmeow-english ;
@@ -12882,7 +12882,7 @@ math:baseAlgebra
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:extendedAlgebra
-    skos:scopeNote "The edge names the Clifford algebra obtained after adjoining the declared generator, and a Clifford extension names exactly one. It is the algebra after the extension, not the algebra before it."@x-gmeow-english ;
+    skos:scopeNote "Choose it for the larger algebra, and math:baseAlgebra for the one being extended. Do not use it for the summand of a module decomposition, which is math:moduleExtensionSummand."@x-gmeow-english ;
     skos:example "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "extended algebra"@x-gmeow-english ;
@@ -12890,7 +12890,7 @@ math:extendedAlgebra
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:extensionGenerator
-    skos:scopeNote "The edge names the basis blade that a Clifford extension adjoins, with its grade and exact square. An extension names exactly one generator, and that generator is a basis blade, not an element of the base algebra."@x-gmeow-english ;
+    skos:scopeNote "Choose it for the blade being added, and math:extendedAlgebra for the algebra that results from adding it. Do not give it an algebra; an algebra is the value of math:baseAlgebra or math:extendedAlgebra."@x-gmeow-english ;
     skos:example "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "extension generator"@x-gmeow-english ;
@@ -12910,7 +12910,7 @@ math:representationMap
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:equivariantMap
-    skos:scopeNote "The edge names an explicit map that is proved, not assumed, to commute with the declared group actions. The actions themselves are named through the equivariant-under edge on that map."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:representationMap when the map must commute with a group action named on it through math:equivariantUnder, and keep math:representationMap for the morphism that realizes the representation. Do not give it a symmetry as its value, since that value belongs on math:equivariantUnder."@x-gmeow-english ;
     skos:example "math:representation-comparison-1 math:equivariantMap math:equivariant-map-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "equivariant map"@x-gmeow-english ;
@@ -12918,7 +12918,7 @@ math:equivariantMap
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:equivariantUnder
-    skos:scopeNote "The edge runs from an equivariant map to the group action or symmetry it commutes with. It records which action is meant, and it does not record that the commutation was proved."@x-gmeow-english ;
+    skos:scopeNote "Use it from the map to the symmetry, and math:equivariantMap from the representation or comparison record to the map. Do not write it from the symmetry to the map, since its subject is the map."@x-gmeow-english ;
     skos:example "math:equivariant-map-1 math:equivariantUnder math:rotation-action-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "equivariant under"@x-gmeow-english ;
@@ -17951,7 +17951,7 @@ math:unfDeclTarget a logic:Formula ; logic:relation math:normalizesTo ;
 # judgment call — mirroring how math:RiemannianSignatureConstraint's rieExists idiom
 # conjoins several existence atoms with the property they must jointly satisfy).
 math:FalseStructuralNormalizationClaimConstraint
-    skos:scopeNote "The constraint applies to a normalization declaration whose normalization strength is the structural-normalization individual. It fires when the source and target keys differ, or when either end has no key, so such a declaration cannot claim structural equivalence without matching keys."@x-gmeow-english ;
+    skos:scopeNote "Choose it for a declaration whose strength is math:structuralNormalization, and math:UnattributedNormalizationConstraint for a coarser strength. Do not cite it against a declaration that names no math:normalizationStrength, since its guard then does not match."@x-gmeow-english ;
     skos:example "math:normalization-declaration-1 a math:NormalizationDeclaration ; math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey 'k1' . math:target-1 math:structuralKey 'k2' ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "False structural-normalization claim constraint"@x-gmeow-english ;
@@ -18044,7 +18044,7 @@ math:uanPres a logic:Formula ; logic:relation logic:preservationKind ;
 # the guard math:extendedRealValue(?s, this) puts the slot value (this) in object position
 # so the projected twin targets sh:targetObjectsOf math:extendedRealValue.
 math:ExtendedRealValueConstraint
-    skos:scopeNote "The constraint applies to values of the signed extended-real edge, so a finite numeric value or one of the two poles is accepted. Text, NaN and floating infinities are rejected, and the poles are named as individuals, never written as floating-point infinities."@x-gmeow-english ;
+    skos:scopeNote "Choose it for a slot that carries a sign and may reach math:NegativeInfinity, and math:MeasureTotalMassValueConstraint for a total mass. Do not rely on it to reject a negative total mass, since it accepts finite numeric values of either sign."@x-gmeow-english ;
     skos:example "exf:field math:extendedRealValue math:PositiveInfinity ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "Signed extended-real value constraint"@x-gmeow-english ;
