@@ -28297,3 +28297,75 @@ msgstr "当限制像缺少其源值或目标值时引发该失效类。不指明
 msgctxt "https://blackcatinformatics.ca/math/IncompleteSheafSection|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a local section does not declare the stalk and restriction semantics it is a section of. A section needs its carrier sheaf and its section region, and the carrier sheaf needs its stalks and restriction maps."
 msgstr "当局部截面未声明其作为截面所依据的茎与限制语义时引发该失效类。截面需要其载体层与截面区域，而载体层需要其茎与限制映射。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteVectorSymbolicOperation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a vector-symbolic operation lacks a required frame component, such as the vector space it composes in, the basis that fixes its coordinates, or its operand vectors."
+msgstr "当向量符号运算缺少必需的框架组成部分时引发该失效类，例如其所合成于的向量空间、固定其坐标的基，或其操作数向量。"
+
+msgctxt "https://blackcatinformatics.ca/math/indefinite|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual names the indefinite case of definiteness: a quadratic form takes both positive and negative values. A Lorentzian metric is indefinite, and an indefinite form does not induce a norm."
+msgstr "该个体指明定性中的不定情形：二次形式同时取正值与负值。洛伦兹度量是不定的，而不定形式不诱导范数。"
+
+msgctxt "https://blackcatinformatics.ca/math/indefinite|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:metric-form-1 math:definiteness math:indefinite ."
+msgstr "math:metric-form-1 math:definiteness math:indefinite ."
+
+msgctxt "https://blackcatinformatics.ca/math/inducedByForm|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the symmetric bilinear form that induces a norm. The form must be positive-definite for the norm to be well-defined, so a form that is not positive-definite gives no norm."
+msgstr "该属性指明诱导范数的对称双线性形式。该形式必须为正定，范数才有良好定义，因此非正定的形式不给出范数。"
+
+msgctxt "https://blackcatinformatics.ca/math/inducedByForm|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:norm-1 math:inducedByForm math:intensity-form-1 ."
+msgstr "math:norm-1 math:inducedByForm math:intensity-form-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/inducedByNorm|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the norm that induces the metric of a distance. The distance is the norm of a difference, so the norm-induced metric is the distance function of the length structure."
+msgstr "该属性指明诱导距离度量的范数。距离即差之范数，因此由范数诱导的度量就是长度结构的距离函数。"
+
+msgctxt "https://blackcatinformatics.ca/math/inducedByNorm|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:distance-1 math:inducedByNorm math:norm-1 ."
+msgstr "math:distance-1 math:inducedByNorm math:norm-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/informationBase|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the logarithm base used to compute a logarithmic information measure. A measure whose class requires a base must declare it explicitly."
+msgstr "该属性指明计算对数信息测度所用的对数底。类别要求底的测度必须显式声明其底。"
+
+msgctxt "https://blackcatinformatics.ca/math/informationBase|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:entropy-measure-1 math:informationBase math:base-two-1 ."
+msgstr "math:entropy-measure-1 math:informationBase math:base-two-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/informationUnit|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the information unit that gives the magnitude of a logarithmic information measure. The unit should correspond to the base used in the calculation."
+msgstr "该属性指明给出对数信息测度量值的信息单位。该单位应与计算中所用的底相对应。"
+
+msgctxt "https://blackcatinformatics.ca/math/informationUnit|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:entropy-measure-1 math:informationUnit math:bit-unit-1 ."
+msgstr "math:entropy-measure-1 math:informationUnit math:bit-unit-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/ingestCorrespondence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches an ingest run to the single correspondence node it carries, which is the point where the law of the lift is attached. Facts that are laws rather than facets live on that node."
+msgstr "该属性将一次摄入运行附加到其所携带的唯一对应节点上，即提升的定律附着之处。属于定律而非侧面的事实都存于该节点。"
+
+msgctxt "https://blackcatinformatics.ca/math/ingestCorrespondence|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:ingest-run-1 math:ingestCorrespondence math:correspondence-1 ."
+msgstr "math:ingest-run-1 math:ingestCorrespondence math:correspondence-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/IngestRun|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is an executed bridge run of the up-projection leg of a correspondence, which lifts an external artifact into the grounding layers. It is a subclass of activity, so one run is an occurrence and not the correspondence itself."
+msgstr "该类是对应关系上行投影段的一次已执行桥接运行，它把外部制品提升到奠基层。它是活动的子类，因此一次运行是一个出现，而非对应关系本身。"
+
+msgctxt "https://blackcatinformatics.ca/math/IngestRun|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:ingest-run-1 a math:IngestRun ."
+msgstr "math:ingest-run-1 a math:IngestRun ."
+
+msgctxt "https://blackcatinformatics.ca/math/IngestSourceHeldConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires the parse-source witness of every ingest run to hold its source, either verbatim through the retained source or by reference through the source digest. A witness that carries neither retains nothing."
+msgstr "该约束要求每次摄入运行的解析源见证保有其源，或逐字经由所保留的源，或经由源摘要引用。既无其一也无其二的见证不保留任何东西。"
+
+msgctxt "https://blackcatinformatics.ca/math/inIntervalRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the boundedness law, which scopes the bound to an interval and respects its endpoint inclusions. No data is asserted through the relation itself; the interval is declared as an interval individual."
+msgstr "该关系在有界性定律中用作公式关系，该定律将界限定于一个区间并遵循其端点的包含方式。关系本身不断言任何数据；区间以区间个体的形式声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/inIntervalRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:boundedness-atom-2 logic:relation math:inIntervalRel ."
+msgstr "math:boundedness-atom-2 logic:relation math:inIntervalRel ."

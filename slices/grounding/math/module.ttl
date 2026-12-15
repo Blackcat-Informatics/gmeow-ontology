@@ -6838,6 +6838,8 @@ math:positiveSemidefinite
     skos:definition "Positive-semidefinite: xᵀAx ≥ 0 for every x, with equality possible for some non-zero x. A math:CovarianceOperator is positive-semidefinite; it induces a seminorm, not a norm."@x-gmeow-english .
 
 math:indefinite
+    skos:scopeNote "The individual names the indefinite case of definiteness: a quadratic form takes both positive and negative values. A Lorentzian metric is indefinite, and an indefinite form does not induce a norm."@x-gmeow-english ;
+    skos:example "math:metric-form-1 math:definiteness math:indefinite ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DefinitenessKind ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "indefinite"@x-gmeow-english ;
@@ -6852,6 +6854,8 @@ math:negativeDefinite
 # --- Numeric-layer object properties ---------------------------------------- #
 
 math:inducedByForm
+    skos:scopeNote "The property names the symmetric bilinear form that induces a norm. The form must be positive-definite for the norm to be well-defined, so a form that is not positive-definite gives no norm."@x-gmeow-english ;
+    skos:example "math:norm-1 math:inducedByForm math:intensity-form-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "induced by form"@x-gmeow-english ;
@@ -6859,6 +6863,8 @@ math:inducedByForm
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:inducedByNorm
+    skos:scopeNote "The property names the norm that induces the metric of a distance. The distance is the norm of a difference, so the norm-induced metric is the distance function of the length structure."@x-gmeow-english ;
+    skos:example "math:distance-1 math:inducedByNorm math:norm-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "induced by norm"@x-gmeow-english ;
@@ -7964,6 +7970,8 @@ math:ApplicationOperatorCardinality
 # and hard-fails (math:UnliftableIngest) on anything it cannot lift.
 
 math:IngestRun
+    skos:scopeNote "The class is an executed bridge run of the up-projection leg of a correspondence, which lifts an external artifact into the grounding layers. It is a subclass of activity, so one run is an occurrence and not the correspondence itself."@x-gmeow-english ;
+    skos:example "math:ingest-run-1 a math:IngestRun ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf gmeow:Activity ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -8087,6 +8095,8 @@ math:annotationValue
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:ingestCorrespondence
+    skos:scopeNote "The property attaches an ingest run to the single correspondence node it carries, which is the point where the law of the lift is attached. Facts that are laws rather than facets live on that node."@x-gmeow-english ;
+    skos:example "math:ingest-run-1 math:ingestCorrespondence math:correspondence-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "ingest correspondence"@x-gmeow-english ;
@@ -9396,6 +9406,7 @@ math:IllFoundedProofDerivation
 # vacuously clean and only a present-but-empty neighbour is condemned.
 
 math:IngestSourceHeldConstraint
+    skos:scopeNote "The constraint requires the parse-source witness of every ingest run to hold its source, either verbatim through the retained source or by reference through the source digest. A witness that carries neither retains nothing."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Ingest-source held constraint"@x-gmeow-english ;
@@ -10048,6 +10059,8 @@ math:collinearRel
     skos:definition "The collinearity relation the non-affinity law quantifies over: collinear over the three graph points (x₁,y₁), (x₂,y₂), (x₃,y₃) holds exactly when they lie on one straight line. A six-argument HiLog relation individual (an uninterpreted geometric relation over plane points, never an invented arithmetic function) so the non-affinity law states that the three witnessing graph points are NOT collinear inside a negated logic:Formula atom."@x-gmeow-english .
 
 math:inIntervalRel
+    skos:scopeNote "The relation is used as a formula relation in the boundedness law, which scopes the bound to an interval and respects its endpoint inclusions. No data is asserted through the relation itself; the interval is declared as an interval individual."@x-gmeow-english ;
+    skos:example "math:boundedness-atom-2 logic:relation math:inIntervalRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "inInterval(x, I) ⟺ point x lies in interval I"@x-gmeow-english ;
@@ -12227,12 +12240,16 @@ math:referenceDistribution
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:informationBase
+    skos:scopeNote "The property names the logarithm base used to compute a logarithmic information measure. A measure whose class requires a base must declare it explicitly."@x-gmeow-english ;
+    skos:example "math:entropy-measure-1 math:informationBase math:base-two-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "information base"@x-gmeow-english ;
     skos:definition "Relates a logarithmic information measure to the math:LogarithmBase used to compute it. A measure whose class requires a base must declare it explicitly."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:informationUnit
+    skos:scopeNote "The property names the information unit that gives the magnitude of a logarithmic information measure. The unit should correspond to the base used in the calculation."@x-gmeow-english ;
+    skos:example "math:entropy-measure-1 math:informationUnit math:bit-unit-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "information unit"@x-gmeow-english ;
     skos:definition "Relates a logarithmic information measure to the declared math:InformationUnit for its magnitude. Choose the unit that corresponds to the base used in the calculation."@x-gmeow-english ;
@@ -12954,6 +12971,7 @@ math:IncompleteMapperConstruction
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteVectorSymbolicOperation
+    skos:scopeNote "The failure class is raised when a vector-symbolic operation lacks a required frame component, such as the vector space it composes in, the basis that fixes its coordinates, or its operand vectors."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Vector-Symbolic Operation"@x-gmeow-english ;

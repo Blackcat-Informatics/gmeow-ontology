@@ -28297,3 +28297,75 @@ msgstr "La classe d’échec est levée lorsqu’une image de restriction ne por
 msgctxt "https://blackcatinformatics.ca/math/IncompleteSheafSection|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a local section does not declare the stalk and restriction semantics it is a section of. A section needs its carrier sheaf and its section region, and the carrier sheaf needs its stalks and restriction maps."
 msgstr "La classe d’échec est levée lorsqu’une section locale ne déclare pas la sémantique des fibres et des applications de restriction dont elle est une section. Une section exige son faisceau porteur et sa région de section, et le faisceau porteur exige ses fibres et ses applications de restriction."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteVectorSymbolicOperation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a vector-symbolic operation lacks a required frame component, such as the vector space it composes in, the basis that fixes its coordinates, or its operand vectors."
+msgstr "La classe d’échec est levée lorsqu’une opération symbolique vectorielle ne porte pas une composante de cadre requise, comme l’espace vectoriel dans lequel elle se compose, la base qui fixe ses coordonnées ou ses vecteurs opérandes."
+
+msgctxt "https://blackcatinformatics.ca/math/indefinite|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual names the indefinite case of definiteness: a quadratic form takes both positive and negative values. A Lorentzian metric is indefinite, and an indefinite form does not induce a norm."
+msgstr "L’individu nomme le cas indéfini de la définitude : une forme quadratique prend à la fois des valeurs positives et négatives. Une métrique lorentzienne est indéfinie, et une forme indéfinie n’induit pas de norme."
+
+msgctxt "https://blackcatinformatics.ca/math/indefinite|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:metric-form-1 math:definiteness math:indefinite ."
+msgstr "math:metric-form-1 math:definiteness math:indefinite ."
+
+msgctxt "https://blackcatinformatics.ca/math/inducedByForm|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the symmetric bilinear form that induces a norm. The form must be positive-definite for the norm to be well-defined, so a form that is not positive-definite gives no norm."
+msgstr "La propriété nomme la forme bilinéaire symétrique qui induit une norme. La forme doit être définie positive pour que la norme soit bien définie ; une forme non définie positive ne donne donc aucune norme."
+
+msgctxt "https://blackcatinformatics.ca/math/inducedByForm|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:norm-1 math:inducedByForm math:intensity-form-1 ."
+msgstr "math:norm-1 math:inducedByForm math:intensity-form-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/inducedByNorm|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the norm that induces the metric of a distance. The distance is the norm of a difference, so the norm-induced metric is the distance function of the length structure."
+msgstr "La propriété nomme la norme qui induit la métrique d’une distance. La distance est la norme d’une différence ; la métrique induite par la norme est donc la fonction distance de la structure de longueur."
+
+msgctxt "https://blackcatinformatics.ca/math/inducedByNorm|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:distance-1 math:inducedByNorm math:norm-1 ."
+msgstr "math:distance-1 math:inducedByNorm math:norm-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/informationBase|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the logarithm base used to compute a logarithmic information measure. A measure whose class requires a base must declare it explicitly."
+msgstr "La propriété nomme la base du logarithme utilisée pour calculer une mesure d’information logarithmique. Une mesure dont la classe exige une base doit la déclarer explicitement."
+
+msgctxt "https://blackcatinformatics.ca/math/informationBase|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:entropy-measure-1 math:informationBase math:base-two-1 ."
+msgstr "math:entropy-measure-1 math:informationBase math:base-two-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/informationUnit|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the information unit that gives the magnitude of a logarithmic information measure. The unit should correspond to the base used in the calculation."
+msgstr "La propriété nomme l’unité d’information qui donne la magnitude d’une mesure d’information logarithmique. L’unité doit correspondre à la base utilisée dans le calcul."
+
+msgctxt "https://blackcatinformatics.ca/math/informationUnit|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:entropy-measure-1 math:informationUnit math:bit-unit-1 ."
+msgstr "math:entropy-measure-1 math:informationUnit math:bit-unit-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/ingestCorrespondence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches an ingest run to the single correspondence node it carries, which is the point where the law of the lift is attached. Facts that are laws rather than facets live on that node."
+msgstr "La propriété rattache une exécution d’ingestion au nœud de correspondance unique qu’elle porte, point où s’attache la loi de l’élévation. Les faits qui sont des lois plutôt que des facettes résident sur ce nœud."
+
+msgctxt "https://blackcatinformatics.ca/math/ingestCorrespondence|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:ingest-run-1 math:ingestCorrespondence math:correspondence-1 ."
+msgstr "math:ingest-run-1 math:ingestCorrespondence math:correspondence-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/IngestRun|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is an executed bridge run of the up-projection leg of a correspondence, which lifts an external artifact into the grounding layers. It is a subclass of activity, so one run is an occurrence and not the correspondence itself."
+msgstr "La classe est une exécution de pont du tronçon de projection ascendante d’une correspondance, qui élève un artefact externe vers les couches de fondement. C’est une sous-classe d’activité : une exécution est une occurrence et non la correspondance elle-même."
+
+msgctxt "https://blackcatinformatics.ca/math/IngestRun|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:ingest-run-1 a math:IngestRun ."
+msgstr "math:ingest-run-1 a math:IngestRun ."
+
+msgctxt "https://blackcatinformatics.ca/math/IngestSourceHeldConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires the parse-source witness of every ingest run to hold its source, either verbatim through the retained source or by reference through the source digest. A witness that carries neither retains nothing."
+msgstr "La contrainte exige que le témoin de source d’analyse de chaque exécution d’ingestion retienne sa source, soit textuellement par la source conservée, soit par référence au condensé de source. Un témoin qui ne porte ni l’un ni l’autre ne retient rien."
+
+msgctxt "https://blackcatinformatics.ca/math/inIntervalRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the boundedness law, which scopes the bound to an interval and respects its endpoint inclusions. No data is asserted through the relation itself; the interval is declared as an interval individual."
+msgstr "La relation sert de relation de formule dans la loi de bornitude, qui restreint la borne à un intervalle en respectant ses inclusions d’extrémités. Aucune donnée n’est affirmée par la relation elle-même ; l’intervalle se déclare comme individu intervalle."
+
+msgctxt "https://blackcatinformatics.ca/math/inIntervalRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:boundedness-atom-2 logic:relation math:inIntervalRel ."
+msgstr "math:boundedness-atom-2 logic:relation math:inIntervalRel ."
