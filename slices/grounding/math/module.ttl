@@ -3504,6 +3504,7 @@ math:IntegralDimensionCompositionConstraint
 # never a hand-authored SHACL/SPARQL shape.
 
 math:HomogeneousOperandDimensionedConstraint
+    skos:scopeNote "The constraint requires every homogeneous operand of a dimensional expression to carry a dimension itself. The operand need not be a quantity, so the quantity-scoped dimension restriction does not cover it; this constraint closes that gap."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Homogeneous operand carries a dimension"@x-gmeow-english ;
@@ -3515,6 +3516,7 @@ math:HomogeneousOperandDimensionedConstraint
     logic:integrity math:homogeneousOperandDimensionedLaw .
 
 math:homogeneousOperandDimensionedLaw
+    skos:scopeNote "The formula states that every homogeneous operand of any dimensional expression carries at least one dimension. The constraint that enforces it refers to this law, so the check is backed by the formula rather than by a flag."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "a homogeneous operand carries a dimension"@x-gmeow-english ;
@@ -5287,6 +5289,8 @@ math:SeparationAxiom
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:hausdorffSeparation
+    skos:scopeNote "The individual is the Hausdorff separation axiom, the separation a space must satisfy so that limits are unique. A space declares it through the separation-axiom property, and its defining law is the formula that says so."@x-gmeow-english ;
+    skos:example "math:hausdorff-space-1 math:separationAxiom math:hausdorffSeparation ."@x-gmeow-english ;
     a logic:NamedIndividual , math:SeparationAxiom ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Hausdorff (T2)"@x-gmeow-english ;
@@ -11458,6 +11462,8 @@ math:SheafLaplacian
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:HodgeLaplacian
+    skos:scopeNote "The class is the degree-wise operator formed from a boundary or coboundary and its adjoint. Its kernel is the harmonic component of the decomposition, so the Laplacian is the source of that component."@x-gmeow-english ;
+    skos:example "math:degree-one-laplacian-1 a math:HodgeLaplacian ."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:Operation ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Hodge Laplacian"@x-gmeow-english ;
@@ -11474,6 +11480,8 @@ math:CombinatorialLaplacian
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:HodgeDecomposition
+    skos:scopeNote "The class is an orthogonal decomposition of a chain, cochain or flow into exact, coexact and harmonic components. The harmonic part is uniquely determined, so this class is not an arbitrary direct sum of subspaces."@x-gmeow-english ;
+    skos:example "math:hodge-decomposition-1 a math:HodgeDecomposition ."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Hodge Decomposition"@x-gmeow-english ;
@@ -11537,6 +11545,8 @@ math:ParallelTransport
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:Holonomy
+    skos:scopeNote "The class is the parallel transport around a closed loop, the composite transport that returns to its starting fibre. Its deviation from the identity is the curvature witness, so use it for a loop that returns to its start, not for an open path."@x-gmeow-english ;
+    skos:example "math:loop-holonomy-1 a math:Holonomy ."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Holonomy"@x-gmeow-english ;
@@ -11597,6 +11607,8 @@ math:transportAlong
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:holonomyLoop
+    skos:scopeNote "The property names the closed loop that a holonomy runs around. Every holonomy names exactly one loop, and a holonomy with no loop measures nothing and is ill-formed."@x-gmeow-english ;
+    skos:example "math:loop-holonomy-1 math:holonomyLoop math:loop-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "holonomy loop"@x-gmeow-english ;
@@ -11604,6 +11616,8 @@ math:holonomyLoop
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:holonomyOf
+    skos:scopeNote "The property names the connection whose parallel transport a holonomy composes around its loop. Every holonomy names exactly one connection, because a holonomy without a connection has no transport rule to compose."@x-gmeow-english ;
+    skos:example "math:loop-holonomy-1 math:holonomyOf math:connection-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "holonomy of"@x-gmeow-english ;
@@ -11639,6 +11653,7 @@ math:IncompleteHolonomy
 # curvature statement over ALL loops is genuinely second-order and is recorded honestly, never
 # faked as a first-order logic:Formula.
 math:holonomyCurvatureBoundary
+    skos:scopeNote "The record is the loss-ledger boundary that backs the curvature of a connection. The path-ordered curvature is second-order, because certifying flatness quantifies over all loops, so the ledger keeps it as a boundary rather than as a first-order formula."@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "holonomy curvature: an honest recorded second-order boundary (no first-order formula)"@x-gmeow-english ;
     logic:expressivenessBoundary logic:SecondOrder ;
@@ -12350,6 +12365,8 @@ math:overSheaf
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hodgeBoundaryOperator
+    skos:scopeNote "The property gives the boundary operator of a Hodge decomposition. The exact/coexact split is defined relative to this operator, so a decomposition that omits it or types it wrongly is ill-formed."@x-gmeow-english ;
+    skos:example "math:hodge-decomposition-1 math:hodgeBoundaryOperator math:boundary-operator-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Hodge boundary operator"@x-gmeow-english ;
     skos:definition "Relates a Hodge decomposition to the boundary operator whose image is the exact component and whose adjoint's image is the coexact component. Domain math:HodgeDecomposition, range math:BoundaryOperator (stated in prose). The operator is constitutive of the decomposition — the exact/coexact split is defined relative to it; a decomposition whose boundary operator is omitted or wrongly typed is ill-formed (math:IncompleteHodgeDecomposition)."@x-gmeow-english ;

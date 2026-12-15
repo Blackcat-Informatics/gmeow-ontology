@@ -28021,3 +28021,71 @@ msgstr "该属性声明函数或函数分段在其有序定义域上的单调行
 msgctxt "https://blackcatinformatics.ca/math/hasPiece|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property attaches one piece to a piecewise function, one for each case of the split. A piecewise function needs at least one piece, and its pieces should together cover the declared domain."
 msgstr "该属性为分段函数附加一个分段，拆分的每种情形各对应一个。分段函数至少需要一个分段，其各分段合起来应覆盖所声明的定义域。"
+
+msgctxt "https://blackcatinformatics.ca/math/hausdorffSeparation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual is the Hausdorff separation axiom, the separation a space must satisfy so that limits are unique. A space declares it through the separation-axiom property, and its defining law is the formula that says so."
+msgstr "该个体是豪斯多夫分离公理，即空间为使极限唯一而必须满足的分离性。空间通过分离公理属性声明它，其定义律即表述该公理的公式。"
+
+msgctxt "https://blackcatinformatics.ca/math/hausdorffSeparation|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hausdorff-space-1 math:separationAxiom math:hausdorffSeparation ."
+msgstr "math:hausdorff-space-1 math:separationAxiom math:hausdorffSeparation ."
+
+msgctxt "https://blackcatinformatics.ca/math/hodgeBoundaryOperator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property gives the boundary operator of a Hodge decomposition. The exact/coexact split is defined relative to this operator, so a decomposition that omits it or types it wrongly is ill-formed."
+msgstr "该属性给出 Hodge 分解的边缘算子。恰当与余恰当的分离相对于该算子而定义，因此省略该算子或其类型有误的分解是不良构造的。"
+
+msgctxt "https://blackcatinformatics.ca/math/hodgeBoundaryOperator|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 math:hodgeBoundaryOperator math:boundary-operator-1 ."
+msgstr "math:hodge-decomposition-1 math:hodgeBoundaryOperator math:boundary-operator-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/HodgeDecomposition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is an orthogonal decomposition of a chain, cochain or flow into exact, coexact and harmonic components. The harmonic part is uniquely determined, so this class is not an arbitrary direct sum of subspaces."
+msgstr "该类是链、上链或流在恰当、余恰当与调和分量上的正交分解。调和部分被唯一确定，因此该类并非子空间的任意直和。"
+
+msgctxt "https://blackcatinformatics.ca/math/HodgeDecomposition|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 a math:HodgeDecomposition ."
+msgstr "math:hodge-decomposition-1 a math:HodgeDecomposition ."
+
+msgctxt "https://blackcatinformatics.ca/math/HodgeLaplacian|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is the degree-wise operator formed from a boundary or coboundary and its adjoint. Its kernel is the harmonic component of the decomposition, so the Laplacian is the source of that component."
+msgstr "该类是由边缘或上边缘及其伴随按次数构成的算子。其核即分解的调和分量，因此拉普拉斯算子是该分量的来源。"
+
+msgctxt "https://blackcatinformatics.ca/math/HodgeLaplacian|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:degree-one-laplacian-1 a math:HodgeLaplacian ."
+msgstr "math:degree-one-laplacian-1 a math:HodgeLaplacian ."
+
+msgctxt "https://blackcatinformatics.ca/math/Holonomy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is the parallel transport around a closed loop, the composite transport that returns to its starting fibre. Its deviation from the identity is the curvature witness, so use it for a loop that returns to its start, not for an open path."
+msgstr "该类是沿闭合回路的平行移动，即回到其出发纤维的复合移动。它与恒等变换的偏差即曲率见证，因此仅用于回到起点的回路，而非开路径。"
+
+msgctxt "https://blackcatinformatics.ca/math/Holonomy|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:loop-holonomy-1 a math:Holonomy ."
+msgstr "math:loop-holonomy-1 a math:Holonomy ."
+
+msgctxt "https://blackcatinformatics.ca/math/holonomyCurvatureBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The record is the loss-ledger boundary that backs the curvature of a connection. The path-ordered curvature is second-order, because certifying flatness quantifies over all loops, so the ledger keeps it as a boundary rather than as a first-order formula."
+msgstr "该记录是损失台账中支撑联络曲率的边界记录。路径排序曲率属于二阶，因为证明平坦性要对所有回路作量化，因此台账将其保留为边界，而非一阶公式。"
+
+msgctxt "https://blackcatinformatics.ca/math/holonomyLoop|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the closed loop that a holonomy runs around. Every holonomy names exactly one loop, and a holonomy with no loop measures nothing and is ill-formed."
+msgstr "该属性指明和乐所绕行的闭合回路。每个和乐恰好指明一个回路，而未指明回路的和乐不度量任何东西，属于不良构造。"
+
+msgctxt "https://blackcatinformatics.ca/math/holonomyLoop|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:loop-holonomy-1 math:holonomyLoop math:loop-1 ."
+msgstr "math:loop-holonomy-1 math:holonomyLoop math:loop-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/holonomyOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the connection whose parallel transport a holonomy composes around its loop. Every holonomy names exactly one connection, because a holonomy without a connection has no transport rule to compose."
+msgstr "该属性指明和乐沿其回路所复合的平行移动所属的联络。每个和乐恰好指明一个联络，因为没有联络的和乐不存在可复合的移动规则。"
+
+msgctxt "https://blackcatinformatics.ca/math/holonomyOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:loop-holonomy-1 math:holonomyOf math:connection-1 ."
+msgstr "math:loop-holonomy-1 math:holonomyOf math:connection-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/HomogeneousOperandDimensionedConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires every homogeneous operand of a dimensional expression to carry a dimension itself. The operand need not be a quantity, so the quantity-scoped dimension restriction does not cover it; this constraint closes that gap."
+msgstr "该约束要求量纲表达式的每个同量纲操作数自身都带有量纲。操作数不必是量，因此限于量的量纲限制并不涵盖它；本约束填补了这一缺口。"
+
+msgctxt "https://blackcatinformatics.ca/math/homogeneousOperandDimensionedLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The formula states that every homogeneous operand of any dimensional expression carries at least one dimension. The constraint that enforces it refers to this law, so the check is backed by the formula rather than by a flag."
+msgstr "该公式陈述任一量纲表达式的每个同量纲操作数至少带有一个量纲。执行它的约束引用此定律，因此该检验依据公式而非标记。"
