@@ -3978,6 +3978,8 @@ math:structuralNormalization
     skos:definition "The finest normalization strength: the source and target are the SAME operator applied to the SAME slot-indexed operands with the SAME binding structure, up to bound-variable renaming (α-equivalence) — decided directly by comparing the two expressions' math:structuralKey digests, requiring no attributed math:normalizationProcedure."@x-gmeow-english .
 
 math:commutativeNormalization
+    skos:scopeNote "The strength is one rung coarser than structural normalization. Two expressions agree at this strength when a commutative operator’s operands are compared as unordered, so a product in either order is the same here. The commutativity assumption is declared with the strength, never inferred."@x-gmeow-english ;
+    skos:example "math:commutativeNormalization a math:NormalizationStrength ."@x-gmeow-english ;
     a logic:NamedIndividual , math:NormalizationStrength ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "commutative normalization"@x-gmeow-english ;
@@ -3998,6 +4000,8 @@ math:semanticNormalization
     skos:definition "The coarsest normalization strength: the source and target denote the same value or truth under the domain's semantics even where no algebraic rewrite connects them syntactically (e.g. two closed forms proven equal by an external theorem). The strongest attribution obligation applies here — a semantic equivalence is a claim held by a vantage, never a lexical fact. Layered on top of algebraic equivalence (math:coarserNormalizationThan math:algebraicNormalization)."@x-gmeow-english .
 
 math:coarserNormalizationThan
+    skos:scopeNote "The edge points from a normalization strength to the strictly finer strength it is layered on top of. It orders the ladder and does not assert that the two strengths coincide on any expression."@x-gmeow-english ;
+    skos:example "math:commutativeNormalization math:coarserNormalizationThan math:structuralNormalization ."@x-gmeow-english ;
     a logic:ObjectProperty , logic:transitiveProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "coarser normalization than"@x-gmeow-english ;
@@ -4273,6 +4277,8 @@ math:compilesToLogicTerm
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:compilesToLogicFormula
+    skos:scopeNote "The edge is present only where the expression has a declared denotation kind of proposition. It names the logic formula the expression lowers to, and a truth-valued expression without it has not been compiled."@x-gmeow-english ;
+    skos:example "math:expression-1 math:compilesToLogicFormula math:formula-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "compiles to logic: formula"@x-gmeow-english ;
@@ -6152,6 +6158,8 @@ math:originalSpace
     skos:example "exf:radialCompactification math:originalSpace exf:halfLine ."@x-gmeow-english .
 
 math:compactifyingMap
+    skos:scopeNote "The edge names the embedding that takes the original space into the compactified one. The map is a coordinate map when it coordinatizes the space, and it is angle-preserving for a conformal compactification."@x-gmeow-english ;
+    skos:example "math:one-point-compactification-1 math:compactifyingMap math:embedding-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "compactifying map"@x-gmeow-english ;
@@ -6819,6 +6827,8 @@ math:hasComponent
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:componentValue
+    skos:scopeNote "The edge gives the exact rational at one index of a vector component. The value is a rational, never a decimal, so the component reproduces exactly."@x-gmeow-english ;
+    skos:example "math:component-1 math:componentValue math:rational-3-4 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "component value"@x-gmeow-english ;
@@ -9881,6 +9891,8 @@ math:affineCombinationRel
     skos:definition "The betweenness relation the non-affinity law quantifies over: affineCombination(z, x, y) holds exactly when z is a proper affine combination of x and y — a point strictly between them on the real line. A ternary HiLog relation individual (an uninterpreted geometric relation, never an invented arithmetic function) so the non-affinity law can witness a graph point over an interior point of a chord inside a logic:Formula atom."@x-gmeow-english .
 
 math:collinearRel
+    skos:scopeNote "The relation holds over three graph points exactly when they lie on one straight line. It is the relation the non-affinity law quantifies over, and it is not a property of any single point."@x-gmeow-english ;
+    skos:example "math:collinearRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "collinear(x₁, y₁, x₂, y₂, x₃, y₃) ⟺ the three plane points (x₁,y₁), (x₂,y₂), (x₃,y₃) are collinear"@x-gmeow-english ;
@@ -10601,6 +10613,8 @@ math:incidentToRel
     skos:definition "The HiLog reflection of math:incidentTo as a binary relation individual, so the square-zero law can predicate 'f is a codimension-1 face of c' inside a logic:Formula atom. The relation the boundary composition ∂∘∂ runs over. Reflects the existing math:incidentTo declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:cofaceRel
+    skos:scopeNote "The relation is the degree-raising reading of incidence, stated as a binary relation individual. It holds exactly when the cell lies one grade up and its boundary passes through the face, so it adds no second incidence record."@x-gmeow-english ;
+    skos:example "math:cofaceRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "coface(f,c) ⟺ c is a cell whose codimension-1 face is f"@x-gmeow-english ;
@@ -10616,6 +10630,8 @@ math:cancellingPairRel
     skos:definition "The involutive pairing the boundary-square-zero law derives: cancellingPair(b,b′) holds when b and b′ are the two distinct codimension-1 intermediate cells of one codimension-2 diamond (a shared coface c and shared far-face a) whose incidence-sign products are opposite, so their contributions to ∂∘∂ cancel. A binary HiLog relation individual over which the law states the fixed-point-free involution; no first-class asserted property is minted, because the pairing is a derived consequence of the incidence structure, not authored data."@x-gmeow-english .
 
 math:coCancellingPairRel
+    skos:scopeNote "The ternary relation individual reflects the coboundary dual of the cancelling pair. It is derived by the coboundary law and mints no stored property."@x-gmeow-english ;
+    skos:example "math:coCancellingPairRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "coCancellingPair(b,b′) ⟺ the two intermediate cofaces of a codim-2 co-diamond cancel"@x-gmeow-english ;
@@ -12075,6 +12091,8 @@ math:hasCoverElement
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:clusteringThreshold
+    skos:scopeNote "The value is the distance at which the single-linkage rule merges points, carried as an exact rational. A decimal would not reproduce the clustering bit for bit, so no decimal is accepted here."@x-gmeow-english ;
+    skos:example "math:clustering-rule-1 math:clusteringThreshold math:rational-1-2 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "clustering threshold"@x-gmeow-english ;
     skos:definition "Relates a math:ClusteringRule to the exact math:RationalValue of the distance threshold at which it merges points — the single-linkage cut-off carried as an exact numerator/denominator pair, never a decimal, so the clustering is reproducible. Domain math:ClusteringRule, range math:RationalValue (stated in prose)."@x-gmeow-english ;
@@ -12165,6 +12183,8 @@ math:exactComponent
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:coexactComponent
+    skos:scopeNote "The edge names the part of a Hodge decomposition that lies in the image of the adjoint operator. It is one component of the decomposition, and the other components are named by their own edges."@x-gmeow-english ;
+    skos:example "math:hodge-decomposition-1 math:coexactComponent math:coexact-part-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "coexact component"@x-gmeow-english ;
     skos:definition "Relates a Hodge decomposition to its coexact component — the part lying in the image of the adjoint boundary or coboundary operator. Domain math:HodgeDecomposition, range math:CoexactComponent (stated in prose)."@x-gmeow-english ;

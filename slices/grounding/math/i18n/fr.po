@@ -27001,3 +27001,83 @@ msgstr "La règle est déterministe et fait partie de l’identité de la constr
 msgctxt "https://blackcatinformatics.ca/math/clusteringRule|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:mapper-1 math:clusteringRule math:single-linkage-1 ."
 msgstr "math:mapper-1 math:clusteringRule math:single-linkage-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/clusteringThreshold|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is the distance at which the single-linkage rule merges points, carried as an exact rational. A decimal would not reproduce the clustering bit for bit, so no decimal is accepted here."
+msgstr "La valeur est la distance à laquelle la règle de liaison simple fusionne des points, portée comme un rationnel exact. Un décimal ne reproduirait pas le regroupement bit à bit ; aucun décimal n’est donc accepté ici."
+
+msgctxt "https://blackcatinformatics.ca/math/clusteringThreshold|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:clustering-rule-1 math:clusteringThreshold math:rational-1-2 ."
+msgstr "math:clustering-rule-1 math:clusteringThreshold math:rational-1-2 ."
+
+msgctxt "https://blackcatinformatics.ca/math/coarserNormalizationThan|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge points from a normalization strength to the strictly finer strength it is layered on top of. It orders the ladder and does not assert that the two strengths coincide on any expression."
+msgstr "L’arête va d’un niveau de normalisation vers le niveau strictement plus fin sur lequel il repose. Elle ordonne l’échelle et n’affirme pas que les deux niveaux coïncident sur une expression quelconque."
+
+msgctxt "https://blackcatinformatics.ca/math/coarserNormalizationThan|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:commutativeNormalization math:coarserNormalizationThan math:structuralNormalization ."
+msgstr "math:commutativeNormalization math:coarserNormalizationThan math:structuralNormalization ."
+
+msgctxt "https://blackcatinformatics.ca/math/coCancellingPairRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The ternary relation individual reflects the coboundary dual of the cancelling pair. It is derived by the coboundary law and mints no stored property."
+msgstr "L’individu de relation reflète le dual cobord de la paire annulante. Il est dérivé par la loi du cobord et ne crée aucune propriété stockée."
+
+msgctxt "https://blackcatinformatics.ca/math/coCancellingPairRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:coCancellingPairRel a logic:Type ."
+msgstr "math:coCancellingPairRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/coexactComponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the part of a Hodge decomposition that lies in the image of the adjoint operator. It is one component of the decomposition, and the other components are named by their own edges."
+msgstr "L’arête nomme la partie d’une décomposition de Hodge qui se trouve dans l’image de l’opérateur adjoint. C’est une composante de la décomposition ; les autres composantes sont nommées par leurs propres arêtes."
+
+msgctxt "https://blackcatinformatics.ca/math/coexactComponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 math:coexactComponent math:coexact-part-1 ."
+msgstr "math:hodge-decomposition-1 math:coexactComponent math:coexact-part-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/cofaceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is the degree-raising reading of incidence, stated as a binary relation individual. It holds exactly when the cell lies one grade up and its boundary passes through the face, so it adds no second incidence record."
+msgstr "La relation est la lecture à degré croissant de l’incidence, énoncée comme individu de relation binaire. Elle vaut exactement lorsque la cellule est d’un degré supérieur et que son bord passe par la face ; elle n’ajoute donc aucun second enregistrement d’incidence."
+
+msgctxt "https://blackcatinformatics.ca/math/cofaceRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:cofaceRel a logic:Type ."
+msgstr "math:cofaceRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/collinearRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation holds over three graph points exactly when they lie on one straight line. It is the relation the non-affinity law quantifies over, and it is not a property of any single point."
+msgstr "La relation vaut pour trois points du graphe exactement lorsqu’ils sont sur une même droite. C’est la relation sur laquelle quantifie la loi de non-affinité ; elle n’est la propriété d’aucun point isolé."
+
+msgctxt "https://blackcatinformatics.ca/math/collinearRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:collinearRel a logic:Type ."
+msgstr "math:collinearRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/commutativeNormalization|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The strength is one rung coarser than structural normalization. Two expressions agree at this strength when a commutative operator’s operands are compared as unordered, so a product in either order is the same here. The commutativity assumption is declared with the strength, never inferred."
+msgstr "Ce niveau est d’un cran plus grossier que la normalisation structurelle. Deux expressions concordent à ce niveau lorsque les opérandes d’un opérateur commutatif sont comparés sans ordre ; un produit dans l’un ou l’autre ordre est donc le même ici. L’hypothèse de commutativité est déclarée avec le niveau, jamais déduite."
+
+msgctxt "https://blackcatinformatics.ca/math/commutativeNormalization|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:commutativeNormalization a math:NormalizationStrength ."
+msgstr "math:commutativeNormalization a math:NormalizationStrength ."
+
+msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the embedding that takes the original space into the compactified one. The map is a coordinate map when it coordinatizes the space, and it is angle-preserving for a conformal compactification."
+msgstr "L’arête nomme le plongement qui envoie l’espace d’origine dans l’espace compactifié. L’application est une application de coordonnées lorsqu’elle paramètre l’espace, et elle préserve les angles pour une compactification conforme."
+
+msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:one-point-compactification-1 math:compactifyingMap math:embedding-1 ."
+msgstr "math:one-point-compactification-1 math:compactifyingMap math:embedding-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/compilesToLogicFormula|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge is present only where the expression has a declared denotation kind of proposition. It names the logic formula the expression lowers to, and a truth-valued expression without it has not been compiled."
+msgstr "L’arête n’est présente que lorsque l’expression a pour genre de dénotation déclaré une proposition. Elle nomme la formule logique vers laquelle l’expression s’abaisse ; une expression à valeur de vérité sans elle n’a pas été compilée."
+
+msgctxt "https://blackcatinformatics.ca/math/compilesToLogicFormula|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:expression-1 math:compilesToLogicFormula math:formula-1 ."
+msgstr "math:expression-1 math:compilesToLogicFormula math:formula-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/componentValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge gives the exact rational at one index of a vector component. The value is a rational, never a decimal, so the component reproduces exactly."
+msgstr "L’arête donne le rationnel exact à un indice d’une composante vectorielle. La valeur est un rationnel, jamais un décimal, de sorte que la composante se reproduit exactement."
+
+msgctxt "https://blackcatinformatics.ca/math/componentValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:component-1 math:componentValue math:rational-3-4 ."
+msgstr "math:component-1 math:componentValue math:rational-3-4 ."

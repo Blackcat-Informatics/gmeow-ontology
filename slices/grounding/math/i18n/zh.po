@@ -27001,3 +27001,83 @@ msgstr "该规则是确定性的，并且是 Mapper 构造身份的一部分。�
 msgctxt "https://blackcatinformatics.ca/math/clusteringRule|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:mapper-1 math:clusteringRule math:single-linkage-1 ."
 msgstr "math:mapper-1 math:clusteringRule math:single-linkage-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/clusteringThreshold|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is the distance at which the single-linkage rule merges points, carried as an exact rational. A decimal would not reproduce the clustering bit for bit, so no decimal is accepted here."
+msgstr "该值是单链接规则合并各点时所用的距离，以精确有理数表示。小数无法逐位复现聚类，因此此处不接受小数。"
+
+msgctxt "https://blackcatinformatics.ca/math/clusteringThreshold|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:clustering-rule-1 math:clusteringThreshold math:rational-1-2 ."
+msgstr "math:clustering-rule-1 math:clusteringThreshold math:rational-1-2 ."
+
+msgctxt "https://blackcatinformatics.ca/math/coarserNormalizationThan|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge points from a normalization strength to the strictly finer strength it is layered on top of. It orders the ladder and does not assert that the two strengths coincide on any expression."
+msgstr "该边由一个规范化强度指向其所叠加于其上的、严格更细的强度。它为阶梯排序，并不断言两种强度在任何表达式上一致。"
+
+msgctxt "https://blackcatinformatics.ca/math/coarserNormalizationThan|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:commutativeNormalization math:coarserNormalizationThan math:structuralNormalization ."
+msgstr "math:commutativeNormalization math:coarserNormalizationThan math:structuralNormalization ."
+
+msgctxt "https://blackcatinformatics.ca/math/coCancellingPairRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The ternary relation individual reflects the coboundary dual of the cancelling pair. It is derived by the coboundary law and mints no stored property."
+msgstr "该关系个体反映抵消对的上边界对偶。它由上边界定律推导，不新增任何存储属性。"
+
+msgctxt "https://blackcatinformatics.ca/math/coCancellingPairRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:coCancellingPairRel a logic:Type ."
+msgstr "math:coCancellingPairRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/coexactComponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the part of a Hodge decomposition that lies in the image of the adjoint operator. It is one component of the decomposition, and the other components are named by their own edges."
+msgstr "该边指明霍奇分解中位于伴随算子像内的部分。它是该分解的一个分量，其余分量由各自的边指明。"
+
+msgctxt "https://blackcatinformatics.ca/math/coexactComponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 math:coexactComponent math:coexact-part-1 ."
+msgstr "math:hodge-decomposition-1 math:coexactComponent math:coexact-part-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/cofaceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is the degree-raising reading of incidence, stated as a binary relation individual. It holds exactly when the cell lies one grade up and its boundary passes through the face, so it adds no second incidence record."
+msgstr "该关系是关联的升阶读法，以二元关系个体表示。当且仅当胞腔高一阶且其边界经过该面时成立，因此不增加第二条关联记录。"
+
+msgctxt "https://blackcatinformatics.ca/math/cofaceRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:cofaceRel a logic:Type ."
+msgstr "math:cofaceRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/collinearRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation holds over three graph points exactly when they lie on one straight line. It is the relation the non-affinity law quantifies over, and it is not a property of any single point."
+msgstr "该关系作用于图上三点，当且仅当三点位于同一直线上时成立。它是非仿射定律所量化的关系，并非任何单个点的属性。"
+
+msgctxt "https://blackcatinformatics.ca/math/collinearRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:collinearRel a logic:Type ."
+msgstr "math:collinearRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/commutativeNormalization|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The strength is one rung coarser than structural normalization. Two expressions agree at this strength when a commutative operator’s operands are compared as unordered, so a product in either order is the same here. The commutativity assumption is declared with the strength, never inferred."
+msgstr "该强度比结构规范化粗一级。当可交换算子的操作数被视为无序比较时，两表达式在此强度下一致，因此两种顺序的乘积在此视为相同。可交换性假设随该强度一同声明，绝不推断。"
+
+msgctxt "https://blackcatinformatics.ca/math/commutativeNormalization|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:commutativeNormalization a math:NormalizationStrength ."
+msgstr "math:commutativeNormalization a math:NormalizationStrength ."
+
+msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the embedding that takes the original space into the compactified one. The map is a coordinate map when it coordinatizes the space, and it is angle-preserving for a conformal compactification."
+msgstr "该边指明将原空间送入紧化空间的嵌入。当其对空间作坐标化时，该映射为坐标映射；对共形紧化而言，它保持角度。"
+
+msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:one-point-compactification-1 math:compactifyingMap math:embedding-1 ."
+msgstr "math:one-point-compactification-1 math:compactifyingMap math:embedding-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/compilesToLogicFormula|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge is present only where the expression has a declared denotation kind of proposition. It names the logic formula the expression lowers to, and a truth-valued expression without it has not been compiled."
+msgstr "仅当表达式声明的指称类型为命题时，该边才存在。它指明该表达式降级为的逻辑公式；缺少它的真值表达式尚未编译。"
+
+msgctxt "https://blackcatinformatics.ca/math/compilesToLogicFormula|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:expression-1 math:compilesToLogicFormula math:formula-1 ."
+msgstr "math:expression-1 math:compilesToLogicFormula math:formula-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/componentValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge gives the exact rational at one index of a vector component. The value is a rational, never a decimal, so the component reproduces exactly."
+msgstr "该边给出向量分量在某一索引处的精确有理数。取值为有理数，绝不是小数，因此该分量可精确复现。"
+
+msgctxt "https://blackcatinformatics.ca/math/componentValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:component-1 math:componentValue math:rational-3-4 ."
+msgstr "math:component-1 math:componentValue math:rational-3-4 ."
