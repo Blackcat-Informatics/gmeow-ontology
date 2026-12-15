@@ -366,6 +366,11 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
         destinations.push((row.rel_path, tree));
     }
 
+    // Check mode reads nothing back from the workspace except the print source: the
+    // `gmeow.typ` on disk must equal the one this render produced.
+    let pdf_rel = gmeow_pipeline::stages::distribution_catalog::distribution_row("pdf")
+        .map(|row| row.rel_path);
+
     let mut outputs = Vec::new();
     let mut reconciliation = DocsProjectionReport::default();
     for (base, tree) in destinations {
@@ -377,6 +382,9 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
             reconciliation.written += report.written;
             reconciliation.unchanged += report.unchanged;
             reconciliation.removed += report.removed;
+        } else if Some(base) == pdf_rel {
+            verify_tree_on_disk(&root.join(base), tree).map_err(fail)?;
+            reconciliation.produced += tree.len();
         } else {
             reconciliation.produced += tree.len();
         }
@@ -387,6 +395,34 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
         output_paths: outputs,
         reconciliation,
     })
+}
+
+/// Fail unless every file of `tree` exists under `dir` with exactly the rendered bytes.
+fn verify_tree_on_disk(
+    dir: &Path,
+    tree: &BTreeMap<String, Vec<u8>>,
+) -> Result<(), gmeow_errors::Diag> {
+    for (rel, bytes) in tree {
+        let path = dir.join(rel);
+        match std::fs::read(&path) {
+            Ok(on_disk) if on_disk == *bytes => {}
+            Ok(_) => {
+                return Err(error::sync(format!(
+                    "{} is stale against the rendered source; run `make check-sync \
+                     SYNC_MODE=update SYNC_OUTPUTS=docs`",
+                    path.display()
+                )));
+            }
+            Err(e) => {
+                return Err(error::sync(format!(
+                    "cannot read {} ({e}); run `make check-sync SYNC_MODE=update \
+                     SYNC_OUTPUTS=docs`",
+                    path.display()
+                )));
+            }
+        }
+    }
+    Ok(())
 }
 
 /// The rendered documentation trees `sync_docs` produced, keyed by distribution slug.

@@ -233,6 +233,15 @@ pub struct ConsoleAssembleArgs {
     out: PathBuf,
 }
 
+/// Arguments for [`Commands::DocsSeal`].
+#[derive(Debug, clap::Args)]
+#[group(id = "DocsSeal")]
+pub struct DocsSealArgs {
+    /// Verify the on-disk manifest against the finished trees instead of writing it.
+    #[arg(long = "check")]
+    check: bool,
+}
+
 /// Arguments for [`Commands::DocsPackage`].
 #[derive(Debug, clap::Args)]
 #[group(id = "DocsPackage")]
@@ -897,7 +906,7 @@ pub enum Commands {
     /// Content-address the materialized `dist/gmeow-docs/` trees (including the
     /// compiled `gmeow.pdf`) and write the DCAT release manifest over them.
     #[command(name = "docs-seal")]
-    DocsSeal,
+    DocsSeal(DocsSealArgs),
     /// Fold evidence into a signed GTS output with its mandatory ingestion companion.
     #[command(name = "release-bundle")]
     ReleaseBundle(ReleaseBundleArgs),
@@ -1341,7 +1350,7 @@ pub fn run() -> i32 {
             dev_project::console_assemble(&out)
         }
         Commands::DocsPackage(DocsPackageArgs { out }) => dev_docs_package::docs_package(&out),
-        Commands::DocsSeal => dev_docs_seal::docs_seal(),
+        Commands::DocsSeal(DocsSealArgs { check }) => dev_docs_seal::docs_seal(check),
         Commands::ReleaseBundle(ReleaseBundleArgs {
             out,
             sign_key,

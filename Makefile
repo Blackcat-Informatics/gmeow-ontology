@@ -267,7 +267,6 @@ help: ## Show the task plan.
 install: ## Bootstrap a clean clone source-first: build ONLY the producer, materialize generated/ via sync, then build the consumer CLIs that embed the bundle.
 	$(MAKE) producer-build
 	$(MAKE) check-sync SYNC_MODE=update SYNC_OUTPUTS=all
-	$(MAKE) docs-finish
 	$(MAKE) consumer-cli-build-materialized
 	$(MAKE) lsp-release
 
@@ -476,11 +475,16 @@ check-sync: ## The one pipeline producer: materialize (SYNC_MODE=update) or read
 		$(MAKE) build; \
 	fi
 	$(GMEOW_DEV) sync --mode $(SYNC_MODE) --outputs $(SYNC_OUTPUTS) --profile $(SYNC_PROFILE) $(if $(filter 1 true yes on,$(strip $(SYNC_VERBOSE))),--verbose,) $(if $(strip $(SYNC_TIMINGS_JSON)),--timings-json $(SYNC_TIMINGS_JSON),)
+	@# The docs scopes finish with the PDF compiler and the manifest seal, in the same mode:
+	@# update writes gmeow.pdf and the manifest, check fails on a stale or missing one.
+	@if [ "$(SYNC_OUTPUTS)" = "docs" ] || [ "$(SYNC_OUTPUTS)" = "all" ]; then \
+		$(MAKE) docs-finish SYNC_MODE=$(SYNC_MODE); \
+	fi
 
 .PHONY: docs-finish
-docs-finish: ## After a docs sync: compile gmeow.pdf from the synced gmeow.typ, then seal the docs release manifest over the finished trees.
-	cargo run --release --locked -p docs-print --bin docs-print-pdf -- dist/gmeow-docs/pdf/gmeow.typ generated/references/references.bib dist/gmeow-docs/pdf/gmeow.pdf
-	$(GMEOW_DEV) docs-seal
+docs-finish: ## After a docs sync: compile gmeow.pdf from the synced gmeow.typ, then seal the docs release manifest (SYNC_MODE=check verifies both instead of writing).
+	cargo run --release --locked -p docs-print --bin docs-print-pdf -- $(if $(filter update,$(SYNC_MODE)),,--check) dist/gmeow-docs/pdf/gmeow.typ generated/references/references.bib dist/gmeow-docs/pdf/gmeow.pdf
+	$(GMEOW_DEV) docs-seal $(if $(filter update,$(SYNC_MODE)),,--check)
 
 .PHONY: check-sync-prerequisite-test
 check-sync-prerequisite-test: ## Verify docs prerequisite failure propagation using inert producer stubs.
@@ -536,7 +540,6 @@ commit: ## Synchronize artifacts, stage generator-owned outputs, and commit.
 	@# read-only by default, and this lane needs it in update mode over every output
 	@# family, which a prerequisite edge cannot express.
 	$(MAKE) check-sync SYNC_MODE=update SYNC_OUTPUTS=all
-	$(MAKE) docs-finish
 	@scripts/commit-generated.sh
 
 normalize: ## Rewrite authored ontology sources into canonical serialization.
@@ -556,7 +559,6 @@ release: ## Materialize from source (update mode), native-reason, build, report,
 	# gate ("no carrier representative") on the absent tree. Every output family is
 	# materialized: a release ships the docs fanout and the runtime dist/ projections.
 	$(MAKE) check-sync SYNC_MODE=update SYNC_OUTPUTS=all SYNC_PROFILE=release
-	$(MAKE) docs-finish
 	$(GMEOW_DEV) reason --mode native --merge
 	$(MAKE) consumer-cli-build-materialized
 	$(GMEOW_DEV) build
@@ -608,7 +610,6 @@ release-publish: ## USER-driven publish of a verified signed bundle: content-add
 	$(MAKE) verify-release
 	$(MAKE) crossref
 	$(MAKE) check-sync SYNC_MODE=update SYNC_OUTPUTS=docs SYNC_PROFILE=release
-	$(MAKE) docs-finish
 	$(GMEOW_DEV) docs-package --out dist/gmeow-docs.tar
 	sha256sum "$(GTS_OUT)" "$(GTS_OUT).ingestion.cbor" > "$(GTS_OUT).sha256"
 	@echo "release bundle native content heads (BLAKE3):"

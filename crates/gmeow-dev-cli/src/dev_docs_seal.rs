@@ -31,9 +31,10 @@ const MANIFEST_FILE: &str = "docs-manifest.ttl";
 /// The compiled print document the `pdf` distribution must carry.
 const PDF_MEMBER: &str = "gmeow.pdf";
 
-/// `gmeow-dev docs-seal`.
-pub fn docs_seal() -> i32 {
-    match seal_at_root(&project_root()) {
+/// `gmeow-dev docs-seal [--check]`. With `check`, nothing is written: the manifest on
+/// disk must equal the one the finished trees produce.
+pub fn docs_seal(check: bool) -> i32 {
+    match seal_at_root(&project_root(), check) {
         Ok(path) => {
             println!("{path}");
             0
@@ -74,7 +75,7 @@ fn read_tree(dir: &Path) -> Result<BTreeMap<String, Vec<u8>>, Diag> {
     Ok(out)
 }
 
-fn seal_at_root(root: &Path) -> Result<String, Diag> {
+fn seal_at_root(root: &Path, check: bool) -> Result<String, Diag> {
     use gmeow_pipeline::stages::distribution_catalog::DISTRIBUTIONS;
 
     let mut trees: BTreeMap<&str, BTreeMap<String, Vec<u8>>> = BTreeMap::new();
@@ -112,6 +113,49 @@ fn seal_at_root(root: &Path) -> Result<String, Diag> {
         &gts_bytes,
     )?;
     let manifest = BTreeMap::from([(MANIFEST_FILE.to_string(), manifest_nt.into_bytes())]);
-    reconcile_docs_projection_tree(&root.join(MANIFEST_DIR_REL), &manifest)?;
+    let manifest_dir = root.join(MANIFEST_DIR_REL);
+    if check {
+        let on_disk = std::fs::read(manifest_dir.join(MANIFEST_FILE)).map_err(|e| {
+            error::sync(format!(
+                "cannot read {MANIFEST_DIR_REL}/{MANIFEST_FILE} ({e}); seal it with `make docs-finish`"
+            ))
+        })?;
+        if manifest.get(MANIFEST_FILE) != Some(&on_disk) {
+            return Err(error::sync(format!(
+                "{MANIFEST_DIR_REL}/{MANIFEST_FILE} is stale against the finished trees; \
+                 reseal it with `make docs-finish`"
+            )));
+        }
+    } else {
+        reconcile_docs_projection_tree(&manifest_dir, &manifest)?;
+    }
     Ok(format!("{MANIFEST_DIR_REL}/{MANIFEST_FILE}"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Check mode must fail on a `pdf` distribution that has its Typst source but no
+    /// compiled `gmeow.pdf`, before any manifest is compared: a manifest cannot vouch
+    /// for a release whose PDF is missing.
+    #[test]
+    fn seal_check_refuses_a_pdf_tree_without_the_compiled_pdf() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        for row in gmeow_pipeline::stages::distribution_catalog::DISTRIBUTIONS {
+            let dir = tmp.path().join(row.rel_path);
+            std::fs::create_dir_all(&dir).expect("mkdir distribution");
+            let member = if row.slug == "pdf" {
+                "gmeow.typ"
+            } else {
+                "index.html"
+            };
+            std::fs::write(dir.join(member), b"synthetic").expect("write member");
+        }
+        let error = seal_at_root(tmp.path(), true).expect_err("a PDF-less tree must not seal");
+        assert!(
+            error.to_string().contains(PDF_MEMBER),
+            "the refusal must name the missing PDF: {error}"
+        );
+    }
 }

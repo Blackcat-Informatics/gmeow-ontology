@@ -845,6 +845,7 @@ dependencies = [
  "insta",
  "purrdf",
  "purrdf-hash",
+ "tempfile",
  "typst",
  "typst-assets",
  "typst-pdf",
