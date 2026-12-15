@@ -26899,8 +26899,8 @@ msgid "Use math:hasBound for the magnitude ε itself and this property for the r
 msgstr "幅值 ε 本身用 math:hasBound，该界适用的区域用本属性。不要用它说明函数在何处有定义，那是 math:domain 的职责。"
 
 msgctxt "https://blackcatinformatics.ca/math/boundOnIntervalRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:inIntervalRel for whether a point lies in an interval, and this individual for whether a function’s bound applies there. Do not assert it on a function as a property."
-msgstr "判断某点是否属于某区间用 math:inIntervalRel，判断函数的界是否适用于该区间用本个体。不要把它当作属性断言在函数上。"
+msgid "Choose math:boundOnInterval to declare the bound, and this individual only inside a law that predicates the bound over an interval. Do not read an atom over an interval as evidence that a bound is declared; the declaration is math:boundOnInterval."
+msgstr "声明界值时选用 math:boundOnInterval；本个体仅用于在某个区间上陈述界值的法则之中。不要把区间上的原子式当作界值已被声明的证据，声明本身是 math:boundOnInterval。"
 
 msgctxt "https://blackcatinformatics.ca/math/boundOnIntervalRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:boundOnIntervalRel a logic:Type ."
@@ -26923,8 +26923,8 @@ msgid "math:calibration-1 math:calibrationEvidence math:lifetime-1 ."
 msgstr "math:calibration-1 math:calibrationEvidence math:lifetime-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/cancellingPairRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:coCancellingPairRel for pairs of cofaces under the coboundary law, and this individual for pairs of faces under the boundary law. Do not assert it between cells as a property; it is derived inside the law."
-msgstr "上边缘定律下的上面对用 math:coCancellingPairRel，边界定律下的面对用本个体。不要把它作为属性断言在胞腔之间；它在定律内部推导得出。"
+msgid "Use math:coCancellingPairRel for pairs of cofaces under the coboundary law, and this individual for pairs of faces under the boundary law. Do not cite it as evidence that boundaries compose to zero; the boundary law asserts that, and the relation only names the pairing."
+msgstr "对于上边缘律下的余面对，使用 math:coCancellingPairRel；对于边界律下的面对，使用本个体。不要把它当作边界平方为零的证据：该结论由法则陈述，本关系只为配对命名。"
 
 msgctxt "https://blackcatinformatics.ca/math/cancellingPairRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:cancellingPairRel a logic:Type ."
@@ -27007,8 +27007,8 @@ msgid "Use math:normalizationStrength when saying which strength a declaration i
 msgstr "说明某声明所处的规范化强度时用 math:normalizationStrength，比较两个强度时用本属性。不要用它连接声明或表达式，因为它的两端都是强度。"
 
 msgctxt "https://blackcatinformatics.ca/math/coCancellingPairRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:oppositeIncidenceProductRel for the sign test on one pair of paths, and this individual for the pairing of cofaces that passes it under the coboundary law. Do not apply it to pairs of faces, which the boundary law pairs instead."
-msgstr "对一对路径做符号检验用 math:oppositeIncidenceProductRel，通过该检验的上面配对在上边缘定律下用本个体。不要把它用于面对，面对由边界定律另行配对。"
+msgid "Choose math:cancellingPairRel for the pairing of intermediate cells under the boundary law, and this individual for the pairing of cofaces under the coboundary law. Do not use it for the sign test on one pair of paths, which is math:oppositeIncidenceProductRel."
+msgstr "边界律下中间胞腔的配对使用 math:cancellingPairRel；上边缘律下余面的配对使用本个体。不要把它用于一对路径的符号检验，那是 math:oppositeIncidenceProductRel 的职责。"
 
 msgctxt "https://blackcatinformatics.ca/math/coCancellingPairRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:coCancellingPairRel a logic:Type ."
@@ -27023,24 +27023,24 @@ msgid "math:hodge-decomposition-1 math:coexactComponent math:coexact-part-1 ."
 msgstr "math:hodge-decomposition-1 math:coexactComponent math:coexact-part-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/cofaceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:incidentTo to assert the face relation between cells, and this individual only to read it upward as a predicate inside a law. Do not assert it between cells as a property."
-msgstr "在胞腔之间断言面关系用 math:incidentTo，本个体只用作定律内向上读取该关系的谓词。不要把它作为属性断言在胞腔之间。"
+msgid "Use math:incidentTo for a cell’s own boundary, and this individual only for the upward step inside a coboundary law. Do not apply it to a boundary computation, where the face reading of math:incidentTo applies."
+msgstr "一个胞腔自身的边界使用 math:incidentTo；本个体仅用于上边缘律中的向上一步。不要把它用于边界计算，那里适用 math:incidentTo 的面读法。"
 
 msgctxt "https://blackcatinformatics.ca/math/cofaceRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:cofaceRel a logic:Type ."
 msgstr "math:cofaceRel a logic:Type ."
 
 msgctxt "https://blackcatinformatics.ca/math/collinearRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:affineCombinationRel when one point must lie strictly between two others, and this individual when only lying on one line matters. Do not apply it to points outside the plane, since its six arguments are coordinate pairs."
-msgstr "当一个点必须严格位于另外两点之间时用 math:affineCombinationRel，只关心是否共线时用本个体。不要把它用于平面之外的点，因为它的六个参数是坐标对。"
+msgid "Use math:affineCombinationRel when one point must lie strictly between two others, and this individual when only lying on one line matters. Do not record a non-collinearity as a stored negation of it, since a formula applies it under negation."
+msgstr "一点须严格位于另外两点之间时使用 math:affineCombinationRel；只关心是否位于同一直线上时使用本个体。不要把非共线性记录为它的存储否定，因为非仿射律是在否定之下应用它的。"
 
 msgctxt "https://blackcatinformatics.ca/math/collinearRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:collinearRel a logic:Type ."
 msgstr "math:collinearRel a logic:Type ."
 
 msgctxt "https://blackcatinformatics.ca/math/commutativeNormalization|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose it over math:structuralNormalization when the order of operands is immaterial, and choose math:algebraicNormalization once distributivity or ring identities are needed. Do not use it to equate two non-commutative applications."
-msgstr "当操作数顺序无关紧要时选它而非 math:structuralNormalization；一旦需要分配律或环恒等式，则选 math:algebraicNormalization。不要用它使两个非交换的应用相等。"
+msgid "Choose it over math:structuralNormalization when the order of operands is immaterial, and choose math:algebraicNormalization once distributivity or ring identities are needed. Do not use it for operators whose operand slots are ordered, such as a matrix product or a function application."
+msgstr "当操作数顺序无关紧要时，优先选用它而非 math:structuralNormalization；一旦需要分配律或环恒等式，改用 math:algebraicNormalization。不要用于操作数槽位有序的算子，例如矩阵乘积或函数应用。"
 
 msgctxt "https://blackcatinformatics.ca/math/commutativeNormalization|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:commutativeNormalization a math:NormalizationStrength ."
@@ -27067,8 +27067,8 @@ msgid "math:component-1 math:componentValue math:rational-3-4 ."
 msgstr "math:component-1 math:componentValue math:rational-3-4 ."
 
 msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:Theorem to type a stated result, and this individual only as the theory a persistence or stability result is held in. Do not use it as the theory of a result from another field, which needs its own theory individual."
-msgstr "给已陈述的结果标注类型用 math:Theorem，本个体只用作持续性或稳定性结果所处的理论。不要把它用作其他领域结果的理论，那需要另设理论个体。"
+msgid "Use math:MathematicalTheory for any theory other than persistence stability, and this individual only as the theory context in which math:bottleneckStabilityTheorem is typed. Do not use it as the theory of a result from algebraic topology that is not a persistence result."
+msgstr "除持续性稳定性之外的任何理论使用 math:MathematicalTheory；本个体仅作为 math:bottleneckStabilityTheorem 被类型化所处的理论语境。不要把它用作代数拓扑中非持续性结果的理论。"
 
 msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:bottleneckStabilityTheorem math:roleInTheory math:computationalTopologyTheory ."
@@ -27083,8 +27083,8 @@ msgid "math:tensor-graph-1 math:computationNode math:application-1 ."
 msgstr "math:tensor-graph-1 math:computationNode math:application-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose it over math:Compactification when the embedding preserves angles and a rescaling factor is named. Do not use it for an embedding that distorts angles; that stays a plain math:Compactification."
-msgstr "当嵌入保持角度且指明了重标度因子时，选它而非 math:Compactification。不要把它用于扭曲角度的嵌入；那仍是普通的 math:Compactification。"
+msgid "Choose math:Compactification for a closure that asserts no angle preservation, such as a one-point closure of a metric space. Do not read the conformal rescaling as a claim that the metric is flat; a rescaling changes curvature, so flatness needs its own statement."
+msgstr "对于不断言保角性的闭包（例如度量空间的单点闭包），使用 math:Compactification。不要把共形因子理解为度量是平坦的断言；重标度会改变曲率，平坦性需要单独陈述。"
 
 msgctxt "https://blackcatinformatics.ca/math/conformalFactor|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use math:metricTensor for the metric itself, and this property for the positive rescaling applied to it. Do not give the embedding here; math:compactifyingMap carries that."
@@ -27123,8 +27123,8 @@ msgid "math:connection-1 math:connectionOfSheaf math:cellular-sheaf-1 ."
 msgstr "math:connection-1 math:connectionOfSheaf math:cellular-sheaf-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/connectionOn|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:transportCochain for the cochain that records the transport, and this property for the base the connection sits on. Do not use it to name the transport itself."
-msgstr "记录移动的上链用 math:transportCochain，联络所依托的基用本属性。不要用它指明移动本身。"
+msgid "Prefer math:connectionOfSheaf when the base is a cellular sheaf, since that refinement records its restriction maps; keep this property for an atlas or bundle base. Do not use it to name the transport itself; math:transportCochain records it."
+msgstr "当底对象是胞腔层时优先使用 math:connectionOfSheaf，因为该细化记录了其限制映射；对于图册或丛底对象，保留使用本属性。不要用它来命名传输本身；传输由 math:transportCochain 记录。"
 
 msgctxt "https://blackcatinformatics.ca/math/connectionOn|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:connection-1 math:connectionOn math:cellular-sheaf-1 ."
@@ -27203,16 +27203,16 @@ msgid "math:calibration-1 math:credenceDerivationKind math:persistenceDerivedCre
 msgstr "math:calibration-1 math:credenceDerivationKind math:persistenceDerivedCredence ."
 
 msgctxt "https://blackcatinformatics.ca/math/cycleOf|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:boundaryOf for a chain that bounds inside a complex, and this property for a chain closed there. Do not use it for a boundary, even though every boundary is also a cycle."
-msgstr "在复形内作为边界的链用 math:boundaryOf，在其中封闭的链用本属性。不要把它用于边界，尽管每个边界也是闭链。"
+msgid "Use math:boundaryOf for a chain that bounds inside a complex, and this property for a chain closed there. Do not infer from a chain’s cycle status that it is a boundary, since a cycle need not bound."
+msgstr "对于在复形内作为边界的链使用 math:boundaryOf，对于在该处闭合的链使用本属性。不要由链的闭链身份推断它是边界，因为闭链不一定是边界。"
 
 msgctxt "https://blackcatinformatics.ca/math/cycleOf|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:cycle-1 math:cycleOf math:chain-complex-1 ."
 msgstr "math:cycle-1 math:cycleOf math:chain-complex-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:projectionSource for the mathematical source being lowered, and this property for the mapping behind a confidence conversion. Do not use it to carry the converted number."
-msgstr "被降级的数学来源用 math:projectionSource，置信转换背后的映射用本属性。不要用它承载转换后的数值。"
+msgid "Choose math:projectsConfidenceAsProbability to record that a conversion happens, and this property to name the mapping on which it depends. Do not use it for a confidence kept as a confidence, since it applies only when the output is a probability."
+msgstr "记录发生了转换时使用 math:projectsConfidenceAsProbability，命名允许该转换的映射时使用本属性。不要用于仍以置信度表示的数值，因为它仅在输出为概率时适用。"
 
 msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."
@@ -27287,8 +27287,8 @@ msgid "math:expression-1 math:denotationKind math:denotesObject ."
 msgstr "math:expression-1 math:denotationKind math:denotesObject ."
 
 msgctxt "https://blackcatinformatics.ca/math/denotesOperator|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose it over math:denotesObject when the expression names the function or relation itself, not a value it takes at a point. Do not use it for an application of an operator to arguments, since that denotes an object."
-msgstr "当表达式指的是函数或关系本身而非其在某点的取值时，选它而非 math:denotesObject。不要把它用于算子作用于参数的应用表达式，因为那指称的是对象。"
+msgid "Choose it over math:denotesObject when the expression names the mapping itself, not a value taken at a point. Do not use it for a proposition built by applying a relation to arguments, which takes math:denotesProposition."
+msgstr "当表达式指明映射本身、而非在某点取得的值时，优先选用它而非 math:denotesObject。不要用于将关系作用于参数所构成的命题，此类应使用 math:denotesProposition。"
 
 msgctxt "https://blackcatinformatics.ca/math/denotesOperator|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:expression-2 math:denotationKind math:denotesOperator ."
@@ -27327,8 +27327,8 @@ msgid "math:proof-1 math:dependsOnAxiom math:axiom-1 ."
 msgstr "math:proof-1 math:dependsOnAxiom math:axiom-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/diesAt|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:bornAt for the threshold where a feature appears, and this property for the threshold where it vanishes. Do not put the birth threshold here."
-msgstr "特征出现处的阈值用 math:bornAt，特征消失处的阈值用本属性。不要把诞生阈值放在这里。"
+msgid "Use math:bornAt for the threshold where a feature appears, and this property for the threshold where it vanishes. Do not compute a persistence from the birth threshold and this property unless the death is finite, since an essential lifetime has none."
+msgstr "特征出现的阈值使用 math:bornAt，特征消失的阈值使用本属性。除非死亡阈值有限，否则不要由出生阈值与本属性计算持续性，因为本质寿命没有有限持续长度。"
 
 msgctxt "https://blackcatinformatics.ca/math/diesAt|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:lifetime-2 math:diesAt math:PositiveInfinity ."
@@ -27367,8 +27367,8 @@ msgid "math:dimensionEqualityRel rdfs:seeAlso math:commensurableWith ."
 msgstr "math:dimensionEqualityRel rdfs:seeAlso math:commensurableWith ."
 
 msgctxt "https://blackcatinformatics.ca/math/DimensionMismatch|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Raise math:DimensionalInhomogeneity when operands of an expression have unequal physical dimensions, and keep this class for counts such as manifold, chart, tangent or signature dimensions. Do not use it to report physical units."
-msgstr "当表达式的操作数具有不相等的物理量纲时，引发 math:DimensionalInhomogeneity；本类只用于流形、坐标图、切空间或惯性指数对等计数维数。不要用它报告物理单位。"
+msgid "Raise math:DimensionalInhomogeneity when operands of an expression have unequal physical dimensions, and keep this class for a dimension fixed by a declared geometric structure. Do not use it for two quantities of equal dimension that differ only in their units."
+msgstr "当表达式的操作数具有不同的物理量纲时抛出 math:DimensionalInhomogeneity；本类仅用于由已声明结构确定的几何维数。不要用于量纲相同、只在单位上不同的两个量。"
 
 msgctxt "https://blackcatinformatics.ca/math/DimensionMismatch|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # chart on a 2-manifold"
