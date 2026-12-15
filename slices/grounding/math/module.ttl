@@ -7206,6 +7206,8 @@ math:residualSubspace
 # --- Learning, embeddings, and latent spaces -------------------------------- #
 
 math:LearnedModel
+    skos:scopeNote "The class is a parameterized map fitted by solving an optimization problem. It is the trained artifact behind an embedding or a classifier, and an embedding names the model that produces it."@x-gmeow-english ;
+    skos:example "math:embedding-model-1 a math:LearnedModel ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7250,6 +7252,8 @@ math:KnowledgeGraphEmbedding
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:LatentSpace
+    skos:scopeNote "The class is the target vector space that an embedding maps into, and its coordinates are learned rather than given. Its dimensions are embedding dimensions."@x-gmeow-english ;
+    skos:example "math:latent-space-1 a math:LatentSpace ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:VectorSpace ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7318,6 +7322,8 @@ math:constraint
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:latentDimensionOf
+    skos:scopeNote "The property names the latent space that an embedding dimension is an axis of. The meaning of the dimension stays with the dimension itself, so the property records membership only."@x-gmeow-english ;
+    skos:example "math:latent-axis-1 math:latentDimensionOf math:latent-space-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "latent dimension of"@x-gmeow-english ;
@@ -9083,6 +9089,8 @@ math:Theorem
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:Lemma
+    skos:scopeNote "The class is a convenience projection of a mathematical statement whose role is lemma. It is a flat type for consumers that want one, and the statement role remains the canonical record of the role."@x-gmeow-english ;
+    skos:example "math:lemma-statement-1 a math:Lemma ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathematicalStatement ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -10014,6 +10022,8 @@ math:functionValueRel
     skos:definition "The function-application relation the analytic laws quantify over: functionValue(f, x, v) holds exactly when the function f takes the value v at the point x, i.e. f(x) = v. A ternary HiLog relation individual so the laws can name a function's value at a point inside a logic:Formula atom; no first-class asserted property is minted, because application value is a derived construction over the function's graph, not authored data."@x-gmeow-english .
 
 math:lessThanRel
+    skos:scopeNote "The relation is used as a formula relation in the monotonicity laws, which compare two domain points in the strict order. No data is asserted through the relation itself."@x-gmeow-english ;
+    skos:example "math:strictly-increasing-atom-1 logic:relation math:lessThanRel ."@x-gmeow-english ;
     a logic:Type , math:Operation ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "lessThan(x, y) ⟺ x < y"@x-gmeow-english ;
@@ -10028,6 +10038,8 @@ math:greaterThanRel
     skos:definition "The strict converse-order relation the monotonicity laws quantify over: greaterThan(x, y) holds exactly when x follows y in the real order. A binary HiLog relation individual so the laws can state that a strictly-decreasing function's values reverse the order inside a logic:Formula atom; no first-class asserted property is minted, because the real order is a derived construction, not authored data."@x-gmeow-english .
 
 math:lessOrEqualRel
+    skos:scopeNote "The relation is used as a formula relation in the non-decreasing and convexity laws, which compare two real numbers in the non-strict order. No data is asserted through the relation itself."@x-gmeow-english ;
+    skos:example "math:non-decreasing-atom-1 logic:relation math:lessOrEqualRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "lessOrEqual(x, y) ⟺ x ≤ y"@x-gmeow-english ;
@@ -11863,6 +11875,8 @@ math:logBaseTwo
     skos:definition "The base-2 logarithm convention: information measured in bits (shannons). The canonical base of Shannon entropy in digital contexts."@x-gmeow-english .
 
 math:logBaseE
+    skos:scopeNote "The individual is the natural-logarithm convention, which measures information in nats. It is the canonical base in analytic and statistical settings, where derivatives of the log-likelihood are simplest."@x-gmeow-english ;
+    skos:example "math:entropy-measure-2 math:informationBase math:logBaseE ."@x-gmeow-english ;
     a logic:NamedIndividual , math:LogarithmBase ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "logarithm base e"@x-gmeow-english ;
@@ -12656,6 +12670,8 @@ math:combinatorialLaplacianComplex
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:laplacianDegree
+    skos:scopeNote "The property names the degree of a combinatorial Laplacian, which is the grade of the cochains it acts on. The degree is the same grade whose kernel dimension is the Betti number of the complex."@x-gmeow-english ;
+    skos:example "math:degree-one-laplacian-1 math:laplacianDegree 1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Laplacian degree"@x-gmeow-english ;
     skos:definition "Relates a math:CombinatorialLaplacian to the math:NaturalNumber k that is its degree — the grade of the cochains it acts on, the same grade whose kernel dimension is the k-th math:BettiNumber of the complex. Domain math:CombinatorialLaplacian, range math:NaturalNumber (stated in prose). Distinct from math:cellDimension (the grade of a single math:Cell): this is the degree OF THE OPERATOR itself, fixing which two boundary operators — degree k and degree k+1 — it is assembled from. A combinatorial Laplacian whose degree is left implicit is ill-formed (math:IncompleteCombinatorialLaplacian)."@x-gmeow-english ;
@@ -12739,6 +12755,8 @@ math:hasAnticommutationWitness
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:leftGenerator
+    skos:scopeNote "The property names the generator that occurs on the left in the forward product of an anticommutation witness. The witness records one anticommutation law between two distinct generators."@x-gmeow-english ;
+    skos:example "math:witness-e1-e2 math:leftGenerator math:generator-e1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "left generator"@x-gmeow-english ;
     skos:definition "Relates a Clifford anticommutation witness to the generator occurring on the left in its forward product."@x-gmeow-english ;
@@ -18044,6 +18062,7 @@ math:erPole a logic:Formula ; logic:relation logic:termIn ;
 # finite and pole branches require matching existential witnesses, not a universal
 # per-value test.
 math:LimitResultOutcomeValueConstraint
+    skos:scopeNote "The constraint requires a limit result’s value to agree with its outcome. A finite convergence takes a finite value, and divergence to positive infinity takes the positive infinity pole."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "Limit-result outcome/value agreement constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;

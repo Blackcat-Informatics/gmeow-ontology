@@ -28433,3 +28433,79 @@ msgstr "该类是将图的节点与关系映射到潜在空间的嵌入，使图
 msgctxt "https://blackcatinformatics.ca/math/KnowledgeGraphEmbedding|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:kg-embedding-1 a math:KnowledgeGraphEmbedding ."
 msgstr "math:kg-embedding-1 a math:KnowledgeGraphEmbedding ."
+
+msgctxt "https://blackcatinformatics.ca/math/laplacianDegree|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the degree of a combinatorial Laplacian, which is the grade of the cochains it acts on. The degree is the same grade whose kernel dimension is the Betti number of the complex."
+msgstr "该属性指明组合拉普拉斯算子的次数，即其所作用上链的次数。该次数与其核维数即复形的贝蒂数所对应的次数相同。"
+
+msgctxt "https://blackcatinformatics.ca/math/laplacianDegree|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:degree-one-laplacian-1 math:laplacianDegree 1 ."
+msgstr "math:degree-one-laplacian-1 math:laplacianDegree 1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/latentDimensionOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the latent space that an embedding dimension is an axis of. The meaning of the dimension stays with the dimension itself, so the property records membership only."
+msgstr "该属性指明嵌入维度所属的潜在空间，该维度是其坐标轴。维度的含义仍归于维度本身，因此该属性只记录隶属关系。"
+
+msgctxt "https://blackcatinformatics.ca/math/latentDimensionOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:latent-axis-1 math:latentDimensionOf math:latent-space-1 ."
+msgstr "math:latent-axis-1 math:latentDimensionOf math:latent-space-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/LatentSpace|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is the target vector space that an embedding maps into, and its coordinates are learned rather than given. Its dimensions are embedding dimensions."
+msgstr "该类是嵌入所映入的目标向量空间，其坐标是习得的而非给定的。其维度即嵌入维度。"
+
+msgctxt "https://blackcatinformatics.ca/math/LatentSpace|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:latent-space-1 a math:LatentSpace ."
+msgstr "math:latent-space-1 a math:LatentSpace ."
+
+msgctxt "https://blackcatinformatics.ca/math/LearnedModel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is a parameterized map fitted by solving an optimization problem. It is the trained artifact behind an embedding or a classifier, and an embedding names the model that produces it."
+msgstr "该类是通过求解优化问题拟合得到的参数化映射。它是嵌入或分类器背后经训练的制品，而嵌入须指明产生它的模型。"
+
+msgctxt "https://blackcatinformatics.ca/math/LearnedModel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:embedding-model-1 a math:LearnedModel ."
+msgstr "math:embedding-model-1 a math:LearnedModel ."
+
+msgctxt "https://blackcatinformatics.ca/math/leftGenerator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the generator that occurs on the left in the forward product of an anticommutation witness. The witness records one anticommutation law between two distinct generators."
+msgstr "该属性指明反交换见证正向乘积中位于左侧的生成元。该见证记录两个不同生成元之间的一条反交换律。"
+
+msgctxt "https://blackcatinformatics.ca/math/leftGenerator|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:witness-e1-e2 math:leftGenerator math:generator-e1 ."
+msgstr "math:witness-e1-e2 math:leftGenerator math:generator-e1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/Lemma|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is a convenience projection of a mathematical statement whose role is lemma. It is a flat type for consumers that want one, and the statement role remains the canonical record of the role."
+msgstr "该类是数学陈述的便利投影，其角色为引理。它是供需要的使用者所用的扁平类型；陈述角色仍是该角色的规范记录。"
+
+msgctxt "https://blackcatinformatics.ca/math/Lemma|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:lemma-statement-1 a math:Lemma ."
+msgstr "math:lemma-statement-1 a math:Lemma ."
+
+msgctxt "https://blackcatinformatics.ca/math/lessOrEqualRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the non-decreasing and convexity laws, which compare two real numbers in the non-strict order. No data is asserted through the relation itself."
+msgstr "该关系在非递减律与凸性律中用作公式关系，这些定律在非严格序中比较两个实数。关系本身不断言任何数据。"
+
+msgctxt "https://blackcatinformatics.ca/math/lessOrEqualRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:non-decreasing-atom-1 logic:relation math:lessOrEqualRel ."
+msgstr "math:non-decreasing-atom-1 logic:relation math:lessOrEqualRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/lessThanRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the monotonicity laws, which compare two domain points in the strict order. No data is asserted through the relation itself."
+msgstr "该关系在单调性定律中用作公式关系，这些定律在严格序中比较定义域上的两个点。关系本身不断言任何数据。"
+
+msgctxt "https://blackcatinformatics.ca/math/lessThanRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:strictly-increasing-atom-1 logic:relation math:lessThanRel ."
+msgstr "math:strictly-increasing-atom-1 logic:relation math:lessThanRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/LimitResultOutcomeValueConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires a limit result’s value to agree with its outcome. A finite convergence takes a finite value, and divergence to positive infinity takes the positive infinity pole."
+msgstr "该约束要求极限结果的值与其结局相一致：有限收敛取有限值，发散至正无穷则取正无穷极点。"
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseE|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual is the natural-logarithm convention, which measures information in nats. It is the canonical base in analytic and statistical settings, where derivatives of the log-likelihood are simplest."
+msgstr "该个体是自然对数约定，以奈特度量信息。它是分析与统计语境中的规范底，在该语境中对数似然的导数最为简单。"
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseE|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:entropy-measure-2 math:informationBase math:logBaseE ."
+msgstr "math:entropy-measure-2 math:informationBase math:logBaseE ."

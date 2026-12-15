@@ -28433,3 +28433,79 @@ msgstr "La classe est un plongement qui envoie les nœuds et les relations d’u
 msgctxt "https://blackcatinformatics.ca/math/KnowledgeGraphEmbedding|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:kg-embedding-1 a math:KnowledgeGraphEmbedding ."
 msgstr "math:kg-embedding-1 a math:KnowledgeGraphEmbedding ."
+
+msgctxt "https://blackcatinformatics.ca/math/laplacianDegree|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the degree of a combinatorial Laplacian, which is the grade of the cochains it acts on. The degree is the same grade whose kernel dimension is the Betti number of the complex."
+msgstr "La propriété nomme le degré d’un laplacien combinatoire, c’est-à-dire le degré des cochaînes sur lesquelles il agit. Ce degré est celui dont la dimension du noyau est le nombre de Betti du complexe."
+
+msgctxt "https://blackcatinformatics.ca/math/laplacianDegree|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:degree-one-laplacian-1 math:laplacianDegree 1 ."
+msgstr "math:degree-one-laplacian-1 math:laplacianDegree 1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/latentDimensionOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the latent space that an embedding dimension is an axis of. The meaning of the dimension stays with the dimension itself, so the property records membership only."
+msgstr "La propriété nomme l’espace latent dont une dimension de plongement est un axe. Le sens de la dimension demeure attaché à la dimension elle-même ; la propriété n’enregistre donc que l’appartenance."
+
+msgctxt "https://blackcatinformatics.ca/math/latentDimensionOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:latent-axis-1 math:latentDimensionOf math:latent-space-1 ."
+msgstr "math:latent-axis-1 math:latentDimensionOf math:latent-space-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/LatentSpace|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is the target vector space that an embedding maps into, and its coordinates are learned rather than given. Its dimensions are embedding dimensions."
+msgstr "La classe est l’espace vectoriel cible dans lequel un plongement envoie, et ses coordonnées sont apprises plutôt que données. Ses dimensions sont des dimensions de plongement."
+
+msgctxt "https://blackcatinformatics.ca/math/LatentSpace|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:latent-space-1 a math:LatentSpace ."
+msgstr "math:latent-space-1 a math:LatentSpace ."
+
+msgctxt "https://blackcatinformatics.ca/math/LearnedModel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is a parameterized map fitted by solving an optimization problem. It is the trained artifact behind an embedding or a classifier, and an embedding names the model that produces it."
+msgstr "La classe est une application paramétrée ajustée en résolvant un problème d’optimisation. C’est l’artefact entraîné derrière un plongement ou un classifieur, et un plongement nomme le modèle qui le produit."
+
+msgctxt "https://blackcatinformatics.ca/math/LearnedModel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:embedding-model-1 a math:LearnedModel ."
+msgstr "math:embedding-model-1 a math:LearnedModel ."
+
+msgctxt "https://blackcatinformatics.ca/math/leftGenerator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the generator that occurs on the left in the forward product of an anticommutation witness. The witness records one anticommutation law between two distinct generators."
+msgstr "La propriété nomme le générateur qui apparaît à gauche dans le produit avant d’un témoin d’anticommutation. Le témoin enregistre une loi d’anticommutation entre deux générateurs distincts."
+
+msgctxt "https://blackcatinformatics.ca/math/leftGenerator|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:witness-e1-e2 math:leftGenerator math:generator-e1 ."
+msgstr "math:witness-e1-e2 math:leftGenerator math:generator-e1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/Lemma|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is a convenience projection of a mathematical statement whose role is lemma. It is a flat type for consumers that want one, and the statement role remains the canonical record of the role."
+msgstr "La classe est une projection de commodité d’un énoncé mathématique dont le rôle est celui de lemme. C’est un type plat pour les consommateurs qui en veulent un ; le rôle d’énoncé demeure l’enregistrement canonique du rôle."
+
+msgctxt "https://blackcatinformatics.ca/math/Lemma|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:lemma-statement-1 a math:Lemma ."
+msgstr "math:lemma-statement-1 a math:Lemma ."
+
+msgctxt "https://blackcatinformatics.ca/math/lessOrEqualRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the non-decreasing and convexity laws, which compare two real numbers in the non-strict order. No data is asserted through the relation itself."
+msgstr "La relation sert de relation de formule dans les lois de non-décroissance et de convexité, qui comparent deux réels dans l’ordre non strict. Aucune donnée n’est affirmée par la relation elle-même."
+
+msgctxt "https://blackcatinformatics.ca/math/lessOrEqualRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:non-decreasing-atom-1 logic:relation math:lessOrEqualRel ."
+msgstr "math:non-decreasing-atom-1 logic:relation math:lessOrEqualRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/lessThanRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the monotonicity laws, which compare two domain points in the strict order. No data is asserted through the relation itself."
+msgstr "La relation sert de relation de formule dans les lois de monotonie, qui comparent deux points du domaine dans l’ordre strict. Aucune donnée n’est affirmée par la relation elle-même."
+
+msgctxt "https://blackcatinformatics.ca/math/lessThanRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:strictly-increasing-atom-1 logic:relation math:lessThanRel ."
+msgstr "math:strictly-increasing-atom-1 logic:relation math:lessThanRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/LimitResultOutcomeValueConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires a limit result’s value to agree with its outcome. A finite convergence takes a finite value, and divergence to positive infinity takes the positive infinity pole."
+msgstr "La contrainte exige que la valeur d’un résultat de limite concorde avec son issue. Une convergence finie prend une valeur finie, et une divergence vers plus l’infini prend le pôle d’infini positif."
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseE|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual is the natural-logarithm convention, which measures information in nats. It is the canonical base in analytic and statistical settings, where derivatives of the log-likelihood are simplest."
+msgstr "L’individu est la convention du logarithme naturel, qui mesure l’information en nats. C’est la base canonique dans les contextes analytiques et statistiques, où les dérivées de la log-vraisemblance sont les plus simples."
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseE|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:entropy-measure-2 math:informationBase math:logBaseE ."
+msgstr "math:entropy-measure-2 math:informationBase math:logBaseE ."
