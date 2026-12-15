@@ -27968,7 +27968,7 @@ msgstr "math:cell-complex-1 math:hasLaplacian math:hodge-laplacian-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/hasMonotonicityRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The relation is used as a formula relation in the monotonicity laws, which predicate that a function declares a monotonicity kind. The kind is supplied as a constant, and no data is asserted through the relation itself."
-msgstr "该关系在单调性定律中用作公式关系，这些定律断言某函数声明了一种单调性类别。该类别以常量提供，关系本身不断言任何数据。"
+msgstr "该关系在单调性定律中用作公式关系，这些定律断言某函数声明了一种单调性种类。该种类以常量提供，关系本身不断言任何数据。"
 
 msgctxt "https://blackcatinformatics.ca/math/hasMonotonicityRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:monotonicity-atom-1 logic:relation math:hasMonotonicityRel ."
@@ -27979,8 +27979,8 @@ msgid "The property names a premise that a statement or a proof step draws on. I
 msgstr "该属性指明陈述或证明步骤所依据的前提。它是结论属性的对偶，一个步骤在得出结论之前可以列出多个前提。"
 
 msgctxt "https://blackcatinformatics.ca/math/hasPremise|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:proof-step-2 math:hasPremise math:lemma-statement-1 ."
-msgstr "math:proof-step-2 math:hasPremise math:lemma-statement-1 ."
+msgid "math:proof-step-3 math:hasPremise math:lemma-statement-1 ."
+msgstr "math:proof-step-3 math:hasPremise math:lemma-statement-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/hasQuadraticForm|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property attaches the quadratic form that governs the metric relation of a quadratic space or a Clifford algebra. Name the form here, because the algebra’s generator relations are defined relative to it."
@@ -28000,7 +28000,7 @@ msgstr "math:opinion-sheaf-1 math:hasSection math:local-section-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/hasStalk|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property attaches to a sheaf one of its local stalk objects. A stalk sits over one point or cell, so list one stalk for each place where the sheaf has local data."
-msgstr "该属性为层附加其局部茎对象之一。茎位于某一点或某一胞腔之上，因此层在每个带有局部数据的位置各列出一个茎。"
+msgstr "该属性为层附加其局部茎对象之一。茎位于某一点或某一胞腔之上，因此应为层带有局部数据的每个位置各列出一个茎。"
 
 msgctxt "https://blackcatinformatics.ca/math/hasStalk|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:opinion-sheaf-1 math:hasStalk math:node-stalk-1 ."
@@ -28008,7 +28008,7 @@ msgstr "math:opinion-sheaf-1 math:hasStalk math:node-stalk-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/hausdorffLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The formula states the Hausdorff separation axiom: any two distinct points have disjoint open neighbourhoods. A space references it through its structure preservation, so the axiom is checked against this law rather than asserted as a flag."
-msgstr "该公式陈述豪斯多夫分离公理：任意两个不同点都有不相交的开邻域。空间通过其结构保持来引用它，因此该公理是依据此定律检验的，而不是作为标记断言的。"
+msgstr "该公式陈述豪斯多夫分离公理：任意两个不同点都有不相交的开邻域。空间通过其结构保持来引用它，因此该主张由此定律所依据，而不是作为标记断言的。"
 
 msgctxt "https://blackcatinformatics.ca/math/hausdorffLaw|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:hausdorff-space-1 math:preservesStructure math:hausdorffLaw ."
@@ -28016,7 +28016,7 @@ msgstr "math:hausdorff-space-1 math:preservesStructure math:hausdorffLaw ."
 
 msgctxt "https://blackcatinformatics.ca/math/hasMonotonicity|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property declares the monotonic behaviour of a function or function piece over its ordered domain. The named kind carries the law that fixes its meaning, so a bare flag with no defining law is not enough."
-msgstr "该属性声明函数或函数分段在其有序定义域上的单调行为。所指明的类别带有确定其含义的定律，因此没有定义律的单纯标记并不足够。"
+msgstr "该属性声明函数或函数分段在其有序定义域上的单调行为。所指明的种类带有确定其含义的定律，因此没有定义律的单纯标记并不足够。"
 
 msgctxt "https://blackcatinformatics.ca/math/hasPiece|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property attaches one piece to a piecewise function, one for each case of the split. A piecewise function needs at least one piece, and its pieces should together cover the declared domain."

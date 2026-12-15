@@ -5641,7 +5641,7 @@ math:t1NotMemYBody a logic:Formula ; logic:relation math:membershipRel ;
 # space requires so limits are unique.
 
 math:hausdorffLaw
-    skos:scopeNote "The formula states the Hausdorff separation axiom: any two distinct points have disjoint open neighbourhoods. A space references it through its structure preservation, so the axiom is checked against this law rather than asserted as a flag."@x-gmeow-english ;
+    skos:scopeNote "The formula states the Hausdorff separation axiom: any two distinct points have disjoint open neighbourhoods. A space references it through its structure preservation, so the claim is backed by this law rather than asserted as a flag."@x-gmeow-english ;
     skos:example "math:hausdorff-space-1 math:preservesStructure math:hausdorffLaw ."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -8911,7 +8911,7 @@ math:proofStep
 
 math:hasPremise
     skos:scopeNote "The property names a premise that a statement or a proof step draws on. It is the companion of the conclusion property, and one step can list several premises before it reaches a conclusion."@x-gmeow-english ;
-    skos:example "math:proof-step-2 math:hasPremise math:lemma-statement-1 ."@x-gmeow-english ;
+    skos:example "math:proof-step-3 math:hasPremise math:lemma-statement-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has premise"@x-gmeow-english ;

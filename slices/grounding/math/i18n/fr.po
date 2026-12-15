@@ -27979,8 +27979,8 @@ msgid "The property names a premise that a statement or a proof step draws on. I
 msgstr "La propriété nomme une prémisse sur laquelle s’appuie un énoncé ou une étape de preuve. Elle est la propriété compagne de la propriété de conclusion, et une étape peut énumérer plusieurs prémisses avant d’atteindre une conclusion."
 
 msgctxt "https://blackcatinformatics.ca/math/hasPremise|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:proof-step-2 math:hasPremise math:lemma-statement-1 ."
-msgstr "math:proof-step-2 math:hasPremise math:lemma-statement-1 ."
+msgid "math:proof-step-3 math:hasPremise math:lemma-statement-1 ."
+msgstr "math:proof-step-3 math:hasPremise math:lemma-statement-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/hasQuadraticForm|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property attaches the quadratic form that governs the metric relation of a quadratic space or a Clifford algebra. Name the form here, because the algebra’s generator relations are defined relative to it."
@@ -28008,7 +28008,7 @@ msgstr "math:opinion-sheaf-1 math:hasStalk math:node-stalk-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/hausdorffLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The formula states the Hausdorff separation axiom: any two distinct points have disjoint open neighbourhoods. A space references it through its structure preservation, so the axiom is checked against this law rather than asserted as a flag."
-msgstr "La formule énonce l’axiome de séparation de Hausdorff : deux points distincts quelconques ont des voisinages ouverts disjoints. Un espace s’y réfère par sa préservation de structure ; l’axiome est donc vérifié contre cette loi plutôt qu’affirmé comme drapeau."
+msgstr "La formule énonce l’axiome de séparation de Hausdorff : deux points distincts quelconques ont des voisinages ouverts disjoints. Un espace s’y réfère par sa préservation de structure ; l’affirmation est donc fondée sur cette loi plutôt que posée comme simple drapeau."
 
 msgctxt "https://blackcatinformatics.ca/math/hausdorffLaw|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:hausdorff-space-1 math:preservesStructure math:hausdorffLaw ."
@@ -28020,4 +28020,4 @@ msgstr "La propriété déclare le comportement monotone d’une fonction ou d�
 
 msgctxt "https://blackcatinformatics.ca/math/hasPiece|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property attaches one piece to a piecewise function, one for each case of the split. A piecewise function needs at least one piece, and its pieces should together cover the declared domain."
-msgstr "La propriété rattache un morceau à une fonction définie par morceaux, un pour chaque cas de la partition. Une telle fonction exige au moins un morceau, et ses morceaux doivent couvrir ensemble le domaine déclaré."
+msgstr "La propriété rattache un morceau à une fonction définie par morceaux, un pour chaque cas de la disjonction. Une telle fonction exige au moins un morceau, et ses morceaux devraient couvrir ensemble le domaine déclaré."
