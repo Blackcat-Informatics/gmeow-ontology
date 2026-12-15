@@ -1591,7 +1591,7 @@ math:image
 # --- Closed-form function properties (body, formal argument, parameters) ----- #
 
 math:definingExpression
-    skos:scopeNote "The edge applies to a closed-form function and gives it its body as a structured expression tree. A piecewise function takes its behaviour from its pieces instead, and a display string is not a body."@x-gmeow-english ;
+    skos:scopeNote "Use math:pieceExpression for the expression of one piece of a piecewise function, and this property for the body of a function specified by one formula. Do not use it on a piecewise function as a whole."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "defining expression"@x-gmeow-english ;
@@ -1734,7 +1734,7 @@ math:formalizes
     skos:definition "A bridge annotation from a math: grounding term to the gmeow: domain concept it formalizes, so the domain term's documentation can surface the formalization without the domain slice ever asserting a math: triple. Subject a math: term, object a gmeow: term, both stated in prose; an annotation property, never a reasoned axiom, so it carries no DL or EL profile weight."@x-gmeow-english .
 
 math:definingLaw
-    skos:scopeNote "The edge attaches a declared property concept to the formula that defines it, or to a recorded boundary where no formula can be written. It is declared on the concept, not on each instance of it."@x-gmeow-english ;
+    skos:scopeNote "Use math:formalizes to point from a grounding term to the domain concept it formalizes, and this annotation to point from a concept to the formula or boundary record that backs it. Do not use it as a general cross-reference between terms."@x-gmeow-english ;
     skos:example "math:convexity math:definingLaw math:convexityLaw ."@x-gmeow-english ;
     a logic:AnnotationProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -3334,7 +3334,7 @@ math:withRespectToRel
     skos:definition "The HiLog reflection of math:withRespectTo as a binary relation individual, so the integral-composition law can predicate over it inside a logic:Formula atom. Reflects the existing property (rdfs:seeAlso)."@x-gmeow-english .
 
 math:dimensionEqualityRel
-    skos:scopeNote "The relation holds between two dimensions, not between two quantities. Quantities are compared by commensurability, which carries the same equivalence at the quantity level."@x-gmeow-english ;
+    skos:scopeNote "Use math:commensurableWith to relate two measured values, and this individual to relate two dimensions inside a formula. Do not apply it to the values themselves."@x-gmeow-english ;
     skos:example "math:dimensionEqualityRel rdfs:seeAlso math:commensurableWith ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -3358,7 +3358,7 @@ math:dimensionProductRel
 # homogeneity branch, which raises math:DimensionalInhomogeneity on any violation.
 
 math:dimensionalHomogeneityLaw
-    skos:scopeNote "The law compares the dimensions of two homogeneous operands of one expression, never operands of different expressions. A law is a formula, and its executable form is the native gate."@x-gmeow-english ;
+    skos:scopeNote "Use math:DimensionalHomogeneityConstraint to enforce the invariant on stored data, and cite this formula only to state what must hold. Do not use it for integrals; math:integralDimensionCompositionLaw covers those."@x-gmeow-english ;
     skos:example "math:dimensionalHomogeneityLowering rdfs:seeAlso math:dimensionalHomogeneityLaw ."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -3446,7 +3446,7 @@ math:intCompCons a logic:Formula ; logic:relation math:dimensionProductRel ;
 # raises the typed failure math:DimensionalInhomogeneity.
 
 math:dimensionalHomogeneityLowering
-    skos:scopeNote "The record states that the native gate is the exact executable form of two dimension laws. It preserves them exactly, and it is a declaration about the gate, not a second statement of the laws."@x-gmeow-english ;
+    skos:scopeNote "Cite math:DimensionalHomogeneityConstraint for the rule that fails an operand set, and this record only for the preservation judgment of the native gate. Do not use it for agreement of geometric dimensions, which math:DimensionMismatch reports."@x-gmeow-english ;
     skos:example "math:dimensionalHomogeneityLowering logic:preservationKind logic:ExactPreservation ."@x-gmeow-english ;
     a gmeow:InformationObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -3468,7 +3468,7 @@ math:dimensionalHomogeneityLowering
 # sole executable enforcement (never a vacuous shape).
 
 math:DimensionalHomogeneityConstraint
-    skos:scopeNote "The constraint is enforced by the native reasoned-graph gate alone, because exact rational comparison lies outside the flat shape fragment. An operand with no dimension is caught by a separate constraint, not by this one."@x-gmeow-english ;
+    skos:scopeNote "Use math:HomogeneousOperandDimensionedConstraint for an operand whose dimension is missing, and this constraint for operands whose dimensions are present but differ. Do not use it for geometric dimensions; math:ChartDimensionMatchConstraint covers a chart."@x-gmeow-english ;
     skos:example "math:DimensionalHomogeneityConstraint logic:integrity math:dimensionalHomogeneityLaw ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -3743,7 +3743,7 @@ math:DenotationKind
 # --- Denotation-kind individuals (the five lowering targets) ---------------- #
 
 math:denotesObject
-    skos:scopeNote "The individual is the default kind of a computed value expression. It lowers through the term compilation edge, and the formula lowering applies only to the proposition kind."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:denotesProposition when the expression stands for a value and not a claim, and over math:denotesOperator when it is the value and not the function itself. Do not use it for an equation or an inequality."@x-gmeow-english ;
     skos:example "math:expression-1 math:denotationKind math:denotesObject ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DenotationKind ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -3751,7 +3751,7 @@ math:denotesObject
     skos:definition "The denotation kind of an expression standing for a mathematical object or value — a number, a limit, a definite integral, a tensor. It lowers to a logic: term through math:compilesToLogicTerm. The default kind of a computed value expression."@x-gmeow-english .
 
 math:denotesProposition
-    skos:scopeNote "An expression takes this kind through the denotation-kind edge when it is truth-valued, and the declaration comes before any lowering to a formula. An expression without it is never promoted to an assertion."@x-gmeow-english ;
+    skos:scopeNote "Prefer math:denotesObject for an expression standing for a value, such as a limit or an integral. Do not tag a limit or an integral with this kind merely because an inequality appears inside it."@x-gmeow-english ;
     skos:example "math:statement-1 math:denotationKind math:denotesProposition ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DenotationKind ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -3759,7 +3759,7 @@ math:denotesProposition
     skos:definition "The denotation kind of a truth-valued expression — an equation, an inequality, a convergence claim ∀ε∃δ. It lowers to a logic: formula through math:compilesToLogicFormula. A truth-valued expression does not become a logic: assertion until this kind and its lowering preservation are declared; silent promotion is forbidden (math:UndeclaredLogicLowering)."@x-gmeow-english .
 
 math:denotesType
-    skos:scopeNote "An expression takes this kind through the denotation-kind edge when it stands for a type or a sort rather than for a member of one. It lowers through the type compilation edge."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:denotesObject when the expression stands for a collection of values, such as a space of functions. Do not use it for a single element of such a space."@x-gmeow-english ;
     skos:example "math:function-space-1 math:denotationKind math:denotesType ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DenotationKind ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -3767,7 +3767,7 @@ math:denotesType
     skos:definition "The denotation kind of an expression standing for a type, class, or sort — a function space, a manifold's structure kind. It lowers to a logic: type through math:compilesToLogicType."@x-gmeow-english .
 
 math:denotesOperator
-    skos:scopeNote "An expression takes this kind through the denotation-kind edge. The term compilation edge and the formula compilation edge do not apply to it, since they apply to the object and proposition kinds."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:denotesObject when the expression names the function or relation itself, not a value it takes at a point. Do not use it for an application of an operator to arguments, since that denotes an object."@x-gmeow-english ;
     skos:example "math:expression-2 math:denotationKind math:denotesOperator ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DenotationKind ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -3775,7 +3775,7 @@ math:denotesOperator
     skos:definition "The denotation kind of an expression standing for a function, relation, or operator — the differentiation operator, a continuous map. It lowers to a logic: predicate or function symbol."@x-gmeow-english .
 
 math:denotesProof
-    skos:scopeNote "An expression takes this kind through the denotation-kind edge when it carries a proof term as structured content. Use it only for such an expression, not for prose that merely argues a result."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:denotesProposition when the expression is a derivation and not the statement it establishes. Do not use it to mark the claim that a proof supports."@x-gmeow-english ;
     skos:example "math:proof-term-1 math:denotationKind math:denotesProof ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DenotationKind ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -4027,7 +4027,7 @@ math:structuralNormalization
     skos:definition "The finest normalization strength: the source and target are the SAME operator applied to the SAME slot-indexed operands with the SAME binding structure, up to bound-variable renaming (α-equivalence) — decided directly by comparing the two expressions' math:structuralKey digests, requiring no attributed math:normalizationProcedure."@x-gmeow-english .
 
 math:commutativeNormalization
-    skos:scopeNote "The strength is one rung coarser than structural normalization. Two expressions agree at this strength when a commutative operator’s operands are compared as unordered, so a product in either order is the same here. The commutativity assumption is declared with the strength, never inferred."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:structuralNormalization when the order of operands is immaterial, and choose math:algebraicNormalization once distributivity or ring identities are needed. Do not use it to equate two non-commutative applications."@x-gmeow-english ;
     skos:example "math:commutativeNormalization a math:NormalizationStrength ."@x-gmeow-english ;
     a logic:NamedIndividual , math:NormalizationStrength ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -4049,7 +4049,7 @@ math:semanticNormalization
     skos:definition "The coarsest normalization strength: the source and target denote the same value or truth under the domain's semantics even where no algebraic rewrite connects them syntactically (e.g. two closed forms proven equal by an external theorem). The strongest attribution obligation applies here — a semantic equivalence is a claim held by a vantage, never a lexical fact. Layered on top of algebraic equivalence (math:coarserNormalizationThan math:algebraicNormalization)."@x-gmeow-english .
 
 math:coarserNormalizationThan
-    skos:scopeNote "The edge points from a normalization strength to the strictly finer strength it is layered on top of. It orders the ladder and does not assert that the two strengths coincide on any expression."@x-gmeow-english ;
+    skos:scopeNote "Use math:normalizationStrength when saying which strength a declaration is held at, and this property when comparing two strengths. Do not link declarations or expressions with it, since both ends are strengths."@x-gmeow-english ;
     a logic:ObjectProperty , logic:transitiveProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "coarser normalization than"@x-gmeow-english ;
@@ -4311,7 +4311,7 @@ math:variableOccurrence
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:denotationKind
-    skos:scopeNote "The edge records what a mathematical expression denotes when it enters reasoning, and the declared kind selects the lowering that applies. A truth-valued expression declares it before it is lowered to a formula."@x-gmeow-english ;
+    skos:scopeNote "Use math:expressionType for the mathematical type of an expression node, and this property for the role it plays once lowered into reasoning. Do not use it to record how faithful the lowering is; math:logicLoweringPreservation does that."@x-gmeow-english ;
     skos:example "math:statement-1 math:denotationKind math:denotesProposition ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -4327,7 +4327,7 @@ math:compilesToLogicTerm
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:compilesToLogicFormula
-    skos:scopeNote "The edge is present only where the expression has a declared denotation kind of proposition. It names the logic formula the expression lowers to, and a truth-valued expression without it has not been compiled."@x-gmeow-english ;
+    skos:scopeNote "Use math:compilesToLogicTerm for an expression that stands for a value, and this property for one that stands for a claim. Do not use it on an expression that denotes an object, even when it contains a comparison."@x-gmeow-english ;
     skos:example "math:expression-1 math:compilesToLogicFormula math:formula-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -5389,7 +5389,7 @@ math:nonEmptyRel
     skos:definition "The non-emptiness relation the connectedness law quantifies over: nonEmpty(U) holds exactly when ∃x ∈ U. A HiLog relation individual over which the law requires each half of a splitting to be inhabited; no first-class asserted property is minted, because non-emptiness is a derived construction over set membership, not authored data."@x-gmeow-english .
 
 math:coversSpaceRel
-    skos:scopeNote "The relation the connectedness law quantifies over: two sets cover the space when their union is the whole space. It is a ternary HiLog relation individual, so the law can predicate covering inside a formula."@x-gmeow-english ;
+    skos:scopeNote "Use math:supersetRel when one set contains another, and this relation when two sets together must fill the space. Do not use it for a cover by more than two sets, since it takes two sets and the space."@x-gmeow-english ;
     skos:example "math:coversSpaceRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -5405,7 +5405,7 @@ math:coversSpaceRel
 # and the SHACL gate requires math:isContinuous to be present.
 
 math:continuityLaw
-    skos:scopeNote "The law states that the preimage of every open set under a continuous map is open. It is a first-order formula over the map and the open sets, and it is the defining law of continuity."@x-gmeow-english ;
+    skos:scopeNote "Assert math:isContinuous on a map to claim continuity, and cite this law only for what that claim means. Do not apply it to continuity at a single point, since it speaks of whole preimages."@x-gmeow-english ;
     skos:example "math:ContinuousMap math:definingLaw math:continuityLaw ."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -5444,7 +5444,7 @@ math:continuityCons a logic:Formula ; logic:relation math:openSetRel ;
 # math:preservesStructure, and the SHACL gate requires math:isConnected to be present.
 
 math:connectednessLaw
-    skos:scopeNote "The law states that a connected space admits no separation into two disjoint non-empty open sets whose union is the space. It is a first-order formula over points and open sets."@x-gmeow-english ;
+    skos:scopeNote "Assert math:isConnected on a space to claim the property, and cite this law only for what that claim means. Do not use it for path-connectedness or any stronger notion."@x-gmeow-english ;
     skos:example "math:ConnectedSpace math:definingLaw math:connectednessLaw ."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -5528,7 +5528,7 @@ math:distinctPointsRel
     skos:definition "The distinctness relation the separation-axiom laws quantify over: distinct(x,y) holds exactly when the points x and y are not equal. A HiLog relation individual so the laws can require the two separated points to differ; no first-class asserted property is minted, and no logic: equality/inequality relation atom exists for first-order formula use (logic:distinctBody / logic:distinctnessRole are rule-guards, not formula atoms), so distinctness is a derived atom — equality is genuinely first-order here."@x-gmeow-english .
 
 math:closedSetRel
-    skos:scopeNote "The unary relation individual reflects closed-set membership. It lets the regularity and normality laws say that a set is closed, and it adds no second source for the closed-set type."@x-gmeow-english ;
+    skos:scopeNote "Prefer math:ClosedSet to classify a set in the graph, and use this individual only as a predicate within a law’s formula. Do not assert it between nodes as a property."@x-gmeow-english ;
     skos:example "math:closedSetRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -6007,7 +6007,7 @@ math:UnderspecifiedChart
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:DimensionMismatch
-    skos:scopeNote "The failure concerns geometric dimension, as of a chart, a tangent space or a metric signature, and not physical dimension. A physical dimension that differs between operands raises dimensional inhomogeneity instead."@x-gmeow-english ;
+    skos:scopeNote "Raise math:DimensionalInhomogeneity when operands of an expression have unequal physical dimensions, and keep this class for counts such as manifold, chart, tangent or signature dimensions. Do not use it to report physical units."@x-gmeow-english ;
     skos:example "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # chart on a 2-manifold"@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
@@ -6055,7 +6055,7 @@ math:hasChart
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:chartDomain
-    skos:scopeNote "The edge names the region a chart covers: an open subset, or the whole manifold for a global chart. A chart that names none is ill-formed."@x-gmeow-english ;
+    skos:scopeNote "Use math:targetCoordinateSpace for the coordinate side of a chart, and this property for the part of the manifold the chart spans. Do not point it at the coordinate space ℝⁿ or ℂⁿ."@x-gmeow-english ;
     skos:example "math:chart-1 math:chartDomain math:open-set-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -6064,7 +6064,7 @@ math:chartDomain
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:coordinateMap
-    skos:scopeNote "The edge names the homeomorphism that assigns coordinates to the points of a chart’s domain. Every chart names exactly one coordinate map."@x-gmeow-english ;
+    skos:scopeNote "Use math:transitionMap for the change of coordinates between two charts, and this property for the map belonging to one chart. Do not use it to relate two charts to each other."@x-gmeow-english ;
     skos:example "math:chart-1 math:coordinateMap math:coordinate-map-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -6188,7 +6188,7 @@ math:Compactification
     skos:example "exf:radialCompactification a math:Compactification ; math:originalSpace exf:halfLine ; math:compactifyingMap exf:phi ; math:compactifiedSpace exf:closedUnit ; math:boundaryAtInfinity exf:idealPoint ."@x-gmeow-english .
 
 math:ConformalCompactification
-    skos:scopeNote "A conformal compactification is a compactification whose compactifying map preserves angles. It always carries a conformal factor, so the rescaled metric is defined on the compactified space."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:Compactification when the embedding preserves angles and a rescaling factor is named. Do not use it for an embedding that distorts angles; that stays a plain math:Compactification."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:Compactification ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -6236,7 +6236,7 @@ math:originalSpace
     skos:example "exf:radialCompactification math:originalSpace exf:halfLine ."@x-gmeow-english .
 
 math:compactifyingMap
-    skos:scopeNote "The edge names the embedding that takes the original space into the compactified one. The map is a coordinate map when it coordinatizes the space, and it is angle-preserving for a conformal compactification."@x-gmeow-english ;
+    skos:scopeNote "Use math:originalSpace or math:compactifiedSpace to name an end of the construction, and this property for the arrow between them. Do not point it at either space."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "compactifying map"@x-gmeow-english ;
@@ -6259,7 +6259,7 @@ math:compactifiedSpace
     skos:example "exf:radialCompactification math:compactifiedSpace exf:closedUnit ."@x-gmeow-english .
 
 math:boundaryAtInfinity
-    skos:scopeNote "The edge names the ideal points a compactification adjoins. A compactification with no boundary is ill-formed, and the boundary is a separate individual, never a literal."@x-gmeow-english ;
+    skos:scopeNote "Prefer math:compactifiedSpace for the whole bounded result; choose this property only for the points added beyond the starting space. Do not use it for the ordinary topological boundary of a set."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "boundary at infinity"@x-gmeow-english ;
@@ -6271,7 +6271,7 @@ math:boundaryAtInfinity
     skos:example "exf:radialCompactification math:boundaryAtInfinity exf:idealPoint ."@x-gmeow-english .
 
 math:conformalFactor
-    skos:scopeNote "The edge names the conformal rescaling factor of a conformal compactification. The factor is a positive function, and the rescaled metric is defined from it, so the edge names the function and does not store the metric."@x-gmeow-english ;
+    skos:scopeNote "Use math:metricTensor for the metric itself, and this property for the positive rescaling applied to it. Do not give the embedding here; math:compactifyingMap carries that."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "conformal factor"@x-gmeow-english ;
@@ -6692,7 +6692,7 @@ math:Distance
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:DefinitenessKind
-    skos:scopeNote "The class holds the four definiteness values of a bilinear form or matrix. The values are individuals, so a further kind is added by declaring one, and a kind is named through the definiteness edge."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:MetricSignature for the sign class of one matrix or one form; math:MetricSignature records the (p, q) counts of a metric. Do not use it to count positive and negative directions."@x-gmeow-english ;
     skos:example "math:gram-matrix-1 math:definiteness math:indefinite ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -6899,7 +6899,7 @@ math:inBasis
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:definiteness
-    skos:scopeNote "The edge gives the sign structure of a bilinear form or a matrix as a definiteness kind. A form from which a norm is induced must carry the positive-definite kind here, because the norm constraint reads this edge."@x-gmeow-english ;
+    skos:scopeNote "Use math:metricSignature for the signature (p, q) of a metric tensor, quadratic form or Clifford algebra, and this property for the sign kind of a matrix or of a form. Do not use it for the signature of a manifold’s metric."@x-gmeow-english ;
     skos:example "math:intensity-form-1 math:definiteness math:positiveDefinite ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -6917,7 +6917,7 @@ math:hasComponent
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:componentValue
-    skos:scopeNote "The edge gives the exact rational at one index of a vector component. The value is a rational, never a decimal, so the component reproduces exactly."@x-gmeow-english ;
+    skos:scopeNote "Use math:atIndex for where a component sits, and this property for what it holds. Do not use it on a matrix cell; math:entryValue is the matching property for a math:MatrixEntry."@x-gmeow-english ;
     skos:example "math:component-1 math:componentValue math:rational-3-4 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7112,7 +7112,7 @@ math:analysisInput
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:centeringPolicy
-    skos:scopeNote "Every principal component analysis names exactly one policy, because the covariance it decomposes depends on whether and how the data were centered. Two analyses with different policies are not comparable."@x-gmeow-english ;
+    skos:scopeNote "Use math:scalingPolicy for variance standardization, and this property only for whether the feature means are subtracted first. Do not record a rescaling choice here."@x-gmeow-english ;
     skos:example "math:pca-run-1 math:centeringPolicy math:mean-centering-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7315,7 +7315,7 @@ math:objectiveFunction
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:constraint
-    skos:scopeNote "The edge names a constraint that restricts the feasible set of an optimization problem. Where the constraint is truth-valued it is a formula, and it is declared, not implicit."@x-gmeow-english ;
+    skos:scopeNote "Use math:objectiveFunction for the loss being minimized, and this property for a restriction on the feasible points. Do not put the objective here, even when it is bounded."@x-gmeow-english ;
     skos:example "math:optimization-1 math:constraint math:norm-bound-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7404,7 +7404,7 @@ math:persistenceDerivedCredence
     skos:definition "The credence-derivation kind naming the topological signal: a confidence derived from the math:PersistenceLifetime of a feature across a math:Filtration — how long a math:HomologyGroup generator survives (death − birth) is turned into a logic:confidence on the latent-meaning claim that feature supports. Unlike a bare heuristic, this credence is warranted: the Cohen-Steiner–Edelsbrunner–Harer bottleneck stability theorem (math:bottleneckStabilityTheorem) bounds how far the persistence diagram — and hence the derived credence — can move under a perturbation of the underlying function, which is what a math:StabilityCalibrationRecord records. The topological sibling of math:similarityDerivedCredence over the same math:ResidualInterpretationClaim surface."@x-gmeow-english .
 
 math:computationalTopologyTheory
-    skos:scopeNote "The individual names the versioned theory under which the bottleneck stability theorem holds its theorem role. The theorem is not cited without this context, because its status depends on the theory assumed."@x-gmeow-english ;
+    skos:scopeNote "Use math:Theorem to type a stated result, and this individual only as the theory a persistence or stability result is held in. Do not use it as the theory of a result from another field, which needs its own theory individual."@x-gmeow-english ;
     skos:example "math:bottleneckStabilityTheorem math:roleInTheory math:computationalTopologyTheory ."@x-gmeow-english ;
     a logic:NamedIndividual ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7526,7 +7526,7 @@ math:bornAt
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:diesAt
-    skos:scopeNote "The edge gives the threshold at which a persistence lifetime ends. A feature that never dies within the filtration points to positive infinity, so the value is not always a finite quantity."@x-gmeow-english ;
+    skos:scopeNote "Use math:bornAt for the threshold where a feature appears, and this property for the threshold where it vanishes. Do not put the birth threshold here."@x-gmeow-english ;
     skos:example "math:lifetime-2 math:diesAt math:PositiveInfinity ."@x-gmeow-english ;
     a rdf:Property ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7535,7 +7535,7 @@ math:diesAt
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:credenceDerivationKind
-    skos:scopeNote "The edge names the kind of derivation that produced the credence of a calibration record: from similarity, or from persistence."@x-gmeow-english ;
+    skos:scopeNote "Use math:calibrationEvidence for the lifetimes behind a calibrated number, and this property for which kind of signal it rests on. Do not use it to carry the credence itself."@x-gmeow-english ;
     skos:example "math:calibration-1 math:credenceDerivationKind math:persistenceDerivedCredence ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7544,7 +7544,7 @@ math:credenceDerivationKind
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:calibrationEvidence
-    skos:scopeNote "The edge names the persistence lifetime whose length produced a calibrated credence. It carries the evidence only, and the credence itself stays on the calibration record."@x-gmeow-english ;
+    skos:scopeNote "Use math:stabilityGuarantee for the theorem that limits how far the credence can move, and this property for the lifetimes the credence is computed from. Do not cite a theorem here, since the range is math:PersistenceLifetime."@x-gmeow-english ;
     skos:example "math:calibration-1 math:calibrationEvidence math:lifetime-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7741,7 +7741,7 @@ math:tensorContraction
     skos:definition "The tensor-contraction operator: summation over paired indices of one or more tensors (the general einsum operation matrix product specializes), applied inside a math:ApplicationExpression over indexed math:ArgumentSlot operands."@x-gmeow-english .
 
 math:computationNode
-    skos:scopeNote "The edge names one node of a tensor computation graph: an application expression that applies a tensor operator to indexed operands. A graph with no computation node is ill-formed."@x-gmeow-english ;
+    skos:scopeNote "Use math:tensorOperation on a node to name the operator it applies, and this property on the graph to list its nodes. Do not use it for a weight tensor, which is a leaf of the graph rather than a node."@x-gmeow-english ;
     skos:example "math:tensor-graph-1 math:computationNode math:application-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -8901,7 +8901,7 @@ math:FormalVerificationResult
     gmeow:enforcesFailureClass math:UngroundedVerificationResult .
 
 math:dependsOnAxiom
-    skos:scopeNote "The edge runs from a proof or a proof step to an axiom it relies on, and a proof may name several. It records dependence only, so it does not say that the axiom is needed or independent."@x-gmeow-english ;
+    skos:scopeNote "Use math:hasPremise for the statements a step draws its conclusion from, and this property for the axioms underneath. Do not list a lemma or theorem here; the range is math:Axiom."@x-gmeow-english ;
     skos:example "math:proof-1 math:dependsOnAxiom math:axiom-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -9155,7 +9155,7 @@ math:hasCounterexample
 # --- Math→logic bridge (strictly one-way; logic never depends on math) -------- #
 
 math:conjectureUnderTest
-    skos:scopeNote "The edge links a statement-layer conjecture to the runtime candidate formula that formalizes it for testing. The mathematical object and the logic formula stay separate, and the edge records which candidate is under test."@x-gmeow-english ;
+    skos:scopeNote "Use math:hasCounterexample to record the witness that refutes the statement, and this property to link a conjecture to its testable logic: counterpart. Do not use it on a proven theorem or lemma, since its domain is math:Conjecture."@x-gmeow-english ;
     skos:example "math:conjecture-1 math:conjectureUnderTest math:candidate-formula-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -9894,7 +9894,7 @@ math:nonDecreasing
     skos:definition "Non-decreasing (weakly increasing) monotonicity: x < y entails f(x) ≤ f(y) for all points x, y of the domain — the function never falls. Its defining law is the first-order logic:Formula math:monotoneNonDecreaseLaw (rdfs:seeAlso), the non-strict counterpart of math:strictIncreaseLaw."@x-gmeow-english .
 
 math:constant
-    skos:scopeNote "The individual names constant monotonicity, the case in which the function value never changes across the domain. It is the degenerate limit of both weak monotone sorts, and its defining law is a first-order formula."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:nonDecreasing only when the values agree everywhere on the domain, since a function that ever rises is not constant. Do not use it for a merely bounded function; that is math:boundedness."@x-gmeow-english ;
     skos:example "math:function-1 math:hasMonotonicity math:constant ."@x-gmeow-english ;
     a logic:NamedIndividual , math:MonotonicityKind ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -9937,7 +9937,7 @@ math:nonAffinity
     skos:definition "Non-affinity: the function is NOT an affine map — its graph is not a straight line, so there exist three domain points, one an affine combination of the other two, whose graph points fail to be collinear. Its defining law is the first-order logic:Formula math:nonAffinityLaw (rdfs:seeAlso), which witnesses the collinearity failure existentially, mirroring the existential/negation shape of math:connectednessLaw."@x-gmeow-english .
 
 math:convexity
-    skos:scopeNote "Convexity is the analytic property that a function lies on or below its chords. A function declares it through the analytic-property edge, and it resolves to its defining law."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:nonAffinity when the midpoint chord inequality is the claim, since non-affinity only says the graph is not a straight line. Do not use it for strict convexity or for concavity."@x-gmeow-english ;
     skos:example "math:function-1 math:hasAnalyticProperty math:convexity ."@x-gmeow-english ;
     a logic:NamedIndividual , math:AnalyticProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -9975,7 +9975,7 @@ math:hasBound
     skos:example "exf:plateauPiece math:hasBound 0.01 ; math:boundOnInterval exf:plateauInterval ."@x-gmeow-english .
 
 math:boundOnInterval
-    skos:scopeNote "The edge scopes a declared magnitude bound to one interval. Without it the bound is unlocated, and the boundedness law has no interval over which to hold."@x-gmeow-english ;
+    skos:scopeNote "Use math:hasBound for the magnitude ε itself and this property for the region where that bound applies. Do not use it to say where a function is defined; math:domain does that."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "bound on interval"@x-gmeow-english ;
@@ -10076,7 +10076,7 @@ math:affineCombinationRel
     skos:definition "The betweenness relation the non-affinity law quantifies over: affineCombination(z, x, y) holds exactly when z is a proper affine combination of x and y — a point strictly between them on the real line. A ternary HiLog relation individual (an uninterpreted geometric relation, never an invented arithmetic function) so the non-affinity law can witness a graph point over an interior point of a chord inside a logic:Formula atom."@x-gmeow-english .
 
 math:collinearRel
-    skos:scopeNote "The relation holds over three graph points exactly when they lie on one straight line. It is the relation the non-affinity law quantifies over, and it is not a property of any single point."@x-gmeow-english ;
+    skos:scopeNote "Use math:affineCombinationRel when one point must lie strictly between two others, and this individual when only lying on one line matters. Do not apply it to points outside the plane, since its six arguments are coordinate pairs."@x-gmeow-english ;
     skos:example "math:collinearRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -10101,7 +10101,7 @@ math:hasBoundRel
     skos:definition "The HiLog reflection of math:hasBound as a binary relation individual, so the boundedness law can predicate 'f declares the magnitude bound ε' inside a logic:Formula atom. Reflects the existing math:hasBound declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:boundOnIntervalRel
-    skos:scopeNote "The binary relation individual reflects the bound-on-interval property. It lets a formula state that a function’s bound holds on an interval, and it adds no second source for the property."@x-gmeow-english ;
+    skos:scopeNote "Use math:inIntervalRel for whether a point lies in an interval, and this individual for whether a function’s bound applies there. Do not assert it on a function as a property."@x-gmeow-english ;
     skos:example "math:boundOnIntervalRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -10353,7 +10353,7 @@ math:naCollinear a logic:Formula ; logic:relation math:collinearRel ;
 # midpoint form is the faithful first-order fragment (the midpoint reified as an
 # uninterpreted relation), the λ-general residue disclosed rather than faked.
 math:convexityLaw
-    skos:scopeNote "The law states the midpoint form of convexity over a declared function. It is a first-order formula over the reified value signature, and it is the defining law of convexity."@x-gmeow-english ;
+    skos:scopeNote "Tag a function with math:convexity and cite this formula only when its text is needed. Do not use it to establish strict convexity, since it states a non-strict inequality."@x-gmeow-english ;
     skos:example "math:convexity math:definingLaw math:convexityLaw ."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -10570,7 +10570,7 @@ math:negativelyOriented
     skos:definition "Negative orientation: the math:CellOrientation naming the reversal of the reference ordering — the (−) orientation. A member of the open math:CellOrientation vocabulary; reversing a cell's orientation flips the sign the boundary operator attaches to it."@x-gmeow-english .
 
 math:cellDimension
-    skos:scopeNote "The value is the natural-number grade of a cell: 0 for a vertex, 1 for an edge, 2 for a face. It is the only carrier of grade, so no second grade property exists."@x-gmeow-english ;
+    skos:scopeNote "Use math:bladeGrade for the grade of a Clifford basis blade, and this property only for a cell of a complex. Do not use it for the dimension of a manifold or a vector space, which are math:manifoldDimension and math:spaceDimension."@x-gmeow-english ;
     skos:example "math:edge-1 math:cellDimension math:natural-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "cell dimension (grade)"@x-gmeow-english ;
@@ -10731,7 +10731,7 @@ math:chainOf
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:cycleOf
-    skos:scopeNote "The edge names the chain complex whose boundary kernel contains the cycle. A cycle that names no complex is ungrounded, because it has no boundary operator of which it is a cycle."@x-gmeow-english ;
+    skos:scopeNote "Use math:boundaryOf for a chain that bounds inside a complex, and this property for a chain closed there. Do not use it for a boundary, even though every boundary is also a cycle."@x-gmeow-english ;
     skos:example "math:cycle-1 math:cycleOf math:chain-complex-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "cycle of"@x-gmeow-english ;
@@ -10823,7 +10823,7 @@ math:incidentToRel
     skos:definition "The HiLog reflection of math:incidentTo as a binary relation individual, so the square-zero law can predicate 'f is a codimension-1 face of c' inside a logic:Formula atom. The relation the boundary composition ∂∘∂ runs over. Reflects the existing math:incidentTo declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:cofaceRel
-    skos:scopeNote "The relation is the degree-raising reading of incidence, stated as a binary relation individual. It holds exactly when the cell lies one grade up and its boundary passes through the face, so it adds no second incidence record."@x-gmeow-english ;
+    skos:scopeNote "Use math:incidentTo to assert the face relation between cells, and this individual only to read it upward as a predicate inside a law. Do not assert it between cells as a property."@x-gmeow-english ;
     skos:example "math:cofaceRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -10832,7 +10832,7 @@ math:cofaceRel
     skos:definition "The HiLog reflection of the coface (degree-raising) reading of math:incidentTo as a binary relation individual: coface(f,c) holds exactly when incidentTo(c,f) — c is a cell one grade up whose boundary passes through f. The relation the coboundary composition δ∘δ traverses upward, the transpose of math:incidentToRel. Reflects math:incidentTo read in the coface direction (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:cancellingPairRel
-    skos:scopeNote "The binary relation individual reflects a derived pairing of two intermediate cells whose incidence-sign products are opposite. It is derived by the boundary law and mints no stored property."@x-gmeow-english ;
+    skos:scopeNote "Use math:coCancellingPairRel for pairs of cofaces under the coboundary law, and this individual for pairs of faces under the boundary law. Do not assert it between cells as a property; it is derived inside the law."@x-gmeow-english ;
     skos:example "math:cancellingPairRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -10840,7 +10840,7 @@ math:cancellingPairRel
     skos:definition "The involutive pairing the boundary-square-zero law derives: cancellingPair(b,b′) holds when b and b′ are the two distinct codimension-1 intermediate cells of one codimension-2 diamond (a shared coface c and shared far-face a) whose incidence-sign products are opposite, so their contributions to ∂∘∂ cancel. A binary HiLog relation individual over which the law states the fixed-point-free involution; no first-class asserted property is minted, because the pairing is a derived consequence of the incidence structure, not authored data."@x-gmeow-english .
 
 math:coCancellingPairRel
-    skos:scopeNote "The binary relation individual reflects the coboundary dual of the cancelling pair. It is derived by the coboundary law and mints no stored property."@x-gmeow-english ;
+    skos:scopeNote "Use math:oppositeIncidenceProductRel for the sign test on one pair of paths, and this individual for the pairing of cofaces that passes it under the coboundary law. Do not apply it to pairs of faces, which the boundary law pairs instead."@x-gmeow-english ;
     skos:example "math:coCancellingPairRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -10880,7 +10880,7 @@ math:homologousRel
     skos:definition "The equivalence the homology-quotient law states: homologous(z1,z2) holds exactly when the difference of the two cycles z1 and z2 is a math:Boundary — the coset relation whose classes ARE the elements of H = Z/B. A binary HiLog relation individual; the coset construction is derived, so no property is minted."@x-gmeow-english .
 
 math:chainDifferenceRel
-    skos:scopeNote "The ternary relation individual reflects subtraction in the abelian chain group. The subtraction is derived arithmetic, so the relation mints no property and stores no difference."@x-gmeow-english ;
+    skos:scopeNote "Use math:homologousRel for the equivalence of two cycles, and this individual only for the subtraction that feeds it. Do not use it to claim two cycles are equal in homology; that also needs the difference to satisfy math:isBoundaryRel."@x-gmeow-english ;
     skos:example "math:chainDifferenceRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -11591,7 +11591,7 @@ math:CoexactComponent
 # curvature calculus.
 
 math:Connection
-    skos:scopeNote "A connection is a rule for carrying fibre data along paths of a base object. In the discrete reading the restriction maps of a cellular sheaf are the connection, so the rule is part of the sheaf and not a separate object."@x-gmeow-english ;
+    skos:scopeNote "Choose math:FlatConnection when the cochain recording the transport is closed, and use math:ParallelTransport for the result of carrying data along one path. Do not use it for a single transport result or for the holonomy around a loop; those are math:ParallelTransport and math:Holonomy."@x-gmeow-english ;
     skos:example "math:connection-1 a math:Connection ."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -11632,7 +11632,7 @@ math:FlatConnection
 # --- Connection / transport / holonomy properties -------------------------- #
 
 math:connectionOn
-    skos:scopeNote "The edge names the object a connection is on: a cellular sheaf for the discrete reading, or an atlas or bundle for the manifold reading. A connection without this edge has no object to act on."@x-gmeow-english ;
+    skos:scopeNote "Use math:transportCochain for the cochain that records the transport, and this property for the base the connection sits on. Do not use it to name the transport itself."@x-gmeow-english ;
     skos:example "math:connection-1 math:connectionOn math:cellular-sheaf-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -11641,7 +11641,7 @@ math:connectionOn
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:connectionOfSheaf
-    skos:scopeNote "The edge names the cellular sheaf whose restriction maps are the discrete connection. It is the primary reading of a connection, and the sheaf supplies the connection rather than naming a separate one."@x-gmeow-english ;
+    skos:scopeNote "Prefer it over math:connectionOn when the base is a sheaf over a cell complex whose restriction maps carry the transport, and use math:connectionOn for an atlas or bundle. Do not use it to attach a section to a sheaf; that is math:hasSection."@x-gmeow-english ;
     skos:example "math:connection-1 math:connectionOfSheaf math:cellular-sheaf-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     logic:subPropertyOf math:connectionOn ;
@@ -12341,7 +12341,7 @@ math:filterFunction
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:coverScheme
-    skos:scopeNote "The edge names the cover of the filter function’s codomain in a Mapper construction: the finite, overlapping family whose inverse images are clustered. The overlaps of the cover create the edges of the nerve."@x-gmeow-english ;
+    skos:scopeNote "Use math:hasCoverElement to list one member set of a math:Cover, and this property to attach the whole cover to its Mapper construction. Do not hang a single cover element on a construction."@x-gmeow-english ;
     skos:example "math:mapper-1 math:coverScheme math:cover-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "cover scheme"@x-gmeow-english ;
@@ -12349,7 +12349,7 @@ math:coverScheme
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:clusteringRule
-    skos:scopeNote "The rule is deterministic and is part of the Mapper construction’s identity. Two constructions that differ in this rule may produce different nerves, and are then different constructions."@x-gmeow-english ;
+    skos:scopeNote "Use math:coverScheme for how the filter’s target is covered, and this property for how each preimage is split into clusters. Do not state the cut-off distance here; math:clusteringThreshold carries it on the rule."@x-gmeow-english ;
     skos:example "math:mapper-1 math:clusteringRule math:single-linkage-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "clustering rule"@x-gmeow-english ;
@@ -12371,7 +12371,7 @@ math:hasCoverElement
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:clusteringThreshold
-    skos:scopeNote "The value is the distance at which the single-linkage rule merges points, carried as an exact rational. A decimal would not reproduce the clustering bit for bit, so no decimal is accepted here."@x-gmeow-english ;
+    skos:scopeNote "Use math:clusteringRule for the procedure itself, and this property for the distance at which that procedure stops merging. Do not attach it directly to a Mapper construction, since its domain is the rule."@x-gmeow-english ;
     skos:example "math:clustering-rule-1 math:clusteringThreshold math:rational-1-2 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "clustering threshold"@x-gmeow-english ;
@@ -12398,7 +12398,7 @@ math:vsaOperand
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:boundVector
-    skos:scopeNote "The edge names the composite vector an unbinding recovers an operand from. The bound vector is part of the unbinding’s frame, so an unbinding without it is ill-formed."@x-gmeow-english ;
+    skos:scopeNote "Use math:boundVector for the vector that already holds the bound factors, math:unbindingKey for the cue that probes it, and math:recoveredOperand for the retrieved result. Do not place the cue or the result here."@x-gmeow-english ;
     skos:example "math:unbinding-1 math:boundVector math:composite-vector-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "bound vector"@x-gmeow-english ;
@@ -12432,7 +12432,7 @@ math:recoveryLossContract
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:capacityBound
-    skos:scopeNote "The value is an exact rational, a numerator and a denominator, and never a decimal, so the capacity reproduces bit for bit. A decimal approximation is not a substitute."@x-gmeow-english ;
+    skos:scopeNote "Use math:lossBound for how far recovery may degrade, and this property for how many representations a capacity descriptor admits. Do not attach it to an operation; math:operationCapacity links an operation to the descriptor."@x-gmeow-english ;
     skos:example "math:capacity-1 math:capacityBound math:rational-512-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "capacity bound"@x-gmeow-english ;
@@ -12470,7 +12470,7 @@ math:exactComponent
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:coexactComponent
-    skos:scopeNote "The edge names the part of a Hodge decomposition that lies in the image of the adjoint operator. It is one component of the decomposition, and the other components are named by their own edges."@x-gmeow-english ;
+    skos:scopeNote "Use math:exactComponent for the part reached by the decomposition’s own operator, and this property for the part reached by its adjoint. Do not use it for the kernel part, which is math:harmonicComponent."@x-gmeow-english ;
     skos:example "math:hodge-decomposition-1 math:coexactComponent math:coexact-part-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "coexact component"@x-gmeow-english ;
@@ -12579,7 +12579,7 @@ math:sectionAssignment
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:assignedStalk
-    skos:scopeNote "The edge names the one stalk at which a stalk assignment records its section value. It names the location and carries no value, so the value stays on the assignment."@x-gmeow-english ;
+    skos:scopeNote "Prefer math:stalkValue for the integer a section takes; choose this property only to say where that integer is recorded. Do not point it at a cell, since math:stalkOverCell is what ties a stalk to its cell."@x-gmeow-english ;
     skos:example "math:assignment-1 math:assignedStalk math:stalk-at-vertex-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     logic:domain math:StalkAssignment ; logic:range math:SheafStalk ;
@@ -12663,7 +12663,7 @@ math:zigzagArrow
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:arrowDirection
-    skos:scopeNote "The value is one of the two direction individuals, forward or backward. It is the datum a zigzag diagram is queried on, so a structure map without it leaves the diagram unclassifiable."@x-gmeow-english ;
+    skos:scopeNote "Prefer math:zigzagArrow to attach an arrow to its diagram; choose this property only to orient one such arrow. Do not set it on the diagram itself."@x-gmeow-english ;
     skos:example "math:zigzag-map-1 math:arrowDirection math:backwardArrow ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "arrow direction"@x-gmeow-english ;
@@ -12709,7 +12709,7 @@ math:lowerBoundaryOperator
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:decomposesFlow
-    skos:scopeNote "The edge runs from a Hodge decomposition to the flow, chain or cochain it separates into exact, coexact and harmonic parts. A Hodge decomposition names exactly one such object, and it is the signal, not one of its components."@x-gmeow-english ;
+    skos:scopeNote "Use math:decomposedObject for the algebra split by a Clifford module decomposition, and this property for what the Hodge decomposition splits. Do not use it for a resulting part; math:exactComponent, math:coexactComponent and math:harmonicComponent name those."@x-gmeow-english ;
     skos:example "math:hodge-decomposition-1 math:decomposesFlow math:edge-flow-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "decomposes flow"@x-gmeow-english ;
@@ -12747,7 +12747,7 @@ math:hasGrading
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:cliffordInvolution
-    skos:scopeNote "The edge names one supported involution of a Clifford algebra, such as reversion, grade involution or Clifford conjugation. Which of these an operation uses must be named, never assumed."@x-gmeow-english ;
+    skos:scopeNote "Prefer math:hasGrading when the grade splitting itself is meant; choose this property for a map acting on the algebra, for example math:GradeInvolution. Do not use it for a product, which is math:CliffordProduct."@x-gmeow-english ;
     skos:example "math:clifford-algebra-1 math:cliffordInvolution math:reversion-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Clifford involution"@x-gmeow-english ;
@@ -12840,7 +12840,7 @@ math:anticommutationVerified
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:decomposedObject
-    skos:scopeNote "The edge runs from a decomposition record to the object that was decomposed. A Clifford module decomposition names exactly one Clifford algebra, and the record is not the algebra itself."@x-gmeow-english ;
+    skos:scopeNote "Use math:decomposesFlow for what a math:HodgeDecomposition splits, and this property for the Clifford algebra that a math:CliffordModuleDecomposition splits. Do not use it on a Hodge decomposition."@x-gmeow-english ;
     skos:example "math:module-decomposition-1 math:decomposedObject math:clifford-algebra-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "decomposed object"@x-gmeow-english ;
@@ -12874,7 +12874,7 @@ math:splitJoinVerified
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:baseAlgebra
-    skos:scopeNote "The edge points from an extension to the lower-generator algebra it embeds. It is a structural embedding link and does not assert that the two algebras share a signature or a basis."@x-gmeow-english ;
+    skos:scopeNote "Choose it for the algebra that exists before the new generator is added, and math:extendedAlgebra for the algebra that results. Do not use it for the embedded summand of a module decomposition, which is math:moduleBaseSummand."@x-gmeow-english ;
     skos:example "math:clifford-extension-1 math:baseAlgebra math:clifford-algebra-2 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "base algebra"@x-gmeow-english ;
@@ -15692,7 +15692,7 @@ math:projectsConfidenceAsProbability
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:declaredConfidenceMapping
-    skos:scopeNote "The edge names the explicit declared mapping that licenses a projection record’s conversion from confidence to probability. Without a declared mapping the conversion is not licensed, and the projection cannot state a probability."@x-gmeow-english ;
+    skos:scopeNote "Use math:projectionSource for the mathematical source being lowered, and this property for the mapping behind a confidence conversion. Do not use it to carry the converted number."@x-gmeow-english ;
     skos:example "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -20994,7 +20994,7 @@ math:numeratorFrame
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:denominatorFrame
-    skos:scopeNote "The edge names the reference frame of the denominator of a quotient reference frame, at most once. A missing denominator frame leaves the ratio frame incomplete, and no scale factor or conversion is implied."@x-gmeow-english ;
+    skos:scopeNote "Use math:numeratorFrame for the frame of the dividend, and this property for the frame of the divisor. Do not put the dividend’s frame here, and do not store a numeric divisor."@x-gmeow-english ;
     skos:example "math:unit-price-frame-1 math:denominatorFrame math:counted-unit-frame-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
