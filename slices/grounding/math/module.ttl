@@ -11390,7 +11390,7 @@ math:ArrowDirection
     gmeow:howToUse "Attach one of its members to a math:zigzagArrow through math:arrowDirection."@x-gmeow-english .
 
 math:forwardArrow
-    skos:scopeNote "The individual names the direction of a zigzag structure map from the earlier space to the later one. Use it for the inclusion-like maps of an ordinary filtration; a reversed zigzag names the backward arrow instead."@x-gmeow-english ;
+    skos:scopeNote "The individual names the direction of a zigzag arrow that points from the earlier space to the later one. A single map that points from the later space back to the earlier one names the backward arrow instead."@x-gmeow-english ;
     skos:example "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."@x-gmeow-english ;
     a logic:NamedIndividual , math:ArrowDirection ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -16432,8 +16432,8 @@ math:NormPositiveDefiniteConstraint
 # refute it raises math:NonPositiveDefiniteNorm; the runtime affect-distance
 # builtin trusts this certificate.
 math:GramPositiveDefiniteConstraint
-    skos:scopeNote "The constraint applies to a Gram matrix that represents a positive-definite form. The matrix must itself declare positive-definite definiteness, so a positive-definite form cannot be represented by a matrix that does not declare it."@x-gmeow-english ;
-    skos:example "math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."@x-gmeow-english ;
+    skos:scopeNote "The constraint applies to a Gram matrix that represents a positive-definite form. The matrix must itself declare that its definiteness is positive-definite, so a positive-definite form cannot be represented by a matrix that does not declare it."@x-gmeow-english ;
+    skos:example "math:intensity-form-1 math:definiteness math:positiveDefinite . math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Gram positive-definiteness constraint"@x-gmeow-english ;
@@ -17999,7 +17999,7 @@ math:e8A5 a logic:Formula ; logic:relation logic:termDistinct ;
 # transpose witness — a raw formula.
 math:GramMatrixSymmetryConstraint
     skos:scopeNote "The constraint applies to a Gram matrix, and each entry needs a transpose entry with the same value. A missing or mismatched transpose makes the matrix ill-formed, so symmetry is checked rather than assumed."@x-gmeow-english ;
-    skos:example "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter ."@x-gmeow-english ;
+    skos:example "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01, math:g10 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter . math:g10 math:atRow 1 ; math:atColumn 0 ; math:entryValue math:rational-quarter ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "Gram-matrix symmetry constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;

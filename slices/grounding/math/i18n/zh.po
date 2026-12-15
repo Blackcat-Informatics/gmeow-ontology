@@ -27735,8 +27735,8 @@ msgid "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; 
 msgstr "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The individual names the direction of a zigzag structure map from the earlier space to the later one. Use it for the inclusion-like maps of an ordinary filtration; a reversed zigzag names the backward arrow instead."
-msgstr "该个体指明由较早空间指向较晚空间的锯齿结构映射的方向。用于普通滤过的类包含式映射；反向锯齿则改为指明后向箭头。"
+msgid "The individual names the direction of a zigzag arrow that points from the earlier space to the later one. A single map that points from the later space back to the earlier one names the backward arrow instead."
+msgstr "该个体指明由较早空间指向较晚空间的之字形箭头的方向。由较晚空间指回较早空间的单个映射则改为指明反向箭头。"
 
 msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."
@@ -27779,20 +27779,20 @@ msgid "The constraint applies to a Gram matrix, and each entry needs a transpose
 msgstr "该约束适用于 Gram 矩阵；每个元素都须有取值相同的转置元素。转置元素缺失或不一致，矩阵即为不良构；对称性经检验而非假定。"
 
 msgctxt "https://blackcatinformatics.ca/math/GramMatrixSymmetryConstraint|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter ."
-msgstr "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter ."
+msgid "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01, math:g10 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter . math:g10 math:atRow 1 ; math:atColumn 0 ; math:entryValue math:rational-quarter ."
+msgstr "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01, math:g10 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter . math:g10 math:atRow 1 ; math:atColumn 0 ; math:entryValue math:rational-quarter ."
 
 msgctxt "https://blackcatinformatics.ca/math/GramPositiveDefiniteConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint applies to a Gram matrix that represents a positive-definite form. The matrix must itself declare positive-definite definiteness, so a positive-definite form cannot be represented by a matrix that does not declare it."
-msgstr "该约束适用于表示正定形式的 Gram 矩阵；矩阵本身须声明正定定性，因此正定形式不能由未声明正定的矩阵表示。"
+msgid "The constraint applies to a Gram matrix that represents a positive-definite form. The matrix must itself declare that its definiteness is positive-definite, so a positive-definite form cannot be represented by a matrix that does not declare it."
+msgstr "该约束适用于表示正定形式的 Gram 矩阵；矩阵本身须声明其为正定的，因此正定形式不能由未声明正定的矩阵表示。"
 
 msgctxt "https://blackcatinformatics.ca/math/GramPositiveDefiniteConstraint|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."
-msgstr "math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."
+msgid "math:intensity-form-1 math:definiteness math:positiveDefinite . math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."
+msgstr "math:intensity-form-1 math:definiteness math:positiveDefinite . math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."
 
 msgctxt "https://blackcatinformatics.ca/math/greaterOrEqualRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The relation holds between two real numbers and is used as a formula relation in the non-increasing law, not asserted as a property. It is the non-strict converse of the real order."
-msgstr "该关系成立于两个实数之间，在非增定律中用作公式关系，而不作为属性断言。它是实序的非严格逆序。"
+msgstr "该关系成立于两个实数之间，在非递增律中用作公式关系，而不作为属性断言。它是实数序的非严格逆序。"
 
 msgctxt "https://blackcatinformatics.ca/math/greaterOrEqualRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:non-increasing-law-1 logic:relation math:greaterOrEqualRel ."

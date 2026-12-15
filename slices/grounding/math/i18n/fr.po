@@ -27735,8 +27735,8 @@ msgid "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; 
 msgstr "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The individual names the direction of a zigzag structure map from the earlier space to the later one. Use it for the inclusion-like maps of an ordinary filtration; a reversed zigzag names the backward arrow instead."
-msgstr "L’individu nomme le sens d’une application de structure en zigzag allant de l’espace antérieur vers l’espace postérieur. À utiliser pour les applications de type inclusion d’une filtration ordinaire ; un zigzag renversé nomme plutôt la flèche arrière."
+msgid "The individual names the direction of a zigzag arrow that points from the earlier space to the later one. A single map that points from the later space back to the earlier one names the backward arrow instead."
+msgstr "L’individu nomme le sens d’une flèche de zigzag allant de l’espace antérieur vers l’espace postérieur. Une application unique allant de l’espace postérieur vers l’espace antérieur nomme plutôt la flèche rétrograde."
 
 msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."
@@ -27779,20 +27779,20 @@ msgid "The constraint applies to a Gram matrix, and each entry needs a transpose
 msgstr "La contrainte s’applique à une matrice de Gram ; chaque entrée doit avoir une entrée transposée de même valeur. Une entrée transposée absente ou discordante rend la matrice mal formée : la symétrie est vérifiée, non supposée."
 
 msgctxt "https://blackcatinformatics.ca/math/GramMatrixSymmetryConstraint|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter ."
-msgstr "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter ."
+msgid "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01, math:g10 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter . math:g10 math:atRow 1 ; math:atColumn 0 ; math:entryValue math:rational-quarter ."
+msgstr "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01, math:g10 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter . math:g10 math:atRow 1 ; math:atColumn 0 ; math:entryValue math:rational-quarter ."
 
 msgctxt "https://blackcatinformatics.ca/math/GramPositiveDefiniteConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint applies to a Gram matrix that represents a positive-definite form. The matrix must itself declare positive-definite definiteness, so a positive-definite form cannot be represented by a matrix that does not declare it."
-msgstr "La contrainte s’applique à une matrice de Gram qui représente une forme définie positive ; elle doit elle-même déclarer la définitude définie positive, de sorte qu’une telle forme ne peut être représentée par une matrice qui ne la déclare pas."
+msgid "The constraint applies to a Gram matrix that represents a positive-definite form. The matrix must itself declare that its definiteness is positive-definite, so a positive-definite form cannot be represented by a matrix that does not declare it."
+msgstr "La contrainte s’applique à une matrice de Gram qui représente une forme définie positive ; elle doit elle-même déclarer que son caractère est défini positif, de sorte qu’une telle forme ne peut être représentée par une matrice qui ne la déclare pas."
 
 msgctxt "https://blackcatinformatics.ca/math/GramPositiveDefiniteConstraint|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."
-msgstr "math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."
+msgid "math:intensity-form-1 math:definiteness math:positiveDefinite . math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."
+msgstr "math:intensity-form-1 math:definiteness math:positiveDefinite . math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."
 
 msgctxt "https://blackcatinformatics.ca/math/greaterOrEqualRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The relation holds between two real numbers and is used as a formula relation in the non-increasing law, not asserted as a property. It is the non-strict converse of the real order."
-msgstr "La relation porte sur deux réels et sert de relation de formule dans la loi de décroissance, non affirmée comme propriété. C’est la réciproque non stricte de l’ordre réel."
+msgstr "La relation porte sur deux réels et sert de relation de formule dans la loi de décroissance au sens large, non affirmée comme propriété. C’est la réciproque non stricte de l’ordre réel."
 
 msgctxt "https://blackcatinformatics.ca/math/greaterOrEqualRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:non-increasing-law-1 logic:relation math:greaterOrEqualRel ."
