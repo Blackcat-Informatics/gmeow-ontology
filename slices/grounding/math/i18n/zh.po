@@ -27728,7 +27728,7 @@ msgstr "math:integers math:formalizes gmeow:gradeOrdinal ."
 
 msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The constraint applies to a formal verification result. It is grounded only by an observation that names it and carries a vantage, so a result stated as unconditional truth without such an observation is rejected."
-msgstr "该约束适用于形式验证结果。它只有经由一个指明该结果并携带观察视角的观察来奠基；未经此类观察而陈述为无条件真理的结果被拒绝。"
+msgstr "该约束适用于形式验证结果。它只有以一个指明该结果并携带视点的观察为依据才成立；未经此类观察而陈述为无条件真理的结果被拒绝。"
 
 msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."

@@ -27736,7 +27736,7 @@ msgstr "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ;
 
 msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The individual names the direction of a zigzag arrow that points from the earlier space to the later one. A single map that points from the later space back to the earlier one names the backward arrow instead."
-msgstr "L’individu nomme le sens d’une flèche de zigzag allant de l’espace antérieur vers l’espace postérieur. Une application unique allant de l’espace postérieur vers l’espace antérieur nomme plutôt la flèche rétrograde."
+msgstr "L’individu nomme le sens d’une flèche du zigzag allant de l’espace antérieur vers l’espace postérieur. Une application unique allant de l’espace postérieur vers l’espace antérieur nomme plutôt la flèche rétrograde."
 
 msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."
