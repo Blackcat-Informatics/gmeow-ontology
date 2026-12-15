@@ -28187,8 +28187,8 @@ msgid "math:triangle-cell-1 math:incidentTo math:edge-cell-1 ."
 msgstr "math:triangle-cell-1 math:incidentTo math:edge-cell-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/incidentToRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The relation is used as a formula relation in the square-zero law, which states that a codimension-one face relation composes to zero under the boundary. No data is asserted through the relation itself; the face relation is declared with the incident-to property."
-msgstr "该关系在平方为零定律中用作公式关系，该定律陈述余维为一的面关系经边缘复合后为零。关系本身不断言任何数据；面关系通过关联于属性来声明。"
+msgid "The relation is used as a formula relation in the boundary-square-zero law, which says that the two intermediate faces of a codimension-two diamond cancel, so the boundary composition vanishes. Witness facts for a concrete complex may be written as direct triples over it."
+msgstr "该关系在边界平方为零定律中用作公式关系，该定律断言余维为二的菱形的两个中间面相互抵消，从而边界复合为零。具体复形的见证事实可写为该关系上的直接三元组。"
 
 msgctxt "https://blackcatinformatics.ca/math/incidentToRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:square-zero-atom-1 logic:relation math:incidentToRel ."
@@ -28203,8 +28203,8 @@ msgid "The failure class is raised when a cellular sheaf lacks its base complex,
 msgstr "当胞腔层缺少其基复形、茎或限制映射时引发该失效类。在层完整之前，这三部分缺一不可。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordAlgebra|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The failure class is raised when a Clifford algebra lacks one of its frame parts: scalar field, signature, basis blades, grading, product or involution frame, or exact vector-space dimension."
-msgstr "当 Clifford 代数缺少其框架组成部分之一时引发该失效类：标量域、符号差、基叶、分次、乘积或对合框架，或精确的向量空间维数。"
+msgid "The failure class is raised when a Clifford algebra lacks one of its frame parts: scalar field, metric signature, basis, basis blades, grading, involution, vector-space dimension, or pseudoscalar square."
+msgstr "当 Clifford 代数缺少其框架组成部分之一时引发该失效类：标量域、度规符号差、基、基刃、分次、对合，或向量空间维数，或伪标量的平方。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordExtension|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a Clifford extension lacks its base algebra, its extended algebra or its additional generator. The extension is defined by these three parts together."

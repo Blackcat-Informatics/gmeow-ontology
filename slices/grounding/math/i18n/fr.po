@@ -28187,8 +28187,8 @@ msgid "math:triangle-cell-1 math:incidentTo math:edge-cell-1 ."
 msgstr "math:triangle-cell-1 math:incidentTo math:edge-cell-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/incidentToRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The relation is used as a formula relation in the square-zero law, which states that a codimension-one face relation composes to zero under the boundary. No data is asserted through the relation itself; the face relation is declared with the incident-to property."
-msgstr "La relation sert de relation de formule dans la loi du carré nul, qui énonce qu’une relation de face de codimension 1 se compose à zéro par le bord. Aucune donnée n’est affirmée par la relation elle-même ; la relation de face se déclare par la propriété d’incidence."
+msgid "The relation is used as a formula relation in the boundary-square-zero law, which says that the two intermediate faces of a codimension-two diamond cancel, so the boundary composition vanishes. Witness facts for a concrete complex may be written as direct triples over it."
+msgstr "La relation sert de relation de formule dans la loi du carré nul au bord, qui énonce que les deux faces intermédiaires d’un losange de codimension deux s’annulent, de sorte que la composition au bord s’annule. Des faits témoins pour un complexe concret peuvent s’écrire comme triplets directs sur elle."
 
 msgctxt "https://blackcatinformatics.ca/math/incidentToRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:square-zero-atom-1 logic:relation math:incidentToRel ."
@@ -28203,8 +28203,8 @@ msgid "The failure class is raised when a cellular sheaf lacks its base complex,
 msgstr "La classe d’échec est levée lorsqu’un faisceau cellulaire ne porte pas son complexe de base, ses fibres ou ses applications de restriction. Chacune de ces trois parties est requise avant que le faisceau ne soit complet."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordAlgebra|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The failure class is raised when a Clifford algebra lacks one of its frame parts: scalar field, signature, basis blades, grading, product or involution frame, or exact vector-space dimension."
-msgstr "La classe d’échec est levée lorsqu’une algèbre de Clifford ne porte pas l’une de ses parties de cadre : corps scalaire, signature, lames de base, graduation, cadre du produit ou de l’involution, ou dimension exacte de l’espace vectoriel."
+msgid "The failure class is raised when a Clifford algebra lacks one of its frame parts: scalar field, metric signature, basis, basis blades, grading, involution, vector-space dimension, or pseudoscalar square."
+msgstr "La classe d’échec est levée lorsqu’une algèbre de Clifford ne porte pas l’une de ses parties de cadre : corps scalaire, signature métrique, base, lames de base, graduation, involution, dimension de l’espace vectoriel, ou carré du pseudoscalaire."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordExtension|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a Clifford extension lacks its base algebra, its extended algebra or its additional generator. The extension is defined by these three parts together."

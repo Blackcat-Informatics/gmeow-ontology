@@ -10773,7 +10773,7 @@ math:chainBoundaryRel
     skos:definition "The HiLog reflection of math:chainBoundary as a binary relation individual, so the boundary-square-zero law can ground itself in the complex's own boundary operator inside a logic:Formula atom: chainBoundary(K,∂) holds exactly when ∂ is the math:BoundaryOperator of the math:ChainComplex K. Reflects the existing math:chainBoundary declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:incidentToRel
-    skos:scopeNote "The relation is used as a formula relation in the square-zero law, which states that a codimension-one face relation composes to zero under the boundary. No data is asserted through the relation itself; the face relation is declared with the incident-to property."@x-gmeow-english ;
+    skos:scopeNote "The relation is used as a formula relation in the boundary-square-zero law, which says that the two intermediate faces of a codimension-two diamond cancel, so the boundary composition vanishes. Witness facts for a concrete complex may be written as direct triples over it."@x-gmeow-english ;
     skos:example "math:square-zero-atom-1 logic:relation math:incidentToRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -12898,7 +12898,7 @@ math:IncompleteCellularSheaf
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteCliffordAlgebra
-    skos:scopeNote "The failure class is raised when a Clifford algebra lacks one of its frame parts: scalar field, signature, basis blades, grading, product or involution frame, or exact vector-space dimension."@x-gmeow-english ;
+    skos:scopeNote "The failure class is raised when a Clifford algebra lacks one of its frame parts: scalar field, metric signature, basis, basis blades, grading, involution, vector-space dimension, or pseudoscalar square."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Clifford Algebra"@x-gmeow-english ;
