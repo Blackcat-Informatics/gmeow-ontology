@@ -27648,7 +27648,7 @@ msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 ma
 
 msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The constraint applies to the stage structure of each stage that a one-parameter filtration reaches, and requires the set underlying that structure to be named through the topological-carrier edge. It does not cover the stages of a multiparameter filtration, nor a topological space that is not a stage structure of a filtration."
-msgstr "该约束适用于一参数滤过所到达的每个阶段的阶段结构，并要求经由拓扑空间的底集边指明该结构之下的集合。它不覆盖多参数滤过的阶段，也不覆盖并非滤过阶段结构的拓扑空间。"
+msgstr "该约束适用于单参数滤过所到达的每个阶段的阶段结构，并要求经由拓扑空间的底集边指明该结构之下的集合。它不覆盖多参数滤过的阶段，也不覆盖并非滤过阶段结构的拓扑空间。"
 
 msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:stageStructure math:complex-1 . math:complex-1 math:topologicalCarrier math:points-1 ."
