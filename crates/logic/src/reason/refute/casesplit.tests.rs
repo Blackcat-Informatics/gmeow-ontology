@@ -80,6 +80,55 @@ fn cyclic_class_expression_withholds_without_memory_explosion() {
     assert!(withholds(edb.as_ref()));
 }
 
+/// A rejected nominal merge leaves the next alternative's labels and equality roots intact.
+#[test]
+fn rejected_nominal_merge_leaves_the_second_choice_open() {
+    let mut rows = one_of("urn:choice", "urn:head", &["urn:a", "urn:b"]);
+    rows.extend([
+        quad("urn:x", RDF_TYPE, "urn:choice"),
+        quad("urn:x", RDF_TYPE, "urn:fixed"),
+        quad("urn:a", RDF_TYPE, "urn:excluded"),
+        quad("urn:excluded", OWL_DISJOINT_WITH, "urn:fixed"),
+        quad("urn:a", OWL_DIFFERENT_FROM, "urn:b"),
+    ]);
+    assert!(is_consistent(&dataset(rows)));
+}
+
+/// A simultaneous model witnesses independent unions beyond the branch depth limit
+/// when the shared allowance covers their evaluation.
+#[test]
+fn simultaneous_model_discharges_independent_unions() {
+    let mut rows = vec![
+        quad("urn:union", OWL_UNION_OF, "urn:first"),
+        quad("urn:first", RDF_FIRST, "urn:not-b"),
+        quad("urn:first", RDF_REST, "urn:second"),
+        quad("urn:second", RDF_FIRST, "urn:not-c"),
+        quad("urn:second", RDF_REST, RDF_NIL),
+        quad("urn:not-b", OWL_COMPLEMENT_OF, "urn:b"),
+        quad("urn:not-c", OWL_COMPLEMENT_OF, "urn:c"),
+    ];
+    for index in 0..=SEARCH_DEPTH {
+        rows.push(quad(
+            &format!("urn:individual:{index}"),
+            RDF_TYPE,
+            "urn:union",
+        ));
+    }
+    let edb = dataset(rows);
+    assert!(is_consistent(&edb));
+
+    // Seed one union per individual and admit its first expression, leaving no
+    // allowance for the nested disjunct.
+    let mut budget = u64::from(SEARCH_DEPTH) + 2;
+    let scan = Scan::of(&edb);
+    let (outcome, _) = scan.run_world_budget(W, &mut budget);
+    assert!(matches!(
+        outcome,
+        WorldOutcome::SearchBoundary(SearchBound::Steps)
+    ));
+    assert_eq!(budget, 0);
+}
+
 #[test]
 fn empty_edb_does_not_engage() {
     let edb = RdfDatasetBuilder::new().freeze().unwrap();

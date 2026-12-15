@@ -394,6 +394,7 @@ fn render_schemas(
     report_linkml_renames(&renames);
     let linkml_schema_json = serde_json::to_string(&linkml_schema)
         .map_err(|e| schema_error(format!("serialize LinkML-sanitized compiled schema: {e}")))?;
+    drop(linkml_schema);
     let linkml_compiled = purrdf::shapes::json_schema::CompiledSchema {
         schema_json: linkml_schema_json,
         openapi_json: compiled.openapi_json.clone(),
@@ -402,6 +403,7 @@ fn render_schemas(
 
     let linkml_package = emit_linkml(&linkml_compiled, &linkml_config(prefixes)?)
         .map_err(|e| schema_error(format!("emit_linkml: {e}")))?;
+    drop(linkml_compiled);
     report_losses("linkml", &linkml_package.losses);
 
     let typescript_package = emit_typescript(&compiled, &typescript_config()?)
@@ -490,7 +492,7 @@ impl Stage for SchemasStage {
         // v4: cut over from the hand-rolled OWL→LinkML model (which read the composed
         // carrier dataset) to purrdf's native SHACL-derived LinkML/TypeScript/GraphQL
         // emitters over the SAME fresh shape union json-schema/pydantic compile.
-        "schemas.v5-ontology-complete-surface"
+        "schemas.v6-authored-class-surface"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // The AUTHORED half of the shape union (`shapes/*.ttl` minus lints +
@@ -511,8 +513,7 @@ impl Stage for SchemasStage {
             self.id(),
             input.upstream,
         )?;
-        let (_store, shapes) =
-            crate::stages::shape_union_fresh::load_shapes_fresh(input.root, &fresh)?;
+        let (_, shapes) = crate::stages::shape_union_fresh::load_shapes_fresh(input.root, &fresh)?;
         let owl = crate::stages::schema_compile::fresh_owl_projection(self.id(), input.upstream)?;
         let artifacts = render_schemas(input.root, &shapes, owl)?;
         Ok(StageOutput::new(StageProduct::from_artifacts(

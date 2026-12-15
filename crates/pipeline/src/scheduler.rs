@@ -1943,14 +1943,13 @@ fn exec_stage(
     resources.dedup();
     let locks: Vec<Arc<Mutex<()>>> = resources.iter().map(|r| resource_lock(r)).collect();
     let mut _guards = Vec::with_capacity(locks.len());
-    for (lock, resource) in locks.iter().zip(&resources) {
-        _guards.push(lock.lock().map_err(|e| {
-            gmeow_errors::Diag::of_kind(crate::error::StageFailed {
-                cause: None,
-                stage: stage.id().to_string(),
-                message: format!("resource lock {resource} poisoned: {e}"),
-            })
-        })?);
+    // A stage panic ends its run. The mutex only holds a permit, so a later
+    // holder can acquire it without inheriting state from the failed stage.
+    for lock in &locks {
+        _guards.push(
+            lock.lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner),
+        );
     }
     // Carrier-scale serializers share one permit because each owns a whole-document
     // buffer. Within one run, the pages a sibling serializer freed are returned to the

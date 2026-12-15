@@ -37,7 +37,7 @@ ex:cqAxesBindProducersShape a logic:ResultShape ;
 # authored.
 ex:cqProjectionCeilingsHold a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/core/slice-quality-rubric/queries/qc/projection-ceilings.rq" ;
-    gmeow:cqRationale "Every committed projection ceiling names a vocabulary, and Principle 17 requires that vocabulary to carry its own descriptor — a default ceiling, a logic: subsumption witness, and a preservation judgment — or the loss-ledger audit trail is broken for a vocabulary actually in use; the query that finds committed ceilings referencing an incompletely-described vocabulary must return the empty set." ;
+    gmeow:cqRationale "A committed ceiling applies its vocabulary descriptor to one slice. The vocabulary's default ceiling, logic subsumption witness, and preservation judgment let a consumer distinguish the registry's common rules from the ceiling's slice-specific limit. The asserted graph must expose any ceiling whose descriptor is incomplete before a consumer uses the ceiling." ;
     gmeow:cqResultShape ex:cqProjectionCeilingsHoldShape ;
     gmeow:cqExpectRowCount 0 .
 

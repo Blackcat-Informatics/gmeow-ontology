@@ -26,7 +26,10 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use crate::node::{SERIALIZATION_BUFFER_RESOURCE, Stage, StageInput, StageOutput, StageProduct};
+use crate::node::{
+    SERIALIZATION_BUFFER_RESOURCE, Stage, StageInput, StageOutput, StageProduct,
+    measure_stage_phase,
+};
 
 /// Committed logical path of the native JSON Schema (draft 2020-12).
 pub const JSON_SCHEMA_PATH: &str = "generated/schemas/gmeow.schema.json";
@@ -120,7 +123,7 @@ impl Stage for JsonSchemaStage {
         crate::stages::attach::blob_reps(self.id())
     }
     fn impl_version(&self) -> &str {
-        "json_schema.v4-ontology-complete-surface"
+        "json_schema.v5-authored-class-surface"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // The AUTHORED half of the shape union (`shapes/*.ttl` minus lints +
@@ -143,16 +146,21 @@ impl Stage for JsonSchemaStage {
             self.id(),
             input.upstream,
         )?;
-        let (_store, shapes) =
-            crate::stages::shape_union_fresh::load_shapes_fresh(input.root, &fresh)?;
+        let shapes = measure_stage_phase(self.id(), "load-shape-union", || {
+            crate::stages::shape_union_fresh::load_shapes_fresh(input.root, &fresh)
+                .map(|(_, shapes)| shapes)
+        })?;
         // Compile + enrich via the ONE shared builder json-schema and schemas (LinkML/
         // TypeScript/GraphQL) both compile through, so their `$defs` stay byte-identical.
         // Already serialized via the exact `schema_bytes` convention (serde pretty +
         // trailing LF), so the artifact bytes are used as-is — no re-parse round trip.
         let owl = crate::stages::schema_compile::fresh_owl_projection(self.id(), input.upstream)?;
-        let enriched =
-            crate::stages::schema_compile::enriched_compiled_schema(input.root, &shapes, owl)?;
-        publish_schema(self.id(), enriched.compiled)
+        let enriched = measure_stage_phase(self.id(), "compile-and-enrich-schema", || {
+            crate::stages::schema_compile::enriched_compiled_schema(input.root, &shapes, owl)
+        })?;
+        measure_stage_phase(self.id(), "publish-schema", || {
+            publish_schema(self.id(), enriched.compiled)
+        })
     }
 }
 

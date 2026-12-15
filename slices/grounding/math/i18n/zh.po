@@ -26673,3 +26673,39 @@ msgstr "当已命名的子对象共同张成整个对象，且每个子对象与
 msgctxt "https://blackcatinformatics.ca/math/DirectSumDecomposition|http://www.w3.org/2004/02/skos/core#example"
 msgid "Assume a real vector space with basis exf:a and exf:b (two basis vectors). Let exf:Sa be the subspace spanned by exf:a and exf:Sb the subspace spanned by exf:b. They meet only in the zero vector and together span the whole space, so exf:D, an instance of math:DirectSumDecomposition, has summands exf:Sa and exf:Sb. With coefficient 3 on exf:a and 5 on exf:b, the vector exf:x = 3 exf:a + 5 exf:b splits as 3 exf:a in exf:Sa and 5 exf:b in exf:Sb. No inner product is declared. The focus is exf:D."
 msgstr "假设实向量空间的基为 exf:a 和 exf:b（两个基向量）。设 exf:Sa 为由 exf:a 张成的子空间，exf:Sb 为由 exf:b 张成的子空间。它们仅在零向量处相交且合起来张成整个空间，因此 exf:D 是 math:DirectSumDecomposition 的实例，其直和项为 exf:Sa 和 exf:Sb。exf:a 的系数为 3、exf:b 的系数为 5，向量 exf:x = 3 exf:a + 5 exf:b 分解为 exf:Sa 中的 3 exf:a 和 exf:Sb 中的 5 exf:b。未声明内积。焦点是 exf:D。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an activity that computes homology over an indexed system of spaces and maps."
+msgstr "用于计算带索引的空间与映射系统的同调的活动。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using the activity class for a resulting module or a display of lifetimes."
+msgstr "避免用该活动类表示所得的模或存活期图示。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Choose the scalar, multiparameter, or zigzag activity type from the index and the orientation of its structure maps. Link the input and output using the chosen type's declared roles."
+msgstr "根据索引及结构映射的方向选择单参数、多参数或之字形活动类型。用所选类型声明的角色连接输入和输出。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceModule|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for an indexed functor that assigns vector spaces and linear transition maps."
+msgstr "用于为各索引指定向量空间和线性转移映射的函子。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceModule|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using the module class for one feature's lifetime or the activity that computes the module."
+msgstr "避免用该模类表示单个特征的存活期或计算该模的活动。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceModule|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the index poset with math:moduleIndex and the comparable-pair transition maps with math:structureMap."
+msgstr "用 math:moduleIndex 指明索引偏序集，并用 math:structureMap 指明可比索引对之间的转移映射。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceMorphism|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a natural transformation between persistence modules whose components commute with the structure maps."
+msgstr "用于持久模之间的自然变换，其各分量与结构映射可交换。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceMorphism|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using a persistence morphism to record an unindexed linear map or the computed module itself."
+msgstr "避免用持久态射表示不带索引的线性映射或计算所得的模本身。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceMorphism|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name both modules through math:morphismSource and math:morphismTarget. Retain any supplied component maps and their naturality equations."
+msgstr "用 math:morphismSource 和 math:morphismTarget 指明两个模。保留已提供的分量映射及其自然性等式。"

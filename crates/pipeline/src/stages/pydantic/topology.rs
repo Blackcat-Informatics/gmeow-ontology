@@ -8,7 +8,7 @@ use std::fmt::Write as _;
 
 use gmeow_docs::model::{DocTerm, DocsModel};
 use gmeow_docs::slug::{pydantic_module_slug, term_slug};
-use purrdf::shapes::json_schema::{CompiledSchema, SchemaCoverageReport};
+use purrdf::shapes::json_schema::{CompiledSchema, SchemaCoverageClass};
 use purrdf::shapes::pydantic::{
     PydanticClassConfig, PydanticConfig, PydanticModuleConfig, PydanticPackageTopology,
 };
@@ -19,6 +19,55 @@ use purrdf_lex::json::Value;
 use super::{MODELS_DOCSTRING, PACKAGE_DOCSTRING, PACKAGE_NAME, err};
 
 const SHARED_MODULE: &str = "schema_helpers";
+pub(super) const MANIFEST_VOCABULARY: &str = "slices/vocabulary.ttl";
+
+/// Read the classes and documentation owned by the slice manifest vocabulary.
+pub(super) fn manifest_classes(
+    bytes: &[u8],
+) -> Result<BTreeMap<String, String>, gmeow_errors::Diag> {
+    use gmeow_errors::abox::{RDFS_IS_DEFINED_BY, RDFS_LABEL, SKOS_DEFINITION};
+    use gmeow_logic_compile::ingest::{DslTerm, DslView};
+
+    const OWNER: &str = "https://blackcatinformatics.ca/gmeow/slice-dsl";
+    let dataset = purrdf::parse_dataset(bytes, "text/turtle", None).map_err(|e| {
+        gmeow_errors::Diag::from(e).with_context(format!("parse {MANIFEST_VOCABULARY}"))
+    })?;
+    let view = DslView::new(&dataset);
+    if !view
+        .subjects_of_type(gmeow_ns::LOGIC_ONTOLOGY)
+        .iter()
+        .any(|iri| iri == OWNER)
+    {
+        return Err(err(format!("{MANIFEST_VOCABULARY} must declare {OWNER}")));
+    }
+    let mut classes = BTreeMap::new();
+    for iri in view.subjects_of_type(gmeow_ns::LOGIC_CLASS) {
+        if !iri.starts_with(gmeow_ns::GMEOW_NS)
+            || !matches!(view.objects_of(&iri, RDFS_IS_DEFINED_BY).as_slice(),
+                [DslTerm::Iri(owner)] if owner == OWNER)
+        {
+            return Err(err(format!(
+                "{MANIFEST_VOCABULARY} has invalid class ownership for {iri}"
+            )));
+        }
+        let text = |predicate| {
+            let values = view.object_literals(&iri, predicate);
+            match values.as_slice() {
+                [value] if !value.trim().is_empty() => Ok(value.clone()),
+                _ => Err(err(format!(
+                    "{MANIFEST_VOCABULARY} requires one nonempty {predicate} for {iri}"
+                ))),
+            }
+        };
+        let label = text(RDFS_LABEL)?;
+        let definition = text(SKOS_DEFINITION)?;
+        classes.insert(
+            iri.clone(),
+            format!("{label}.\n\n{definition}\n\nIRI: {iri}\nSource: {MANIFEST_VOCABULARY}"),
+        );
+    }
+    Ok(classes)
+}
 
 fn class_docstring(term: &DocTerm) -> String {
     let mut text = format!("{}.\n\n", term.label.as_deref().unwrap_or(&term.curie));
@@ -60,7 +109,8 @@ pub(super) fn config(
     compiled: &CompiledSchema,
     shapes: &Shapes,
     model: &DocsModel,
-    coverage: &SchemaCoverageReport,
+    classes: &[SchemaCoverageClass],
+    manifest_classes: &BTreeMap<String, String>,
 ) -> Result<PydanticConfig, gmeow_errors::Diag> {
     let ns = gmeow_ns::gmeow_json_schema_namespaces();
     let schema: Value = purrdf_lex::json::read(&compiled.schema_json)
@@ -99,12 +149,7 @@ pub(super) fn config(
     // A carrier class PurRDF synthesizes for an ontology-only class has no SHACL target.
     // It is an ontology class like any targeted one: its identity joins the target table
     // and it must resolve to a documented slice term, so none can reach the shared module.
-    for class in coverage
-        .properties
-        .iter()
-        .flat_map(|property| &property.classes)
-        .filter(|class| class.synthesized_open_class)
-    {
+    for class in classes.iter().filter(|class| class.synthesized_open_class) {
         let iri = class.class_iri.as_str();
         let key = ns.def_key(iri);
         if !defs.contains_key(&key) {
@@ -204,16 +249,32 @@ pub(super) fn config(
                 ("documentation".into(), Value::from(docs_url)),
             ]);
             (module, class_docstring(term), metadata)
+        } else if let Some(iri) = target_iris.get(key)
+            && let Some(documentation) = manifest_classes.get(*iri)
+        {
+            modules.entry(SHARED_MODULE.into()).or_insert_with(|| {
+                (
+                    String::new(),
+                    "Slice manifest vocabulary and shared schema definitions.".into(),
+                )
+            });
+            let metadata = BTreeMap::from([
+                ("sourceClass".into(), Value::from(*iri)),
+                ("sourceArtifact".into(), Value::from(MANIFEST_VOCABULARY)),
+            ]);
+            (SHARED_MODULE.into(), documentation.clone(), metadata)
         } else {
             if required.contains(key) {
                 return Err(err(format!(
                     "compiled ontology class {key} has no term documentation"
                 )));
             }
-            modules.entry(SHARED_MODULE.into()).or_insert_with(|| (
-                String::new(),
-                "Shared compiled-schema envelopes, structural definitions and enum helpers. These are projection types, not additional ontology terms.".into(),
-            ));
+            modules.entry(SHARED_MODULE.into()).or_insert_with(|| {
+                (
+                    String::new(),
+                    "Slice manifest vocabulary and shared schema definitions.".into(),
+                )
+            });
             let (docstring, metadata) = target_iris.get(key)
                 .and_then(|iri| crate::stages::compile_logic::imported_opt_source(iri)
                     .map(|source| (*iri, source)))
