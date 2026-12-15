@@ -3324,6 +3324,8 @@ math:dimensionEqualityRel
     skos:definition "The dimension-level equality relation the homogeneity law concludes: dimEqual(d1,d2) holds exactly when d1 and d2 have identical exact-rational exponent vectors over the seven SI base dimensions — the derived commensurability the native validator computes by exact rational arithmetic. It is the dimension-carrier of the same equivalence math:commensurableWith carries at the quantity level (rdfs:seeAlso); a HiLog reflection individual, not a first-class asserted property (the equality is derived, never authored)."@x-gmeow-english .
 
 math:dimensionProductRel
+    skos:scopeNote "The relation holds between three dimensions and is used as a formula relation, not asserted as a property. A product of dimensions adds exponent vectors, so it is not a product of quantities."@x-gmeow-english ;
+    skos:example "math:intCompCons logic:relation math:dimensionProductRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "dimProduct(dA,dB,dC) ⟺ dC's exponent vector is dA's ⊕ dB's"@x-gmeow-english ;
@@ -5340,6 +5342,8 @@ math:isConnectedRel
     skos:definition "The HiLog reflection of connectedness as a unary relation individual, so the connectedness law can predicate 'X is connected' inside a logic:Formula atom. Reflects the existing math:isConnected declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:disjointRel
+    skos:scopeNote "The relation holds between two sets and is used as a formula relation in the connectedness law, not asserted as a property. Disjointness is derived from set membership, not authored as data."@x-gmeow-english ;
+    skos:example "math:cnA5 logic:relation math:disjointRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "disjoint(U,V) ⟺ U and V share no element"@x-gmeow-english ;
@@ -5483,6 +5487,8 @@ math:pointOfRel
     skos:definition "The point-of-space relation the separation-axiom laws quantify over: pointOf(x,X) holds exactly when x is a point of the topological space X. A HiLog relation individual over which the laws range their points; no first-class asserted property is minted, because no point-of-space property exists in the ontology — a point is a derived element of a space's underlying set, not authored data."@x-gmeow-english .
 
 math:distinctPointsRel
+    skos:scopeNote "The relation holds between two points and is used as a formula relation in the separation-axiom laws, not asserted as a property. It stands in for an inequality atom that first-order formulas here do not have."@x-gmeow-english ;
+    skos:example "math:t0A3 logic:relation math:distinctPointsRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "distinct(x,y) ⟺ x ≠ y"@x-gmeow-english ;
@@ -7086,6 +7092,8 @@ math:covarianceOperator
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:eigensolver
+    skos:scopeNote "The edge names the method an analysis uses to obtain its decomposition, such as a full eigendecomposition or a randomized singular value decomposition. It names the method, not the resulting components."@x-gmeow-english ;
+    skos:example "math:pca-analysis-1 math:eigensolver math:eigendecomposition-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "eigensolver"@x-gmeow-english ;
@@ -7174,6 +7182,8 @@ math:OptimizationProblem
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:Embedding
+    skos:scopeNote "The class is for a map into a latent space that preserves chosen structure, and it is a function. It is not the latent space or a single axis of it, and the model that produced it is named, not merged into it."@x-gmeow-english ;
+    skos:example "math:embedding-1 a math:Embedding ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:Function ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7198,6 +7208,8 @@ math:LatentSpace
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:EmbeddingDimension
+    skos:scopeNote "The class is for one axis of a latent space and is tied to its space through the latent-dimension edge. What an axis is said to encode is a separate interpretation claim, not a property of the axis."@x-gmeow-english ;
+    skos:example "math:embedding-axis-1 math:latentDimensionOf math:latent-space-1 ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7220,6 +7232,8 @@ math:targetSpace
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:embeddingFunction
+    skos:scopeNote "The edge names the function that carries source elements to target vectors, and an embedding must name at least one. It is the map itself, not the model that learned it."@x-gmeow-english ;
+    skos:example "math:embedding-1 math:embeddingFunction math:embedding-map-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "embedding function"@x-gmeow-english ;
@@ -12601,6 +12615,8 @@ math:decomposedObject
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:directSummand
+    skos:scopeNote "The edge runs from a direct-sum decomposition to a summand that the decomposition identifies explicitly. A summand that is only implied by the sum is not named by it."@x-gmeow-english ;
+    skos:example "math:direct-sum-1 math:directSummand math:summand-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "direct summand"@x-gmeow-english ;
     skos:definition "Relates a direct-sum decomposition to one of its explicitly identified summands."@x-gmeow-english ;
@@ -15251,6 +15267,8 @@ math:MissingDistributionParameterization
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:DistributionParameterRoleCardinality
+    skos:scopeNote "The failure covers both a required role left unfilled and a role filled by two parameters. It concerns the roles a parameterization requires, not the values of the parameters."@x-gmeow-english ;
+    skos:example "math:distribution-1 math:hasDistributionParameter math:parameter-1 , math:parameter-2 . # both parameters fill the same required role"@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -17865,6 +17883,8 @@ math:lrvNoVal a logic:Formula ; logic:relation math:limitResultValue ;
 # different order corrupts the flagship invariant. A value-guarded inequality —
 # a raw formula.
 math:E8WeylOrderConstraint
+    skos:scopeNote "The constraint applies to a root system with the E8 fingerprint of 240 roots and rank 8, and to no other root system. It requires the declared Weyl group order 696729600."@x-gmeow-english ;
+    skos:example "math:E8WeylOrderConstraint logic:integrity math:e8Forall ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "E8 Weyl-order constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;

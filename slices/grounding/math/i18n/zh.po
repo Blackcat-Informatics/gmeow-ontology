@@ -27397,3 +27397,83 @@ msgstr "该违例涉及几何维数，例如坐标图、切空间或度量符号
 msgctxt "https://blackcatinformatics.ca/math/DimensionMismatch|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # chart on a 2-manifold"
 msgstr "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # 二维流形上的坐标图"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionProductRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation holds between three dimensions and is used as a formula relation, not asserted as a property. A product of dimensions adds exponent vectors, so it is not a product of quantities."
+msgstr "该关系成立于三个量纲之间，用作公式中的关系，而不作为属性断言。量纲之积是指数向量相加，因此它不是量之积。"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionProductRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:intCompCons logic:relation math:dimensionProductRel ."
+msgstr "math:intCompCons logic:relation math:dimensionProductRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/directSummand|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge runs from a direct-sum decomposition to a summand that the decomposition identifies explicitly. A summand that is only implied by the sum is not named by it."
+msgstr "该边从直和分解指向该分解明确指出的某个直和项。仅由和隐含的直和项不通过它来指明。"
+
+msgctxt "https://blackcatinformatics.ca/math/directSummand|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:direct-sum-1 math:directSummand math:summand-1 ."
+msgstr "math:direct-sum-1 math:directSummand math:summand-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/disjointRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation holds between two sets and is used as a formula relation in the connectedness law, not asserted as a property. Disjointness is derived from set membership, not authored as data."
+msgstr "该关系成立于两个集合之间，在连通性定律中用作公式关系，而不作为属性断言。不相交性由集合成员关系推出，不作为数据录入。"
+
+msgctxt "https://blackcatinformatics.ca/math/disjointRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:cnA5 logic:relation math:disjointRel ."
+msgstr "math:cnA5 logic:relation math:disjointRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/distinctPointsRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation holds between two points and is used as a formula relation in the separation-axiom laws, not asserted as a property. It stands in for an inequality atom that first-order formulas here do not have."
+msgstr "该关系成立于两点之间，在分离公理定律中用作公式关系，而不作为属性断言。它代替了此处一阶公式所没有的不等原子。"
+
+msgctxt "https://blackcatinformatics.ca/math/distinctPointsRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:t0A3 logic:relation math:distinctPointsRel ."
+msgstr "math:t0A3 logic:relation math:distinctPointsRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/DistributionParameterRoleCardinality|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure covers both a required role left unfilled and a role filled by two parameters. It concerns the roles a parameterization requires, not the values of the parameters."
+msgstr "该违例既涵盖所要求的角色未被填充，也涵盖一个角色被两个参数填充。它涉及参数化所要求的角色，而不涉及参数的取值。"
+
+msgctxt "https://blackcatinformatics.ca/math/DistributionParameterRoleCardinality|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:distribution-1 math:hasDistributionParameter math:parameter-1 , math:parameter-2 . # both parameters fill the same required role"
+msgstr "math:distribution-1 math:hasDistributionParameter math:parameter-1 , math:parameter-2 . # 两个参数填充同一个所要求的角色"
+
+msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to a root system with the E8 fingerprint of 240 roots and rank 8, and to no other root system. It requires the declared Weyl group order 696729600."
+msgstr "该约束适用于具有 E8 特征（240 个根、秩为 8）的根系，不适用于其他根系。它要求所声明的外尔群阶为 696729600。"
+
+msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:E8WeylOrderConstraint logic:integrity math:e8Forall ."
+msgstr "math:E8WeylOrderConstraint logic:integrity math:e8Forall ."
+
+msgctxt "https://blackcatinformatics.ca/math/eigensolver|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the method an analysis uses to obtain its decomposition, such as a full eigendecomposition or a randomized singular value decomposition. It names the method, not the resulting components."
+msgstr "该边指明分析为获得其分解所用的方法，例如完整的特征分解或随机化的奇异值分解。它指明方法，而不指明所得的各分量。"
+
+msgctxt "https://blackcatinformatics.ca/math/eigensolver|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:pca-analysis-1 math:eigensolver math:eigendecomposition-1 ."
+msgstr "math:pca-analysis-1 math:eigensolver math:eigendecomposition-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/Embedding|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is for a map into a latent space that preserves chosen structure, and it is a function. It is not the latent space or a single axis of it, and the model that produced it is named, not merged into it."
+msgstr "该类用于保持所选结构、映入潜空间的映射，它是一种函数。它不是潜空间，也不是潜空间的某一坐标轴；产生它的模型被指明，而不与它合并。"
+
+msgctxt "https://blackcatinformatics.ca/math/Embedding|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:embedding-1 a math:Embedding ."
+msgstr "math:embedding-1 a math:Embedding ."
+
+msgctxt "https://blackcatinformatics.ca/math/EmbeddingDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is for one axis of a latent space and is tied to its space through the latent-dimension edge. What an axis is said to encode is a separate interpretation claim, not a property of the axis."
+msgstr "该类用于潜空间的一条坐标轴，并通过潜在维数边与其空间相连。人们称某一轴所编码的内容属于另行的解释性断言，而不是该轴的属性。"
+
+msgctxt "https://blackcatinformatics.ca/math/EmbeddingDimension|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:embedding-axis-1 math:latentDimensionOf math:latent-space-1 ."
+msgstr "math:embedding-axis-1 math:latentDimensionOf math:latent-space-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the function that carries source elements to target vectors, and an embedding must name at least one. It is the map itself, not the model that learned it."
+msgstr "该边指明把源元素映为目标向量的函数，一个嵌入须至少指明一个。它是映射本身，而不是学得该映射的模型。"
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingFunction|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:embedding-1 math:embeddingFunction math:embedding-map-1 ."
+msgstr "math:embedding-1 math:embeddingFunction math:embedding-map-1 ."
