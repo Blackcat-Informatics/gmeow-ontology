@@ -1615,7 +1615,7 @@ math:formalArgument
     skos:example "exf:tCurve math:formalArgument exf:xArg ."@x-gmeow-english .
 
 math:functionParameter
-    skos:scopeNote "Choose this edge over math:formalArgument for a value that is set once per curve, for example from a fit to data, and that stays the same for every evaluation. Do not attach it to a math:PiecewiseFunction, because the subject must be a function given in closed form, and a piecewise function names pieces instead."@x-gmeow-english ;
+    skos:scopeNote "Choose this edge over math:hasDistributionParameter when the parameter tunes the formula of a math:ClosedFormFunction; a parameter of a math:Distribution is a math:DistributionParameter object with its own role. Do not name the math:formalArgument declaration here as well; the function keeps its argument and each parameter as separate declarations."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "function parameter"@x-gmeow-english ;
@@ -9790,7 +9790,7 @@ math:PiecewiseFunction
     skos:example "exf:split a math:PiecewiseFunction ; math:hasPiece exf:negPiece , exf:nonnegPiece ."@x-gmeow-english .
 
 math:FunctionPiece
-    skos:scopeNote "Choose this class over math:PiecewiseFunction for a single case of the split, which carries its own interval and rule; type the whole case split as math:PiecewiseFunction. Do not hang a piece on a math:ClosedFormFunction, because math:hasPiece runs only from a case split."@x-gmeow-english ;
+    skos:scopeNote "Choose this class over math:PiecewiseFunction for each case of the split, even when the split has only one case; the math:PiecewiseFunction keeps the whole function’s math:domain and math:codomain and needs at least one math:hasPiece. Do not give a piece a math:domain; that property frames a function’s input set, and the piece’s interval goes on math:pieceDomain."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -11495,7 +11495,7 @@ math:ArrowDirection
     gmeow:howToUse "Attach one of its members to a math:zigzagArrow through math:arrowDirection."@x-gmeow-english .
 
 math:forwardArrow
-    skos:scopeNote "Choose math:backwardArrow over this individual for any arrow that records a removal; if every arrow of a diagram carries this individual, the diagram is degenerate (math:DegenerateZigzagDiagram). Do not use it as a +1 math:incidenceSign; a boundary incidence takes a sign, not an arrow direction."@x-gmeow-english ;
+    skos:scopeNote "Choose this individual over math:backwardArrow for a map that records an addition to the complex; a diagram whose arrows all carry it is a math:DegenerateZigzagDiagram. Do not use it as a +1 math:incidenceSign; a boundary incidence takes an integer sign, not an arrow direction."@x-gmeow-english ;
     skos:example "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."@x-gmeow-english ;
     a logic:NamedIndividual , math:ArrowDirection ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -12251,7 +12251,7 @@ math:stateSpace
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hamiltonianFunction
-    skos:scopeNote "Use this property to name the energy-like scalar function of a Hamiltonian model, and math:generatesFlow when a generator is linked directly to its flow. Do not use it to point at the flow itself, because the flow is not a scalar function."@x-gmeow-english ;
+    skos:scopeNote "Choose this edge over math:generatesFlow when the object is the system’s energy function rather than its flow; the math:HamiltonianSystem frame requires a value of each, and this value must be a math:HamiltonianFunction. Do not point it at the system’s math:SymplecticForm; that form goes on math:symplecticForm."@x-gmeow-english ;
     skos:example "math:pendulum-system-1 math:hamiltonianFunction math:pendulum-energy-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Hamiltonian function"@x-gmeow-english ;
@@ -18426,7 +18426,7 @@ math:rieA5 a logic:Formula ; logic:relation logic:termDistinct ;
 # inverse-existence math:FormalVerificationResultGroundingConstraint by also
 # requiring the grounding observation to carry a vantage — a raw formula.
 math:FormalVerificationResultVantageGroundingConstraint
-    skos:scopeNote "Choose this constraint over math:FormalVerificationResultGroundingConstraint when the grounding observation must also record its vantage;  that sibling asks only that some observation name the result. Do not put the vantage on the result, because the vantage belongs on the observation that records it."@x-gmeow-english ;
+    skos:scopeNote "Choose this constraint over math:FormalVerificationResultGroundingConstraint when the grounding observation must also record its vantage; that sibling asks only that some observation name the result. Do not put the vantage on the result, because the vantage belongs on the observation that records it."@x-gmeow-english ;
     skos:example "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "Formal-verification-result vantage-grounding constraint"@x-gmeow-english ;

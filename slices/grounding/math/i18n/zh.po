@@ -27695,7 +27695,7 @@ msgid "math:integers math:formalizes gmeow:gradeOrdinal ."
 msgstr "math:integers math:formalizes gmeow:gradeOrdinal ."
 
 msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose this constraint over math:FormalVerificationResultGroundingConstraint when the grounding observation must also record its vantage;  that sibling asks only that some observation name the result. Do not put the vantage on the result, because the vantage belongs on the observation that records it."
+msgid "Choose this constraint over math:FormalVerificationResultGroundingConstraint when the grounding observation must also record its vantage; that sibling asks only that some observation name the result. Do not put the vantage on the result, because the vantage belongs on the observation that records it."
 msgstr "当奠基观察还必须记录其视角时，选用本约束而非 math:FormalVerificationResultGroundingConstraint；后者只要求某个观察指明该结论。不要把观察视角放在结论上，因为它属于记录该结论的观察。"
 
 msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2004/02/skos/core#example"
@@ -27703,20 +27703,20 @@ msgid "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; 
 msgstr "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose math:backwardArrow over this individual for any arrow that records a removal; if every arrow of a diagram carries this individual, the diagram is degenerate (math:DegenerateZigzagDiagram). Do not use it as a +1 math:incidenceSign; a boundary incidence takes a sign, not an arrow direction."
-msgstr "对记录移除的任何箭头，应选用 math:backwardArrow 而非本个体；若某图的每个箭头都带有本个体，该图即退化（math:DegenerateZigzagDiagram）。不要把它用作 +1 的 math:incidenceSign；边界关联取符号，而非箭头方向。"
+msgid "Choose this individual over math:backwardArrow for a map that records an addition to the complex; a diagram whose arrows all carry it is a math:DegenerateZigzagDiagram. Do not use it as a +1 math:incidenceSign; a boundary incidence takes an integer sign, not an arrow direction."
+msgstr "对记录向复形添加的映射，选用本个体而非 math:backwardArrow；所有箭头都带有它的图是 math:DegenerateZigzagDiagram。不要把它用作 +1 的 math:incidenceSign；边界关联取整数符号，而非箭头方向。"
 
 msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."
 msgstr "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."
 
 msgctxt "https://blackcatinformatics.ca/math/functionParameter|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose this edge over math:formalArgument for a value that is set once per curve, for example from a fit to data, and that stays the same for every evaluation. Do not attach it to a math:PiecewiseFunction, because the subject must be a function given in closed form, and a piecewise function names pieces instead."
-msgstr "对每条曲线只设定一次、例如由数据拟合得到且在每次求值时保持不变的值，选用本边而非 math:formalArgument。不要将其挂在 math:PiecewiseFunction 上，因为主语须为闭形式给出的函数，而分段函数改为指明各分段。"
+msgid "Choose this edge over math:hasDistributionParameter when the parameter tunes the formula of a math:ClosedFormFunction; a parameter of a math:Distribution is a math:DistributionParameter object with its own role. Do not name the math:formalArgument declaration here as well; the function keeps its argument and each parameter as separate declarations."
+msgstr "当参数调节 math:ClosedFormFunction 的公式时，选用本边而非 math:hasDistributionParameter；math:Distribution 的参数是 math:DistributionParameter 对象，有其自身的角色。不要在此同时指明 math:formalArgument 声明；该函数把其自变量与每个参数保持为各自独立的声明。"
 
 msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose this class over math:PiecewiseFunction for a single case of the split, which carries its own interval and rule; type the whole case split as math:PiecewiseFunction. Do not hang a piece on a math:ClosedFormFunction, because math:hasPiece runs only from a case split."
-msgstr "对划分中的单个情形（带有自己的区间与规则），选用本类而非 math:PiecewiseFunction；整个情形划分则标注为 math:PiecewiseFunction。不要把分段挂在 math:ClosedFormFunction 上，因为 math:hasPiece 只从情形划分出发。"
+msgid "Choose this class over math:PiecewiseFunction for each case of the split, even when the split has only one case; the math:PiecewiseFunction keeps the whole function’s math:domain and math:codomain and needs at least one math:hasPiece. Do not give a piece a math:domain; that property frames a function’s input set, and the piece’s interval goes on math:pieceDomain."
+msgstr "对划分中的每个情形选用本类而非 math:PiecewiseFunction，即使划分只有一个情形；math:PiecewiseFunction 保留整个函数的 math:domain 与 math:codomain，并至少需要一个 math:hasPiece。不要给分段设置 math:domain；该属性界定函数的输入集，分段的区间应放在 math:pieceDomain 上。"
 
 msgctxt "https://blackcatinformatics.ca/math/functionValueRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Choose this relation over math:hasAnalyticPropertyRel when a law quantifies over single outputs, as math:strictMonotonicityLaw does with u and v; math:hasAnalyticPropertyRel only guards on a declared property. Do not swap the point and the value: both are reals, so no type check catches it, and the point is the second argument."
@@ -27775,8 +27775,8 @@ msgid "math:pendulum-flow-1 a math:HamiltonianFlow ."
 msgstr "math:pendulum-flow-1 a math:HamiltonianFlow ."
 
 msgctxt "https://blackcatinformatics.ca/math/hamiltonianFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use this property to name the energy-like scalar function of a Hamiltonian model, and math:generatesFlow when a generator is linked directly to its flow. Do not use it to point at the flow itself, because the flow is not a scalar function."
-msgstr "用本属性指明哈密顿模型中类似能量的标量函数，生成元直接连接其流时用 math:generatesFlow。不要用它指向流本身，因为流不是标量函数。"
+msgid "Choose this edge over math:generatesFlow when the object is the system’s energy function rather than its flow; the math:HamiltonianSystem frame requires a value of each, and this value must be a math:HamiltonianFunction. Do not point it at the system’s math:SymplecticForm; that form goes on math:symplecticForm."
+msgstr "当宾语是系统的能量函数而非其流时，选用本边而非 math:generatesFlow；math:HamiltonianSystem 框架要求各有一个值，且本边的值必须是 math:HamiltonianFunction。不要把它指向系统的 math:SymplecticForm；该形式应放在 math:symplecticForm 上。"
 
 msgctxt "https://blackcatinformatics.ca/math/hamiltonianFunction|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:pendulum-system-1 math:hamiltonianFunction math:pendulum-energy-1 ."
@@ -27792,7 +27792,7 @@ msgstr "math:pendulum-energy-1 a math:HamiltonianFunction ."
 
 msgctxt "https://blackcatinformatics.ca/math/harmonicComponent|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use this property for the kernel part of a decomposition, and math:exactComponent for the part reached through the decomposition’s own operator. Do not point it at a math:HodgeLaplacian, because the object is the harmonic part itself, not the operator whose kernel defines it."
-msgstr "对分解的调和部分使用本属性，对分解自身算子所到达的部分使用 math:exactComponent。不要将其指向 math:HodgeLaplacian，因为宾语是调和部分本身，而非界定其核的算子。"
+msgstr "对分解中位于核内的部分使用本属性，对分解自身算子所到达的部分使用 math:exactComponent。不要将其指向 math:HodgeLaplacian，因为宾语是调和部分本身，而非以其核界定该部分的算子。"
 
 msgctxt "https://blackcatinformatics.ca/math/harmonicComponent|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:hodge-decomposition-1 math:harmonicComponent math:harmonic-part-1 ."
@@ -27820,7 +27820,7 @@ msgstr "math:convexity-atom-1 logic:relation math:hasAnalyticPropertyRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/hasAnticommutationWitness|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Choose this property over math:hasBasisBlade when the object is a checked record for a pair of generators; a blade such as e₁e₂ named through math:hasBasisBlade is a basis element, not evidence that e₁e₂ = −e₂e₁. Do not point it at that blade; the object is a math:CliffordAnticommutationWitness that names the pair through math:leftGenerator and math:rightGenerator."
-msgstr "当宾语是针对一对生成元的已检验记录时，选用本属性而非 math:hasBasisBlade；经由 math:hasBasisBlade 指明的 e₁e₂ 之类的刀片是基元素，并不证明 e₁e₂ = −e₂e₁。不要把它指向该刀片；宾语是 math:CliffordAnticommutationWitness，它通过 math:leftGenerator 与 math:rightGenerator 指明这一对。"
+msgstr "当宾语是针对一对生成元的已检验记录时，选用本属性而非 math:hasBasisBlade；经由 math:hasBasisBlade 指明的 e₁e₂ 之类的基刃是基元素，并不证明 e₁e₂ = −e₂e₁。不要把它指向该基刃；宾语是 math:CliffordAnticommutationWitness，它通过 math:leftGenerator 与 math:rightGenerator 指明这一对。"
 
 msgctxt "https://blackcatinformatics.ca/math/hasAnticommutationWitness|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:clifford-algebra-1 math:hasAnticommutationWitness math:witness-e1-e2 ."
