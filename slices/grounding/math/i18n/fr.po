@@ -1658,6 +1658,38 @@ msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|skos:definition"
 msgid "A topological-data-analysis activity that computes homology across a declared system of spaces and maps. The scalar, multiparameter and zigzag specializations specify their own index structure and required output."
 msgstr "Activité d’analyse topologique des données qui calcule l’homologie à travers un système déclaré d’espaces et d’applications. Les spécialisations scalaire, multiparamétrique et en zigzag précisent leur propre structure d’indexation et leur résultat requis."
 
+msgctxt "https://blackcatinformatics.ca/math/PersistenceLifetime|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use for a record that stays linked to an identified feature in its own filtration. Use math:PersistenceBarcode to present the interval collection. Survival through the last observed stage leaves the feature's death undecided."
+msgstr "Utiliser pour un enregistrement qui reste lié à une caractéristique identifiée dans sa propre filtration. Utiliser math:PersistenceBarcode pour présenter l’ensemble des intervalles. La survie jusqu’à la dernière étape observée laisse la mort de la caractéristique indéterminée."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceLifetime|http://www.w3.org/2004/02/skos/core#example"
+msgid "In tests/conformance-fixtures/persistence-calibrated-embedding.ttl, ex:persistenceFiltration is the scalar filtration and ex:h1Loop is the tracked feature. Its lifetime ex:loopLifetime names both through math:overFiltration and math:persistenceFeature. It sets math:bornAt to ex:eps2 with value 0.25 and math:diesAt to ex:eps4 with value 0.90 in the same scale. The persistence of ex:loopLifetime is 0.65."
+msgstr "Dans tests/conformance-fixtures/persistence-calibrated-embedding.ttl, ex:persistenceFiltration est la filtration scalaire et ex:h1Loop la caractéristique suivie. Sa durée de vie ex:loopLifetime les désigne par math:overFiltration et math:persistenceFeature. Elle donne à math:bornAt la valeur ex:eps2, de magnitude 0,25, et à math:diesAt la valeur ex:eps4, de magnitude 0,90 sur la même échelle. La persistance de ex:loopLifetime est de 0,65."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceDiagram|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use when a comparison operates on paired coordinates and counts repeated pairs. Use math:PersistenceBarcode to inspect interval overlap along the threshold axis. Compare diagrams within the same homological degree."
+msgstr "Utiliser lorsque la comparaison porte sur des couples de coordonnées et tient compte de leurs répétitions. Utiliser math:PersistenceBarcode pour examiner les recouvrements d’intervalles sur l’axe des seuils. Comparer les diagrammes dans un même degré homologique."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceDiagram|http://www.w3.org/2004/02/skos/core#example"
+msgid "In tests/conformance-fixtures/persistence-calibrated-embedding.ttl, the lifetime ex:loopLifetime begins at ex:eps2 with value 0.25 and ends at ex:eps4 with value 0.90. Take this lifetime alone. The diagram exf:loopDiagram has a point with birth coordinate 0.25 and death coordinate 0.90, both measured in the fixture's scale."
+msgstr "Dans tests/conformance-fixtures/persistence-calibrated-embedding.ttl, la durée de vie ex:loopLifetime commence à ex:eps2, de valeur 0,25, et se termine à ex:eps4, de valeur 0,90. Considérons seulement cette durée de vie. Le diagramme exf:loopDiagram contient un point de coordonnée de naissance 0,25 et de coordonnée de mort 0,90, mesurées dans l’échelle de l’exemple."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceBarcode|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use to inspect which bars overlap at a selected threshold. Use math:PersistenceDiagram when the comparison operates on paired coordinates. Retain repeated bars when their endpoints agree."
+msgstr "Utiliser pour examiner quelles barres se recouvrent à un seuil choisi. Utiliser math:PersistenceDiagram lorsque la comparaison porte sur des couples de coordonnées. Conserver les barres répétées lorsque leurs extrémités coïncident."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceBarcode|http://www.w3.org/2004/02/skos/core#example"
+msgid "In tests/conformance-fixtures/persistence-calibrated-embedding.ttl, ex:loopLifetime begins at ex:eps2 with value 0.25 and ends at ex:eps4 with value 0.90. Take this lifetime alone and include its birth endpoint while excluding its death endpoint. The barcode exf:loopBarcode contains the bar [0.25, 0.90) in the fixture's scale."
+msgstr "Dans tests/conformance-fixtures/persistence-calibrated-embedding.ttl, ex:loopLifetime commence à ex:eps2, de valeur 0,25, et se termine à ex:eps4, de valeur 0,90. Considérons cette seule durée de vie avec son extrémité de naissance incluse et son extrémité de mort exclue. Le code-barres exf:loopBarcode contient la barre [0,25 ; 0,90[ dans l’échelle de l’exemple."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceLandscape|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use to average or compare functions at corresponding layers. Use math:PersistenceBarcode to report the original interval endpoints. Fix a homological degree before forming a landscape."
+msgstr "Utiliser pour moyenner ou comparer des fonctions aux couches correspondantes. Utiliser math:PersistenceBarcode pour présenter les extrémités des intervalles d’origine. Fixer un degré homologique avant de former un paysage."
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceLandscape|http://www.w3.org/2004/02/skos/core#example"
+msgid "In tests/conformance-fixtures/persistence-calibrated-embedding.ttl, the lifetime ex:loopLifetime has birth threshold ex:eps2 with value 0.25 and death threshold ex:eps4 with value 0.90. Use only this interval to form the landscape exf:loopLandscape. Its first layer, indexed from one, is a triangular function. It is zero at both thresholds and reaches height 0.325 at their midpoint 0.575."
+msgstr "Dans tests/conformance-fixtures/persistence-calibrated-embedding.ttl, la durée de vie ex:loopLifetime a pour seuil de naissance ex:eps2, de valeur 0,25, et pour seuil de mort ex:eps4, de valeur 0,90. Utilisons uniquement cet intervalle pour former le paysage exf:loopLandscape. Sa première couche, numérotée à partir de un, est une fonction triangulaire. Elle vaut zéro aux deux seuils et atteint une hauteur de 0,325 à leur milieu, 0,575."
+
 msgctxt "https://blackcatinformatics.ca/math/PersistenceDiagram|rdfs:label"
 msgid "Persistence Diagram"
 msgstr "Diagramme de persistance"

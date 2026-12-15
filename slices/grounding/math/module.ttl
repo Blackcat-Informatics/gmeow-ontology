@@ -7218,6 +7218,8 @@ math:PersistenceLifetime
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Persistence Lifetime"@x-gmeow-english ;
+    skos:scopeNote "Use for a record that stays linked to an identified feature in its own filtration. Use math:PersistenceBarcode to present the interval collection. Survival through the last observed stage leaves the feature's death undecided."@x-gmeow-english ;
+    skos:example "In tests/conformance-fixtures/persistence-calibrated-embedding.ttl, ex:persistenceFiltration is the scalar filtration and ex:h1Loop is the tracked feature. Its lifetime ex:loopLifetime names both through math:overFiltration and math:persistenceFeature. It sets math:bornAt to ex:eps2 with value 0.25 and math:diesAt to ex:eps4 with value 0.90 in the same scale. The persistence of ex:loopLifetime is 0.65."@x-gmeow-english ;
     skos:definition "The birth–death interval of one homology class tracked through a filtration. A record declares exactly one math:Filtration through math:overFiltration and exactly one feature represented by a math:HomologyGroup generator through math:persistenceFeature. It declares exactly one birth threshold through math:bornAt and exactly one death value through math:diesAt. An essential feature uses math:PositiveInfinity as its death. For finite endpoints, the persistence value is the death threshold minus the birth threshold."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     gmeow:enforcesFailureClass math:UnderspecifiedPersistenceLifetime .
@@ -10885,6 +10887,8 @@ math:PersistenceDiagram
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Persistence Diagram"@x-gmeow-english ;
+    skos:scopeNote "Use when a comparison operates on paired coordinates and counts repeated pairs. Use math:PersistenceBarcode to inspect interval overlap along the threshold axis. Compare diagrams within the same homological degree."@x-gmeow-english ;
+    skos:example "In tests/conformance-fixtures/persistence-calibrated-embedding.ttl, the lifetime ex:loopLifetime begins at ex:eps2 with value 0.25 and ends at ex:eps4 with value 0.90. Take this lifetime alone. The diagram exf:loopDiagram has a point with birth coordinate 0.25 and death coordinate 0.90, both measured in the fixture's scale."@x-gmeow-english ;
     skos:definition "A multiset of birth–death points summarizing the lifetimes of homological features in a filtration. It is not the filtration or the persistent-homology activity that produced it."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
@@ -10892,6 +10896,8 @@ math:PersistenceBarcode
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Persistence Barcode"@x-gmeow-english ;
+    skos:scopeNote "Use to inspect which bars overlap at a selected threshold. Use math:PersistenceDiagram when the comparison operates on paired coordinates. Retain repeated bars when their endpoints agree."@x-gmeow-english ;
+    skos:example "In tests/conformance-fixtures/persistence-calibrated-embedding.ttl, ex:loopLifetime begins at ex:eps2 with value 0.25 and ends at ex:eps4 with value 0.90. Take this lifetime alone and include its birth endpoint while excluding its death endpoint. The barcode exf:loopBarcode contains the bar [0.25, 0.90) in the fixture's scale."@x-gmeow-english ;
     skos:definition "A family of intervals representing the same persistent-module decomposition encoded by feature birth and death lifetimes. It is not a persistence diagram, although the two may encode equivalent interval data."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
@@ -10899,6 +10905,8 @@ math:PersistenceLandscape
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Persistence Landscape"@x-gmeow-english ;
+    skos:scopeNote "Use to average or compare functions at corresponding layers. Use math:PersistenceBarcode to report the original interval endpoints. Fix a homological degree before forming a landscape."@x-gmeow-english ;
+    skos:example "In tests/conformance-fixtures/persistence-calibrated-embedding.ttl, the lifetime ex:loopLifetime has birth threshold ex:eps2 with value 0.25 and death threshold ex:eps4 with value 0.90. Use only this interval to form the landscape exf:loopLandscape. Its first layer, indexed from one, is a triangular function. It is zero at both thresholds and reaches height 0.325 at their midpoint 0.575."@x-gmeow-english ;
     skos:definition "A sequence of real-valued functions derived from persistence intervals that places persistent-homology summaries in a statistical function space. It is not a raw barcode or diagram: it is their function-valued transform."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
