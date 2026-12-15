@@ -3315,6 +3315,8 @@ math:withRespectToRel
     skos:definition "The HiLog reflection of math:withRespectTo as a binary relation individual, so the integral-composition law can predicate over it inside a logic:Formula atom. Reflects the existing property (rdfs:seeAlso)."@x-gmeow-english .
 
 math:dimensionEqualityRel
+    skos:scopeNote "The relation holds between two dimensions, not between two quantities. Quantities are compared by commensurability, which carries the same equivalence at the quantity level."@x-gmeow-english ;
+    skos:example "math:dimensionEqualityRel rdfs:seeAlso math:commensurableWith ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "dimEqual(d1,d2) ⟺ dimensions d1 and d2 have equal ℚ⁷ exponent vectors"@x-gmeow-english ;
@@ -3335,6 +3337,8 @@ math:dimensionProductRel
 # homogeneity branch, which raises math:DimensionalInhomogeneity on any violation.
 
 math:dimensionalHomogeneityLaw
+    skos:scopeNote "The law compares the dimensions of two homogeneous operands of one expression, never operands of different expressions. A law is a formula, and its executable form is the native gate."@x-gmeow-english ;
+    skos:example "math:dimensionalHomogeneityLowering rdfs:seeAlso math:dimensionalHomogeneityLaw ."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "dimensional homogeneity: an expression's operands share one dimension"@x-gmeow-english ;
@@ -3420,6 +3424,8 @@ math:intCompCons a logic:Formula ; logic:relation math:dimensionProductRel ;
 # raises the typed failure math:DimensionalInhomogeneity.
 
 math:dimensionalHomogeneityLowering
+    skos:scopeNote "The record states that the native gate is the exact executable form of two dimension laws. It preserves them exactly, and it is a declaration about the gate, not a second statement of the laws."@x-gmeow-english ;
+    skos:example "math:dimensionalHomogeneityLowering logic:preservationKind logic:ExactPreservation ."@x-gmeow-english ;
     a gmeow:InformationObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "native reasoned-graph gate: exact lowering of the dimensional-homogeneity laws"@x-gmeow-english ;
@@ -3440,6 +3446,8 @@ math:dimensionalHomogeneityLowering
 # sole executable enforcement (never a vacuous shape).
 
 math:DimensionalHomogeneityConstraint
+    skos:scopeNote "The constraint is enforced by the native reasoned-graph gate alone, because exact rational comparison lies outside the flat shape fragment. A quantity with no dimension is caught by a separate constraint, not by this one."@x-gmeow-english ;
+    skos:example "math:DimensionalHomogeneityConstraint logic:integrity math:dimensionalHomogeneityLaw ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Dimensional-homogeneity constraint"@x-gmeow-english ;
@@ -3717,12 +3725,16 @@ math:denotesObject
     skos:definition "The denotation kind of an expression standing for a mathematical object or value — a number, a limit, a definite integral, a tensor. It lowers to a logic: term through math:compilesToLogicTerm. The default kind of a computed value expression."@x-gmeow-english .
 
 math:denotesProposition
+    skos:scopeNote "An expression takes this kind through the denotation-kind edge when it is truth-valued, and the declaration comes before any lowering to a formula. An expression without it is never promoted to an assertion."@x-gmeow-english ;
+    skos:example "math:statement-1 math:denotationKind math:denotesProposition ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DenotationKind ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "denotes proposition / formula"@x-gmeow-english ;
     skos:definition "The denotation kind of a truth-valued expression — an equation, an inequality, a convergence claim ∀ε∃δ. It lowers to a logic: formula through math:compilesToLogicFormula. A truth-valued expression does not become a logic: assertion until this kind and its lowering preservation are declared; silent promotion is forbidden (math:UndeclaredLogicLowering)."@x-gmeow-english .
 
 math:denotesType
+    skos:scopeNote "An expression takes this kind through the denotation-kind edge when it stands for a type or a sort rather than for a member of one. It lowers through the type compilation edge."@x-gmeow-english ;
+    skos:example "math:function-space-1 math:denotationKind math:denotesType ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DenotationKind ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "denotes type / sort"@x-gmeow-english ;
@@ -3737,6 +3749,8 @@ math:denotesOperator
     skos:definition "The denotation kind of an expression standing for a function, relation, or operator — the differentiation operator, a continuous map. It lowers to a logic: predicate or function symbol."@x-gmeow-english .
 
 math:denotesProof
+    skos:scopeNote "An expression takes this kind through the denotation-kind edge when it carries a proof term as structured content. Use it only for such an expression, not for prose that merely argues a result."@x-gmeow-english ;
+    skos:example "math:proof-term-1 math:denotationKind math:denotesProof ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DenotationKind ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "denotes proof / proof-term"@x-gmeow-english ;
@@ -5952,6 +5966,8 @@ math:UnderspecifiedChart
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:DimensionMismatch
+    skos:scopeNote "The failure concerns geometric dimension, as of a chart, a tangent space or a metric signature, and not physical dimension. A physical dimension that differs between operands raises dimensional inhomogeneity instead."@x-gmeow-english ;
+    skos:example "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # chart on a 2-manifold"@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7425,6 +7441,8 @@ math:bornAt
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:diesAt
+    skos:scopeNote "The edge gives the threshold at which a persistence lifetime ends. A feature that never dies within the filtration points to positive infinity, so the value is not always a finite quantity."@x-gmeow-english ;
+    skos:example "math:lifetime-2 math:diesAt math:PositiveInfinity ."@x-gmeow-english ;
     a rdf:Property ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "dies at"@x-gmeow-english ;
@@ -8787,6 +8805,8 @@ math:FormalVerificationResult
     gmeow:enforcesFailureClass math:UngroundedVerificationResult .
 
 math:dependsOnAxiom
+    skos:scopeNote "The edge runs from a proof or a proof step to an axiom it relies on, and a proof may name several. It records dependence only, so it does not say that the axiom is needed or independent."@x-gmeow-english ;
+    skos:example "math:proof-1 math:dependsOnAxiom math:axiom-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "depends on axiom"@x-gmeow-english ;

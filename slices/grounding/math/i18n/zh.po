@@ -27317,3 +27317,83 @@ msgstr "表达式通过指称类别边取得该类别。项编译边与公式编
 msgctxt "https://blackcatinformatics.ca/math/denotesOperator|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:expression-2 math:denotationKind math:denotesOperator ."
 msgstr "math:expression-2 math:denotationKind math:denotesOperator ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesProof|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "An expression takes this kind through the denotation-kind edge when it carries a proof term as structured content. Use it only for such an expression, not for prose that merely argues a result."
+msgstr "当表达式把证明项作为结构化内容携带时，通过指称类别边取得该类别。仅用于这样的表达式，不用于仅论证某一结果的行文。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesProof|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:proof-term-1 math:denotationKind math:denotesProof ."
+msgstr "math:proof-term-1 math:denotationKind math:denotesProof ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesProposition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "An expression takes this kind through the denotation-kind edge when it is truth-valued, and the declaration comes before any lowering to a formula. An expression without it is never promoted to an assertion."
+msgstr "当表达式具有真值时，通过指称类别边取得该类别，且该声明先于任何降级为公式的操作。未声明该类别的表达式绝不会被提升为断言。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesProposition|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:statement-1 math:denotationKind math:denotesProposition ."
+msgstr "math:statement-1 math:denotationKind math:denotesProposition ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesType|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "An expression takes this kind through the denotation-kind edge when it stands for a type or a sort rather than for a member of one. It lowers through the type compilation edge."
+msgstr "当表达式代表类型或排序，而不是其中某个成员时，通过指称类别边取得该类别。它经由类型编译边降级。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesType|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:function-space-1 math:denotationKind math:denotesType ."
+msgstr "math:function-space-1 math:denotationKind math:denotesType ."
+
+msgctxt "https://blackcatinformatics.ca/math/dependsOnAxiom|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge runs from a proof or a proof step to an axiom it relies on, and a proof may name several. It records dependence only, so it does not say that the axiom is needed or independent."
+msgstr "该边从证明或证明步骤指向其所依赖的公理，一个证明可以指明多条公理。它只记录依赖关系，并不表明该公理是必需的或独立的。"
+
+msgctxt "https://blackcatinformatics.ca/math/dependsOnAxiom|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:proof-1 math:dependsOnAxiom math:axiom-1 ."
+msgstr "math:proof-1 math:dependsOnAxiom math:axiom-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/diesAt|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge gives the threshold at which a persistence lifetime ends. A feature that never dies within the filtration points to positive infinity, so the value is not always a finite quantity."
+msgstr "该边给出持续寿命终止的阈值。在滤过中永不消亡的特征指向正无穷大，因此取值并不总是有限量。"
+
+msgctxt "https://blackcatinformatics.ca/math/diesAt|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:lifetime-2 math:diesAt math:PositiveInfinity ."
+msgstr "math:lifetime-2 math:diesAt math:PositiveInfinity ."
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionalHomogeneityConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint is enforced by the native reasoned-graph gate alone, because exact rational comparison lies outside the flat shape fragment. A quantity with no dimension is caught by a separate constraint, not by this one."
+msgstr "该约束仅由原生推理图门禁强制执行，因为精确有理数比较超出了扁平形状片段。没有量纲的量由另一条约束捕获，而不是由本约束捕获。"
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionalHomogeneityConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:DimensionalHomogeneityConstraint logic:integrity math:dimensionalHomogeneityLaw ."
+msgstr "math:DimensionalHomogeneityConstraint logic:integrity math:dimensionalHomogeneityLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionalHomogeneityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The law compares the dimensions of two homogeneous operands of one expression, never operands of different expressions. A law is a formula, and its executable form is the native gate."
+msgstr "该定律比较同一表达式中两个同量纲操作数的量纲，而不比较不同表达式的操作数。定律是公式，其可执行形式是原生门禁。"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionalHomogeneityLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:dimensionalHomogeneityLowering rdfs:seeAlso math:dimensionalHomogeneityLaw ."
+msgstr "math:dimensionalHomogeneityLowering rdfs:seeAlso math:dimensionalHomogeneityLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionalHomogeneityLowering|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The record states that the native gate is the exact executable form of two dimension laws. It preserves them exactly, and it is a declaration about the gate, not a second statement of the laws."
+msgstr "该记录声明原生门禁是两条量纲定律的精确可执行形式。它精确地保持这两条定律，是关于门禁的声明，而不是对定律的再次陈述。"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionalHomogeneityLowering|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:dimensionalHomogeneityLowering logic:preservationKind logic:ExactPreservation ."
+msgstr "math:dimensionalHomogeneityLowering logic:preservationKind logic:ExactPreservation ."
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionEqualityRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation holds between two dimensions, not between two quantities. Quantities are compared by commensurability, which carries the same equivalence at the quantity level."
+msgstr "该关系成立于两个量纲之间，而不是两个量之间。量之间通过可公度性比较，它在量的层面承载同一等价关系。"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionEqualityRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:dimensionEqualityRel rdfs:seeAlso math:commensurableWith ."
+msgstr "math:dimensionEqualityRel rdfs:seeAlso math:commensurableWith ."
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionMismatch|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure concerns geometric dimension, as of a chart, a tangent space or a metric signature, and not physical dimension. A physical dimension that differs between operands raises dimensional inhomogeneity instead."
+msgstr "该违例涉及几何维数，例如坐标图、切空间或度量符号差的维数，而不涉及物理量纲。操作数之间物理量纲不同会引发量纲不齐次。"
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionMismatch|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # chart on a 2-manifold"
+msgstr "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # chart on a 2-manifold"

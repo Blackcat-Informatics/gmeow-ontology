@@ -27317,3 +27317,83 @@ msgstr "Une expression prend ce type par l’arête de type de dénotation. Les 
 msgctxt "https://blackcatinformatics.ca/math/denotesOperator|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:expression-2 math:denotationKind math:denotesOperator ."
 msgstr "math:expression-2 math:denotationKind math:denotesOperator ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesProof|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "An expression takes this kind through the denotation-kind edge when it carries a proof term as structured content. Use it only for such an expression, not for prose that merely argues a result."
+msgstr "Une expression prend ce type par l’arête de type de dénotation lorsqu’elle porte un terme de preuve comme contenu structuré. À réserver à une telle expression, non à une prose qui argumente seulement un résultat."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesProof|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:proof-term-1 math:denotationKind math:denotesProof ."
+msgstr "math:proof-term-1 math:denotationKind math:denotesProof ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesProposition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "An expression takes this kind through the denotation-kind edge when it is truth-valued, and the declaration comes before any lowering to a formula. An expression without it is never promoted to an assertion."
+msgstr "Une expression prend ce type par l’arête de type de dénotation lorsqu’elle est à valeur de vérité, et la déclaration précède tout abaissement en formule. Une expression qui ne l’a pas n’est jamais promue en assertion."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesProposition|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:statement-1 math:denotationKind math:denotesProposition ."
+msgstr "math:statement-1 math:denotationKind math:denotesProposition ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesType|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "An expression takes this kind through the denotation-kind edge when it stands for a type or a sort rather than for a member of one. It lowers through the type compilation edge."
+msgstr "Une expression prend ce type par l’arête de type de dénotation lorsqu’elle représente un type ou une sorte plutôt qu’un membre de l’un d’eux. Elle s’abaisse par l’arête de compilation en type."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesType|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:function-space-1 math:denotationKind math:denotesType ."
+msgstr "math:function-space-1 math:denotationKind math:denotesType ."
+
+msgctxt "https://blackcatinformatics.ca/math/dependsOnAxiom|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge runs from a proof or a proof step to an axiom it relies on, and a proof may name several. It records dependence only, so it does not say that the axiom is needed or independent."
+msgstr "L’arête va d’une preuve ou d’une étape de preuve vers un axiome sur lequel elle s’appuie, et une preuve peut en nommer plusieurs. Elle consigne seulement la dépendance, sans dire que l’axiome est nécessaire ou indépendant."
+
+msgctxt "https://blackcatinformatics.ca/math/dependsOnAxiom|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:proof-1 math:dependsOnAxiom math:axiom-1 ."
+msgstr "math:proof-1 math:dependsOnAxiom math:axiom-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/diesAt|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge gives the threshold at which a persistence lifetime ends. A feature that never dies within the filtration points to positive infinity, so the value is not always a finite quantity."
+msgstr "L’arête donne le seuil auquel une durée de vie de persistance prend fin. Une caractéristique qui ne meurt jamais dans la filtration pointe vers +∞ ; la valeur n’est donc pas toujours une quantité finie."
+
+msgctxt "https://blackcatinformatics.ca/math/diesAt|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:lifetime-2 math:diesAt math:PositiveInfinity ."
+msgstr "math:lifetime-2 math:diesAt math:PositiveInfinity ."
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionalHomogeneityConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint is enforced by the native reasoned-graph gate alone, because exact rational comparison lies outside the flat shape fragment. A quantity with no dimension is caught by a separate constraint, not by this one."
+msgstr "La contrainte n’est appliquée que par la porte native du graphe raisonné, car la comparaison rationnelle exacte dépasse le fragment plat des formes. Une quantité sans dimension est détectée par une autre contrainte, non par celle-ci."
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionalHomogeneityConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:DimensionalHomogeneityConstraint logic:integrity math:dimensionalHomogeneityLaw ."
+msgstr "math:DimensionalHomogeneityConstraint logic:integrity math:dimensionalHomogeneityLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionalHomogeneityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The law compares the dimensions of two homogeneous operands of one expression, never operands of different expressions. A law is a formula, and its executable form is the native gate."
+msgstr "La loi compare les dimensions de deux opérandes homogènes d’une même expression, jamais celles d’expressions différentes. Une loi est une formule, et sa forme exécutable est la porte native."
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionalHomogeneityLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:dimensionalHomogeneityLowering rdfs:seeAlso math:dimensionalHomogeneityLaw ."
+msgstr "math:dimensionalHomogeneityLowering rdfs:seeAlso math:dimensionalHomogeneityLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionalHomogeneityLowering|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The record states that the native gate is the exact executable form of two dimension laws. It preserves them exactly, and it is a declaration about the gate, not a second statement of the laws."
+msgstr "L’enregistrement énonce que la porte native est la forme exécutable exacte de deux lois de dimension. Il les préserve exactement ; c’est une déclaration sur la porte, non un second énoncé des lois."
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionalHomogeneityLowering|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:dimensionalHomogeneityLowering logic:preservationKind logic:ExactPreservation ."
+msgstr "math:dimensionalHomogeneityLowering logic:preservationKind logic:ExactPreservation ."
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionEqualityRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation holds between two dimensions, not between two quantities. Quantities are compared by commensurability, which carries the same equivalence at the quantity level."
+msgstr "La relation porte sur deux dimensions, non sur deux quantités. Les quantités se comparent par commensurabilité, qui porte la même équivalence au niveau des quantités."
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionEqualityRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:dimensionEqualityRel rdfs:seeAlso math:commensurableWith ."
+msgstr "math:dimensionEqualityRel rdfs:seeAlso math:commensurableWith ."
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionMismatch|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure concerns geometric dimension, as of a chart, a tangent space or a metric signature, and not physical dimension. A physical dimension that differs between operands raises dimensional inhomogeneity instead."
+msgstr "Le défaut concerne la dimension géométrique, par exemple d’une carte, d’un espace tangent ou d’une signature métrique, et non la dimension physique. Une dimension physique qui diffère entre opérandes relève de l’inhomogénéité dimensionnelle."
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionMismatch|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # chart on a 2-manifold"
+msgstr "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # chart on a 2-manifold"
