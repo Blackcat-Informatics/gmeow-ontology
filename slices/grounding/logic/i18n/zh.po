@@ -24687,8 +24687,8 @@ msgid "The schema supplies advisory candidate structure. Its completeness formul
 msgstr "该模式提供建议候选的结构。其完备性公式是建议生成器读取的目标，而非独立公理；生成建议不修改所提供的图。 候选主体必须带有 gmeow:graphBoxRole gmeow:boxABox。"
 
 msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchema|http://www.w3.org/2004/02/skos/core#example"
-msgid "A schema for an incomplete commitment names logic:StrategyRelatumCompletion and a formula describing its required relata; the resulting missing-party suggestion remains advice until deliberately applied."
-msgstr "不完整承诺的模式指定 logic:StrategyRelatumCompletion 和描述其必需关系项的公式；生成的缺失参与方建议在被有意应用前仍只是建议。"
+msgid "The record logic:RelatorMediationAbductiveSchema links logic:StrategyRelatumCompletion through logic:repairStrategy and logic:relatorMediationComplete through logic:completenessFormula. The formula names gmeow:committedAgent, gmeow:commitmentBeneficiary, and gmeow:intentionGoal. For an eligible commitment, the advice producer considers each missing relation separately."
+msgstr "记录 logic:RelatorMediationAbductiveSchema 通过 logic:repairStrategy 关联 logic:StrategyRelatumCompletion，并通过 logic:completenessFormula 关联 logic:relatorMediationComplete。该公式指明 gmeow:committedAgent、gmeow:commitmentBeneficiary 和 gmeow:intentionGoal。对于符合条件的承诺，建议生成器分别考虑每个缺失关系。"
 
 msgctxt "https://blackcatinformatics.ca/logic/AbductiveRepairStrategy|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "A strategy names candidate derivation, not a confidence level or permission to repair. The existing strategies distinguish missing relation targets from candidate sortal types."
@@ -24727,8 +24727,8 @@ msgid "The strategy is shared by distinct frame disciplines; the completeness fo
 msgstr "不同参照框架规范共享此策略；完备性公式决定缺失的是哪个框架谓词。框架提议并不证明该值已经在该框架中得到解释。"
 
 msgctxt "https://blackcatinformatics.ca/logic/StrategyFrameDeclaration|http://www.w3.org/2004/02/skos/core#example"
-msgid "An expression may need gmeow:hasReferenceFrame, while a value with logic:unit may need logic:referenceFrame; using one strategy does not make these relations interchangeable."
-msgstr "表达式可能需要 gmeow:hasReferenceFrame，而具有 logic:unit 的值可能需要 logic:referenceFrame；使用同一策略并不使这两个关系可互换。"
+msgid "The schema logic:ReferenceFrameAbductiveSchema uses this strategy with logic:referenceFrameComplete to identify a missing gmeow:hasReferenceFrame link for an expression. The schema logic:MeasurementFrameAbductiveSchema uses it with logic:measurementFrameComplete to identify a missing logic:referenceFrame link for a subject with logic:unit. Each proposal follows its own formula."
+msgstr "模式 logic:ReferenceFrameAbductiveSchema 将此策略与 logic:referenceFrameComplete 一同使用，以识别表达式缺失的 gmeow:hasReferenceFrame 关系。模式 logic:MeasurementFrameAbductiveSchema 将此策略与 logic:measurementFrameComplete 一同使用，以识别具有 logic:unit 的主体缺失的 logic:referenceFrame 关系。每项建议均依据各自的公式。"
 
 msgctxt "https://blackcatinformatics.ca/logic/repairsDiscipline|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "This link explains the repair's disciplinary provenance. It neither imports the discipline's constraints nor makes a candidate addition satisfy all obligations of that discipline."

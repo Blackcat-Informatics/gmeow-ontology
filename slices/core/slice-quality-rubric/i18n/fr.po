@@ -2395,3 +2395,15 @@ msgstr "L’ensemble désigne les tranches de fondement habilitées à formuler 
 msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyCountKind|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The selector determines which authored constructs enter the residue count. Its meaning stays fixed when a slice lowers its committed ceiling."
 msgstr "Le sélecteur détermine quelles constructions rédigées entrent dans le décompte des résidus. Son sens reste fixe lorsqu’une tranche abaisse son plafond engagé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ceilingSlice|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "This link selects the slice whose authored residue is measured. The vocabulary and maximum live on the same commitment through gmeow:ceilingVocabulary and gmeow:ceilingCount."
+msgstr "Ce lien sélectionne la tranche dont les résidus issus des sources sont mesurés. Le vocabulaire et le maximum figurent sur le même engagement via gmeow:ceilingVocabulary et gmeow:ceilingCount."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ceilingVocabulary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The object is the registry descriptor that the counter applies to the committed slice. The descriptor supplies the count kind and default ceiling across slices."
+msgstr "L’objet est le descripteur du registre que le compteur applique à la tranche visée par l’engagement. Ce descripteur fournit le mode de décompte et le plafond par défaut communs aux tranches."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ceilingCount|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The gate compares the current measured residue with this stored maximum. It separately compares this maximum against the merge base to enforce the lower-only rule."
+msgstr "Le contrôle compare les résidus actuellement mesurés à ce maximum enregistré. Il compare séparément ce maximum à sa valeur dans la base de fusion pour faire respecter la règle de baisse uniquement."

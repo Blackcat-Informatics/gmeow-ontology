@@ -1245,3 +1245,15 @@ msgstr "该集合列出有权为受控词表编写对应关系的基础切片。
 msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyCountKind|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The selector determines which authored constructs enter the residue count. Its meaning stays fixed when a slice lowers its committed ceiling."
 msgstr "该选择器决定哪些人工编写的构造计入残余。切片降低其承诺上限时，选择器的含义保持不变。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ceilingSlice|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "This link selects the slice whose authored residue is measured. The vocabulary and maximum live on the same commitment through gmeow:ceilingVocabulary and gmeow:ceilingCount."
+msgstr "此关系选定要测量其人工编写残余的切片。词表和最大值通过 gmeow:ceilingVocabulary 和 gmeow:ceilingCount 记录在同一承诺中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ceilingVocabulary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The object is the registry descriptor that the counter applies to the committed slice. The descriptor supplies the count kind and default ceiling across slices."
+msgstr "对象是计数器应用于承诺所指切片的注册表描述符。该描述符提供各切片共用的计数方式和默认上限。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ceilingCount|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The gate compares the current measured residue with this stored maximum. It separately compares this maximum against the merge base to enforce the lower-only rule."
+msgstr "门禁将当前测得的残余与已存储的最大值比较。它另将该最大值与合并基点中的值比较，以执行只降不升的规则。"

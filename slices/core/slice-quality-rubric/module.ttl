@@ -610,10 +610,11 @@ gmeow:vocabularyCountPredicate
 
 gmeow:ceilingSlice
     a logic:ObjectProperty ;
-    rdfs:domain gmeow:ProjectionCeilingCommitment ;
+    logic:domain gmeow:ProjectionCeilingCommitment ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "ceiling slice"@x-gmeow-english ;
-    rdfs:range gmeow:Slice ;
+    logic:range gmeow:Slice ;
+    skos:scopeNote "This link selects the slice whose authored residue is measured. The vocabulary and maximum live on the same commitment through gmeow:ceilingVocabulary and gmeow:ceilingCount."@x-gmeow-english ;
     skos:definition "The slice a projection-ceiling commitment is committed against — the named slice whose measured ungrounded residue for gmeow:ceilingVocabulary the ceiling guards. It is NOT the vocabulary (that is gmeow:ceilingVocabulary) and NOT the count (that is gmeow:ceilingCount): it is the subject slice the ratchet cell pins, the direct counterpart of gmeow:floorSlice."@x-gmeow-english ;
     skos:example "gmeow:pcc-slice-quality-rubric-sh gmeow:ceilingSlice gmeow:sliceQualityRubric ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid more than one slice per ceiling cell (it is functional) and avoid pointing it at anything but the gmeow:Slice the ceiling guards."@x-gmeow-english ;
@@ -623,10 +624,11 @@ gmeow:ceilingSlice
 
 gmeow:ceilingVocabulary
     a logic:ObjectProperty ;
-    rdfs:domain gmeow:ProjectionCeilingCommitment ;
+    logic:domain gmeow:ProjectionCeilingCommitment ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "ceiling vocabulary"@x-gmeow-english ;
-    rdfs:range gmeow:ProjectionVocabulary ;
+    logic:range gmeow:ProjectionVocabulary ;
+    skos:scopeNote "The object is the registry descriptor that the counter applies to the committed slice. The descriptor supplies the count kind and default ceiling across slices."@x-gmeow-english ;
     skos:definition "The guarded projection vocabulary a ceiling commitment caps — the named gmeow:ProjectionVocabulary whose measured ungrounded residue for the committed slice must hold at or below gmeow:ceilingCount. It is NOT the slice (that is gmeow:ceilingSlice) and NOT the ceiling integer (that is gmeow:ceilingCount): it names which guarded surface the ceiling applies to."@x-gmeow-english ;
     skos:example "gmeow:pcc-slice-quality-rubric-sh gmeow:ceilingVocabulary gmeow:projVocab-sh ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid more than one vocabulary per commitment (it is functional) and avoid naming a vocabulary the rubric never loaded — an unknown vocabulary reference is a hard fail, not a silent skip."@x-gmeow-english ;
@@ -636,10 +638,11 @@ gmeow:ceilingVocabulary
 
 gmeow:ceilingCount
     a logic:DatatypeProperty ;
-    rdfs:domain gmeow:ProjectionCeilingCommitment ;
+    logic:domain gmeow:ProjectionCeilingCommitment ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "ceiling count"@x-gmeow-english ;
-    rdfs:range xsd:nonNegativeInteger ;
+    logic:range xsd:nonNegativeInteger ;
+    skos:scopeNote "The gate compares the current measured residue with this stored maximum. It separately compares this maximum against the merge base to enforce the lower-only rule."@x-gmeow-english ;
     skos:definition "The committed maximum ungrounded-residue count (a non-negative integer) a per-(slice,vocabulary) ceiling commitment pins — the value the slice's measured residue for that vocabulary may fall below but never exceed, and which may itself only fall (or be removed) across a base-vs-working comparison, never rise. It is NOT a gmeow:floorValue (that is a raise-only decimal score floor) and NOT the live measured count (that is computed by the shared counter): it is the lower-only, integer-exact regression ceiling for one slice's one vocabulary."@x-gmeow-english ;
     skos:example "gmeow:pcc-slice-quality-rubric-sh gmeow:ceilingCount 3 ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid a negative value (the range is non-negative), avoid raising a committed count (the ratchet is lower-only), and avoid hand-typing a value not produced by the shared counter — seeds and lowerings both come from measured residue, never a guess."@x-gmeow-english ;
@@ -3157,7 +3160,7 @@ gmeow:afc-risk-axisTranslationCoverage a gmeow:AxisFloorCommitment ; rdfs:label 
 gmeow:afc-sensory-axisTranslationCoverage a gmeow:AxisFloorCommitment ; rdfs:label "axis-floor commitment — sensory / axisTranslationCoverage"@x-gmeow-english ; skos:definition "The committed raise-only measured-score floor for the axisTranslationCoverage quality axis on the sensory slice; the gate reds if the slice's measured score falls below it."@x-gmeow-english ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ; gmeow:graphBoxRole gmeow:boxABox ; gmeow:floorSlice <https://blackcatinformatics.ca/gmeow/slices/sensory> ; gmeow:floorAxis gmeow:axisTranslationCoverage ; gmeow:floorValue 0.3333333333333333 .
 gmeow:afc-sensory-environment-axisTranslationCoverage a gmeow:AxisFloorCommitment ; rdfs:label "axis-floor commitment — sensory-environment / axisTranslationCoverage"@x-gmeow-english ; skos:definition "The committed raise-only measured-score floor for the axisTranslationCoverage quality axis on the sensory-environment slice; the gate reds if the slice's measured score falls below it."@x-gmeow-english ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ; gmeow:graphBoxRole gmeow:boxABox ; gmeow:floorSlice <https://blackcatinformatics.ca/gmeow/slices/sensory-environment> ; gmeow:floorAxis gmeow:axisTranslationCoverage ; gmeow:floorValue 0.47450980392156855 .
 gmeow:afc-sexuality-axisTranslationCoverage a gmeow:AxisFloorCommitment ; rdfs:label "axis-floor commitment — sexuality / axisTranslationCoverage"@x-gmeow-english ; skos:definition "The committed raise-only measured-score floor for the axisTranslationCoverage quality axis on the sexuality slice; the gate reds if the slice's measured score falls below it."@x-gmeow-english ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ; gmeow:graphBoxRole gmeow:boxABox ; gmeow:floorSlice <https://blackcatinformatics.ca/gmeow/slices/sexuality> ; gmeow:floorAxis gmeow:axisTranslationCoverage ; gmeow:floorValue 0.4011299435028248 .
-gmeow:afc-slice-quality-rubric-axisTranslationCoverage a gmeow:AxisFloorCommitment ; rdfs:label "axis-floor commitment — slice-quality-rubric / axisTranslationCoverage"@x-gmeow-english ; skos:definition "The committed raise-only measured-score floor for the axisTranslationCoverage quality axis on the slice-quality-rubric slice; the gate reds if the slice's measured score falls below it."@x-gmeow-english ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ; gmeow:graphBoxRole gmeow:boxABox ; gmeow:floorSlice <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ; gmeow:floorAxis gmeow:axisTranslationCoverage ; gmeow:floorValue 0.4304646871330313 .
+gmeow:afc-slice-quality-rubric-axisTranslationCoverage a gmeow:AxisFloorCommitment ; rdfs:label "axis-floor commitment — slice-quality-rubric / axisTranslationCoverage"@x-gmeow-english ; skos:definition "The committed raise-only measured-score floor for the axisTranslationCoverage quality axis on the slice-quality-rubric slice; the gate reds if the slice's measured score falls below it."@x-gmeow-english ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ; gmeow:graphBoxRole gmeow:boxABox ; gmeow:floorSlice <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ; gmeow:floorAxis gmeow:axisTranslationCoverage ; gmeow:floorValue 0.43132328308207707 .
 gmeow:afc-software-axisTranslationCoverage a gmeow:AxisFloorCommitment ; rdfs:label "axis-floor commitment — software / axisTranslationCoverage"@x-gmeow-english ; skos:definition "The committed raise-only measured-score floor for the axisTranslationCoverage quality axis on the software slice; the gate reds if the slice's measured score falls below it."@x-gmeow-english ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ; gmeow:graphBoxRole gmeow:boxABox ; gmeow:floorSlice <https://blackcatinformatics.ca/gmeow/slices/software> ; gmeow:floorAxis gmeow:axisTranslationCoverage ; gmeow:floorValue 0.4550063371356147 .
 gmeow:afc-sources-axisTranslationCoverage a gmeow:AxisFloorCommitment ; rdfs:label "axis-floor commitment — sources / axisTranslationCoverage"@x-gmeow-english ; skos:definition "The committed raise-only measured-score floor for the axisTranslationCoverage quality axis on the sources slice; the gate reds if the slice's measured score falls below it."@x-gmeow-english ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ; gmeow:graphBoxRole gmeow:boxABox ; gmeow:floorSlice <https://blackcatinformatics.ca/gmeow/slices/sources> ; gmeow:floorAxis gmeow:axisTranslationCoverage ; gmeow:floorValue 0.3333333333333333 .
 gmeow:afc-standpoint-axisTranslationCoverage a gmeow:AxisFloorCommitment ; rdfs:label "axis-floor commitment — standpoint / axisTranslationCoverage"@x-gmeow-english ; skos:definition "The committed raise-only measured-score floor for the axisTranslationCoverage quality axis on the standpoint slice; the gate reds if the slice's measured score falls below it."@x-gmeow-english ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ; gmeow:graphBoxRole gmeow:boxABox ; gmeow:floorSlice <https://blackcatinformatics.ca/gmeow/slices/standpoint> ; gmeow:floorAxis gmeow:axisTranslationCoverage ; gmeow:floorValue 0.45225225225225224 .
