@@ -11778,7 +11778,7 @@ math:ReductionPath
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:ReconstructionMap
-    skos:scopeNote "Each member of this class is a map from a reduced or embedded representation toward a source-space reconstruction. Its exactness, approximation and round-trip loss are declared rather than assumed."@x-gmeow-english ;
+    skos:scopeNote "Each member of this class is a map from a reduced or embedded representation toward a source-space reconstruction. Membership does not assert that the reconstruction is exact or lossless."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:Morphism ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Reconstruction Map"@x-gmeow-english ;
@@ -11974,7 +11974,7 @@ math:VectorSymbolicCapacity
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:RecoveryLossContract
-    skos:scopeNote "Each member of this class is the recovery-loss contract of a vector-symbolic operation. It carries the exact rational loss bound on the discrepancy between a recovered operand and the original, which is zero when an exact algebra makes the operation invertible and a stated positive rational otherwise."@x-gmeow-english ;
+    skos:scopeNote "Each member of this class is the recovery-loss contract of a vector-symbolic operation. Its loss bound, stated through math:lossBound, is the exact rational bound on the discrepancy between a recovered operand and the original, which is zero when an exact algebra makes the operation invertible and a stated positive rational otherwise."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Recovery-Loss Contract"@x-gmeow-english ;

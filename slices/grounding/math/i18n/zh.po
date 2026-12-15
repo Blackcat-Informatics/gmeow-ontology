@@ -28612,11 +28612,11 @@ msgstr "该属性将信息测度与其框架所确定刻度上的精确量值相
 
 msgctxt "https://blackcatinformatics.ca/math/realEqualRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The relation is the value-equality relation that the constant-map law uses. It holds when two real values are the same, and it appears in formula atoms rather than as an asserted property."
-msgstr "该关系是常映射律所用的值相等关系。当两个实数值相同时成立，它出现在逻辑公式原子中，而非作为断言的属性。"
+msgstr "该关系是常值映射律所用的值相等关系。当两个实数值相同时成立，它出现在逻辑公式原子中，而非作为断言的属性。"
 
 msgctxt "https://blackcatinformatics.ca/math/ReconstructionMap|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Each member of this class is a map from a reduced or embedded representation toward a source-space reconstruction. Its exactness, approximation and round-trip loss are declared rather than assumed."
-msgstr "该类的每个成员是从约化或嵌入表示到源空间重构的映射。其精确性、近似性与往返损失均经声明而非假定。"
+msgid "Each member of this class is a map from a reduced or embedded representation toward a source-space reconstruction. Membership does not assert that the reconstruction is exact or lossless."
+msgstr "该类的每个成员是从约化或嵌入表示到源空间重构的映射。属于该类并不断言该重构是精确的或无损的。"
 
 msgctxt "https://blackcatinformatics.ca/math/reconstructionOf|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property relates a reconstructed mathematical object to the representation, projection or source object it attempts to recover. It records the intended target of a reconstruction, not whether the recovery succeeded."
@@ -28632,15 +28632,15 @@ msgstr "该属性将向量解绑与其产生的向量相关联，该向量是所
 
 msgctxt "https://blackcatinformatics.ca/math/recoversHomology|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property relates a cellular sheaf whose stalks are the constant field to the homology group of its base complex, which its degree-k sheaf cohomology naturally corresponds to at the same degree. It records the constant-sheaf case of sheaf cohomology."
-msgstr "该属性将其茎为常数域的胞腔层与其底复形的同调群相关联，该同调群与其 k 次层上同调在相同次数上自然对应。它记录层上同调中的常层情形。"
+msgstr "该属性将其茎为常值域的胞腔层与其基复形的同调群相关联，该同调群与其 k 次层上同调在相同次数上自然对应。它记录层上同调中的常值层情形。"
 
 msgctxt "https://blackcatinformatics.ca/math/recoveryLossContract|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property relates a vector-symbolic operation to the recovery-loss contract that states the exact fidelity of its retrieval. The loss is zero when an exact algebra makes the operation invertible, and a stated positive rational otherwise."
 msgstr "该属性将向量符号运算与陈述其检索精确保真度的恢复损失契约相关联。当精确代数使该运算可逆时损失为零，否则为所陈述的正有理数。"
 
 msgctxt "https://blackcatinformatics.ca/math/RecoveryLossContract|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Each member of this class is the recovery-loss contract of a vector-symbolic operation. It carries the exact rational loss bound on the discrepancy between a recovered operand and the original, which is zero when an exact algebra makes the operation invertible and a stated positive rational otherwise."
-msgstr "该类的每个成员是向量符号运算的恢复损失契约。它携带恢复操作数与原始值之间偏差的精确有理界；当精确代数使该运算可逆时该界为零，否则为所陈述的正有理数。"
+msgid "Each member of this class is the recovery-loss contract of a vector-symbolic operation. Its loss bound, stated through math:lossBound, is the exact rational bound on the discrepancy between a recovered operand and the original, which is zero when an exact algebra makes the operation invertible and a stated positive rational otherwise."
+msgstr "该类的每个成员是向量符号运算的恢复损失契约。其通过 math:lossBound 陈述的损失界，是恢复操作数与原始操作数之间偏差的精确有理损失界；当精确代数使该运算可逆时该界为零，否则为所陈述的正有理数。"
 
 msgctxt "https://blackcatinformatics.ca/math/ReductionPath|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Each member of this class is an ordered record of intermediate representations and transformations in a staged dimensionality-reduction procedure."
