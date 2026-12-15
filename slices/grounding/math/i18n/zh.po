@@ -27081,3 +27081,83 @@ msgstr "该边给出向量分量在某一索引处的精确有理数。取值为
 msgctxt "https://blackcatinformatics.ca/math/componentValue|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:component-1 math:componentValue math:rational-3-4 ."
 msgstr "math:component-1 math:componentValue math:rational-3-4 ."
+
+msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is the named, versioned theory under which the bottleneck stability theorem holds its theorem role. The theorem is not cited without this context, because its status depends on the theory assumed."
+msgstr "该值是命名且带版本的理论，在其之下瓶颈稳定性定理才具有定理角色。该定理不脱离此语境而被引用，因为其地位取决于所假设的理论。"
+
+msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:bottleneckStabilityTheorem math:computationalTopologyTheory math:computational-topology-1 ."
+msgstr "math:bottleneckStabilityTheorem math:computationalTopologyTheory math:computational-topology-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/computationNode|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names one node of a tensor computation graph: an application expression that applies a tensor operator to indexed operands. Each node is named individually, and the graph is the set of its nodes."
+msgstr "该边指明张量计算图的一个节点：对带索引操作数施加张量算子的应用表达式。每个节点单独命名，图即其节点之集。"
+
+msgctxt "https://blackcatinformatics.ca/math/computationNode|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:tensor-graph-1 math:computationNode math:application-1 ."
+msgstr "math:tensor-graph-1 math:computationNode math:application-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A conformal compactification is a compactification whose compactifying map preserves angles. It always carries a conformal factor, so the rescaled metric is defined on the compactified space."
+msgstr "共形紧化是其紧化映射保持角度的紧化。它总是携带一个共形因子，使重标度后的度量在紧化空间上有定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:penrose-compactification-1 a math:ConformalCompactification ."
+msgstr "math:penrose-compactification-1 a math:ConformalCompactification ."
+
+msgctxt "https://blackcatinformatics.ca/math/conformalFactor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the conformal rescaling factor of a conformal compactification. The factor is a positive function, and the rescaled metric is defined from it, so the edge names the function and does not store the metric."
+msgstr "该边指明共形紧化的共形重标度因子。该因子为正函数，重标度后的度量由其定义；该边指明函数，而不存储度量。"
+
+msgctxt "https://blackcatinformatics.ca/math/conformalFactor|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:conformal-compactification-1 math:conformalFactor math:omega-1 ."
+msgstr "math:conformal-compactification-1 math:conformalFactor math:omega-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/conjectureUnderTest|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge links a statement-layer conjecture to the runtime candidate formula that formalizes it for testing. The mathematical object and the logic formula stay separate, and the edge records which candidate is under test."
+msgstr "该边将语句层的猜想与将其形式化以供测试的运行时候选公式相联。数学对象与逻辑公式保持分离，该边记录正在被检验的是哪一个候选。"
+
+msgctxt "https://blackcatinformatics.ca/math/conjectureUnderTest|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:conjecture-1 math:conjectureUnderTest math:candidate-formula-1 ."
+msgstr "math:conjecture-1 math:conjectureUnderTest math:candidate-formula-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/connectednessLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The law states that a connected space admits no separation into two disjoint non-empty open sets whose union is the space. It is a first-order formula over points and open sets."
+msgstr "该定律陈述：连通空间不允许分解为两个互不相交、非空开集之并恰为该空间。它是关于点与开集的一阶公式。"
+
+msgctxt "https://blackcatinformatics.ca/math/connectednessLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:connectedness-definition-1 math:connectednessLaw math:formula-connectedness-1 ."
+msgstr "math:connectedness-definition-1 math:connectednessLaw math:formula-connectedness-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/Connection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A connection is a rule for carrying fibre data along paths of a base object. In the discrete reading the restriction maps of a cellular sheaf are the connection, so the rule is part of the sheaf and not a separate object."
+msgstr "联络是沿基对象路径一致地搬运纤维数据的规则。在离散读法中，胞腔层的限制映射即为联络；该规则属于该层本身，而非独立对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/Connection|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:connection-1 a math:Connection ."
+msgstr "math:connection-1 a math:Connection ."
+
+msgctxt "https://blackcatinformatics.ca/math/connectionOfSheaf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the cellular sheaf whose restriction maps are the discrete connection. It is the primary reading of a connection, and the sheaf supplies the connection rather than naming a separate one."
+msgstr "该边指明其限制映射即为离散联络的胞腔层。这是联络的主要读法；该层提供联络，而非另行指明一个。"
+
+msgctxt "https://blackcatinformatics.ca/math/connectionOfSheaf|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:connection-1 math:connectionOfSheaf math:cellular-sheaf-1 ."
+msgstr "math:connection-1 math:connectionOfSheaf math:cellular-sheaf-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/connectionOn|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the object a connection is on: a cellular sheaf for the discrete reading, or an atlas or bundle for the manifold reading. A connection without this edge has no object to act on."
+msgstr "该边指明联络所作用的对象：离散读法下为胞腔层，流形读法下为图册或丛。缺少此边的联络没有可作用的对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/connectionOn|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:connection-1 math:connectionOn math:cellular-sheaf-1 ."
+msgstr "math:connection-1 math:connectionOn math:cellular-sheaf-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/constant|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual names constant monotonicity, the case in which the function value never changes across the domain. It is the degenerate limit of both weak monotone sorts, and its defining law is a first-order formula."
+msgstr "该个体命名常值单调性，即函数值在定义域上从不改变的情形。它是两种弱单调性的退化极限，其定义律为一阶公式。"
+
+msgctxt "https://blackcatinformatics.ca/math/constant|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:function-1 math:hasAnalyticProperty math:constant ."
+msgstr "math:function-1 math:hasAnalyticProperty math:constant ."

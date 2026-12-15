@@ -27081,3 +27081,83 @@ msgstr "L’arête donne le rationnel exact à un indice d’une composante vect
 msgctxt "https://blackcatinformatics.ca/math/componentValue|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:component-1 math:componentValue math:rational-3-4 ."
 msgstr "math:component-1 math:componentValue math:rational-3-4 ."
+
+msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is the named, versioned theory under which the bottleneck stability theorem holds its theorem role. The theorem is not cited without this context, because its status depends on the theory assumed."
+msgstr "La valeur est la théorie nommée et versionnée sous laquelle le théorème de stabilité du goulot tient son rôle de théorème. Le théorème n’est pas cité sans ce contexte, car son statut dépend de la théorie supposée."
+
+msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:bottleneckStabilityTheorem math:computationalTopologyTheory math:computational-topology-1 ."
+msgstr "math:bottleneckStabilityTheorem math:computationalTopologyTheory math:computational-topology-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/computationNode|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names one node of a tensor computation graph: an application expression that applies a tensor operator to indexed operands. Each node is named individually, and the graph is the set of its nodes."
+msgstr "L’arête nomme un nœud d’un graphe de calcul tensoriel : une expression d’application qui applique un opérateur tensoriel à des opérandes indexés. Chaque nœud est nommé individuellement, et le graphe est l’ensemble de ses nœuds."
+
+msgctxt "https://blackcatinformatics.ca/math/computationNode|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:tensor-graph-1 math:computationNode math:application-1 ."
+msgstr "math:tensor-graph-1 math:computationNode math:application-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A conformal compactification is a compactification whose compactifying map preserves angles. It always carries a conformal factor, so the rescaled metric is defined on the compactified space."
+msgstr "Une compactification conforme est une compactification dont l’application de compactification préserve les angles. Elle porte toujours un facteur conforme, de sorte que la métrique remise à l’échelle est définie sur l’espace compactifié."
+
+msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:penrose-compactification-1 a math:ConformalCompactification ."
+msgstr "math:penrose-compactification-1 a math:ConformalCompactification ."
+
+msgctxt "https://blackcatinformatics.ca/math/conformalFactor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the conformal rescaling factor of a conformal compactification. The factor is a positive function, and the rescaled metric is defined from it, so the edge names the function and does not store the metric."
+msgstr "L’arête nomme le facteur de remise à l’échelle conforme d’une compactification conforme. Le facteur est une fonction positive, et la métrique remise à l’échelle en est définie ; l’arête nomme la fonction sans stocker la métrique."
+
+msgctxt "https://blackcatinformatics.ca/math/conformalFactor|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:conformal-compactification-1 math:conformalFactor math:omega-1 ."
+msgstr "math:conformal-compactification-1 math:conformalFactor math:omega-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/conjectureUnderTest|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge links a statement-layer conjecture to the runtime candidate formula that formalizes it for testing. The mathematical object and the logic formula stay separate, and the edge records which candidate is under test."
+msgstr "L’arête relie une conjecture de la couche des énoncés à la formule candidate d’exécution qui la formalise pour l’essai. L’objet mathématique et la formule logique restent distincts ; l’arête indique quelle candidate est soumise à l’essai."
+
+msgctxt "https://blackcatinformatics.ca/math/conjectureUnderTest|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:conjecture-1 math:conjectureUnderTest math:candidate-formula-1 ."
+msgstr "math:conjecture-1 math:conjectureUnderTest math:candidate-formula-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/connectednessLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The law states that a connected space admits no separation into two disjoint non-empty open sets whose union is the space. It is a first-order formula over points and open sets."
+msgstr "La loi énonce qu’un espace connexe n’admet aucune séparation en deux ouverts non vides et disjoints dont la réunion est l’espace. C’est une formule du premier ordre portant sur les points et les ouverts."
+
+msgctxt "https://blackcatinformatics.ca/math/connectednessLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:connectedness-definition-1 math:connectednessLaw math:formula-connectedness-1 ."
+msgstr "math:connectedness-definition-1 math:connectednessLaw math:formula-connectedness-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/Connection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A connection is a rule for carrying fibre data along paths of a base object. In the discrete reading the restriction maps of a cellular sheaf are the connection, so the rule is part of the sheaf and not a separate object."
+msgstr "Une connexion est une règle qui transporte les données de fibre le long des chemins d’un objet de base. Dans la lecture discrète, les applications de restriction d’un faisceau cellulaire sont la connexion ; la règle fait partie du faisceau et n’est pas un objet distinct."
+
+msgctxt "https://blackcatinformatics.ca/math/Connection|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:connection-1 a math:Connection ."
+msgstr "math:connection-1 a math:Connection ."
+
+msgctxt "https://blackcatinformatics.ca/math/connectionOfSheaf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the cellular sheaf whose restriction maps are the discrete connection. It is the primary reading of a connection, and the sheaf supplies the connection rather than naming a separate one."
+msgstr "L’arête nomme le faisceau cellulaire dont les applications de restriction forment la connexion discrète. C’est la lecture principale d’une connexion ; le faisceau fournit la connexion au lieu d’en nommer une autre."
+
+msgctxt "https://blackcatinformatics.ca/math/connectionOfSheaf|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:connection-1 math:connectionOfSheaf math:cellular-sheaf-1 ."
+msgstr "math:connection-1 math:connectionOfSheaf math:cellular-sheaf-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/connectionOn|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the object a connection is on: a cellular sheaf for the discrete reading, or an atlas or bundle for the manifold reading. A connection without this edge has no object to act on."
+msgstr "L’arête nomme l’objet sur lequel porte une connexion : un faisceau cellulaire pour la lecture discrète, ou un atlas ou un fibré pour la lecture sur variété. Une connexion sans cette arête n’a pas d’objet sur lequel agir."
+
+msgctxt "https://blackcatinformatics.ca/math/connectionOn|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:connection-1 math:connectionOn math:cellular-sheaf-1 ."
+msgstr "math:connection-1 math:connectionOn math:cellular-sheaf-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/constant|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual names constant monotonicity, the case in which the function value never changes across the domain. It is the degenerate limit of both weak monotone sorts, and its defining law is a first-order formula."
+msgstr "L’individu nomme la monotonie constante, le cas où la valeur de la fonction ne change jamais sur le domaine. C’est la limite dégénérée des deux sortes faibles de monotonie, et sa loi définissante est une formule du premier ordre."
+
+msgctxt "https://blackcatinformatics.ca/math/constant|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:function-1 math:hasAnalyticProperty math:constant ."
+msgstr "math:function-1 math:hasAnalyticProperty math:constant ."

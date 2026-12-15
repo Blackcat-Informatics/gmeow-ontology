@@ -5380,6 +5380,8 @@ math:continuityCons a logic:Formula ; logic:relation math:openSetRel ;
 # math:preservesStructure, and the SHACL gate requires math:isConnected to be present.
 
 math:connectednessLaw
+    skos:scopeNote "The law states that a connected space admits no separation into two disjoint non-empty open sets whose union is the space. It is a first-order formula over points and open sets."@x-gmeow-english ;
+    skos:example "math:connectedness-definition-1 math:connectednessLaw math:formula-connectedness-1 ."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "connectedness: a connected space is not two disjoint non-empty open sets covering it"@x-gmeow-english ;
@@ -6111,6 +6113,8 @@ math:Compactification
     skos:example "exf:radialCompactification a math:Compactification ; math:originalSpace exf:halfLine ; math:compactifyingMap exf:phi ; math:compactifiedSpace exf:closedUnit ; math:boundaryAtInfinity exf:idealPoint ."@x-gmeow-english .
 
 math:ConformalCompactification
+    skos:scopeNote "A conformal compactification is a compactification whose compactifying map preserves angles. It always carries a conformal factor, so the rescaled metric is defined on the compactified space."@x-gmeow-english ;
+    skos:example "math:penrose-compactification-1 a math:ConformalCompactification ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:Compactification ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -6195,6 +6199,8 @@ math:boundaryAtInfinity
     skos:example "exf:radialCompactification math:boundaryAtInfinity exf:idealPoint ."@x-gmeow-english .
 
 math:conformalFactor
+    skos:scopeNote "The edge names the conformal rescaling factor of a conformal compactification. The factor is a positive function, and the rescaled metric is defined from it, so the edge names the function and does not store the metric."@x-gmeow-english ;
+    skos:example "math:conformal-compactification-1 math:conformalFactor math:omega-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "conformal factor"@x-gmeow-english ;
@@ -7284,6 +7290,8 @@ math:persistenceDerivedCredence
     skos:definition "The credence-derivation kind naming the topological signal: a confidence derived from the math:PersistenceLifetime of a feature across a math:Filtration — how long a math:HomologyGroup generator survives (death − birth) is turned into a logic:confidence on the latent-meaning claim that feature supports. Unlike a bare heuristic, this credence is warranted: the Cohen-Steiner–Edelsbrunner–Harer bottleneck stability theorem (math:bottleneckStabilityTheorem) bounds how far the persistence diagram — and hence the derived credence — can move under a perturbation of the underlying function, which is what a math:StabilityCalibrationRecord records. The topological sibling of math:similarityDerivedCredence over the same math:ResidualInterpretationClaim surface."@x-gmeow-english .
 
 math:computationalTopologyTheory
+    skos:scopeNote "The value is the named, versioned theory under which the bottleneck stability theorem holds its theorem role. The theorem is not cited without this context, because its status depends on the theory assumed."@x-gmeow-english ;
+    skos:example "math:bottleneckStabilityTheorem math:computationalTopologyTheory math:computational-topology-1 ."@x-gmeow-english ;
     a logic:NamedIndividual ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "computational topology (persistence theory)"@x-gmeow-english ;
@@ -7602,6 +7610,8 @@ math:tensorContraction
     skos:definition "The tensor-contraction operator: summation over paired indices of one or more tensors (the general einsum operation matrix product specializes), applied inside a math:ApplicationExpression over indexed math:ArgumentSlot operands."@x-gmeow-english .
 
 math:computationNode
+    skos:scopeNote "The edge names one node of a tensor computation graph: an application expression that applies a tensor operator to indexed operands. Each node is named individually, and the graph is the set of its nodes."@x-gmeow-english ;
+    skos:example "math:tensor-graph-1 math:computationNode math:application-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "computation node"@x-gmeow-english ;
@@ -8996,6 +9006,8 @@ math:hasCounterexample
 # --- Math→logic bridge (strictly one-way; logic never depends on math) -------- #
 
 math:conjectureUnderTest
+    skos:scopeNote "The edge links a statement-layer conjecture to the runtime candidate formula that formalizes it for testing. The mathematical object and the logic formula stay separate, and the edge records which candidate is under test."@x-gmeow-english ;
+    skos:example "math:conjecture-1 math:conjectureUnderTest math:candidate-formula-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "conjecture under test"@x-gmeow-english ;
@@ -9729,6 +9741,8 @@ math:nonDecreasing
     skos:definition "Non-decreasing (weakly increasing) monotonicity: x < y entails f(x) ≤ f(y) for all points x, y of the domain — the function never falls. Its defining law is the first-order logic:Formula math:monotoneNonDecreaseLaw (rdfs:seeAlso), the non-strict counterpart of math:strictIncreaseLaw."@x-gmeow-english .
 
 math:constant
+    skos:scopeNote "The individual names constant monotonicity, the case in which the function value never changes across the domain. It is the degenerate limit of both weak monotone sorts, and its defining law is a first-order formula."@x-gmeow-english ;
+    skos:example "math:function-1 math:hasAnalyticProperty math:constant ."@x-gmeow-english ;
     a logic:NamedIndividual , math:MonotonicityKind ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "constant"@x-gmeow-english ;
@@ -11361,6 +11375,8 @@ math:CoexactComponent
 # curvature calculus.
 
 math:Connection
+    skos:scopeNote "A connection is a rule for carrying fibre data along paths of a base object. In the discrete reading the restriction maps of a cellular sheaf are the connection, so the rule is part of the sheaf and not a separate object."@x-gmeow-english ;
+    skos:example "math:connection-1 a math:Connection ."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Connection"@x-gmeow-english ;
@@ -11398,6 +11414,8 @@ math:FlatConnection
 # --- Connection / transport / holonomy properties -------------------------- #
 
 math:connectionOn
+    skos:scopeNote "The edge names the object a connection is on: a cellular sheaf for the discrete reading, or an atlas or bundle for the manifold reading. A connection without this edge has no object to act on."@x-gmeow-english ;
+    skos:example "math:connection-1 math:connectionOn math:cellular-sheaf-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "connection on"@x-gmeow-english ;
@@ -11405,6 +11423,8 @@ math:connectionOn
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:connectionOfSheaf
+    skos:scopeNote "The edge names the cellular sheaf whose restriction maps are the discrete connection. It is the primary reading of a connection, and the sheaf supplies the connection rather than naming a separate one."@x-gmeow-english ;
+    skos:example "math:connection-1 math:connectionOfSheaf math:cellular-sheaf-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     logic:subPropertyOf math:connectionOn ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
