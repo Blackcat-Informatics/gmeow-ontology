@@ -27161,3 +27161,83 @@ msgstr "L’individu nomme la monotonie constante, le cas où la valeur de la fo
 msgctxt "https://blackcatinformatics.ca/math/constant|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:function-1 math:hasMonotonicity math:constant ."
 msgstr "math:function-1 math:hasMonotonicity math:constant ."
+
+msgctxt "https://blackcatinformatics.ca/math/constraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names a constraint that restricts the feasible set of an optimization problem. The constraint is a truth-valued formula, and the problem is specified only as far as its constraints are."
+msgstr "L’arête nomme une contrainte qui restreint l’ensemble admissible d’un problème d’optimisation. La contrainte est une formule à valeur de vérité, et le problème n’est spécifié que dans la mesure de ses contraintes."
+
+msgctxt "https://blackcatinformatics.ca/math/constraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:optimization-1 math:constraint math:norm-bound-1 ."
+msgstr "math:optimization-1 math:constraint math:norm-bound-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/continuityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The law states that the preimage of every open set under a continuous map is open. It is a first-order formula over the map and the open sets, and it is the defining law of continuity."
+msgstr "La loi énonce que l’image réciproque de tout ouvert par une application continue est ouverte. C’est une formule du premier ordre portant sur l’application et les ouverts, et la loi définissante de la continuité."
+
+msgctxt "https://blackcatinformatics.ca/math/continuityLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:ContinuousMap math:definingLaw math:continuityLaw ."
+msgstr "math:ContinuousMap math:definingLaw math:continuityLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/convexity|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Convexity is the analytic property that a function lies on or below its chords. A function declares it through the analytic-property edge, and it resolves to its defining law."
+msgstr "La convexité est la propriété analytique selon laquelle une fonction se trouve sur ou sous ses cordes. Une fonction la déclare par l’arête de propriété analytique, et elle se résout en sa loi définissante."
+
+msgctxt "https://blackcatinformatics.ca/math/convexity|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:function-1 math:hasAnalyticProperty math:convexity ."
+msgstr "math:function-1 math:hasAnalyticProperty math:convexity ."
+
+msgctxt "https://blackcatinformatics.ca/math/convexityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The law states the midpoint form of convexity over a declared function. It is a first-order formula over the reified value signature, and it is the defining law of convexity."
+msgstr "La loi énonce la forme du point milieu de la convexité pour une fonction déclarée. C’est une formule du premier ordre sur la signature réifiée des valeurs, et la loi définissante de la convexité."
+
+msgctxt "https://blackcatinformatics.ca/math/convexityLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:convexity math:definingLaw math:convexityLaw ."
+msgstr "math:convexity math:definingLaw math:convexityLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/coordinateMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the homeomorphism that assigns coordinates to the points of a chart’s domain. Every chart names exactly one coordinate map."
+msgstr "L’arête nomme l’homéomorphisme qui affecte des coordonnées aux points du domaine d’une carte. Chaque carte nomme exactement une application de coordonnées."
+
+msgctxt "https://blackcatinformatics.ca/math/coordinateMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:chart-1 math:coordinateMap math:coordinate-map-1 ."
+msgstr "math:chart-1 math:coordinateMap math:coordinate-map-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/coverScheme|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the cover of the filter function’s codomain in a Mapper construction: the finite, overlapping family whose inverse images are clustered. The overlaps of the cover create the edges of the nerve."
+msgstr "L’arête nomme le recouvrement du codomaine de la fonction filtre d’une construction Mapper : la famille finie et chevauchante dont les images réciproques sont regroupées. Ce sont les chevauchements du recouvrement qui créent les arêtes du nerf."
+
+msgctxt "https://blackcatinformatics.ca/math/coverScheme|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:mapper-1 math:coverScheme math:cover-1 ."
+msgstr "math:mapper-1 math:coverScheme math:cover-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/coversSpaceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation the connectedness law quantifies over: two sets cover the space when their union is the whole space. It is a ternary HiLog relation individual, so the law can predicate covering inside a formula."
+msgstr "La relation sur laquelle quantifie la loi de connexité : deux ensembles recouvrent l’espace lorsque leur réunion est l’espace entier. C’est un individu de relation ternaire HiLog, de sorte que la loi peut affirmer le recouvrement dans une formule."
+
+msgctxt "https://blackcatinformatics.ca/math/coversSpaceRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:coversSpaceRel a logic:Type ."
+msgstr "math:coversSpaceRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/credenceDerivationKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the kind of derivation that produced the credence of a calibration record: from similarity, or from persistence."
+msgstr "L’arête nomme la nature de dérivation qui a produit la crédence d’un enregistrement de calibrage : à partir de la similarité, ou à partir de la persistance."
+
+msgctxt "https://blackcatinformatics.ca/math/credenceDerivationKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:calibration-1 math:credenceDerivationKind math:persistenceDerivedCredence ."
+msgstr "math:calibration-1 math:credenceDerivationKind math:persistenceDerivedCredence ."
+
+msgctxt "https://blackcatinformatics.ca/math/cycleOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the chain complex whose boundary kernel contains the cycle. A cycle that names no complex is ungrounded, because it has no boundary operator of which it is a cycle."
+msgstr "L’arête nomme le complexe de chaînes dont le noyau du bord contient le cycle. Un cycle qui ne nomme aucun complexe n’est pas ancré, car il n’a aucun opérateur de bord dont il soit un cycle."
+
+msgctxt "https://blackcatinformatics.ca/math/cycleOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:cycle-1 math:cycleOf math:chain-complex-1 ."
+msgstr "math:cycle-1 math:cycleOf math:chain-complex-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the explicit declared mapping that licenses a projection record’s conversion from confidence to probability. Without a declared mapping the conversion is not licensed, and the projection cannot state a probability."
+msgstr "L’arête nomme l’application déclarée explicitement qui autorise la conversion, d’une confiance en probabilité, de l’enregistrement de projection. Sans application déclarée, la conversion n’est pas autorisée et la projection ne peut énoncer de probabilité."
+
+msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."
+msgstr "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."

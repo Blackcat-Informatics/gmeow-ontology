@@ -27161,3 +27161,83 @@ msgstr "该个体命名常值单调性，即函数值在定义域上从不改变
 msgctxt "https://blackcatinformatics.ca/math/constant|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:function-1 math:hasMonotonicity math:constant ."
 msgstr "math:function-1 math:hasMonotonicity math:constant ."
+
+msgctxt "https://blackcatinformatics.ca/math/constraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names a constraint that restricts the feasible set of an optimization problem. The constraint is a truth-valued formula, and the problem is specified only as far as its constraints are."
+msgstr "该边指明限制优化问题可行集的约束。约束是具有真值的公式，该问题的规范程度即由其约束决定。"
+
+msgctxt "https://blackcatinformatics.ca/math/constraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:optimization-1 math:constraint math:norm-bound-1 ."
+msgstr "math:optimization-1 math:constraint math:norm-bound-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/continuityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The law states that the preimage of every open set under a continuous map is open. It is a first-order formula over the map and the open sets, and it is the defining law of continuity."
+msgstr "该定律陈述：连续映射下任一开集的原像为开集。它是关于该映射与开集的一阶公式，即连续性的定义律。"
+
+msgctxt "https://blackcatinformatics.ca/math/continuityLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:ContinuousMap math:definingLaw math:continuityLaw ."
+msgstr "math:ContinuousMap math:definingLaw math:continuityLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/convexity|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Convexity is the analytic property that a function lies on or below its chords. A function declares it through the analytic-property edge, and it resolves to its defining law."
+msgstr "凸性是函数位于其弦上或弦下的解析性质。函数通过解析性质边声明它，并解析为其定义律。"
+
+msgctxt "https://blackcatinformatics.ca/math/convexity|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:function-1 math:hasAnalyticProperty math:convexity ."
+msgstr "math:function-1 math:hasAnalyticProperty math:convexity ."
+
+msgctxt "https://blackcatinformatics.ca/math/convexityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The law states the midpoint form of convexity over a declared function. It is a first-order formula over the reified value signature, and it is the defining law of convexity."
+msgstr "该定律陈述已声明函数之凸性的中点形式。它是关于已具体化取值签名的一阶公式，即凸性的定义律。"
+
+msgctxt "https://blackcatinformatics.ca/math/convexityLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:convexity math:definingLaw math:convexityLaw ."
+msgstr "math:convexity math:definingLaw math:convexityLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/coordinateMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the homeomorphism that assigns coordinates to the points of a chart’s domain. Every chart names exactly one coordinate map."
+msgstr "该边指明为坐标卡定义域中的点分配坐标的同胚。每个坐标卡恰好指明一个坐标映射。"
+
+msgctxt "https://blackcatinformatics.ca/math/coordinateMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:chart-1 math:coordinateMap math:coordinate-map-1 ."
+msgstr "math:chart-1 math:coordinateMap math:coordinate-map-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/coverScheme|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the cover of the filter function’s codomain in a Mapper construction: the finite, overlapping family whose inverse images are clustered. The overlaps of the cover create the edges of the nerve."
+msgstr "该边指明 Mapper 构造中过滤函数上域的覆盖：即有限且相互重叠的族，其逆像被聚类。覆盖的重叠产生神经的边。"
+
+msgctxt "https://blackcatinformatics.ca/math/coverScheme|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:mapper-1 math:coverScheme math:cover-1 ."
+msgstr "math:mapper-1 math:coverScheme math:cover-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/coversSpaceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation the connectedness law quantifies over: two sets cover the space when their union is the whole space. It is a ternary HiLog relation individual, so the law can predicate covering inside a formula."
+msgstr "这是连通性定律所量化的关系：当两集合之并为整个空间时，二者覆盖该空间。它是三元 HiLog 关系个体，使定律能在公式中对覆盖作断言。"
+
+msgctxt "https://blackcatinformatics.ca/math/coversSpaceRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:coversSpaceRel a logic:Type ."
+msgstr "math:coversSpaceRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/credenceDerivationKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the kind of derivation that produced the credence of a calibration record: from similarity, or from persistence."
+msgstr "该边指明产生校准记录可信度的推导种类：源自相似性，或源自持久性。"
+
+msgctxt "https://blackcatinformatics.ca/math/credenceDerivationKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:calibration-1 math:credenceDerivationKind math:persistenceDerivedCredence ."
+msgstr "math:calibration-1 math:credenceDerivationKind math:persistenceDerivedCredence ."
+
+msgctxt "https://blackcatinformatics.ca/math/cycleOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the chain complex whose boundary kernel contains the cycle. A cycle that names no complex is ungrounded, because it has no boundary operator of which it is a cycle."
+msgstr "该边指明该圈所位于其边界核之中的链复形。未指明任何复形的圈没有依托，因为它没有其所属的边界算子。"
+
+msgctxt "https://blackcatinformatics.ca/math/cycleOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:cycle-1 math:cycleOf math:chain-complex-1 ."
+msgstr "math:cycle-1 math:cycleOf math:chain-complex-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the explicit declared mapping that licenses a projection record’s conversion from confidence to probability. Without a declared mapping the conversion is not licensed, and the projection cannot state a probability."
+msgstr "该边指明授权投影记录由置信度转为概率之转换的显式声明映射。没有声明映射，该转换即未获授权，投影亦不能陈述概率。"
+
+msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."
+msgstr "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."

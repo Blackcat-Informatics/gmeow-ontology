@@ -5329,6 +5329,8 @@ math:nonEmptyRel
     skos:definition "The non-emptiness relation the connectedness law quantifies over: nonEmpty(U) holds exactly when ∃x ∈ U. A HiLog relation individual over which the law requires each half of a splitting to be inhabited; no first-class asserted property is minted, because non-emptiness is a derived construction over set membership, not authored data."@x-gmeow-english .
 
 math:coversSpaceRel
+    skos:scopeNote "The relation the connectedness law quantifies over: two sets cover the space when their union is the whole space. It is a ternary HiLog relation individual, so the law can predicate covering inside a formula."@x-gmeow-english ;
+    skos:example "math:coversSpaceRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "coversSpace(U,V,X) ⟺ U ∪ V = X"@x-gmeow-english ;
@@ -5343,6 +5345,8 @@ math:coversSpaceRel
 # and the SHACL gate requires math:isContinuous to be present.
 
 math:continuityLaw
+    skos:scopeNote "The law states that the preimage of every open set under a continuous map is open. It is a first-order formula over the map and the open sets, and it is the defining law of continuity."@x-gmeow-english ;
+    skos:example "math:ContinuousMap math:definingLaw math:continuityLaw ."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "continuity: the preimage of an open set is open"@x-gmeow-english ;
@@ -5991,6 +5995,8 @@ math:chartDomain
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:coordinateMap
+    skos:scopeNote "The edge names the homeomorphism that assigns coordinates to the points of a chart’s domain. Every chart names exactly one coordinate map."@x-gmeow-english ;
+    skos:example "math:chart-1 math:coordinateMap math:coordinate-map-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "coordinate map"@x-gmeow-english ;
@@ -7206,6 +7212,8 @@ math:objectiveFunction
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:constraint
+    skos:scopeNote "The edge names a constraint that restricts the feasible set of an optimization problem. The constraint is a truth-valued formula, and the problem is specified only as far as its constraints are."@x-gmeow-english ;
+    skos:example "math:optimization-1 math:constraint math:norm-bound-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "constraint"@x-gmeow-english ;
@@ -7411,6 +7419,8 @@ math:diesAt
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:credenceDerivationKind
+    skos:scopeNote "The edge names the kind of derivation that produced the credence of a calibration record: from similarity, or from persistence."@x-gmeow-english ;
+    skos:example "math:calibration-1 math:credenceDerivationKind math:persistenceDerivedCredence ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "credence derivation kind"@x-gmeow-english ;
@@ -9783,6 +9793,8 @@ math:nonAffinity
     skos:definition "Non-affinity: the function is NOT an affine map — its graph is not a straight line, so there exist three domain points, one an affine combination of the other two, whose graph points fail to be collinear. Its defining law is the first-order logic:Formula math:nonAffinityLaw (rdfs:seeAlso), which witnesses the collinearity failure existentially, mirroring the existential/negation shape of math:connectednessLaw."@x-gmeow-english .
 
 math:convexity
+    skos:scopeNote "Convexity is the analytic property that a function lies on or below its chords. A function declares it through the analytic-property edge, and it resolves to its defining law."@x-gmeow-english ;
+    skos:example "math:function-1 math:hasAnalyticProperty math:convexity ."@x-gmeow-english ;
     a logic:NamedIndividual , math:AnalyticProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "convexity"@x-gmeow-english ;
@@ -10178,6 +10190,8 @@ math:naCollinear a logic:Formula ; logic:relation math:collinearRel ;
 # midpoint form is the faithful first-order fragment (the midpoint reified as an
 # uninterpreted relation), the λ-general residue disclosed rather than faked.
 math:convexityLaw
+    skos:scopeNote "The law states the midpoint form of convexity over a declared function. It is a first-order formula over the reified value signature, and it is the defining law of convexity."@x-gmeow-english ;
+    skos:example "math:convexity math:definingLaw math:convexityLaw ."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "convexity (midpoint form): f((x+y)/2) ≤ (f(x)+f(y))/2"@x-gmeow-english ;
@@ -10544,6 +10558,8 @@ math:chainOf
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:cycleOf
+    skos:scopeNote "The edge names the chain complex whose boundary kernel contains the cycle. A cycle that names no complex is ungrounded, because it has no boundary operator of which it is a cycle."@x-gmeow-english ;
+    skos:example "math:cycle-1 math:cycleOf math:chain-complex-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "cycle of"@x-gmeow-english ;
     skos:definition "Relates a math:Cycle to the math:ChainComplex whose kernel of ∂ it lies in. Domain math:Cycle, range math:ChainComplex (stated in prose). A cycle naming no complex is ungrounded (math:UngroundedCycle)."@x-gmeow-english ;
@@ -12085,6 +12101,8 @@ math:filterFunction
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:coverScheme
+    skos:scopeNote "The edge names the cover of the filter function’s codomain in a Mapper construction: the finite, overlapping family whose inverse images are clustered. The overlaps of the cover create the edges of the nerve."@x-gmeow-english ;
+    skos:example "math:mapper-1 math:coverScheme math:cover-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "cover scheme"@x-gmeow-english ;
     skos:definition "Relates a Mapper construction to the math:Cover of its filter function's codomain — the finite, overlapping family of cover elements whose inverse images are clustered and whose overlaps create the nerve's edges. Domain math:MapperConstruction, range math:Cover (stated in prose). The cover is declared and finitely enumerated, never an implicit resolution/gain parameter; a construction missing it is ill-formed (math:IncompleteMapperConstruction)."@x-gmeow-english ;
@@ -15355,6 +15373,8 @@ math:projectsConfidenceAsProbability
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:declaredConfidenceMapping
+    skos:scopeNote "The edge names the explicit declared mapping that licenses a projection record’s conversion from confidence to probability. Without a declared mapping the conversion is not licensed, and the projection cannot state a probability."@x-gmeow-english ;
+    skos:example "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "declared confidence mapping"@x-gmeow-english ;
