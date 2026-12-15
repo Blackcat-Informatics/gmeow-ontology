@@ -28147,16 +28147,16 @@ msgid "math:restriction-image-1 math:imageTargetValue 5 ."
 msgstr "math:restriction-image-1 math:imageTargetValue 5 ."
 
 msgctxt "https://blackcatinformatics.ca/math/incidenceCoface|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The property names the higher-dimensional cell on whose boundary the incidence sits. An incidence with no coface is ill-formed, so every incidence needs exactly one coface and one face."
-msgstr "La propriété nomme la cellule de dimension supérieure sur le bord de laquelle se trouve l’incidence. Une incidence sans coface est mal formée ; chaque incidence exige donc exactement une coface et une face."
+msgid "The property names the higher-dimensional cell on whose boundary the incidence sits. An incidence with no coface is ill-formed, so every incidence must name a coface and a face."
+msgstr "La propriété nomme la cellule de dimension supérieure sur le bord de laquelle se trouve l’incidence. Une incidence sans coface est mal formée ; chaque incidence doit donc nommer une coface et une face."
 
 msgctxt "https://blackcatinformatics.ca/math/incidenceCoface|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:incidence-1 math:incidenceCoface math:triangle-cell-1 ."
 msgstr "math:incidence-1 math:incidenceCoface math:triangle-cell-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/incidenceFace|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The property names the codimension-one cell that the boundary of the coface passes through. An incidence with no face is ill-formed, so pair each incidence with exactly one coface and one face."
-msgstr "La propriété nomme la cellule de codimension 1 que traverse le bord de la coface. Une incidence sans face est mal formée ; associer donc chaque incidence à exactement une coface et une face."
+msgid "The property names the codimension-one cell that the boundary of the coface passes through. An incidence with no face is ill-formed, so pair each incidence with a coface and a face."
+msgstr "La propriété nomme la cellule de codimension 1 que traverse le bord de la coface. Une incidence sans face est mal formée ; associer donc chaque incidence à une coface et à une face."
 
 msgctxt "https://blackcatinformatics.ca/math/incidenceFace|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:incidence-1 math:incidenceFace math:edge-cell-1 ."
