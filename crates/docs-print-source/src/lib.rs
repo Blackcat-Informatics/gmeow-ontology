@@ -18,3 +18,20 @@ pub use render::{FAIR_GATE, escape_typ, render_typ};
 /// The virtual path of the bibliography database the rendered source cites; the
 /// PDF compiler supplies the bibliography bytes under this exact path.
 pub const BIB_PATH: &str = "references.bib";
+
+/// Where the PDF compiler records which Typst source its `gmeow.pdf` was compiled
+/// from, relative to the project root. The record sits outside the `pdf`
+/// distribution tree so the content-addressed distribution holds only the source
+/// and the PDF.
+pub const PDF_SOURCE_RECORD_REL: &str = "dist/gmeow-docs.print-source.blake3";
+
+/// The `blake3:<hex>` digest of Typst `source` bytes: the value recorded at
+/// [`PDF_SOURCE_RECORD_REL`] and the value a consumer compares against the
+/// current `gmeow.typ` to decide whether the PDF is current.
+#[must_use]
+pub fn source_digest(source: &[u8]) -> String {
+    format!(
+        "blake3:{}",
+        purrdf_hash::hex::encode(purrdf_hash::blake3::hash(source).as_bytes())
+    )
+}

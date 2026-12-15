@@ -20,8 +20,16 @@
 //!   project directive — PIPELINE_SPINE.md); Design C is a measured proxy for
 //!   "what would it cost if we did", never a real carrier round-trip.
 //!
+//! The print format is the one exception to in-memory rendering: the pipeline links
+//! no Typst engine, so the compiled `gmeow.pdf` is supplied by the caller as a
+//! [`CompiledPrint`] (produced by the separate `docs-print-pdf` program). The
+//! measurement renders `gmeow.typ` from its own products and refuses a PDF whose
+//! recorded source digest is any other, so the print row always describes the same
+//! revision as the other formats; a missing print input is a hard failure, never a
+//! measurement without the print format.
+//!
 //! Every byte count is MEASURED (not estimated): each format is actually
-//! rendered and actually framed through the mandated zstd-rsyncable L12
+//! rendered (print: supplied and verified as above) and actually framed through the mandated zstd-rsyncable L12
 //! profile, so re-running this module reproduces the same numbers as long as
 //! the sources are unchanged (determinism — no timestamps, no HashMap
 //! iteration order, sorted output).
@@ -42,8 +50,8 @@
 //! exporters. It runs it once, entirely in memory (`crate::scheduler::run`
 //! with an uncached [`crate::scheduler::RunContext`]),
 //! and reads every artifact it needs off the resulting in-memory
-//! [`crate::node::StageProduct`] map — never off disk, never re-derived by
-//! hand. Update-mode disk reconciliation is skipped entirely, so a
+//! [`crate::node::StageProduct`] map — never off disk (the supplied PDF aside), never
+//! re-derived by hand. Update-mode disk reconciliation is skipped entirely, so a
 //! `docs-measure` run never writes to the working tree.
 
 use std::collections::BTreeMap;
@@ -56,6 +64,8 @@ use purrdf::gts_compose::SnapshotBuilder;
 
 use crate::error::DocsMeasure as DocsMeasureError;
 use crate::node::StageProduct;
+use crate::stages::compile_logic::{CANONICAL_RDF12_PATH, DATALOG_PATH, OWL_DL_PATH, OWL_EL_PATH};
+use crate::stages::references::BIB_PATH;
 
 fn err(message: impl Into<String>) -> Diag {
     Diag::of_kind(DocsMeasureError {
@@ -70,26 +80,36 @@ fn err(message: impl Into<String>) -> Diag {
 /// `pydantic` at ~2.6 MB), so this size comparison carries it as a single explicit,
 /// greppable nominal constant rather than folding it silently into `design_a_bytes`
 /// with no accounting; measuring the exact manifest bytes would not move the total.
+/// The compiled logic/DL axiom listing the print renderer inlines — the same four paths
+/// `serialize_carrier_snapshot` folds into `REP_AXIOMS`.
+const AXIOM_FILES: [&str; 4] = [OWL_DL_PATH, OWL_EL_PATH, CANONICAL_RDF12_PATH, DATALOG_PATH];
+
 const DESIGN_A_MANIFEST_ALLOWANCE_BYTES: u64 = 4096;
 
-/// The print format's rendered tree: `gmeow.pdf` (compiled by the separate
-/// `docs-print-pdf` program from `gmeow.typ`) and its `gmeow.typ` source, keyed by
-/// member name. The pipeline links no Typst engine, so the caller supplies the
-/// finished tree and every measurement reports the print format from it.
-pub type PrintTree = BTreeMap<String, Vec<u8>>;
+/// The compiled print document, supplied by the caller: the pipeline links no Typst
+/// engine, so `gmeow.pdf` comes from the separate `docs-print-pdf` program.
+///
+/// `compiled_from` is the `blake3:<hex>` digest of the Typst source the PDF was
+/// compiled from, as the compiler recorded it. A measurement renders the Typst
+/// source from its own in-memory products and refuses a PDF whose recorded source
+/// is any other, so the print row can never describe an older revision than the
+/// other formats.
+#[derive(Debug, Clone)]
+pub struct CompiledPrint {
+    /// The bytes of `gmeow.pdf`.
+    pub pdf: Vec<u8>,
+    /// The digest of the `gmeow.typ` the PDF was compiled from.
+    pub compiled_from: String,
+}
 
-/// Refuse a print tree that is not a real compiled document: the print format is a
-/// mandatory row of every measurement, so a missing or malformed tree fails rather
-/// than shrinking the reported distribution.
-fn check_print_tree(print: &PrintTree) -> Result<(), Diag> {
-    let pdf = print
-        .get("gmeow.pdf")
-        .ok_or_else(|| err("the print tree carries no gmeow.pdf"))?;
-    if !pdf.starts_with(b"%PDF") {
-        return Err(err("the print tree's gmeow.pdf is not a PDF document"));
+/// Refuse a print input that is not a real compiled document, before any pipeline
+/// work: the print format is a mandatory row of every measurement.
+fn check_compiled_print(print: &CompiledPrint) -> Result<(), Diag> {
+    if !print.pdf.starts_with(b"%PDF") {
+        return Err(err("the supplied gmeow.pdf is not a PDF document"));
     }
-    if !print.contains_key("gmeow.typ") {
-        return Err(err("the print tree carries no gmeow.typ"));
+    if print.compiled_from.trim().is_empty() {
+        return Err(err("the supplied gmeow.pdf has no recorded source digest"));
     }
     Ok(())
 }
@@ -137,10 +157,12 @@ pub struct DocsMeasurements {
     pub ingestion_receipts: Vec<Vec<u8>>,
 }
 
-/// Run two independent documentation producers and grade their deterministic
-/// sizes and accounting. This explicit maintainer operation runs before any test
+/// Run two independent in-memory productions of every format and grade their
+/// deterministic sizes and accounting. The supplied PDF is one input to both and is
+/// verified against the Typst source each production renders, so print determinism
+/// is that of the source plus the PDF's recorded digest. This explicit maintainer operation runs before any test
 /// process; tests must never call it or construct a documentation corpus.
-pub fn verify_docs_measurement_determinism(root: &Path, print: &PrintTree) -> Result<(), Diag> {
+pub fn verify_docs_measurement_determinism(root: &Path, print: &CompiledPrint) -> Result<(), Diag> {
     let first = measure_docs_designs(root, print)?;
     let second = measure_docs_designs(root, print)?;
     if first != second {
@@ -173,8 +195,8 @@ pub fn verify_docs_measurement_determinism(root: &Path, print: &PrintTree) -> Re
 /// production renderers, frame each through the mandated GTS profile, and
 /// total the three external-distribution designs. See the module doc comment for
 /// why this runs the committed-scope DAG once, in memory, with no disk writes.
-pub fn measure_docs_designs(root: &Path, print: &PrintTree) -> Result<DocsMeasurements, Diag> {
-    check_print_tree(print)?;
+pub fn measure_docs_designs(root: &Path, print: &CompiledPrint) -> Result<DocsMeasurements, Diag> {
+    check_compiled_print(print)?;
     let jobs = std::thread::available_parallelism()
         .map(std::num::NonZeroUsize::get)
         .unwrap_or(1);
@@ -295,12 +317,13 @@ impl RenderedFormat {
 
 /// Run the full pipeline DAG once, entirely in memory, and render the seven
 /// external-distribution formats (five `docs` family, two `serialization`
-/// family) off its real in-memory products — never off disk.
+/// family) off its real in-memory products — never off disk. The print format
+/// pairs the supplied PDF with the source rendered from those products.
 fn render_every_format(
     root: &Path,
     products: &BTreeMap<String, StageProduct>,
     carrier: &RdfDataset,
-    print: &PrintTree,
+    print: &CompiledPrint,
 ) -> Result<Vec<RenderedFormat>, Diag> {
     let model = build_docs_model(root, products)?;
 
@@ -316,6 +339,7 @@ fn render_every_format(
     let site = gmeow_docs::render_site_lang_exec(&model, gmeow_docs::i18n::ENGLISH, &exec)?.files;
     let mdbook =
         gmeow_docs::mdbook::render_book(&model, &gmeow_docs::ExecutableDocsData::default())?.files;
+    let print_tree = print_tree(&model, products, print)?;
     let snippets = source_snippets(&site)?;
     let pydantic = pydantic_docs_tree(products)?;
 
@@ -328,7 +352,7 @@ fn render_every_format(
     Ok(vec![
         rendered_format("site", "docs", &site)?,
         rendered_format("mdbook", "docs", &mdbook)?,
-        rendered_format("print", "docs", print)?,
+        rendered_format("print", "docs", &print_tree)?,
         rendered_format("snippets", "docs", &snippets)?,
         rendered_format("pydantic", "docs", &pydantic)?,
         rendered_format("okf", "serialization", &okf)?,
@@ -424,6 +448,54 @@ fn rendered_format(
         archive,
         rep: format!("docs-measure/{format_name}"),
     })
+}
+
+/// The print format's tree: the supplied `gmeow.pdf` beside the `gmeow.typ` rendered
+/// from THIS run's in-memory `stage-compile-logic` (axiom listing) and
+/// `stage-export-references` (bibliography) products, with the loss appendix over
+/// every format exactly as `gmeow-dev sync` renders it. Fails unless the PDF was
+/// compiled from that same source.
+fn print_tree(
+    model: &gmeow_docs::model::DocsModel,
+    products: &BTreeMap<String, StageProduct>,
+    print: &CompiledPrint,
+) -> Result<BTreeMap<String, Vec<u8>>, Diag> {
+    let compile_logic = products
+        .get("stage-compile-logic")
+        .ok_or_else(|| err("missing stage-compile-logic product for the print renderer"))?;
+    let mut axioms: BTreeMap<String, Vec<u8>> = BTreeMap::new();
+    for rel in AXIOM_FILES {
+        let bytes = compile_logic.artifact(rel).ok_or_else(|| {
+            err(format!(
+                "missing axiom artifact {rel} for the print renderer"
+            ))
+        })?;
+        axioms.insert(rel.to_string(), bytes.to_vec());
+    }
+    let bib = products
+        .get("stage-export-references")
+        .and_then(|p| p.artifact(BIB_PATH))
+        .ok_or_else(|| {
+            err("missing stage-export-references bibliography for the print renderer")
+        })?;
+    let losses = gmeow_docs::formats::DocFormat::ALL
+        .into_iter()
+        .map(gmeow_docs::formats::format_capabilities)
+        .collect::<Vec<_>>();
+    let typ = docs_print_source::render_typ(model, &axioms, bib, &losses).into_bytes();
+    let rendered = docs_print_source::source_digest(&typ);
+    if print.compiled_from.trim() != rendered {
+        return Err(err(format!(
+            "the supplied gmeow.pdf was compiled from source {}, not from this run's \
+             gmeow.typ {rendered}; regenerate it with `make check-sync SYNC_MODE=update \
+             SYNC_OUTPUTS=docs`",
+            print.compiled_from.trim()
+        )));
+    }
+    Ok(BTreeMap::from([
+        ("gmeow.pdf".to_string(), print.pdf.clone()),
+        ("gmeow.typ".to_string(), typ),
+    ]))
 }
 
 /// The README written at the root of the `--format snippets` export tree.

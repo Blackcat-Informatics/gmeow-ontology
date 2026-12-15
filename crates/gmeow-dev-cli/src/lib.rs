@@ -889,10 +889,12 @@ pub enum Commands {
     /// Project the flat consumer tree back out of gmeow.gts.
     Fanout(FanoutArgs),
     /// Measure real, deterministic per-format documentation byte sizes and the
-    /// three external-distribution design totals.
+    /// three external-distribution design totals. The print format is the compiled
+    /// PDF under `dist/gmeow-docs/pdf`, refused unless compiled from the current source.
     #[command(name = "docs-measure")]
     DocsMeasure,
-    /// Verify two independent documentation productions and their size accounting.
+    /// Verify two independent in-memory documentation productions and their size
+    /// accounting; the print PDF is read from `dist/` and checked against the source.
     DocsMeasureVerify,
     /// Assemble the standalone `<gmeow-console>` tree (shell + shared engine assets)
     /// into a directory, off the same bundle-backed exec the site render uses.

@@ -7,8 +7,9 @@
 //! `sync` writes every tree; the `pdf` tree it writes carries only `gmeow.typ`.
 //! `docs-print-pdf` then compiles `gmeow.pdf` beside it, and this command seals
 //! the manifest over the finished trees as they sit on disk. A missing tree, an
-//! empty tree or an absent `gmeow.pdf` is a hard failure: a manifest over a
-//! distribution without its PDF would pin a smaller release as if it were whole.
+//! empty tree, an absent `gmeow.pdf`, or a `gmeow.pdf` whose recorded source is not
+//! the current `gmeow.typ` is a hard failure: a manifest over a distribution without
+//! its PDF, or over a PDF older than its source, would pin a stale release.
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -30,6 +31,9 @@ const MANIFEST_FILE: &str = "docs-manifest.ttl";
 
 /// The compiled print document the `pdf` distribution must carry.
 const PDF_MEMBER: &str = "gmeow.pdf";
+
+/// The Typst source the PDF is compiled from.
+const TYPST_MEMBER: &str = "gmeow.typ";
 
 /// `gmeow-dev docs-seal [--check]`. With `check`, nothing is written: the manifest on
 /// disk must equal the one the finished trees produce.
@@ -101,12 +105,39 @@ fn seal_at_root(root: &Path, check: bool) -> Result<String, Diag> {
         )));
     }
 
+    let typ = pdf_tree.get(TYPST_MEMBER).ok_or_else(|| {
+        error::sync(format!(
+            "the pdf distribution carries no {TYPST_MEMBER}; materialize it with `make check-sync \
+             SYNC_MODE=update SYNC_OUTPUTS=docs`"
+        ))
+    })?;
+    let expected = docs_print_source::source_digest(typ);
+    let record_path = root.join(docs_print_source::PDF_SOURCE_RECORD_REL);
+    let recorded = std::fs::read_to_string(&record_path).map_err(|e| {
+        error::sync(format!(
+            "cannot read {} ({e}); compile the PDF with `docs-print-pdf`",
+            record_path.display()
+        ))
+    })?;
+    if recorded.trim() != expected {
+        return Err(error::sync(format!(
+            "{PDF_MEMBER} was not compiled from the current {TYPST_MEMBER} (recorded source \
+             {}, current {expected}); recompile it with `docs-print-pdf`",
+            recorded.trim()
+        )));
+    }
+
     let rendered: BTreeMap<&str, &BTreeMap<String, Vec<u8>>> =
         trees.iter().map(|(slug, tree)| (*slug, tree)).collect();
     let entries = content_address_distributions(&rendered)?;
     let sub_asset_entries = price_sub_assets(&rendered)?;
     let gts_path = root.join(gmeow_dev_support::dev_common::GTS_SNAPSHOT_REL);
-    let gts_bytes = std::fs::read(&gts_path)?;
+    let gts_bytes = std::fs::read(&gts_path).map_err(|e| {
+        error::sync(format!(
+            "cannot read the bundle {} ({e})",
+            gts_path.display()
+        ))
+    })?;
     let manifest_nt = gmeow_pipeline::docs_distribution::build_docs_distribution_manifest(
         &entries,
         &sub_asset_entries,
@@ -136,11 +167,11 @@ fn seal_at_root(root: &Path, check: bool) -> Result<String, Diag> {
 mod tests {
     use super::*;
 
-    /// Check mode must fail on a `pdf` distribution that has its Typst source but no
+    /// Sealing must fail on a `pdf` distribution that has its Typst source but no
     /// compiled `gmeow.pdf`, before any manifest is compared: a manifest cannot vouch
     /// for a release whose PDF is missing.
     #[test]
-    fn seal_check_refuses_a_pdf_tree_without_the_compiled_pdf() {
+    fn seal_refuses_a_missing_or_stale_compiled_pdf() {
         let tmp = tempfile::tempdir().expect("tempdir");
         for row in gmeow_pipeline::stages::distribution_catalog::DISTRIBUTIONS {
             let dir = tmp.path().join(row.rel_path);
@@ -156,6 +187,22 @@ mod tests {
         assert!(
             error.to_string().contains(PDF_MEMBER),
             "the refusal must name the missing PDF: {error}"
+        );
+
+        // A PDF beside its source is still refused until the record names that source.
+        let pdf_dir = tmp.path().join("dist/gmeow-docs/pdf");
+        std::fs::write(pdf_dir.join(PDF_MEMBER), b"%PDF").expect("write pdf");
+        let error = seal_at_root(tmp.path(), true).expect_err("an unrecorded PDF must not seal");
+        assert!(
+            error.to_string().contains("docs-print-pdf"),
+            "the refusal must point at the PDF compiler: {error}"
+        );
+        let record = tmp.path().join(docs_print_source::PDF_SOURCE_RECORD_REL);
+        std::fs::write(&record, "blake3:stale\n").expect("write record");
+        let error = seal_at_root(tmp.path(), true).expect_err("a stale record must not seal");
+        assert!(
+            error.to_string().contains("not compiled from the current"),
+            "the refusal must say the PDF is stale: {error}"
         );
     }
 }

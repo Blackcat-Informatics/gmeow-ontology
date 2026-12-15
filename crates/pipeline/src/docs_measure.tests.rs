@@ -43,19 +43,16 @@ fn blob_row_is_stable_across_repeated_calls() {
     assert_eq!(first.rep, second.rep);
 }
 
-/// The print format is a mandatory row of every measurement: a tree without the
-/// compiled PDF, with a non-PDF, or without its source fails instead of shrinking
-/// the reported distribution.
+/// The print format is a mandatory row of every measurement: an input that is not a
+/// PDF, or that records no source digest, fails before any pipeline work instead of
+/// shrinking or staling the reported distribution.
 #[test]
-fn print_tree_must_carry_a_compiled_pdf_and_its_source() {
-    let tree = |members: &[(&str, &[u8])]| -> PrintTree {
-        members
-            .iter()
-            .map(|(name, bytes)| ((*name).to_string(), bytes.to_vec()))
-            .collect()
+fn compiled_print_must_be_a_pdf_with_a_recorded_source() {
+    let print = |pdf: &[u8], compiled_from: &str| CompiledPrint {
+        pdf: pdf.to_vec(),
+        compiled_from: compiled_from.to_string(),
     };
-    assert!(check_print_tree(&tree(&[("gmeow.pdf", b"%PDF-1.7"), ("gmeow.typ", b"= t")])).is_ok());
-    assert!(check_print_tree(&tree(&[("gmeow.typ", b"= t")])).is_err());
-    assert!(check_print_tree(&tree(&[("gmeow.pdf", b"nope"), ("gmeow.typ", b"= t")])).is_err());
-    assert!(check_print_tree(&tree(&[("gmeow.pdf", b"%PDF-1.7")])).is_err());
+    assert!(check_compiled_print(&print(b"%PDF-1.7", "blake3:abc")).is_ok());
+    assert!(check_compiled_print(&print(b"nope", "blake3:abc")).is_err());
+    assert!(check_compiled_print(&print(b"%PDF-1.7", " ")).is_err());
 }

@@ -35,8 +35,9 @@ use std::path::PathBuf;
 use gmeow_dev_support::dev_common::{fail, project_root};
 
 /// The materialized external documentation distribution root, relative to the
-/// project root (the base `sync_docs` reconciles every rendered tree + the
-/// release-time manifest under — see `crates/gmeow-dev-cli/src/dev_project.rs`).
+/// project root: the base `sync_docs` reconciles every rendered tree under, to which
+/// `docs-print-pdf` adds `pdf/gmeow.pdf` and `docs-seal` adds the release-time manifest
+/// (`make docs-finish`).
 const DOCS_DIST_REL: &str = "dist/gmeow-docs";
 
 /// The release-time DCAT manifest file, relative to the project root.

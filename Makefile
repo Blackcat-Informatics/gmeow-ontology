@@ -481,9 +481,10 @@ check-sync: ## The one pipeline producer: materialize (SYNC_MODE=update) or read
 		$(MAKE) docs-finish SYNC_MODE=$(SYNC_MODE); \
 	fi
 
+# The record path below is `docs_print_source::PDF_SOURCE_RECORD_REL`.
 .PHONY: docs-finish
 docs-finish: ## After a docs sync: compile gmeow.pdf from the synced gmeow.typ, then seal the docs release manifest (SYNC_MODE=check verifies both instead of writing).
-	cargo run --release --locked -p docs-print --bin docs-print-pdf -- $(if $(filter update,$(SYNC_MODE)),,--check) dist/gmeow-docs/pdf/gmeow.typ generated/references/references.bib dist/gmeow-docs/pdf/gmeow.pdf
+	cargo run --release --locked -p docs-print --bin docs-print-pdf -- $(if $(filter update,$(SYNC_MODE)),,--check) dist/gmeow-docs/pdf/gmeow.typ generated/references/references.bib dist/gmeow-docs/pdf/gmeow.pdf dist/gmeow-docs.print-source.blake3
 	$(GMEOW_DEV) docs-seal $(if $(filter update,$(SYNC_MODE)),,--check)
 
 .PHONY: check-sync-prerequisite-test
@@ -1260,7 +1261,7 @@ maint-lang-corpus-sweeps: rust-build ## Round-trip a real UD treebank and OntoLe
 	cargo nextest run --run-ignored all -p gmeow-lang-bridge \
 	  -E 'test(maint_conllu_treebank_sweep) | test(maint_lexicon_extract_sweep)'
 
-maint-docs-measure-determinism: ## Verify two independent documentation productions and their size accounting with the admitted O3/full-LTO producer.
+maint-docs-measure-determinism: ## Verify two independent in-memory documentation productions and their size accounting (the print PDF is read from dist/ and checked against the source) with the admitted O3/full-LTO producer.
 	$(GMEOW_DEV) docs-measure-verify
 
 slicetest: rust-build verify-producer-bound-test-fixtures ## Run focused synthetic checks for the slice engine; declarative repository specs are already covered by the authenticated producer verdict.

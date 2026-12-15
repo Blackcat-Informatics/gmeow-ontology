@@ -222,8 +222,12 @@ pub fn console_assemble(out: &Path) -> i32 {
 }
 
 /// Render every external documentation projection once for `gmeow-dev sync`.
-/// Update mode reconciles the trees to their canonical destinations; check mode
-/// performs the same complete render in memory and never touches the workspace.
+/// Update mode reconciles the trees to their canonical destinations. Check mode
+/// renders the same trees in memory, writes nothing, and fails unless every
+/// rendered file exists on disk with exactly the rendered bytes.
+///
+/// The `pdf` tree holds `gmeow.typ` only: `docs-print-pdf` compiles `gmeow.pdf`
+/// beside it and `docs-seal` writes the release manifest over the finished trees.
 pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32> {
     let root = project_root();
 
@@ -366,8 +370,10 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
         destinations.push((row.rel_path, tree));
     }
 
-    // Check mode reads nothing back from the workspace except the print source: the
-    // `gmeow.typ` on disk must equal the one this render produced.
+    // The compiled `gmeow.pdf` belongs to `docs-print-pdf`, not to this render. An
+    // update run keeps it while the `gmeow.typ` it was compiled from is unchanged and
+    // removes it once that source changes, so a PDF is never left beside a newer
+    // source. `docs-seal` refuses a PDF whose recorded source is not the current one.
     let pdf_rel = gmeow_pipeline::stages::distribution_catalog::distribution_row("pdf")
         .map(|row| row.rel_path);
 
@@ -375,17 +381,25 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
     let mut reconciliation = DocsProjectionReport::default();
     for (base, tree) in destinations {
         outputs.extend(tree.keys().map(|rel| format!("{base}/{rel}")));
+        let dir = root.join(base);
         if update {
-            let report = reconcile_docs_projection_tree(&root.join(base), tree).map_err(fail)?;
-            println!("docs -> {}", root.join(base).display());
+            let mut kept;
+            let desired = match print_pdf_to_keep(pdf_rel == Some(base), &dir, tree) {
+                Some(pdf) => {
+                    kept = tree.clone();
+                    kept.insert(PRINT_PDF_MEMBER.to_string(), pdf);
+                    &kept
+                }
+                None => tree,
+            };
+            let report = reconcile_docs_projection_tree(&dir, desired).map_err(fail)?;
+            println!("docs -> {}", dir.display());
             reconciliation.produced += report.produced;
             reconciliation.written += report.written;
             reconciliation.unchanged += report.unchanged;
             reconciliation.removed += report.removed;
-        } else if Some(base) == pdf_rel {
-            verify_tree_on_disk(&root.join(base), tree).map_err(fail)?;
-            reconciliation.produced += tree.len();
         } else {
+            verify_tree_on_disk(&dir, tree).map_err(fail)?;
             reconciliation.produced += tree.len();
         }
     }
@@ -395,6 +409,25 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
         output_paths: outputs,
         reconciliation,
     })
+}
+
+/// The compiled print document inside the `pdf` distribution.
+const PRINT_PDF_MEMBER: &str = "gmeow.pdf";
+
+/// The on-disk `gmeow.pdf` an update run keeps: present only for the `pdf` tree, and
+/// only while the `gmeow.typ` on disk is byte-identical to the one just rendered.
+fn print_pdf_to_keep(
+    is_pdf_tree: bool,
+    dir: &Path,
+    tree: &BTreeMap<String, Vec<u8>>,
+) -> Option<Vec<u8>> {
+    if !is_pdf_tree {
+        return None;
+    }
+    let rendered = tree.get("gmeow.typ")?;
+    let on_disk = std::fs::read(dir.join("gmeow.typ")).ok()?;
+    (on_disk == *rendered).then_some(())?;
+    std::fs::read(dir.join(PRINT_PDF_MEMBER)).ok()
 }
 
 /// Fail unless every file of `tree` exists under `dir` with exactly the rendered bytes.

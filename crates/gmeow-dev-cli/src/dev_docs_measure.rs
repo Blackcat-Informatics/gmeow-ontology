@@ -8,36 +8,41 @@
 use std::path::Path;
 
 use gmeow_dev_support::dev_common::{fail, project_root};
-use gmeow_pipeline::docs_measure::PrintTree;
+use gmeow_dev_support::error;
+use gmeow_pipeline::docs_measure::CompiledPrint;
 
-/// The materialized print distribution the measurement reads: `gmeow.typ` from the
-/// docs sync and `gmeow.pdf` from `docs-print-pdf`. Both are mandatory; the print
-/// row is never dropped from a measurement.
-const PRINT_DIST_REL: &str = "dist/gmeow-docs/pdf";
-const PRINT_MEMBERS: [&str; 2] = ["gmeow.pdf", "gmeow.typ"];
+/// The compiled PDF the measurement takes as its print input, relative to the project
+/// root. The measurement refuses it unless its recorded source digest equals the
+/// digest of the Typst source rendered from the measured run.
+const PRINT_PDF_REL: &str = "dist/gmeow-docs/pdf/gmeow.pdf";
 
-fn read_print_tree(root: &Path) -> Result<PrintTree, gmeow_errors::Diag> {
-    let dir = root.join(PRINT_DIST_REL);
-    PRINT_MEMBERS
-        .into_iter()
-        .map(|name| {
-            std::fs::read(dir.join(name))
-                .map(|bytes| (name.to_string(), bytes))
-                .map_err(|e| {
-                    gmeow_dev_support::error::sync(format!(
-                        "cannot read {}/{name} ({e}); run `make check-sync SYNC_MODE=update \
-                         SYNC_OUTPUTS=docs` and then `make docs-finish`",
-                        dir.display()
-                    ))
-                })
+fn read_compiled_print(root: &Path) -> Result<CompiledPrint, gmeow_errors::Diag> {
+    let read = |rel: &str| {
+        let path = root.join(rel);
+        std::fs::read(&path).map_err(|e| {
+            error::sync(format!(
+                "cannot read {} ({e}); run `make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs`",
+                path.display()
+            ))
         })
-        .collect()
+    };
+    let compiled_from = String::from_utf8(read(docs_print_source::PDF_SOURCE_RECORD_REL)?)
+        .map_err(|e| {
+            error::sync(format!(
+                "{} is not UTF-8: {e}",
+                docs_print_source::PDF_SOURCE_RECORD_REL
+            ))
+        })?;
+    Ok(CompiledPrint {
+        pdf: read(PRINT_PDF_REL)?,
+        compiled_from: compiled_from.trim().to_string(),
+    })
 }
 
 /// `gmeow-dev docs-measure`.
 pub fn docs_measure() -> i32 {
     let root = project_root();
-    let print = match read_print_tree(&root) {
+    let print = match read_compiled_print(&root) {
         Ok(print) => print,
         Err(e) => return fail(format!("docs-measure failed: {e}")),
     };
@@ -78,7 +83,7 @@ pub fn docs_measure() -> i32 {
 /// Verify two independent documentation measurements on the admitted producer.
 pub fn docs_measure_verify() -> i32 {
     let root = project_root();
-    let print = match read_print_tree(&root) {
+    let print = match read_compiled_print(&root) {
         Ok(print) => print,
         Err(e) => return fail(format!("documentation measurement determinism failed: {e}")),
     };
