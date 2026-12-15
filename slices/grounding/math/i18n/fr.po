@@ -28217,3 +28217,43 @@ msgstr "La classe d’échec est levée lorsqu’un cobord ne nomme aucun opéra
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCochainComplex|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a cochain complex names no coboundary operator. The complex is defined by its coboundary operator, so a complex without one says nothing about its differential."
 msgstr "La classe d’échec est levée lorsqu’un complexe de cochaînes ne nomme aucun opérateur de cobord. Le complexe est défini par son opérateur de cobord ; sans lui, il ne dit rien de sa différentielle."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCombinatorialLaplacian|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a combinatorial Laplacian lacks a required frame component: its cell complex, its degree, or either of its two constitutive boundary operators."
+msgstr "La classe d’échec est levée lorsqu’un laplacien combinatoire ne porte pas une composante de cadre requise : son complexe cellulaire, son degré, ou l’un de ses deux opérateurs de bord constitutifs."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteConnection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a connection names neither a cellular sheaf nor an atlas or bundle that it is a connection on. A connection is a transport rule on some base, so one that names no base is ill-formed."
+msgstr "La classe d’échec est levée lorsqu’une connexion ne nomme ni un faisceau cellulaire ni un atlas ou fibré sur lequel elle est une connexion. Une connexion est une règle de transport sur une base ; une connexion sans base est donc mal formée."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteDimensionalityReductionAnalysis|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a dimensionality-reduction analysis lacks its input, its target dimension or its output embedding. Each of these three parts is needed to state what the analysis maps and to where."
+msgstr "La classe d’échec est levée lorsqu’une analyse de réduction dimensionnelle ne porte pas son entrée, sa dimension cible ou son plongement de sortie. Chacune de ces trois parties est nécessaire pour dire ce que l’analyse transforme et vers où."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteGlobalSection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a global section lacks its carrier sheaf or its section region. A global section is defined only relative to a declared sheaf and region, so a bare section token with neither is incomplete."
+msgstr "La classe d’échec est levée lorsqu’une section globale ne porte pas son faisceau porteur ou sa région de section. Une section globale n’est définie que relativement à un faisceau et une région déclarés ; un simple jeton de section sans l’un ni l’autre est donc incomplet."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteHamiltonianSystem|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a Hamiltonian system lacks its smooth state space, symplectic form, Hamiltonian function or generated Hamiltonian flow. A system needs all four parts to be complete."
+msgstr "La classe d’échec est levée lorsqu’un système hamiltonien ne porte pas son espace d’états lisse, sa forme symplectique, sa fonction hamiltonienne ou le flot hamiltonien qu’elle engendre. Un système exige ces quatre parties pour être complet."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteHodgeDecomposition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a Hodge decomposition lacks one of its frame components, such as its signal, its exact, coexact or harmonic component, its boundary operator or its carrier sheaf. The decomposition is complete only with all of them."
+msgstr "La classe d’échec est levée lorsqu’une décomposition de Hodge ne porte pas l’une de ses composantes de cadre, comme son signal, ses composantes exacte, coexacte ou harmonique, son opérateur de bord ou son faisceau porteur. La décomposition n’est complète qu’avec toutes."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteHolonomy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a holonomy does not name both its loop and its connection. Holonomy is transport around a loop, so a holonomy missing either one measures nothing and is ill-formed."
+msgstr "La classe d’échec est levée lorsqu’une holonomie ne nomme pas à la fois son lacet et sa connexion. L’holonomie est un transport le long d’un lacet ; une holonomie qui manque de l’un ou de l’autre ne mesure rien et est mal formée."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteInformationMeasure|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when an information measure lacks a frame component its class requires. The required component depends on the class: a distribution for an entropy, a reference distribution for a divergence, an outcome for a surprisal, or a sampling distribution and score parameter for Fisher information."
+msgstr "La classe d’échec est levée lorsqu’une mesure d’information ne porte pas une composante de cadre requise par sa classe. La composante requise dépend de la classe : une distribution pour une entropie, une distribution de référence pour une divergence, une issue pour une surprisal, ou une distribution d’échantillonnage et un score pour l’information de Fisher."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteLieStructure|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a Lie group lacks its root system, a Weyl group lacks its typed root-system anchor, or a root system lacks its Cartan matrix, Weyl group or rank. The root-system data is what makes the Lie and reflection-group structure checkable."
+msgstr "La classe d’échec est levée lorsqu’un groupe de Lie ne porte pas son système de racines, qu’un groupe de Weyl ne porte pas son ancrage typé de système de racines, ou qu’un système de racines ne porte pas sa matrice de Cartan, son groupe de Weyl ou son rang. Les données du système de racines rendent vérifiable la structure de Lie et du groupe de réflexions."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteMapperConstruction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a Mapper construction lacks a frame component: its source metric space, its filter function, the cover of the filter codomain, the clustering rule, or the output nerve complex. Each is required, so the construction is complete only with all of them."
+msgstr "La classe d’échec est levée lorsqu’une construction Mapper ne porte pas une composante de cadre : son espace métrique source, sa fonction de filtre, le recouvrement du codomaine du filtre, la règle de regroupement, ou le complexe nerveux de sortie. Chacune est requise ; la construction n’est donc complète qu’avec toutes."

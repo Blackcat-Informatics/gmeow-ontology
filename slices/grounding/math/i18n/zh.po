@@ -28217,3 +28217,43 @@ msgstr "当上边界未指明其所属的上边缘算子时引发该失效类。
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCochainComplex|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a cochain complex names no coboundary operator. The complex is defined by its coboundary operator, so a complex without one says nothing about its differential."
 msgstr "当上链复形未指明任何上边缘算子时引发该失效类。该复形由其上边缘算子定义，因此缺少它的复形对其微分毫无说明。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCombinatorialLaplacian|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a combinatorial Laplacian lacks a required frame component: its cell complex, its degree, or either of its two constitutive boundary operators."
+msgstr "当组合拉普拉斯算子缺少必需的框架组成部分时引发该失效类：其胞腔复形、其次数，或其两个构成性边缘算子之一。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteConnection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a connection names neither a cellular sheaf nor an atlas or bundle that it is a connection on. A connection is a transport rule on some base, so one that names no base is ill-formed."
+msgstr "当联络未指明其所作用的胞腔层，也未指明其所作用的图册或丛时引发该失效类。联络是某个基上的平行移动规则，未指明任何基的联络属于不良构造。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteDimensionalityReductionAnalysis|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a dimensionality-reduction analysis lacks its input, its target dimension or its output embedding. Each of these three parts is needed to state what the analysis maps and to where."
+msgstr "当降维分析缺少其输入、目标维数或输出嵌入时引发该失效类。这三部分各自都是说明该分析映射什么、映射到何处所必需的。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteGlobalSection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a global section lacks its carrier sheaf or its section region. A global section is defined only relative to a declared sheaf and region, so a bare section token with neither is incomplete."
+msgstr "当整体截面缺少其载体层或截面区域时引发该失效类。整体截面仅相对于所声明的层与区域而定义，因此二者皆无的单纯截面记号是不完整的。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteHamiltonianSystem|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a Hamiltonian system lacks its smooth state space, symplectic form, Hamiltonian function or generated Hamiltonian flow. A system needs all four parts to be complete."
+msgstr "当哈密顿系统缺少其光滑状态空间、辛形式、哈密顿函数或所生成的哈密顿流时引发该失效类。系统须具备这四部分方为完整。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteHodgeDecomposition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a Hodge decomposition lacks one of its frame components, such as its signal, its exact, coexact or harmonic component, its boundary operator or its carrier sheaf. The decomposition is complete only with all of them."
+msgstr "当 Hodge 分解缺少其框架组成部分之一时引发该失效类，例如其信号、恰当、余恰当或调和分量、其边缘算子或其载体层。只有全部具备，分解才完整。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteHolonomy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a holonomy does not name both its loop and its connection. Holonomy is transport around a loop, so a holonomy missing either one measures nothing and is ill-formed."
+msgstr "当和乐未同时指明其回路与其联络时引发该失效类。和乐是沿回路的移动，缺少其中任一者的和乐不度量任何东西，属于不良构造。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteInformationMeasure|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when an information measure lacks a frame component its class requires. The required component depends on the class: a distribution for an entropy, a reference distribution for a divergence, an outcome for a surprisal, or a sampling distribution and score parameter for Fisher information."
+msgstr "当信息测度缺少其所属类别要求的框架组成部分时引发该失效类。所需组成部分取决于类别：熵需要分布，散度需要参考分布，惊异需要结果，费希尔信息需要抽样分布与得分参数。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteLieStructure|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a Lie group lacks its root system, a Weyl group lacks its typed root-system anchor, or a root system lacks its Cartan matrix, Weyl group or rank. The root-system data is what makes the Lie and reflection-group structure checkable."
+msgstr "当李群缺少其根系统、外尔群缺少其带类型的根系统锚，或根系统缺少其嘉当矩阵、外尔群或秩时引发该失效类。正是根系统数据使李结构与反射群结构可被检验。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteMapperConstruction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a Mapper construction lacks a frame component: its source metric space, its filter function, the cover of the filter codomain, the clustering rule, or the output nerve complex. Each is required, so the construction is complete only with all of them."
+msgstr "当 Mapper 构造缺少其框架组成部分时引发该失效类：其源度量空间、其滤波函数、滤波函数余定义域上的覆盖、聚类规则，或输出的神经复形。每一项都是必需的，因此只有全部具备，构造才完整。"

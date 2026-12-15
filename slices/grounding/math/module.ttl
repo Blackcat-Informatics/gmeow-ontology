@@ -2644,6 +2644,7 @@ math:representationOf
 # --- Lie conformance failure ----------------------------------------------- #
 
 math:IncompleteLieStructure
+    skos:scopeNote "The failure class is raised when a Lie group lacks its root system, a Weyl group lacks its typed root-system anchor, or a root system lacks its Cartan matrix, Weyl group or rank. The root-system data is what makes the Lie and reflection-group structure checkable."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -11649,6 +11650,7 @@ math:holonomyOf
 # --- Connection / transport / holonomy conformance failures ---------------- #
 
 math:IncompleteConnection
+    skos:scopeNote "The failure class is raised when a connection names neither a cellular sheaf nor an atlas or bundle that it is a connection on. A connection is a transport rule on some base, so one that names no base is ill-formed."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Connection"@x-gmeow-english ;
@@ -11663,6 +11665,7 @@ math:IncompleteParallelTransport
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteHolonomy
+    skos:scopeNote "The failure class is raised when a holonomy does not name both its loop and its connection. Holonomy is transport around a loop, so a holonomy missing either one measures nothing and is ill-formed."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Holonomy"@x-gmeow-english ;
@@ -12861,6 +12864,7 @@ math:IncompletePersistentHomologyAnalysis
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteDimensionalityReductionAnalysis
+    skos:scopeNote "The failure class is raised when a dimensionality-reduction analysis lacks its input, its target dimension or its output embedding. Each of these three parts is needed to state what the analysis maps and to where."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Dimensionality-Reduction Analysis"@x-gmeow-english ;
@@ -12868,6 +12872,7 @@ math:IncompleteDimensionalityReductionAnalysis
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteHamiltonianSystem
+    skos:scopeNote "The failure class is raised when a Hamiltonian system lacks its smooth state space, symplectic form, Hamiltonian function or generated Hamiltonian flow. A system needs all four parts to be complete."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Hamiltonian System"@x-gmeow-english ;
@@ -12914,6 +12919,7 @@ math:IncompleteCliffordExtension
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteInformationMeasure
+    skos:scopeNote "The failure class is raised when an information measure lacks a frame component its class requires. The required component depends on the class: a distribution for an entropy, a reference distribution for a divergence, an outcome for a surprisal, or a sampling distribution and score parameter for Fisher information."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Information Measure"@x-gmeow-english ;
@@ -12921,6 +12927,7 @@ math:IncompleteInformationMeasure
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteHodgeDecomposition
+    skos:scopeNote "The failure class is raised when a Hodge decomposition lacks one of its frame components, such as its signal, its exact, coexact or harmonic component, its boundary operator or its carrier sheaf. The decomposition is complete only with all of them."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Hodge Decomposition"@x-gmeow-english ;
@@ -12928,6 +12935,7 @@ math:IncompleteHodgeDecomposition
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteCombinatorialLaplacian
+    skos:scopeNote "The failure class is raised when a combinatorial Laplacian lacks a required frame component: its cell complex, its degree, or either of its two constitutive boundary operators."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Combinatorial Laplacian"@x-gmeow-english ;
@@ -12935,6 +12943,7 @@ math:IncompleteCombinatorialLaplacian
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteMapperConstruction
+    skos:scopeNote "The failure class is raised when a Mapper construction lacks a frame component: its source metric space, its filter function, the cover of the filter codomain, the clustering rule, or the output nerve complex. Each is required, so the construction is complete only with all of them."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Mapper Construction"@x-gmeow-english ;
@@ -13038,6 +13047,7 @@ math:UngroundedCycle
 # --- Global/local section and H¹ gluing-obstruction failures ---------------- #
 
 math:IncompleteGlobalSection
+    skos:scopeNote "The failure class is raised when a global section lacks its carrier sheaf or its section region. A global section is defined only relative to a declared sheaf and region, so a bare section token with neither is incomplete."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Global Section"@x-gmeow-english ;
