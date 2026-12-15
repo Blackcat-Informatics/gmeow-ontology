@@ -27352,15 +27352,15 @@ msgstr "math:proof-1 math:dependsOnAxiom math:axiom-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/diesAt|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge gives the threshold at which a persistence lifetime ends. A feature that never dies within the filtration points to positive infinity, so the value is not always a finite quantity."
-msgstr "L’arête donne le seuil auquel une durée de vie de persistance prend fin. Une caractéristique qui ne meurt jamais dans la filtration pointe vers +∞ ; la valeur n’est donc pas toujours une quantité finie."
+msgstr "L’arête donne le seuil auquel une durée de vie de persistance prend fin. Une caractéristique qui ne meurt jamais dans la filtration pointe vers +∞ ; la valeur n’est donc pas toujours une grandeur finie."
 
 msgctxt "https://blackcatinformatics.ca/math/diesAt|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:lifetime-2 math:diesAt math:PositiveInfinity ."
 msgstr "math:lifetime-2 math:diesAt math:PositiveInfinity ."
 
 msgctxt "https://blackcatinformatics.ca/math/DimensionalHomogeneityConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint is enforced by the native reasoned-graph gate alone, because exact rational comparison lies outside the flat shape fragment. A quantity with no dimension is caught by a separate constraint, not by this one."
-msgstr "La contrainte n’est appliquée que par la porte native du graphe raisonné, car la comparaison rationnelle exacte dépasse le fragment plat des formes. Une quantité sans dimension est détectée par une autre contrainte, non par celle-ci."
+msgid "The constraint is enforced by the native reasoned-graph gate alone, because exact rational comparison lies outside the flat shape fragment. An operand with no dimension is caught by a separate constraint, not by this one."
+msgstr "La contrainte n’est appliquée que par la porte native du graphe raisonné, car la comparaison rationnelle exacte dépasse le fragment plat des formes. Un opérande sans dimension est détecté par une autre contrainte, non par celle-ci."
 
 msgctxt "https://blackcatinformatics.ca/math/DimensionalHomogeneityConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:DimensionalHomogeneityConstraint logic:integrity math:dimensionalHomogeneityLaw ."
@@ -27384,7 +27384,7 @@ msgstr "math:dimensionalHomogeneityLowering logic:preservationKind logic:ExactPr
 
 msgctxt "https://blackcatinformatics.ca/math/dimensionEqualityRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The relation holds between two dimensions, not between two quantities. Quantities are compared by commensurability, which carries the same equivalence at the quantity level."
-msgstr "La relation porte sur deux dimensions, non sur deux quantités. Les quantités se comparent par commensurabilité, qui porte la même équivalence au niveau des quantités."
+msgstr "La relation porte sur deux dimensions, non sur deux grandeurs. Les grandeurs se comparent par commensurabilité, qui porte la même équivalence au niveau des grandeurs."
 
 msgctxt "https://blackcatinformatics.ca/math/dimensionEqualityRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:dimensionEqualityRel rdfs:seeAlso math:commensurableWith ."
@@ -27396,4 +27396,4 @@ msgstr "Le défaut concerne la dimension géométrique, par exemple d’une cart
 
 msgctxt "https://blackcatinformatics.ca/math/DimensionMismatch|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # chart on a 2-manifold"
-msgstr "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # chart on a 2-manifold"
+msgstr "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # carte sur une variété de dimension 2"

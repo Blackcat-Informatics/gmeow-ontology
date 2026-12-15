@@ -3446,7 +3446,7 @@ math:dimensionalHomogeneityLowering
 # sole executable enforcement (never a vacuous shape).
 
 math:DimensionalHomogeneityConstraint
-    skos:scopeNote "The constraint is enforced by the native reasoned-graph gate alone, because exact rational comparison lies outside the flat shape fragment. A quantity with no dimension is caught by a separate constraint, not by this one."@x-gmeow-english ;
+    skos:scopeNote "The constraint is enforced by the native reasoned-graph gate alone, because exact rational comparison lies outside the flat shape fragment. An operand with no dimension is caught by a separate constraint, not by this one."@x-gmeow-english ;
     skos:example "math:DimensionalHomogeneityConstraint logic:integrity math:dimensionalHomogeneityLaw ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;

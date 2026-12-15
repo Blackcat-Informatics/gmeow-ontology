@@ -27359,8 +27359,8 @@ msgid "math:lifetime-2 math:diesAt math:PositiveInfinity ."
 msgstr "math:lifetime-2 math:diesAt math:PositiveInfinity ."
 
 msgctxt "https://blackcatinformatics.ca/math/DimensionalHomogeneityConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint is enforced by the native reasoned-graph gate alone, because exact rational comparison lies outside the flat shape fragment. A quantity with no dimension is caught by a separate constraint, not by this one."
-msgstr "该约束仅由原生推理图门禁强制执行，因为精确有理数比较超出了扁平形状片段。没有量纲的量由另一条约束捕获，而不是由本约束捕获。"
+msgid "The constraint is enforced by the native reasoned-graph gate alone, because exact rational comparison lies outside the flat shape fragment. An operand with no dimension is caught by a separate constraint, not by this one."
+msgstr "该约束仅由原生推理图门禁强制执行，因为精确有理数比较超出了扁平形状片段。没有量纲的操作数由另一条约束捕获，而不是由本约束捕获。"
 
 msgctxt "https://blackcatinformatics.ca/math/DimensionalHomogeneityConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:DimensionalHomogeneityConstraint logic:integrity math:dimensionalHomogeneityLaw ."
@@ -27396,4 +27396,4 @@ msgstr "该违例涉及几何维数，例如坐标图、切空间或度量符号
 
 msgctxt "https://blackcatinformatics.ca/math/DimensionMismatch|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # chart on a 2-manifold"
-msgstr "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # chart on a 2-manifold"
+msgstr "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # 二维流形上的坐标图"
