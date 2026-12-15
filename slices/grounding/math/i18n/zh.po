@@ -28207,8 +28207,8 @@ msgid "The failure class is raised when a holonomy does not name both its loop a
 msgstr "当和乐未同时指明其回路与其联络时引发该失效类。和乐是沿回路的移动，缺少其中任一者的和乐不度量任何东西，属于不良构造。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteInformationMeasure|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The failure class is raised when an information measure lacks a frame component its class requires. The required components depend on the class; for example, an entropy needs its distribution, base and unit, a divergence needs its distribution, reference distribution and base, and a surprisal needs its outcome, distribution and base."
-msgstr "当信息测度缺少其所属类别要求的框架组成部分时引发该失效类。所需组成部分取决于类别；例如，信息熵需要其分布、信息底与信息单位，散度需要其分布、参考分布与信息底，自信息量需要其结果、分布与信息底。"
+msgid "Required components depend on the class; for example, an entropy needs a distribution, an information base and an information unit, a divergence needs a distribution, a reference distribution and an information base, and a surprisal needs an outcome, a distribution and an information base. A measure is complete only when every component its class requires is present; a component belonging to another class does not stand in for a missing one."
+msgstr "所需组成部分取决于类别；例如，信息熵需要一个分布、一个信息底与一个信息单位，散度需要一个分布、一个参考分布与一个信息底，自信息量需要一个结果、一个分布与一个信息底。测度仅当其类别所要求的全部组成部分均已具备时才完整；属于其他类别的组成部分不能替代缺失的组成部分。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteLieStructure|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a Lie group lacks its root system, a Weyl group lacks its typed root-system anchor, or a root system lacks its Cartan matrix, Weyl group or rank. The root-system data is what makes the Lie and reflection-group structure checkable."
