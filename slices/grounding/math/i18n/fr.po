@@ -28609,3 +28609,43 @@ msgstr "La contrainte exige que la masse totale d’une mesure soit un littéral
 msgctxt "https://blackcatinformatics.ca/math/measureValue|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property relates an information measure to an exact magnitude on the scale its frame fixes, carried as an exact rational. The entropy of a two-outcome uniform distribution in base two has magnitude one bit."
 msgstr "La propriété relie une mesure d’information à une grandeur exacte sur l’échelle que fixe son cadre, portée par un rationnel exact. L’entropie d’une loi uniforme à deux issues en base deux a pour grandeur un bit."
+
+msgctxt "https://blackcatinformatics.ca/math/realEqualRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is the value-equality relation that the constant-map law uses. It holds when two real values are the same, and it appears in formula atoms rather than as an asserted property."
+msgstr "La relation est la relation d’égalité de valeurs qu’utilise la loi d’application constante. Elle vaut lorsque deux réels sont la même valeur, et elle figure dans les atomes de formule plutôt que comme propriété affirmée."
+
+msgctxt "https://blackcatinformatics.ca/math/ReconstructionMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each member of this class is a map from a reduced or embedded representation toward a source-space reconstruction. Its exactness, approximation and round-trip loss are declared rather than assumed."
+msgstr "Chaque membre de cette classe est une application d’une représentation réduite ou plongée vers une reconstruction dans l’espace source. Son exactitude, son approximation et sa perte d’aller-retour sont déclarées et non supposées."
+
+msgctxt "https://blackcatinformatics.ca/math/reconstructionOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a reconstructed mathematical object to the representation, projection or source object it attempts to recover. It records the intended target of a reconstruction, not whether the recovery succeeded."
+msgstr "La propriété relie un objet mathématique reconstruit à la représentation, à la projection ou à l’objet source qu’il tente de retrouver. Elle enregistre la cible visée d’une reconstruction, et non si la récupération a réussi."
+
+msgctxt "https://blackcatinformatics.ca/math/reconstructionResidual|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a Hodge decomposition to the exact rational value of the residual norm of its reconstruction. The decomposition theorem makes this residual zero, so a non-zero value would show a failed reconstruction."
+msgstr "La propriété relie une décomposition de Hodge à la valeur rationnelle exacte de la norme résiduelle de sa reconstruction. Le théorème de décomposition rend ce résidu nul, de sorte qu’une valeur non nulle attesterait une reconstruction échouée."
+
+msgctxt "https://blackcatinformatics.ca/math/recoveredOperand|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a vector unbinding to the vector it produces, the retrieved estimate of the bound operand. The estimate is exact when an exact algebra makes the binding invertible, and an approximation otherwise."
+msgstr "La propriété relie une désliaison vectorielle au vecteur qu’elle produit, soit l’estimation retrouvée de l’opérande lié. Cette estimation est exacte lorsqu’une algèbre exacte rend la liaison inversible, et une approximation sinon."
+
+msgctxt "https://blackcatinformatics.ca/math/recoversHomology|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a cellular sheaf whose stalks are the constant field to the homology group of its base complex, which its degree-k sheaf cohomology naturally corresponds to at the same degree. It records the constant-sheaf case of sheaf cohomology."
+msgstr "La propriété relie un faisceau cellulaire dont les fibres sont le corps constant au groupe d’homologie de son complexe de base, auquel sa cohomologie de faisceau de degré k correspond naturellement au même degré. Elle enregistre le cas du faisceau constant de la cohomologie de faisceau."
+
+msgctxt "https://blackcatinformatics.ca/math/recoveryLossContract|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a vector-symbolic operation to the recovery-loss contract that states the exact fidelity of its retrieval. The loss is zero when an exact algebra makes the operation invertible, and a stated positive rational otherwise."
+msgstr "La propriété relie une opération vectorielle symbolique au contrat de perte à la récupération qui énonce la fidélité exacte de sa récupération. La perte vaut zéro lorsqu’une algèbre exacte rend l’opération inversible, et un rationnel positif énoncé sinon."
+
+msgctxt "https://blackcatinformatics.ca/math/RecoveryLossContract|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each member of this class is the recovery-loss contract of a vector-symbolic operation. It carries the exact rational loss bound on the discrepancy between a recovered operand and the original, which is zero when an exact algebra makes the operation invertible and a stated positive rational otherwise."
+msgstr "Chaque membre de cette classe est le contrat de perte à la récupération d’une opération vectorielle symbolique. Il porte la borne de perte rationnelle exacte sur l’écart entre un opérande récupéré et l’original, qui vaut zéro lorsqu’une algèbre exacte rend l’opération inversible, et un rationnel positif énoncé sinon."
+
+msgctxt "https://blackcatinformatics.ca/math/ReductionPath|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each member of this class is an ordered record of intermediate representations and transformations in a staged dimensionality-reduction procedure."
+msgstr "Chaque membre de cette classe est un enregistrement ordonné de représentations intermédiaires et de transformations dans une procédure de réduction de dimension par étapes."
+
+msgctxt "https://blackcatinformatics.ca/math/referenceDistribution|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a divergence or a cross entropy to its reference distribution, the second distribution against which the primary distribution is scored. The direction is fixed, so a Kullback–Leibler divergence is not symmetric."
+msgstr "La propriété relie une divergence ou une entropie croisée à sa loi de référence, la seconde loi contre laquelle la loi principale est évaluée. La direction est fixée, de sorte qu’une divergence de Kullback–Leibler n’est pas symétrique."

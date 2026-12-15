@@ -28609,3 +28609,43 @@ msgstr "该约束要求测度的总质量为非负数值字面量或正无穷个
 msgctxt "https://blackcatinformatics.ca/math/measureValue|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property relates an information measure to an exact magnitude on the scale its frame fixes, carried as an exact rational. The entropy of a two-outcome uniform distribution in base two has magnitude one bit."
 msgstr "该属性将信息测度与其框架所确定刻度上的精确量值相关联，该量值以精确有理数表示。以二为底的两个结果均匀分布的熵，其量值为一比特。"
+
+msgctxt "https://blackcatinformatics.ca/math/realEqualRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is the value-equality relation that the constant-map law uses. It holds when two real values are the same, and it appears in formula atoms rather than as an asserted property."
+msgstr "该关系是常映射律所用的值相等关系。当两个实数值相同时成立，它出现在逻辑公式原子中，而非作为断言的属性。"
+
+msgctxt "https://blackcatinformatics.ca/math/ReconstructionMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each member of this class is a map from a reduced or embedded representation toward a source-space reconstruction. Its exactness, approximation and round-trip loss are declared rather than assumed."
+msgstr "该类的每个成员是从约化或嵌入表示到源空间重构的映射。其精确性、近似性与往返损失均经声明而非假定。"
+
+msgctxt "https://blackcatinformatics.ca/math/reconstructionOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a reconstructed mathematical object to the representation, projection or source object it attempts to recover. It records the intended target of a reconstruction, not whether the recovery succeeded."
+msgstr "该属性将重构的数学对象与其试图恢复的表示、投影或源对象相关联。它记录重构的预期目标，而非恢复是否成功。"
+
+msgctxt "https://blackcatinformatics.ca/math/reconstructionResidual|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a Hodge decomposition to the exact rational value of the residual norm of its reconstruction. The decomposition theorem makes this residual zero, so a non-zero value would show a failed reconstruction."
+msgstr "该属性将 Hodge 分解与其重构残差范数的精确有理数值相关联。由分解定理，该残差为零，因此非零值将表明重构失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/recoveredOperand|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a vector unbinding to the vector it produces, the retrieved estimate of the bound operand. The estimate is exact when an exact algebra makes the binding invertible, and an approximation otherwise."
+msgstr "该属性将向量解绑与其产生的向量相关联，该向量是所绑定操作数的检索估计。当精确代数使绑定可逆时该估计为精确的，否则为近似。"
+
+msgctxt "https://blackcatinformatics.ca/math/recoversHomology|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a cellular sheaf whose stalks are the constant field to the homology group of its base complex, which its degree-k sheaf cohomology naturally corresponds to at the same degree. It records the constant-sheaf case of sheaf cohomology."
+msgstr "该属性将其茎为常数域的胞腔层与其底复形的同调群相关联，该同调群与其 k 次层上同调在相同次数上自然对应。它记录层上同调中的常层情形。"
+
+msgctxt "https://blackcatinformatics.ca/math/recoveryLossContract|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a vector-symbolic operation to the recovery-loss contract that states the exact fidelity of its retrieval. The loss is zero when an exact algebra makes the operation invertible, and a stated positive rational otherwise."
+msgstr "该属性将向量符号运算与陈述其检索精确保真度的恢复损失契约相关联。当精确代数使该运算可逆时损失为零，否则为所陈述的正有理数。"
+
+msgctxt "https://blackcatinformatics.ca/math/RecoveryLossContract|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each member of this class is the recovery-loss contract of a vector-symbolic operation. It carries the exact rational loss bound on the discrepancy between a recovered operand and the original, which is zero when an exact algebra makes the operation invertible and a stated positive rational otherwise."
+msgstr "该类的每个成员是向量符号运算的恢复损失契约。它携带恢复操作数与原始值之间偏差的精确有理界；当精确代数使该运算可逆时该界为零，否则为所陈述的正有理数。"
+
+msgctxt "https://blackcatinformatics.ca/math/ReductionPath|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each member of this class is an ordered record of intermediate representations and transformations in a staged dimensionality-reduction procedure."
+msgstr "该类的每个成员是分阶段降维过程中间表示与变换的有序记录。"
+
+msgctxt "https://blackcatinformatics.ca/math/referenceDistribution|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a divergence or a cross entropy to its reference distribution, the second distribution against which the primary distribution is scored. The direction is fixed, so a Kullback–Leibler divergence is not symmetric."
+msgstr "该属性将散度或交叉熵与其参考分布相关联，即主分布据以评分的第二个分布。方向是固定的，因此 Kullback–Leibler 散度不对称。"

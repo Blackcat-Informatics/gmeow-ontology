@@ -10065,6 +10065,7 @@ math:greaterOrEqualRel
     skos:definition "The non-strict converse-order relation the non-increasing law quantifies over: greaterOrEqual(x, y) holds exactly when x is not below y in the real order. A binary HiLog relation individual; no first-class asserted property is minted, because the real order is a derived construction, not authored data."@x-gmeow-english .
 
 math:realEqualRel
+    skos:scopeNote "The relation is the value-equality relation that the constant-map law uses. It holds when two real values are the same, and it appears in formula atoms rather than as an asserted property."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "realEqual(x, y) ⟺ x = y"@x-gmeow-english ;
@@ -10796,6 +10797,7 @@ math:adjointIncidence
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:recoversHomology
+    skos:scopeNote "The property relates a cellular sheaf whose stalks are the constant field to the homology group of its base complex, which its degree-k sheaf cohomology naturally corresponds to at the same degree. It records the constant-sheaf case of sheaf cohomology."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "recovers homology"@x-gmeow-english ;
     skos:definition "Relates a math:CellularSheaf whose stalks are the constant field to the math:HomologyGroup of its base complex that its degree-k sheaf COHOMOLOGY H^k(X;F) — the harmonic (kernel) space of its degree-k sheaf Laplacian — naturally corresponds to at that SAME degree k. Domain math:CellularSheaf, range math:HomologyGroup (stated in prose). The constant-sheaf specialisation of sheaf cohomology: sheaf cohomology H^k is a CONTRAVARIANT cochain-complex construction (built from δ), while the named math:HomologyGroup H = Zₖ/Bₖ is the COVARIANT chain-complex quotient (built from ∂); over a field F they are DIFFERENT constructions that the universal coefficient theorem identifies dimension-for-dimension at the SAME degree k (both equal the k-th math:BettiNumber), never a different degree and never literally the same object. This is emphatically NOT the first sheaf-cohomology H¹ that math:GluingObstruction measures — that H¹ is the obstruction to lifting compatible local sections to one global section, a structurally different role even when it happens to sit at degree 1 — so the sheaf machinery recovers plain homology at whatever degree its cochain complex sits (math:constantSheafRecoversHomologyLaw), never conflated with the gluing-obstruction reading."@x-gmeow-english ;
@@ -11768,6 +11770,7 @@ math:SpectralInitialization
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:ReductionPath
+    skos:scopeNote "Each member of this class is an ordered record of intermediate representations and transformations in a staged dimensionality-reduction procedure."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Reduction Path"@x-gmeow-english ;
@@ -11775,6 +11778,7 @@ math:ReductionPath
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:ReconstructionMap
+    skos:scopeNote "Each member of this class is a map from a reduced or embedded representation toward a source-space reconstruction. Its exactness, approximation and round-trip loss are declared rather than assumed."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:Morphism ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Reconstruction Map"@x-gmeow-english ;
@@ -11970,6 +11974,7 @@ math:VectorSymbolicCapacity
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:RecoveryLossContract
+    skos:scopeNote "Each member of this class is the recovery-loss contract of a vector-symbolic operation. It carries the exact rational loss bound on the discrepancy between a recovered operand and the original, which is zero when an exact algebra makes the operation invertible and a stated positive rational otherwise."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Recovery-Loss Contract"@x-gmeow-english ;
@@ -12237,6 +12242,7 @@ math:usesInitialization
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:reconstructionOf
+    skos:scopeNote "The property relates a reconstructed mathematical object to the representation, projection or source object it attempts to recover. It records the intended target of a reconstruction, not whether the recovery succeeded."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "reconstruction of"@x-gmeow-english ;
     skos:definition "Relates a reconstructed mathematical object to the representation, projection, or source object it attempts to recover."@x-gmeow-english ;
@@ -12278,6 +12284,7 @@ math:overDistribution
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:referenceDistribution
+    skos:scopeNote "The property relates a divergence or a cross entropy to its reference distribution, the second distribution against which the primary distribution is scored. The direction is fixed, so a Kullback–Leibler divergence is not symmetric."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "reference distribution"@x-gmeow-english ;
     skos:definition "Relates a divergence or cross entropy to its reference (second) distribution Q — the model distribution against which the primary distribution P is scored. Domain math:InformationMeasure, range math:Distribution (stated in prose). The direction P→Q is fixed, so a Kullback–Leibler divergence is not symmetric."@x-gmeow-english ;
@@ -12415,6 +12422,7 @@ math:unbindingKey
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:recoveredOperand
+    skos:scopeNote "The property relates a vector unbinding to the vector it produces, the retrieved estimate of the bound operand. The estimate is exact when an exact algebra makes the binding invertible, and an approximation otherwise."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "recovered operand"@x-gmeow-english ;
     skos:definition "Relates a math:VectorUnbinding to the math:Vector it produces — the retrieved estimate of the bound operand, exact when an exact algebra makes the binding invertible and a noisy approximation otherwise. Domain math:VectorUnbinding, range math:Vector (stated in prose). The recovered operand is the declared output of the unbinding; an unbinding missing it is ill-formed (math:IncompleteVectorSymbolicOperation)."@x-gmeow-english ;
@@ -12427,6 +12435,7 @@ math:operationCapacity
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:recoveryLossContract
+    skos:scopeNote "The property relates a vector-symbolic operation to the recovery-loss contract that states the exact fidelity of its retrieval. The loss is zero when an exact algebra makes the operation invertible, and a stated positive rational otherwise."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "recovery-loss contract"@x-gmeow-english ;
     skos:definition "Relates a vector-symbolic operation to the math:RecoveryLossContract stating the exact fidelity of retrieval — loss 0/1 when an exact algebra makes it invertible, a stated positive rational otherwise. Domain math:VectorSymbolicOperation, range math:RecoveryLossContract (stated in prose). Recovery is approximate unless an exact algebra proves otherwise, so the contract is constitutive; an operation missing it is ill-formed (math:IncompleteVectorSymbolicOperation)."@x-gmeow-english ;
@@ -12487,6 +12496,7 @@ math:harmonicComponent
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:reconstructionResidual
+    skos:scopeNote "The property relates a Hodge decomposition to the exact rational value of the residual norm of its reconstruction. The decomposition theorem makes this residual zero, so a non-zero value would show a failed reconstruction."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "reconstruction residual"@x-gmeow-english ;
     skos:definition "Relates a Hodge decomposition to the exact math:RationalValue of the residual norm of its reconstruction — the signal minus the sum of its exact, coexact, and harmonic components. The Hodge decomposition theorem makes this residual exactly zero, carried as the exact pair 0/1, never a decimal; a non-zero residual would witness a failed reconstruction. Domain math:HodgeDecomposition, range math:RationalValue (stated in prose)."@x-gmeow-english ;
