@@ -27423,8 +27423,8 @@ msgid "math:cnA5 logic:relation math:disjointRel ."
 msgstr "math:cnA5 logic:relation math:disjointRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/distinctPointsRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The relation holds between two points and is used as a formula relation in the separation-axiom laws, not asserted as a property. It stands in for an inequality atom that first-order formulas here do not have."
-msgstr "La relation porte sur deux points et sert de relation de formule dans les lois des axiomes de séparation ; elle n’est pas affirmée comme propriété. Elle tient lieu d’atome d’inégalité que les formules du premier ordre n’ont pas ici."
+msgid "The relation holds between two points and is used as a formula relation in the separation-axiom laws, not asserted as a property. Distinctness is derived from equality of points, not authored as data."
+msgstr "La relation porte sur deux points et sert de relation de formule dans les lois des axiomes de séparation ; elle n’est pas affirmée comme propriété. La distinction se dérive de l’égalité des points ; elle n’est pas saisie comme donnée."
 
 msgctxt "https://blackcatinformatics.ca/math/distinctPointsRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:t0A3 logic:relation math:distinctPointsRel ."
@@ -27439,8 +27439,8 @@ msgid "math:distribution-1 math:hasDistributionParameter math:parameter-1 , math
 msgstr "math:distribution-1 math:hasDistributionParameter math:parameter-1 , math:parameter-2 . # les deux paramètres remplissent le même rôle exigé"
 
 msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint rejects only a declared Weyl group whose order differs from 696729600. A root system with no Weyl group passes this constraint and is caught by a separate restriction."
-msgstr "La contrainte ne rejette qu’un groupe de Weyl déclaré dont l’ordre diffère de 696729600. Un système de racines sans groupe de Weyl passe cette contrainte et est détecté par une restriction distincte."
+msgid "On a root system with the E8 fingerprint (240 roots and rank 8), the constraint rejects only a declared Weyl group whose order differs from 696729600. A root system with no Weyl group passes it and is caught by a separate restriction."
+msgstr "Sur un système de racines portant l’empreinte E8 (240 racines, rang 8), la contrainte ne rejette qu’un groupe de Weyl déclaré dont l’ordre diffère de 696729600. Un système de racines sans groupe de Weyl la passe et est détecté par une restriction distincte."
 
 msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:E8WeylOrderConstraint logic:integrity math:e8Forall ."

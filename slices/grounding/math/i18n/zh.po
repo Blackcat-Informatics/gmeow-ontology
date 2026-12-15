@@ -27423,8 +27423,8 @@ msgid "math:cnA5 logic:relation math:disjointRel ."
 msgstr "math:cnA5 logic:relation math:disjointRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/distinctPointsRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The relation holds between two points and is used as a formula relation in the separation-axiom laws, not asserted as a property. It stands in for an inequality atom that first-order formulas here do not have."
-msgstr "该关系成立于两点之间，在分离公理定律中用作公式关系，而不作为属性断言。它代替了此处一阶公式所没有的不等原子。"
+msgid "The relation holds between two points and is used as a formula relation in the separation-axiom laws, not asserted as a property. Distinctness is derived from equality of points, not authored as data."
+msgstr "该关系成立于两点之间，在分离公理定律中用作公式关系，而不作为属性断言。相异性由点的相等关系推出，不作为数据录入。"
 
 msgctxt "https://blackcatinformatics.ca/math/distinctPointsRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:t0A3 logic:relation math:distinctPointsRel ."
@@ -27439,8 +27439,8 @@ msgid "math:distribution-1 math:hasDistributionParameter math:parameter-1 , math
 msgstr "math:distribution-1 math:hasDistributionParameter math:parameter-1 , math:parameter-2 . # 两个参数填充同一个所要求的角色"
 
 msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint rejects only a declared Weyl group whose order differs from 696729600. A root system with no Weyl group passes this constraint and is caught by a separate restriction."
-msgstr "该约束只拒绝所声明的阶不等于 696729600 的外尔群。没有外尔群的根系通过本约束，由另一条限制捕获。"
+msgid "On a root system with the E8 fingerprint (240 roots and rank 8), the constraint rejects only a declared Weyl group whose order differs from 696729600. A root system with no Weyl group passes it and is caught by a separate restriction."
+msgstr "对具有 E8 指纹（240 个根、秩为 8）的根系，该约束只拒绝所声明的阶不等于 696729600 的外尔群。没有外尔群的根系通过本约束，由另一条限制捕获。"
 
 msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:E8WeylOrderConstraint logic:integrity math:e8Forall ."
