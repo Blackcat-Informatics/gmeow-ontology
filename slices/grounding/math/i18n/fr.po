@@ -27560,7 +27560,7 @@ msgstr "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 .
 
 msgctxt "https://blackcatinformatics.ca/math/ExtendedRealValueConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The constraint applies to values of the signed extended-real edge, so a finite numeric value or one of the two poles is accepted. Text, NaN and floating infinities are rejected, and the poles are named as individuals, never written as floating-point infinities."
-msgstr "La contrainte s’applique aux valeurs de l’arête de valeur réelle étendue : une valeur numérique finie ou l’un des deux pôles est admis. Le texte, NaN et les infinis flottants sont rejetés ; les pôles sont nommés comme individus, jamais écrits comme infinis flottants."
+msgstr "La contrainte s’applique aux valeurs de l’arête de valeur réelle étendue signée : une valeur numérique finie ou l’un des deux pôles est admis. Le texte, NaN et les infinis flottants sont rejetés ; les pôles sont nommés comme individus, jamais écrits comme infinis flottants."
 
 msgctxt "https://blackcatinformatics.ca/math/ExtendedRealValueConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "exf:field math:extendedRealValue math:PositiveInfinity ."
@@ -27575,61 +27575,61 @@ msgid "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
 msgstr "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
 
 msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the external theorem that warrants a stability claim, here the bottleneck stability theorem. The theorem is cited, not re-proved in this module, so a claim that rests on it names it."
-msgstr "L’arête nomme le théorème externe qui garantit une affirmation de stabilité, ici le théorème de stabilité du goulot d’étranglement. Le théorème est cité et n’est pas redémontré dans ce module ; une affirmation qui s’y appuie le nomme."
+msgid "The edge is the alternative to a proof: it names the cited published result that warrants a theorem claim the module does not prove itself. A statement with neither a proof nor a warrant is an ungrounded theorem claim."
+msgstr "L’arête est l’alternative à une preuve : elle nomme le résultat publié cité qui garantit une affirmation de théorème que le module ne démontre pas lui-même. Un énoncé sans preuve ni garantie est une affirmation de théorème non fondée."
 
 msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:bottleneck-stability-1 math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."
-msgstr "math:bottleneck-stability-1 math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."
+msgid "math:bottleneckStabilityTheorem math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."
+msgstr "math:bottleneckStabilityTheorem math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."
 
 msgctxt "https://blackcatinformatics.ca/math/FaithfulRepresentation|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The class is for a group representation whose kernel is trivial, so it is injective on group elements. A representation with a nontrivial kernel is not in this class, however much of the group it still represents."
-msgstr "La classe désigne une représentation de groupe dont le noyau est trivial, donc injective sur les éléments du groupe. Une représentation au noyau non trivial n’appartient pas à cette classe, quelle que soit la part du groupe qu’elle représente encore."
+msgid "The class is for a group representation whose kernel is trivial, so it is injective on group elements. A representation with a nontrivial kernel represents a quotient of the group rather than the group itself, and is not in this class."
+msgstr "La classe désigne une représentation de groupe dont le noyau est trivial, donc injective sur les éléments du groupe. Une représentation au noyau non trivial représente un quotient du groupe plutôt que le groupe lui-même, et n’appartient pas à cette classe."
 
 msgctxt "https://blackcatinformatics.ca/math/FaithfulRepresentation|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:representation-1 a math:FaithfulRepresentation ."
 msgstr "math:representation-1 a math:FaithfulRepresentation ."
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint applies to a normalization declaration held at the structural-normalization edge. It fires when the source and target keys differ, or when either end has no key, so a declaration cannot claim structural equivalence without matching keys."
-msgstr "La contrainte s’applique à une déclaration de normalisation tenue à l’arête de normalisation structurelle. Elle se déclenche lorsque les clés des deux extrémités diffèrent ou qu’une extrémité n’en porte aucune ; une déclaration ne peut donc affirmer l’équivalence structurelle sans clés concordantes."
+msgid "The constraint applies to a normalization declaration whose normalization strength is the structural-normalization individual. It fires when the source and target keys differ, or when either end has no key, so such a declaration cannot claim structural equivalence without matching keys."
+msgstr "La contrainte s’applique à une déclaration de normalisation dont la force de normalisation est l’individu de normalisation structurelle. Elle se déclenche lorsque les clés des deux extrémités diffèrent ou qu’une extrémité n’en porte aucune ; une telle déclaration ne peut donc affirmer l’équivalence structurelle sans clés concordantes."
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:normalization-declaration-1 math:normalizes math:source-1 ; math:normalizesTo math:target-1 ."
-msgstr "math:normalization-declaration-1 math:normalizes math:source-1 ; math:normalizesTo math:target-1 ."
+msgid "math:normalization-declaration-1 math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey math:key-a . math:target-1 math:structuralKey math:key-b ."
+msgstr "math:normalization-declaration-1 math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey math:key-a . math:target-1 math:structuralKey math:key-b ."
 
 msgctxt "https://blackcatinformatics.ca/math/filterFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the function on the source whose values the Mapper cover is taken over. A Mapper construction names at least one, and the cover is built from its values."
-msgstr "L’arête nomme la fonction sur la source dont les valeurs servent à bâtir le recouvrement de Mapper. Une construction Mapper en nomme au moins une, et le recouvrement est bâti à partir de ses valeurs."
+msgid "The edge names the one function on the source whose codomain is the one the cover is taken of. A Mapper construction names exactly one, and the cover is pulled back through it."
+msgstr "L’arête nomme l’unique fonction sur la source dont le codomaine est celui sur lequel le recouvrement est pris. Une construction Mapper en nomme exactement une, et le recouvrement se prend par son image réciproque."
 
 msgctxt "https://blackcatinformatics.ca/math/filterFunction|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:mapper-1 math:filterFunction math:height-function-1 ."
 msgstr "math:mapper-1 math:filterFunction math:height-function-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationAmbient|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the ambient object whose substructures the filtration stages are. Each stage is a subset of it, so the object is the space of the filtration, not one of its stages."
-msgstr "L’arête nomme l’objet ambiant dont les étapes de la filtration sont des sous-structures. Chaque étape en est un sous-ensemble ; l’objet est donc l’espace de la filtration, non l’une de ses étapes."
+msgid "The edge names the object the filtration is defined on, not one of its stages. A stage is a substructure of this object, so the object is the space the filtration filters."
+msgstr "L’arête nomme l’objet sur lequel la filtration est définie, non l’une de ses étapes. Une étape en est une sous-structure ; l’objet est donc l’espace que la filtration filtre."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationAmbient|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:filtration-1 math:filtrationAmbient math:point-cloud-1 ."
 msgstr "math:filtration-1 math:filtrationAmbient math:point-cloud-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexKind|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the type of quantity over which the filtration threshold varies, such as a distance or a density. It names the kind of the index, not the values the stages take."
-msgstr "L’arête nomme le type de grandeur sur lequel varie le seuil de la filtration, par exemple une distance ou une densité. Elle nomme le type de l’indice, non les valeurs que prennent les étapes."
+msgid "The edge names the type of quantity over which the filtration threshold varies, such as a distance or a density. It names the kind of the index, not the threshold values the stages carry."
+msgstr "L’arête nomme le type de grandeur sur lequel varie le seuil de la filtration, par exemple une distance ou une densité. Elle nomme le type de l’indice, non les valeurs de seuil que portent les étapes."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:filtration-1 math:filtrationIndexKind math:distance-dimension-1 ."
 msgstr "math:filtration-1 math:filtrationIndexKind math:distance-dimension-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexPoset|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the partially ordered parameter space by which a multiparameter filtration is indexed. The poset has dimension two or more, and the multi-index tuples name its points."
-msgstr "L’arête nomme l’espace de paramètres partiellement ordonné par lequel une filtration multiparamétrée est indexée. Ce poset est de dimension au moins deux, et les tuples multi-indices en nomment les points."
+msgid "The edge names the partially ordered parameter space by which a multiparameter filtration is indexed. Use it for a multiparameter filtration, whose stages carry multi-index tuples in place of a single threshold; a single-parameter filtration names its index kind instead."
+msgstr "L’arête nomme l’espace de paramètres partiellement ordonné par lequel une filtration multiparamétrée est indexée. À utiliser pour une filtration multiparamétrée, dont les étapes portent des tuples multi-indices à la place d’un seuil unique ; une filtration à un seul paramètre nomme plutôt son type d’indice."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexPoset|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:multiparameter-filtration-1 math:filtrationIndexPoset math:scale-density-grid-1 ."
 msgstr "math:multiparameter-filtration-1 math:filtrationIndexPoset math:scale-density-grid-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The law compares stages of one filtration by the order of their thresholds. It says nothing about stages of different filtrations, which share no threshold order."
-msgstr "La loi compare les étapes d’une même filtration selon l’ordre de leurs seuils. Elle ne dit rien des étapes de filtrations différentes, qui ne partagent aucun ordre de seuils."
+msgid "The law compares two stages of one filtration by the order of their thresholds. It relates no stages of different filtrations, even when their thresholds are comparable."
+msgstr "La loi compare deux étapes d’une même filtration selon l’ordre de leurs seuils. Elle ne relie aucune étape de filtrations différentes, même lorsque leurs seuils sont comparables."
