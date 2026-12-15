@@ -90,6 +90,10 @@ impl Stage for SnapshotStage {
         self.spec.cache_disposition
     }
 
+    fn resources(&self) -> &[String] {
+        &self.spec.resources
+    }
+
     fn attaches_graphs(&self) -> &[String] {
         &self.spec.attaches_graphs
     }
@@ -206,6 +210,7 @@ fn run_parallel_snapshot(
     let snapshot_inputs = ["a-exclusive", "b-shared", "c-later-reader", "d-retained"];
     let mut snapshot = spec("stage-snapshot", &snapshot_inputs);
     snapshot.cache_disposition = CachePolicy::Recompute;
+    snapshot.resources = vec![crate::node::SERIALIZATION_BUFFER_RESOURCE.to_owned()];
     snapshot.attaches_graphs = [UNREAD_HANDLE, USED_HANDLE].map(str::to_owned).to_vec();
     for input in snapshot_inputs {
         snapshot
@@ -231,6 +236,8 @@ fn run_parallel_snapshot(
         "stage-snapshot".to_owned(),
         [Read::Handle(USED_HANDLE.to_owned())].into(),
     );
+    let mut deferred = spec("deferred", &["stage-sibling"]);
+    deferred.resources.clone_from(&snapshot.resources);
     let pipeline = PipelineSpec {
         id: "parallel-snapshot-release".to_owned(),
         stages: vec![
@@ -241,7 +248,7 @@ fn run_parallel_snapshot(
             snapshot,
             sibling,
             after_sibling,
-            spec("deferred", &["stage-sibling"]),
+            deferred,
             sink,
         ],
     };
@@ -279,7 +286,8 @@ fn run_parallel_snapshot(
 /// Snapshot releases exclusive inputs and unread output handles before hashing.
 /// Pending readers and explicitly retained products keep their payloads, and
 /// the receipt commits both handles. A sibling stage publishes while the snapshot
-/// product is hashed.
+/// remains unpublished. A stage that requires the snapshot's resource stays ready
+/// until snapshot publication releases the reservation.
 #[test]
 fn snapshot_handoff_keeps_sibling_publication_live() {
     let result = run_parallel_snapshot(false, false).expect("parallel snapshot publishes");
@@ -322,6 +330,7 @@ fn snapshot_handoff_keeps_sibling_publication_live() {
             .is_none()
     );
     assert!(boundary("after-sibling", MemoryEvent::Dispatch) < snapshot);
+    assert!(snapshot < boundary("deferred", MemoryEvent::Dispatch));
     assert!(snapshot < boundary("b-shared", MemoryEvent::Release));
     assert!(digest_start < boundary("c-later-reader", MemoryEvent::Release));
     assert!(snapshot < boundary("sink", MemoryEvent::Dispatch));

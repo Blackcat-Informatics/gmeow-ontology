@@ -50,7 +50,7 @@ use purrdf::provenance::DatasetProvenance;
 use purrdf::{ContentDigest, PipelineBundle};
 
 use crate::bundle::{PipelineHandle, attach_rep_blob, bundle_from_artifacts};
-use crate::node::{Stage, StageInput, StageOutput, StageProduct};
+use crate::node::{SERIALIZATION_BUFFER_RESOURCE, Stage, StageInput, StageOutput, StageProduct};
 use crate::stages::carrier::{
     archive_blob, list_files, members_relpath, slice_files, slice_named_files,
 };
@@ -806,6 +806,7 @@ fn stage_err(message: &str) -> gmeow_errors::Diag {
 /// attaches each to its product's blob lane under its `representation` label.
 pub struct ArchiveBlobsStage {
     consumes: Vec<String>,
+    resources: Vec<String>,
 }
 
 impl ArchiveBlobsStage {
@@ -836,6 +837,7 @@ impl ArchiveBlobsStage {
                 crate::stages::mappings::native_codebook::STAGE_ID.to_string(),
                 "stage-statements".to_string(),
             ],
+            resources: vec![SERIALIZATION_BUFFER_RESOURCE.to_owned()],
         }
     }
 }
@@ -855,6 +857,9 @@ impl Stage for ArchiveBlobsStage {
     }
     fn consumes(&self) -> &[String] {
         &self.consumes
+    }
+    fn resources(&self) -> &[String] {
+        &self.resources
     }
     fn attaches_blob_reps(&self) -> &[String] {
         crate::stages::attach::blob_reps(self.id())
