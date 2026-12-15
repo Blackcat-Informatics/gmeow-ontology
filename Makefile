@@ -481,10 +481,9 @@ check-sync: ## The one pipeline producer: materialize (SYNC_MODE=update) or read
 		$(MAKE) docs-finish SYNC_MODE=$(SYNC_MODE); \
 	fi
 
-# The record path below is `docs_print_source::PDF_SOURCE_RECORD_REL`.
 .PHONY: docs-finish
 docs-finish: ## After a docs sync: compile gmeow.pdf from the synced gmeow.typ, then seal the docs release manifest (SYNC_MODE=check verifies both instead of writing).
-	cargo run --release --locked -p docs-print --bin docs-print-pdf -- $(if $(filter update,$(SYNC_MODE)),,--check) dist/gmeow-docs/pdf/gmeow.typ generated/references/references.bib dist/gmeow-docs/pdf/gmeow.pdf dist/gmeow-docs.print-source.blake3
+	cargo run --release --locked -p docs-print --bin docs-print-pdf -- $(if $(filter update,$(SYNC_MODE)),,--check) dist/gmeow-docs/pdf/gmeow.typ generated/references/references.bib dist/gmeow-docs/pdf/gmeow.pdf
 	$(GMEOW_DEV) docs-seal $(if $(filter update,$(SYNC_MODE)),,--check)
 
 .PHONY: check-sync-prerequisite-test

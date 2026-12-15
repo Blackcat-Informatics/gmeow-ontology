@@ -7,7 +7,7 @@
 //! `sync` writes every tree; the `pdf` tree it writes carries only `gmeow.typ`.
 //! `docs-print-pdf` then compiles `gmeow.pdf` beside it, and this command seals
 //! the manifest over the finished trees as they sit on disk. A missing tree, an
-//! empty tree, an absent `gmeow.pdf`, or a `gmeow.pdf` whose recorded source is not
+//! empty tree, an absent `gmeow.pdf`, or a `gmeow.pdf` whose recorded compile key is not
 //! the current `gmeow.typ` is a hard failure: a manifest over a distribution without
 //! its PDF, or over a PDF older than its source, would pin a stale release.
 
@@ -48,7 +48,7 @@ pub fn docs_seal(check: bool) -> i32 {
 }
 
 /// Read one distribution tree back from disk: relative `/`-joined path to bytes.
-fn read_tree(dir: &Path) -> Result<BTreeMap<String, Vec<u8>>, Diag> {
+pub(crate) fn read_tree(dir: &Path) -> Result<BTreeMap<String, Vec<u8>>, Diag> {
     fn walk(base: &Path, dir: &Path, out: &mut BTreeMap<String, Vec<u8>>) -> Result<(), Diag> {
         for entry in std::fs::read_dir(dir)? {
             let entry = entry?;
@@ -111,8 +111,16 @@ fn seal_at_root(root: &Path, check: bool) -> Result<String, Diag> {
              SYNC_MODE=update SYNC_OUTPUTS=docs`"
         ))
     })?;
-    let expected = docs_print_source::source_digest(typ);
-    let record_path = root.join(docs_print_source::PDF_SOURCE_RECORD_REL);
+    let bib_path = root.join(gmeow_pipeline::stages::references::BIB_PATH);
+    let bib = std::fs::read(&bib_path).map_err(|e| {
+        error::sync(format!(
+            "cannot read the bibliography {} ({e}); materialize it with `make check-sync \
+             SYNC_MODE=update SYNC_OUTPUTS=docs`",
+            bib_path.display()
+        ))
+    })?;
+    let expected = docs_print_source::compile_key(typ, &bib);
+    let record_path = root.join(docs_print_source::PDF_COMPILE_RECORD_REL);
     let recorded = std::fs::read_to_string(&record_path).map_err(|e| {
         error::sync(format!(
             "cannot read {} ({e}); compile the PDF with `docs-print-pdf`",
@@ -121,7 +129,7 @@ fn seal_at_root(root: &Path, check: bool) -> Result<String, Diag> {
     })?;
     if recorded.trim() != expected {
         return Err(error::sync(format!(
-            "{PDF_MEMBER} was not compiled from the current {TYPST_MEMBER} (recorded source \
+            "{PDF_MEMBER} was not compiled from the current inputs (recorded key \
              {}, current {expected}); recompile it with `docs-print-pdf`",
             recorded.trim()
         )));
@@ -183,6 +191,11 @@ mod tests {
             };
             std::fs::write(dir.join(member), b"synthetic").expect("write member");
         }
+        let bib = tmp
+            .path()
+            .join(gmeow_pipeline::stages::references::BIB_PATH);
+        std::fs::create_dir_all(bib.parent().expect("bib has a parent")).expect("mkdir bib");
+        std::fs::write(&bib, b"synthetic").expect("write bib");
         let error = seal_at_root(tmp.path(), true).expect_err("a PDF-less tree must not seal");
         assert!(
             error.to_string().contains(PDF_MEMBER),
@@ -197,11 +210,13 @@ mod tests {
             error.to_string().contains("docs-print-pdf"),
             "the refusal must point at the PDF compiler: {error}"
         );
-        let record = tmp.path().join(docs_print_source::PDF_SOURCE_RECORD_REL);
+        let record = tmp.path().join(docs_print_source::PDF_COMPILE_RECORD_REL);
         std::fs::write(&record, "blake3:stale\n").expect("write record");
         let error = seal_at_root(tmp.path(), true).expect_err("a stale record must not seal");
         assert!(
-            error.to_string().contains("not compiled from the current"),
+            error
+                .to_string()
+                .contains("not compiled from the current inputs"),
             "the refusal must say the PDF is stale: {error}"
         );
     }

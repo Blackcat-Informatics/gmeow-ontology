@@ -3,24 +3,25 @@
 
 //! `docs-print-pdf` — compile the print documentation Typst source to its PDF.
 //!
-//! Usage: `docs-print-pdf [--check] <gmeow.typ> <references.bib> <gmeow.pdf> <record>`.
+//! Usage: `docs-print-pdf [--check] <gmeow.typ> <references.bib> <gmeow.pdf>`.
 //!
 //! Reads the Typst source the documentation sync wrote and the bibliography
 //! database it was rendered against, compiles them through
-//! [`docs_print::compile_pdf`], and writes the byte-reproducible PDF. `<record>`
-//! holds the digest of the source the PDF was compiled from: when the PDF exists
-//! and the record already equals the digest of the current source, nothing is
-//! compiled. Otherwise the PDF is replaced atomically and the record follows it.
+//! [`docs_print::compile_pdf`], and writes the byte-reproducible PDF. The record at
+//! `docs_print_source::PDF_COMPILE_RECORD_REL` (relative to the working directory)
+//! holds the key over every compile input: source, bibliography, embedded fonts and
+//! Typst version. When the PDF exists and the record equals the current key,
+//! nothing is compiled. Otherwise the PDF is replaced atomically and the record
+//! follows it.
 //!
-//! With `--check` nothing is written: the record must equal the digest of the
-//! current source and the existing PDF must be byte-identical to the compiled
+//! With `--check` nothing is written: the record must equal the current key and the existing PDF must be byte-identical to the compiled
 //! one. Any unreadable input, compile diagnostic, stale or missing artifact or
 //! failed write exits non-zero with the diagnostic on standard error.
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use docs_print_source::source_digest;
+use docs_print_source::{PDF_COMPILE_RECORD_REL, compile_key};
 use gmeow_errors::Diag;
 
 /// The positional paths and mode of one invocation.
@@ -29,7 +30,6 @@ struct Invocation {
     typ: PathBuf,
     bib: PathBuf,
     pdf: PathBuf,
-    record: PathBuf,
 }
 
 fn parse_args(args: impl Iterator<Item = String>) -> Option<Invocation> {
@@ -40,7 +40,6 @@ fn parse_args(args: impl Iterator<Item = String>) -> Option<Invocation> {
         typ: args.next()?.into(),
         bib: args.next()?.into(),
         pdf: args.next()?.into(),
-        record: args.next()?.into(),
     };
     args.next().is_none().then_some(invocation)
 }
@@ -57,6 +56,12 @@ fn read(path: &Path) -> Result<Vec<u8>, Diag> {
 /// Replace `path` with `bytes` through a sibling temporary file, so an interrupted
 /// write never leaves a partial file at `path`.
 fn write_atomic(path: &Path, bytes: &[u8]) -> Result<(), Diag> {
+    if let Some(parent) = path
+        .parent()
+        .filter(|parent| !parent.as_os_str().is_empty())
+    {
+        std::fs::create_dir_all(parent).map_err(|e| io_error(parent, "create", &e))?;
+    }
     let mut staging = path.as_os_str().to_owned();
     staging.push(".partial");
     let staging = PathBuf::from(staging);
@@ -68,31 +73,32 @@ fn stale(path: &Path, why: &str) -> Diag {
     std::io::Error::other(format!("{} is stale: {why}", path.display())).into()
 }
 
-fn compile(invocation: &Invocation, typ: &[u8]) -> Result<Vec<u8>, Diag> {
+fn compile(typ: &[u8], bib: &[u8], typ_path: &Path) -> Result<Vec<u8>, Diag> {
     let typ = std::str::from_utf8(typ).map_err(|e| {
         std::io::Error::other(format!(
             "{} is not UTF-8 Typst source: {e}",
-            invocation.typ.display()
+            typ_path.display()
         ))
     })?;
-    let bib = read(&invocation.bib)?;
-    docs_print::compile_pdf(typ, &bib)
+    docs_print::compile_pdf(typ, bib)
 }
 
 fn run(invocation: &Invocation) -> Result<(), Diag> {
     let typ = read(&invocation.typ)?;
-    let digest = source_digest(&typ);
-    let recorded = std::fs::read_to_string(&invocation.record).ok();
-    let record_current = recorded.as_deref().map(str::trim) == Some(digest.as_str());
+    let bib = read(&invocation.bib)?;
+    let key = compile_key(&typ, &bib);
+    let record = Path::new(PDF_COMPILE_RECORD_REL);
+    let recorded = std::fs::read_to_string(record).ok();
+    let record_current = recorded.as_deref().map(str::trim) == Some(key.as_str());
 
     if invocation.check {
         if !record_current {
             return Err(stale(
-                &invocation.record,
-                "it does not record the digest of the current Typst source",
+                record,
+                "it does not record the key of the current compile inputs",
             ));
         }
-        let pdf = compile(invocation, &typ)?;
+        let pdf = compile(&typ, &bib, &invocation.typ)?;
         if read(&invocation.pdf)? != pdf {
             return Err(stale(
                 &invocation.pdf,
@@ -105,16 +111,14 @@ fn run(invocation: &Invocation) -> Result<(), Diag> {
     if record_current && invocation.pdf.is_file() {
         return Ok(());
     }
-    let pdf = compile(invocation, &typ)?;
+    let pdf = compile(&typ, &bib, &invocation.typ)?;
     write_atomic(&invocation.pdf, &pdf)?;
-    write_atomic(&invocation.record, format!("{digest}\n").as_bytes())
+    write_atomic(record, format!("{key}\n").as_bytes())
 }
 
 fn main() -> ExitCode {
     let Some(invocation) = parse_args(std::env::args().skip(1)) else {
-        eprintln!(
-            "usage: docs-print-pdf [--check] <gmeow.typ> <references.bib> <gmeow.pdf> <record>"
-        );
+        eprintln!("usage: docs-print-pdf [--check] <gmeow.typ> <references.bib> <gmeow.pdf>");
         return ExitCode::from(2);
     };
     match run(&invocation) {

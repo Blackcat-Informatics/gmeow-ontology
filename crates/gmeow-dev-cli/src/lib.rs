@@ -890,7 +890,7 @@ pub enum Commands {
     Fanout(FanoutArgs),
     /// Measure real, deterministic per-format documentation byte sizes and the
     /// three external-distribution design totals. The print format is the compiled
-    /// PDF under `dist/gmeow-docs/pdf`, refused unless compiled from the current source.
+    /// PDF under `dist/gmeow-docs/pdf`, refused unless compiled from the current inputs.
     #[command(name = "docs-measure")]
     DocsMeasure,
     /// Verify two independent in-memory documentation productions and their size

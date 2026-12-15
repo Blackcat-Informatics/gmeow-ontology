@@ -399,7 +399,12 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
             reconciliation.unchanged += report.unchanged;
             reconciliation.removed += report.removed;
         } else {
-            verify_tree_on_disk(&dir, tree).map_err(fail)?;
+            let extra: &[&str] = if pdf_rel == Some(base) {
+                &[PRINT_PDF_MEMBER]
+            } else {
+                &[]
+            };
+            verify_tree_on_disk(&dir, tree, extra).map_err(fail)?;
             reconciliation.produced += tree.len();
         }
     }
@@ -430,30 +435,42 @@ fn print_pdf_to_keep(
     std::fs::read(dir.join(PRINT_PDF_MEMBER)).ok()
 }
 
-/// Fail unless every file of `tree` exists under `dir` with exactly the rendered bytes.
+/// Fail unless the files under `dir` are exactly the files of `tree`, byte for byte,
+/// plus any member named in `extra`. A missing, different or unexpected file means
+/// the tree on disk no longer matches what the current sources render.
 fn verify_tree_on_disk(
     dir: &Path,
     tree: &BTreeMap<String, Vec<u8>>,
+    extra: &[&str],
 ) -> Result<(), gmeow_errors::Diag> {
+    let remedy = "run `make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs`";
+    let on_disk = crate::dev_docs_seal::read_tree(dir)
+        .map_err(|e| error::sync(format!("cannot read {} ({e}); {remedy}", dir.display())))?;
     for (rel, bytes) in tree {
-        let path = dir.join(rel);
-        match std::fs::read(&path) {
-            Ok(on_disk) if on_disk == *bytes => {}
-            Ok(_) => {
+        match on_disk.get(rel) {
+            Some(found) if found == bytes => {}
+            Some(_) => {
                 return Err(error::sync(format!(
-                    "{} is stale against the rendered source; run `make check-sync \
-                     SYNC_MODE=update SYNC_OUTPUTS=docs`",
-                    path.display()
+                    "{}/{rel} is stale against the rendered source; {remedy}",
+                    dir.display()
                 )));
             }
-            Err(e) => {
+            None => {
                 return Err(error::sync(format!(
-                    "cannot read {} ({e}); run `make check-sync SYNC_MODE=update \
-                     SYNC_OUTPUTS=docs`",
-                    path.display()
+                    "{}/{rel} is missing; {remedy}",
+                    dir.display()
                 )));
             }
         }
+    }
+    if let Some(unexpected) = on_disk
+        .keys()
+        .find(|rel| !tree.contains_key(*rel) && !extra.contains(&rel.as_str()))
+    {
+        return Err(error::sync(format!(
+            "{}/{unexpected} is no longer produced by the current sources; {remedy}",
+            dir.display()
+        )));
     }
     Ok(())
 }
@@ -1180,3 +1197,44 @@ fn namespace_for(prefix: &str) -> String {
 #[path = "dev_project.tests.rs"]
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod verify_tests {
+    use super::*;
+
+    /// Check mode must fail when the files on disk are not exactly the rendered ones:
+    /// a missing file, different bytes, or a file the sources no longer produce. Only
+    /// a member named as extra (the compiled PDF) may sit beside the rendered files.
+    #[test]
+    fn verify_tree_on_disk_requires_the_exact_rendered_file_set() {
+        let tmp = tempfile::tempdir().expect("tempdir");
+        let tree = BTreeMap::from([("a.txt".to_string(), b"one".to_vec())]);
+        let on_disk = |name: &str, bytes: &[u8]| {
+            std::fs::write(tmp.path().join(name), bytes).expect("write file");
+        };
+
+        assert!(
+            verify_tree_on_disk(tmp.path(), &tree, &[]).is_err(),
+            "missing file"
+        );
+        on_disk("a.txt", b"two");
+        assert!(
+            verify_tree_on_disk(tmp.path(), &tree, &[]).is_err(),
+            "stale bytes"
+        );
+        on_disk("a.txt", b"one");
+        assert!(
+            verify_tree_on_disk(tmp.path(), &tree, &[]).is_ok(),
+            "exact set"
+        );
+        on_disk("gone.txt", b"x");
+        assert!(
+            verify_tree_on_disk(tmp.path(), &tree, &[]).is_err(),
+            "a file the sources no longer produce"
+        );
+        assert!(
+            verify_tree_on_disk(tmp.path(), &tree, &["gone.txt"]).is_ok(),
+            "a named extra member is allowed"
+        );
+    }
+}

@@ -24,7 +24,7 @@
 //! no Typst engine, so the compiled `gmeow.pdf` is supplied by the caller as a
 //! [`CompiledPrint`] (produced by the separate `docs-print-pdf` program). The
 //! measurement renders `gmeow.typ` from its own products and refuses a PDF whose
-//! recorded source digest is any other, so the print row always describes the same
+//! recorded compile key is any other, so the print row always describes the same
 //! revision as the other formats; a missing print input is a hard failure, never a
 //! measurement without the print format.
 //!
@@ -73,6 +73,10 @@ fn err(message: impl Into<String>) -> Diag {
     })
 }
 
+/// The compiled logic/DL axiom listing the print renderer inlines — the same four paths
+/// `serialize_carrier_snapshot` folds into `REP_AXIOMS`.
+const AXIOM_FILES: [&str; 4] = [OWL_DL_PATH, OWL_EL_PATH, CANONICAL_RDF12_PATH, DATALOG_PATH];
+
 /// A fixed nominal allowance for the Design A release manifest (the DCAT catalog
 /// instance + per-format checksums the external distribution ships alongside the
 /// rendered trees — produced for real by `crate::docs_distribution`). The manifest
@@ -80,26 +84,22 @@ fn err(message: impl Into<String>) -> Diag {
 /// `pydantic` at ~2.6 MB), so this size comparison carries it as a single explicit,
 /// greppable nominal constant rather than folding it silently into `design_a_bytes`
 /// with no accounting; measuring the exact manifest bytes would not move the total.
-/// The compiled logic/DL axiom listing the print renderer inlines — the same four paths
-/// `serialize_carrier_snapshot` folds into `REP_AXIOMS`.
-const AXIOM_FILES: [&str; 4] = [OWL_DL_PATH, OWL_EL_PATH, CANONICAL_RDF12_PATH, DATALOG_PATH];
-
 const DESIGN_A_MANIFEST_ALLOWANCE_BYTES: u64 = 4096;
 
 /// The compiled print document, supplied by the caller: the pipeline links no Typst
 /// engine, so `gmeow.pdf` comes from the separate `docs-print-pdf` program.
 ///
-/// `compiled_from` is the `blake3:<hex>` digest of the Typst source the PDF was
-/// compiled from, as the compiler recorded it. A measurement renders the Typst
-/// source from its own in-memory products and refuses a PDF whose recorded source
-/// is any other, so the print row can never describe an older revision than the
-/// other formats.
+/// `compile_key` is the key over every input the PDF was compiled from (Typst
+/// source, bibliography, embedded fonts, Typst version), as the compiler recorded
+/// it. A measurement renders the Typst source and takes the bibliography from its
+/// own in-memory products, and refuses a PDF whose recorded key is any other, so
+/// the print row can never describe an older revision than the other formats.
 #[derive(Debug, Clone)]
 pub struct CompiledPrint {
     /// The bytes of `gmeow.pdf`.
     pub pdf: Vec<u8>,
-    /// The digest of the `gmeow.typ` the PDF was compiled from.
-    pub compiled_from: String,
+    /// The key of the inputs the PDF was compiled from.
+    pub compile_key: String,
 }
 
 /// Refuse a print input that is not a real compiled document, before any pipeline
@@ -108,8 +108,8 @@ fn check_compiled_print(print: &CompiledPrint) -> Result<(), Diag> {
     if !print.pdf.starts_with(b"%PDF") {
         return Err(err("the supplied gmeow.pdf is not a PDF document"));
     }
-    if print.compiled_from.trim().is_empty() {
-        return Err(err("the supplied gmeow.pdf has no recorded source digest"));
+    if print.compile_key.trim().is_empty() {
+        return Err(err("the supplied gmeow.pdf has no recorded compile key"));
     }
     Ok(())
 }
@@ -160,7 +160,7 @@ pub struct DocsMeasurements {
 /// Run two independent in-memory productions of every format and grade their
 /// deterministic sizes and accounting. The supplied PDF is one input to both and is
 /// verified against the Typst source each production renders, so print determinism
-/// is that of the source plus the PDF's recorded digest. This explicit maintainer operation runs before any test
+/// is that of the source plus the PDF's recorded key. This explicit maintainer operation runs before any test
 /// process; tests must never call it or construct a documentation corpus.
 pub fn verify_docs_measurement_determinism(root: &Path, print: &CompiledPrint) -> Result<(), Diag> {
     let first = measure_docs_designs(root, print)?;
@@ -483,13 +483,13 @@ fn print_tree(
         .map(gmeow_docs::formats::format_capabilities)
         .collect::<Vec<_>>();
     let typ = docs_print_source::render_typ(model, &axioms, bib, &losses).into_bytes();
-    let rendered = docs_print_source::source_digest(&typ);
-    if print.compiled_from.trim() != rendered {
+    let rendered = docs_print_source::compile_key(&typ, bib);
+    if print.compile_key.trim() != rendered {
         return Err(err(format!(
-            "the supplied gmeow.pdf was compiled from source {}, not from this run's \
-             gmeow.typ {rendered}; regenerate it with `make check-sync SYNC_MODE=update \
+            "the supplied gmeow.pdf was compiled from inputs keyed {}, not from this run's \
+             gmeow.typ and bibliography ({rendered}); regenerate it with `make check-sync SYNC_MODE=update \
              SYNC_OUTPUTS=docs`",
-            print.compiled_from.trim()
+            print.compile_key.trim()
         )));
     }
     Ok(BTreeMap::from([
