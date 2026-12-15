@@ -27220,7 +27220,7 @@ msgstr "math:coversSpaceRel a logic:Type ."
 
 msgctxt "https://blackcatinformatics.ca/math/credenceDerivationKind|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the kind of derivation that produced the credence of a calibration record: from similarity, or from persistence."
-msgstr "该边指明产生校准记录可信度的推导种类：源自相似性，或源自持久性。"
+msgstr "该边指明产生校准记录可信度的推导种类：源自相似度，或源自持续性。"
 
 msgctxt "https://blackcatinformatics.ca/math/credenceDerivationKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:calibration-1 math:credenceDerivationKind math:persistenceDerivedCredence ."

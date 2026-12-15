@@ -27156,7 +27156,7 @@ msgstr "math:connection-1 math:connectionOn math:cellular-sheaf-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/constant|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The individual names constant monotonicity, the case in which the function value never changes across the domain. It is the degenerate limit of both weak monotone sorts, and its defining law is a first-order formula."
-msgstr "L’individu nomme la monotonie constante, le cas où la valeur de la fonction ne change jamais sur le domaine. C’est la limite dégénérée des deux sortes faibles de monotonie, et sa loi définissante est une formule du premier ordre."
+msgstr "L’individu nomme la monotonie constante, le cas où la valeur de la fonction ne change jamais sur le domaine. C’est la limite dégénérée des deux sortes faibles de monotonie, et sa loi définitoire est une formule du premier ordre."
 
 msgctxt "https://blackcatinformatics.ca/math/constant|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:function-1 math:hasMonotonicity math:constant ."
@@ -27172,7 +27172,7 @@ msgstr "math:optimization-1 math:constraint math:norm-bound-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/continuityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The law states that the preimage of every open set under a continuous map is open. It is a first-order formula over the map and the open sets, and it is the defining law of continuity."
-msgstr "La loi énonce que l’image réciproque de tout ouvert par une application continue est ouverte. C’est une formule du premier ordre portant sur l’application et les ouverts, et la loi définissante de la continuité."
+msgstr "La loi énonce que l’image réciproque de tout ouvert par une application continue est ouverte. C’est une formule du premier ordre portant sur l’application et les ouverts, et la loi définitoire de la continuité."
 
 msgctxt "https://blackcatinformatics.ca/math/continuityLaw|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:ContinuousMap math:definingLaw math:continuityLaw ."
@@ -27180,7 +27180,7 @@ msgstr "math:ContinuousMap math:definingLaw math:continuityLaw ."
 
 msgctxt "https://blackcatinformatics.ca/math/convexity|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Convexity is the analytic property that a function lies on or below its chords. A function declares it through the analytic-property edge, and it resolves to its defining law."
-msgstr "La convexité est la propriété analytique selon laquelle une fonction se trouve sur ou sous ses cordes. Une fonction la déclare par l’arête de propriété analytique, et elle se résout en sa loi définissante."
+msgstr "La convexité est la propriété analytique selon laquelle une fonction se trouve sur ou sous ses cordes. Une fonction la déclare par l’arête de propriété analytique, et elle se résout en sa loi définitoire."
 
 msgctxt "https://blackcatinformatics.ca/math/convexity|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:function-1 math:hasAnalyticProperty math:convexity ."
@@ -27188,7 +27188,7 @@ msgstr "math:function-1 math:hasAnalyticProperty math:convexity ."
 
 msgctxt "https://blackcatinformatics.ca/math/convexityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The law states the midpoint form of convexity over a declared function. It is a first-order formula over the reified value signature, and it is the defining law of convexity."
-msgstr "La loi énonce la forme au point milieu de la convexité pour une fonction déclarée. C’est une formule du premier ordre sur la signature réifiée des valeurs, et la loi définissante de la convexité."
+msgstr "La loi énonce la forme au point milieu de la convexité pour une fonction déclarée. C’est une formule du premier ordre sur la signature réifiée des valeurs, et la loi définitoire de la convexité."
 
 msgctxt "https://blackcatinformatics.ca/math/convexityLaw|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:convexity math:definingLaw math:convexityLaw ."
@@ -27228,7 +27228,7 @@ msgstr "math:calibration-1 math:credenceDerivationKind math:persistenceDerivedCr
 
 msgctxt "https://blackcatinformatics.ca/math/cycleOf|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the chain complex whose boundary kernel contains the cycle. A cycle that names no complex is ungrounded, because it has no boundary operator of which it is a cycle."
-msgstr "L’arête nomme le complexe de chaînes dont le noyau du bord contient le cycle. Un cycle qui ne nomme aucun complexe n’est pas ancré, car il n’a aucun opérateur de bord dont il soit un cycle."
+msgstr "L’arête nomme le complexe de chaînes dont le noyau du bord contient le cycle. Un cycle qui ne nomme aucun complexe n’est pas fondé, car il n’a aucun opérateur de bord dont il soit un cycle."
 
 msgctxt "https://blackcatinformatics.ca/math/cycleOf|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:cycle-1 math:cycleOf math:chain-complex-1 ."
