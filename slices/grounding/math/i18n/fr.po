@@ -26709,3 +26709,39 @@ msgstr "Éviter d’utiliser un morphisme de persistance pour consigner une appl
 msgctxt "https://blackcatinformatics.ca/math/PersistenceMorphism|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Name both modules through math:morphismSource and math:morphismTarget. Retain any supplied component maps and their naturality equations."
 msgstr "Nommer les deux modules avec math:morphismSource et math:morphismTarget. Conserver les applications composantes et leurs équations de naturalité lorsqu’elles sont fournies."
+
+msgctxt "https://blackcatinformatics.ca/math/ScalarPersistentHomology|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for homology across a filtration indexed by one real threshold."
+msgstr "Utiliser pour calculer l’homologie sur une filtration indexée par un seul seuil réel."
+
+msgctxt "https://blackcatinformatics.ca/math/ScalarPersistentHomology|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this activity type when the run needs several independent parameters or a backward map between indexed spaces."
+msgstr "Éviter ce type d’activité lorsque le calcul exige plusieurs paramètres indépendants ou une application rétrograde entre espaces indexés."
+
+msgctxt "https://blackcatinformatics.ca/math/ScalarPersistentHomology|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the mathematical input with math:analysisInput, the scalar filtration with math:overFiltration, and a persistence diagram with math:analysisOutput."
+msgstr "Nommer l’entrée mathématique avec math:analysisInput, la filtration scalaire avec math:overFiltration et un diagramme de persistance avec math:analysisOutput."
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterPersistence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the analysis preserves how homology changes across a partially ordered space of several parameters."
+msgstr "Utiliser lorsque l’analyse conserve les variations de l’homologie sur un espace partiellement ordonné à plusieurs paramètres."
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterPersistence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating separate scalar runs or a diagram alone as the module over the parameter poset."
+msgstr "Éviter de traiter des calculs scalaires distincts ou un diagramme seul comme le module sur le poset de paramètres."
+
+msgctxt "https://blackcatinformatics.ca/math/MultiparameterPersistence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name one multiparameter filtration with math:analysisInput and a persistence module with math:analysisOutput. Identify the module's parameter poset with math:moduleIndex."
+msgstr "Nommer une filtration multiparamétrée avec math:analysisInput et un module de persistance avec math:analysisOutput. Indiquer le poset de paramètres du module avec math:moduleIndex."
+
+msgctxt "https://blackcatinformatics.ca/math/ZigzagPersistence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for persistence along an indexed sequence with a backward structure map, such as when a subspace is removed."
+msgstr "Utiliser pour la persistance le long d’une suite indexée qui contient une application de structure rétrograde, par exemple lors du retrait d’un sous-espace."
+
+msgctxt "https://blackcatinformatics.ca/math/ZigzagPersistence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this activity type for a forward-only scalar filtration or for the input diagram itself."
+msgstr "Éviter ce type d’activité pour une filtration scalaire dont les applications vont toutes vers l’avant, ainsi que pour désigner le diagramme d’entrée lui-même."
+
+msgctxt "https://blackcatinformatics.ca/math/ZigzagPersistence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the zigzag diagram with math:analysisInput and a barcode with math:analysisOutput. The diagram names its maps with math:zigzagArrow, and each map declares its direction with math:arrowDirection."
+msgstr "Nommer le diagramme en zigzag avec math:analysisInput et un code-barres avec math:analysisOutput. Le diagramme désigne ses applications avec math:zigzagArrow, et chaque application déclare sa direction avec math:arrowDirection."
