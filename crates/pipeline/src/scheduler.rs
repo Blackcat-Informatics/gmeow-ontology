@@ -17,7 +17,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::io::Read as _;
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, LazyLock, Mutex, mpsc};
+use std::sync::{Arc, Condvar, LazyLock, Mutex, mpsc};
 use std::time::Duration;
 
 use crate::bundle::set_bundle_provenance;
@@ -39,27 +39,57 @@ pub(crate) use ready_order::ReadyOrder;
 
 const SNAPSHOT_STAGE_ID: &str = "stage-snapshot";
 
-/// The process-wide registry of per-resource mutexes. A stage that declares a
+/// The process-wide registry of per-resource permits. A stage that declares a
 /// `gmeow:requiresResource` acquires that resource's permit before running, so two
 /// stages competing for the same resource serialize. A permit, not data — results
 /// are returned, never stored behind the lock. The engine resource
 /// ([`crate::node::ENGINE_RESOURCE`]) mirrors the `CHASE_LOCK` in `gmeow-logic`
 /// (the process-wide reasoning state is exclusive); any other shared resource a
 /// stage declares serializes the same way, with no new special case.
-static RESOURCE_LOCKS: LazyLock<Mutex<HashMap<String, Arc<Mutex<()>>>>> =
+static RESOURCE_LOCKS: LazyLock<Mutex<HashMap<String, Arc<StageResource>>>> =
     LazyLock::new(|| Mutex::new(HashMap::new()));
 
-/// The permit mutex for `resource`, created on first request. The registry mutex is
-/// held only to look up / insert the `Arc`, never across a stage's execution.
-fn resource_lock(resource: &str) -> Arc<Mutex<()>> {
-    let mut registry = RESOURCE_LOCKS
-        .lock()
-        .expect("resource-lock registry poisoned");
-    Arc::clone(
-        registry
-            .entry(resource.to_string())
-            .or_insert_with(|| Arc::new(Mutex::new(()))),
-    )
+#[derive(Default)]
+struct StageResource {
+    held: Mutex<bool>,
+    released: Condvar,
+}
+
+/// An exclusive permit that can follow snapshot assembly between workers.
+struct ResourcePermit(Arc<StageResource>);
+
+impl Drop for ResourcePermit {
+    fn drop(&mut self) {
+        *self.0.held.lock().expect("stage resource lock poisoned") = false;
+        self.0.released.notify_one();
+    }
+}
+
+fn acquire_resources(stage: &dyn Stage) -> Vec<ResourcePermit> {
+    // Common acquisition order prevents cycles between stages with multiple resources.
+    let mut resources: Vec<_> = stage.resources().iter().collect();
+    resources.sort_unstable();
+    resources.dedup();
+    resources
+        .into_iter()
+        .map(|resource| {
+            let state = {
+                let mut registry = RESOURCE_LOCKS
+                    .lock()
+                    .expect("resource-lock registry poisoned");
+                Arc::clone(registry.entry(resource.clone()).or_default())
+            };
+            {
+                let held = state.held.lock().expect("stage resource lock poisoned");
+                let mut held = state
+                    .released
+                    .wait_while(held, |held| *held)
+                    .expect("stage resource lock poisoned");
+                *held = true;
+            }
+            ResourcePermit(state)
+        })
+        .collect()
 }
 
 /// Admits one return of freed pages at a time in this process. A permit, not data.
@@ -470,6 +500,7 @@ struct PreparedSnapshot {
     key_context: StageKeyContext,
     started: std::time::Instant,
     edges: Vec<Arc<crate::reads::EdgeAccess>>,
+    permits: Vec<ResourcePermit>,
 }
 
 /// Run a validated, bound pipeline. `bound` is the stages in topological order
@@ -813,11 +844,11 @@ pub fn run_without(
         && executed.contains(SNAPSHOT_STAGE_ID);
     if early_snapshot {
         let snapshot = by_id[SNAPSHOT_STAGE_ID];
-        if snapshot.cache_policy() != CachePolicy::Recompute || !snapshot.resources().is_empty() {
+        if snapshot.cache_policy() != CachePolicy::Recompute {
             return Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
                 cause: None,
                 stage: SNAPSHOT_STAGE_ID.to_owned(),
-                message: "snapshot handoff requires a resource-free recomputed stage".to_owned(),
+                message: "snapshot handoff requires a recomputed stage".to_owned(),
             }));
         }
     }
@@ -839,7 +870,7 @@ pub fn run_without(
             // Fill the available stage slots from the dependency-ready frontier. A locally active
             // declared resource is excluded before dispatch, so a blocked resource user
             // never occupies a worker while unrelated ready work exists. The process-wide
-            // locks in `exec_stage` remain authoritative across concurrent pipeline runs.
+            // permits remain authoritative across concurrent pipeline runs.
             while first_error.is_none() && active < stage_limit {
                 let mut eligible = ready.iter().filter(|stage_id| {
                     by_id[stage_id.as_str()]
@@ -1138,8 +1169,8 @@ pub fn run_without(
                                 phase_records,
                             ));
                         });
-                        // Keep the stage slot and reader counts until the digest worker
-                        // sends its final result.
+                        // Keep the stage slot, resource reservation and reader counts
+                        // until the digest worker sends its final result.
                         continue;
                     }
                 }
@@ -1786,6 +1817,7 @@ fn prepare_snapshot(
 ) -> Result<PreparedSnapshot, gmeow_errors::Diag> {
     let key_context = action_key_context(stage, root, upstream)?;
     let started = std::time::Instant::now();
+    let permits = acquire_resources(stage);
     let bundle = stage.prepare_snapshot_before_digest(StageInput { root, upstream })?;
     let attachments =
         crate::node::measure_stage_phase(stage.id(), "collect-attachment-inputs", || {
@@ -1801,6 +1833,7 @@ fn prepare_snapshot(
         key_context,
         started,
         edges,
+        permits,
     })
 }
 
@@ -1818,6 +1851,7 @@ impl PreparedSnapshot {
         let output_selection = crate::node::measure_stage_phase(&id, "verify-attachments", || {
             verify_attachments(stage, &self.attachments, &product)
         })?;
+        drop(self.permits);
         Ok(StageRun {
             id,
             key_context: self.key_context,
@@ -1934,30 +1968,14 @@ fn exec_stage(
         root,
         upstream: &upstream,
     };
-    // Acquire the stage's declared resources exclusively, in sorted IRI order
-    // (deadlock-free: every stage takes a common subset of locks in the same
-    // order), holding them across `run`. Two stages requiring the same resource
-    // serialize — the resource-conflict replacement for the former engine lock.
-    let mut resources: Vec<&str> = stage.resources().iter().map(String::as_str).collect();
-    resources.sort_unstable();
-    resources.dedup();
-    let locks: Vec<Arc<Mutex<()>>> = resources.iter().map(|r| resource_lock(r)).collect();
-    let mut _guards = Vec::with_capacity(locks.len());
-    for (lock, resource) in locks.iter().zip(&resources) {
-        _guards.push(lock.lock().map_err(|e| {
-            gmeow_errors::Diag::of_kind(crate::error::StageFailed {
-                cause: None,
-                stage: stage.id().to_string(),
-                message: format!("resource lock {resource} poisoned: {e}"),
-            })
-        })?);
-    }
     // Carrier-scale serializers share one permit because each owns a whole-document
     // buffer. Within one run, the pages a sibling serializer freed are returned to the
     // system when the coordinator publishes that sibling, which is before it dispatches
     // the next holder of the permit.
-    let out = stage.run(input)?;
-    drop(_guards);
+    let out = {
+        let _permits = acquire_resources(stage);
+        stage.run(input)?
+    };
 
     // Verify the stage's ACTUAL attach delta against its declaration on the cache-miss
     // path too — the same compare as the cache-hit branch, so drift HARD-fails regardless

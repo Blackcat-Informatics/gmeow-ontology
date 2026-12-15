@@ -19,7 +19,10 @@ use std::borrow::Cow;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use crate::node::{CachePolicy, Stage, StageInput, StageOutput, StageProduct, StageRunTiming};
+use crate::node::{
+    CachePolicy, SERIALIZATION_BUFFER_RESOURCE, Stage, StageInput, StageOutput, StageProduct,
+    StageRunTiming,
+};
 use gmeow_gts_profile::GmeowGtsBlob;
 use purrdf::RdfDatasetBuilder;
 #[cfg(test)]
@@ -3552,6 +3555,7 @@ pub(crate) fn archive_blob(
 /// narrow-waist invariant: one Sink, the sole byte writer).
 pub struct SnapshotStage {
     consumes: Vec<String>,
+    resources: Vec<String>,
 }
 
 impl SnapshotStage {
@@ -3625,6 +3629,7 @@ impl SnapshotStage {
                 // stage-reason's typed result without constructing another closure.
                 "stage-verify-attestation".to_string(),
             ],
+            resources: vec![SERIALIZATION_BUFFER_RESOURCE.to_owned()],
         }
     }
 }
@@ -3644,6 +3649,9 @@ impl Stage for SnapshotStage {
     }
     fn consumes(&self) -> &[String] {
         &self.consumes
+    }
+    fn resources(&self) -> &[String] {
+        &self.resources
     }
     fn cache_policy(&self) -> CachePolicy {
         // Snapshot is a cumulative carrier boundary. Restoring its packed cache

@@ -445,10 +445,12 @@ With enforced reads and last-reader retention, snapshot assembles the flat
 carrier and captures its attachment inputs before hashing the complete product.
 The scheduler then drops the snapshot's input views and releases carriers whose
 last declared read has finished, while preserving inputs with pending readers
-or explicit post-run retention. Snapshot holds its stage slot and reader
-reservations through publication. Other stages can publish while its worker
-hashes the snapshot. The action key, product digest, and receipt still bind the
-same inputs and outputs.
+or explicit post-run retention. Snapshot holds the shared serialization buffer
+through assembly and hashing. The scheduler reserves the buffer through
+publication, so archive materialization and schema export wait when snapshot
+holds the reservation. Stages that use other resources can publish while the
+snapshot worker hashes the carrier. The action key, product digest, and receipt
+bind the stage's inputs and outputs.
 
 Synchronization, fixture production and the dictionary sweep rank dependency-ready
 stages whose resources are available. They compare the change in retained
