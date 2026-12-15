@@ -6022,6 +6022,7 @@ math:DimensionMismatch
 # --- Geometry properties ---------------------------------------------------- #
 
 math:manifoldDimension
+    skos:scopeNote "The property gives the dimension of a manifold, the number n such that the manifold is locally like n-dimensional real space. A manifold with no declared dimension is ill-formed."@x-gmeow-english ;
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "manifold dimension"@x-gmeow-english ;
@@ -6728,6 +6729,7 @@ math:VectorComponent
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:MatrixEntry
+    skos:scopeNote "Each member of this class is an indexed cell of a matrix, pairing a zero-based row and column with an exact rational value. A matrix names its entries through the has-entry property."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7076,6 +7078,7 @@ math:CenteringPolicy
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:meanCentered
+    skos:scopeNote "The individual is the mean-centered policy, under which each feature’s mean is subtracted before decomposition, so that the covariance operator refers to the centroid."@x-gmeow-english ;
     a logic:NamedIndividual , math:CenteringPolicy ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "mean centered"@x-gmeow-english ;
@@ -7733,6 +7736,7 @@ math:ParameterSpace
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:matrixProduct
+    skos:scopeNote "The individual is the matrix-product operator, the non-commutative multiplication of two matrices or tensors along a shared axis. It is applied within an application expression that has two indexed argument slots."@x-gmeow-english ;
     a logic:NamedIndividual , math:Operation ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "matrix product"@x-gmeow-english ;
@@ -7957,6 +7961,7 @@ math:UnderspecifiedEmbedding
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:MalformedTensorComputationGraph
+    skos:scopeNote "The class is the failure raised when a tensor computation graph declares no computation node, or when a node is not a well-formed application expression over indexed argument slots."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -12317,6 +12322,7 @@ math:ofOutcome
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:measureValue
+    skos:scopeNote "The property relates an information measure to an exact magnitude on the scale its frame fixes, carried as an exact rational. The entropy of a two-outcome uniform distribution in base two has magnitude one bit."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "measure value"@x-gmeow-english ;
     skos:definition "Relates an information measure to a supplied exact magnitude on the scale fixed by its frame. The target is a math:RationalValue carrying an exact numerator and denominator. The entropy of a uniform distribution over two outcomes using logarithms to base two has magnitude 1/1 bit."@x-gmeow-english ;
@@ -13136,6 +13142,7 @@ math:SectionGluingInconsistency
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:MalformedStalkAssignment
+    skos:scopeNote "The class is the failure raised when an assignment does not name a single stalk with an exact integer, or when a section gives different integers for the same stalk."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Malformed Stalk Assignment"@x-gmeow-english ;
@@ -14422,6 +14429,7 @@ math:ProductSigmaAlgebra
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:MeasureDefinitionExpression
+    skos:scopeNote "Each member of this class is an expression that defines a measure rather than tabulating it, such as a density, a Radon–Nikodym derivative, or an integral that gives the measure of a set. It is an expression tree, not a display string."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathematicalExpression ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -17573,6 +17581,7 @@ math:DimensionExponentDenominatorNonZeroConstraint
 # or math:PositiveInfinity. Every supplied result is checked, including finite negatives,
 # nonnumeric literals and floating-point nonfinite values.
 math:MeasureResultNonNegativeConstraint
+    skos:scopeNote "The constraint requires every result of a measure evaluation to be a finite non-negative numeric literal or the positive-infinity pole. Negative numbers, non-numeric literals, NaN, floating infinities and other non-literal values are rejected."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "Measure result non-negativity constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -18985,6 +18994,7 @@ math:rvcDomType a logic:Formula ; logic:relation rdf:type ;
 # A measure's total mass is a non-negative number or math:PositiveInfinity (retires the
 # value-disjunction arm of math:MeasureShape — the extended-real branch is procedural).
 math:MeasureTotalMassValueConstraint
+    skos:scopeNote "The constraint requires the total mass of a measure to be a non-negative numeric literal or the positive-infinity individual. Any other value is ill-formed."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "Measure total-mass value constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;

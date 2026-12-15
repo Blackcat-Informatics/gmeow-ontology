@@ -28569,3 +28569,43 @@ msgstr "La classe est l’échec levé lorsqu’un emplacement d’argument ne p
 msgctxt "https://blackcatinformatics.ca/math/MalformedBindingExpression|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The class is the failure raised when a binding expression does not name the variable declaration it binds or does not name its body. A binder binds a variable over a body, so a binder missing either part is ill-formed."
 msgstr "La classe est l’échec levé lorsqu’une expression de liaison ne nomme pas la déclaration de variable qu’elle lie ou ne nomme pas son corps. Un lieur lie une variable sur un corps, de sorte qu’un lieur qui manque de l’une de ces deux parties est mal formé."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedStalkAssignment|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is the failure raised when an assignment does not name a single stalk with an exact integer, or when a section gives different integers for the same stalk."
+msgstr "La classe est l’échec levé lorsqu’une affectation ne désigne pas une fibre unique avec un entier exact, ou lorsqu’une section donne des entiers différents pour une même fibre."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedTensorComputationGraph|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is the failure raised when a tensor computation graph declares no computation node, or when a node is not a well-formed application expression over indexed argument slots."
+msgstr "La classe est l’échec levé lorsqu’un graphe de calcul tensoriel ne déclare aucun nœud de calcul, ou lorsqu’un nœud n’est pas une expression d’application bien formée sur des emplacements d’argument indexés."
+
+msgctxt "https://blackcatinformatics.ca/math/manifoldDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property gives the dimension of a manifold, the number n such that the manifold is locally like n-dimensional real space. A manifold with no declared dimension is ill-formed."
+msgstr "La propriété donne la dimension d’une variété, le nombre n tel que la variété ressemble localement à l’espace réel de dimension n. Une variété dont la dimension n’est pas déclarée est mal formée."
+
+msgctxt "https://blackcatinformatics.ca/math/MatrixEntry|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each member of this class is an indexed cell of a matrix, pairing a zero-based row and column with an exact rational value. A matrix names its entries through the has-entry property."
+msgstr "Chaque membre de cette classe est une case indexée d’une matrice, qui associe une ligne et une colonne numérotées à partir de zéro à une valeur rationnelle exacte. Une matrice nomme ses entrées au moyen de la propriété d’entrée."
+
+msgctxt "https://blackcatinformatics.ca/math/matrixProduct|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual is the matrix-product operator, the non-commutative multiplication of two matrices or tensors along a shared axis. It is applied within an application expression that has two indexed argument slots."
+msgstr "L’individu est l’opérateur de produit matriciel, la multiplication non commutative de deux matrices ou tenseurs le long d’un axe commun. Il s’applique dans une expression d’application qui possède deux emplacements d’argument indexés."
+
+msgctxt "https://blackcatinformatics.ca/math/meanCentered|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual is the mean-centered policy, under which each feature’s mean is subtracted before decomposition, so that the covariance operator refers to the centroid."
+msgstr "L’individu est la politique de centrage sur la moyenne, selon laquelle la moyenne de chaque caractéristique est soustraite avant la décomposition, de sorte que l’opérateur de covariance se rapporte au centroïde."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureDefinitionExpression|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each member of this class is an expression that defines a measure rather than tabulating it, such as a density, a Radon–Nikodym derivative, or an integral that gives the measure of a set. It is an expression tree, not a display string."
+msgstr "Chaque membre de cette classe est une expression qui définit une mesure au lieu de la tabuler, comme une densité, une dérivée de Radon–Nikodym ou une intégrale donnant la mesure d’un ensemble. C’est un arbre d’expression, et non une chaîne d’affichage."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultNonNegativeConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires every result of a measure evaluation to be a finite non-negative numeric literal or the positive-infinity pole. Negative numbers, non-numeric literals, NaN, floating infinities and other non-literal values are rejected."
+msgstr "La contrainte exige que chaque résultat d’une évaluation de mesure soit un littéral numérique fini et non négatif, ou le pôle d’infini positif. Les nombres négatifs, les littéraux non numériques, NaN, les infinis flottants et les autres valeurs non littérales sont rejetés."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassValueConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires the total mass of a measure to be a non-negative numeric literal or the positive-infinity individual. Any other value is ill-formed."
+msgstr "La contrainte exige que la masse totale d’une mesure soit un littéral numérique non négatif ou l’individu d’infini positif. Toute autre valeur est mal formée."
+
+msgctxt "https://blackcatinformatics.ca/math/measureValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates an information measure to an exact magnitude on the scale its frame fixes, carried as an exact rational. The entropy of a two-outcome uniform distribution in base two has magnitude one bit."
+msgstr "La propriété relie une mesure d’information à une grandeur exacte sur l’échelle que fixe son cadre, portée par un rationnel exact. L’entropie d’une loi uniforme à deux issues en base deux a pour grandeur un bit."
