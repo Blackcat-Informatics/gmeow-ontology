@@ -2407,3 +2407,31 @@ msgstr "L’objet est le descripteur du registre que le compteur applique à la 
 msgctxt "https://blackcatinformatics.ca/gmeow/ceilingCount|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The gate compares the current measured residue with this stored maximum. It separately compares this maximum against the merge base to enforce the lower-only rule."
 msgstr "Le contrôle compare les résidus actuellement mesurés à ce maximum enregistré. Il compare séparément ce maximum à sa valeur dans la base de fusion pour faire respecter la règle de baisse uniquement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyPrefix|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The prefix is a join key, not a display label. Two vocabularies never share one, and changing it detaches every ceiling commitment that names the vocabulary."
+msgstr "Le préfixe est une clé de jointure, non une étiquette d’affichage. Deux vocabulaires n’en partagent jamais un, et le modifier détache tout engagement de plafond qui nomme le vocabulaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyNamespace|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A vocabulary needs at least one namespace for the counter to see it. Each alias is its own value, and a match on any one of them counts the triple."
+msgstr "Un vocabulaire a besoin d’au moins un espace de noms pour que le compteur le voie. Chaque alias est une valeur distincte, et la correspondance avec l’un d’eux suffit pour compter le triplet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularySubsumedBy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is always the logic: slice. It records the direction of projection, not who may author correspondences; that authority is the owner set."
+msgstr "La valeur est toujours la tranche logic:. Elle consigne le sens de la projection, non qui peut rédiger des correspondances ; cette autorité relève de l’ensemble des propriétaires."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyDefaultCeiling|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is zero for every guarded vocabulary. A slice's explicit commitment overrides it, so it applies only where no commitment exists."
+msgstr "La valeur est zéro pour tout vocabulaire surveillé. L’engagement explicite d’une tranche la remplace, de sorte qu’elle ne s’applique que là où aucun engagement n’existe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyPreservation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The judgment describes the lowering from logic: to the vocabulary as a whole, not the quality of any one authored triple."
+msgstr "Le jugement décrit l’abaissement de logic: vers le vocabulaire dans son ensemble, non la qualité d’un triplet rédigé en particulier."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyAlignmentPredicate|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The exemption needs both conditions: the predicate is listed and the object lies outside the gmeow namespace. A listed predicate with an internal object stays in the residue."
+msgstr "L’exemption exige deux conditions : le prédicat est listé et l’objet se trouve hors de l’espace de noms gmeow. Un prédicat listé avec un objet interne reste dans le résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyCountPredicate|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The allowlist applies only under the structural-axiom count kind. It selects which predicates count toward the residue; it never exempts anything."
+msgstr "La liste d’autorisation ne s’applique que sous le mode de comptage des axiomes structurels. Elle sélectionne les prédicats qui comptent dans le résidu ; elle n’exempte jamais rien."
