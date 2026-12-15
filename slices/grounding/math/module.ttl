@@ -7206,7 +7206,7 @@ math:residualSubspace
 # --- Learning, embeddings, and latent spaces -------------------------------- #
 
 math:LearnedModel
-    skos:scopeNote "The class is a parameterized map fitted by solving an optimization problem. It is the trained artifact behind an embedding or a classifier, and an embedding names the model that produces it."@x-gmeow-english ;
+    skos:scopeNote "Each member of this class is a parameterized map fitted by solving an optimization problem. It is the trained artifact behind an embedding or a classifier, and an embedding names the model that produces it."@x-gmeow-english ;
     skos:example "math:embedding-model-1 a math:LearnedModel ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
@@ -7252,7 +7252,7 @@ math:KnowledgeGraphEmbedding
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:LatentSpace
-    skos:scopeNote "The class is the target vector space that an embedding maps into, and its coordinates are learned rather than given. Its dimensions are embedding dimensions."@x-gmeow-english ;
+    skos:scopeNote "Each member of this class is the target vector space that an embedding maps into, and its coordinates are learned rather than given. Its dimensions are embedding dimensions."@x-gmeow-english ;
     skos:example "math:latent-space-1 a math:LatentSpace ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:VectorSpace ;
@@ -7322,7 +7322,7 @@ math:constraint
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:latentDimensionOf
-    skos:scopeNote "The property names the latent space that an embedding dimension is an axis of. The meaning of the dimension stays with the dimension itself, so the property records membership only."@x-gmeow-english ;
+    skos:scopeNote "The property names the latent space that an embedding dimension is an axis of. What a dimension means is a separate vantage-held interpretation claim, not a property of the dimension, so the property records membership only."@x-gmeow-english ;
     skos:example "math:latent-axis-1 math:latentDimensionOf math:latent-space-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -9090,7 +9090,7 @@ math:Theorem
 
 math:Lemma
     skos:scopeNote "The class is a convenience projection of a mathematical statement whose role is lemma. It is a flat type for consumers that want one, and the statement role remains the canonical record of the role."@x-gmeow-english ;
-    skos:example "math:lemma-statement-1 a math:Lemma ."@x-gmeow-english ;
+    skos:example "math:lemma-statement-1 math:statementRole math:roleLemma ; math:roleInTheory math:theory-1 ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathematicalStatement ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -10022,7 +10022,7 @@ math:functionValueRel
     skos:definition "The function-application relation the analytic laws quantify over: functionValue(f, x, v) holds exactly when the function f takes the value v at the point x, i.e. f(x) = v. A ternary HiLog relation individual so the laws can name a function's value at a point inside a logic:Formula atom; no first-class asserted property is minted, because application value is a derived construction over the function's graph, not authored data."@x-gmeow-english .
 
 math:lessThanRel
-    skos:scopeNote "The relation is used as a formula relation in the monotonicity laws, which compare two domain points in the strict order. No data is asserted through the relation itself."@x-gmeow-english ;
+    skos:scopeNote "The relation is used as a formula relation in the monotonicity laws, which compare two real numbers, domain points or function values in the strict order. No data is asserted through the relation itself."@x-gmeow-english ;
     skos:example "math:strictly-increasing-atom-1 logic:relation math:lessThanRel ."@x-gmeow-english ;
     a logic:Type , math:Operation ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -12670,8 +12670,8 @@ math:combinatorialLaplacianComplex
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:laplacianDegree
-    skos:scopeNote "The property names the degree of a combinatorial Laplacian, which is the grade of the cochains it acts on. The degree is the same grade whose kernel dimension is the Betti number of the complex."@x-gmeow-english ;
-    skos:example "math:degree-one-laplacian-1 math:laplacianDegree 1 ."@x-gmeow-english ;
+    skos:scopeNote "The property names the degree of a combinatorial Laplacian, which is the grade of the cochains it acts on. In degree k, the kernel of the Laplacian has dimension equal to the k-th Betti number of the complex."@x-gmeow-english ;
+    skos:example "math:combinatorial-laplacian-1 math:laplacianDegree math:natural-number-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Laplacian degree"@x-gmeow-english ;
     skos:definition "Relates a math:CombinatorialLaplacian to the math:NaturalNumber k that is its degree — the grade of the cochains it acts on, the same grade whose kernel dimension is the k-th math:BettiNumber of the complex. Domain math:CombinatorialLaplacian, range math:NaturalNumber (stated in prose). Distinct from math:cellDimension (the grade of a single math:Cell): this is the degree OF THE OPERATOR itself, fixing which two boundary operators — degree k and degree k+1 — it is assembled from. A combinatorial Laplacian whose degree is left implicit is ill-formed (math:IncompleteCombinatorialLaplacian)."@x-gmeow-english ;
@@ -18062,7 +18062,7 @@ math:erPole a logic:Formula ; logic:relation logic:termIn ;
 # finite and pole branches require matching existential witnesses, not a universal
 # per-value test.
 math:LimitResultOutcomeValueConstraint
-    skos:scopeNote "The constraint requires a limit result’s value to agree with its outcome. A finite convergence takes a finite value, and divergence to positive infinity takes the positive infinity pole."@x-gmeow-english ;
+    skos:scopeNote "The constraint requires a limit result’s value to agree with its outcome. A finite convergence takes a finite numeric value, divergence to positive infinity takes the positive infinity pole, divergence to negative infinity takes the negative infinity pole, and divergence without a limit carries no value."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "Limit-result outcome/value agreement constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
