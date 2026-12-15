@@ -5342,7 +5342,7 @@ math:isConnectedRel
     skos:definition "The HiLog reflection of connectedness as a unary relation individual, so the connectedness law can predicate 'X is connected' inside a logic:Formula atom. Reflects the existing math:isConnected declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:disjointRel
-    skos:scopeNote "The relation holds between two sets and is used as a formula relation in the connectedness law, not asserted as a property. Disjointness is derived from set membership, not authored as data."@x-gmeow-english ;
+    skos:scopeNote "The relation holds between two sets and is used as a formula relation in the connectedness law and the separation-axiom laws, not asserted as a property. Disjointness is derived from set membership, not authored as data."@x-gmeow-english ;
     skos:example "math:cnA5 logic:relation math:disjointRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7208,7 +7208,7 @@ math:LatentSpace
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:EmbeddingDimension
-    skos:scopeNote "The class is for one axis of a latent space and is tied to its space through the latent-dimension edge. What an axis is said to encode is a separate interpretation claim, not a property of the axis."@x-gmeow-english ;
+    skos:scopeNote "The class is for one axis of a latent space and belongs to that space through the latent-dimension edge, not to any one embedding. What an axis is said to encode is a separate interpretation claim, not a property of the axis."@x-gmeow-english ;
     skos:example "math:embedding-axis-1 math:latentDimensionOf math:latent-space-1 ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
@@ -17883,7 +17883,7 @@ math:lrvNoVal a logic:Formula ; logic:relation math:limitResultValue ;
 # different order corrupts the flagship invariant. A value-guarded inequality —
 # a raw formula.
 math:E8WeylOrderConstraint
-    skos:scopeNote "The constraint applies to a root system with the E8 fingerprint of 240 roots and rank 8, and to no other root system. It requires the declared Weyl group order 696729600."@x-gmeow-english ;
+    skos:scopeNote "The constraint rejects only a declared Weyl group whose order differs from 696729600. A root system with no Weyl group passes this constraint and is caught by a separate restriction."@x-gmeow-english ;
     skos:example "math:E8WeylOrderConstraint logic:integrity math:e8Forall ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "E8 Weyl-order constraint"@x-gmeow-english ;

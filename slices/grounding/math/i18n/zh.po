@@ -27408,15 +27408,15 @@ msgstr "math:intCompCons logic:relation math:dimensionProductRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/directSummand|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge runs from a direct-sum decomposition to a summand that the decomposition identifies explicitly. A summand that is only implied by the sum is not named by it."
-msgstr "该边从直和分解指向该分解明确指出的某个直和项。仅由和隐含的直和项不通过它来指明。"
+msgstr "该边从直和分解指向该分解明确指出的某个直和加项。仅由和隐含的直和加项不通过它来指明。"
 
 msgctxt "https://blackcatinformatics.ca/math/directSummand|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:direct-sum-1 math:directSummand math:summand-1 ."
 msgstr "math:direct-sum-1 math:directSummand math:summand-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/disjointRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The relation holds between two sets and is used as a formula relation in the connectedness law, not asserted as a property. Disjointness is derived from set membership, not authored as data."
-msgstr "该关系成立于两个集合之间，在连通性定律中用作公式关系，而不作为属性断言。不相交性由集合成员关系推出，不作为数据录入。"
+msgid "The relation holds between two sets and is used as a formula relation in the connectedness law and the separation-axiom laws, not asserted as a property. Disjointness is derived from set membership, not authored as data."
+msgstr "该关系成立于两个集合之间，在连通性定律与分离公理定律中用作公式关系，而不作为属性断言。不相交性由集合成员关系推出，不作为数据录入。"
 
 msgctxt "https://blackcatinformatics.ca/math/disjointRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:cnA5 logic:relation math:disjointRel ."
@@ -27439,8 +27439,8 @@ msgid "math:distribution-1 math:hasDistributionParameter math:parameter-1 , math
 msgstr "math:distribution-1 math:hasDistributionParameter math:parameter-1 , math:parameter-2 . # 两个参数填充同一个所要求的角色"
 
 msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint applies to a root system with the E8 fingerprint of 240 roots and rank 8, and to no other root system. It requires the declared Weyl group order 696729600."
-msgstr "该约束适用于具有 E8 特征（240 个根、秩为 8）的根系，不适用于其他根系。它要求所声明的外尔群阶为 696729600。"
+msgid "The constraint rejects only a declared Weyl group whose order differs from 696729600. A root system with no Weyl group passes this constraint and is caught by a separate restriction."
+msgstr "该约束只拒绝所声明的阶不等于 696729600 的外尔群。没有外尔群的根系通过本约束，由另一条限制捕获。"
 
 msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:E8WeylOrderConstraint logic:integrity math:e8Forall ."
@@ -27463,8 +27463,8 @@ msgid "math:embedding-1 a math:Embedding ."
 msgstr "math:embedding-1 a math:Embedding ."
 
 msgctxt "https://blackcatinformatics.ca/math/EmbeddingDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The class is for one axis of a latent space and is tied to its space through the latent-dimension edge. What an axis is said to encode is a separate interpretation claim, not a property of the axis."
-msgstr "该类用于潜空间的一条坐标轴，并通过潜在维数边与其空间相连。人们称某一轴所编码的内容属于另行的解释性断言，而不是该轴的属性。"
+msgid "The class is for one axis of a latent space and belongs to that space through the latent-dimension edge, not to any one embedding. What an axis is said to encode is a separate interpretation claim, not a property of the axis."
+msgstr "该类用于潜空间的一条坐标轴，并通过潜在维数边归属于该潜空间，而不归属于某一个嵌入。人们称某一轴所编码的内容属于另行的解释性断言，而不是该轴的属性。"
 
 msgctxt "https://blackcatinformatics.ca/math/EmbeddingDimension|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:embedding-axis-1 math:latentDimensionOf math:latent-space-1 ."

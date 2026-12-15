@@ -27415,8 +27415,8 @@ msgid "math:direct-sum-1 math:directSummand math:summand-1 ."
 msgstr "math:direct-sum-1 math:directSummand math:summand-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/disjointRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The relation holds between two sets and is used as a formula relation in the connectedness law, not asserted as a property. Disjointness is derived from set membership, not authored as data."
-msgstr "La relation porte sur deux ensembles et sert de relation de formule dans la loi de connexité ; elle n’est pas affirmée comme propriété. La disjonction se dérive de l’appartenance ensembliste ; elle n’est pas saisie comme donnée."
+msgid "The relation holds between two sets and is used as a formula relation in the connectedness law and the separation-axiom laws, not asserted as a property. Disjointness is derived from set membership, not authored as data."
+msgstr "La relation porte sur deux ensembles et sert de relation de formule dans la loi de connexité et dans les lois des axiomes de séparation ; elle n’est pas affirmée comme propriété. La disjonction se dérive de l’appartenance ensembliste ; elle n’est pas saisie comme donnée."
 
 msgctxt "https://blackcatinformatics.ca/math/disjointRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:cnA5 logic:relation math:disjointRel ."
@@ -27439,8 +27439,8 @@ msgid "math:distribution-1 math:hasDistributionParameter math:parameter-1 , math
 msgstr "math:distribution-1 math:hasDistributionParameter math:parameter-1 , math:parameter-2 . # les deux paramètres remplissent le même rôle exigé"
 
 msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint applies to a root system with the E8 fingerprint of 240 roots and rank 8, and to no other root system. It requires the declared Weyl group order 696729600."
-msgstr "La contrainte s’applique à un système de racines portant l’empreinte E8, soit 240 racines et un rang 8, et à aucun autre. Elle exige que l’ordre déclaré du groupe de Weyl soit 696729600."
+msgid "The constraint rejects only a declared Weyl group whose order differs from 696729600. A root system with no Weyl group passes this constraint and is caught by a separate restriction."
+msgstr "La contrainte ne rejette qu’un groupe de Weyl déclaré dont l’ordre diffère de 696729600. Un système de racines sans groupe de Weyl passe cette contrainte et est détecté par une restriction distincte."
 
 msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:E8WeylOrderConstraint logic:integrity math:e8Forall ."
@@ -27463,8 +27463,8 @@ msgid "math:embedding-1 a math:Embedding ."
 msgstr "math:embedding-1 a math:Embedding ."
 
 msgctxt "https://blackcatinformatics.ca/math/EmbeddingDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The class is for one axis of a latent space and is tied to its space through the latent-dimension edge. What an axis is said to encode is a separate interpretation claim, not a property of the axis."
-msgstr "La classe désigne un axe d’un espace latent et se rattache à son espace par l’arête de dimension latente. Ce qu’un axe est censé coder relève d’une affirmation d’interprétation distincte, non d’une propriété de l’axe."
+msgid "The class is for one axis of a latent space and belongs to that space through the latent-dimension edge, not to any one embedding. What an axis is said to encode is a separate interpretation claim, not a property of the axis."
+msgstr "La classe désigne un axe d’un espace latent et appartient à cet espace par l’arête de dimension latente, non à un plongement en particulier. Ce qu’un axe est censé coder relève d’une affirmation d’interprétation distincte, non d’une propriété de l’axe."
 
 msgctxt "https://blackcatinformatics.ca/math/EmbeddingDimension|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:embedding-axis-1 math:latentDimensionOf math:latent-space-1 ."
