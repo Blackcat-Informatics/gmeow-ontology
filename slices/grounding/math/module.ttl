@@ -1603,7 +1603,7 @@ math:definingExpression
     skos:example "exf:tCurve math:definingExpression exf:tBody ."@x-gmeow-english .
 
 math:formalArgument
-    skos:scopeNote "The edge names the abstraction variable of a closed-form function, the x in f(x). A closed form that omits it is ill-formed, because it does not say which variable it abstracts over."@x-gmeow-english ;
+    skos:scopeNote "The edge names the abstraction variable of a closed-form function, the x in f(x). Use it only on a closed-form function, and the variable it names must appear as a variable leaf of the defining expression."@x-gmeow-english ;
     skos:example "math:square-function-1 math:formalArgument math:x-argument-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -3043,7 +3043,7 @@ math:forceDimension
     math:baseDimensionExponent math:forceMassExponent , math:forceLengthExponent , math:forceTimeExponent .
 
 math:forceMassExponent
-    skos:scopeNote "Use this cell only for a quantity whose dimension is force, where the mass exponent is one. For another derived dimension the mass role is held by a different cell."@x-gmeow-english ;
+    skos:scopeNote "Attach this cell only to the force dimension. Another derived dimension that contains mass has its own mass cell."@x-gmeow-english ;
     skos:example "math:forceDimension math:baseDimensionExponent math:forceMassExponent ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DimensionExponent ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -3063,7 +3063,7 @@ math:forceLengthExponent
     math:exponentNumerator 1 ; math:exponentDenominator 1 .
 
 math:forceTimeExponent
-    skos:scopeNote "Use this cell only for a quantity whose dimension is force, where the time exponent is minus two. For another derived dimension the time role is held by a different cell."@x-gmeow-english ;
+    skos:scopeNote "Attach this cell only to the force dimension. Another derived dimension that contains time has its own time cell."@x-gmeow-english ;
     skos:example "math:forceDimension math:baseDimensionExponent math:forceTimeExponent ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DimensionExponent ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7571,7 +7571,7 @@ math:filtrationMonotonicityCons a logic:Formula ; logic:relation math:subsetOf ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "X" ] , [ logic:termIndex 1 ; logic:termVariable "Y" ] .
 
 math:FiltrationStageCarrierConstraint
-    skos:scopeNote "The constraint applies to the stage structure of each stage a filtration reaches, and requires its carrier to be a set through the topological-carrier edge. It does not cover a topological space that is not a stage structure of a filtration."@x-gmeow-english ;
+    skos:scopeNote "The constraint applies to the stage structure of each stage that a one-parameter filtration reaches, and requires the set underlying that structure to be named through the topological-carrier edge. It does not cover the stages of a multiparameter filtration, nor a topological space that is not a stage structure of a filtration."@x-gmeow-english ;
     skos:example "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:stageStructure math:complex-1 . math:complex-1 math:topologicalCarrier math:points-1 ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
