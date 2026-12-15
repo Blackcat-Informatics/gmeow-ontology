@@ -7903,6 +7903,7 @@ math:UnqualifiedOrthogonalComplement
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompletePCAAnalysis
+    skos:scopeNote "The failure class is raised when a principal component analysis does not declare its inputs, its policies or its outputs. The declared set covers the analysis input, the centering and scaling policies, the covariance operator, the eigensolver and the principal components with their scores and loadings."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -11658,6 +11659,7 @@ math:IncompleteConnection
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteParallelTransport
+    skos:scopeNote "The failure class is raised when a parallel transport does not name both its transport connection and the path it runs along. Transport is a rule applied along a path, so one that names only one of the two applies nothing or goes nowhere."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Parallel Transport"@x-gmeow-english ;
@@ -12857,6 +12859,7 @@ math:equivariantUnder
 # --- External-corpus coverage conformance failures ------------------------- #
 
 math:IncompletePersistentHomologyAnalysis
+    skos:scopeNote "The failure class is raised when a persistent-homology analysis omits its input or fails its selected frame. Each analysis type requires its own frame: a scalar analysis a filtration and a persistence diagram, a multiparameter analysis a multiparameter filtration and a persistence module."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Persistent-Homology Analysis"@x-gmeow-english ;
@@ -13076,6 +13079,7 @@ math:MalformedStalkAssignment
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteRestrictionImage
+    skos:scopeNote "The failure class is raised when a restriction image lacks its source value or its target value. A map-application record that names no input or no output says nothing about the restriction map’s transport and cannot ground a gluing check."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Restriction Image"@x-gmeow-english ;
@@ -13083,6 +13087,7 @@ math:IncompleteRestrictionImage
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteSheafSection
+    skos:scopeNote "The failure class is raised when a local section does not declare the stalk and restriction semantics it is a section of. A section needs its carrier sheaf and its section region, and the carrier sheaf needs its stalks and restriction maps."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Sheaf Section"@x-gmeow-english ;
@@ -13099,6 +13104,7 @@ math:UnanchoredGluingObstruction
 # --- Multiparameter / zigzag persistence failures ---------------------------- #
 
 math:IncompleteMultiparameterFiltration
+    skos:scopeNote "The failure class is raised when a multiparameter filtration lacks its index poset or any of its filtration stages. The filtration is defined only relative to a declared poset and at least one stage."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Multiparameter Filtration"@x-gmeow-english ;
@@ -13124,6 +13130,7 @@ math:DiagonalDegenerateFiltration
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompletePersistenceModule
+    skos:scopeNote "The failure class is raised when a persistence module lacks its index or any of its structure maps. A persistence module is a functor over an index poset, so a module that names no index says nothing about what it indexes."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Persistence Module"@x-gmeow-english ;
@@ -13131,6 +13138,7 @@ math:IncompletePersistenceModule
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompletePersistenceMorphism
+    skos:scopeNote "The failure class is raised when a persistence morphism does not name both its source and its target module. A map between persistence modules is defined only by the two modules it relates."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Persistence Morphism"@x-gmeow-english ;
@@ -15426,6 +15434,7 @@ math:ConfidenceAsProbability
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteProbabilitySpace
+    skos:scopeNote "The failure class is raised when a probability space does not name all three components of the Kolmogorov triple: its sample space, its event sigma-algebra and its probability measure. Each component may be symbolic, but each must be named."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -20918,6 +20927,7 @@ math:denominatorFrame
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:IncompleteRatioFrame
+    skos:scopeNote "The failure class is raised when a ratio quantity lacks its unique quotient reference frame, or a quotient reference frame lacks a unique, correctly typed numerator or denominator frame. It marks missing or conflicting structure, not a failed numerical division."@x-gmeow-english ;
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete ratio frame"@x-gmeow-english ;

@@ -28257,3 +28257,43 @@ msgstr "当李群缺少其根系、外尔群缺少其带类型的根系锚，或
 msgctxt "https://blackcatinformatics.ca/math/IncompleteMapperConstruction|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a Mapper construction lacks a frame component: its source metric space, its filter function, the cover of the filter codomain, the clustering rule, or the output nerve complex. Each is required, so the construction is complete only with all of them."
 msgstr "当 Mapper 构造缺少其框架组成部分时引发该失效类：其源度量空间、其滤波函数、滤波函数余定义域上的覆盖、聚类规则，或输出的神经复形。每一项都是必需的，因此只有全部具备，构造才完整。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteMultiparameterFiltration|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a multiparameter filtration lacks its index poset or any of its filtration stages. The filtration is defined only relative to a declared poset and at least one stage."
+msgstr "当多参数滤过缺少其指标偏序集或其任一滤过阶段时引发该失效类。滤过仅相对于所声明的偏序集与至少一个阶段而定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteParallelTransport|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a parallel transport does not name both its transport connection and the path it runs along. Transport is a rule applied along a path, so one that names only one of the two applies nothing or goes nowhere."
+msgstr "当平行移动未同时指明其移动联络与其所沿的路径时引发该失效类。移动是沿路径施行的规则，只指明二者之一的移动要么不施行任何操作，要么无所去往。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompletePCAAnalysis|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a principal component analysis does not declare its inputs, its policies or its outputs. The declared set covers the analysis input, the centering and scaling policies, the covariance operator, the eigensolver and the principal components with their scores and loadings."
+msgstr "当主成分分析未声明其输入、政策或输出时引发该失效类。所声明的集合包括分析输入、中心化与缩放政策、协方差算子、特征求解器，以及带有得分与载荷的主成分。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompletePersistenceModule|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a persistence module lacks its index or any of its structure maps. A persistence module is a functor over an index poset, so a module that names no index says nothing about what it indexes."
+msgstr "当持续性模缺少其指标或其任一结构映射时引发该失效类。持续性模是指标偏序集上的函子，因此未指明指标的模并不说明它所索引的对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompletePersistenceMorphism|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a persistence morphism does not name both its source and its target module. A map between persistence modules is defined only by the two modules it relates."
+msgstr "当持续性态射未同时指明其源与目标模时引发该失效类。持续性模之间的映射只由其所联系的两个模来定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompletePersistentHomologyAnalysis|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a persistent-homology analysis omits its input or fails its selected frame. Each analysis type requires its own frame: a scalar analysis a filtration and a persistence diagram, a multiparameter analysis a multiparameter filtration and a persistence module."
+msgstr "当持久同调分析遗漏其输入或未满足其所选框架时引发该失效类。每种分析类型都要求其自身的框架：标量分析需要滤过与持续图，多参数分析需要多参数滤过与持续性模。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteProbabilitySpace|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a probability space does not name all three components of the Kolmogorov triple: its sample space, its event sigma-algebra and its probability measure. Each component may be symbolic, but each must be named."
+msgstr "当概率空间未指明柯尔莫哥洛夫三元组的全部三个组成部分时引发该失效类：其样本空间、其事件 σ-代数与其概率测度。每个组成部分可以是符号性的，但都必须被指明。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteRatioFrame|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a ratio quantity lacks its unique quotient reference frame, or a quotient reference frame lacks a unique, correctly typed numerator or denominator frame. It marks missing or conflicting structure, not a failed numerical division."
+msgstr "当比值量缺少其唯一的商参考框架，或商参考框架缺少唯一且类型正确的分子或分母框架时引发该失效类。它标示缺失或相互冲突的结构，而非数值除法的失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteRestrictionImage|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a restriction image lacks its source value or its target value. A map-application record that names no input or no output says nothing about the restriction map’s transport and cannot ground a gluing check."
+msgstr "当限制像缺少其源值或目标值时引发该失效类。不指明输入或输出的映射应用记录并未说明限制映射的传输，也无法作为粘合检验的依据。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteSheafSection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a local section does not declare the stalk and restriction semantics it is a section of. A section needs its carrier sheaf and its section region, and the carrier sheaf needs its stalks and restriction maps."
+msgstr "当局部截面未声明其所属截面所依托的茎与限制映射语义时引发该失效类。截面需要其载体层与截面区域，而载体层需要其茎与限制映射。"
