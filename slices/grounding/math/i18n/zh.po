@@ -1658,6 +1658,38 @@ msgctxt "https://blackcatinformatics.ca/math/PersistentHomology|skos:definition"
 msgid "A topological-data-analysis activity that computes homology across a declared system of spaces and maps. The scalar, multiparameter and zigzag specializations specify their own index structure and required output."
 msgstr "在已声明的空间及映射系统上计算同调的拓扑数据分析活动。标量、多参数和之字形三种专门分析分别规定各自的索引结构和必需结果。"
 
+msgctxt "https://blackcatinformatics.ca/math/PersistenceLifetime|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use for a record that stays linked to an identified feature in its own filtration. Use math:PersistenceBarcode to present the interval collection. Survival through the last observed stage leaves the feature's death undecided."
+msgstr "用于与其滤过中的已指定特征保持关联的记录。使用 math:PersistenceBarcode 表示区间集合。特征在最后一个观测阶段仍存在时，其死亡阈值未定。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceLifetime|http://www.w3.org/2004/02/skos/core#example"
+msgid "In tests/conformance-fixtures/persistence-calibrated-embedding.ttl, ex:persistenceFiltration is the scalar filtration and ex:h1Loop is the tracked feature. Its lifetime ex:loopLifetime names both through math:overFiltration and math:persistenceFeature. It sets math:bornAt to ex:eps2 with value 0.25 and math:diesAt to ex:eps4 with value 0.90 in the same scale. The persistence of ex:loopLifetime is 0.65."
+msgstr "在 tests/conformance-fixtures/persistence-calibrated-embedding.ttl 中，ex:persistenceFiltration 是标量滤过，ex:h1Loop 是被跟踪的特征。其持续寿命 ex:loopLifetime 通过 math:overFiltration 和 math:persistenceFeature 指定二者。math:bornAt 指向数值为 0.25 的 ex:eps2，math:diesAt 指向同一尺度上数值为 0.90 的 ex:eps4。ex:loopLifetime 的持续长度为 0.65。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceDiagram|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use when a comparison operates on paired coordinates and counts repeated pairs. Use math:PersistenceBarcode to inspect interval overlap along the threshold axis. Compare diagrams within the same homological degree."
+msgstr "用于按坐标对进行比较并计入重复坐标对的情形。使用 math:PersistenceBarcode 查看阈值轴上的区间重叠。在同一同调次数内比较持久图。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceDiagram|http://www.w3.org/2004/02/skos/core#example"
+msgid "In tests/conformance-fixtures/persistence-calibrated-embedding.ttl, the lifetime ex:loopLifetime begins at ex:eps2 with value 0.25 and ends at ex:eps4 with value 0.90. Take this lifetime alone. The diagram exf:loopDiagram has a point with birth coordinate 0.25 and death coordinate 0.90, both measured in the fixture's scale."
+msgstr "在 tests/conformance-fixtures/persistence-calibrated-embedding.ttl 中，持续寿命 ex:loopLifetime 始于数值为 0.25 的 ex:eps2，终于数值为 0.90 的 ex:eps4。只考虑这一持续寿命。持久图 exf:loopDiagram 包含一个出生坐标为 0.25、死亡坐标为 0.90 的点，两坐标均按该示例的尺度度量。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceBarcode|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use to inspect which bars overlap at a selected threshold. Use math:PersistenceDiagram when the comparison operates on paired coordinates. Retain repeated bars when their endpoints agree."
+msgstr "用于查看在给定阈值处有哪些条相互重叠。比较坐标对时，使用 math:PersistenceDiagram。端点相同的重复条仍应保留。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceBarcode|http://www.w3.org/2004/02/skos/core#example"
+msgid "In tests/conformance-fixtures/persistence-calibrated-embedding.ttl, ex:loopLifetime begins at ex:eps2 with value 0.25 and ends at ex:eps4 with value 0.90. Take this lifetime alone and include its birth endpoint while excluding its death endpoint. The barcode exf:loopBarcode contains the bar [0.25, 0.90) in the fixture's scale."
+msgstr "在 tests/conformance-fixtures/persistence-calibrated-embedding.ttl 中，ex:loopLifetime 始于数值为 0.25 的 ex:eps2，终于数值为 0.90 的 ex:eps4。只考虑这一持续寿命，取包含出生端点而排除死亡端点的区间。持久条形码 exf:loopBarcode 包含按该示例尺度度量的条 [0.25, 0.90)。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceLandscape|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use to average or compare functions at corresponding layers. Use math:PersistenceBarcode to report the original interval endpoints. Fix a homological degree before forming a landscape."
+msgstr "用于对相应层的函数求平均或进行比较。使用 math:PersistenceBarcode 报告原始区间的端点。构建持久景观前先确定同调次数。"
+
+msgctxt "https://blackcatinformatics.ca/math/PersistenceLandscape|http://www.w3.org/2004/02/skos/core#example"
+msgid "In tests/conformance-fixtures/persistence-calibrated-embedding.ttl, the lifetime ex:loopLifetime has birth threshold ex:eps2 with value 0.25 and death threshold ex:eps4 with value 0.90. Use only this interval to form the landscape exf:loopLandscape. Its first layer, indexed from one, is a triangular function. It is zero at both thresholds and reaches height 0.325 at their midpoint 0.575."
+msgstr "在 tests/conformance-fixtures/persistence-calibrated-embedding.ttl 中，持续寿命 ex:loopLifetime 的出生阈值是数值为 0.25 的 ex:eps2，死亡阈值是数值为 0.90 的 ex:eps4。只用该区间构建持久景观 exf:loopLandscape。层号从一开始，第一层为三角形函数，在两个阈值处为零，并在其中点 0.575 处达到高度 0.325。"
+
 msgctxt "https://blackcatinformatics.ca/math/PersistenceDiagram|rdfs:label"
 msgid "Persistence Diagram"
 msgstr "持久图"
