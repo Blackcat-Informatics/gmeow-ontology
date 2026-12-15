@@ -28509,3 +28509,63 @@ msgstr "L’individu est la convention du logarithme naturel, qui mesure l’inf
 msgctxt "https://blackcatinformatics.ca/math/logBaseE|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:entropy-measure-2 math:informationBase math:logBaseE ."
 msgstr "math:entropy-measure-2 math:informationBase math:logBaseE ."
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseTen|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual is the base-10 logarithm convention, which measures information in hartleys. It is the historical base of Hartley’s measure, and it is the canonical choice when a dataset is stated in decimal digits."
+msgstr "L’individu est la convention du logarithme de base dix, qui mesure l’information en hartleys. C’est la base historique de la mesure de Hartley, et le choix canonique lorsqu’un jeu de données est exprimé en chiffres décimaux."
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseTen|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:entropy-measure-1 math:informationBase math:logBaseTen ."
+msgstr "math:entropy-measure-1 math:informationBase math:logBaseTen ."
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseTwo|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual is the base-2 logarithm convention, which measures information in bits. It is the canonical base of Shannon entropy in digital contexts, where each binary decision carries one bit."
+msgstr "L’individu est la convention du logarithme de base deux, qui mesure l’information en bits. C’est la base canonique de l’entropie de Shannon dans les contextes numériques, où chaque décision binaire porte un bit."
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseTwo|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:entropy-measure-1 math:informationBase math:logBaseTwo ."
+msgstr "math:entropy-measure-1 math:informationBase math:logBaseTwo ."
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDeclaredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires that every edge recording a lowering of a propositional mathematical expression into a logic formula carries a declared preservation judgment for that lowering."
+msgstr "La contrainte exige que chaque arête enregistrant l’abaissement d’une expression mathématique propositionnelle en formule logique porte un jugement de préservation déclaré pour cet abaissement."
+
+msgctxt "https://blackcatinformatics.ca/math/logicLoweringPreservation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a mathematical expression to the preservation polarity of its lowering into logic, using the shared loss-ledger vocabulary of logic preservation kinds. It records how faithfully the lowering keeps the expression’s meaning."
+msgstr "La propriété relie une expression mathématique à la polarité de préservation de son abaissement en logique, en réutilisant le vocabulaire commun du registre des pertes pour les genres de préservation logique. Elle enregistre la fidélité avec laquelle l’abaissement conserve le sens de l’expression."
+
+msgctxt "https://blackcatinformatics.ca/math/logicLoweringPreservation|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:expression-1 math:logicLoweringPreservation logic:ExactPreservation ."
+msgstr "math:expression-1 math:logicLoweringPreservation logic:ExactPreservation ."
+
+msgctxt "https://blackcatinformatics.ca/math/LorentzianSignatureConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint checks that the metric signature of a Lorentzian manifold has exactly one timelike direction, so that either the positive or the negative count equals one. A signature with neither count equal to one is flagged as ill-formed."
+msgstr "La contrainte vérifie que la signature métrique d’une variété lorentzienne possède exactement une direction temporelle, c’est-à-dire que le compte positif ou le compte négatif vaut un. Une signature dont aucun des deux comptes ne vaut un est signalée comme mal formée."
+
+msgctxt "https://blackcatinformatics.ca/math/lossBound|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a recovery-loss contract to the exact rational value of its loss bound. The bound is zero exactly when an exact algebra makes the operation invertible, and it is a stated positive rational otherwise."
+msgstr "La propriété relie un contrat de perte de récupération à la valeur rationnelle exacte de sa borne de perte. La borne vaut zéro exactement lorsqu’une algèbre exacte rend l’opération inversible, et sinon elle est un rationnel positif énoncé."
+
+msgctxt "https://blackcatinformatics.ca/math/LossFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is the set of scalar-valued functions that an optimization problem minimizes, measuring the discrepancy between prediction and target. Each member is named by an optimization problem through its objective function."
+msgstr "La classe est l’ensemble des fonctions à valeurs scalaires qu’un problème d’optimisation minimise, mesurant l’écart entre prédiction et cible. Chaque membre est nommé par un problème d’optimisation au moyen de sa fonction objectif."
+
+msgctxt "https://blackcatinformatics.ca/math/LossFunction|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:optimization-1 math:objectiveFunction math:loss-function-1 ."
+msgstr "math:optimization-1 math:objectiveFunction math:loss-function-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/lowerBoundaryOperator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a degree-k combinatorial Laplacian to the degree-k boundary operator whose adjoint composed with itself forms the down term of the Laplacian. The up and down terms together make up the Laplacian."
+msgstr "La propriété relie un laplacien combinatoire de degré k à l’opérateur de bord de degré k dont l’adjoint composé avec lui-même forme le terme descendant du laplacien. Les termes montant et descendant constituent ensemble le laplacien."
+
+msgctxt "https://blackcatinformatics.ca/math/lowerBoundaryOperator|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:combinatorial-laplacian-1 math:lowerBoundaryOperator math:boundary-operator-1 ."
+msgstr "math:combinatorial-laplacian-1 math:lowerBoundaryOperator math:boundary-operator-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedArgumentSlot|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is the failure raised when an argument slot lacks an index or an expression. Operand order is carried by unique indexed slots, so a slot missing either part is ill-formed."
+msgstr "La classe est l’échec levé lorsqu’un emplacement d’argument n’a pas d’indice ou pas d’expression. L’ordre des opérandes est porté par des emplacements indexés uniques, de sorte qu’un emplacement qui manque d’une de ces deux parties est mal formé."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedBindingExpression|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is the failure raised when a binding expression does not name the variable declaration it binds or does not name its body. A binder binds a variable over a body, so a binder missing either part is ill-formed."
+msgstr "La classe est l’échec levé lorsqu’une expression de liaison ne nomme ni la déclaration de variable qu’elle lie ni son corps. Un lieur lie une variable sur un corps, de sorte qu’un lieur qui manque de l’une de ces deux parties est mal formé."
