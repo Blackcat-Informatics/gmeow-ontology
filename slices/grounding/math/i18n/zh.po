@@ -27023,16 +27023,16 @@ msgid "math:hodge-decomposition-1 math:coexactComponent math:coexact-part-1 ."
 msgstr "math:hodge-decomposition-1 math:coexactComponent math:coexact-part-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/cofaceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:incidentTo for a cell’s own boundary, and this individual only for the upward step inside a coboundary law. Do not apply it to a boundary computation, where the face reading of math:incidentTo applies."
-msgstr "一个胞腔自身的边界使用 math:incidentTo；本个体仅用于上边缘律中的向上一步。不要把它用于边界计算，那里适用 math:incidentTo 的面读法。"
+msgid "Use math:incidentToRel inside boundary atoms, and this individual where a coboundary atom reads cells from the lower one upward. Do not pass its arguments in math:incidentTo order: its first argument is the lower cell, the reverse of that relation."
+msgstr "在边界原子中使用 math:incidentToRel；当上边缘原子从低维胞腔向高维胞腔读取时使用本个体。不要按 math:incidentTo 的顺序传递其参数：其第一个参数是低维胞腔，与该关系相反。"
 
 msgctxt "https://blackcatinformatics.ca/math/cofaceRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:cofaceRel a logic:Type ."
 msgstr "math:cofaceRel a logic:Type ."
 
 msgctxt "https://blackcatinformatics.ca/math/collinearRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:affineCombinationRel when one point must lie strictly between two others, and this individual when only lying on one line matters. Do not record a non-collinearity as a stored negation of it, since a formula applies it under negation."
-msgstr "一点须严格位于另外两点之间时使用 math:affineCombinationRel；只关心是否位于同一直线上时使用本个体。不要把非共线性记录为它的存储否定，因为非仿射律是在否定之下应用它的。"
+msgid "Use math:affineCombinationRel when one point must lie strictly between two others, and this individual when only lying on one line matters. Do not pass the six arguments as three x values followed by three y values; they alternate x and y for each point."
+msgstr "一点须严格位于另外两点之间时使用 math:affineCombinationRel；只关心是否位于同一直线上时使用本个体。不要把六个参数写成先三个横坐标、后三个纵坐标；它们按每点的横、纵坐标交替排列。"
 
 msgctxt "https://blackcatinformatics.ca/math/collinearRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:collinearRel a logic:Type ."
@@ -27067,8 +27067,8 @@ msgid "math:component-1 math:componentValue math:rational-3-4 ."
 msgstr "math:component-1 math:componentValue math:rational-3-4 ."
 
 msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:MathematicalTheory for any theory other than persistence stability, and this individual only as the theory context in which math:bottleneckStabilityTheorem is typed. Do not use it as the theory of a result from algebraic topology that is not a persistence result."
-msgstr "除持续性稳定性之外的任何理论使用 math:MathematicalTheory；本个体仅作为 math:bottleneckStabilityTheorem 被类型化所处的理论语境。不要把它用作代数拓扑中非持续性结果的理论。"
+msgid "Give another field’s result its own math:MathematicalTheory individual, and use this one only as the math:roleInTheory target of a persistence result. Do not cite it as the math:externalWarrant of a result, which takes a publication."
+msgstr "为其他领域的结果设立其自身的 math:MathematicalTheory 个体，本个体仅作为持续性结果的 math:roleInTheory 目标使用。不要将其引为结果的 math:externalWarrant，后者应取出版物。"
 
 msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:bottleneckStabilityTheorem math:roleInTheory math:computationalTopologyTheory ."
@@ -27123,8 +27123,8 @@ msgid "math:connection-1 math:connectionOfSheaf math:cellular-sheaf-1 ."
 msgstr "math:connection-1 math:connectionOfSheaf math:cellular-sheaf-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/connectionOn|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Prefer math:connectionOfSheaf when the base is a cellular sheaf, since that refinement records its restriction maps; keep this property for an atlas or bundle base. Do not use it to name the transport itself; math:transportCochain records it."
-msgstr "当底对象是胞腔层时优先使用 math:connectionOfSheaf，因为该细化记录了其限制映射；对于图册或丛底对象，保留使用本属性。不要用它来命名传输本身；传输由 math:transportCochain 记录。"
+msgid "Choose math:connectionOfSheaf when the restriction maps of a cellular sheaf are the connection; this property names any base, including such a sheaf, without saying so. Do not use it to name the transport itself; math:transportCochain records it."
+msgstr "当胞腔层的限制映射本身即为联络时选用 math:connectionOfSheaf；本属性可命名任何底对象，包括此类胞腔层，但不作此说明。不要用它来命名传输本身；传输由 math:transportCochain 记录。"
 
 msgctxt "https://blackcatinformatics.ca/math/connectionOn|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:connection-1 math:connectionOn math:cellular-sheaf-1 ."
@@ -27211,8 +27211,8 @@ msgid "math:cycle-1 math:cycleOf math:chain-complex-1 ."
 msgstr "math:cycle-1 math:cycleOf math:chain-complex-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose math:projectsConfidenceAsProbability to record that a conversion happens, and this property to name the mapping on which it depends. Do not use it for a confidence kept as a confidence, since it applies only when the output is a probability."
-msgstr "记录发生了转换时使用 math:projectsConfidenceAsProbability，命名允许该转换的映射时使用本属性。不要用于仍以置信度表示的数值，因为它仅在输出为概率时适用。"
+msgid "Choose math:projectsConfidenceAsProbability to record that a conversion happens, and this property to name the mapping on which it depends. Do not point it at the produced math:ProbabilityValue, which is the output of the mapping and not the mapping."
+msgstr "记录发生了转换时使用 math:projectsConfidenceAsProbability，命名转换所依据的映射时使用本属性。不要将其指向所产生的 math:ProbabilityValue，它是映射的输出而非映射本身。"
 
 msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."

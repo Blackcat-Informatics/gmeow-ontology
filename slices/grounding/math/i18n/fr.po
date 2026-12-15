@@ -27023,16 +27023,16 @@ msgid "math:hodge-decomposition-1 math:coexactComponent math:coexact-part-1 ."
 msgstr "math:hodge-decomposition-1 math:coexactComponent math:coexact-part-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/cofaceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:incidentTo for a cell’s own boundary, and this individual only for the upward step inside a coboundary law. Do not apply it to a boundary computation, where the face reading of math:incidentTo applies."
-msgstr "Utiliser math:incidentTo pour le bord propre d’une cellule, et cet individu seulement pour le pas remontant dans une loi de cobord. Ne pas l’appliquer à un calcul de bord, où s’applique la lecture par faces de math:incidentTo."
+msgid "Use math:incidentToRel inside boundary atoms, and this individual where a coboundary atom reads cells from the lower one upward. Do not pass its arguments in math:incidentTo order: its first argument is the lower cell, the reverse of that relation."
+msgstr "Utiliser math:incidentToRel dans les atomes de bord, et cet individu là où un atome de cobord lit les cellules de la plus basse vers la plus haute. Ne pas passer ses arguments dans l’ordre de math:incidentTo : son premier argument est la cellule inférieure, à l’inverse de cette relation."
 
 msgctxt "https://blackcatinformatics.ca/math/cofaceRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:cofaceRel a logic:Type ."
 msgstr "math:cofaceRel a logic:Type ."
 
 msgctxt "https://blackcatinformatics.ca/math/collinearRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:affineCombinationRel when one point must lie strictly between two others, and this individual when only lying on one line matters. Do not record a non-collinearity as a stored negation of it, since a formula applies it under negation."
-msgstr "Utiliser math:affineCombinationRel lorsqu’un point doit se trouver strictement entre deux autres, et cet individu lorsque seul compte le fait d’être sur une même droite. Ne pas enregistrer une non-colinéarité comme négation stockée de celle-ci, puisqu’une formule l’applique sous négation."
+msgid "Use math:affineCombinationRel when one point must lie strictly between two others, and this individual when only lying on one line matters. Do not pass the six arguments as three x values followed by three y values; they alternate x and y for each point."
+msgstr "Utiliser math:affineCombinationRel lorsqu’un point doit se trouver strictement entre deux autres, et cet individu lorsque seul compte le fait d’être sur une même droite. Ne pas passer les six arguments comme trois abscisses suivies de trois ordonnées ; ils alternent abscisse et ordonnée pour chaque point."
 
 msgctxt "https://blackcatinformatics.ca/math/collinearRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:collinearRel a logic:Type ."
@@ -27067,8 +27067,8 @@ msgid "math:component-1 math:componentValue math:rational-3-4 ."
 msgstr "math:component-1 math:componentValue math:rational-3-4 ."
 
 msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:MathematicalTheory for any theory other than persistence stability, and this individual only as the theory context in which math:bottleneckStabilityTheorem is typed. Do not use it as the theory of a result from algebraic topology that is not a persistence result."
-msgstr "Utiliser math:MathematicalTheory pour toute autre théorie que celle de la stabilité de la persistance, et cet individu seulement comme contexte théorique dans lequel math:bottleneckStabilityTheorem est typé. Ne pas l’utiliser comme théorie d’un résultat de topologie algébrique qui n’est pas un résultat de persistance."
+msgid "Give another field’s result its own math:MathematicalTheory individual, and use this one only as the math:roleInTheory target of a persistence result. Do not cite it as the math:externalWarrant of a result, which takes a publication."
+msgstr "Donner au résultat d’un autre domaine son propre individu math:MathematicalTheory, et n’utiliser celui-ci que comme cible de math:roleInTheory pour un résultat de persistance. Ne pas le citer comme math:externalWarrant d’un résultat, qui prend une publication."
 
 msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:bottleneckStabilityTheorem math:roleInTheory math:computationalTopologyTheory ."
@@ -27123,8 +27123,8 @@ msgid "math:connection-1 math:connectionOfSheaf math:cellular-sheaf-1 ."
 msgstr "math:connection-1 math:connectionOfSheaf math:cellular-sheaf-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/connectionOn|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Prefer math:connectionOfSheaf when the base is a cellular sheaf, since that refinement records its restriction maps; keep this property for an atlas or bundle base. Do not use it to name the transport itself; math:transportCochain records it."
-msgstr "Préférer math:connectionOfSheaf lorsque la base est un faisceau cellulaire, car ce raffinement enregistre ses applications de restriction ; garder cette propriété pour une base d’atlas ou de fibré. Ne pas l’utiliser pour nommer le transport lui-même ; math:transportCochain l’enregistre."
+msgid "Choose math:connectionOfSheaf when the restriction maps of a cellular sheaf are the connection; this property names any base, including such a sheaf, without saying so. Do not use it to name the transport itself; math:transportCochain records it."
+msgstr "Choisir math:connectionOfSheaf lorsque les applications de restriction d’un faisceau cellulaire constituent la connexion ; cette propriété nomme toute base, y compris un tel faisceau, sans l’exprimer. Ne pas l’utiliser pour nommer le transport lui-même ; math:transportCochain l’enregistre."
 
 msgctxt "https://blackcatinformatics.ca/math/connectionOn|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:connection-1 math:connectionOn math:cellular-sheaf-1 ."
@@ -27211,8 +27211,8 @@ msgid "math:cycle-1 math:cycleOf math:chain-complex-1 ."
 msgstr "math:cycle-1 math:cycleOf math:chain-complex-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose math:projectsConfidenceAsProbability to record that a conversion happens, and this property to name the mapping on which it depends. Do not use it for a confidence kept as a confidence, since it applies only when the output is a probability."
-msgstr "Choisir math:projectsConfidenceAsProbability pour enregistrer qu’une conversion a lieu, et cette propriété pour nommer l’application sur laquelle elle repose. Ne pas l’utiliser pour une confiance conservée comme confiance, car elle ne s’applique que lorsque la sortie est une probabilité."
+msgid "Choose math:projectsConfidenceAsProbability to record that a conversion happens, and this property to name the mapping on which it depends. Do not point it at the produced math:ProbabilityValue, which is the output of the mapping and not the mapping."
+msgstr "Choisir math:projectsConfidenceAsProbability pour enregistrer qu’une conversion a lieu, et cette propriété pour nommer l’application sur laquelle elle repose. Ne pas la pointer vers le math:ProbabilityValue produit, qui est la sortie de l’application et non l’application."
 
 msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."

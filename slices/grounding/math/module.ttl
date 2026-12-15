@@ -7404,7 +7404,7 @@ math:persistenceDerivedCredence
     skos:definition "The credence-derivation kind naming the topological signal: a confidence derived from the math:PersistenceLifetime of a feature across a math:Filtration — how long a math:HomologyGroup generator survives (death − birth) is turned into a logic:confidence on the latent-meaning claim that feature supports. Unlike a bare heuristic, this credence is warranted: the Cohen-Steiner–Edelsbrunner–Harer bottleneck stability theorem (math:bottleneckStabilityTheorem) bounds how far the persistence diagram — and hence the derived credence — can move under a perturbation of the underlying function, which is what a math:StabilityCalibrationRecord records. The topological sibling of math:similarityDerivedCredence over the same math:ResidualInterpretationClaim surface."@x-gmeow-english .
 
 math:computationalTopologyTheory
-    skos:scopeNote "Use math:MathematicalTheory for any theory other than persistence stability, and this individual only as the theory context in which math:bottleneckStabilityTheorem is typed. Do not use it as the theory of a result from algebraic topology that is not a persistence result."@x-gmeow-english ;
+    skos:scopeNote "Give another field’s result its own math:MathematicalTheory individual, and use this one only as the math:roleInTheory target of a persistence result. Do not cite it as the math:externalWarrant of a result, which takes a publication."@x-gmeow-english ;
     skos:example "math:bottleneckStabilityTheorem math:roleInTheory math:computationalTopologyTheory ."@x-gmeow-english ;
     a logic:NamedIndividual ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -10076,7 +10076,7 @@ math:affineCombinationRel
     skos:definition "The betweenness relation the non-affinity law quantifies over: affineCombination(z, x, y) holds exactly when z is a proper affine combination of x and y — a point strictly between them on the real line. A ternary HiLog relation individual (an uninterpreted geometric relation, never an invented arithmetic function) so the non-affinity law can witness a graph point over an interior point of a chord inside a logic:Formula atom."@x-gmeow-english .
 
 math:collinearRel
-    skos:scopeNote "Use math:affineCombinationRel when one point must lie strictly between two others, and this individual when only lying on one line matters. Do not record a non-collinearity as a stored negation of it, since a formula applies it under negation."@x-gmeow-english ;
+    skos:scopeNote "Use math:affineCombinationRel when one point must lie strictly between two others, and this individual when only lying on one line matters. Do not pass the six arguments as three x values followed by three y values; they alternate x and y for each point."@x-gmeow-english ;
     skos:example "math:collinearRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -10823,7 +10823,7 @@ math:incidentToRel
     skos:definition "The HiLog reflection of math:incidentTo as a binary relation individual, so the square-zero law can predicate 'f is a codimension-1 face of c' inside a logic:Formula atom. The relation the boundary composition ∂∘∂ runs over. Reflects the existing math:incidentTo declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:cofaceRel
-    skos:scopeNote "Use math:incidentTo for a cell’s own boundary, and this individual only for the upward step inside a coboundary law. Do not apply it to a boundary computation, where the face reading of math:incidentTo applies."@x-gmeow-english ;
+    skos:scopeNote "Use math:incidentToRel inside boundary atoms, and this individual where a coboundary atom reads cells from the lower one upward. Do not pass its arguments in math:incidentTo order: its first argument is the lower cell, the reverse of that relation."@x-gmeow-english ;
     skos:example "math:cofaceRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -11632,7 +11632,7 @@ math:FlatConnection
 # --- Connection / transport / holonomy properties -------------------------- #
 
 math:connectionOn
-    skos:scopeNote "Prefer math:connectionOfSheaf when the base is a cellular sheaf, since that refinement records its restriction maps; keep this property for an atlas or bundle base. Do not use it to name the transport itself; math:transportCochain records it."@x-gmeow-english ;
+    skos:scopeNote "Choose math:connectionOfSheaf when the restriction maps of a cellular sheaf are the connection; this property names any base, including such a sheaf, without saying so. Do not use it to name the transport itself; math:transportCochain records it."@x-gmeow-english ;
     skos:example "math:connection-1 math:connectionOn math:cellular-sheaf-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -15692,7 +15692,7 @@ math:projectsConfidenceAsProbability
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:declaredConfidenceMapping
-    skos:scopeNote "Choose math:projectsConfidenceAsProbability to record that a conversion happens, and this property to name the mapping on which it depends. Do not use it for a confidence kept as a confidence, since it applies only when the output is a probability."@x-gmeow-english ;
+    skos:scopeNote "Choose math:projectsConfidenceAsProbability to record that a conversion happens, and this property to name the mapping on which it depends. Do not point it at the produced math:ProbabilityValue, which is the output of the mapping and not the mapping."@x-gmeow-english ;
     skos:example "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
