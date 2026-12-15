@@ -28369,3 +28369,67 @@ msgstr "La relation sert de relation de formule dans la loi de bornitude, qui re
 msgctxt "https://blackcatinformatics.ca/math/inIntervalRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:boundedness-atom-2 logic:relation math:inIntervalRel ."
 msgstr "math:boundedness-atom-2 logic:relation math:inIntervalRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/integralDimensionCompositionLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The formula is the dimensional-composition invariant of an integral. The declared result dimension of a dimensional integral is composed from the integrand dimension and the measure dimension, so the law is checked against both."
+msgstr "La formule est l’invariant de composition dimensionnelle d’une intégrale. La dimension de résultat déclarée d’une intégrale dimensionnelle se compose de la dimension de l’intégrande et de celle de la mesure ; la loi est donc vérifiée sur les deux."
+
+msgctxt "https://blackcatinformatics.ca/math/IntegrandDimensionedConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to an integral that declares a result dimension. Its integrand must itself carry a dimension, so a dimensional integral with an undimensioned integrand is rejected."
+msgstr "La contrainte s’applique à une intégrale qui déclare une dimension de résultat. Son intégrande doit lui-même porter une dimension ; une intégrale dimensionnelle dont l’intégrande est sans dimension est donc rejetée."
+
+msgctxt "https://blackcatinformatics.ca/math/integrandDimensionedLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The formula states that the integrand of any integral with a declared result dimension carries at least one dimension. An integral with no declared result dimension is not constrained by it."
+msgstr "La formule énonce que l’intégrande de toute intégrale dont la dimension de résultat est déclarée porte au moins une dimension. Une intégrale sans dimension de résultat déclarée n’est pas contrainte par elle."
+
+msgctxt "https://blackcatinformatics.ca/math/integrandRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the integral-composition law, which predicates over the integrand of an integral. No data is asserted through the relation itself; the integrand is declared with the integrand property."
+msgstr "La relation sert de relation de formule dans la loi de composition des intégrales, qui porte sur l’intégrande d’une intégrale. Aucune donnée n’est affirmée par la relation elle-même ; l’intégrande se déclare par la propriété d’intégrande."
+
+msgctxt "https://blackcatinformatics.ca/math/integrandRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:integral-atom-1 logic:relation math:integrandRel ."
+msgstr "math:integral-atom-1 logic:relation math:integrandRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalKindConflationConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint forbids a confidence interval from also being typed as a credible interval. Frequentist coverage and Bayesian posterior mass are different result kinds, so they are kept disjoint."
+msgstr "La contrainte interdit qu’un intervalle de confiance soit aussi typé comme intervalle crédible. La couverture fréquentiste et la masse a posteriori bayésienne sont des genres de résultat différents, et sont donc maintenues disjointes."
+
+msgctxt "https://blackcatinformatics.ca/math/IntrinsicDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual is the estimated minimum number of coordinates needed to describe a dataset or manifold. The estimate is stated at a declared scale and under a declared estimator, so an intrinsic dimension without both is incomplete."
+msgstr "L’individu est le nombre minimal estimé de coordonnées nécessaires pour décrire un jeu de données ou une variété. L’estimation s’énonce à une échelle déclarée et selon un estimateur déclaré ; une dimension intrinsèque sans l’un ni l’autre est donc incomplète."
+
+msgctxt "https://blackcatinformatics.ca/math/isBoundaryRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is the membership test used in the homology-quotient law: a chain is a boundary when it lies in the boundary group. It is used as a formula relation, and membership in the image of the boundary operator is derived rather than stored."
+msgstr "La relation est le test d’appartenance de la loi du quotient d’homologie : une chaîne est un bord lorsqu’elle appartient au groupe des bords. Elle sert de relation de formule, et l’appartenance à l’image de l’opérateur de bord est dérivée et non stockée."
+
+msgctxt "https://blackcatinformatics.ca/math/isBoundaryRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:homology-atom-2 logic:relation math:isBoundaryRel ."
+msgstr "math:homology-atom-2 logic:relation math:isBoundaryRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/isConnectedRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the connectedness law, which predicates that a space is connected. No data is asserted through the relation itself; connectedness is declared with the connected property."
+msgstr "La relation sert de relation de formule dans la loi de connexité, qui énonce qu’un espace est connexe. Aucune donnée n’est affirmée par la relation elle-même ; la connexité se déclare par la propriété de connexité."
+
+msgctxt "https://blackcatinformatics.ca/math/isConnectedRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:space-atom-1 logic:relation math:isConnectedRel ."
+msgstr "math:space-atom-1 logic:relation math:isConnectedRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/isContinuousRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the continuity law, which predicates that a function is continuous. No data is asserted through the relation itself; continuity is declared with the continuous property."
+msgstr "La relation sert de relation de formule dans la loi de continuité, qui énonce qu’une fonction est continue. Aucune donnée n’est affirmée par la relation elle-même ; la continuité se déclare par la propriété de continuité."
+
+msgctxt "https://blackcatinformatics.ca/math/isContinuousRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:continuity-atom-1 logic:relation math:isContinuousRel ."
+msgstr "math:continuity-atom-1 logic:relation math:isContinuousRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/IsomapReduction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual names an Isomap analysis, a dimensionality reduction that approximates geodesic distances on a neighbourhood graph before embedding them in a lower-dimensional space."
+msgstr "L’individu nomme une analyse Isomap, une réduction de dimension qui approxime les distances géodésiques sur un graphe de voisinage avant leur plongement dans un espace de dimension inférieure."
+
+msgctxt "https://blackcatinformatics.ca/math/KnowledgeGraphEmbedding|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is an embedding that maps the nodes and relations of a graph into a latent space, so that graph structure becomes latent geometry. It is a subclass of embedding whose source is a graph."
+msgstr "La classe est un plongement qui envoie les nœuds et les relations d’un graphe dans un espace latent, de sorte que la structure du graphe devienne géométrie latente. C’est une sous-classe de plongement dont la source est un graphe."
+
+msgctxt "https://blackcatinformatics.ca/math/KnowledgeGraphEmbedding|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:kg-embedding-1 a math:KnowledgeGraphEmbedding ."
+msgstr "math:kg-embedding-1 a math:KnowledgeGraphEmbedding ."

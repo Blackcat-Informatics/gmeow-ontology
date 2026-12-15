@@ -3320,6 +3320,8 @@ math:hasDimensionRel
     skos:definition "The HiLog reflection of math:hasDimension as a binary relation individual, so a law can predicate 'x carries dimension d' inside a logic:Formula atom. Reflects the existing property (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:integrandRel
+    skos:scopeNote "The relation is used as a formula relation in the integral-composition law, which predicates over the integrand of an integral. No data is asserted through the relation itself; the integrand is declared with the integrand property."@x-gmeow-english ;
+    skos:example "math:integral-atom-1 logic:relation math:integrandRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "integrand(I,f) ⟺ f is the integrand of integral I"@x-gmeow-english ;
@@ -3400,6 +3402,7 @@ math:dimHomCons a logic:Formula ; logic:relation math:dimensionEqualityRel ;
 # when dim(result) ≠ dim(integrand) ⊕ dim(measure).
 
 math:integralDimensionCompositionLaw
+    skos:scopeNote "The formula is the dimensional-composition invariant of an integral. The declared result dimension of a dimensional integral is composed from the integrand dimension and the measure dimension, so the law is checked against both."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "integral composition: dim(result) = dim(integrand) ⊕ dim(measure)"@x-gmeow-english ;
@@ -3545,6 +3548,7 @@ math:homogeneousOperandDimensionedExists a logic:Formula ; logic:relation math:h
     logic:argument [ logic:termIndex 0 ; logic:termVariable "o" ] , [ logic:termIndex 1 ; logic:termVariable "d" ] .
 
 math:IntegrandDimensionedConstraint
+    skos:scopeNote "The constraint applies to an integral that declares a result dimension. Its integrand must itself carry a dimension, so a dimensional integral with an undimensioned integrand is rejected."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Dimensional integral's integrand carries a dimension"@x-gmeow-english ;
@@ -3556,6 +3560,7 @@ math:IntegrandDimensionedConstraint
     logic:integrity math:integrandDimensionedLaw .
 
 math:integrandDimensionedLaw
+    skos:scopeNote "The formula states that the integrand of any integral with a declared result dimension carries at least one dimension. An integral with no declared result dimension is not constrained by it."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "a dimensional integral's integrand carries a dimension"@x-gmeow-english ;
@@ -5336,6 +5341,8 @@ math:t4Separation
 # --- Reified relation atoms for the continuity law (HiLog reflection) -------- #
 
 math:isContinuousRel
+    skos:scopeNote "The relation is used as a formula relation in the continuity law, which predicates that a function is continuous. No data is asserted through the relation itself; continuity is declared with the continuous property."@x-gmeow-english ;
+    skos:example "math:continuity-atom-1 logic:relation math:isContinuousRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "continuous(f) ⟺ map f is continuous"@x-gmeow-english ;
@@ -5358,6 +5365,8 @@ math:preimageRel
 # --- Reified relation atoms for the connectedness law (HiLog reflection) ----- #
 
 math:isConnectedRel
+    skos:scopeNote "The relation is used as a formula relation in the connectedness law, which predicates that a space is connected. No data is asserted through the relation itself; connectedness is declared with the connected property."@x-gmeow-english ;
+    skos:example "math:space-atom-1 logic:relation math:isConnectedRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "connected(X) ⟺ space X is connected"@x-gmeow-english ;
@@ -7231,6 +7240,8 @@ math:Embedding
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:KnowledgeGraphEmbedding
+    skos:scopeNote "The class is an embedding that maps the nodes and relations of a graph into a latent space, so that graph structure becomes latent geometry. It is a subclass of embedding whose source is a graph."@x-gmeow-english ;
+    skos:example "math:kg-embedding-1 a math:KnowledgeGraphEmbedding ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:Embedding ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -10862,6 +10873,8 @@ math:chainDifferenceRel
     skos:definition "The chain-group subtraction the homology-quotient law reifies: difference(z1,z2,d) holds when d is the signed chain z1 − z2. A ternary HiLog relation individual over the abelian chain group; the subtraction is derived arithmetic over the graded group, so no property is minted."@x-gmeow-english .
 
 math:isBoundaryRel
+    skos:scopeNote "The relation is the membership test used in the homology-quotient law: a chain is a boundary when it lies in the boundary group. It is used as a formula relation, and membership in the image of the boundary operator is derived rather than stored."@x-gmeow-english ;
+    skos:example "math:homology-atom-2 logic:relation math:isBoundaryRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "isBoundary(d) ⟺ d is a boundary (d ∈ im ∂)"@x-gmeow-english ;
@@ -11717,6 +11730,7 @@ math:UMAPReduction
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IsomapReduction
+    skos:scopeNote "The individual names an Isomap analysis, a dimensionality reduction that approximates geodesic distances on a neighbourhood graph before embedding them in a lower-dimensional space."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:DimensionalReduction ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Isomap Reduction"@x-gmeow-english ;
@@ -11745,6 +11759,7 @@ math:ReconstructionMap
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IntrinsicDimension
+    skos:scopeNote "The individual is the estimated minimum number of coordinates needed to describe a dataset or manifold. The estimate is stated at a declared scale and under a declared estimator, so an intrinsic dimension without both is incomplete."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:NaturalNumber ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Intrinsic Dimension"@x-gmeow-english ;
@@ -18877,6 +18892,7 @@ math:MissingnessMechanismDeclaredConstraint
 # projected math:ConfidenceInterval class shape via the paradigm-parent disjointness;
 # this record carries the finer typed failure identity, math:IntervalKindConflation).
 math:IntervalKindConflationConstraint
+    skos:scopeNote "The constraint forbids a confidence interval from also being typed as a credible interval. Frequentist coverage and Bayesian posterior mass are different result kinds, so they are kept disjoint."@x-gmeow-english ;
     a logic:ForbiddenPatternConstraint ;
     rdfs:label "Interval-kind conflation constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
