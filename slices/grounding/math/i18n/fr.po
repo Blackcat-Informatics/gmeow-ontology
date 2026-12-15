@@ -26865,3 +26865,139 @@ msgstr "Le graphe est l’architecture du modèle. L’arête nomme le modèle a
 msgctxt "https://blackcatinformatics.ca/math/architectureOf|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:forward-graph-1 math:architectureOf math:model-1 ."
 msgstr "math:forward-graph-1 math:architectureOf math:model-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/arrowDirection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is one of the two direction individuals, forward or backward. It is the datum a zigzag diagram is queried on, so a structure map without it leaves the diagram unclassifiable."
+msgstr "La valeur est l’un des deux individus de direction, avant ou arrière. C’est la donnée sur laquelle on interroge un diagramme en zigzag ; une application de structure sans elle laisse le diagramme sans classification."
+
+msgctxt "https://blackcatinformatics.ca/math/arrowDirection|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:zigzag-map-1 math:arrowDirection math:backwardArrow ."
+msgstr "math:zigzag-map-1 math:arrowDirection math:backwardArrow ."
+
+msgctxt "https://blackcatinformatics.ca/math/assignedStalk|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the one stalk at which a stalk assignment records its section value. It names the location and carries no value, so the value stays on the assignment."
+msgstr "L’arête nomme l’unique germe auquel une affectation de germe enregistre la valeur de sa section. Elle désigne l’emplacement sans porter de valeur : la valeur reste sur l’affectation."
+
+msgctxt "https://blackcatinformatics.ca/math/assignedStalk|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:assignment-1 math:assignedStalk math:stalk-at-vertex-1 ."
+msgstr "math:assignment-1 math:assignedStalk math:stalk-at-vertex-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/baseAlgebra|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge points from an extension to the lower-generator algebra it embeds. It is a structural embedding link and does not assert that the two algebras share a signature or a basis."
+msgstr "L’arête va d’une extension vers l’algèbre à moins de générateurs qu’elle plonge. C’est un lien de plongement structurel ; il n’affirme pas que les deux algèbres partagent une signature ou une base."
+
+msgctxt "https://blackcatinformatics.ca/math/baseAlgebra|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:clifford-extension-1 math:baseAlgebra math:clifford-algebra-2 ."
+msgstr "math:clifford-extension-1 math:baseAlgebra math:clifford-algebra-2 ."
+
+msgctxt "https://blackcatinformatics.ca/math/boundaryAtInfinity|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the ideal points a compactification adjoins. A compactification with no boundary is ill-formed, and the boundary is a separate individual, never a literal."
+msgstr "L’arête nomme les points idéaux qu’une compactification adjoint. Une compactification sans bord est mal formée, et le bord est un individu distinct, jamais un littéral."
+
+msgctxt "https://blackcatinformatics.ca/math/boundaryAtInfinity|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:one-point-compactification-1 math:boundaryAtInfinity math:point-at-infinity-1 ."
+msgstr "math:one-point-compactification-1 math:boundaryAtInfinity math:point-at-infinity-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnInterval|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge scopes a declared magnitude bound to one interval. Without it the bound is unlocated, and the boundedness law has no interval over which to hold."
+msgstr "L’arête restreint une borne de grandeur déclarée à un intervalle. Sans elle la borne n’est pas située, et la loi de bornitude n’a aucun intervalle sur lequel s’appliquer."
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnInterval|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:plateau-function-1 math:boundOnInterval math:interval-0-1 ."
+msgstr "math:plateau-function-1 math:boundOnInterval math:interval-0-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnIntervalRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The binary relation individual reflects the bound-on-interval property. It lets a formula state that a function’s bound holds on an interval, and it adds no second source for the property."
+msgstr "L’individu de relation binaire reflète la propriété de borne sur intervalle. Il permet à une formule d’énoncer que la borne d’une fonction vaut sur un intervalle, et n’ajoute aucune seconde source à la propriété."
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnIntervalRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:boundOnIntervalRel a logic:Type ."
+msgstr "math:boundOnIntervalRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/boundVector|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the composite vector an unbinding recovers an operand from. The bound vector is part of the unbinding’s frame, so an unbinding without it is ill-formed."
+msgstr "L’arête nomme le vecteur composite dont un désancrage récupère un opérande. Le vecteur lié fait partie du cadre du désancrage ; un désancrage sans lui est mal formé."
+
+msgctxt "https://blackcatinformatics.ca/math/boundVector|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:unbinding-1 math:boundVector math:composite-vector-1 ."
+msgstr "math:unbinding-1 math:boundVector math:composite-vector-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/calibrationEvidence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the persistence lifetime whose length produced a calibrated credence. It carries the evidence only, and the credence itself stays on the calibration record."
+msgstr "L’arête nomme la durée de persistance dont la longueur a produit une crédibilité calibrée. Elle ne porte que la preuve ; la crédibilité elle-même reste sur l’enregistrement de calibrage."
+
+msgctxt "https://blackcatinformatics.ca/math/calibrationEvidence|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:calibration-1 math:calibrationEvidence math:lifetime-1 ."
+msgstr "math:calibration-1 math:calibrationEvidence math:lifetime-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/cancellingPairRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The binary relation individual reflects a derived pairing of two intermediate cells whose incidence-sign products are opposite. It is derived by the boundary law and mints no stored property."
+msgstr "L’individu de relation binaire reflète un appariement dérivé de deux cellules intermédiaires dont les produits de signes d’incidence sont opposés. Il est dérivé par la loi du bord et ne crée aucune propriété stockée."
+
+msgctxt "https://blackcatinformatics.ca/math/cancellingPairRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:cancellingPairRel a logic:Type ."
+msgstr "math:cancellingPairRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/capacityBound|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is an exact rational, a numerator and a denominator, and never a decimal, so the capacity reproduces bit for bit. A decimal approximation is not a substitute."
+msgstr "La valeur est un rationnel exact, un numérateur et un dénominateur, jamais un décimal, de sorte que la capacité se reproduit exactement. Une approximation décimale n’en tient pas lieu."
+
+msgctxt "https://blackcatinformatics.ca/math/capacityBound|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:capacity-1 math:capacityBound math:rational-512-1 ."
+msgstr "math:capacity-1 math:capacityBound math:rational-512-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/cellDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is the natural-number grade of a cell: 0 for a vertex, 1 for an edge, 2 for a face. It is the only carrier of grade, so no second grade property exists."
+msgstr "La valeur est le degré, entier naturel, d’une cellule : 0 pour un sommet, 1 pour une arête, 2 pour une face. C’est l’unique porteur du degré, donc il n’existe pas de seconde propriété de degré."
+
+msgctxt "https://blackcatinformatics.ca/math/cellDimension|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:edge-1 math:cellDimension math:natural-1 ."
+msgstr "math:edge-1 math:cellDimension math:natural-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/centeringPolicy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Every principal component analysis names exactly one policy, because the covariance it decomposes depends on whether and how the data were centered. Two analyses with different policies are not comparable."
+msgstr "Toute analyse en composantes principales nomme exactement une politique, car la covariance qu’elle décompose dépend de la manière, ou de l’absence, de centrage des données. Deux analyses de politiques différentes ne sont pas comparables."
+
+msgctxt "https://blackcatinformatics.ca/math/centeringPolicy|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:pca-run-1 math:centeringPolicy math:mean-centering-1 ."
+msgstr "math:pca-run-1 math:centeringPolicy math:mean-centering-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/chainDifferenceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The ternary relation individual reflects subtraction in the abelian chain group. The subtraction is derived arithmetic, so the relation mints no property and stores no difference."
+msgstr "L’individu de relation ternaire reflète la soustraction dans le groupe abélien des chaînes. La soustraction est de l’arithmétique dérivée : la relation ne crée aucune propriété et ne stocke aucune différence."
+
+msgctxt "https://blackcatinformatics.ca/math/chainDifferenceRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:chainDifferenceRel a logic:Type ."
+msgstr "math:chainDifferenceRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/chartDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the region a chart covers: an open subset, or the whole manifold for a global chart. A chart that names none is ill-formed."
+msgstr "L’arête nomme la région qu’une carte couvre : un ouvert, ou toute la variété pour une carte globale. Une carte qui n’en nomme aucune est mal formée."
+
+msgctxt "https://blackcatinformatics.ca/math/chartDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:chart-1 math:chartDomain math:open-set-1 ."
+msgstr "math:chart-1 math:chartDomain math:open-set-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/cliffordInvolution|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names one supported involution of a Clifford algebra, such as reversion, grade involution or Clifford conjugation. Which of these an operation uses must be named, never assumed."
+msgstr "L’arête nomme une involution prise en charge d’une algèbre de Clifford, comme le renversement, l’involution de degré ou la conjugaison de Clifford. Celle qu’une opération utilise doit être nommée, jamais supposée."
+
+msgctxt "https://blackcatinformatics.ca/math/cliffordInvolution|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:clifford-algebra-1 math:cliffordInvolution math:reversion-1 ."
+msgstr "math:clifford-algebra-1 math:cliffordInvolution math:reversion-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/closedSetRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The unary relation individual reflects closed-set membership. It lets the regularity and normality laws say that a set is closed, and it adds no second source for the closed-set type."
+msgstr "L’individu de relation unaire reflète l’appartenance aux fermés. Il permet aux lois de régularité et de normalité d’énoncer qu’un ensemble est fermé, et n’ajoute aucune seconde source au type des fermés."
+
+msgctxt "https://blackcatinformatics.ca/math/closedSetRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:closedSetRel a logic:Type ."
+msgstr "math:closedSetRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/clusteringRule|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The rule is deterministic and is part of the Mapper construction’s identity. Two constructions that differ only in this rule produce different nerves and are different constructions."
+msgstr "La règle est déterministe et fait partie de l’identité de la construction Mapper. Deux constructions qui ne diffèrent que par cette règle produisent des nerfs différents et sont des constructions différentes."
+
+msgctxt "https://blackcatinformatics.ca/math/clusteringRule|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:mapper-1 math:clusteringRule math:single-linkage-1 ."
+msgstr "math:mapper-1 math:clusteringRule math:single-linkage-1 ."

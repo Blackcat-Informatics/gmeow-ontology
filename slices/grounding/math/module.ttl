@@ -5454,6 +5454,8 @@ math:distinctPointsRel
     skos:definition "The distinctness relation the separation-axiom laws quantify over: distinct(x,y) holds exactly when the points x and y are not equal. A HiLog relation individual so the laws can require the two separated points to differ; no first-class asserted property is minted, and no logic: equality/inequality relation atom exists for first-order formula use (logic:distinctBody / logic:distinctnessRole are rule-guards, not formula atoms), so distinctness is a derived atom — equality is genuinely first-order here."@x-gmeow-english .
 
 math:closedSetRel
+    skos:scopeNote "The unary relation individual reflects closed-set membership. It lets the regularity and normality laws say that a set is closed, and it adds no second source for the closed-set type."@x-gmeow-english ;
+    skos:example "math:closedSetRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "closedSet(C) ⟺ C is a math:ClosedSet"@x-gmeow-english ;
@@ -5972,6 +5974,8 @@ math:hasChart
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:chartDomain
+    skos:scopeNote "The edge names the region a chart covers: an open subset, or the whole manifold for a global chart. A chart that names none is ill-formed."@x-gmeow-english ;
+    skos:example "math:chart-1 math:chartDomain math:open-set-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "chart domain"@x-gmeow-english ;
@@ -6170,6 +6174,8 @@ math:compactifiedSpace
     skos:example "exf:radialCompactification math:compactifiedSpace exf:closedUnit ."@x-gmeow-english .
 
 math:boundaryAtInfinity
+    skos:scopeNote "The edge names the ideal points a compactification adjoins. A compactification with no boundary is ill-formed, and the boundary is a separate individual, never a literal."@x-gmeow-english ;
+    skos:example "math:one-point-compactification-1 math:boundaryAtInfinity math:point-at-infinity-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "boundary at infinity"@x-gmeow-english ;
@@ -7001,6 +7007,8 @@ math:analysisInput
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:centeringPolicy
+    skos:scopeNote "Every principal component analysis names exactly one policy, because the covariance it decomposes depends on whether and how the data were centered. Two analyses with different policies are not comparable."@x-gmeow-english ;
+    skos:example "math:pca-run-1 math:centeringPolicy math:mean-centering-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "centering policy"@x-gmeow-english ;
@@ -7392,6 +7400,8 @@ math:credenceDerivationKind
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:calibrationEvidence
+    skos:scopeNote "The edge names the persistence lifetime whose length produced a calibrated credence. It carries the evidence only, and the credence itself stays on the calibration record."@x-gmeow-english ;
+    skos:example "math:calibration-1 math:calibrationEvidence math:lifetime-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "calibration evidence"@x-gmeow-english ;
@@ -9784,6 +9794,8 @@ math:hasBound
     skos:example "exf:plateauPiece math:hasBound 0.01 ; math:boundOnInterval exf:plateauInterval ."@x-gmeow-english .
 
 math:boundOnInterval
+    skos:scopeNote "The edge scopes a declared magnitude bound to one interval. Without it the bound is unlocated, and the boundedness law has no interval over which to hold."@x-gmeow-english ;
+    skos:example "math:plateau-function-1 math:boundOnInterval math:interval-0-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "bound on interval"@x-gmeow-english ;
@@ -9888,6 +9900,8 @@ math:hasBoundRel
     skos:definition "The HiLog reflection of math:hasBound as a binary relation individual, so the boundedness law can predicate 'f declares the magnitude bound ε' inside a logic:Formula atom. Reflects the existing math:hasBound declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:boundOnIntervalRel
+    skos:scopeNote "The binary relation individual reflects the bound-on-interval property. It lets a formula state that a function’s bound holds on an interval, and it adds no second source for the property."@x-gmeow-english ;
+    skos:example "math:boundOnIntervalRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "boundOnInterval(f, I) ⟺ function f's bound holds on interval I"@x-gmeow-english ;
@@ -10353,6 +10367,8 @@ math:negativelyOriented
     skos:definition "Negative orientation: the math:CellOrientation naming the reversal of the reference ordering — the (−) orientation. A member of the open math:CellOrientation vocabulary; reversing a cell's orientation flips the sign the boundary operator attaches to it."@x-gmeow-english .
 
 math:cellDimension
+    skos:scopeNote "The value is the natural-number grade of a cell: 0 for a vertex, 1 for an edge, 2 for a face. It is the only carrier of grade, so no second grade property exists."@x-gmeow-english ;
+    skos:example "math:edge-1 math:cellDimension math:natural-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "cell dimension (grade)"@x-gmeow-english ;
     skos:definition "Relates a math:Cell to the math:NaturalNumber that is its grade n — 0 for a vertex, 1 for an edge, 2 for a face, and so on. Domain math:Cell, range math:NaturalNumber (stated in prose). The single canonical carrier of a cell's grade: 'grade' is only a synonym in this label, never a second property (there is no math:grade). A cell whose dimension is left implicit is ill-formed (math:IncompleteCell)."@x-gmeow-english ;
@@ -10592,6 +10608,8 @@ math:cofaceRel
     skos:definition "The HiLog reflection of the coface (degree-raising) reading of math:incidentTo as a binary relation individual: coface(f,c) holds exactly when incidentTo(c,f) — c is a cell one grade up whose boundary passes through f. The relation the coboundary composition δ∘δ traverses upward, the transpose of math:incidentToRel. Reflects math:incidentTo read in the coface direction (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:cancellingPairRel
+    skos:scopeNote "The binary relation individual reflects a derived pairing of two intermediate cells whose incidence-sign products are opposite. It is derived by the boundary law and mints no stored property."@x-gmeow-english ;
+    skos:example "math:cancellingPairRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "cancellingPair(b,b′) ⟺ the two intermediate faces of a codim-2 diamond cancel"@x-gmeow-english ;
@@ -10632,6 +10650,8 @@ math:homologousRel
     skos:definition "The equivalence the homology-quotient law states: homologous(z1,z2) holds exactly when the difference of the two cycles z1 and z2 is a math:Boundary — the coset relation whose classes ARE the elements of H = Z/B. A binary HiLog relation individual; the coset construction is derived, so no property is minted."@x-gmeow-english .
 
 math:chainDifferenceRel
+    skos:scopeNote "The ternary relation individual reflects subtraction in the abelian chain group. The subtraction is derived arithmetic, so the relation mints no property and stores no difference."@x-gmeow-english ;
+    skos:example "math:chainDifferenceRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "difference(z1,z2,d) ⟺ d = z1 − z2 in the chain group"@x-gmeow-english ;
@@ -12035,6 +12055,8 @@ math:coverScheme
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:clusteringRule
+    skos:scopeNote "The rule is deterministic and is part of the Mapper construction’s identity. Two constructions that differ only in this rule produce different nerves and are different constructions."@x-gmeow-english ;
+    skos:example "math:mapper-1 math:clusteringRule math:single-linkage-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "clustering rule"@x-gmeow-english ;
     skos:definition "Relates a Mapper construction to the deterministic math:ClusteringRule applied to the inverse image of each cover element to produce the nerve's vertices — for example single-linkage clustering at a fixed distance threshold. Domain math:MapperConstruction, range math:ClusteringRule (stated in prose). The rule is part of the frame so the node set is reproducible; a construction whose clustering is omitted or left to convention is ill-formed (math:IncompleteMapperConstruction)."@x-gmeow-english ;
@@ -12078,6 +12100,8 @@ math:vsaOperand
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:boundVector
+    skos:scopeNote "The edge names the composite vector an unbinding recovers an operand from. The bound vector is part of the unbinding’s frame, so an unbinding without it is ill-formed."@x-gmeow-english ;
+    skos:example "math:unbinding-1 math:boundVector math:composite-vector-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "bound vector"@x-gmeow-english ;
     skos:definition "Relates a math:VectorUnbinding to the composite math:Vector it recovers an operand from — the previously bound representation the unbinding is applied to. Domain math:VectorUnbinding, range math:Vector (stated in prose). The bound vector is part of the unbinding's frame, never implicit; an unbinding missing it is ill-formed (math:IncompleteVectorSymbolicOperation)."@x-gmeow-english ;
@@ -12108,6 +12132,8 @@ math:recoveryLossContract
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:capacityBound
+    skos:scopeNote "The value is an exact rational, a numerator and a denominator, and never a decimal, so the capacity reproduces bit for bit. A decimal approximation is not a substitute."@x-gmeow-english ;
+    skos:example "math:capacity-1 math:capacityBound math:rational-512-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "capacity bound"@x-gmeow-english ;
     skos:definition "Relates a math:VectorSymbolicCapacity to the exact math:RationalValue of the maximum number of representations it may bind or superpose before recovery degrades — carried as an exact numerator/denominator pair, never a decimal, so the capacity is reproducible. Domain math:VectorSymbolicCapacity, range math:RationalValue (stated in prose)."@x-gmeow-english ;
@@ -12233,6 +12259,8 @@ math:sectionAssignment
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:assignedStalk
+    skos:scopeNote "The edge names the one stalk at which a stalk assignment records its section value. It names the location and carries no value, so the value stays on the assignment."@x-gmeow-english ;
+    skos:example "math:assignment-1 math:assignedStalk math:stalk-at-vertex-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     logic:domain math:StalkAssignment ; logic:range math:SheafStalk ;
     rdfs:label "assigned stalk"@x-gmeow-english ;
@@ -12309,6 +12337,8 @@ math:zigzagArrow
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:arrowDirection
+    skos:scopeNote "The value is one of the two direction individuals, forward or backward. It is the datum a zigzag diagram is queried on, so a structure map without it leaves the diagram unclassifiable."@x-gmeow-english ;
+    skos:example "math:zigzag-map-1 math:arrowDirection math:backwardArrow ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "arrow direction"@x-gmeow-english ;
     skos:definition "Relates a math:zigzagArrow structure map to the math:ArrowDirection it carries — math:forwardArrow or math:backwardArrow. Domain a math:zigzagArrow value, range math:ArrowDirection (stated in prose). It records the arrow's forward/backward sense, the datum a math:ZigzagDiagram is queried on to confirm it is genuinely bidirectional; a diagram whose arrows are all math:forwardArrow is degenerate (math:DegenerateZigzagDiagram)."@x-gmeow-english ;
@@ -12381,6 +12411,8 @@ math:hasGrading
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:cliffordInvolution
+    skos:scopeNote "The edge names one supported involution of a Clifford algebra, such as reversion, grade involution or Clifford conjugation. Which of these an operation uses must be named, never assumed."@x-gmeow-english ;
+    skos:example "math:clifford-algebra-1 math:cliffordInvolution math:reversion-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Clifford involution"@x-gmeow-english ;
     skos:definition "Relates a Clifford algebra to a supported involution such as reversion, grade involution, or Clifford conjugation."@x-gmeow-english ;
@@ -12498,6 +12530,8 @@ math:splitJoinVerified
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:baseAlgebra
+    skos:scopeNote "The edge points from an extension to the lower-generator algebra it embeds. It is a structural embedding link and does not assert that the two algebras share a signature or a basis."@x-gmeow-english ;
+    skos:example "math:clifford-extension-1 math:baseAlgebra math:clifford-algebra-2 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "base algebra"@x-gmeow-english ;
     skos:definition "Relates a Clifford extension to the lower-generator Clifford algebra being embedded."@x-gmeow-english ;

@@ -26865,3 +26865,139 @@ msgstr "该图即为模型的架构。该边指明图所描述其前向计算的
 msgctxt "https://blackcatinformatics.ca/math/architectureOf|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:forward-graph-1 math:architectureOf math:model-1 ."
 msgstr "math:forward-graph-1 math:architectureOf math:model-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/arrowDirection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is one of the two direction individuals, forward or backward. It is the datum a zigzag diagram is queried on, so a structure map without it leaves the diagram unclassifiable."
+msgstr "取值为两个方向个体之一，即前向或后向。它是查询之字形图时所依据的数据，缺少它的结构映射会使该图无法分类。"
+
+msgctxt "https://blackcatinformatics.ca/math/arrowDirection|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:zigzag-map-1 math:arrowDirection math:backwardArrow ."
+msgstr "math:zigzag-map-1 math:arrowDirection math:backwardArrow ."
+
+msgctxt "https://blackcatinformatics.ca/math/assignedStalk|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the one stalk at which a stalk assignment records its section value. It names the location and carries no value, so the value stays on the assignment."
+msgstr "该边指明某个茎赋值记录其截面取值所在的唯一茎。它只指明位置而不携带取值，取值仍保留在该赋值上。"
+
+msgctxt "https://blackcatinformatics.ca/math/assignedStalk|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:assignment-1 math:assignedStalk math:stalk-at-vertex-1 ."
+msgstr "math:assignment-1 math:assignedStalk math:stalk-at-vertex-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/baseAlgebra|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge points from an extension to the lower-generator algebra it embeds. It is a structural embedding link and does not assert that the two algebras share a signature or a basis."
+msgstr "该边由扩张指向它所嵌入的较少生成元的代数。它是结构性嵌入链接，并不断言两个代数共享签名或基。"
+
+msgctxt "https://blackcatinformatics.ca/math/baseAlgebra|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:clifford-extension-1 math:baseAlgebra math:clifford-algebra-2 ."
+msgstr "math:clifford-extension-1 math:baseAlgebra math:clifford-algebra-2 ."
+
+msgctxt "https://blackcatinformatics.ca/math/boundaryAtInfinity|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the ideal points a compactification adjoins. A compactification with no boundary is ill-formed, and the boundary is a separate individual, never a literal."
+msgstr "该边指明紧化所添加的理想点。没有边界的紧化不合法，边界是独立的个体，绝不是字面量。"
+
+msgctxt "https://blackcatinformatics.ca/math/boundaryAtInfinity|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:one-point-compactification-1 math:boundaryAtInfinity math:point-at-infinity-1 ."
+msgstr "math:one-point-compactification-1 math:boundaryAtInfinity math:point-at-infinity-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnInterval|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge scopes a declared magnitude bound to one interval. Without it the bound is unlocated, and the boundedness law has no interval over which to hold."
+msgstr "该边把声明的幅度界限定于一个区间。缺少它，界限就没有位置，有界性定律也就没有可成立的区间。"
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnInterval|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:plateau-function-1 math:boundOnInterval math:interval-0-1 ."
+msgstr "math:plateau-function-1 math:boundOnInterval math:interval-0-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnIntervalRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The binary relation individual reflects the bound-on-interval property. It lets a formula state that a function’s bound holds on an interval, and it adds no second source for the property."
+msgstr "二元关系个体是区间界限属性的反映。它使公式可以陈述函数的界限在某区间上成立，且不为该属性引入第二来源。"
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnIntervalRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:boundOnIntervalRel a logic:Type ."
+msgstr "math:boundOnIntervalRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/boundVector|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the composite vector an unbinding recovers an operand from. The bound vector is part of the unbinding’s frame, so an unbinding without it is ill-formed."
+msgstr "该边指明解绑所从中恢复操作数的复合向量。被绑定向量是解绑框架的一部分，缺少它的解绑不合法。"
+
+msgctxt "https://blackcatinformatics.ca/math/boundVector|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:unbinding-1 math:boundVector math:composite-vector-1 ."
+msgstr "math:unbinding-1 math:boundVector math:composite-vector-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/calibrationEvidence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the persistence lifetime whose length produced a calibrated credence. It carries the evidence only, and the credence itself stays on the calibration record."
+msgstr "该边指明其长度产生了校准可信度的持续寿命。它只承载证据，可信度本身仍保留在校准记录上。"
+
+msgctxt "https://blackcatinformatics.ca/math/calibrationEvidence|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:calibration-1 math:calibrationEvidence math:lifetime-1 ."
+msgstr "math:calibration-1 math:calibrationEvidence math:lifetime-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/cancellingPairRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The binary relation individual reflects a derived pairing of two intermediate cells whose incidence-sign products are opposite. It is derived by the boundary law and mints no stored property."
+msgstr "二元关系个体反映由两个中间胞腔构成的派生配对，其关联符号之积相反。它由边界定律推导，不新增任何存储属性。"
+
+msgctxt "https://blackcatinformatics.ca/math/cancellingPairRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:cancellingPairRel a logic:Type ."
+msgstr "math:cancellingPairRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/capacityBound|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is an exact rational, a numerator and a denominator, and never a decimal, so the capacity reproduces bit for bit. A decimal approximation is not a substitute."
+msgstr "取值为精确有理数，即分子与分母，绝不是小数，因此容量可逐位复现。小数近似不能替代它。"
+
+msgctxt "https://blackcatinformatics.ca/math/capacityBound|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:capacity-1 math:capacityBound math:rational-512-1 ."
+msgstr "math:capacity-1 math:capacityBound math:rational-512-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/cellDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value is the natural-number grade of a cell: 0 for a vertex, 1 for an edge, 2 for a face. It is the only carrier of grade, so no second grade property exists."
+msgstr "取值为胞腔的自然数阶：顶点为 0，边为 1，面为 2。它是阶的唯一载体，因此不存在第二个阶属性。"
+
+msgctxt "https://blackcatinformatics.ca/math/cellDimension|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:edge-1 math:cellDimension math:natural-1 ."
+msgstr "math:edge-1 math:cellDimension math:natural-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/centeringPolicy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Every principal component analysis names exactly one policy, because the covariance it decomposes depends on whether and how the data were centered. Two analyses with different policies are not comparable."
+msgstr "每个主成分分析恰好指明一种策略，因为其所分解的协方差取决于数据是否以及如何中心化。策略不同的两个分析不可比较。"
+
+msgctxt "https://blackcatinformatics.ca/math/centeringPolicy|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:pca-run-1 math:centeringPolicy math:mean-centering-1 ."
+msgstr "math:pca-run-1 math:centeringPolicy math:mean-centering-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/chainDifferenceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The ternary relation individual reflects subtraction in the abelian chain group. The subtraction is derived arithmetic, so the relation mints no property and stores no difference."
+msgstr "三元关系个体反映阿贝尔链群中的减法。该减法是派生的算术运算，因此该关系不新增属性，也不存储差值。"
+
+msgctxt "https://blackcatinformatics.ca/math/chainDifferenceRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:chainDifferenceRel a logic:Type ."
+msgstr "math:chainDifferenceRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/chartDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the region a chart covers: an open subset, or the whole manifold for a global chart. A chart that names none is ill-formed."
+msgstr "该边指明坐标卡所覆盖的区域：开子集，或全局坐标卡的整个流形。不指明区域的坐标卡不合法。"
+
+msgctxt "https://blackcatinformatics.ca/math/chartDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:chart-1 math:chartDomain math:open-set-1 ."
+msgstr "math:chart-1 math:chartDomain math:open-set-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/cliffordInvolution|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names one supported involution of a Clifford algebra, such as reversion, grade involution or Clifford conjugation. Which of these an operation uses must be named, never assumed."
+msgstr "该边指明克利福德代数所支持的一种对合，例如反转、阶对合或克利福德共轭。运算使用哪一种必须明确指明，不可默认。"
+
+msgctxt "https://blackcatinformatics.ca/math/cliffordInvolution|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:clifford-algebra-1 math:cliffordInvolution math:reversion-1 ."
+msgstr "math:clifford-algebra-1 math:cliffordInvolution math:reversion-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/closedSetRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The unary relation individual reflects closed-set membership. It lets the regularity and normality laws say that a set is closed, and it adds no second source for the closed-set type."
+msgstr "一元关系个体反映闭集成员资格。它使正则性与正规性定律能够陈述某集合是闭集，且不为闭集类型引入第二来源。"
+
+msgctxt "https://blackcatinformatics.ca/math/closedSetRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:closedSetRel a logic:Type ."
+msgstr "math:closedSetRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/clusteringRule|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The rule is deterministic and is part of the Mapper construction’s identity. Two constructions that differ only in this rule produce different nerves and are different constructions."
+msgstr "该规则是确定性的，并且是 Mapper 构造身份的一部分。仅在此规则上不同的两个构造会产生不同的神经，因而是不同的构造。"
+
+msgctxt "https://blackcatinformatics.ca/math/clusteringRule|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:mapper-1 math:clusteringRule math:single-linkage-1 ."
+msgstr "math:mapper-1 math:clusteringRule math:single-linkage-1 ."
