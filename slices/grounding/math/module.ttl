@@ -10630,7 +10630,7 @@ math:cancellingPairRel
     skos:definition "The involutive pairing the boundary-square-zero law derives: cancellingPair(b,b′) holds when b and b′ are the two distinct codimension-1 intermediate cells of one codimension-2 diamond (a shared coface c and shared far-face a) whose incidence-sign products are opposite, so their contributions to ∂∘∂ cancel. A binary HiLog relation individual over which the law states the fixed-point-free involution; no first-class asserted property is minted, because the pairing is a derived consequence of the incidence structure, not authored data."@x-gmeow-english .
 
 math:coCancellingPairRel
-    skos:scopeNote "The ternary relation individual reflects the coboundary dual of the cancelling pair. It is derived by the coboundary law and mints no stored property."@x-gmeow-english ;
+    skos:scopeNote "The binary relation individual reflects the coboundary dual of the cancelling pair. It is derived by the coboundary law and mints no stored property."@x-gmeow-english ;
     skos:example "math:coCancellingPairRel a logic:Type ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;

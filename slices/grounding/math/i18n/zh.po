@@ -27004,7 +27004,7 @@ msgstr "math:mapper-1 math:clusteringRule math:single-linkage-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/clusteringThreshold|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The value is the distance at which the single-linkage rule merges points, carried as an exact rational. A decimal would not reproduce the clustering bit for bit, so no decimal is accepted here."
-msgstr "该值是单链接规则合并各点时所用的距离，以精确有理数表示。小数无法逐位复现聚类，因此此处不接受小数。"
+msgstr "该值是单连接规则合并各点时所用的距离，以精确有理数表示。小数无法逐位复现聚类，因此此处不接受小数。"
 
 msgctxt "https://blackcatinformatics.ca/math/clusteringThreshold|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:clustering-rule-1 math:clusteringThreshold math:rational-1-2 ."
@@ -27019,8 +27019,8 @@ msgid "math:commutativeNormalization math:coarserNormalizationThan math:structur
 msgstr "math:commutativeNormalization math:coarserNormalizationThan math:structuralNormalization ."
 
 msgctxt "https://blackcatinformatics.ca/math/coCancellingPairRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The ternary relation individual reflects the coboundary dual of the cancelling pair. It is derived by the coboundary law and mints no stored property."
-msgstr "该关系个体反映抵消对的上边界对偶。它由上边界定律推导，不新增任何存储属性。"
+msgid "The binary relation individual reflects the coboundary dual of the cancelling pair. It is derived by the coboundary law and mints no stored property."
+msgstr "该二元关系个体反映抵消对的上边界对偶。它由上边界定律推导，不新增任何存储属性。"
 
 msgctxt "https://blackcatinformatics.ca/math/coCancellingPairRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:coCancellingPairRel a logic:Type ."
@@ -27036,7 +27036,7 @@ msgstr "math:hodge-decomposition-1 math:coexactComponent math:coexact-part-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/cofaceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The relation is the degree-raising reading of incidence, stated as a binary relation individual. It holds exactly when the cell lies one grade up and its boundary passes through the face, so it adds no second incidence record."
-msgstr "该关系是关联的升阶读法，以二元关系个体表示。当且仅当胞腔高一阶且其边界经过该面时成立，因此不增加第二条关联记录。"
+msgstr "该关系是关联的升次（余面）解读，以二元关系个体表示。当且仅当胞腔高一次且其边界经过该面时成立，因此不增加第二条关联记录。"
 
 msgctxt "https://blackcatinformatics.ca/math/cofaceRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:cofaceRel a logic:Type ."
@@ -27068,7 +27068,7 @@ msgstr "math:one-point-compactification-1 math:compactifyingMap math:embedding-1
 
 msgctxt "https://blackcatinformatics.ca/math/compilesToLogicFormula|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge is present only where the expression has a declared denotation kind of proposition. It names the logic formula the expression lowers to, and a truth-valued expression without it has not been compiled."
-msgstr "仅当表达式声明的指称类型为命题时，该边才存在。它指明该表达式降级为的逻辑公式；缺少它的真值表达式尚未编译。"
+msgstr "仅当表达式声明的指称类别为命题时，该边才存在。它指明该表达式降级为的逻辑公式；缺少它的真值表达式尚未编译。"
 
 msgctxt "https://blackcatinformatics.ca/math/compilesToLogicFormula|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:expression-1 math:compilesToLogicFormula math:formula-1 ."

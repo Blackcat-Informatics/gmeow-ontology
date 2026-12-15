@@ -27012,15 +27012,15 @@ msgstr "math:clustering-rule-1 math:clusteringThreshold math:rational-1-2 ."
 
 msgctxt "https://blackcatinformatics.ca/math/coarserNormalizationThan|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge points from a normalization strength to the strictly finer strength it is layered on top of. It orders the ladder and does not assert that the two strengths coincide on any expression."
-msgstr "L’arête va d’un niveau de normalisation vers le niveau strictement plus fin sur lequel il repose. Elle ordonne l’échelle et n’affirme pas que les deux niveaux coïncident sur une expression quelconque."
+msgstr "L’arête va d’une force de normalisation vers la force strictement plus fine sur lequel il repose. Elle ordonne l’échelle et n’affirme pas que les deux niveaux coïncident sur une expression quelconque."
 
 msgctxt "https://blackcatinformatics.ca/math/coarserNormalizationThan|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:commutativeNormalization math:coarserNormalizationThan math:structuralNormalization ."
 msgstr "math:commutativeNormalization math:coarserNormalizationThan math:structuralNormalization ."
 
 msgctxt "https://blackcatinformatics.ca/math/coCancellingPairRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The ternary relation individual reflects the coboundary dual of the cancelling pair. It is derived by the coboundary law and mints no stored property."
-msgstr "L’individu de relation reflète le dual cobord de la paire annulante. Il est dérivé par la loi du cobord et ne crée aucune propriété stockée."
+msgid "The binary relation individual reflects the coboundary dual of the cancelling pair. It is derived by the coboundary law and mints no stored property."
+msgstr "L’individu de relation binaire reflète le dual cobord de la paire annulante. Il est dérivé par la loi du cobord et ne crée aucune propriété stockée."
 
 msgctxt "https://blackcatinformatics.ca/math/coCancellingPairRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:coCancellingPairRel a logic:Type ."
@@ -27052,7 +27052,7 @@ msgstr "math:collinearRel a logic:Type ."
 
 msgctxt "https://blackcatinformatics.ca/math/commutativeNormalization|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The strength is one rung coarser than structural normalization. Two expressions agree at this strength when a commutative operator’s operands are compared as unordered, so a product in either order is the same here. The commutativity assumption is declared with the strength, never inferred."
-msgstr "Ce niveau est d’un cran plus grossier que la normalisation structurelle. Deux expressions concordent à ce niveau lorsque les opérandes d’un opérateur commutatif sont comparés sans ordre ; un produit dans l’un ou l’autre ordre est donc le même ici. L’hypothèse de commutativité est déclarée avec le niveau, jamais déduite."
+msgstr "Cette force est d’un échelon plus grossière que la normalisation structurelle. Deux expressions concordent à ce niveau lorsque les opérandes d’un opérateur commutatif sont comparés sans ordre ; un produit dans l’un ou l’autre ordre est donc le même ici. L’hypothèse de commutativité est déclarée avec le niveau, jamais déduite."
 
 msgctxt "https://blackcatinformatics.ca/math/commutativeNormalization|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:commutativeNormalization a math:NormalizationStrength ."
@@ -27060,7 +27060,7 @@ msgstr "math:commutativeNormalization a math:NormalizationStrength ."
 
 msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the embedding that takes the original space into the compactified one. The map is a coordinate map when it coordinatizes the space, and it is angle-preserving for a conformal compactification."
-msgstr "L’arête nomme le plongement qui envoie l’espace d’origine dans l’espace compactifié. L’application est une application de coordonnées lorsqu’elle paramètre l’espace, et elle préserve les angles pour une compactification conforme."
+msgstr "L’arête nomme le plongement qui envoie l’espace d’origine dans l’espace compactifié. L’application est une application de coordonnées lorsqu’elle coordonne l’espace, et elle préserve les angles pour une compactification conforme."
 
 msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:one-point-compactification-1 math:compactifyingMap math:embedding-1 ."
@@ -27068,7 +27068,7 @@ msgstr "math:one-point-compactification-1 math:compactifyingMap math:embedding-1
 
 msgctxt "https://blackcatinformatics.ca/math/compilesToLogicFormula|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge is present only where the expression has a declared denotation kind of proposition. It names the logic formula the expression lowers to, and a truth-valued expression without it has not been compiled."
-msgstr "L’arête n’est présente que lorsque l’expression a pour genre de dénotation déclaré une proposition. Elle nomme la formule logique vers laquelle l’expression s’abaisse ; une expression à valeur de vérité sans elle n’a pas été compilée."
+msgstr "L’arête n’est présente que lorsque l’expression a pour type de dénotation déclaré une proposition. Elle nomme la formule logique vers laquelle l’expression s’abaisse ; une expression à valeur de vérité sans elle n’a pas été compilée."
 
 msgctxt "https://blackcatinformatics.ca/math/compilesToLogicFormula|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:expression-1 math:compilesToLogicFormula math:formula-1 ."
