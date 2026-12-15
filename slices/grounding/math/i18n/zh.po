@@ -27717,3 +27717,83 @@ msgstr "该边指明闭形式函数的抽象变量，即 f(x) 中的 x。仅用�
 msgctxt "https://blackcatinformatics.ca/math/formalArgument|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:square-function-1 math:formalArgument math:x-argument-1 ."
 msgstr "math:square-function-1 math:formalArgument math:x-argument-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/formalizes|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The annotation bridges a grounding term to the domain concept it formalizes, so the domain term’s documentation can show the formalization. The domain slice never asserts a math triple for it."
+msgstr "该注释将奠基术语连接到其所形式化的领域概念，使领域术语的文档能呈现这一形式化。领域切片从不为其断言 math 三元组。"
+
+msgctxt "https://blackcatinformatics.ca/math/formalizes|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:integers math:formalizes gmeow:gradeOrdinal ."
+msgstr "math:integers math:formalizes gmeow:gradeOrdinal ."
+
+msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to a formal verification result. It is grounded only by an observation that names it and carries a vantage, so a result stated as unconditional truth without such an observation is rejected."
+msgstr "该约束适用于形式验证结果。它只有经由一个指明该结果并携带观察视角的观察来奠基；未经此类观察而陈述为无条件真理的结果被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."
+msgstr "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual names the direction of a zigzag structure map from the earlier space to the later one. Use it for the inclusion-like maps of an ordinary filtration; a reversed zigzag names the backward arrow instead."
+msgstr "该个体指明由较早空间指向较晚空间的锯齿结构映射的方向。用于普通滤过的类包含式映射；反向锯齿则改为指明后向箭头。"
+
+msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."
+msgstr "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."
+
+msgctxt "https://blackcatinformatics.ca/math/functionParameter|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names a fitted parameter of a closed-form function, one of the constants that fix a particular curve within its family. A parameter is not the abstraction variable, which the formal-argument edge names."
+msgstr "该边指明闭形式函数的一个拟合参数，即在其所属族中确定某一特定曲线的常数之一。参数并非抽象变量，后者由形式参数边指明。"
+
+msgctxt "https://blackcatinformatics.ca/math/functionParameter|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:curve-function-1 math:functionParameter math:param-a ."
+msgstr "math:curve-function-1 math:functionParameter math:param-a ."
+
+msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use a piece when a function follows different rules on different parts of its domain. A piece names exactly one sub-domain and the sub-behaviour that holds on it."
+msgstr "当函数在其定义域的不同部分遵循不同规则时使用分段。一个分段恰好指明一个子定义域及其上成立的子行为。"
+
+msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:piecewise-1 math:hasPiece math:piece-1 ."
+msgstr "math:piecewise-1 math:hasPiece math:piece-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/functionValueRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation holds among a function, a point and a value, and it is used as a formula relation in the analytic laws. It is derived from evaluation, not authored as data."
+msgstr "该关系成立于函数、点与值之间，在解析定律中用作公式关系。它由求值推出，不作为数据录入。"
+
+msgctxt "https://blackcatinformatics.ca/math/functionValueRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:analytic-law-1 logic:relation math:functionValueRel ."
+msgstr "math:analytic-law-1 logic:relation math:functionValueRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/generatesFlow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge runs from a vector field, a Hamiltonian function or a dynamical system to the flow it generates. The flow is the object generated, not the source of it."
+msgstr "该边从向量场、哈密顿函数或动力系统指向其所生成的流。流是被生成的对象，而非其来源。"
+
+msgctxt "https://blackcatinformatics.ca/math/generatesFlow|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:vector-field-1 math:generatesFlow math:flow-1 ."
+msgstr "math:vector-field-1 math:generatesFlow math:flow-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/GramMatrixSymmetryConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to a Gram matrix, and each entry needs a transpose entry with the same value. A missing or mismatched transpose makes the matrix ill-formed, so symmetry is checked rather than assumed."
+msgstr "该约束适用于 Gram 矩阵；每个元素都须有取值相同的转置元素。转置元素缺失或不一致，矩阵即为不良构；对称性经检验而非假定。"
+
+msgctxt "https://blackcatinformatics.ca/math/GramMatrixSymmetryConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter ."
+msgstr "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter ."
+
+msgctxt "https://blackcatinformatics.ca/math/GramPositiveDefiniteConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to a Gram matrix that represents a positive-definite form. The matrix must itself declare positive-definite definiteness, so a positive-definite form cannot be represented by a matrix that does not declare it."
+msgstr "该约束适用于表示正定形式的 Gram 矩阵；矩阵本身须声明正定定性，因此正定形式不能由未声明正定的矩阵表示。"
+
+msgctxt "https://blackcatinformatics.ca/math/GramPositiveDefiniteConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."
+msgstr "math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."
+
+msgctxt "https://blackcatinformatics.ca/math/greaterOrEqualRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation holds between two real numbers and is used as a formula relation in the non-increasing law, not asserted as a property. It is the non-strict converse of the real order."
+msgstr "该关系成立于两个实数之间，在非增定律中用作公式关系，而不作为属性断言。它是实序的非严格逆序。"
+
+msgctxt "https://blackcatinformatics.ca/math/greaterOrEqualRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:non-increasing-law-1 logic:relation math:greaterOrEqualRel ."
+msgstr "math:non-increasing-law-1 logic:relation math:greaterOrEqualRel ."

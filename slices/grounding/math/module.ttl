@@ -1616,6 +1616,8 @@ math:formalArgument
     skos:example "exf:tCurve math:formalArgument exf:xArg ."@x-gmeow-english .
 
 math:functionParameter
+    skos:scopeNote "The edge names a fitted parameter of a closed-form function, one of the constants that fix a particular curve within its family. A parameter is not the abstraction variable, which the formal-argument edge names."@x-gmeow-english ;
+    skos:example "math:curve-function-1 math:functionParameter math:param-a ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "function parameter"@x-gmeow-english ;
@@ -1726,6 +1728,8 @@ math:inverseFunction
 # --- Bridge and enforcement annotation properties --------------------------- #
 
 math:formalizes
+    skos:scopeNote "The annotation bridges a grounding term to the domain concept it formalizes, so the domain term’s documentation can show the formalization. The domain slice never asserts a math triple for it."@x-gmeow-english ;
+    skos:example "math:integers math:formalizes gmeow:gradeOrdinal ."@x-gmeow-english ;
     a logic:AnnotationProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "formalizes"@x-gmeow-english ;
@@ -9727,6 +9731,8 @@ math:PiecewiseFunction
     skos:example "exf:split a math:PiecewiseFunction ; math:hasPiece exf:negPiece , exf:nonnegPiece ."@x-gmeow-english .
 
 math:FunctionPiece
+    skos:scopeNote "Use a piece when a function follows different rules on different parts of its domain. A piece names exactly one sub-domain and the sub-behaviour that holds on it."@x-gmeow-english ;
+    skos:example "math:piecewise-1 math:hasPiece math:piece-1 ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -9944,6 +9950,8 @@ math:hasAnalyticPropertyRel
     skos:definition "The HiLog reflection of math:hasAnalyticProperty as a binary relation individual, so the non-affinity and convexity laws can guard on 'f bears analytic property p' inside a logic:Formula atom, with the property supplied as a logic:termIri constant. Reflects the existing math:hasAnalyticProperty declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:functionValueRel
+    skos:scopeNote "The relation holds among a function, a point and a value, and it is used as a formula relation in the analytic laws. It is derived from evaluation, not authored as data."@x-gmeow-english ;
+    skos:example "math:analytic-law-1 logic:relation math:functionValueRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "functionValue(f, x, v) ⟺ f(x) = v"@x-gmeow-english ;
@@ -9968,6 +9976,8 @@ math:lessOrEqualRel
     skos:definition "The non-strict order relation the non-decreasing and convexity laws quantify over: lessOrEqual(x, y) holds exactly when x does not exceed y in the real order. A binary HiLog relation individual; no first-class asserted property is minted, because the real order is a derived construction, not authored data."@x-gmeow-english .
 
 math:greaterOrEqualRel
+    skos:scopeNote "The relation holds between two real numbers and is used as a formula relation in the non-increasing law, not asserted as a property. It is the non-strict converse of the real order."@x-gmeow-english ;
+    skos:example "math:non-increasing-law-1 logic:relation math:greaterOrEqualRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "greaterOrEqual(x, y) ⟺ x ≥ y"@x-gmeow-english ;
@@ -11380,6 +11390,8 @@ math:ArrowDirection
     gmeow:howToUse "Attach one of its members to a math:zigzagArrow through math:arrowDirection."@x-gmeow-english .
 
 math:forwardArrow
+    skos:scopeNote "The individual names the direction of a zigzag structure map from the earlier space to the later one. Use it for the inclusion-like maps of an ordinary filtration; a reversed zigzag names the backward arrow instead."@x-gmeow-english ;
+    skos:example "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."@x-gmeow-english ;
     a logic:NamedIndividual , math:ArrowDirection ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "forward arrow"@x-gmeow-english ;
@@ -12112,6 +12124,8 @@ math:hamiltonianFunction
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:generatesFlow
+    skos:scopeNote "The edge runs from a vector field, a Hamiltonian function or a dynamical system to the flow it generates. The flow is the object generated, not the source of it."@x-gmeow-english ;
+    skos:example "math:vector-field-1 math:generatesFlow math:flow-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "generates flow"@x-gmeow-english ;
     skos:definition "Relates a vector field, Hamiltonian function, or dynamical system to the flow it generates."@x-gmeow-english ;
@@ -16418,6 +16432,8 @@ math:NormPositiveDefiniteConstraint
 # refute it raises math:NonPositiveDefiniteNorm; the runtime affect-distance
 # builtin trusts this certificate.
 math:GramPositiveDefiniteConstraint
+    skos:scopeNote "The constraint applies to a Gram matrix that represents a positive-definite form. The matrix must itself declare positive-definite definiteness, so a positive-definite form cannot be represented by a matrix that does not declare it."@x-gmeow-english ;
+    skos:example "math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Gram positive-definiteness constraint"@x-gmeow-english ;
@@ -17982,6 +17998,8 @@ math:e8A5 a logic:Formula ; logic:relation logic:termDistinct ;
 # math:AsymmetricGramMatrix. A universally-quantified entry with an existential
 # transpose witness — a raw formula.
 math:GramMatrixSymmetryConstraint
+    skos:scopeNote "The constraint applies to a Gram matrix, and each entry needs a transpose entry with the same value. A missing or mismatched transpose makes the matrix ill-formed, so symmetry is checked rather than assumed."@x-gmeow-english ;
+    skos:example "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "Gram-matrix symmetry constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -18208,6 +18226,8 @@ math:rieA5 a logic:Formula ; logic:relation logic:termDistinct ;
 # inverse-existence math:FormalVerificationResultGroundingConstraint by also
 # requiring the grounding observation to carry a vantage — a raw formula.
 math:FormalVerificationResultVantageGroundingConstraint
+    skos:scopeNote "The constraint applies to a formal verification result. It is grounded only by an observation that names it and carries a vantage, so a result stated as unconditional truth without such an observation is rejected."@x-gmeow-english ;
+    skos:example "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "Formal-verification-result vantage-grounding constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;

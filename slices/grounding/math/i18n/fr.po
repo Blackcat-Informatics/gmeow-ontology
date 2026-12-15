@@ -27717,3 +27717,83 @@ msgstr "L’arête nomme la variable d’abstraction d’une fonction en forme c
 msgctxt "https://blackcatinformatics.ca/math/formalArgument|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:square-function-1 math:formalArgument math:x-argument-1 ."
 msgstr "math:square-function-1 math:formalArgument math:x-argument-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/formalizes|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The annotation bridges a grounding term to the domain concept it formalizes, so the domain term’s documentation can show the formalization. The domain slice never asserts a math triple for it."
+msgstr "L’annotation relie un terme d’ancrage au concept de domaine qu’il formalise, afin que la documentation du terme de domaine puisse faire apparaître la formalisation. La tranche de domaine n’affirme jamais de triplet math pour elle."
+
+msgctxt "https://blackcatinformatics.ca/math/formalizes|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:integers math:formalizes gmeow:gradeOrdinal ."
+msgstr "math:integers math:formalizes gmeow:gradeOrdinal ."
+
+msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to a formal verification result. It is grounded only by an observation that names it and carries a vantage, so a result stated as unconditional truth without such an observation is rejected."
+msgstr "La contrainte s’applique à un résultat de vérification formelle. Celui-ci n’est ancré que par une observation qui le nomme et porte un point de vue ; un résultat énoncé comme vérité inconditionnelle, sans une telle observation, est rejeté."
+
+msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."
+msgstr "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual names the direction of a zigzag structure map from the earlier space to the later one. Use it for the inclusion-like maps of an ordinary filtration; a reversed zigzag names the backward arrow instead."
+msgstr "L’individu nomme le sens d’une application de structure en zigzag allant de l’espace antérieur vers l’espace postérieur. À utiliser pour les applications de type inclusion d’une filtration ordinaire ; un zigzag renversé nomme plutôt la flèche arrière."
+
+msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."
+msgstr "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."
+
+msgctxt "https://blackcatinformatics.ca/math/functionParameter|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names a fitted parameter of a closed-form function, one of the constants that fix a particular curve within its family. A parameter is not the abstraction variable, which the formal-argument edge names."
+msgstr "L’arête nomme un paramètre ajusté d’une fonction en forme close, l’une des constantes qui fixent une courbe particulière dans sa famille. Un paramètre n’est pas la variable d’abstraction, que nomme l’arête d’argument formel."
+
+msgctxt "https://blackcatinformatics.ca/math/functionParameter|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:curve-function-1 math:functionParameter math:param-a ."
+msgstr "math:curve-function-1 math:functionParameter math:param-a ."
+
+msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use a piece when a function follows different rules on different parts of its domain. A piece names exactly one sub-domain and the sub-behaviour that holds on it."
+msgstr "Utiliser un morceau lorsqu’une fonction suit des règles différentes sur des parties différentes de son domaine. Un morceau nomme exactement un sous-domaine et le sous-comportement qui y vaut."
+
+msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:piecewise-1 math:hasPiece math:piece-1 ."
+msgstr "math:piecewise-1 math:hasPiece math:piece-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/functionValueRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation holds among a function, a point and a value, and it is used as a formula relation in the analytic laws. It is derived from evaluation, not authored as data."
+msgstr "La relation porte sur une fonction, un point et une valeur, et sert de relation de formule dans les lois analytiques. Elle se dérive de l’évaluation et n’est pas saisie comme donnée."
+
+msgctxt "https://blackcatinformatics.ca/math/functionValueRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:analytic-law-1 logic:relation math:functionValueRel ."
+msgstr "math:analytic-law-1 logic:relation math:functionValueRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/generatesFlow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge runs from a vector field, a Hamiltonian function or a dynamical system to the flow it generates. The flow is the object generated, not the source of it."
+msgstr "L’arête va d’un champ vectoriel, d’une fonction hamiltonienne ou d’un système dynamique au flot qu’il engendre. Le flot est l’objet engendré, non sa source."
+
+msgctxt "https://blackcatinformatics.ca/math/generatesFlow|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:vector-field-1 math:generatesFlow math:flow-1 ."
+msgstr "math:vector-field-1 math:generatesFlow math:flow-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/GramMatrixSymmetryConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to a Gram matrix, and each entry needs a transpose entry with the same value. A missing or mismatched transpose makes the matrix ill-formed, so symmetry is checked rather than assumed."
+msgstr "La contrainte s’applique à une matrice de Gram ; chaque entrée doit avoir une entrée transposée de même valeur. Une entrée transposée absente ou discordante rend la matrice mal formée : la symétrie est vérifiée, non supposée."
+
+msgctxt "https://blackcatinformatics.ca/math/GramMatrixSymmetryConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter ."
+msgstr "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter ."
+
+msgctxt "https://blackcatinformatics.ca/math/GramPositiveDefiniteConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to a Gram matrix that represents a positive-definite form. The matrix must itself declare positive-definite definiteness, so a positive-definite form cannot be represented by a matrix that does not declare it."
+msgstr "La contrainte s’applique à une matrice de Gram qui représente une forme définie positive ; elle doit elle-même déclarer la définitude définie positive, de sorte qu’une telle forme ne peut être représentée par une matrice qui ne la déclare pas."
+
+msgctxt "https://blackcatinformatics.ca/math/GramPositiveDefiniteConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."
+msgstr "math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."
+
+msgctxt "https://blackcatinformatics.ca/math/greaterOrEqualRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation holds between two real numbers and is used as a formula relation in the non-increasing law, not asserted as a property. It is the non-strict converse of the real order."
+msgstr "La relation porte sur deux réels et sert de relation de formule dans la loi de décroissance, non affirmée comme propriété. C’est la réciproque non stricte de l’ordre réel."
+
+msgctxt "https://blackcatinformatics.ca/math/greaterOrEqualRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:non-increasing-law-1 logic:relation math:greaterOrEqualRel ."
+msgstr "math:non-increasing-law-1 logic:relation math:greaterOrEqualRel ."
