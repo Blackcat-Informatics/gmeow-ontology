@@ -27637,3 +27637,83 @@ msgstr "La loi compare deux étapes d’une même filtration selon l’ordre de 
 msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 , math:stage-2 . math:stage-1 math:filtrationThreshold math:threshold-1 . math:stage-2 math:filtrationThreshold math:threshold-2 ."
 msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 , math:stage-2 . math:stage-1 math:filtrationThreshold math:threshold-1 . math:stage-2 math:filtrationThreshold math:threshold-2 ."
+
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStage|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A stage carries one index form: a threshold for a one-parameter filtration, or a multi-index tuple for a multiparameter one. The stage is not the filtration itself, and it pairs its index with the structure it holds."
+msgstr "Une étape porte une seule forme d’indice : un seuil pour une filtration à un paramètre, ou un tuple multi-indices pour une filtration multiparamétrée. L’étape n’est pas la filtration elle-même, et elle associe son indice à la structure qu’elle porte."
+
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStage|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:filtrationThreshold math:threshold-1 ."
+msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:filtrationThreshold math:threshold-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to each stage structure reached from a filtration, so each must name a set through the topological-carrier edge. It covers the stages of a filtration only, not sets reached by other routes."
+msgstr "La contrainte s’applique à chaque structure d’étape atteinte depuis une filtration : chacune doit nommer un ensemble par l’arête de support topologique. Elle ne couvre que les étapes d’une filtration, non les ensembles atteints par d’autres chemins."
+
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:stageStructure math:complex-1 . math:complex-1 math:topologicalCarrier math:points-1 ."
+msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:stageStructure math:complex-1 . math:complex-1 math:topologicalCarrier math:points-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationThreshold|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge gives the threshold of a one-parameter stage, and such a stage names at most one. A multiparameter stage carries a multi-index tuple instead, so it names no threshold."
+msgstr "L’arête donne le seuil d’une étape à un paramètre, qui en nomme au plus un. Une étape de filtration multiparamétrée porte à la place un tuple multi-indices, et ne nomme donc aucun seuil."
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationThreshold|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:stage-1 math:filtrationThreshold math:threshold-1 ."
+msgstr "math:stage-1 math:filtrationThreshold math:threshold-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/FlagshipScenarioFailureClassConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to a flagship scenario whose failure class lies in the math namespace. Such a scenario must name a subclass of the math conformance failure, not a failure from another slice."
+msgstr "La contrainte s’applique à un scénario phare dont la classe de défaillance relève de l’espace de noms math. Un tel scénario doit nommer une sous-classe de défaut de conformité mathématique, et non une défaillance d’une autre tranche."
+
+msgctxt "https://blackcatinformatics.ca/math/FlagshipScenarioFailureClassConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:flagship-scenario-1 a gmeow:FlagshipScenario ; gmeow:enforcesFailureClass math:DimensionMismatch ."
+msgstr "gmeow:flagship-scenario-1 a gmeow:FlagshipScenario ; gmeow:enforcesFailureClass math:DimensionMismatch ."
+
+msgctxt "https://blackcatinformatics.ca/math/Flow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is for the family of transformations that a vector field or dynamical system generates over its parameter. The field that generates a flow is a separate object, not the flow itself."
+msgstr "La classe désigne la famille de transformations qu’un champ de vecteurs ou un système dynamique engendre selon son paramètre. Le champ qui engendre un flot est un objet distinct, non le flot lui-même."
+
+msgctxt "https://blackcatinformatics.ca/math/Flow|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:flow-1 a math:Flow ."
+msgstr "math:flow-1 a math:Flow ."
+
+msgctxt "https://blackcatinformatics.ca/math/forceDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use this individual as the dimension of a quantity measured in newtons. Its three exponent cells are the only record of its base dimensions, so the individual must be linked to them rather than inferred from its label."
+msgstr "Utiliser cet individu comme dimension d’une grandeur mesurée en newtons. Ses trois cellules d’exposant sont le seul enregistrement de ses dimensions de base ; l’individu doit donc leur être lié, non déduit de son libellé."
+
+msgctxt "https://blackcatinformatics.ca/math/forceDimension|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:newton-force-1 math:hasDimension math:forceDimension ."
+msgstr "math:newton-force-1 math:hasDimension math:forceDimension ."
+
+msgctxt "https://blackcatinformatics.ca/math/forceLengthExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The cell is one of the three base exponent cells of the force dimension, one per base dimension. A single cell does not name a dimension, so the vector is complete only with the mass and time cells as well."
+msgstr "La cellule est l’une des trois cellules d’exposant de base de la dimension de force, une par dimension de base. Une cellule isolée ne nomme aucune dimension ; le vecteur n’est complet qu’avec les cellules de masse et de temps."
+
+msgctxt "https://blackcatinformatics.ca/math/forceLengthExponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:forceDimension math:baseDimensionExponent math:forceLengthExponent ."
+msgstr "math:forceDimension math:baseDimensionExponent math:forceLengthExponent ."
+
+msgctxt "https://blackcatinformatics.ca/math/forceMassExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "This cell records the exponent of mass in the force dimension. It is one of the three base exponent cells that together give the dimension its vector."
+msgstr "Cette cellule enregistre l’exposant de la masse dans la dimension de force. C’est l’une des trois cellules d’exposant de base qui donnent ensemble à la dimension son vecteur."
+
+msgctxt "https://blackcatinformatics.ca/math/forceMassExponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:forceDimension math:baseDimensionExponent math:forceMassExponent ."
+msgstr "math:forceDimension math:baseDimensionExponent math:forceMassExponent ."
+
+msgctxt "https://blackcatinformatics.ca/math/forceTimeExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "This cell records the exponent of time, minus two, in the force dimension. With the mass and length cells it gives the full vector of the force dimension."
+msgstr "Cette cellule enregistre l’exposant du temps, moins deux, dans la dimension de force. Avec les cellules de masse et de longueur, elle donne le vecteur complet de la dimension de force."
+
+msgctxt "https://blackcatinformatics.ca/math/forceTimeExponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:forceDimension math:baseDimensionExponent math:forceTimeExponent ."
+msgstr "math:forceDimension math:baseDimensionExponent math:forceTimeExponent ."
+
+msgctxt "https://blackcatinformatics.ca/math/formalArgument|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the abstraction variable of a closed-form function, the x in f(x). A closed form that omits it is ill-formed, because its body would have no variable to refer to."
+msgstr "L’arête nomme la variable d’abstraction d’une fonction en forme close, le x de f(x). Une forme close qui l’omet est mal formée, car son corps n’aurait aucune variable à laquelle se référer."
+
+msgctxt "https://blackcatinformatics.ca/math/formalArgument|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:square-function-1 math:formalArgument math:x-argument-1 ."
+msgstr "math:square-function-1 math:formalArgument math:x-argument-1 ."

@@ -27637,3 +27637,83 @@ msgstr "该定律依阈值的次序比较同一滤过的两个阶段。它不关
 msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 , math:stage-2 . math:stage-1 math:filtrationThreshold math:threshold-1 . math:stage-2 math:filtrationThreshold math:threshold-2 ."
 msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 , math:stage-2 . math:stage-1 math:filtrationThreshold math:threshold-1 . math:stage-2 math:filtrationThreshold math:threshold-2 ."
+
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStage|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A stage carries one index form: a threshold for a one-parameter filtration, or a multi-index tuple for a multiparameter one. The stage is not the filtration itself, and it pairs its index with the structure it holds."
+msgstr "阶段只承载一种指标形式：单参数滤过为阈值，多参数滤过为多重指标元组。阶段本身并非滤过，它将其指标与所承载的结构配对。"
+
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStage|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:filtrationThreshold math:threshold-1 ."
+msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:filtrationThreshold math:threshold-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to each stage structure reached from a filtration, so each must name a set through the topological-carrier edge. It covers the stages of a filtration only, not sets reached by other routes."
+msgstr "该约束适用于从滤过出发所到达的每个阶段结构，因此每个结构都须经由拓扑载体边指明一个集合。它仅覆盖滤过的阶段，不覆盖经由其他路径到达的集合。"
+
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:stageStructure math:complex-1 . math:complex-1 math:topologicalCarrier math:points-1 ."
+msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:stageStructure math:complex-1 . math:complex-1 math:topologicalCarrier math:points-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationThreshold|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge gives the threshold of a one-parameter stage, and such a stage names at most one. A multiparameter stage carries a multi-index tuple instead, so it names no threshold."
+msgstr "该边给出单参数阶段的阈值，此类阶段至多指明一个。多参数阶段改为承载多重指标元组，因而不指明阈值。"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationThreshold|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:stage-1 math:filtrationThreshold math:threshold-1 ."
+msgstr "math:stage-1 math:filtrationThreshold math:threshold-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/FlagshipScenarioFailureClassConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to a flagship scenario whose failure class lies in the math namespace. Such a scenario must name a subclass of the math conformance failure, not a failure from another slice."
+msgstr "该约束适用于其失败类位于 math 命名空间的旗舰场景。此类场景必须指明数学规范违例的子类，而不能指明其他切片中的失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/FlagshipScenarioFailureClassConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:flagship-scenario-1 a gmeow:FlagshipScenario ; gmeow:enforcesFailureClass math:DimensionMismatch ."
+msgstr "gmeow:flagship-scenario-1 a gmeow:FlagshipScenario ; gmeow:enforcesFailureClass math:DimensionMismatch ."
+
+msgctxt "https://blackcatinformatics.ca/math/Flow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is for the family of transformations that a vector field or dynamical system generates over its parameter. The field that generates a flow is a separate object, not the flow itself."
+msgstr "该类用于向量场或动力系统沿其参数生成的变换族。生成流的场是另一个对象，而非流本身。"
+
+msgctxt "https://blackcatinformatics.ca/math/Flow|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:flow-1 a math:Flow ."
+msgstr "math:flow-1 a math:Flow ."
+
+msgctxt "https://blackcatinformatics.ca/math/forceDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use this individual as the dimension of a quantity measured in newtons. Its three exponent cells are the only record of its base dimensions, so the individual must be linked to them rather than inferred from its label."
+msgstr "将该个体用作以牛顿计量的量的量纲。其三个指数单元是其基本量纲的唯一记录，因此该个体须与之相连，而不能从其标签推出。"
+
+msgctxt "https://blackcatinformatics.ca/math/forceDimension|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:newton-force-1 math:hasDimension math:forceDimension ."
+msgstr "math:newton-force-1 math:hasDimension math:forceDimension ."
+
+msgctxt "https://blackcatinformatics.ca/math/forceLengthExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The cell is one of the three base exponent cells of the force dimension, one per base dimension. A single cell does not name a dimension, so the vector is complete only with the mass and time cells as well."
+msgstr "该单元是力量纲的三个基本指数单元之一，每个基本量纲一个。单个单元并不指明量纲，只有与质量单元和时间单元一起，向量才完整。"
+
+msgctxt "https://blackcatinformatics.ca/math/forceLengthExponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:forceDimension math:baseDimensionExponent math:forceLengthExponent ."
+msgstr "math:forceDimension math:baseDimensionExponent math:forceLengthExponent ."
+
+msgctxt "https://blackcatinformatics.ca/math/forceMassExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "This cell records the exponent of mass in the force dimension. It is one of the three base exponent cells that together give the dimension its vector."
+msgstr "该单元记录力量纲中质量的指数，是共同给出该量纲向量的三个基本指数单元之一。"
+
+msgctxt "https://blackcatinformatics.ca/math/forceMassExponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:forceDimension math:baseDimensionExponent math:forceMassExponent ."
+msgstr "math:forceDimension math:baseDimensionExponent math:forceMassExponent ."
+
+msgctxt "https://blackcatinformatics.ca/math/forceTimeExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "This cell records the exponent of time, minus two, in the force dimension. With the mass and length cells it gives the full vector of the force dimension."
+msgstr "该单元记录力量纲中时间的指数，即负二。与质量单元和长度单元一起，它给出力量纲的完整向量。"
+
+msgctxt "https://blackcatinformatics.ca/math/forceTimeExponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:forceDimension math:baseDimensionExponent math:forceTimeExponent ."
+msgstr "math:forceDimension math:baseDimensionExponent math:forceTimeExponent ."
+
+msgctxt "https://blackcatinformatics.ca/math/formalArgument|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The edge names the abstraction variable of a closed-form function, the x in f(x). A closed form that omits it is ill-formed, because its body would have no variable to refer to."
+msgstr "该边指明闭形式函数的抽象变量，即 f(x) 中的 x。省略该变量的闭形式是不良构的，因为其函数体将无变量可指。"
+
+msgctxt "https://blackcatinformatics.ca/math/formalArgument|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:square-function-1 math:formalArgument math:x-argument-1 ."
+msgstr "math:square-function-1 math:formalArgument math:x-argument-1 ."

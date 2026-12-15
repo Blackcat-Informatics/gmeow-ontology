@@ -1603,6 +1603,8 @@ math:definingExpression
     skos:example "exf:tCurve math:definingExpression exf:tBody ."@x-gmeow-english .
 
 math:formalArgument
+    skos:scopeNote "The edge names the abstraction variable of a closed-form function, the x in f(x). A closed form that omits it is ill-formed, because its body would have no variable to refer to."@x-gmeow-english ;
+    skos:example "math:square-function-1 math:formalArgument math:x-argument-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "formal argument"@x-gmeow-english ;
@@ -3032,6 +3034,8 @@ math:dimensionless
 # string stays a computed projection, never authored here).
 
 math:forceDimension
+    skos:scopeNote "Use this individual as the dimension of a quantity measured in newtons. Its three exponent cells are the only record of its base dimensions, so the individual must be linked to them rather than inferred from its label."@x-gmeow-english ;
+    skos:example "math:newton-force-1 math:hasDimension math:forceDimension ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DerivedDimension ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "force dimension (M¹L¹T⁻²)"@x-gmeow-english ;
@@ -3039,6 +3043,8 @@ math:forceDimension
     math:baseDimensionExponent math:forceMassExponent , math:forceLengthExponent , math:forceTimeExponent .
 
 math:forceMassExponent
+    skos:scopeNote "This cell records the exponent of mass in the force dimension. It is one of the three base exponent cells that together give the dimension its vector."@x-gmeow-english ;
+    skos:example "math:forceDimension math:baseDimensionExponent math:forceMassExponent ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DimensionExponent ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "force: mass exponent 1 (M¹)"@x-gmeow-english ;
@@ -3047,6 +3053,8 @@ math:forceMassExponent
     math:exponentNumerator 1 ; math:exponentDenominator 1 .
 
 math:forceLengthExponent
+    skos:scopeNote "The cell is one of the three base exponent cells of the force dimension, one per base dimension. A single cell does not name a dimension, so the vector is complete only with the mass and time cells as well."@x-gmeow-english ;
+    skos:example "math:forceDimension math:baseDimensionExponent math:forceLengthExponent ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DimensionExponent ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "force: length exponent 1 (L¹)"@x-gmeow-english ;
@@ -3055,6 +3063,8 @@ math:forceLengthExponent
     math:exponentNumerator 1 ; math:exponentDenominator 1 .
 
 math:forceTimeExponent
+    skos:scopeNote "This cell records the exponent of time, minus two, in the force dimension. With the mass and length cells it gives the full vector of the force dimension."@x-gmeow-english ;
+    skos:example "math:forceDimension math:baseDimensionExponent math:forceTimeExponent ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DimensionExponent ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "force: time exponent −2 (T⁻²)"@x-gmeow-english ;
@@ -7305,6 +7315,8 @@ math:Filtration
     gmeow:enforcesFailureClass math:UnderspecifiedFiltration .
 
 math:FiltrationStage
+    skos:scopeNote "A stage carries one index form: a threshold for a one-parameter filtration, or a multi-index tuple for a multiparameter one. The stage is not the filtration itself, and it pairs its index with the structure it holds."@x-gmeow-english ;
+    skos:example "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:filtrationThreshold math:threshold-1 ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7410,6 +7422,8 @@ math:hasFiltrationStage
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:filtrationThreshold
+    skos:scopeNote "The edge gives the threshold of a one-parameter stage, and such a stage names at most one. A multiparameter stage carries a multi-index tuple instead, so it names no threshold."@x-gmeow-english ;
+    skos:example "math:stage-1 math:filtrationThreshold math:threshold-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "filtration threshold"@x-gmeow-english ;
@@ -7557,6 +7571,8 @@ math:filtrationMonotonicityCons a logic:Formula ; logic:relation math:subsetOf ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "X" ] , [ logic:termIndex 1 ; logic:termVariable "Y" ] .
 
 math:FiltrationStageCarrierConstraint
+    skos:scopeNote "The constraint applies to each stage structure reached from a filtration, so each must name a set through the topological-carrier edge. It covers the stages of a filtration only, not sets reached by other routes."@x-gmeow-english ;
+    skos:example "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:stageStructure math:complex-1 . math:complex-1 math:topologicalCarrier math:points-1 ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "filtration stage carrier constraint"@x-gmeow-english ;
@@ -11187,6 +11203,8 @@ math:VectorField
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:Flow
+    skos:scopeNote "The class is for the family of transformations that a vector field or dynamical system generates over its parameter. The field that generates a flow is a separate object, not the flow itself."@x-gmeow-english ;
+    skos:example "math:flow-1 a math:Flow ."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Flow"@x-gmeow-english ;
@@ -16672,6 +16690,8 @@ math:FormalVerificationResultGroundingConstraint
 # scenario's failure class reach EVERY slice's root at once — mutually unsatisfiable on
 # the union graph — so each slice validates exactly the failure classes it owns.
 math:FlagshipScenarioFailureClassConstraint
+    skos:scopeNote "The constraint applies to a flagship scenario whose failure class lies in the math namespace. Such a scenario must name a subclass of the math conformance failure, not a failure from another slice."@x-gmeow-english ;
+    skos:example "gmeow:flagship-scenario-1 a gmeow:FlagshipScenario ; gmeow:enforcesFailureClass math:DimensionMismatch ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "Flagship scenario failure-range constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
