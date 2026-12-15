@@ -1604,7 +1604,6 @@ math:definingExpression
 
 math:formalArgument
     skos:scopeNote "The edge names the abstraction variable of a closed-form function, the x in f(x). Use it only on a closed-form function, and the variable it names must appear as a variable leaf of the defining expression."@x-gmeow-english ;
-    skos:example "math:square-function-1 math:formalArgument math:x-argument-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "formal argument"@x-gmeow-english ;
@@ -1617,7 +1616,6 @@ math:formalArgument
 
 math:functionParameter
     skos:scopeNote "The edge names a fitted parameter of a closed-form function, one of the constants that fix a particular curve within its family. A parameter is not the abstraction variable, which the formal-argument edge names."@x-gmeow-english ;
-    skos:example "math:curve-function-1 math:functionParameter math:param-a ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "function parameter"@x-gmeow-english ;
@@ -4052,7 +4050,6 @@ math:semanticNormalization
 
 math:coarserNormalizationThan
     skos:scopeNote "The edge points from a normalization strength to the strictly finer strength it is layered on top of. It orders the ladder and does not assert that the two strengths coincide on any expression."@x-gmeow-english ;
-    skos:example "math:commutativeNormalization math:coarserNormalizationThan math:structuralNormalization ."@x-gmeow-english ;
     a logic:ObjectProperty , logic:transitiveProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "coarser normalization than"@x-gmeow-english ;
@@ -6192,7 +6189,6 @@ math:Compactification
 
 math:ConformalCompactification
     skos:scopeNote "A conformal compactification is a compactification whose compactifying map preserves angles. It always carries a conformal factor, so the rescaled metric is defined on the compactified space."@x-gmeow-english ;
-    skos:example "math:penrose-compactification-1 a math:ConformalCompactification ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:Compactification ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -6241,7 +6237,6 @@ math:originalSpace
 
 math:compactifyingMap
     skos:scopeNote "The edge names the embedding that takes the original space into the compactified one. The map is a coordinate map when it coordinatizes the space, and it is angle-preserving for a conformal compactification."@x-gmeow-english ;
-    skos:example "math:one-point-compactification-1 math:compactifyingMap math:embedding-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "compactifying map"@x-gmeow-english ;
@@ -6265,7 +6260,6 @@ math:compactifiedSpace
 
 math:boundaryAtInfinity
     skos:scopeNote "The edge names the ideal points a compactification adjoins. A compactification with no boundary is ill-formed, and the boundary is a separate individual, never a literal."@x-gmeow-english ;
-    skos:example "math:one-point-compactification-1 math:boundaryAtInfinity math:point-at-infinity-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "boundary at infinity"@x-gmeow-english ;
@@ -6278,7 +6272,6 @@ math:boundaryAtInfinity
 
 math:conformalFactor
     skos:scopeNote "The edge names the conformal rescaling factor of a conformal compactification. The factor is a positive function, and the rescaled metric is defined from it, so the edge names the function and does not store the metric."@x-gmeow-english ;
-    skos:example "math:conformal-compactification-1 math:conformalFactor math:omega-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "conformal factor"@x-gmeow-english ;
@@ -7369,7 +7362,6 @@ math:Filtration
 
 math:FiltrationStage
     skos:scopeNote "A stage carries one index form: a threshold for a one-parameter filtration, or a multi-index tuple for a multiparameter one. The stage is not the filtration itself, and it pairs its index with the structure it holds."@x-gmeow-english ;
-    skos:example "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:filtrationThreshold math:threshold-1 ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -9799,7 +9791,6 @@ math:PiecewiseFunction
 
 math:FunctionPiece
     skos:scopeNote "Use a piece when a function follows different rules on different parts of its domain. A piece names exactly one sub-domain and the sub-behaviour that holds on it."@x-gmeow-english ;
-    skos:example "math:piecewise-1 math:hasPiece math:piece-1 ."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -9985,7 +9976,6 @@ math:hasBound
 
 math:boundOnInterval
     skos:scopeNote "The edge scopes a declared magnitude bound to one interval. Without it the bound is unlocated, and the boundedness law has no interval over which to hold."@x-gmeow-english ;
-    skos:example "math:plateau-function-1 math:boundOnInterval math:interval-0-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "bound on interval"@x-gmeow-english ;

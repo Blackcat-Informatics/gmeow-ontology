@@ -26894,17 +26894,9 @@ msgctxt "https://blackcatinformatics.ca/math/boundaryAtInfinity|http://www.w3.or
 msgid "The edge names the ideal points a compactification adjoins. A compactification with no boundary is ill-formed, and the boundary is a separate individual, never a literal."
 msgstr "L’arête nomme les points idéaux qu’une compactification adjoint. Une compactification sans bord est mal formée, et le bord est un individu distinct, jamais un littéral."
 
-msgctxt "https://blackcatinformatics.ca/math/boundaryAtInfinity|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:one-point-compactification-1 math:boundaryAtInfinity math:point-at-infinity-1 ."
-msgstr "math:one-point-compactification-1 math:boundaryAtInfinity math:point-at-infinity-1 ."
-
 msgctxt "https://blackcatinformatics.ca/math/boundOnInterval|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge scopes a declared magnitude bound to one interval. Without it the bound is unlocated, and the boundedness law has no interval over which to hold."
 msgstr "L’arête restreint une borne de grandeur déclarée à un intervalle. Sans elle la borne n’est pas située, et la loi de bornitude n’a aucun intervalle sur lequel s’appliquer."
-
-msgctxt "https://blackcatinformatics.ca/math/boundOnInterval|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:plateau-function-1 math:boundOnInterval math:interval-0-1 ."
-msgstr "math:plateau-function-1 math:boundOnInterval math:interval-0-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/boundOnIntervalRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The binary relation individual reflects the bound-on-interval property. It lets a formula state that a function’s bound holds on an interval, and it adds no second source for the property."
@@ -27014,10 +27006,6 @@ msgctxt "https://blackcatinformatics.ca/math/coarserNormalizationThan|http://www
 msgid "The edge points from a normalization strength to the strictly finer strength it is layered on top of. It orders the ladder and does not assert that the two strengths coincide on any expression."
 msgstr "L’arête va d’une force de normalisation vers la force strictement plus fine sur laquelle elle repose. Elle ordonne l’échelle et n’affirme pas que les deux forces coïncident sur une expression quelconque."
 
-msgctxt "https://blackcatinformatics.ca/math/coarserNormalizationThan|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:commutativeNormalization math:coarserNormalizationThan math:structuralNormalization ."
-msgstr "math:commutativeNormalization math:coarserNormalizationThan math:structuralNormalization ."
-
 msgctxt "https://blackcatinformatics.ca/math/coCancellingPairRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The binary relation individual reflects the coboundary dual of the cancelling pair. It is derived by the coboundary law and mints no stored property."
 msgstr "L’individu de relation binaire reflète le dual cobord de la paire annulante. Il est dérivé par la loi du cobord et ne crée aucune propriété stockée."
@@ -27062,10 +27050,6 @@ msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|http://www.w3.org/
 msgid "The edge names the embedding that takes the original space into the compactified one. The map is a coordinate map when it coordinatizes the space, and it is angle-preserving for a conformal compactification."
 msgstr "L’arête nomme le plongement qui envoie l’espace d’origine dans l’espace compactifié. L’application est une application de coordonnées lorsqu’elle coordonne l’espace, et elle préserve les angles pour une compactification conforme."
 
-msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:one-point-compactification-1 math:compactifyingMap math:embedding-1 ."
-msgstr "math:one-point-compactification-1 math:compactifyingMap math:embedding-1 ."
-
 msgctxt "https://blackcatinformatics.ca/math/compilesToLogicFormula|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge is present only where the expression has a declared denotation kind of proposition. It names the logic formula the expression lowers to, and a truth-valued expression without it has not been compiled."
 msgstr "L’arête n’est présente que lorsque l’expression a pour type de dénotation déclaré une proposition. Elle nomme la formule logique vers laquelle l’expression s’abaisse ; une expression à valeur de vérité sans elle n’a pas été compilée."
@@ -27102,17 +27086,9 @@ msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|http://ww
 msgid "A conformal compactification is a compactification whose compactifying map preserves angles. It always carries a conformal factor, so the rescaled metric is defined on the compactified space."
 msgstr "Une compactification conforme est une compactification dont l’application de compactification préserve les angles. Elle porte toujours un facteur conforme, de sorte que la métrique remise à l’échelle est définie sur l’espace compactifié."
 
-msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:penrose-compactification-1 a math:ConformalCompactification ."
-msgstr "math:penrose-compactification-1 a math:ConformalCompactification ."
-
 msgctxt "https://blackcatinformatics.ca/math/conformalFactor|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the conformal rescaling factor of a conformal compactification. The factor is a positive function, and the rescaled metric is defined from it, so the edge names the function and does not store the metric."
 msgstr "L’arête nomme le facteur de remise à l’échelle conforme d’une compactification conforme. Le facteur est une fonction positive, et la métrique remise à l’échelle en est définie ; l’arête nomme la fonction sans stocker la métrique."
-
-msgctxt "https://blackcatinformatics.ca/math/conformalFactor|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:conformal-compactification-1 math:conformalFactor math:omega-1 ."
-msgstr "math:conformal-compactification-1 math:conformalFactor math:omega-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/conjectureUnderTest|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge links a statement-layer conjecture to the runtime candidate formula that formalizes it for testing. The mathematical object and the logic formula stay separate, and the edge records which candidate is under test."
@@ -27642,10 +27618,6 @@ msgctxt "https://blackcatinformatics.ca/math/FiltrationStage|http://www.w3.org/2
 msgid "A stage carries one index form: a threshold for a one-parameter filtration, or a multi-index tuple for a multiparameter one. The stage is not the filtration itself, and it pairs its index with the structure it holds."
 msgstr "Une étape porte une seule forme d’indice : un seuil pour une filtration à un paramètre, ou un tuple multi-indices pour une filtration multiparamétrique. L’étape n’est pas la filtration elle-même, et elle associe son indice à la structure qu’elle porte."
 
-msgctxt "https://blackcatinformatics.ca/math/FiltrationStage|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:filtrationThreshold math:threshold-1 ."
-msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:filtrationThreshold math:threshold-1 ."
-
 msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The constraint applies to the stage structure of each stage that a one-parameter filtration reaches, and requires the set underlying that structure to be named through the topological-carrier edge. It does not cover the stages of a multiparameter filtration, nor a topological space that is not a stage structure of a filtration."
 msgstr "La contrainte s’applique à la structure de chaque étape qu’atteint une filtration à un paramètre ; elle exige que l’ensemble sous-jacent de cette structure soit désigné par l’arête d’ensemble sous-jacent. Elle ne couvre ni les étapes d’une filtration multiparamétrique, ni un espace topologique qui n’est pas la structure d’une étape de filtration."
@@ -27714,10 +27686,6 @@ msgctxt "https://blackcatinformatics.ca/math/formalArgument|http://www.w3.org/20
 msgid "The edge names the abstraction variable of a closed-form function, the x in f(x). Use it only on a closed-form function, and the variable it names must appear as a variable leaf of the defining expression."
 msgstr "L’arête nomme la variable d’abstraction d’une fonction en forme close, le x de f(x). À utiliser uniquement sur une fonction en forme close, et la variable qu’elle nomme doit figurer comme feuille variable de l’expression définissante."
 
-msgctxt "https://blackcatinformatics.ca/math/formalArgument|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:square-function-1 math:formalArgument math:x-argument-1 ."
-msgstr "math:square-function-1 math:formalArgument math:x-argument-1 ."
-
 msgctxt "https://blackcatinformatics.ca/math/formalizes|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The annotation bridges a grounding term to the domain concept it formalizes, so the domain term’s documentation can show the formalization. The domain slice never asserts a math triple for it."
 msgstr "L’annotation relie un terme d’ancrage au concept de domaine qu’il formalise, afin que la documentation du terme de domaine puisse faire apparaître la formalisation. La tranche de domaine n’affirme jamais de triplet math pour elle."
@@ -27746,17 +27714,9 @@ msgctxt "https://blackcatinformatics.ca/math/functionParameter|http://www.w3.org
 msgid "The edge names a fitted parameter of a closed-form function, one of the constants that fix a particular curve within its family. A parameter is not the abstraction variable, which the formal-argument edge names."
 msgstr "L’arête nomme un paramètre ajusté d’une fonction en forme close, l’une des constantes qui fixent une courbe particulière dans sa famille. Un paramètre n’est pas la variable d’abstraction, que nomme l’arête d’argument formel."
 
-msgctxt "https://blackcatinformatics.ca/math/functionParameter|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:curve-function-1 math:functionParameter math:param-a ."
-msgstr "math:curve-function-1 math:functionParameter math:param-a ."
-
 msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use a piece when a function follows different rules on different parts of its domain. A piece names exactly one sub-domain and the sub-behaviour that holds on it."
 msgstr "Utiliser un morceau lorsqu’une fonction suit des règles différentes sur des parties différentes de son domaine. Un morceau nomme exactement un sous-domaine et le sous-comportement qui y vaut."
-
-msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:piecewise-1 math:hasPiece math:piece-1 ."
-msgstr "math:piecewise-1 math:hasPiece math:piece-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/functionValueRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The relation holds among a function, a point and a value, and it is used as a formula relation in the analytic laws. It is derived from evaluation, not authored as data."

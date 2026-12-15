@@ -26894,17 +26894,9 @@ msgctxt "https://blackcatinformatics.ca/math/boundaryAtInfinity|http://www.w3.or
 msgid "The edge names the ideal points a compactification adjoins. A compactification with no boundary is ill-formed, and the boundary is a separate individual, never a literal."
 msgstr "该边指明紧化所添加的理想点。没有边界的紧化不合法，边界是独立的个体，绝不是字面量。"
 
-msgctxt "https://blackcatinformatics.ca/math/boundaryAtInfinity|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:one-point-compactification-1 math:boundaryAtInfinity math:point-at-infinity-1 ."
-msgstr "math:one-point-compactification-1 math:boundaryAtInfinity math:point-at-infinity-1 ."
-
 msgctxt "https://blackcatinformatics.ca/math/boundOnInterval|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge scopes a declared magnitude bound to one interval. Without it the bound is unlocated, and the boundedness law has no interval over which to hold."
 msgstr "该边把声明的幅度界限定于一个区间。缺少它，界限就没有位置，有界性定律也就没有可成立的区间。"
-
-msgctxt "https://blackcatinformatics.ca/math/boundOnInterval|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:plateau-function-1 math:boundOnInterval math:interval-0-1 ."
-msgstr "math:plateau-function-1 math:boundOnInterval math:interval-0-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/boundOnIntervalRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The binary relation individual reflects the bound-on-interval property. It lets a formula state that a function’s bound holds on an interval, and it adds no second source for the property."
@@ -27014,10 +27006,6 @@ msgctxt "https://blackcatinformatics.ca/math/coarserNormalizationThan|http://www
 msgid "The edge points from a normalization strength to the strictly finer strength it is layered on top of. It orders the ladder and does not assert that the two strengths coincide on any expression."
 msgstr "该边由一个规范化强度指向其所叠加于其上的、严格更细的强度。它为阶梯排序，并不断言两种强度在任何表达式上一致。"
 
-msgctxt "https://blackcatinformatics.ca/math/coarserNormalizationThan|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:commutativeNormalization math:coarserNormalizationThan math:structuralNormalization ."
-msgstr "math:commutativeNormalization math:coarserNormalizationThan math:structuralNormalization ."
-
 msgctxt "https://blackcatinformatics.ca/math/coCancellingPairRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The binary relation individual reflects the coboundary dual of the cancelling pair. It is derived by the coboundary law and mints no stored property."
 msgstr "该二元关系个体反映抵消对的上边界对偶。它由上边界定律推导，不新增任何存储属性。"
@@ -27062,10 +27050,6 @@ msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|http://www.w3.org/
 msgid "The edge names the embedding that takes the original space into the compactified one. The map is a coordinate map when it coordinatizes the space, and it is angle-preserving for a conformal compactification."
 msgstr "该边指明将原空间送入紧化空间的嵌入。当其对空间作坐标化时，该映射为坐标映射；对共形紧化而言，它保持角度。"
 
-msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:one-point-compactification-1 math:compactifyingMap math:embedding-1 ."
-msgstr "math:one-point-compactification-1 math:compactifyingMap math:embedding-1 ."
-
 msgctxt "https://blackcatinformatics.ca/math/compilesToLogicFormula|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge is present only where the expression has a declared denotation kind of proposition. It names the logic formula the expression lowers to, and a truth-valued expression without it has not been compiled."
 msgstr "仅当表达式声明的指称类别为命题时，该边才存在。它指明该表达式降级为的逻辑公式；缺少它的真值表达式尚未编译。"
@@ -27102,17 +27086,9 @@ msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|http://ww
 msgid "A conformal compactification is a compactification whose compactifying map preserves angles. It always carries a conformal factor, so the rescaled metric is defined on the compactified space."
 msgstr "共形紧化是其紧化映射保持角度的紧化。它总是携带一个共形因子，使重标度后的度量在紧化空间上有定义。"
 
-msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:penrose-compactification-1 a math:ConformalCompactification ."
-msgstr "math:penrose-compactification-1 a math:ConformalCompactification ."
-
 msgctxt "https://blackcatinformatics.ca/math/conformalFactor|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the conformal rescaling factor of a conformal compactification. The factor is a positive function, and the rescaled metric is defined from it, so the edge names the function and does not store the metric."
 msgstr "该边指明共形紧化的共形重标度因子。该因子为正函数，重标度后的度量由其定义；该边指明函数，而不存储度量。"
-
-msgctxt "https://blackcatinformatics.ca/math/conformalFactor|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:conformal-compactification-1 math:conformalFactor math:omega-1 ."
-msgstr "math:conformal-compactification-1 math:conformalFactor math:omega-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/conjectureUnderTest|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge links a statement-layer conjecture to the runtime candidate formula that formalizes it for testing. The mathematical object and the logic formula stay separate, and the edge records which candidate is under test."
@@ -27642,10 +27618,6 @@ msgctxt "https://blackcatinformatics.ca/math/FiltrationStage|http://www.w3.org/2
 msgid "A stage carries one index form: a threshold for a one-parameter filtration, or a multi-index tuple for a multiparameter one. The stage is not the filtration itself, and it pairs its index with the structure it holds."
 msgstr "阶段只承载一种指标形式：单参数滤过为阈值，多参数滤过为多重指标元组。阶段本身并非滤过，它将其指标与所承载的结构配对。"
 
-msgctxt "https://blackcatinformatics.ca/math/FiltrationStage|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:filtrationThreshold math:threshold-1 ."
-msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:filtrationThreshold math:threshold-1 ."
-
 msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The constraint applies to the stage structure of each stage that a one-parameter filtration reaches, and requires the set underlying that structure to be named through the topological-carrier edge. It does not cover the stages of a multiparameter filtration, nor a topological space that is not a stage structure of a filtration."
 msgstr "该约束适用于单参数滤过所到达的每个阶段的阶段结构，并要求经由拓扑空间的底集边指明该结构之下的集合。它不覆盖多参数滤过的阶段，也不覆盖并非滤过阶段结构的拓扑空间。"
@@ -27714,10 +27686,6 @@ msgctxt "https://blackcatinformatics.ca/math/formalArgument|http://www.w3.org/20
 msgid "The edge names the abstraction variable of a closed-form function, the x in f(x). Use it only on a closed-form function, and the variable it names must appear as a variable leaf of the defining expression."
 msgstr "该边指明闭形式函数的抽象变量，即 f(x) 中的 x。仅用于闭形式函数，且其所指明的变量须作为定义表达式中的变量叶出现。"
 
-msgctxt "https://blackcatinformatics.ca/math/formalArgument|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:square-function-1 math:formalArgument math:x-argument-1 ."
-msgstr "math:square-function-1 math:formalArgument math:x-argument-1 ."
-
 msgctxt "https://blackcatinformatics.ca/math/formalizes|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The annotation bridges a grounding term to the domain concept it formalizes, so the domain term’s documentation can show the formalization. The domain slice never asserts a math triple for it."
 msgstr "该注释将奠基术语连接到其所形式化的领域概念，使领域术语的文档能呈现这一形式化。领域切片从不为其断言 math 三元组。"
@@ -27746,17 +27714,9 @@ msgctxt "https://blackcatinformatics.ca/math/functionParameter|http://www.w3.org
 msgid "The edge names a fitted parameter of a closed-form function, one of the constants that fix a particular curve within its family. A parameter is not the abstraction variable, which the formal-argument edge names."
 msgstr "该边指明闭形式函数的一个拟合参数，即在其所属族中确定某一特定曲线的常数之一。参数并非抽象变量，后者由形式参数边指明。"
 
-msgctxt "https://blackcatinformatics.ca/math/functionParameter|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:curve-function-1 math:functionParameter math:param-a ."
-msgstr "math:curve-function-1 math:functionParameter math:param-a ."
-
 msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use a piece when a function follows different rules on different parts of its domain. A piece names exactly one sub-domain and the sub-behaviour that holds on it."
 msgstr "当函数在其定义域的不同部分遵循不同规则时使用分段。一个分段恰好指明一个子定义域及其上成立的子行为。"
-
-msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:piecewise-1 math:hasPiece math:piece-1 ."
-msgstr "math:piecewise-1 math:hasPiece math:piece-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/functionValueRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The relation holds among a function, a point and a value, and it is used as a formula relation in the analytic laws. It is derived from evaluation, not authored as data."
