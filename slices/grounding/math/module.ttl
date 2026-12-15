@@ -9069,7 +9069,7 @@ math:roleInTheory
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:externalWarrant
-    skos:scopeNote "Choose it over math:provesStatement when the basis is a citation with no math:proofStep records in the graph, since it attaches to the statement while math:provesStatement attaches to the math:Proof. Do not use it to name a theory, which belongs on math:roleInTheory."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:provesStatement when the basis is a citation with no in-graph math:Proof, since it attaches to the statement while math:provesStatement attaches to the math:Proof. Do not use it to name a theory, which belongs on math:roleInTheory."@x-gmeow-english ;
     skos:example "math:bottleneckStabilityTheorem math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -12201,7 +12201,7 @@ math:FaithfulRepresentation
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:EquivariantMap
-    skos:scopeNote "Choose it over math:Morphism only when the map names its group action through math:equivariantUnder, and keep math:Morphism for a map whose action is left unnamed. Do not type a math:GroupRepresentation as one; a representation is the subject of math:equivariantMap, not a map."@x-gmeow-english ;
+    skos:scopeNote "Choose it over math:Morphism only when the map names its group action through math:equivariantUnder, and keep math:Morphism for a map whose action is left unnamed. Do not type a math:GroupRepresentation as one; a representation is a homomorphism into a general linear group, while math:equivariantMap relates it to the map that commutes with its action."@x-gmeow-english ;
     skos:example "math:equivariant-map-1 a math:EquivariantMap ."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:Morphism ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -17951,7 +17951,7 @@ math:unfDeclTarget a logic:Formula ; logic:relation math:normalizesTo ;
 # judgment call — mirroring how math:RiemannianSignatureConstraint's rieExists idiom
 # conjoins several existence atoms with the property they must jointly satisfy).
 math:FalseStructuralNormalizationClaimConstraint
-    skos:scopeNote "Choose it for a declaration whose strength is math:structuralNormalization, and math:UnattributedNormalizationConstraint for a coarser strength. Do not cite it against a declaration that names no math:normalizationStrength, since its guard then does not match."@x-gmeow-english ;
+    skos:scopeNote "Choose it for a declaration whose strength is math:structuralNormalization, and math:UnattributedNormalizationConstraint for a coarser strength. Do not report this failure for a declaration whose rung is missing, repeated or off the ladder; that case is math:UndeclaredNormalizationStrength."@x-gmeow-english ;
     skos:example "math:normalization-declaration-1 a math:NormalizationDeclaration ; math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey 'k1' . math:target-1 math:structuralKey 'k2' ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "False structural-normalization claim constraint"@x-gmeow-english ;
@@ -18044,7 +18044,7 @@ math:uanPres a logic:Formula ; logic:relation logic:preservationKind ;
 # the guard math:extendedRealValue(?s, this) puts the slot value (this) in object position
 # so the projected twin targets sh:targetObjectsOf math:extendedRealValue.
 math:ExtendedRealValueConstraint
-    skos:scopeNote "Choose it for a slot that carries a sign and may reach math:NegativeInfinity, and math:MeasureTotalMassValueConstraint for a total mass. Do not rely on it to reject a negative total mass, since it accepts finite numeric values of either sign."@x-gmeow-english ;
+    skos:scopeNote "Choose it on a math:extendedRealValue edge, and math:MeasureTotalMassValueConstraint on a math:totalMass edge. Do not place a non-negative total mass on math:extendedRealValue; the mass belongs on math:totalMass, the edge that math:MeasureTotalMassValueConstraint checks."@x-gmeow-english ;
     skos:example "exf:field math:extendedRealValue math:PositiveInfinity ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "Signed extended-real value constraint"@x-gmeow-english ;

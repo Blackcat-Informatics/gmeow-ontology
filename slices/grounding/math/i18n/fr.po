@@ -27487,8 +27487,8 @@ msgid "math:representation-comparison-1 math:equivariantMap math:equivariant-map
 msgstr "math:representation-comparison-1 math:equivariantMap math:equivariant-map-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/EquivariantMap|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose it over math:Morphism only when the map names its group action through math:equivariantUnder, and keep math:Morphism for a map whose action is left unnamed. Do not type a math:GroupRepresentation as one; a representation is the subject of math:equivariantMap, not a map."
-msgstr "Choisissez-la plutôt que math:Morphism seulement lorsque l’application équivariante nomme son action de groupe par math:equivariantUnder, et gardez math:Morphism pour une application dont l’action reste non nommée. Ne typez pas une math:GroupRepresentation ainsi ; une représentation est le sujet de math:equivariantMap, non une application."
+msgid "Choose it over math:Morphism only when the map names its group action through math:equivariantUnder, and keep math:Morphism for a map whose action is left unnamed. Do not type a math:GroupRepresentation as one; a representation is a homomorphism into a general linear group, while math:equivariantMap relates it to the map that commutes with its action."
+msgstr "Choisissez-la plutôt que math:Morphism seulement lorsque l’application équivariante nomme son action de groupe par math:equivariantUnder, et gardez math:Morphism pour une application dont l’action reste non nommée. Ne typez pas une math:GroupRepresentation ainsi ; une représentation est un homomorphisme vers un groupe linéaire général, tandis que math:equivariantMap la relie à l’application qui commute avec son action."
 
 msgctxt "https://blackcatinformatics.ca/math/EquivariantMap|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:equivariant-map-1 a math:EquivariantMap ."
@@ -27535,8 +27535,8 @@ msgid "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 ."
 msgstr "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 ."
 
 msgctxt "https://blackcatinformatics.ca/math/ExtendedRealValueConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose it for a slot that carries a sign and may reach math:NegativeInfinity, and math:MeasureTotalMassValueConstraint for a total mass. Do not rely on it to reject a negative total mass, since it accepts finite numeric values of either sign."
-msgstr "Choisissez-la pour un emplacement qui porte un signe et peut atteindre math:NegativeInfinity, et math:MeasureTotalMassValueConstraint pour une masse totale. Ne comptez pas sur elle pour rejeter une masse totale négative, car elle accepte des valeurs numériques finies de l’un ou l’autre signe."
+msgid "Choose it on a math:extendedRealValue edge, and math:MeasureTotalMassValueConstraint on a math:totalMass edge. Do not place a non-negative total mass on math:extendedRealValue; the mass belongs on math:totalMass, the edge that math:MeasureTotalMassValueConstraint checks."
+msgstr "Choisissez-la sur une arête math:extendedRealValue, et math:MeasureTotalMassValueConstraint sur une arête math:totalMass. Ne placez pas une masse totale non négative sur math:extendedRealValue ; la masse relève de math:totalMass, l’arête que contrôle math:MeasureTotalMassValueConstraint."
 
 msgctxt "https://blackcatinformatics.ca/math/ExtendedRealValueConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "exf:field math:extendedRealValue math:PositiveInfinity ."
@@ -27551,8 +27551,8 @@ msgid "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
 msgstr "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
 
 msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose it over math:provesStatement when the basis is a citation with no math:proofStep records in the graph, since it attaches to the statement while math:provesStatement attaches to the math:Proof. Do not use it to name a theory, which belongs on math:roleInTheory."
-msgstr "Choisissez-la plutôt que math:provesStatement lorsque la base est une citation sans enregistrement math:proofStep dans le graphe, car elle se rattache à l’énoncé tandis que math:provesStatement se rattache à la math:Proof. Ne l’employez pas pour nommer une théorie, ce qui relève de math:roleInTheory."
+msgid "Choose it over math:provesStatement when the basis is a citation with no in-graph math:Proof, since it attaches to the statement while math:provesStatement attaches to the math:Proof. Do not use it to name a theory, which belongs on math:roleInTheory."
+msgstr "Choisissez-la plutôt que math:provesStatement lorsque la base est une citation sans math:Proof dans le graphe, car elle se rattache à l’énoncé tandis que math:provesStatement se rattache à la math:Proof. Ne l’employez pas pour nommer une théorie, ce qui relève de math:roleInTheory."
 
 msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:bottleneckStabilityTheorem math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."
@@ -27560,15 +27560,15 @@ msgstr "math:bottleneckStabilityTheorem math:externalWarrant math:cohenSteinerEd
 
 msgctxt "https://blackcatinformatics.ca/math/FaithfulRepresentation|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Choose it over math:GroupRepresentation only when injectivity is shown by independent evidence, and keep math:GroupRepresentation while injectivity is unproven. Do not use it for a bare math:Homomorphism, since a representation targets linear maps."
-msgstr "Choisissez-la plutôt que math:GroupRepresentation seulement lorsque l’injectivité est établie par un moyen indépendant, et gardez math:GroupRepresentation tant que l’injectivité n’est pas établie. Ne l’employez pas pour un simple math:Homomorphism, car une représentation vise des applications linéaires."
+msgstr "Choisissez-la plutôt que math:GroupRepresentation seulement lorsque l’injectivité est établie par des preuves indépendantes, et gardez math:GroupRepresentation tant que l’injectivité n’est pas établie. Ne l’employez pas pour un simple math:Homomorphism, car une représentation vise des applications linéaires."
 
 msgctxt "https://blackcatinformatics.ca/math/FaithfulRepresentation|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:representation-1 a math:FaithfulRepresentation ."
 msgstr "math:representation-1 a math:FaithfulRepresentation ."
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose it for a declaration whose strength is math:structuralNormalization, and math:UnattributedNormalizationConstraint for a coarser strength. Do not cite it against a declaration that names no math:normalizationStrength, since its guard then does not match."
-msgstr "Choisissez-la pour une déclaration dont la force est math:structuralNormalization, et math:UnattributedNormalizationConstraint pour une force plus grossière. Ne l’invoquez pas contre une déclaration qui ne nomme aucun math:normalizationStrength, car sa garde ne correspond alors pas."
+msgid "Choose it for a declaration whose strength is math:structuralNormalization, and math:UnattributedNormalizationConstraint for a coarser strength. Do not report this failure for a declaration whose rung is missing, repeated or off the ladder; that case is math:UndeclaredNormalizationStrength."
+msgstr "Choisissez-la pour une déclaration dont la force est math:structuralNormalization, et math:UnattributedNormalizationConstraint pour une force plus grossière. Ne signalez pas cet échec pour une déclaration dont le niveau est absent, répété ou hors de l’échelle ; ce cas relève de math:UndeclaredNormalizationStrength."
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:normalization-declaration-1 a math:NormalizationDeclaration ; math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey 'k1' . math:target-1 math:structuralKey 'k2' ."

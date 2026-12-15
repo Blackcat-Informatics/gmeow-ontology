@@ -27487,8 +27487,8 @@ msgid "math:representation-comparison-1 math:equivariantMap math:equivariant-map
 msgstr "math:representation-comparison-1 math:equivariantMap math:equivariant-map-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/EquivariantMap|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose it over math:Morphism only when the map names its group action through math:equivariantUnder, and keep math:Morphism for a map whose action is left unnamed. Do not type a math:GroupRepresentation as one; a representation is the subject of math:equivariantMap, not a map."
-msgstr "只有当等变映射经 math:equivariantUnder 指明其群作用时，才选用本类而非 math:Morphism；作用未指明的映射仍用 math:Morphism。不要把 math:GroupRepresentation 归入此类；表示是 math:equivariantMap 的主语，而非映射。"
+msgid "Choose it over math:Morphism only when the map names its group action through math:equivariantUnder, and keep math:Morphism for a map whose action is left unnamed. Do not type a math:GroupRepresentation as one; a representation is a homomorphism into a general linear group, while math:equivariantMap relates it to the map that commutes with its action."
+msgstr "只有当等变映射经 math:equivariantUnder 指明其群作用时，才选用本类而非 math:Morphism；作用未指明的映射仍用 math:Morphism。不要把 math:GroupRepresentation 归入此类；表示是指向线性群的同态，而 math:equivariantMap 把它关联到与其作用交换的映射。"
 
 msgctxt "https://blackcatinformatics.ca/math/EquivariantMap|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:equivariant-map-1 a math:EquivariantMap ."
@@ -27535,8 +27535,8 @@ msgid "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 ."
 msgstr "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 ."
 
 msgctxt "https://blackcatinformatics.ca/math/ExtendedRealValueConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose it for a slot that carries a sign and may reach math:NegativeInfinity, and math:MeasureTotalMassValueConstraint for a total mass. Do not rely on it to reject a negative total mass, since it accepts finite numeric values of either sign."
-msgstr "用于承载符号且可能取 math:NegativeInfinity 的槽位时用本约束，测度的全质量用 math:MeasureTotalMassValueConstraint。不要依赖它拒绝负的全质量，因为它接受正负两种有限数值。"
+msgid "Choose it on a math:extendedRealValue edge, and math:MeasureTotalMassValueConstraint on a math:totalMass edge. Do not place a non-negative total mass on math:extendedRealValue; the mass belongs on math:totalMass, the edge that math:MeasureTotalMassValueConstraint checks."
+msgstr "用于 math:extendedRealValue 边时选用本约束，用于 math:totalMass 边时选用 math:MeasureTotalMassValueConstraint。不要把非负的全质量放在 math:extendedRealValue 上；全质量属于 math:totalMass，由 math:MeasureTotalMassValueConstraint 检查。"
 
 msgctxt "https://blackcatinformatics.ca/math/ExtendedRealValueConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "exf:field math:extendedRealValue math:PositiveInfinity ."
@@ -27551,8 +27551,8 @@ msgid "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
 msgstr "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
 
 msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose it over math:provesStatement when the basis is a citation with no math:proofStep records in the graph, since it attaches to the statement while math:provesStatement attaches to the math:Proof. Do not use it to name a theory, which belongs on math:roleInTheory."
-msgstr "当依据只是引文、图中没有 math:proofStep 记录时，选用本属性而非 math:provesStatement，因为本属性挂在断言上，而 math:provesStatement 挂在 math:Proof 上。不要用它指明理论，那应放在 math:roleInTheory 上。"
+msgid "Choose it over math:provesStatement when the basis is a citation with no in-graph math:Proof, since it attaches to the statement while math:provesStatement attaches to the math:Proof. Do not use it to name a theory, which belongs on math:roleInTheory."
+msgstr "当依据只是引文、图中没有 math:Proof 时，选用本属性而非 math:provesStatement，因为本属性挂在断言上，而 math:provesStatement 挂在 math:Proof 上。不要用它指明理论，那应放在 math:roleInTheory 上。"
 
 msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:bottleneckStabilityTheorem math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."
@@ -27567,8 +27567,8 @@ msgid "math:representation-1 a math:FaithfulRepresentation ."
 msgstr "math:representation-1 a math:FaithfulRepresentation ."
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose it for a declaration whose strength is math:structuralNormalization, and math:UnattributedNormalizationConstraint for a coarser strength. Do not cite it against a declaration that names no math:normalizationStrength, since its guard then does not match."
-msgstr "声明的强度为 math:structuralNormalization 时用本约束，强度更粗时用 math:UnattributedNormalizationConstraint。不要对未指明 math:normalizationStrength 的声明援引本约束，因为其守卫随之不匹配。"
+msgid "Choose it for a declaration whose strength is math:structuralNormalization, and math:UnattributedNormalizationConstraint for a coarser strength. Do not report this failure for a declaration whose rung is missing, repeated or off the ladder; that case is math:UndeclaredNormalizationStrength."
+msgstr "声明的强度为 math:structuralNormalization 时用本约束，强度更粗时用 math:UnattributedNormalizationConstraint。不要为强度缺失、重复或超出阶梯的声明报告此失败；这类情形属于 math:UndeclaredNormalizationStrength。"
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:normalization-declaration-1 a math:NormalizationDeclaration ; math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey 'k1' . math:target-1 math:structuralKey 'k2' ."
