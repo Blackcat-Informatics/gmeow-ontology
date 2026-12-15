@@ -40,6 +40,7 @@ purrdf-hash.workspace = true
 # The RDF 1.2 kernel: stages exchange an in-memory dataset / bundle and stamp
 # provenance through this crate; the content store backs the pipeline cache.
 purrdf.workspace = true
+purrdf-core.workspace = true
 gmeow-action-cache = { path = "../action-cache" }
 # The native, zero-dependency XSD value space: the snapshot carrier
 # canonicalizes typed-literal lexical forms (`415.0`→`415.0`, `0.90`→`0.9`,

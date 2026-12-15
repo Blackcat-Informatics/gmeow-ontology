@@ -28,7 +28,7 @@
 //! layer's coverage array, and there is no per-layer namespace parameter to get wrong.
 
 use std::collections::BTreeSet;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use gmeow_errors::{Diag, Result};
 
@@ -135,6 +135,10 @@ fn as_literal(rendered: &str) -> Result<String> {
         .ok_or_else(|| fail(format!("literal term missing closing quote: {rendered}")))
 }
 
+pub(crate) fn manifest_file(slice_dir: &Path) -> PathBuf {
+    slice_dir.join("examples/flagship-acceptance.ttl")
+}
+
 /// Cross-check the flagship acceptance manifest of the slice at `slice_dir`, whose
 /// scenarios are typed `gmeow:FlagshipScenario` (the shared, hoisted vocabulary) and whose
 /// coverage set is EXACTLY `canonical`.
@@ -150,7 +154,7 @@ pub fn validate_flagship_manifest(
     slice_dir: &Path,
     canonical: &[&str],
 ) -> Result<Vec<gmeow_logic::flagship::Receipt>> {
-    let manifest_path = slice_dir.join("examples").join("flagship-acceptance.ttl");
+    let manifest_path = manifest_file(slice_dir);
     let competency_path = slice_dir.join("tests").join("competency.ttl");
 
     let manifest = dataset_from_file(&manifest_path)

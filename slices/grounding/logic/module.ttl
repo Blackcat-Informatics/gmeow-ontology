@@ -25235,6 +25235,32 @@ logic:DirectSemanticsServiceBoundary
     skos:example "A malformed role chain retains the original native hierarchy error in the diagnostic."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox .
 
+logic:CanonProofRequestRefusal
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    logic:subClassOf logic:LogicConformanceFailure ;
+    rdfs:label "canon proof request refusal"@x-gmeow-english ;
+    skos:definition "A refusal raised when a caller's premise or goal fails the native canon proof profile, or when a premise targets a source-owned definition or uses its reserved grammar."@x-gmeow-english ;
+    gmeow:useWhen "Use for a refusal issued by logic:CanonProofRequestBoundary."@x-gmeow-english ;
+    gmeow:avoidWhen "Use the evaluation result for an admitted request whose goal remains undecided."@x-gmeow-english ;
+    gmeow:howToUse "Identify the refused premise or goal and retain any original diagnostic cause."@x-gmeow-english ;
+    skos:scopeNote "The refusal applies to admission of the typed proof request before goal evaluation."@x-gmeow-english ;
+    skos:example "The proof request is refused when a caller premise declares a new existential rule."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:CanonProofRequestBoundary
+    a logic:NamedIndividual ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    gmeow:enforcesFailureClass logic:CanonProofRequestRefusal ;
+    rdfs:label "canon proof request boundary"@x-gmeow-english ;
+    skos:definition "The native admission boundary that checks caller premises and a goal against the positive ground binary proof profile and preserves the authenticated canon's authority over its definitions."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify the native checks that admit caller facts for proving a goal over the prepared canon."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading request admission as evidence for the goal."@x-gmeow-english ;
+    gmeow:howToUse "Validate each atom, then reject any premise that targets a source-owned definition or uses reserved definition grammar."@x-gmeow-english ;
+    skos:scopeNote "Admitted atoms have a named subject, an admitted predicate, and a named or literal object."@x-gmeow-english ;
+    skos:example "A goal with a variable object is refused before native goal evaluation."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
 logic:NativeSourceCoverageRefusal
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
