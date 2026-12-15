@@ -1603,7 +1603,7 @@ math:definingExpression
     skos:example "exf:tCurve math:definingExpression exf:tBody ."@x-gmeow-english .
 
 math:formalArgument
-    skos:scopeNote "The edge names the abstraction variable of a closed-form function, the x in f(x). Use it only on a closed-form function, and the variable it names must appear as a variable leaf of the defining expression."@x-gmeow-english ;
+    skos:scopeNote "Choose this edge over math:functionParameter for the variable the function is evaluated over, and put a value fixed once per curve on math:functionParameter. Do not name a variable that a binder inside the body declares, such as an integration variable, because the function is not evaluated over it."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "formal argument"@x-gmeow-english ;
@@ -1615,7 +1615,7 @@ math:formalArgument
     skos:example "exf:tCurve math:formalArgument exf:xArg ."@x-gmeow-english .
 
 math:functionParameter
-    skos:scopeNote "The edge names a fitted parameter of a closed-form function, one of the constants that fix a particular curve within its family. A parameter is not the abstraction variable, which the formal-argument edge names."@x-gmeow-english ;
+    skos:scopeNote "Choose this edge over math:formalArgument for a value that is set once per curve, for example from a fit to data, and that stays the same for every evaluation. Do not attach it to a math:PiecewiseFunction, because the subject must be a function given in closed form, and a piecewise function names pieces instead."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "function parameter"@x-gmeow-english ;
@@ -1726,7 +1726,7 @@ math:inverseFunction
 # --- Bridge and enforcement annotation properties --------------------------- #
 
 math:formalizes
-    skos:scopeNote "The annotation bridges a grounding term to the domain concept it formalizes, so the domain term’s documentation can show the formalization. The domain slice never asserts a math triple for it."@x-gmeow-english ;
+    skos:scopeNote "Choose this annotation over math:definingLaw when the object lives in a domain slice, such as gmeow:gradeOrdinal; choose math:definingLaw when the object is a law formula or a boundary record. Do not use it as the back-reference from a logic:Constraint to the class it checks; that edge is logic:formalizes."@x-gmeow-english ;
     skos:example "math:integers math:formalizes gmeow:gradeOrdinal ."@x-gmeow-english ;
     a logic:AnnotationProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -3037,7 +3037,7 @@ math:dimensionless
 # string stays a computed projection, never authored here).
 
 math:forceDimension
-    skos:scopeNote "Use this individual as the dimension of any quantity of force, whatever its unit. Its three exponent cells are the only record of its base dimensions, so its base exponents are read from those cells, not inferred from its label."@x-gmeow-english ;
+    skos:scopeNote "Choose this individual over math:massDimension when the quantity is a force rather than a mass, as in weight against mass. Do not assign it to an energy or work quantity, whose dimension carries length squared and needs its own derived dimension."@x-gmeow-english ;
     skos:example "math:newton-force-1 math:hasDimension math:forceDimension ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DerivedDimension ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -3046,7 +3046,7 @@ math:forceDimension
     math:baseDimensionExponent math:forceMassExponent , math:forceLengthExponent , math:forceTimeExponent .
 
 math:forceMassExponent
-    skos:scopeNote "Attach this cell only to the force dimension. Another derived dimension that contains mass has its own mass cell."@x-gmeow-english ;
+    skos:scopeNote "Choose this cell over math:massDimension when a statement needs the power that force gives to mass; math:massDimension is only the base the cell raises and carries no power. Do not link this cell from a dimension other than math:forceDimension, such as energy, even where the mass power is also 1; that dimension mints its own cell."@x-gmeow-english ;
     skos:example "math:forceDimension math:baseDimensionExponent math:forceMassExponent ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DimensionExponent ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -3056,7 +3056,7 @@ math:forceMassExponent
     math:exponentNumerator 1 ; math:exponentDenominator 1 .
 
 math:forceLengthExponent
-    skos:scopeNote "The cell is one of the three base exponent cells of the force dimension, one for each of mass, length and time. It records the length exponent, but one cell does not fix the derived dimension, so all three are needed."@x-gmeow-english ;
+    skos:scopeNote "Choose this cell over math:lengthDimension when a statement needs the power that force gives to length; math:lengthDimension is only the base the cell raises and carries no power. Do not link this cell from a dimension other than math:forceDimension, such as velocity L·T⁻¹, even where the length power is also 1; that dimension mints its own cell."@x-gmeow-english ;
     skos:example "math:forceDimension math:baseDimensionExponent math:forceLengthExponent ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DimensionExponent ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -3066,7 +3066,7 @@ math:forceLengthExponent
     math:exponentNumerator 1 ; math:exponentDenominator 1 .
 
 math:forceTimeExponent
-    skos:scopeNote "Attach this cell only to the force dimension. Another derived dimension that contains time has its own time cell."@x-gmeow-english ;
+    skos:scopeNote "Choose this cell over math:timeDimension when a statement needs the power that force gives to time; math:timeDimension is only the base the cell raises and carries no power. Do not link this cell from a dimension other than math:forceDimension, such as energy, even where the time power is also −2; that dimension mints its own cell."@x-gmeow-english ;
     skos:example "math:forceDimension math:baseDimensionExponent math:forceTimeExponent ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DimensionExponent ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7361,7 +7361,7 @@ math:Filtration
     gmeow:enforcesFailureClass math:UnderspecifiedFiltration .
 
 math:FiltrationStage
-    skos:scopeNote "A stage carries one index form: a threshold for a one-parameter filtration, or a multi-index tuple for a multiparameter one. The stage is not the filtration itself, and it pairs its index with the structure it holds."@x-gmeow-english ;
+    skos:scopeNote "Choose this class over math:Filtration when a statement concerns one step of the family, and keep math:Filtration for the family itself. Do not type the stage’s math:TopologicalSpace or its threshold quantity with this class; the stage is a separate node that links to both."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7469,7 +7469,7 @@ math:hasFiltrationStage
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:filtrationThreshold
-    skos:scopeNote "The edge gives the threshold of a one-parameter stage, and such a stage names at most one. A multiparameter stage carries a multi-index tuple instead, so it names no threshold."@x-gmeow-english ;
+    skos:scopeNote "Choose this edge over math:multiIndex when a stage has a single index value rather than a tuple. Do not use it for the birth or death value of a feature; those go on a math:PersistenceLifetime through math:bornAt and math:diesAt."@x-gmeow-english ;
     skos:example "math:stage-1 math:filtrationThreshold math:threshold-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7618,7 +7618,7 @@ math:filtrationMonotonicityCons a logic:Formula ; logic:relation math:subsetOf ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "X" ] , [ logic:termIndex 1 ; logic:termVariable "Y" ] .
 
 math:FiltrationStageCarrierConstraint
-    skos:scopeNote "The constraint applies to the stage structure of each stage that a one-parameter filtration reaches, and requires the set underlying that structure to be named through the topological-carrier edge. It does not cover the stages of a multiparameter filtration, nor a topological space that is not a stage structure of a filtration."@x-gmeow-english ;
+    skos:scopeNote "Choose this constraint over math:StageIndexPresenceConstraint when the missing item is the carrier rather than the index. Do not cite it for carriers that fail to nest as the threshold grows; that ordering is math:filtrationMonotonicityLaw, and this constraint asks only that each carrier exist."@x-gmeow-english ;
     skos:example "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:stageStructure math:complex-1 . math:complex-1 math:topologicalCarrier math:points-1 ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -9790,7 +9790,7 @@ math:PiecewiseFunction
     skos:example "exf:split a math:PiecewiseFunction ; math:hasPiece exf:negPiece , exf:nonnegPiece ."@x-gmeow-english .
 
 math:FunctionPiece
-    skos:scopeNote "Use a piece when a function follows different rules on different parts of its domain. A piece names exactly one sub-domain and the sub-behaviour that holds on it."@x-gmeow-english ;
+    skos:scopeNote "Choose this class over math:PiecewiseFunction for a single case of the split, which carries its own interval and rule; type the whole case split as math:PiecewiseFunction. Do not hang a piece on a math:ClosedFormFunction, because math:hasPiece runs only from a case split."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -9917,7 +9917,7 @@ math:AnalyticProperty
     skos:example "exf:plateau math:hasAnalyticProperty math:boundedness ."@x-gmeow-english .
 
 math:hasAnalyticProperty
-    skos:scopeNote "The property declares that a function or function piece bears a qualitative analytic property. Each property named here carries its defining law or recorded boundary, so a bare flag with neither is not enough."@x-gmeow-english ;
+    skos:scopeNote "Use this property to declare a qualitative property of a function as data, and math:hasAnalyticPropertyRel to guard a law on that declaration. Do not give a numeric bound as its object, because a magnitude bound is a literal carried by math:hasBound."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has analytic property"@x-gmeow-english ;
@@ -9963,7 +9963,7 @@ math:smoothness
     skos:definition "Smoothness (C^∞ / real-analyticity): the function has derivatives of EVERY order. Unlike its siblings math:nonAffinity, math:convexity, and math:boundedness — each backed by a real first-order logic:Formula — smoothness is genuinely SECOND-ORDER: it quantifies over the infinite family of all derivatives, which is not first-order axiomatizable. So it is NOT faked as a first-order law but backed by the honest recorded boundary math:smoothnessBoundary (logic:expressivenessBoundary logic:SecondOrder, logic:preservationKind logic:Unsupported), referenced through math:definingLaw and rdfs:seeAlso. This exercises the explicit expressiveness-boundary arm: a real boundary carried in the loss ledger, never silent prose."@x-gmeow-english .
 
 math:hasBound
-    skos:scopeNote "The property gives the bound on the magnitude of a function or function piece as a finite non-negative number, never a pole. State the interval over which the bound holds with math:boundOnInterval, since a bound without an interval is incomplete."@x-gmeow-english ;
+    skos:scopeNote "Choose this property over math:boundOnInterval when stating the magnitude of the bound, and use math:boundOnInterval for the region where it holds. Do not give an endpoint of the interval as the bound; the endpoints belong to the math:Interval named by math:boundOnInterval, and this value bounds |f|."@x-gmeow-english ;
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has bound"@x-gmeow-english ;
@@ -10006,7 +10006,7 @@ math:hasMonotonicityRel
     skos:definition "The HiLog reflection of math:hasMonotonicity as a binary relation individual, so the monotonicity laws can predicate 'f has monotonicity kind k' inside a logic:Formula atom, with the kind supplied as a logic:termIri constant. Reflects the existing math:hasMonotonicity declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:hasAnalyticPropertyRel
-    skos:scopeNote "The relation is used as a formula relation in the non-affinity and convexity laws, which guard on a function bearing a given analytic property. The property is supplied as a constant, and no data is asserted through the relation itself."@x-gmeow-english ;
+    skos:scopeNote "Choose this relation over math:hasAnalyticProperty only as the relation of a law atom, as in math:convexityLaw; a data triple stating that a function is convex uses math:hasAnalyticProperty. Do not use it to guard on a monotonicity kind such as math:strictlyDecreasing; that guard is math:hasMonotonicityRel."@x-gmeow-english ;
     skos:example "math:convexity-atom-1 logic:relation math:hasAnalyticPropertyRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -10015,7 +10015,7 @@ math:hasAnalyticPropertyRel
     skos:definition "The HiLog reflection of math:hasAnalyticProperty as a binary relation individual, so the non-affinity and convexity laws can guard on 'f bears analytic property p' inside a logic:Formula atom, with the property supplied as a logic:termIri constant. Reflects the existing math:hasAnalyticProperty declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:functionValueRel
-    skos:scopeNote "The relation holds among a function, a point and a value, and it is used as a formula relation in the analytic laws. It is derived from evaluation, not authored as data."@x-gmeow-english ;
+    skos:scopeNote "Choose this relation over math:hasAnalyticPropertyRel when a law quantifies over single outputs, as math:strictMonotonicityLaw does with u and v; math:hasAnalyticPropertyRel only guards on a declared property. Do not swap the point and the value: both are reals, so no type check catches it, and the point is the second argument."@x-gmeow-english ;
     skos:example "math:analytic-law-1 logic:relation math:functionValueRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -10031,7 +10031,7 @@ math:lessThanRel
     skos:definition "The strict order relation the monotonicity laws quantify over: lessThan(x, y) holds exactly when x precedes y in the real order. A binary HiLog relation individual so the laws can compare two domain points inside a logic:Formula atom; no first-class asserted property is minted, because the real order is a derived construction, not authored data."@x-gmeow-english .
 
 math:greaterThanRel
-    skos:scopeNote "The relation holds between two real numbers and is used as a formula relation in the strict monotonicity law, not asserted as a property. It is the strict converse of the real order, so it expresses that a strictly decreasing function reverses the order of its inputs."@x-gmeow-english ;
+    skos:scopeNote "Choose this relation over math:greaterOrEqualRel when a tie must break the law, as in math:strictMonotonicityLaw, where equal values at x < y violate strict decrease. Do not use it to order the points x and y of that law; math:lessThanRel orders them, and this relation compares the values."@x-gmeow-english ;
     skos:example "math:strictly-decreasing-atom-1 logic:relation math:greaterThanRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -10047,7 +10047,7 @@ math:lessOrEqualRel
     skos:definition "The non-strict order relation the non-decreasing and convexity laws quantify over: lessOrEqual(x, y) holds exactly when x does not exceed y in the real order. A binary HiLog relation individual; no first-class asserted property is minted, because the real order is a derived construction, not authored data."@x-gmeow-english .
 
 math:greaterOrEqualRel
-    skos:scopeNote "The relation holds between two real numbers and is used as a formula relation in the non-increasing law, not asserted as a property. It is the non-strict converse of the real order."@x-gmeow-english ;
+    skos:scopeNote "Choose this relation over math:greaterThanRel when equal values still satisfy the law, as in math:monotoneNonIncreaseLaw, where a constant stretch must pass. Do not use it for that law’s premise about the points; math:lessThanRel orders the points, and this relation compares the two function values."@x-gmeow-english ;
     skos:example "math:non-increasing-law-1 logic:relation math:greaterOrEqualRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -11314,7 +11314,7 @@ math:VectorField
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:Flow
-    skos:scopeNote "The class is for the family of transformations that a vector field or dynamical system generates over its parameter. The field that generates a flow is a separate object, not the flow itself."@x-gmeow-english ;
+    skos:scopeNote "Keep this class for a flow whose generator has no math:HamiltonianSystem frame, and choose math:HamiltonianFlow for the flow that such a system names through math:generatesFlow. Do not type the generating field with this class; that object is a math:VectorField."@x-gmeow-english ;
     skos:example "math:flow-1 a math:Flow ."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathematicalObject ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -11330,7 +11330,7 @@ math:SymplecticForm
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:HamiltonianFunction
-    skos:scopeNote "Use the class for a scalar function on a symplectic state space whose symplectic gradient generates a Hamiltonian flow. A function that is not defined on a symplectic state space does not belong here, even if it is a scalar field."@x-gmeow-english ;
+    skos:scopeNote "Choose this class over math:ScalarField for the function a math:HamiltonianSystem names through math:hamiltonianFunction, which that system’s frame requires to be of this class; keep math:ScalarField for a potential or density with no such system. Do not type a Hamiltonian flow with this class, because the flow is a math:HamiltonianFlow."@x-gmeow-english ;
     skos:example "math:pendulum-energy-1 a math:HamiltonianFunction ."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:ScalarField ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -11339,7 +11339,7 @@ math:HamiltonianFunction
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:HamiltonianFlow
-    skos:scopeNote "Use the class for a flow that is generated by a Hamiltonian function through a declared symplectic form. A flow with no Hamiltonian function and symplectic form behind it stays a plain flow."@x-gmeow-english ;
+    skos:scopeNote "Choose this class over math:Flow for the flow that a math:HamiltonianSystem names through math:generatesFlow; the system’s frame requires its generated flow to be of this class. Do not type the Hamiltonian function with this class, because it is a scalar field, and the flow it produces is the member of this class."@x-gmeow-english ;
     skos:example "math:pendulum-flow-1 a math:HamiltonianFlow ."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:Flow ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -11495,7 +11495,7 @@ math:ArrowDirection
     gmeow:howToUse "Attach one of its members to a math:zigzagArrow through math:arrowDirection."@x-gmeow-english .
 
 math:forwardArrow
-    skos:scopeNote "The individual names the direction of a zigzag arrow that points from the earlier space to the later one. A single map that points from the later space back to the earlier one names the backward arrow instead."@x-gmeow-english ;
+    skos:scopeNote "Choose math:backwardArrow over this individual for any arrow that records a removal; if every arrow of a diagram carries this individual, the diagram is degenerate (math:DegenerateZigzagDiagram). Do not use it as a +1 math:incidenceSign; a boundary incidence takes a sign, not an arrow direction."@x-gmeow-english ;
     skos:example "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."@x-gmeow-english ;
     a logic:NamedIndividual , math:ArrowDirection ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -11910,7 +11910,7 @@ math:nat
     skos:definition "The nat, or natural unit of information: the information unit paired with the base-e logarithm."@x-gmeow-english .
 
 math:hartley
-    skos:scopeNote "The individual is the information unit that pairs with the base-10 logarithm. Use it when an information quantity is measured with decimal logarithms rather than with bits or nats."@x-gmeow-english ;
+    skos:scopeNote "Choose this unit over math:bit when the measure’s math:informationBase is math:logBaseTen. Do not give it as the math:informationBase of a measure; the base is a math:LogarithmBase individual, and this individual is the unit."@x-gmeow-english ;
     skos:example "math:decimal-entropy-1 math:informationUnit math:hartley ."@x-gmeow-english ;
     a logic:NamedIndividual , math:InformationUnit ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -12251,7 +12251,7 @@ math:stateSpace
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hamiltonianFunction
-    skos:scopeNote "The property relates a Hamiltonian system to the scalar function whose symplectic gradient generates its evolution. Name the energy-like function of the system here, not the flow that the function generates."@x-gmeow-english ;
+    skos:scopeNote "Use this property to name the energy-like scalar function of a Hamiltonian model, and math:generatesFlow when a generator is linked directly to its flow. Do not use it to point at the flow itself, because the flow is not a scalar function."@x-gmeow-english ;
     skos:example "math:pendulum-system-1 math:hamiltonianFunction math:pendulum-energy-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Hamiltonian function"@x-gmeow-english ;
@@ -12259,7 +12259,7 @@ math:hamiltonianFunction
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:generatesFlow
-    skos:scopeNote "The edge runs from a vector field, a Hamiltonian function or a dynamical system to the flow it generates. The flow is the object generated, not the source of it."@x-gmeow-english ;
+    skos:scopeNote "Choose this edge over math:hamiltonianFunction when the object is the flow; a math:HamiltonianSystem carries both, and its frame requires a value of each. Do not use it to link a system to its generating function, which is the object of math:hamiltonianFunction."@x-gmeow-english ;
     skos:example "math:vector-field-1 math:generatesFlow math:flow-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "generates flow"@x-gmeow-english ;
@@ -12478,7 +12478,7 @@ math:coexactComponent
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:harmonicComponent
-    skos:scopeNote "The property gives the harmonic part of a Hodge decomposition, the part in the kernel of the applicable Hodge Laplacian. It is distinct from the exact and coexact parts, which the decomposition names through their own properties."@x-gmeow-english ;
+    skos:scopeNote "Use this property for the kernel part of a decomposition, and math:exactComponent for the part reached through the decomposition’s own operator. Do not point it at a math:HodgeLaplacian, because the object is the harmonic part itself, not the operator whose kernel defines it."@x-gmeow-english ;
     skos:example "math:hodge-decomposition-1 math:harmonicComponent math:harmonic-part-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "harmonic component"@x-gmeow-english ;
@@ -12766,7 +12766,7 @@ math:hasBasisBlade
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hasAnticommutationWitness
-    skos:scopeNote "The property attaches one calculated witness to a Clifford algebra for one anticommutation law between distinct generators. An algebra can carry several witnesses, one for each generator pair that is checked."@x-gmeow-english ;
+    skos:scopeNote "Choose this property over math:hasBasisBlade when the object is a checked record for a pair of generators; a blade such as e₁e₂ named through math:hasBasisBlade is a basis element, not evidence that e₁e₂ = −e₂e₁. Do not point it at that blade; the object is a math:CliffordAnticommutationWitness that names the pair through math:leftGenerator and math:rightGenerator."@x-gmeow-english ;
     skos:example "math:clifford-algebra-1 math:hasAnticommutationWitness math:witness-e1-e2 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has anticommutation witness"@x-gmeow-english ;
@@ -16628,7 +16628,7 @@ math:NormPositiveDefiniteConstraint
 # refute it raises math:NonPositiveDefiniteNorm; the runtime affect-distance
 # builtin trusts this certificate.
 math:GramPositiveDefiniteConstraint
-    skos:scopeNote "The constraint applies to a Gram matrix that represents a positive-definite form. The matrix must itself declare that its definiteness is positive-definite, so a positive-definite form cannot be represented by a matrix that does not declare it."@x-gmeow-english ;
+    skos:scopeNote "Choose this constraint over math:GramMatrixSymmetryConstraint when the question is the declared definiteness of the form, not whether entries mirror. Do not record the form’s positive definiteness only as a math:metricSignature of (n, 0); the guard reads the form’s math:definiteness, so such a form escapes the check."@x-gmeow-english ;
     skos:example "math:intensity-form-1 math:definiteness math:positiveDefinite . math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -16903,7 +16903,7 @@ math:FormalVerificationResultGroundingConstraint
 # scenario's failure class reach EVERY slice's root at once — mutually unsatisfiable on
 # the union graph — so each slice validates exactly the failure classes it owns.
 math:FlagshipScenarioFailureClassConstraint
-    skos:scopeNote "The constraint applies to each math failure class a flagship scenario names. Each such class must be a subclass of the math conformance failure, so a math class outside that hierarchy is rejected, while failure classes of other slices fall outside this constraint."@x-gmeow-english ;
+    skos:scopeNote "Choose this constraint over math:UnwiredFlagshipScenario when citing the rule; cite math:UnwiredFlagshipScenario for the finding that the rule reports. Do not cite it for a scenario that lacks its worked example or competency question, because its formula reads only the scenario type, the named failure class and that class’s superclass chain."@x-gmeow-english ;
     skos:example "gmeow:flagship-scenario-1 a gmeow:FlagshipScenario ; gmeow:enforcesFailureClass math:DimensionMismatch ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "Flagship scenario failure-range constraint"@x-gmeow-english ;
@@ -18197,7 +18197,7 @@ math:e8A5 a logic:Formula ; logic:relation logic:termDistinct ;
 # math:AsymmetricGramMatrix. A universally-quantified entry with an existential
 # transpose witness — a raw formula.
 math:GramMatrixSymmetryConstraint
-    skos:scopeNote "The constraint applies to a Gram matrix, and each entry needs a transpose entry with the same value. A missing or mismatched transpose makes the matrix ill-formed, so symmetry is checked rather than assumed."@x-gmeow-english ;
+    skos:scopeNote "Choose this constraint over math:GramPositiveDefiniteConstraint when the question is whether entries mirror each other, not whether the form is definite. Do not write mirrored values in different unreduced forms, such as 1/4 against 2/8, because the check matches the numerator and denominator literally."@x-gmeow-english ;
     skos:example "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01, math:g10 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter . math:g10 math:atRow 1 ; math:atColumn 0 ; math:entryValue math:rational-quarter ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "Gram-matrix symmetry constraint"@x-gmeow-english ;
@@ -18426,7 +18426,7 @@ math:rieA5 a logic:Formula ; logic:relation logic:termDistinct ;
 # inverse-existence math:FormalVerificationResultGroundingConstraint by also
 # requiring the grounding observation to carry a vantage — a raw formula.
 math:FormalVerificationResultVantageGroundingConstraint
-    skos:scopeNote "The constraint applies to a formal verification result. It is grounded only by an observation that names it and carries a vantage, so a result stated as unconditional truth without such an observation is rejected."@x-gmeow-english ;
+    skos:scopeNote "Choose this constraint over math:FormalVerificationResultGroundingConstraint when the grounding observation must also record its vantage;  that sibling asks only that some observation name the result. Do not put the vantage on the result, because the vantage belongs on the observation that records it."@x-gmeow-english ;
     skos:example "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "Formal-verification-result vantage-grounding constraint"@x-gmeow-english ;

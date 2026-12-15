@@ -27615,220 +27615,220 @@ msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 , math:stage-2 . m
 msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 , math:stage-2 . math:stage-1 math:filtrationThreshold math:threshold-1 . math:stage-2 math:filtrationThreshold math:threshold-2 ."
 
 msgctxt "https://blackcatinformatics.ca/math/FiltrationStage|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "A stage carries one index form: a threshold for a one-parameter filtration, or a multi-index tuple for a multiparameter one. The stage is not the filtration itself, and it pairs its index with the structure it holds."
-msgstr "Une étape porte une seule forme d’indice : un seuil pour une filtration à un paramètre, ou un tuple multi-indices pour une filtration multiparamétrique. L’étape n’est pas la filtration elle-même, et elle associe son indice à la structure qu’elle porte."
+msgid "Choose this class over math:Filtration when a statement concerns one step of the family, and keep math:Filtration for the family itself. Do not type the stage’s math:TopologicalSpace or its threshold quantity with this class; the stage is a separate node that links to both."
+msgstr "Choisissez cette classe plutôt que math:Filtration lorsqu’un énoncé porte sur une seule étape de la famille, et gardez math:Filtration pour la famille elle-même. Ne typez pas avec cette classe le math:TopologicalSpace de l’étape ni sa grandeur seuil : l’étape est un nœud distinct qui renvoie aux deux."
 
 msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint applies to the stage structure of each stage that a one-parameter filtration reaches, and requires the set underlying that structure to be named through the topological-carrier edge. It does not cover the stages of a multiparameter filtration, nor a topological space that is not a stage structure of a filtration."
-msgstr "La contrainte s’applique à la structure de chaque étape qu’atteint une filtration à un paramètre ; elle exige que l’ensemble sous-jacent de cette structure soit désigné par l’arête d’ensemble sous-jacent. Elle ne couvre ni les étapes d’une filtration multiparamétrique, ni un espace topologique qui n’est pas la structure d’une étape de filtration."
+msgid "Choose this constraint over math:StageIndexPresenceConstraint when the missing item is the carrier rather than the index. Do not cite it for carriers that fail to nest as the threshold grows; that ordering is math:filtrationMonotonicityLaw, and this constraint asks only that each carrier exist."
+msgstr "Choisissez cette contrainte plutôt que math:StageIndexPresenceConstraint lorsque l’élément manquant est le support et non l’indice. Ne la citez pas pour des supports qui ne s’emboîtent pas quand le seuil croît : cet ordre relève de math:filtrationMonotonicityLaw, et cette contrainte exige seulement que chaque support existe."
 
 msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:stageStructure math:complex-1 . math:complex-1 math:topologicalCarrier math:points-1 ."
 msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:stageStructure math:complex-1 . math:complex-1 math:topologicalCarrier math:points-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationThreshold|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge gives the threshold of a one-parameter stage, and such a stage names at most one. A multiparameter stage carries a multi-index tuple instead, so it names no threshold."
-msgstr "L’arête donne le seuil d’une étape à un paramètre, qui en nomme au plus un. Une étape de filtration multiparamétrique porte à la place un tuple multi-indices, et ne nomme donc aucun seuil."
+msgid "Choose this edge over math:multiIndex when a stage has a single index value rather than a tuple. Do not use it for the birth or death value of a feature; those go on a math:PersistenceLifetime through math:bornAt and math:diesAt."
+msgstr "Choisissez cette arête plutôt que math:multiIndex lorsqu’une étape a une seule valeur d’indice et non un n-uplet. Ne l’utilisez pas pour la valeur de naissance ou de mort d’un trait ; celles-ci se portent sur un math:PersistenceLifetime par math:bornAt et math:diesAt."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationThreshold|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:stage-1 math:filtrationThreshold math:threshold-1 ."
 msgstr "math:stage-1 math:filtrationThreshold math:threshold-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/FlagshipScenarioFailureClassConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint applies to each math failure class a flagship scenario names. Each such class must be a subclass of the math conformance failure, so a math class outside that hierarchy is rejected, while failure classes of other slices fall outside this constraint."
-msgstr "La contrainte s’applique à chaque classe d’échec mathématique nommée par un scénario phare. Chacune doit être une sous-classe de défaut de conformité mathématique ; une classe math hors de cette hiérarchie est rejetée, et les classes d’échec d’autres tranches n’entrent pas dans cette contrainte."
+msgid "Choose this constraint over math:UnwiredFlagshipScenario when citing the rule; cite math:UnwiredFlagshipScenario for the finding that the rule reports. Do not cite it for a scenario that lacks its worked example or competency question, because its formula reads only the scenario type, the named failure class and that class’s superclass chain."
+msgstr "Choisissez cette contrainte plutôt que math:UnwiredFlagshipScenario pour citer la règle ; citez math:UnwiredFlagshipScenario pour le constat que la règle signale. Ne la citez pas pour un scénario dépourvu de son exemple travaillé ou de sa question de compétence : sa formule ne lit que le type du scénario, la classe d’échec nommée et la chaîne de ses superclasses."
 
 msgctxt "https://blackcatinformatics.ca/math/FlagshipScenarioFailureClassConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:flagship-scenario-1 a gmeow:FlagshipScenario ; gmeow:enforcesFailureClass math:DimensionMismatch ."
 msgstr "gmeow:flagship-scenario-1 a gmeow:FlagshipScenario ; gmeow:enforcesFailureClass math:DimensionMismatch ."
 
 msgctxt "https://blackcatinformatics.ca/math/Flow|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The class is for the family of transformations that a vector field or dynamical system generates over its parameter. The field that generates a flow is a separate object, not the flow itself."
-msgstr "La classe désigne la famille de transformations qu’un champ vectoriel ou un système dynamique engendre selon son paramètre. Le champ qui engendre un flot est un objet distinct, non le flot lui-même."
+msgid "Keep this class for a flow whose generator has no math:HamiltonianSystem frame, and choose math:HamiltonianFlow for the flow that such a system names through math:generatesFlow. Do not type the generating field with this class; that object is a math:VectorField."
+msgstr "Gardez cette classe pour un flot dont le générateur n’a pas de cadre math:HamiltonianSystem, et choisissez math:HamiltonianFlow pour le flot qu’un tel système désigne par math:generatesFlow. Ne typez pas avec cette classe le champ générateur : cet objet est un math:VectorField."
 
 msgctxt "https://blackcatinformatics.ca/math/Flow|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:flow-1 a math:Flow ."
 msgstr "math:flow-1 a math:Flow ."
 
 msgctxt "https://blackcatinformatics.ca/math/forceDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use this individual as the dimension of any quantity of force, whatever its unit. Its three exponent cells are the only record of its base dimensions, so its base exponents are read from those cells, not inferred from its label."
-msgstr "Utiliser cet individu comme dimension de toute grandeur de force, quelle que soit son unité. Ses trois cellules d’exposant sont le seul enregistrement de ses dimensions de base ; ses exposants de base se lisent dans ces cellules et ne se déduisent pas de son libellé."
+msgid "Choose this individual over math:massDimension when the quantity is a force rather than a mass, as in weight against mass. Do not assign it to an energy or work quantity, whose dimension carries length squared and needs its own derived dimension."
+msgstr "Choisissez cet individu plutôt que math:massDimension lorsque la grandeur est une force et non une masse, comme pour le poids face à la masse. Ne l’affectez pas à une grandeur d’énergie ou de travail, dont la dimension porte la longueur au carré et exige sa propre dimension dérivée."
 
 msgctxt "https://blackcatinformatics.ca/math/forceDimension|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:newton-force-1 math:hasDimension math:forceDimension ."
 msgstr "math:newton-force-1 math:hasDimension math:forceDimension ."
 
 msgctxt "https://blackcatinformatics.ca/math/forceLengthExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The cell is one of the three base exponent cells of the force dimension, one for each of mass, length and time. It records the length exponent, but one cell does not fix the derived dimension, so all three are needed."
-msgstr "La cellule est l’une des trois cellules d’exposant de base de la dimension de la force, une pour chacune de la masse, de la longueur et du temps. Elle enregistre l’exposant de longueur, mais une cellule seule ne fixe pas la dimension dérivée ; les trois sont nécessaires."
+msgid "Choose this cell over math:lengthDimension when a statement needs the power that force gives to length; math:lengthDimension is only the base the cell raises and carries no power. Do not link this cell from a dimension other than math:forceDimension, such as velocity L·T⁻¹, even where the length power is also 1; that dimension mints its own cell."
+msgstr "Choisissez cette cellule plutôt que math:lengthDimension lorsqu’un énoncé a besoin de la puissance que la force donne à la longueur ; math:lengthDimension n’est que la base élevée par la cellule et ne porte aucune puissance. Ne reliez pas cette cellule depuis une dimension autre que math:forceDimension, comme la vitesse L·T⁻¹, même si la puissance de longueur y vaut aussi 1 ; cette dimension crée sa propre cellule."
 
 msgctxt "https://blackcatinformatics.ca/math/forceLengthExponent|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:forceDimension math:baseDimensionExponent math:forceLengthExponent ."
 msgstr "math:forceDimension math:baseDimensionExponent math:forceLengthExponent ."
 
 msgctxt "https://blackcatinformatics.ca/math/forceMassExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Attach this cell only to the force dimension. Another derived dimension that contains mass has its own mass cell."
-msgstr "Ne rattacher cette cellule qu’à la dimension de la force. Une autre dimension dérivée qui contient la masse possède sa propre cellule de masse."
+msgid "Choose this cell over math:massDimension when a statement needs the power that force gives to mass; math:massDimension is only the base the cell raises and carries no power. Do not link this cell from a dimension other than math:forceDimension, such as energy, even where the mass power is also 1; that dimension mints its own cell."
+msgstr "Choisissez cette cellule plutôt que math:massDimension lorsqu’un énoncé a besoin de la puissance que la force donne à la masse ; math:massDimension n’est que la base élevée par la cellule et ne porte aucune puissance. Ne reliez pas cette cellule depuis une dimension autre que math:forceDimension, comme l’énergie, même si la puissance de masse y vaut aussi 1 ; cette dimension crée sa propre cellule."
 
 msgctxt "https://blackcatinformatics.ca/math/forceMassExponent|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:forceDimension math:baseDimensionExponent math:forceMassExponent ."
 msgstr "math:forceDimension math:baseDimensionExponent math:forceMassExponent ."
 
 msgctxt "https://blackcatinformatics.ca/math/forceTimeExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Attach this cell only to the force dimension. Another derived dimension that contains time has its own time cell."
-msgstr "Ne rattacher cette cellule qu’à la dimension de la force. Une autre dimension dérivée qui contient le temps possède sa propre cellule de temps."
+msgid "Choose this cell over math:timeDimension when a statement needs the power that force gives to time; math:timeDimension is only the base the cell raises and carries no power. Do not link this cell from a dimension other than math:forceDimension, such as energy, even where the time power is also −2; that dimension mints its own cell."
+msgstr "Choisissez cette cellule plutôt que math:timeDimension lorsqu’un énoncé a besoin de la puissance que la force donne au temps ; math:timeDimension n’est que la base élevée par la cellule et ne porte aucune puissance. Ne reliez pas cette cellule depuis une dimension autre que math:forceDimension, comme l’énergie, même si la puissance de temps y vaut aussi −2 ; cette dimension crée sa propre cellule."
 
 msgctxt "https://blackcatinformatics.ca/math/forceTimeExponent|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:forceDimension math:baseDimensionExponent math:forceTimeExponent ."
 msgstr "math:forceDimension math:baseDimensionExponent math:forceTimeExponent ."
 
 msgctxt "https://blackcatinformatics.ca/math/formalArgument|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the abstraction variable of a closed-form function, the x in f(x). Use it only on a closed-form function, and the variable it names must appear as a variable leaf of the defining expression."
-msgstr "L’arête nomme la variable d’abstraction d’une fonction en forme close, le x de f(x). À utiliser uniquement sur une fonction en forme close, et la variable qu’elle nomme doit figurer comme feuille variable de l’expression définissante."
+msgid "Choose this edge over math:functionParameter for the variable the function is evaluated over, and put a value fixed once per curve on math:functionParameter. Do not name a variable that a binder inside the body declares, such as an integration variable, because the function is not evaluated over it."
+msgstr "Choisissez cette arête plutôt que math:functionParameter pour la variable sur laquelle la fonction est évaluée, et placez sur math:functionParameter une valeur fixée une fois par courbe. Ne désignez pas une variable qu’un lieur du corps déclare, comme une variable d’intégration, car la fonction n’est pas évaluée sur elle."
 
 msgctxt "https://blackcatinformatics.ca/math/formalizes|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The annotation bridges a grounding term to the domain concept it formalizes, so the domain term’s documentation can show the formalization. The domain slice never asserts a math triple for it."
-msgstr "L’annotation relie un terme d’ancrage au concept de domaine qu’il formalise, afin que la documentation du terme de domaine puisse faire apparaître la formalisation. La tranche de domaine n’affirme jamais de triplet math pour elle."
+msgid "Choose this annotation over math:definingLaw when the object lives in a domain slice, such as gmeow:gradeOrdinal; choose math:definingLaw when the object is a law formula or a boundary record. Do not use it as the back-reference from a logic:Constraint to the class it checks; that edge is logic:formalizes."
+msgstr "Choisissez cette annotation plutôt que math:definingLaw lorsque l’objet vit dans une tranche de domaine, comme gmeow:gradeOrdinal ; choisissez math:definingLaw lorsque l’objet est une formule de loi ou un enregistrement de frontière. Ne l’utilisez pas comme renvoi d’un logic:Constraint vers la classe qu’il vérifie ; cette arête est logic:formalizes."
 
 msgctxt "https://blackcatinformatics.ca/math/formalizes|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:integers math:formalizes gmeow:gradeOrdinal ."
 msgstr "math:integers math:formalizes gmeow:gradeOrdinal ."
 
 msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint applies to a formal verification result. It is grounded only by an observation that names it and carries a vantage, so a result stated as unconditional truth without such an observation is rejected."
-msgstr "La contrainte s’applique à un résultat de vérification formelle. Celui-ci n’est ancré que par une observation qui le nomme et porte un point de vue ; un résultat énoncé comme vérité inconditionnelle, sans une telle observation, est rejeté."
+msgid "Choose this constraint over math:FormalVerificationResultGroundingConstraint when the grounding observation must also record its vantage;  that sibling asks only that some observation name the result. Do not put the vantage on the result, because the vantage belongs on the observation that records it."
+msgstr "Choisissez cette contrainte plutôt que math:FormalVerificationResultGroundingConstraint lorsque l’observation d’ancrage doit aussi enregistrer son point de vue ;  ce cousin exige seulement qu’une observation nomme le résultat. Ne placez pas le point de vue sur le résultat : il appartient à l’observation qui l’enregistre."
 
 msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."
 msgstr "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The individual names the direction of a zigzag arrow that points from the earlier space to the later one. A single map that points from the later space back to the earlier one names the backward arrow instead."
-msgstr "L’individu nomme le sens d’une flèche du zigzag allant de l’espace antérieur vers l’espace postérieur. Une application unique allant de l’espace postérieur vers l’espace antérieur nomme plutôt la flèche rétrograde."
+msgid "Choose math:backwardArrow over this individual for any arrow that records a removal; if every arrow of a diagram carries this individual, the diagram is degenerate (math:DegenerateZigzagDiagram). Do not use it as a +1 math:incidenceSign; a boundary incidence takes a sign, not an arrow direction."
+msgstr "Choisissez math:backwardArrow plutôt que cet individu pour toute flèche qui enregistre un retrait ; si chaque flèche d’un diagramme porte cet individu, le diagramme est dégénéré (math:DegenerateZigzagDiagram). Ne l’utilisez pas comme math:incidenceSign de +1 : une incidence de bord prend un signe, non un sens de flèche."
 
 msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."
 msgstr "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."
 
 msgctxt "https://blackcatinformatics.ca/math/functionParameter|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names a fitted parameter of a closed-form function, one of the constants that fix a particular curve within its family. A parameter is not the abstraction variable, which the formal-argument edge names."
-msgstr "L’arête nomme un paramètre ajusté d’une fonction en forme close, l’une des constantes qui fixent une courbe particulière dans sa famille. Un paramètre n’est pas la variable d’abstraction, que nomme l’arête d’argument formel."
+msgid "Choose this edge over math:formalArgument for a value that is set once per curve, for example from a fit to data, and that stays the same for every evaluation. Do not attach it to a math:PiecewiseFunction, because the subject must be a function given in closed form, and a piecewise function names pieces instead."
+msgstr "Choisissez cette arête plutôt que math:formalArgument pour une valeur fixée une fois par courbe, par exemple à partir d’un ajustement aux données, et qui reste la même à chaque évaluation. Ne la rattachez pas à un math:PiecewiseFunction : le sujet doit être une fonction donnée en forme close, et une fonction à morceaux nomme des morceaux à la place."
 
 msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use a piece when a function follows different rules on different parts of its domain. A piece names exactly one sub-domain and the sub-behaviour that holds on it."
-msgstr "Utiliser un morceau lorsqu’une fonction suit des règles différentes sur des parties différentes de son domaine. Un morceau nomme exactement un sous-domaine et le sous-comportement qui y vaut."
+msgid "Choose this class over math:PiecewiseFunction for a single case of the split, which carries its own interval and rule; type the whole case split as math:PiecewiseFunction. Do not hang a piece on a math:ClosedFormFunction, because math:hasPiece runs only from a case split."
+msgstr "Choisissez cette classe plutôt que math:PiecewiseFunction pour un seul cas de la découpe, qui porte son propre intervalle et sa propre règle ; typez la découpe entière en math:PiecewiseFunction. N’accrochez pas un morceau à une math:ClosedFormFunction, car math:hasPiece part seulement d’une découpe par cas."
 
 msgctxt "https://blackcatinformatics.ca/math/functionValueRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The relation holds among a function, a point and a value, and it is used as a formula relation in the analytic laws. It is derived from evaluation, not authored as data."
-msgstr "La relation porte sur une fonction, un point et une valeur, et sert de relation de formule dans les lois analytiques. Elle se dérive de l’évaluation et n’est pas saisie comme donnée."
+msgid "Choose this relation over math:hasAnalyticPropertyRel when a law quantifies over single outputs, as math:strictMonotonicityLaw does with u and v; math:hasAnalyticPropertyRel only guards on a declared property. Do not swap the point and the value: both are reals, so no type check catches it, and the point is the second argument."
+msgstr "Choisissez cette relation plutôt que math:hasAnalyticPropertyRel lorsqu’une loi quantifie sur des sorties individuelles, comme le fait math:strictMonotonicityLaw avec u et v ; math:hasAnalyticPropertyRel ne conditionne que sur une propriété déclarée. N’échangez pas le point et la valeur : ce sont deux réels, aucun contrôle de type ne le détecte, et le point est le deuxième argument."
 
 msgctxt "https://blackcatinformatics.ca/math/functionValueRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:analytic-law-1 logic:relation math:functionValueRel ."
 msgstr "math:analytic-law-1 logic:relation math:functionValueRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/generatesFlow|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge runs from a vector field, a Hamiltonian function or a dynamical system to the flow it generates. The flow is the object generated, not the source of it."
-msgstr "L’arête va d’un champ vectoriel, d’une fonction hamiltonienne ou d’un système dynamique au flot qu’il engendre. Le flot est l’objet engendré, non sa source."
+msgid "Choose this edge over math:hamiltonianFunction when the object is the flow; a math:HamiltonianSystem carries both, and its frame requires a value of each. Do not use it to link a system to its generating function, which is the object of math:hamiltonianFunction."
+msgstr "Choisissez cette arête plutôt que math:hamiltonianFunction lorsque l’objet est le flot ; un math:HamiltonianSystem porte les deux, et son cadre exige une valeur de chacun. Ne l’utilisez pas pour relier un système à sa fonction génératrice, qui est l’objet de math:hamiltonianFunction."
 
 msgctxt "https://blackcatinformatics.ca/math/generatesFlow|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:vector-field-1 math:generatesFlow math:flow-1 ."
 msgstr "math:vector-field-1 math:generatesFlow math:flow-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/GramMatrixSymmetryConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint applies to a Gram matrix, and each entry needs a transpose entry with the same value. A missing or mismatched transpose makes the matrix ill-formed, so symmetry is checked rather than assumed."
-msgstr "La contrainte s’applique à une matrice de Gram ; chaque entrée doit avoir une entrée transposée de même valeur. Une entrée transposée absente ou discordante rend la matrice mal formée : la symétrie est vérifiée, non supposée."
+msgid "Choose this constraint over math:GramPositiveDefiniteConstraint when the question is whether entries mirror each other, not whether the form is definite. Do not write mirrored values in different unreduced forms, such as 1/4 against 2/8, because the check matches the numerator and denominator literally."
+msgstr "Choisissez cette contrainte plutôt que math:GramPositiveDefiniteConstraint lorsque la question est de savoir si les entrées se reflètent, et non si la forme est définie. N’écrivez pas des valeurs symétriques sous des formes non réduites différentes, comme 1/4 et 2/8, car le contrôle compare littéralement le numérateur et le dénominateur."
 
 msgctxt "https://blackcatinformatics.ca/math/GramMatrixSymmetryConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01, math:g10 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter . math:g10 math:atRow 1 ; math:atColumn 0 ; math:entryValue math:rational-quarter ."
 msgstr "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01, math:g10 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter . math:g10 math:atRow 1 ; math:atColumn 0 ; math:entryValue math:rational-quarter ."
 
 msgctxt "https://blackcatinformatics.ca/math/GramPositiveDefiniteConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint applies to a Gram matrix that represents a positive-definite form. The matrix must itself declare that its definiteness is positive-definite, so a positive-definite form cannot be represented by a matrix that does not declare it."
-msgstr "La contrainte s’applique à une matrice de Gram qui représente une forme définie positive ; elle doit elle-même déclarer que son caractère est défini positif, de sorte qu’une telle forme ne peut être représentée par une matrice qui ne la déclare pas."
+msgid "Choose this constraint over math:GramMatrixSymmetryConstraint when the question is the declared definiteness of the form, not whether entries mirror. Do not record the form’s positive definiteness only as a math:metricSignature of (n, 0); the guard reads the form’s math:definiteness, so such a form escapes the check."
+msgstr "Choisissez cette contrainte plutôt que math:GramMatrixSymmetryConstraint lorsque la question est la définitude déclarée de la forme, et non le reflet des entrées. N’enregistrez pas la définie-positivité de la forme seulement par une math:metricSignature de (n, 0) ; la garde lit la math:definiteness de la forme, si bien qu’une telle forme échappe au contrôle."
 
 msgctxt "https://blackcatinformatics.ca/math/GramPositiveDefiniteConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:intensity-form-1 math:definiteness math:positiveDefinite . math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."
 msgstr "math:intensity-form-1 math:definiteness math:positiveDefinite . math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."
 
 msgctxt "https://blackcatinformatics.ca/math/greaterOrEqualRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The relation holds between two real numbers and is used as a formula relation in the non-increasing law, not asserted as a property. It is the non-strict converse of the real order."
-msgstr "La relation porte sur deux réels et sert de relation de formule dans la loi de décroissance au sens large, non affirmée comme propriété. C’est la réciproque non stricte de l’ordre réel."
+msgid "Choose this relation over math:greaterThanRel when equal values still satisfy the law, as in math:monotoneNonIncreaseLaw, where a constant stretch must pass. Do not use it for that law’s premise about the points; math:lessThanRel orders the points, and this relation compares the two function values."
+msgstr "Choisissez cette relation plutôt que math:greaterThanRel lorsque des valeurs égales satisfont encore la loi, comme dans math:monotoneNonIncreaseLaw, où un tronçon constant doit passer. Ne l’utilisez pas pour la prémisse de cette loi sur les points ; math:lessThanRel ordonne les points, et cette relation compare les deux valeurs de la fonction."
 
 msgctxt "https://blackcatinformatics.ca/math/greaterOrEqualRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:non-increasing-law-1 logic:relation math:greaterOrEqualRel ."
 msgstr "math:non-increasing-law-1 logic:relation math:greaterOrEqualRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/greaterThanRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The relation holds between two real numbers and is used as a formula relation in the strict monotonicity law, not asserted as a property. It is the strict converse of the real order, so it expresses that a strictly decreasing function reverses the order of its inputs."
-msgstr "La relation porte sur deux réels et sert de relation de formule dans la loi de monotonie stricte, non affirmée comme propriété. C’est la réciproque stricte de l’ordre réel ; elle exprime donc qu’une fonction strictement décroissante renverse l’ordre de ses arguments."
+msgid "Choose this relation over math:greaterOrEqualRel when a tie must break the law, as in math:strictMonotonicityLaw, where equal values at x < y violate strict decrease. Do not use it to order the points x and y of that law; math:lessThanRel orders them, and this relation compares the values."
+msgstr "Choisissez cette relation plutôt que math:greaterOrEqualRel lorsqu’une égalité doit enfreindre la loi, comme dans math:strictMonotonicityLaw, où des valeurs égales en x < y violent la décroissance stricte. Ne l’utilisez pas pour ordonner les points x et y de cette loi ; math:lessThanRel les ordonne, et cette relation compare les valeurs."
 
 msgctxt "https://blackcatinformatics.ca/math/greaterThanRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:strictly-decreasing-atom-1 logic:relation math:greaterThanRel ."
 msgstr "math:strictly-decreasing-atom-1 logic:relation math:greaterThanRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/HamiltonianFlow|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use the class for a flow that is generated by a Hamiltonian function through a declared symplectic form. A flow with no Hamiltonian function and symplectic form behind it stays a plain flow."
-msgstr "Utiliser la classe pour un flot engendré par une fonction hamiltonienne au moyen d’une forme symplectique déclarée. Un flot sans fonction hamiltonienne ni forme symplectique sous-jacentes reste un simple flot."
+msgid "Choose this class over math:Flow for the flow that a math:HamiltonianSystem names through math:generatesFlow; the system’s frame requires its generated flow to be of this class. Do not type the Hamiltonian function with this class, because it is a scalar field, and the flow it produces is the member of this class."
+msgstr "Choisissez cette classe plutôt que math:Flow pour le flot qu’un math:HamiltonianSystem désigne par math:generatesFlow ; le cadre du système exige que son flot engendré soit de cette classe. Ne typez pas la fonction hamiltonienne avec cette classe : c’est un champ scalaire, et le flot qu’elle produit appartient à cette classe."
 
 msgctxt "https://blackcatinformatics.ca/math/HamiltonianFlow|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:pendulum-flow-1 a math:HamiltonianFlow ."
 msgstr "math:pendulum-flow-1 a math:HamiltonianFlow ."
 
 msgctxt "https://blackcatinformatics.ca/math/hamiltonianFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The property relates a Hamiltonian system to the scalar function whose symplectic gradient generates its evolution. Name the energy-like function of the system here, not the flow that the function generates."
-msgstr "La propriété relie un système hamiltonien à la fonction scalaire dont le gradient symplectique engendre son évolution. Y nommer la fonction de type énergie du système, non le flot qu’elle engendre."
+msgid "Use this property to name the energy-like scalar function of a Hamiltonian model, and math:generatesFlow when a generator is linked directly to its flow. Do not use it to point at the flow itself, because the flow is not a scalar function."
+msgstr "Utilisez cette propriété pour nommer la fonction scalaire de type énergie d’un modèle hamiltonien, et math:generatesFlow lorsqu’un générateur est relié directement à son flot. Ne l’utilisez pas pour désigner le flot lui-même, car un flot n’est pas une fonction scalaire."
 
 msgctxt "https://blackcatinformatics.ca/math/hamiltonianFunction|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:pendulum-system-1 math:hamiltonianFunction math:pendulum-energy-1 ."
 msgstr "math:pendulum-system-1 math:hamiltonianFunction math:pendulum-energy-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/HamiltonianFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use the class for a scalar function on a symplectic state space whose symplectic gradient generates a Hamiltonian flow. A function that is not defined on a symplectic state space does not belong here, even if it is a scalar field."
-msgstr "Utiliser la classe pour une fonction scalaire sur un espace d’états symplectique dont le gradient symplectique engendre un flot hamiltonien. Une fonction non définie sur un espace d’états symplectique n’y appartient pas, même si c’est un champ scalaire."
+msgid "Choose this class over math:ScalarField for the function a math:HamiltonianSystem names through math:hamiltonianFunction, which that system’s frame requires to be of this class; keep math:ScalarField for a potential or density with no such system. Do not type a Hamiltonian flow with this class, because the flow is a math:HamiltonianFlow."
+msgstr "Choisissez cette classe plutôt que math:ScalarField pour la fonction qu’un math:HamiltonianSystem désigne par math:hamiltonianFunction, et que le cadre de ce système exige de cette classe ; gardez math:ScalarField pour un potentiel ou une densité sans tel système. Ne typez pas un flot hamiltonien avec cette classe : le flot est un math:HamiltonianFlow."
 
 msgctxt "https://blackcatinformatics.ca/math/HamiltonianFunction|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:pendulum-energy-1 a math:HamiltonianFunction ."
 msgstr "math:pendulum-energy-1 a math:HamiltonianFunction ."
 
 msgctxt "https://blackcatinformatics.ca/math/harmonicComponent|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The property gives the harmonic part of a Hodge decomposition, the part in the kernel of the applicable Hodge Laplacian. It is distinct from the exact and coexact parts, which the decomposition names through their own properties."
-msgstr "La propriété donne la partie harmonique d’une décomposition de Hodge, celle qui se trouve dans le noyau du laplacien de Hodge applicable. Elle se distingue des parties exacte et coexacte, que la décomposition nomme par leurs propres propriétés."
+msgid "Use this property for the kernel part of a decomposition, and math:exactComponent for the part reached through the decomposition’s own operator. Do not point it at a math:HodgeLaplacian, because the object is the harmonic part itself, not the operator whose kernel defines it."
+msgstr "Utilisez cette propriété pour la partie noyau d’une décomposition, et math:exactComponent pour la partie atteinte par l’opérateur de la décomposition. Ne la dirigez pas vers un math:HodgeLaplacian : l’objet est la partie harmonique elle-même, non l’opérateur dont le noyau la définit."
 
 msgctxt "https://blackcatinformatics.ca/math/harmonicComponent|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:hodge-decomposition-1 math:harmonicComponent math:harmonic-part-1 ."
 msgstr "math:hodge-decomposition-1 math:harmonicComponent math:harmonic-part-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/hartley|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The individual is the information unit that pairs with the base-10 logarithm. Use it when an information quantity is measured with decimal logarithms rather than with bits or nats."
-msgstr "L’individu est l’unité d’information associée au logarithme en base 10. L’utiliser lorsqu’une grandeur d’information est mesurée avec des logarithmes décimaux plutôt qu’avec des bits ou des nats."
+msgid "Choose this unit over math:bit when the measure’s math:informationBase is math:logBaseTen. Do not give it as the math:informationBase of a measure; the base is a math:LogarithmBase individual, and this individual is the unit."
+msgstr "Choisissez cette unité plutôt que math:bit lorsque la math:informationBase de la mesure est math:logBaseTen. Ne la donnez pas comme math:informationBase d’une mesure ; la base est un individu math:LogarithmBase, et cet individu est l’unité."
 
 msgctxt "https://blackcatinformatics.ca/math/hartley|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:decimal-entropy-1 math:informationUnit math:hartley ."
 msgstr "math:decimal-entropy-1 math:informationUnit math:hartley ."
 
 msgctxt "https://blackcatinformatics.ca/math/hasAnalyticProperty|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The property declares that a function or function piece bears a qualitative analytic property. Each property named here carries its defining law or recorded boundary, so a bare flag with neither is not enough."
-msgstr "La propriété déclare qu’une fonction ou un morceau de fonction porte une propriété analytique qualitative. Chaque propriété nommée ici porte sa loi définitoire ou sa frontière enregistrée ; un simple drapeau sans l’une ni l’autre ne suffit donc pas."
+msgid "Use this property to declare a qualitative property of a function as data, and math:hasAnalyticPropertyRel to guard a law on that declaration. Do not give a numeric bound as its object, because a magnitude bound is a literal carried by math:hasBound."
+msgstr "Utilisez cette propriété pour déclarer comme donnée une propriété qualitative d’une fonction, et math:hasAnalyticPropertyRel pour conditionner une loi à cette déclaration. Ne lui donnez pas une borne numérique comme objet, car une borne de grandeur est un littéral porté par math:hasBound."
 
 msgctxt "https://blackcatinformatics.ca/math/hasAnalyticPropertyRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The relation is used as a formula relation in the non-affinity and convexity laws, which guard on a function bearing a given analytic property. The property is supplied as a constant, and no data is asserted through the relation itself."
-msgstr "La relation sert de relation de formule dans les lois de non-affinité et de convexité, qui se conditionnent sur le fait qu’une fonction porte une propriété analytique donnée. La propriété est fournie comme constante, et aucune donnée n’est affirmée par la relation elle-même."
+msgid "Choose this relation over math:hasAnalyticProperty only as the relation of a law atom, as in math:convexityLaw; a data triple stating that a function is convex uses math:hasAnalyticProperty. Do not use it to guard on a monotonicity kind such as math:strictlyDecreasing; that guard is math:hasMonotonicityRel."
+msgstr "Choisissez cette relation plutôt que math:hasAnalyticProperty seulement comme relation d’un atome de loi, comme dans math:convexityLaw ; un triplet de données affirmant qu’une fonction est convexe utilise math:hasAnalyticProperty. Ne l’utilisez pas pour conditionner sur un genre de monotonie comme math:strictlyDecreasing ; cette garde est math:hasMonotonicityRel."
 
 msgctxt "https://blackcatinformatics.ca/math/hasAnalyticPropertyRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:convexity-atom-1 logic:relation math:hasAnalyticPropertyRel ."
 msgstr "math:convexity-atom-1 logic:relation math:hasAnalyticPropertyRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/hasAnticommutationWitness|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The property attaches one calculated witness to a Clifford algebra for one anticommutation law between distinct generators. An algebra can carry several witnesses, one for each generator pair that is checked."
-msgstr "La propriété rattache à une algèbre de Clifford un témoin calculé pour une loi d’anticommutation entre deux générateurs distincts. Une algèbre peut porter plusieurs témoins, un pour chaque paire de générateurs vérifiée."
+msgid "Choose this property over math:hasBasisBlade when the object is a checked record for a pair of generators; a blade such as e₁e₂ named through math:hasBasisBlade is a basis element, not evidence that e₁e₂ = −e₂e₁. Do not point it at that blade; the object is a math:CliffordAnticommutationWitness that names the pair through math:leftGenerator and math:rightGenerator."
+msgstr "Choisissez cette propriété plutôt que math:hasBasisBlade lorsque l’objet est un enregistrement vérifié pour une paire de générateurs ; une lame comme e₁e₂ désignée par math:hasBasisBlade est un élément de base, non la preuve que e₁e₂ = −e₂e₁. Ne la dirigez pas vers cette lame ; l’objet est un math:CliffordAnticommutationWitness qui nomme la paire par math:leftGenerator et math:rightGenerator."
 
 msgctxt "https://blackcatinformatics.ca/math/hasAnticommutationWitness|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:clifford-algebra-1 math:hasAnticommutationWitness math:witness-e1-e2 ."
 msgstr "math:clifford-algebra-1 math:hasAnticommutationWitness math:witness-e1-e2 ."
 
 msgctxt "https://blackcatinformatics.ca/math/hasBound|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The property gives the bound on the magnitude of a function or function piece as a finite non-negative number, never a pole. State the interval over which the bound holds with math:boundOnInterval, since a bound without an interval is incomplete."
-msgstr "La propriété donne la borne sur la magnitude d’une fonction ou d’un morceau de fonction sous la forme d’un nombre fini non négatif, jamais d’un pôle. Indiquer l’intervalle sur lequel la borne vaut par math:boundOnInterval, car une borne sans intervalle est incomplète."
+msgid "Choose this property over math:boundOnInterval when stating the magnitude of the bound, and use math:boundOnInterval for the region where it holds. Do not give an endpoint of the interval as the bound; the endpoints belong to the math:Interval named by math:boundOnInterval, and this value bounds |f|."
+msgstr "Choisissez cette propriété plutôt que math:boundOnInterval pour énoncer la valeur de la borne, et utilisez math:boundOnInterval pour la région où elle vaut. Ne donnez pas une extrémité de l’intervalle comme borne ; les extrémités appartiennent au math:Interval nommé par math:boundOnInterval, et cette valeur borne |f|."
 
 msgctxt "https://blackcatinformatics.ca/math/hasBoundRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The relation is used as a formula relation in the boundedness law, which predicates that a function declares a magnitude bound. No data is asserted through the relation itself; the bound is declared with the has-bound property."
