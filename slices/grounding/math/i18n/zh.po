@@ -26980,7 +26980,7 @@ msgstr "math:chart-1 math:chartDomain math:open-set-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/cliffordInvolution|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names one supported involution of a Clifford algebra, such as reversion, grade involution or Clifford conjugation. Which of these an operation uses must be named, never assumed."
-msgstr "该边指明Clifford 代数所支持的一种对合，例如反转、阶对合或Clifford 共轭。运算使用哪一种必须明确指明，不可默认。"
+msgstr "该边指明 Clifford 代数所支持的一种对合，例如反转、阶对合或 Clifford 共轭。运算使用哪一种必须明确指明，不可默认。"
 
 msgctxt "https://blackcatinformatics.ca/math/cliffordInvolution|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:clifford-algebra-1 math:cliffordInvolution math:reversion-1 ."
@@ -27311,8 +27311,8 @@ msgid "math:expression-1 math:denotationKind math:denotesObject ."
 msgstr "math:expression-1 math:denotationKind math:denotesObject ."
 
 msgctxt "https://blackcatinformatics.ca/math/denotesOperator|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The individual names an expression that stands for a function, a relation or an operator, such as the differentiation operator or a continuous map. It lowers to a predicate or function symbol, not to a term."
-msgstr "该个体指明代表函数、关系或算子的表达式，例如微分算子或连续映射。它降级为谓词或函数符号，而不是项。"
+msgid "An expression takes this kind through the denotation-kind edge. The term compilation edge and the formula compilation edge do not apply to it, since they apply to the object and proposition kinds."
+msgstr "表达式通过指称类别边取得该类别。项编译边与公式编译边不适用于它，因为它们分别适用于对象类别与命题类别。"
 
 msgctxt "https://blackcatinformatics.ca/math/denotesOperator|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:expression-2 math:denotationKind math:denotesOperator ."

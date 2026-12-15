@@ -3729,7 +3729,7 @@ math:denotesType
     skos:definition "The denotation kind of an expression standing for a type, class, or sort — a function space, a manifold's structure kind. It lowers to a logic: type through math:compilesToLogicType."@x-gmeow-english .
 
 math:denotesOperator
-    skos:scopeNote "The individual names an expression that stands for a function, a relation or an operator, such as the differentiation operator or a continuous map. It lowers to a predicate or function symbol, not to a term."@x-gmeow-english ;
+    skos:scopeNote "An expression takes this kind through the denotation-kind edge. The term compilation edge and the formula compilation edge do not apply to it, since they apply to the object and proposition kinds."@x-gmeow-english ;
     skos:example "math:expression-2 math:denotationKind math:denotesOperator ."@x-gmeow-english ;
     a logic:NamedIndividual , math:DenotationKind ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;

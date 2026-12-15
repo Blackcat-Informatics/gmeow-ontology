@@ -27260,7 +27260,7 @@ msgstr "math:hodge-decomposition-1 math:decomposesFlow math:edge-flow-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/definingExpression|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge applies to a closed-form function and gives it its body as a structured expression tree. A piecewise function takes its behaviour from its pieces instead, and a display string is not a body."
-msgstr "L’arête s’applique à une fonction en forme close et lui donne son corps sous la forme d’un arbre d’expression structuré. Une fonction par morceaux tire son comportement de ses morceaux, et une chaîne d’affichage n’est pas un corps."
+msgstr "L’arête s’applique à une fonction en forme close et lui donne son corps sous la forme d’un arbre d’expression structuré. Une fonction définie par morceaux tire son comportement de ses morceaux, et une chaîne d’affichage n’est pas un corps."
 
 msgctxt "https://blackcatinformatics.ca/math/definingLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge attaches a declared property concept to the formula that defines it, or to a recorded boundary where no formula can be written. It is declared on the concept, not on each instance of it."
@@ -27311,8 +27311,8 @@ msgid "math:expression-1 math:denotationKind math:denotesObject ."
 msgstr "math:expression-1 math:denotationKind math:denotesObject ."
 
 msgctxt "https://blackcatinformatics.ca/math/denotesOperator|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The individual names an expression that stands for a function, a relation or an operator, such as the differentiation operator or a continuous map. It lowers to a predicate or function symbol, not to a term."
-msgstr "L’individu nomme une expression qui représente une fonction, une relation ou un opérateur, tel que l’opérateur de dérivation ou une application continue. Elle s’abaisse en symbole de prédicat ou de fonction, non en terme."
+msgid "An expression takes this kind through the denotation-kind edge. The term compilation edge and the formula compilation edge do not apply to it, since they apply to the object and proposition kinds."
+msgstr "Une expression prend ce type par l’arête de type de dénotation. Les arêtes de compilation en terme et en formule ne s’y appliquent pas, car elles valent pour les types objet et proposition."
 
 msgctxt "https://blackcatinformatics.ca/math/denotesOperator|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:expression-2 math:denotationKind math:denotesOperator ."
