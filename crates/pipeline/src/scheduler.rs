@@ -1971,11 +1971,11 @@ fn exec_stage(
     // Carrier-scale serializers share one permit because each owns a whole-document
     // buffer. Within one run, the pages a sibling serializer freed are returned to the
     // system when the coordinator publishes that sibling, which is before it dispatches
-    // the next holder of the permit.
-    let out = {
-        let _permits = acquire_resources(stage);
-        stage.run(input)?
-    };
+    // the next holder of the permit. The permit also covers attachment verification:
+    // the default-graph and provenance commitments collect the product's quad and row
+    // material into canonical buffers that scale with the dataset.
+    let _permits = acquire_resources(stage);
+    let out = stage.run(input)?;
 
     // Verify the stage's ACTUAL attach delta against its declaration on the cache-miss
     // path too — the same compare as the cache-hit branch, so drift HARD-fails regardless
