@@ -27488,7 +27488,7 @@ msgstr "math:representation-comparison-1 math:equivariantMap math:equivariant-ma
 
 msgctxt "https://blackcatinformatics.ca/math/EquivariantMap|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Choose it over math:Morphism only when the map names its group action through math:equivariantUnder, and keep math:Morphism for a map whose action is left unnamed. Do not type a math:GroupRepresentation as one; a representation is a homomorphism into a general linear group, while math:equivariantMap relates it to the map that commutes with its action."
-msgstr "只有当等变映射经 math:equivariantUnder 指明其群作用时，才选用本类而非 math:Morphism；作用未指明的映射仍用 math:Morphism。不要把 math:GroupRepresentation 归入此类；表示是指向线性群的同态，而 math:equivariantMap 把它关联到与其作用交换的映射。"
+msgstr "只有当等变映射经 math:equivariantUnder 指明其群作用时，才选用本类而非 math:Morphism；作用未指明的映射仍用 math:Morphism。不要把 math:GroupRepresentation 归入此类；表示是指向一般线性群的同态，而 math:equivariantMap 把它关联到与其作用交换的映射。"
 
 msgctxt "https://blackcatinformatics.ca/math/EquivariantMap|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:equivariant-map-1 a math:EquivariantMap ."
@@ -27567,8 +27567,8 @@ msgid "math:representation-1 a math:FaithfulRepresentation ."
 msgstr "math:representation-1 a math:FaithfulRepresentation ."
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose it for a declaration whose strength is math:structuralNormalization, and math:UnattributedNormalizationConstraint for a coarser strength. Do not report this failure for a declaration whose rung is missing, repeated or off the ladder; that case is math:UndeclaredNormalizationStrength."
-msgstr "声明的强度为 math:structuralNormalization 时用本约束，强度更粗时用 math:UnattributedNormalizationConstraint。不要为强度缺失、重复或超出阶梯的声明报告此失败；这类情形属于 math:UndeclaredNormalizationStrength。"
+msgid "Choose it for a declaration whose strength is math:structuralNormalization, and math:UnattributedNormalizationConstraint for a coarser strength. Do not report this failure for a declaration whose rung is missing or off the ladder; that case is math:UndeclaredNormalizationStrength."
+msgstr "声明的强度为 math:structuralNormalization 时用本约束，强度更粗时用 math:UnattributedNormalizationConstraint。不要为强度缺失或超出阶梯的声明报告此失败；这类情形属于 math:UndeclaredNormalizationStrength。"
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:normalization-declaration-1 a math:NormalizationDeclaration ; math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey 'k1' . math:target-1 math:structuralKey 'k2' ."

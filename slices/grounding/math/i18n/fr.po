@@ -27567,8 +27567,8 @@ msgid "math:representation-1 a math:FaithfulRepresentation ."
 msgstr "math:representation-1 a math:FaithfulRepresentation ."
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose it for a declaration whose strength is math:structuralNormalization, and math:UnattributedNormalizationConstraint for a coarser strength. Do not report this failure for a declaration whose rung is missing, repeated or off the ladder; that case is math:UndeclaredNormalizationStrength."
-msgstr "Choisissez-la pour une déclaration dont la force est math:structuralNormalization, et math:UnattributedNormalizationConstraint pour une force plus grossière. Ne signalez pas cet échec pour une déclaration dont le niveau est absent, répété ou hors de l’échelle ; ce cas relève de math:UndeclaredNormalizationStrength."
+msgid "Choose it for a declaration whose strength is math:structuralNormalization, and math:UnattributedNormalizationConstraint for a coarser strength. Do not report this failure for a declaration whose rung is missing or off the ladder; that case is math:UndeclaredNormalizationStrength."
+msgstr "Choisissez-la pour une déclaration dont la force est math:structuralNormalization, et math:UnattributedNormalizationConstraint pour une force plus grossière. Ne signalez pas cet échec pour une déclaration dont le niveau est absent ou hors de l’échelle ; ce cas relève de math:UndeclaredNormalizationStrength."
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:normalization-declaration-1 a math:NormalizationDeclaration ; math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey 'k1' . math:target-1 math:structuralKey 'k2' ."
