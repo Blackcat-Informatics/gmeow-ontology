@@ -10871,6 +10871,9 @@ math:PersistentHomology
     a logic:Class ; logic:subClassOf gmeow:Activity ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Persistent Homology"@x-gmeow-english ;
+    gmeow:useWhen "Use for an activity that computes homology over an indexed system of spaces and maps."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the activity class for a resulting module or a display of lifetimes."@x-gmeow-english ;
+    gmeow:howToUse "Choose the scalar, multiparameter, or zigzag activity type from the index and the orientation of its structure maps. Link the input and output using the chosen type's declared roles."@x-gmeow-english ;
     skos:definition "A topological-data-analysis activity that computes homology across a declared system of spaces and maps. The scalar, multiparameter and zigzag specializations specify their own index structure and required output."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
@@ -11145,6 +11148,9 @@ math:PersistenceModule
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Persistence Module"@x-gmeow-english ;
     rdfs:seeAlso math:MultiparameterPersistence , math:PersistenceLifetime , math:Functor ;
+    gmeow:useWhen "Use for an indexed functor that assigns vector spaces and linear transition maps."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the module class for one feature's lifetime or the activity that computes the module."@x-gmeow-english ;
+    gmeow:howToUse "Name the index poset with math:moduleIndex and the comparable-pair transition maps with math:structureMap."@x-gmeow-english ;
     skos:definition "The ALGEBRAIC object a persistence computation decomposes: the functor P assigning a vector space to each point of an index poset and a linear map to each comparable pair, P: (index poset as a category) → Vect. A subclass of math:MathematicalObject AND of the EXISTING math:Functor grounding — a persistence module IS a functor on its math:moduleIndex poset, so it reuses the shipped category-theory referent rather than minting a parallel structure. It names the index poset it is defined over through math:moduleIndex and its comparable-pair transition maps through math:structureMap. It is NOT the analysis activity math:MultiparameterPersistence (rdfs:seeAlso) that produces or decomposes it, and it is NOT a math:PersistenceLifetime — the birth–death interval of ONE feature is a single decorated bar, whereas a persistence module is the whole functor whose barcode decomposition those intervals summarise. The two are held OWL disjointWith and a node typed both is caught by math:PersistenceModuleLifetimeConflationConstraint (math:PersistenceModuleLifetimeConflation): a lifetime handed where a module is required is a caught error, never a silent one."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
@@ -11153,6 +11159,9 @@ math:PersistenceMorphism
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Persistence Morphism"@x-gmeow-english ;
     rdfs:seeAlso math:PersistenceModule , math:MultiparameterPersistence ;
+    gmeow:useWhen "Use for a natural transformation between persistence modules whose components commute with the structure maps."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using a persistence morphism to record an unindexed linear map or the computed module itself."@x-gmeow-english ;
+    gmeow:howToUse "Name both modules through math:morphismSource and math:morphismTarget. Retain any supplied component maps and their naturality equations."@x-gmeow-english ;
     skos:definition "A map of persistence modules: a natural transformation between two math:PersistenceModule functors — a commuting family of linear maps, one at each index, intertwining the two modules' structure maps. A subclass of the EXISTING math:Morphism (it reuses the object-layer morphism parent rather than re-deriving a category-theory frame). It names its domain module through math:morphismSource and its codomain module through math:morphismTarget, both math:PersistenceModule individuals. It is NOT a math:PersistenceModule itself (it is a map BETWEEN modules), and NOT the analysis activity math:MultiparameterPersistence (rdfs:seeAlso). A persistence morphism naming no source or no target says nothing about which modules it relates and is ill-formed (math:IncompletePersistenceMorphism)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 

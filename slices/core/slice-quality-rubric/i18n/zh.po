@@ -1233,3 +1233,15 @@ msgstr "投影词汇上限约束 OBI。其骨架是计划过程的上层本体�
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-pplan|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The P-Plan plan/step/variable vocabulary guarded by the projection-vocabulary ratchet — a process-model surface the logic: prescription/enactment spine bridges onto by reference, owned by the logic: grounding slice (the owner slices/grounding/README.md's domain table assigns to process and upper-ontology formalisms, and the slice that authors the bridge). Counted by TYPED AXIOM over the P-Plan namespace. Its alignment predicates exempt only complete by-reference grounding correspondences to an EXTERNAL P-Plan object, and only on that owner surface; a domain slice that re-mints a P-Plan alignment keeps it in the residue."
 msgstr "投影词汇上限约束 P-Plan 的计划、步骤和变量。`logic:` 的规定与执行模型通过引用与之对应。依据 slices/grounding/README.md 中过程和上层本体的领域表，该映射由 `logic:` 切片编写并持有。按 P-Plan 命名空间统计有类型的公理。对齐谓词仅在责任切片中以引用方式完整映射到外部 P-Plan 对象时豁免。领域切片重复编写的对齐仍计入余量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProjectionVocabulary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The descriptor fixes how the counter recognizes residue across slices. A ceiling commitment applies that descriptor to one slice and sets the maximum there."
+msgstr "该描述符规定计数器如何识别各切片中的残余。上限承诺将该描述符用于一个切片，并为该切片设定最大值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyOwner|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The set names the grounding slices authorized to author correspondences for the guarded vocabulary. The exemption applies only when the correspondence itself passes validation."
+msgstr "该集合列出有权为受控词表编写对应关系的基础切片。只有对应关系本身通过验证时，才适用豁免。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/vocabularyCountKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The selector determines which authored constructs enter the residue count. Its meaning stays fixed when a slice lowers its committed ceiling."
+msgstr "该选择器决定哪些人工编写的构造计入残余。切片降低其承诺上限时，选择器的含义保持不变。"
