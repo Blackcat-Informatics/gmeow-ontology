@@ -2688,7 +2688,7 @@ math:learningWithErrors
     a logic:NamedIndividual , math:LatticeHardnessAssumption ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     skos:scopeNote "Choose math:learningWithErrors for the unstructured formulation over integer vectors mod q, and math:ringLearningWithErrors for the formulation over a quotient of a polynomial ring. The individual names the problem; it records no modulus, dimension or error distribution, and it does not assert that a given parameter set is hard."@x-gmeow-english ;
-    skos:example "The encryption scheme exf:cipher names math:learningWithErrors through math:securityAssumption, recording that its security rests on recovering a secret from noisy linear equations mod q. The example gives no parameters, because the module gives none."@x-gmeow-english ;
+    skos:example "The encryption scheme exf:cipher names math:learningWithErrors through math:securityAssumption, recording that its security rests on the assumed difficulty of recovering a secret from noisy linear equations mod q, not on any recovery itself. The example gives no parameters, because the module gives none."@x-gmeow-english ;
     rdfs:label "Learning With Errors (LWE)"@x-gmeow-english ;
     skos:definition "The Learning With Errors problem: recovering a secret from noisy linear equations mod q, conjectured hard even for quantum computers. The hardness assumption of many lattice-based schemes."@x-gmeow-english .
 

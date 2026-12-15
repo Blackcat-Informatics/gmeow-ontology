@@ -26767,8 +26767,8 @@ msgid "Choose math:learningWithErrors for the unstructured formulation over inte
 msgstr "对于模 q 整数向量上的非结构化表述，选用 math:learningWithErrors；对于多项式环商环上的表述，选用 math:ringLearningWithErrors。该个体指称这一问题；它不记录模数、维数或误差分布，也不断言某一给定参数集是困难的。"
 
 msgctxt "https://blackcatinformatics.ca/math/learningWithErrors|http://www.w3.org/2004/02/skos/core#example"
-msgid "The encryption scheme exf:cipher names math:learningWithErrors through math:securityAssumption, recording that its security rests on recovering a secret from noisy linear equations mod q. The example gives no parameters, because the module gives none."
-msgstr "加密方案 exf:cipher 通过 math:securityAssumption 指明 math:learningWithErrors，记录其安全性依赖于从模 q 的带噪线性方程中恢复秘密。由于模块未给出参数，示例也不给出。"
+msgid "The encryption scheme exf:cipher names math:learningWithErrors through math:securityAssumption, recording that its security rests on the assumed difficulty of recovering a secret from noisy linear equations mod q, not on any recovery itself. The example gives no parameters, because the module gives none."
+msgstr "加密方案 exf:cipher 通过 math:securityAssumption 指明 math:learningWithErrors，记录其安全性依赖于从模 q 的带噪线性方程中恢复秘密这一假定的困难性，而不依赖于任何实际的恢复。由于模块未给出参数，示例也不给出。"
 
 msgctxt "https://blackcatinformatics.ca/math/homomorphicOver|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Choose math:homomorphicOver for the operation a homomorphic-encryption scheme preserves, and its parent math:preservedOperation for the operation any homomorphism preserves. Name each preserved operation with its own edge. The link records which operation is preserved; it does not assert that any number of operations can be evaluated on ciphertexts before decryption fails."
