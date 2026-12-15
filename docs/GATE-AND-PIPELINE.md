@@ -77,6 +77,12 @@ bundle, and run all six Node parity lanes against it. This order avoids asking a
 new validator to accept a stale bundle before its corrected producer can run.
 `maint-prepare-wasm-assets` is only that workflow's explicit preparation boundary;
 its digest records identify candidate bytes and do not claim parity acceptance.
+It requires the pinned Binaryen release (`make print-binaryen-ver`), not the system
+`wasm-opt`, because `wasm-opt` output is part of the shipped bytes. On a host without
+it, download `binaryen-<tag>-x86_64-linux.tar.gz`, verify it against
+`make print-binaryen-linux-x64-sha256` with `sha256sum --check --strict`, unpack it into
+the project data directory, and pass its `bin` directory as the second argument to
+`prepare-browser.sh`. The local data directory is `/opt/Active-data/gmeow-ontology/tools/binaryen-version_130/`.
 Every verification step remains mandatory. Substrate provenance records manifest
 requirements and resolved versions as separate claim dimensions.
 
