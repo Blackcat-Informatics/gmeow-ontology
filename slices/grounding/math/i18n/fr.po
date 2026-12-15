@@ -27575,8 +27575,8 @@ msgid "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
 msgstr "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
 
 msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge is the alternative to a proof: it names the cited published result that warrants a theorem claim the module does not prove itself. A statement with neither a proof nor a warrant is an ungrounded theorem claim."
-msgstr "L’arête est l’alternative à une preuve : elle nomme le résultat publié cité qui garantit une affirmation de théorème que le module ne démontre pas lui-même. Un énoncé sans preuve ni garantie est une affirmation de théorème non fondée."
+msgid "The edge is the alternative to a proof: it names the attested basis that warrants a theorem claim the module does not prove itself. A theorem claim with a theory context but neither a proof nor a warrant is an ungrounded theorem claim."
+msgstr "L’arête est l’alternative à une preuve : elle nomme la base attestée qui garantit une affirmation de théorème que le module ne démontre pas lui-même. Une affirmation de théorème avec contexte de théorie, sans preuve ni garantie, est une affirmation de théorème non fondée."
 
 msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:bottleneckStabilityTheorem math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."
@@ -27595,8 +27595,8 @@ msgid "The constraint applies to a normalization declaration whose normalization
 msgstr "La contrainte s’applique à une déclaration de normalisation dont la force de normalisation est l’individu de normalisation structurelle. Elle se déclenche lorsque les clés des deux extrémités diffèrent ou qu’une extrémité n’en porte aucune ; une telle déclaration ne peut donc affirmer l’équivalence structurelle sans clés concordantes."
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:normalization-declaration-1 math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey math:key-a . math:target-1 math:structuralKey math:key-b ."
-msgstr "math:normalization-declaration-1 math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey math:key-a . math:target-1 math:structuralKey math:key-b ."
+msgid "math:normalization-declaration-1 a math:NormalizationDeclaration ; math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey 'k1' . math:target-1 math:structuralKey 'k2' ."
+msgstr "math:normalization-declaration-1 a math:NormalizationDeclaration ; math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey 'k1' . math:target-1 math:structuralKey 'k2' ."
 
 msgctxt "https://blackcatinformatics.ca/math/filterFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the one function on the source whose codomain is the one the cover is taken of. A Mapper construction names exactly one, and the cover is pulled back through it."
@@ -27616,7 +27616,7 @@ msgstr "math:filtration-1 math:filtrationAmbient math:point-cloud-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexKind|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the type of quantity over which the filtration threshold varies, such as a distance or a density. It names the kind of the index, not the threshold values the stages carry."
-msgstr "L’arête nomme le type de grandeur sur lequel varie le seuil de la filtration, par exemple une distance ou une densité. Elle nomme le type de l’indice, non les valeurs de seuil que portent les étapes."
+msgstr "L’arête nomme le type de grandeur sur lequel varie le seuil de la filtration, par exemple une distance ou une densité. Elle nomme la nature de l’indice, non les valeurs de seuil que portent les étapes."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:filtration-1 math:filtrationIndexKind math:distance-dimension-1 ."
@@ -27624,7 +27624,7 @@ msgstr "math:filtration-1 math:filtrationIndexKind math:distance-dimension-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexPoset|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the partially ordered parameter space by which a multiparameter filtration is indexed. Use it for a multiparameter filtration, whose stages carry multi-index tuples in place of a single threshold; a single-parameter filtration names its index kind instead."
-msgstr "L’arête nomme l’espace de paramètres partiellement ordonné par lequel une filtration multiparamétrée est indexée. À utiliser pour une filtration multiparamétrée, dont les étapes portent des tuples multi-indices à la place d’un seuil unique ; une filtration à un seul paramètre nomme plutôt son type d’indice."
+msgstr "L’arête nomme l’espace de paramètres partiellement ordonné par lequel une filtration multiparamétrique est indexée. À utiliser pour une filtration multiparamétrique, dont les étapes portent des tuples multi-indices à la place d’un seuil unique ; une filtration à un seul paramètre nomme plutôt sa nature d’indice."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexPoset|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:multiparameter-filtration-1 math:filtrationIndexPoset math:scale-density-grid-1 ."

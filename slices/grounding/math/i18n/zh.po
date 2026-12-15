@@ -27560,7 +27560,7 @@ msgstr "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 .
 
 msgctxt "https://blackcatinformatics.ca/math/ExtendedRealValueConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The constraint applies to values of the signed extended-real edge, so a finite numeric value or one of the two poles is accepted. Text, NaN and floating infinities are rejected, and the poles are named as individuals, never written as floating-point infinities."
-msgstr "该约束适用于带符号扩展实值边的取值：接受有限数值或两个极点之一。文本、NaN 与浮点无穷被拒绝；极点以个体命名，绝不写作浮点无穷。"
+msgstr "该约束适用于带符号扩展实数值边的取值：接受有限数值或两个极点之一。文本、NaN 与浮点无穷被拒绝；极点以个体命名，绝不写作浮点无穷。"
 
 msgctxt "https://blackcatinformatics.ca/math/ExtendedRealValueConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "exf:field math:extendedRealValue math:PositiveInfinity ."
@@ -27575,8 +27575,8 @@ msgid "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
 msgstr "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
 
 msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge is the alternative to a proof: it names the cited published result that warrants a theorem claim the module does not prove itself. A statement with neither a proof nor a warrant is an ungrounded theorem claim."
-msgstr "该边是证明的替代：它指明为定理断言提供保证的已引用公开结果，而本模块并不自行证明该结果。既无证明也无保证的陈述即为无依据的定理断言。"
+msgid "The edge is the alternative to a proof: it names the attested basis that warrants a theorem claim the module does not prove itself. A theorem claim with a theory context but neither a proof nor a warrant is an ungrounded theorem claim."
+msgstr "该边是证明的替代：它指明为定理断言提供保证的已认定依据，而本模块并不自行证明该定理断言。具有理论语境却既无证明也无保证的定理断言即为无依据的定理断言。"
 
 msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:bottleneckStabilityTheorem math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."
@@ -27595,8 +27595,8 @@ msgid "The constraint applies to a normalization declaration whose normalization
 msgstr "该约束适用于其规范化强度为结构规范化个体的规范化声明。当源与目标的键不同，或任一端缺少键时触发；因此此类声明不能在键不匹配的情况下宣称结构等价。"
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:normalization-declaration-1 math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey math:key-a . math:target-1 math:structuralKey math:key-b ."
-msgstr "math:normalization-declaration-1 math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey math:key-a . math:target-1 math:structuralKey math:key-b ."
+msgid "math:normalization-declaration-1 a math:NormalizationDeclaration ; math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey 'k1' . math:target-1 math:structuralKey 'k2' ."
+msgstr "math:normalization-declaration-1 a math:NormalizationDeclaration ; math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey 'k1' . math:target-1 math:structuralKey 'k2' ."
 
 msgctxt "https://blackcatinformatics.ca/math/filterFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the one function on the source whose codomain is the one the cover is taken of. A Mapper construction names exactly one, and the cover is pulled back through it."
@@ -27616,7 +27616,7 @@ msgstr "math:filtration-1 math:filtrationAmbient math:point-cloud-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexKind|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the type of quantity over which the filtration threshold varies, such as a distance or a density. It names the kind of the index, not the threshold values the stages carry."
-msgstr "该边指明滤过阈值所变动之量的类别，例如距离或密度。它指明索引的种类，而非各阶段所带的阈值。"
+msgstr "该边指明滤过阈值所变动之量的类别，例如距离或密度。它指明指标类型，而非各阶段所带的阈值。"
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:filtration-1 math:filtrationIndexKind math:distance-dimension-1 ."
@@ -27624,7 +27624,7 @@ msgstr "math:filtration-1 math:filtrationIndexKind math:distance-dimension-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexPoset|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the partially ordered parameter space by which a multiparameter filtration is indexed. Use it for a multiparameter filtration, whose stages carry multi-index tuples in place of a single threshold; a single-parameter filtration names its index kind instead."
-msgstr "该边指明多参数滤过所索引的偏序参数空间。用于多参数滤过，其阶段以多重指标元组取代单一阈值；单参数滤过则改为指明其索引类别。"
+msgstr "该边指明多参数滤过据以索引的偏序参数空间。用于多参数滤过，其阶段以多重指标元组取代单一阈值；单参数滤过则改为指明其指标类型。"
 
 msgctxt "https://blackcatinformatics.ca/math/filtrationIndexPoset|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:multiparameter-filtration-1 math:filtrationIndexPoset math:scale-density-grid-1 ."

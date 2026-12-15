@@ -8994,7 +8994,7 @@ math:roleInTheory
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:externalWarrant
-    skos:scopeNote "The edge is the alternative to a proof: it names the cited published result that warrants a theorem claim the module does not prove itself. A statement with neither a proof nor a warrant is an ungrounded theorem claim."@x-gmeow-english ;
+    skos:scopeNote "The edge is the alternative to a proof: it names the attested basis that warrants a theorem claim the module does not prove itself. A theorem claim with a theory context but neither a proof nor a warrant is an ungrounded theorem claim."@x-gmeow-english ;
     skos:example "math:bottleneckStabilityTheorem math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -17717,7 +17717,7 @@ math:unfDeclTarget a logic:Formula ; logic:relation math:normalizesTo ;
 # conjoins several existence atoms with the property they must jointly satisfy).
 math:FalseStructuralNormalizationClaimConstraint
     skos:scopeNote "The constraint applies to a normalization declaration whose normalization strength is the structural-normalization individual. It fires when the source and target keys differ, or when either end has no key, so such a declaration cannot claim structural equivalence without matching keys."@x-gmeow-english ;
-    skos:example "math:normalization-declaration-1 math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey math:key-a . math:target-1 math:structuralKey math:key-b ."@x-gmeow-english ;
+    skos:example "math:normalization-declaration-1 a math:NormalizationDeclaration ; math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey 'k1' . math:target-1 math:structuralKey 'k2' ."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:label "False structural-normalization claim constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
