@@ -27375,80 +27375,80 @@ msgid "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # chart 
 msgstr "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # carte sur une variété de dimension 2"
 
 msgctxt "https://blackcatinformatics.ca/math/dimensionProductRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The relation holds between three dimensions and is used as a formula relation, not asserted as a property. A product of dimensions adds exponent vectors, so it is not a product of quantities."
-msgstr "La relation porte sur trois dimensions et sert de relation de formule ; elle n’est pas affirmée comme propriété. Un produit de dimensions additionne des vecteurs d’exposants ; ce n’est donc pas un produit de grandeurs."
+msgid "Choose it when a third dimension results from combining two others, and math:dimensionEqualityRel when two dimensions are only compared for sameness. Put the combined dimension in the last argument position, and never pass a measured value in any position."
+msgstr "Choisissez-la lorsqu’une troisième dimension résulte de la combinaison de deux autres, et math:dimensionEqualityRel lorsque deux dimensions sont seulement comparées pour leur identité. Placez la dimension combinée en dernière position d’argument, et ne passez jamais une valeur mesurée, quelle que soit la position."
 
 msgctxt "https://blackcatinformatics.ca/math/dimensionProductRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:intCompCons logic:relation math:dimensionProductRel ."
 msgstr "math:intCompCons logic:relation math:dimensionProductRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/directSummand|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge runs from a direct-sum decomposition to a summand that the decomposition identifies explicitly. A summand that is only implied by the sum is not named by it."
-msgstr "L’arête va d’une décomposition en somme directe vers un facteur que la décomposition identifie explicitement. Un facteur seulement impliqué par la somme n’est pas nommé par elle."
+msgid "Choose it for one summand of a decomposition that is not a math:CliffordModuleDecomposition; for the two summands of a math:CliffordModuleDecomposition, use math:moduleBaseSummand and math:moduleExtensionSummand. Do not set it on the decomposed object; math:decomposedObject links the decomposition to that object."
+msgstr "Choisissez-la pour un facteur d’une décomposition qui n’est pas une math:CliffordModuleDecomposition ; pour les deux facteurs d’une math:CliffordModuleDecomposition, utilisez math:moduleBaseSummand et math:moduleExtensionSummand. Ne la posez pas sur l’objet décomposé ; math:decomposedObject relie la décomposition à cet objet."
 
 msgctxt "https://blackcatinformatics.ca/math/directSummand|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:direct-sum-1 math:directSummand math:summand-1 ."
 msgstr "math:direct-sum-1 math:directSummand math:summand-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/disjointRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The relation holds between two sets and is used as a formula relation in the connectedness law and the separation-axiom laws, not asserted as a property. Disjointness is derived from set membership, not authored as data."
-msgstr "La relation porte sur deux ensembles et sert de relation de formule dans la loi de connexité et dans les lois des axiomes de séparation ; elle n’est pas affirmée comme propriété. La disjonction se dérive de l’appartenance ensembliste ; elle n’est pas saisie comme donnée."
+msgid "Choose it to say that two sets have nothing in common, and math:membershipRel to say that a single point lies in a set. Do not pass points as arguments; two points are compared through math:distinctPointsRel."
+msgstr "Choisissez-la pour dire que deux ensembles n’ont rien en commun, et math:membershipRel pour dire qu’un seul point appartient à un ensemble. Ne lui passez pas de points en argument ; deux points se comparent par math:distinctPointsRel."
 
 msgctxt "https://blackcatinformatics.ca/math/disjointRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:cnA5 logic:relation math:disjointRel ."
 msgstr "math:cnA5 logic:relation math:disjointRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/distinctPointsRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The relation holds between two points and is used as a formula relation in the separation-axiom laws, not asserted as a property. Distinctness is derived from equality of points, not authored as data."
-msgstr "La relation porte sur deux points et sert de relation de formule dans les lois des axiomes de séparation ; elle n’est pas affirmée comme propriété. La distinction se dérive de l’égalité des points ; elle n’est pas saisie comme donnée."
+msgid "Choose it for the premise that two points differ, and math:disjointRel for the conclusion that their neighbourhoods share no element. Do not pass sets as arguments, since two sets that merely differ are not thereby disjoint."
+msgstr "Choisissez-la pour la prémisse selon laquelle deux points diffèrent, et math:disjointRel pour la conclusion que leurs voisinages n’ont aucun élément commun. Ne lui passez pas d’ensembles en argument, car deux ensembles simplement différents ne sont pas pour autant disjoints."
 
 msgctxt "https://blackcatinformatics.ca/math/distinctPointsRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:t0A3 logic:relation math:distinctPointsRel ."
 msgstr "math:t0A3 logic:relation math:distinctPointsRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/DistributionParameterRoleCardinality|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The failure covers both a required role left unfilled and a role filled by two parameters. It concerns the roles a parameterization requires, not the values of the parameters."
-msgstr "Le défaut couvre aussi bien un rôle exigé laissé vide qu’un rôle rempli par deux paramètres. Il porte sur les rôles qu’exige une paramétrisation, non sur les valeurs des paramètres."
+msgid "Raise it for the number of parameters that fill a role, and math:DistributionParameterConstraint for a parameter whose quantity breaks the rules of its role. Do not use it when a distribution names no parameterization at all; that failure is math:MissingDistributionParameterization."
+msgstr "Levez-le pour le nombre de paramètres qui occupent un rôle, et math:DistributionParameterConstraint pour un paramètre dont la grandeur enfreint les règles de son rôle. Ne l’employez pas lorsqu’une distribution ne nomme aucune paramétrisation ; ce défaut est math:MissingDistributionParameterization."
 
 msgctxt "https://blackcatinformatics.ca/math/DistributionParameterRoleCardinality|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:distribution-1 math:hasDistributionParameter math:parameter-1 , math:parameter-2 . # both parameters fill the same required role"
 msgstr "math:distribution-1 math:hasDistributionParameter math:parameter-1 , math:parameter-2 . # les deux paramètres remplissent le même rôle exigé"
 
 msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "On a root system with the E8 fingerprint (240 roots and rank 8), the constraint rejects only a declared Weyl group whose order differs from 696729600. A root system with no Weyl group passes it and is caught by a separate restriction."
-msgstr "Sur un système de racines portant l’empreinte E8 (240 racines, rang 8), la contrainte ne rejette qu’un groupe de Weyl déclaré dont l’ordre diffère de 696729600. Un système de racines sans groupe de Weyl la passe et est détecté par une restriction distincte."
+msgid "Choose math:WrongE8WeylOrder to classify a reported failure, and this individual to name the rule that detects it. Do not cite it for a root system that declares no math:weylGroup or no math:groupOrder; it rejects only a declared order other than 696729600."
+msgstr "Choisissez math:WrongE8WeylOrder pour classer un défaut signalé, et cet individu pour nommer la règle qui le détecte. Ne le citez pas pour un système de racines qui ne déclare ni math:weylGroup ni math:groupOrder ; il rejette seulement un ordre déclaré différent de 696729600."
 
 msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:E8WeylOrderConstraint logic:integrity math:e8Forall ."
 msgstr "math:E8WeylOrderConstraint logic:integrity math:e8Forall ."
 
 msgctxt "https://blackcatinformatics.ca/math/eigensolver|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the method an analysis uses to obtain its decomposition, such as a full eigendecomposition or a randomized singular value decomposition. It names the method, not the resulting components."
-msgstr "L’arête nomme la méthode qu’une analyse emploie pour obtenir sa décomposition, par exemple une décomposition en éléments propres complète ou une décomposition en valeurs singulières randomisée. Elle nomme la méthode, non les composantes obtenues."
+msgid "Choose math:covarianceOperator for the operand an analysis decomposes, and this property for the method applied to that operand. Do not point it at a result such as a component of the analysis, which math:principalComponent records."
+msgstr "Choisissez math:covarianceOperator pour l’opérande qu’une analyse décompose, et cette propriété pour la méthode appliquée à cet opérande. Ne la dirigez pas vers un résultat tel qu’une composante de l’analyse, ce que consigne math:principalComponent."
 
 msgctxt "https://blackcatinformatics.ca/math/eigensolver|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:pca-analysis-1 math:eigensolver math:eigendecomposition-1 ."
 msgstr "math:pca-analysis-1 math:eigensolver math:eigendecomposition-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/Embedding|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The class is for a map into a latent space that preserves chosen structure, and it is a function. It is not the latent space or a single axis of it, and the model that produced it is named, not merged into it."
-msgstr "La classe désigne une application vers un espace latent qui préserve une structure choisie, et c’est une fonction. Ce n’est ni l’espace latent ni l’un de ses axes, et le modèle qui l’a produite est nommé, non fusionné avec elle."
+msgid "Choose it for the map itself, and math:LatentSpace for the space that the map lands in. Do not type a learned model as an embedding; the model is linked through math:embeddingModel."
+msgstr "Choisissez-la pour l’application elle-même, et math:LatentSpace pour l’espace où elle aboutit. Ne typez pas un modèle appris comme un plongement ; le modèle se relie par math:embeddingModel."
 
 msgctxt "https://blackcatinformatics.ca/math/Embedding|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:embedding-1 a math:Embedding ."
 msgstr "math:embedding-1 a math:Embedding ."
 
 msgctxt "https://blackcatinformatics.ca/math/EmbeddingDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The class is for one axis of a latent space and belongs to that space through the latent-dimension edge, not to any one embedding. What an axis is said to encode is a separate interpretation claim, not a property of the axis."
-msgstr "La classe désigne un axe d’un espace latent et appartient à cet espace par l’arête de dimension latente, non à un plongement en particulier. Ce qu’un axe est censé coder relève d’une affirmation d’interprétation distincte, non d’une propriété de l’axe."
+msgid "Choose it for a single axis, and math:LatentSpace for the whole space that the axes belong to. Do not use it for a physical dimension such as length, which is a math:Dimension."
+msgstr "Choisissez-la pour un axe unique, et math:LatentSpace pour l’espace entier auquel appartiennent les axes. Ne l’employez pas pour une dimension physique telle que la longueur, qui est une math:Dimension."
 
 msgctxt "https://blackcatinformatics.ca/math/EmbeddingDimension|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:embedding-axis-1 math:latentDimensionOf math:latent-space-1 ."
 msgstr "math:embedding-axis-1 math:latentDimensionOf math:latent-space-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/embeddingFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names the function that carries source elements to target vectors, and an embedding must name at least one. It is the map itself, not the model that learned it."
-msgstr "L’arête nomme la fonction qui envoie les éléments de la source vers des vecteurs cibles, et un plongement doit en nommer au moins une. C’est l’application elle-même, non le modèle qui l’a apprise."
+msgid "Choose it for the function that realizes the embedding, and math:embeddingModel for the learned model behind it. Do not record the embedded object with it; that is math:embeddingSource."
+msgstr "Choisissez-la pour la fonction qui réalise le plongement, et math:embeddingModel pour le modèle appris qui le sous-tend. Ne consignez pas l’objet plongé avec elle ; c’est le rôle de math:embeddingSource."
 
 msgctxt "https://blackcatinformatics.ca/math/embeddingFunction|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:embedding-1 math:embeddingFunction math:embedding-map-1 ."
