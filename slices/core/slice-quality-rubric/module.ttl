@@ -480,6 +480,7 @@ gmeow:vocabularyPrefix
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "vocabulary prefix"@x-gmeow-english ;
     logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] ;
+    skos:scopeNote "The prefix is a join key, not a display label. Two vocabularies never share one, and changing it detaches every ceiling commitment that names the vocabulary."@x-gmeow-english ;
     skos:definition "The short CURIE prefix of a guarded projection vocabulary (e.g. \"sh\", \"gufo\", \"bfo\") — the join key gmeow:ceilingVocabulary uses to bind a ceiling commitment to its vocabulary. It is NOT the namespace IRI (that is gmeow:vocabularyNamespace) and NOT a display label: it is the stable short key the counter and the ceiling ABox both key on."@x-gmeow-english ;
     skos:example "gmeow:projVocab-sh gmeow:vocabularyPrefix \"sh\" ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid more than one prefix per vocabulary (it is functional) and avoid two guarded vocabularies sharing one prefix — the join key must stay unique."@x-gmeow-english ;
@@ -493,6 +494,7 @@ gmeow:vocabularyNamespace
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "vocabulary namespace"@x-gmeow-english ;
     rdfs:range xsd:anyURI ;
+    skos:scopeNote "A vocabulary needs at least one namespace for the counter to see it. Each alias is its own value, and a match on any one of them counts the triple."@x-gmeow-english ;
     skos:definition "One IRI namespace under which a guarded vocabulary's hand-authored constructs are recognized — NON-functional, because a vocabulary may be authored under aliased namespaces (DOLCE's canonical dul: namespace is one such alias set). A candidate triple's predicate or object IRI counts toward the vocabulary if it starts with ANY asserted gmeow:vocabularyNamespace. It is NOT the short prefix (that is gmeow:vocabularyPrefix): it is the full IRI stem the counter matches against."@x-gmeow-english ;
     skos:example "gmeow:projVocab-gufo gmeow:vocabularyNamespace \"http://purl.org/nemo/gufo#\"^^xsd:anyURI ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid leaving a guarded vocabulary with zero namespaces (the counter would match nothing and the ratchet would be silently vacuous) and avoid a namespace that drifts from the canonical prefix registry."@x-gmeow-english ;
@@ -506,6 +508,7 @@ gmeow:vocabularySubsumedBy
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "vocabulary subsumed by"@x-gmeow-english ;
     rdfs:range gmeow:Slice ;
+    skos:scopeNote "The value is always the logic: slice. It records the direction of projection, not who may author correspondences; that authority is the owner set."@x-gmeow-english ;
     skos:definition "The logic: core slice that subsumes a guarded projection vocabulary — the Principle 17 witness that the vocabulary is a generated lossy projection of logic:, not an independent authoring surface. Every guarded vocabulary points here at the logic slice. It is NOT a gmeow:vocabularyPreservation judgment (that names the preservation polarity) and NOT the vocabulary's own namespace: it is the canonical source the vocabulary is a projection OF."@x-gmeow-english ;
     skos:example "gmeow:projVocab-gufo gmeow:vocabularySubsumedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid pointing at anything but the gmeow:Slice that is the logic: core (it is functional and singular) and avoid omitting it — an un-subsumed vocabulary would contradict Principle 17's premise that the guarded surfaces are ALL generated projections of logic:."@x-gmeow-english ;
@@ -562,6 +565,7 @@ gmeow:vocabularyDefaultCeiling
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "vocabulary default ceiling"@x-gmeow-english ;
     rdfs:range xsd:nonNegativeInteger ;
+    skos:scopeNote "The value is zero for every guarded vocabulary. A slice's explicit commitment overrides it, so it applies only where no commitment exists."@x-gmeow-english ;
     skos:definition "The effective residue ceiling for any slice that carries no explicit gmeow:ProjectionCeilingCommitment against this vocabulary — 0 for every guarded vocabulary, so a slice's FIRST ungrounded use of a previously-absent vocabulary reds the gate rather than silently passing. It is NOT a per-slice gmeow:ceilingCount (that overrides this default when an explicit commitment exists): it is the vacuous-case floor that closes the net-new-vocab loophole without materializing hundreds of explicit zero-ceiling individuals."@x-gmeow-english ;
     skos:example "gmeow:projVocab-sh gmeow:vocabularyDefaultCeiling 0 ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid a nonzero default (it would silently grandfather ungrounded use in every slice the ratchet has never seen) and avoid confusing it with a per-slice gmeow:ceilingCount, which takes precedence when present."@x-gmeow-english ;
@@ -575,6 +579,7 @@ gmeow:vocabularyPreservation
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "vocabulary preservation"@x-gmeow-english ;
     rdfs:range logic:PreservationKind ;
+    skos:scopeNote "The judgment describes the lowering from logic: to the vocabulary as a whole, not the quality of any one authored triple."@x-gmeow-english ;
     skos:definition "The loss-ledger preservation judgment a guarded vocabulary's projection from logic: carries — for every currently-guarded vocabulary, logic:SoundUnderApproximation (the projection never overclaims a derivation, but may miss canonical answers logic: itself would derive). It is NOT gmeow:vocabularySubsumedBy (that names the logic: core the vocabulary projects FROM): it names the polarity of guarantee the projection itself makes, joining the ratchet's ontology-resident vocab registry to the same loss-ledger vocabulary every other GMEOW projection uses."@x-gmeow-english ;
     skos:example "gmeow:projVocab-sh gmeow:vocabularyPreservation logic:SoundUnderApproximation ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid more than one preservation kind per vocabulary (it is functional) and avoid a claim stronger than the projection actually supports — a hand-authored SHACL shape or gUFO axiom is sound-under, never exact."@x-gmeow-english ;
@@ -588,6 +593,7 @@ gmeow:vocabularyAlignmentPredicate
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "vocabulary alignment predicate"@x-gmeow-english ;
     rdfs:range xsd:anyURI ;
+    skos:scopeNote "The exemption needs both conditions: the predicate is listed and the object lies outside the gmeow namespace. A listed predicate with an internal object stays in the residue."@x-gmeow-english ;
     skos:definition "One by-reference alignment/bridge predicate IRI this vocabulary exempts from its residue when a matching triple's object resolves to an EXTERNAL (non-gmeow:) namespace — NON-functional, since a vocabulary typically exempts several bridge predicates (rdf:type, rdfs:subClassOf, OWL equivalentClass, rdfs:seeAlso, and the SKOS mapping predicates). Per Principle 5, foundational alignment by reference is \"MORE is always BETTER\" and must never be punished as a second source of truth; an INTERNAL gmeow-to-gmeow triple under the same predicate is NOT exempted (it stays in the residue as a genuine second source of truth). It is NOT gmeow:vocabularyNamespace (which selects candidate triples) but a filter over which of those candidates the counter then subtracts."@x-gmeow-english ;
     skos:example "gmeow:projVocab-gufo gmeow:vocabularyAlignmentPredicate \"http://www.w3.org/2002/07/owl#equivalentClass\"^^xsd:anyURI ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid listing a predicate here for a documentary-only (non-RDF-surface) vocabulary (it can never match a real triple) and avoid expecting the exemption to apply to an internal gmeow: object — the external-object condition is unconditional."@x-gmeow-english ;
@@ -601,6 +607,7 @@ gmeow:vocabularyCountPredicate
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "vocabulary count predicate"@x-gmeow-english ;
     rdfs:range xsd:anyURI ;
+    skos:scopeNote "The allowlist applies only under the structural-axiom count kind. It selects which predicates count toward the residue; it never exempts anything."@x-gmeow-english ;
     skos:definition "One predicate IRI in the counted allowlist a gmeow:vocabularyCountKind \"countKindStructuralAxiom\" vocabulary recognizes — NON-functional, since the minimum useful structural set has several members (RDFS uses the subsumption taxonomy rdfs:subClassOf, rdfs:subPropertyOf). Under this count kind a triple counts toward the residue ONLY when its predicate is one of these allowlisted IRIs, so pure-annotation predicates (rdfs:label, rdfs:comment, rdfs:isDefinedBy, rdfs:seeAlso) are never counted and OWL is not guarded at all — the ratchet caps only the structural taxonomy/typing axioms that are genuine reasoning content and should be authored as logic: and projected. It is NOT gmeow:vocabularyNamespace (which the typed-axiom kind matches on) and NOT gmeow:vocabularyAlignmentPredicate (which subtracts external bridges): it is the positive allowlist the structural-axiom counter matches a triple's predicate against. It is meaningful ONLY for countKindStructuralAxiom; on any other count kind it is a hard fail (it would never take effect)."@x-gmeow-english ;
     skos:example "gmeow:projVocab-rdfs gmeow:vocabularyCountPredicate \"http://www.w3.org/2000/01/rdf-schema#subClassOf\"^^xsd:anyURI ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid listing a pure-annotation predicate (rdfs:label/comment/isDefinedBy/seeAlso) here — the ratchet caps reasoning axioms, not metadata — and avoid declaring it on any vocabulary that is not countKindStructuralAxiom (the allowlist would never take effect, a hard fail)."@x-gmeow-english ;
