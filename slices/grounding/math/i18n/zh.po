@@ -27799,8 +27799,8 @@ msgid "math:non-increasing-law-1 logic:relation math:greaterOrEqualRel ."
 msgstr "math:non-increasing-law-1 logic:relation math:greaterOrEqualRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/greaterThanRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The relation holds between two real numbers and is used as a formula relation in the monotonicity laws, not asserted as a property. It is the strict converse of the real order, so it expresses that a strictly decreasing function reverses the order of its inputs."
-msgstr "该关系成立于两个实数之间，在单调性定律中用作公式关系，而不作为属性断言。它是实数序的严格逆序，因此表达严格递减函数会反转其输入的次序。"
+msgid "The relation holds between two real numbers and is used as a formula relation in the strict monotonicity law, not asserted as a property. It is the strict converse of the real order, so it expresses that a strictly decreasing function reverses the order of its inputs."
+msgstr "该关系成立于两个实数之间，在严格单调律中用作公式关系，而不作为属性断言。它是实数序的严格逆序，因此表达严格递减函数会反转其输入的次序。"
 
 msgctxt "https://blackcatinformatics.ca/math/greaterThanRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:strictly-decreasing-atom-1 logic:relation math:greaterThanRel ."
@@ -27823,8 +27823,8 @@ msgid "math:pendulum-system-1 math:hamiltonianFunction math:pendulum-energy-1 ."
 msgstr "math:pendulum-system-1 math:hamiltonianFunction math:pendulum-energy-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/HamiltonianFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use the class for a scalar function on a symplectic state space whose symplectic gradient generates a Hamiltonian flow. It is a scalar field, so a function that is not defined on a symplectic state space does not belong here."
-msgstr "该类用于辛状态空间上的标量函数，其辛梯度生成哈密顿流。它是标量场，因此并非定义在辛状态空间上的函数不属于此类。"
+msgid "Use the class for a scalar function on a symplectic state space whose symplectic gradient generates a Hamiltonian flow. A function that is not defined on a symplectic state space does not belong here, even if it is a scalar field."
+msgstr "该类用于辛状态空间上的标量函数，其辛梯度生成哈密顿流。并非定义在辛状态空间上的函数不属于此类，即使它是标量场。"
 
 msgctxt "https://blackcatinformatics.ca/math/HamiltonianFunction|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:pendulum-energy-1 a math:HamiltonianFunction ."
@@ -27848,11 +27848,11 @@ msgstr "math:decimal-entropy-1 math:informationUnit math:hartley ."
 
 msgctxt "https://blackcatinformatics.ca/math/hasAnalyticProperty|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property declares that a function or function piece bears a qualitative analytic property. Each property named here carries its defining law or recorded boundary, so a bare flag with neither is not enough."
-msgstr "该属性声明某个函数或函数分段具有某种定性分析性质。此处指明的每个性质都带有其定义律或所记录的边界，因此既无定义律也无边界的单纯标记并不足够。"
+msgstr "该属性声明某个函数或函数分段具有某种定性解析性质。此处指明的每个性质都带有其定义律或所记录的边界，因此既无定义律也无边界的单纯标记并不足够。"
 
 msgctxt "https://blackcatinformatics.ca/math/hasAnalyticPropertyRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The relation is used as a formula relation in the non-affinity and convexity laws, which guard on a function bearing a given analytic property. The property is supplied as a constant, and no data is asserted through the relation itself."
-msgstr "该关系在非仿射律和凸性律中用作公式关系，这些定律以函数具有给定分析性质为前提条件。该性质以常量提供，关系本身不断言任何数据。"
+msgstr "该关系在非仿射律和凸性律中用作公式关系，这些定律以函数具有给定解析性质为前提条件。该性质以常量提供，关系本身不断言任何数据。"
 
 msgctxt "https://blackcatinformatics.ca/math/hasAnalyticPropertyRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:convexity-atom-1 logic:relation math:hasAnalyticPropertyRel ."
@@ -27867,5 +27867,5 @@ msgid "math:clifford-algebra-1 math:hasAnticommutationWitness math:witness-e1-e2
 msgstr "math:clifford-algebra-1 math:hasAnticommutationWitness math:witness-e1-e2 ."
 
 msgctxt "https://blackcatinformatics.ca/math/hasBound|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The property gives the bound on the magnitude of a function or function piece as a finite non-negative number, never a pole. State the interval over which the bound holds with the interval property, since a bound without an interval is incomplete."
-msgstr "该属性以有限非负数而非极点给出函数或函数分段量值的界。须用区间属性指明该界成立的区间，因为没有区间的界是不完整的。"
+msgid "The property gives the bound on the magnitude of a function or function piece as a finite non-negative number, never a pole. State the interval over which the bound holds with math:boundOnInterval, since a bound without an interval is incomplete."
+msgstr "该属性以有限非负数而非极点给出函数或函数分段量值的界。须用 math:boundOnInterval 指明该界成立的区间，因为没有区间的界是不完整的。"

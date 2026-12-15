@@ -27799,8 +27799,8 @@ msgid "math:non-increasing-law-1 logic:relation math:greaterOrEqualRel ."
 msgstr "math:non-increasing-law-1 logic:relation math:greaterOrEqualRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/greaterThanRel|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The relation holds between two real numbers and is used as a formula relation in the monotonicity laws, not asserted as a property. It is the strict converse of the real order, so it expresses that a strictly decreasing function reverses the order of its inputs."
-msgstr "La relation porte sur deux réels et sert de relation de formule dans les lois de monotonie, non affirmée comme propriété. C’est la réciproque stricte de l’ordre réel ; elle exprime donc qu’une fonction strictement décroissante renverse l’ordre de ses arguments."
+msgid "The relation holds between two real numbers and is used as a formula relation in the strict monotonicity law, not asserted as a property. It is the strict converse of the real order, so it expresses that a strictly decreasing function reverses the order of its inputs."
+msgstr "La relation porte sur deux réels et sert de relation de formule dans la loi de monotonie stricte, non affirmée comme propriété. C’est la réciproque stricte de l’ordre réel ; elle exprime donc qu’une fonction strictement décroissante renverse l’ordre de ses arguments."
 
 msgctxt "https://blackcatinformatics.ca/math/greaterThanRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:strictly-decreasing-atom-1 logic:relation math:greaterThanRel ."
@@ -27823,8 +27823,8 @@ msgid "math:pendulum-system-1 math:hamiltonianFunction math:pendulum-energy-1 ."
 msgstr "math:pendulum-system-1 math:hamiltonianFunction math:pendulum-energy-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/HamiltonianFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use the class for a scalar function on a symplectic state space whose symplectic gradient generates a Hamiltonian flow. It is a scalar field, so a function that is not defined on a symplectic state space does not belong here."
-msgstr "Utiliser la classe pour une fonction scalaire sur un espace d’états symplectique dont le gradient symplectique engendre un flot hamiltonien. C’est un champ scalaire ; une fonction non définie sur un espace d’états symplectique n’y appartient donc pas."
+msgid "Use the class for a scalar function on a symplectic state space whose symplectic gradient generates a Hamiltonian flow. A function that is not defined on a symplectic state space does not belong here, even if it is a scalar field."
+msgstr "Utiliser la classe pour une fonction scalaire sur un espace d’états symplectique dont le gradient symplectique engendre un flot hamiltonien. Une fonction non définie sur un espace d’états symplectique n’y appartient pas, même si c’est un champ scalaire."
 
 msgctxt "https://blackcatinformatics.ca/math/HamiltonianFunction|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:pendulum-energy-1 a math:HamiltonianFunction ."
@@ -27867,5 +27867,5 @@ msgid "math:clifford-algebra-1 math:hasAnticommutationWitness math:witness-e1-e2
 msgstr "math:clifford-algebra-1 math:hasAnticommutationWitness math:witness-e1-e2 ."
 
 msgctxt "https://blackcatinformatics.ca/math/hasBound|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The property gives the bound on the magnitude of a function or function piece as a finite non-negative number, never a pole. State the interval over which the bound holds with the interval property, since a bound without an interval is incomplete."
-msgstr "La propriété donne la borne sur la magnitude d’une fonction ou d’un morceau de fonction sous la forme d’un nombre fini non négatif, jamais d’un pôle. Indiquer l’intervalle sur lequel la borne vaut par la propriété d’intervalle, car une borne sans intervalle est incomplète."
+msgid "The property gives the bound on the magnitude of a function or function piece as a finite non-negative number, never a pole. State the interval over which the bound holds with math:boundOnInterval, since a bound without an interval is incomplete."
+msgstr "La propriété donne la borne sur la magnitude d’une fonction ou d’un morceau de fonction sous la forme d’un nombre fini non négatif, jamais d’un pôle. Indiquer l’intervalle sur lequel la borne vaut par math:boundOnInterval, car une borne sans intervalle est incomplète."

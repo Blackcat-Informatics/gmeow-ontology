@@ -9903,7 +9903,7 @@ math:smoothness
     skos:definition "Smoothness (C^∞ / real-analyticity): the function has derivatives of EVERY order. Unlike its siblings math:nonAffinity, math:convexity, and math:boundedness — each backed by a real first-order logic:Formula — smoothness is genuinely SECOND-ORDER: it quantifies over the infinite family of all derivatives, which is not first-order axiomatizable. So it is NOT faked as a first-order law but backed by the honest recorded boundary math:smoothnessBoundary (logic:expressivenessBoundary logic:SecondOrder, logic:preservationKind logic:Unsupported), referenced through math:definingLaw and rdfs:seeAlso. This exercises the explicit expressiveness-boundary arm: a real boundary carried in the loss ledger, never silent prose."@x-gmeow-english .
 
 math:hasBound
-    skos:scopeNote "The property gives the bound on the magnitude of a function or function piece as a finite non-negative number, never a pole. State the interval over which the bound holds with the interval property, since a bound without an interval is incomplete."@x-gmeow-english ;
+    skos:scopeNote "The property gives the bound on the magnitude of a function or function piece as a finite non-negative number, never a pole. State the interval over which the bound holds with math:boundOnInterval, since a bound without an interval is incomplete."@x-gmeow-english ;
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "has bound"@x-gmeow-english ;
@@ -9968,7 +9968,7 @@ math:lessThanRel
     skos:definition "The strict order relation the monotonicity laws quantify over: lessThan(x, y) holds exactly when x precedes y in the real order. A binary HiLog relation individual so the laws can compare two domain points inside a logic:Formula atom; no first-class asserted property is minted, because the real order is a derived construction, not authored data."@x-gmeow-english .
 
 math:greaterThanRel
-    skos:scopeNote "The relation holds between two real numbers and is used as a formula relation in the monotonicity laws, not asserted as a property. It is the strict converse of the real order, so it expresses that a strictly decreasing function reverses the order of its inputs."@x-gmeow-english ;
+    skos:scopeNote "The relation holds between two real numbers and is used as a formula relation in the strict monotonicity law, not asserted as a property. It is the strict converse of the real order, so it expresses that a strictly decreasing function reverses the order of its inputs."@x-gmeow-english ;
     skos:example "math:strictly-decreasing-atom-1 logic:relation math:greaterThanRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -11235,7 +11235,7 @@ math:SymplecticForm
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:HamiltonianFunction
-    skos:scopeNote "Use the class for a scalar function on a symplectic state space whose symplectic gradient generates a Hamiltonian flow. It is a scalar field, so a function that is not defined on a symplectic state space does not belong here."@x-gmeow-english ;
+    skos:scopeNote "Use the class for a scalar function on a symplectic state space whose symplectic gradient generates a Hamiltonian flow. A function that is not defined on a symplectic state space does not belong here, even if it is a scalar field."@x-gmeow-english ;
     skos:example "math:pendulum-energy-1 a math:HamiltonianFunction ."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:ScalarField ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
