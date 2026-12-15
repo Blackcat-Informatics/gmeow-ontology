@@ -11730,7 +11730,7 @@ math:UMAPReduction
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IsomapReduction
-    skos:scopeNote "The individual names an Isomap analysis, a dimensionality reduction that approximates geodesic distances on a neighbourhood graph before embedding them in a lower-dimensional space."@x-gmeow-english ;
+    skos:scopeNote "The class names an Isomap analysis, a dimensionality reduction that approximates geodesic distances on a neighborhood graph before embedding them in a lower-dimensional space."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:DimensionalReduction ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Isomap Reduction"@x-gmeow-english ;
@@ -11759,7 +11759,7 @@ math:ReconstructionMap
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IntrinsicDimension
-    skos:scopeNote "The individual is the estimated minimum number of coordinates needed to describe a dataset or manifold. The estimate is stated at a declared scale and under a declared estimator, so an intrinsic dimension without both is incomplete."@x-gmeow-english ;
+    skos:scopeNote "Each individual of this class is the estimated minimum number of coordinates needed to describe a dataset or manifold. The estimate should be stated at a declared scale and under a declared estimator."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:NaturalNumber ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Intrinsic Dimension"@x-gmeow-english ;

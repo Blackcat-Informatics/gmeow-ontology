@@ -28395,12 +28395,12 @@ msgid "The constraint forbids a confidence interval from also being typed as a c
 msgstr "该约束禁止置信区间同时被标注为可信区间。频率学派的覆盖率与贝叶斯后验质量是不同的结果类别，因此须保持互不相交。"
 
 msgctxt "https://blackcatinformatics.ca/math/IntrinsicDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The individual is the estimated minimum number of coordinates needed to describe a dataset or manifold. The estimate is stated at a declared scale and under a declared estimator, so an intrinsic dimension without both is incomplete."
-msgstr "该个体是描述数据集或流形所需坐标的估计最小数目。该估计须在所声明的尺度与所声明的估计量之下陈述，因此缺少二者之一的本征维数是不完整的。"
+msgid "Each individual of this class is the estimated minimum number of coordinates needed to describe a dataset or manifold. The estimate should be stated at a declared scale and under a declared estimator."
+msgstr "该类的每个个体是描述数据集或流形所需坐标的估计最小数目。该估计应在所声明的尺度与所声明的估计量之下陈述。"
 
 msgctxt "https://blackcatinformatics.ca/math/isBoundaryRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The relation is the membership test used in the homology-quotient law: a chain is a boundary when it lies in the boundary group. It is used as a formula relation, and membership in the image of the boundary operator is derived rather than stored."
-msgstr "该关系是同调商定律所用的隶属检验：当一条链位于边界群中时即为边界。它用作公式关系，属于边缘算子之像的隶属性是推导得出的，而非存储的。"
+msgstr "该关系是同调商定律所用的隶属检验：当一条链位于边界群中时即为边界。它用作公式关系，属于边界算子之像的隶属性是推导得出的，而非存储的。"
 
 msgctxt "https://blackcatinformatics.ca/math/isBoundaryRel|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:homology-atom-2 logic:relation math:isBoundaryRel ."
@@ -28423,8 +28423,8 @@ msgid "math:continuity-atom-1 logic:relation math:isContinuousRel ."
 msgstr "math:continuity-atom-1 logic:relation math:isContinuousRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/IsomapReduction|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The individual names an Isomap analysis, a dimensionality reduction that approximates geodesic distances on a neighbourhood graph before embedding them in a lower-dimensional space."
-msgstr "该个体指一次 Isomap 分析，即先在邻域图上近似测地距离，再将其嵌入低维空间的降维方法。"
+msgid "The class names an Isomap analysis, a dimensionality reduction that approximates geodesic distances on a neighborhood graph before embedding them in a lower-dimensional space."
+msgstr "该类指一次 Isomap 分析，即先在邻域图上近似测地距离，再将其嵌入低维空间的降维方法。"
 
 msgctxt "https://blackcatinformatics.ca/math/KnowledgeGraphEmbedding|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The class is an embedding that maps the nodes and relations of a graph into a latent space, so that graph structure becomes latent geometry. It is a subclass of embedding whose source is a graph."

@@ -28392,11 +28392,11 @@ msgstr "math:integral-atom-1 logic:relation math:integrandRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/IntervalKindConflationConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The constraint forbids a confidence interval from also being typed as a credible interval. Frequentist coverage and Bayesian posterior mass are different result kinds, so they are kept disjoint."
-msgstr "La contrainte interdit qu’un intervalle de confiance soit aussi typé comme intervalle crédible. La couverture fréquentiste et la masse a posteriori bayésienne sont des genres de résultat différents, et sont donc maintenues disjointes."
+msgstr "La contrainte interdit qu’un intervalle de confiance soit aussi typé comme intervalle de crédibilité. La couverture fréquentiste et la masse a posteriori bayésienne sont des genres de résultat différents, et sont donc maintenues disjointes."
 
 msgctxt "https://blackcatinformatics.ca/math/IntrinsicDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The individual is the estimated minimum number of coordinates needed to describe a dataset or manifold. The estimate is stated at a declared scale and under a declared estimator, so an intrinsic dimension without both is incomplete."
-msgstr "L’individu est le nombre minimal estimé de coordonnées nécessaires pour décrire un jeu de données ou une variété. L’estimation s’énonce à une échelle déclarée et selon un estimateur déclaré ; une dimension intrinsèque sans l’un ni l’autre est donc incomplète."
+msgid "Each individual of this class is the estimated minimum number of coordinates needed to describe a dataset or manifold. The estimate should be stated at a declared scale and under a declared estimator."
+msgstr "Chaque individu de cette classe est le nombre minimal estimé de coordonnées nécessaires pour décrire un jeu de données ou une variété. L’estimation devrait s’énoncer à une échelle déclarée et selon un estimateur déclaré."
 
 msgctxt "https://blackcatinformatics.ca/math/isBoundaryRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The relation is the membership test used in the homology-quotient law: a chain is a boundary when it lies in the boundary group. It is used as a formula relation, and membership in the image of the boundary operator is derived rather than stored."
@@ -28423,8 +28423,8 @@ msgid "math:continuity-atom-1 logic:relation math:isContinuousRel ."
 msgstr "math:continuity-atom-1 logic:relation math:isContinuousRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/IsomapReduction|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The individual names an Isomap analysis, a dimensionality reduction that approximates geodesic distances on a neighbourhood graph before embedding them in a lower-dimensional space."
-msgstr "L’individu nomme une analyse Isomap, une réduction de dimension qui approxime les distances géodésiques sur un graphe de voisinage avant leur plongement dans un espace de dimension inférieure."
+msgid "The class names an Isomap analysis, a dimensionality reduction that approximates geodesic distances on a neighborhood graph before embedding them in a lower-dimensional space."
+msgstr "La classe nomme une analyse Isomap, une réduction de dimension qui approxime les distances géodésiques sur un graphe de voisinage avant leur plongement dans un espace de dimension inférieure."
 
 msgctxt "https://blackcatinformatics.ca/math/KnowledgeGraphEmbedding|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The class is an embedding that maps the nodes and relations of a graph into a latent space, so that graph structure becomes latent geometry. It is a subclass of embedding whose source is a graph."
