@@ -35,7 +35,7 @@ fn read_compiled_print(root: &Path) -> Result<CompiledPrint, gmeow_errors::Diag>
         })?;
     let input_key = docs_print_source::record_field(&record, "inputs").ok_or_else(|| {
         error::sync(format!(
-            "{} records no inputs key; recompile with `make docs-finish`",
+            "{} records no inputs key; recompile with `make docs-finish SYNC_MODE=update`",
             docs_print_source::PDF_COMPILE_RECORD_REL
         ))
     })?;

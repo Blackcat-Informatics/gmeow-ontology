@@ -104,7 +104,12 @@ fn run(invocation: &Invocation) -> Result<(), Diag> {
     let key = input_key(&typ, &bib);
     let compiler = compiler_digest()?;
     let record = Path::new(PDF_COMPILE_RECORD_REL);
-    let recorded = std::fs::read_to_string(record).unwrap_or_default();
+    // An absent record means "nothing compiled yet"; any other read failure is an error.
+    let recorded = match std::fs::read_to_string(record) {
+        Ok(text) => text,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => String::new(),
+        Err(e) => return Err(io_error(record, "read", &e)),
+    };
     let record_current = record_field(&recorded, "inputs") == Some(key.as_str())
         && record_field(&recorded, "compiler") == Some(compiler.as_str());
 

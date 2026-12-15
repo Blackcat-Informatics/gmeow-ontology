@@ -158,13 +158,13 @@ fn seal_at_root(root: &Path, check: bool) -> Result<String, Diag> {
     if check {
         let on_disk = std::fs::read(manifest_dir.join(MANIFEST_FILE)).map_err(|e| {
             error::sync(format!(
-                "cannot read {MANIFEST_DIR_REL}/{MANIFEST_FILE} ({e}); seal it with `make docs-finish`"
+                "cannot read {MANIFEST_DIR_REL}/{MANIFEST_FILE} ({e}); seal it with `make docs-finish SYNC_MODE=update`"
             ))
         })?;
         if manifest.get(MANIFEST_FILE) != Some(&on_disk) {
             return Err(error::sync(format!(
                 "{MANIFEST_DIR_REL}/{MANIFEST_FILE} is stale against the finished trees; \
-                 reseal it with `make docs-finish`"
+                 reseal it with `make docs-finish SYNC_MODE=update`"
             )));
         }
     } else {
