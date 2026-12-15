@@ -28260,27 +28260,27 @@ msgstr "La classe d’échec est levée lorsqu’une construction Mapper ne port
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteMultiparameterFiltration|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a multiparameter filtration lacks its index poset or any of its filtration stages. The filtration is defined only relative to a declared poset and at least one stage."
-msgstr "La classe d’échec est levée lorsqu’une filtration multiparamétrique ne porte pas son ensemble ordonné d’indices ni l’une de ses étapes de filtration. La filtration n’est définie que relativement à un ensemble ordonné déclaré et à au moins une étape."
+msgstr "La classe d’échec est levée lorsqu’une filtration multiparamétrique ne porte pas son ensemble ordonné d’indices ou l’une de ses étapes de filtration. La filtration n’est définie que relativement à un ensemble ordonné déclaré et à au moins une étape."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteParallelTransport|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a parallel transport does not name both its transport connection and the path it runs along. Transport is a rule applied along a path, so one that names only one of the two applies nothing or goes nowhere."
 msgstr "La classe d’échec est levée lorsqu’un transport parallèle ne nomme pas à la fois sa connexion de transport et le chemin le long duquel il opère. Le transport est une règle appliquée le long d’un chemin ; un transport qui n’en nomme qu’un des deux n’applique rien ou ne mène nulle part."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompletePCAAnalysis|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The failure class is raised when a principal component analysis does not declare its inputs, its policies or its outputs. The declared set covers the analysis input, the centering and scaling policies, the covariance operator, the eigensolver and the principal components with their scores and loadings."
-msgstr "La classe d’échec est levée lorsqu’une analyse en composantes principales ne déclare pas ses entrées, ses politiques ni ses sorties. L’ensemble déclaré couvre l’entrée de l’analyse, les politiques de centrage et de mise à l’échelle, l’opérateur de covariance, le solveur de valeurs propres et les composantes principales avec leurs scores et leurs charges."
+msgid "The failure class is raised when a principal component analysis does not declare its inputs, its policies or its outputs. The declared set includes the analysis input, the centering and scaling policies, the covariance operator, the eigensolver, the principal components with their scores and loadings, the explained-variance ratio and the residual subspace."
+msgstr "La classe d’échec est levée lorsqu’une analyse en composantes principales ne déclare pas ses entrées, ses politiques ou ses sorties. L’ensemble déclaré comprend l’entrée de l’analyse, les politiques de centrage et de mise à l’échelle, l’opérateur de covariance, le solveur de valeurs propres, les composantes principales avec leurs scores et leurs charges, le rapport de variance expliquée et le sous-espace résiduel."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompletePersistenceModule|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a persistence module lacks its index or any of its structure maps. A persistence module is a functor over an index poset, so a module that names no index says nothing about what it indexes."
-msgstr "La classe d’échec est levée lorsqu’un module de persistance ne porte pas son indice ni l’une de ses applications de structure. Un module de persistance est un foncteur sur un ensemble ordonné d’indices ; un module qui n’en nomme aucun ne dit rien de ce qu’il indexe."
+msgstr "La classe d’échec est levée lorsqu’un module de persistance ne porte pas son indice ou l’une de ses applications de structure. Un module de persistance est un foncteur sur un ensemble ordonné d’indices ; un module qui n’en nomme aucun ne dit rien de ce qu’il indexe."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompletePersistenceMorphism|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a persistence morphism does not name both its source and its target module. A map between persistence modules is defined only by the two modules it relates."
 msgstr "La classe d’échec est levée lorsqu’un morphisme de persistance ne nomme pas à la fois sa source et sa cible. Une application entre modules de persistance n’est définie que par les deux modules qu’elle relie."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompletePersistentHomologyAnalysis|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The failure class is raised when a persistent-homology analysis omits its input or fails its selected frame. Each analysis type requires its own frame: a scalar analysis a filtration and a persistence diagram, a multiparameter analysis a multiparameter filtration and a persistence module."
-msgstr "La classe d’échec est levée lorsqu’une analyse d’homologie persistante omet son entrée ou ne satisfait pas son cadre choisi. Chaque type d’analyse exige son propre cadre : une analyse scalaire une filtration et un diagramme de persistance, une analyse multiparamétrique une filtration multiparamétrique et un module de persistance."
+msgid "The failure class is raised when a persistent-homology analysis omits its input or fails its selected frame. Each analysis type requires its own frame: a scalar analysis a filtration and a persistence diagram, a multiparameter analysis a multiparameter filtration and a persistence module, and a zigzag analysis a zigzag diagram and a barcode."
+msgstr "La classe d’échec est levée lorsqu’une analyse d’homologie persistante omet son entrée ou ne satisfait pas son cadre choisi. Chaque type d’analyse exige son propre cadre : une analyse scalaire une filtration et un diagramme de persistance, une analyse multiparamétrique une filtration multiparamétrique et un module de persistance, et une analyse en zigzag un diagramme en zigzag et un code-barres."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteProbabilitySpace|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a probability space does not name all three components of the Kolmogorov triple: its sample space, its event sigma-algebra and its probability measure. Each component may be symbolic, but each must be named."
@@ -28288,11 +28288,11 @@ msgstr "La classe d’échec est levée lorsqu’un espace probabilisé ne nomme
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteRatioFrame|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a ratio quantity lacks its unique quotient reference frame, or a quotient reference frame lacks a unique, correctly typed numerator or denominator frame. It marks missing or conflicting structure, not a failed numerical division."
-msgstr "La classe d’échec est levée lorsqu’une grandeur de rapport ne porte pas son référentiel de quotient unique, ou qu’un référentiel de quotient ne porte pas un référentiel de numérateur ou de dénominateur unique et correctement typé. Elle signale une structure absente ou contradictoire, non une division numérique échouée."
+msgstr "La classe d’échec est levée lorsqu’une grandeur de rapport ne porte pas son référentiel quotient unique, ou qu’un référentiel quotient ne porte pas un référentiel du numérateur ou du dénominateur unique et correctement typé. Elle signale une structure absente ou contradictoire, non une division numérique échouée."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteRestrictionImage|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a restriction image lacks its source value or its target value. A map-application record that names no input or no output says nothing about the restriction map’s transport and cannot ground a gluing check."
-msgstr "La classe d’échec est levée lorsqu’une image de restriction ne porte pas sa valeur source ou sa valeur cible. Un enregistrement d’application de carte qui ne nomme ni entrée ni sortie ne dit rien du transport de l’application de restriction et ne peut fonder un contrôle de recollement."
+msgstr "La classe d’échec est levée lorsqu’une image de restriction ne porte pas sa valeur source ou sa valeur cible. Un enregistrement d’application qui ne nomme ni entrée ni sortie ne dit rien du transport de l’application de restriction et ne peut fonder un contrôle de recollement."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteSheafSection|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a local section does not declare the stalk and restriction semantics it is a section of. A section needs its carrier sheaf and its section region, and the carrier sheaf needs its stalks and restriction maps."

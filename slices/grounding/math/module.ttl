@@ -7903,7 +7903,7 @@ math:UnqualifiedOrthogonalComplement
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompletePCAAnalysis
-    skos:scopeNote "The failure class is raised when a principal component analysis does not declare its inputs, its policies or its outputs. The declared set covers the analysis input, the centering and scaling policies, the covariance operator, the eigensolver and the principal components with their scores and loadings."@x-gmeow-english ;
+    skos:scopeNote "The failure class is raised when a principal component analysis does not declare its inputs, its policies or its outputs. The declared set includes the analysis input, the centering and scaling policies, the covariance operator, the eigensolver, the principal components with their scores and loadings, the explained-variance ratio and the residual subspace."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -12859,7 +12859,7 @@ math:equivariantUnder
 # --- External-corpus coverage conformance failures ------------------------- #
 
 math:IncompletePersistentHomologyAnalysis
-    skos:scopeNote "The failure class is raised when a persistent-homology analysis omits its input or fails its selected frame. Each analysis type requires its own frame: a scalar analysis a filtration and a persistence diagram, a multiparameter analysis a multiparameter filtration and a persistence module."@x-gmeow-english ;
+    skos:scopeNote "The failure class is raised when a persistent-homology analysis omits its input or fails its selected frame. Each analysis type requires its own frame: a scalar analysis a filtration and a persistence diagram, a multiparameter analysis a multiparameter filtration and a persistence module, and a zigzag analysis a zigzag diagram and a barcode."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Persistent-Homology Analysis"@x-gmeow-english ;
