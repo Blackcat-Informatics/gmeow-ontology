@@ -5381,7 +5381,7 @@ math:continuityCons a logic:Formula ; logic:relation math:openSetRel ;
 
 math:connectednessLaw
     skos:scopeNote "The law states that a connected space admits no separation into two disjoint non-empty open sets whose union is the space. It is a first-order formula over points and open sets."@x-gmeow-english ;
-    skos:example "math:connectedness-definition-1 math:connectednessLaw math:formula-connectedness-1 ."@x-gmeow-english ;
+    skos:example "math:connected-space-1 math:definingLaw math:connectednessLaw ."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "connectedness: a connected space is not two disjoint non-empty open sets covering it"@x-gmeow-english ;
@@ -7290,8 +7290,8 @@ math:persistenceDerivedCredence
     skos:definition "The credence-derivation kind naming the topological signal: a confidence derived from the math:PersistenceLifetime of a feature across a math:Filtration — how long a math:HomologyGroup generator survives (death − birth) is turned into a logic:confidence on the latent-meaning claim that feature supports. Unlike a bare heuristic, this credence is warranted: the Cohen-Steiner–Edelsbrunner–Harer bottleneck stability theorem (math:bottleneckStabilityTheorem) bounds how far the persistence diagram — and hence the derived credence — can move under a perturbation of the underlying function, which is what a math:StabilityCalibrationRecord records. The topological sibling of math:similarityDerivedCredence over the same math:ResidualInterpretationClaim surface."@x-gmeow-english .
 
 math:computationalTopologyTheory
-    skos:scopeNote "The value is the named, versioned theory under which the bottleneck stability theorem holds its theorem role. The theorem is not cited without this context, because its status depends on the theory assumed."@x-gmeow-english ;
-    skos:example "math:bottleneckStabilityTheorem math:computationalTopologyTheory math:computational-topology-1 ."@x-gmeow-english ;
+    skos:scopeNote "The individual names the versioned theory under which the bottleneck stability theorem holds its theorem role. The theorem is not cited without this context, because its status depends on the theory assumed."@x-gmeow-english ;
+    skos:example "math:bottleneckStabilityTheorem math:roleInTheory math:computationalTopologyTheory ."@x-gmeow-english ;
     a logic:NamedIndividual ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "computational topology (persistence theory)"@x-gmeow-english ;
@@ -7610,7 +7610,7 @@ math:tensorContraction
     skos:definition "The tensor-contraction operator: summation over paired indices of one or more tensors (the general einsum operation matrix product specializes), applied inside a math:ApplicationExpression over indexed math:ArgumentSlot operands."@x-gmeow-english .
 
 math:computationNode
-    skos:scopeNote "The edge names one node of a tensor computation graph: an application expression that applies a tensor operator to indexed operands. Each node is named individually, and the graph is the set of its nodes."@x-gmeow-english ;
+    skos:scopeNote "The edge names one node of a tensor computation graph: an application expression that applies a tensor operator to indexed operands. A graph with no computation node is ill-formed."@x-gmeow-english ;
     skos:example "math:tensor-graph-1 math:computationNode math:application-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -9742,7 +9742,7 @@ math:nonDecreasing
 
 math:constant
     skos:scopeNote "The individual names constant monotonicity, the case in which the function value never changes across the domain. It is the degenerate limit of both weak monotone sorts, and its defining law is a first-order formula."@x-gmeow-english ;
-    skos:example "math:function-1 math:hasAnalyticProperty math:constant ."@x-gmeow-english ;
+    skos:example "math:function-1 math:hasMonotonicity math:constant ."@x-gmeow-english ;
     a logic:NamedIndividual , math:MonotonicityKind ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "constant"@x-gmeow-english ;

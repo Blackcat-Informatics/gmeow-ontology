@@ -27083,16 +27083,16 @@ msgid "math:component-1 math:componentValue math:rational-3-4 ."
 msgstr "math:component-1 math:componentValue math:rational-3-4 ."
 
 msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The value is the named, versioned theory under which the bottleneck stability theorem holds its theorem role. The theorem is not cited without this context, because its status depends on the theory assumed."
-msgstr "该值是命名且带版本的理论，在其之下瓶颈稳定性定理才具有定理角色。该定理不脱离此语境而被引用，因为其地位取决于所假设的理论。"
+msgid "The individual names the versioned theory under which the bottleneck stability theorem holds its theorem role. The theorem is not cited without this context, because its status depends on the theory assumed."
+msgstr "该个体命名带版本的理论，在其之下瓶颈稳定性定理才具有定理角色。该定理不脱离此语境而被引用，因为其地位取决于所假设的理论。"
 
 msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:bottleneckStabilityTheorem math:computationalTopologyTheory math:computational-topology-1 ."
-msgstr "math:bottleneckStabilityTheorem math:computationalTopologyTheory math:computational-topology-1 ."
+msgid "math:bottleneckStabilityTheorem math:roleInTheory math:computationalTopologyTheory ."
+msgstr "math:bottleneckStabilityTheorem math:roleInTheory math:computationalTopologyTheory ."
 
 msgctxt "https://blackcatinformatics.ca/math/computationNode|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names one node of a tensor computation graph: an application expression that applies a tensor operator to indexed operands. Each node is named individually, and the graph is the set of its nodes."
-msgstr "该边指明张量计算图的一个节点：对带索引操作数施加张量算子的应用表达式。每个节点单独命名，图即其节点之集。"
+msgid "The edge names one node of a tensor computation graph: an application expression that applies a tensor operator to indexed operands. A graph with no computation node is ill-formed."
+msgstr "该边指明张量计算图的一个节点：对带索引操作数施加张量算子的应用表达式。没有计算节点的图不合法。"
 
 msgctxt "https://blackcatinformatics.ca/math/computationNode|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:tensor-graph-1 math:computationNode math:application-1 ."
@@ -27127,8 +27127,8 @@ msgid "The law states that a connected space admits no separation into two disjo
 msgstr "该定律陈述：连通空间不允许分解为两个互不相交、非空开集之并恰为该空间。它是关于点与开集的一阶公式。"
 
 msgctxt "https://blackcatinformatics.ca/math/connectednessLaw|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:connectedness-definition-1 math:connectednessLaw math:formula-connectedness-1 ."
-msgstr "math:connectedness-definition-1 math:connectednessLaw math:formula-connectedness-1 ."
+msgid "math:connected-space-1 math:definingLaw math:connectednessLaw ."
+msgstr "math:connected-space-1 math:definingLaw math:connectednessLaw ."
 
 msgctxt "https://blackcatinformatics.ca/math/Connection|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "A connection is a rule for carrying fibre data along paths of a base object. In the discrete reading the restriction maps of a cellular sheaf are the connection, so the rule is part of the sheaf and not a separate object."
@@ -27159,5 +27159,5 @@ msgid "The individual names constant monotonicity, the case in which the functio
 msgstr "该个体命名常值单调性，即函数值在定义域上从不改变的情形。它是两种弱单调性的退化极限，其定义律为一阶公式。"
 
 msgctxt "https://blackcatinformatics.ca/math/constant|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:function-1 math:hasAnalyticProperty math:constant ."
-msgstr "math:function-1 math:hasAnalyticProperty math:constant ."
+msgid "math:function-1 math:hasMonotonicity math:constant ."
+msgstr "math:function-1 math:hasMonotonicity math:constant ."
