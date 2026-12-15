@@ -3301,6 +3301,8 @@ math:homogeneousOperand
 # --- Reified relation atoms (HiLog reflection of the dimension predicates) --- #
 
 math:homogeneousOperandRel
+    skos:scopeNote "The relation is used as a formula relation in the homogeneity law, which predicates over the homogeneous operands of a dimensional expression. No data is asserted through the relation itself; operands are declared with the homogeneous-operand property."@x-gmeow-english ;
+    skos:example "math:homogeneity-atom-1 logic:relation math:homogeneousOperandRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "homogeneousOperand(E,o) ⟺ o is a homogeneous operand of expression E"@x-gmeow-english ;
@@ -10550,12 +10552,16 @@ math:incidentTo
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:incidenceCoface
+    skos:scopeNote "The property names the higher-dimensional cell on whose boundary the incidence sits. An incidence with no coface is ill-formed, so every incidence needs exactly one coface and one face."@x-gmeow-english ;
+    skos:example "math:incidence-1 math:incidenceCoface math:triangle-cell-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "incidence coface"@x-gmeow-english ;
     skos:definition "Relates a math:CellIncidence to its coface — the higher-dimensional cell on whose boundary the incidence sits. Domain math:CellIncidence, range math:Cell (stated in prose). An incidence missing its coface is ill-formed (math:UnorientedIncidence)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:incidenceFace
+    skos:scopeNote "The property names the codimension-one cell that the boundary of the coface passes through. An incidence with no face is ill-formed, so pair each incidence with exactly one coface and one face."@x-gmeow-english ;
+    skos:example "math:incidence-1 math:incidenceFace math:edge-cell-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "incidence face"@x-gmeow-english ;
     skos:definition "Relates a math:CellIncidence to its face — the codimension-1 cell that the coface's boundary passes through. Domain math:CellIncidence, range math:Cell (stated in prose). An incidence missing its face is ill-formed (math:UnorientedIncidence)."@x-gmeow-english ;
@@ -10705,12 +10711,16 @@ math:coboundaryOf
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:homologyCycles
+    skos:scopeNote "The property names a cycle that represents a class of a homology group. The cycles form the numerator of the quotient, so pair it with the boundary property to define the group."@x-gmeow-english ;
+    skos:example "math:homology-group-1 math:homologyCycles math:cycle-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "homology cycles"@x-gmeow-english ;
     skos:definition "Relates a math:HomologyGroup Hₙ = Zₙ/Bₙ to a math:Cycle representing a class in it — a generator of the cycle group Z whose coset modulo the boundary group B is a homology class. Domain math:HomologyGroup, range math:Cycle (stated in prose). Paired with math:homologyBoundaries, it wires the quotient H = Z/B: the cycles are the numerator, the boundaries the denominator."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:homologyBoundaries
+    skos:scopeNote "The property names a boundary that is quotiented out of a homology group, a generator of the boundary group that is identified with zero. Pair it with the cycle property, because the two together define the quotient."@x-gmeow-english ;
+    skos:example "math:homology-group-1 math:homologyBoundaries math:boundary-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "homology boundaries"@x-gmeow-english ;
     skos:definition "Relates a math:HomologyGroup Hₙ = Zₙ/Bₙ to a math:Boundary quotiented out of it — a generator of the boundary group B = im ∂ that is identified with zero in homology. Domain math:HomologyGroup, range math:Boundary (stated in prose). Paired with math:homologyCycles, it wires the quotient H = Z/B: two cycles are homologous exactly when their difference is one of these boundaries (math:homologyQuotientLaw)."@x-gmeow-english ;
@@ -10813,6 +10823,8 @@ math:incidenceSignRel
     skos:definition "The HiLog reflection of math:incidenceSign as a binary relation individual, so the adjunction law can bind an incidence's ±1 sign inside a logic:Formula atom. Reflects the existing math:incidenceSign declaration (rdfs:seeAlso), minting no second relation."@x-gmeow-english .
 
 math:homologousRel
+    skos:scopeNote "The relation is the equivalence stated by the homology-quotient law: two cycles are homologous when their difference is a boundary. It is used as a formula relation, and no property is asserted through it."@x-gmeow-english ;
+    skos:example "math:homology-atom-1 logic:relation math:homologousRel ."@x-gmeow-english ;
     a logic:Type ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "homologous(z1,z2) ⟺ z1 − z2 is a boundary"@x-gmeow-english ;
@@ -10987,6 +10999,7 @@ math:adjCons a logic:Formula ; logic:relation logic:termEqual ;
 # residue recorded as math:homologyQuotientBoundary.
 
 math:homologyQuotientLaw
+    skos:scopeNote "The formula is the defining law of the homology quotient. Two cycles represent the same class exactly when their difference is a boundary, so the quotient is stated as a first-order equivalence and not as a constructed group."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "homology quotient: two cycles are homologous when their difference is a boundary (H = Z/B)"@x-gmeow-english ;
@@ -11013,6 +11026,7 @@ math:hqCons a logic:Formula ; logic:relation math:homologousRel ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "z1" ] , [ logic:termIndex 1 ; logic:termVariable "z2" ] .
 
 math:homologyQuotientBoundary
+    skos:scopeNote "The record is the loss-ledger boundary that backs building the homology quotient as a group. The equivalence of homologous cycles is first-order, but forming the cosets and proving the operation well-defined quantifies over the subgroup, so the ledger keeps it as a boundary."@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "quotient-group construction of H = Z/B: an honest recorded higher-order boundary"@x-gmeow-english ;
     logic:expressivenessBoundary logic:SecondOrder ;
@@ -12511,12 +12525,16 @@ math:restrictionImage
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:imageSourceValue
+    skos:scopeNote "The property names the exact integer input of a restriction image. The gluing check selects the image whose input is the value the section assigns to the source stalk, so it must be given as an integer."@x-gmeow-english ;
+    skos:example "math:restriction-image-1 math:imageSourceValue 3 ."@x-gmeow-english ;
     a logic:DatatypeProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "image source value"@x-gmeow-english ;
     skos:definition "Names the exact integer input of a math:RestrictionImage. The gluing check selects the image whose input is the value the section assigns to the source stalk."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:imageTargetValue
+    skos:scopeNote "The property names the exact integer output of a restriction image. The gluing check compares it with the integer that the same section assigns to the target stalk, so it must be given as an integer."@x-gmeow-english ;
+    skos:example "math:restriction-image-1 math:imageTargetValue 5 ."@x-gmeow-english ;
     a logic:DatatypeProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "image target value"@x-gmeow-english ;
     skos:definition "Names the exact integer output of a math:RestrictionImage. The gluing check compares it with the integer that the same section assigns to the target stalk."@x-gmeow-english ;

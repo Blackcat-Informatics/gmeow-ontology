@@ -28089,3 +28089,75 @@ msgstr "该约束要求量纲表达式的每个同量纲操作数自身都带有
 msgctxt "https://blackcatinformatics.ca/math/homogeneousOperandDimensionedLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The formula states that every homogeneous operand of any dimensional expression carries at least one dimension. The constraint that enforces it refers to this law, so the check is backed by the formula rather than by a flag."
 msgstr "该公式陈述任一量纲表达式的每个同量纲操作数至少带有一个量纲。执行它的约束引用此定律，因此该检验依据公式而非标记。"
+
+msgctxt "https://blackcatinformatics.ca/math/homogeneousOperandRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the homogeneity law, which predicates over the homogeneous operands of a dimensional expression. No data is asserted through the relation itself; operands are declared with the homogeneous-operand property."
+msgstr "该关系在同量纲定律中用作公式关系，该定律针对量纲表达式的同量纲操作数作断言。关系本身不断言任何数据；操作数通过同量纲操作数属性来声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/homogeneousOperandRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:homogeneity-atom-1 logic:relation math:homogeneousOperandRel ."
+msgstr "math:homogeneity-atom-1 logic:relation math:homogeneousOperandRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/homologousRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is the equivalence stated by the homology-quotient law: two cycles are homologous when their difference is a boundary. It is used as a formula relation, and no property is asserted through it."
+msgstr "该关系是同调商定律所陈述的等价关系：两个闭链之差为边界时二者同调。它用作公式关系，不经由它断言任何属性。"
+
+msgctxt "https://blackcatinformatics.ca/math/homologousRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:homology-atom-1 logic:relation math:homologousRel ."
+msgstr "math:homology-atom-1 logic:relation math:homologousRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/homologyBoundaries|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names a boundary that is quotiented out of a homology group, a generator of the boundary group that is identified with zero. Pair it with the cycle property, because the two together define the quotient."
+msgstr "该属性指明从同调群中商去的边界，即被等同于零的边界群的一个生成元。应与闭链属性配对，因为二者共同定义该商。"
+
+msgctxt "https://blackcatinformatics.ca/math/homologyBoundaries|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:homology-group-1 math:homologyBoundaries math:boundary-1 ."
+msgstr "math:homology-group-1 math:homologyBoundaries math:boundary-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/homologyCycles|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names a cycle that represents a class of a homology group. The cycles form the numerator of the quotient, so pair it with the boundary property to define the group."
+msgstr "该属性指明表示同调群中某一类的闭链。闭链构成该商的分子，因此应与边界属性配对以定义该群。"
+
+msgctxt "https://blackcatinformatics.ca/math/homologyCycles|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:homology-group-1 math:homologyCycles math:cycle-1 ."
+msgstr "math:homology-group-1 math:homologyCycles math:cycle-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/homologyQuotientBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The record is the loss-ledger boundary that backs building the homology quotient as a group. The equivalence of homologous cycles is first-order, but forming the cosets and proving the operation well-defined quantifies over the subgroup, so the ledger keeps it as a boundary."
+msgstr "该记录是损失台账中支撑将同调商构造为群的边界记录。同调闭链的等价关系属于一阶，但形成陪集并证明运算良定要对子群作量化，因此台账将其保留为边界。"
+
+msgctxt "https://blackcatinformatics.ca/math/homologyQuotientLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The formula is the defining law of the homology quotient. Two cycles represent the same class exactly when their difference is a boundary, so the quotient is stated as a first-order equivalence and not as a constructed group."
+msgstr "该公式是同调商的定义律。两个闭链当且仅当其之差为边界时代表同一类，因此该商以一阶等价关系陈述，而非作为已构造的群。"
+
+msgctxt "https://blackcatinformatics.ca/math/imageSourceValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the exact integer input of a restriction image. The gluing check selects the image whose input is the value the section assigns to the source stalk, so it must be given as an integer."
+msgstr "该属性指明限制像的精确整数输入。粘合检验选取其输入为截面赋予源茎之值的像，因此必须以整数给出。"
+
+msgctxt "https://blackcatinformatics.ca/math/imageSourceValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:restriction-image-1 math:imageSourceValue 3 ."
+msgstr "math:restriction-image-1 math:imageSourceValue 3 ."
+
+msgctxt "https://blackcatinformatics.ca/math/imageTargetValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the exact integer output of a restriction image. The gluing check compares it with the integer that the same section assigns to the target stalk, so it must be given as an integer."
+msgstr "该属性指明限制像的精确整数输出。粘合检验将其与同一截面赋予目标茎的整数相比较，因此必须以整数给出。"
+
+msgctxt "https://blackcatinformatics.ca/math/imageTargetValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:restriction-image-1 math:imageTargetValue 5 ."
+msgstr "math:restriction-image-1 math:imageTargetValue 5 ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceCoface|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the higher-dimensional cell on whose boundary the incidence sits. An incidence with no coface is ill-formed, so every incidence needs exactly one coface and one face."
+msgstr "该属性指明其边界上包含该关联的更高维胞腔。没有上面的关联属于不良构造，因此每个关联都须恰有一个上面和一个面。"
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceCoface|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:incidence-1 math:incidenceCoface math:triangle-cell-1 ."
+msgstr "math:incidence-1 math:incidenceCoface math:triangle-cell-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceFace|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the codimension-one cell that the boundary of the coface passes through. An incidence with no face is ill-formed, so pair each incidence with exactly one coface and one face."
+msgstr "该属性指明上面的边界所经过的余维为一的胞腔。没有面的关联属于不良构造，因此每个关联应与恰好一个上面和一个面配对。"
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceFace|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:incidence-1 math:incidenceFace math:edge-cell-1 ."
+msgstr "math:incidence-1 math:incidenceFace math:edge-cell-1 ."

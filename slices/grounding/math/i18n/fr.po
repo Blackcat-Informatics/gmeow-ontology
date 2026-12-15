@@ -28089,3 +28089,75 @@ msgstr "La contrainte exige que chaque opérande homogène d’une expression di
 msgctxt "https://blackcatinformatics.ca/math/homogeneousOperandDimensionedLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The formula states that every homogeneous operand of any dimensional expression carries at least one dimension. The constraint that enforces it refers to this law, so the check is backed by the formula rather than by a flag."
 msgstr "La formule énonce que chaque opérande homogène de toute expression dimensionnelle porte au moins une dimension. La contrainte qui l’applique renvoie à cette loi ; la vérification repose donc sur la formule plutôt que sur un drapeau."
+
+msgctxt "https://blackcatinformatics.ca/math/homogeneousOperandRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the homogeneity law, which predicates over the homogeneous operands of a dimensional expression. No data is asserted through the relation itself; operands are declared with the homogeneous-operand property."
+msgstr "La relation sert de relation de formule dans la loi d’homogénéité, qui porte sur les opérandes homogènes d’une expression dimensionnelle. Aucune donnée n’est affirmée par la relation elle-même ; les opérandes se déclarent par la propriété d’opérande homogène."
+
+msgctxt "https://blackcatinformatics.ca/math/homogeneousOperandRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:homogeneity-atom-1 logic:relation math:homogeneousOperandRel ."
+msgstr "math:homogeneity-atom-1 logic:relation math:homogeneousOperandRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/homologousRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is the equivalence stated by the homology-quotient law: two cycles are homologous when their difference is a boundary. It is used as a formula relation, and no property is asserted through it."
+msgstr "La relation est l’équivalence énoncée par la loi du quotient d’homologie : deux cycles sont homologues lorsque leur différence est un bord. Elle sert de relation de formule, et aucune propriété n’est affirmée par son intermédiaire."
+
+msgctxt "https://blackcatinformatics.ca/math/homologousRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:homology-atom-1 logic:relation math:homologousRel ."
+msgstr "math:homology-atom-1 logic:relation math:homologousRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/homologyBoundaries|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names a boundary that is quotiented out of a homology group, a generator of the boundary group that is identified with zero. Pair it with the cycle property, because the two together define the quotient."
+msgstr "La propriété nomme un bord quotienté hors d’un groupe d’homologie, un générateur du groupe des bords identifié à zéro. L’associer à la propriété de cycle, car les deux ensemble définissent le quotient."
+
+msgctxt "https://blackcatinformatics.ca/math/homologyBoundaries|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:homology-group-1 math:homologyBoundaries math:boundary-1 ."
+msgstr "math:homology-group-1 math:homologyBoundaries math:boundary-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/homologyCycles|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names a cycle that represents a class of a homology group. The cycles form the numerator of the quotient, so pair it with the boundary property to define the group."
+msgstr "La propriété nomme un cycle qui représente une classe d’un groupe d’homologie. Les cycles forment le numérateur du quotient ; l’associer donc à la propriété de bord pour définir le groupe."
+
+msgctxt "https://blackcatinformatics.ca/math/homologyCycles|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:homology-group-1 math:homologyCycles math:cycle-1 ."
+msgstr "math:homology-group-1 math:homologyCycles math:cycle-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/homologyQuotientBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The record is the loss-ledger boundary that backs building the homology quotient as a group. The equivalence of homologous cycles is first-order, but forming the cosets and proving the operation well-defined quantifies over the subgroup, so the ledger keeps it as a boundary."
+msgstr "L’enregistrement est la frontière du registre de pertes qui soutient la construction du quotient d’homologie comme groupe. L’équivalence des cycles homologues est du premier ordre, mais former les classes et prouver que l’opération est bien définie quantifie sur le sous-groupe ; le registre la conserve donc comme frontière."
+
+msgctxt "https://blackcatinformatics.ca/math/homologyQuotientLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The formula is the defining law of the homology quotient. Two cycles represent the same class exactly when their difference is a boundary, so the quotient is stated as a first-order equivalence and not as a constructed group."
+msgstr "La formule est la loi définitoire du quotient d’homologie. Deux cycles représentent la même classe exactement lorsque leur différence est un bord ; le quotient est donc énoncé comme équivalence du premier ordre et non comme groupe construit."
+
+msgctxt "https://blackcatinformatics.ca/math/imageSourceValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the exact integer input of a restriction image. The gluing check selects the image whose input is the value the section assigns to the source stalk, so it must be given as an integer."
+msgstr "La propriété nomme l’entier exact en entrée d’une image de restriction. Le contrôle de recollement sélectionne l’image dont l’entrée est la valeur que la section assigne à la fibre source ; elle doit donc être donnée comme entier."
+
+msgctxt "https://blackcatinformatics.ca/math/imageSourceValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:restriction-image-1 math:imageSourceValue 3 ."
+msgstr "math:restriction-image-1 math:imageSourceValue 3 ."
+
+msgctxt "https://blackcatinformatics.ca/math/imageTargetValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the exact integer output of a restriction image. The gluing check compares it with the integer that the same section assigns to the target stalk, so it must be given as an integer."
+msgstr "La propriété nomme l’entier exact en sortie d’une image de restriction. Le contrôle de recollement le compare à l’entier que la même section assigne à la fibre cible ; elle doit donc être donnée comme entier."
+
+msgctxt "https://blackcatinformatics.ca/math/imageTargetValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:restriction-image-1 math:imageTargetValue 5 ."
+msgstr "math:restriction-image-1 math:imageTargetValue 5 ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceCoface|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the higher-dimensional cell on whose boundary the incidence sits. An incidence with no coface is ill-formed, so every incidence needs exactly one coface and one face."
+msgstr "La propriété nomme la cellule de dimension supérieure sur le bord de laquelle se trouve l’incidence. Une incidence sans coface est mal formée ; chaque incidence exige donc exactement une coface et une face."
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceCoface|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:incidence-1 math:incidenceCoface math:triangle-cell-1 ."
+msgstr "math:incidence-1 math:incidenceCoface math:triangle-cell-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceFace|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the codimension-one cell that the boundary of the coface passes through. An incidence with no face is ill-formed, so pair each incidence with exactly one coface and one face."
+msgstr "La propriété nomme la cellule de codimension 1 que traverse le bord de la coface. Une incidence sans face est mal formée ; associer donc chaque incidence à exactement une coface et une face."
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceFace|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:incidence-1 math:incidenceFace math:edge-cell-1 ."
+msgstr "math:incidence-1 math:incidenceFace math:edge-cell-1 ."
