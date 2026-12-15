@@ -27527,8 +27527,8 @@ msgid "math:equivariant-map-1 math:equivariantUnder math:rotation-action-1 ."
 msgstr "math:equivariant-map-1 math:equivariantUnder math:rotation-action-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/exactCoexactInnerProduct|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge carries the inner product of the exact and coexact components as an exact rational, and a Hodge decomposition names exactly one. For orthogonal components it is the exact pair 0/1, not a floating-point value near zero."
-msgstr "该边以精确有理数携带恰当分量与余恰当分量的内积，一个 Hodge 分解恰好指明一个。对正交的分量，它是精确的数对 0/1，而不是接近零的浮点值。"
+msgid "The edge carries the inner product of the exact and coexact components as an exact rational, and a Hodge decomposition names exactly one. Because the components are orthogonal it is the exact pair 0/1, not a floating-point value near zero."
+msgstr "该边以精确有理数携带恰当分量与余恰当分量的内积，一个 Hodge 分解恰好指明一个。由于各分量正交，它是精确的数对 0/1，而不是接近零的浮点值。"
 
 msgctxt "https://blackcatinformatics.ca/math/exactCoexactInnerProduct|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:hodge-decomposition-1 math:exactCoexactInnerProduct math:rational-zero-1 ."
@@ -27536,15 +27536,15 @@ msgstr "math:hodge-decomposition-1 math:exactCoexactInnerProduct math:rational-z
 
 msgctxt "https://blackcatinformatics.ca/math/exactComponent|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the exact part of a Hodge decomposition, and a decomposition names exactly one. It is the part of the signal in the image of the boundary or coboundary operator, not the whole signal."
-msgstr "该边指明 Hodge 分解的恰当部分，一个分解恰好指明一个。它是信号中位于边缘算子或余边缘算子像中的部分，而不是整个信号。"
+msgstr "该边指明 Hodge 分解的恰当部分，一个分解恰好指明一个。它是信号中位于边缘算子或上边缘算子像中的部分，而不是整个信号。"
 
 msgctxt "https://blackcatinformatics.ca/math/exactComponent|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:hodge-decomposition-1 math:exactComponent math:exact-part-1 ."
 msgstr "math:hodge-decomposition-1 math:exactComponent math:exact-part-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/exactHarmonicInnerProduct|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge carries the inner product of the exact and harmonic components as an exact rational, and a Hodge decomposition names exactly one. For orthogonal components it is the exact pair 0/1, not a floating-point value near zero."
-msgstr "该边以精确有理数携带恰当分量与调和分量的内积，一个 Hodge 分解恰好指明一个。对正交的分量，它是精确的数对 0/1，而不是接近零的浮点值。"
+msgid "The edge carries the inner product of the exact and harmonic components as an exact rational, and a Hodge decomposition names exactly one. Because the components are orthogonal it is the exact pair 0/1, not a floating-point value near zero."
+msgstr "该边以精确有理数携带恰当分量与调和分量的内积，一个 Hodge 分解恰好指明一个。由于各分量正交，它是精确的数对 0/1，而不是接近零的浮点值。"
 
 msgctxt "https://blackcatinformatics.ca/math/exactHarmonicInnerProduct|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:hodge-decomposition-1 math:exactHarmonicInnerProduct math:rational-zero-1 ."

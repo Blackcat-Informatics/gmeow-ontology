@@ -12298,7 +12298,7 @@ math:reconstructionResidual
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:exactCoexactInnerProduct
-    skos:scopeNote "The edge carries the inner product of the exact and coexact components as an exact rational, and a Hodge decomposition names exactly one. For orthogonal components it is the exact pair 0/1, not a floating-point value near zero."@x-gmeow-english ;
+    skos:scopeNote "The edge carries the inner product of the exact and coexact components as an exact rational, and a Hodge decomposition names exactly one. Because the components are orthogonal it is the exact pair 0/1, not a floating-point value near zero."@x-gmeow-english ;
     skos:example "math:hodge-decomposition-1 math:exactCoexactInnerProduct math:rational-zero-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "exact–coexact inner product"@x-gmeow-english ;
@@ -12306,7 +12306,7 @@ math:exactCoexactInnerProduct
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:exactHarmonicInnerProduct
-    skos:scopeNote "The edge carries the inner product of the exact and harmonic components as an exact rational, and a Hodge decomposition names exactly one. For orthogonal components it is the exact pair 0/1, not a floating-point value near zero."@x-gmeow-english ;
+    skos:scopeNote "The edge carries the inner product of the exact and harmonic components as an exact rational, and a Hodge decomposition names exactly one. Because the components are orthogonal it is the exact pair 0/1, not a floating-point value near zero."@x-gmeow-english ;
     skos:example "math:hodge-decomposition-1 math:exactHarmonicInnerProduct math:rational-zero-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "exact–harmonic inner product"@x-gmeow-english ;

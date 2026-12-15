@@ -27527,8 +27527,8 @@ msgid "math:equivariant-map-1 math:equivariantUnder math:rotation-action-1 ."
 msgstr "math:equivariant-map-1 math:equivariantUnder math:rotation-action-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/exactCoexactInnerProduct|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge carries the inner product of the exact and coexact components as an exact rational, and a Hodge decomposition names exactly one. For orthogonal components it is the exact pair 0/1, not a floating-point value near zero."
-msgstr "L’arête porte le produit scalaire des composantes exacte et coexacte sous forme de rationnel exact, et une décomposition de Hodge en nomme exactement un. Pour des composantes orthogonales, c’est le couple exact 0/1, non une valeur flottante proche de zéro."
+msgid "The edge carries the inner product of the exact and coexact components as an exact rational, and a Hodge decomposition names exactly one. Because the components are orthogonal it is the exact pair 0/1, not a floating-point value near zero."
+msgstr "L’arête porte le produit scalaire des composantes exacte et coexacte sous forme de rationnel exact, et une décomposition de Hodge en nomme exactement un. Les composantes étant orthogonales, c’est le couple exact 0/1, non une valeur flottante proche de zéro."
 
 msgctxt "https://blackcatinformatics.ca/math/exactCoexactInnerProduct|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:hodge-decomposition-1 math:exactCoexactInnerProduct math:rational-zero-1 ."
@@ -27543,8 +27543,8 @@ msgid "math:hodge-decomposition-1 math:exactComponent math:exact-part-1 ."
 msgstr "math:hodge-decomposition-1 math:exactComponent math:exact-part-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/exactHarmonicInnerProduct|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge carries the inner product of the exact and harmonic components as an exact rational, and a Hodge decomposition names exactly one. For orthogonal components it is the exact pair 0/1, not a floating-point value near zero."
-msgstr "L’arête porte le produit scalaire des composantes exacte et harmonique sous forme de rationnel exact, et une décomposition de Hodge en nomme exactement un. Pour des composantes orthogonales, c’est le couple exact 0/1, non une valeur flottante proche de zéro."
+msgid "The edge carries the inner product of the exact and harmonic components as an exact rational, and a Hodge decomposition names exactly one. Because the components are orthogonal it is the exact pair 0/1, not a floating-point value near zero."
+msgstr "L’arête porte le produit scalaire des composantes exacte et harmonique sous forme de rationnel exact, et une décomposition de Hodge en nomme exactement un. Les composantes étant orthogonales, c’est le couple exact 0/1, non une valeur flottante proche de zéro."
 
 msgctxt "https://blackcatinformatics.ca/math/exactHarmonicInnerProduct|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:hodge-decomposition-1 math:exactHarmonicInnerProduct math:rational-zero-1 ."
