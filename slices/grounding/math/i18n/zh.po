@@ -27163,8 +27163,8 @@ msgid "math:function-1 math:hasMonotonicity math:constant ."
 msgstr "math:function-1 math:hasMonotonicity math:constant ."
 
 msgctxt "https://blackcatinformatics.ca/math/constraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names a constraint that restricts the feasible set of an optimization problem. The constraint is a truth-valued formula, and the problem is specified only as far as its constraints are."
-msgstr "该边指明限制优化问题可行集的约束。约束是具有真值的公式，该问题的规范程度即由其约束决定。"
+msgid "The edge names a constraint that restricts the feasible set of an optimization problem. Where the constraint is truth-valued it is a formula, and it is declared, not implicit."
+msgstr "该边指明限制优化问题可行集的约束。约束在具有真值时为公式；它是显式声明的，而非隐含的。"
 
 msgctxt "https://blackcatinformatics.ca/math/constraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:optimization-1 math:constraint math:norm-bound-1 ."
@@ -27196,7 +27196,7 @@ msgstr "math:convexity math:definingLaw math:convexityLaw ."
 
 msgctxt "https://blackcatinformatics.ca/math/coordinateMap|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the homeomorphism that assigns coordinates to the points of a chart’s domain. Every chart names exactly one coordinate map."
-msgstr "该边指明为坐标卡定义域中的点分配坐标的同胚。每个坐标卡恰好指明一个坐标映射。"
+msgstr "该边指明为坐标图定义域中的点分配坐标的同胚。每个坐标图恰好指明一个坐标映射。"
 
 msgctxt "https://blackcatinformatics.ca/math/coordinateMap|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:chart-1 math:coordinateMap math:coordinate-map-1 ."
@@ -27204,7 +27204,7 @@ msgstr "math:chart-1 math:coordinateMap math:coordinate-map-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/coverScheme|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the cover of the filter function’s codomain in a Mapper construction: the finite, overlapping family whose inverse images are clustered. The overlaps of the cover create the edges of the nerve."
-msgstr "该边指明 Mapper 构造中过滤函数上域的覆盖：即有限且相互重叠的族，其逆像被聚类。覆盖的重叠产生神经的边。"
+msgstr "该边指明 Mapper 构造中滤波函数陪域的覆盖：即有限且相互重叠的族，其逆像被聚类。覆盖的重叠产生神经的边。"
 
 msgctxt "https://blackcatinformatics.ca/math/coverScheme|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:mapper-1 math:coverScheme math:cover-1 ."
@@ -27228,7 +27228,7 @@ msgstr "math:calibration-1 math:credenceDerivationKind math:persistenceDerivedCr
 
 msgctxt "https://blackcatinformatics.ca/math/cycleOf|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the chain complex whose boundary kernel contains the cycle. A cycle that names no complex is ungrounded, because it has no boundary operator of which it is a cycle."
-msgstr "该边指明该圈所位于其边界核之中的链复形。未指明任何复形的圈没有依托，因为它没有其所属的边界算子。"
+msgstr "该边指明该闭链所位于其边界核之中的链复形。未指明任何复形的闭链无依据，因为它没有其所属的边界算子。"
 
 msgctxt "https://blackcatinformatics.ca/math/cycleOf|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:cycle-1 math:cycleOf math:chain-complex-1 ."

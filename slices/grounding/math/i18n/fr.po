@@ -27163,8 +27163,8 @@ msgid "math:function-1 math:hasMonotonicity math:constant ."
 msgstr "math:function-1 math:hasMonotonicity math:constant ."
 
 msgctxt "https://blackcatinformatics.ca/math/constraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The edge names a constraint that restricts the feasible set of an optimization problem. The constraint is a truth-valued formula, and the problem is specified only as far as its constraints are."
-msgstr "L’arête nomme une contrainte qui restreint l’ensemble admissible d’un problème d’optimisation. La contrainte est une formule à valeur de vérité, et le problème n’est spécifié que dans la mesure de ses contraintes."
+msgid "The edge names a constraint that restricts the feasible set of an optimization problem. Where the constraint is truth-valued it is a formula, and it is declared, not implicit."
+msgstr "L’arête nomme une contrainte qui restreint l’ensemble admissible d’un problème d’optimisation. Lorsqu’elle est à valeur de vérité, la contrainte est une formule ; elle est déclarée, non implicite."
 
 msgctxt "https://blackcatinformatics.ca/math/constraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:optimization-1 math:constraint math:norm-bound-1 ."
@@ -27188,7 +27188,7 @@ msgstr "math:function-1 math:hasAnalyticProperty math:convexity ."
 
 msgctxt "https://blackcatinformatics.ca/math/convexityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The law states the midpoint form of convexity over a declared function. It is a first-order formula over the reified value signature, and it is the defining law of convexity."
-msgstr "La loi énonce la forme du point milieu de la convexité pour une fonction déclarée. C’est une formule du premier ordre sur la signature réifiée des valeurs, et la loi définissante de la convexité."
+msgstr "La loi énonce la forme au point milieu de la convexité pour une fonction déclarée. C’est une formule du premier ordre sur la signature réifiée des valeurs, et la loi définissante de la convexité."
 
 msgctxt "https://blackcatinformatics.ca/math/convexityLaw|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:convexity math:definingLaw math:convexityLaw ."
@@ -27220,7 +27220,7 @@ msgstr "math:coversSpaceRel a logic:Type ."
 
 msgctxt "https://blackcatinformatics.ca/math/credenceDerivationKind|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the kind of derivation that produced the credence of a calibration record: from similarity, or from persistence."
-msgstr "L’arête nomme la nature de dérivation qui a produit la crédence d’un enregistrement de calibrage : à partir de la similarité, ou à partir de la persistance."
+msgstr "L’arête nomme la nature de dérivation qui a produit la crédence d’un enregistrement d’étalonnage de stabilité : à partir de la similarité, ou à partir de la persistance."
 
 msgctxt "https://blackcatinformatics.ca/math/credenceDerivationKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:calibration-1 math:credenceDerivationKind math:persistenceDerivedCredence ."
@@ -27236,7 +27236,7 @@ msgstr "math:cycle-1 math:cycleOf math:chain-complex-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The edge names the explicit declared mapping that licenses a projection record’s conversion from confidence to probability. Without a declared mapping the conversion is not licensed, and the projection cannot state a probability."
-msgstr "L’arête nomme l’application déclarée explicitement qui autorise la conversion, d’une confiance en probabilité, de l’enregistrement de projection. Sans application déclarée, la conversion n’est pas autorisée et la projection ne peut énoncer de probabilité."
+msgstr "L’arête nomme la correspondance déclarée explicitement qui autorise la conversion, d’une confiance en probabilité, de l’enregistrement de projection. Sans correspondance déclarée, la conversion n’est pas autorisée et la projection ne peut énoncer de probabilité."
 
 msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."

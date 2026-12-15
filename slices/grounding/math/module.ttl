@@ -7212,7 +7212,7 @@ math:objectiveFunction
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:constraint
-    skos:scopeNote "The edge names a constraint that restricts the feasible set of an optimization problem. The constraint is a truth-valued formula, and the problem is specified only as far as its constraints are."@x-gmeow-english ;
+    skos:scopeNote "The edge names a constraint that restricts the feasible set of an optimization problem. Where the constraint is truth-valued it is a formula, and it is declared, not implicit."@x-gmeow-english ;
     skos:example "math:optimization-1 math:constraint math:norm-bound-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
