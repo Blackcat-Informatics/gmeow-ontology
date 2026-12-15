@@ -27696,15 +27696,15 @@ msgstr "math:integers math:formalizes gmeow:gradeOrdinal ."
 
 msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Choose this constraint over math:FormalVerificationResultGroundingConstraint when the grounding observation must also record its vantage; that sibling asks only that some observation name the result. Do not put the vantage on the result, because the vantage belongs on the observation that records it."
-msgstr "当依据观察还必须记录其立场时，选用本约束而非 math:FormalVerificationResultGroundingConstraint；后者只要求某个观察指明该结果。不要把立场放在结果上，因为立场属于记录该结果的观察。"
+msgstr "当依据观察还必须记录其立场时，选用本约束而非 math:FormalVerificationResultGroundingConstraint；后者只要求某个观察指明该结果。不要把立场放在结果上，因为立场属于记录该立场的观察。"
 
 msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."
 msgstr "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose this individual over math:backwardArrow for a map whose source has the lower index, such as V₂ → V₃. A diagram in which every math:zigzagArrow carries this individual raises math:DegenerateZigzagDiagram and is better stated as a math:Filtration; do not use it as a +1 math:incidenceSign, because a boundary incidence takes an integer sign, not an arrow direction."
-msgstr "对源的指标较低的映射（如 V₂ → V₃），选用本个体而非 math:backwardArrow。若图中每个 math:zigzagArrow 都带有本个体，则会引发 math:DegenerateZigzagDiagram，更适合表述为 math:Filtration；不要把它用作 +1 的 math:incidenceSign，因为边界关联取整数符号，而非箭头方向。"
+msgid "Choose this individual over math:backwardArrow when the step adds cells, so the smaller space includes into the larger, as when a simplex joins K₂ to give K₃; a step that deletes a cell takes math:backwardArrow, although the index still rises. A diagram in which every math:zigzagArrow carries this individual raises math:DegenerateZigzagDiagram and is better stated as a math:Filtration; do not use it as a +1 math:incidenceSign, because a boundary incidence takes an integer sign, not an arrow direction."
+msgstr "当该步添加胞腔、使较小的空间包含于较大的空间时（如向 K₂ 加入一个单形得到 K₃），选用本个体而非 math:backwardArrow；删除胞腔的一步即使指标仍在增大，也取 math:backwardArrow。若图中每个 math:zigzagArrow 都带有本个体，则会引发 math:DegenerateZigzagDiagram，更适合表述为 math:Filtration；不要把它用作 +1 的 math:incidenceSign，因为边界关联取整数符号，而非箭头方向。"
 
 msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."

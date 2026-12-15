@@ -11495,7 +11495,7 @@ math:ArrowDirection
     gmeow:howToUse "Attach one of its members to a math:zigzagArrow through math:arrowDirection."@x-gmeow-english .
 
 math:forwardArrow
-    skos:scopeNote "Choose this individual over math:backwardArrow for a map whose source has the lower index, such as V₂ → V₃. A diagram in which every math:zigzagArrow carries this individual raises math:DegenerateZigzagDiagram and is better stated as a math:Filtration; do not use it as a +1 math:incidenceSign, because a boundary incidence takes an integer sign, not an arrow direction."@x-gmeow-english ;
+    skos:scopeNote "Choose this individual over math:backwardArrow when the step adds cells, so the smaller space includes into the larger, as when a simplex joins K₂ to give K₃; a step that deletes a cell takes math:backwardArrow, although the index still rises. A diagram in which every math:zigzagArrow carries this individual raises math:DegenerateZigzagDiagram and is better stated as a math:Filtration; do not use it as a +1 math:incidenceSign, because a boundary incidence takes an integer sign, not an arrow direction."@x-gmeow-english ;
     skos:example "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."@x-gmeow-english ;
     a logic:NamedIndividual , math:ArrowDirection ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
