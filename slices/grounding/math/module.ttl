@@ -7404,7 +7404,7 @@ math:persistenceDerivedCredence
     skos:definition "The credence-derivation kind naming the topological signal: a confidence derived from the math:PersistenceLifetime of a feature across a math:Filtration — how long a math:HomologyGroup generator survives (death − birth) is turned into a logic:confidence on the latent-meaning claim that feature supports. Unlike a bare heuristic, this credence is warranted: the Cohen-Steiner–Edelsbrunner–Harer bottleneck stability theorem (math:bottleneckStabilityTheorem) bounds how far the persistence diagram — and hence the derived credence — can move under a perturbation of the underlying function, which is what a math:StabilityCalibrationRecord records. The topological sibling of math:similarityDerivedCredence over the same math:ResidualInterpretationClaim surface."@x-gmeow-english .
 
 math:computationalTopologyTheory
-    skos:scopeNote "Give another field’s result its own math:MathematicalTheory individual, and use this one only as the math:roleInTheory target of a persistence result. Do not cite it as the math:externalWarrant of a result, which takes a publication."@x-gmeow-english ;
+    skos:scopeNote "Give another field’s result its own math:MathematicalTheory individual, and use this one only as the math:roleInTheory target of a persistence result. Do not cite it as the math:externalWarrant of a result, which takes an attested basis such as a published proof."@x-gmeow-english ;
     skos:example "math:bottleneckStabilityTheorem math:roleInTheory math:computationalTopologyTheory ."@x-gmeow-english ;
     a logic:NamedIndividual ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;

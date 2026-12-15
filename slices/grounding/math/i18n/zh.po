@@ -27067,8 +27067,8 @@ msgid "math:component-1 math:componentValue math:rational-3-4 ."
 msgstr "math:component-1 math:componentValue math:rational-3-4 ."
 
 msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Give another field’s result its own math:MathematicalTheory individual, and use this one only as the math:roleInTheory target of a persistence result. Do not cite it as the math:externalWarrant of a result, which takes a publication."
-msgstr "为其他领域的结果设立其自身的 math:MathematicalTheory 个体，本个体仅作为持续性结果的 math:roleInTheory 目标使用。不要将其引为结果的 math:externalWarrant，后者应取出版物。"
+msgid "Give another field’s result its own math:MathematicalTheory individual, and use this one only as the math:roleInTheory target of a persistence result. Do not cite it as the math:externalWarrant of a result, which takes an attested basis such as a published proof."
+msgstr "为其他领域的结果设立其自身的 math:MathematicalTheory 个体，本个体仅作为持续性结果的 math:roleInTheory 目标使用。不要将其引为结果的 math:externalWarrant，后者应取已认证的依据，例如已发表的证明。"
 
 msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:bottleneckStabilityTheorem math:roleInTheory math:computationalTopologyTheory ."
