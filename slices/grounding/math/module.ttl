@@ -5381,7 +5381,7 @@ math:continuityCons a logic:Formula ; logic:relation math:openSetRel ;
 
 math:connectednessLaw
     skos:scopeNote "The law states that a connected space admits no separation into two disjoint non-empty open sets whose union is the space. It is a first-order formula over points and open sets."@x-gmeow-english ;
-    skos:example "math:connected-space-1 math:definingLaw math:connectednessLaw ."@x-gmeow-english ;
+    skos:example "math:ConnectedSpace math:definingLaw math:connectednessLaw ."@x-gmeow-english ;
     a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "connectedness: a connected space is not two disjoint non-empty open sets covering it"@x-gmeow-english ;

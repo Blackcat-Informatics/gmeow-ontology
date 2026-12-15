@@ -27127,8 +27127,8 @@ msgid "The law states that a connected space admits no separation into two disjo
 msgstr "La loi énonce qu’un espace connexe n’admet aucune séparation en deux ouverts non vides et disjoints dont la réunion est l’espace. C’est une formule du premier ordre portant sur les points et les ouverts."
 
 msgctxt "https://blackcatinformatics.ca/math/connectednessLaw|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:connected-space-1 math:definingLaw math:connectednessLaw ."
-msgstr "math:connected-space-1 math:definingLaw math:connectednessLaw ."
+msgid "math:ConnectedSpace math:definingLaw math:connectednessLaw ."
+msgstr "math:ConnectedSpace math:definingLaw math:connectednessLaw ."
 
 msgctxt "https://blackcatinformatics.ca/math/Connection|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "A connection is a rule for carrying fibre data along paths of a base object. In the discrete reading the restriction maps of a cellular sheaf are the connection, so the rule is part of the sheaf and not a separate object."
