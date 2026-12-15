@@ -28528,7 +28528,7 @@ msgstr "math:entropy-measure-1 math:informationBase math:logBaseTwo ."
 
 msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDeclaredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The constraint checks each lowering of a mathematical expression into a logic formula. The subject must be a mathematical expression and not a mathematical statement, its denotation kind must be a proposition, the target must be a logic formula, and the expression’s preservation judgment must be a logic preservation kind. The domain restrictions on the lowering property require the denotation kind and the judgment to be present."
-msgstr "La contrainte vérifie chaque abaissement d’une expression mathématique en formule logique. Le sujet doit être une expression mathématique et non un énoncé mathématique, son type de dénotation doit être une proposition, la cible doit être une formule logique, et le jugement de préservation de l’expression doit être un type de préservation logique. Les restrictions de domaine sur la propriété d’abaissement exigent que le type de dénotation et le jugement soient présents."
+msgstr "La contrainte vérifie chaque traduction d’une expression mathématique en formule logique. Le sujet doit être une expression mathématique et non un énoncé mathématique, son type de dénotation doit être une proposition, la cible doit être une formule logique, et le jugement de préservation de l’expression doit être un type de préservation logique. Les restrictions de domaine sur la propriété de traduction exigent que le type de dénotation et le jugement soient présents."
 
 msgctxt "https://blackcatinformatics.ca/math/logicLoweringPreservation|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property relates a mathematical expression to the preservation polarity of its lowering into logic, reusing the shared loss-ledger vocabulary of logic preservation kinds. It records how faithfully the lowering keeps the expression’s meaning."
@@ -28556,7 +28556,7 @@ msgstr "math:optimization-1 math:objectiveFunction math:loss-function-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/lowerBoundaryOperator|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property relates a degree-k combinatorial Laplacian to the degree-k boundary operator, whose adjoint composed with the operator forms the down term of the Laplacian. The up and down terms together make up the Laplacian."
-msgstr "La propriété relie un laplacien combinatoire de degré k à l’opérateur bord de degré k, dont le composé de l’adjoint avec l’opérateur forme le terme descendant du laplacien. Les termes montant et descendant constituent ensemble le laplacien."
+msgstr "La propriété relie un laplacien combinatoire de degré k à l’opérateur bord de degré k, dont le composé de l’adjoint avec l’opérateur forme le terme bas du laplacien. Les termes haut et bas constituent ensemble le laplacien."
 
 msgctxt "https://blackcatinformatics.ca/math/lowerBoundaryOperator|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:combinatorial-laplacian-1 math:lowerBoundaryOperator math:boundary-operator-1 ."

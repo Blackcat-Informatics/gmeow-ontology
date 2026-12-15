@@ -28512,7 +28512,7 @@ msgstr "math:entropy-measure-2 math:informationBase math:logBaseE ."
 
 msgctxt "https://blackcatinformatics.ca/math/logBaseTen|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The individual is the base-10 logarithm convention, which measures information in hartleys. It is the historical base of Hartley’s measure, in which one choice among ten equally likely digits carries one hartley."
-msgstr "该个体是十进制对数约定，以哈特莱度量信息。它是哈特莱度量的历史底数，其中十个等可能数字之间的一次选择承载一个哈特莱。"
+msgstr "该个体是以 10 为底的对数约定，以哈特莱度量信息。它是哈特莱度量的历史底，其中十个等可能数字之间的一次选择承载一个哈特莱。"
 
 msgctxt "https://blackcatinformatics.ca/math/logBaseTen|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:entropy-measure-3 math:informationBase math:logBaseTen ."
@@ -28520,7 +28520,7 @@ msgstr "math:entropy-measure-3 math:informationBase math:logBaseTen ."
 
 msgctxt "https://blackcatinformatics.ca/math/logBaseTwo|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The individual is the base-2 logarithm convention, which measures information in bits. It is the canonical base of Shannon entropy in digital contexts, where one choice between two equally likely outcomes carries one bit."
-msgstr "该个体是二进制对数约定，以比特度量信息。它是数字语境中香农熵的规范底数，其中两种等可能结局之间的一次选择承载一个比特。"
+msgstr "该个体是以 2 为底的对数约定，以比特度量信息。它是数字语境中香农熵的规范底，其中两种等可能结局之间的一次选择承载一个比特。"
 
 msgctxt "https://blackcatinformatics.ca/math/logBaseTwo|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:entropy-measure-1 math:informationBase math:logBaseTwo ."
@@ -28528,7 +28528,7 @@ msgstr "math:entropy-measure-1 math:informationBase math:logBaseTwo ."
 
 msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDeclaredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The constraint checks each lowering of a mathematical expression into a logic formula. The subject must be a mathematical expression and not a mathematical statement, its denotation kind must be a proposition, the target must be a logic formula, and the expression’s preservation judgment must be a logic preservation kind. The domain restrictions on the lowering property require the denotation kind and the judgment to be present."
-msgstr "该约束检查数学表达式到逻辑公式的每次降级。主语必须是数学表达式而非数学陈述，其指称类别必须为命题，目标必须为逻辑公式，且该表达式的保持判断必须为逻辑保持类型。降级属性上的定义域限制要求指称类别与判断均存在。"
+msgstr "该约束检查数学表达式到逻辑公式的每次降阶。主语必须是数学表达式而非数学陈述，其指称类别必须为命题，目标必须为逻辑公式，且该表达式的保留性判定必须为逻辑保持类型。降阶属性上的定义域限制要求指称类别与判断均存在。"
 
 msgctxt "https://blackcatinformatics.ca/math/logicLoweringPreservation|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property relates a mathematical expression to the preservation polarity of its lowering into logic, reusing the shared loss-ledger vocabulary of logic preservation kinds. It records how faithfully the lowering keeps the expression’s meaning."
@@ -28568,4 +28568,4 @@ msgstr "该类是当参数槽未恰好携带一个非负整数索引和一个表
 
 msgctxt "https://blackcatinformatics.ca/math/MalformedBindingExpression|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The class is the failure raised when a binding expression does not name the variable declaration it binds or does not name its body. A binder binds a variable over a body, so a binder missing either part is ill-formed."
-msgstr "该类是当绑定表达式未指明其所绑定的变量声明或其主体时所引发的失败。绑定符在一个主体上绑定一个变量，因此缺少任一部分的绑定符格式错误。"
+msgstr "该类是当绑定表达式未指明其所绑定的变量声明或其主体时所引发的失败。约束符在一个主体上绑定一个变量，因此缺少任一部分的约束符格式错误。"
