@@ -1460,30 +1460,82 @@ fn functional_metadata_projection_preserves_datatype_property_kind() {
     );
 }
 
-/// OWL class catalogs must distinguish a quality-value instance from a class.
+/// OWL class catalogs distinguish class typing from individual membership.
 #[test]
-fn owl_quality_value_membership_preserves_individual_role() {
+fn owl_sort_projection_preserves_asserted_roles() {
     let program = parse(
         "ex:value a logic:QualityValue .
          ex:claim rdf:reifies <<( ex:value rdf:type logic:Class )>> ;
              logic:modality logic:epistemic .
+         ex:bound a logic:Type .
+         ex:state a logic:Situation .
+         ex:meeting a logic:Event .
+         ex:person a logic:Object .
+         ex:heavierThan a logic:ComparativeRelationshipType, logic:ObjectProperty .
          ex:Category a logic:Kind .
-         ex:Both a logic:QualityValue, logic:Class .",
+         ex:Both a logic:QualityValue, logic:Class .
+         ex:State a logic:Situation, logic:Class .
+         ex:Meeting a logic:Event, logic:Class .
+         ex:hearsay rdf:reifies <<( ex:unconfirmedMeeting rdf:type logic:Event )>> ;
+             logic:modality logic:epistemic .",
     );
-    for project in [rdf::project_owl_dl, rdf::project_owl_el] {
-        let projected = project(&program, &mut LossLedger::new()).expect("project OWL");
-        let triples = triple_set(&projected.content);
-        let typing =
-            |subject, class| format!("<https://example.org/test/{subject}> <{RDF_TYPE}> <{class}>");
+    let cases = [
+        ("value", "QualityValue", false),
+        ("bound", "Type", false),
+        ("state", "Situation", false),
+        ("meeting", "Event", false),
+        ("person", "Object", false),
+        ("heavierThan", "ComparativeRelationshipType", false),
+        ("Category", "Kind", true),
+        ("Both", "QualityValue", true),
+        ("State", "SituationType", true),
+        ("Meeting", "EventType", true),
+    ];
+    let typing = |subject: &str, class: &str| {
+        format!("<https://example.org/test/{subject}> <{RDF_TYPE}> <{class}>")
+    };
+    let mut loss = LossLedger::new();
+    let gufo = rdf::project_gufo(&program, &mut loss).expect("project gUFO");
+    let gufo_triples = triple_set(&gufo.content);
+    for (subject, gufo_type, _) in cases {
+        let gufo_iri = format!("http://purl.org/nemo/gufo#{gufo_type}");
+        assert!(
+            gufo_triples.contains(&typing(subject, &gufo_iri)),
+            "{subject}"
+        );
+    }
+    assert!(!gufo.content.contains("unconfirmedMeeting"));
+    assert!(
+        actual_drops(&loss, "gufo")
+            .iter()
+            .any(|note| note.contains("unconfirmedMeeting"))
+    );
 
-        for subject in ["value", "Both"] {
-            assert!(triples.contains(&typing(subject, "http://purl.org/nemo/gufo#QualityValue")));
+    type ProjectOwl = fn(&LogicProgram, &mut LossLedger) -> gmeow_errors::Result<ProjectionResult>;
+    let owl_projections: [(&str, ProjectOwl); 2] = [
+        ("owl-dl", rdf::project_owl_dl),
+        ("owl-el", rdf::project_owl_el),
+    ];
+    for (target, project) in owl_projections {
+        let mut loss = LossLedger::new();
+        let projected = project(&program, &mut loss).expect("project OWL");
+        let triples = triple_set(&projected.content);
+
+        for (subject, gufo_type, class) in cases {
+            let gufo_iri = format!("http://purl.org/nemo/gufo#{gufo_type}");
+            assert!(triples.contains(&typing(subject, &gufo_iri)), "{subject}");
+            assert_eq!(
+                triples.contains(&typing(subject, "http://www.w3.org/2002/07/owl#Class")),
+                class,
+                "{subject}"
+            );
         }
-        assert!(triples.contains(&typing("Category", "http://purl.org/nemo/gufo#Kind")));
-        assert!(!triples.contains(&typing("value", "http://www.w3.org/2002/07/owl#Class")));
-        for class in ["Category", "Both"] {
-            assert!(triples.contains(&typing(class, "http://www.w3.org/2002/07/owl#Class")));
-        }
+        assert!(!projected.content.contains("unconfirmedMeeting"));
+        assert!(
+            actual_drops(&loss, target)
+                .iter()
+                .any(|note| note.contains("unconfirmedMeeting"))
+        );
     }
 }
 
