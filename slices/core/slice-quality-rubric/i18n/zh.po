@@ -2005,3 +2005,483 @@ msgstr "在受保护的 Lexvo 词表上使用，以命名计数器应识别其�
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-lexvo|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:projVocab-lexvo gmeow:vocabularyPrefix \"lexvo\" ."
 msgstr "gmeow:projVocab-lexvo gmeow:vocabularyPrefix \"lexvo\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierRegistered|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid declaring gmeow:tierRegistered as a slice’s gmeow:sliceQualityTier: a declaration at the floor enforces nothing, so it works as a placeholder rather than a bar."
+msgstr "避免将 gmeow:tierRegistered 声明为切片的 gmeow:sliceQualityTier：处于下限的声明不产生任何约束，只能充当占位符而非门槛。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierRegistered|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the registered rung from the computed roll-up for a slice that meets no grounding threshold, and do not assert it by hand as a tier value."
+msgstr "对于未达到任何基础阈值的切片，从计算得出的汇总结果中读取登记档位，不要手动将其断言为档位值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierRegistered|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a slice that is registered but has not yet cleared the gmeow:thrGroundingGrounded threshold; gmeow:tierGrounded is the next rung up and the first one that requires that threshold."
+msgstr "适用于已登记但尚未达到 gmeow:thrGroundingGrounded 阈值的切片；gmeow:tierGrounded 是上一级档位，也是第一个要求该阈值的档位。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierGrounded|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting gmeow:tierGrounded from annotation labels alone; gmeow:axisMaximalGrounding measures foundation stereotypes, and label presence does not move it."
+msgstr "避免仅依据注释标签断言 gmeow:tierGrounded；gmeow:axisMaximalGrounding 衡量的是基础构造型，标签的存在不会改变它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierGrounded|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the rung from the computed roll-up once the grounding axis is measured, and declare gmeow:sliceQualityTier at this rung only when that roll-up reaches it."
+msgstr "在测得基础轴之后，从计算出的汇总结果中读取该档位；仅当汇总结果达到该档位时，才将 gmeow:sliceQualityTier 声明为此档位。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierGrounded|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a slice whose axis grades meet the Grounded thresholds but not the Linked ones; gmeow:tierLinked is the next rung and adds mapping and projection evidence."
+msgstr "适用于各轴等级达到 Grounded 阈值但未达到 Linked 阈值的切片；gmeow:tierLinked 是下一档位，增加了映射与投影证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierLinked|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid counting a slice as Linked on alignment statements alone when it has no projection output; gmeow:axisMaximalProjection measures the projection surface separately from gmeow:axisMaximalLinkage."
+msgstr "当切片没有投影输出时，避免仅凭对齐声明将其计为 Linked；gmeow:axisMaximalProjection 独立于 gmeow:axisMaximalLinkage 衡量投影表面。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierLinked|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add the missing alignment rows under the slice’s mappings/ directory and recompute the roll-up; do not assert this rung by hand."
+msgstr "在切片的 mappings/ 目录下补充缺失的对齐行，然后重新计算汇总结果；不要手动断言该档位。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierLinked|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a grounded slice whose mappings and authority links reach the Linked thresholds but whose examples and tests do not; gmeow:tierExemplified is the next rung up."
+msgstr "适用于已有基础、其映射与权威链接达到 Linked 阈值，但示例与测试尚未达到的切片；gmeow:tierExemplified 是上一档位。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierExemplified|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid counting an example that no test cell or competency query reaches toward this rung; gmeow:axisOptimalTesting measures reach, so an unreached example adds nothing to it."
+msgstr "避免将未被任何测试单元或能力查询覆盖的示例计入该档位；gmeow:axisOptimalTesting 衡量覆盖度，因此未覆盖的示例对其毫无贡献。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierExemplified|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add worked examples, counter-examples and cells that answer competency questions under the slice’s examples/ and tests/ directories, then recompute the roll-up."
+msgstr "在切片的 examples/ 与 tests/ 目录下补充示例、反例以及可回答能力问题的单元，然后重新计算汇总结果。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierExemplified|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a linked slice that carries worked examples, counter-examples and cells that answer competency questions the testing axis reaches; gmeow:tierMaximal is the nearest rung above and requires every axis at its richest configuration."
+msgstr "适用于已关联、且带有测试轴可覆盖的示例、反例以及可回答能力问题的单元的切片；紧邻的上一档位是 gmeow:tierMaximal，它要求每个轴都处于最丰富的配置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierMaximal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting gmeow:tierMaximal for a slice that depends on a gmeow:AxisExemption, because the exemption stands in for a measurement the top rung would otherwise require."
+msgstr "避免为依赖 gmeow:AxisExemption 的切片断言 gmeow:tierMaximal，因为豁免替代了顶级档位原本要求的测量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierMaximal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:sliceQualityTier with this value only in the slice’s manifest.ttl, after the roll-up reports the rung, so the gate enforces it as a floor."
+msgstr "仅在切片的 manifest.ttl 中，在汇总结果报告该档位之后，以此值断言 gmeow:sliceQualityTier，使门禁将其作为下限执行。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierMaximal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use only when the roll-up reaches the Maximal threshold on every axis; gmeow:tierExemplified is the nearest lower rung and is the correct record for any slice that falls short on one axis."
+msgstr "仅当汇总结果在每个轴上都达到 Maximal 阈值时使用；gmeow:tierExemplified 是紧邻的下一档位，适用于任一轴未达标的切片。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeSliceLocal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid giving one axis two gmeow:axisContextScope values; the axis names exactly one scope, and gmeow:axisContextScopeFunctionality enforces that."
+msgstr "避免为同一轴赋予两个 gmeow:axisContextScope 值；该轴只能命名一个作用域，由 gmeow:axisContextScopeFunctionality 强制执行。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeSliceLocal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:axisContextScope gmeow:scopeSliceLocal on each axis whose producer reads only the slice, and let the registry group it with the other slice-local axes."
+msgstr "对每个producer仅读取该切片的轴断言 gmeow:axisContextScope gmeow:scopeSliceLocal，并让注册表将其与其他切片本地轴归为一组。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeSliceLocal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisContextScope of an axis whose measurement needs nothing beyond the slice under review; gmeow:scopeDepsClosure is the wider neighbour for axes that must follow declared dependencies."
+msgstr "用作仅需被审查切片本身即可完成测量的轴的 gmeow:axisContextScope；对于必须沿已声明依赖关系追踪的轴，较宽的相邻选项是 gmeow:scopeDepsClosure。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeDepsClosure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this scope for an axis that needs the reasoned inferences of the whole graph; gmeow:scopeMergedClosure is the scope for those, and a dependency read cannot supply them."
+msgstr "避免为需要整个图的推理性推断的轴使用此作用域；此类轴应使用 gmeow:scopeMergedClosure，依赖读取无法提供这些推断。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeDepsClosure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:axisContextScope gmeow:scopeDepsClosure on each axis whose primitive loads the dependency set declared for the slice under review, as gmeow:axisMaximalProjection and gmeow:axisShapeMigration do."
+msgstr "对其原语加载了被审查切片所声明依赖集合的每个轴断言 gmeow:axisContextScope gmeow:scopeDepsClosure，如 gmeow:axisMaximalProjection 与 gmeow:axisShapeMigration 所做的那样。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeDepsClosure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisContextScope of an axis that must follow the declared dependencies, such as gmeow:axisOptimalTesting, whose test reach crosses dependencies; gmeow:scopeSliceLocal is the narrower neighbour."
+msgstr "用作必须追踪已声明依赖的轴的 gmeow:axisContextScope，例如测试覆盖跨越依赖的 gmeow:axisOptimalTesting；较窄的相邻选项是 gmeow:scopeSliceLocal。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeMergedClosure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this scope on an axis that scores only the target’s own content, such as gmeow:axisDocumentation, which uses gmeow:scopeSliceLocal."
+msgstr "避免在仅评估目标自身内容的轴上使用此作用域，例如使用 gmeow:scopeSliceLocal 的 gmeow:axisDocumentation。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeMergedClosure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:axisContextScope gmeow:scopeMergedClosure on each axis whose primitive needs the reasoned merged graph, and keep the advice text addressed to the slice under review."
+msgstr "对其原语需要推理后合并图的每个轴断言 gmeow:axisContextScope gmeow:scopeMergedClosure，并使建议文本仍然针对被审查的切片。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeMergedClosure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisContextScope of an axis that depends on reasoned inference across the whole graph, such as gmeow:axisReasonerDerived; gmeow:scopeDepsClosure is the neighbour for axes that stop at dependencies."
+msgstr "用作依赖整个图上推理性推断的轴的 gmeow:axisContextScope，例如 gmeow:axisReasonerDerived；对于止步于依赖关系的轴，相邻选项是 gmeow:scopeDepsClosure。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-glottolog|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming a vocabularyOwner outside lang:, since Glottolog grounding is authored in one grounding slice only."
+msgstr "避免将 vocabularyOwner 指定为 lang: 之外的对象，因为 Glottolog 基础只在一个基础切片中编写。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-glottolog|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix, its resource namespace for Glottolog terms and the lang: slice as its owner, then assert the alignment predicates only where a by-reference bridge points at an outside Glottolog term."
+msgstr "仅声明一次该守护项，包括其前缀、用于 Glottolog 术语的资源命名空间以及作为所有者的 lang: 切片，然后仅在按引用桥接指向外部 Glottolog 术语处断言对齐谓词。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-glottolog|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the Glottolog namespace when a lang-owned slice asserts Glottolog objects by reference; gmeow:projVocab-lexvo is the nearest guard, for the Lexvo namespace owned by the same slice."
+msgstr "用于在 lang 所属切片以引用方式断言 Glottolog 对象时守护 Glottolog 命名空间；最近的相邻守护项是 gmeow:projVocab-lexvo，用于同一切片所拥有的 Lexvo 命名空间。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-pplan|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring an alignment onto P-Plan terms in any slice other than the logic: owner surface, since only that surface earns the by-reference exemption."
+msgstr "避免在 logic: 所有者表面以外的任何切片中编写指向 P-Plan 术语的对齐，因为只有该表面才获得引用豁免。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-pplan|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix, its namespace stem for P-Plan terms and the logic: owner, then assert the alignment predicates on by-reference correspondences that are complete."
+msgstr "仅声明一次该守护项，包括其前缀、P-Plan 术语的命名空间词干以及 logic: 所有者，然后对完整的引用式对应关系断言对齐谓词。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-pplan|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard by-reference bridges from the logic: plan spine onto P-Plan terms; gmeow:projVocab-opmw is the sibling guard for OPMW terms, which has its own namespace."
+msgstr "用于守护从 logic: 计划主干指向 P-Plan 术语的引用桥接；gmeow:projVocab-opmw 是 OPMW 术语的相邻守护项，拥有自己的命名空间。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-opmw|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using this guard for a P-Plan plan or step term: those belong to gmeow:projVocab-pplan, and a P-Plan term counted here lands under the wrong ceiling."
+msgstr "避免使用此守护项计数 P-Plan 的计划或步骤术语：它们属于 gmeow:projVocab-pplan，在此计数的 P-Plan 术语会落入错误的上限。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-opmw|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix, its namespace stem for OPMW terms and the logic: owner, then assert alignment predicates on by-reference correspondences that are complete."
+msgstr "仅声明一次该守护项，包括其前缀、OPMW 术语的命名空间词干以及 logic: 所有者，然后对完整的引用式对应关系断言对齐谓词。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-opmw|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the OPMW namespace for workflow templates and executions; gmeow:projVocab-pplan is the nearest guard, for plan and step terms rather than workflow executions."
+msgstr "用于守护 OPMW 命名空间中的工作流模板与执行；最近的相邻守护项是 gmeow:projVocab-pplan，用于计划与步骤术语而非工作流执行。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-bpmn|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an owl:equivalentClass row against a BPMN MODEL term; this guard admits by-reference related matches, so an equivalence there is a misuse."
+msgstr "避免对 BPMN MODEL 术语使用 owl:equivalentClass 行；此守护项仅接受按引用的相关匹配，因此此处使用等价关系属于误用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-bpmn|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix and the BPMN MODEL namespace, then author each by-reference bridge as a related match from the logic: owner term."
+msgstr "仅声明一次该守护项，包括其前缀与 BPMN MODEL 命名空间，然后将每个引用式桥接编写为来自 logic: 所有者术语的相关匹配。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-bpmn|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a term of the BPMN process notation that a plan bridges to by reference; gmeow:projVocab-opmw is the nearest guard, for workflow-execution terms rather than notation."
+msgstr "用于计划以引用方式桥接的 BPMN 流程符号术语；最近的相邻守护项是 gmeow:projVocab-opmw，用于工作流执行术语而非符号表示法。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ro-crate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mapping a crate entry to a gmeow class through an equivalence predicate; the guard admits only related matches for this profile."
+msgstr "避免通过等价谓词将 crate 条目映射到 gmeow 类；此守护项对该配置文件仅接受相关匹配。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ro-crate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix and the namespace stem of the crate packaging vocabulary, then author each by-reference crate element as a related match from the logic: owner."
+msgstr "仅声明一次该守护项，包括其前缀与 crate 打包词汇表的命名空间词干，然后将每个按引用的 crate 元素编写为来自 logic: 所有者的相关匹配。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ro-crate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the crate-packaging namespace when a plan’s run record is packaged as a crate; gmeow:projVocab-ro is the nearest guard, for the OBO Relation Ontology, which states relations rather than packaging."
+msgstr "用于在计划的运行记录被打包为 crate 时守护 crate 打包命名空间；最近的相邻守护项是 gmeow:projVocab-ro，即 OBO 关系本体，它陈述的是关系而非打包。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-airflow|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid citing an Airflow concept IRI as if a vendor-published RDF ontology defined it; the namespace is a spec-anchored set maintained under one authority path."
+msgstr "避免将 Airflow 概念 IRI 引用为由厂商发布的 RDF 本体所定义；该命名空间是以规范为锚点、在单一权威路径下维护的集合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-airflow|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix and concept namespace, then author each Airflow bridge row as a related match from the logic: owner term."
+msgstr "仅声明一次该守护项，包括其前缀与概念命名空间，然后将每个 Airflow 桥接行编写为来自 logic: 所有者术语的相关匹配。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-airflow|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the Airflow concept namespace when a logic: plan lowers to a scheduled DAG; gmeow:projVocab-nextflow is the nearest guard, for a dataflow engine rather than a scheduler."
+msgstr "用于在 logic: 计划降级为定时 DAG 时守护 Airflow 概念命名空间；最近的相邻守护项是 gmeow:projVocab-nextflow，用于数据流引擎而非调度器。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-cwl|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid emitting a CWL bridge for the logic:Iteration term while it remains in loop form; the acyclic schema cannot carry a loop."
+msgstr "在 logic:Iteration 术语仍保持循环形式时，避免为其输出 CWL 桥接；无环模式无法承载循环。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-cwl|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix and the schema namespace of CWL, then author each bridge as a related match, and leave a per-outcome compensation without a CWL counterpart in the residue."
+msgstr "仅声明一次该守护项，包括其前缀与 CWL 的模式命名空间，然后将每个桥接编写为相关匹配，并将没有 CWL 对应物的逐结果补偿保留在残余中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-cwl|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the schema namespace of CWL when a workflow is emitted as a CWL description; gmeow:projVocab-wdl is the nearest guard, for a different engine’s concept namespace."
+msgstr "用于在工作流以 CWL 描述形式输出时守护 CWL 的模式命名空间；最近的相邻守护项是 gmeow:projVocab-wdl，用于另一引擎的概念命名空间。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-wdl|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pairing a WDL concept with a CWL schema term in one bridge row; each engine keeps its own guard and namespace."
+msgstr "避免在同一桥接行中将 WDL 概念与 CWL 模式术语配对；每个引擎保留各自的守护项与命名空间。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-wdl|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix and WDL concept namespace, then author each bridge as a related match from the logic: owner term."
+msgstr "仅声明一次该守护项，包括其前缀与 WDL 概念命名空间，然后将每个桥接编写为来自 logic: 所有者术语的相关匹配。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-wdl|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the WDL concept namespace when a plan lowers to WDL; gmeow:projVocab-cwl is the nearest guard, for a different engine’s schema."
+msgstr "用于在计划降级为 WDL 时守护 WDL 概念命名空间；最近的相邻守护项是 gmeow:projVocab-cwl，用于另一引擎的模式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-temporal-io|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using this guard for SDK identifiers from the Temporal client libraries; it counts only concept rows in the guarded namespace."
+msgstr "避免将此守护项用于 Temporal 客户端库的 SDK 标识符；它只计数受守护命名空间中的概念行。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-temporal-io|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix and concept namespace, then author each bridge row as a related match from the logic: owner term."
+msgstr "仅声明一次该守护项，包括其前缀与概念命名空间，然后将每个桥接行编写为来自 logic: 所有者术语的相关匹配。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-temporal-io|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the Temporal concept namespace when a plan is lowered onto a stateful runtime; gmeow:projVocab-nextflow is the nearest guard, for a dataflow runtime without durable state."
+msgstr "用于在计划被降级到有状态运行时时守护 Temporal 概念命名空间；最近的相邻守护项是 gmeow:projVocab-nextflow，用于不具备持久状态的数据流运行时。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-nextflow|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid bridging a Nextflow concept with owl:equivalentClass; this guard admits by-reference related matches only, and an equivalence is outside its exemption."
+msgstr "避免使用 owl:equivalentClass 桥接 Nextflow 概念；此守护项仅接受按引用的相关匹配，等价关系不在其豁免范围内。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-nextflow|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix and Nextflow concept namespace, then author each bridge as a related match from the logic: owner term."
+msgstr "仅声明一次该守护项，包括其前缀与 Nextflow 概念命名空间，然后将每个桥接编写为来自 logic: 所有者术语的相关匹配。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-nextflow|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the concept namespace of Nextflow when a dataflow plan is lowered to channel-based execution; gmeow:projVocab-airflow is the nearest guard, for a scheduler’s DAG concepts."
+msgstr "用于在数据流计划降级为基于通道的执行时守护 Nextflow 的概念命名空间；最近的相邻守护项是 gmeow:projVocab-airflow，用于调度器的 DAG 概念。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-openehr-tp|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid bridging a clinical task to a P-Plan step as an equivalence; the PROC surface admits by-reference related matches and nothing stronger."
+msgstr "避免以等价关系将临床任务桥接到 P-Plan 步骤；PROC 表面仅接受按引用的相关匹配，不接受更强的关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-openehr-tp|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix and the openEHR PROC specification namespace, then author each clinical bridge as a related match from the logic: owner term."
+msgstr "仅声明一次该守护项，包括其前缀与 openEHR PROC 规范命名空间，然后将每个临床桥接编写为来自 logic: 所有者术语的相关匹配。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-openehr-tp|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the openEHR PROC surface when clinical tasks are bridged by reference from the logic: spine; gmeow:projVocab-pplan is the nearest guard, for the generic P-Plan plan surface rather than a clinical one."
+msgstr "用于在临床任务经由 logic: 主干以引用方式桥接时守护 openEHR PROC 表面；最近的相邻守护项是 gmeow:projVocab-pplan，用于通用 P-Plan 计划表面而非临床表面。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionGrounding|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid filing a reasoner-measured score under this dimension; gmeow:axisReasonerDerived is emitted under gmeow:qualityDimensionInferentialDensity."
+msgstr "避免将推理器测得的分数归入此维度；gmeow:axisReasonerDerived 应输出在 gmeow:qualityDimensionInferentialDensity 之下。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionGrounding|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of the grounding axis, so the renderer emits its score as an assessment under it."
+msgstr "在基础轴的 gmeow:axisDimension 中引用此维度，使渲染器将其分数作为评估结果输出在该维度之下。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionGrounding|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisMaximalGrounding, which measures foundation stereotypes; gmeow:qualityDimensionInferentialDensity is the nearest dimension, and it takes reasoner-measured load instead."
+msgstr "用作 gmeow:axisMaximalGrounding 的 gmeow:axisDimension，该轴衡量基础构造型；最近的相邻维度是 gmeow:qualityDimensionInferentialDensity，它承接的是推理器测得的负载。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionInferentialDensity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid placing a score from a string or prose check under this dimension; only reasoner measurements belong here."
+msgstr "避免将字符串或文本检查得出的分数归入此维度；此处只应包含推理器的测量结果。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionInferentialDensity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisReasonerDerived, so the reasoner-measured score publishes under it."
+msgstr "在 gmeow:axisReasonerDerived 的 gmeow:axisDimension 中引用此维度，使推理器测得的分数在其下发布。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionInferentialDensity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisReasonerDerived; gmeow:qualityDimensionGrounding is the nearest dimension and covers stereotype coverage instead."
+msgstr "用作 gmeow:axisReasonerDerived 的 gmeow:axisDimension；最近的相邻维度是 gmeow:qualityDimensionGrounding，改为涵盖构造型覆盖度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionLinkage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reporting a projection-surface score under linkage; projection views are published under gmeow:qualityDimensionProjection."
+msgstr "避免在关联维度下报告投影表面的分数；投影视图应发布在 gmeow:qualityDimensionProjection 之下。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionLinkage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisMaximalLinkage, so the alignment score publishes under it."
+msgstr "在 gmeow:axisMaximalLinkage 的 gmeow:axisDimension 中引用此维度，使对齐分数在其下发布。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionLinkage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisMaximalLinkage, which measures alignment adoption; gmeow:qualityDimensionProjection is the nearest dimension and covers validation projection instead."
+msgstr "用作 gmeow:axisMaximalLinkage 的 gmeow:axisDimension，该轴衡量对齐的采用情况；最近的相邻维度是 gmeow:qualityDimensionProjection，改为涵盖验证投影。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProjection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid placing a glyph ruling under this dimension; glyph optimality has its own dimension, gmeow:qualityDimensionGlyphOptimality."
+msgstr "避免将字形裁定归入此维度；字形最优性拥有独立维度 gmeow:qualityDimensionGlyphOptimality。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProjection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of each projection-facing axis, and keep any gmeow:AxisExemption on one of those axes tied to its sub-target."
+msgstr "在每个面向投影的轴的 gmeow:axisDimension 中引用此维度，并使这些轴上的任何 gmeow:AxisExemption 与其子目标保持关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProjection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisMaximalProjection, gmeow:axisShapeMigration and gmeow:axisGmn1Coverage; gmeow:qualityDimensionLinkage is the nearest dimension and covers alignment rather than validation views."
+msgstr "用作 gmeow:axisMaximalProjection、gmeow:axisShapeMigration 与 gmeow:axisGmn1Coverage 的 gmeow:axisDimension；最近的相邻维度是 gmeow:qualityDimensionLinkage，涵盖对齐而非验证视图。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionTesting|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading one passing test as this dimension’s score; the dimension counts every term’s reach, so a single test over one term leaves the other terms unreached."
+msgstr "避免将单个通过的测试视为该维度的分数；该维度计数每个术语的覆盖情况，因此针对一个术语的单个测试会使其他术语仍未覆盖。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionTesting|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisOptimalTesting, so each term’s reach publishes under it."
+msgstr "在 gmeow:axisOptimalTesting 的 gmeow:axisDimension 中引用此维度，使每个术语的覆盖情况在其下发布。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionTesting|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisOptimalTesting, which measures per-term reach; gmeow:qualityDimensionProvenanceHonesty is the nearest dimension and grades rationale wording instead."
+msgstr "用作 gmeow:axisOptimalTesting 的 gmeow:axisDimension，该轴衡量每个术语的覆盖范围；最近的相邻维度是 gmeow:qualityDimensionProvenanceHonesty，改为评估理由的表述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionDocumentation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid placing the docs-panels exemption under another dimension; gmeow:exemptionDocsPanels exempts a sub-metric of gmeow:axisDocumentation, so it belongs with this dimension’s axes."
+msgstr "避免将文档面板豁免归入其他维度；gmeow:exemptionDocsPanels 豁免的是 gmeow:axisDocumentation 的一个子指标，因此应与该维度的轴保持一致。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionDocumentation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisDocumentation and gmeow:axisDocMaturity, so both documentation scores publish under it."
+msgstr "在 gmeow:axisDocumentation 与 gmeow:axisDocMaturity 的 gmeow:axisDimension 中引用此维度，使两个文档分数都在其下发布。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionDocumentation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisDocumentation and gmeow:axisDocMaturity; gmeow:qualityDimensionProseQuality is the nearest dimension and grades definitions and examples rather than the narrative thesis."
+msgstr "用作 gmeow:axisDocumentation 与 gmeow:axisDocMaturity 的 gmeow:axisDimension；最近的相邻维度是 gmeow:qualityDimensionProseQuality，评估的是定义与示例而非叙述性论点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProseQuality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid publishing the narrative docs.md thesis under this dimension; that belongs under gmeow:qualityDimensionDocumentation."
+msgstr "避免将叙述性的 docs.md 论点发布在此维度之下；它应归入 gmeow:qualityDimensionDocumentation。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProseQuality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisProseQuality, so the definition and example grades publish under it."
+msgstr "在 gmeow:axisProseQuality 的 gmeow:axisDimension 中引用此维度，使定义与示例的等级在其下发布。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProseQuality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisProseQuality, which grades TBox definitions and examples; gmeow:qualityDimensionDocumentation is the nearest dimension and grades the narrative thesis."
+msgstr "用作 gmeow:axisProseQuality 的 gmeow:axisDimension，该轴评估 TBox 定义与示例；最近的相邻维度是 gmeow:qualityDimensionDocumentation，评估叙述性论点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProvenanceHonesty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using this dimension to grade whether an axiom is true; it grades only the stated reason, and reasoner load-bearing belongs to gmeow:qualityDimensionInferentialDensity."
+msgstr "避免用此维度判断某个公理是否为真；它只评估所述理由，推理器上的承重性归入 gmeow:qualityDimensionInferentialDensity。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProvenanceHonesty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisProvenanceHonesty, so each flagged rationale publishes under it."
+msgstr "在 gmeow:axisProvenanceHonesty 的 gmeow:axisDimension 中引用此维度，使每个被标记的理由在其下发布。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProvenanceHonesty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisProvenanceHonesty, which flags rationales that justify an axiom by pointing at test evidence; gmeow:qualityDimensionProseQuality is the nearest dimension and grades wording in general."
+msgstr "用作 gmeow:axisProvenanceHonesty 的 gmeow:axisDimension，该轴标记以测试证据作为axiom依据的理由；最近的相邻维度是 gmeow:qualityDimensionProseQuality，泛指表述质量。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionTranslationCoverage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid counting an English-only pass as this dimension’s coverage; the dimension measures every required language separately."
+msgstr "避免将仅英文的一轮检查计为该维度的覆盖率；该维度分别衡量每一种必需语言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionTranslationCoverage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisTranslationCoverage, so each language’s audited share publishes under it."
+msgstr "在 gmeow:axisTranslationCoverage 的 gmeow:axisDimension 中引用此维度，使每种语言经审核的占比在其下发布。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionTranslationCoverage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisTranslationCoverage, which measures the audited share of each language; gmeow:qualityDimensionProseQuality is the nearest dimension and grades the quality of prose rather than its translation."
+msgstr "用作 gmeow:axisTranslationCoverage 的 gmeow:axisDimension，该轴衡量每种语言经审核的占比；最近的相邻维度是 gmeow:qualityDimensionProseQuality，评估的是文本质量而非其译文。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionCounterExampleDepth|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid counting toward this dimension a flagship scenario that a shape check alone rules out; only reasoner-driven failures count here."
+msgstr "避免将仅凭形状检查即可排除的旗舰场景计入此维度；此处只计数由推理器驱动的失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionCounterExampleDepth|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisFlagshipCounterExampleDepth, so the reasoner-depth ratio publishes under it."
+msgstr "在 gmeow:axisFlagshipCounterExampleDepth 的 gmeow:axisDimension 中引用此维度，使推理器深度比率在其下发布。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionCounterExampleDepth|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisFlagshipCounterExampleDepth, which measures reasoner-driven failures; gmeow:qualityDimensionInferentialDensity is the nearest dimension and measures load-bearing axioms instead."
+msgstr "用作 gmeow:axisFlagshipCounterExampleDepth 的 gmeow:axisDimension，该轴衡量由推理器驱动的失败；最近的相邻维度是 gmeow:qualityDimensionInferentialDensity，改为衡量承重的公理。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionGlyphOptimality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid filing a round-trip result under this dimension; gmeow:axisGmn1Coverage measures how much of the vocabulary round-trips and reports under gmeow:qualityDimensionProjection."
+msgstr "避免将往返结果归入此维度；gmeow:axisGmn1Coverage 衡量词汇表中有多少可以往返，并在 gmeow:qualityDimensionProjection 之下报告。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionGlyphOptimality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisGmnGlyphOptimality, so the audited glyph ruling publishes under it."
+msgstr "在 gmeow:axisGmnGlyphOptimality 的 gmeow:axisDimension 中引用此维度，使经审核的字形裁定在其下发布。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionGlyphOptimality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisGmnGlyphOptimality, which scores audited glyph rulings; gmeow:qualityDimensionProjection is the nearest dimension and covers the GMN round-trip axis."
+msgstr "用作 gmeow:axisGmnGlyphOptimality 的 gmeow:axisDimension，该轴评估经审核的字形裁定；最近的相邻维度是 gmeow:qualityDimensionProjection，涵盖 GMN 往返轴。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemptionGmnProjection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid keeping this exemption once its gmeow:exemptionProducer symbol is defined in the repository; the gate then fails until the exemption is removed."
+msgstr "避免在其 gmeow:exemptionProducer 符号已在仓库中定义后仍保留此豁免；此时门禁会失败，直到豁免被移除。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemptionGmnProjection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the exemption with gmeow:exemptsAxis to gmeow:axisMaximalProjection, a gmeow:exemptionReason, a gmeow:exemptionDate and the producer symbol, and remove it when that symbol is defined."
+msgstr "以 gmeow:exemptsAxis 指向 gmeow:axisMaximalProjection、一个 gmeow:exemptionReason、一个 gmeow:exemptionDate 以及生产者符号来创建豁免，并在该符号被定义时将其移除。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemptionGmnProjection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to stand in for the GMN surface of gmeow:axisMaximalProjection until its producer lands; gmeow:exemptionDocsPanels is the nearest sibling, which stands in for a documentation sub-metric instead."
+msgstr "用于在 GMN 表面的生产者落地之前替代 gmeow:axisMaximalProjection 的该部分；最近的同类豁免是 gmeow:exemptionDocsPanels，它替代的是文档子指标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemptionDocsPanels|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this exemption for the narrative docs.md check; it covers only the panel measure, so the thesis measure on gmeow:axisDocumentation still applies."
+msgstr "避免将此豁免用于叙述性的 docs.md 检查；它只涵盖面板测量，因此 gmeow:axisDocumentation 上的论点测量仍然适用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemptionDocsPanels|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the exemption with gmeow:exemptsAxis to gmeow:axisDocumentation, a gmeow:exemptionReason, a gmeow:exemptionDate and the gmeow:exemptionProducer symbol, and remove it when that producer is defined."
+msgstr "以 gmeow:exemptsAxis 指向 gmeow:axisDocumentation、一个 gmeow:exemptionReason、一个 gmeow:exemptionDate 以及 gmeow:exemptionProducer 符号来创建豁免，并在该生产者被定义时将其移除。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemptionDocsPanels|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to stand in for the panel measure of gmeow:axisDocumentation covering several output formats, while those panels have no producer in the repository; gmeow:exemptionGmnProjection is the nearest sibling, for the projection axis."
+msgstr "用于在仓库中尚无生产者的情况下替代 gmeow:axisDocumentation 中覆盖多种输出格式的面板测量；最近的同类豁免是 gmeow:exemptionGmnProjection，适用于投影轴。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/QualityAssessmentCorpusWitnessedConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid restating this witness requirement as a sh:NodeShape or a test over the corpus; this constraint is the single source for that obligation."
+msgstr "避免将此见证要求改写为 sh:NodeShape 或对语料库的测试；该约束是此项义务的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/QualityAssessmentCorpusWitnessedConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the requirement in logic:integrity and its formula children; the pipeline lowers it to a SPARQL constraint, so the requirement is never hand-written as a shape."
+msgstr "将该要求保留在 logic:integrity 及其公式子节点中；流水线会将其降级为 SPARQL 约束，因此该要求从不手写为形状。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/QualityAssessmentCorpusWitnessedConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a consumer needs a pass or fail on whether each recorded sweep carries both of its witnesses; gmeow:QualityAssessmentCorpus is the class it formalizes, and gmeow:qacwForall is the tree it carries."
+msgstr "当使用方需要判断每次记录的扫描是否同时携带两个见证时使用；gmeow:QualityAssessmentCorpus 是其形式化的类，gmeow:qacwForall 是其所携带的树。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwForall|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reusing this root from another constraint; each integrity tree has one root, and a second constraint should have its own quantified formula."
+msgstr "避免从另一约束中复用此根节点；每棵完整性树只有一个根，第二个约束应有自己的量化公式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwForall|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the logic:quantifiedVariable of this node bound to the corpus variable and point logic:forall at gmeow:qacwImpl; the tree is traversed from here."
+msgstr "保持此节点的 logic:quantifiedVariable 绑定到语料变量，并将 logic:forall 指向 gmeow:qacwImpl；树从此处开始遍历。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwForall|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the root that logic:integrity points at on the witnessed constraint; gmeow:qacwImpl is the node it quantifies over ?this."
+msgstr "用作带见证约束上 logic:integrity 所指向的根节点；gmeow:qacwImpl 是它对 ?this 量化的节点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwImpl|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an implication with no antecedent: without gmeow:qacwGuard the witness requirement would apply to every node, not only corpora."
+msgstr "避免没有前件的蕴含：若没有 gmeow:qacwGuard，见证要求将适用于每个节点，而不仅是语料。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwImpl|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert logic:antecedent gmeow:qacwGuard and logic:consequent gmeow:qacwCons on this node, and change the guard to widen or narrow the corpora it covers."
+msgstr "在此节点上断言 logic:antecedent gmeow:qacwGuard 与 logic:consequent gmeow:qacwCons，并通过修改守护条件来扩大或缩小其覆盖的语料。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwImpl|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the per-node implication that logic:forall applies; gmeow:qacwGuard selects the corpora and gmeow:qacwCons is the requirement it gates."
+msgstr "用作 logic:forall 所应用的逐节点蕴含；gmeow:qacwGuard 选择语料，gmeow:qacwCons 是它所约束的要求。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwGuard|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid replacing this class test with a test on a witness property; a corpus that lacks both witnesses must still be selected by its class to be caught."
+msgstr "避免用见证属性上的测试替换此类测试；缺少两个见证的语料仍须按其类别被选中，才能被检出。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwGuard|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert logic:relation rdf:type with the variable this as argument zero and the gmeow:QualityAssessmentCorpus term as argument one, as the existing term index shows."
+msgstr "按现有术语索引所示，断言 logic:relation rdf:type，以变量 this 作为第 0 个参数、gmeow:QualityAssessmentCorpus 术语作为第 1 个参数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwGuard|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the antecedent of gmeow:qacwImpl, the type test that picks out gmeow:QualityAssessmentCorpus nodes; gmeow:qacwCons is the consequent it gates."
+msgstr "用作 gmeow:qacwImpl 的前件，即挑选 gmeow:QualityAssessmentCorpus 节点的类型测试；gmeow:qacwCons 是它所约束的后件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwCons|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid binding only one of the two variables here; the existential introduces the fingerprint and the digest together, so one witness cannot satisfy it."
+msgstr "避免在此仅绑定两个变量中的一个；存在量词同时引入指纹与摘要，因此单个见证无法满足它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwCons|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the quantified variables f and d with logic:quantifiedVariable, and assert logic:exists gmeow:qacwBody on this node; keep the variable set to these two."
+msgstr "以 logic:quantifiedVariable 断言量化变量 f 与 d，并在此节点上断言 logic:exists gmeow:qacwBody；变量集合保持为这两个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwCons|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the right-hand side of gmeow:qacwImpl, the existential that binds the fingerprint and digest variables; gmeow:qacwBody is the conjunction it wraps."
+msgstr "用作 gmeow:qacwImpl 的右侧部分，即绑定指纹与摘要变量的存在量词；gmeow:qacwBody 是它所包裹的合取式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwBody|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a disjunction in place of this conjunction; a corpus that carries only the version fingerprint would then satisfy the consequent."
+msgstr "避免用析取式取代此合取式；否则仅携带版本指纹的语料也将满足后件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwBody|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert logic:and with gmeow:qacwFingerprintAtom and gmeow:qacwDigestAtom as its only operands."
+msgstr "以 gmeow:qacwFingerprintAtom 与 gmeow:qacwDigestAtom 作为唯一操作数断言 logic:and。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwBody|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the conjunction nested in gmeow:qacwCons that joins gmeow:qacwFingerprintAtom and gmeow:qacwDigestAtom; no other operand belongs in it."
+msgstr "用作嵌套在 gmeow:qacwCons 中、连接 gmeow:qacwFingerprintAtom 与 gmeow:qacwDigestAtom 的合取式；其中不应包含其他操作数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwFingerprintAtom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing this atom at gmeow:qualityRecordFingerprint: that relation belongs to gmeow:qacwDigestAtom, and swapping them checks the wrong witness."
+msgstr "避免让此原子公式指向 gmeow:qualityRecordFingerprint：该关系属于 gmeow:qacwDigestAtom，两者互换会检查错误的见证。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwFingerprintAtom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert logic:relation gmeow:versionFingerprint with the corpus variable as argument zero and the variable f as argument one."
+msgstr "以语料变量作为第 0 个参数、变量 f 作为第 1 个参数，断言 logic:relation gmeow:versionFingerprint。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwFingerprintAtom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the first operand of gmeow:qacwBody, the atom for the version fingerprint; gmeow:qacwDigestAtom is its sibling for the quality record fingerprint."
+msgstr "用作 gmeow:qacwBody 的第一个操作数，即版本指纹的原子公式；gmeow:qacwDigestAtom 是其对应的质量记录指纹原子公式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwDigestAtom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid binding this atom to gmeow:versionFingerprint; swapping the two atoms checks the sources witness against the grades witness."
+msgstr "避免将此原子公式绑定到 gmeow:versionFingerprint；互换两个原子公式会把源见证与等级见证对调检查。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwDigestAtom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert logic:relation gmeow:qualityRecordFingerprint with the corpus variable as argument zero and the variable d as argument one."
+msgstr "以语料变量作为第 0 个参数、变量 d 作为第 1 个参数，断言 logic:relation gmeow:qualityRecordFingerprint。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwDigestAtom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the second operand of gmeow:qacwBody, the atom for gmeow:qualityRecordFingerprint; gmeow:qacwFingerprintAtom is the sibling atom for the source fingerprint."
+msgstr "用作 gmeow:qacwBody 的第二个操作数，即 gmeow:qualityRecordFingerprint 的原子公式；gmeow:qacwFingerprintAtom 是对应的源指纹原子公式。"
