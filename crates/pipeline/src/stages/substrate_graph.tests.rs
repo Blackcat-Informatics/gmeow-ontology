@@ -143,7 +143,7 @@ fn requirements_and_resolutions_are_separate_claim_dimensions() {
 fn parses_stamp_and_prose() {
     let stamp = parse_substrate_stamp(
         "purrdf 0.12.0; wasm-bindgen 0.2.125; binaryen version_130\n",
-        None,
+        false,
     )
     .expect("well-formed stamp parses");
     assert_eq!(stamp[0].component, "purrdf");
@@ -153,26 +153,29 @@ fn parses_stamp_and_prose() {
     assert_eq!(stamp[2].value, "version_130");
     // A malformed stamp part (missing version, or extra token) is a hard fail.
     assert!(
-        parse_substrate_stamp("purrdf 0.12.0; binaryen", None).is_err(),
+        parse_substrate_stamp("purrdf 0.12.0; binaryen", false).is_err(),
         "a part without a version must be rejected, not silently skipped"
     );
     assert!(
-        parse_substrate_stamp("purrdf 0.12.0 extra", None).is_err(),
+        parse_substrate_stamp("purrdf 0.12.0 extra", false).is_err(),
         "a part with an extra token must be rejected"
     );
     let revision = "0123456789abcdef0123456789abcdef01234567";
     let git = format!("purrdf 3.0.1; purrdf.git-rev {revision}");
-    let claims = parse_substrate_stamp(&git, Some(revision)).unwrap();
+    let claims = parse_substrate_stamp(&git, true).unwrap();
     assert_eq!(claims[1].component, "purrdf");
     assert_eq!(claims[1].dimension, DIM_GIT_REV);
     assert_eq!(claims[1].value, revision);
-    assert!(parse_substrate_stamp("purrdf 3.0.1", Some(revision)).is_err());
-    assert!(parse_substrate_stamp(&git, None).is_err());
-    assert!(parse_substrate_stamp(&git, Some("1123456789abcdef0123456789abcdef01234567")).is_err());
-    assert!(
-        parse_substrate_stamp(&format!("{git}; purrdf.git-rev {revision}"), Some(revision))
-            .is_err()
-    );
+    // A Git selection whose stamp omits the revision is refused.
+    assert!(parse_substrate_stamp("purrdf 3.0.1", true).is_err());
+    // A registry selection rejects Git metadata.
+    assert!(parse_substrate_stamp(&git, false).is_err());
+    // A stale revision is recorded as the stamp's claim, so reconciliation reports drift
+    // and the build proceeds; the post-build asset verification refuses the stale value.
+    let stale = "1123456789abcdef0123456789abcdef01234567";
+    let stale_claims = parse_substrate_stamp(&git.replace(revision, stale), true).unwrap();
+    assert_eq!(stale_claims[1].value, stale);
+    assert!(parse_substrate_stamp(&format!("{git}; purrdf.git-rev {revision}"), true).is_err());
     assert_eq!(
         parse_prose_purrdf_version("projected by the Rust **purrdf 0.12.0 engine").as_deref(),
         Some("0.12.0")
