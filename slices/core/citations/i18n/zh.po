@@ -690,12 +690,12 @@ msgid "A digest of the source unit that a cited span is a verbatim part of."
 msgstr "被引片段所逐字取自的源单元的摘要。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The digest covers the whole unit the span was taken from, not the span alone. The lexical form is bare lowercase hexadecimal, and the algorithm is stated in the same citation record."
-msgstr "该摘要覆盖片段所取自的整个单元，而不仅是片段本身。词法形式为不带前缀的小写十六进制，算法在同一引用记录中声明。"
+msgid "The digest covers the whole unit the span was taken from, not the span alone. The lexical form is bare lowercase hexadecimal, and the algorithm is carried by the datatype: gmeow:blake3_256Digest, gmeow:sha256Digest or gmeow:md5Digest."
+msgstr "该摘要覆盖片段所取自的整个单元，而不仅是片段本身。词法形式为不带前缀的小写十六进制，算法由数据类型承载：gmeow:blake3_256Digest、gmeow:sha256Digest 或 gmeow:md5Digest。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|http://www.w3.org/2004/02/skos/core#example"
-msgid "ex:span-1 gmeow:unitDigest \"9f2c0a41d7b3e8a65c1d04f2b7a9e3c8d5f1a6b2c4e7d0938a1b5c6e2f4d7a90\" ."
-msgstr "ex:span-1 gmeow:unitDigest \"9f2c0a41d7b3e8a65c1d04f2b7a9e3c8d5f1a6b2c4e7d0938a1b5c6e2f4d7a90\" ."
+msgid "ex:span-1 gmeow:unitDigest \"9f2c0a41d7b3e8a65c1d04f2b7a9e3c8d5f1a6b2c4e7d0938a1b5c6e2f4d7a90\"^^gmeow:sha256Digest ."
+msgstr "ex:span-1 gmeow:unitDigest \"9f2c0a41d7b3e8a65c1d04f2b7a9e3c8d5f1a6b2c4e7d0938a1b5c6e2f4d7a90\"^^gmeow:sha256Digest ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use to let a consumer check that a cited span still matches the unit it was taken from."
