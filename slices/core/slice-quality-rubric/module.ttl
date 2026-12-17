@@ -45,7 +45,10 @@ gmeow:tierRegistered
     rdfs:label "Registered"@x-gmeow-english ;
     skos:definition "The floor tier: the slice exists, is registered, and parses — but carries no measured grounding, linkage, or exemplification. The bottom of the lattice."@x-gmeow-english ;
     gmeow:tierRank 0 ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid declaring gmeow:tierRegistered as a slice’s gmeow:sliceQualityTier: a declaration at the floor enforces nothing, so it works as a placeholder rather than a bar."@x-gmeow-english ;
+    gmeow:howToUse "Read the registered rung from the computed roll-up for a slice that meets no grounding threshold, and do not assert it by hand as a tier value."@x-gmeow-english ;
+    gmeow:useWhen "Use for a slice that is registered but has not yet cleared the gmeow:thrGroundingGrounded threshold; gmeow:tierGrounded is the next rung up and the first one that requires that threshold."@x-gmeow-english .
 
 gmeow:tierGrounded
     a gmeow:QualityTier ;
@@ -53,7 +56,10 @@ gmeow:tierGrounded
     rdfs:label "Grounded"@x-gmeow-english ;
     skos:definition "The slice's concepts are grounded on the triad (logic/math/lang) and carry their annotation coat — but are not yet richly linked, projected, or exemplified."@x-gmeow-english ;
     gmeow:tierRank 1 ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid asserting gmeow:tierGrounded from annotation labels alone; gmeow:axisMaximalGrounding measures foundation stereotypes, and label presence does not move it."@x-gmeow-english ;
+    gmeow:howToUse "Read the rung from the computed roll-up once the grounding axis is measured, and declare gmeow:sliceQualityTier at this rung only when that roll-up reaches it."@x-gmeow-english ;
+    gmeow:useWhen "Use for a slice whose axis grades meet the Grounded thresholds but not the Linked ones; gmeow:tierLinked is the next rung and adds mapping and projection evidence."@x-gmeow-english .
 
 gmeow:tierLinked
     a gmeow:QualityTier ;
@@ -61,7 +67,10 @@ gmeow:tierLinked
     rdfs:label "Linked"@x-gmeow-english ;
     skos:definition "Grounded, and additionally linked and projected: mappings at honest rungs, authority links, and content surviving into the projection surfaces."@x-gmeow-english ;
     gmeow:tierRank 2 ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid counting a slice as Linked on alignment statements alone when it has no projection output; gmeow:axisMaximalProjection measures the projection surface separately from gmeow:axisMaximalLinkage."@x-gmeow-english ;
+    gmeow:howToUse "Add the missing alignment rows under the slice’s mappings/ directory and recompute the roll-up; do not assert this rung by hand."@x-gmeow-english ;
+    gmeow:useWhen "Use for a grounded slice whose mappings and authority links reach the Linked thresholds on every axis but whose examples and tests do not; gmeow:tierExemplified is the next rung up. The roll-up is the meet, so one axis below Linked holds the slice at that axis rung."@x-gmeow-english .
 
 gmeow:tierExemplified
     a gmeow:QualityTier ;
@@ -69,7 +78,10 @@ gmeow:tierExemplified
     rdfs:label "Exemplified"@x-gmeow-english ;
     skos:definition "Linked, and additionally exemplified and tested: worked examples including the epistemically hard case, counter-examples that clash, and competency cells that need reasoning."@x-gmeow-english ;
     gmeow:tierRank 3 ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid counting an example that no test cell or competency query reaches toward this rung; gmeow:axisOptimalTesting measures reach, so an unreached example adds nothing to it."@x-gmeow-english ;
+    gmeow:howToUse "Add worked examples, counter-examples and cells that answer competency questions under the slice’s examples/ and tests/ directories, then recompute the roll-up."@x-gmeow-english ;
+    gmeow:useWhen "Use for a linked slice that carries worked examples, counter-examples and cells that answer competency questions the testing axis reaches; gmeow:tierMaximal is the nearest rung above and requires every axis at its richest configuration."@x-gmeow-english .
 
 gmeow:tierMaximal
     a gmeow:QualityTier ;
@@ -77,7 +89,10 @@ gmeow:tierMaximal
     rdfs:label "Maximal"@x-gmeow-english ;
     skos:definition "The top of the lattice: every axis at its richest configuration — maximal grounding, linkage, projection, testing, documentation, prose quality, and full tri-language translation. The bar the grounding slices and this rubric slice itself must meet."@x-gmeow-english ;
     gmeow:tierRank 4 ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid asserting gmeow:tierMaximal for a slice that depends on a gmeow:AxisExemption, because the exemption stands in for a measurement the top rung would otherwise require."@x-gmeow-english ;
+    gmeow:howToUse "Assert gmeow:sliceQualityTier with this value only in the slice’s manifest.ttl, after the roll-up reports the rung, so the gate enforces it as a floor."@x-gmeow-english ;
+    gmeow:useWhen "Use only when the roll-up reaches the Maximal threshold on every axis. A slice that falls short on one axis takes the rung of its weakest axis, which may be below gmeow:tierExemplified."@x-gmeow-english .
 
 #################################################################
 # Per-slice tier declaration (the ratchet truth)
@@ -276,21 +291,30 @@ gmeow:scopeSliceLocal
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "slice-local scope"@x-gmeow-english ;
     skos:definition "The axis reads only the target slice's own module, examples, and tests — no dependency or merged graph. The tightest coeffect."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid giving one axis two gmeow:axisContextScope values; the axis names exactly one scope, and gmeow:axisContextScopeFunctionality enforces that."@x-gmeow-english ;
+    gmeow:howToUse "Assert gmeow:axisContextScope gmeow:scopeSliceLocal on each axis whose producer reads only the slice, and let the registry group it with the other slice-local axes."@x-gmeow-english ;
+    gmeow:useWhen "Use as the gmeow:axisContextScope of an axis whose measurement needs nothing beyond the slice under review; gmeow:scopeDepsClosure is the wider neighbour for axes that must follow declared dependencies."@x-gmeow-english .
 
 gmeow:scopeDepsClosure
     a gmeow:AxisContextScope ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "dependency-closure scope"@x-gmeow-english ;
     skos:definition "The axis reads the target slice together with its declared dependency closure — enough to resolve inherited terms and cross-slice test placement, but not the whole ontology."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid this scope for an axis that needs the reasoned inferences of the whole graph; gmeow:scopeMergedClosure is the scope for those, and a dependency read cannot supply them."@x-gmeow-english ;
+    gmeow:howToUse "Assert gmeow:axisContextScope gmeow:scopeDepsClosure on each axis whose primitive loads the dependency set declared for the slice under review, as gmeow:axisMaximalProjection and gmeow:axisShapeMigration do."@x-gmeow-english ;
+    gmeow:useWhen "Use as the gmeow:axisContextScope of an axis that must follow the declared dependencies, such as gmeow:axisOptimalTesting, whose test reach crosses dependencies; gmeow:scopeSliceLocal is the narrower neighbour."@x-gmeow-english .
 
 gmeow:scopeMergedClosure
     a gmeow:AxisContextScope ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "merged-closure scope"@x-gmeow-english ;
     skos:definition "The axis reads the whole merged, reasoned closure — required for inferential centrality and domain-twin detection — while still emitting advice about the target slice alone."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid this scope on an axis that scores only the target’s own content, such as gmeow:axisDocumentation, which uses gmeow:scopeSliceLocal."@x-gmeow-english ;
+    gmeow:howToUse "Assert gmeow:axisContextScope gmeow:scopeMergedClosure on each axis whose primitive needs the reasoned merged graph, and keep the advice text addressed to the slice under review."@x-gmeow-english ;
+    gmeow:useWhen "Use as the gmeow:axisContextScope of an axis that depends on reasoned inference across the whole graph, such as gmeow:axisReasonerDerived; gmeow:scopeDepsClosure is the neighbour for axes that stop at dependencies."@x-gmeow-english .
 
 #################################################################
 # Axis exemptions — dated, self-cleaning, gate-checked
@@ -1815,7 +1839,10 @@ gmeow:projVocab-glottolog
         "http://www.w3.org/2004/02/skos/core#closeMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#broadMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#narrowMatch"^^xsd:anyURI ,
-        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
+        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI ;
+    gmeow:avoidWhen "Avoid naming a vocabularyOwner outside lang:, since Glottolog grounding is authored in one grounding slice only."@x-gmeow-english ;
+    gmeow:howToUse "Declare the guard once with its prefix, its resource namespace for Glottolog terms and the lang: slice as its owner, then assert the alignment predicates only where a by-reference bridge points at an outside Glottolog term."@x-gmeow-english ;
+    gmeow:useWhen "Use to guard the Glottolog namespace when a lang-owned slice asserts Glottolog objects by reference; gmeow:projVocab-lexvo is the nearest guard, for the Lexvo namespace owned by the same slice."@x-gmeow-english .
 
 gmeow:projVocab-pplan
     a gmeow:ProjectionVocabulary ;
@@ -1838,7 +1865,10 @@ gmeow:projVocab-pplan
         "http://www.w3.org/2004/02/skos/core#closeMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#broadMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#narrowMatch"^^xsd:anyURI ,
-        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
+        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI ;
+    gmeow:avoidWhen "Avoid authoring an alignment onto P-Plan terms in any slice other than the logic: owner surface, since only that surface earns the by-reference exemption."@x-gmeow-english ;
+    gmeow:howToUse "Declare the guard once with its prefix, its namespace stem for P-Plan terms and the logic: owner, then assert the alignment predicates on by-reference correspondences that are complete."@x-gmeow-english ;
+    gmeow:useWhen "Use to guard by-reference bridges from the logic: plan spine onto P-Plan terms; gmeow:projVocab-opmw is the sibling guard for OPMW terms, which has its own namespace."@x-gmeow-english .
 
 gmeow:projVocab-opmw
     a gmeow:ProjectionVocabulary ;
@@ -1861,7 +1891,10 @@ gmeow:projVocab-opmw
         "http://www.w3.org/2004/02/skos/core#closeMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#broadMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#narrowMatch"^^xsd:anyURI ,
-        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
+        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI ;
+    gmeow:avoidWhen "Avoid using this guard for a P-Plan plan or step term: those belong to gmeow:projVocab-pplan, and a P-Plan term counted here lands under the wrong ceiling."@x-gmeow-english ;
+    gmeow:howToUse "Declare the guard once with its prefix, its namespace stem for OPMW terms and the logic: owner, then assert alignment predicates on by-reference correspondences that are complete."@x-gmeow-english ;
+    gmeow:useWhen "Use to guard the OPMW namespace for workflow templates and executions; gmeow:projVocab-pplan is the nearest guard, for plan and step terms rather than workflow executions."@x-gmeow-english .
 
 gmeow:projVocab-bpmn
     a gmeow:ProjectionVocabulary ;
@@ -1884,7 +1917,10 @@ gmeow:projVocab-bpmn
         "http://www.w3.org/2004/02/skos/core#closeMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#broadMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#narrowMatch"^^xsd:anyURI ,
-        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
+        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI ;
+    gmeow:avoidWhen "Avoid an owl:equivalentClass row against a BPMN MODEL term; this guard admits by-reference related matches, so an equivalence there is a misuse."@x-gmeow-english ;
+    gmeow:howToUse "Declare the guard once with its prefix and the BPMN MODEL namespace, then author each by-reference bridge as a related match from the logic: owner term."@x-gmeow-english ;
+    gmeow:useWhen "Use for a term of the BPMN process notation that a plan bridges to by reference; gmeow:projVocab-opmw is the nearest guard, for workflow-execution terms rather than notation."@x-gmeow-english .
 
 gmeow:projVocab-ro-crate
     a gmeow:ProjectionVocabulary ;
@@ -1907,7 +1943,10 @@ gmeow:projVocab-ro-crate
         "http://www.w3.org/2004/02/skos/core#closeMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#broadMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#narrowMatch"^^xsd:anyURI ,
-        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
+        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI ;
+    gmeow:avoidWhen "Avoid mapping a crate entry to a gmeow class through an equivalence predicate; the guard admits only related matches for this profile."@x-gmeow-english ;
+    gmeow:howToUse "Declare the guard once with its prefix and the namespace stem of the crate packaging vocabulary, then author each by-reference crate element as a related match from the logic: owner."@x-gmeow-english ;
+    gmeow:useWhen "Use to guard the crate-packaging namespace when a plan’s run record is packaged as a crate; gmeow:projVocab-ro is the nearest guard, for the OBO Relation Ontology, which states relations rather than packaging."@x-gmeow-english .
 
 gmeow:projVocab-airflow
     a gmeow:ProjectionVocabulary ;
@@ -1930,7 +1969,10 @@ gmeow:projVocab-airflow
         "http://www.w3.org/2004/02/skos/core#closeMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#broadMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#narrowMatch"^^xsd:anyURI ,
-        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
+        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI ;
+    gmeow:avoidWhen "Avoid citing an Airflow concept IRI as if a vendor-published RDF ontology defined it; the namespace is a spec-anchored set maintained under one authority path."@x-gmeow-english ;
+    gmeow:howToUse "Declare the guard once with its prefix and concept namespace, then author each Airflow bridge row as a related match from the logic: owner term."@x-gmeow-english ;
+    gmeow:useWhen "Use to guard the Airflow concept namespace when a logic: plan lowers to a scheduled DAG; gmeow:projVocab-nextflow is the nearest guard, for a dataflow engine rather than a scheduler."@x-gmeow-english .
 
 gmeow:projVocab-cwl
     a gmeow:ProjectionVocabulary ;
@@ -1953,7 +1995,10 @@ gmeow:projVocab-cwl
         "http://www.w3.org/2004/02/skos/core#closeMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#broadMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#narrowMatch"^^xsd:anyURI ,
-        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
+        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI ;
+    gmeow:avoidWhen "Avoid emitting a CWL bridge for the logic:Iteration term while it remains in loop form; the acyclic schema cannot carry a loop."@x-gmeow-english ;
+    gmeow:howToUse "Declare the guard once with its prefix and the schema namespace of CWL, then author each bridge as a related match, and leave a per-outcome compensation without a CWL counterpart in the residue."@x-gmeow-english ;
+    gmeow:useWhen "Use to guard the schema namespace of CWL when a workflow is emitted as a CWL description; gmeow:projVocab-wdl is the nearest guard, for a different engine’s concept namespace."@x-gmeow-english .
 
 gmeow:projVocab-wdl
     a gmeow:ProjectionVocabulary ;
@@ -1976,7 +2021,10 @@ gmeow:projVocab-wdl
         "http://www.w3.org/2004/02/skos/core#closeMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#broadMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#narrowMatch"^^xsd:anyURI ,
-        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
+        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI ;
+    gmeow:avoidWhen "Avoid pairing a WDL concept with a CWL schema term in one bridge row; each engine keeps its own guard and namespace."@x-gmeow-english ;
+    gmeow:howToUse "Declare the guard once with its prefix and WDL concept namespace, then author each bridge as a related match from the logic: owner term."@x-gmeow-english ;
+    gmeow:useWhen "Use to guard the WDL concept namespace when a plan lowers to WDL; gmeow:projVocab-cwl is the nearest guard, for a different engine’s schema."@x-gmeow-english .
 
 gmeow:projVocab-temporal-io
     a gmeow:ProjectionVocabulary ;
@@ -1999,7 +2047,10 @@ gmeow:projVocab-temporal-io
         "http://www.w3.org/2004/02/skos/core#closeMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#broadMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#narrowMatch"^^xsd:anyURI ,
-        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
+        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI ;
+    gmeow:avoidWhen "Avoid using this guard for SDK identifiers from the Temporal client libraries; it counts only concept rows in the guarded namespace."@x-gmeow-english ;
+    gmeow:howToUse "Declare the guard once with its prefix and concept namespace, then author each bridge row as a related match from the logic: owner term."@x-gmeow-english ;
+    gmeow:useWhen "Use to guard the Temporal concept namespace when a plan is lowered onto a stateful runtime; gmeow:projVocab-nextflow is the nearest guard, for a dataflow runtime without durable state."@x-gmeow-english .
 
 gmeow:projVocab-nextflow
     a gmeow:ProjectionVocabulary ;
@@ -2022,7 +2073,10 @@ gmeow:projVocab-nextflow
         "http://www.w3.org/2004/02/skos/core#closeMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#broadMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#narrowMatch"^^xsd:anyURI ,
-        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
+        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI ;
+    gmeow:avoidWhen "Avoid bridging a Nextflow concept with owl:equivalentClass; this guard admits by-reference related matches only, and an equivalence is outside its exemption."@x-gmeow-english ;
+    gmeow:howToUse "Declare the guard once with its prefix and Nextflow concept namespace, then author each bridge as a related match from the logic: owner term."@x-gmeow-english ;
+    gmeow:useWhen "Use to guard the concept namespace of Nextflow when a dataflow plan is lowered to channel-based execution; gmeow:projVocab-airflow is the nearest guard, for a scheduler’s DAG concepts."@x-gmeow-english .
 
 gmeow:projVocab-openehr-tp
     a gmeow:ProjectionVocabulary ;
@@ -2045,7 +2099,10 @@ gmeow:projVocab-openehr-tp
         "http://www.w3.org/2004/02/skos/core#closeMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#broadMatch"^^xsd:anyURI ,
         "http://www.w3.org/2004/02/skos/core#narrowMatch"^^xsd:anyURI ,
-        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
+        "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI ;
+    gmeow:avoidWhen "Avoid bridging a clinical task to a P-Plan step as an equivalence; the PROC surface admits by-reference related matches and nothing stronger."@x-gmeow-english ;
+    gmeow:howToUse "Declare the guard once with its prefix and the openEHR PROC specification namespace, then author each clinical bridge as a related match from the logic: owner term."@x-gmeow-english ;
+    gmeow:useWhen "Use to guard the openEHR PROC surface when clinical tasks are bridged by reference from the logic: spine; gmeow:projVocab-pplan is the nearest guard, for the generic P-Plan plan surface rather than a clinical one."@x-gmeow-english .
 
 #################################################################
 # Committed projection-ceiling commitments (ontology-resident,
@@ -2244,77 +2301,110 @@ gmeow:qualityDimensionGrounding
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "grounding"@x-gmeow-english ;
     skos:definition "The data-quality dimension for maximal grounding on the triad — how thoroughly a slice's concepts are grounded in logic/math/lang rather than left as bare domain terms (Principle 19)."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid filing a reasoner-measured score under this dimension; gmeow:axisReasonerDerived is emitted under gmeow:qualityDimensionInferentialDensity."@x-gmeow-english ;
+    gmeow:howToUse "Reference this dimension from the gmeow:axisDimension of the grounding axis, so the renderer emits its score as an assessment under it."@x-gmeow-english ;
+    gmeow:useWhen "Use as the gmeow:axisDimension of gmeow:axisMaximalGrounding, which measures foundation stereotypes; gmeow:qualityDimensionInferentialDensity is the nearest dimension, and it takes reasoner-measured load instead."@x-gmeow-english .
 
 gmeow:qualityDimensionInferentialDensity
     a gmeow:SliceQualityDimension ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "inferential density"@x-gmeow-english ;
     skos:definition "The data-quality dimension for reasoner-derived inference — whether a slice's authored axioms are load-bearing under the reasoner (not re-derivable once left out) and its declared class-disjointness counter-examples actually clash, measured by the native reasoner rather than by text heuristics."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid placing a score from a string or prose check under this dimension; only reasoner measurements belong here."@x-gmeow-english ;
+    gmeow:howToUse "Reference this dimension from the gmeow:axisDimension of gmeow:axisReasonerDerived, so the reasoner-measured score publishes under it."@x-gmeow-english ;
+    gmeow:useWhen "Use as the gmeow:axisDimension of gmeow:axisReasonerDerived; gmeow:qualityDimensionGrounding is the nearest dimension and covers stereotype coverage instead."@x-gmeow-english .
 
 gmeow:qualityDimensionLinkage
     a gmeow:SliceQualityDimension ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "linkage"@x-gmeow-english ;
     skos:definition "The data-quality dimension for maximal linkage — mapping presence at honest rungs, authority links, and correspondence-calculus adoption over a slice's alignment surface."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid reporting a projection-surface score under linkage; projection views are published under gmeow:qualityDimensionProjection."@x-gmeow-english ;
+    gmeow:howToUse "Reference this dimension from the gmeow:axisDimension of gmeow:axisMaximalLinkage, so the alignment score publishes under it."@x-gmeow-english ;
+    gmeow:useWhen "Use as the gmeow:axisDimension of gmeow:axisMaximalLinkage, which measures alignment adoption; gmeow:qualityDimensionProjection is the nearest dimension and covers validation projection instead."@x-gmeow-english .
 
 gmeow:qualityDimensionProjection
     a gmeow:SliceQualityDimension ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "projection"@x-gmeow-english ;
     skos:definition "The data-quality dimension for pure validation projection and required mapping sources: canonical logic: constraints generate validation views instead of maintaining a parallel authored shape surface, and external links have their mapping source. This dimension does not certify content survival or loss-ledger completeness (Principles 4/7/17)."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid placing a glyph ruling under this dimension; glyph optimality has its own dimension, gmeow:qualityDimensionGlyphOptimality."@x-gmeow-english ;
+    gmeow:howToUse "Reference this dimension from the gmeow:axisDimension of each projection-facing axis, and keep any gmeow:AxisExemption on one of those axes tied to its sub-target."@x-gmeow-english ;
+    gmeow:useWhen "Use as the gmeow:axisDimension of gmeow:axisMaximalProjection, gmeow:axisShapeMigration and gmeow:axisGmn1Coverage; gmeow:qualityDimensionLinkage is the nearest dimension and covers alignment rather than validation views."@x-gmeow-english .
 
 gmeow:qualityDimensionTesting
     a gmeow:SliceQualityDimension ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "testing"@x-gmeow-english ;
     skos:definition "The data-quality dimension for optimal testing — per-term test reach: whether each of a slice's terms is exercised by at least one test cell or competency query (SLICE_GUIDE §9; SLICE_QA)."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid reading one passing test as this dimension’s score; the dimension counts every term’s reach, so a single test over one term leaves the other terms unreached."@x-gmeow-english ;
+    gmeow:howToUse "Reference this dimension from the gmeow:axisDimension of gmeow:axisOptimalTesting, so each term’s reach publishes under it."@x-gmeow-english ;
+    gmeow:useWhen "Use as the gmeow:axisDimension of gmeow:axisOptimalTesting, which measures per-term reach; gmeow:qualityDimensionProvenanceHonesty is the nearest dimension and grades rationale wording instead."@x-gmeow-english .
 
 gmeow:qualityDimensionDocumentation
     a gmeow:SliceQualityDimension ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "documentation"@x-gmeow-english ;
     skos:definition "The data-quality dimension for documentation completeness — whether a slice carries a narrative docs.md thesis; the docs-pipeline coverage dimensions and the per-slice documentation-maturity standard remain exempt until their producers land."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid placing the docs-panels exemption under another dimension; gmeow:exemptionDocsPanels exempts a sub-metric of gmeow:axisDocumentation, so it belongs with this dimension’s axes."@x-gmeow-english ;
+    gmeow:howToUse "Reference this dimension from the gmeow:axisDimension of gmeow:axisDocumentation and gmeow:axisDocMaturity, so both documentation scores publish under it."@x-gmeow-english ;
+    gmeow:useWhen "Use as the gmeow:axisDimension of gmeow:axisDocumentation and gmeow:axisDocMaturity; gmeow:qualityDimensionProseQuality is the nearest dimension and grades definitions and examples rather than the narrative thesis."@x-gmeow-english .
 
 gmeow:qualityDimensionProseQuality
     a gmeow:SliceQualityDimension ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "prose quality"@x-gmeow-english ;
     skos:definition "The data-quality dimension for the quality of human-facing prose — boundary-stating definitions and worked-triple examples on a slice's TBox terms (SLICE_GUIDE §6.2/§6.6)."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid publishing the narrative docs.md thesis under this dimension; that belongs under gmeow:qualityDimensionDocumentation."@x-gmeow-english ;
+    gmeow:howToUse "Reference this dimension from the gmeow:axisDimension of gmeow:axisProseQuality, so the definition and example grades publish under it."@x-gmeow-english ;
+    gmeow:useWhen "Use as the gmeow:axisDimension of gmeow:axisProseQuality, which grades TBox definitions and examples; gmeow:qualityDimensionDocumentation is the nearest dimension and grades the narrative thesis."@x-gmeow-english .
 
 gmeow:qualityDimensionProvenanceHonesty
     a gmeow:SliceQualityDimension ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "provenance honesty"@x-gmeow-english ;
     skos:definition "The data-quality dimension for rationale provenance honesty — whether a rationale states the ontological reason an axiom holds rather than naming a test artifact as its justification. A test is evidence that an axiom holds, never the reason why, so a test-naming rationale is a category error the advisor flags (SLICE_GUIDE §6.6)."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid using this dimension to grade whether an axiom is true; it grades only the stated reason, and reasoner load-bearing belongs to gmeow:qualityDimensionInferentialDensity."@x-gmeow-english ;
+    gmeow:howToUse "Reference this dimension from the gmeow:axisDimension of gmeow:axisProvenanceHonesty, so each flagged rationale publishes under it."@x-gmeow-english ;
+    gmeow:useWhen "Use as the gmeow:axisDimension of gmeow:axisProvenanceHonesty, which flags rationales that justify an axiom by pointing at test evidence; gmeow:qualityDimensionProseQuality is the nearest dimension and grades wording in general."@x-gmeow-english .
 
 gmeow:qualityDimensionTranslationCoverage
     a gmeow:SliceQualityDimension ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "translation coverage"@x-gmeow-english ;
     skos:definition "The data-quality dimension for translation coverage — the fraction of every localizable literal the slice authors (each (term, predicate) over the localizable predicates: labels, comments, definitions, scope notes, examples, pref/alt labels, notes, titles, descriptions, names) carrying audited translations, measured per language, with full coverage requiring English, French, and Mandarin."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid counting an English-only pass as this dimension’s coverage; the dimension measures every required language separately."@x-gmeow-english ;
+    gmeow:howToUse "Reference this dimension from the gmeow:axisDimension of gmeow:axisTranslationCoverage, so each language’s audited share publishes under it."@x-gmeow-english ;
+    gmeow:useWhen "Use as the gmeow:axisDimension of gmeow:axisTranslationCoverage, which measures the audited share of each language; gmeow:qualityDimensionProseQuality is the nearest dimension and grades the quality of prose rather than its translation."@x-gmeow-english .
 
 gmeow:qualityDimensionCounterExampleDepth
     a gmeow:SliceQualityDimension ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "counter-example depth"@x-gmeow-english ;
     skos:definition "The data-quality dimension for flagship counter-example reasoner-depth — the fraction of a slice's gmeow:FlagshipScenario individuals whose guarding counter-example is reasoner-driven (the native solver observes the missing entailment at reasoning-runtime) rather than discharged by a structural/SHACL well-formedness proxy. It is NOT counter-example presence (that is the flagship wiring shape): it measures the DEPTH at which the negative space is proven (Principle 17/18)."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid counting toward this dimension a flagship scenario that a shape check alone rules out; only reasoner-driven failures count here."@x-gmeow-english ;
+    gmeow:howToUse "Reference this dimension from the gmeow:axisDimension of gmeow:axisFlagshipCounterExampleDepth, so the reasoner-depth ratio publishes under it."@x-gmeow-english ;
+    gmeow:useWhen "Use as the gmeow:axisDimension of gmeow:axisFlagshipCounterExampleDepth, which measures reasoner-driven failures; gmeow:qualityDimensionInferentialDensity is the nearest dimension and measures load-bearing axioms instead."@x-gmeow-english .
 
 gmeow:qualityDimensionGlyphOptimality
     a gmeow:SliceQualityDimension ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "glyph disposition optimality"@x-gmeow-english ;
     skos:definition "The data-quality dimension for evidence-backed GMN symbol disposition: whether every explicitly audited grounding-plane candidate has exactly one glyph, named-key, structured-constructor, or semantic-rejection ruling; an accessibility fallback and spoken label; a citation and rationale; and a decision that agrees with the executable scoped glyph registry and pinned BPE cost. It is independent of semantic GMN-1 round-trip coverage: a slice may round-trip every RDF quad while still carrying a missing or suboptimal symbol ruling."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox .
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:avoidWhen "Avoid filing a round-trip result under this dimension; gmeow:axisGmn1Coverage measures how much of the vocabulary round-trips and reports under gmeow:qualityDimensionProjection."@x-gmeow-english ;
+    gmeow:howToUse "Reference this dimension from the gmeow:axisDimension of gmeow:axisGmnGlyphOptimality, so the audited glyph ruling publishes under it."@x-gmeow-english ;
+    gmeow:useWhen "Use as the gmeow:axisDimension of gmeow:axisGmnGlyphOptimality, which scores audited glyph rulings; gmeow:qualityDimensionProjection is the nearest dimension and covers the GMN round-trip axis."@x-gmeow-english .
 
 #################################################################
 # The quality axes (grounding, reasoner-derived, information, linkage, projection,
@@ -2719,7 +2809,10 @@ gmeow:exemptionGmnProjection
     gmeow:exemptsAxis gmeow:axisMaximalProjection ;
     gmeow:exemptionReason "The GMN dialect projection surface is a separate program; its projection target is not yet a landed pipeline target. The projection axis measures all landed projection surfaces for real."@x-gmeow-english ;
     gmeow:exemptionDate "2026-07-07"^^xsd:date ;
-    gmeow:exemptionProducer "GmnProjectionTarget" .
+    gmeow:exemptionProducer "GmnProjectionTarget" ;
+    gmeow:avoidWhen "Avoid keeping this exemption once its gmeow:exemptionProducer symbol is defined in the repository; the gate then fails until the exemption is removed."@x-gmeow-english ;
+    gmeow:howToUse "Mint the exemption with gmeow:exemptsAxis to gmeow:axisMaximalProjection, a gmeow:exemptionReason, a gmeow:exemptionDate and the producer symbol, and remove it when that symbol is defined."@x-gmeow-english ;
+    gmeow:useWhen "Use to stand in for the GMN surface of gmeow:axisMaximalProjection until its producer lands; gmeow:exemptionDocsPanels is the nearest sibling, which stands in for a documentation sub-metric instead."@x-gmeow-english .
 
 gmeow:exemptionDocsPanels
     a gmeow:AxisExemption ;
@@ -2730,7 +2823,10 @@ gmeow:exemptionDocsPanels
     gmeow:exemptsAxis gmeow:axisDocumentation ;
     gmeow:exemptionReason "Multi-format docs max-info panels are measured for adoption as they land; their producer is not yet in-repo. The documentation axis measures the landed surfaces today."@x-gmeow-english ;
     gmeow:exemptionDate "2026-07-07"^^xsd:date ;
-    gmeow:exemptionProducer "DocMaturityPanels" .
+    gmeow:exemptionProducer "DocMaturityPanels" ;
+    gmeow:avoidWhen "Avoid this exemption for the narrative docs.md check; it covers only the panel measure, so the thesis measure on gmeow:axisDocumentation still applies."@x-gmeow-english ;
+    gmeow:howToUse "Mint the exemption with gmeow:exemptsAxis to gmeow:axisDocumentation, a gmeow:exemptionReason, a gmeow:exemptionDate and the gmeow:exemptionProducer symbol, and remove it when that producer is defined."@x-gmeow-english ;
+    gmeow:useWhen "Use to stand in for the panel measure of gmeow:axisDocumentation covering several output formats, while those panels have no producer in the repository; gmeow:exemptionGmnProjection is the nearest sibling, for the projection axis."@x-gmeow-english .
 
 #################################################################
 # Threshold individuals — per-axis, per-tier score floors (data)
@@ -3866,55 +3962,79 @@ gmeow:QualityAssessmentCorpusWitnessedConstraint
     logic:formalizes gmeow:QualityAssessmentCorpus ;
     logic:severity "Violation" ;
     logic:message "A gmeow:QualityAssessmentCorpus must carry a gmeow:versionFingerprint and a gmeow:qualityRecordFingerprint; a corpus missing either witness cannot be read instead of re-running the sweep (gmeow:UnreadableQualityRecord)." ;
-    logic:integrity gmeow:qacwForall .
+    logic:integrity gmeow:qacwForall ;
+    gmeow:avoidWhen "Avoid restating this witness requirement as a sh:NodeShape or a test over the corpus; this constraint is the single source for that obligation."@x-gmeow-english ;
+    gmeow:howToUse "Keep the requirement in logic:integrity and its formula children; the pipeline lowers it to a SPARQL constraint, so the requirement is never hand-written as a shape."@x-gmeow-english ;
+    gmeow:useWhen "Use when a consumer needs a pass or fail on whether each recorded sweep carries both of its witnesses; gmeow:QualityAssessmentCorpus is the class it formalizes, and gmeow:qacwForall is the tree it carries."@x-gmeow-english .
 gmeow:qacwForall a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "quality-assessment-corpus-witnessed formula"@x-gmeow-english ;
     skos:definition "The top-level ∀→(∃∧∃) integrity formula of gmeow:QualityAssessmentCorpusWitnessedConstraint: every gmeow:QualityAssessmentCorpus carries a gmeow:versionFingerprint and a gmeow:qualityRecordFingerprint."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
-    logic:forall gmeow:qacwImpl .
+    logic:forall gmeow:qacwImpl ;
+    gmeow:avoidWhen "Avoid reusing this root from another constraint; each integrity tree has one root, and a second constraint should have its own quantified formula."@x-gmeow-english ;
+    gmeow:howToUse "Keep the logic:quantifiedVariable of this node bound to the corpus variable and point logic:forall at gmeow:qacwImpl; the tree is traversed from here."@x-gmeow-english ;
+    gmeow:useWhen "Use as the root that logic:integrity points at on the witnessed constraint; gmeow:qacwImpl is the node it quantifies over ?this."@x-gmeow-english .
 gmeow:qacwImpl a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "corpus-carries-both-witnesses implication"@x-gmeow-english ;
     skos:definition "The guard→consequent implication of gmeow:QualityAssessmentCorpusWitnessedConstraint: if ?this is a gmeow:QualityAssessmentCorpus then it must satisfy the fingerprint-and-digest existential."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     logic:antecedent gmeow:qacwGuard ;
-    logic:consequent gmeow:qacwCons .
+    logic:consequent gmeow:qacwCons ;
+    gmeow:avoidWhen "Avoid an implication with no antecedent: without gmeow:qacwGuard the witness requirement would apply to every node, not only corpora."@x-gmeow-english ;
+    gmeow:howToUse "Assert logic:antecedent gmeow:qacwGuard and logic:consequent gmeow:qacwCons on this node, and change the guard to widen or narrow the corpora it covers."@x-gmeow-english ;
+    gmeow:useWhen "Use as the per-node implication that logic:forall applies; gmeow:qacwGuard selects the corpora and gmeow:qacwCons is the requirement it gates."@x-gmeow-english .
 gmeow:qacwGuard a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "corpus type guard"@x-gmeow-english ;
     skos:definition "The rdf:type guard of gmeow:QualityAssessmentCorpusWitnessedConstraint: ?this is a gmeow:QualityAssessmentCorpus."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     logic:relation <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:QualityAssessmentCorpus ] .
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:QualityAssessmentCorpus ] ;
+    gmeow:avoidWhen "Avoid replacing this class test with a test on a witness property; a corpus that lacks both witnesses must still be selected by its class to be caught."@x-gmeow-english ;
+    gmeow:howToUse "Assert logic:relation rdf:type with the variable this as argument zero and the gmeow:QualityAssessmentCorpus term as argument one, as the existing term index shows."@x-gmeow-english ;
+    gmeow:useWhen "Use as the antecedent of gmeow:qacwImpl, the type test that picks out gmeow:QualityAssessmentCorpus nodes; gmeow:qacwCons is the consequent it gates."@x-gmeow-english .
 gmeow:qacwCons a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "both-witnesses existential"@x-gmeow-english ;
     skos:definition "The ∃f,d consequent of gmeow:QualityAssessmentCorpusWitnessedConstraint: the corpus binds a fingerprint value and a record-fingerprint value."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "f" ] , [ logic:termIndex 1 ; logic:termVariable "d" ] ;
-    logic:exists gmeow:qacwBody .
+    logic:exists gmeow:qacwBody ;
+    gmeow:avoidWhen "Avoid binding only one of the two variables here; the existential introduces the fingerprint and the digest together, so one witness cannot satisfy it."@x-gmeow-english ;
+    gmeow:howToUse "Assert the quantified variables f and d with logic:quantifiedVariable, and assert logic:exists gmeow:qacwBody on this node; keep the variable set to these two."@x-gmeow-english ;
+    gmeow:useWhen "Use as the right-hand side of gmeow:qacwImpl, the existential that binds the fingerprint and digest variables; gmeow:qacwBody is the conjunction it wraps."@x-gmeow-english .
 gmeow:qacwBody a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "both-witnesses conjunction"@x-gmeow-english ;
     skos:definition "The conjunction under gmeow:qacwCons: the fingerprint atom AND the record-fingerprint atom must both hold, because either alone answers only half the readability question."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
-    logic:and gmeow:qacwFingerprintAtom , gmeow:qacwDigestAtom .
+    logic:and gmeow:qacwFingerprintAtom , gmeow:qacwDigestAtom ;
+    gmeow:avoidWhen "Avoid a disjunction in place of this conjunction; a corpus that carries only the version fingerprint would then satisfy the consequent."@x-gmeow-english ;
+    gmeow:howToUse "Assert logic:and with gmeow:qacwFingerprintAtom and gmeow:qacwDigestAtom as its only operands."@x-gmeow-english ;
+    gmeow:useWhen "Use as the conjunction nested in gmeow:qacwCons that joins gmeow:qacwFingerprintAtom and gmeow:qacwDigestAtom; no other operand belongs in it."@x-gmeow-english .
 gmeow:qacwFingerprintAtom a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "version-fingerprint atom"@x-gmeow-english ;
     skos:definition "The gmeow:versionFingerprint atom of gmeow:QualityAssessmentCorpusWitnessedConstraint: the corpus ?this binds the fingerprint ?f over the sources the sweep scored."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     logic:relation gmeow:versionFingerprint ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "f" ] .
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "f" ] ;
+    gmeow:avoidWhen "Avoid pointing this atom at gmeow:qualityRecordFingerprint: that relation belongs to gmeow:qacwDigestAtom, and swapping them checks the wrong witness."@x-gmeow-english ;
+    gmeow:howToUse "Assert logic:relation gmeow:versionFingerprint with the corpus variable as argument zero and the variable f as argument one."@x-gmeow-english ;
+    gmeow:useWhen "Use as the first operand of gmeow:qacwBody, the atom for the version fingerprint; gmeow:qacwDigestAtom is its sibling for the quality record fingerprint."@x-gmeow-english .
 gmeow:qacwDigestAtom a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/slice-quality-rubric> ;
     rdfs:label "record-fingerprint atom"@x-gmeow-english ;
     skos:definition "The gmeow:qualityRecordFingerprint atom of gmeow:QualityAssessmentCorpusWitnessedConstraint: the corpus ?this binds the digest ?d over the grades it recorded."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     logic:relation gmeow:qualityRecordFingerprint ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "d" ] .
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "d" ] ;
+    gmeow:avoidWhen "Avoid binding this atom to gmeow:versionFingerprint; swapping the two atoms checks the sources witness against the grades witness."@x-gmeow-english ;
+    gmeow:howToUse "Assert logic:relation gmeow:qualityRecordFingerprint with the corpus variable as argument zero and the variable d as argument one."@x-gmeow-english ;
+    gmeow:useWhen "Use as the second operand of gmeow:qacwBody, the atom for gmeow:qualityRecordFingerprint; gmeow:qacwFingerprintAtom is the sibling atom for the source fingerprint."@x-gmeow-english .
 
 # Explicit consumer measurement profiles (Principles 4 and 17).
 
