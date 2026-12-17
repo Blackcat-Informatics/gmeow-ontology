@@ -768,3 +768,14 @@ gmeow:IntroducerWeightRangeConstraint
     skos:scopeNote "The generated validation surface enforces this canonical law. No native failure marker or validity result is claimed."@x-gmeow-english ;
     skos:example "ex:w a gmeow:IntroducerWeight ; math:quantityValue 120 ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:keyPurpose
+    a logic:DatatypeProperty ;
+    logic:domain gmeow:CryptographicKey ;
+    logic:range xsd:string ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/trust> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "key purpose"@x-gmeow-english ;
+    skos:definition "The role a cryptographic key plays for its owner, such as repository signing, key encapsulation or recovery."@x-gmeow-english ;
+    gmeow:useWhen "Use to state what a key is for when its format alone, given by gmeow:keyScheme, does not say."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it to give the key's format, which is gmeow:keyScheme, and avoid it for a key's validity period."@x-gmeow-english .

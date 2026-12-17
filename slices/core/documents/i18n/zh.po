@@ -2122,3 +2122,155 @@ msgstr "GMEOW 本体的 documents 切片（核心层）：GMEOW 文件模块。�
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/documents|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The GMEOW Documents Module — classes, properties, and individuals of the GMEOW super-vocabulary."
 msgstr "GMEOW 文件模块——GMEOW 超级词汇表中的类、属性与个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "feed reply to"
+msgstr "动态回复对象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyTo|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a feed posting to the feed posting it directly replies to. Both ends are feed postings; a reply to a message that is not a feed posting uses gmeow:inReplyTo."
+msgstr "将一条动态与其直接回复的动态相关联。两端都是动态；对非动态消息的回复使用 gmeow:inReplyTo。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyTo|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:reply gmeow:feedReplyTo ex:post ."
+msgstr "ex:reply gmeow:feedReplyTo ex:post ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyTo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a feed posting answers another feed posting and the answered posting is known as a resource."
+msgstr "用于动态回复另一条动态，且被回复的动态已作为资源被识别的情形。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a reply to a message that is not a feed posting, and avoid it to name the thread root, which is gmeow:feedReplyRoot."
+msgstr "不要用于回复非动态的消息，也不要用于指明线程根，线程根使用 gmeow:feedReplyRoot。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyRoot|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "feed reply root"
+msgstr "动态回复根"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyRoot|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a feed posting to the root feed posting of the thread it belongs to. The root may be the direct parent named by gmeow:feedReplyTo."
+msgstr "将一条动态与其所属线程的根动态相关联。根可以是 gmeow:feedReplyTo 所指明的直接父级。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyRoot|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:reply gmeow:feedReplyRoot ex:opening ."
+msgstr "ex:reply gmeow:feedReplyRoot ex:opening ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyRoot|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which posting opened the thread a feed posting belongs to."
+msgstr "用于记录开启某条动态所属线程的动态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyRoot|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to name the direct parent alone, which is gmeow:feedReplyTo, and avoid it when the thread root is not known as a resource."
+msgstr "不要仅用于指明直接父级，直接父级使用 gmeow:feedReplyTo；线程根未作为资源识别时也不要使用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedApplicationBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hosted application binding"
+msgstr "托管应用绑定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedApplicationBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A declaration that relates a selected release to a published tree, an entry point, a logical origin, a client identity and requested operations. It is a request, not a grant of authority."
+msgstr "一种声明，将所选发布版本与已发布的目录树、入口点、逻辑源、客户端身份及所请求的操作相关联。它是一项请求，而非授权。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedApplicationBinding|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare how one release is to be hosted as an application or static website."
+msgstr "用于声明一个发布版本如何作为应用或静态网站进行托管。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedApplicationBinding|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it as a grant of authority, which a trusted operator or owner decides separately, and avoid it for the release itself."
+msgstr "不要将其视为授权，授权由可信运营者或所有者另行决定；也不要用于发布版本本身。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsRelease|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binds release"
+msgstr "绑定发布版本"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsRelease|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a hosted application binding to the published tree, a manifestation, of the release it binds."
+msgstr "将托管应用绑定与其所绑定发布版本的已发布目录树（即一个 manifestation）相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsRelease|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the published tree that a hosted application binding serves."
+msgstr "用于指明托管应用绑定所服务的已发布目录树。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsRelease|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a software project, which is not a published tree."
+msgstr "不要用于软件项目，软件项目不是已发布目录树。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryPoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "entry point"
+msgstr "入口点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryPoint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The web page at which a hosted application binding starts."
+msgstr "托管应用绑定开始运行所在的网页。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryPoint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the page that a hosted application opens at."
+msgstr "用于指明托管应用打开时所在的页面。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryPoint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a page that is not where the binding starts."
+msgstr "不要用于并非绑定起始位置的页面。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalOrigin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logical origin"
+msgstr "逻辑源"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalOrigin|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The origin, as a URI, under which a hosted application binding is served."
+msgstr "托管应用绑定所服务于的源，以 URI 形式表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalOrigin|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the origin that a hosted application is served from."
+msgstr "用于记录托管应用所服务于的源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalOrigin|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a network address that is not the origin the application is served under."
+msgstr "不要用于并非应用所服务于的源的网络地址。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestsCapability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "requests capability"
+msgstr "请求能力"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestsCapability|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a hosted application binding to a capability it requests. The request does not grant the capability."
+msgstr "将托管应用绑定与其所请求的能力相关联。请求本身并不授予该能力。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestsCapability|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record each operation that a hosted application asks for."
+msgstr "用于记录托管应用所请求的每项操作。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestsCapability|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to record a granted capability, since a grant is a separate decision."
+msgstr "不要用于记录已授予的能力，授予是另一项决定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CapabilityRequest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "capability request"
+msgstr "能力请求"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CapabilityRequest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A request for one capability by a hosted application, recorded for a separate authority to grant or refuse."
+msgstr "托管应用对某一项能力的请求，记录下来以供另一授权方决定授予或拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CapabilityRequest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to hold one requested capability as a stated object."
+msgstr "用于将一项被请求的能力作为已陈述的对象加以保存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CapabilityRequest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a granted capability, and avoid it as an instance of an operation."
+msgstr "不要用于已授予的能力，也不要将其作为某项操作的实例。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BrowserApplication|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "browser application"
+msgstr "浏览器应用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BrowserApplication|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A service that is a web application run by a browser client."
+msgstr "由浏览器客户端运行的网络应用服务。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BrowserApplication|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a hosted application that a browser client runs."
+msgstr "用于由浏览器客户端运行的托管应用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BrowserApplication|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a server-side service that a browser does not run."
+msgstr "不要用于浏览器不运行的服务器端服务。"
