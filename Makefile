@@ -1261,6 +1261,9 @@ maint-lang-corpus-sweeps: rust-build ## Round-trip a real UD treebank and OntoLe
 	  -E 'test(maint_conllu_treebank_sweep) | test(maint_lexicon_extract_sweep)'
 
 maint-docs-measure-determinism: ## Verify two independent in-memory documentation productions and their size accounting (the print PDF is read from dist/ and checked against the source) with the admitted O3/full-LTO producer.
+	@# The measurement takes the PDF as recorded, so the PDF compiler verifies it first:
+	@# `docs-finish SYNC_MODE=check` runs docs-print-pdf --check (compiler identity, input key, PDF digest).
+	$(MAKE) docs-finish SYNC_MODE=check
 	$(GMEOW_DEV) docs-measure-verify
 
 slicetest: rust-build verify-producer-bound-test-fixtures ## Run focused synthetic checks for the slice engine; declarative repository specs are already covered by the authenticated producer verdict.
