@@ -16,6 +16,7 @@ use std::path::Path;
 use gmeow_docs::DocsModel;
 use gmeow_errors::Diag;
 
+use crate::error::StageFailed;
 use crate::stages::compile_logic::{CANONICAL_RDF12_PATH, DATALOG_PATH, OWL_DL_PATH, OWL_EL_PATH};
 use crate::stages::references::BIB_PATH;
 
@@ -72,11 +73,14 @@ pub fn render_print_source(root: &Path, model: &DocsModel) -> Result<PrintSource
 fn read_generated(root: &Path, rel: &str) -> Result<Vec<u8>, Diag> {
     let path = root.join(rel);
     std::fs::read(&path).map_err(|e| {
-        std::io::Error::other(format!(
-            "cannot read {} ({e}); materialize it with `make check-sync SYNC_MODE=update`",
-            path.display()
+        Diag::of_kind(StageFailed::caused_by(
+            "print-source".to_string(),
+            format!(
+                "cannot read {}; materialize it with `make check-sync SYNC_MODE=update`",
+                path.display()
+            ),
+            e,
         ))
-        .into()
     })
 }
 
