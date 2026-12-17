@@ -2122,3 +2122,43 @@ msgstr "GMEOW 本体的 documents 切片（核心层）：GMEOW 文件模块。�
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/documents|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The GMEOW Documents Module — classes, properties, and individuals of the GMEOW super-vocabulary."
 msgstr "GMEOW 文件模块——GMEOW 超级词汇表中的类、属性与个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "feed reply to"
+msgstr "动态回复对象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyTo|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a feed posting to the feed posting it directly replies to. Both ends are feed postings; a reply to a message that is not a feed posting uses gmeow:inReplyTo."
+msgstr "将一条动态与其直接回复的动态相关联。两端都是动态；对非动态消息的回复使用 gmeow:inReplyTo。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyTo|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:reply gmeow:feedReplyTo ex:post ."
+msgstr "ex:reply gmeow:feedReplyTo ex:post ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyTo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a feed posting answers another feed posting and the answered posting is known as a resource."
+msgstr "用于动态回复另一条动态，且被回复的动态已作为资源被识别的情形。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a reply to a message that is not a feed posting, and avoid it to name the thread root, which is gmeow:feedReplyRoot."
+msgstr "不要用于回复非动态的消息，也不要用于指明线程根，线程根使用 gmeow:feedReplyRoot。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyRoot|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "feed reply root"
+msgstr "动态回复根"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyRoot|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a feed posting to the root feed posting of the thread it belongs to. The root may be the direct parent named by gmeow:feedReplyTo."
+msgstr "将一条动态与其所属线程的根动态相关联。根可以是 gmeow:feedReplyTo 所指明的直接父级。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyRoot|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:reply gmeow:feedReplyRoot ex:opening ."
+msgstr "ex:reply gmeow:feedReplyRoot ex:opening ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyRoot|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which posting opened the thread a feed posting belongs to."
+msgstr "用于记录开启某条动态所属线程的动态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyRoot|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to name the direct parent alone, which is gmeow:feedReplyTo, and avoid it when the thread root is not known as a resource."
+msgstr "不要仅用于指明直接父级，直接父级使用 gmeow:feedReplyTo；线程根未作为资源识别时也不要使用。"
