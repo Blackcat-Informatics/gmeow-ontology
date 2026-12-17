@@ -16,7 +16,38 @@ use gmeow_pipeline::docs_measure::CompiledPrint;
 /// the Typst source and bibliography rendered from the measured run.
 const PRINT_PDF_REL: &str = "dist/gmeow-docs/pdf/gmeow.pdf";
 
+/// The Typst source the PDF is compiled from, relative to the project root.
+const PRINT_TYP_REL: &str = "dist/gmeow-docs/pdf/gmeow.typ";
+
+/// Run the PDF compiler's own `--check` (the entry `make docs-finish SYNC_MODE=check`
+/// runs): the compile record must name the current inputs and the current compiler
+/// identity, and the PDF must be byte-identical to the compiled source. The compiler
+/// identity is the digest of the `docs-print-pdf` executable, so only that program can
+/// establish it.
+fn verify_compiled_print(root: &Path) -> Result<(), gmeow_errors::Diag> {
+    let status = std::process::Command::new("cargo")
+        .args(["run", "--release", "--locked", "-p", "docs-print"])
+        .args(["--bin", "docs-print-pdf", "--", "--check"])
+        .args([
+            PRINT_TYP_REL,
+            gmeow_pipeline::stages::references::BIB_PATH,
+            PRINT_PDF_REL,
+        ])
+        .current_dir(root)
+        .status()
+        .map_err(|e| error::sync(format!("cannot run the docs-print-pdf check ({e})")))?;
+    if status.success() {
+        Ok(())
+    } else {
+        Err(error::sync(format!(
+            "{PRINT_PDF_REL} failed the docs-print-pdf check ({status}); recompile with \
+             `make docs-finish SYNC_MODE=update`"
+        )))
+    }
+}
+
 fn read_compiled_print(root: &Path) -> Result<CompiledPrint, gmeow_errors::Diag> {
+    verify_compiled_print(root)?;
     let read = |rel: &str| {
         let path = root.join(rel);
         std::fs::read(&path).map_err(|e| {
