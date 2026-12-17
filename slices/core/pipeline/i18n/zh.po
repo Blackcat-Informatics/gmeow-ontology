@@ -1185,6 +1185,14 @@ msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-snapshot-verify-
 msgid "The dataflow edge from gmeow:stage-verify-attestation to gmeow:stage-snapshot: snapshot reads the frozen dataset of the producer's product."
 msgstr "从 gmeow:stage-verify-attestation 到 gmeow:stage-snapshot 的数据流边：snapshot 读取生产者产品中的冻结数据集。"
 
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-skos-surface-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → skos-surface"
+msgstr "数据流：parse-sources → skos-surface"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-skos-surface-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-export-skos-surface: skos-surface reads the authored dataset of the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
+msgstr "从 gmeow:stage-parse-sources 到 gmeow:stage-export-skos-surface 的数据流边：skos-surface 读取生产者产品中的固定到 <https://blackcatinformatics.ca/gmeow/graph/source-catalog> 的类型化句柄的权威数据集、冻结数据集。"
+
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-constraint-catalog-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: parse-sources → constraint-catalog"
 msgstr "数据流：parse-sources → constraint-catalog"

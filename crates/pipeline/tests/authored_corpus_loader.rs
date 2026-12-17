@@ -15,7 +15,12 @@ use std::path::{Path, PathBuf};
 /// Tokens that only a private corpus loader needs in a stage.
 const LOADER_TOKENS: [&str; 2] = ["DatasetAccumulator", ".add_turtle("];
 
-/// Every stage source file, excluding the `.tests.rs` and `_tests.rs` companions.
+/// Stage sources that own authored-corpus parsing and so may name the loaders: the
+/// `source_load` module tree and the `parse_sources` catalog.
+const OWNER_MODULES: [&str; 3] = ["source_load", "source_load.rs", "parse_sources.rs"];
+
+/// Every stage source file, excluding the `.tests.rs` and `_tests.rs` companions and
+/// the corpus-owner modules.
 fn stage_sources(dir: &Path, out: &mut Vec<PathBuf>) {
     let mut entries: Vec<PathBuf> = std::fs::read_dir(dir)
         .expect("the stages directory is readable")
@@ -23,11 +28,14 @@ fn stage_sources(dir: &Path, out: &mut Vec<PathBuf>) {
         .collect();
     entries.sort();
     for path in entries {
+        let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
+        if OWNER_MODULES.contains(&name) {
+            continue;
+        }
         if path.is_dir() {
             stage_sources(&path, out);
             continue;
         }
-        let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
         let is_test_companion = name.contains(".tests.") || name.contains("_tests.");
         if name.ends_with(".rs") && !is_test_companion {
             out.push(path);

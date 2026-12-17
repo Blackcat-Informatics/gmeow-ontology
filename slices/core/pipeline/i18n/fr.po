@@ -1185,6 +1185,14 @@ msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-snapshot-verify-
 msgid "The dataflow edge from gmeow:stage-verify-attestation to gmeow:stage-snapshot: snapshot reads the frozen dataset of the producer's product."
 msgstr "L'arête de flux de données de gmeow:stage-verify-attestation à gmeow:stage-snapshot : snapshot lit le jeu de données figé du produit du producteur."
 
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-skos-surface-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → skos-surface"
+msgstr "flux de données : parse-sources → skos-surface"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-skos-surface-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-export-skos-surface: skos-surface reads the authored dataset of the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
+msgstr "L'arête de flux de données de gmeow:stage-parse-sources à gmeow:stage-export-skos-surface : skos-surface lit le jeu de données autorisé du handle typé épinglé à <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, le jeu de données figé du produit du producteur."
+
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-constraint-catalog-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: parse-sources → constraint-catalog"
 msgstr "flux de données : parse-sources → constraint-catalog"

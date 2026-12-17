@@ -170,18 +170,6 @@ pub fn build_source_span_index(
     Ok(ParsedAuthoredSources::load(root)?.source_span_index())
 }
 
-/// Load `ontology/gmeow.ttl` + all slice modules + all imports into one frozen dataset.
-///
-/// Each authored file is parsed standalone (its anonymous blanks `_:gts_<counter>`
-/// restart at 0 per parse), and the per-file datasets are merged via
-/// [`RdfDataset::union`], which standardizes blank scopes apart per input (the native
-/// twin of the old per-source FNV blank-prefix ingest) so two files' identically-labelled
-/// anonymous blanks stay disjoint. The union canonicalizes on freeze, so the result is
-/// order-independent.
-pub fn load_authored_dataset(root: &Path) -> Result<Arc<RdfDataset>, gmeow_errors::Diag> {
-    ParsedAuthoredSources::load(root)?.merged_dataset()
-}
-
 /// The sorted authored Turtle files that form the base graph (the hidden-input
 /// closure `source_load` declares so the cache key cannot go stale).
 pub fn authored_files(root: &Path) -> Result<Vec<PathBuf>, gmeow_errors::Diag> {

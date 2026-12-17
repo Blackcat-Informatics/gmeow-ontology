@@ -1843,6 +1843,18 @@ gmeow:pipeline-dataflow-constraint-catalog-parse-sources
     gmeow:flowReadsHandle <https://blackcatinformatics.ca/gmeow/graph/source-catalog> ;
     gmeow:flowReadsLane gmeow:laneDataset .
 
+gmeow:pipeline-dataflow-skos-surface-parse-sources
+    a gmeow:BuildDataFlow ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "dataflow: parse-sources → skos-surface"@x-gmeow-english ;
+    gmeow:flowReason gmeow:flowReasonDataflow ;
+    skos:definition "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-export-skos-surface: skos-surface reads the authored dataset of the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:buildFlowFrom gmeow:stage-parse-sources ;
+    gmeow:buildFlowTo gmeow:stage-export-skos-surface ;
+    gmeow:flowReadsHandle <https://blackcatinformatics.ca/gmeow/graph/source-catalog> ;
+    gmeow:flowReadsLane gmeow:laneDataset .
+
 gmeow:pipeline-dataflow-term-manifest-parse-sources
     a gmeow:BuildDataFlow ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
@@ -2143,6 +2155,7 @@ gmeow:pipeline-build
         gmeow:pipeline-dataflow-reason-compile-logic ,
         gmeow:pipeline-dataflow-reason-source-load ,
         gmeow:pipeline-dataflow-reason-statements ,
+        gmeow:pipeline-dataflow-skos-surface-parse-sources ,
         gmeow:pipeline-dataflow-slice-brief-compile-logic ,
         gmeow:pipeline-dataflow-slice-brief-export-constraint-shapes ,
         gmeow:pipeline-dataflow-slice-brief-export-frame-shapes ,
