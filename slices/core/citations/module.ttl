@@ -514,6 +514,7 @@ gmeow:sourceLocator
     a logic:DatatypeProperty ;
     logic:domain gmeow:EvidenceSpan ;
     logic:range rdfs:Literal ;
+    logic:subPropertyOf gmeow:selectorLocator ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/citations> ;
     rdfs:label "source locator"@x-gmeow-english ;
     skos:definition "The position of a cited span within its source file: a JSON pointer, a section heading, a line range, or an identifier of a sub-record."@x-gmeow-english ;
