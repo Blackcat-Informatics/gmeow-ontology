@@ -1423,6 +1423,62 @@ msgctxt "https://blackcatinformatics.ca/gmeow/insideOf|https://blackcatinformati
 msgid "Use for a prop in a box or another direct interior placement in an actual or narrated scene."
 msgstr "À employer pour un objet dans une boîte ou un autre placement intérieur direct dans une scène réelle ou racontée."
 
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "seen through"
+msgstr "vu à travers"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A qualitative visibility relation in which the subject is visible through an intervening aperture of the target, relative to the selected frame."
+msgstr "Une relation qualitative de visibilité dans laquelle le sujet est visible à travers une ouverture intermédiaire de la cible, selon le référentiel choisi."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:figure gmeow:seenThrough ex:window ."
+msgstr "ex:figure gmeow:seenThrough ex:window ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The target is the aperture, not an occluder. The relation asserts visibility only; it does not assert that the subject is inside, behind or in contact with the target."
+msgstr "La cible est l’ouverture, non un occulteur. La relation affirme seulement la visibilité ; elle n’affirme pas que le sujet est à l’intérieur, derrière ou en contact avec la cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a subject inside or behind an opaque object, which is insideOf or besideOf."
+msgstr "Éviter de l’utiliser pour un sujet à l’intérieur ou derrière un objet opaque, cas relevant de insideOf ou besideOf."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the spatial frame and attributing vantage with the visibility claim."
+msgstr "Enregistrer le référentiel spatial et le point de vue attribuant avec l’affirmation de visibilité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a figure visible through a window or doorway in a described scene."
+msgstr "À employer pour une figure visible à travers une fenêtre ou une porte dans une scène décrite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hangs from"
+msgstr "suspendu à"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A qualitative suspension relation in which the subject is held below a point of attachment on the target, relative to the selected frame."
+msgstr "Une relation qualitative de suspension dans laquelle le sujet est retenu sous un point d’attache de la cible, selon le référentiel choisi."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lamp gmeow:hangsFrom ex:ceiling ."
+msgstr "ex:lamp gmeow:hangsFrom ex:ceiling ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Directed and not transitive. It is not the support from below that onTopOf expresses, and it does not assert part-whole membership."
+msgstr "Orientée et non transitive. Elle n’exprime pas l’appui par-dessous que onTopOf exprime, et n’affirme pas d’appartenance partie-tout."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an entity resting on top of another, which is onTopOf."
+msgstr "Éviter de l’utiliser pour une entité reposant sur une autre, cas relevant de onTopOf."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the frame and the attachment point under the same attributed vantage."
+msgstr "Préciser le référentiel et le point d’attache sous le même point de vue attribué."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a lamp, sign or garment suspended from a ceiling, hook or line."
+msgstr "À employer pour une lampe, une enseigne ou un vêtement suspendu à un plafond, un crochet ou un fil."
+
 msgctxt "https://blackcatinformatics.ca/gmeow/placeSupersededBy|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Links a predecessor place to the distinct place that replaced it. Retain the predecessor (Principle 10). The succession relation sets no display flag. Each reader's policy determines whether to show the predecessor at projection."
 msgstr "Relie un lieu prédécesseur au lieu distinct qui l’a remplacé. Conservez le prédécesseur (principe 10). La relation de succession ne fixe aucun indicateur d’affichage. La politique de chaque lecteur détermine, au moment de la projection, si le prédécesseur est affiché."

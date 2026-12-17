@@ -1423,6 +1423,62 @@ msgctxt "https://blackcatinformatics.ca/gmeow/insideOf|https://blackcatinformati
 msgid "Use for a prop in a box or another direct interior placement in an actual or narrated scene."
 msgstr "用于实际或叙述场景中道具置于盒内等直接内部摆放关系。"
 
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "seen through"
+msgstr "透过…看到"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A qualitative visibility relation in which the subject is visible through an intervening aperture of the target, relative to the selected frame."
+msgstr "一种定性的可见关系：在所选框架中，主体透过目标中间的开口而可见。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:figure gmeow:seenThrough ex:window ."
+msgstr "ex:figure gmeow:seenThrough ex:window ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The target is the aperture, not an occluder. The relation asserts visibility only; it does not assert that the subject is inside, behind or in contact with the target."
+msgstr "目标是开口，而不是遮挡物。该关系只断言可见性；不断言主体位于目标之内、之后或与之接触。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a subject inside or behind an opaque object, which is insideOf or besideOf."
+msgstr "不要用它表示位于不透明物体内部或后方的主体，那种情况属于 insideOf 或 besideOf。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the spatial frame and attributing vantage with the visibility claim."
+msgstr "将空间框架和作出归属的视角与可见性陈述一并记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a figure visible through a window or doorway in a described scene."
+msgstr "用于所描述场景中透过窗户或门洞可见的人物或物件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hangs from"
+msgstr "悬挂于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A qualitative suspension relation in which the subject is held below a point of attachment on the target, relative to the selected frame."
+msgstr "一种定性的悬挂关系：在所选框架中，主体被挂在目标上某个附着点之下。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lamp gmeow:hangsFrom ex:ceiling ."
+msgstr "ex:lamp gmeow:hangsFrom ex:ceiling ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Directed and not transitive. It is not the support from below that onTopOf expresses, and it does not assert part-whole membership."
+msgstr "有向且不具传递性。它不表示 onTopOf 所表达的由下方承托，也不断言部分整体的隶属关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an entity resting on top of another, which is onTopOf."
+msgstr "不要用它表示一个实体搁在另一实体之上，那种情况属于 onTopOf。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the frame and the attachment point under the same attributed vantage."
+msgstr "在同一归属视角下说明框架和附着点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a lamp, sign or garment suspended from a ceiling, hook or line."
+msgstr "用于从天花板、挂钩或细绳悬挂的灯、招牌或衣物。"
+
 msgctxt "https://blackcatinformatics.ca/gmeow/placeSupersededBy|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Links a predecessor place to the distinct place that replaced it. Retain the predecessor (Principle 10). The succession relation sets no display flag. Each reader's policy determines whether to show the predecessor at projection."
 msgstr "将前身地点与取代它的另一个地点相连。保留前身地点（原则 10）。承继关系本身不设置显示标志。是否显示前身地点，由投影时采用的每位读者的策略决定。"
