@@ -414,6 +414,9 @@ impl Stage for ResultShapeCompositionStage {
     fn consumes(&self) -> &[String] {
         &[]
     }
+    fn verdict_gate(&self) -> bool {
+        true
+    }
     fn impl_version(&self) -> &str {
         "result_shape_composition.v1"
     }

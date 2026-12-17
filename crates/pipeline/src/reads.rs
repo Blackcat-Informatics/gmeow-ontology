@@ -289,6 +289,45 @@ pub fn mismatches(edges: &[Arc<EdgeAccess>]) -> Vec<String> {
     lines
 }
 
+/// The report line for `stage`'s product when it is a dead product, or `None`.
+///
+/// A product is live when some stage of the pipeline declares an edge from it (an
+/// ordering edge counts: the dependent's run is decided by it), when it holds a
+/// committed byte artifact (a path outside the internal `pipeline/` lane), when its stage
+/// attaches a named graph the terminal carries, when its stage is a validation gate
+/// ([`crate::node::Stage::verdict_gate`]), or when its stage is the terminal sink.
+/// Anything else is built, held and read by nothing.
+///
+/// # Errors
+/// A product whose artifact lane cannot be listed.
+pub fn dead_product(
+    stage: &dyn crate::node::Stage,
+    product: &crate::node::StageProduct,
+    declared_readers: &BTreeSet<&str>,
+) -> Result<Option<String>, gmeow_errors::Diag> {
+    if declared_readers.contains(stage.id())
+        || !stage.attaches_graphs().is_empty()
+        || stage.verdict_gate()
+        || stage
+            .capabilities()
+            .iter()
+            .any(|capability| capability == crate::node::SINK_CAPABILITY)
+    {
+        return Ok(None);
+    }
+    if product
+        .artifact_refs()?
+        .keys()
+        .any(|path| !is_internal_artifact(path))
+    {
+        return Ok(None);
+    }
+    Ok(Some(format!(
+        "{} is a dead product: no stage reads it, it holds no committed artifact and it attaches no graph",
+        stage.id()
+    )))
+}
+
 /// The Turtle that declares exactly what was recorded over `edges`, in edge order.
 #[must_use]
 pub fn observed_turtle(edges: &[Arc<EdgeAccess>]) -> String {
