@@ -298,15 +298,11 @@ fn component_lines(c: &ConstraintComponent) -> Vec<String> {
         // `owl:qualifiedCardinality` → the count) — the values satisfying the inner shape are
         // counted, NOT all values. The inner shape's own component lines nest in the `[ … ]`.
         ConstraintComponent::QualifiedValueShape { shape, min, max } => {
-            let inner: Vec<String> = component_conjuncts(shape).flatten().collect();
-            let mut v = vec![format!("sh:qualifiedValueShape [ {} ]", inner.join(" ; "))];
-            if let Some(n) = min {
-                v.push(format!("sh:qualifiedMinCount {n}"));
-            }
-            if let Some(n) = max {
-                v.push(format!("sh:qualifiedMaxCount {n}"));
-            }
-            v
+            qualified_value_shape_lines(&QualifiedCounts {
+                shape,
+                min: *min,
+                max: *max,
+            })
         }
         // A negated constraint (`owl:disjointWith`/`owl:complementOf`/`owl:AllDisjointClasses`
         // pair → `sh:not [ sh:class D ]`).
@@ -361,6 +357,8 @@ fn component_conjuncts(
         })
         .collect();
     let mut emitted_datatypes = false;
+    let qualified = merge_qualified_counts(components);
+    let mut emitted_qualified = vec![false; qualified.len()];
     components.iter().map(move |component| {
         if datatypes.len() > 1 && matches!(component, ConstraintComponent::Datatype(_)) {
             if emitted_datatypes {
@@ -373,6 +371,17 @@ fn component_conjuncts(
                 .collect::<Vec<_>>()
                 .join(" ");
             vec![format!("sh:and ( {members} )")]
+        } else if let ConstraintComponent::QualifiedValueShape { shape, .. } = component {
+            // The first component on each filler emits the merged value; the others add nothing.
+            let index = qualified
+                .iter()
+                .position(|counts| counts.shape == shape.as_slice())
+                .expect("every qualified component is merged into a count domain");
+            if std::mem::replace(&mut emitted_qualified[index], true) {
+                Vec::new()
+            } else {
+                qualified_value_shape_lines(&qualified[index])
+            }
         } else {
             component_lines(component)
         }
@@ -397,18 +406,17 @@ struct QualifiedCounts<'a> {
     max: Option<u32>,
 }
 
-/// SHACL allows one qualified value shape per property shape. Restrictions over
-/// the same value set intersect their bounds; different value sets need separate
-/// property shapes, each retaining this path and its diagnostic metadata.
-/// https://www.w3.org/TR/shacl/#QualifiedValueShapeConstraintComponent
-fn property_shape_blocks(p: &PropertyConstraintIr, failure_class: Option<&str>) -> Vec<String> {
+/// Collapse the qualified-value-shape components of one shape into one count domain per
+/// distinct filler, in first-occurrence order. SHACL gives a subject one
+/// `sh:qualifiedValueShape` value, so every bound on a filler must travel with that value.
+///
+/// For the SAME value set of size n, (n >= a AND n >= b) is n >= max(a,b), and the dual
+/// holds for upper bounds. This is structural arithmetic, independent of any bounded corpus.
+fn merge_qualified_counts(components: &[ConstraintComponent]) -> Vec<QualifiedCounts<'_>> {
     let mut qualified: Vec<QualifiedCounts<'_>> = Vec::new();
-    for component in &p.components {
+    for component in components {
         if let ConstraintComponent::QualifiedValueShape { shape, min, max } = component {
             if let Some(counts) = qualified.iter_mut().find(|counts| counts.shape == shape) {
-                // For the SAME value set of size n, (n >= a AND n >= b) is
-                // n >= max(a,b), and the dual holds for upper bounds. This is
-                // structural arithmetic, independent of any bounded corpus.
                 counts.min = counts.min.into_iter().chain(*min).max();
                 counts.max = counts.max.into_iter().chain(*max).min();
             } else {
@@ -420,6 +428,28 @@ fn property_shape_blocks(p: &PropertyConstraintIr, failure_class: Option<&str>) 
             }
         }
     }
+    qualified
+}
+
+/// The lines of one `sh:qualifiedValueShape` value and its count bounds.
+fn qualified_value_shape_lines(counts: &QualifiedCounts<'_>) -> Vec<String> {
+    let inner: Vec<String> = component_conjuncts(counts.shape).flatten().collect();
+    let mut lines = vec![format!("sh:qualifiedValueShape [ {} ]", inner.join(" ; "))];
+    if let Some(n) = counts.min {
+        lines.push(format!("sh:qualifiedMinCount {n}"));
+    }
+    if let Some(n) = counts.max {
+        lines.push(format!("sh:qualifiedMaxCount {n}"));
+    }
+    lines
+}
+
+/// SHACL allows one qualified value shape per property shape. Restrictions over
+/// the same value set intersect their bounds; different value sets need separate
+/// property shapes, each retaining this path and its diagnostic metadata.
+/// https://www.w3.org/TR/shacl/#QualifiedValueShapeConstraintComponent
+fn property_shape_blocks(p: &PropertyConstraintIr, failure_class: Option<&str>) -> Vec<String> {
+    let qualified = merge_qualified_counts(&p.components);
     let mut blocks = vec![property_shape_block(
         p,
         failure_class,
