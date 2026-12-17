@@ -1611,7 +1611,7 @@ fn qualified_min_two_uses_two_distinct_native_chase_witnesses() {
         axiom
             .rule_name
             .as_deref()
-            .is_some_and(|name| name.contains("dl-existential"))
+            .is_some_and(|name| name.starts_with("dl:minimum-witness:"))
     }));
 }
 
