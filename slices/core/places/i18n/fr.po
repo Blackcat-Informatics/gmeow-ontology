@@ -8864,3 +8864,103 @@ msgstr "lieux"
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/places|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The places slice of the GMEOW ontology (core tier): GMEOW Locations Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
 msgstr "La tranche « places » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Lieux. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RelationClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Relation Claim"
+msgstr "Affirmation de relation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RelationClaim|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A claim that two entries stand in a stated spatial relation to each other: one subject, one relation kind and one target grouped into a single reified statement that can be cited. It is the truthmaker of the claiming, not of the relation: the claim exists whether or not the relation holds."
+msgstr "Une affirmation selon laquelle deux entrées se trouvent dans une relation spatiale énoncée : un sujet, un genre de relation et une cible regroupés en un seul énoncé réifié pouvant être cité. Elle est le vérifacteur de l’affirmation, non de la relation : l’affirmation existe que la relation tienne ou non."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RelationClaim|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:claim a gmeow:RelationClaim ; gmeow:relationSubject ex:cup ; gmeow:relationKind gmeow:onTopOf ; gmeow:relationTarget ex:table ."
+msgstr "ex:claim a gmeow:RelationClaim ; gmeow:relationSubject ex:cup ; gmeow:relationKind gmeow:onTopOf ; gmeow:relationTarget ex:table ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RelationClaim|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A relator rather than a situation: a gmeow:TimeScopedRelation records a state of affairs that obtains over an interval, whereas a claim records that a source states a relation, and several claims about the same subject and target may disagree and coexist (Principle 9)."
+msgstr "Un relateur et non une situation : une gmeow:TimeScopedRelation consigne un état de choses qui tient sur un intervalle, alors qu’une affirmation consigne qu’une source énonce une relation, et plusieurs affirmations sur le même sujet et la même cible peuvent diverger et coexister (principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RelationClaim|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a relation that needs no citable statement of its own (assert the flat property between the two entities) and for a relation that obtains over a bounded interval as a fact (use a time-scoped relation)."
+msgstr "Éviter de l’employer pour une relation qui n’exige pas d’énoncé citable propre (affirmer la propriété simple entre les deux entités) et pour une relation qui tient comme un fait sur un intervalle borné (employer une relation à portée temporelle)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RelationClaim|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one claim per stated relation, bind its subject with gmeow:relationSubject, its kind with gmeow:relationKind and its target with gmeow:relationTarget, and attach the source and the spatial frame with the usual provenance properties."
+msgstr "Créer une affirmation par relation énoncée, lier son sujet par gmeow:relationSubject, son genre par gmeow:relationKind et sa cible par gmeow:relationTarget, puis rattacher la source et le référentiel spatial par les propriétés de provenance habituelles."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RelationClaim|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a stated spatial relation between two entries must be cited as a single statement, as a scene description does for each span it states."
+msgstr "À employer lorsqu’une relation spatiale énoncée entre deux entrées doit être citée comme un énoncé unique, comme le fait une description de scène pour chaque passage qu’elle énonce."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationSubject|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relation subject"
+msgstr "sujet de la relation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationSubject|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The entry that a relation claim is about. Functional: one relation claim has exactly one subject."
+msgstr "L’entrée sur laquelle porte une affirmation de relation. Fonctionnelle : une affirmation de relation a exactement un sujet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationSubject|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:claim gmeow:relationSubject ex:cup ."
+msgstr "ex:claim gmeow:relationSubject ex:cup ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationSubject|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming more than one subject on a claim; state one claim per subject."
+msgstr "Éviter de nommer plus d’un sujet dans une affirmation ; énoncer une affirmation par sujet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationSubject|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:relationSubject per gmeow:RelationClaim, the entry whose position the claim states."
+msgstr "Définir exactement un gmeow:relationSubject par gmeow:RelationClaim : l’entrée dont l’affirmation énonce la position."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationSubject|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single entry that a relation claim is about."
+msgstr "À employer pour nommer l’unique entrée sur laquelle porte une affirmation de relation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relation kind"
+msgstr "genre de relation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The kind of spatial relation a relation claim states. Its values are the qualitative placement relations of this slice, such as gmeow:onTopOf, named as the relation itself. Functional: one relation claim states one kind."
+msgstr "Le genre de relation spatiale qu’énonce une affirmation de relation. Ses valeurs sont les relations de placement qualitatives de cette tranche, comme gmeow:onTopOf, nommées en tant que relation elle-même. Fonctionnelle : une affirmation de relation énonce un seul genre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:claim gmeow:relationKind gmeow:onTopOf ."
+msgstr "ex:claim gmeow:relationKind gmeow:onTopOf ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a second relation to carry a kind that a placement relation already names, and avoid several kinds on one claim."
+msgstr "Éviter de créer une seconde relation pour porter un genre qu’une relation de placement nomme déjà, et éviter plusieurs genres dans une même affirmation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:relationKind per gmeow:RelationClaim, pointing at the existing placement relation, such as gmeow:onTopOf, rather than redefining it."
+msgstr "Définir exactement un gmeow:relationKind par gmeow:RelationClaim, en désignant la relation de placement existante, comme gmeow:onTopOf, plutôt que de la redéfinir."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to give a relation claim the kind of spatial relation it states."
+msgstr "À employer pour donner à une affirmation de relation le genre de relation spatiale qu’elle énonce."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationTarget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relation target"
+msgstr "cible de la relation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationTarget|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The entry that a relation claim relates its subject to. Functional: one relation claim has exactly one target."
+msgstr "L’entrée à laquelle une affirmation de relation relie son sujet. Fonctionnelle : une affirmation de relation a exactement une cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationTarget|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:claim gmeow:relationTarget ex:table ."
+msgstr "ex:claim gmeow:relationTarget ex:table ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationTarget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming more than one target on a claim; state one claim per target."
+msgstr "Éviter de nommer plus d’une cible dans une affirmation ; énoncer une affirmation par cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:relationTarget per gmeow:RelationClaim, the entry the subject is placed relative to."
+msgstr "Définir exactement un gmeow:relationTarget par gmeow:RelationClaim : l’entrée par rapport à laquelle le sujet est placé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationTarget|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single entry that a relation claim relates its subject to."
+msgstr "À employer pour nommer l’unique entrée à laquelle une affirmation de relation relie son sujet."

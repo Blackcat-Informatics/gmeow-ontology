@@ -202,6 +202,12 @@ all three relations in a narrative frame, with no bare global placement triples.
 Image `SceneGraphEdge` remains a region-to-region interface; world entities and
 their depicted image regions are separate identities.
 
+A `RelationClaim` groups one subject, one relation kind and one target into a single citable
+statement. `relationSubject` and `relationTarget` name the two entries and `relationKind` names the
+placement relation itself, such as `onTopOf`. The class is a `logic:Relator`, not a situation: it
+is the truthmaker of the claiming, so contradictory claims about the same pair coexist, each with
+its own source and frame.
+
 ## Dependencies
 
 Depends on `kernel`, `coreference`, `documents`, `lifecycle`, `observations`, `rights`, and

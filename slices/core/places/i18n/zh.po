@@ -8802,3 +8802,103 @@ msgstr "地点集"
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/places|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The places slice of the GMEOW ontology (core tier): GMEOW Locations Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
 msgstr "GMEOW 本体的 places 切片（核心层）：GMEOW 地点模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RelationClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Relation Claim"
+msgstr "关系断言"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RelationClaim|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A claim that two entries stand in a stated spatial relation to each other: one subject, one relation kind and one target grouped into a single reified statement that can be cited. It is the truthmaker of the claiming, not of the relation: the claim exists whether or not the relation holds."
+msgstr "关于两个条目处于所述空间关系之中的断言：将一个主体、一种关系类型和一个目标归并为可被引用的单一具象化陈述。它是断言行为的真值依据，而非关系本身的真值依据：无论该关系是否成立，该断言都存在。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RelationClaim|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:claim a gmeow:RelationClaim ; gmeow:relationSubject ex:cup ; gmeow:relationKind gmeow:onTopOf ; gmeow:relationTarget ex:table ."
+msgstr "ex:claim a gmeow:RelationClaim ; gmeow:relationSubject ex:cup ; gmeow:relationKind gmeow:onTopOf ; gmeow:relationTarget ex:table ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RelationClaim|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A relator rather than a situation: a gmeow:TimeScopedRelation records a state of affairs that obtains over an interval, whereas a claim records that a source states a relation, and several claims about the same subject and target may disagree and coexist (Principle 9)."
+msgstr "是关系体而非情境：gmeow:TimeScopedRelation 记录在某一区间内成立的事态，而断言记录的是某一来源陈述了某种关系；针对同一主体与目标的多个断言可以相互分歧并共存（原则 9）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RelationClaim|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a relation that needs no citable statement of its own (assert the flat property between the two entities) and for a relation that obtains over a bounded interval as a fact (use a time-scoped relation)."
+msgstr "避免用于无需独立可引用陈述的关系（直接在两个实体之间断言扁平属性），也避免用于在有界区间内作为事实成立的关系（应使用时间范围关系）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RelationClaim|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one claim per stated relation, bind its subject with gmeow:relationSubject, its kind with gmeow:relationKind and its target with gmeow:relationTarget, and attach the source and the spatial frame with the usual provenance properties."
+msgstr "为每个所述关系创建一个断言，用 gmeow:relationSubject 绑定其主体，用 gmeow:relationKind 绑定其类型，用 gmeow:relationTarget 绑定其目标，并通过常规的来源属性附上来源与空间框架。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RelationClaim|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a stated spatial relation between two entries must be cited as a single statement, as a scene description does for each span it states."
+msgstr "当两个条目之间所述的空间关系必须作为单一陈述被引用时使用，如场景描述对其所陈述的每一段文字所做的那样。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationSubject|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relation subject"
+msgstr "关系主体"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationSubject|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The entry that a relation claim is about. Functional: one relation claim has exactly one subject."
+msgstr "关系断言所针对的条目。函数式：一个关系断言恰有一个主体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationSubject|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:claim gmeow:relationSubject ex:cup ."
+msgstr "ex:claim gmeow:relationSubject ex:cup ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationSubject|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming more than one subject on a claim; state one claim per subject."
+msgstr "避免在一个断言上指定多个主体；每个主体各陈述一个断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationSubject|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:relationSubject per gmeow:RelationClaim, the entry whose position the claim states."
+msgstr "每个 gmeow:RelationClaim 恰好设置一个 gmeow:relationSubject，即该断言所陈述其位置的条目。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationSubject|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single entry that a relation claim is about."
+msgstr "用于指明关系断言所针对的唯一条目。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relation kind"
+msgstr "关系类型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The kind of spatial relation a relation claim states. Its values are the qualitative placement relations of this slice, such as gmeow:onTopOf, named as the relation itself. Functional: one relation claim states one kind."
+msgstr "关系断言所陈述的空间关系的类型。其取值为本切片中的定性位置关系，如 gmeow:onTopOf，以关系本身命名。函数式：一个关系断言只陈述一种类型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:claim gmeow:relationKind gmeow:onTopOf ."
+msgstr "ex:claim gmeow:relationKind gmeow:onTopOf ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid minting a second relation to carry a kind that a placement relation already names, and avoid several kinds on one claim."
+msgstr "避免为位置关系已命名的类型再创建第二个关系，也避免在一个断言上设置多个类型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationKind|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:relationKind per gmeow:RelationClaim, pointing at the existing placement relation, such as gmeow:onTopOf, rather than redefining it."
+msgstr "每个 gmeow:RelationClaim 恰好设置一个 gmeow:relationKind，指向既有的位置关系（如 gmeow:onTopOf），而不是重新定义它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationKind|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to give a relation claim the kind of spatial relation it states."
+msgstr "用于为关系断言指定其所陈述的空间关系类型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationTarget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "relation target"
+msgstr "关系目标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationTarget|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The entry that a relation claim relates its subject to. Functional: one relation claim has exactly one target."
+msgstr "关系断言将其主体所关联到的条目。函数式：一个关系断言恰有一个目标。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationTarget|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:claim gmeow:relationTarget ex:table ."
+msgstr "ex:claim gmeow:relationTarget ex:table ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationTarget|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming more than one target on a claim; state one claim per target."
+msgstr "避免在一个断言上指定多个目标；每个目标各陈述一个断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationTarget|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set exactly one gmeow:relationTarget per gmeow:RelationClaim, the entry the subject is placed relative to."
+msgstr "每个 gmeow:RelationClaim 恰好设置一个 gmeow:relationTarget，即主体相对于其放置的条目。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/relationTarget|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single entry that a relation claim relates its subject to."
+msgstr "用于指明关系断言将其主体所关联到的唯一条目。"

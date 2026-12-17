@@ -6510,3 +6510,61 @@ gmeow:placedIn
     gmeow:avoidWhen "Avoid it for Location-to-Location containment (use gmeow:containedInLocation), for Place-to-Place containment (use gmeow:containedInPlace), for universal parthood (use gmeow:partOf) and for a time-scoped containment record (use gmeow:ContainmentTenure)."@x-gmeow-english ;
     gmeow:howToUse "Record the place and the attributing vantage with the placement claim."@x-gmeow-english ;
     gmeow:useWhen "Use when a scene places a thing inside a named place without stating the relation between it and other things in that place."@x-gmeow-english .
+
+gmeow:RelationClaim
+    a logic:Kind ,
+        logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/places> ;
+    rdfs:label "Relation Claim"@x-gmeow-english ;
+    logic:mediates gmeow:relationSubject ,
+        gmeow:relationTarget ;
+    logic:subClassOf logic:Relator ;
+    skos:definition "A claim that two entries stand in a stated spatial relation to each other: one subject, one relation kind and one target grouped into a single reified statement that can be cited. It is the truthmaker of the claiming, not of the relation: the claim exists whether or not the relation holds."@x-gmeow-english ;
+    skos:example "ex:claim a gmeow:RelationClaim ; gmeow:relationSubject ex:cup ; gmeow:relationKind gmeow:onTopOf ; gmeow:relationTarget ex:table ."@x-gmeow-english ;
+    skos:scopeNote "A relator rather than a situation: a gmeow:TimeScopedRelation records a state of affairs that obtains over an interval, whereas a claim records that a source states a relation, and several claims about the same subject and target may disagree and coexist (Principle 9)."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a relation that needs no citable statement of its own (assert the flat property between the two entities) and for a relation that obtains over a bounded interval as a fact (use a time-scoped relation)."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    gmeow:howToUse "Mint one claim per stated relation, bind its subject with gmeow:relationSubject, its kind with gmeow:relationKind and its target with gmeow:relationTarget, and attach the source and the spatial frame with the usual provenance properties."@x-gmeow-english ;
+    gmeow:useWhen "Use when a stated spatial relation between two entries must be cited as a single statement, as a scene description does for each span it states."@x-gmeow-english .
+
+gmeow:relationSubject
+    a logic:ObjectProperty ,
+        logic:functionalProperty ;
+    logic:domain gmeow:RelationClaim ;
+    logic:range gmeow:Entity ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/places> ;
+    rdfs:label "relation subject"@x-gmeow-english ;
+    skos:definition "The entry that a relation claim is about. Functional: one relation claim has exactly one subject."@x-gmeow-english ;
+    skos:example "ex:claim gmeow:relationSubject ex:cup ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid naming more than one subject on a claim; state one claim per subject."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    gmeow:howToUse "Set exactly one gmeow:relationSubject per gmeow:RelationClaim, the entry whose position the claim states."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the single entry that a relation claim is about."@x-gmeow-english .
+
+gmeow:relationKind
+    a logic:ObjectProperty ,
+        logic:functionalProperty ;
+    logic:domain gmeow:RelationClaim ;
+    logic:range logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/places> ;
+    rdfs:label "relation kind"@x-gmeow-english ;
+    skos:definition "The kind of spatial relation a relation claim states. Its values are the qualitative placement relations of this slice, such as gmeow:onTopOf, named as the relation itself. Functional: one relation claim states one kind."@x-gmeow-english ;
+    skos:example "ex:claim gmeow:relationKind gmeow:onTopOf ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid minting a second relation to carry a kind that a placement relation already names, and avoid several kinds on one claim."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    gmeow:howToUse "Set exactly one gmeow:relationKind per gmeow:RelationClaim, pointing at the existing placement relation, such as gmeow:onTopOf, rather than redefining it."@x-gmeow-english ;
+    gmeow:useWhen "Use to give a relation claim the kind of spatial relation it states."@x-gmeow-english .
+
+gmeow:relationTarget
+    a logic:ObjectProperty ,
+        logic:functionalProperty ;
+    logic:domain gmeow:RelationClaim ;
+    logic:range gmeow:Entity ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/places> ;
+    rdfs:label "relation target"@x-gmeow-english ;
+    skos:definition "The entry that a relation claim relates its subject to. Functional: one relation claim has exactly one target."@x-gmeow-english ;
+    skos:example "ex:claim gmeow:relationTarget ex:table ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid naming more than one target on a claim; state one claim per target."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    gmeow:howToUse "Set exactly one gmeow:relationTarget per gmeow:RelationClaim, the entry the subject is placed relative to."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the single entry that a relation claim relates its subject to."@x-gmeow-english .
