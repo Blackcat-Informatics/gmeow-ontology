@@ -812,3 +812,19 @@ msgstr "Garder chaque lien dayPartBoundary fourni et exiger une valeur reckoning
 msgctxt "https://blackcatinformatics.ca/gmeow/DayPartBoundaryFrameConstraint|https://blackcatinformatics.ca/logic/message"
 msgid "Every configuration supplying a dayPartBoundary entry retains an actual reckoningFrame companion on that same configuration."
 msgstr "Toute configuration fournissant une entrée dayPartBoundary conserve un compagnon reckoningFrame réel sur cette même configuration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/temporal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "temporal"
+msgstr "temporel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/temporal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Temporal Module"
+msgstr "Module GMEOW Temporel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/temporal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The temporal slice of the GMEOW ontology (core tier): GMEOW Temporal — intervals, instants, temporal frames, time-scoped relations. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « temporal » de l’ontologie GMEOW (niveau cœur) : GMEOW Temporel — intervalles, instants, cadres temporels, relations bornées dans le temps. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/temporal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Temporal Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Temporel — classes, propriétés et individus du super-vocabulaire GMEOW."

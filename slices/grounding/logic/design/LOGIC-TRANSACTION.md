@@ -3,6 +3,8 @@
 
 # GMEOW Logic — Transaction Logic
 
+[Grounding](../../README.md) · [Logic](../docs.md) · [Relations and sets](../../math/design/MATHEMATICS-NUMBERS-AND-SETS.md) · [Process notation](../../lang/design/LANG-GMN.md)
+
 > The state-change member of the GMEOW Logic design set. Transaction Logic is the
 > meaning of the **Evolution = transaction-path** facet of the reasoning contract
 > ([`LOGIC-CONTRACT.md`](LOGIC-CONTRACT.md)); it is a value of one orthogonal facet, **not** a
@@ -13,15 +15,16 @@
 
 ## Why state change is its own facet
 
-Classical logic evaluates truth at a single state of affairs. Reasoning about *change* — an agent
-performing actions, a memory absorbing updates, a plan advancing — needs truth evaluated over a
-**sequence** of states. This is an orthogonal concern: a state-change program may run under any model
-semantics — least-model, well-founded, or stable-model — with any uncertainty measure (probabilistic,
-weighted, fuzzy) carried alongside; over open or closed worlds; with or without world-indexing.
-(Probability is an `Uncertainty`-facet *measure*, not a consequence relation — see
-[`LOGIC-CONTRACT.md`](LOGIC-CONTRACT.md).) Because the choice is independent, state change is the value
-`transaction-path` of the Evolution facet, composed with the others, never a parallel mode that
-re-bundles them.
+An invoice can have one recipient before a correction and a different
+recipient afterwards. To evaluate the correction, identify both states and
+the transition between them. The [Transaction Logic report](https://www3.cs.stonybrook.edu/~kifer/TechReports/transaction-logic.pdf)<!-- cite:logic-transaction-tl -->
+distinguishes hypothetical changes from committed ones. GMEOW specifies its
+own policies for retention and disclosure.
+
+Select `transaction-path` on the Evolution facet of the
+[reasoning contract](LOGIC-CONTRACT.md). A separate choice of model semantics,
+uncertainty measure and closure policy governs the evaluation in each state.
+The contract must admit the selected combination.
 
 ## Path semantics
 
@@ -101,9 +104,10 @@ separate:
   even though it no longer holds. **`del` does not set `displayable false`** — that would conflate
   state retirement with a disclosure decision that belongs to the projection layer.
 
-The separation means a state-change history remains fully auditable: every superseded assertion
-version is recoverable, the path records exactly when and by what step it stopped holding, and
-disclosure policy can be applied independently without altering the validity or retention record.
+An authorized audit can trace a retained assertion to the transition that
+retired it. [Governed erasure](../../../../docs/POSITIONS/revision-and-erasure.md)
+is a separate operation. A transaction path cannot promise recovery of
+content removed under that authority.
 
 ## The hypothetical operator is not modal possibility
 
@@ -213,26 +217,29 @@ orders of its two legs. Because a `logic:ConcurrentComposition` is binary, exact
 orders are checked, so this is a classification, not a search over the factorial schedule space.
 The result is recorded as `logic:satisfiesCriterion` (one value per criterion the history
 satisfies: `logic:ConflictSerializability` when the conflict graph is acyclic,
-`logic:ViewSerializability` when the interleaving is view-equivalent to a serial order). For **two**
-transactions view-serializability provably coincides with conflict-serializability — the strictly
-weaker gap (a conflict-cyclic yet view-serializable schedule) needs three transactions with blind
-writes — so the two criteria agree on every derived binary history; the `logic:readsFrom` /
-`logic:happensBefore` edges are the witnessed-schedule structure that classification rests on.
+`logic:ViewSerializability` when the interleaving is view-equivalent to a serial order).
 
-**Isolation-level adequacy.** Because each leg runs independently from the shared start snapshot,
-the evaluator realizes **snapshot isolation**. It classifies whether the witnessed schedule meets
-the run's `logic:declaredIsolationLevel` and records `logic:isolationLevelAdequacy`: every level up
-to and including `logic:SnapshotIsolation` is met by construction, while `logic:SerializableIsolation`
-and `logic:OpacityIsolation` are met iff the schedule is conflict-serializable — a **write-skew
-cycle**, which snapshot admits, is adequate for snapshot yet inadequate for serializability (with a
-`logic:isolationInadequacyReason`). Opacity coincides with serializability here because only
-committed runs produce a history, so there are no aborted or in-flight transactions to protect.
+Keep the two tests independent. Consider a history of blind writes to a
+single item with no reads. Leg A writes the item, B writes it, then A writes
+it again. The precedence graph contains both A → B and B → A. Yet B followed
+by A has the same final writer and the same empty read-from relation. Two
+legs alone therefore cannot guarantee that the criteria agree. This is a
+counterexample about histories, independent of which histories the evaluator
+admits.
+
+**Isolation-level adequacy.** Each leg starts from a shared snapshot.
+The local classifier records `logic:isolationLevelAdequacy` with respect to
+`logic:declaredIsolationLevel`. Its checks for `logic:SerializableIsolation`
+and `logic:OpacityIsolation` use the conflict graph of a committed history.
+A write-skew cycle can fail that check even when both legs read a consistent
+starting snapshot. This comparison does not certify the treatment of
+aborted or in-flight transactions, real-time order or the isolation of an
+external database.
 
 **Protocol soundness.** A run records the concurrency-control protocol's **own events** — per-leg
 `logic:transactionTimestamp`, and per-action `logic:lockAcquired` / `logic:lockReleased` — so that
 verifying whether the witnessed schedule respects the run's `logic:declaredProtocol` is a
-polynomial well-formedness classification of the schedule, not the NP-hard search for a legal
-schedule that a bare history would demand. The verdict is `logic:protocolEnforced` (with a
+check on the witnessed schedule. The verdict is `logic:protocolEnforced` (with a
 `logic:protocolViolationReason` on failure): `logic:StrictTwoPhaseLocking` requires the two-phase
 order (no acquire after a release within a leg); `logic:StrongStrictTwoPhaseLocking` additionally
 holds every lock to the commit step; `logic:TimestampOrdering` requires every `logic:precedes` edge

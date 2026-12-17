@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix ex:   <http://example.org/math/multiparameter-analysis/> .
+@prefix math: <https://blackcatinformatics.ca/math/> .
+
+ex:analysis a math:MultiparameterPersistence ;
+    math:analysisInput ex:filtration ;
+    math:analysisOutput ex:summary .
+ex:summary a math:PersistenceDiagram .
+
+ex:filtration a math:MultiparameterFiltration ;
+    math:filtrationIndexPoset ex:poset ;
+    math:hasFiltrationStage ex:stage .
+ex:poset a math:MathematicalObject .
+ex:stage a math:FiltrationStage ;
+    math:multiIndex ex:index ;
+    math:stageStructure ex:space .
+ex:space a math:TopologicalSpace .
+ex:index a math:Vector ;
+    math:hasComponent ex:first , ex:second .
+ex:first a math:VectorComponent ; math:atIndex 0 ; math:componentValue ex:one .
+ex:second a math:VectorComponent ; math:atIndex 1 ; math:componentValue ex:two .
+ex:one a math:RationalValue ; math:numerator 1 ; math:denominator 1 ; math:isExact true .
+ex:two a math:RationalValue ; math:numerator 2 ; math:denominator 1 ; math:isExact true .

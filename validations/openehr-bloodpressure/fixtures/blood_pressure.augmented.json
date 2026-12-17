@@ -1,0 +1,233 @@
+{
+  "_type": "COMPOSITION",
+  "name": {
+    "_type": "DV_TEXT",
+    "value": "Blutdruck"
+  },
+  "archetype_details": {
+    "archetype_id": {
+      "value": "openEHR-EHR-COMPOSITION.registereintrag.v1"
+    },
+    "template_id": {
+      "value": "Blutdruck"
+    },
+    "rm_version": "1.0.4"
+  },
+  "feeder_audit": {
+    "_type": "FEEDER_AUDIT",
+    "originating_system_item_ids": [
+      {
+        "_type": "DV_IDENTIFIER",
+        "id": "Observation/816ddebd-ef90-4d6a-9c97-cba47eafb292/_history/1",
+        "type": "fhir_logical_id"
+      }
+    ],
+    "originating_system_audit": {
+      "_type": "FEEDER_AUDIT_DETAILS",
+      "system_id": "FHIR-Bridge"
+    },
+    "original_content": {
+      "_type": "DV_PARSABLE",
+      "formalism": "text/turtle",
+      "value": "# Blutdruck-SHA256 b213018b595713a16c19615145f95d19cc9369cdff9a370d4c078caef5522cec\n<urn:gmeow:obs:contested> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/Observation> .\n<urn:gmeow:obs:contested> <https://blackcatinformatics.ca/gmeow/observationOf> <urn:gmeow:quality:sysBP> .\n<urn:gmeow:obs:contested> <https://blackcatinformatics.ca/gmeow/observationResult> <urn:openehr:blutdruck:otherResult> .\n<urn:gmeow:obs:contested> <https://blackcatinformatics.ca/gmeow/observedAt> \"2012-09-17T00:00:00+02:00\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .\n<urn:gmeow:obs:contested> <https://blackcatinformatics.ca/gmeow/vantage> <urn:openehr:blutdruck:otherStandpoint> .\n<urn:gmeow:obs:dia1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/Measurement> .\n<urn:gmeow:obs:dia1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/Observation> .\n<urn:gmeow:obs:dia1> <https://blackcatinformatics.ca/gmeow/authorityLink> <fhir:Observation/816ddebd-ef90-4d6a-9c97-cba47eafb292/_history/1> .\n<urn:gmeow:obs:dia1> <https://blackcatinformatics.ca/gmeow/observationMethod> <https://blackcatinformatics.ca/gmeow/methodInstrumentalReading> .\n<urn:gmeow:obs:dia1> <https://blackcatinformatics.ca/gmeow/observationOf> <urn:gmeow:quality:diaBP> .\n<urn:gmeow:obs:dia1> <https://blackcatinformatics.ca/gmeow/observationResult> <urn:openehr:blutdruck:diaResult> .\n<urn:gmeow:obs:dia1> <https://blackcatinformatics.ca/gmeow/observedAt> \"2012-09-17T00:00:00+02:00\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .\n<urn:gmeow:obs:dia1> <https://blackcatinformatics.ca/gmeow/vantage> <urn:gmeow:standpoint:clinic-DE> .\n<urn:gmeow:obs:dia1> <https://blackcatinformatics.ca/gmeow/wasAttributedTo> <http://external.fhir.server/Practitioner/example> .\n<urn:gmeow:obs:dia1> <urn:openehr:blutdruck:rmPath> \"/content[openEHR-EHR-OBSERVATION.blood_pressure.v2]/data[at0001]/events[at0006]/data[at0003]/items[at0005]/value\" .\n<urn:gmeow:obs:sys1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/Measurement> .\n<urn:gmeow:obs:sys1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/Observation> .\n<urn:gmeow:obs:sys1> <https://blackcatinformatics.ca/gmeow/authorityLink> <fhir:Observation/816ddebd-ef90-4d6a-9c97-cba47eafb292/_history/1> .\n<urn:gmeow:obs:sys1> <https://blackcatinformatics.ca/gmeow/observationMethod> <https://blackcatinformatics.ca/gmeow/methodInstrumentalReading> .\n<urn:gmeow:obs:sys1> <https://blackcatinformatics.ca/gmeow/observationOf> <urn:gmeow:quality:sysBP> .\n<urn:gmeow:obs:sys1> <https://blackcatinformatics.ca/gmeow/observationResult> <urn:openehr:blutdruck:sysResult> .\n<urn:gmeow:obs:sys1> <https://blackcatinformatics.ca/gmeow/observedAt> \"2012-09-17T00:00:00+02:00\"^^<http://www.w3.org/2001/XMLSchema#dateTime> .\n<urn:gmeow:obs:sys1> <https://blackcatinformatics.ca/gmeow/vantage> <urn:gmeow:standpoint:clinic-DE> .\n<urn:gmeow:obs:sys1> <https://blackcatinformatics.ca/gmeow/wasAttributedTo> <http://external.fhir.server/Practitioner/example> .\n<urn:gmeow:obs:sys1> <urn:openehr:blutdruck:rmPath> \"/content[openEHR-EHR-OBSERVATION.blood_pressure.v2]/data[at0001]/events[at0006]/data[at0003]/items[at0004]/value\" .\n<urn:gmeow:quality:diaBP> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/Quality> .\n<urn:gmeow:quality:diaBP> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/logic/Quality> .\n<urn:gmeow:quality:diaBP> <https://blackcatinformatics.ca/gmeow/bearer> <urn:openehr:subject:PARTY_SELF> .\n<urn:gmeow:quality:diaBP> <https://blackcatinformatics.ca/logic/genericQuality> <https://blackcatinformatics.ca/gmeow/pressure> .\n<urn:gmeow:quality:diaBP> <https://blackcatinformatics.ca/logic/qualityRole> <urn:openehr:pressure-role:at0005> .\n<urn:gmeow:quality:sysBP> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/Quality> .\n<urn:gmeow:quality:sysBP> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/logic/Quality> .\n<urn:gmeow:quality:sysBP> <https://blackcatinformatics.ca/gmeow/bearer> <urn:openehr:subject:PARTY_SELF> .\n<urn:gmeow:quality:sysBP> <https://blackcatinformatics.ca/logic/genericQuality> <https://blackcatinformatics.ca/gmeow/pressure> .\n<urn:gmeow:quality:sysBP> <https://blackcatinformatics.ca/logic/qualityRole> <urn:openehr:pressure-role:at0004> .\n<urn:gmeow:reifier:dia1-value> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <urn:gmeow:obs:dia1> <https://blackcatinformatics.ca/gmeow/observationResult> <urn:openehr:blutdruck:diaResult> )>> .\n<urn:gmeow:reifier:dia1-value> <https://blackcatinformatics.ca/gmeow/accordingTo> <urn:gmeow:standpoint:clinic-DE> .\n<urn:gmeow:reifier:dia1-value> <https://blackcatinformatics.ca/logic/confidence> \"0.98\"^^<http://www.w3.org/2001/XMLSchema#decimal> .\n<urn:gmeow:reifier:sys1-value> <http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies> <<( <urn:gmeow:obs:sys1> <https://blackcatinformatics.ca/gmeow/observationResult> <urn:openehr:blutdruck:sysResult> )>> .\n<urn:gmeow:reifier:sys1-value> <https://blackcatinformatics.ca/gmeow/accordingTo> <urn:gmeow:standpoint:clinic-DE> .\n<urn:gmeow:reifier:sys1-value> <https://blackcatinformatics.ca/logic/confidence> \"0.98\"^^<http://www.w3.org/2001/XMLSchema#decimal> .\n<urn:gmeow:standpoint:clinic-DE> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/Standpoint> .\n<urn:openehr:blutdruck:adjective> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/lang/PartOfSpeech> .\n<urn:openehr:blutdruck:clinicFrame> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/ReferenceFrame> .\n<urn:openehr:blutdruck:clinicFrame> <https://blackcatinformatics.ca/gmeow/determinacyModel> <https://blackcatinformatics.ca/gmeow/determinacyCrisp> .\n<urn:openehr:blutdruck:clinicFrame> <https://blackcatinformatics.ca/gmeow/dimensionCount> \"1\"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .\n<urn:openehr:blutdruck:clinicFrame> <https://blackcatinformatics.ca/gmeow/frameKind> <https://blackcatinformatics.ca/gmeow/frameKindScalar> .\n<urn:openehr:blutdruck:clinicFrame> <https://blackcatinformatics.ca/gmeow/frameRealm> <https://blackcatinformatics.ca/gmeow/frameRealmMeasurement> .\n<urn:openehr:blutdruck:clinicFrame> <https://blackcatinformatics.ca/gmeow/hasAxis> <https://blackcatinformatics.ca/gmeow/axisScalar> .\n<urn:openehr:blutdruck:clinicFrame> <https://blackcatinformatics.ca/gmeow/requiresHost> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> .\n<urn:openehr:blutdruck:diaDenotation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/lang/Denotation> .\n<urn:openehr:blutdruck:diaDenotation> <https://blackcatinformatics.ca/lang/denotationContext> <urn:openehr:template:Blutdruck> .\n<urn:openehr:blutdruck:diaDenotation> <https://blackcatinformatics.ca/lang/denotationKind> <https://blackcatinformatics.ca/lang/denotesEntity> .\n<urn:openehr:blutdruck:diaDenotation> <https://blackcatinformatics.ca/lang/denotationTarget> <urn:openehr:pressure-role:at0005> .\n<urn:openehr:blutdruck:diaDenotation> <https://blackcatinformatics.ca/lang/denotedForm> <urn:openehr:blutdruck:diaForm> .\n<urn:openehr:blutdruck:diaDenotation> <https://blackcatinformatics.ca/lang/isIndexical> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> .\n<urn:openehr:blutdruck:diaForm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/lang/Form> .\n<urn:openehr:blutdruck:diaForm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/lang/WordForm> .\n<urn:openehr:blutdruck:diaForm> <http://www.w3.org/2000/01/rdf-schema#label> \"Diastolisch\"@de .\n<urn:openehr:blutdruck:diaForm> <https://blackcatinformatics.ca/lang/inSignSystem> <urn:openehr:blutdruck:german> .\n<urn:openehr:blutdruck:diaForm> <https://blackcatinformatics.ca/lang/inflectionOf> <urn:openehr:blutdruck:diastolicLexeme> .\n<urn:openehr:blutdruck:diaForm> <https://blackcatinformatics.ca/lang/lexemeOf> <urn:openehr:blutdruck:diastolicLexeme> .\n<urn:openehr:blutdruck:diaMagnitude> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/Magnitude> .\n<urn:openehr:blutdruck:diaMagnitude> <https://blackcatinformatics.ca/gmeow/dimension> <https://blackcatinformatics.ca/gmeow/pressure> .\n<urn:openehr:blutdruck:diaResult> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/math/Quantity> .\n<urn:openehr:blutdruck:diaResult> <https://blackcatinformatics.ca/gmeow/hasReferenceFrame> <urn:openehr:blutdruck:clinicFrame> .\n<urn:openehr:blutdruck:diaResult> <https://blackcatinformatics.ca/gmeow/trueQuantity> <urn:openehr:blutdruck:diaMagnitude> .\n<urn:openehr:blutdruck:diaResult> <https://blackcatinformatics.ca/gmeow/unit> <http://qudt.org/vocab/unit/MilliM_HG> .\n<urn:openehr:blutdruck:diaResult> <https://blackcatinformatics.ca/math/hasDimension> <urn:openehr:blutdruck:pressure> .\n<urn:openehr:blutdruck:diastolicLexeme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/lang/Lexeme> .\n<urn:openehr:blutdruck:diastolicLexeme> <http://www.w3.org/2000/01/rdf-schema#label> \"diastolisch\"@de .\n<urn:openehr:blutdruck:diastolicLexeme> <https://blackcatinformatics.ca/lang/inSignSystem> <urn:openehr:blutdruck:german> .\n<urn:openehr:blutdruck:diastolicLexeme> <https://blackcatinformatics.ca/lang/partOfSpeech> <urn:openehr:blutdruck:adjective> .\n<urn:openehr:blutdruck:german> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/lang/SignSystem> .\n<urn:openehr:blutdruck:german> <https://blackcatinformatics.ca/lang/modality> <https://blackcatinformatics.ca/lang/writtenModality> .\n<urn:openehr:blutdruck:german> <https://blackcatinformatics.ca/lang/signSystemKind> <https://blackcatinformatics.ca/lang/naturalLanguageKind> .\n<urn:openehr:blutdruck:get> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/logic/TransactionProgram> .\n<urn:openehr:blutdruck:get> <https://blackcatinformatics.ca/gmeow/path> <https://blackcatinformatics.ca/math/quantityValue> .\n<urn:openehr:blutdruck:inverse> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/InversePath> .\n<urn:openehr:blutdruck:inverse> <https://blackcatinformatics.ca/gmeow/pathStep> <https://blackcatinformatics.ca/math/quantityValue> .\n<urn:openehr:blutdruck:lengthPower> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/math/DimensionExponent> .\n<urn:openehr:blutdruck:lengthPower> <https://blackcatinformatics.ca/math/exponentDenominator> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> .\n<urn:openehr:blutdruck:lengthPower> <https://blackcatinformatics.ca/math/exponentNumerator> \"-1\"^^<http://www.w3.org/2001/XMLSchema#integer> .\n<urn:openehr:blutdruck:lengthPower> <https://blackcatinformatics.ca/math/exponentOfDimension> <https://blackcatinformatics.ca/math/lengthDimension> .\n<urn:openehr:blutdruck:magnitudeProjection> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/logic/Correspondence> .\n<urn:openehr:blutdruck:magnitudeProjection> <https://blackcatinformatics.ca/gmeow/accordingTo> <urn:gmeow:standpoint:clinic-DE> .\n<urn:openehr:blutdruck:magnitudeProjection> <https://blackcatinformatics.ca/logic/correspondenceRelation> <https://blackcatinformatics.ca/logic/Subsumes> .\n<urn:openehr:blutdruck:magnitudeProjection> <https://blackcatinformatics.ca/logic/getLeg> <urn:openehr:blutdruck:get> .\n<urn:openehr:blutdruck:magnitudeProjection> <https://blackcatinformatics.ca/logic/hasDeterminacy> <https://blackcatinformatics.ca/logic/Crisp> .\n<urn:openehr:blutdruck:magnitudeProjection> <https://blackcatinformatics.ca/logic/mnemomorphic> \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> .\n<urn:openehr:blutdruck:magnitudeProjection> <https://blackcatinformatics.ca/logic/morphismClass> <https://blackcatinformatics.ca/logic/SectionRetraction> .\n<urn:openehr:blutdruck:magnitudeProjection> <https://blackcatinformatics.ca/logic/morphismKind> <https://blackcatinformatics.ca/logic/InstitutionMorphism> .\n<urn:openehr:blutdruck:magnitudeProjection> <https://blackcatinformatics.ca/logic/preservationKind> <https://blackcatinformatics.ca/logic/ExactPreservation> .\n<urn:openehr:blutdruck:magnitudeProjection> <https://blackcatinformatics.ca/logic/putLeg> <urn:openehr:blutdruck:put> .\n<urn:openehr:blutdruck:magnitudeProjection> <https://blackcatinformatics.ca/logic/sourceEndpoint> <https://blackcatinformatics.ca/math/quantityValue> .\n<urn:openehr:blutdruck:magnitudeProjection> <https://blackcatinformatics.ca/logic/targetEndpoint> <urn:openehr:blutdruck:rmMagnitude> .\n<urn:openehr:blutdruck:massPower> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/math/DimensionExponent> .\n<urn:openehr:blutdruck:massPower> <https://blackcatinformatics.ca/math/exponentDenominator> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> .\n<urn:openehr:blutdruck:massPower> <https://blackcatinformatics.ca/math/exponentNumerator> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> .\n<urn:openehr:blutdruck:massPower> <https://blackcatinformatics.ca/math/exponentOfDimension> <https://blackcatinformatics.ca/math/massDimension> .\n<urn:openehr:blutdruck:otherResult> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/math/Quantity> .\n<urn:openehr:blutdruck:otherResult> <https://blackcatinformatics.ca/gmeow/hasReferenceFrame> <urn:openehr:blutdruck:clinicFrame> .\n<urn:openehr:blutdruck:otherResult> <https://blackcatinformatics.ca/gmeow/trueQuantity> <urn:openehr:blutdruck:sysMagnitude> .\n<urn:openehr:blutdruck:otherResult> <https://blackcatinformatics.ca/gmeow/unit> <http://qudt.org/vocab/unit/MilliM_HG> .\n<urn:openehr:blutdruck:otherResult> <https://blackcatinformatics.ca/math/hasDimension> <urn:openehr:blutdruck:pressure> .\n<urn:openehr:blutdruck:otherResult> <https://blackcatinformatics.ca/math/quantityValue> \"2.0\"^^<http://www.w3.org/2001/XMLSchema#decimal> .\n<urn:openehr:blutdruck:otherStandpoint> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/Standpoint> .\n<urn:openehr:blutdruck:pressure> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/math/DerivedDimension> .\n<urn:openehr:blutdruck:pressure> <https://blackcatinformatics.ca/math/baseDimensionExponent> <urn:openehr:blutdruck:lengthPower> .\n<urn:openehr:blutdruck:pressure> <https://blackcatinformatics.ca/math/baseDimensionExponent> <urn:openehr:blutdruck:massPower> .\n<urn:openehr:blutdruck:pressure> <https://blackcatinformatics.ca/math/baseDimensionExponent> <urn:openehr:blutdruck:timePower> .\n<urn:openehr:blutdruck:put> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/logic/TransactionProgram> .\n<urn:openehr:blutdruck:put> <https://blackcatinformatics.ca/gmeow/path> <urn:openehr:blutdruck:inverse> .\n<urn:openehr:blutdruck:sysDenotation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/lang/Denotation> .\n<urn:openehr:blutdruck:sysDenotation> <https://blackcatinformatics.ca/lang/denotationContext> <urn:openehr:template:Blutdruck> .\n<urn:openehr:blutdruck:sysDenotation> <https://blackcatinformatics.ca/lang/denotationKind> <https://blackcatinformatics.ca/lang/denotesEntity> .\n<urn:openehr:blutdruck:sysDenotation> <https://blackcatinformatics.ca/lang/denotationTarget> <urn:openehr:pressure-role:at0004> .\n<urn:openehr:blutdruck:sysDenotation> <https://blackcatinformatics.ca/lang/denotedForm> <urn:openehr:blutdruck:sysForm> .\n<urn:openehr:blutdruck:sysDenotation> <https://blackcatinformatics.ca/lang/isIndexical> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> .\n<urn:openehr:blutdruck:sysForm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/lang/Form> .\n<urn:openehr:blutdruck:sysForm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/lang/WordForm> .\n<urn:openehr:blutdruck:sysForm> <http://www.w3.org/2000/01/rdf-schema#label> \"Systolisch\"@de .\n<urn:openehr:blutdruck:sysForm> <https://blackcatinformatics.ca/lang/inSignSystem> <urn:openehr:blutdruck:german> .\n<urn:openehr:blutdruck:sysForm> <https://blackcatinformatics.ca/lang/inflectionOf> <urn:openehr:blutdruck:systolicLexeme> .\n<urn:openehr:blutdruck:sysForm> <https://blackcatinformatics.ca/lang/lexemeOf> <urn:openehr:blutdruck:systolicLexeme> .\n<urn:openehr:blutdruck:sysMagnitude> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/Magnitude> .\n<urn:openehr:blutdruck:sysMagnitude> <https://blackcatinformatics.ca/gmeow/dimension> <https://blackcatinformatics.ca/gmeow/pressure> .\n<urn:openehr:blutdruck:sysResult> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/math/Quantity> .\n<urn:openehr:blutdruck:sysResult> <https://blackcatinformatics.ca/gmeow/hasReferenceFrame> <urn:openehr:blutdruck:clinicFrame> .\n<urn:openehr:blutdruck:sysResult> <https://blackcatinformatics.ca/gmeow/trueQuantity> <urn:openehr:blutdruck:sysMagnitude> .\n<urn:openehr:blutdruck:sysResult> <https://blackcatinformatics.ca/gmeow/unit> <http://qudt.org/vocab/unit/MilliM_HG> .\n<urn:openehr:blutdruck:sysResult> <https://blackcatinformatics.ca/math/hasDimension> <urn:openehr:blutdruck:pressure> .\n<urn:openehr:blutdruck:systolicLexeme> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/lang/Lexeme> .\n<urn:openehr:blutdruck:systolicLexeme> <http://www.w3.org/2000/01/rdf-schema#label> \"systolisch\"@de .\n<urn:openehr:blutdruck:systolicLexeme> <https://blackcatinformatics.ca/lang/inSignSystem> <urn:openehr:blutdruck:german> .\n<urn:openehr:blutdruck:systolicLexeme> <https://blackcatinformatics.ca/lang/partOfSpeech> <urn:openehr:blutdruck:adjective> .\n<urn:openehr:blutdruck:timePower> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/math/DimensionExponent> .\n<urn:openehr:blutdruck:timePower> <https://blackcatinformatics.ca/math/exponentDenominator> \"1\"^^<http://www.w3.org/2001/XMLSchema#integer> .\n<urn:openehr:blutdruck:timePower> <https://blackcatinformatics.ca/math/exponentNumerator> \"-2\"^^<http://www.w3.org/2001/XMLSchema#integer> .\n<urn:openehr:blutdruck:timePower> <https://blackcatinformatics.ca/math/exponentOfDimension> <https://blackcatinformatics.ca/math/timeDimension> .\n<urn:openehr:pressure-role:at0004> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/Entity> .\n<urn:openehr:pressure-role:at0004> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/logic/Role> .\n<urn:openehr:pressure-role:at0005> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/Entity> .\n<urn:openehr:pressure-role:at0005> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/logic/Role> .\n"
+    }
+  },
+  "language": {
+    "_type": "CODE_PHRASE",
+    "terminology_id": {
+      "_type": "TERMINOLOGY_ID",
+      "value": "ISO_639-1"
+    },
+    "code_string": "de"
+  },
+  "territory": {
+    "_type": "CODE_PHRASE",
+    "terminology_id": {
+      "_type": "TERMINOLOGY_ID",
+      "value": "ISO_3166-1"
+    },
+    "code_string": "DE"
+  },
+  "category": {
+    "_type": "DV_CODED_TEXT",
+    "value": "event",
+    "defining_code": {
+      "_type": "CODE_PHRASE",
+      "terminology_id": {
+        "_type": "TERMINOLOGY_ID",
+        "value": "openehr"
+      },
+      "code_string": "433"
+    }
+  },
+  "composer": {
+    "_type": "PARTY_IDENTIFIED",
+    "identifiers": [
+      {
+        "_type": "DV_IDENTIFIER",
+        "id": "http://external.fhir.server/Practitioner/example"
+      }
+    ]
+  },
+  "context": {
+    "_type": "EVENT_CONTEXT",
+    "start_time": {
+      "_type": "DV_DATE_TIME",
+      "value": "2012-09-17T00:00:00+02:00"
+    },
+    "setting": {
+      "_type": "DV_CODED_TEXT",
+      "value": "secondary medical care",
+      "defining_code": {
+        "_type": "CODE_PHRASE",
+        "terminology_id": {
+          "_type": "TERMINOLOGY_ID",
+          "value": "openehr"
+        },
+        "code_string": "232"
+      }
+    },
+    "other_context": {
+      "_type": "ITEM_TREE",
+      "name": {
+        "_type": "DV_TEXT",
+        "value": "Baum"
+      },
+      "items": [
+        {
+          "_type": "ELEMENT",
+          "name": {
+            "_type": "DV_TEXT",
+            "value": "Status"
+          },
+          "value": {
+            "_type": "DV_CODED_TEXT",
+            "value": "final",
+            "defining_code": {
+              "_type": "CODE_PHRASE",
+              "terminology_id": {
+                "_type": "TERMINOLOGY_ID",
+                "value": "local"
+              },
+              "code_string": "at0012"
+            }
+          },
+          "archetype_node_id": "at0004"
+        },
+        {
+          "_type": "ELEMENT",
+          "name": {
+            "_type": "DV_TEXT",
+            "value": "Kategorie"
+          },
+          "value": {
+            "_type": "DV_TEXT",
+            "value": "vital-signs"
+          },
+          "archetype_node_id": "at0005"
+        }
+      ],
+      "archetype_node_id": "at0001"
+    }
+  },
+  "content": [
+    {
+      "_type": "OBSERVATION",
+      "name": {
+        "_type": "DV_TEXT",
+        "value": "Blutdruck"
+      },
+      "archetype_details": {
+        "archetype_id": {
+          "value": "openEHR-EHR-OBSERVATION.blood_pressure.v2"
+        },
+        "template_id": {
+          "value": "Blutdruck"
+        },
+        "rm_version": "1.0.4"
+      },
+      "language": {
+        "_type": "CODE_PHRASE",
+        "terminology_id": {
+          "_type": "TERMINOLOGY_ID",
+          "value": "ISO_639-1"
+        },
+        "code_string": "de"
+      },
+      "encoding": {
+        "_type": "CODE_PHRASE",
+        "terminology_id": {
+          "_type": "TERMINOLOGY_ID",
+          "value": "IANA_character-sets"
+        },
+        "code_string": "UTF-8"
+      },
+      "subject": {
+        "_type": "PARTY_SELF"
+      },
+      "data": {
+        "name": {
+          "_type": "DV_TEXT",
+          "value": "Historie"
+        },
+        "origin": {
+          "_type": "DV_DATE_TIME",
+          "value": "2012-09-17T00:00:00+02:00"
+        },
+        "events": [
+          {
+            "_type": "POINT_EVENT",
+            "name": {
+              "_type": "DV_TEXT",
+              "value": "Beliebiges Ereignis"
+            },
+            "time": {
+              "_type": "DV_DATE_TIME",
+              "value": "2012-09-17T00:00:00+02:00"
+            },
+            "data": {
+              "_type": "ITEM_TREE",
+              "name": {
+                "_type": "DV_TEXT",
+                "value": "Blutdruck"
+              },
+              "items": [
+                {
+                  "_type": "ELEMENT",
+                  "name": {
+                    "_type": "DV_TEXT",
+                    "value": "Systolisch"
+                  },
+                  "value": {
+                    "_type": "DV_QUANTITY",
+                    "units": "mm[Hg]",
+                    "magnitude": 1.0
+                  },
+                  "archetype_node_id": "at0004"
+                },
+                {
+                  "_type": "ELEMENT",
+                  "name": {
+                    "_type": "DV_TEXT",
+                    "value": "Diastolisch"
+                  },
+                  "value": {
+                    "_type": "DV_QUANTITY",
+                    "units": "mm[Hg]",
+                    "magnitude": 60.0
+                  },
+                  "archetype_node_id": "at0005"
+                }
+              ],
+              "archetype_node_id": "at0003"
+            },
+            "archetype_node_id": "at0006"
+          }
+        ],
+        "archetype_node_id": "at0001"
+      },
+      "archetype_node_id": "openEHR-EHR-OBSERVATION.blood_pressure.v2"
+    }
+  ],
+  "archetype_node_id": "openEHR-EHR-COMPOSITION.registereintrag.v1"
+}

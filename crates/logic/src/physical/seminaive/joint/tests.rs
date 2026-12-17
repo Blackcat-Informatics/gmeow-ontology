@@ -586,3 +586,15 @@ fn shared_ordinary_commit_preserves_parallel_and_budget_parity() {
         "native ordinary closure and every budget cut must match forced sequential execution",
     );
 }
+
+/// A datatype obstruction is counted as datatype by its family prefix, even when the
+/// asserted literal quotes the text of a restriction or nominal obstruction. The detail
+/// carries authored literal text, so classifying by its content would miscount it.
+#[test]
+fn datatype_obstruction_is_counted_by_prefix_even_when_its_literal_quotes_other_families() {
+    let quoted = "obligation Datatype: UnsupportedValue: an asserted datatype value has no admitted interpretation: datatype <urn:d>, lexical form \"nominal class selected class model does not complete <urn:q> <http://www.w3.org/2000/01/rdf-schema#domain> x\"";
+    assert_eq!(
+        obstruction_kind_counts(&[quoted.to_owned()]),
+        "expression_equivalence=0 restriction_predicate=0 nominal=0 datatype=1 other=0"
+    );
+}

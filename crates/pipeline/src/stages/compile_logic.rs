@@ -69,7 +69,7 @@ pub(crate) mod list_corpus;
 mod native_carrier;
 mod projection_fixtures;
 mod roundtrip;
-mod validation_fixtures;
+pub(crate) mod validation_fixtures;
 mod vocabulary_fixtures;
 
 /// The grounding vocabulary document within the complete admitted source catalog.
@@ -164,6 +164,8 @@ pub const CANONICAL_RDF12_PATH: &str = "generated/logic/gmeow.logic.rdf12.ttl";
 /// records deterministic native plan selection and its independently checkable
 /// scope.
 pub const CORRESPONDENCE_PLANS_PATH: &str = "generated/logic/correspondence-physical-plans.json";
+/// Bounded law observations on the compiler and worked-example programs.
+pub const CORRESPONDENCE_LAWS_PATH: &str = "generated/logic/correspondence-laws.json";
 /// Committed CLIF (Common Logic Interchange Format) projection: the bidirectional,
 /// `PreservationKind::Exact` s-expression FOL dialect.
 pub const CLIF_PATH: &str = "generated/cl/gmeow.clif";
@@ -241,11 +243,11 @@ pub const CORRESPONDENCE_EXAMPLE_PATH: &str =
 /// compensation and a conditional addition. It is projected by the same native
 /// correspondence execution layer, never treated as an observed run.
 pub const RCHOPS21_PLAN_SOURCE_PATH: &str =
-    "docs/APPLIED_CATEGORY_THEORY/fixtures/rchops21.plan.ttl";
+    "slices/grounding/logic/design/correspondence/fixtures/rchops21.plan.ttl";
 /// A descriptive process record whose occurrences carry the two in-band
 /// plan/schema witnesses required for honest planned-skeleton recovery.
 pub const RCHOPS21_OBSERVED_SOURCE_PATH: &str =
-    "docs/APPLIED_CATEGORY_THEORY/fixtures/rchops21.observed.ttl";
+    "slices/grounding/logic/design/correspondence/fixtures/rchops21.observed.ttl";
 /// Certified bounded projection of [`RCHOPS21_PLAN_SOURCE_PATH`].
 pub const RCHOPS21_PLAN_PROJECTION_PATH: &str = "generated/logic/rchops21-plan-projection.json";
 /// Certified planned-skeleton recovery from [`RCHOPS21_OBSERVED_SOURCE_PATH`].
@@ -383,7 +385,17 @@ fn compile_source_projections(
     CompiledArtifacts,
     gmeow_logic::correspondence_exec::presentation::source::SourceMerges,
     gmeow_logic::correspondence_exec::axes::SourceAxes,
+    Option<gmeow_logic::correspondence_exec::ProgramExecution>,
 )> {
+    let original = theory.program();
+    if program.correspondences != original.correspondences
+        || program.correspondence_compositions != original.correspondence_compositions
+        || program.transaction_programs != original.transaction_programs
+    {
+        return Err(stage_err(
+            "projection program changed a source-owned correspondence, chain or transaction",
+        ));
+    }
     for owner in theory.owner_lowerings() {
         if matches!(
             owner.family,
@@ -408,14 +420,20 @@ fn compile_source_projections(
         Arc::clone(theory),
         gmeow_logic::correspondence_exec::presentation::PresentationLimits::default(),
     )?;
-    let artifacts = compile_program(program, gmeow_logic::correspondence_exec::program_verdicts)
-        .map_err(|error| error.with_context("compile source projections"))?;
+    let mut laws = None;
+    let artifacts = compile_program(program, |derived| {
+        let execution = gmeow_logic::correspondence_exec::program_execution(derived)?;
+        let verdicts = execution.verdicts.clone();
+        laws = Some(execution);
+        Ok(verdicts)
+    })
+    .map_err(|error| error.with_context("compile source projections"))?;
     if let Some(report) = &artifacts.correspondence_gates {
         assert_gates(report)
             .map_err(|error| stage_err(format!("authored correspondence gate: {error}")))?;
     }
     let axes = gmeow_logic::correspondence_exec::axes::execute(Arc::clone(theory))?;
-    Ok((artifacts, merges, axes))
+    Ok((artifacts, merges, axes, laws))
 }
 
 /// Form the single shipped correspondence program from the complete compiled
@@ -504,7 +522,13 @@ impl Stage for CompileLogicStage {
     }
     /// Require producer-owned diagnostics shape-migration parity in validation fixtures.
     fn impl_version(&self) -> &str {
-        "compile-logic.v49-owl-datatype-definitions"
+        static VERSION: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+        VERSION.get_or_init(|| {
+            format!(
+                "compile-logic.v51-correspondence-evidence.{}",
+                gmeow_logic::reason::native_contract_hash()
+            )
+        })
     }
     fn input_files(&self, root: &Path) -> Result<Vec<PathBuf>, gmeow_errors::Diag> {
         // Explicit OPT, worked-example and counterexample selections are direct inputs.
@@ -648,7 +672,7 @@ impl Stage for CompileLogicStage {
 
         // The complete catalog supplies the source correspondences and their legs.
         // Execute and enforce their gates once, retaining the compiled evidence.
-        let (mut arts, merges, axes) = compile_source_projections(&theory, &program)?;
+        let (mut arts, merges, axes, source_laws) = compile_source_projections(&theory, &program)?;
         let authored_lift = arts.correspondence_gates.as_ref().map(liftability);
 
         // Correspondence carrier lane (F4): derive every supported put leg in the authored
@@ -680,8 +704,8 @@ impl Stage for CompileLogicStage {
             .map_err(|e| stage_err(format!("derive correspondence put legs: {e}")))?;
         // Discharge executable lens laws engine-adjacent and gate on the resulting
         // per-correspondence verdicts — the gates themselves stay execution-free.
-        let gate_verdicts = gmeow_logic::correspondence_exec::program_verdicts(&gated)?;
-        let gate_report = evaluate_gates(&gated, &[], &gate_verdicts);
+        let selected_laws = gmeow_logic::correspondence_exec::program_execution(&gated)?;
+        let gate_report = evaluate_gates(&gated, &[], &selected_laws.verdicts);
         assert_gates(&gate_report).map_err(|e| stage_err(format!("correspondence gate: {e}")))?;
         let lift = liftability(&gate_report);
         let selected_correspondence_count = gated.correspondences.len();
@@ -743,17 +767,54 @@ impl Stage for CompileLogicStage {
         arts.report_header.claimed_uplift_count = 0;
 
         let mut artifacts: BTreeMap<String, Vec<u8>> = BTreeMap::new();
-        // Use the original compiled catalog, not the OPT/example-augmented
-        // projection program. Retain refusals as evidence, not a weaker theory.
-        artifacts.insert(
-            gmeow_logic_compile::tptp::CANON_ADMISSION_CHANNEL.into(),
-            gmeow_logic_compile::tptp::CanonAdmissionPublication::from_compiled_source(&theory)
-                .to_bytes()?,
-        );
+        // Both publications borrow the original catalog, not the projection
+        // program. Release temporary native lowering before encoding the report.
+        let law_coverage = {
+            use gmeow_logic::reason::prepared_canon;
+            use gmeow_logic_compile::frontend::SourceSelection;
+            use gmeow_logic_compile::source_inventory::SourceInventory;
+            use gmeow_logic_compile::tptp;
+
+            let inventory =
+                SourceInventory::new(&theory, SourceSelection::all_classical_roots(&theory));
+            let coverage = gmeow_logic::correspondence_exec::coverage::inspect(&inventory)?;
+            let native = prepared_canon::PreparedCanonProof::encode(
+                &inventory,
+                gmeow_gts_profile::archive::MAX_PREPARED_CANON_BYTES,
+            )?;
+            let classical = tptp::CanonAdmissionPublication::from_complete_inventory(&inventory);
+            drop(inventory);
+            artifacts.insert(prepared_canon::CHANNEL.into(), native);
+            artifacts.insert(tptp::CANON_ADMISSION_CHANNEL.into(), classical.to_bytes()?);
+            coverage
+        };
         artifacts.insert(
             CORRESPONDENCE_PLANS_PATH.into(),
             physical_plans.report_json(),
         );
+        {
+            use purrdf_lex::json::{Object, record::ToJson};
+            let report = Object::new()
+                .with("schema", "gmeow-correspondence-law-evidence-v1")
+                .with("source_coverage", law_coverage)
+                .with(
+                    "shipped_program",
+                    physical_plans.report().program_digest.to_json(),
+                )
+                .with(
+                    "compositions",
+                    gmeow_logic_compile::projections::correspondence_gates::composition_evidence(
+                        &correspondence,
+                    )
+                    .map_err(|error| stage_err(format!("composition evidence: {error}")))?,
+                )
+                .with("source", source_laws.to_json())
+                .with("example", selected_laws.to_json());
+            artifacts.insert(
+                CORRESPONDENCE_LAWS_PATH.into(),
+                purrdf_lex::json::write_pretty(&report.into()).into_bytes(),
+            );
+        }
         let mut rchops21_projection_json = purrdf_lex::json::write_pretty(
             &purrdf_lex::json::record::ToJson::to_json(&rchops21_projection),
         )
@@ -1050,14 +1111,14 @@ fn build_logic_bundle(
     )?;
     let pinned = bundle.graph_digest(
         GRAPH_LOGIC,
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )?;
     bundle
         .pin_handle(
             GRAPH_LOGIC,
             PipelineHandle::CompiledLogic(Arc::new(publication)),
             pinned,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| stage_err(format!("pin Logic handle to <{GRAPH_LOGIC}>: {e}")))?;
     // The REAL typed RelationalCore handle (C8): the typed dialect, pinned to its
@@ -1065,14 +1126,14 @@ fn build_logic_bundle(
     // mismatch, so a handle that disagrees with its backing graph can never attach.
     let pinned_rc = bundle.graph_digest(
         GRAPH_RELATIONAL_CORE,
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )?;
     bundle
         .pin_handle(
             GRAPH_RELATIONAL_CORE,
             PipelineHandle::RelationalCore(Arc::new(relational_core)),
             pinned_rc,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             stage_err(format!(
@@ -1084,14 +1145,14 @@ fn build_logic_bundle(
     // a digest mismatch, so a handle that disagrees with its backing graph can never attach.
     let pinned_corr = bundle.graph_digest(
         GRAPH_CORRESPONDENCE,
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )?;
     bundle
         .pin_handle(
             GRAPH_CORRESPONDENCE,
             PipelineHandle::Correspondence(Arc::new(correspondence)),
             pinned_corr,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             stage_err(format!(

@@ -19,12 +19,15 @@ fn counterfactual_depth_refusal_does_not_build_an_unused_base_snapshot() {
                        :- assume(ex:p2(ex:s, ex:o2)).\n\
                        ?- ex:p(ex:s, Z).\n";
 
-    let (answers, status) = resolve_query(nquads, program, HORN_PROFILE, None, None, None).unwrap();
+    let (answers, status, model) =
+        resolve_query(nquads, program, HORN_PROFILE, None, None, None).unwrap();
+    assert!(model.is_none());
     assert!(answers.is_empty());
     assert_eq!(status, "incomplete");
 }
 
-/// Preserve complete response packets through the actual serializer without query execution.
+/// Preserve complete response packets, including variable collisions and a
+/// computed marginal whose denominator exceeds machine precision.
 #[test]
 fn query_json_preserves_complete_authored_response_packets() {
     use super::Answer;
@@ -37,52 +40,34 @@ fn query_json_preserves_complete_authored_response_packets() {
         ],
         probability,
     };
+    let (answers, status, model) = resolve_query(
+        "<https://ex/s> <https://ex/p> <https://ex/o> <http://world/base> .\n",
+        ":- prefix(ex, 'https://ex/').\n\
+         :- probability_model(full_independence).\n\
+         :- probability(ex:b(ex:s, ex:a), 0.25).\n\
+         :- probability(ex:b(ex:s, ex:b), 7e-80).\n\
+         ?- ex:b(ex:s, X).\n",
+        "https://blackcatinformatics.ca/logic/ProbabilisticProfile",
+        None,
+        None,
+        None,
+    )
+    .expect("query with finite exact masses");
+    assert!(model.is_none());
     let cases = [
         ("empty", Vec::new(), "completed é中😀"),
         (
             "collisions",
-            vec![
-                binding(None),
-                binding(Some(0.25)),
-                binding(Some(f64::NAN)),
-                Answer {
-                    vars: vec![],
-                    probability: Some(f64::INFINITY),
-                },
-                Answer {
-                    vars: vec![],
-                    probability: Some(f64::NEG_INFINITY),
-                },
-            ],
+            vec![binding(None), binding(answers[0].probability.clone())],
             "budget-exhausted",
         ),
-        (
-            "finite-weights",
-            [
-                0.0,
-                -0.0,
-                1.0,
-                -1.5,
-                1e-6,
-                1e-7,
-                1e16,
-                1e20,
-                5e-324,
-                f64::MAX,
-            ]
-            .into_iter()
-            .map(|probability| Answer {
-                vars: vec![("value".into(), "authored".into())],
-                probability: Some(probability),
-            })
-            .collect(),
-            "completed",
-        ),
+        ("exact-weights", answers, status.as_str()),
     ];
-    let references = include_str!("dev_logic/fixtures/query-json-v1.txt");
+    let references = include_str!("dev_logic/fixtures/query-json-v2.txt");
     assert_eq!(references.lines().count(), 3);
     for (name, answers, status) in cases {
-        let bytes = format!("{}\n", super::query_json(&answers, status).unwrap()).into_bytes();
+        let bytes =
+            format!("{}\n", super::query_json(&answers, status, None).unwrap()).into_bytes();
         let row = references
             .lines()
             .find(|row| row.split_whitespace().next() == Some(name))

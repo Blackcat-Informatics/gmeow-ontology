@@ -42,10 +42,11 @@ use gmeow_logic_compile::frontend::{
     SourceNode, default_source_statements,
 };
 use gmeow_logic_compile::ir::{LogicProgram, LogicRule};
-use purrdf::sparql::{NativeSparqlEngine, PreparedQuery, QueryOptions};
+use gmeow_select_rows::{SelectFoldError, fold_select_rows};
+use purrdf::sparql::{NativeSparqlEngine, PreparedQuery};
 use purrdf::{
-    NativeRdfFormat, RdfDataset, RdfDatasetBuilder, RdfQuad, RdfTerm, SparqlResult, TermRef,
-    TermValue, dataset_from_bytes,
+    NativeRdfFormat, RdfDataset, RdfDatasetBuilder, RdfQuad, RdfTerm, TermRef, TermValue,
+    dataset_from_bytes,
 };
 
 use gmeow_ns::GMEOW_NS;
@@ -429,35 +430,35 @@ impl MetaProgram {
         findings: &Arc<RdfDataset>,
     ) -> gmeow_errors::Result<MetaDerivation> {
         let mf = |message: String| gmeow_errors::Diag::of_kind(crate::error::MetaFold { message });
-        let result = self
-            .engine
-            .query_prepared(findings, &self.fact_query, &[], &QueryOptions::EMPTY)
-            .map_err(|error| mf(format!("diagnostic fact query: {error}")))?;
-        let SparqlResult::Solutions {
-            variables, rows, ..
-        } = result
-        else {
-            return Err(mf("diagnostic fact query must return solutions".to_owned()));
-        };
-        let column = |name: &str| {
-            variables
-                .iter()
-                .position(|variable| variable == name)
-                .ok_or_else(|| mf(format!("diagnostic fact query missing {name}")))
-        };
-        let (si, pi, oi) = (column("s")?, column("p")?, column("o")?);
-        let mut builder = RdfDatasetBuilder::new();
-        let mut fact_count = 0;
-        for row in &rows {
-            if let (Some(s), Some(p), Some(o)) = (
-                row[si].as_ref().and_then(iri_of),
-                row[pi].as_ref().and_then(iri_of),
-                row[oi].as_ref().and_then(iri_of),
-            ) {
-                push_world(&mut builder, &s, &p, &o)?;
-                fact_count += 1;
+        let (mut builder, fact_count) = fold_select_rows(
+            &self.engine,
+            findings,
+            &self.fact_query,
+            &[],
+            &["s", "p", "o"],
+            (RdfDatasetBuilder::new(), 0usize),
+            |(builder, fact_count), columns, cells| -> gmeow_errors::Result<()> {
+                let &[si, pi, oi] = columns.required() else {
+                    return Err(mf("diagnostic fact query lost a required column".to_owned()));
+                };
+                if let (Some(s), Some(p), Some(o)) = (
+                    cells[si].as_ref().and_then(iri_of),
+                    cells[pi].as_ref().and_then(iri_of),
+                    cells[oi].as_ref().and_then(iri_of),
+                ) {
+                    push_world(builder, &s, &p, &o)?;
+                    *fact_count += 1;
+                }
+                Ok(())
+            },
+        )
+        .map_err(|error| match error {
+            SelectFoldError::Step(diag) => diag,
+            SelectFoldError::MissingColumn(name) => {
+                mf(format!("diagnostic fact query missing {name}"))
             }
-        }
+            other => mf(format!("diagnostic fact query: {other}")),
+        })?;
         if fact_count == 0 {
             return Ok(MetaDerivation::default());
         }

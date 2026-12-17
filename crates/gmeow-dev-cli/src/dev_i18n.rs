@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 
 use gmeow_docs::i18n_compile;
 
-use crate::dev_common::{emit_report, fail, note, project_root};
+use gmeow_dev_support::dev_common::{emit_report, fail, note, project_root};
 
 /// `gmeow-dev i18n extract [--root --output-dir --lang --terms-only]`.
 pub fn extract(

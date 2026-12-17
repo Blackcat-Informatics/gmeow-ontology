@@ -41,7 +41,7 @@ use gmeow_validate::shape_oracle::{
 };
 use purrdf::{DatasetView, GraphMatch, RdfDataset, TermRef, TermValue, parse_dataset};
 
-use crate::dev_common::{fail, project_root};
+use gmeow_dev_support::dev_common::{fail, project_root};
 
 const SH_NODESHAPE: &str = "http://www.w3.org/ns/shacl#NodeShape";
 const SH_SPARQL: &str = "http://www.w3.org/ns/shacl#sparql";
@@ -583,18 +583,20 @@ impl OracleCtx {
             }
         }
         if record_ttl.is_empty() {
-            return Err(crate::error::clearance(format!(
+            return Err(gmeow_dev_support::error::clearance(format!(
                 "semantic clearance: no logic:formalizes <{iri}> record subject found on the \
                  projected constraint surfaces"
             )));
         }
-        let plan = semantic_witness_plan(legacy_ds, iri, read).map_err(crate::error::clearance)?;
+        let plan = semantic_witness_plan(legacy_ds, iri, read)
+            .map_err(gmeow_dev_support::error::clearance)?;
         let mut witnesses = plan.conforming;
         witnesses.extend(plan.residue);
         if include_covered {
             witnesses.extend(plan.covered);
         }
-        semantic_cross_check(&legacy_ttl, &record_ttl, &witnesses).map_err(crate::error::clearance)
+        semantic_cross_check(&legacy_ttl, &record_ttl, &witnesses)
+            .map_err(gmeow_dev_support::error::clearance)
     }
 
     /// Whether an exact `logic:formalizes <iri>` record on a projected constraint surface
@@ -2458,9 +2460,7 @@ fn subject_span(text: &str, local: &str) -> Option<(usize, usize)> {
 }
 
 /// The local name of a GMEOW/authored IRI (the part after the last `/` or `#`).
-fn local_name(iri: &str) -> &str {
-    iri.rsplit(['/', '#']).next().unwrap_or(iri)
-}
+use gmeow_ns::local_name;
 
 /// Splice the given `[start, end)` statement spans out of `text`, longest-offset-first (so
 /// earlier spans stay valid), consuming each block's trailing newline run up to one blank line

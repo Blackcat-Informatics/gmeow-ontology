@@ -20,7 +20,8 @@ use gmeow_errors::Finding;
 use gmeow_logic::math_expression::check_math_expression_findings;
 use gmeow_logic::reason::reason_all;
 use gmeow_logic::verify::{ReasonedGraphOutcome, materialize_reasoned_closure};
-use purrdf::{CanonHash, CompositeDatasetView, RdfDataset, RdfDatasetBuilder, RdfTerm, ViewLimits};
+use purrdf::rdfc12::CanonHash;
+use purrdf::{CompositeDatasetView, RdfDataset, RdfDatasetBuilder, RdfTerm, ViewLimits};
 
 use crate::cache::BuildIdentity;
 use crate::stages::parse_sources::SourceCatalog;
@@ -32,6 +33,7 @@ pub(super) const CHANNEL: &str = "pipeline/expression-substrate-observations.jso
 pub(super) const MATH: &str = "slices/grounding/math/module.ttl";
 pub(super) const REFERENCE: &str = "slices/grounding/math/examples/reference-ast-act.ttl";
 pub(super) const TWINS: &str = "slices/grounding/math/examples/alpha-equivalent-twins.ttl";
+pub(super) const SHARED_ORDER: &str = "slices/grounding/lang/examples/shared-inequality.ttl";
 pub(super) const CLOSED_FORMS: &str = "slices/grounding/math/examples/closed-form-functions.ttl";
 pub(super) const WRAPPER_CONTROL: &str = "expression-substrate/independent-wrapper-twins";
 pub(super) const OPERATOR_CONTROL: &str = "expression-substrate/operator-less-root";
@@ -83,7 +85,7 @@ pub(super) struct Reasoned {
 }
 
 pub(super) fn input_files(root: &Path) -> Vec<PathBuf> {
-    [REFERENCE, TWINS, CLOSED_FORMS]
+    [REFERENCE, TWINS, SHARED_ORDER, CLOSED_FORMS]
         .into_iter()
         .chain(std::iter::once(MATH))
         .map(|path| root.join(path))
@@ -114,10 +116,10 @@ pub(super) fn record(
         .dataset;
     let context_source_digest = catalog.document_digest(MATH)?.to_owned();
     let reasoning_context = expression_reasoning_context(math)?;
-    let reasoning_projection_digest = purrdf::try_flat_digest_view(
+    let reasoning_projection_digest = purrdf::rdfc12::try_flat_digest_view(
         reasoning_context.as_ref(),
         CanonHash::Sha256,
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map_err(fail)?
     .to_hex();
@@ -131,6 +133,7 @@ pub(super) fn record(
     for (path, profile, inline) in [
         (REFERENCE, Profile::Reference, None),
         (TWINS, Profile::Twins, None),
+        (SHARED_ORDER, Profile::Twins, None),
         (CLOSED_FORMS, Profile::MultiGraph, None),
         (WRAPPER_CONTROL, Profile::Control, Some(controls::TWINS)),
         (

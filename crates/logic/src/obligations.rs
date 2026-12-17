@@ -37,9 +37,10 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
+use gmeow_select_rows::{SelectFoldError, fold_select_rows};
 use purrdf::dataset_view::{DatasetView, GraphMatch};
 use purrdf::sparql::NativeSparqlEngine;
-use purrdf::{RdfDataset, SparqlEngine, SparqlRequest, SparqlResult, TermId, TermRef, TermValue};
+use purrdf::{RdfDataset, TermId, TermRef, TermValue};
 use purrdf_lex::json::record::ToJson;
 use sha2::{Digest, Sha256};
 
@@ -53,10 +54,12 @@ use crate::foundation;
 mod reachability;
 pub use reachability::{ProgramReachability, ReachabilityEvidence};
 mod assessment;
-pub(crate) use assessment::governance_statement;
 pub use assessment::{
     ObligationAssessment, ObligationDisposition, ObligationOutcome,
     assess_non_entailment_obligations,
+};
+pub(crate) use assessment::{
+    ObligationField, assess_selected_obligations, governance_statement, obligation_field,
 };
 
 /// Wrap a governance-obligation condition message as a typed diagnostic on the
@@ -124,41 +127,39 @@ fn select(
     sparql: &str,
 ) -> gmeow_errors::Result<Vec<BTreeMap<String, TermValue>>> {
     let engine = NativeSparqlEngine::new();
-    let result = engine
-        .query(
-            store,
-            SparqlRequest {
-                query: sparql,
-                base_iri: None,
-                substitutions: &[],
-            },
-        )
-        .map_err(|error| {
-            obligation_source_error("governance query evaluation failed".to_owned(), error)
-        })?;
-    let (variables, result_rows) = match result {
-        SparqlResult::Solutions {
-            variables, rows, ..
-        } => (variables, rows),
-        SparqlResult::Boolean(_) | SparqlResult::Graph(_) => {
-            return Err(obligation_err(
-                "governance query must be a SPARQL SELECT".to_owned(),
-            ));
-        }
-    };
-    let mut rows = Vec::new();
-    for sol in &result_rows {
-        let mut row = BTreeMap::new();
-        for (var, cell) in variables.iter().zip(sol.iter()) {
-            // Only bound variables enter the row, mirroring the prior oxigraph
-            // `QuerySolution::iter()` (it yields only bound (var, term) pairs).
-            if let Some(term) = cell {
-                row.insert(var.clone(), term.clone());
+    let prepared = engine.prepare_query(sparql, None).map_err(|error| {
+        obligation_source_error("governance query evaluation failed".to_owned(), error)
+    })?;
+    // Only bound variables enter the row, mirroring the prior oxigraph
+    // `QuerySolution::iter()` (it yields only bound (var, term) pairs).
+    fold_select_rows(
+        &engine,
+        store,
+        &prepared,
+        &[],
+        &[],
+        Vec::new(),
+        |rows, columns, cells| -> Result<(), std::convert::Infallible> {
+            let mut row = BTreeMap::new();
+            for (var, cell) in columns.names().iter().zip(cells) {
+                if let Some(term) = cell {
+                    row.insert(var.clone(), term.clone());
+                }
             }
+            rows.push(row);
+            Ok(())
+        },
+    )
+    .map_err(|error| match error {
+        SelectFoldError::Open(diagnostic) => obligation_source_error(
+            "governance query must be a SPARQL SELECT".to_owned(),
+            diagnostic,
+        ),
+        SelectFoldError::Traverse(error) => {
+            obligation_source_error("governance query evaluation failed".to_owned(), error)
         }
-        rows.push(row);
-    }
-    Ok(rows)
+        other => obligation_err(format!("governance query evaluation failed: {other}")),
+    })
 }
 
 /// The string value of a term: the IRI for an IRI term, the lexical value for a
@@ -219,68 +220,101 @@ fn governance_node(store: &RdfDataset, node: TermId) -> gmeow_errors::Result<Str
     }
 }
 
-/// Lift every declared obligation, rejecting malformed required fields rather
-/// than losing the declaration in an inner join or choosing its first value.
-fn parse_obligations(store: &Arc<RdfDataset>) -> gmeow_errors::Result<Vec<Obligation>> {
+fn forbidden_predicate(
+    store: &RdfDataset,
+    subject: TermId,
+    iri: &str,
+) -> gmeow_errors::Result<String> {
+    let mut values = governance_values(store, subject, "obligationForbiddenPredicate");
+    let forbidden = values.next().ok_or_else(|| {
+        obligation_err(format!(
+            "non-entailment obligation {iri} has no logic:obligationForbiddenPredicate"
+        ))
+    })?;
+    if values.next().is_some() {
+        return Err(obligation_err(format!(
+            "non-entailment obligation {iri} has multiple distinct \
+             logic:obligationForbiddenPredicate values"
+        )));
+    }
+    let forbidden_predicate = match store.resolve(forbidden) {
+        TermRef::Iri(predicate) => predicate.to_owned(),
+        TermRef::Literal {
+            lexical,
+            datatype,
+            language: None,
+            ..
+        } if matches!(
+            store.resolve(datatype),
+            TermRef::Iri("http://www.w3.org/2001/XMLSchema#anyURI")
+        ) && !lexical.is_empty() =>
+        {
+            lexical.to_owned()
+        }
+        _ => {
+            return Err(obligation_err(format!(
+                "non-entailment obligation {iri} requires a predicate IRI or xsd:anyURI value"
+            )));
+        }
+    };
+    let predicate = purrdf::iri::parse(&forbidden_predicate).map_err(|error| {
+        obligation_source_error(
+            format!("non-entailment obligation {iri} has an invalid forbidden predicate"),
+            error,
+        )
+        .with_location(Location {
+            logical: Some(iri.to_owned()),
+            ..Location::default()
+        })
+    })?;
+    if !predicate.has_scheme() {
+        return Err(obligation_err(format!(
+            "non-entailment obligation {iri} requires an absolute forbidden predicate IRI"
+        )));
+    }
+    Ok(forbidden_predicate)
+}
+
+fn discharge_conditions(
+    store: &RdfDataset,
+    subject: TermId,
+    iri: &str,
+) -> gmeow_errors::Result<BTreeSet<String>> {
+    let mut discharge_conditions = BTreeSet::new();
+    for condition in governance_values(store, subject, "obligationDischargeCondition") {
+        let TermRef::Iri(condition) = store.resolve(condition) else {
+            return Err(obligation_err(format!(
+                "non-entailment obligation {iri} has a non-IRI discharge condition"
+            )));
+        };
+        discharge_conditions.insert(condition.to_owned());
+    }
+    Ok(discharge_conditions)
+}
+
+/// Read every declaration and retain a known forbidden predicate when its
+/// discharge conditions are structurally invalid.
+fn parse_obligations(
+    store: &RdfDataset,
+    mut invalid: impl FnMut(String, Option<String>, Diag) -> gmeow_errors::Result<()>,
+) -> gmeow_errors::Result<Vec<Obligation>> {
     let mut obligations = Vec::new();
     for subject in governance_subjects(store, "NonEntailmentObligation") {
         let iri = governance_node(store, subject)?;
-        let mut values = governance_values(store, subject, "obligationForbiddenPredicate");
-        let forbidden = values.next().ok_or_else(|| {
-            obligation_err(format!(
-                "non-entailment obligation {iri} has no logic:obligationForbiddenPredicate"
-            ))
-        })?;
-        if values.next().is_some() {
-            return Err(obligation_err(format!(
-                "non-entailment obligation {iri} has multiple distinct \
-                 logic:obligationForbiddenPredicate values"
-            )));
-        }
-        let forbidden_predicate = match store.as_ref().resolve(forbidden) {
-            TermRef::Iri(predicate) => predicate.to_owned(),
-            TermRef::Literal {
-                lexical,
-                datatype,
-                language: None,
-                ..
-            } if matches!(
-                store.as_ref().resolve(datatype),
-                TermRef::Iri("http://www.w3.org/2001/XMLSchema#anyURI")
-            ) && !lexical.is_empty() =>
-            {
-                lexical.to_owned()
-            }
-            _ => {
-                return Err(obligation_err(format!(
-                    "non-entailment obligation {iri} requires a predicate IRI or xsd:anyURI value"
-                )));
+        let forbidden_predicate = match forbidden_predicate(store, subject, &iri) {
+            Ok(predicate) => predicate,
+            Err(error) => {
+                invalid(iri, None, error)?;
+                continue;
             }
         };
-        let predicate = purrdf::iri::parse(&forbidden_predicate).map_err(|error| {
-            obligation_source_error(
-                format!("non-entailment obligation {iri} has an invalid forbidden predicate"),
-                error,
-            )
-            .with_location(Location {
-                logical: Some(iri.clone()),
-                ..Location::default()
-            })
-        })?;
-        if !predicate.has_scheme() {
-            return Err(obligation_err(format!(
-                "non-entailment obligation {iri} requires an absolute forbidden predicate IRI"
-            )));
-        }
-        let mut discharge_conditions = BTreeSet::new();
-        for condition in governance_values(store, subject, "obligationDischargeCondition") {
-            let TermRef::Iri(condition) = store.as_ref().resolve(condition) else {
-                return Err(obligation_err(format!(
-                    "non-entailment obligation {iri} has a non-IRI discharge condition"
-                )));
-            };
-            discharge_conditions.insert(condition.to_owned());
-        }
+        let discharge_conditions = match discharge_conditions(store, subject, &iri) {
+            Ok(conditions) => conditions,
+            Err(error) => {
+                invalid(iri, Some(forbidden_predicate), error)?;
+                continue;
+            }
+        };
         obligations.push(Obligation {
             iri,
             forbidden_predicate,

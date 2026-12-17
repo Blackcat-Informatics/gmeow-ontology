@@ -46,7 +46,7 @@ fn compile_logic_upstream_for_missing_reason() -> StageProduct {
     let pinned = bundle
         .graph_digest(
             crate::stages::compile_logic::GRAPH_LOGIC,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     bundle
@@ -54,7 +54,7 @@ fn compile_logic_upstream_for_missing_reason() -> StageProduct {
             crate::stages::compile_logic::GRAPH_LOGIC,
             PipelineHandle::Logic(Arc::new(program)),
             pinned,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .expect("pin the Logic handle to graph/logic");
     StageProduct::from_bundle("stage-compile-logic", Arc::new(bundle))
@@ -95,19 +95,32 @@ fn reason_upstream_with_math_tower() -> StageProduct {
         }),
         "math:Integer subClassOf math:RealNumber must be genuinely DERIVED by the reasoner"
     );
-    let reasoning = gmeow_logic::result_rdf::project_reasoning_dataset(&reasoned.result)
-        .expect("project the native reasoning result");
+    let (reasoning, _borrowed_receipt) =
+        gmeow_logic::result_rdf::ResultProjection::reasoning_with_receipt(
+            &reasoned.result,
+            Some(reasoned.native_receipt.as_ref()),
+        )
+        .expect("reuse native publication")
+        .into_dataset()
+        .expect("project native reasoning result");
+    drop(_borrowed_receipt);
     let dataset = crate::stages::carrier::rooted_in_graph(&reasoning, GRAPH_REASONING)
         .expect("route the complete graph/reasoning projection");
     let mut bundle = crate::bundle::bundle_from_artifacts_over(
         dataset,
-        BTreeMap::new(),
+        BTreeMap::from([(
+            crate::stages::reason::NATIVE_RECEIPT_PATH.to_owned(),
+            reasoned
+                .native_receipt
+                .into_owned_bytes()
+                .expect("original publication owns its bytes"),
+        )]),
         purrdf::provenance::DatasetProvenance::new(),
     );
     let pinned = bundle
         .graph_digest(
             GRAPH_REASONING,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     bundle
@@ -115,7 +128,7 @@ fn reason_upstream_with_math_tower() -> StageProduct {
             GRAPH_REASONING,
             PipelineHandle::Reasoning(Arc::new(reasoned.result)),
             pinned,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .expect("pin the Reasoning handle to graph/reasoning");
     StageProduct::from_bundle("stage-reason", Arc::new(bundle)).expect("the stage carrier digests")
@@ -288,7 +301,7 @@ fn run_hard_fails_when_the_logic_handle_carries_zero_reasoning_programs() {
     let pinned = bundle
         .graph_digest(
             crate::stages::compile_logic::GRAPH_LOGIC,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     bundle
@@ -296,7 +309,7 @@ fn run_hard_fails_when_the_logic_handle_carries_zero_reasoning_programs() {
             crate::stages::compile_logic::GRAPH_LOGIC,
             PipelineHandle::Logic(Arc::new(program)),
             pinned,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .expect("pin the Logic handle to graph/logic");
     let mut upstream = BTreeMap::new();

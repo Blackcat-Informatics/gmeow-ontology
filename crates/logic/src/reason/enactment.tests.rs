@@ -3,13 +3,14 @@
 
 use super::{
     BANNED_DERIVED_HEADS, DERIVATION_IDENTIFIER, EvalTerm, RcViolationGap, VIOLATED_LAW,
-    compile_cached, compiled_law_report, is_banned_derived_head, reject_banned_heads,
+    compiled_law_report, is_banned_derived_head, reject_banned_heads,
 };
+use crate::physical::compile_cached;
 use std::collections::BTreeSet;
 
 const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
 
-/// The 44 enactment-kernel laws the gate MUST compile, by local name.
+/// The 51 enactment-kernel laws the gate MUST compile, by local name.
 ///
 /// Spelled out rather than counted, because the number alone would stay green if one
 /// law silently dropped out of the fragment and an unrelated one was added. This is the
@@ -23,11 +24,13 @@ const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
 /// lease double-claiming a held scope are different defects, and a corpus must be able
 /// to trip each alone — and because a single law cannot do both: the relational body
 /// needs the binding in its GUARD, which makes the missing-binding case fall outside it.
-const ENACTMENT_LAWS: [&str; 44] = [
+const ENACTMENT_LAWS: [&str; 51] = [
     "AdvisoryNeverAuthorityConstraint",
     "ApprovalCommitmentCompletenessConstraint",
     "ApprovalDigestBindsDispatchIntentConstraint",
     "ApprovalScopedToIntentEnactmentConstraint",
+    "ApprovalStateTransitionConstraint",
+    "AxisMoveNamesBothPositionsConstraint",
     "CapabilityGapProposalCompletenessConstraint",
     "CheckpointCarriesFoldedIdentityConstraint",
     "CheckpointRestoreIdentityConstraint",
@@ -43,8 +46,11 @@ const ENACTMENT_LAWS: [&str; 44] = [
     "ContinuationKindDisjointnessConstraint",
     "ContinuationRepeatExcludesReviseConstraint",
     "DispatchIntentCompletenessConstraint",
+    "EffectKnowledgeMonotonicityConstraint",
+    "EffectProtocolPositionTransitionConstraint",
     "EffectRecordsAreObservedNotDerivedConstraint",
     "EnactmentPinsPrescriptionAndSnapshotConstraint",
+    "EnactmentStateTransitionConstraint",
     "FrontierCarriesSaturationWitnessConstraint",
     "FrontierClosureRequiresSaturationConstraint",
     "IdempotencyContractCompletenessConstraint",
@@ -63,10 +69,12 @@ const ENACTMENT_LAWS: [&str; 44] = [
     "PrescriptionVersionIsContentAddressedConstraint",
     "ReceiptRequiresAttemptConstraint",
     "ReconciliationResultCarriesVerdictConstraint",
+    "RecurrenceStateTransitionConstraint",
     "RefinementEpisodeDeclaresSearchFragmentConstraint",
     "RefinementPinComesFromCandidateSetConstraint",
     "RestoreStaysWithinItsEnactmentConstraint",
     "RetryRequiresLicenceConstraint",
+    "StepStateTransitionConstraint",
     "UnknownOutcomeNamesItsAttemptConstraint",
 ];
 
@@ -77,7 +85,7 @@ const ENACTMENT_LAWS: [&str; 44] = [
 /// carries the extra join atoms is exactly the shape that falls out of the Horn+NAF
 /// fragment first, and losing one would restore the defect this census was rebuilt to
 /// end — a law whose IRI asserts a relation and whose body tests a field.
-const RELATIONAL_LAWS: [&str; 18] = [
+const RELATIONAL_LAWS: [&str; 19] = [
     "ApprovalDigestBindsDispatchIntentConstraint",
     "ApprovalScopedToIntentEnactmentConstraint",
     "CheckpointRestoreIdentityConstraint",
@@ -85,6 +93,7 @@ const RELATIONAL_LAWS: [&str; 18] = [
     "CompensationOutcomeReceiptIsNotTheForwardReceiptConstraint",
     "ContextAssemblyExclusionIsNotInclusionConstraint",
     "ContextAssemblyRecordsExclusionsConstraint",
+    "EffectKnowledgeMonotonicityConstraint",
     "FrontierClosureRequiresSaturationConstraint",
     "JournalChainIntegrityConstraint",
     "LeaseExclusivityConstraint",
@@ -494,4 +503,71 @@ fn an_ordinary_derivation_passes_the_guard() {
         reject_banned_heads(&rows).is_ok(),
         "the guard must not obstruct the derivations the kernel exists to produce"
     );
+}
+
+/// The marker contract: every law's finding is its own `(record, class, law)` tuple, so two
+/// laws condemning one record both surface (a shared failure class never collapses them),
+/// a satisfied law stays silent, and a `logic:violatedLaw` edge the data merely asserts is a
+/// claim about the world, never a finding. Protects the law-distinguishing head semantics
+/// through the single reasoning path.
+#[test]
+fn two_laws_condemning_one_record_are_two_findings_and_asserted_edges_are_not_findings() {
+    use crate::relational_core::ViolationLowering;
+    use crate::rule_ir::{EvalAtom, EvalRule};
+    const CLASS: &str = "urn:test:enactment:Violation";
+    const LAW_A: &str = "urn:test:enactment:law-a";
+    const LAW_B: &str = "urn:test:enactment:law-b";
+    let var = |name: &str| EvalTerm::Var(name.to_owned());
+    // `law` condemns a record that carries `urn:test:has` yet lacks `missing`.
+    let rule = |law: &str, missing: &str| {
+        let mut absent = EvalAtom::positive(var("?x"), missing, var("?y"));
+        absent.negated = true;
+        let mut rule = EvalRule::positive(
+            &format!("urn:test:enactment:rule:{law}"),
+            EvalAtom::positive(
+                var("?x"),
+                VIOLATED_LAW,
+                EvalTerm::ConstNamed(law.to_owned()),
+            ),
+            vec![
+                EvalAtom::positive(var("?x"), "urn:test:has", var("?y")),
+                absent,
+            ],
+        );
+        rule.constraint_tag = Some(law.to_owned());
+        rule
+    };
+    let laws = ViolationLowering {
+        rules: vec![
+            rule(LAW_A, "urn:test:missing-a"),
+            rule(LAW_B, "urn:test:missing-b"),
+        ],
+        support_rules: Vec::new(),
+        residue: Vec::new(),
+        failure_classes: [LAW_A, LAW_B]
+            .into_iter()
+            .map(|law| (law.to_owned(), CLASS.to_owned()))
+            .collect(),
+    };
+    let run = |ttl: &str| {
+        let source = purrdf::parse_dataset(ttl.as_bytes(), "text/turtle", None).expect("Turtle");
+        super::enactment_gate_markers_with_laws(&source, &[], &laws).expect("gate runs")
+    };
+    let violation = |subject: &str, law: &str| super::KernelViolation {
+        subject: subject.to_owned(),
+        failure_class: CLASS.to_owned(),
+        law: law.to_owned(),
+    };
+
+    let both = run("<urn:r> <urn:test:has> <urn:v> .");
+    assert_eq!(both, [violation("urn:r", LAW_A), violation("urn:r", LAW_B)]);
+
+    let one = run("<urn:r> <urn:test:has> <urn:v> ; <urn:test:missing-a> <urn:v> .");
+    assert_eq!(one, [violation("urn:r", LAW_B)]);
+
+    let asserted = run(&format!(
+        "<urn:s> <{VIOLATED_LAW}> <{LAW_A}> . <urn:r> <urn:test:has> <urn:v> ; \
+         <urn:test:missing-a> <urn:v> ; <urn:test:missing-b> <urn:v> ."
+    ));
+    assert!(asserted.is_empty(), "{asserted:?}");
 }

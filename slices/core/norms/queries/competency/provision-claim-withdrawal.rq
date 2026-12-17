@@ -1,0 +1,26 @@
+# Competency question: "Which interpretations did their holder withdraw, when, which provision
+# version did each read, and did a legal effect event end that version?"
+#
+# A withdrawal is the holder's own act with its own time; the assertedAt of the source that
+# reports it is a third time. The ending event of the version the
+# claim read is a separate legal effect event with its own material date, found only through
+# gmeow:versionEndedBy. A withdrawal of a reading of a version that no amendment or repeal ended
+# leaves the ending columns unbound: the withdrawal is not a change to the law. The withdrawn claim
+# stays a row with the version it read, so the historic basis remains queryable.
+
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+
+SELECT ?claim ?withdrawal ?withdrawnAt ?reportedAt ?version ?ended ?endedAt WHERE {
+    ?withdrawal a gmeow:InterpretationWithdrawal ;
+        gmeow:withdrawsClaim ?claim ;
+        gmeow:eventTime ?withdrawnAt ;
+        gmeow:withdrawalSource ?source .
+    ?source gmeow:assertedAt ?reportedAt .
+    ?claim gmeow:interpretsVersion ?version .
+    OPTIONAL {
+        ?version gmeow:versionEndedBy ?ended .
+        ?ended gmeow:effectKind ?kind ;
+            gmeow:eventTime ?endedAt .
+        FILTER(?kind IN (gmeow:effectAmendment, gmeow:effectRepeal))
+    }
+}

@@ -32,7 +32,7 @@ use purrdf::shapes::typescript::{
     emit_typescript,
 };
 
-use crate::node::{Stage, StageInput, StageOutput, StageProduct};
+use crate::node::{SERIALIZATION_BUFFER_RESOURCE, Stage, StageInput, StageOutput, StageProduct};
 
 /// The committed logical paths of the four schema artifacts owned by this stage.
 pub const LINKML_PATH: &str = "generated/schemas/gmeow.linkml.yaml";
@@ -131,17 +131,12 @@ fn graphql_config() -> Result<GraphqlConfig, gmeow_errors::Diag> {
 /// identifies which of the three projections (`linkml` / `typescript` /
 /// `graphql`) the ledger belongs to.
 fn report_losses(surface: &str, losses: &purrdf::LossLedger) {
-    let mut grouped: BTreeMap<(&str, &str), Vec<&str>> = BTreeMap::new();
+    let mut grouped: BTreeMap<(&str, &str), Vec<&purrdf::loss::LossSubject>> = BTreeMap::new();
     for loss in losses.entries() {
-        let subject = loss
-            .location
-            .as_deref()
-            .and_then(|location| location.subject.as_deref())
-            .unwrap_or("<unlocated>");
         grouped
             .entry((loss.code.as_ref(), loss.note.as_ref()))
             .or_default()
-            .push(subject);
+            .push(&loss.subject);
     }
     for ((construct, reason), mut shapes) in grouped {
         shapes.sort_unstable();
@@ -149,7 +144,7 @@ fn report_losses(surface: &str, losses: &purrdf::LossLedger) {
         let examples = shapes
             .iter()
             .take(5)
-            .copied()
+            .map(|subject| subject.text().unwrap_or_else(|| "<unlocated>".to_owned()))
             .collect::<Vec<_>>()
             .join(", ");
         let suffix = if shapes.len() > 5 {
@@ -300,7 +295,7 @@ fn sanitize_linkml_property_names(
                 // prefix keyed by the property's trailing local-name segment — safe
                 // whether `key` was an absolute IRI (`https://…#definition`), a CURIE
                 // under an unregistered prefix, or a bare non-identifier string.
-                let local = crate::stages::schema_ident::local_name(key);
+                let local = gmeow_ns::local_name(key);
                 format!("gmeow:{}", linkml_ncname_local(local))
             };
             while used.contains(&candidate) {
@@ -379,8 +374,11 @@ fn report_linkml_renames(renames: &[(String, String, String)]) {
 fn render_schemas(
     root: &Path,
     shapes: &purrdf::shapes::shapes::Shapes,
+    owl_projection: &[u8],
 ) -> Result<BTreeMap<String, Vec<u8>>, gmeow_errors::Diag> {
-    let compiled = crate::stages::schema_compile::enriched_compiled_schema(root, shapes)?;
+    let compiled =
+        crate::stages::schema_compile::enriched_compiled_schema(root, shapes, owl_projection)?
+            .compiled;
 
     // LinkML alone requires every slot local part to be an NCName; sanitize a
     // PRIVATE copy of the schema for it so TypeScript/GraphQL keep rendering the
@@ -396,6 +394,7 @@ fn render_schemas(
     report_linkml_renames(&renames);
     let linkml_schema_json = serde_json::to_string(&linkml_schema)
         .map_err(|e| schema_error(format!("serialize LinkML-sanitized compiled schema: {e}")))?;
+    drop(linkml_schema);
     let linkml_compiled = purrdf::shapes::json_schema::CompiledSchema {
         schema_json: linkml_schema_json,
         openapi_json: compiled.openapi_json.clone(),
@@ -404,6 +403,7 @@ fn render_schemas(
 
     let linkml_package = emit_linkml(&linkml_compiled, &linkml_config(prefixes)?)
         .map_err(|e| schema_error(format!("emit_linkml: {e}")))?;
+    drop(linkml_compiled);
     report_losses("linkml", &linkml_package.losses);
 
     let typescript_package = emit_typescript(&compiled, &typescript_config()?)
@@ -453,6 +453,7 @@ fn render_schemas(
 /// The `stage-export-schemas` export-leaf stage.
 pub struct SchemasStage {
     consumes: Vec<String>,
+    resources: Vec<String>,
 }
 
 impl SchemasStage {
@@ -463,6 +464,7 @@ impl SchemasStage {
     pub fn new() -> Self {
         Self {
             consumes: crate::stages::shape_union_fresh::producer_consumes(),
+            resources: vec![SERIALIZATION_BUFFER_RESOURCE.to_owned()],
         }
     }
 }
@@ -483,11 +485,14 @@ impl Stage for SchemasStage {
     fn consumes(&self) -> &[String] {
         &self.consumes
     }
+    fn resources(&self) -> &[String] {
+        &self.resources
+    }
     fn impl_version(&self) -> &str {
         // v4: cut over from the hand-rolled OWL→LinkML model (which read the composed
         // carrier dataset) to purrdf's native SHACL-derived LinkML/TypeScript/GraphQL
         // emitters over the SAME fresh shape union json-schema/pydantic compile.
-        "schemas.v4-purrdf"
+        "schemas.v6-authored-class-surface"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // The AUTHORED half of the shape union (`shapes/*.ttl` minus lints +
@@ -508,9 +513,9 @@ impl Stage for SchemasStage {
             self.id(),
             input.upstream,
         )?;
-        let (_store, shapes) =
-            crate::stages::shape_union_fresh::load_shapes_fresh(input.root, &fresh)?;
-        let artifacts = render_schemas(input.root, &shapes)?;
+        let (_, shapes) = crate::stages::shape_union_fresh::load_shapes_fresh(input.root, &fresh)?;
+        let owl = crate::stages::schema_compile::fresh_owl_projection(self.id(), input.upstream)?;
+        let artifacts = render_schemas(input.root, &shapes, owl)?;
         Ok(StageOutput::new(StageProduct::from_artifacts(
             self.id(),
             artifacts,

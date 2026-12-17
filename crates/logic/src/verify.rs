@@ -18,10 +18,8 @@
 use std::sync::Arc;
 
 use gmeow_errors::{Finding, Location, Report, Severity};
-use purrdf::sparql::{NativeSparqlEngine, PreparedQuery, QueryOptions};
-use purrdf::{
-    DatasetMut, MutableDataset, QuadValues, RdfDataset, RdfQuad, RdfTerm, SparqlResult, TermValue,
-};
+use purrdf::sparql::{NativeSparqlEngine, PreparedQuery};
+use purrdf::{DatasetMut, MutableDataset, QuadValues, RdfDataset, RdfQuad, RdfTerm, TermValue};
 
 use crate::math_expression::{MATH_ALPHA_EQUIVALENCE_CLASS, MATH_ALPHA_EQUIVALENCE_CLASS_TYPE};
 use crate::reason::dl::gaps_from_unsupported;
@@ -275,37 +273,9 @@ fn materialize_closure_base(
     edb: &RdfDataset,
     result: &ReasoningResult,
 ) -> gmeow_errors::Result<ClosureBaseOutcome> {
-    // 1. Flat asserted graph (default graph; literals + owl:members lists kept).
-    //    A no-GRAPH verify query then matches it, exactly like ROBOT's single
-    //    merged reasoned graph. The native flatten re-materializes the RDF 1.2
-    //    statement layer (rdf:reifies reifiers + annotations) into the default
-    //    graph, byte-for-byte the same set the oxigraph FlattenToDefaultGraph path
-    //    produced.
-    let mut store = MutableDataset::new(purrdf::RdfDatasetBuilder::new().freeze()?);
-    for quad in edb.flat_default_graph_quads() {
-        store.insert(quad).map_err(reasoned_insert_err)?;
-    }
-
-    // 2. Native EL/DL closure; layer the derived (non-EDB) edges on top, also in
-    //    the default graph. The native closure only materializes subsumption /
-    //    type / equivalent-class edges, which is what the inferred-edge verify
-    //    queries (class-in-two-disjoint-axes, class-without-stereotype) rely on.
-    // The DL coverage gaps are reconstructed from the shared model's
-    // unsupported-construct set via the one recipe `verdict_from_inferred` uses,
-    // so the verify findings stay byte-identical. The committed bundle is
-    // gap-zero, so this is empty on a healthy run.
+    // An incomplete native closure cannot support the verification queries.
+    // Report coverage gaps before allocating the asserted graph.
     let gaps = gaps_from_unsupported(result.preservation.unsupported_constructs.iter());
-
-    // 2a. Hard-fail on any DL coverage gap.
-    //
-    // A gap means the native reasoner could NOT genuinely decide the consequences
-    // of one or more OWL constructs present in the bundle: the reasoned closure is
-    // potentially INCOMPLETE for those constructs, so the negative-test queries
-    // below may produce false negatives. Defense-in-depth: surface each gap as an
-    // error Finding so `make verify` fails fast rather than silently passing an
-    // incomplete closure. The committed bundle is genuinely gap-zero, so this
-    // branch is dead on a healthy run — it fires only when a new undecided
-    // construct is introduced without being wired into the native handler first.
     if !gaps.is_empty() {
         let mut findings: Vec<Finding> = gaps
             .iter()
@@ -327,9 +297,6 @@ fn materialize_closure_base(
                 finding
             })
             .collect();
-        // Return early: the closure is incomplete, so running the verify queries
-        // against it would be misleading. The gap findings above are sufficient
-        // for the caller to diagnose and fix the coverage hole.
         findings.push(
             Finding::new(
                 Severity::Note,
@@ -343,6 +310,13 @@ fn materialize_closure_base(
             .with_tool("verify"),
         );
         return Ok(ClosureBaseOutcome::IncompleteClosure(findings));
+    }
+
+    // Queries without GRAPH evaluate against the default graph. Put the asserted
+    // rows, reifiers and annotations there before adding native derived edges.
+    let mut store = MutableDataset::new(purrdf::RdfDatasetBuilder::new().freeze()?);
+    for quad in edb.flat_default_graph_quads() {
+        store.insert(quad).map_err(reasoned_insert_err)?;
     }
 
     // The predicate IRIs of the DERIVED (non-EDB) edges — the finite-closure oracle
@@ -495,9 +469,9 @@ fn materialize_with_gates(
     // reasoned closure the verify queries below evaluate — the asserted EDB UNIONED with
     // the DL-derived edges layered into `store` just above (`derived_edges`), never the
     // raw pre-inference graph — so a dimension edge that is *derived* rather than
-    // asserted is gated too. The gate runs its own literal-preserving forward chase (the
-    // typed EDB fact stream drops the default-graph literal exponent cells the ℚ⁷
-    // dimension builtins read on demand), but over this reasoned input. Always-on (no
+    // asserted is gated too. The gate runs through the same program-driven forward path
+    // as every other reasoning entry, whose input keeps the default-graph literal
+    // exponent cells the ℚ⁷ dimension builtins read on demand. Always-on (no
     // flag); the marker is an ordinary `rdf:type` triple spliced into `store` before the
     // freeze below, so the `dimensional-inhomogeneity.rq` verify query (and every
     // obligation check below) renders it like any other row — never a Rust side-channel
@@ -646,55 +620,45 @@ fn verify_prepared(
     let mut violations = 0usize;
     for (name, query) in &prepared.queries {
         let stem = query_stem(name);
-        let result = prepared
-            .engine
-            .query_prepared(&reasoned, query, &[], &QueryOptions::EMPTY)
-            .map_err(|e| {
-                gmeow_errors::Diag::of_kind(crate::error::Verify {
-                    detail: format!("verify query {name} evaluation error: {e}"),
-                })
-            })?;
-
-        let (variables, result_rows) = match result {
-            SparqlResult::Solutions {
-                variables, rows, ..
-            } => (variables, rows),
-            SparqlResult::Boolean(_) | SparqlResult::Graph(_) => {
-                return Err(gmeow_errors::Diag::of_kind(crate::error::Verify {
-                    detail: format!(
-                        "verify query {name} must be a SPARQL SELECT (got ASK or \
-                         CONSTRUCT/DESCRIBE)"
-                    ),
-                }));
-            }
-        };
-
-        let mut rows: Vec<String> = Vec::new();
-        // The structured evidence-term citation surface: ONLY genuine
-        // `TermValue::Iri` bindings, never a literal's lexical form — so an
-        // agent-controlled overlay literal like `"see <urn:fake>"` can never be
-        // mistaken for a citation (unlike a text-scrape over the rendered
-        // `detail` string below, which cannot distinguish a bare IRI term from
-        // angle-bracket text inside a quoted literal).
-        let mut cited_iris: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
-        for sol in &result_rows {
-            let mut binding: Vec<String> = Vec::new();
-            for (var, cell) in variables.iter().zip(sol.iter()) {
-                // Unbound variables are omitted, mirroring the prior oxigraph
-                // `QuerySolution::iter()` which only yields bound (var, term) pairs.
-                if let Some(term) = cell {
-                    binding.push(format!("{}={}", var, term_display(term)));
-                    if let purrdf::TermValue::Iri(iri) = term {
-                        cited_iris.insert(iri.clone());
+        // Fold each row into the two things retained: its sorted binding string and the cited
+        // IRIs. The structured evidence-term citation surface is ONLY genuine `TermValue::Iri`
+        // bindings, never a literal's lexical form, so an agent-controlled overlay literal like
+        // `"see <urn:fake>"` can never be mistaken for a citation.
+        let (mut rows, cited_iris) = gmeow_select_rows::fold_select_rows(
+            &prepared.engine,
+            reasoned.as_ref(),
+            query,
+            &[],
+            &[],
+            (
+                Vec::<String>::new(),
+                std::collections::BTreeSet::<String>::new(),
+            ),
+            |(rows, cited_iris), columns, cells| -> Result<(), std::convert::Infallible> {
+                let mut binding: Vec<String> = Vec::new();
+                for (var, cell) in columns.names().iter().zip(cells.iter()) {
+                    // Unbound variables are omitted, mirroring the prior oxigraph
+                    // `QuerySolution::iter()` which only yields bound (var, term) pairs.
+                    if let Some(term) = cell {
+                        binding.push(format!("{}={}", var, term_display(term)));
+                        if let purrdf::TermValue::Iri(iri) = term {
+                            cited_iris.insert(iri.clone());
+                        }
                     }
                 }
-            }
-            // Sort the per-row bindings so the joined detail is independent of the
-            // query engine's variable-projection / iteration order — keeping the
-            // report content hash and the GTS feedback bundle byte-deterministic.
-            binding.sort();
-            rows.push(binding.join(", "));
-        }
+                // Sort the per-row bindings so the joined detail is independent of the
+                // query engine's variable-projection / iteration order, keeping the
+                // report content hash and the GTS feedback bundle byte-deterministic.
+                binding.sort();
+                rows.push(binding.join(", "));
+                Ok(())
+            },
+        )
+        .map_err(|e| {
+            gmeow_errors::Diag::of_kind(crate::error::Verify {
+                detail: format!("verify query {name} evaluation error: {e}"),
+            })
+        })?;
 
         if rows.is_empty() {
             continue;

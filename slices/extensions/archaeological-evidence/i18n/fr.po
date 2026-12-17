@@ -180,3 +180,19 @@ msgstr "Portée : cet enregistrement porte UNE seule obligation d'intégrité au
 msgctxt "https://blackcatinformatics.ca/gmeow/transliterationOfFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Scope: this record carries ONE integrity obligation about gmeow:transliterationOf and nothing else. It is not a definition of gmeow:transliterationOf (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."
 msgstr "Portée : cet enregistrement porte UNE seule obligation d'intégrité au sujet de gmeow:transliterationOf, et rien d'autre. Ce n'est pas une définition de gmeow:transliterationOf (celle-ci figure sur le terme lui-même), ni une forme, ni un second endroit où énoncer le sens du terme — retirez l'enregistrement plutôt que de l'élargir."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "archaeological-evidence"
+msgstr "preuves archéologiques"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Archaeological Evidence Module"
+msgstr "Module GMEOW Preuves archéologiques"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The archaeological-evidence slice of the GMEOW ontology (extension tier): GMEOW Archaeological Evidence Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « archaeological-evidence » de l’ontologie GMEOW (niveau extension) : Module GMEOW Preuves archéologiques. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/archaeological-evidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Archaeological Evidence Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Preuves archéologiques — classes, propriétés et individus du super-vocabulaire GMEOW."

@@ -10,8 +10,10 @@ use std::path::Path;
 
 use gmeow_cli_core::{DocsProjectionReport, reconcile_docs_projection_tree};
 
-use crate::dev_common::{emit_error, fail, fail_code, note, project_root, snapshot_bytes};
-use crate::error;
+use gmeow_dev_support::dev_common::{
+    emit_error, fail, fail_code, note, project_root, snapshot_bytes,
+};
+use gmeow_dev_support::error;
 
 /// Aggregate render and filesystem-reconciliation outcome for the complete
 /// external documentation fanout selected by `gmeow-dev sync`.
@@ -85,7 +87,7 @@ pub fn describe(term: &str, gts: Option<&Path>, lang: Option<&str>) -> i32 {
 /// A missing or unreadable committed bundle is a hard fail (no-optionality): the `Err`
 /// carries the console exit code the caller returns.
 fn playground_exec_from_bundle(root: &Path) -> Result<gmeow_docs::ExecutableDocsData, i32> {
-    let gts_path = root.join(crate::dev_common::GTS_SNAPSHOT_REL);
+    let gts_path = root.join(gmeow_dev_support::dev_common::GTS_SNAPSHOT_REL);
     let bytes = std::fs::read(&gts_path).map_err(|e| {
         fail(format!(
             "cannot read committed bundle {}: {e}",
@@ -255,10 +257,13 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
     // One model discovery and ONE site render feed both site destinations and
     // the snippets projection. The previous workflow rendered this same site
     // three times (`all` site, snippets, then ontology-docs).
-    let site = gmeow_docs::render_site_lang_exec(&model, &source_lang, &exec).files;
+    let site = gmeow_docs::render_site_lang_exec(&model, &source_lang, &exec)
+        .map_err(|error| fail(format!("cannot render site: {error:#}")))?
+        .files;
     let snippets =
         source_snippets(&site).map_err(|e| fail(format!("cannot render snippets: {e}")))?;
-    let mdbook = render_source_book(&model, &exec);
+    let mdbook = render_source_book(&model, &exec)
+        .map_err(|error| fail(format!("cannot render book: {error:#}")))?;
     let pdf = render_source_print(&root, &model)
         .map_err(|e| fail(format!("cannot render print docs: {e}")))?;
     let pydantic = gmeow_pipeline::stages::pydantic::render_models_python_package(&root)
@@ -276,7 +281,7 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
     // SAME committed-bundle carrier dataset the site's reasoned playground reads,
     // through the single production serializer authority
     // (`gmeow_pipeline::docs_distribution`) — never re-implemented here.
-    let gts_path = root.join(crate::dev_common::GTS_SNAPSHOT_REL);
+    let gts_path = root.join(gmeow_dev_support::dev_common::GTS_SNAPSHOT_REL);
     let gts_bytes = std::fs::read(&gts_path).map_err(|e| {
         fail(format!(
             "cannot read committed bundle {}: {e}",
@@ -598,8 +603,8 @@ fn pick_source_lang(
 fn render_source_book(
     model: &gmeow_docs::DocsModel,
     exec: &gmeow_docs::ExecutableDocsData,
-) -> BTreeMap<String, Vec<u8>> {
-    gmeow_docs::mdbook::render_book(model, exec).files
+) -> Result<BTreeMap<String, Vec<u8>>, gmeow_errors::Diag> {
+    Ok(gmeow_docs::mdbook::render_book(model, exec)?.files)
 }
 
 fn render_source_print(
@@ -761,16 +766,16 @@ pub fn temporal(
         query,
         &source_ttl,
         &bindings,
+        |_, row| {
+            let rendered: Vec<String> = row
+                .iter()
+                .map(|v| v.as_ref().map(|t| format!("{t:?}")).unwrap_or_default())
+                .collect();
+            println!("{}", rendered.join(" "));
+        },
     ) {
-        Ok(solutions) => {
-            for row in &solutions.rows {
-                let rendered: Vec<String> = row
-                    .iter()
-                    .map(|v| v.as_ref().map(|t| format!("{t:?}")).unwrap_or_default())
-                    .collect();
-                println!("{}", rendered.join(" "));
-            }
-            println!("{query}: {} row(s)", solutions.rows.len());
+        Ok(rows) => {
+            println!("{query}: {rows} row(s)");
             0
         }
         Err(e) => fail(format!("temporal query failed: {e}")),

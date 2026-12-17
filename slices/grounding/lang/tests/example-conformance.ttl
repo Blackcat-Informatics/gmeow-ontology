@@ -247,7 +247,12 @@ ex:ecGraphemeNoScript a gmeow:ExampleConformance ;
 ex:ecMeaningCatsChaseMice a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/conformance-fixtures/meaning-cats-chase-mice.ttl" ;
     gmeow:expectedOutcome gmeow:conforms ;
-    gmeow:conformanceRationale "Flagship 1: 'cats chase mice' denotes a logic:Formula through a compositional lowering (lang:composedBy / lang:composedFrom) with a per-stage logic:preservationKind, routed through a sense — satisfies every denotation gate and validates with no findings." .
+    gmeow:conformanceRationale "'Every cat chases a mouse' denotes a logic:Formula through a compositional lowering (lang:composedBy / lang:composedFrom) with a per-stage logic:preservationKind, routed through a sense — satisfies every denotation gate and validates with no findings." .
+
+ex:ecMeaningUniversalHorn a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/conformance-fixtures/meaning-universal-horn.ttl" ;
+    gmeow:expectedOutcome gmeow:conforms ;
+    gmeow:conformanceRationale "The universal reading has two antecedent memberships and an exact binary Horn conclusion." .
 
 ex:ecMeaningScopeAmbiguity a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/conformance-fixtures/meaning-scope-ambiguity.ttl" ;
@@ -308,6 +313,14 @@ ex:ecMeaningSurfaceDenotation a gmeow:ExampleConformance ;
     gmeow:expectedSourceShape lang:DenotationNonSurfaceConstraintProceduralConstraintShape ;
     gmeow:expectedSoleFinding true ;
     gmeow:conformanceRationale "The denotation's lang:denotedForm is a lang:SurfaceForm (the SPARQL constraint of lang:DenotationNonSurfaceShape), so validation MUST emit shacl.SPARQLConstraintComponent and NO other finding (lang:SurfaceLevelDenotation)." .
+
+ex:ecMeaningUnrelatedSense a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/meaning-unrelated-sense.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape lang:AmbiguousDenotationRoutingConstraintProceduralConstraintShape ;
+    gmeow:expectedSoleFinding true ;
+    gmeow:conformanceRationale "A sense of the object cannot resolve the two senses of the verb heading the clause." .
 
 ex:ecMeaningUnroutedAmbiguous a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/meaning-unrouted-ambiguous.ttl" ;
@@ -463,7 +476,7 @@ ex:ecComposedFormCodeSwitch a gmeow:ExampleConformance ;
 ex:ecProjectionOntolexLemonEmission a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/conformance-fixtures/projection-ontolex-lemon-emission.ttl" ;
     gmeow:expectedOutcome gmeow:conforms ;
-    gmeow:conformanceRationale "A well-formed lang:ProjectionEmission (the OntoLex-Lemon lowering of a lang:Lexeme) declares its lang:projectionTargetName and logic:preservationKind (logic:SoundUnderApproximation) and enumerates every flattened epistemic stratum as lang:unsupportedConstruct, so it satisfies lang:ProjectionEmissionDeclaredShape and validates with NO findings — the positive witness of the projection contract (declare what you preserve, enumerate what you drop)." .
+    gmeow:conformanceRationale "A well-formed lang:ProjectionEmission (the OntoLex-Lemon lowering of a lang:Lexeme) declares its lang:projectionTargetName and logic:preservationKind (logic:SoundUnderApproximation) and enumerates every flattened epistemic stratum as logic:unsupportedConstruct, so it satisfies lang:ProjectionEmissionDeclaredShape and validates with NO findings — the positive witness of the projection contract (declare what you preserve, enumerate what you drop)." .
 
 ex:ecProjectionMissingPreservationKind a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/projection-missing-preservation-kind.ttl" ;
@@ -526,7 +539,7 @@ ex:ecGmnEnvelopeComplete a gmeow:ExampleConformance ;
 ex:ecGmnCompactionHonest a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/conformance-fixtures/gmn-compaction-honest.ttl" ;
     gmeow:expectedOutcome gmeow:conforms ;
-    gmeow:conformanceRationale "An honest GMN-2 compaction — sources named through gmeow:gmnCompacts, holder named through gmeow:vantage, a logic:ValidationOnly / mnemomorphic-false correspondence, held honestly weak because GMN-2 compaction is a new claim about older claims, distinct from the GMN-0 -> GMN-1 crossing — plus the canonical GMN-1 lang:ProjectionEmission now mirroring gmeow:gmnCorrNormalToGmn's section/retraction judgment (logic:ExactPreservation, no lang:unsupportedConstruct entries, lang:roundTripHolds true); satisfies lang:GmnCompactionProvenanceShape, lang:GmnCompactionOverclaimShape, and lang:ProjectionEmissionDeclaredShape and validates with no findings." .
+    gmeow:conformanceRationale "An honest GMN-2 compaction — sources named through gmeow:gmnCompacts, holder named through gmeow:vantage, a logic:ValidationOnly / mnemomorphic-false correspondence, held honestly weak because GMN-2 compaction is a new claim about older claims, distinct from the GMN-0 -> GMN-1 crossing — plus the canonical GMN-1 lang:ProjectionEmission now mirroring gmeow:gmnCorrNormalToGmn's section/retraction judgment (logic:ExactPreservation, no logic:unsupportedConstruct entries, lang:roundTripHolds true); satisfies lang:GmnCompactionProvenanceShape, lang:GmnCompactionOverclaimShape, and lang:ProjectionEmissionDeclaredShape and validates with no findings." .
 
 ex:ecGmnMigrationAdditive a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/conformance-fixtures/gmn-migration-additive.ttl" ;

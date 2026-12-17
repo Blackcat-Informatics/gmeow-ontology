@@ -34,11 +34,13 @@ crate-type = ["rlib"]
 path = "src/lib.rs"
 
 [dependencies]
+bytes.workspace = true
 # The substrate's one lowercase-hex spelling for digests.
 purrdf-hash.workspace = true
 # The RDF 1.2 kernel: stages exchange an in-memory dataset / bundle and stamp
 # provenance through this crate; the content store backs the pipeline cache.
 purrdf.workspace = true
+purrdf-core.workspace = true
 gmeow-action-cache = { path = "../action-cache" }
 # The native, zero-dependency XSD value space: the snapshot carrier
 # canonicalizes typed-literal lexical forms (`415.0`→`415.0`, `0.90`→`0.9`,
@@ -70,6 +72,8 @@ gmeow-logic = { path = "../logic" }
 # The pure compiler surface (parse_logic_str + the RDF/text projections) the
 # transcode stage drives, split out of gmeow-logic.
 gmeow-logic-compile = { path = "../logic-compile" }
+# Row-at-a-time SELECT consumption through the native cursor.
+gmeow-select-rows = { path = "../select-rows" }
 # The transcode hub, extracted to a leaf so the MCP `convert` tool can reach it
 # without a pipeline dependency. Re-exported from lib.rs as `transcode` so every
 # existing `gmeow_pipeline::transcode::*` caller is unchanged. stages::yaml_ld's
@@ -127,9 +131,8 @@ gmeow-conformance = { path = "../conformance" }
 # (gmeow_docs::DocsModel::discover / to_gmeow_rdf / render_site) — no port.
 gmeow-docs = { path = "../docs" }
 # The `docs-print` crate renders the deterministic Typst source and compiles the
-# byte-reproducible print PDF, folded into the `docs-print` bundle blob alongside
-# the mdbook `docs-book` tree.
-docs-print = { path = "../docs-print" }
+# byte-reproducible print PDF. It is enabled only by the `print` feature.
+docs-print = { path = "../docs-print", optional = true }
 # The slice-quality advisor kernel, exposed as an MCP tool so agents can
 # measure → act → re-measure a slice's quality in one loop.
 gmeow-slice-quality = { path = "../slice-quality" }
@@ -144,6 +147,9 @@ gmeow-lang-bridge = { path = "../lang-bridge" }
 # The `lang:` form AST: the prose-lift corpus interns each distinct English literal as a
 # `lang:SurfaceForm` addressed by its material `SurfaceForm::surface_key`.
 gmeow-lang-form = { path = "../lang-form" }
+# Whole-language and leftmost-first observations for the lang regex example.
+regex.workspace = true
+regex-syntax.workspace = true
 # The `json_schema` export leaf compiles the SHACL shape union into JSON Schema +
 # OpenAPI natively (gmeow_shacl::shape_union::load_shapes + json_schema::compile),
 # replacing the Python LinkML JSON-Schema/OpenAPI generators.
@@ -153,23 +159,18 @@ gmeow-lang-form = { path = "../lang-form" }
 # petgraph directly — the one acyclicity authority lives in gmeow-logic.
 # Level-parallel scheduling: independent stages within a topological level run
 # concurrently; only Reason stages serialize under the process-wide ENGINE_LOCK.
-rayon = "1"
+rayon.workspace = true
 sha2.workspace = true
 # blake3 for the eval span verifier's current-content digest (mirrors the
 # Python `_current_digest`); the corpus digests pin the scored source version.
 serde.workspace = true
 # Stage products use compact binary encoding in the content-addressed cache; JSON
 # remains the deterministic human-readable cache index and several export formats.
-bincode = "1.3"
+bincode.workspace = true
 serde_json.workspace = true
 # The tracked term-changelog authority is bound to an ordered ontology release
 # identity; arbitrary same-release boundary rewrites are rejected.
 semver.workspace = true
-# Reclaim glibc arena slack at each stage completion and at the reasoning stage's
-# handoffs, read the allocator totals of each memory record, and support selected
-# all-arena observations. Non-glibc targets retain ordinary drop behavior for
-# reclamation and report no totals; selecting unsupported observations fails.
-libc.workspace = true
 # The release-as-evidence fold and the medium audit read GTS frames and the snapshot's
 # blob `pub` metadata maps as the substrate's CBOR `Value` the gts_compose author wrote.
 purrdf-lex.workspace = true
@@ -180,7 +181,7 @@ ciborium.workspace = true
 # `allow_network=true` leg fetches a canonical target source document and filters it to the
 # minimal structural axiom subset. The on-gate path uses `allow_network=false` (snapshots /
 # fixtures only), so this is never on the gate. Same pin as the slice crate's fetcher.
-ureq = "3"
+ureq.workspace = true
 # Self-cleaning system temp dirs for the consumer runtime path (works from a
 # read-only install) — used by the cache, source-load, and validation lanes.
 # Same pin as the test-side tempdir usage.
@@ -192,6 +193,14 @@ tempfile.workspace = true
 # `init_tracing`) is installed and the level is enabled.
 tracing.workspace = true
 
+[features]
+# The print documentation path: the Typst-rendered print PDF and the `docs_measure`
+# module that measures it. On by default, so every ordinary build of this crate
+# compiles the print format. A consumer that does not need it opts out with
+# `default-features = false`.
+default = ["print"]
+print = ["dep:docs-print"]
+
 [build-dependencies]
 gmeow-build-inputs = { path = "../build-inputs" }
 # Hash the pipeline library's exact local implementation closure into
@@ -201,7 +210,7 @@ gmeow-build-inputs = { path = "../build-inputs" }
 # Deterministic Ed25519 key material for the signed release-fold tests: the substrate's key type.
 purrdf-ed25519.workspace = true
 # Independent confusable-glyph audit over producer-selected source observations.
-unicode-security = "0.1.2"
+unicode-security.workspace = true
 # Dedicated integration-test allocation accounting for the GTS sink's stratum
 # canonicalization. The single-test binary installs the allocator; the pipeline
 # library and shipped CLIs do not.
@@ -220,4 +229,14 @@ gmeow-music = { path = "../music" }
 insta = { workspace = true, features = ["json"] }
 # Determinism tests for the YAML-LD-star / JSON-LD-star emitter vary hash-map
 # seeds to prove that output order is independent of input collection order.
-ahash = "0.8"
+ahash.workspace = true
+
+# The producer allocator's totals (every memory record), its purge of free pages at each
+# stage completion and at the reasoning stage's handoffs, and its selected statistics
+# observations. The allocator is installed by the producer binary; a binary that does not
+# install it reports no totals and purges nothing. Other targets, the WASM consumers
+# included, have no such allocator.
+[target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
+tikv-jemallocator.workspace = true
+tikv-jemalloc-ctl.workspace = true
+tikv-jemalloc-sys.workspace = true

@@ -224,10 +224,13 @@ fn ontology_with_native_fixture(fixture: &RdfDataset) -> Arc<RdfDataset> {
 }
 
 /// Validate an already-produced native fixture with the same complete shape set.
-pub fn validate_native_with_ontology(fixture: &RdfDataset) -> ValidationReport {
+pub fn validate_native_with_ontology(
+    fixture: &RdfDataset,
+    focus: impl Fn(&Term) -> bool + Sync,
+) -> ValidationReport {
     refuse_nested_statements(fixture);
     let dataset = ontology_with_native_fixture(fixture);
-    validate_dataset_sharded(&dataset, whole_shapes())
+    validate_dataset_sharded_focus(&dataset, whole_shapes(), focus)
 }
 
 /// Validate a dataset against a shape corpus with the FOCUS NODES sharded across
@@ -1022,7 +1025,7 @@ impl GraphStore {
         self.slice_ds.get_or_init(|| {
             let canonical = canonical_flat_nquads(
                 &self.ds,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
             )
             .unwrap_or_else(|e| panic!("canonical slice n-quads failed: {e}"));
             SliceDataset::parse(
@@ -1240,7 +1243,7 @@ pub fn run_registered_conformance_contracts(lane: ConformanceLane) {
     if filter.is_none() {
         assert_eq!(
             contracts.len(),
-            519,
+            520,
             "the complete consolidated inventory retains every registered contract function"
         );
         assert_eq!(
@@ -1248,7 +1251,7 @@ pub fn run_registered_conformance_contracts(lane: ConformanceLane) {
                 .iter()
                 .map(|contract| contract.logical_cases)
                 .sum::<usize>(),
-            708,
+            709,
             "the complete consolidated inventory retains every ordinary and parameterized case"
         );
     }

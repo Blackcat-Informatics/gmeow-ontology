@@ -344,7 +344,9 @@ fn wording_is_not_a_crate_layering_witness_identity() {
     );
     let projection = to_diagnostics_report(&report);
     assert_eq!(projection.findings.len(), 1);
-    let text = serde_json::to_string(&projection).unwrap();
+    let text = projection
+        .to_json()
+        .expect("the canonical report JSON encodes");
     assert!(text.contains("dependency missing"));
     assert!(text.contains("the same dependency is absent"));
 }

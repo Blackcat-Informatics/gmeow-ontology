@@ -768,11 +768,11 @@ fn run_check(jobs: usize, timings_json: Option<&Path>) -> ExitCode {
             if success {
                 passed.insert(name);
                 timings.insert(name, ("passed", elapsed_ms));
-                eprintln!("xtask: PASS {name}");
+                eprintln!("xtask: PASS {name} in {elapsed_ms} ms");
             } else {
                 failed.insert(name);
                 timings.insert(name, ("failed", elapsed_ms));
-                eprintln!("xtask: FAIL {name}");
+                eprintln!("xtask: FAIL {name} after {elapsed_ms} ms");
             }
         }
         if !running.is_empty() {

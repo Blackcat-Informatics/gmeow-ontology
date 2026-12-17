@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/math/statistics/pvalue-tri-slice#>
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX lang: <https://blackcatinformatics.ca/lang/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+PREFIX math: <https://blackcatinformatics.ca/math/>
+
+ASK {
+  ex:pvalueSurface a lang:SurfaceForm ;
+      lang:surfaceText "the p-value was 0.03" ; lang:realizes ?sentence .
+  ?sentence a lang:ComposedForm .
+  ?act a lang:CommunicativeAct ; lang:performedOn ?sentence ;
+      lang:communicativeForce lang:assertForce .
+  ?reading a lang:Denotation ; lang:denotedForm ?sentence ;
+      lang:denotationContext ex:samplingReportContext ;
+      lang:denotationKind lang:denotesLogicFormula ; lang:denotationTarget ?formula .
+  ?formula a logic:Formula ; logic:relation ex:pValueMagnitudeOfRelation ;
+      logic:argument ?first, ?second .
+  ?first logic:termIndex 0 ; logic:termIri ?result .
+  ?second logic:termIndex 1 ; logic:termIri ?magnitude .
+  ?result a math:PValue ; math:testStatistic ?statistic ;
+      math:nullHypothesis ?null ; math:nullDistribution ?distribution ;
+      math:alternativeSidedness math:twoSidedAlternative ;
+      math:pValue ?magnitude ; gmeow:wasGeneratedBy ?run .
+  ?distribution a math:SamplingDistribution ;
+      math:distributionFamily ?family ; math:distributionParameterization ?parameters .
+  ?magnitude a math:ProbabilityValue, math:RationalValue ;
+      math:numerator 3 ; math:denominator 100 ; math:hasDimension math:dimensionless ;
+      gmeow:hasReferenceFrame ?frame .
+  ?frame a gmeow:ReferenceFrame .
+  ?run a math:InferenceRun ; gmeow:used ?data .
+  ?data a math:DatasetMatrix .
+  ?observation a gmeow:Observation ; gmeow:vantage ?standpoint ;
+      gmeow:observedFeature ?result ; gmeow:observationResult ?result ;
+      gmeow:wasGeneratedBy ?run .
+  ?standpoint a gmeow:Standpoint .
+  FILTER NOT EXISTS { ?run math:fittedToData ?dataset }
+  FILTER NOT EXISTS { ?second logic:termIri ?other FILTER (?other != ?magnitude) }
+  FILTER NOT EXISTS { ?sentence lang:formSlot/lang:slotForm ?word
+    FILTER NOT EXISTS { ?word lang:lexemeOf ?lexeme ; lang:inflectionOf ?lexeme } }
+}

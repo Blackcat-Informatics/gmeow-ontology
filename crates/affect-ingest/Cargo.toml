@@ -23,4 +23,5 @@ purrdf.workspace = true
 # closeMatch loader reuse — same reader the affect crate reads its geometry with.
 gmeow-math = { path = "../math" }
 gmeow-errors = { path = "../errors" }
+gmeow-ns = { path = "../ns" }
 purrdf-lex.workspace = true

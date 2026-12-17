@@ -18,7 +18,7 @@ impl ProjectionBindingProgram {
     /// # Errors
     /// Returns the sink's original failure without reporting partial success.
     pub(crate) fn write_cbor<W: Write + ?Sized>(&self, out: &mut W) -> io::Result<()> {
-        head::write_head(out, head::MAP, 10)?;
+        head::write_head(out, head::MAP, 11)?;
         head::write_text(out, "id")?;
         head::write_text(out, &self.id)?;
         head::write_text(out, "correspondence")?;
@@ -43,6 +43,11 @@ impl ProjectionBindingProgram {
         head::write_text(out, "lossy_drops")?;
         head::write_head(out, head::ARRAY, self.lossy_drops.len() as u64)?;
         for value in &self.lossy_drops {
+            head::write_text(out, value)?;
+        }
+        head::write_text(out, "lowering_residue")?;
+        head::write_head(out, head::ARRAY, self.lowering_residue.len() as u64)?;
+        for value in &self.lowering_residue {
             head::write_text(out, value)?;
         }
         Ok(())

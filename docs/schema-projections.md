@@ -18,14 +18,10 @@
 > Update: `make check-sync SYNC_MODE=update`.
 > CI gate: `make check-sync SYNC_MODE=check`, using the authenticated producer.
 
-GMEOW's canonical **logic:** ontology projects an OWL 2 DL view and **SHACL** shapes
-*derived* from the EL-safe cardinality/class/datatype/node-kind/value-set axioms
-authored in each slice's `module.ttl` (never hand-authored — see
-[`docs/MIGRATING-SHAPES-TO-LOGIC.md`](./MIGRATING-SHAPES-TO-LOGIC.md)). SHACL is a
-*constraint* language that validates the well-formedness of instance data, and
-because every developer schema surface below is compiled from that SAME SHACL shape
-union, every one of them is a **closed-world structural** contract: `required`,
-`enum`, `pattern`, cardinality, and ranges are all real, not stubs.
+The [validation contract](../slices/grounding/logic/design/LOGIC-VALIDATION.md)
+defines how slice axioms and closure declarations produce shape constraints.
+For authoring steps see [shape migration](MIGRATING-SHAPES-TO-LOGIC.md).
+A field becomes required only when the compiled constraints require it.
 
 This document inventories all six generated artifacts and exactly what each one's
 own target-language emitter loses (and why) once it renders the shared compiled
@@ -33,7 +29,7 @@ schema.
 
 ---
 
-## 1. The shared compiled schema
+## The shared compiled schema
 
 Every developer schema surface compiles through ONE builder,
 [`crate::stages::schema_compile::enriched_compiled_schema`]
@@ -102,19 +98,16 @@ loss below is dropped ONCE, at this shared compile step, so it is never re-lost
 independently by each of the six downstream renderers. `purrdf::shapes::json_schema::compile`
 records each drop as a `LossRecord` and annotates the affected schema with a `$comment`:
 
-* **`sh:sparql` (SHACL-AF) constraints** have no JSON Schema equivalent and are **DROPPED**.
+* **`sh:sparql` constraints** have no JSON Schema equivalent and are **DROPPED**.
   A JSON Schema cannot run a SPARQL query, so these node- and property-level constraints are
   omitted (and logged). This is the analogue of the ShEx/SPARQL loss: structural well-formedness
   is preserved, but arbitrary SPARQL-expressed business rules are not.
-* **External (non-gmeow) class references** degrade to a permissive node reference / string.
-  A `gmeow:` class with no NodeShape likewise degrades to a node reference (no `$def` is emitted).
-* **OWL constructs never expressible in SHACL to begin with** — intersection/union
-  restrictions, `owl:inverseOf`, RDF 1.2 reification/standpoint metadata, the four-clocks
-  temporal model — are not carried by the SHACL shape union in the first place, so no
-  compiled `$defs` (JSON Schema, LinkML, TypeScript, GraphQL, or Pydantic) ever sees them.
-  They remain canonical only at the OWL/RDF-1.2 layer (`ontology/modules/`,
-  `dsl/statements/`, `statements/gmeow.rdf12.ttl`); consult that layer, or the reasoned
-  OWL, for logical completeness.
+* **Class references** can lose detail when a target can only carry a
+  node identifier. See the ontology-complete mode below for open carriers.
+* **Inference and context** require separate treatment. The schema does
+  not compute logical consequences or reconstruct the statement's standpoint.
+  Use the [logic design](../slices/grounding/logic/docs.md) and
+  [standpoint contract](../slices/core/standpoint/docs.md) to interpret them.
 
 Because it validates structure but is **not an entailment relation**, the projection is ledgered
 `logic:ValidationOnly` — see
@@ -127,7 +120,7 @@ entry `ex:shaclJsonSchemaReport`.
 
 `gmeow.linkml.yaml`, `gmeow.ts`, `gmeow.graphql` (+ `gmeow.graphql.name-map.json`), and
 the `gmeow_models/` Pydantic v2 package are ALL rendered from the shared
-[`CompiledSchema`](#1-the-shared-compiled-schema) above by `purrdf::shapes::linkml`,
+[`CompiledSchema`](#the-shared-compiled-schema) above by `purrdf::shapes::linkml`,
 `purrdf::shapes::typescript`, `purrdf::shapes::graphql`, and `purrdf::shapes::pydantic`
 respectively — filesystem-free, deterministic emitters that consume the compiled
 `$defs` and return an in-memory artifact package. None of them reads the OWL ontology
@@ -221,24 +214,35 @@ Python import/schema lane remains a separate acceptance requirement.
 
 ---
 
-## 3. What changed from the former OWL → LinkML model
+## 3. Ontology coverage
 
-Before this cutover, JSON Schema/OpenAPI were already SHACL-native, but LinkML,
-TypeScript, and GraphQL were a **separate** hand-rolled projection that read the
-composed OWL/RDF carrier dataset directly (`rdfs:subClassOf`, `owl:ObjectProperty`,
-`rdfs:domain`/`rdfs:range`, …) and Pydantic was rendered *from that LinkML schema*.
-That path is open-world by construction — OWL's absence-of-a-triple is not
-negation — so it could never mark a slot `required`, dropped every OWL restriction
-(intersection/cardinality), `owl:inverseOf`, and the RDF 1.2 reification/standpoint
-layer, and collapsed multiple `rdfs:domain`/`rdfs:range` values to "keep the first,
-warn about the rest."
+ Every developer schema is compiled in
+`SchemaSurfaceMode::OntologyComplete` from the SHACL shape union and the run's OWL 2 DL
+projection. Properties that an active SHACL property shape declares keep their shape
+constraints. A property that the ontology declares only through OWL or RDFS axioms (for
+example the email slice's `gmeow:resentDate` and `gmeow:resentMessageId`) is also
+surfaced, as an optional field typed from its effective domain and range. No
+closed-world constraint is invented for such a property: it is never required, and
+only forward functionality makes it scalar. An ontology class with no SHACL target
+class receives an open carrier definition, and the Pydantic package routes every
+carrier class to its owning slice module or refuses to build. PurRDF's coverage
+manifest accounts for every ontology property, including those excluded by namespace,
+domain or an authoritative closed shape, and the stages report it under the
+`schema_coverage` tracing target.
 
-None of that applies anymore. All four target-language surfaces (§2) compile from
-the closed-world SHACL-derived `CompiledSchema` (§1), directly, in parallel — never
-through each other, and never by re-reading the OWL ontology. `required` is real
-everywhere; the losses in §2 are purely target-language expressiveness gaps (a
-TypeScript type alias can't carry `pattern`; a GraphQL identifier can't carry `-`),
-not open-world-vs-closed-world gaps.
+The schema input preserves authored property declarations and signatures,
+including domains and ranges expressed in RDFS. It restores the blank nodes of
+referenced anonymous OWL expressions so the emitter can read their structure.
+Detached expressions use private names, which preserves their property
+declarations. The published OWL projection keeps its original identifiers.
+
+Schema export and reasoning share the carrier serialization buffer resource.
+Reasoning materializes a canonical EDB and closure. Within one pipeline run,
+the scheduler reserves the buffer until the stage product is published.
+
+Pydantic obtains documentation for manifest classes from the authored
+[slice manifest vocabulary](../slices/vocabulary.ttl). The classes carry their
+vocabulary source identity in the shared schema module.
 
 ---
 
@@ -251,7 +255,7 @@ not open-world-vs-closed-world gaps.
 | **LinkML** | Single file | A compacted-CURIE property whose local part is not a valid NCName is renamed for this surface only (§2.1); the rename is logged. |
 | **TypeScript** | Single `.d.ts` | Assertions with no structural type-system equivalent (`pattern`, numeric bounds, `format`) are recorded on the loss ledger, not enforced by the type. |
 | **GraphQL** | SDL + `name-map.json` | Identifier-illegal source names (e.g. `signatureSchemeBLS12-381`) are renamed for the SDL; the shipped `name-map.json` carries the canonical original ↔ GraphQL-identifier mapping. |
-| **Pydantic** | `gmeow_models/` — slice modules, `schema_helpers.py`, `_base.py`, `__init__.py`, `py.typed`, `__about__.py`, `README.md` | Ontology metadata and documentation are joined to the shared compiled schema. Generated schema helpers carry no invented ontology identity. The ontology's version stamps `__about__.py`. Rust structural checks do not establish live Python import or runtime conformance. |
+| **Pydantic** | `gmeow_models/` — slice modules, `schema_helpers.py`, `_base.py`, `__init__.py`, `py.typed`, `__about__.py`, `README.md` | Ontology metadata and documentation are joined to the shared compiled schema. Generated schema helpers carry no invented ontology identity. The ontology's version stamps `__about__.py`. Rust structural checks do not establish live Python import; `make maint-pydantic-conformance` is the off-gate check that does. |
 
 ---
 

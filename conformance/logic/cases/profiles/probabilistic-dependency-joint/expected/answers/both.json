@@ -2,7 +2,10 @@
   "bindings": [
     {
       "X": "<https://example.org/profiles/probabilistic-dependency-joint/on>",
-      "probability": 0.5
+      "probability": {
+        "denominator": "2",
+        "numerator": "1"
+      }
     }
   ],
   "preservation": {

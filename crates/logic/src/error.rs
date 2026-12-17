@@ -11,7 +11,7 @@
 //! carrier node, an ill-formed query program, an engine that refuses, or a
 //! derivation precondition that does not hold must surface as a typed diagnostic
 //! rather than a bare string. Each defect is a
-//! [`DiagKind`](gmeow_errors::DiagKind) declared through the shared diagnostic
+//! [`gmeow_errors::DiagKind`] declared through the shared diagnostic
 //! macros under the `logic.*` code
 //! namespace, so the reasoning core reports on the shared substrate.
 //!
@@ -76,6 +76,34 @@ gmeow_errors::impl_diag_kind! {
     BuiltinRefusal;
     code = "logic.builtin-refusal";
     grade = logic_grade!();
+}
+
+define_diag_kind! {
+    native_cause;
+    /// A caller's embedded-canon proof request is outside the native request profile.
+    pub struct CanonProofRequest { detail: String }
+    code = "logic.canon-proof-request";
+    grade = logic_grade!();
+    message = "{}", detail;
+    failure_class = "https://blackcatinformatics.ca/logic/CanonProofRequestRefusal";
+}
+
+define_diag_kind! {
+    /// A unit-price multiplication used a different counted asset or count frame.
+    pub struct UnitPriceUnitMismatch { price: String, quantity: String, detail: String }
+    code = "logic.finance.unit-price-unit-mismatch";
+    grade = logic_grade!();
+    message = "unit price {} and counted quantity {} have incompatible units: {}", price, quantity, detail;
+    failure_class = "https://blackcatinformatics.ca/gmeow/UnitPriceUnitMismatch";
+}
+
+define_diag_kind! {
+    /// A unit-price multiplication requested a currency other than its numerator frame.
+    pub struct UnitPriceCurrencyMismatch { price: String, quoted: String, requested: String }
+    code = "logic.finance.unit-price-currency-mismatch";
+    grade = logic_grade!();
+    message = "unit price {} uses currency frame {}, but the calculation requests {}", price, quoted, requested;
+    failure_class = "https://blackcatinformatics.ca/gmeow/UnitPriceCurrencyMismatch";
 }
 
 define_diag_kind! {
@@ -433,7 +461,7 @@ define_diag_kind! {
 }
 
 /// The complete reasoning-core diagnostic-code catalog, in registration order.
-/// Every [`DiagKind`](gmeow_errors::DiagKind) minted in the crate appears here
+/// Every [`gmeow_errors::DiagKind`] minted in the crate appears here
 /// exactly once — [`register_all`] seeds them and the collision test proves the
 /// code strings are distinct.
 pub const LOGIC_DIAG_CODES: &[&str] = &[
@@ -441,6 +469,7 @@ pub const LOGIC_DIAG_CODES: &[&str] = &[
     Ir::CODE,
     Query::CODE,
     Reason::CODE,
+    CanonProofRequest::CODE,
     NativeRefusal::CODE,
     DlService::CODE,
     NativeBuiltin::CODE,
@@ -476,6 +505,7 @@ pub fn register_all() -> Vec<Code> {
         Ir::register(),
         Query::register(),
         Reason::register(),
+        CanonProofRequest::register(),
         NativeRefusal::register(),
         DlService::register(),
         NativeBuiltin::register(),

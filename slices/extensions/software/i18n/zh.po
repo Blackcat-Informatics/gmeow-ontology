@@ -1750,3 +1750,19 @@ msgstr "避免根据 Git 或 SWH 对象标识符伪造原始字节摘要。"
 msgctxt "https://blackcatinformatics.ca/gmeow/AnnotatedTagSourceIdentityConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain the exact scheme identifier on versionFingerprint, or the admitted typed byte digest on contentDigest; keep both if the source supplies both."
 msgstr "在 versionFingerprint 上保留精确方案标识符，或在 contentDigest 上保留获准的类型化字节摘要；来源同时提供两者时均予保留。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/software|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "software"
+msgstr "软件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/software|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Software Module"
+msgstr "GMEOW 软件模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/software|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The software slice of the GMEOW ontology (extension tier): GMEOW Software Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 software 切片（扩展层）：GMEOW 软件模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/software|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Software Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 软件模块——GMEOW 超级词汇表中的类、属性与个体。"

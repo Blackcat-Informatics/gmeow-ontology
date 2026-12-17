@@ -88,9 +88,7 @@ fn parse_err(e: impl std::fmt::Display) -> gmeow_errors::Diag {
 
 /// The local name of an IRI — the segment after the last `/` or `#`. Used to mint a
 /// stable, readable advice-entry subject/slug from a governed term IRI.
-fn local_name(iri: &str) -> &str {
-    iri.rsplit(['/', '#']).next().unwrap_or(iri)
-}
+use gmeow_ns::local_name;
 
 /// The verbatim advice prose harvested for one governed term, each field a sorted set
 /// (a term MAY bear several `avoidWhen` constraints; sets keep the projection stable

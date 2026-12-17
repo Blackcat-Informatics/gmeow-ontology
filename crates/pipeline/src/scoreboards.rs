@@ -198,101 +198,72 @@ impl ClaimAuditReport {
             .count()
     }
 
-    fn record_query(
+    /// Record one audit result row: attach its witness when the query is a headline query and
+    /// return the tabular row. Native canonical bytes retain RDF kind, blank scope, datatype,
+    /// language, direction and nested triple structure, including unbound slots.
+    fn record_row(
         &mut self,
         path: &Path,
-        name: String,
-        solutions: native_query::Solutions,
-    ) -> gmeow_errors::Result<()> {
-        let code = match name.as_str() {
-            "claims-without-evidence" => Some("audit.ungrounded-claim"),
-            "claims-contradicted-by-higher-confidence" => Some("audit.contradicted-claim"),
-            "stale-source-claims" => Some("audit.stale-source"),
-            _ => None,
-        };
-        let claim_column = solutions.col("claim");
-        if (code.is_some() && claim_column.is_none())
-            || (name == "contradictions"
-                && (claim_column.is_none() || solutions.col("contradiction").is_none()))
-            || solutions.variables.iter().collect::<BTreeSet<_>>().len()
-                != solutions.variables.len()
-            || solutions
-                .rows
-                .iter()
-                .any(|row| row.len() != solutions.variables.len())
-            || self.query_rows.contains_key(&name)
-        {
-            return Err(Diag::of_kind(crate::error::Scoreboard {
-                message: format!("invalid or duplicate audit query result {name}: headline queries require ?claim and every row must match the projected columns"),
-            }).with_location(Location::new(Some(path.to_string_lossy().into_owned()), None, None, None)));
-        }
-        let rows = solutions
-            .rows
-            .into_iter()
-            .map(|row| {
-                let values: Vec<_> = row
-                    .iter()
-                    .map(|cell| cell.as_ref().map(term_value))
-                    .collect();
-                if let Some(code) = code {
-                    // Native canonical bytes retain RDF kind, blank scope, datatype,
-                    // language, direction and nested triple structure, including unbound slots.
-                    let bindings: BTreeMap<_, _> = solutions
-                        .variables
-                        .iter()
-                        .zip(&row)
-                        .map(|(variable, cell)| {
-                            (variable, cell.as_ref().map(TermValue::to_canonical_bytes))
-                        })
-                        .collect();
-                    let bindings_json: purrdf_lex::json::Object = bindings
-                        .iter()
-                        .map(|(variable, cell)| (variable.as_str(), cell.to_json()))
-                        .collect();
-                    let mut diag = Diag::new(
-                        register_code(code),
-                        Grade::new(
-                            Severity::Warning,
-                            FindingCategory::PolicyWarning,
-                            Standpoint::Perspectival,
-                        ),
-                        values
-                            .iter()
-                            .map(|value| value.as_deref().unwrap_or("unbound"))
-                            .collect::<Vec<_>>()
-                            .join(" | "),
-                    )
-                    .with_focus(purrdf_lex::json::write_compact(&bindings_json.into()))
-                    .with_location(Location::new(
-                        Some(path.to_string_lossy().into_owned()),
-                        None,
-                        None,
-                        claim_column
-                            .and_then(|column| row[column].as_ref())
-                            .map(term_value),
-                    ));
-                    for (variable, cell) in solutions.variables.iter().zip(&row) {
-                        if let Some(term) = cell {
-                            diag = diag.with_label(gmeow_errors::Label {
-                                location: Location {
-                                    logical: Some(
-                                        purrdf::shapes::term::term_value_to_native(term)
-                                            .to_string(),
-                                    ),
-                                    ..Location::default()
-                                },
-                                text: format!("?{variable}"),
-                            });
-                        }
-                    }
-                    self.ledger
-                        .attach(diag, StageId::new("scoreboard.audit.query"));
-                }
-                solutions.variables.iter().cloned().zip(values).collect()
-            })
+        code: Option<&str>,
+        variables: &[String],
+        claim_column: Option<usize>,
+        row: &[Option<TermValue>],
+    ) -> BTreeMap<String, Option<String>> {
+        let values: Vec<_> = row
+            .iter()
+            .map(|cell| cell.as_ref().map(term_value))
             .collect();
-        self.query_rows.insert(name, rows);
-        Ok(())
+        if let Some(code) = code {
+            let bindings: BTreeMap<_, _> = variables
+                .iter()
+                .zip(row)
+                .map(|(variable, cell)| {
+                    (variable, cell.as_ref().map(TermValue::to_canonical_bytes))
+                })
+                .collect();
+            let bindings_json: purrdf_lex::json::Object = bindings
+                .iter()
+                .map(|(variable, cell)| (variable.as_str(), cell.to_json()))
+                .collect();
+            let mut diag = Diag::new(
+                register_code(code),
+                Grade::new(
+                    Severity::Warning,
+                    FindingCategory::PolicyWarning,
+                    Standpoint::Perspectival,
+                ),
+                values
+                    .iter()
+                    .map(|value| value.as_deref().unwrap_or("unbound"))
+                    .collect::<Vec<_>>()
+                    .join(" | "),
+            )
+            .with_focus(purrdf_lex::json::write_compact(&bindings_json.into()))
+            .with_location(Location::new(
+                Some(path.to_string_lossy().into_owned()),
+                None,
+                None,
+                claim_column
+                    .and_then(|column| row[column].as_ref())
+                    .map(term_value),
+            ));
+            for (variable, cell) in variables.iter().zip(row) {
+                if let Some(term) = cell {
+                    diag = diag.with_label(gmeow_errors::Label {
+                        location: Location {
+                            logical: Some(
+                                purrdf::shapes::term::term_value_to_native(term).to_string(),
+                            ),
+                            ..Location::default()
+                        },
+                        text: format!("?{variable}"),
+                    });
+                }
+            }
+            self.ledger
+                .attach(diag, StageId::new("scoreboard.audit.query"));
+        }
+        variables.iter().cloned().zip(values).collect()
     }
 
     fn query(
@@ -309,14 +280,52 @@ impl ClaimAuditReport {
                     message: format!("invalid audit query filename: {}", path.display()),
                 })
             })?;
-        let solutions = native_query::select(store, text)
-            .with_ctx(|| format!("claim audit query {}", path.display()))
-            .map_err(|diag| {
-                let mut location = diag.inner().source_ctx.location.clone();
-                location.path = Some(path.to_string_lossy().into_owned());
-                diag.with_location(location)
-            })?;
-        self.record_query(path, name.to_owned(), solutions)
+        let (code, required) = audit_query_contract(name);
+        if self.query_rows.contains_key(name) {
+            return Err(Diag::of_kind(crate::error::Scoreboard {
+                message: format!("duplicate audit query result {name}"),
+            })
+            .with_location(Location::new(
+                Some(path.to_string_lossy().into_owned()),
+                None,
+                None,
+                None,
+            )));
+        }
+        // Headline queries must project `?claim` (and `?contradiction` for contradictions);
+        // the cursor refuses the selection before any row is recorded when a column is absent.
+        let mut rows = Vec::new();
+        native_query::select_each(store, text, required, |columns, cells| {
+            rows.push(self.record_row(
+                path,
+                code,
+                columns.names(),
+                columns.position("claim"),
+                cells,
+            ));
+            Ok(())
+        })
+        .with_ctx(|| format!("claim audit query {}", path.display()))
+        .map_err(|diag| {
+            let mut location = diag.inner().source_ctx.location.clone();
+            location.path = Some(path.to_string_lossy().into_owned());
+            diag.with_location(location)
+        })?;
+        self.query_rows.insert(name.to_owned(), rows);
+        Ok(())
+    }
+}
+
+/// The finding code a headline audit query raises per row, and the columns it must project.
+fn audit_query_contract(name: &str) -> (Option<&'static str>, &'static [&'static str]) {
+    match name {
+        "claims-without-evidence" => (Some("audit.ungrounded-claim"), &["claim"]),
+        "claims-contradicted-by-higher-confidence" => {
+            (Some("audit.contradicted-claim"), &["claim"])
+        }
+        "stale-source-claims" => (Some("audit.stale-source"), &["claim"]),
+        "contradictions" => (None, &["claim", "contradiction"]),
+        _ => (None, &[]),
     }
 }
 
@@ -508,12 +517,11 @@ fn escape_literal(s: &str) -> String {
     out
 }
 
-/// The id of an IRI term in `ds`, or `None` if absent (an absent IRI matches no
-/// quad, exactly like the oxigraph pattern miss).
-fn iri_id(ds: &RdfDataset, iri: &str) -> Option<purrdf::TermId> {
-    ds.term_id_by_value(&TermValue::iri(iri))
-}
-
+/// Audit the given Turtle data against the ontology, claim queries, and shapes.
+///
+/// # Errors
+/// Returns a diagnostic when no data files are supplied or when inputs cannot
+/// be loaded, parsed, or evaluated.
 pub fn claim_audit(root: &Path, files: &[PathBuf]) -> gmeow_errors::Result<ClaimAuditReport> {
     if files.is_empty() {
         return Err(gmeow_errors::Diag::of_kind(crate::error::Scoreboard {
@@ -1087,19 +1095,6 @@ fn glob_ttl_like(path: &Path, extension: &str) -> gmeow_errors::Result<Vec<PathB
     Ok(files)
 }
 
-fn select_rows(store: &Arc<RdfDataset>, query: &str) -> gmeow_errors::Result<Vec<Vec<String>>> {
-    let solutions = native_query::select(store, query).ctx("SPARQL query evaluation failed")?;
-    Ok(solutions
-        .rows
-        .into_iter()
-        .map(|row| {
-            row.into_iter()
-                .map(|cell| cell.as_ref().map_or_else(String::new, term_value))
-                .collect()
-        })
-        .collect())
-}
-
 fn run_claim_shacl(root: &Path, store: &Arc<RdfDataset>) -> gmeow_errors::Result<DiagLedger> {
     let trace = std::env::var_os("GMEOW_CLAIM_AUDIT_TIMING").is_some();
     let phase_started = Instant::now();
@@ -1293,11 +1288,14 @@ fn flat_claims(
         }
     }
 
-    let rows = select_rows(store, FLAT_QUERY)?;
     let mut claims: BTreeMap<String, FlatClaim> = BTreeMap::new();
-    for row in rows {
+    native_query::select_each(store, FLAT_QUERY, &[], |_, cells| {
+        let row: Vec<String> = cells
+            .iter()
+            .map(|cell| cell.as_ref().map_or_else(String::new, term_value))
+            .collect();
         if row.is_empty() || row[0].is_empty() {
-            continue;
+            return Ok(());
         }
         let claim = row[0].clone();
         let contradicts = contradiction_members
@@ -1331,7 +1329,9 @@ fn flat_claims(
                 polarity: nonempty(row.get(9)).map(|p| local(&p).to_owned()),
             });
         }
-    }
+        Ok(())
+    })
+    .ctx("SPARQL query evaluation failed")?;
     Ok(claims.into_values().collect())
 }
 
@@ -2100,7 +2100,7 @@ fn generate_range_shapes(root: &Path, prefix: &str) -> gmeow_errors::Result<Opti
     };
     let store = dataset_from_files(&[path])?;
     let mut body = Vec::new();
-    let range_id = iri_id(&store, RDFS_RANGE);
+    let range_id = store.term_id_by_iri(RDFS_RANGE);
     if let Some(range_id) = range_id {
         for quad in store.quads_for_pattern(None, Some(range_id), None, GraphMatch::Any) {
             let TermRef::Iri(prop) = store.as_ref().resolve(quad.s) else {
@@ -2222,9 +2222,7 @@ fn namespace_part(iri: &str) -> &str {
     }
 }
 
-fn local_name(iri: &str) -> &str {
-    iri.rsplit(['#', '/']).next().unwrap_or(iri)
-}
+use gmeow_ns::local_name;
 
 #[path = "scoreboards.tests.rs"]
 #[cfg(test)]

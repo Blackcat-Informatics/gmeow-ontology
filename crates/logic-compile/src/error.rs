@@ -53,6 +53,17 @@ pub(crate) fn ir_diagnostic(detail: impl Into<String>) -> gmeow_errors::Diag {
 
 define_diag_kind! {
     native_cause;
+    /// A blood-pressure source, RM view or recovery witness violates the
+    /// selected two-measurement correspondence.
+    pub struct BloodPressure { detail: String }
+    code = "logic-compile.blood-pressure";
+    grade = compile_grade!();
+    message = "{}", detail;
+    failure_class = "https://blackcatinformatics.ca/logic/BloodPressureCorrespondenceRefusal";
+}
+
+define_diag_kind! {
+    native_cause;
     /// A validation-shape constructor or the shape normalizer rejected its input:
     /// a malformed constraint, an empty required field, or a normalization that
     /// could not close.
@@ -165,8 +176,9 @@ define_diag_kind! {
 
 define_diag_kind! {
     native_cause;
-    /// The RDF-carrier frontend failed to lower a node into the IR: a malformed
-    /// axiom node, or a validation-shape set that could not be derived.
+    /// The RDF-carrier frontend refused an authored construct, such as a
+    /// malformed axiom, a contradictory property signature, or an invalid
+    /// validation-shape set.
     pub struct Frontend { detail: String }
     code = "logic-compile.frontend";
     grade = compile_grade!();

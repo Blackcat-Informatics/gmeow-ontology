@@ -3,20 +3,13 @@
 
 # GMEOW Mathematics — Analysis, Topology, and Geometry
 
-> The **analysis-and-geometry charter** of the GMEOW Mathematics design set: calculus and analysis
-> (limits, derivatives, integrals, series, special functions), topology, and differential geometry
-> (manifolds, charts, tensor fields, metrics — including the Lorentzian metric the relativity case
-> needs). It builds on the expression AST and the measure charter
-> ([`MATHEMATICS-EXPRESSIONS.md`](MATHEMATICS-EXPRESSIONS.md),
-> [`MATHEMATICS-MEASURE-AND-DIMENSION.md`](MATHEMATICS-MEASURE-AND-DIMENSION.md)); it holds the
-> **math side** of the physical-reference-frame flagship-adjacent case, leaving spacetime and SR/GR to
-> a downstream physics slice. Anchors (OpenMath calculus CDs, DLMF, mathlib) are in
-> [`MATHEMATICS-REFERENCES.md`](MATHEMATICS-REFERENCES.md); gates in
-> [`MATHEMATICS-CONFORMANCE.md`](MATHEMATICS-CONFORMANCE.md).
->
-> **Reading this charter.** The declarative present tense is normative: "X is" means a conforming
-> realization implements X, established by the slice's canonical `module.ttl` axioms and `logic:Constraint` records, competency queries, and the
-> projection loss ledger.
+[Grounding](../../README.md) · [Mathematics](../docs.md) · [Logic](../../logic/docs.md) · [Language](../../lang/docs.md)
+
+The [mathematics guide](../docs.md) identifies what the examples exercise.
+This charter distinguishes definitions, declared laws, finite checks and claims
+outside the selected reasoning profile. A `logic:SecondOrder` boundary describes
+that representation. It gives no general impossibility theorem about alternative
+first-order languages.
 
 ## Purpose
 
@@ -37,7 +30,7 @@ Core properties: `math:limitOf`, `math:limitPoint`, `math:hasLimitResult`, `math
 `math:seriesTerm`, `math:hasConvergence`, `math:convergesTo`, and `math:convergenceMode`.
 
 Calculus expressions for `d/dx`, `∂`, `∫`, `∑`, and `lim` use `math:BindingExpression` to bind a
-variable over an indexed body AST; the operator itself is named through `math:operator`
+variable over an indexed body AST. Name the operation through `math:operator`
 ([`MATHEMATICS-EXPRESSIONS.md`](MATHEMATICS-EXPRESSIONS.md)). A `math:Derivative` names what it
 differentiates, with respect to which variable, at which order; a `math:Limit` names its expression,
 its limit point, and — where it matters — the direction/mode; a `math:Series` and `math:Sequence`
@@ -60,7 +53,11 @@ outputs, uniquely characterize Bessel analytic values, or implement evaluation. 
 belongs to the existing `math:Function` meaning on each declared domain; the forward implications
 are not proofs of that totality.
 
-GMEOW records typed `math:Series` or `math:Sequence` require a supplied `math:Convergence` record
+For an independent domain check, [DLMF §10.2(ii)](https://dlmf.nist.gov/10.2)<!-- cite:math-bessel-domain -->
+distinguishes the principal branches of the Bessel functions and the exceptional
+integer orders. A chapter-level match cannot choose a branch.
+
+Records typed `math:Series` or `math:Sequence` require a supplied `math:Convergence` record
 linked through `math:hasConvergence`, naming its target and mode. This mandatory frame restricts admitted source records; it does
 not prove that every mathematical sequence or series converges. An unknown or divergent case
 without a supported convergence assertion does not meet this contract: retain the unresolved input
@@ -100,26 +97,24 @@ declares through `math:hasAnalyticProperty`: `math:nonAffinity` is backed by `ma
 chord, off the line) using `logic:exists`/`logic:not` exactly as `math:connectednessLaw` does;
 `math:boundedness` is backed by `math:boundednessLaw` — the near-zero plateau's defining **value** property
 `|f(x)| ≤ ε` over a declared `math:boundOnInterval`, distinct from measure dominance over an integral.
-Convexity is the one property whose textbook statement exceeds the first-order fragment: the full
-λ-chord inequality `f(λx+(1−λ)y) ≤ λf(x)+(1−λ)f(y)` quantifies over the **continuum** of weights `λ` and
-needs scalar arithmetic on the values. Rather than invent arithmetic function symbols to fake
-first-orderness, `math:convexityLaw` is authored in the **honestly-expressible midpoint form**
-`f((x+y)/2) ≤ (f(x)+f(y))/2`, reifying the midpoint as the uninterpreted relation `math:midpointRel`
-(as `math:preimageRel` reifies the preimage); the λ-general residue is disclosed, never silently faked.
-Every relation atom these laws predicate over — ordering, function value, midpoint, affine combination,
-collinearity, absolute bound — is declared as a `logic:Type` reflection individual with an `⟺` gloss,
-exactly as `math:openSetRel` is for continuity.
+For a convex domain the full convexity inequality is
+`f(λx + (1−λ)y) ≤ λf(x) + (1−λ)f(y)` for every real λ in [0, 1].
+See [Convex Optimization, §3.1.1](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf)<!-- cite:math-convexity -->.
+Quantifying over individual real weights is first-order in a language with
+the relevant field operations and function. The [authored law](../module.ttl)
+`math:convexityLaw` uses `math:midpointRel` for the midpoint case.
+Iterating it covers dyadic weights. Extending the inequality to all weights
+by taking limits requires a regularity argument, for instance continuity on
+the segment. A relation name alone does not supply its arithmetic semantics.
 
-**Smoothness** (C^∞ / real-analyticity — "derivatives of every order") is the lone analytic property that
-is **genuinely second-order**: it quantifies over the infinite family of *all* derivatives `{f, f′, f″, …}`,
-which is not first-order axiomatizable. So, exactly like compactness in the topology section, it is not
-faked as a formula but carried as an honest loss-ledger boundary `math:smoothnessBoundary`
-(`logic:expressivenessBoundary logic:SecondOrder`, `logic:preservationKind logic:Unsupported`), referenced
-by the `math:smoothness` marker through `math:definingLaw` and `rdfs:seeAlso`. The discriminant is the same:
-quantification over individual points and values is first-order over the reified signature; quantification
-over an infinite family of functions is second-order. Every `math:MonotonicityKind` and every
-`math:AnalyticProperty` individual therefore resolves through `math:definingLaw` to a real law or a recorded
-boundary — never a bare token (`math:UnbackedAnalyticProperty`).
+**Smoothness** means continuous derivatives of all orders. Real analyticity
+also requires local agreement with a convergent power series. For example,
+extending exp(−1/x²) by zero at zero yields a smooth function with every
+derivative zero there, yet the function is positive away from zero. Compare
+[mathlib’s differentiability parameters](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Calculus/ContDiff/Defs.html)<!-- cite:math-smoothness -->.
+`math:smoothness` points to `math:smoothnessBoundary` via `math:definingLaw`.
+It carries `logic:Unsupported` in this profile. Each monotonicity or analytic
+property requires a law or an explicit boundary (`math:UnbackedAnalyticProperty`).
 
 ## Topology
 
@@ -134,13 +129,10 @@ A `math:TopologicalSpace` is given by its open sets (or a basis); continuity is 
 a map (preimages of open sets are open), not an assumption; connectedness and the T0–T4 separation
 axioms are first-class and each backed by a real first-order `logic:Formula` defining law
 (`math:connectednessLaw`, `math:t0SeparationLaw` … `math:normalitySeparationLaw`), mirroring
-`math:continuityLaw`. Compactness is the lone second-order property — a finite subcover over an
-arbitrary family is not first-order axiomatizable — so rather than a faked formula it is carried as an
-honest loss-ledger boundary (`math:compactnessBoundary`, `logic:expressivenessBoundary logic:SecondOrder`).
-Homotopy and homology give the algebraic-topology bridge (a
-`math:HomologyGroup` is a `math:AbelianGroup`, [`MATHEMATICS-ALGEBRA.md`](MATHEMATICS-ALGEBRA.md)).
-Little external ontology exists — the content is in prover libraries (mathlib, Isabelle/AFP), so the
-depth is **authored** and **cited**.
+`math:continuityLaw`. Compactness requires a finite subcover of each open cover.
+The selected signature records that obligation as `math:compactnessBoundary`.
+The [algebra charter](MATHEMATICS-ALGEBRA.md) supplies the abelian group
+structure of `math:HomologyGroup`.
 
 ### Graded cells and incidence
 
@@ -158,8 +150,7 @@ boundary-square-zero law (∂∘∂ = 0), which a downstream constraint predicat
 incidence matrix. A `math:CellIncidence` missing any of the three is ill-formed
 (`math:UnorientedIncidence`). Orientation itself is the open `math:CellOrientation` vocabulary
 (`math:positivelyOriented`, `math:negativelyOriented`), attached to a cell through `math:orientation`
-exactly as `math:MonotonicityKind` attaches to a function — an open `owl:NamedIndividual` set, never an
-`owl:oneOf` enumeration; the cell's orientation is qualitative and distinct from the numeric
+as a separate vocabulary. A cell's orientation differs from the numeric
 `math:incidenceSign`. This surface covers the **presence** of the boundary signs; their **coherence**
 — that composing incidences makes the twice-applied boundary vanish — is a separate law, not this frame.
 The worked triangle in `examples/graded-cell-complex.ttl` demonstrates the whole surface as the oriented
@@ -182,9 +173,9 @@ mathematical distinction, not a scope dodge.**
   `logic:Formula` (a sibling of `math:filtrationMonotonicityLaw`) stating the **combinatorial diamond with
   a fixed-point-free involution**: for every codimension-2 pair (coface *c*, far-face *a*) reached through
   two intermediate faces *b*, *b′* whose incidence-sign products are opposite (`math:oppositeIncidenceProductRel`),
-  those faces are a **cancelling pair** (`math:cancellingPairRel`). This is a *theorem only on
-  regular/simplicial complexes*, where a codimension-2 pair has **exactly two** intermediate faces (the
-  diamond lemma); the law is scoped there deliberately, and `math:coboundarySquareZeroLaw` is its
+  those faces are a **cancelling pair** (`math:cancellingPairRel`). In a simplex,
+  removing two vertices leaves exactly two choices for which vertex to remove
+  first. `math:coboundarySquareZeroLaw` is the
   degree-raising transpose (over `math:cofaceRel`, deriving `math:coCancellingPairRel`). Both are
   Horn-derivable, so the native `gmeow:reasoningLogic` competency lane *fires* them over the worked triangle
   in `examples/chain-complex.ttl` and reads back the derived cancelling pair — the law is a live entailment
@@ -203,48 +194,37 @@ mathematical distinction, not a scope dodge.**
   combinatorially complete yet sign-non-cancelling passes this constraint but is caught by the general SUM = 0
   constraint (`tests/counter-examples/simplicial-signed-noncancelling-diamond.ttl`).
 
-- **The general-CW per-instance conformance constraint.** On a *general* CW complex the two-intermediate
-  diamond is **not** a theorem — the exact statement is the finite signed sum Σ_b [c:b]·[b:a] = 0 over all
-  intermediate cells, and a per-element "has an opposite partner" test is genuinely unsound (the multiset
-  {+1, +1, −1} passes it yet sums to +1). So the correct general conformance check is
-  `math:GeneralBoundarySquareZeroConstraint`, authored as the sanctioned `logic:JoinAggregateConstraint`
-  (P9): a two-leg `math:CellIncidence` join (c → b → a) whose two integer `math:incidenceSign` leaves are
-  multiplied, summed with SUM **grouped by (coface, far-face)**, and required = 0. It aggregates
-  `xsd:integer` signs exactly (never a decimal) and lowers to a `SELECT $this ?far … GROUP BY $this ?far
-  HAVING(SUM ≠ 0)` `sh:SPARQLConstraint`. This is the executable form that covers general CW complexes.
+- **Signed sums over a supplied graph.** For each coface c and codimension-two
+  face a, sum `[c:b]·[b:a]` over intermediate cells b. Merely finding an opposite
+  sign for each contribution fails on the multiset {+1,+1,−1}. The
+  `math:GeneralBoundarySquareZeroConstraint` join groups the two-leg products
+  by c and a, and rejects a nonzero sum. This checks the supplied incidences.
+  It cannot establish that none were omitted.
 
-- **What stays a boundary.** `math:cellBoundarySumBoundary` records — as an honest
-  `logic:expressivenessBoundary` (`logic:SecondOrder`, `logic:preservationKind logic:Unsupported`) — that
-  the **universal class law** "Σ_b [c:b]·[b:a] = 0 for *every* codim-2 pair of *every* complex" is
-  genuinely higher-order (it quantifies over the unbounded family of complexes and aggregates a group SUM
-  the first-order fragment cannot express). This boundary covers **only** the universal class law; the
-  regular/simplicial diamond law *is* first-order, and the general per-instance sum *is* executable — so the
-  boundary is the honest residue, not a scope dodge. The homology quotient is treated the same way: the
-  homologous-cycle equivalence (z₁ ~ z₂ ⟺ z₁ − z₂ ∈ B) is the first-order `math:homologyQuotientLaw`,
-  while the quotient-**group** construction (forming Z/B with well-defined coset operations) is the honest
-  `math:homologyQuotientBoundary`.
+  For a general CW complex the coefficients can be arbitrary integer degrees.
+  A single sign per incidence cannot encode them all. See
+  [Algebraic Topology, §§2.2 and 3.1](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf)<!-- cite:math-cellular-coefficients -->.
+  The sign profile therefore needs an independent argument for coverage of a
+  particular cell decomposition.
+- **Construction beyond the supplied graph.** `math:cellBoundarySumBoundary`
+  records the profile limit on the universal sum law. The slice also distinguishes
+  the relation `z₁ ~ z₂ ⇔ z₁ − z₂ ∈ B` in `math:homologyQuotientLaw` from
+  constructing Z/B with well-defined group operations (`math:homologyQuotientBoundary`).
 
 **The adjunction.** `math:boundaryCoboundaryAdjunctionLaw` states δ = ∂\* — the coboundary matrix is the
 transpose of the boundary matrix, so a boundary `math:CellIncidence` and its `math:adjointIncidence`
 transpose carry **equal** signs; `math:BoundaryCoboundaryAdjunctionConstraint` fires
-`math:BrokenBoundaryCoboundaryAdjunction` when they disagree. This adjunction is exactly what the
-already-grounded `math:HodgeLaplacian` (L = δδ\* + δ\*δ) and `math:HodgeDecomposition` depend on — nothing in
-the Hodge/Laplacian surface is re-minted here. Finally, `math:constantSheafRecoversHomologyLaw` ties the
-sheaf machinery back to ordinary homology, stated at the CORRECT (co)homology degree and variance: a
-`math:ConstantSheaf` (constant-field stalks, identity restriction maps) has, at each degree k, a
-sheaf-Laplacian harmonic space computing the degree-k sheaf COHOMOLOGY H^k(X;F) — a CONTRAVARIANT
-cochain-complex (δ) construction. Over a field F this is naturally identified, dimension-for-dimension
-via the universal coefficient theorem, with the SAME-degree cellular HOMOLOGY group H_k(X;F) = Zₖ/Bₖ (a
-COVARIANT chain-complex (∂) construction, `math:homologyQuotientLaw`) — the two are formally different
-constructions the law relates at one shared degree, never a literal identity, and never the first
-sheaf-cohomology H¹ that `math:GluingObstruction` measures (a structurally different obstruction-to-
-gluing role, unrelated to Betti-number recovery even when it happens to sit at degree 1). So
-`math:CellularSheaf` / `math:SheafLaplacian` is a conservative extension of plain homology, not a
-replacement, and `math:recoversHomology`'s relation is deliberately degree-generic rather than
-hard-coding "H₁" or "H¹". The worked triangle in
-`tests/conformance-fixtures/chain-complex-square-zero-complete.ttl` demonstrates the degree-1 case
-specifically: H₁ = Z/B (the 1-cycle that bounds the filled face, so its class is zero) and the constant
-sheaf's degree-1 cohomology corresponding to it.
+`math:BrokenBoundaryCoboundaryAdjunction` when they disagree. The transpose
+describes the dual map in dual bases. Identifying that matrix with a Hilbert-space
+adjoint requires compatible inner products and, over ℂ, conjugation.
+
+For a finite complex with constant field coefficients, degree-k cohomology is
+naturally dual to degree-k homology. Their finite dimensions agree. Treat
+`math:constantSheafRecoversHomologyLaw` and `math:recoversHomology` as
+degree-matched comparisons, without identifying chains with cochains. The
+[filled triangle](../tests/conformance-fixtures/chain-complex-square-zero-complete.ttl)
+has a boundary cycle that bounds the face. Its class is zero in H₁ and H¹
+also vanishes.
 
 ### Persistent homology — filtrations, lifetimes, and stability
 
@@ -257,58 +237,65 @@ persistence **objects** (distinct from the activities above) are `math:Multipara
 `math:PersistenceModule`, `math:PersistenceMorphism`, `math:ZigzagDiagram`, and the open
 `math:ArrowDirection` vocabulary.
 
-Core properties: `math:hasFiltrationStage`, `math:filtrationThreshold`, `math:stageStructure`,
+Core properties: `math:hasFiltrationStage`, `math:filtrationThreshold`, `math:stageStructure`, `math:topologicalCarrier`,
 `math:filtrationIndexKind`, `math:filtrationAmbient`, `math:overFiltration`, `math:persistenceFeature`,
 `math:bornAt`, and `math:diesAt`; for the persistence objects, `math:filtrationIndexPoset`,
 `math:multiIndex`, `math:moduleIndex`, `math:structureMap`, `math:morphismSource`,
 `math:morphismTarget`, `math:zigzagArrow`, and `math:arrowDirection`.
 
-A `math:Filtration` is a monotone family of substructures of an ambient object indexed by a real-valued
-threshold ε: each `math:FiltrationStage` pairs a `math:filtrationThreshold` (a `math:Quantity`) with
-the `math:stageStructure` present at it (a `math:TopologicalSpace`), and for thresholds ε₁ ≤ ε₂ the
-stage at ε₁ is contained in the stage at ε₂. The containment is the **existing** transitive
-`math:subsetOf`, not a new order relation; the nesting law that ε₁ ≤ ε₂ *entails* containment is
-authored as the first-order `logic:Formula` `math:filtrationMonotonicityLaw`, a sibling of
-`math:continuityLaw` and `math:connectednessLaw` over the reified stage/threshold/structure signature.
-The SHACL gate enforces only structural presence (a filtration has stages; each stage has a threshold
-and a structure) — monotonicity is a law, not a shape, exactly as for the separation axioms.
+A `math:Filtration` is a monotone family indexed by a real-valued threshold.
+Each stage pairs a `math:filtrationThreshold` with its `math:stageStructure`,
+a `math:TopologicalSpace`. A space can disclose at most one set of points
+through `math:topologicalCarrier`. Given a `math:thresholdOrderRel` fact
+recording ε₁ ≤ ε₂ between the stages' thresholds,
+`math:filtrationMonotonicityLaw` binds both carriers and entails
+`math:subsetOf` from the first set to the second. This is non-strict set
+inclusion. Topology and simplicial face incidence are separate data.
 
-A `math:PersistenceLifetime` is the birth–death interval of one topological feature — a
-`math:HomologyGroup` generator, a hole of some dimension — across a filtration: it names the filtration
-(`math:overFiltration`), the feature (`math:persistenceFeature`), the threshold the feature appears at
-(`math:bornAt`, a `math:Quantity`), and the threshold it disappears at (`math:diesAt`). Its persistence
-is death − birth: a long-lived feature is signal, a short-lived one is noise. An **essential** feature
-never dies within the filtration, so its `math:diesAt` is the individual `math:PositiveInfinity` rather
-than a finite threshold — the same extended-real range `math:totalMass` carries, which is why
-`math:diesAt` is a bare `rdf:Property` (its range spans a finite quantity individual and
-`math:PositiveInfinity`, and neither DL property kind admits both).
+`math:FiltrationStageCarrierConstraint` checks for a `math:Set` carrier on
+each supplied stage structure of a declared scalar `math:Filtration`.
+The shared stage frame requires an index and a structure. Multiparameter
+filtrations use that frame without a carrier obligation. The
+[calibrated persistence fixture](../tests/conformance-fixtures/persistence-calibrated-embedding.ttl)
+declares four spaces and an inclusion chain between their point sets.
 
-The bedrock stability result is the **bottleneck stability theorem** (`math:bottleneckStabilityTheorem`,
-a `math:Theorem` held under `math:computationalTopologyTheory` and warranted by
-`math:cohenSteinerEdelsbrunnerHarer2007`): for tame functions *f*, *g* on a common space, the bottleneck
-distance between their persistence diagrams satisfies d\_B(Dgm(*f*), Dgm(*g*)) ≤ ‖*f* − *g*‖\_∞ — the
-persistence-diagram map is 1-Lipschitz. Its kept corollary (correct by the triangle inequality on the
-two independently-bounded endpoints, |Δbirth| ≤ δ and |Δdeath| ≤ δ ⇒ |Δ(death − birth)| ≤ 2δ) is that a
-feature's persistence value can shift by at most 2‖*f* − *g*‖\_∞ under such a perturbation. No
-Wasserstein-distance bound is asserted: it needs extra hypotheses this statement does not verify. This
-theorem is what turns the persistence of a feature into a *warranted* credence
-([`MATHEMATICS-LINEAR-ALGEBRA-AND-LEARNING.md`](MATHEMATICS-LINEAR-ALGEBRA-AND-LEARNING.md)), the
-persistence-calibration surface that lands as `logic:confidence` on a latent-meaning claim. Like the
-rest of the topology depth, the content is authored and cited (mathlib/AFP; Edelsbrunner–Harer,
-*Computational Topology*).
+A `math:PersistenceLifetime` records a birth–death interval for a topological
+feature. It requires exactly one filtration (`math:overFiltration`), feature
+(`math:persistenceFeature`), birth threshold (`math:bornAt`) and death value
+(`math:diesAt`). Its persistence is death − birth for finite endpoints. An
+essential interval uses `math:PositiveInfinity` as its death. Survival through
+the last observed stage of a truncated run leaves essentiality undetermined.
 
-The analysis process itself is `math:PersistentHomology`, not the filtration and not a project-local
-TDA umbrella. It names its input, exactly one filtration, and one or more persistence-diagram
-outputs. Barcodes, landscapes, Betti summaries, Mapper constructions, and multi-parameter or zigzag
-specializations remain distinct mathematical result or method classes, so a consumer can state
-exactly which summary it calculated.
+The [bottleneck stability theorem](https://doi.org/10.1007/s00454-006-1276-5)<!-- cite:math-persistence-stability -->
+concerns two continuous tame real-valued functions f and g on the same
+triangulable space. In a common degree the bottleneck distance between their
+diagrams is at most ‖f − g‖∞. The slice names the theorem
+`math:bottleneckStabilityTheorem` under `math:computationalTopologyTheory`.
+
+For a matched pair of finite intervals whose endpoints differ by at most δ,
+the triangle inequality bounds the difference of their lengths by 2δ.
+A match to the diagonal need not identify a surviving feature. The theorem
+alone supplies no Wasserstein bound, signal classification or probability of
+semantic truth. A [confidence claim](MATHEMATICS-LINEAR-ALGEBRA-AND-LEARNING.md)
+requires a separate interpretation policy and evidence.
+
+`math:PersistentHomology` is the shared class for the analysis activities.
+Each activity names its mathematical input through `math:analysisInput`.
+`math:ScalarPersistentHomology` names exactly one scalar filtration through
+`math:overFiltration` and reports at least one persistence diagram through
+`math:analysisOutput`. A persistence lifetime also uses `math:overFiltration`
+to name its scalar filtration.
 
 #### Multiparameter and zigzag persistence — the OBJECTS, distinct from the ACTIVITIES
 
-`math:MultiparameterPersistence` and `math:ZigzagPersistence` are analysis **activities**
-(`⊑ math:PersistentHomology ⊑ gmeow:Activity`) — they are *methods*, not the things they range over.
-The mathematical **objects** those methods operate on are minted separately, distinctly named, and
-cross-linked to their activities through `rdfs:seeAlso`:
+`math:MultiparameterPersistence` names one `math:MultiparameterFiltration`
+as input and at least one `math:PersistenceModule` as output.
+`math:ZigzagPersistence` names one `math:ZigzagDiagram` as input and at least
+one `math:PersistenceBarcode` as output. Both are specializations of
+`math:PersistentHomology`. Each uses the same input and output predicates as
+the scalar activity, with the requirements of its own index structure.
+
+The mathematical objects each activity uses have separate frames:
 
 - **`math:MultiparameterFiltration`** (`⊑ math:MathematicalObject`) — a filtration indexed by a
   **poset of dimension ≥ 2** (`math:filtrationIndexPoset`), not a single real line. It reuses the
@@ -328,52 +315,38 @@ cross-linked to their activities through `rdfs:seeAlso`:
   the open `math:ArrowDirection` vocabulary (`math:forwardArrow` / `math:backwardArrow`), minted like
   `math:CellOrientation`.
 
-**Non-collapse is the whole point, and it is executable.** A genuinely multi-parameter or
-bidirectional construction must never silently degrade to the one-parameter, forward-only case. Three
-failure classes make this a hard fail rather than a hope: `math:CollapsedMultiparameterFiltration`
-(stages carrying only a real `math:filtrationThreshold` and no `math:multiIndex` — a cross-node
-existence `logic:Constraint`), `math:DiagonalDegenerateFiltration` (coordinates that are FUNCTIONALLY
-DEPENDENT — one index a function of the other, not merely literally equal), and
-`math:DegenerateZigzagDiagram` (a diagram declaring no `math:backwardArrow` — a guarded-existence
-`logic:Constraint`). Each lowers to a `sh:SPARQLConstraint`.
+The declared frames and index evidence have separate checks.
 
-`math:DiagonalDegenerateFiltration` is enforced by TWO constraints, because literal equality is not the
-only way a nominally two-parameter filtration is secretly one-parametric: `(t, 2t)` and `(t, t+1)` are
-just as one-parametric as the literal diagonal `(t, t)`, yet never share a literal coordinate value. But
-general functional dependence `t₂ = f(t₁)` for an arbitrary `f` is **not decidable from finitely many
-stage samples** — any finite set of index points lies on some curve — so it is not faked as an unsound
-first-order predicate; the undecidable residue is the honest boundary `math:multiparameterDependenceBoundary`
-(`logic:SecondOrder`, `logic:preservationKind logic:Unsupported`), a sibling of
-`math:cellBoundarySumBoundary`. What the two constraints DO enforce are the decidable cases.
-`math:DiagonalDegenerateFiltrationConstraint` catches the LITERAL diagonal — two components of ONE
-stage's `math:multiIndex` at distinct positions sharing the same `math:componentValue` node, checkable
-from a single stage in isolation. `math:MultiparameterFunctionalDependenceConstraint` is a
-**declaration-completeness** check: whenever a filtration has at least two distinct stages, its declared
-stages must DEMONSTRATE independence through a fix-one-vary-another witness — two stages sharing the same
-`math:componentValue` node at one `math:atIndex` position (a coordinate held fixed) while carrying
-distinct value nodes at another (a coordinate varied), proving at least one coordinate moves free of the
-other. A degenerate family sampled only along `t₂ = f(t₁)` never holds one coordinate fixed while moving
-the other, so it cannot exhibit the witness and its absence among ≥ 2 stages fires the failure; a genuine
-grid such as `(1,2), (1,3), (2,3)` exhibits it (the conformant fixture
-`examples/multiparameter-filtration-grid-complete.ttl`). The witness compares `math:componentValue` by
-NODE identity, so equal coordinates across stages must reuse the same value node — the convention the
-multiparameter fixtures follow. A filtration with fewer than two stages cannot be tested this way and
-stays inert under this second guard (the single-stage literal-diagonal guard is unaffected). The missing-frame cases
-(`math:IncompleteMultiparameterFiltration`, `math:IncompletePersistenceModule`,
-`math:IncompletePersistenceMorphism`) are declarative `owl:minQualifiedCardinality` frames, and the
-module/lifetime conflation (`math:PersistenceModuleLifetimeConflation`) is the direct
-`owl:disjointWith` axiom's derived `sh:not`, wired exactly like `math:ProbabilityScaleConflation`.
+- `math:CollapsedMultiparameterFiltration` addresses stages lacking a
+  `math:multiIndex`. `math:DegenerateZigzagDiagram` addresses a missing
+  `math:backwardArrow` in the selected profile.
+- For two or more declared stages, `math:MultiparameterFunctionalDependenceConstraint`
+  requires one pair of coordinate positions with a fixed-coordinate witness
+  in each direction. A stage pair holding the first position fixed and varying
+  the second refutes dependence in that direction. A possibly different
+  stage pair must hold the second position fixed while varying the first.
+  The check compares position indices by integer value and component values
+  by node identity. Failure raises
+  `math:DiagonalDegenerateFiltration`.
 
-**The principled reason, stronger than the guards.** Carlsson–Zomorodian (*The Theory of
-Multidimensional Persistence*, Discrete & Computational Geometry 42(1), 2009) proved that
-multiparameter persistence admits **no complete discrete invariant**: unlike the one-parameter case,
-whose barcode is a complete discrete invariant, no finite discrete summary classifies a multiparameter
-module up to isomorphism. This is *why* a multiparameter filtration cannot be reduced to a family of
-one-parameter runs, and it is genuinely second-order (it ∀-quantifies over the family of all candidate
-discrete invariants and asserts none is complete). It is recorded honestly as
-`math:multiparameterInvariantBoundary` (`logic:expressivenessBoundary logic:SecondOrder`,
-`logic:preservationKind logic:Unsupported`), mirroring `math:compactnessBoundary` and
-`math:smoothnessBoundary` — never faked as a first-order `logic:Formula`.
+The [grid example](../examples/multiparameter-filtration-grid-complete.ttl)
+includes a stage at (2, 2), integer position indices with different lexical
+forms, and a filtration with an extra coordinate that duplicates an earlier
+one. Both filtrations supply a qualifying pair of positions.
+A single declared stage supplies no cross-stage evidence. When a witness is
+missing from a sample, more stages may supply it.
+`math:multiparameterDependenceBoundary` records the limit.
+
+`math:IncompleteMultiparameterFiltration`, `math:IncompletePersistenceModule`
+and `math:IncompletePersistenceMorphism` identify missing frames. The disjointness
+of module and lifetime addresses a separate error (`math:PersistenceModuleLifetimeConflation`).
+
+[The Theory of Multidimensional Persistence](https://doi.org/10.1007/s00454-009-9176-0)<!-- cite:math-multiparameter-invariants -->
+establishes the limitation on a barcode-like complete discrete invariant in the
+multidimensional setting it studies. Its completeness result for the rank
+invariant concerns one dimension. The GMEOW boundary
+`math:multiparameterInvariantBoundary` does not rule out finite presentations
+of particular modules or useful summaries for restricted families.
 
 ### Cellular sheaves and Hodge structure
 
@@ -383,24 +356,21 @@ Laplacians, and Hodge decomposition are separate reusable structures. `math:Hodg
 names harmonic, exact, and coexact components rather than treating those readings as intrinsic
 labels on a vector. A sheaf without a base, stalk, or restriction map is structurally incomplete.
 
-Three distinct Laplacian classes now sit side by side, and the ontology is deliberately explicit
-about which one is which. `math:CombinatorialLaplacian` is the degree-k discrete construction
-`L_k = ∂_{k+1}∘∂_{k+1}* + ∂_k*∘∂_k`, built purely from a `math:CellComplex`'s own signed boundary
-operators — no metric, smooth structure, or sheaf stalk is assumed. It names its carrier complex
-(`math:combinatorialLaplacianComplex`), its degree (`math:laplacianDegree`), and both constitutive
-operators (`math:upperBoundaryOperator` for the degree-(k+1) up term, `math:lowerBoundaryOperator`
-for the degree-k down term) as a full, checkable frame; a Laplacian missing any of the four is
-ill-formed (`math:IncompleteCombinatorialLaplacian`). This is **not** the general `math:HodgeLaplacian`
-(L = δδ\* + δ\*δ), the continuum operator formed from a differential-form Hodge star and exterior
-derivative over a smooth or Riemannian structure — `math:CombinatorialLaplacian` is that operator's
-finite-dimensional, purely combinatorial specialisation over a bare cell complex. Nor is it the
-`math:SheafLaplacian`, which generalises the same L_k construction to a `math:CellularSheaf`'s
-NON-CONSTANT stalks and restriction maps: `math:CombinatorialLaplacian` is exactly the
-`math:SheafLaplacian`'s specialisation to the `math:ConstantSheaf` case, the operator-level companion
-of `math:constantSheafRecoversHomologyLaw`. Its kernel dimension at degree k is the k-th
-`math:BettiNumber` of the complex — the discrete Hodge theorem — so the class sits at the meeting
-point of the boundary/incidence surface above and the persistent-homology surface below, without
-re-minting either.
+For the finite-dimensional setting, use the cellular sheaf, global section
+and Hodge decomposition in
+[Toward a Spectral Theory of Cellular Sheaves](https://arxiv.org/pdf/1808.01513)<!-- cite:math-cellular-sheaves -->.
+Specify the inner products needed to form adjoints. In the real unweighted
+case take the oriented cell basis to be orthonormal.
+
+- `math:CombinatorialLaplacian` records the carrier complex, degree k,
+  upper and lower boundary operators for `Lₖ = ∂ₖ₊₁∂ₖ₊₁* + ∂ₖ*∂ₖ`.
+  Missing roles give `math:IncompleteCombinatorialLaplacian`.
+- `math:SheafLaplacian` uses the sheaf coboundary and its adjoint. Constant
+  one-dimensional stalks, identity restrictions and compatible bases recover
+  the ordinary combinatorial calculation.
+- `math:HodgeLaplacian` names the broader construction. In the finite
+  Hilbert complex, the harmonic space represents cohomology. In the constant
+  real case its dimension gives the corresponding Betti number.
 
 #### Global versus local sections — the H¹ gluing obstruction
 
@@ -412,83 +382,64 @@ it is the local datum whose compatibility with its neighbours gluing must reconc
 their carrier through `math:overSheaf` and their region through `math:sectionRegion`, so
 global-versus-local scope is inspectable rather than implied.
 
-The core sheaf statement — **a computed feature is never automatically global truth** — is exactly
-the cohomological reading H¹ = obstruction-to-gluing. A family of local sections lifts to one global
-section precisely when their pairwise disagreements vanish; the residual disagreement is the
-first-cohomology class H¹(X; F), carried here as `math:GluingObstruction` (`rdfs:seeAlso`
-`math:SheafCohomology`, anchored to its sheaf through `math:obstructionOf`). A non-vanishing
-obstruction certifies that consistent-looking local data does **not** assemble into a global
-feature. This makes the obstruction **executable** rather than declarative:
+A stalk is a local space of possible values. A section that discloses an integer
+at a stalk names a `math:StalkAssignment` through `math:sectionAssignment`.
+The record supplies one `math:assignedStalk` and one `math:stalkValue`. A
+section's assignments must agree where they name the same stalk. Sections of the
+same sheaf may assign different values to the shared stalks.
+
+For a cover, compatible local sections agree on overlaps and glue uniquely.
+A mismatch refutes compatibility of the supplied values. It need not give
+a nonzero H¹ class. Indeed, differences of a specified family of additive
+local sections form a Čech coboundary. A claim of a nontrivial obstruction
+requires the relevant lifting problem, a cocycle and evidence that its
+class survives modulo coboundaries. A `math:GluingObstruction` link names
+the sheaf concerned. The two checks below address the supplied data.
 
 - `math:MisscopedSectionConstraint` (a cross-node equality, lowered to a SHACL `sh:sparql`
   constraint) forbids conflating the two scopes — a section typed `math:GlobalSection` whose
   `math:sectionRegion` is a proper subcomplex rather than the whole base is misscoped
   (`math:MisscopedSection`).
-- `math:SectionGluingConsistencyConstraint` (a **per-restriction-map** equality in the style of
-  `math:BoundaryCoboundaryAdjunctionConstraint`, never an aggregation) makes the H¹ obstruction
-  bite at the correct cellular-sheaf semantics — **restriction(sourceValue) = targetValue**, not raw
-  equality of the two endpoint stalk values. A `math:SheafRestrictionMap`'s transport ACTION is
-  reified per declared value through `math:RestrictionImage` (`math:imageSourceValue` /
-  `math:imageTargetValue`, named from the map through `math:restrictionImage`), exactly as
-  `math:CellIncidence` reifies one signed boundary coefficient. The constraint applies the map to the
-  exact integer `math:stalkValue` at its `math:sourceObject` stalk — by joining against the matching
-  `math:RestrictionImage` — and requires the resulting transported value to agree with the
-  `math:stalkValue` at its `math:targetObject` stalk. Raw source/target agreement is only the
-  IDENTITY-map special case (a `math:ConstantSheaf`'s restriction maps); a non-identity map (a scale,
-  a sign flip, a projection) legitimately sends its source to a different value, and the corrected
-  check verifies that transported value against the target rather than the untransported source. A
-  single map whose transported value disagrees with the declared target witnesses that the local data
-  fail to glue (`math:SectionGluingInconsistency`) — presence of a section is not global truth. A
-  section declaring no stalk values, or a map declaring no `math:RestrictionImage` matching the exact
-  source value assigned, glues vacuously.
+- `math:SectionGluingConsistencyConstraint` joins both assignments through
+  the same global section. For each restriction map of its sheaf, the
+  constraint selects the `math:RestrictionImage` whose input equals that
+  section's source integer and compares its output with the section's target
+  value. Different lexical forms of one integer compare equal. A disagreement
+  raises `math:SectionGluingInconsistency`. The check compares supplied
+  records. Covering every stalk and restriction action requires separate
+  evidence.
 
 The frame gates keep the surface honest: a global section must name its `math:overSheaf` and
 `math:sectionRegion` (`math:IncompleteGlobalSection`), a local section must anchor to a sheaf that
 declares actual stalk/restriction semantics (`math:IncompleteSheafSection`) so bare "the sections
 disagree" claims are unauthorable, and an obstruction must name the sheaf it obstructs
-(`math:UnanchoredGluingObstruction`). This global/local surface is the enforcement mechanism for
-the topology-claim governing invariant (a computed feature is never automatically global truth): a downstream extension slice
-that computes a feature over a cover states it as local data, and only a discharged
-`math:GluingObstruction` promotes it to a global claim.
+(`math:UnanchoredGluingObstruction`). Even a verified global section is a
+mathematical result. A claim about the source domain needs separate evidence.
 
 ### Connections and holonomy
 
-The **primary reading of a connection here is DISCRETE**: the `math:SheafRestrictionMap`s of a
-`math:CellularSheaf` **are** a connection. A `math:Connection` names what it is a connection **on**
-through `math:connectionOn`; for the discrete reading that is the sheaf itself
-(`math:connectionOfSheaf`, a refinement of `math:connectionOn`), whose restriction maps transport
-stalk data along each incidence. `math:ParallelTransport` is the **composition** of those restriction
-maps along a declared path — it names its rule through `math:transportConnection` and its path
-through `math:transportAlong`, reusing the object-layer `math:Morphism` parent rather than minting a
-fresh map algebra. `math:Holonomy` is that transport composite around a **closed loop**: it names the
-loop through `math:holonomyLoop` and the connection through `math:holonomyOf`, and its deviation from
-the identity is the curvature witness.
+In the [discrete example](../examples/holonomy.ttl), a `math:Connection`
+names its base through `math:connectionOn` or the more specific
+`math:connectionOfSheaf`. A `math:ParallelTransport` names its connection
+and a path. A `math:Holonomy` names a loop and a connection. Check each
+map's direction, source and target before forming the composite. A sheaf
+restriction can be noninvertible. Traversing an incidence in reverse therefore
+requires additional transport data.
 
-**Flatness is closedness.** A `math:FlatConnection` is a `math:Connection` whose `math:transportCochain`
-is a `math:Cocycle` — flat ⇔ closed. This is an **EL-safe, checkable** subclass restriction (a min-1
-qualified + `allValuesFrom` restriction onto `math:Cocycle`), tying the connection surface directly to
-the landed chain/cochain machinery: the transport cochain lives in the same cochain complex whose
-`math:SheafLaplacian` and `math:HodgeDecomposition` measure incompatibility of local data, so a flat
-connection is exactly one whose transport class is a δ-kernel element (a cocycle from
-[the square-zero section](#chain-and-cochain-complexes--the-square-zero-laws-and-their-adjunction)).
+The `math:FlatConnection` record requires a `math:transportCochain` typed as
+a `math:Cocycle`. This is a local modeling convention. It cannot by itself
+establish geometric flatness or evaluate the loop composite. Missing bases,
+paths or loop frames correspond to `math:IncompleteConnection`,
+`math:IncompleteParallelTransport` and `math:IncompleteHolonomy`.
 
-The **secondary geometric reading** is the manifold one: a `math:Atlas` of `math:Chart`s with
-`math:transitionMap`s, and a `math:Connection` whose `math:connectionOn` is that atlas (or a bundle),
-with a `math:Holonomy` around a closed coordinate loop. Both readings share one term surface; the
-frame gates keep them honest — a connection must name what it is **on** (`math:IncompleteConnection`),
-a parallel transport must name **rule and path** (`math:IncompleteParallelTransport`), and a holonomy
-must name **loop and connection** (`math:IncompleteHolonomy`).
-
-This is deliberately a **minimal realization, not a full curvature calculus**. The universal
-path-ordered curvature F = dA + A∧A — the infinitesimal holonomy accumulated around **every** loop —
-is genuinely second-order (it quantifies over the unbounded family of all loops and, in the continuum,
-over a path-ordered exponential), so it is **not** faked as a first-order law but recorded as the
-honest higher-order gap `math:holonomyCurvatureBoundary` (`logic:expressivenessBoundary`
-`logic:SecondOrder`, `logic:preservationKind` `logic:Unsupported`), referenced by `math:Connection`
-through `math:definingLaw` and mirroring `math:smoothnessBoundary` and `math:compactnessBoundary`. The
-discrete surface stays first-order and checkable — flat ⇔ closed is a restriction, and holonomy around
-a **named** loop is a concrete composite of restriction maps — while the universal statement over all
-loops is disclosed in the loss ledger rather than as silent prose.
+The geometric case distinguishes restricted holonomy from transport around
+arbitrary loops. See [Holonomy groups in riemannian geometry](https://arxiv.org/pdf/1206.3170)<!-- cite:math-geometric-holonomy -->.
+A flat connection can have nontrivial holonomy on a noncontractible loop.
+For instance, identify the ends of a trivial line bundle over an interval by
+a sign reversal. Constant local transport around the resulting circle returns
+a vector with opposite sign. A nonidentity loop alone cannot establish nonzero
+curvature. `math:holonomyCurvatureBoundary` records the unsupported general
+curvature calculation.
 
 ### Hamiltonian systems
 
@@ -530,32 +481,18 @@ Core classes: `math:Compactification`, `math:ConformalCompactification`, and `ma
 Core properties: `math:originalSpace`, `math:compactifyingMap`, `math:compactifiedSpace`,
 `math:boundaryAtInfinity`, and `math:conformalFactor`.
 
-A `math:Compactification` embeds an **unbounded** space in a **bounded** (compact) one as a dense
-subset, adjoining the points the original space runs off toward as a boundary at infinity. It is not
-tied to any single construction — not the one-point (Alexandroff) versus Stone–Čech distinction *per
-se* — but the general **structured record** every such construction instantiates, and it names **four
-distinct roles**: the original unbounded space (`math:originalSpace`, a `math:TopologicalSpace` or
-`math:Manifold`), the embedding (`math:compactifyingMap`, a `math:Function`/`math:CoordinateMap`), the
-resulting bounded space (`math:compactifiedSpace`), and the boundary added at infinity
-(`math:boundaryAtInfinity`, a `math:BoundaryAtInfinity`). A compactification missing any of the four is
-ill-formed (`math:UnderspecifiedCompactification`) — a compactification that does not say what it
-embeds, by which map, into what, and with which boundary is not a compactification.
+A compactification embeds the original space as a dense subspace of a compact
+space. This topological definition needs no metric. Boundedness alone does
+not imply compactness, as the open unit interval illustrates. Compare the
+[one-point compactification](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Compactification/OnePoint/Basic.html)<!-- cite:math-dense-embedding -->.
+The `math:BoundaryAtInfinity` record describes the added points. The embedding
+`r ↦ r/(1+r)` maps [0,∞) onto [0,1), whose closure in [0,1] adds the point 1.
 
-A `math:BoundaryAtInfinity` is the **ideal points** — the conformal boundary — the original space
-approaches but never reaches, made a first-class object rather than an informal "edge": for the radial
-half-line *r* ∈ [0, ∞) it is the single ideal point *r* = +∞.
-
-A `math:ConformalCompactification` is the **conformal (Penrose-style)** specialization: its
-`math:compactifyingMap` is angle-preserving, carrying a `math:conformalFactor` Ω that rescales the
-metric so the points at infinity sit at a **finite** conformal boundary. A subclass of
-`math:Compactification`, it additionally names its `math:conformalFactor` (a positive
-function/quantity — an individual, never a bare literal, so the property is an `owl:ObjectProperty`),
-and one that omits it is ill-formed. This is the correct general home for embedding a
-`math:LorentzianManifold`'s **radial chart's infinity as a finite boundary**: the conformal factor
-sends the unbounded metric distance to a finite rescaled one while preserving the causal (angle)
-structure the Lorentzian metric carries. The metric and its rescaling stay **math-side** — a
-spacetime's Penrose diagram is a downstream physics reading of this math object, exactly as the
-Lorentzian metric above is the math object a physics slice builds spacetime frames on.
+For the conformal profile, state the relation between the metrics explicitly.
+With convention `g̃ = Ω²g` on the interior, require Ω positive there and
+zero at the added conformal boundary. Establish extension and regularity
+independently. A coordinate change to a bounded interval alone proves none
+of these conditions. A physical interpretation needs its own frame.
 
 > **Hard rule — the four compactification roles.** A `math:Compactification` names its
 > `math:originalSpace`, its `math:compactifyingMap`, its `math:compactifiedSpace`, and its
@@ -611,26 +548,19 @@ separately named open region.
 
 ## Worked scenes — a signed radial field on a compactified Lorentzian 2-plane
 
-Two co-equal worked scenes (`examples/signed-radial-field-qualitative.ttl` and
-`examples/signed-radial-field-closed-form.ttl`) model the *same* target: a signed extended-real field
-on a Lorentzian (1,1) 2-plane whose radial half-line is conformally compactified onto the open chart
-x ∈ (0, 1). The field runs to +∞ at the central singularity (x → 0⁺, the ideal value R′), declines
-strictly outward across four ring bands, spends a broad near-zero plateau on Ring 2 that *dominates*
-the spatial measure, and runs to −∞ at compactified infinity (x → 1⁻). The **qualitative** scene
-proves the whole target is expressible from the existing term surface with **no equation** — four
-`math:FunctionPiece` bands over `math:Interval`s, strict outward `math:hasMonotonicity`, a Ring-2
-`math:hasBound` plateau, two structured divergent `math:LimitResult`s on the poles, and four
-comparable `math:MeasureEvaluation`s whose masses make Ring 2 strictly the largest. The
-**closed-form** scene gives the exact curve T(x) = A·x⁻ᵖ − B·(1−x)⁻q + C as a structured
-`math:definingExpression` AST (a `math:ClosedFormFunction` that is also a `math:PiecewiseFunction`),
-every variable leaf resolving to the formal argument x or a declared parameter, and re-derives the
-same rings, limits, and dominant-plateau measure. Together they demonstrate that a downstream
-consumer slice can carry such a field without private substitutes — via qualitative structure or via
-the exact form, interchangeably. The reading is left purely mathematical here: a downstream consumer
-may interpret the central singularity, the outward decline, the flat far field, and the −∞ barrier
-physically (a gravitational well, a potential, a far field, a repulsive edge), but that reading lives
-entirely downstream and is never asserted math-side — the slice states only a signed extended-real
-field over a compactified line.
+The [qualitative scene](../examples/signed-radial-field-qualitative.ttl)
+and the [closed form](../examples/signed-radial-field-closed-form.ttl)
+describe the same intended behavior on 0 < x < 1. Four interval pieces
+carry a decreasing field, a bound in the second band, divergent endpoint
+limits and four subset masses. Being largest by measure is distinct from
+being near zero in value.
+
+The second scene records the AST for `T(x) = A·x⁻ᵖ − B·(1−x)⁻ᑫ + C`.
+For positive A, B, p and q and finite C, both terms of the derivative
+`−Ap·x^(−p−1) − Bq·(1−x)^(−q−1)` are negative. The endpoints have limits
++∞ and −∞ respectively. These deductions use the parameter assumptions.
+A plateau bound, the largest band by measure and a conformal extension
+each need independent data.
 
 These are authored competency examples, not `gmeow:FlagshipScenario` registrations.
 Their structural assertions, competency questions and example-conformance cells

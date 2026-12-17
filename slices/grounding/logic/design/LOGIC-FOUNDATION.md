@@ -1,176 +1,74 @@
 <!-- SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca> -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 
-# GMEOW Logic — Foundation Design Charter (gmeow:logic ⊇ gUFO)
+# GMEOW Logic — Foundation Design Charter
 
-> The normative design charter for the `gmeow:logic` upper ontology. This is the **charter**
-> member of the [GMEOW Logic document set](LOGIC.md#the-document-set): it states what the
-> foundation *is*, the documented predecessor weaknesses it refuses to inherit, and the greenfield
-> primitives it declares. Vision and lineage are in [LOGIC.md](LOGIC.md); the formal account of
-> every mechanism named here is in [LOGIC-SEMANTICS.md](LOGIC-SEMANTICS.md); how a reasoning request
-> is configured is in [LOGIC-CONTRACT.md](LOGIC-CONTRACT.md); the typed intermediate representation
-> is in [LOGIC-IR.md](LOGIC-IR.md); state-change semantics are in
-> [LOGIC-TRANSACTION.md](LOGIC-TRANSACTION.md). Where this charter states a doctrine once, the
-> semantics document makes it precise — repetition is replaced by cross-reference on purpose.
-> The realized grounding catalogs for gUFO, BFO, OBO/RO, SUMO, OWL/RDFS, and SHACL Core/AF, plus
-> the version-pinned DUL, IAO, PATO, YAMATO, and OpenCyc commitment-shifting bridge catalog, are
-> recorded in [`docs/foundational-bridging.md`](../../../../docs/foundational-bridging.md) and
-> consumed by the correspondence calculus ([`LOGIC-CORRESPONDENCE.md`](LOGIC-CORRESPONDENCE.md)).
+[Grounding](../../README.md) · [Logic](../docs.md) · [Measurements](../../math/design/MATHEMATICS-MEASURE-AND-DIMENSION.md) · [Meaning](../../lang/design/LANG-MEANING.md)
+
+The [semantics](LOGIC-SEMANTICS.md) define the meaning of a foundation term.
+The [bridge catalog](LOGIC-BRIDGES.md) records how much of that meaning a target
+retains. Read the two together before using a bridge as an inference rule.
 
 ## Thesis
 
-`gmeow:logic` is a maximally precise, RDF 1.2-native foundational logic. It is built to encode the
-distinctions other foundational systems collapse and to refuse the compromises those systems made
-for a particular tool's convenience. The governing temperament is an *"Ithkuil for ontologies"*
-ethos (named at length in [LOGIC.md § Ithkuil](LOGIC.md#design-influences-beyond-formal-logics--ithkuil)):
-make the implicit explicit, factor meaning into orthogonal axes, and minimize ambiguity rather
-than minimize symbol count. Where a tool's decidability ceiling or serialization assumption forced
-a predecessor to drop a real distinction, `gmeow:logic` keeps the distinction and pushes the
-compromise out to the projection boundary.
+A person may cease to be a student while remaining the same person. That
+distinction between an identity criterion and a role motivates a practical
+test for any external view. Can the view preserve the identity of the bearer,
+the period of study and the circumstances in which the role applies?
 
-The foundation subsumes gUFO as a **minimum baseline**: every gUFO term has a `logic:` counterpart,
-and the `logic:` term is at least as expressive as its gUFO image. It then transcends both gUFO's
-and OWL 2's documented weaknesses — gUFO's because it is a deliberately lightweight OWL realization
-of UFO that drops modal and higher-order content, and OWL 2's because OWL trades expressivity for
-decidability by design. Decidability and tractability are therefore **projection and profile
-guarantees**, never caps on the canonical model: a consumer *buys* a decidable view by projecting
-down or by certifying a profile, exactly as Constitution **Principle 17** requires. gUFO is a
-generated, lossy down-projection of the canonical foundation, validation-only where it constrains
-without reasoning and a certified under-approximation only on the fragment OWL can faithfully hold.
-
-The doctrine, stated once for the rest of the charter to reference:
-
-> **GMEOW adopts gUFO as the floor and does not inherit its compromises.** gUFO is the *minimum* the
-> foundation must cover, never the *ceiling* it may reach. Every gUFO restraint — the OWL 2 DL
-> expressivity cap, the reification tax, the scaled-back event model, the external constraint stack —
-> is a thing `gmeow:logic` is built to escape, not to reproduce.
+GMEOW measures coverage of gUFO by term kind. A named row alone cannot prove
+semantic equivalence. The [coverage inventory](LOGIC-BRIDGES.md#the-gufo-floor-is-measured-over-every-vendored-term)
+identifies the precise scope. The [dependence model](#inherence-external-dependence-and-historical-dependence)
+explains the judgments for `gufo:inheresIn` and `gufo:externallyDependsOn`.
 
 ## Criticism ledger
 
-Each documented criticism of gUFO and OWL 2 is paired below with the `gmeow:logic` decision that
-answers it. The point of the ledger is honesty: it records not just that a weakness is answered, but
-*what shape* the answer takes in the canonical model.
+A review starts with the source's actual modeling options. State which one a
+mapping uses and name the information needed to reconstruct the original.
 
 ### gUFO criticisms
 
-| # | Criticism | The `gmeow:logic` decision |
+The [gUFO 1.0.0 specification](https://nemo-ufes.github.io/gufo/)<!-- cite:logic-foundation-gufo -->
+describes a lightweight implementation of UFO, including higher-order types,
+several patterns for representing quality values and a limited treatment of
+UFO-B. The comparison turns on which details a particular pattern carries.
+
+| Source choice | Translation question | GMEOW design |
 |---|---|---|
-| 1 | Reduced expressiveness — the OWL 2 DL ceiling strips UFO's modal and full-FOL axioms | Turing-complete `logic:`; rich modal / FOL / higher-order axioms are canonical; gUFO becomes a lossy projection |
-| 2 | Triple bloat / heavy reification — must mint `gufo:Quality` / `Relator` / `Situation` nodes | Native edge properties via RDF 1.2 statement terms; flat-first, reify-on-demand |
-| 3 | Minimalistic UFO-B — events and processes scaled back | Native 4D: perdurant / process / participation spine + temporal fluents + Principle-11 frame-relativity |
-| 4 | High complexity / steep learning curve — dual taxonomy of sortals, kinds, phases, roles, mixins | Progressive disclosure (Principle 13): precise underneath, gentle flat on-ramp on top |
-| 5 | OWL punning + a *secondary* constraint stack | First-class multi-level modeling via HiLog / F-logic reification; constraints built in — one integrated system |
-| 6 | BFO/DOLCE niche — enterprise-software focus | Bridge views *by reference* (Principles 5 & 17): AI-memory home market + BFO (scientific) + DOLCE (cognitive) seams |
-
-**1 — Reduced expressiveness.** The central, recurring criticism of gUFO is that it is "gentle"
-UFO precisely because it removes what OWL cannot hold: the modal distinctions (rigidity is a modal
-notion) and the higher-order types (identity supply quantifies over types) of full UFO. `gmeow:logic`
-inverts the priority. The canonical foundation is authored in a Turing-complete logic where modal,
-first-order, and higher-order axioms are first-class, and gUFO is the *output* of a generated
-down-projection rather than the *input* the foundation imports. This is not a new commitment; it is
-Constitution **Principle 17** applied to the foundational spine, and it is the load-bearing reason
-every other entry in this ledger is even possible.
-
-**2 — Triple bloat / heavy reification.** In gUFO, attaching a quality, a relationship, or a
-contextual fact to an entity means minting an intermediate node — a `gufo:Quality`, a `gufo:Relator`,
-or a `gufo:Situation` — and wiring several triples to it, even for the common case where no
-statement-level metadata is needed. `gmeow:logic` makes the common case a **native edge property**:
-metadata, temporal scope, and qualities ride directly on the RDF 1.2 statement that carries the
-edge, using the same statement-term machinery the ABox already proves
-([LOGIC-SEMANTICS.md § Triple terms](LOGIC-SEMANTICS.md#rdf-12-triple-terms-precisely)). This is
-the Constitution's recurring **"flat-first, reify-on-demand"** pattern: a flat shortcut for the
-common case, with a reified relator promoted only when period, role, confidence, or standpoint
-actually matters. There is **no mandatory `Relator` or `Situation` node** for the common case; the
-relator appears when it earns its keep.
-
-**3 — Minimalistic UFO-B.** gUFO scales back the UFO-B account of events and processes to stay
-manageable in OWL. `gmeow:logic` restores a **native four-dimensional** treatment: a full
-perdurant / process / participation spine, temporal **fluents** whose truth varies across time, and
-**Principle-11 frame-relativity** so that every temporal value lives in an explicit reference
-system (a calendar + timescale frame) rather than as a bare literal. Events and processes are
-first-class occurrents, not annotations bolted onto endurants.
-
-**4 — High complexity / steep learning curve.** The standard objection to any UFO-derived ontology
-is that its dual taxonomy — sortals versus non-sortals, kinds versus phases versus roles versus
-mixins — is hard to learn and easy to misuse. `gmeow:logic` answers with **progressive disclosure**
-(Constitution **Principle 13**): the full precision is available underneath, but a gentle, flat
-on-ramp sits on top, and the deep machinery is discovered only at the moment it is needed. This is
-the *Ithkuil paradox* made into a design rule — maximal precision is always *available* but never
-*mandatory at minute one*. The author who only needs "a person is a kind of thing" never has to
-name a rigidity policy; the author who needs cross-world rigidity has it waiting.
-
-**5 — OWL punning and a secondary constraint stack.** gUFO leans on OWL punning (treating a class as
-an individual) for the multi-level moves UFO requires, and it relies on an *external* constraint
-stack for what OWL cannot express — two systems, loosely coupled. `gmeow:logic` makes multi-level
-modeling **first-class** via HiLog / F-logic reification: types are reified as first-order
-individuals so that "quantifying over types" is ordinary first-order quantification. The
-`logic:suppliesIdentity` relation is exactly this move — a *second-order identity-supply relation
-reified as a first-order relation* over punned type individuals. And constraints are **built in**, so
-validation and inference are **one integrated system**, not a bolt-on second stack; multi-level types
-validate natively rather than through an external bridge.
-
-**6 — BFO/DOLCE niche.** gUFO's lineage is oriented toward enterprise software modelling, which
-narrows its reach. `gmeow:logic` spans wider by treating the upper-ontology bridges as
-**by-reference** alignments (Constitution **Principles 5 & 17**) rather than imports: its home
-market is AI memory, it carries a **BFO bridge** for the scientific constituency, and it seams to
-**DOLCE** for the cognitive one. None of these are truth-preserving projections — they carry
-genuinely different ontological commitments — and the loss ledger records that honestly rather than
-overclaiming a shared foundation.
+| A literal value or a reified quality value | Does the value need an independent identity or component structure? | Keep the relevant value links and make measurement context explicit. |
+| A type used as an individual | Which statements hold of the type itself and which hold of its instances? | Represent application and identity supply by explicit relations. |
+| An event and its participants | Does the consumer need to distinguish a changing state from the event? | Use a fluent with a declared frame and temporal scope. |
+| Dependence on a bearer | Does the local subject meet the target's domain conditions? | Use a branch-specific bearer relation or withhold an unsupported edge. |
 
 ### OWL 2 criticisms
 
-| # | Criticism | The `gmeow:logic` decision |
-|---|---|---|
-| 7 | Global restrictions for decidability — a property may not be both transitive and asymmetric; property chains barred from cardinality restrictions | None here: `logic:properPartOf` is transitive ∧ asymmetric ∧ irreflexive — a strict partial order with full reasoning; decidability recovered by projection, not by crippling the canon |
-| 8 | "Too much logic, not enough practical features" — no native string concat, no date/time arithmetic; forced into rule extensions | Native builtins, profile-gated; the Principle-12 line drawn explicitly between derivational builtins (in `logic:`) and heavy domain computation (external by reference) |
+[OWL 2 Structural Specification, §11.2](https://www.w3.org/TR/owl2-syntax/)<!-- cite:logic-foundation-owlstruct -->
+requires simple object property expressions in cardinality restrictions and
+asymmetry axioms. A transitive property fails the simplicity condition. A design
+that needs both a transitive parthood closure and a bound on immediate parts can
+give the direct relation a separate name and constrain it independently. This
+changes which pairs are counted. Record the choice when exporting the view.
 
-**7 — Global restrictions for decidability.** To stay decidable, OWL 2 DL imposes *global*
-restrictions that have nothing to do with the modeller's intent: a property cannot be declared both
-transitive and asymmetric, and property chains are barred from cardinality restrictions, among
-others. These restrictions force a modeller to *weaken a correct model* to satisfy the reasoner.
-`gmeow:logic` imposes none of them. `logic:properPartOf` is **transitive ∧ asymmetric ∧
-irreflexive** — a combination that is illegal in OWL 2 DL but legal and fully reasoned here — giving
-a genuine strict partial order (proper-part-of, ancestor) with complete entailment over it.
-Decidability is recovered exactly as Principle 17 prescribes: by **projection or profile**, never by
-mutilating the canonical model. A consumer who needs an OWL 2 DL view receives the legal downcast,
-with the dropped characteristic recorded in the loss ledger.
-
-**8 — Too much logic, not enough practical features.** A frequent practitioner complaint is that
-OWL has rich classification but no *practical* computation: no native string concatenation, no
-date/time arithmetic, no basic math — pushing modellers into bolted-on rule extensions that break
-interoperability. `gmeow:logic` provides **native builtins**, gated to the `logic:ProceduralPrologProfile`
-preset, and it draws the Constitution **Principle 12** line **explicitly**:
-
-- **Derivational builtins live *in* `logic:`** — string concatenation, date arithmetic, and basic
-  math, e.g. `legalAge = year(now) − year(birth)` or `fullName = firstName + " " + lastName`. These
-  are the lightweight derivations a foundation genuinely needs and that forcing into an external
-  engine would make absurd.
-- **Heavy *domain* computation stays *external* by reference** — geo / datum transforms, RCC-8 /
-  Allen relation-algebra composition, SLAM and trajectory updates, n-dimensional vector operations.
-  These remain the solver-boundary concern Principle 12 keeps out of the reasoned core.
+[OWL 2 Direct Semantics, §2.2](https://www.w3.org/TR/owl2-direct-semantics/)<!-- cite:logic-foundation-owlsem -->
+interprets classes and individuals through different functions. When one IRI
+names both, a property asserted of the individual alone does not constrain
+all instances of the class. State an explicit bridge if that inference matters.
 
 ## Greenfield feature map
 
-Where the criticism ledger says *what we refuse to inherit*, this map says *what we build instead* —
-each greenfield feature paired with the primitive it declares.
-
-1. **Native edge properties.** The RDF 1.2 statement-term doctrine carries metadata, temporal scope,
-   and qualities directly on the edge (the answer to criticism 2).
-2. **First-class multi-level modeling (goodbye punning).** A HiLog reification vocabulary lets types
-   be quantified over as first-order individuals, with `logic:suppliesIdentity` as the worked
-   example.
-3. **Hybrid open/closed worlds, scoped.** `logic:WorldBoundary` and `logic:closedUnder` let a model
-   declare *where* the closed-world reading applies — the closed-world lane co-resident with the
-   open-world `logic:` lane.
-4. **Native spatiotemporal (4D) and fluents.** The perdurant / process spine, `logic:Fluent`, and
-   the frame seam give a real UFO-B (the answer to criticism 3).
-5. **Tractable, parallelizable, neuro-symbolic.** The certified-fragment presets supply the tractable
-   lanes — Datalog / Horn rule sets are PTIME and parallelizable — and the `logic:probability` /
-   `logic:confidence` axes anchor the neuro-symbolic split: ML-approximate *classification* alongside
-   symbolic *invariant enforcement* (see
-   [LOGIC-SEMANTICS.md § The reasoning contract](LOGIC-SEMANTICS.md#the-reasoning-contract)).
-6. **Integrated algorithmic / string primitives.** A `logic:Builtin` registry, gated to the
-   `logic:ProceduralPrologProfile` preset (the answer to criticism 8).
+1. **Statement metadata.** Keep the triple term, the reifying resource and the
+   assertion distinct under the [statement semantics](LOGIC-SEMANTICS.md).
+2. **Types as data.** The [HiLog paper](https://www3.cs.stonybrook.edu/~kifer/TechReports/hilog.pdf)<!-- cite:logic-foundation-hl -->
+   illustrates higher-order syntax with first-order semantics. GMEOW uses an
+   explicit relation such as `logic:suppliesIdentity` for a local type-level fact.
+3. **Closure.** Use `logic:WorldBoundary` and `logic:closedUnder` to declare
+   where absence can be evidence against a claim.
+4. **Change.** A `logic:Fluent` describes a holding condition in a frame.
+   A [transaction](LOGIC-TRANSACTION.md) relates successive states.
+5. **Quantitative assessment.** Keep `logic:probability` and `logic:confidence`
+   separate. A ranking by confidence cannot supply a missing probability model.
+6. **Procedures.** Use the `logic:Builtin` registry within the
+   `logic:ProceduralPrologProfile` preset.
 
 ## Typed and contextual mereology, and holons
 
@@ -274,15 +172,11 @@ lossy, exactly as the standpoint-modality view (below) is a projection of finer 
   proper part of the governing whole, targeted by no constraint, carries *no* `logic:constraintVerdict`
   in the golden `materialized.nq`). The minimal case lands here; the full governance corpus and the
   lossy OWL projection of the verdict accrete in C5.
-- **Autonomy/integration is a named profile.** The Koestlerian balance of part-autonomy against
-  whole-integration is a **declared profile** a holarchy may adopt, not a universal well-formedness
-  rule every holon must satisfy — a bolt, a file-segment, or a process-phase needs no autonomy, so
-  the integrity calculus runs only where it is declared. The construct mirrors the emergence (C2) and
-  governance (C3) calculi exactly. Koestler's holon is **Janus-faced**: it carries a *self-assertive*
-  tendency (autonomy, as a whole) and an *integrative* tendency (subordination, as a part). These are
-  **co-equal vantage facets** under Principle 9 — neither is the primary face — and the foundation
-  refuses to privilege one over the other in either the vocabulary or the rule firing order. The
-  construct is concrete: `logic:AgencyAssessment` is reified with the role properties
+- **Autonomy and integration.** A holarchy may declare a profile requiring
+  evidence for the part's ability to act independently and evidence for its
+  integration into the whole. A bolt or file segment needs no such assessment.
+  Both facets have equal standing under Principle 9. The profile represents
+  a `logic:AgencyAssessment` with the role properties
   `logic:agencyHolon` and `logic:agencyProfile`, and the engine *derives* its `logic:agencyVerdict` —
   one of the four closed `logic:AgencyVerdict` values `logic:HolonIntegral`, `logic:AutonomyDeficient`,
   `logic:IntegrationDeficient`, `logic:AgencyUnknown`. Agency is **profile-relative**: a
@@ -340,8 +234,58 @@ lossy, exactly as the standpoint-modality view (below) is a projection of finer 
   `logic:HolonicPosition` relation, and the WeakSupplementation axiom are **not** lowered —
   these losses are recorded in `projection-report.ttl`.
 
-This is the Ithkuil discipline applied to systems theory: the loose word "holon" is decomposed into
-the position, the path, the reduction theory, and the profile that the word silently conflates.
+The position, path, reduction theory and profile answer different questions
+about a holon. A view that exposes only membership loses those distinctions.
+
+## Inherence, external dependence and historical dependence
+
+GMEOW distinguishes three dependence relations. Each has a signature,
+time and modal conditions, and an outward correspondence in
+[`grounding-bridges.ttl`](../mappings/grounding-bridges.ttl). Ontological dependence is a crisp,
+modal fact about what an individual requires in order to exist or to have come to be. It is never
+the graded joint distribution a `logic:DependencyModel` expresses, and neither entails the other.
+
+| Relation | Native home | Decision | Signature | Characteristics authored |
+|---|---|---|---|---|
+| Inherence | `gmeow:bearer` (observations) | Reused; no generic primitive | `gmeow:Quality` to `gmeow:Entity` | Functional |
+| External dependence | `gmeow:commitmentBeneficiary` (teleology) | Reused; no primitive | `gmeow:Commitment` to `gmeow:Agent` | None beyond the existing party-distinctness axiom |
+| Historical dependence | `logic:historicallyDependsOn` | New primitive | `logic:ConcreteIndividual` to `logic:ConcreteIndividual` | Transitive |
+
+**Inherence.** A persistent quality exists only in its bearer, and the bearer never changes while
+the quality exists, so the relation is functional and rigid. A generic inherence predicate is
+deliberately absent: each aspect kind names its bearer with its own branch property, and the gUFO
+view is generated from the cell. Inherence is not transitive (a bearer's bearer does not bear the
+quality). It is also irreflexive and asymmetric, which the branch property does not additionally
+carry. A dated observation, its value and the observer are all related to a quality without any of
+them becoming its bearer.
+
+**External dependence.** A commitment is a relator that mediates the committed agent, the
+beneficiaries and the goal. The committed agent is the bearer of the duty, the beneficiary is the
+external individual the duty depends on, and the founding agreement is related by `gmeow:foundedOn`
+and is neither. External dependence here is not functional (several beneficiaries), not transitive
+(a beneficiary's own duties are not this duty's dependencies), and irreflexive at the level of party
+identity through the distinctness of bearer and beneficiary. A party to the founding agreement that
+is neither bearer nor beneficiary is not depended on. `gmeow:foundedOn` keeps its agreement-specific
+range. The gUFO edge is not emitted, because the gUFO domain is disjoint from the relator type that
+a commitment has; the correspondence is judged unsupported and states that loss.
+
+**Historical dependence.** No existing term distinguishes dependence on one's history from
+provenance, derivation, temporal order or parthood, so `logic:historicallyDependsOn` is a primitive.
+It is permanent: once it holds it holds at every later time, so a membership that ended by
+resignation still depends historically on the appointment that began it. In the resignation
+example, the appointment event and its minutes are separate from the closed membership interval.
+It is transitive, not functional, and not asserted asymmetric or irreflexive, because an
+instantaneous founding event coincides with the beginning of what it founds.
+It entails no present state: no membership, no bearer and no occupied seat follows from it, and none
+follows from a provenance link to the minutes of the appointment. The present state comes from the
+interval-scoped relator.
+
+**Correspondence judgments.** The inherence cell is a broad match to the gUFO relation and is
+validation-only. The external-dependence cell is a broad match from `gmeow:commitmentBeneficiary`, a narrower native
+relation than the gUFO relation, and its gUFO downprojection is unsupported for the reason above. The historical-dependence cell is a close match
+with the transitive characteristic; its native claim is earned, and its gUFO preservation is
+validation-only. Each cell holds in the unspecified standpoint, because the
+alignment cell form carries no standpoint index.
 
 ## Factored claim modality
 
@@ -502,6 +446,16 @@ The discharge conditions above are alternative sufficient proofs: a certified co
 closure can discharge an obligation that syntactic analysis leaves unknown. An actual derived
 counterexample in the selected context justifies violation. A requested but unimplemented discharge
 condition remains a capability error, even when another condition is available.
+
+The public selected-source prover uses the same world-bound assessment as
+the verification gate. Its report links every admitted declaration and field
+to its original source obligation. An unread field retains its source link
+and diagnostic. An absence result requires coverage of the full selected
+theory as well as the native discharge proof. A committed
+derived witness retains its violation even if another selected obligation
+remains undecided or has malformed fields. These outcomes contribute to
+completion of the selected proof account. Refutation of the logical theory
+still requires a supported contradiction.
 
 Two standing examples:
 
@@ -679,21 +633,16 @@ query**: the pre-order is carried edge by edge and queried directly, and its ful
 over the corpus is not materialized as a stored relation — contrapositive propagation reasons over the
 edges without the engine computing that closure as a persisted extension.
 
-Corroboration rank and the AGM **entrenchment** ordering are kept independent by design. Corroboration
-rank is a natural feed into entrenchment — the more a conjecture has survived, the more entrenched the
-belief it grounds could be, and the more costly to give up under a counterfactual revision — but the
-conjecture layer does not couple the two: corroboration is recorded on the conjecture and does not alter
-the entrenchment that governs counterfactual revision. Coupling them would change the resolution
-semantics of every counterfactual test at once, so the two orderings remain separate and the conjecture
-vocabulary carries no entrenchment side effect.
+Corroboration rank and the [priority ordering for revision](LOGIC-SEMANTICS.md#deterministic-revision)
+are independent. Surviving a challenge can strengthen the record for a
+conjecture without changing which supports a counterfactual revision removes.
 
 ## The Ithkuil precision ethos
 
-The clearest proof that `gmeow:logic` already practises its own ethos is the precision it carries in
-the four quantitative axes. A calibrated probability, an asserter's confidence, a solver ranking
-weight, and an evidential warrant are **four genuinely distinct things**, and a common failure mode
-of probabilistic knowledge graphs is collapsing them — treating arbitrary confidence metadata as if
-it were a probability model. `gmeow:logic` keeps them apart as
+The [New Ithkuil comparison](LOGIC.md#design-influences-beyond-formal-logics--ithkuil)
+motivates one local rule. Separate quantities that can vary independently.
+For instance, the confidence of a reporter can change while a model's probability
+estimate stays fixed. The four relevant predicates are
 `logic:probability ≠ logic:confidence ≠ logic:weight ≠ logic:evidenceStrength` (the governing rules
 are in
 [LOGIC-SEMANTICS.md § Confidence, probability, weight, and evidence](LOGIC-SEMANTICS.md#confidence-probability-weight-and-evidence)).
@@ -714,19 +663,14 @@ single governing principle, stated for the charter:
 > **Encode every distinction explicitly; refuse to collapse what is genuinely distinct.** Where two
 > notions can come apart in any model the foundation must serve, they are two terms, not one.
 
-This is Ithkuil's orthogonal-factorization lesson turned into a foundational design rule, with its
-fatal flaw engineered out: the precision is always *available*, but progressive disclosure
-(Principle 13) means it is never *mandatory* before it is needed, and the named convenience views
-(the bundled standpoint-modality, the unary holon, the union "observation") are *generated from* the
-factored canon, never substituted for it.
+Progressive disclosure under Principle 13 lets a consumer use a bundled view
+such as the unary holon while retaining the distinctions in the underlying data.
 
-## Four-box organization (built in)
+## Graph-box organization
 
-The upper ontology is classified throughout by the **built-in graph-box roles** — the annotation
-property `gmeow:graphBoxRole`, whose four box values are `gmeow:boxTBox`, `gmeow:boxABox`,
-`gmeow:boxRBox`, and `gmeow:boxCBox`, with a fifth meta role, `gmeow:boxConfigBox`, marking the
-module's own header and configuration rather than a reasoned term. The four boxes partition the
-foundation cleanly:
+The annotation property `gmeow:graphBoxRole` describes a construct's role for
+documentation, validation diagnostics and package consumers. Its values are
+`gmeow:GraphBoxRole` resources. The standard roles include:
 
 - **TBox** — the sort and type taxonomy: `logic:Kind`, `logic:SubKind`, `logic:Phase`, `logic:Role`,
   `logic:Category`, `logic:Mixin`, `logic:RoleMixin`, `logic:PhaseMixin`, and the
@@ -736,12 +680,19 @@ foundation cleanly:
 - **RBox** — relation and property axioms: the `logic:properPartOf` characteristics (transitive,
   asymmetric, irreflexive), the profiled mereology relations, `logic:mediates`, and the rest of the
   relational discipline.
-- **CBox** — constraints and shapes, realized by the **built-in** closed-world lane: the closed-world
-  half of the scoped open/closed construct (`logic:closedUnder` / `logic:WorldBoundary`), and the
-  home of `FormalizationCandidate` constraints and `NonEntailmentObligation` checks.
+- **CBox** — statement context and assertion envelopes, including provenance,
+  confidence, standpoint, temporal scope and disclosure metadata. A shape or
+  diagnostic can carry this role when it concerns that assertion context.
+- **ConfigBox** — runtime, package, profile, solver, service and transport
+  configuration, distinct from the context of a particular assertion.
 
-Every authored term carries its graph-box role, so the partition is machine-checkable rather than
-documentary — no term is left unclassified.
+Roles are advisory, multivalued and open to future resource values. They do not
+partition the ontology or confer logical class membership, ownership, imports,
+graph routing or assertion authority. Preserve actual authored roles in consumers;
+do not infer a missing role or force a construct into exactly one box. The native
+carrier contract in [LOGIC-SEMANTICS.md](./LOGIC-SEMANTICS.md#triple-terms-reifiers-and-assertion)
+recognizes descriptive default-graph resource annotations without turning them
+into evidence or discarding their ordinary source rows.
 
 ## Scope and seams
 
@@ -753,16 +704,26 @@ realizes it* is deliberate rather than implied.
 
 - the normative design statement of the `gmeow:logic` foundation;
 - the **gUFO-floor superset vocabulary** — the `logic:` foundational sorts and relations that cover
-  every gUFO term as a minimum baseline;
+  the gUFO terms the measured floor reports as covered;
 - the **feature primitives** of the greenfield map (`logic:WorldBoundary`, `logic:closedUnder`,
   `logic:Fluent`, `logic:Builtin`, the HiLog reification vocabulary, `logic:properPartOf` and its
   characteristics, the profiled mereology and `HolonicPosition` constructs, the factored claim-modality
   axes, the proposition/token/attitude/evaluation constructs, the typed-attack argumentation
   vocabulary, and the `FormalizationCandidate` / `NonEntailmentObligation` governance constructs) —
   declarations that add no axioms to the reasoned core until they pass the formalization lifecycle;
-- the **gUFO ⊇ coverage discipline** — the standing requirement that every gUFO term have a `logic:`
-  counterpart, enforced natively by the `meta:gate-logic-gufo-superset` gate
-  (`crates/logic/tests/gufo_superset.rs`).
+- the **gUFO ⊇ coverage discipline** — the standing requirement that every vendored gUFO term is
+  measured by kind and judged on its native claim, and that every gap is listed by family in the coverage
+  test. The
+  `meta:gate-logic-gufo-superset` gate pins the measured judgments
+  (`crates/pipeline/src/stages/conformance/corpus_tests/gufo_superset.rs`); a class-only count is not
+  evidence for the properties. The temporary-situation role properties (`logic:concerns*`) and the
+  qualified standing relations (`logic:standsIn` and its five sub-properties) are earned counterparts:
+  the situation classes they connect are replaced by `logic:Fluent`, and the six properties gUFO states
+  as functional carry `logic:functionalProperty`. Type categorization (`logic:categorizes`, with `logic:partitions` beneath it)
+  and the derivation of comparative and material relationship types (`logic:isDerivedFrom`) are earned counterparts as well, as are the four quality-value links
+  (`logic:hasQualityValue`, `logic:hasReifiedQualityValue`, `logic:hasAssociatedQualityValueType` and `logic:hasValueComponent`), the temporal boundaries and the event and participation
+  relations. Refer to the [term inventory](LOGIC-BRIDGES.md#the-gufo-floor-is-measured-over-every-vendored-term)
+  for the measured dispositions.
 
 **Realized in the engine and the rest of the set:**
 
@@ -785,10 +746,10 @@ and state-change semantics in [LOGIC-TRANSACTION.md](LOGIC-TRANSACTION.md).
 UFO⁺ is authored canonically in `logic:`; the upper ontologies are generated, and they are not all
 the same kind of projection.
 
-**gUFO** is the primary generated down-projection of UFO⁺ — the OWL realization of the same UFO
-lineage, truth-preserving for the fragment OWL can express, validated by running the full set of
-OntoUML anti-pattern checks over the downcast. The downcast satisfies all five disciplines:
-stereotype cardinality, identity overlap, anti-rigidity, free-role integrity, and relator mediation.
+For a **gUFO** view, check stereotype cardinality, identity overlap, anti-rigidity,
+free-role integrity and relator mediation. A validation-only judgment records
+which check the view supports. It supplies no license to infer the source from
+the exported assertions.
 
 **BFO, DOLCE, and SUMO** are generated alignment/bridge views, not truth-preserving projections,
 unless a specific subfragment is certified as such in the loss ledger. They carry different
@@ -805,15 +766,12 @@ describe — five violation labels from four checks: `logic:StereotypeCardinalit
 `logic:StratifiedNAFProfile`. The discipline checks are the regression specification of the lowering;
 the lowering is the enforcement mechanism.
 
-Beyond that endogenous regression specification, the disciplines are graded against an *external*,
-independently-authored corpus of models in the OntoUML metamodel vocabulary, each carrying the
-community's documented anti-pattern verdict as engine-agnostic ground truth (the external
-foundation-discipline soundness oracle in the conformance design). Agreement establishes soundness,
-not merely stability; a clean model that fires any discipline is a false positive; and a documented
-anti-pattern the disciplines cannot yet reproduce is an honest gap that feeds this section's
-formalization backlog rather than a silent pass. The OntoUML stereotype vocabulary is subsumed by
-reference through the alignment stack (`skos:exactMatch` puns between the `logic:` stereotypes and
-their `ontouml:` counterparts), so the catalog vocabulary is dogfooded as aligned individuals.
+The [foundation cases](LOGIC-CONFORMANCE.md#the-two-orthogonal-correctness-axes)
+use locally authored models to exercise selected externally defined patterns.
+A clean control that triggers a discipline is a false positive on that control.
+An applicable pattern without a matching finding identifies a coverage gap.
+Agreement supplies evidence for the checked models and conditions. See the
+[OntoUML mappings](../mappings/projections-ontouml.ttl) for stereotype links.
 
 Profiled-mereology constraints are a *second* violation family, kept deliberately separate from the
 OntoUML disciplines. Weak supplementation — a whole with a proper part has another proper part
@@ -837,7 +795,7 @@ Quality/quantity constraints are a further violation family, governing the strat
 `logic:Quality` into a frame-independent generic quality, the anti-rigid role it plays in a
 bearer-context, and a frame-relative measured value — the YAMATO refinement adopted by-reference
 (persistent quality identity, the generic-quality→quality-role ladder, and unit-independent true
-quantity; `docs/foundational-bridging.md`). Like the mereology constraints they are
+quantity; `LOGIC-BRIDGES.md`). Like the mereology constraints they are
 `logic:QualityConstraint` individuals emitted through the uniform `logic:violation` predicate, and
 their lowerings certify under `logic:StratifiedNAFProfile`. Two are minted, each a single stratified
 rule with a negation-as-failure complement. `logic:QualityRoleWithoutGeneric` fires for a quality
@@ -857,8 +815,14 @@ are unaffected.
 
 Cross-world rigidity — the world-spanning universal quantifier that no ordinary in-world Datalog rule
 expresses — is evaluated as a bounded closure pass over the finite materialized world set, emitting
-`logic:rigidityViolation` quads in the world where rigidity persistence fails. The pass fires when at
-least two worlds are materialized.
+`logic:rigidityViolation` quads in the world where rigidity persistence fails. Materialized worlds
+alone never fire it: the pass judges a world only when typed accessibility records admit it from
+the typing world (a direct epistemic record, or a chain of temporal succession records, each
+asserted in the graph of its own subject), the individual still exists there, and the world
+carries admissible evidence of the loss — an explicit `logic:notInstanceOf` assertion or a closed-world closure of the individual's type
+statements that the world's reasoning contract declares. The same evidence is the only thing that
+discharges an anti-rigidity witness. The full contract is
+[LOGIC-SEMANTICS.md](LOGIC-SEMANTICS.md#admissible-evidence-for-a-cross-world-judgment).
 
 Anti-rigidity's witness obligation — a world of existence where the instance lacks the type — belongs
 to counterfactual construction in Stratum C; the `"anti_rigidity_policy"` profile field governs the

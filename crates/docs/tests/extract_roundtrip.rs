@@ -65,7 +65,7 @@ fn archive_prefix_fallback_uses_default_tag_when_undeclared() {
     // leaves it empty), `create_docs`'s archive-prefix selection defaults to
     // `x-gmeow-<code>`; English is special-cased.
     let tr = Translations::from_entries(
-        Vec::<((String, String, String), String)>::new(),
+        Vec::<((String, String, String, String), String)>::new(),
         ["fr".to_string()],
     );
     assert_eq!(tr.internal_tag("english"), "x-gmeow-english");

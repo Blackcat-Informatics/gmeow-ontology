@@ -15,8 +15,8 @@ use gmeow_errors::Diag;
 use purrdf::ContentDigest;
 use purrdf_lex::json::{self, Object, Value, record::ToJson as _};
 
-use crate::dev_common::encode_metadata_json;
 use crate::{TestFixtureMode, TestFixtureScope};
+use gmeow_dev_support::dev_common::encode_metadata_json;
 
 mod bundle_artifacts;
 
@@ -27,9 +27,10 @@ type FixtureResult<T> = gmeow_errors::Result<T>;
 
 const WASM_CODEBOOK_MANIFEST_RELATIVE_PATH: &str =
     ".cache/gmeow-sync/wasm-codebook-manifest-v2.json";
+const DOCS_FIXTURE_MANIFEST_RELATIVE_PATH: &str = ".cache/gmeow-sync/docs-fixture-manifest-v2.json";
 
 fn fail(detail: impl std::fmt::Display) -> Diag {
-    crate::error::sync(detail)
+    gmeow_dev_support::error::sync(detail)
 }
 
 impl TestFixtureScope {
@@ -38,7 +39,7 @@ impl TestFixtureScope {
     }
 
     const fn includes_docs(self) -> bool {
-        matches!(self, Self::All | Self::ProducerBound)
+        matches!(self, Self::All | Self::ProducerBound | Self::Docs)
     }
 
     const fn includes_bundle(self) -> bool {
@@ -54,9 +55,11 @@ impl TestFixtureScope {
             Self::All => "all",
             Self::ProducerIndependent => "producer-independent",
             Self::ProducerBound => "producer-bound",
+            Self::Docs => "docs",
             Self::Bundle => "bundle",
             Self::ConformanceHeavy => "conformance-heavy",
             Self::WasmCodebook => "wasm-codebook",
+            Self::CompilerOwner => "compiler-owner",
         }
     }
 }
@@ -73,18 +76,35 @@ pub(crate) fn run(
     bundle_cache_root: Option<&Path>,
     expected_source_digest: Option<&str>,
 ) -> i32 {
-    let root = crate::dev_common::project_root();
+    let root = gmeow_dev_support::dev_common::project_root();
+    if scope == TestFixtureScope::CompilerOwner {
+        let result = match mode {
+            TestFixtureMode::Verify => {
+                gmeow_pipeline::fixture::verify_compiler_owner_fixtures(&root)
+            }
+            TestFixtureMode::Produce => produce_compiler_owner(&root, timings_path),
+        };
+        return result.map_or_else(
+            |error| {
+                gmeow_dev_support::dev_common::fail(format!("compiler owner fixtures: {error}"))
+            },
+            |()| 0,
+        );
+    }
     if scope == TestFixtureScope::WasmCodebook {
         let result = match mode {
             TestFixtureMode::Verify => verify_wasm_codebook(&root),
             TestFixtureMode::Produce => produce_wasm_codebook(&root, timings_path),
         };
         return result.map_or_else(
-            |error| crate::dev_common::fail(format!("wasm codebook: {error}")),
+            |error| gmeow_dev_support::dev_common::fail(format!("wasm codebook: {error}")),
             |()| 0,
         );
     }
     let result = match mode {
+        TestFixtureMode::Produce if scope == TestFixtureScope::Docs => {
+            produce_docs_fixtures(&root, timings_path)
+        }
         TestFixtureMode::Produce => produce(
             &root,
             scope,
@@ -96,7 +116,7 @@ pub(crate) fn run(
     };
     match result {
         Ok(()) => 0,
-        Err(error) => crate::dev_common::fail(format!("test fixtures: {error}")),
+        Err(error) => gmeow_dev_support::dev_common::fail(format!("test fixtures: {error:#}")),
     }
 }
 
@@ -112,25 +132,29 @@ pub(crate) fn run_slice_spec_worker(
 ) -> i32 {
     let expected = gmeow_slicetest::BUILD_FINGERPRINT;
     if gmeow_pipeline::cache::PRODUCER_BUILD_CONTRACT.is_empty() {
-        return crate::dev_common::fail("slice-spec-worker requires an optimized producer build");
+        return gmeow_dev_support::dev_common::fail(
+            "slice-spec-worker requires an optimized producer build",
+        );
     }
     let authority = std::env::var("GMEOW_SLICE_SPEC_WORKER_AUTHORITY").unwrap_or_default();
     if authority != expected {
-        return crate::dev_common::fail(
+        return gmeow_dev_support::dev_common::fail(
             "slice-spec-worker lacks the exact parent producer authority",
         );
     }
     if workers == 0 {
-        return crate::dev_common::fail("slice-spec-worker --workers must be positive");
+        return gmeow_dev_support::dev_common::fail("slice-spec-worker --workers must be positive");
     }
     let kind = match gmeow_slicetest::repository::SliceSpecKind::parse(kind) {
         Ok(kind) => kind,
-        Err(error) => return crate::dev_common::fail(format!("slice-spec-worker: {error}")),
+        Err(error) => {
+            return gmeow_dev_support::dev_common::fail(format!("slice-spec-worker: {error}"));
+        }
     };
-    let root = crate::dev_common::project_root();
+    let root = gmeow_dev_support::dev_common::project_root();
     match gmeow_slicetest::repository::execute_worker(&root, expected, kind, specs, workers) {
         Ok(()) => 0,
-        Err(error) => crate::dev_common::fail(format!("slice-spec-worker: {error}")),
+        Err(error) => gmeow_dev_support::dev_common::fail(format!("slice-spec-worker: {error}")),
     }
 }
 
@@ -215,6 +239,76 @@ fn produce_wasm_codebook(root: &Path, timings_path: Option<&Path>) -> FixtureRes
         "native wasm codebook produced: artifact={} bytes={} selector={} sha256={}",
         native::GENERATED_PATH,
         codebook.len(),
+        finalized.path.display(),
+        finalized.sha256,
+    );
+    Ok(())
+}
+
+/// Publish compiler-owner credentials only after its selected output and telemetry succeed.
+fn produce_compiler_owner(root: &Path, timings_path: Option<&Path>) -> FixtureResult<()> {
+    let started = Instant::now();
+    let jobs = std::thread::available_parallelism()
+        .map(std::num::NonZeroUsize::get)
+        .unwrap_or(1);
+    let selection = gmeow_pipeline::fixture::prepare_compiler_owner_fixtures(root, jobs)?;
+    let prepared = prepare_compiler_owner_selector(root, selection)?;
+    if let Some(path) = timings_path {
+        write_json_atomic(
+            path,
+            &Object::new()
+                .with("schema_version", 1)
+                .with("scope", TestFixtureScope::CompilerOwner.name())
+                .with("elapsed_ms", started.elapsed().as_millis())
+                .with("manifest_sha256", prepared.sha256.clone())
+                .into(),
+        )
+        .map_err(fail)?;
+    }
+    let finalized = prepared.publish()?;
+    println!(
+        "compiler owner fixtures produced: selector={} sha256={}",
+        finalized.path.display(),
+        finalized.sha256
+    );
+    Ok(())
+}
+
+fn produce_docs_fixtures(root: &Path, timings_path: Option<&Path>) -> FixtureResult<()> {
+    let started = Instant::now();
+    let jobs = std::thread::available_parallelism()
+        .map(std::num::NonZeroUsize::get)
+        .unwrap_or(1);
+    let catalogs = gmeow_pipeline::fixture::prepare_docs_catalog_fixtures(root, jobs)?;
+    let prime = gmeow_docs::fixture::prime_from_catalogs(
+        root,
+        &catalogs.term_manifest,
+        &catalogs.constraint_catalog,
+        catalogs.inputs,
+    )?;
+    let prepared = prepare_fixture_selector_at_path(
+        root.join(DOCS_FIXTURE_MANIFEST_RELATIVE_PATH),
+        Some(catalogs.selection),
+        BTreeMap::from([("docs", prime.selector.to_json())]),
+    )?;
+    if let Some(path) = timings_path {
+        write_json_atomic(
+            path,
+            &Object::new()
+                .with("schema_version", 1)
+                .with("scope", TestFixtureScope::Docs.name())
+                .with("elapsed_ms", started.elapsed().as_millis())
+                .with("render_actions", prime.action_count)
+                .with("built", prime.built)
+                .with("receipt_hits", prime.receipt_hits)
+                .with("manifest_sha256", prepared.sha256.clone())
+                .into(),
+        )
+        .map_err(fail)?;
+    }
+    let finalized = prepared.publish()?;
+    println!(
+        "docs fixtures produced: selector={} sha256={}",
         finalized.path.display(),
         finalized.sha256,
     );
@@ -328,7 +422,7 @@ fn produce(
     let docs_observation = if scope.includes_docs() {
         println!("test fixture producer: phase=docs state=started");
         let docs_started = Instant::now();
-        let prime = gmeow_docs::fixture::prime(root);
+        let prime = gmeow_docs::fixture::prime(root)?;
         println!(
             "docs fixture: actions={} built={} receipt-hits={} parallelism={}",
             prime.action_count, prime.built, prime.receipt_hits, prime.parallelism
@@ -651,11 +745,24 @@ fn verify(
     }
     if scope.includes_docs() {
         println!("test fixture verifier: phase=docs state=started");
+        let render_count = if scope == TestFixtureScope::Docs {
+            let inputs = gmeow_pipeline::fixture::verify_docs_catalog_fixtures(root)?;
+            let selected = gmeow_docs_model::fixture::selected_fixtures(root).map_err(fail)?;
+            gmeow_docs_model::fixture::verify_current_catalog_model(root, &selected, inputs)?;
+            Some(selected.renders.len())
+        } else {
+            None
+        };
         let (model, identity) = gmeow_docs_model::fixture::load_with_identity(root);
         let mut languages = model.available_languages.clone();
         languages.push(ENGLISH.to_string());
         languages.sort();
         languages.dedup();
+        if render_count.is_some_and(|count| count != languages.len() + 1) {
+            return Err(fail(
+                "docs selector must carry one site per language and one book",
+            ));
+        }
         for language in &languages {
             let site = gmeow_docs::fixture::load_site_lang(root, language);
             println!(
@@ -798,6 +905,17 @@ fn prepare_wasm_codebook_selector(
 ) -> FixtureResult<PreparedFixtureSelector> {
     prepare_fixture_selector_at_path(
         root.join(WASM_CODEBOOK_MANIFEST_RELATIVE_PATH),
+        Some(stage_selection),
+        BTreeMap::new(),
+    )
+}
+
+fn prepare_compiler_owner_selector(
+    root: &Path,
+    stage_selection: Value,
+) -> FixtureResult<PreparedFixtureSelector> {
+    prepare_fixture_selector_at_path(
+        root.join(gmeow_pipeline::fixture::COMPILER_OWNER_MANIFEST_RELATIVE_PATH),
         Some(stage_selection),
         BTreeMap::new(),
     )

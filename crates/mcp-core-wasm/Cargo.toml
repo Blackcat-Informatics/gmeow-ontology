@@ -35,6 +35,7 @@ gmeow-mcp = { path = "../mcp", default-features = false, features = ["core"] }
 # reasoning-segment image's does. `make mcp-core-wasm-pkg` and the CI Node lane install
 # the `wasm-bindgen-cli` matching the workspace version.
 wasm-bindgen.workspace = true
+gmeow-browser-host.workspace = true
 
 [dev-dependencies]
 gmeow-bundle-import = { path = "../bundle-import" }

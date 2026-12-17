@@ -18,7 +18,7 @@ const DEMO_GRAPH: &str = "https://blackcatinformatics.ca/gmeow/graph/diagnostics
 
 /// The original five-assertion control: bare Entity, proper Entity+Agent, and
 /// Entity+Event. Their respective advisory counts must remain one, zero and two.
-const INPUT: &str = concat!(
+pub(crate) const INPUT: &str = concat!(
     "<https://ex.test/bareThing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/Entity> .\n",
     "<https://ex.test/goodThing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/Entity> .\n",
     "<https://ex.test/goodThing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://blackcatinformatics.ca/gmeow/Agent> .\n",
@@ -78,7 +78,10 @@ pub fn observe(
     let view = gmeow_logic_compile::statement_lowering::validation_view(&data)?;
     let report = prepared
         .shapes
-        .bind_dataset(view.dataset())
+        .bind_shared_dataset(
+            view.lowered_shared()
+                .unwrap_or_else(|| std::sync::Arc::clone(&data)),
+        )
         .map_err(fail)?
         .validate()
         .map_err(fail)?;

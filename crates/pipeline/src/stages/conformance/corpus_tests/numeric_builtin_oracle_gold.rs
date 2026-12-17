@@ -27,10 +27,9 @@
 //!
 //! Offline + deterministic: no Docker, Java, network, or Python.
 
-use std::collections::BTreeMap;
 use std::path::PathBuf;
 
-use serde_json::Value;
+use gmeow_conformance::numeric_gold::{GoldCase, check_case};
 
 /// The frozen-gold root, `coverage/external/1428-numeric-builtin-oracle-gold/`.
 fn gold_root() -> PathBuf {
@@ -38,96 +37,6 @@ fn gold_root() -> PathBuf {
         .join("coverage")
         .join("external")
         .join("1428-numeric-builtin-oracle-gold")
-}
-
-/// One check against a single answer-set binding: which goal variable, how to
-/// interpret its bound surface, and the hand-derived expected form.
-struct GoldCheck {
-    var: String,
-    value_kind: String,
-    expected: String,
-}
-
-/// One frozen oracle-gold case, parsed from its committed JSON.
-struct GoldCase {
-    file: String,
-    op: String,
-    mode: String,
-    checks: Vec<GoldCheck>,
-    expect_bindings: Option<u64>,
-    expected_gap_kind: Option<String>,
-}
-
-fn read_gold_case(path: &std::path::Path) -> GoldCase {
-    let text =
-        std::fs::read_to_string(path).unwrap_or_else(|e| panic!("read {}: {e}", path.display()));
-    let value: Value =
-        serde_json::from_str(&text).unwrap_or_else(|e| panic!("parse {}: {e}", path.display()));
-    let file = path
-        .file_name()
-        .and_then(|n| n.to_str())
-        .unwrap_or("<unknown>")
-        .to_owned();
-
-    let op = value["op"]
-        .as_str()
-        .unwrap_or_else(|| panic!("{}: missing string `op`", path.display()))
-        .to_owned();
-    let mode = value["mode"]
-        .as_str()
-        .unwrap_or_else(|| panic!("{}: missing string `mode`", path.display()))
-        .to_owned();
-    let checks = value["checks"]
-        .as_array()
-        .cloned()
-        .unwrap_or_default()
-        .into_iter()
-        .map(|c| GoldCheck {
-            var: c["var"]
-                .as_str()
-                .unwrap_or_else(|| panic!("{}: check missing `var`", path.display()))
-                .to_owned(),
-            value_kind: c["value_kind"]
-                .as_str()
-                .unwrap_or_else(|| panic!("{}: check missing `value_kind`", path.display()))
-                .to_owned(),
-            expected: c["expected"]
-                .as_str()
-                .unwrap_or_else(|| panic!("{}: check missing `expected`", path.display()))
-                .to_owned(),
-        })
-        .collect();
-
-    let expect_bindings = value["expect_bindings"].as_u64();
-    let expected_gap_kind = value["expected_gap_kind"].as_str().map(str::to_owned);
-
-    GoldCase {
-        file,
-        op,
-        mode,
-        checks,
-        expect_bindings,
-        expected_gap_kind,
-    }
-}
-
-/// Render a `checks[].expected` lexical form to the exact bound-surface string
-/// the evaluator emits, per `checks[].value_kind`. Mirrors
-/// `builtin_eval::emit_surface`'s wire format (documented in that module, and
-/// exercised end-to-end by `crates/logic/src/dispatch.rs`'s own
-/// `exact_rational_answer_flows_through_dispatch` /
-/// `dimension_composition_flows_through_dispatch` tests) WITHOUT calling any
-/// crate-private item — this is just the public wire contract.
-fn expected_surface(value_kind: &str, expected: &str) -> String {
-    match value_kind {
-        "integer" => format!("\"{expected}\"^^<http://www.w3.org/2001/XMLSchema#integer>"),
-        "rational" => format!("\"{expected}\"^^<urn:gmeow:transport:rational>"),
-        "dimension" => format!("\"{expected}\"^^<urn:gmeow:transport:dimension>"),
-        "quantity" => format!("\"{expected}\"^^<urn:gmeow:transport:quantity>"),
-        // A bare IRI/constant surface (already in its canonical `<iri>` form).
-        "const" => expected.to_owned(),
-        other => panic!("unknown check value_kind {other:?}"),
-    }
 }
 
 /// The single offline assertion: for every frozen, independently-derived
@@ -151,126 +60,20 @@ fn native_engine_matches_the_independent_numeric_builtin_oracle_gold() {
     );
 
     let mut failures: Vec<String> = Vec::new();
-
     for case_path in &case_files {
-        let case = read_gold_case(case_path);
-        let ctx = format!("{} (op={})", case.file, case.op);
-
+        let bytes = std::fs::read(case_path)
+            .unwrap_or_else(|e| panic!("read {}: {e}", case_path.display()));
+        let case = GoldCase::parse(&bytes)
+            .unwrap_or_else(|e| panic!("parse {}: {e}", case_path.display()));
+        let file = case_path
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("<unknown>");
         let result = super::common::supplemental().numeric[&super::common::input_key(case_path)]
             .as_ref()
             .expect("numeric oracle inputs admitted and executed")
             .clone();
-
-        match case.mode.as_str() {
-            "gap" => {
-                let expected_kind = case
-                    .expected_gap_kind
-                    .as_deref()
-                    .unwrap_or_else(|| panic!("{ctx}: mode=gap requires `expected_gap_kind`"));
-                match result {
-                    Ok(answer) => failures.push(format!(
-                        "{ctx}: expected a refusal (derived gap kind {expected_kind}) but the \
-                         engine DECIDED an answer: {answer:?}"
-                    )),
-                    Err(diag) => {
-                        // The moded-builtin gap is now ledgered with per-kind identity, so
-                        // the refusal NAMES the specific `math:` failure class each gap
-                        // anchors. Assert the observable refusal DOES surface the exact
-                        // kind — not merely that some Arithmetic gap occurred. This is the
-                        // "gap kinds ledgered (never silently wrong)" acceptance criterion
-                        // exercised end-to-end from the independent oracle.
-                        let expected_class = match expected_kind {
-                            "ZeroDivisor" => "ZeroDivisor",
-                            "Overflow" => "Overflow",
-                            "ZeroDenominator" => "ZeroDenominator",
-                            // BuiltinError::DimensionMismatch anchors the inhomogeneity class.
-                            "DimensionMismatch" => "DimensionalInhomogeneity",
-                            "MalformedDimension" => "MalformedDimension",
-                            "MetricForm" => "NonPositiveDefiniteNorm",
-                            other => other,
-                        };
-                        let needle =
-                            format!("https://blackcatinformatics.ca/math/{expected_class}");
-                        if !diag.to_string().contains(&needle) {
-                            failures.push(format!(
-                                "{ctx}: expected the refusal to name the ledgered gap class \
-                                 {needle} (derived kind {expected_kind}), got {:?}",
-                                diag.to_string()
-                            ));
-                        }
-                    }
-                }
-            }
-            "value" => match result {
-                Err(diag) => failures.push(format!(
-                    "{ctx}: expected a decided answer but the engine refused: {}",
-                    diag
-                )),
-                Ok(answer) => {
-                    if answer.bindings.len() != 1 {
-                        failures.push(format!(
-                            "{ctx}: expected exactly one answer binding, got {}: {:?}",
-                            answer.bindings.len(),
-                            answer.bindings
-                        ));
-                        continue;
-                    }
-                    let binding: &BTreeMap<String, String> = &answer.bindings[0];
-                    for check in &case.checks {
-                        let want = expected_surface(&check.value_kind, &check.expected);
-                        match binding.get(&check.var) {
-                            Some(got) if *got == want => {}
-                            Some(got) => failures.push(format!(
-                                "{ctx}: var {} = {got:?}, expected {want:?}",
-                                check.var
-                            )),
-                            None => failures.push(format!(
-                                "{ctx}: goal variable {} is not bound in the answer: {:?}",
-                                check.var, binding
-                            )),
-                        }
-                    }
-                }
-            },
-            "compare" => match result {
-                Err(diag) => failures.push(format!(
-                    "{ctx}: expected a decided (possibly empty) answer set but the engine \
-                     refused: {}",
-                    diag
-                )),
-                Ok(answer) => {
-                    let expect_bindings = case.expect_bindings.unwrap_or_else(|| {
-                        panic!("{ctx}: mode=compare requires `expect_bindings`")
-                    });
-                    if answer.bindings.len() as u64 != expect_bindings {
-                        failures.push(format!(
-                            "{ctx}: expected {expect_bindings} answer binding(s), got {}: {:?}",
-                            answer.bindings.len(),
-                            answer.bindings
-                        ));
-                        continue;
-                    }
-                    if !answer.bindings.is_empty() {
-                        let binding: &BTreeMap<String, String> = &answer.bindings[0];
-                        for check in &case.checks {
-                            let want = expected_surface(&check.value_kind, &check.expected);
-                            match binding.get(&check.var) {
-                                Some(got) if *got == want => {}
-                                Some(got) => failures.push(format!(
-                                    "{ctx}: var {} = {got:?}, expected {want:?}",
-                                    check.var
-                                )),
-                                None => failures.push(format!(
-                                    "{ctx}: goal variable {} is not bound in the answer: {:?}",
-                                    check.var, binding
-                                )),
-                            }
-                        }
-                    }
-                }
-            },
-            other => failures.push(format!("{ctx}: unknown mode {other:?}")),
-        }
+        failures.extend(check_case(file, &case, &result));
     }
 
     assert!(

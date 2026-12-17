@@ -12,7 +12,7 @@ use gmeow_errors::{Finding, Severity};
 
 use super::super::expression_substrate::{
     CHANNEL, CLOSED_FORMS, MATH, OPERATOR_CONTROL, Observations, Profile, REFERENCE, Reasoned,
-    Scene, TWINS, WRAPPER_CONTROL,
+    SHARED_ORDER, Scene, TWINS, WRAPPER_CONTROL,
 };
 
 fn scene(path: &str, profile: Profile) -> &'static Scene {
@@ -53,8 +53,8 @@ fn scene(path: &str, profile: Profile) -> &'static Scene {
     assert_eq!(selected.observed.reasoning_projection_digest.len(), 64);
     assert_eq!(
         selected.observed.scenes.len(),
-        5,
-        "three shipped scenes and both authored-TBox controls"
+        6,
+        "four shipped scenes and both authored-TBox controls"
     );
     let observed = selected
         .observed
@@ -174,6 +174,21 @@ fn the_shipped_twin_example_resolves_both_authorings_to_one_class() {
     );
 }
 
+/// Authenticated roots share mathematical identity across typefaces. Operand
+/// reversal must change that identity even though the number objects are reused.
+fn ordered_comparison_preserves_typeface_and_distinguishes_reversal() {
+    let classes = &reasoned(SHARED_ORDER, Profile::Twins).alpha_classes;
+    let class = |root: &str| {
+        classes
+            .get(&format!(
+                "https://blackcatinformatics.ca/gmeow/examples/lang/order/{root}"
+            ))
+            .expect("admitted inequality root")
+    };
+    assert_eq!(class("comparison"), class("otherTypeface"));
+    assert_ne!(class("comparison"), class("reverse"));
+}
+
 fn a_root_the_grammar_refutes_gets_no_materialized_identity_edge() {
     let observed = reasoned(OPERATOR_CONTROL, Profile::Control);
     assert!(
@@ -194,6 +209,7 @@ fn a_root_the_grammar_refutes_gets_no_materialized_identity_edge() {
 fn shipped_examples_are_clean_over_a_multi_graph_substrate() {
     for (path, profile) in [
         (TWINS, Profile::Twins),
+        (SHARED_ORDER, Profile::Twins),
         (REFERENCE, Profile::Reference),
         (CLOSED_FORMS, Profile::MultiGraph),
     ] {
@@ -215,7 +231,11 @@ fn shipped_examples_are_clean_over_a_multi_graph_substrate() {
 
 #[test]
 fn expression_substrate_contracts_share_one_authenticated_source_action() {
-    let contracts: [(&str, fn()); 8] = [
+    let contracts: [(&str, fn()); 9] = [
+        (
+            "ordered_comparison_preserves_typeface_and_distinguishes_reversal",
+            ordered_comparison_preserves_typeface_and_distinguishes_reversal,
+        ),
         (
             "the_shipped_reference_example_raises_no_expression_identity_finding_when_reasoned",
             the_shipped_reference_example_raises_no_expression_identity_finding_when_reasoned,
@@ -255,8 +275,8 @@ fn expression_substrate_contracts_share_one_authenticated_source_action() {
             .map(|(name, _)| *name)
             .collect::<BTreeSet<_>>()
             .len(),
-        8,
-        "all original named expression contracts remain distinct"
+        contracts.len(),
+        "all named expression contracts are distinct"
     );
     let mut failures = Vec::new();
     for (name, contract) in contracts {

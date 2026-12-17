@@ -610,3 +610,11 @@ ex:ecEnactmentRunUnattributedClock a gmeow:ExampleConformance ;
     gmeow:expectedSourceShape logic:ClockAttributionRequiredConstraintProceduralConstraintShape ;
     gmeow:expectedSoleFinding true ;
     gmeow:conformanceRationale "The complete run with one binding removed: the logic:ClockAttribution records THAT the settlement window was judged and never says by whose clock. Every other kernel obligation in the scene is still discharged, so the record reads as correct to a reviewer scanning it — which is the property this cell tests and the one-defect negatives cannot. The provider's clock is even present in the graph, named and pointed at by nothing, because in practice the clock is rarely missing and often unattributed; two parties judging the same window against their own clocks both record that it held, and once neither says WHICH clock, the disagreement can never be reconstructed. MUST emit shacl.SPARQLConstraintComponent from logic:ClockAttributionRequiredConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI, and no finding from any other law." .
+
+ex:ecDeterminationDropsEssentialCommitment a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/determination-drops-essential-commitment.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape logic:DeterminationRetainsEssentialCommitmentConstraintProceduralConstraintShape ;
+    gmeow:expectedSoleFinding true ;
+    gmeow:conformanceRationale "A logic:isDeterminationOf individual lacking a logic:essentialCommitment of the individual it determines. A revision that drops an essential feature is not a determination, so the constraint rejects it."@x-gmeow-english .

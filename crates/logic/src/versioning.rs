@@ -35,7 +35,7 @@
 ///
 /// Encoding: 8-byte LE length followed by the raw bytes. This prevents component-boundary
 /// collisions that would arise from naive concatenation.
-fn feed(hasher: &mut purrdf_hash::blake3::Hasher, data: &[u8]) {
+fn feed(hasher: &mut purrdf_hash::blake3::RecordHasher, data: &[u8]) {
     hasher.update(&(data.len() as u64).to_le_bytes());
     hasher.update(data);
 }
@@ -124,7 +124,7 @@ pub struct MaterializedKeyInputs {
 ///
 /// Lowercase hex string of the 32-byte BLAKE3 digest.
 pub fn materialized_world_key(inputs: &MaterializedKeyInputs) -> String {
-    let mut h = purrdf_hash::blake3::Hasher::new();
+    let mut h = purrdf_hash::blake3::RecordHasher::new();
     feed(&mut h, b"materialized-world-key\0");
     feed(&mut h, &inputs.source_graph_hash);
     feed(&mut h, &inputs.rule_set_hash);
@@ -182,7 +182,7 @@ pub struct CounterfactualKeyInputs {
 ///
 /// Lowercase hex string of the 32-byte BLAKE3 digest.
 pub fn counterfactual_world_key(inputs: &CounterfactualKeyInputs) -> String {
-    let mut h = purrdf_hash::blake3::Hasher::new();
+    let mut h = purrdf_hash::blake3::RecordHasher::new();
     feed(&mut h, b"counterfactual-world-key\0");
     feed(&mut h, &inputs.base_world_hash);
     feed(&mut h, &inputs.antecedent_hash);
@@ -190,6 +190,37 @@ pub fn counterfactual_world_key(inputs: &CounterfactualKeyInputs) -> String {
     feed(&mut h, &inputs.entrenchment_hash);
     feed(&mut h, inputs.profile.as_bytes());
     feed(&mut h, inputs.solver_version.as_bytes());
+    purrdf_hash::hex::encode(h.finalize().as_bytes())
+}
+
+// ── Fragment-certified evaluator contract identity ────────────────────────────────────────────────
+
+/// Compute the content identity of a fragment-certified evaluator contract.
+///
+/// The identity binds exactly the components the caller names: the certified
+/// fragment, the reasoning contract, the evaluated program and every budget.
+/// `domain` separates the key spaces of distinct evaluators so equal component
+/// bytes under different evaluators never collide.
+///
+/// # Hashing order (fixed and documented)
+///
+/// 1. Domain tag: `"evaluator-contract-key\0"`
+/// 2. `domain`
+/// 3. Each of `components`, in the given order
+///
+/// Every entry is length-prefixed (8-byte LE u64), so distinct component splits
+/// yield distinct byte streams.
+///
+/// # Returns
+///
+/// Lowercase hex string of the 32-byte BLAKE3 digest.
+pub(crate) fn evaluator_contract_identity(domain: &str, components: &[&[u8]]) -> String {
+    let mut h = purrdf_hash::blake3::RecordHasher::new();
+    feed(&mut h, b"evaluator-contract-key\0");
+    feed(&mut h, domain.as_bytes());
+    for component in components {
+        feed(&mut h, component);
+    }
     purrdf_hash::hex::encode(h.finalize().as_bytes())
 }
 
@@ -242,7 +273,7 @@ pub struct HypotheticalRunKeyInputs {
 ///
 /// Lowercase hex string of the 32-byte BLAKE3 digest.
 pub fn hypothetical_run_key(inputs: &HypotheticalRunKeyInputs) -> String {
-    let mut h = purrdf_hash::blake3::Hasher::new();
+    let mut h = purrdf_hash::blake3::RecordHasher::new();
     feed(&mut h, b"hypothetical-run-key\0");
     feed(&mut h, &inputs.start_state_hash);
     feed(&mut h, &inputs.program_hash);

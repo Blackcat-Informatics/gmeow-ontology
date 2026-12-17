@@ -427,6 +427,11 @@ pub enum Mismatch {
         /// The required variable.
         var: String,
     },
+    /// Some producer rows can leave a required variable unbound.
+    OptionalColumn {
+        /// The required variable.
+        var: String,
+    },
     /// The producer's column kind is incompatible with the consumer's.
     IncompatibleKind {
         /// The variable.
@@ -453,6 +458,10 @@ impl fmt::Display for Mismatch {
             Self::MissingColumn { var } => write!(
                 f,
                 "input-shape mismatch: required column ?{var} is not provided by the producer"
+            ),
+            Self::OptionalColumn { var } => write!(
+                f,
+                "input-shape mismatch: required column ?{var} can be unbound in producer rows"
             ),
             Self::IncompatibleKind {
                 var,
@@ -552,7 +561,8 @@ impl ResultShape {
     /// *declared input* a query expects; `producer` is the shape that will feed it
     /// (e.g. the fixture's actual shape, or an upstream query's output shape).
     /// Compatible iff the producer covers every `Required` column of `self` with a
-    /// matching term-kind and (where `self` pins one) datatype.
+    /// required binding, and every shared column has a matching term kind and
+    /// (where `self` pins one) datatype.
     ///
     /// # Errors
     /// Returns the first [`Mismatch`] found.
@@ -567,6 +577,13 @@ impl ResultShape {
                     }
                 }
                 Some(prov) => {
+                    if col.binding == ColumnBinding::Required
+                        && prov.binding == ColumnBinding::Optional
+                    {
+                        return Err(Mismatch::OptionalColumn {
+                            var: col.var.clone(),
+                        });
+                    }
                     let (req_kind, prov_kind) = (col.kind.term_kind(), prov.kind.term_kind());
                     if req_kind != prov_kind {
                         return Err(Mismatch::IncompatibleKind {

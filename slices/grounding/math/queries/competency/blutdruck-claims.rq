@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+PREFIX bp:    <urn:openehr:blutdruck:>
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX lang:  <https://blackcatinformatics.ca/lang/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+PREFIX math:  <https://blackcatinformatics.ca/math/>
+PREFIX rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+
+ASK {
+  bp:magnitudeProjection a logic:Correspondence ;
+      logic:sourceEndpoint ?value ; logic:targetEndpoint bp:rmMagnitude ;
+      logic:getLeg [ gmeow:path ?value ] ;
+      logic:putLeg [ gmeow:path [ a gmeow:InversePath ; gmeow:pathStep ?value ] ] ;
+      gmeow:accordingTo ?clinic .
+  ?systolic gmeow:vantage ?clinic ; gmeow:observationOf ?pressure ;
+      gmeow:observationResult ?sys ; bp:rmPath ?sysPath .
+  ?diastolic gmeow:vantage ?clinic ; gmeow:observationOf [ logic:qualityRole ?diaRole ] ;
+      gmeow:observationResult ?dia ; bp:rmPath ?diaPath .
+  ?pressure logic:qualityRole ?sysRole .
+  ?sysClaim rdf:reifies <<( ?systolic gmeow:observationResult ?sys )>> ; gmeow:accordingTo ?clinic .
+  ?diaClaim rdf:reifies <<( ?diastolic gmeow:observationResult ?dia )>> ; gmeow:accordingTo ?clinic .
+  ?sysLabel lang:denotedForm [ rdfs:label "Systolisch"@de ] ; lang:denotationTarget ?sysRole .
+  ?diaLabel lang:denotedForm [ rdfs:label "Diastolisch"@de ] ; lang:denotationTarget ?diaRole .
+  ?sys a math:Quantity ; gmeow:hasReferenceFrame ?frame ; math:hasDimension bp:pressure ; ?value 1.0 .
+  ?dia a math:Quantity ; gmeow:hasReferenceFrame ?frame ; math:hasDimension bp:pressure ; ?value 60.0 .
+  ?contested gmeow:observationOf ?pressure ; gmeow:vantage ?other ;
+      gmeow:observationResult [ a math:Quantity ; ?value 2.0 ] .
+  FILTER (?value = math:quantityValue && ?clinic != ?other && ?sysRole != ?diaRole)
+  FILTER (STRENDS(?sysPath, "/items[at0004]/value") && STRENDS(?diaPath, "/items[at0005]/value"))
+}

@@ -368,3 +368,15 @@ msgstr "模型服务拓扑：被服务的模型制品、其部署（绑定制品
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/model-serving|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The model-serving slice of the GMEOW ontology (extension tier): a thin, standalone LLM-operations vocabulary reusable by anyone modelling model serving, with nothing to do with inhabitation. It gives the served model artifact, its deployment (a relator), a runtime execution (an occurrent), and an agent session (an event aggregate) each an explicit identity — rather than collapsing them onto a single gmeow:AwarenessTenure — and splits the gmeow:ModelCard relations so a distribution is not inferred a software agent. gmeow:ModelInvocation (core ai) is reused at the instance level (Principle 5). Depends on core and canonical mathematics, so its declared dependency graph remains acyclic: gmeow:sliceDependsOn names core and grounding owners, and no artifact that carries a semantic dependency edge — module, shapes, mappings, competency or verify queries — names a sibling extension's term. The CQ5 capability-versus-delegation question, whose delegation half is the agentic slice's gmeow:ToolCall / gmeow:usedTool, is therefore answered one level out in slices/profile/agent-runtime, the profile that selects both extensions and mints nothing. Authored from the ratified design set (INHABITED-RUNTIME-STACK.md)."
 msgstr "GMEOW 本体的 model-serving 切片（扩展层）：轻量、独立的大语言模型运维词汇，供任何建模模型服务的使用者复用，与inhabitation 语境无关。它为被服务的模型制品、部署（关系体）、运行时执行（发生体）和智能体会话（事件聚合）分别提供显式身份，而不将其合并为单个 gmeow:AwarenessTenure，并拆分 gmeow:ModelCard 关系，以免将分发制品推断为软件智能体。gmeow:ModelInvocation（核心 ai）在实例层复用（原则 5）。依赖核心及规范数学，因此声明的依赖图保持无环：gmeow:sliceDependsOn 指定核心和落地层所有者，任何承载语义依赖的制品——模块、形状、映射、能力或验证查询——都不引用同级扩展的术语。CQ5 关于能力使用与委托的问题，其中委托部分是 agentic 切片的 gmeow:ToolCall 和 gmeow:usedTool，因此在 slices/profile/agent-runtime 中回答；该配置选择两个扩展而不创建术语。依据已批准的设计集编写（INHABITED-RUNTIME-STACK.md）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/model-serving|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "model-serving"
+msgstr "模型服务"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/model-serving|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Model-Serving Module"
+msgstr "GMEOW 模型服务模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/model-serving|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Model-Serving Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 模型服务模块——GMEOW 超级词汇表中的类、属性与个体。"

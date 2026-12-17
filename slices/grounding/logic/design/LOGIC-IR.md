@@ -3,6 +3,8 @@
 
 # GMEOW Logic — The Typed Intermediate Representation
 
+[Grounding](../../README.md) · [Logic](../docs.md) · [Mathematical expressions](../../math/design/MATHEMATICS-EXPRESSIONS.md) · [GMN notation](../../lang/design/LANG-GMN.md)
+
 > The compiler's intermediate representation. The IR is
 > the single typed structure every `logic:` source compiles into and every projection compiles
 > out of. Member of the GMEOW Logic design set ([`LOGIC.md`](LOGIC.md)); the surface profiles that
@@ -19,7 +21,9 @@ the Common Logic dialects, the canonical RDF 1.2 serialization — is a projecti
 every external dialect ingested is parsed *into* the same IR. There is exactly one IR; the surface
 a request targets is a facet of the reasoning contract, not a different internal form.
 
-**Predicates and types are reified as ordinary objects** (a HiLog-style reflection). When the
+**Predicates and types are reified as ordinary objects.**
+The [HiLog paper](https://www3.cs.stonybrook.edu/~kifer/TechReports/hilog.pdf)<!-- cite:logic-ir-hl -->
+gives a precedent for higher-order syntax interpreted in first-order terms. When the
 foundation needs to quantify over a predicate or a type, it quantifies over the *object* that
 reifies that predicate or type, not over a genuine predicate variable. The object level therefore
 stays first-order — quantifiers range over individuals in the domain of discourse, some of which
@@ -150,6 +154,43 @@ Each is a declared property of the IR, never an unstated convention:
   the ordinary reifier-scope carrier, it round-trips through the canonical RDF 1.2 serialization
   (and thus every faithful dialect) at `exact` preservation.
 
+The native selected-theory operation composes explicitly requested module roots,
+their actual transitive `logic:imports`, and the top-level obligations of the
+supplied documents into one theory. Roots require actual default-graph
+`logic:Module` declarations; filenames, slice dependencies and graph names grant
+no membership. Missing roots or unavailable imports refuse. Cycles and shared
+import paths retain their original edge evidence without duplicating sentences.
+Selecting several roots authorizes their joint theory without inventing imports.
+A contradiction between their admitted sentences refutes that composition.
+
+`TheorySelection` records a request. Compiler-issued source resolution binds the
+exact roots, closure, import evidence and source selection before native input or
+program views are borrowed. Selected rules and formulas retain their original
+indices and source occurrences after deduplication. A declared module asserts
+a top-level formula through an actual `logic:hasFormula` occurrence in the
+default graph. The link carries that module's membership and records the target's
+admission. A direct `logic:inModule` coordinate or an unqualified nonmodule
+container can supply a separate route.
+A link to a formula that declares a different module remains blocked.
+An exclusively owned child cannot become an independent assertion. A selected
+owner whose required syntax is unavailable remains blocked as a whole. Shared
+support remains available through its actual admitted owners.
+
+Native formula selection treats resource-valued default-graph `logic:provenance`
+as source evidence on the formula or its required descendants. Formula provenance
+grants no input fact authority. An independent owner can still admit the same
+row through its existing route. On completed evaluation, each retained row
+names the original formula obligation IDs with a complete native lowering and
+formula account. An axiom-lowered formula requires an exact selected asserted
+backing in its native source account. Independent context and ownership refusals still apply.
+Classical admission retains its own evidence and scope requirements.
+
+The complete supplied inventory remains reportable. Explicitly unselected modules
+receive an authorized disposition outside the requested theory; graph, standpoint, time,
+modality and untranslated-envelope boundaries remain separate blockers. Without
+module roots, the top-level operation retains its existing module-scope boundaries.
+Module composition neither equates contexts nor supplies their translations.
+
 ## Lowering and the preservation judgment
 
 A projection lowers the IR toward a target whose expressivity is usually narrower. Lowering is
@@ -171,12 +212,10 @@ downstream of a lowering discloses which formulas the target did not evaluate (s
 judgments is the loss ledger that accompanies the generated artifacts (see
 [`LOGIC-CONFORMANCE.md`](LOGIC-CONFORMANCE.md)).
 
-The soundness of the full-FOL core — that a decided verdict is the *right* verdict, not merely a
-self-consistent one — is established independently of any self-authored golden by the external
-FOL soundness oracle: TPTP problems parsed into this IR, negation-reduced, decided over the
-EL/DL-expressible fragment, and compared against their community-decided SZS ground truth, with the
-first-order-beyond-DL remainder disclosed as capability-gap ledger rows (see
-[`LOGIC-CONFORMANCE.md` § the external FOL soundness oracle](LOGIC-CONFORMANCE.md)).
+The [conformance corpus](LOGIC-CONFORMANCE.md) compares selected TPTP
+cases with their recorded SZS statuses after refutation and lowering.
+Agreement supports the particular admitted cases. Capability gaps and
+unexercised constructs remain outside that evidence.
 
 ### Class coverings and partitions
 
@@ -184,19 +223,24 @@ A **class covering** — "every `Whole` is one of `S₁ … Sₙ`" — is not a 
 axiom vocabulary. It is an ordinary object-level `logic:Formula`: the disjunction
 `∀x. Whole(x) → (S₁(x) ∨ … ∨ Sₙ(x))`. Because a disjunction genuinely exceeds the Horn+NAF fragment
 it is carried as a `logic:Formula` (never promoted from, nor duplicated as, a binary axiom), so a
-covering has exactly one canonical identity. Disjointness among the members stays the separate,
-trivially-binary `owl:disjointWith` axiom, kept out of the formula.
+covering has exactly one canonical identity. Disjointness among members uses a
+separate `logic:disjointWith` axiom, kept out of the formula.
 
-Lowering follows the preservation judgments above:
+The [OWL 2 Direct Semantics, §§2.2.3 and 2.3.1](https://www.w3.org/TR/owl2-direct-semantics/)<!-- cite:logic-ir-owlsem -->
+distinguishes inclusion in a union from a disjoint union axiom. Apply the
+following preservation checks.
 
 - **canonical RDF 1.2** carries the covering formula *exact*;
-- **OWL 2 DL** recognizes the covering shape and lowers it faithfully — `owl:disjointUnionOf` when
-  every member pair is asserted disjoint (a partition), otherwise `rdfs:subClassOf` an `owl:unionOf`
-  class (an exhaustive cover that leaves a deliberate overlap intact). The union list and union
-  class are minted, content-derived IRIs (never blank nodes), so the serialization is byte-stable
-  across regeneration;
-- **OWL 2 EL, the gUFO bridge, Datalog, and N3** cannot express a disjunction, so the covering is
-  carried-and-flagged as `unsupported` residue (tagged `Disjunctive`), never silently dropped.
+- **OWL 2 DL** can represent the stated implication with
+  `rdfs:subClassOf` and `owl:unionOf`. A partition expressed as
+  `owl:disjointUnionOf` also requires the reverse inclusion and pairwise
+  disjointness. Disjointness alone does not supply that reverse inclusion.
+  For example, take `Whole = {a}`, `S₁ = {a}` and `S₂ = {b}`. The cover
+  and disjointness hold, but `b` lies outside `Whole`. Check member
+  subsumption before claiming exact partition preservation.
+- **OWL 2 EL, gUFO, Datalog and N3 projections** in this design record the
+  disjunctive cover as `unsupported` residue tagged `Disjunctive`. This is a
+  boundary of the selected projections.
 
 A covering states only exhaustiveness; it does not re-encode any membership discipline the
 foundation already enforces (for example the sort partition's mutual exclusivity, which the
@@ -220,6 +264,28 @@ non-branching chain, or that carries a member its constructor cannot admit, is a
 error for a named owner — and its statement is not lifted; no partial list or dangling
 constructor edge is ever emitted.
 
+Each lowered collection retains its exact physical constructor statement, including
+graph placement and ordinary or annotation carrier. Its member positions and owner
+role are distinct: `oneOf` has value members under a genuine class definition;
+`hasKey` is a class law with property members; `propertyChainAxiom` is a schema law
+with property members. Equal heads and equal member roles do not identify these
+different laws. N-ary axiom resources and rewritten anonymous schema fields remain
+separate from class definitions.
+
+Canonical payload deduplication unions every original contributor, including
+anonymous owners with the same content identity. A shared collection has one
+canonical cell payload and every actual constructor origin. Selection follows
+the exact supplied constructor and its owner path; a selected key cannot authorize
+an excluded chain that shares its head. Semantic references do not import the
+referenced resource's definitions. Source rows remain inventoried, and constructor
+links reuse their original obligations rather than creating duplicate rows. Cells
+never invent a class definition for their head.
+
+Origin recording grants no law execution. Native collection and schema accounts
+retain explicit capability boundaries; classical class support requires existing
+source-bound law certification. Unmodeled schema laws remain blocked instead of
+entering ordinary assertion admission.
+
 Canonical owner identity does not require every target expression to be named.
 For an anonymous datatype union or intersection, the OWL 2 DL view declares the
 canonical skolem IRI as a named datatype and defines it with `owl:equivalentClass`
@@ -233,21 +299,20 @@ original owner and cell identities.
 
 ## IR commitments — legalization, load-bearing annotations, the relational core
 
-Three commitments shape the IR so that lowering and execution have a sound target. They are cheap to
-honour from the start and expensive to retrofit; the correspondence calculus
-([`LOGIC-CORRESPONDENCE.md`](LOGIC-CORRESPONDENCE.md)) and the native engine
-([`LOGIC-RUNTIME.md`](LOGIC-RUNTIME.md)) both depend on them. The architecture is MLIR's — dialects,
-per-node verifiers, progressive lowering; **not** LLVM IR's substrate (an imperative SSA IR cannot
-represent open-world entailment, paraconsistency, or modal scope). Patterns and tooling cross over;
-the substrate does not.
+Both [correspondence](LOGIC-CORRESPONDENCE.md) and [execution](LOGIC-RUNTIME.md)
+depend on the following distinctions. Two compiler references provide useful
+comparisons. [MLIR dialect conversion](https://mlir.llvm.org/docs/DialectConversion/)<!-- cite:logic-ir-mlir -->
+permits some unknown operations to remain in partial conversion, but an
+explicitly illegal operation must be converted for success.
+[LLVM operand bundles](https://llvm.org/docs/LangRef.html)<!-- cite:logic-ir-llvm -->
+illustrate extra call-site operands with semantic effects. The following
+preservation and reporting rules belong to GMEOW.
 
-- **Lowering is legalization (`logic:ConversionTarget`).** A lowering to a target is a legalization
-  against a declared legal IR or dialect — statically, or *dynamically legal* iff a construct falls
-  in the target's certified fragment. A conversion target is distinct from `logic:ProjectionTarget`,
-  the reasoning-contract facet that merely requests one or more answer renderings. **Partial
-  conversion** leaves an illegal construct in place, flagged: this *is* the "unsupported carried and
-  flagged, never dropped" rule above. Every lowering is therefore a total function into `⟨ legal
-  output ⊕ flagged residue ⟩`, and the loss ledger is the residue set.
+- **Lowering is legalization (`logic:ConversionTarget`).** State which
+  constructs are legal and which depend on a certified fragment.
+  `logic:ProjectionTarget` requests a presentation. It does not change
+  the legality test. Retain unsupported input as flagged residue in the
+  loss ledger, outside the legal target output.
 - **Every annotation is typed load-bearing or droppable (`logic:loadBearing`).** A display hint /
   `scopeNote` is **droppable** — correctness must never depend on it, and dropping it only pessimizes.
   An in-band complement or a quantitative axis is **load-bearing** — the inverse leg needs it for
@@ -309,6 +374,21 @@ the substrate does not.
   datatype equality cannot certify a failed comparison, and equal literal values
   do not erase their distinct lexical provenance. These guards do not themselves
   supply general resource-equality substitution or a complete key entailment calculus.
+
+  Native property characteristics execute from direct property markers or the
+  original canonical record fields `logic:characterizes` and
+  `logic:characteristicSort`. Supported sorts are `logic:functionalProperty`,
+  `logic:inverseFunctionalProperty`, `logic:transitiveProperty`,
+  `logic:symmetricProperty`, `logic:asymmetricProperty` and
+  `logic:irreflexiveProperty`. Each record requires exactly one property IRI and
+  exactly one supported sort IRI in its asserting world, including records with
+  no explicit type assertion. Every writer of either field must complete before
+  admission; extra, unknown or non-IRI field values refuse the record. A completion
+  cycle is refused. Record laws retain both actual fields and relation premises;
+  they never manufacture property markers or borrow fields from another world.
+  Transitive and symmetric consequences feed the same native fixed point as
+  equality, asymmetry and irreflexivity clashes and authored consumers. Other
+  characteristic sorts retain their explicit capability boundaries.
 
   Deterministic resource equalities from functionality, inverse functionality and
   object maximum/exact-one restrictions are positive producers in the shared native
@@ -535,24 +615,60 @@ the substrate does not.
   retained as an independent assertion. Native execution has two source profiles. The
   bare-program profile reads no scoped claim and refuses a program in which any axiom,
   rule, head or body atom carries a standpoint, time, modality or module coordinate. The
-  selected-theory profile first accounts for every scoped claim in a claim ingress ledger:
-  a ground claim is read as a fact of the selected world only when it is evidence only,
-  meaning every stated statement about its carrier, in any graph, is on a closed allow-list: the
+  selected-theory profile accounts for every scoped claim in a claim ingress ledger.
+  Its evidence-only route admits a ground claim with at least one default-graph
+  provenance or confidence coordinate under a closed carrier contract:
   reification structure (`rdf:reifies`, or `rdf:type rdf:Statement` with `rdf:subject`,
   `rdf:predicate` and `rdf:object`), `logic:provenance` and `logic:confidence`. The fact
   is built from the RDF terms the carrier holds and the envelope stays on the carrier as
-  evidence. Any other statement with the carrier as subject, any statement with the
-  carrier as object or predicate, any mention of the carrier in a statement another carrier
-  holds (inside a triple term at any depth, or as a term of a classic statement node,
-  whatever the standing of that other carrier), and the carrier's use as a graph name keep
-  the claim out, in whichever graph of the source they occur; a named graph never supplies
-  the evidence. A predicate need not be known to count: a standpoint, a stance or denial, a time, a module, a second type, an unknown annotation,
-  and every `logic:modality` value, so a carrier that states `logic:none` beside another
-  modality is not read for either value. Every claim that is not read is recorded with
-  the coordinate, predicate or reason that kept it out. Under
-  that profile an axiom's scope does not refuse the program, while a rule, head or body
-  atom scoped outside the selected theory still does. A reifier with no scope coordinate
-  is a quotation under both profiles and is never read as a fact.
+  source metadata. A distinct typed module-assertion route additionally admits one exact
+  default-graph `logic:inModule` coordinate resolved against the same immutable source and
+  requested import closure. This route requires no invented provenance or
+  confidence and does not widen the evidence-only allow-list. Both routes admit
+  descriptive default-graph `gmeow:graphBoxRole` and outgoing `gmeow:wasDerivedFrom`
+  annotations with IRI or blank-node values, and `gmeow:statedRationale` annotations
+  with `xsd:string`, `rdf:langString` or `rdf:dirLangString` values. Preserve the
+  original roles, lineage targets, wording and source rows. These annotations
+  provide no evidence coordinate, assertion, context, module, ownership or
+  routing authority. Named-graph annotations and values outside the admitted
+  types retain their boundaries.
+  An annotation alone leaves a quotation unasserted.
+  An ordinary default-graph `math:hasElement` row with an independently selected
+  `math:FiniteSet` declaration can enumerate a carrier. The selected declaration
+  uses ordinary `logic:instanceOf` or `rdf:type`. The actual
+  row remains a membership fact. Both the row and declaration must be selected.
+  Intensional set syntax and statement ownership qualify the set across the complete
+  source, including named graphs. Self-links and annotation rows retain the
+  incoming-reference boundary. Membership supplies no claim assertion authority.
+  Envelope checks read the complete original source. Incoming references outside
+  admitted membership, other statements beyond the carrier contract, predicate
+  uses, mentions in any quoted triple or classic carrier, and graph-name uses keep
+  the claim out wherever they occur. A named graph grants no evidence authority.
+  A standpoint, stance, denial, time, module outside the resolved request,
+  second type, unknown annotation or any `logic:modality` value still qualifies
+  the carrier. A carrier with several modality values remains unread for each.
+  Eligibility belongs to each original
+  carrier, even when canonical axiom deduplication shares its statement with
+  another carrier. The ingress retains every independently admitted carrier and
+  every unread carrier with its coordinate, predicate or reason. A qualified
+  contribution cannot cancel a valid assertion, and a valid contribution cannot
+  discharge its sibling's boundary. Reports name the actual admitted carriers;
+  quotation accounting retains an unread carrier's own boundary. Exact native
+  facts and refutation premises remain deduplicated by statement and graph,
+  with their contributing carriers retained separately. Any unread contribution
+  prevents complete positive source accounting while an admitted contradiction
+  still refutes the selected theory. Under
+  the source-proof profile, a blocked positive rule remains a named source
+  boundary while the admitted fragment may establish a contradiction. Only an
+  included whole owner enters preparation: each rule, head, body atom and
+  required descendant needs an admitted scope, and filtering never shortens
+  its syntax. Unread rules prevent a complete positive verdict. The procedural
+  operation still refuses nonexcluded blocked rule owners; source-proof
+  execution still refuses nonexcluded negation-as-failure rules before running.
+  Malformed source and execution failures retain their hard failure contract. A
+  reifier with no scope or evidence coordinate is a quotation. A module claim
+  outside the request remains an assertion outside that theory; unresolved
+  membership remains a named boundary. Neither profile reads a quotation as a fact.
 
 **Validation, not trust.** Transforms are validated, not trusted: a round-trip/witness-preservation
 check (the analogue of compiler `debugify`) and a refinement check against the declared preservation
@@ -638,10 +754,10 @@ positive consequence. The original typed logic program remains the canonical
 owner of these constructs. This explicit boundary does not complete the separate
 contextual source/model calculus or authorize optimizations across its scope.
 The selected-theory native profile is a different operation and does not change
-this lowering: it reads an evidence-only scoped claim (nothing is said about its
-carrier but the reification, provenance and confidence) as a fact of the selected
-world and names every other scoped claim, and it writes no unscoped statement
-into any projection.
+this lowering. It admits evidence-only claims and source-resolved module
+assertions through their separate closed carrier contracts, names every unread
+claim, and writes no unscoped statement into a projection. Native module
+admission grants no classical export or proof-replay authority.
 
 ### Interpreted finite RDF numeric relations
 

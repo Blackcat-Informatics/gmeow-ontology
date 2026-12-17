@@ -3,11 +3,7 @@
 
 //! The `references` export leaf (P4): the citation-ledger exports.
 //!
-//! A genuine port of the render half of `src/gmeow_tools/references.py` (no Rust
-//! existed): the curated `metadata/references.ttl` ledger → CSL-JSON, BibTeX, and
-//! a Markdown bibliography. (The repo-scanning *candidate discovery* writes a
-//! gitignored `dist/` file and is not part of the committed outputs.)
-//! Byte-deterministic; compared to `generated/references/*`.
+//! Project a single citation ledger into deterministic CSL JSON, BibTeX and Markdown.
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -41,19 +37,27 @@ fn parse_store(path: &Path) -> Result<Arc<RdfDataset>, gmeow_errors::Diag> {
     })
 }
 
-fn first_literal(ds: &RdfDataset, subject: &str, predicate: &str) -> String {
+fn literal_values<'a>(ds: &'a RdfDataset, subject: &str, predicate: &str) -> Vec<&'a str> {
     let (Some(s), Some(p)) = (
         ds.term_id_by_value(&TermValue::iri(subject)),
         ds.term_id_by_value(&TermValue::iri(predicate)),
     ) else {
-        return String::new();
+        return Vec::new();
     };
-    for q in ds.quads_for_pattern(Some(s), Some(p), None, GraphMatch::Default) {
-        if let TermRef::Literal { lexical, .. } = ds.resolve(q.o) {
-            return lexical.to_owned();
-        }
-    }
-    String::new()
+    ds.quads_for_pattern(Some(s), Some(p), None, GraphMatch::Default)
+        .filter_map(|q| match ds.resolve(q.o) {
+            TermRef::Literal { lexical, .. } => Some(lexical),
+            _ => None,
+        })
+        .collect()
+}
+
+fn first_literal(ds: &RdfDataset, subject: &str, predicate: &str) -> String {
+    literal_values(ds, subject, predicate)
+        .into_iter()
+        .min()
+        .unwrap_or_default()
+        .to_owned()
 }
 
 fn label_identity(label: &str) -> Result<Option<String>, gmeow_errors::Diag> {
@@ -219,21 +223,79 @@ fn cited_subjects(ds: &RdfDataset) -> Vec<String> {
 }
 
 fn date_parts(value: &str) -> Option<Vec<i64>> {
-    let bytes = value.as_bytes();
-    let year: String = value.chars().take(4).collect();
-    if year.len() != 4 || !year.chars().all(|c| c.is_ascii_digit()) {
+    let (year, rest) = value.split_at_checked(4)?;
+    if !year.bytes().all(|c| c.is_ascii_digit()) {
         return None;
     }
-    let mut parts = vec![year.parse::<i64>().unwrap()];
-    // -MM
-    if bytes.len() >= 7 && bytes[4] == b'-' && value[5..7].chars().all(|c| c.is_ascii_digit()) {
-        parts.push(value[5..7].parse().unwrap());
-        if bytes.len() >= 10 && bytes[7] == b'-' && value[8..10].chars().all(|c| c.is_ascii_digit())
-        {
-            parts.push(value[8..10].parse().unwrap());
-        }
+    let mut parts = vec![year.parse().ok()?];
+    for component in rest.split('-').skip(1).take(2) {
+        let Some(n) = component.get(..2).and_then(|s| s.parse().ok()) else {
+            break;
+        };
+        parts.push(n);
     }
     Some(parts)
+}
+
+struct Reference {
+    title: String,
+    kind: String,
+    author: String,
+    venue: String,
+    url: String,
+    doi: String,
+    date: Option<Vec<i64>>,
+    note: String,
+}
+
+impl Reference {
+    fn read(store: &RdfDataset, iri: &str) -> Self {
+        let dc = |field: &str| {
+            first_literal(
+                store,
+                iri,
+                &format!("http://purl.org/dc/elements/1.1/{field}"),
+            )
+        };
+        let gm = |field: &str| first_literal(store, iri, &format!("{GM}{field}"));
+        let title = first_literal(store, iri, RDFS_LABEL);
+        let kind = dc("type");
+        let is_web = |s: &str| s.starts_with("https://") || s.starts_with("http://");
+        // A work can carry several mirrors and local audit paths. Select a
+        // public location independently of RDF statement order.
+        let url = literal_values(store, iri, &format!("{GM}sourceLocation"))
+            .into_iter()
+            .filter(|s| is_web(s))
+            .min_by_key(|s| (!s.starts_with("https://"), *s != iri, *s))
+            .or_else(|| is_web(iri).then_some(iri))
+            .unwrap_or_default()
+            .to_owned();
+        let identifier = dc("identifier");
+        let doi = iri
+            .strip_prefix("https://doi.org/")
+            .or_else(|| identifier.starts_with("10.").then_some(identifier.as_str()))
+            .unwrap_or_default()
+            .to_owned();
+        Self {
+            title: if title.is_empty() {
+                iri.to_owned()
+            } else {
+                title
+            },
+            kind: if kind.is_empty() {
+                "webpage".into()
+            } else {
+                kind
+            },
+            author: dc("creator"),
+            venue: dc("source"),
+            url,
+            doi,
+            date: date_parts(&gm("datePublished"))
+                .or_else(|| date_parts(&first_literal(store, iri, DCTERMS_ISSUED))),
+            note: gm("bibliographicCitation"),
+        }
+    }
 }
 
 /// `json.dumps(s, ensure_ascii=True)` of a string (the CSL default): escape
@@ -273,39 +335,37 @@ fn build_csl(store: &RdfDataset) -> String {
         // (key, json-value) pairs, then sort_keys.
         let mut fields: Vec<(String, String)> = Vec::new();
         fields.push(("id".into(), json_ascii_str(&reference_id(&iri))));
-        fields.push(("type".into(), json_ascii_str("webpage")));
-        let title = {
-            let t = first_literal(store, &iri, RDFS_LABEL);
-            if t.is_empty() { iri.clone() } else { t }
+        let work = Reference::read(store, &iri);
+        let venue_key = match work.kind.as_str() {
+            "book" | "thesis" => "publisher",
+            _ => "container-title",
         };
-        fields.push(("title".into(), json_ascii_str(&title)));
-        let source_location = first_literal(store, &iri, &format!("{GM}sourceLocation"));
-        if !source_location.is_empty() {
-            fields.push(("URL".into(), json_ascii_str(&source_location)));
-        } else if iri.starts_with("http://") || iri.starts_with("https://") {
-            fields.push(("URL".into(), json_ascii_str(&iri)));
-        }
-        if let Some(doi) = iri.strip_prefix("https://doi.org/") {
-            fields.push(("DOI".into(), json_ascii_str(doi)));
-        }
-        let date = {
-            let d = first_literal(store, &iri, &format!("{GM}datePublished"));
-            if d.is_empty() {
-                first_literal(store, &iri, DCTERMS_ISSUED)
-            } else {
-                d
+        for (key, value) in [
+            ("type", work.kind),
+            ("title", work.title),
+            ("URL", work.url),
+            ("DOI", work.doi),
+            (venue_key, work.venue),
+            ("note", work.note),
+        ] {
+            if !value.is_empty() {
+                fields.push((key.into(), json_ascii_str(&value)));
             }
-        };
-        if let Some(parts) = date_parts(&date) {
+        }
+        if !work.author.is_empty() {
+            let authors = work
+                .author
+                .lines()
+                .map(|name| format!("{{\"literal\": {}}}", json_ascii_str(name)))
+                .collect::<Vec<_>>();
+            fields.push(("author".into(), format!("[{}]", authors.join(", "))));
+        }
+        if let Some(parts) = work.date {
             let inner: Vec<String> = parts.iter().map(|n| n.to_string()).collect();
             fields.push((
                 "issued".into(),
                 format!("{{\n        \"date-parts\": [\n          [\n            {}\n          ]\n        ]\n      }}", inner.join(",\n            ")),
             ));
-        }
-        let note = first_literal(store, &iri, &format!("{GM}bibliographicCitation"));
-        if !note.is_empty() {
-            fields.push(("note".into(), json_ascii_str(&note)));
         }
         fields.sort_by(|a, b| a.0.cmp(&b.0));
         let body: Vec<String> = fields
@@ -331,27 +391,33 @@ fn build_bibtex(store: &RdfDataset) -> String {
     let mut entries: Vec<String> = Vec::new();
     for iri in cited_subjects(store) {
         let key = reference_id(&iri);
-        let title = {
-            let t = first_literal(store, &iri, RDFS_LABEL);
-            if t.is_empty() { iri.clone() } else { t }
+        let work = Reference::read(store, &iri);
+        let (kind, venue) = match work.kind.as_str() {
+            "article-journal" => ("article", "journal"),
+            "paper-conference" => ("inproceedings", "booktitle"),
+            "book" => ("book", "publisher"),
+            "chapter" => ("incollection", "booktitle"),
+            "thesis" => ("phdthesis", "school"),
+            _ => ("misc", "howpublished"),
         };
-        let mut fields = vec![format!("  title = {{{}}}", bibtex_escape(&title))];
-        let source_location = first_literal(store, &iri, &format!("{GM}sourceLocation"));
-        let url = if !source_location.is_empty() {
-            source_location
-        } else if iri.starts_with("http://") || iri.starts_with("https://") {
-            iri.clone()
-        } else {
-            String::new()
-        };
-        if !url.is_empty() {
-            fields.push(format!("  url = {{{}}}", bibtex_escape(&url)));
+        let mut fields = vec![format!("  title = {{{}}}", bibtex_escape(&work.title))];
+        if !work.author.is_empty() {
+            let authors = work
+                .author
+                .lines()
+                .map(|name| format!("{{{}}}", bibtex_escape(name)))
+                .collect::<Vec<_>>();
+            fields.push(format!("  author = {{{}}}", authors.join(" and ")));
         }
-        if let Some(doi) = iri.strip_prefix("https://doi.org/") {
-            fields.push(format!("  doi = {{{}}}", bibtex_escape(doi)));
+        if let Some(year) = work.date.as_ref().and_then(|parts| parts.first()) {
+            fields.push(format!("  year = {{{year}}}"));
         }
-        fields.push("  note = {Generated from the GMEOW citation ledger}".to_string());
-        entries.push(format!("@misc{{{key},\n{}\n}}", fields.join(",\n")));
+        for (field, value) in [(venue, work.venue), ("url", work.url), ("doi", work.doi)] {
+            if !value.is_empty() {
+                fields.push(format!("  {field} = {{{}}}", bibtex_escape(&value)));
+            }
+        }
+        entries.push(format!("@{kind}{{{key},\n{}\n}}", fields.join(",\n")));
     }
     if entries.is_empty() {
         String::new()
@@ -379,12 +445,19 @@ fn build_markdown(store: &RdfDataset) -> String {
         "|---|---:|---:|".to_string(),
     ];
     for iri in cited_subjects(store) {
-        let title = {
-            let t = first_literal(store, &iri, RDFS_LABEL);
-            if t.is_empty() { iri.clone() } else { t }
+        let work = Reference::read(store, &iri);
+        let title = if work.note.is_empty() {
+            work.title
+        } else {
+            work.note
+        }
+        .replace('|', "\\|")
+        .replace('\n', " ");
+        let source_location = if work.url.is_empty() {
+            iri.clone()
+        } else {
+            work.url
         };
-        let sl = first_literal(store, &iri, &format!("{GM}sourceLocation"));
-        let source_location = if sl.is_empty() { iri.clone() } else { sl };
         let locator =
             if source_location.starts_with("http://") || source_location.starts_with("https://") {
                 format!("[link]({source_location})")
@@ -433,7 +506,7 @@ impl Stage for ReferencesStage {
         &[]
     }
     fn impl_version(&self) -> &str {
-        "references.v2"
+        "references.v3"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // Pure source read: the citation ledger `metadata/references.ttl` is a raw

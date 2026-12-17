@@ -492,3 +492,19 @@ msgstr "Éviter de déduire le fuseau horaire d’un libellé identique ou d’u
 msgctxt "https://blackcatinformatics.ca/gmeow/positionTimeZone|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Link the actual ReferencePosition to the actual TimeZone and retain exactly one supplied timeZoneIanaId as xsd:string or xsd:token under the existing Calendar constraints. Preserve the literal; registry lookup, daylight-saving expansion and civil-time conversion require their own actual inputs and computation."
 msgstr "Relier la ReferencePosition réelle au TimeZone réel et conserver exactement un timeZoneIanaId fourni comme xsd:string ou xsd:token selon les contraintes existantes de Calendar. Préserver le littéral ; la recherche dans le registre, le développement des règles d’heure d’été et la conversion du temps civil exigent leurs propres entrées réelles et calculs."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/calendar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "calendar"
+msgstr "calendrier"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/calendar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Calendar and Scheduling Module"
+msgstr "Module GMEOW Calendrier et planification"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/calendar|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The calendar slice of the GMEOW ontology (core tier): GMEOW Calendar and Scheduling Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « calendar » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Calendrier et planification. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/calendar|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Calendar and Scheduling Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Calendrier et planification — classes, propriétés et individus du super-vocabulaire GMEOW."

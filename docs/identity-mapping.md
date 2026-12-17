@@ -9,9 +9,11 @@ co-equal, time-scopeable facets** — never bare attributes. Two sibling modules
 companion to the [names guide](../slices/core/names/docs.md): together they make one claim —
 **the axes of a person are orthogonal, and none is inferred from another.**
 
+See [self-asserted identity](POSITIONS/identity.md) for the authority behind a declaration.
+
 ## The reframe
 
-A flat model says `person.gender = "male"`. That conflates things that are
+A single field such as `person.gender` conflates things that are
 *independent* and erases change and self-determination. GMEOW separates them into
 distinct, individually self-asserted axes:
 

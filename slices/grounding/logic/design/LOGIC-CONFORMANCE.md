@@ -3,6 +3,8 @@
 
 # GMEOW Logic — Conformance Design
 
+[Grounding](../../README.md) · [Logic](../docs.md) · [Math conformance](../../math/design/MATHEMATICS-CONFORMANCE.md) · [Language conformance](../../lang/design/LANG-CONFORMANCE.md)
+
 > The **conformance** member
 > of the [GMEOW Logic document set](LOGIC.md#the-document-set). It defines how correctness is
 > established: the conformance corpus as the enforcement contract, capability-relative conformance
@@ -42,7 +44,7 @@ Cases are organized by category. Each category tests a distinct design invariant
 | Worlds-B | Type-level modal reasoning generates exactly zero token occurrences (the no-occurrence gate) |
 | Worlds-C | A counterfactual construction does not leak into the base world graph; a genuine tie returns `information = undetermined` (no unique context selected), never a branch |
 | Projections | Each generated projection matches its declared preservation claim and decidability class |
-| Decidability | A contract that falls within a certified fragment receives a `complete-for-fragment` result; a violating one is flagged |
+| Decidability | A termination certificate names the admitted fragment. The run must also complete all required operations before reporting `complete-for-fragment`. |
 | Reasoning semantics | Answers under each model-semantics value — and its composed negation, truth, and uncertainty facets — match the semantics declared by the contract |
 | Explanation | Every IRI cited in a generated explanation appears in the proof trace — no justification outside the derivation |
 | Paraconsistency | A cross-world contradiction is confined to separate context graphs; a within-world contradiction emits witnesses |
@@ -101,66 +103,37 @@ claim that label.
 Conformance has two independent dimensions. They answer different questions and neither substitutes
 for the other.
 
-**Regression-stability (internal golden corpus).** An internal corpus authored by the
-implementers alongside the engine documents what the engine *consistently produces* for a fixed set
-of inputs under fixed contracts. When the engine changes, every case in this corpus is re-evaluated.
-If a case that previously passed now fails, the change is a regression. Regression-stability means
-the engine stays consistent with itself across versions.
+- **Regression evidence.** A pinned result records what a named program
+  produced for a particular input and contract. A difference requires
+  inspection of both the new result and the original expectation.
+- **Correctness evidence.** An independently justified expectation checks
+  whether a result follows under the selected semantics. Record the source
+  of the expectation separately from the author of the example.
 
-This axis tells you nothing about whether the engine is correct with respect to the logic it claims
-to implement. An engine that consistently produces wrong answers has perfect regression-stability.
+The distinction matters even for public specifications.
+[OWL 2 Conformance, §§1 and 3](https://www.w3.org/TR/owl2-conformance/)<!-- cite:logic-conformance-owltests -->
+explains why passing its cases alone cannot prove conformance. For GMEOW,
+always state the admitted fragment and whether a case tests parsing,
+entailment, consistency or a rendering. A changed regression result may
+indicate a defect in the implementation, an unsupported input, a change in
+the contract or an error in the expected result. Diagnose it before replacing
+the recorded evidence.
 
-**Correctness and soundness (external, independently-authored corpus).** An external corpus is
-authored independently of any particular engine — by the `logic:` design, by the standards community,
-or by domain experts — and represents ground truth: the answers a semantically correct engine *must*
-produce for these inputs under these contracts. An engine passes this axis only when it agrees with
-decisions the authors made without knowing how any engine is implemented.
-
-This axis tells you nothing about regression between versions. A correct engine that is refactored
-to produce the same correct answers produces a regression-stability signal of zero changes, but
-the correctness axis is what licenses confidence in the correctness to begin with.
-
-**Both axes are required.** Regression-stability without an external correctness corpus means the
-project can only detect *change*, never establish *rightness*. An external corpus without internal
-golden tracking means correctness can silently erode between releases. The two axes are
-complementary; together they form the full conformance picture.
-
-The design therefore requires both:
-
-- **Internal regression goldens** — content-addressed derivation graphs pinned per version, checked
-  on every modification;
-- **External correctness corpus** — cases whose expected outputs are decided by the logic's
-  community-agreed semantics, authored to be engine-agnostic, and periodically extended as the
-  community sharpens its expectations.
-
-When the two axes disagree — when an engine change passes the external corpus but breaks a regression
-golden — the regression golden must be updated, with the update explicitly reviewed. When an engine
-change passes the regression goldens but fails the external corpus, the engine has a correctness
-defect that no amount of self-consistency can paper over.
-
-### Retired backward-engine reference lane
+### Backward-engine reference cases
 
 The native backward engine is checked against versioned, captured SLD answer
 goldens rather than a live embedded Prolog runtime. The backward benchmark cases
 name `captured-sld-goldens/v1` as their independent reference, pin the complete
 canonical answer digest in each `expected/result.json`, and require both the
 `native` profile and that digest before the benchmark corpus accepts the case.
-This preserves the independently decided SLD witness while keeping the retired
-engine, its transitive dependency graph, and its process-global runtime lock out
-of production and CI execution.
+These captured answers bound the comparison to the recorded queries and
+inputs. Cut and unsupported n-ary arithmetic receive typed diagnostics.
 
-Cut and SLD-only n-ary arithmetic cases are not retained as executable positive
-claims. Cut remains parseable solely so every profile returns a stable typed
-retirement diagnostic; n-ary arithmetic reaches a typed unsupported-fragment
-diagnostic. The positive cut case and SLD-only list-query fixtures were deleted.
-The `docs/test-retention/` dossier rule does not apply because it governs living
-pytest survivors, and this repository retains neither a pytest survivor nor an
-embedded-SLD test. The captured answer corpus is the durable reference evidence.
-
-**The external FOL soundness oracle.** For the full first-order fragment of the canonical IR, the
-external correctness corpus is instantiated by problems drawn from the TPTP library, each carrying a
-community-decided SZS status as engine-agnostic ground truth. A problem is parsed natively into the
-full-FOL formula core, reduced by FOL-negation to a refutation question, and — for the
+**First-order cases.** The [corpus description](../../../../conformance/logic/cases/external/README.md#tptp-first-order-corpus)
+identifies `tptp-mini` as locally authored. A TPTP-format problem and an
+SZS label alone do not establish independent provenance. Each problem is
+parsed natively into the formula core, reduced by negation to a refutation
+question and — for the
 EL/DL-expressible fragment — lowered to a world-scoped OWL-RDF ABox/TBox and decided by the
 DL-consistency clash machinery. The native verdict is projected to the coarse three-bucket runner
 outcome only at the comparison gate; the raw SZS token is preserved verbatim as provenance (maximal
@@ -172,24 +145,24 @@ genuinely disjunctive refutation — is recorded as an explicit capability-gap l
 swallowed into agreement, and a malformed source is a corpus defect, not a capability gap. The
 resulting divergences (agreement, native-only, corpus-only, and capability-gap rows) fold into the
 reasoned bundle as `gmeow:Finding` individuals, dogfooding the divergence ledger described below.
-This gate validates the EL/DL-expressible fragment of the full-FOL IR against SZS ground truth; the
-first-order-beyond-DL boundary is a declared, ledgered limitation, not an implicit gap.
+The comparison applies only to the admitted cases. It makes no
+unrestricted first-order soundness claim.
 
-**The external foundation-discipline soundness oracle.** For the OntoUML foundation disciplines, the
-external correctness corpus is instantiated by models authored in the OntoUML metamodel vocabulary
-(the serialization the FAIR OntoUML/UFO model catalog uses), each carrying a community-decided
-anti-pattern verdict as engine-agnostic ground truth. A model is parsed natively, lowered to the
+**Foundation cases.** The [OntoUML cases](../../../../conformance/logic/cases/external/README.md#ontouml-foundation-discipline-corpus)
+are also locally authored. The external authority for a pattern is its
+definition. For example, the [FreeRole definition](https://ontouml.readthedocs.io/en/latest/anti-patterns/FreeRole/index.html)<!-- cite:logic-conformance-ontofree -->
+distinguishes a role specialization without an additional mediation and
+specifies a condition on alternate paths through a role mixin. Check which
+conditions the case exercises. A model is parsed natively, lowered to a
 world-scoped stereotype ABox (stereotype puns, subclass edges, mediation roles), and decided by the
 same native disciplines that run over the whole ontology. The fired discipline set is compared to the
 model's documented anti-pattern; the specific label is preserved verbatim as provenance (maximal
 information flow) and projected to the coarse pass/gap comparison only at the gate. A clean model that
 fires any discipline is a soundness-breaking false positive (a hard fail); a documented anti-pattern
 the native disciplines cannot reproduce — an out-of-fragment stereotype (a capability gap) or a
-pattern no discipline checks (a coverage gap) — is recorded as an honest gap row, never a wrong
-verdict, and feeds the harvested-axiom formalization backlog. Divergences fold into the reasoned
-bundle as `gmeow:Finding` individuals. The OntoUML metamodel stereotype vocabulary is itself subsumed
-by reference through the alignment stack (`skos:exactMatch` stereotype puns lowered to SSSOM/EDOAL),
-dogfooding the catalog vocabulary as aligned individuals rather than a mere fixture set.
+  pattern no discipline checks (a coverage gap) — is recorded as a gap row.
+A gap does not count as agreement. Compare the [OntoUML mappings](../mappings/projections-ontouml.ttl)
+with the actual case before extending the claim to another stereotype.
 
 The native reader accepts both the FAIR catalog's own mediation serialization — relation ends as
 `ontouml:Property` nodes whose functionality is read from `ontouml:cardinality`/`ontouml:upperBound`
@@ -206,14 +179,13 @@ One projection the canonical IR supports is emission to a Common Logic dialect. 
 the canonical IR supports is parsing from a Common Logic source. Together these two paths define a
 **faithfulness gate**:
 
-> A program is written in `logic:`, compiled to the canonical IR, emitted to a Common Logic dialect,
-> then re-ingested. The re-ingested program must compile to the **same canonical IR** as the original.
+> For a program entirely in the exact fragment, compile to canonical IR,
+> emit a Common Logic dialect, parse the result and compile it again. The
+> two canonical representations must agree.
 
-This gate tests that the CL emission is not lossy in the round-trip direction: the emitted artifact
-carries enough information that nothing is destroyed by the transit. It does not require that the CL
-surface is the canonical form — CL is one projection, and a `SoundUnderApproximation` projection is
-allowed to drop things. What it requires is that, *for constructs the CL projection declares it
-preserves exactly*, the round-trip is an identity at the IR level.
+This is a local preservation requirement. It checks a specific representation
+and the tested input domain. It cannot establish support for every feature
+of a dialect.
 
 The canonical IR's identity is content-addressed and alpha-normalized (as specified in
 [`LOGIC-IR.md`](LOGIC-IR.md)). Two programs with the same canonical IR are the same program; the
@@ -248,14 +220,15 @@ execution:
   source→view formula; the native executor lowers it to get/put `CONSTRUCT`s, instantiates its complete
   positive-conjunctive binary RDF source pattern as a deterministic seed, runs get then candidate put,
   and compares the recovered **RDF atom set** to the source — `put ∘ get = id_source` over the declared
-  query class.  An atomic one-triple leg may synthesize the complete case, while a composite leg without
-  one remains `ObligationUnknown`.  In this fragment every view variable is bound by the source, so the
-  declared view is exactly `im(get)`: an `iso` cell that discharges the section direction is bijective on
-  its declared corpus, so `get ∘ put = id_view` is entailed rather than executed as a separate leg, and
-  iso rung-strength is enforced by the injective-rung and overclaim gates.
+  query class. A resolved atomic pair may synthesize a source, prior and independent edits.
+  A composite leg without a complete case remains `ObligationUnknown`. Source recovery establishes
+  a bijection only onto the tested forward image. Isomorphism also requires independent PutGet
+  evidence on the declared view domain.
 - **Mnemomorphism gate** — if a correspondence is declared `mnemomorphic`, its retained witness must
-  actually recover the source (the in-band complement reconstructs `S ∖ im(get)`); missing or
-  fabricated atoms yield `ObligationViolated` and a countermodel.  The discharge is explicitly
+  actually recover the source. For `get⁺(s) = (get(s), w(s))`, the complement distinguishes sources
+  with the same projected view and the executor tests `put(get⁺(s), s₀) = s`. A missing or corrupt
+  selected complement fails admission. Missing or fabricated atoms in a recovered result yield
+  `ObligationViolated` and a countermodel. The discharge is explicitly
   bounded by the authored query class (`logic:DischargeBoundedCorpus`), never presented as a global
   proof over unenumerated source structures.
 - **Composition gate** — composing correspondences may only preserve or weaken claims (class by
@@ -343,11 +316,10 @@ recorded loss are pinned end-to-end by the conformance case
 
 ## The divergence ledger as a public benchmark surface
 
-The canonical engine is not the only reasoner. OWL reasoners, Datalog engines, Prolog solvers, and
-other external reasoners each implement a fragment of the logic space and may be run over the same
-inputs. When the canonical engine and an external reasoner are given inputs that fall within both
-engines' declared supported fragments, they must agree. When they disagree, the divergence is
-recorded explicitly.
+Compare answers on the same inputs under aligned contracts. Two exact
+implementations must agree on the shared fragment. A sound under-approximation
+can return fewer answers. Record each difference and the claim against which
+it was judged.
 
 The **divergence ledger** is a persistent, public record of such disagreements:
 
@@ -359,16 +331,10 @@ The **divergence ledger** is a persistent, public record of such disagreements:
   limitation of the external reasoner, a genuinely unsettled semantic question, or a fragment
   boundary where the external reasoner's declared scope does not include the constructs at issue.
 
-The divergence ledger is not a bug tracker. It is a **public agreement and benchmark surface** — a
-record that lets the broader community verify the canonical engine's behavior against independent
-implementations, and that gives integrators honest guidance about where the engines are aligned and
-where they differ. An item in the ledger that is classified as "genuinely unsettled" is an explicit
-invitation to the community to decide the ground truth; once the community does, the entry moves to
-the external correctness corpus.
-
-The ledger is the mechanism by which the two correctness axes are kept honest over time: as external
-reasoners evolve and community consensus forms, the external correctness corpus grows, the ledger
-shrinks, and the conformance guarantee strengthens.
+An unresolved difference cannot establish a correct result. Preserve the
+input, proposed interpretation and evidence so another consumer can repeat
+the comparison. A stable answer becomes an independent regression reference
+only when its expected outcome has a separate justification.
 
 ## Tests as ontology data
 
@@ -461,7 +427,11 @@ Each component of this assertion is load-bearing:
   violation and what is a permitted disclosed contradiction. An assertion issued under one contract
   does not transfer to another.
 - **Fragment F** identifies the subset of the bundle that was actually inspected. An assertion
-  over fragment F makes no claim about constructs or graphs outside F.
+  over fragment F makes no claim about constructs or graphs outside F. F comes from the qualifying
+  fragment evidence of the summarized result (its certified fragment, the termination certificate of
+  each world's chase, and its execution evidence); a finite count of contexts or worlds is not
+  fragment evidence (see
+  [`LOGIC-SEMANTICS.md` § Decidability across the context strata](LOGIC-SEMANTICS.md#decidability-across-the-context-strata)).
 - **Budget B** records the resource bound (time, depth, or iteration limit) under which the check
   ran. An assertion issued at budget B does not certify behaviour beyond that bound.
 - **Bundle hash H** content-addresses the exact artifact that was checked. The assertion is invalid

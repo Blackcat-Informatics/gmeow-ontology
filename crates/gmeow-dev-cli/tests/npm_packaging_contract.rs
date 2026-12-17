@@ -163,9 +163,11 @@ fn published() -> Vec<Manifest> {
 
 /// The workspace version — the single authority every published package must carry.
 fn workspace_version() -> String {
-    let root: toml::Value = toml::from_str(&read("Cargo.toml")).expect("parse root Cargo.toml");
-    root["workspace"]["package"]["version"]
-        .as_str()
+    let root = gmeow_toml_value::Value::parse(&read("Cargo.toml")).expect("parse root Cargo.toml");
+    root.get("workspace")
+        .and_then(|workspace| workspace.get("package"))
+        .and_then(|package| package.get("version"))
+        .and_then(gmeow_toml_value::Value::as_str)
         .expect("[workspace.package] declares a version")
         .to_string()
 }

@@ -808,3 +808,19 @@ msgstr "StageRestorationReading 须具有不同的来源阶段和中间阶段，
 msgctxt "https://blackcatinformatics.ca/gmeow/ProspectiveContinuityTargetConstraint|https://blackcatinformatics.ca/logic/message"
 msgid "No assessmentToStage link may target a SubjectStageProspect, including a prospect also typed as SubjectStage; actual-stage endpoint admission is required separately."
 msgstr "assessmentToStage 链接不得指向 SubjectStageProspect，包括同时被归为 SubjectStage 的前瞻描述；实际阶段端点准入另行必需。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inhabitation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inhabitation"
+msgstr "栖居"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inhabitation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Inhabitation Module"
+msgstr "GMEOW 栖居模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inhabitation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inhabitation slice of the GMEOW ontology (core tier): GMEOW Inhabitation Module. It supplies the connecting topology that says which transformations preserve the same durable digital subject and which do not — a subject inhabiting a host over a tenure, in a time-scoped configuration, without asserting metaphysical singularity (Principle 9). Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier. Authored from the ratified design set in design/*.md."
+msgstr "GMEOW 本体的 inhabitation 切片（核心层）：GMEOW 栖居模块。它提供连接拓扑，说明哪些变换保持同一持久数字主体，哪些不保持：主体在某一任期内、在有时间范围的配置中栖居于宿主之中，且不断言形而上学的单一性（原则 9）。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。本切片依据 design/*.md 中已批准的设计集编写。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inhabitation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Inhabitation Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 栖居模块——GMEOW 超级词汇表中的类、属性与个体。"

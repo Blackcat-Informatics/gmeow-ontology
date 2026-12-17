@@ -6,7 +6,7 @@
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 @prefix ex:    <http://example.org/math/coverage/> .
 
-ex:analysis a math:PersistentHomology ;
+ex:analysis a math:ScalarPersistentHomology ;
     math:analysisInput ex:pointCloud ;
     math:overFiltration ex:filtration .
 
@@ -23,4 +23,6 @@ ex:epsilon a math:Quantity ;
     math:hasDimension math:lengthDimension ;
     gmeow:unit ex:scaleUnit ;
     gmeow:hasReferenceFrame gmeow:referenceFrameLatentVectorSpace .
-ex:complex a math:VietorisRipsComplex .
+ex:complex a math:VietorisRipsComplex ;
+    math:topologicalCarrier ex:carrier .
+ex:carrier a math:Set .

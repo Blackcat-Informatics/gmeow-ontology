@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Fail-witness for ex:saNoBareNumericFinanceProperty. A finance datatype property
+# ranges over a bare xsd:decimal, so its value carries neither a dimension nor a
+# reference frame. Unioned with the module, it makes the ban's ASK hold. The real
+# module never carries it.
+
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ce:    <https://example.org/finance/counter-examples/> .
+
+ce:bareAmount a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/finance> ;
+    logic:range xsd:decimal .

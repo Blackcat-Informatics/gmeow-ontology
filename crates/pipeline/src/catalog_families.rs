@@ -37,6 +37,7 @@ use std::path::Path;
 
 mod json;
 pub(crate) mod native_kernel;
+pub mod pinned_source;
 
 pub use native_kernel::NativeKernelEvidence;
 
@@ -345,6 +346,26 @@ pub fn families_for_target<'a>(
         .collect()
 }
 
+/// Resolve the unique catalog family used by both the inventory and its floor.
+pub(crate) fn family_for_target<'a>(
+    families: &'a [CatalogFamily],
+    correspondence: &str,
+    target: &str,
+    context: &str,
+) -> gmeow_errors::Result<&'a CatalogFamily> {
+    let matches = families_for_target(families, target);
+    let [family] = matches.as_slice() else {
+        let named: Vec<&str> = matches.iter().map(|f| f.name.as_str()).collect();
+        return Err(registry_err(format!(
+            "{context}: {correspondence} targets {target}, which belongs to {} registered \
+             catalog families ({named:?}) — every grounding target must belong to exactly \
+             one; register the catalog as a gmeow:CatalogFamily before bridging onto it",
+            matches.len()
+        )));
+    };
+    Ok(family)
+}
+
 /// Classify `targets` against `families`, HARD-failing on any target that belongs to
 /// no registered family or to more than one, and on any family whose measured count
 /// falls below its `gmeow:catalogTargetMinimum`.
@@ -365,18 +386,9 @@ where
     let mut measured: BTreeMap<String, usize> =
         families.iter().map(|f| (f.name.clone(), 0)).collect();
     for (correspondence, target) in targets {
-        let matches = families_for_target(families, target);
-        if matches.len() != 1 {
-            let named: Vec<&str> = matches.iter().map(|f| f.name.as_str()).collect();
-            return Err(registry_err(format!(
-                "{context}: {correspondence} targets {target}, which belongs to {} registered \
-                 catalog families ({named:?}) — every grounding target must belong to exactly \
-                 one; register the catalog as a gmeow:CatalogFamily before bridging onto it",
-                matches.len()
-            )));
-        }
+        let family = family_for_target(families, correspondence, target, context)?;
         *measured
-            .get_mut(matches[0].name.as_str())
+            .get_mut(family.name.as_str())
             .expect("measured map is seeded from the same family list") += 1;
     }
     let mut below: Vec<String> = Vec::new();

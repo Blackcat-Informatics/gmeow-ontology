@@ -14,10 +14,8 @@ BibTeX, and Markdown are lossy projections for tools and readers.
 
 GMEOW has a registered DOI — the **concept DOI**
 [`10.67342/26w4o`](https://doi.org/10.67342/26w4o) — the always-latest citation
-anchor. Cite it with the metadata in [`CITATION.cff`](../CITATION.cff):
-
-> Blackcat Informatics® Inc. and Patrick Audley. *GMEOW — Global Metadata and
-> Entity Ontology for the Web.* doi:10.67342/26w4o
+anchor. Cite it with the complete author list, title and identifier in
+[`CITATION.cff`](../CITATION.cff).
 
 The DOI denotes the lineage (the FRBR Work); to pin the exact release you reasoned
 over, also cite its `owl:versionIRI` (`https://blackcatinformatics.ca/gmeow/<version>`)
@@ -55,6 +53,47 @@ Use the existing citation model:
 Prefer `gmeow:intentBridgedByReference` for standards and vocabularies aligned
 by reference. Use `gmeow:intentCitesAsDataSource` when the cited work is evidence
 or source material for a claim.
+
+## Citing a source on a published page
+
+Use a descriptive link at the claim. Put the act key in an HTML comment
+immediately after the link. GitHub shows readable prose and a working link.
+For example, the [grounding position](POSITIONS/grounding.md) cites a
+specific section of MathML.
+
+```markdown
+[Content MathML § 4.2](https://www.w3.org/TR/MathML3/chapter4.html)<!-- cite:position-mathml -->
+```
+
+1. Read the primary source. Check the edition, status, relevant passage and
+   hypotheses. Distinguish a draft from a recommendation, and a registry
+   identifier from evidence for a theorem. Label secondary context and
+   comparisons. A specification alone cannot establish local conformance.
+2. Reuse the cited work in the [ledger](../metadata/references.ttl).
+   Prefer a DOI for a new research work. Record the title, stable public
+   location, display citation and verified metadata. Use `dc:type` for
+   the CSL type, `dc:creator` for the ordered list of credit lines separated
+   by escaped newlines, `dc:source` for the venue, `dc:identifier` for a bare
+   DOI and `dcterms:issued` for a known publication date. Keep an organization
+   on one line, including any conjunction in its name.
+3. Give the citing page a creative work IRI under
+   `https://blackcatinformatics.ca/gmeow/repo/` followed by its repository
+   path. Create one citation act under
+   `https://blackcatinformatics.ca/gmeow/references/citation/` per passage.
+   The suffix is the marker key. Link both works, one intent and one selector.
+   Record a section, definition, figure or other external pinpoint in
+   `gmeow:selectorLocator` and the exact HTTPS destination in `gmeow:locusHref`.
+4. Link other published pages with relative Markdown paths and GitHub heading
+   fragments. A move must update the source links and the citing work IRI.
+   Check the [grounding guide](../slices/grounding/README.md) and the
+   [positions index](POSITIONS/README.md) for entry points.
+
+The generator checks each marker against the ledger, groups references by
+work on each page and links back to the passages that cite it. It rejects
+unmarked grounding and position acts, duplicate keys, mismatched sources
+or destinations and missing pinpoints. Code samples do not cite works.
+Keep external authorities distinct from repository links to examples,
+source files and checks.
 
 ## Updating The Ledger
 

@@ -3,6 +3,8 @@
 
 # GMEOW Mathematics — Measure, Integration, and Dimension
 
+[Grounding](../../README.md) · [Mathematics](../docs.md) · [Logic](../../logic/docs.md) · [Language](../../lang/docs.md)
+
 > The **measure-and-dimension charter** of the GMEOW Mathematics design set: measurable spaces,
 > measures, integration, and — as a cross-cutting invariant — dimensional analysis and the
 > quantity/unit/dimension grounding. Measure is the bedrock the probability layer stands on
@@ -17,12 +19,9 @@
 
 ## Purpose
 
-Two jobs meet here. First, **measure and integration** give probability its foundation: a
-probability measure ([`MATHEMATICS-PROBABILITY.md`](MATHEMATICS-PROBABILITY.md)) is exactly a measure
-of total mass one, so the probability layer inherits its structure from this charter rather than
-re-inventing it. Second, **dimensional analysis** is the grounding layer's most pervasive hard-fail:
-every equation is dimensionally homogeneous, every quantity carries a dimension, and a
-mis-dimensioned parameter is caught, not silently propagated.
+One measure can assign different masses to different measurable subsets. One dimension
+can describe different kinds of quantity. Keep the measure and subset together, and
+keep the quantity kind and unit when checking a dimensional calculation.
 
 ## Measurable spaces, measures, and integration
 
@@ -34,9 +33,12 @@ Core properties: `math:measurableSpaceOf`, `math:measureOn`, `math:totalMass`, `
 `math:measuredSubset`, `math:measureResult`, `math:integrand`, `math:integrationDomain`,
 and `math:withRespectTo`.
 
-A `math:MeasurableSpace` is a set with a σ-algebra; a `math:Measure` assigns non-negative extended-
-real mass to its measurable sets (`math:measureOn`, `math:totalMass`). A `math:MeasurableSet` is one
-element of that σ-algebra — a single measurable subset, the kind of subset a measure can weigh. An
+A measurable space pairs a set with a σ-algebra. A measure assigns nonnegative
+extended-real values to members of that σ-algebra, vanishes on the empty set
+and adds countably over disjoint measurable sets. A probability measure has
+total mass one. See [Probability: Theory and Examples, §1.1](https://services.math.duke.edu/~rtd/PTE/PTE5_011119.pdf)<!-- cite:math-measure-definition -->.
+Represent the space by `math:MeasurableSpace`, the measure by `math:Measure`
+and the argument of an evaluation by `math:MeasurableSet`.
 `math:Integral` is a first-class object — an application of an `math:IntegrationOperator` (a binder over
 the integration variable, so `∫` is a `math:BindingExpression`, [`MATHEMATICS-EXPRESSIONS.md`](MATHEMATICS-EXPRESSIONS.md))
 naming its integrand, domain, and the measure it integrates against (`math:withRespectTo`). Lebesgue
@@ -49,9 +51,10 @@ measure.
 > evaluation μ(A) as a `math:MeasureEvaluation`: it names the measure (`math:evaluatedMeasure`), the
 > subset (`math:measuredSubset`, a `math:MeasurableSet`), and the resulting mass (`math:measureResult`,
 > a finite non-negative number or `math:PositiveInfinity`, **never** `math:NegativeInfinity` — a measure
-> is non-negative). Because each evaluation is a first-class object rather than a value dangling off the
-> measure, distinct subsets of one measure can be compared side by side — the Lebesgue mass of a two-ball
-> μ(B²) against that of a three-ball μ(B³), or one event's probability against another's. An evaluation
+> is non-negative). Compare two events under the same probability measure by keeping
+> that measure fixed and varying the event. Comparing area and volume instead uses
+> different measures, e.g. planar Lebesgue measure λ₂(B²) and spatial Lebesgue
+> measure λ₃(B³). The results have different dimensions. An evaluation
 > that omits any of the three roles is ill-formed (`math:UnderspecifiedMeasureEvaluation`); a result of
 > `math:NegativeInfinity` is a non-negativity violation caught by the `logic:` gate
 > `math:MeasureResultNonNegativeConstraint`.
@@ -81,15 +84,45 @@ Core properties: `math:hasDimension`, `math:dimensionVector`, `math:baseDimensio
 A `math:Dimension` is a vector over the seven SI base dimensions (length, mass, time, current,
 temperature, amount, luminous intensity) via `math:dimensionVector`; a `math:DerivedDimension` (e.g.
 velocity = L·T⁻¹, energy = M·L²·T⁻²) is a product recorded by `math:baseDimensionExponent`. Quantities
-carry `math:hasDimension`; two quantities are `math:commensurableWith` iff their dimension vectors
-are equal. Units (`gmeow:unit`, aligned to **QUDT** / **OM 2**) live *within* a dimension; the SI
-truth anchor is the **BIPM D-SI** PID set ([`MATHEMATICS-REFERENCES.md`](MATHEMATICS-REFERENCES.md)).
-GMEOW's differentiator over QUDT/OM is that dimensional soundness is a **reasoned gate**, not asserted
-data.
+carry `math:hasDimension`. A comparison by `math:commensurableWith` uses dimension vectors.
+Matching vectors alone cannot identify a quantity kind, unit conversion or reference frame.
+For example, energy and torque share M·L²·T⁻². See the
+[SI Brochure, 9th edition](https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf)<!-- cite:math-si-dimensions -->.
+The [quantity mappings](../mappings/quantity-bridges.ttl) state the relevant external matches.
+
+### Ratio quantities and quotient frames
+
+`math:RatioQuantity` uses the existing quantity magnitude and dimension, with one
+`math:QuotientReferenceFrame` retaining a `math:numeratorFrame` and a
+`math:denominatorFrame`. Both are explicit ordinary reference frames. The
+composition preserves unit context that a physical dimension vector alone cannot
+identify: currency per counted unit remains distinct from a currency amount and
+from a ratio using a different counted unit. `math:numerator` and
+`math:denominator` continue to describe the integer representation of
+`math:RationalValue`; they are not frame components.
+
+The quotient retains the ordinary complete reference-frame profile. Its generic
+form does not impose finance-specific scalar, currency or counted-asset choices.
+It declares composition without computing a scale, converting a currency,
+identifying distinct frames or proving general quotient algebra. The
+[finance guide](../../../extensions/finance/docs.md) applies this form to exact
+unit-price multiplication with an explicit scalar selection and identity checks.
+
+The [QUDT FactorUnit model](https://qudt.org/schema/qudt/FactorUnit)<!-- cite:math-quotient-frame-factors --> supplies a
+partial external reference for unit/exponent components of derived units. A
+factor component is not identical to a complete quotient reference frame; no
+equivalence is asserted. The existing math-owned Quantity correspondence retains
+the broader QUDT quantity/value bridge.
+
+Canonical restrictions and closed required paths require the ratio's frame and
+both quotient components. Missing, conflicting or incorrectly typed context is
+`math:IncompleteRatioFrame`. The registered `ratio-quantity-framed` control and
+its missing-frame and missing-denominator variants cover this structural contract
+without asserting an arithmetic result.
 
 ### Dimensional homogeneity as a gate
 
-Dimension is not a domain silo; it is a hard-fail that fires across the whole layer:
+Apply the following design rules where quantities, frames and dimensions are declared.
 
 > **Gate — `math:DimensionalInhomogeneity`.** Both sides of an equation share a dimension; the
 > operands of an addition share a dimension; a distribution's location parameter shares the random
@@ -98,36 +131,26 @@ Dimension is not a domain silo; it is a hard-fail that fires across the whole la
 > A correlation, a probability, and an angle are `math:Dimensionless`. A dimensionally inhomogeneous
 > expression is ill-formed — this is the no-optionality posture applied to dimensions.
 
-This single gate is what lets the miscalibrated-device case (metrology — GUM Type A/B uncertainty
-budgets and DCC calibration certificates, alignment targets catalogued in
-[`MATHEMATICS-REFERENCES.md`](MATHEMATICS-REFERENCES.md) and attached to this charter's dimensioned
-quantities) and the relativity case check that their quantities compose lawfully.
+The [conformance matrix](MATHEMATICS-CONFORMANCE.md#measure-and-dimension-rules)
+specifies the bounded checks. A dimensionally consistent sensor reading can still be
+miscalibrated. Preserve measurement uncertainty and attribution as
+[observation qualifiers](../../../core/observations/docs.md).
 
 ## A worked example — an integral against a measure, dimensioned
 
-```ttl
-ex:expectedEnergy
-    a math:Integral ;
-    math:integrand ex:energyDensityFn ;
-    math:integrationDomain ex:configurationSpace ;
-    math:withRespectTo ex:gibbsMeasure ;
-    math:hasDimension ex:energyDimension .
-
-ex:energyDimension
-    a math:DerivedDimension ;
-    math:dimensionVector "L2·M·T-2" ;
-    math:baseDimensionExponent ex:massExp1 , ex:lengthExp2 , ex:timeExpMinus2 .
-```
-
-The integral carries the dimension of its result; the homogeneity gate checks that the integrand's
-dimension times the measure's dimension equals the declared energy dimension.
+In the [worked integral](../examples/measure-and-dimension.ttl), an energy density
+has dimension M·L⁻¹·T⁻² and volume measure has dimension L³. Adding exponents
+gives M·L²·T⁻² for the integral. Replacing the volume measure by a normalized
+probability measure changes that calculation. Its dimensionless mass would
+leave the density dimension unchanged.
 
 ## Shape and lint gates
 
 Catalogued in [`MATHEMATICS-CONFORMANCE.md`](MATHEMATICS-CONFORMANCE.md): a measure declares its
 measurable space and total mass; a probability measure is a measure of mass one; an integral names
-integrand/domain/measure; every quantity carries a dimension; and `math:DimensionalInhomogeneity`
-fires on any non-homogeneous expression, addition, or parameterization.
+integrand, domain and measure. `math:DimensionalInhomogeneity` reports a mismatch
+on an admitted comparison. A missing operand or unexamined expression does not prove
+dimensional compatibility.
 
 ## Competency questions
 

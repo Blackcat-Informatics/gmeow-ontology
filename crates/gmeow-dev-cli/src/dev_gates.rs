@@ -14,10 +14,10 @@ use std::time::Duration;
 use gmeow_errors::{Finding, Report, Severity, render};
 use purrdf_lex::json::{self, Object, Value, record::ToJson as _};
 
-use crate::dev_common::{
+use gmeow_dev_support::dev_common::{
     NAMESPACE, ONTOLOGY_IRI, emit_report, fail, note, project_root, snapshot_bytes,
 };
-use crate::error;
+use gmeow_dev_support::error;
 
 /// The authored term sources the default repo-only audit covers: every slice
 /// `module.ttl` + `manifest.ttl` plus the shared slice `vocabulary.ttl`.
@@ -115,7 +115,7 @@ fn box_roles_json(audit: &gmeow_validate::box_roles::BoxRoleAudit) -> std::io::R
         )
         .with("ok", audit.missing.is_empty() && audit.invalid.is_empty())
         .into();
-    let bytes = crate::dev_common::encode_metadata_json(&value)?;
+    let bytes = gmeow_dev_support::dev_common::encode_metadata_json(&value)?;
     String::from_utf8(bytes).map_err(std::io::Error::other)
 }
 
@@ -617,7 +617,10 @@ pub fn doc_lint() -> i32 {
         Ok(m) => m,
         Err(e) => return fail(format!("doc-lint: cannot build model: {e}")),
     };
-    let site = gmeow_docs::fixture::load_site_or_build(&root);
+    let site = match gmeow_docs::fixture::load_site_or_build(&root) {
+        Ok(site) => site,
+        Err(error) => return fail(format!("doc-lint: cannot render site: {error:#}")),
+    };
 
     // R7 seam-registry drift, over the page just rendered — the leg that makes the
     // per-seam comparison unconditional on-gate (see the helper's doc comment).

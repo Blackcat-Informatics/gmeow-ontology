@@ -14,6 +14,7 @@ use std::collections::BTreeSet;
 
 const LOGIC: &str = "https://blackcatinformatics.ca/logic/";
 const MATH: &str = "https://blackcatinformatics.ca/math/";
+const GMEOW: &str = "https://blackcatinformatics.ca/gmeow/";
 const GUFO: &str = "http://purl.org/nemo/gufo#";
 const BFO: &str = "http://purl.obolibrary.org/obo/";
 const RO: &str = "http://purl.obolibrary.org/obo/RO_";
@@ -168,9 +169,18 @@ fn grounding_catalog_is_single_owner_explicit_and_total() {
                 record.iri
             );
             &math_module
+        } else if record.source.starts_with(GMEOW) {
+            // A narrower core relation may be the source of a gUFO cell. Its declaration in a
+            // core module is checked by the gUFO floor's contract test, which reads those modules.
+            assert_eq!(
+                record.file, "gmeow-logic-gufo.sssom.tsv",
+                "{} may name a core source only in the gUFO catalog",
+                record.iri
+            );
+            continue;
         } else {
             panic!(
-                "{} reverses the take1 orientation: source must be canonical logic: or math:, got {}",
+                "{} reverses the grounding orientation: source must be canonical logic:, math: or a core term, got {}",
                 record.iri, record.source
             );
         };
@@ -214,11 +224,58 @@ fn gufo_catalog_covers_every_imported_class_without_silent_drop() {
         "every stock gUFO class must be represented in the grounding catalog"
     );
     let relation_targets: BTreeSet<String> = targets.difference(&imported).cloned().collect();
-    let expected_relation_targets =
-        BTreeSet::from([format!("{GUFO}isProperPartOf"), format!("{GUFO}mediates")]);
+    let expected_relation_targets = BTreeSet::from([
+        format!("{GUFO}isProperPartOf"),
+        format!("{GUFO}isAspectProperPartOf"),
+        format!("{GUFO}isEventProperPartOf"),
+        format!("{GUFO}isObjectProperPartOf"),
+        format!("{GUFO}isSituationProperPartOf"),
+        format!("{GUFO}isSubCollectionOf"),
+        format!("{GUFO}isSubQuantityOf"),
+        format!("{GUFO}isComponentOf"),
+        format!("{GUFO}isCollectionMemberOf"),
+        format!("{GUFO}constitutes"),
+        format!("{GUFO}mediates"),
+        format!("{GUFO}inheresIn"),
+        format!("{GUFO}externallyDependsOn"),
+        format!("{GUFO}historicallyDependsOn"),
+        format!("{GUFO}broughtAbout"),
+        format!("{GUFO}categorizes"),
+        format!("{GUFO}concernsConstitutedEndurant"),
+        format!("{GUFO}concernsNonRigidType"),
+        format!("{GUFO}concernsQualityType"),
+        format!("{GUFO}concernsQualityValue"),
+        format!("{GUFO}concernsReifiedQualityValue"),
+        format!("{GUFO}concernsRelatedEndurant"),
+        format!("{GUFO}concernsRelationshipType"),
+        format!("{GUFO}concernsTemporaryWhole"),
+        format!("{GUFO}contributedToTrigger"),
+        format!("{GUFO}hasAssociatedQualityValueType"),
+        format!("{GUFO}hasBeginPoint"),
+        format!("{GUFO}hasBeginPointInXSDDate"),
+        format!("{GUFO}hasBeginPointInXSDDateTimeStamp"),
+        format!("{GUFO}hasEndPoint"),
+        format!("{GUFO}hasEndPointInXSDDate"),
+        format!("{GUFO}hasEndPointInXSDDateTimeStamp"),
+        format!("{GUFO}hasQualityValue"),
+        format!("{GUFO}hasReifiedQualityValue"),
+        format!("{GUFO}hasValueComponent"),
+        format!("{GUFO}isDerivedFrom"),
+        format!("{GUFO}manifestedIn"),
+        format!("{GUFO}participatedIn"),
+        format!("{GUFO}partitions"),
+        format!("{GUFO}standsIn"),
+        format!("{GUFO}standsInQualifiedAttribution"),
+        format!("{GUFO}standsInQualifiedConstitution"),
+        format!("{GUFO}standsInQualifiedInstantiation"),
+        format!("{GUFO}standsInQualifiedParthood"),
+        format!("{GUFO}standsInQualifiedRelationship"),
+        format!("{GUFO}wasCreatedIn"),
+        format!("{GUFO}wasTerminatedIn"),
+    ]);
     assert_eq!(
         relation_targets, expected_relation_targets,
-        "the gUFO relation surface must contain only the two audited high-confidence bridges"
+        "the gUFO relation surface must contain exactly the audited property bridges, one for every gUFO property"
     );
 
     let unsupported_targets: BTreeSet<String> = rows
@@ -228,6 +285,7 @@ fn gufo_catalog_covers_every_imported_class_without_silent_drop() {
         .collect();
     let expected_unsupported: BTreeSet<String> = [
         "IntrinsicMode",
+        "externallyDependsOn",
         "QualityValueAttributionSituation",
         "TemporaryConstitutionSituation",
         "TemporaryInstantiationSituation",

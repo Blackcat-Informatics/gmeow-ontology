@@ -22,7 +22,7 @@ maximally** across everything GMEOW can reach.
 
 | Half | What it does | Doctrine |
 |---|---|---|
-| **Up-projection** | Lift the source to pure GMEOW through the lawful native put-leg executor. Mechanically-invertible terms become **facts**; non-equivalences become provenance-stamped **claims** (`gmeow:StatementMetadata` carrying `gmeow:confidence` + `gmeow:mappedFrom`). Nothing is guessed: an unresolvable term is reported, never invented. | [up-projection audit](./up-projection-audit.md) |
+| **Up-projection** | Lift the source to pure GMEOW using the native inverse executor. Mechanically-invertible terms become **facts**; non-equivalences become provenance-stamped **claims** (`gmeow:StatementMetadata` carrying `gmeow:confidence` + `gmeow:mappedFrom`). Nothing is guessed: an unresolvable term is reported, never invented. | [up-projection audit](./up-projection-audit.md) |
 | **Maximal down-projection** | Run `MAXIMAL(G) = G + E(G) + P(G)` over the draft — the canonical base `G`, its strong-equivalence saturation `E(G)`, and every projection profile `P(G)`. | [projections](./projections.md) |
 
 The two outputs of the lift compose cleanly with the maximal pass: **facts**
@@ -121,24 +121,18 @@ two-stage form lets you inspect or post-process the draft mid-pipeline.
 
 ## Scope — what the up-projection does and does not resolve
 
-The lawful `put` leg lifts a term by the alignment alone — the per-term floor,
-not a context-resolution mode. A genuinely ambiguous many-to-one term
-(`dc:relation`, peer-ambiguous terms on typed subjects) is **held out and
-reported**, never guessed.
+A term-level inverse can propose a source without proving that an arbitrary
+edit preserves the prior record. Inspect the
+[law domains](../slices/grounding/logic/design/LOGIC-CORRESPONDENCE.md#independent-law-domains-and-evidence)
+and [recovery example](../slices/grounding/logic/design/correspondence/rationale.md#the-minimum-information-needed-for-recovery)
+before interpreting the [audit](up-projection-audit.md). An ambiguous term
+such as `dc:relation` can remain unresolved. Use the
+[gap classification](up-projection-gap-triage.md) to distinguish absent
+concepts from missing mappings and out-of-scope data.
 
-**Measured non-goal:** typing an *untyped* node from the `rdfs:range` of its
-incoming edge ("path context") was prototyped and resolved **zero** extra edges
-on the real corpus — the untyped nodes' own predicates are mostly gaps, so an
-inferred type buys nothing. The context-aware descent it belonged to has since
-been retired entirely: any context-descent coverage is honest loss-ledger
-residue, not a silent guess.
+## Acceptance
 
-## Acceptance — the honest, real-data scoreboard
-
-A prior coverage metric was *gamed*: hand-authored fixtures, written to make the
-projection emit a target vocabulary, then measured to confirm it did — circular.
-The acceptance harness (`gmeow-dev acceptance`, `make acceptance`) is the
-antidote. It runs the whole transpile over **verbatim real-world graphs** — the
+The acceptance harness (`gmeow-dev acceptance`, `make acceptance`) runs the whole transpile over **verbatim real-world graphs** — the
 `tests/fixtures/coverage/external/` snapshots, explicitly *not* GMEOW-authored, so
 the numbers cannot be moved by writing more fixtures — and scores five gates:
 

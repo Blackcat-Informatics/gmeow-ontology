@@ -10,7 +10,7 @@ use super::BoundKind;
 use super::native::{
     NativeBoundEvidence, NativeFamilyCompletion, NativeFamilyInput, NativeFamilyLedger,
     NativeFamilyOutcome, NativeObligationScope, NativeObstructionKind, NativeRead, NativeReadKind,
-    NativeRefutationFamily, NativeSupportedClash,
+    NativeRefutationFamily, NativeSupportedClash, world_completion_reads,
 };
 use crate::facts::TermId;
 use crate::physical::SchemaValues;
@@ -30,17 +30,26 @@ const SOME: &str = "http://www.w3.org/2002/07/owl#someValuesFrom";
 const ALL: &str = "http://www.w3.org/2002/07/owl#allValuesFrom";
 const QUALIFIER: &str = "http://www.w3.org/2002/07/owl#onDataRange";
 const ONE_OF: &str = "http://www.w3.org/2002/07/owl#oneOf";
+const ON_DATATYPE: &str = "http://www.w3.org/2002/07/owl#onDatatype";
+const DATATYPE_COMPLEMENT: &str = "http://www.w3.org/2002/07/owl#datatypeComplementOf";
+const DATATYPE: &str = "http://www.w3.org/2000/01/rdf-schema#Datatype";
 const EXACT: &str = "http://www.w3.org/2002/07/owl#cardinality";
 const MIN: &str = "http://www.w3.org/2002/07/owl#minCardinality";
 const MAX: &str = "http://www.w3.org/2002/07/owl#maxCardinality";
 const QUALIFIED_EXACT: &str = "http://www.w3.org/2002/07/owl#qualifiedCardinality";
 const QUALIFIED_MIN: &str = "http://www.w3.org/2002/07/owl#minQualifiedCardinality";
 const QUALIFIED_MAX: &str = "http://www.w3.org/2002/07/owl#maxQualifiedCardinality";
+const SUBPROPERTY: &str = "http://www.w3.org/2000/01/rdf-schema#subPropertyOf";
+const EQUIVALENT_PROPERTY: &str = "http://www.w3.org/2002/07/owl#equivalentProperty";
+const EQUIVALENT_CLASS: &str = "http://www.w3.org/2002/07/owl#equivalentClass";
+const TOP_DATA_PROPERTY: &str = "http://www.w3.org/2002/07/owl#topDataProperty";
+const BOTTOM_DATA_PROPERTY: &str = "http://www.w3.org/2002/07/owl#bottomDataProperty";
+const SAME_AS: &str = "http://www.w3.org/2002/07/owl#sameAs";
 const RULE_NAME: &str = "refute:datatype-value-space";
 const DEFINITION_FIELDS: &[&str] = &[
-    "http://www.w3.org/2002/07/owl#onDatatype",
+    ON_DATATYPE,
     "http://www.w3.org/2002/07/owl#withRestrictions",
-    "http://www.w3.org/2002/07/owl#datatypeComplementOf",
+    DATATYPE_COMPLEMENT,
     ONE_OF,
     "http://www.w3.org/2002/07/owl#intersectionOf",
     "http://www.w3.org/2002/07/owl#unionOf",
@@ -91,6 +100,7 @@ impl<'a> Model<'a> {
             definitions: BTreeSet::new(),
             enumerations: BTreeSet::new(),
         };
+        let mut data_qualified = BTreeSet::new();
         for fact in input.store.facts() {
             let subject = model
                 .rel
@@ -119,6 +129,9 @@ impl<'a> Model<'a> {
             {
                 model.restrictions.insert(subject);
             }
+            if predicate == semantics.predicate(QUALIFIER) {
+                data_qualified.insert(subject);
+            }
             if predicate == semantics.predicate(ONE_OF) {
                 model.enumerations.insert(subject);
             }
@@ -129,7 +142,29 @@ impl<'a> Model<'a> {
                 model.definitions.insert(subject);
             }
         }
+        // OWL 2 DL requires the property of a data-range-qualified restriction to
+        // be a data property, so the restriction declares its property's kind even
+        // when no `owl:DatatypeProperty` typing is asserted.
+        for restriction in data_qualified {
+            let properties = model.objects(restriction, PROPERTY);
+            model.properties.extend(properties);
+        }
         model
+    }
+
+    /// Whether the individual can hold fillers of the property that are not
+    /// asserted directly on it: values of a sub-property or equivalent property,
+    /// or values of an individual identified with it.
+    fn fillers_may_be_hidden(&self, individual: TermId, property: TermId) -> bool {
+        [
+            (SUBPROPERTY, Bound::Object(property)),
+            (EQUIVALENT_PROPERTY, Bound::Subject(property)),
+            (EQUIVALENT_PROPERTY, Bound::Object(property)),
+            (SAME_AS, Bound::Subject(individual)),
+            (SAME_AS, Bound::Object(individual)),
+        ]
+        .into_iter()
+        .any(|(predicate, bound)| self.rel.select_semantic(predicate, bound).any_remaining())
     }
 
     fn objects(&self, subject: TermId, predicate: &str) -> BTreeSet<TermId> {
@@ -163,6 +198,126 @@ impl<'a> Model<'a> {
             TermValue::Iri(iri) => iri.clone(),
             other => crate::provenance::term_display(other),
         }
+    }
+
+    /// True when `root` enumerates resources with `owl:oneOf` over a complete, nonempty
+    /// list and is not a data range (see `Model::is_data_range`). A data range enumerates
+    /// literals, so such a root is a nominal class: the class model owns it with every
+    /// other definition it has, and it is not a datatype definition. A data range is still
+    /// prepared as one, so its resource enumeration is refused.
+    fn class_enumeration(&mut self, root: TermId) -> bool {
+        let heads = self.objects(root, ONE_OF);
+        let (Some(head), 1) = (heads.first(), heads.len()) else {
+            return false;
+        };
+        let head = self.rel.interner().resolve(*head).clone();
+        let Ok(Some(list)) = self.lists.read(self.rel, &head) else {
+            return false;
+        };
+        !list.members.is_empty()
+            && list.members.iter().all(|member| {
+                matches!(
+                    self.rel.interner().resolve(*member),
+                    TermValue::Iri(_) | TermValue::Blank { .. }
+                )
+            })
+            && !self.is_data_range(root)
+    }
+
+    /// True when `root` is a data range: an intrinsic datatype, or a resource that a source
+    /// uses as one, is equivalent to one, or reaches one through its superclasses or
+    /// through its subclasses (`rdfs:subClassOf`, transitively, with `owl:equivalentClass`
+    /// in either direction). A class axiom between a data range and a class is outside
+    /// OWL 2 DL, so such a resource is read as a data range and refused, never decided as a
+    /// class. A resource is used as a data range when it is typed `rdfs:Datatype`, is the
+    /// range of a data property, is the `owl:onDataRange`, `owl:onDatatype` or
+    /// `owl:datatypeComplementOf` object, or fills an existential or universal restriction
+    /// on a data property. A data range nested in a list is checked where its enclosing
+    /// data range is prepared.
+    fn is_data_range(&self, root: TermId) -> bool {
+        let data_properties = self.data_properties();
+        let data_property = |property: &TermId| data_properties.contains(property);
+        let subjects = |node: TermId, predicate: &str| {
+            let mut result = BTreeSet::new();
+            let mut rows = self.rel.select_semantic(predicate, Bound::Object(node));
+            while let Some((subject, _, _, _)) = rows.next() {
+                result.insert(subject);
+            }
+            result
+        };
+        let used = |node: TermId| {
+            matches!(self.term(node), TermValue::Iri(iri) if NativeValues::is_named_datatype(iri))
+                || self.objects(node, TYPE).iter().any(
+                    |class| matches!(self.term(*class), TermValue::Iri(iri) if iri == DATATYPE),
+                )
+                || subjects(node, RANGE).iter().any(data_property)
+                || [QUALIFIER, ON_DATATYPE, DATATYPE_COMPLEMENT]
+                    .into_iter()
+                    .any(|predicate| !subjects(node, predicate).is_empty())
+                || [SOME, ALL].into_iter().any(|predicate| {
+                    subjects(node, predicate).iter().any(|restriction| {
+                        self.objects(*restriction, PROPERTY)
+                            .iter()
+                            .any(data_property)
+                    })
+                })
+        };
+        // A superclass of `root` that is a data range makes `root` one, and a data range
+        // below `root` puts data values in it; equivalences hold in both walks.
+        for upward in [true, false] {
+            let mut seen = BTreeSet::from([root]);
+            let mut pending = vec![root];
+            while let Some(node) = pending.pop() {
+                if used(node) {
+                    return true;
+                }
+                let related = if upward {
+                    self.objects(node, SUBCLASS)
+                } else {
+                    subjects(node, SUBCLASS)
+                };
+                for next in related
+                    .into_iter()
+                    .chain(self.objects(node, EQUIVALENT_CLASS))
+                    .chain(subjects(node, EQUIVALENT_CLASS))
+                {
+                    if seen.insert(next) {
+                        pending.push(next);
+                    }
+                }
+            }
+        }
+        false
+    }
+
+    /// The data properties of the source: the two built-in data properties and those
+    /// typed `owl:DatatypeProperty` or qualified by a data range, closed under
+    /// `rdfs:subPropertyOf` and `owl:equivalentProperty` in both directions, since a
+    /// property related to a data property is a data property.
+    fn data_properties(&self) -> BTreeSet<TermId> {
+        let mut related = BTreeMap::<TermId, BTreeSet<TermId>>::new();
+        for predicate in [SUBPROPERTY, EQUIVALENT_PROPERTY] {
+            let mut rows = self.rel.select_semantic(predicate, Bound::Any);
+            while let Some((subject, object, _, _)) = rows.next() {
+                related.entry(subject).or_default().insert(object);
+                related.entry(object).or_default().insert(subject);
+            }
+        }
+        let mut closed = self.properties.clone();
+        closed.extend(
+            [TOP_DATA_PROPERTY, BOTTOM_DATA_PROPERTY]
+                .into_iter()
+                .filter_map(|iri| self.rel.term_id(&TermValue::iri(iri))),
+        );
+        let mut pending: Vec<_> = closed.iter().copied().collect();
+        while let Some(property) = pending.pop() {
+            for next in related.get(&property).into_iter().flatten() {
+                if closed.insert(*next) {
+                    pending.push(*next);
+                }
+            }
+        }
+        closed
     }
 
     fn prepare(&mut self, root: TermId) -> gmeow_errors::Result<Arc<DatatypePlan>> {
@@ -292,6 +447,98 @@ impl Obligation {
         }
     }
 
+    /// Publication observes every possible range/restriction selector, including
+    /// absent fields. These boundaries never gate inventory or clash computation.
+    fn reads(&self, model: &Model<'_>) -> Vec<NativeRead> {
+        let completed = NativeReadKind::Completed;
+        let property = model.term(self.property);
+        let mut reads = vec![
+            NativeRead::predicate(model.name(self.property), completed),
+            NativeRead::statement(
+                Some(property.clone()),
+                Some(RANGE.to_owned()),
+                None,
+                completed,
+            ),
+            NativeRead::statement(
+                None,
+                Some(PROPERTY.to_owned()),
+                Some(property.clone()),
+                completed,
+            ),
+        ];
+        let mut declaration = NativeRead::declaration(TYPE, DATATYPE_PROPERTY);
+        if let super::native::NativeReadPattern::Declaration { subject, .. } =
+            &mut declaration.pattern
+        {
+            *subject = Some(property.clone());
+        }
+        reads.push(declaration);
+        for class in model
+            .restrictions
+            .iter()
+            .filter(|class| model.objects(**class, PROPERTY).contains(&self.property))
+        {
+            let owner = model.term(*class);
+            reads.push(NativeRead::statement(
+                None,
+                Some(TYPE.to_owned()),
+                Some(owner.clone()),
+                completed,
+            ));
+            reads.push(NativeRead::predicate(SUBCLASS, completed));
+            reads.extend(RESTRICTION_FIELDS.iter().map(|field| {
+                NativeRead::statement(
+                    Some(owner.clone()),
+                    Some((*field).to_owned()),
+                    None,
+                    completed,
+                )
+            }));
+        }
+        let bounded_above = self.restrictions.iter().any(|node| {
+            [MAX, QUALIFIED_MAX]
+                .iter()
+                .any(|field| !model.objects(*node, field).is_empty())
+        });
+        if bounded_above {
+            // An inert maximum also depends on the absence of hidden fillers.
+            let individual = model.term(self.individual).clone();
+            reads.extend([
+                NativeRead::statement(
+                    None,
+                    Some(SUBPROPERTY.to_owned()),
+                    Some(property.clone()),
+                    completed,
+                ),
+                NativeRead::statement(
+                    Some(property.clone()),
+                    Some(EQUIVALENT_PROPERTY.to_owned()),
+                    None,
+                    completed,
+                ),
+                NativeRead::statement(
+                    None,
+                    Some(EQUIVALENT_PROPERTY.to_owned()),
+                    Some(property.clone()),
+                    completed,
+                ),
+                NativeRead::statement(
+                    Some(individual.clone()),
+                    Some(SAME_AS.to_owned()),
+                    None,
+                    completed,
+                ),
+                NativeRead::statement(None, Some(SAME_AS.to_owned()), Some(individual), completed),
+            ]);
+        }
+        reads
+            .into_iter()
+            .collect::<BTreeSet<_>>()
+            .into_iter()
+            .collect()
+    }
+
     fn premises(
         &self,
         model: &Model<'_>,
@@ -349,7 +596,8 @@ impl Obligation {
             }
         }
         let mut requests = Vec::<(u128, Option<TermId>, BoundKind)>::new();
-        let mut upper = false;
+        // The tightest admitted maximum over this individual's fillers.
+        let mut upper: Option<u128> = None;
         let mut exact_limits = Vec::new();
         for node in &self.restrictions {
             let fields: Vec<_> = RESTRICTION_FIELDS
@@ -418,7 +666,7 @@ impl Obligation {
                         continue;
                     }
                     if kind == BoundKind::Max {
-                        upper = true;
+                        upper = Some(upper.map_or(count, |limit| limit.min(count)));
                         continue;
                     }
                     if kind == BoundKind::Exact {
@@ -429,7 +677,8 @@ impl Obligation {
             }
         }
         if !definitions_ready {
-            output.finish(model.input, reads(), ledger);
+            output.await_computation(model.input, preparation_reads());
+            output.finish(model.input, self.reads(model), ledger);
             return Ok(output);
         }
         let mut plans = Vec::new();
@@ -477,7 +726,7 @@ impl Obligation {
             if matches!(interpreted.meaning, LiteralMeaning::Opaque(_)) {
                 output.obstruct(
                     NativeObstructionKind::UnsupportedValue,
-                    "an asserted datatype value has no admitted interpretation",
+                    opaque_value_detail(&fact.object),
                     model.input.support(std::slice::from_ref(fact), ledger)?,
                 );
             }
@@ -527,6 +776,17 @@ impl Obligation {
             output.obstruct(NativeObstructionKind::UnsupportedCombination, "interacting qualified existence and exact bounds require a joint value-space model",
                 model.input.support(&self.premises(model, &plans, None), ledger)?);
         }
+        // A maximum is inert only when it cannot be exceeded: no lower bound
+        // forces further fillers, no filler can arrive through a sub-property,
+        // equivalent property or identified individual, and the value-distinct
+        // asserted fillers already fit. Lexically distinct literals count as
+        // distinct, which over-approximates and so only ever withholds.
+        let upper_live = upper.is_some_and(|limit| {
+            let distinct = model.objects(self.individual, &property).len();
+            !requests.is_empty()
+                || usize::try_from(limit).is_ok_and(|limit| distinct > limit)
+                || model.fillers_may_be_hidden(self.individual, self.property)
+        });
         for (count, qualifier, _) in requests {
             if !ledger.charge(1) {
                 break;
@@ -583,11 +843,11 @@ impl Obligation {
                 ),
             }
         }
-        if upper || (!exact_limits.is_empty() && !values.is_empty()) {
+        if upper_live || (!exact_limits.is_empty() && !values.is_empty()) {
             output.obstruct(NativeObstructionKind::UnsupportedCombination, "datatype upper-bound consistency requires the complete native cardinality obligation",
                 model.input.support(&self.premises(model, &plans, None), ledger)?);
         }
-        output.finish(model.input, reads(), ledger);
+        output.finish(model.input, self.reads(model), ledger);
         Ok(output)
     }
 }
@@ -597,20 +857,8 @@ impl Obligation {
 /// current source presence cannot trim that dynamic dependency.
 pub(crate) fn preparation_reads() -> Vec<NativeRead> {
     SchemaValues::datatype_reads()
-        .map(|predicate| NativeRead {
-            marker: None,
-            predicate: Some(predicate.to_owned()),
-            kind: NativeReadKind::Completed,
-        })
+        .map(|predicate| NativeRead::predicate(predicate.to_owned(), NativeReadKind::Completed))
         .collect()
-}
-
-pub(crate) fn reads() -> Vec<NativeRead> {
-    vec![NativeRead {
-        marker: None,
-        predicate: None,
-        kind: NativeReadKind::Completed,
-    }]
 }
 
 pub(crate) fn analyze(
@@ -630,7 +878,7 @@ pub(crate) fn analyze(
     if obligations.is_empty() && model.definitions.is_empty() && model.enumerations.is_empty() {
         world.completion = NativeFamilyCompletion::NotEngaged;
     }
-    world.finish(input, reads(), ledger);
+    world.finish(input, world_completion_reads(), ledger);
     ledger.outcomes.push(world);
     for root in model.definitions.clone() {
         let mut outcome = NativeFamilyOutcome::new(
@@ -650,6 +898,7 @@ pub(crate) fn analyze(
         if ready
             && admitted
             && ledger.charge(1)
+            && !model.class_enumeration(root)
             && let Err(error) = model.prepare(root)
         {
             let fields = DEFINITION_FIELDS
@@ -662,6 +911,7 @@ pub(crate) fn analyze(
                 input.support(&fields, ledger)?,
             );
         }
+        outcome.await_computation(input, definition_reads.clone());
         outcome.finish(input, definition_reads.clone(), ledger);
         ledger.outcomes.push(outcome);
     }
@@ -670,6 +920,36 @@ pub(crate) fn analyze(
         ledger.outcomes.push(outcome);
     }
     Ok(())
+}
+
+/// Lexical forms longer than this many characters are reported by length and prefix.
+const OPAQUE_LEXICAL_PREVIEW: usize = 96;
+
+/// The obstruction detail for an asserted value with no admitted interpretation.
+///
+/// The detail names the datatype IRI, which is shown in full, and the lexical form, so a
+/// report identifies the literal it could not interpret. Only the lexical form is bounded:
+/// a form longer than `OPAQUE_LEXICAL_PREVIEW` characters is shown by its character count
+/// and its leading characters.
+fn opaque_value_detail(value: &TermValue) -> String {
+    const PREFIX: &str = "an asserted datatype value has no admitted interpretation";
+    match value {
+        TermValue::Literal {
+            lexical_form,
+            datatype,
+            ..
+        } => {
+            let characters = lexical_form.chars().count();
+            let shown = if characters > OPAQUE_LEXICAL_PREVIEW {
+                let prefix: String = lexical_form.chars().take(OPAQUE_LEXICAL_PREVIEW).collect();
+                format!("{prefix:?}… ({characters} characters)")
+            } else {
+                format!("{lexical_form:?}")
+            };
+            format!("{PREFIX}: datatype <{datatype}>, lexical form {shown}")
+        }
+        other => format!("{PREFIX}: {other:?}"),
+    }
 }
 
 #[cfg(test)]

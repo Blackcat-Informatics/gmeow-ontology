@@ -110,7 +110,7 @@ fn invalid(detail: impl Into<String>) -> Diag {
     Diag::of_kind(crate::error::Parse::new(detail.into()))
 }
 
-fn read_toml(path: &Path) -> Result<toml::Value> {
+fn read_toml(path: &Path) -> Result<gmeow_toml_value::Value> {
     let text = std::fs::read_to_string(path).map_err(|error| {
         Diag::of_kind(crate::error::Io::caused_by(
             format!("{}: {error}", path.display()),
@@ -130,13 +130,13 @@ fn locked_purrdf_packages(path: &Path) -> Result<BTreeMap<String, PurrdfPackageI
     let lock = read_toml(path)?;
     let packages = lock
         .get("package")
-        .and_then(toml::Value::as_array)
+        .and_then(gmeow_toml_value::Value::as_array)
         .ok_or_else(|| invalid(format!("{}: missing package table", path.display())))?;
     let mut identities = BTreeMap::new();
     for package in packages {
         let name = package
             .get("name")
-            .and_then(toml::Value::as_str)
+            .and_then(gmeow_toml_value::Value::as_str)
             .ok_or_else(|| invalid(format!("{}: package has no name", path.display())))?;
         if !is_purrdf_package(name) {
             continue;
@@ -144,7 +144,7 @@ fn locked_purrdf_packages(path: &Path) -> Result<BTreeMap<String, PurrdfPackageI
         let field = |key| {
             package
                 .get(key)
-                .and_then(toml::Value::as_str)
+                .and_then(gmeow_toml_value::Value::as_str)
                 .filter(|value| !value.is_empty())
                 .map(str::to_owned)
                 .ok_or_else(|| invalid(format!("{}: {name} has no {key}", path.display())))
@@ -155,7 +155,7 @@ fn locked_purrdf_packages(path: &Path) -> Result<BTreeMap<String, PurrdfPackageI
             source: field("source")?,
             checksum: package
                 .get("checksum")
-                .and_then(toml::Value::as_str)
+                .and_then(gmeow_toml_value::Value::as_str)
                 .unwrap_or_default()
                 .to_owned(),
         };
@@ -232,7 +232,7 @@ fn locked_purrdf_packages(path: &Path) -> Result<BTreeMap<String, PurrdfPackageI
 
 /// Read a registry requirement or an exact revision of the official Git source.
 fn dependency_requirement(
-    dependencies: &toml::Value,
+    dependencies: &gmeow_toml_value::Value,
     name: &str,
     manifest_path: &Path,
 ) -> Result<(semver::VersionReq, String)> {
@@ -244,8 +244,8 @@ fn dependency_requirement(
     })?;
     let mut source = REGISTRY_SOURCE.to_owned();
     let requirement = match dependency {
-        toml::Value::String(value) => Some(value.as_str()),
-        toml::Value::Table(table)
+        gmeow_toml_value::Value::String(value) => Some(value.as_str()),
+        gmeow_toml_value::Value::Table(table)
             if ![
                 "path",
                 "registry",
@@ -278,7 +278,9 @@ fn dependency_requirement(
                     )));
                 }
             }
-            table.get("version").and_then(toml::Value::as_str)
+            table
+                .get("version")
+                .and_then(gmeow_toml_value::Value::as_str)
         }
         _ => None,
     }

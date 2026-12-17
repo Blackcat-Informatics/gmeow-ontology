@@ -49,7 +49,7 @@ jobs:
       # `cargo nextest run --no-run --workspace`, so the release runner needs
       # cargo-nextest just like the ci.yml jobs do.
       - name: Install cargo-nextest
-        uses: taiki-e/install-action@c509219cf42fba86913069efd0ade2458c59337b # v2
+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
         with:
           tool: cargo-nextest
 
@@ -77,6 +77,14 @@ jobs:
         env:
           GMEOW_BUNDLE_PATH: ${{ github.workspace }}/dist/gmeow.gts
         run: make consumer-cli-build-materialized
+
+      - name: Install the portable CLI test sandbox
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends bubblewrap
+
+      - name: Verify packaged proof and GMN with the checkout denied
+        run: bash scripts/test-one-file-prover.sh dist/bin/gmeow
 
       - name: Verify signed gmeow.gts
         run: dist/bin/gmeow verify dist/gmeow.gts
@@ -199,14 +207,14 @@ jobs:
       # `node --test`, and the registry upload below is an npm command. `registry-url` is
       # what makes `NODE_AUTH_TOKEN` reach npm, and it is also what enables provenance.
       - name: Install Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
 
       # The SAME pin ci.yml uses; the packaging contract test enforces it.
       - name: Install wasm-bindgen-cli (pinned to the crate version)
-        uses: taiki-e/install-action@c509219cf42fba86913069efd0ade2458c59337b # v2
+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
         with:
           tool: wasm-bindgen-cli@0.2.130
 

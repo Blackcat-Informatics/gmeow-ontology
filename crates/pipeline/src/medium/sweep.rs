@@ -50,8 +50,11 @@
 //! A corpus is a SELECTOR, so an archive that gains or loses a member moves the corpus
 //! without moving the table. Every row therefore carries `corpus_digest`, the identity
 //! of the whole resolution the grid was searched over, and [`grade_dictionary`]
-//! compares it with the corpus this build resolved. The table grades a build only when
-//! the two are equal. A RELEASE build refuses a mismatch (`gmeow:MediumCorpusDrift`),
+//! compares it with the corpus this build resolved. The declared-point check runs on
+//! every build whether or not the two are equal, so a stale table still refuses a
+//! declared cell that is absent from its grid, above the near-tie margin of its
+//! winner, or not below the no-dictionary baseline. The corpus comparison decides only
+//! whether the evidence is current. A RELEASE build refuses a mismatch (`gmeow:MediumCorpusDrift`),
 //! because a release must ship dictionaries chosen by measurements of their own
 //! material. An ordinary build trains at the declared point, warns, and records both
 //! digests on the shipped realization (`gmeow:evidenceCorpusDigest`,
@@ -1285,7 +1288,7 @@ pub fn replay_corpus(dataset: &purrdf::RdfDataset) -> Result<Vec<String>, gmeow_
     )))?;
     let ntriples = purrdf::canonical_flat_nquads(
         &projected,
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map_err(|err| {
         invalid_declaration(format!(
@@ -1323,7 +1326,11 @@ pub const CODEC_SWEEP_EXCLUDED_REPS: [&str; 4] =
 /// # Errors
 /// A stage whose implementation is not registered.
 pub fn sweep_spec() -> Result<crate::loader::PipelineSpec, gmeow_errors::Diag> {
-    crate::run::spec_for_scope(crate::full_spec(), crate::run::RunOutputScope::Committed)
+    crate::run::spec_for_scope(
+        crate::full_spec(),
+        crate::run::RunOutputScope::Committed,
+        &crate::default_registry(),
+    )
 }
 
 /// Run the whole sweep over a repository: the committed-scope DAG once ([`sweep_spec`]),
@@ -1343,7 +1350,8 @@ pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_error
     let spec = sweep_spec()?;
     let graph = spec.validate()?;
     let bound = crate::bind(&spec, &graph, &crate::default_registry())?;
-    let mut ctx = crate::RunContext::open(root, jobs)?;
+    let ready_order = crate::scheduler::ReadyOrder::from_environment()?;
+    let mut ctx = crate::RunContext::open_producer(root, jobs, ready_order)?;
     // Everything EXCEPT the two stages that CONSUME this lane's own output.
     //
     // `stage-medium-dictionaries` reads the committed winner table as a gate — the
@@ -1367,16 +1375,31 @@ pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_error
     ]
     .into_iter()
     .collect();
-    let products = crate::scheduler::run_without(&graph, &bound, &mut ctx, &skip)?.products;
+    // The sweep measures the dictionaries and frames from the same inputs as
+    // the skipped stages. Preserve their declared lanes until measurement.
+    for stage in bound.iter().filter(|stage| skip.contains(stage.id())) {
+        ctx.retain_post_run_inputs(
+            stage
+                .reads()
+                .into_iter()
+                .filter(|(producer, _)| !skip.contains(producer)),
+        );
+    }
+    let mut products = crate::scheduler::run_without(&graph, &bound, &mut ctx, &skip)?.products;
 
     let carrier = crate::stages::carrier::snapshot_dataset(&products)?;
-    let frames = crate::stages::carrier::snapshot_frames(root, &products, carrier.as_ref())?;
-    let payload_frames = frames.payload_frames();
+    let replay = replay_corpus(carrier.as_ref())?;
     let crate::stages::medium_dictionaries::ResolvedCorpora {
         registry,
         corpora,
         term_table,
     } = crate::stages::medium_dictionaries::resolved_corpora(root, &products)?;
+
+    // Frame collection borrows the other products and reads the snapshot via `carrier`.
+    drop(products.remove("stage-snapshot"));
+    let frames = crate::stages::carrier::snapshot_frames(root, &products, carrier.as_ref())?;
+    drop(carrier);
+    let payload_frames = frames.payload_frames();
     let (codec, level) = super::measure::mandated_chain(&registry, &payload_frames)?;
     let by_dictionary = super::measure::frames_by_dictionary(&registry, &payload_frames)?;
 
@@ -1384,7 +1407,7 @@ pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_error
     let codec_corpus: Vec<&[u8]> = payload_frames
         .iter()
         .filter(|row| !CODEC_SWEEP_EXCLUDED_REPS.contains(&row.rep.as_str()))
-        .map(|row| row.data.as_slice())
+        .map(|row| row.data.as_ref())
         .collect();
     let excluded: Vec<String> = CODEC_SWEEP_EXCLUDED_REPS
         .iter()
@@ -1392,7 +1415,6 @@ pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_error
         .collect();
     let codec_sweep = sweep_codecs(&codec_corpus, &excluded, &codec, level)?;
 
-    let replay = replay_corpus(carrier.as_ref())?;
     let replay_dir = tempfile::tempdir().map_err(|err| {
         invalid_declaration(format!(
             "cannot open a population-B replay directory: {err}"
@@ -1419,7 +1441,7 @@ pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_error
         let row = match by_dictionary.get(&id) {
             // Population A: the dictionary primes emitted blob frames.
             Some(primed) => {
-                let population: Vec<&[u8]> = primed.iter().map(|row| row.data.as_slice()).collect();
+                let population: Vec<&[u8]> = primed.iter().map(|row| row.data.as_ref()).collect();
                 sweep_dictionary(&inputs, &population, &codec, level)?
             }
             // Population B: no bundle rep names it, so its frames are the ones a

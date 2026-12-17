@@ -1,0 +1,13 @@
+{
+  "op": "dimension_incommensurable",
+  "mode": "compare",
+  "facts_ttl": "@prefix ex: <https://example.org/moded/> .\nex:a ex:dimLen \"1/1,0/1,0/1,0/1,0/1,0/1,0/1\"^^<urn:gmeow:transport:dimension> ;\n    ex:dimLenAgain \"1/1,0/1,0/1,0/1,0/1,0/1,0/1\"^^<urn:gmeow:transport:dimension> ;\n    ex:dimMass \"0/1,1/1,0/1,0/1,0/1,0/1,0/1\"^^<urn:gmeow:transport:dimension> .\n",
+  "expect_bindings": 0,
+  "program": ":- prefix(ex, 'https://example.org/moded/').\nex:same(X, Y) :- ex:dimLen(X, A), ex:dimMass(X, B), A =:= B, Y is 1.\n?- ex:same(X, Y).\n",
+  "checks": [],
+  "provenance": {
+    "generator": "hand-derived ℚ⁷ reference",
+    "derivation": "Length [1,0,0,0,0,0,0] and mass [0,1,0,0,0,0,0] differ, so the commensurability test fails and no answer exists.",
+    "note": "independently derived; never hand-edited to match the native engine"
+  }
+}

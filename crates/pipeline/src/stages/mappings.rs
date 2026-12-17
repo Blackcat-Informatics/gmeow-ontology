@@ -33,7 +33,7 @@ use gmeow_logic_compile::ir::{Correspondence, DischargeVerdict};
 use gmeow_logic_compile::loss_ledger::LossLedger;
 use gmeow_logic_compile::projections::ProjectionResult;
 use gmeow_logic_compile::projections::correspondence::{
-    CorrespondenceProgram, project_correspondence,
+    CorrespondenceProgram, project_correspondence_dataset,
 };
 use gmeow_logic_compile::projections::report::{
     ProjectionReportRowRef, ReportHeader, build_projection_report_rows,
@@ -141,7 +141,7 @@ pub struct CompiledMappings {
     /// its `lang:TranslationUnit`). Carried as a named graph by [`MappingsStage::run`],
     /// excluded from the reasoned EDB exactly like the other `lang:` corpus graphs.
     pub lang_glossary_corpus: Vec<u8>,
-    /// The correspondence-laws N-Triples graph (`graph/correspondence-laws`): every authored
+    /// The native correspondence-laws graph (`graph/correspondence-laws`): every authored
     /// `logic:Correspondence` re-projected with the EXECUTED lens-law discharge verdicts
     /// attached. Each per-`gmeow:ProjectionMapping` binding correspondence whose
     /// binding emits a put leg has its OWN get/put CONSTRUCT round-trip run through the native
@@ -149,7 +149,7 @@ pub struct CompiledMappings {
     /// a clean lens) are attached and projected here. A binding with no put leg (Unsupported,
     /// e.g. `mapSiocTopic`) carries no discharged law. Carried as a named graph by
     /// [`MappingsStage::run`], excluded from the reasoned EDB like the other corpus graphs.
-    pub correspondence_laws_corpus: Vec<u8>,
+    pub correspondence_laws_corpus: std::sync::Arc<purrdf::RdfDataset>,
 }
 
 /// Compile all five mapping families (SSSOM + FnO + EDOAL + SPARQL + standpoint
@@ -187,7 +187,7 @@ fn compile_mappings_with_sources(
             purrdf::slice::SliceCatalog::discover(
                 &slices_dir,
                 gmeow_ns::gmeow_slice_vocab(),
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )
             .map_err(|e| {
                 gmeow_errors::Diag::of_kind(crate::error::StageFailed {
@@ -266,7 +266,8 @@ fn compile_mappings_with_sources(
     // (transform functions), EDOAL + SPARQL-CONSTRUCT (one shared get leg, so
     // `spec-drift` is gone by construction). One native parse of the DSL + ontology
     // sources drives all four.
-    let aligned = correspondence_lower::lower_all(root, catalog.as_ref()).map_err(|e| {
+    let gates = sources.prepared_reasoned_gates()?;
+    let aligned = correspondence_lower::lower_all(root, catalog.as_ref(), &gates).map_err(|e| {
         gmeow_errors::Diag::of_kind(crate::error::StageFailed {
             cause: None,
             stage: "stage-mappings".to_string(),
@@ -296,7 +297,7 @@ fn compile_mappings_with_sources(
             .collect();
         let measured = crate::catalog_families::check_target_catalogs(
             families,
-            targets,
+            targets.clone(),
             "lowered grounding correspondences",
         )?;
 
@@ -334,6 +335,26 @@ fn compile_mappings_with_sources(
             &measured,
             "lowered grounding correspondences",
         )?;
+        // Pinned-source admission: every target of a family bound to an upstream release is
+        // held to that release's vendored bytes, module identities and named constructs.
+        let pins = crate::catalog_families::pinned_source::load_pinned_sources(root, families)?;
+        let traces = crate::catalog_families::pinned_source::admit(
+            root,
+            &registry,
+            &pins,
+            targets,
+            &aligned.native_kernel_evidence,
+        )?;
+        for pin in &pins {
+            tracing::info!(
+                target: "pipeline_phase",
+                source = pin.iri.as_str(),
+                admitted_rows =
+                    crate::catalog_families::pinned_source::follow_cited_source(&traces, &pin.iri)
+                        .count(),
+                "pinned catalog source admitted"
+            );
+        }
         let observations = crate::catalog_families::RegistryObservations {
             registry,
             guarded_namespaces,
@@ -352,7 +373,30 @@ fn compile_mappings_with_sources(
     // reads `aligned` before its dialect maps are moved out below. HARD-fails on any refuted
     // law (AC2) — an executed round-trip that does not hold is a real overclaim.
     let discharged_program = discharge_correspondence_laws(&aligned)?;
-    let correspondence_laws_corpus = project_correspondence(&discharged_program)?.into_bytes();
+    let projection = &aligned.projection;
+    let cell = projection
+        .correspondence()
+        .ok_or_else(|| crate::error::parse_diag("missing admitted role correspondence"))?;
+    let compositions =
+        gmeow_logic_compile::projections::correspondence_gates::composition_evidence(
+            &discharged_program,
+        )
+        .map_err(|error| {
+            gmeow_errors::Diag::of_kind(crate::error::StageFailed {
+                cause: None,
+                stage: "stage-mappings".into(),
+                message: format!("mapping composition evidence: {error}"),
+            })
+        })?;
+    artifacts.insert(
+        "generated/logic/mapping-compositions.json".into(),
+        purrdf_lex::json::write_pretty(&compositions).into_bytes(),
+    );
+    let correspondence_laws_corpus =
+        gmeow_logic_compile::projections::correspondence::project_with_role_evidence(
+            &discharged_program,
+            &[(&cell.iri, projection.observation())],
+        )?;
     for (filename, tsv) in aligned.sssom {
         artifacts.insert(format!("{SSSOM_DIR}/{filename}"), tsv.into_bytes());
     }
@@ -439,7 +483,7 @@ fn compile_mappings_with_sources(
     // native Montagovian lowering, fold the one honest exact ledger row, and carry the
     // `lang:CompositionalLowering` graph as a named graph by the stage `run` below (never a
     // `generated/` file), excluded from the reasoned EDB exactly like the other `lang:` corpora.
-    let lowering_corpus = crate::stages::lang_lowering::build_corpus()?;
+    let lowering_corpus = crate::stages::lang_lowering::build_corpus(root)?;
     ledger.extend(lowering_corpus.ledger);
     loss.union(&lowering_corpus.loss);
     let lang_lowering_corpus = lowering_corpus.ntriples;
@@ -457,7 +501,7 @@ fn compile_mappings_with_sources(
         message: "selected docs-rendering corpus requires its actual slice catalog and term-page inventory".to_owned(),
     }))?;
     let docs_ownership = purrdf::slice::OwnershipAnalyzer::new(docs_catalog).analyze()?;
-    let documented_pages = gmeow_docs::model::documented_term_iris(docs_catalog, &docs_ownership);
+    let documented_pages = gmeow_docs::model::documented_term_iris(docs_catalog, &docs_ownership)?;
     let docs_rendering_corpus = crate::stages::lang_docs_rendering::build_corpus_from_sources(
         &translation_sources,
         &documented_pages,
@@ -641,65 +685,14 @@ fn discharge_correspondence_laws(
             rebuilt.push(corr.clone());
             continue;
         }
-        let mut merged = corr.law_claims.clone();
-        merged.extend(claims);
-        let mut law_bearing = Correspondence::new(
-            corr.iri.clone(),
-            corr.relation,
-            corr.morphism_class,
-            corr.morphism_kind,
-            corr.mnemomorphic,
-            corr.determinacy,
-            corr.get_leg.clone(),
-            corr.put_leg.clone(),
-            merged,
-            corr.confidence.clone(),
-            corr.evidence_strength.clone(),
-            corr.weight.clone(),
-            corr.probability.clone(),
-            corr.according_to.clone(),
-            // Rebuild: carry the authored per-correspondence preservation judgment forward.
-            corr.preservation,
-        )
-        .map_err(|e| stage_err(format!("law-bearing correspondence <{}>: {e}", corr.iri)))?;
-        if let (Some(source), Some(target)) = (&corr.source_endpoint, &corr.target_endpoint) {
-            law_bearing = law_bearing
-                .with_endpoints(source.clone(), target.clone())
-                .map_err(|e| {
-                    stage_err(format!(
-                        "law-bearing correspondence <{}> endpoints: {e}",
-                        corr.iri
-                    ))
-                })?;
-        }
-        if corr.grounding {
-            law_bearing = law_bearing.as_grounding();
-        }
-        law_bearing = law_bearing
-            .with_recovery_cases(corr.recovery_cases.clone())
-            .map_err(|e| {
-                stage_err(format!(
-                    "law-bearing correspondence <{}> recovery cases: {e}",
-                    corr.iri
-                ))
-            })?;
-        law_bearing = law_bearing
-            .with_axis_evidence(corr.axis_evidence.clone())
-            .with_caveats(corr.caveats.clone())
-            .map_err(|error| {
-                stage_err(format!(
-                    "law-bearing correspondence <{}> caveats: {error}",
-                    corr.iri
-                ))
-            })?;
-        law_bearing = law_bearing
-            .with_loss_evidence(corr.loss_evidence.clone())
-            .map_err(|error| {
-                stage_err(format!(
-                    "law-bearing correspondence <{}> loss evidence: {error}",
-                    corr.iri
-                ))
-            })?;
+        // Preserve every typed owner, including lens, recovery and provenance.
+        // Only the law set changes, in its canonical order.
+        let mut law_bearing = corr.clone();
+        law_bearing.law_claims.extend(claims);
+        law_bearing
+            .law_claims
+            .sort_by_cached_key(gmeow_logic_compile::ir::LawClaimIr::sort_key);
+        law_bearing.law_claims.dedup();
         rebuilt.push(law_bearing);
     }
 
@@ -725,6 +718,17 @@ fn discharge_correspondence_laws(
         .with_native_sources(aligned.correspondences.native_sources.clone())?
         .with_projection_bindings(aligned.correspondences.projection_bindings.clone())?
         .with_projection_profiles(aligned.correspondences.projection_profiles.clone())?;
+    // Every authored composition must commute: matching middle endpoints, the outer endpoints
+    // on the result, one standpoint, and a result no stronger than its parts.
+    if let Some((declaration, reason)) =
+        gmeow_logic_compile::projections::correspondence_gates::composition_refusals(&program)
+            .into_iter()
+            .next()
+    {
+        return Err(stage_err(format!(
+            "authored composition <{declaration}> is refused: {reason}"
+        )));
+    }
     Ok(program)
 }
 
@@ -745,7 +749,7 @@ pub fn discharged_section_cells_from_root(
             purrdf::slice::SliceCatalog::discover(
                 &slices_dir,
                 gmeow_ns::gmeow_slice_vocab(),
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )
             .map_err(|e| {
                 gmeow_errors::Diag::of_kind(crate::error::StageFailed {
@@ -758,7 +762,9 @@ pub fn discharged_section_cells_from_root(
     } else {
         None
     };
-    let aligned = correspondence_lower::lower_all(root, catalog.as_ref()).map_err(|e| {
+    let gates =
+        crate::stages::parse_sources::SourceCatalog::load(root)?.prepared_reasoned_gates()?;
+    let aligned = correspondence_lower::lower_all(root, catalog.as_ref(), &gates).map_err(|e| {
         gmeow_errors::Diag::of_kind(crate::error::StageFailed {
             cause: None,
             stage: "stage-mappings".to_string(),
@@ -766,14 +772,8 @@ pub fn discharged_section_cells_from_root(
         })
     })?;
     let program = discharge_correspondence_laws(&aligned)?;
-    let nt = project_correspondence(&program)?;
-    crate::up_projection_gates::discharged_section_cells_from_corpus(&nt).map_err(|e| {
-        gmeow_errors::Diag::of_kind(crate::error::StageFailed {
-            cause: None,
-            stage: "stage-mappings".to_string(),
-            message: format!("extract discharged section cells: {e}"),
-        })
-    })
+    let graph = project_correspondence_dataset(&program)?;
+    Ok(crate::up_projection_gates::discharged_section_cells_from_dataset(&graph))
 }
 
 /// Emit a Turtle RDF projection as EXACTLY the canonical fold (shared prefix
@@ -1265,6 +1265,9 @@ impl Stage for MappingsStage {
     fn id(&self) -> &str {
         "stage-mappings"
     }
+    fn memory_budget_bytes(&self) -> Option<u64> {
+        Some(8_365_936_640)
+    }
     fn output_family(&self) -> crate::node::OutputFamily {
         crate::node::OutputFamily::Generated
     }
@@ -1297,7 +1300,7 @@ impl Stage for MappingsStage {
         crate::stages::attach::blob_reps(self.id())
     }
     fn impl_version(&self) -> &str {
-        "mappings.v27-admitted-grounding-publication"
+        "mappings.v30-grounding-inventory"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // Raw source read: the alignment artifacts compile from the `dsl/mappings/`
@@ -1312,10 +1315,15 @@ impl Stage for MappingsStage {
         // selecting grounding-owner mappings; the typed publication binds that closure.
         files.extend(gmeow_validate::grounding_catalog::input_files(root)?);
         collect_files_recursive(&root.join("dsl").join("mappings"), &mut files)?;
+        // Pinned catalog sources: the vendored release, its derived inventory and the
+        // citation ledger are read by admission.
+        collect_files_recursive(&root.join("imports").join("loze"), &mut files)?;
+        files.push(root.join("metadata").join("references.ttl"));
         // Translation and glossary products consume every registered DSL owner,
         // including owners outside the mapping DSL source tree.
         files.extend(gmeow_docs::ontology_catalogs::dsl_input_files(root)?);
         files.push(root.join(crate::stages::lang_projection::gmn_gate::NEGATIVE_SOURCE));
+        files.push(root.join(crate::stages::lang_lowering::FLAGSHIP_SOURCE));
         files.extend(crate::stages::source_load::module_files(root)?);
         // Several slice source surfaces are read DIRECTLY by this stage yet are reflected by no
         // upstream product, so each must bust the cache on edit:
@@ -1357,7 +1365,7 @@ impl Stage for MappingsStage {
         Ok(files)
     }
     fn run(&self, input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
-        let compiled = compile_mappings_with_sources(
+        let mut compiled = compile_mappings_with_sources(
             input.root,
             crate::stages::parse_sources::catalog(&input)?,
         )?;
@@ -1379,11 +1387,11 @@ impl Stage for MappingsStage {
             channel.base_correspondence_count,
             channel.base_lawful_uplift_count,
         )?;
-        let report = build_union_report(header, channel, &compiled.ledger, &compiled.loss)?;
-        artifacts.insert(
-            PROJECTION_REPORT_PATH.to_string(),
-            canon_fanout_ttl_bytes(&report)?,
-        );
+        let report_ttl = {
+            let report = build_union_report(header, channel, &compiled.ledger, &compiled.loss)?;
+            canon_fanout_ttl_bytes(&report)?
+        };
+        artifacts.insert(PROJECTION_REPORT_PATH.to_string(), report_ttl);
 
         // The shape-grounding certificate ledger: RE-DERIVE every `logic:formalizes`
         // record's preservation judgment against THIS run's projected constraint
@@ -1436,8 +1444,10 @@ impl Stage for MappingsStage {
         // carried as a named graph so the presenter reads it via `producer_graph`. Like
         // the projection-ledger and alignments graphs it stays OUT of the reasoned EDB
         // (the object-level EDB assembly never selects this named graph).
+        // Each parsed graph owns its terms. Consume the source buffers here so
+        // they can be freed before the union and product digest.
         let lang_translation_graph = crate::stages::carrier::parse_into_graph(
-            &compiled.lang_translation_corpus,
+            &std::mem::take(&mut compiled.lang_translation_corpus),
             "application/n-triples",
             crate::stages::carrier::GRAPH_LANG_TRANSLATION_CORPUS,
         )?;
@@ -1447,7 +1457,7 @@ impl Stage for MappingsStage {
         // translation-corpus graph it stays OUT of the reasoned EDB (the object-level
         // EDB assembly never selects it).
         let lang_form_graph = crate::stages::carrier::parse_into_graph(
-            &compiled.lang_form_corpus,
+            &std::mem::take(&mut compiled.lang_form_corpus),
             "application/n-triples",
             crate::stages::carrier::GRAPH_LANG_FORM_CORPUS,
         )?;
@@ -1457,7 +1467,7 @@ impl Stage for MappingsStage {
         // `producer_graph`; like the other `lang:` corpus graphs it stays OUT of the
         // reasoned EDB (the object-level EDB assembly never selects it).
         let lang_projection_graph = crate::stages::carrier::parse_into_graph(
-            &compiled.lang_projection_corpus,
+            &std::mem::take(&mut compiled.lang_projection_corpus),
             "application/n-triples",
             crate::stages::carrier::GRAPH_LANG_PROJECTION_CORPUS,
         )?;
@@ -1467,7 +1477,7 @@ impl Stage for MappingsStage {
         // it via `producer_graph`; like the other `lang:` corpus graphs it stays OUT of the
         // reasoned EDB (the object-level EDB assembly never selects it).
         let lang_lowering_graph = crate::stages::carrier::parse_into_graph(
-            &compiled.lang_lowering_corpus,
+            &std::mem::take(&mut compiled.lang_lowering_corpus),
             "application/n-triples",
             crate::stages::carrier::GRAPH_LANG_LOWERING_CORPUS,
         )?;
@@ -1477,7 +1487,7 @@ impl Stage for MappingsStage {
         // `producer_graph`; like the other `lang:` corpus graphs it stays OUT of the reasoned
         // EDB (the object-level EDB assembly never selects it).
         let lang_docs_rendering_graph = crate::stages::carrier::parse_into_graph(
-            &compiled.lang_docs_rendering_corpus,
+            &std::mem::take(&mut compiled.lang_docs_rendering_corpus),
             "application/n-triples",
             crate::stages::carrier::GRAPH_LANG_DOCS_RENDERING_CORPUS,
         )?;
@@ -1486,7 +1496,7 @@ impl Stage for MappingsStage {
         // `producer_graph`; like the other `lang:` corpus graphs it stays OUT of the reasoned
         // EDB (the object-level EDB assembly never selects it).
         let lang_glossary_graph = crate::stages::carrier::parse_into_graph(
-            &compiled.lang_glossary_corpus,
+            &std::mem::take(&mut compiled.lang_glossary_corpus),
             "application/n-triples",
             crate::stages::carrier::GRAPH_LANG_GLOSSARY_CORPUS,
         )?;
@@ -1496,9 +1506,8 @@ impl Stage for MappingsStage {
         // OUT of the reasoned EDB (the object-level EDB assembly never selects this named
         // graph — the verdicts are
         // presenter/provenance RDF, not reasoned facts).
-        let correspondence_laws_graph = crate::stages::carrier::parse_into_graph(
+        let correspondence_laws_graph = crate::stages::carrier::rooted_in_graph(
             &compiled.correspondence_laws_corpus,
-            "application/n-triples",
             crate::stages::carrier::GRAPH_CORRESPONDENCE_LAWS,
         )?;
         // graph/substrate-sbom — the substrate reconciliation A-Box
@@ -1529,19 +1538,23 @@ impl Stage for MappingsStage {
             "application/n-triples",
             crate::stages::carrier::GRAPH_SUBSTRATE_SBOM,
         )?;
-        let dataset = std::sync::Arc::new(purrdf::RdfDataset::union(&[
-            rdf_dataset.as_ref(),
-            ledger_graph.as_ref(),
-            alignments_graph.as_ref(),
-            lang_translation_graph.as_ref(),
-            lang_form_graph.as_ref(),
-            lang_projection_graph.as_ref(),
-            lang_lowering_graph.as_ref(),
-            lang_docs_rendering_graph.as_ref(),
-            lang_glossary_graph.as_ref(),
-            correspondence_laws_graph.as_ref(),
-            substrate_sbom_graph.as_ref(),
-        ])?);
+        let dataset = {
+            let inputs = [
+                rdf_dataset,
+                ledger_graph,
+                alignments_graph,
+                lang_translation_graph,
+                lang_form_graph,
+                lang_projection_graph,
+                lang_lowering_graph,
+                lang_docs_rendering_graph,
+                lang_glossary_graph,
+                correspondence_laws_graph,
+                substrate_sbom_graph,
+            ];
+            let dataset_refs = inputs.each_ref().map(std::sync::Arc::as_ref);
+            std::sync::Arc::new(purrdf::RdfDataset::union(&dataset_refs)?)
+        };
         let mut bundle = crate::bundle::bundle_from_artifacts_over(
             dataset,
             artifacts,
@@ -1550,14 +1563,14 @@ impl Stage for MappingsStage {
         let graph = crate::stages::carrier::GRAPH_CORRESPONDENCE_LAWS;
         let pin = bundle.graph_digest(
             graph,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )?;
         bundle
             .pin_handle(
                 graph,
                 PipelineHandle::GroundingCatalog(std::sync::Arc::new(compiled.grounding_catalog)),
                 pin,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )
             .map_err(|error| {
                 crate::error::parse_diag(format!("pin admitted grounding catalog: {error}"))

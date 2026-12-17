@@ -11,10 +11,9 @@
 //! witnesses, runs `gmeow_logic::reason::reason_all`, and serializes the
 //! committed artifacts via the `gmeow_logic::reason::artifacts` builders. The single
 //! result also backs the bundle's `graph/reasoning` projection (dual carriage), so
-//! the closure shipped in `gmeow.gts` and the committed files agree by construction —
-//! there is no separate full-fold export leaf. Reasoning requires the exclusive
-//! [`ENGINE_RESOURCE`], so the scheduler serializes it against any stage competing
-//! for the reasoning engine (this is the sole resource-bearing build stage).
+//! the closure shipped in `gmeow.gts` and the committed files agree by construction.
+//! The stage reserves the reasoning engine and the carrier materialization buffer
+//! for the canonical EDB and closure.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::ops::Deref;
@@ -31,13 +30,13 @@ use gmeow_logic::reason::{
     LogicalGraph, PreparedReasoningInput, SelectedDomains, prepare_reasoning_input, reason_all,
 };
 use gmeow_logic::result::ReasoningResult;
-use gmeow_logic::result_rdf::{GRAPH_REASONING, ResultProjection};
+use gmeow_logic::result_rdf::{GRAPH_REASONING, NativeReceipt, ResultProjection};
 use purrdf::{RdfDataset, RdfDatasetBuilder, RdfLiteral, RdfTerm};
 
 use crate::bundle::PipelineHandle;
 use crate::node::{
-    CachePolicy, ENGINE_RESOURCE, Stage, StageInput, StageOutput, StageProduct, StageRunTiming,
-    measure_stage_phase,
+    CachePolicy, ENGINE_RESOURCE, SERIALIZATION_BUFFER_RESOURCE, Stage, StageInput, StageOutput,
+    StageProduct, StageRunTiming, measure_stage_phase,
 };
 
 /// COMMITTED logical path of the native told-vs-inferred closure (RDF 1.2). This is
@@ -56,6 +55,8 @@ pub const LEDGER_PATH: &str = "generated/logic/dl-el-crosscheck-report.ttl";
 /// Canonical static content (a property of the engine, not of this run's data), so
 /// it is byte-identical run to run.
 pub const PERF_LEDGER_PATH: &str = "generated/logic/perf-ledger.ttl";
+/// Required internal artifact, retained only for explicitly declared consumers.
+pub const NATIVE_RECEIPT_PATH: &str = "pipeline/reason/native-execution.cbor";
 /// The reasoned artifacts a single `reason_all` produces: the three committed-style
 /// Turtle blobs plus the typed [`ReasoningResult`] itself (the C7 typed handle's
 /// payload and the source of the `graph/reasoning` projection).
@@ -65,6 +66,8 @@ pub struct ReasonArtifacts {
     /// Native dual-carriage product projected alongside the closure artifact,
     /// including its proof reifiers, reasoning graph and diagnostics.
     pub dataset: Arc<RdfDataset>,
+    /// The single complete binary receipt publication owned by this run.
+    pub native_receipt: NativeReceipt<'static>,
     /// The per-axiom proof-skeleton explanations Turtle.
     pub explanations: String,
     /// The native DL·EL crosscheck ledger Turtle.
@@ -94,21 +97,25 @@ pub fn reason_product_over_dataset(
 fn reason_product_from_artifacts(
     reasoned: ReasonArtifacts,
 ) -> Result<StageProduct, gmeow_errors::Diag> {
+    let artifacts = BTreeMap::from([(
+        NATIVE_RECEIPT_PATH.to_owned(),
+        reasoned.native_receipt.into_owned_bytes()?,
+    )]);
     let mut bundle = crate::bundle::bundle_from_artifacts_over(
         reasoned.dataset,
-        BTreeMap::new(),
+        artifacts,
         purrdf::provenance::DatasetProvenance::new(),
     );
     let pinned = bundle.graph_digest(
         GRAPH_REASONING,
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )?;
     bundle
         .pin_handle(
             GRAPH_REASONING,
             PipelineHandle::Reasoning(Arc::new(reasoned.result)),
             pinned,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             gmeow_errors::Diag::of_kind(crate::error::StageFailed {
@@ -127,10 +134,8 @@ fn reason_product_from_artifacts(
 /// selected blank graph identities cannot cross relabelling without its issuer map.
 /// The caller supplies the exact theory-role domain authority; merely occupying
 /// a support or diagnostic graph does not select a domain law.
-/// The carrier is consumed and dropped after its final read, the authored-expression
-/// projection, which runs before the engine. A caller that passes its only owner
-/// therefore has the EDB freed before reasoning starts; a caller that passes a
-/// borrow keeps it.
+/// The carrier is consumed after expression projection and canonicalization. A
+/// caller that passes its only owner frees the EDB before reasoning starts.
 ///
 /// # Errors
 /// Rejects native input/domain admission, execution, evidence or projection failures.
@@ -145,6 +150,16 @@ pub fn reason_over_dataset(
             "pipeline theory roles require Default or named IRIs; a selected blank graph cannot cross canonical relabelling without its issuer mapping",
         ));
     }
+    // The `math:` expression-identity derivation over the SAME asserted EDB the closure is
+    // reasoned from. Lowered from `edb`, not `canon` and not the closure: the derivation is a
+    // claim about the structure an author WROTE, and
+    // `gmeow_logic::math_expression::alpha_equivalence_edges` is the one place that rule
+    // lives (it is also what the reason-verify / `validate --deep` gates splice into their
+    // in-process reasoned graph). It runs first, while the canonical copy does not yet exist,
+    // so its string index never coexists with the canonical dataset.
+    let alpha_edges = measure_stage_phase("stage-reason", "project-expression-identities", || {
+        gmeow_logic::math_expression::alpha_equivalence_edges(&edb)
+    });
     // Issue canonical labels directly over the native RDF 1.2 carrier. The
     // shared issuer determines Skolem identity without a text document and a
     // second parse/freeze; every statement-layer row remains in its own table.
@@ -163,17 +178,6 @@ pub fn reason_over_dataset(
         output_terms = canon.term_count(),
         "canonical reasoning input size",
     );
-    // The `math:` expression-identity derivation over the SAME asserted EDB the closure is
-    // reasoned from. Lowered from `edb`, not `canon` and not the closure: the derivation is a
-    // claim about the structure an author WROTE, and
-    // `gmeow_logic::math_expression::alpha_equivalence_edges` is the one place that rule
-    // lives (it is also what the reason-verify / `validate --deep` gates splice into their
-    // in-process reasoned graph). It is a function of the asserted dataset alone and is the
-    // dataset's last reader, so it runs here and the dataset is released before the engine
-    // starts rather than held through the whole reasoning pass.
-    let alpha_edges = measure_stage_phase("stage-reason", "project-expression-identities", || {
-        gmeow_logic::math_expression::alpha_equivalence_edges(&edb)
-    });
     drop(edb);
     let input = measure_stage_phase("stage-reason", "prepare-reasoning-input", || {
         prepare_reasoning_input(canon.as_ref())
@@ -312,9 +316,10 @@ fn project_reason_artifacts(
     // physical engine's lever staging, not of this run's data), so it is byte-stable
     // run to run regardless of the reasoned result.
     let perf = perf_ledger().to_turtle();
-    let dataset = measure_stage_phase("stage-reason", "project-reason-dataset", || {
-        reason_dataset(builder, &result, &chase_report, &witness_projections)
-    })?;
+    let (dataset, native_receipt) =
+        measure_stage_phase("stage-reason", "project-reason-dataset", || {
+            reason_dataset(builder, &result, &chase_report, &witness_projections)
+        })?;
     tracing::info!(
         target: "pipeline_phase",
         stage = "stage-reason",
@@ -326,6 +331,7 @@ fn project_reason_artifacts(
     Ok(ReasonArtifacts {
         closure,
         dataset,
+        native_receipt,
         explanations,
         ledger,
         perf_ledger: perf,
@@ -346,7 +352,7 @@ pub(crate) fn canonicalize_edb(
 ) -> Result<Arc<RdfDataset>, gmeow_errors::Diag> {
     purrdf::canonical_relabel(
         edb,
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map(Arc::new)
     .map_err(|e| {
@@ -587,7 +593,7 @@ fn reason_dataset(
     result: &ReasoningResult,
     chase_report: &gmeow_errors::Report,
     projections: &[WitnessProjection],
-) -> Result<Arc<RdfDataset>, gmeow_errors::Diag> {
+) -> Result<(Arc<RdfDataset>, NativeReceipt<'static>), gmeow_errors::Diag> {
     // This is an independently minted summary graph. Standardize its blanks
     // apart from every already-projected source and proof identity.
     let scopes: BTreeSet<_> = builder.blank_identities().map(|(_, scope)| scope).collect();
@@ -610,13 +616,14 @@ fn reason_dataset(
     // Route the prepared summary directly into the closure carrier, avoiding an
     // intermediate frozen dataset and its second owned-row materialization.
     let projection = ResultProjection::reasoning(result)?;
-    measure_stage_phase("stage-reason", "append-reasoning-summary", || {
+    let receipt = measure_stage_phase("stage-reason", "append-reasoning-summary", || {
         projection.append_into(
             &mut builder,
             Some(GRAPH_REASONING),
             purrdf::BlankScope(scope),
         )
-    })?;
+    })?
+    .ok_or_else(|| stage_failure("native reason product omitted its required binary receipt"))?;
     let graph = RdfTerm::Iri(GRAPH_REASONING.to_owned());
     let graph_id = builder.intern_owned_term(&graph)?;
     builder.declare_named_graph(graph_id)?;
@@ -630,13 +637,14 @@ fn reason_dataset(
     // routed into graph/diagnostics so the offline `gmeow explain` CLI can decompose
     // an invented individual. Byte-stable: content-addressed null IRIs, sorted.
     witness_projection_into(projections, &mut builder)?;
-    measure_stage_phase("stage-reason", "freeze-reason-carrier", || {
+    let dataset = measure_stage_phase("stage-reason", "freeze-reason-carrier", || {
         builder.freeze().map_err(|e| {
             gmeow_errors::Diag::of_kind(crate::error::Parse {
                 message: format!("freeze reason dual-carriage dataset: {e}"),
             })
         })
-    })
+    })?;
+    Ok((dataset, receipt))
 }
 
 // ── correspondence drift-gate (the mandatory reader — adversary F4) ────────────
@@ -680,9 +688,9 @@ pub struct ReasonStage {
 impl ReasonStage {
     /// Construct the stage. It reasons over the object-level EDB assembled from the
     /// compile-logic / source-load / statements producers; the slice DAG's `stage-reason`
-    /// `dataflowConsumes` mirrors this set. It requires the exclusive
-    /// [`ENGINE_RESOURCE`] (the sole resource-bearing build stage), so the scheduler
-    /// serializes it against any stage competing for the reasoning engine.
+    /// `dataflowConsumes` mirrors this set. The stage reserves [`ENGINE_RESOURCE`]
+    /// for native reasoning and [`SERIALIZATION_BUFFER_RESOURCE`] for carrier-scale
+    /// materialization.
     ///
     /// There is no `stage-math-producers` edge: every graph that stage attaches is a
     /// COMPUTED producer graph the presenter folds into the bundle, and none of them is
@@ -704,7 +712,10 @@ impl ReasonStage {
                 "stage-source-load".to_string(),
                 "stage-statements".to_string(),
             ],
-            resources: vec![ENGINE_RESOURCE.to_string()],
+            resources: vec![
+                ENGINE_RESOURCE.to_string(),
+                SERIALIZATION_BUFFER_RESOURCE.to_string(),
+            ],
             entities: vec![(
                 "stage-compile-logic".to_string(),
                 crate::stages::compile_logic::object_level_entity_list(),
@@ -722,6 +733,9 @@ impl Default for ReasonStage {
 impl Stage for ReasonStage {
     fn id(&self) -> &str {
         "stage-reason"
+    }
+    fn memory_budget_bytes(&self) -> Option<u64> {
+        Some(10_126_553_088)
     }
     fn output_family(&self) -> crate::node::OutputFamily {
         crate::node::OutputFamily::Generated
@@ -757,7 +771,7 @@ impl Stage for ReasonStage {
     fn impl_version(&self) -> &str {
         // Retain selected-domain native evidence and each world's independently
         // certified authored program; enforce the demonstrators' declared classes.
-        "reason.v16-typed-terminal-receipt-v3"
+        "reason.v17-binary-native-receipt-v3"
     }
     fn run(&self, input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
         let mut timings = Vec::with_capacity(3);
@@ -841,6 +855,7 @@ impl Stage for ReasonStage {
                 // repo-free RDF projection) AND as the typed `PipelineHandle::Reasoning` handle
                 // pinned to that graph (C7) — dual carriage.
                 let dataset = reasoned.dataset;
+                let receipt_bytes = reasoned.native_receipt.into_owned_bytes()?;
                 let (nodes, diag_blob) =
                     measure_stage_phase(self.id(), "assemble-reason-diagnostics", || {
                         let nodes = crate::stages::diag_render::finding_nodes(
@@ -856,6 +871,7 @@ impl Stage for ReasonStage {
                 // handle that disagrees with its backing graph can never attach (fail-closed).
                 let mut bundle = measure_stage_phase(self.id(), "assemble-reason-bundle", || {
                     let mut artifacts: BTreeMap<String, Vec<u8>> = BTreeMap::new();
+                    artifacts.insert(NATIVE_RECEIPT_PATH.to_owned(), receipt_bytes);
                     artifacts.insert(CLOSURE_PATH.to_string(), reasoned.closure.into_bytes());
                     artifacts.insert(
                         EXPLANATIONS_PATH.to_string(),
@@ -878,10 +894,7 @@ impl Stage for ReasonStage {
                 let pinned = measure_stage_phase(self.id(), "pin-reason-graph-digest", || {
                     bundle.graph_digest(
                         GRAPH_REASONING,
-                        &mut purrdf::CanonicalizationControl::new(
-                            purrdf::RDFC_V2_CORPUS_POLICY,
-                            None,
-                        ),
+                        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
                     )
                 })?;
                 measure_stage_phase(self.id(), "pin-reason-handle", || {
@@ -889,10 +902,7 @@ impl Stage for ReasonStage {
                         GRAPH_REASONING,
                         PipelineHandle::Reasoning(Arc::new(reasoned.result)),
                         pinned,
-                        &mut purrdf::CanonicalizationControl::new(
-                            purrdf::RDFC_V2_CORPUS_POLICY,
-                            None,
-                        ),
+                        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
                     )
                 })
                 .map_err(|e| {

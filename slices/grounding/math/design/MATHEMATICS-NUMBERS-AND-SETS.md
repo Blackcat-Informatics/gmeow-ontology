@@ -3,6 +3,8 @@
 
 # GMEOW Mathematics — Numbers, Sets, and Functions
 
+[Grounding](../../README.md) · [Mathematics](../docs.md) · [Logic](../../logic/docs.md) · [Language](../../lang/docs.md)
+
 > The **bedrock charter** of the GMEOW Mathematics design set: number systems and exactness,
 > arithmetic, sets and their construction, and relations and functions. A grounding layer must be
 > complete at the bottom before it reaches E8 or PCA, and this charter is that bottom — the objects
@@ -18,9 +20,9 @@
 ## Purpose
 
 Numbers, sets, and functions are the primitives the rest of the grounding layer is built from. The
-charter's single discipline is **exactness is explicit**: a number knows whether it is an exact
-element of a number system or a floating-point approximation of one; a set knows whether it is given
-extensionally or by a defining condition; a function knows its domain and codomain. Nothing is left
+charter's single discipline is **exactness is explicit**: a number declares its system, and a separate
+approximation records its target and error; a set states whether it is given extensionally or by a
+defining condition; a function declares its domain and codomain. Nothing is left
 to a bare RDF literal that silently loses which number system, which construction, or which map it
 belongs to.
 
@@ -37,23 +39,32 @@ Core system individuals: the tower `math:naturalNumbers` ⊂ `math:integers` ⊂
 Core properties: `math:inNumberSystem`, `math:isExact`, `math:approximates`,
 `math:approximationError`, `math:numericDatatype`, and `math:extendedRealValue`.
 
-A `math:Number` declares its number system (`math:inNumberSystem`: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ, with the
-algebraic/transcendental distinction inside ℝ/ℂ) and whether it is **exact** or an
-**approximation**. An exact rational is the pair it denotes; π is a `math:MathematicalConstant` (an
-exact `math:TranscendentalNumber`), *not* `3.14159`; and `3.14159` is a `math:ApproximateValue`
-that `math:approximates` π with a stated `math:approximationError`. Floating-point values ground in
-the canonical RDF datatypes `xsd:double`/`xsd:float` (IEEE-754), carried by `math:numericDatatype`
-([`MATHEMATICS-REFERENCES.md`](MATHEMATICS-REFERENCES.md) — the `xsd` FP datatypes are subsumed, not
-re-minted).
+A `math:Number` declares its number system through `math:inNumberSystem`;
+the containment tower is ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ, with the algebraic/transcendental
+distinction inside ℝ/ℂ. `math:RationalNumber` describes the abstract number,
+while `math:RationalValue` carries a concrete integer pair. Exact finite decimal
+`0.25` and pair `(1,4)` can denote the same value without identifying their RDF
+resources. A decimal representation is not intrinsically an approximation.
+
+π retains its exact `math:MathematicalConstant` identity and `math:isExact true`.
+A separate `math:ApproximateValue` can carry a finite evaluation near `3.14159`,
+link `math:approximates` to π and record a justified numeric absolute
+`math:approximationError` bound. This carrier is separate from the exact number
+and its literal. `math:numericDatatype` names the literal's actual datatype by
+IRI, reusing `xsd:double` or `xsd:float` as described in
+[`MATHEMATICS-REFERENCES.md`](MATHEMATICS-REFERENCES.md). A declared datatype or
+displayed precision supplies no proof of the error bound. A bare
+`math:quantityValue` also supplies no dimension, unit, basis or reference frame.
 
 **Signed extended reals.** Some quantities run off the finite line: a limit diverging downward, an
 infimum of a set with no lower bound, a σ-finite measure's infinite mass. The **signed extended real
 line** `math:ExtendedRealLine` names ℝ̄ = ℝ ∪ {−∞, +∞} and adjoins two poles — `math:PositiveInfinity`
-(already the codomain of `math:totalMass`) and its dual `math:NegativeInfinity` (the glyph "−∞") — to
+(an admitted value of `math:totalMass`) and `math:NegativeInfinity` — to
 the reals. It is **grounded through the same number-system machinery**, not a parallel one:
 `math:realNumbers math:subsystemOf math:ExtendedRealLine`, and each pole is a member through
 `math:inNumberSystem math:ExtendedRealLine`. A pole is a *definite point* on ℝ̄, never a finite number,
-an error, or an undefined/NaN result (that ±∞ ∓ ±∞ or 0·∞ would give). A **signed-extended-real slot**
+an error or a NaN. Expressions such as ∞ − ∞ need a separate interpretation.
+A **signed-extended-real slot**
 carries `math:extendedRealValue` — an `rdf:Property` (like `math:totalMass`) whose range honestly spans
 both a finite numeric literal *and* a pole individual — and its value is a finite real of either sign,
 `math:PositiveInfinity`, or `math:NegativeInfinity`; anything else is a `math:MalformedExtendedReal`.
@@ -78,10 +89,12 @@ individuals.
 Arithmetic expressions are `math:ApplicationExpression`s over these operators
 ([`MATHEMATICS-EXPRESSIONS.md`](MATHEMATICS-EXPRESSIONS.md)) — `2 + 2` is an application of the
 addition operator to two `math:Integer` literal expressions, not the string `"2+2"` and not the
-evaluated `4` (evaluation is a solver handoff, [`MATHEMATICS-RUNTIME.md`](MATHEMATICS-RUNTIME.md)).
+evaluated `4`. The [selected exact scalar profile](MATHEMATICS-RUNTIME.md#selected-exact-scalar-execution)
+defines which applications the runtime evaluates.
 Operators carry their algebraic laws by reference to the algebra charter (commutativity,
 associativity, identity, inverse), so `+` over ℤ knows it is the operation of an abelian group
-([`MATHEMATICS-ALGEBRA.md`](MATHEMATICS-ALGEBRA.md)). The external anchor is OpenMath `arith1`/`nums1`.
+([algebra](MATHEMATICS-ALGEBRA.md)). Compare the operation symbols in
+[arith1](https://openmath.org/cd/arith1.html)<!-- cite:math-omar-dictionary -->.
 
 ## Sets and their construction
 
@@ -99,7 +112,13 @@ formula the AST denotes into — `{ x ∈ ℝ | x² < 2 }`). The two are distinc
 without a declared equality. Set operations (union, intersection, complement, difference) are
 `math:SetOperation` applications; `math:PowerSet` and `math:CartesianProduct` are first-class
 constructors; and `math:Cardinality` (finite, ℵ₀, 𝔠, …) is carried, not assumed. The external
-anchor is OpenMath `set1`.
+anchor is the [set1](https://openmath.org/cd/set1.html)<!-- cite:math-omset-dictionary --> dictionary.
+
+An extensional set can enumerate claim carriers with ordinary
+`math:hasElement` assertions and an explicit `math:FiniteSet` declaration
+via `logic:instanceOf` or `rdf:type` in the selected default graph. The membership relates the set to
+the carrier resource and supplies no assertion authority for the carried statement.
+See [the selected source-theory contract](../../logic/docs.md#selecting-a-source-theory).
 
 > **Hard rule.** An intensional set names its member condition as a `logic:` formula (the
 > denotation seam), never as an opaque string. A "complement" names its ambient set — an unqualified
@@ -107,7 +126,7 @@ anchor is OpenMath `set1`.
 > complements, [`MATHEMATICS-ANALYSIS-AND-GEOMETRY.md`](MATHEMATICS-ANALYSIS-AND-GEOMETRY.md)).
 
 A distinguished intensional set is the **ordered interval** `math:Interval`: the set
-`{ x ∈ ℝ̄ | lower ⋚ x ⋚ upper }` of the points of the extended real line between two ordered
+`{ x ∈ ℝ | lower ⋚ x ⋚ upper }` of real points between two ordered
 endpoints. Where a `math:SetBuilderExpression` names an arbitrary `logic:` condition, an interval is
 the special case whose condition is fixed by its two endpoints and their order — so it names them
 directly rather than through a formula: the lower end through `math:lowerEndpoint`, the upper through
@@ -120,12 +139,12 @@ and `math:extendedRealValue` are.
 Crucially, an interval names **both** its endpoint inclusions — whether each end is closed (a member,
 the square bracket) or open (excluded, the round bracket) — through `math:lowerInclusion` and
 `math:upperInclusion`, each a `math:EndpointInclusion` (`math:closedEndpoint` or `math:openEndpoint`,
-an open value vocabulary, never sealed by `owl:oneOf`). The inclusion is what distinguishes `[0, 1]`
-from `[0, 1)` from `(0, 1)`, and an unbounded end at a pole is always open (a pole is a limit point of
-`ℝ̄`, never a member). This is `math:Interval` the pure order-theoretic set — **not** the statistics
-`math:ConfidenceInterval` estimator, which carries a coverage level and a point estimate, not an
-ordered subset of the line ([`MATHEMATICS-STATISTICS.md`](MATHEMATICS-STATISTICS.md)). The external
-anchor is OpenMath `interval1`.
+an open value vocabulary). The inclusion distinguishes `[0, 1]` from `[0, 1)` and
+`(0, 1)`. This profile requires an open endpoint at an infinite pole. Both poles
+belong to ℝ̄ but neither belongs to these real intervals. Compare the four finite
+endpoint conventions in [interval1](https://openmath.org/cd/interval1.html)<!-- cite:math-omint-dictionary -->.
+A statistical [confidence interval](MATHEMATICS-STATISTICS.md) also carries
+an inferential interpretation and coverage level.
 
 > **Hard rule.** An interval names both endpoints **and** both endpoint inclusions — inclusion is
 > never silently omitted, so which of `[0, 1]`, `[0, 1)`, or `(0, 1)` is meant is always data. An
@@ -144,8 +163,9 @@ Core properties: `math:domain`, `math:codomain`, `math:image`, `math:isInjective
 A `math:Function` declares its `math:domain` and `math:codomain` — a function without them is
 ill-formed. Injectivity, surjectivity, and bijectivity are declared properties (checkable, not
 assumed); composition is a first-class `math:functionComposition` (associative, matching the
-category-theoretic morphism composition of the object layer). Because composition is
-non-commutative (`g ∘ f ≠ f ∘ g`), the composite→component relation is order-bearing: the
+category-theoretic morphism composition of the object layer). In general the order
+matters. For `f(x) = x + 1` and `g(x) = 2x`, the two orders give `2x + 2` and
+`2x + 1`. Other pairs commute. Record order in both cases. The
 refinements `math:compositionOuter` (the function applied second) and `math:compositionInner`
 (the function applied first) name which component is which, so the order is never lost, while the
 order-agnostic super-property `math:functionComposition` still holds of either. A
@@ -153,7 +173,7 @@ order-agnostic super-property `math:functionComposition` still holds of either. 
 of functions between two objects, so higher-order constructions (an operator taking a function to a
 function — a derivative, [`MATHEMATICS-ANALYSIS-AND-GEOMETRY.md`](MATHEMATICS-ANALYSIS-AND-GEOMETRY.md))
 have a referent. A relation is a subset of a Cartesian product; a function is a relation with the
-functional property declared. The external anchor is OpenMath `fns1`/`relation1`.
+functional property declared. Compare [fns1](https://openmath.org/cd/fns1.html)<!-- cite:math-omfns-dictionary -->.
 
 A `math:PiecewiseFunction` is the case-split generalization of the single-form `math:ClosedFormFunction`:
 a `math:Function` given not by one expression but by a family of `math:FunctionPiece` parts, named through
@@ -182,12 +202,15 @@ ex:oneThirdDecimal
     math:approximates ex:oneThird ;
     math:numericDatatype xsd:double ;
     math:quantityValue "0.3333333333333333"^^xsd:double ;   # note: math:Quantity would frame this in a measurement
-    math:approximationError ex:doubleRoundingError .
+    math:approximationError "0.000001"^^xsd:decimal .
 ```
 
-The exact rational and its `double` approximation are two objects; a consumer that needs the value
-reads the approximation and *knows* it is one, with its error — the floating-point result never
-masquerades as the exact number.
+The exact rational and its `double` approximation are two objects. The numeric
+absolute bound is conservative for this one-third evaluation; it is neither a
+relative percentage nor an error-resource identifier. Declaring the record
+executes no calculation and does not prove the bound. The canonical obligations
+and broader diagnostic annotations are described in the
+[approximation and constant diagnostic guide](../docs.md#approximation-and-constant-diagnostic-findings).
 
 ## Shape and lint gates
 

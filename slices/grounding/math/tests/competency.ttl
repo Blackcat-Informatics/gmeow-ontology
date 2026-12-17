@@ -15,6 +15,80 @@
 @prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/math/tests/> .
 @prefix exf:   <http://example.org/math/> .
 @prefix exs:   <http://example.org/math/statement/> .
+
+@prefix pair: <https://blackcatinformatics.ca/gmeow/examples/math/pair/> .
+
+ex:cqReportMagnitude a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "queries/competency/pvalue-report.rq" ;
+    gmeow:cqDataFile "examples/pvalue-tri-slice.ttl" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The assertion and its formula name the same observed p-value, framed probability of 3/100, input data and inference run." ;
+    gmeow:cqExpectAsk true .
+
+ex:cqPairLens a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "queries/competency/pair-lens.rq" ;
+    gmeow:cqDataFile "examples/pair-lens.ttl" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "Both sources yield 1 and retain distinct second coordinates. Only the augmented view has the recovery section." ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape ex:pairLawShape ;
+    gmeow:cqExpectRow ex:rowPairGetPut , ex:rowPairPutGet , ex:rowPairPutPut , ex:rowPairSectionLaw .
+
+ex:pairLawShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "arrow" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "law" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "verdict" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "focus" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnDatatype xsd:integer ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "leftWitness" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnDatatype xsd:integer ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "rightWitness" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnDatatype xsd:integer ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "notation" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+ex:rowPairGetPut a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "arrow" ; gmeow:cellValueIri pair:project ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "law" ; gmeow:cellValueIri logic:GetPut ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "verdict" ; gmeow:cellValueIri logic:ObligationDischarged ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "focus" ; gmeow:cellValueLiteral 1 ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "leftWitness" ; gmeow:cellValueLiteral 2 ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "rightWitness" ; gmeow:cellValueLiteral 3 ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "notation" ; gmeow:cellValueIri gmeow:gmnCandidateMathCartesianProduct ] .
+
+ex:rowPairPutGet a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "arrow" ; gmeow:cellValueIri pair:project ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "law" ; gmeow:cellValueIri logic:PutGet ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "verdict" ; gmeow:cellValueIri logic:ObligationDischarged ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "focus" ; gmeow:cellValueLiteral 1 ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "leftWitness" ; gmeow:cellValueLiteral 2 ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "rightWitness" ; gmeow:cellValueLiteral 3 ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "notation" ; gmeow:cellValueIri gmeow:gmnCandidateMathCartesianProduct ] .
+
+ex:rowPairPutPut a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "arrow" ; gmeow:cellValueIri pair:project ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "law" ; gmeow:cellValueIri logic:PutPut ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "verdict" ; gmeow:cellValueIri logic:ObligationDischarged ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "focus" ; gmeow:cellValueLiteral 1 ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "leftWitness" ; gmeow:cellValueLiteral 2 ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "rightWitness" ; gmeow:cellValueLiteral 3 ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "notation" ; gmeow:cellValueIri gmeow:gmnCandidateMathCartesianProduct ] .
+
+ex:rowPairSectionLaw a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "arrow" ; gmeow:cellValueIri pair:recover ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "law" ; gmeow:cellValueIri logic:SectionLaw ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "verdict" ; gmeow:cellValueIri logic:ObligationDischarged ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "focus" ; gmeow:cellValueLiteral 1 ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "leftWitness" ; gmeow:cellValueLiteral 2 ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "rightWitness" ; gmeow:cellValueLiteral 3 ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "notation" ; gmeow:cellValueIri gmeow:gmnCandidateMathCartesianProduct ] .
+
+ex:cqBlutdruckClaims a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "slices/grounding/math/queries/competency/blutdruck-claims.rq" ;
+    gmeow:cqExternalCorpus <urn:openehr:blutdruck:claims> ;
+    gmeow:cqDataFile "../../../validations/openehr-bloodpressure/fixtures/blood_pressure.source.ttl" ;
+    gmeow:cqReasoning gmeow:reasoningLogic ;
+    gmeow:cqRationale "The correspondence selects two framed quantities under one standpoint. The German forms distinguish the roles, each reified assertion keeps its source, and a conflicting result for the same systolic quality remains independently accessible." ;
+    gmeow:cqExpectAsk true .
+
 # The authored algebra-law witness elements (examples/*.ttl): the native reasoningLogic
 # lane queries the consequents the four laws DERIVE over these witnesses.
 @prefix exa:   <https://blackcatinformatics.ca/gmeow/examples/math/algebra/> .
@@ -33,6 +107,7 @@
 @prefix exl:   <https://blackcatinformatics.ca/gmeow/examples/math/combinatorial-laplacian/> .
 @prefix exgs:  <https://blackcatinformatics.ca/gmeow/examples/math/global-section/> .
 # The multiparameter / zigzag persistence positive fixtures.
+@prefix exmp:  <https://blackcatinformatics.ca/gmeow/examples/math/multiparameter-persistence/> .
 @prefix exmf:  <https://blackcatinformatics.ca/gmeow/examples/math/multiparameter-filtration/> .
 @prefix expm:  <https://blackcatinformatics.ca/gmeow/examples/math/persistence-module/> .
 @prefix expx:  <https://blackcatinformatics.ca/gmeow/examples/math/persistence-morphism/> .
@@ -473,7 +548,7 @@ ex:rowHomKernel a gmeow:ExpectedRow ;
 ex:cqHeSchemeFrame a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/math/queries/competency/he-scheme-frame.rq" ;
     gmeow:cqReasoning gmeow:reasoningLogic ;
-    gmeow:cqRationale "The homomorphic-encryption law Dec(E(a) ⊗ E(b)) = a ⊕ b made a LIVE entailment consumer: authored as a real logic:Formula over fixed-arity n-ary ctMul/ptAdd predications joined with the binary enc/dec atoms and evaluated by the native logic: reasoner over concrete ciphertexts, it DERIVES the binary consequent eq(Dec(E(a) ⊗ E(b)), a ⊕ b) — both reach the same plaintext heWp. Nothing asserts that eq tuple; only the law derives it. Over the reasoned closure the answer is exactly {heWp}. Removing the law formula makes the answer empty. (This is the homomorphicEncryption flagship's pinned competency gate.)" ;
+    gmeow:cqRationale "The homomorphic-encryption law Dec(E(a) ⊗ E(b)) = a · b made a LIVE entailment consumer: authored as a real logic:Formula over fixed-arity n-ary ctMul/ptMul predications joined with the binary enc/dec atoms and evaluated by the native logic: reasoner over concrete ciphertexts, it DERIVES the binary consequent eq(Dec(E(a) ⊗ E(b)), a · b) — both reach the same plaintext heWp. Nothing asserts that eq tuple; only the law derives it. Over the reasoned closure the answer is exactly {heWp}. Removing the law formula makes the answer empty. (This is the homomorphicEncryption flagship's pinned competency gate.)" ;
     gmeow:cqExactRows true ;
     gmeow:cqResultShape ex:cqHeFrameShape ;
     gmeow:cqExpectRow ex:rowHeFrame .
@@ -1076,7 +1151,7 @@ ex:cqBridgeRFidelity a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/math/queries/competency/r-bridge-source-fidelity-and-loss.rq" ;
     gmeow:cqDataFile "tests/fixtures/bridges.ttl" ;
     gmeow:cqReasoning gmeow:reasoningNone ;
-    gmeow:cqRationale "The R flagship: an R ingest run names its retained source witness (math:parseSource), the fidelity rung of its lift correspondence (logic:morphismClass), and the logic:Formula its computation routed to (math:compilesToLogicFormula on a product gmeow:wasGeneratedBy the run)." ;
+    gmeow:cqRationale "The R ingest run retains its source and declares its fidelity. Its computation statement reaches a logic:Formula through a propositional conclusion with an explicit preservation judgment." ;
     gmeow:cqExactRows false ;
     gmeow:cqResultShape ex:cqBridgeRFidelityShape ;
     gmeow:cqExpectRow ex:rowBridgeRFidelity .
@@ -1218,7 +1293,7 @@ ex:cqLiftedRFidelity a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/math/queries/competency/lifted-r-source-fidelity-and-loss.rq" ;
     gmeow:cqDataFile "tests/fixtures/lifted-r.ttl" ;
     gmeow:cqReasoning gmeow:reasoningNone ;
-    gmeow:cqRationale "The executable-lift surface for the R bridge: this is ex:cqBridgeRFidelity's question asked of the REAL lifter's output (gmeow_math::producers::r_lift over crates/math-lift/fixtures/mtcars.R) instead of a hand-authored scene. The recursive-descent R parser derived a math:RIngestRun that names its retained source witness (lift:r-src-ffd06aadf0ff76ac), declares an honest logic:LossyLens rung over a VAGUE source, and routed exactly four lifted computations to logic: through math:compilesToLogicFormula — the library call, the seed call, the loop, and the conditional. Four rows, exactly." ;
+    gmeow:cqRationale "The mtcars.R lift retains its source and declares a logic:LossyLens. Each of the nine computation statements reaches a distinct logic:Formula through a structured propositional conclusion with a sound underapproximation." ;
     gmeow:cqExactRows true ;
     gmeow:cqResultShape ex:cqLiftedRFidelityShape ;
     gmeow:cqExpectRow ex:rowLiftedR0 , ex:rowLiftedR1 , ex:rowLiftedR2 , ex:rowLiftedR3 , ex:rowLiftedR4 , ex:rowLiftedR5 , ex:rowLiftedR6 , ex:rowLiftedR7 , ex:rowLiftedR8 .
@@ -1230,12 +1305,7 @@ ex:cqLiftedRFidelityShape a logic:ResultShape ;
         [ logic:columnVariable "logicTarget" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
     logic:shapeCardinality logic:RowsExact .
 
-# The lifted body of the `summarise <- function(...)` definition — a control-flow form
-# whose STATISTICAL content lifts even though the form itself routes to logic:.
-
-# Every computation the R lift routes to logic:. The set is machine-derived from the
-# committed producer output, so it is re-derived whenever the lift changes — which is
-# the point: a change in what routes to logic: must be seen here, not absorbed.
+# The expected rows pin every formula target in the R lift.
 ex:rowLiftedR0 a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "run" ; gmeow:cellValueIri lift:r-run-ffd06aadf0ff76ac ] ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "source" ; gmeow:cellValueIri lift:r-src-ffd06aadf0ff76ac ] ;
@@ -2658,7 +2728,7 @@ ex:cqCoveragePersistentHomology a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/math/queries/competency/persistent-homology-frame.rq" ;
     gmeow:cqDataFile "examples/external-concept-coverage.ttl" ;
     gmeow:cqReasoning gmeow:reasoningNone ;
-    gmeow:cqRationale "Persistent homology remains an analysis activity with an explicit input, filtration, and persistence-diagram result; it is not flattened into a project-local TDA label." ;
+    gmeow:cqRationale "Scalar persistent homology records the mathematical input, its scalar filtration and the persistence-diagram result as separate resources." ;
     gmeow:cqExactRows true ;
     gmeow:cqResultShape ex:cqCoveragePersistentHomologyShape ;
     gmeow:cqExpectRow ex:rowCoveragePersistentHomology .
@@ -2676,6 +2746,32 @@ ex:rowCoveragePersistentHomology a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueIri cov:pointCloud ] ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "filtration" ; gmeow:cellValueIri cov:ripsFiltration ] ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "result" ; gmeow:cellValueIri cov:persistenceDiagram ] .
+
+ex:cqSpecializedPersistenceFrames a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "slices/grounding/math/queries/competency/specialized-persistence-frames.rq" ;
+    gmeow:cqDataFile "examples/multiparameter-persistence.ttl" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The multiparameter analysis takes a filtration with two coordinate positions and returns a module over the same index poset. The zigzag analysis takes a diagram with a backward arrow and returns a barcode." ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape ex:specializedPersistenceFramesShape ;
+    gmeow:cqExpectRow ex:rowMultiparameterPersistenceFrame , ex:rowZigzagPersistenceFrame .
+
+ex:specializedPersistenceFramesShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "analysis" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "input" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "result" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+ex:rowMultiparameterPersistenceFrame a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "analysis" ; gmeow:cellValueIri exmp:multiparameterAnalysis ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueIri exmp:bifiltration ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "result" ; gmeow:cellValueIri exmp:module ] .
+
+ex:rowZigzagPersistenceFrame a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "analysis" ; gmeow:cellValueIri exmp:zigzagAnalysis ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueIri exmp:zigzag ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "result" ; gmeow:cellValueIri exmp:barcode ] .
 
 ex:cqCoverageDimensionalReduction a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/math/queries/competency/dimensional-reduction-frame.rq" ;
@@ -3018,7 +3114,7 @@ ex:rowBoundarySquareZero a gmeow:ExpectedRow ;
 ex:cqCoboundarySquareZero a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "slices/grounding/math/queries/competency/coboundary-square-zero.rq" ;
     gmeow:cqReasoning gmeow:reasoningLogic ;
-    gmeow:cqRationale "The coboundary square-zero law δ∘δ = 0 made a LIVE entailment consumer: authored as a distinct first-order logic:Formula over the transposed coface traversal and evaluated by the native logic: reasoner over the concrete triangle, it DERIVES the binary consequent math:coCancellingPairRel(edgeAB, edgeAC) — the two intermediate cofaces of the upward co-diamond over (vertexA, faceABC). Nothing asserts that tuple; only the law derives it. Over the reasoned closure, pinned by VALUES to edgeAB, the answer is exactly {edgeAB, edgeAC}. Removing the law formula makes the answer empty." ;
+    gmeow:cqRationale "The coboundary square-zero formula takes its operator from math:cochainCoboundary and derives the co-cancelling pair of intermediate cofaces in the triangle. The shared graph includes a chain-boundary witness, so the query verifies the authored operator premise as well as the derived pair." ;
     gmeow:cqExactRows true ;
     gmeow:cqResultShape ex:cqCoboundarySquareZeroShape ;
     gmeow:cqExpectRow ex:rowCoboundarySquareZero .

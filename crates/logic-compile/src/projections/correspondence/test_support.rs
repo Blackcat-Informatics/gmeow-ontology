@@ -9,7 +9,7 @@ pub(super) const XSD_DECIMAL: &str = "http://www.w3.org/2001/XMLSchema#decimal";
 // The §14 affine-triangle worked example
 // --------------------------------------------------------------------------- //
 
-/// The §14 worked example (`docs/APPLIED_CATEGORY_THEORY/take1.md`): `foaf:Person`
+/// The §14 worked example (`slices/grounding/logic/design/correspondence/rationale.md`): `foaf:Person`
 /// (an agent) and `schema:ContactPoint` (a contact channel) **co-project onto the
 /// contact-bearing facet of `gmeow:contact`** — not peers, not subsets, not equivalent.
 /// The honest canonical object is a *vague affine overlap*, not a forced equality.

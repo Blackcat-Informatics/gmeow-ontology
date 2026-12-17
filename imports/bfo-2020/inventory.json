@@ -1,0 +1,3078 @@
+{
+  "schema": "gmeow.bfo-inventory/1",
+  "source": {
+    "repository": "https://github.com/BFO-ontology/BFO-2020",
+    "commit": "bd1fb61c5fa4e358fc9690f0d214b1ac63fae594",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "revisions": [
+    {
+      "commit": "bd1fb61c5fa4e358fc9690f0d214b1ac63fae594",
+      "pinned": true,
+      "figures": {
+        "sentences": 342,
+        "ternary_sentences": 258,
+        "ternary_instance_of": 547,
+        "owl_object_properties": 40
+      }
+    },
+    {
+      "commit": "b06e26a3422ba68b314122f8ee4f9bfb05d3347c",
+      "pinned": false,
+      "figures": {
+        "sentences": 343,
+        "ternary_sentences": 259,
+        "ternary_instance_of": 550,
+        "owl_object_properties": 40
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "role": "core-module",
+      "key": "universal-declaration",
+      "file": "common-logic/universal-declaration.cl",
+      "sha256": "ff45419e61b485f4332898627aa7abb15638737e54486c305c813bc77d2bcf6d",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/universal-declaration.cl",
+      "sentences": 105,
+      "occurrences_sha256": "d1e1a5cb0496076b2fbd1800753c3c22586cfa016d13b6442c4c94c22142fed4"
+    },
+    {
+      "role": "core-module",
+      "key": "continuant-mereology",
+      "file": "common-logic/continuant-mereology.cl",
+      "sha256": "e5bae4251105c096ad778a6bba1d507b7e939e14c2ae5db77ec7df1c968ffe96",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/continuant-mereology.cl",
+      "sentences": 38,
+      "occurrences_sha256": "3a1116c5e436600996fcd57ca58b6f9f35850c1d38b5105889012fbfc7dfe93c"
+    },
+    {
+      "role": "core-module",
+      "key": "occurrent-mereology",
+      "file": "common-logic/occurrent-mereology.cl",
+      "sha256": "83666b10b3f9dabfd35087c60aa33f9b9621409f40a020adf6adba0195946881",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/occurrent-mereology.cl",
+      "sentences": 23,
+      "occurrences_sha256": "35f24759222fb9341f1a7bc9b8c20fcf8b1da4ac153ec5537749c24f4e0d0159"
+    },
+    {
+      "role": "core-module",
+      "key": "generic-dependence",
+      "file": "common-logic/generic-dependence.cl",
+      "sha256": "16b063e4a300b3ad122c00536bdb4307ff92f644df396a52d1049bb239ee80ae",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/generic-dependence.cl",
+      "sentences": 9,
+      "occurrences_sha256": "ef6f85ec102318cdb6b264a0a3615305897c10979c274592ac2e66a56b91426e"
+    },
+    {
+      "role": "core-module",
+      "key": "specific-dependency",
+      "file": "common-logic/specific-dependency.cl",
+      "sha256": "43e3afe5bf0414873474f884e44c2ad09e57f4bca6da7fa78775fed5d76be161",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/specific-dependency.cl",
+      "sentences": 19,
+      "occurrences_sha256": "25f4128e7c2c2897cf01b9bed8b89b008c3b3acd455fb78ae877691eae4993de"
+    },
+    {
+      "role": "core-module",
+      "key": "material-entity",
+      "file": "common-logic/material-entity.cl",
+      "sha256": "631e16b5e50c2c8bf186bd03d588a112ddbfff148fa10a290d085e4bc1ba8ee3",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/material-entity.cl",
+      "sentences": 11,
+      "occurrences_sha256": "6630baabde99735ed2abd9b2643896aa6250c919f1f6fe72626e5507c122cdb5"
+    },
+    {
+      "role": "core-module",
+      "key": "history",
+      "file": "common-logic/history.cl",
+      "sha256": "143c919a705089435b532623a90a935aa876a8a64afc9501382249e5c3097f70",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/history.cl",
+      "sentences": 8,
+      "occurrences_sha256": "663d84a611d501d41061b7f98f74abfb58a9384fd36deff954cb97c8a01a0423"
+    },
+    {
+      "role": "core-module",
+      "key": "spatial",
+      "file": "common-logic/spatial.cl",
+      "sha256": "db23431702d38b500f359ff101ee8f56529d0bb23127b4505a746f63878cc0c9",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/spatial.cl",
+      "sentences": 25,
+      "occurrences_sha256": "ca94104788235818c281679b9f2cdfdc102477c55b9a844ab8e51b1f5cea3b35"
+    },
+    {
+      "role": "core-module",
+      "key": "temporal-region",
+      "file": "common-logic/temporal-region.cl",
+      "sha256": "2642692a34904cac34d28f2e79d98d598cf952410da3aa2f3faa919f4c6eebd5",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/temporal-region.cl",
+      "sentences": 46,
+      "occurrences_sha256": "adcbe740f720a603e708e6c9b3b26d5a02cacd716b4ab16f7e1ed21539d55d0b"
+    },
+    {
+      "role": "core-module",
+      "key": "spatiotemporal",
+      "file": "common-logic/spatiotemporal.cl",
+      "sha256": "d1dfef6b131e7d1fe5612461570a5e5c3a902965282de4c9a78a5a480d042e16",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/spatiotemporal.cl",
+      "sentences": 26,
+      "occurrences_sha256": "d02a80ffecd5a375de61d5e87599119f4d7311ab4da58f6a1070c73909b8ba1e"
+    },
+    {
+      "role": "core-module",
+      "key": "participation",
+      "file": "common-logic/participation.cl",
+      "sha256": "2e21cb7de65c027fcb6cfb8ee0058ac1e9b10d9534438219f8ade181835642e4",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/participation.cl",
+      "sentences": 7,
+      "occurrences_sha256": "1f8f9669a3372dbe12324f89d31cefe756e2207dc6320de8670bba9a6be3bd3c"
+    },
+    {
+      "role": "core-module",
+      "key": "order",
+      "file": "common-logic/order.cl",
+      "sha256": "a356779d97dfd7888b7ea1b9c54b706c0afb8a85484f0232895d2ae8d777cd5b",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/order.cl",
+      "sentences": 16,
+      "occurrences_sha256": "9f49ea2fca545607ed96300fde55952ae13d041f60bda2299f51bd007a9c41dc"
+    },
+    {
+      "role": "core-module",
+      "key": "existence-instantiation",
+      "file": "common-logic/existence-instantiation.cl",
+      "sha256": "5dd343985066989fa27aae54c45892afb393ebbb1d2740a1827cd6b7e3805497",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/existence-instantiation.cl",
+      "sentences": 9,
+      "occurrences_sha256": "505714e011d2908997e48ef4363ceecd68863df0e0584c911fdf2daaae0a776d"
+    },
+    {
+      "role": "scope",
+      "key": "common-logic-readme",
+      "file": "common-logic/README.md",
+      "sha256": "288ff675125285d84409cfcdffef6b281fe7985a341b2dcd7bc1755aab0d2d88"
+    },
+    {
+      "role": "temporalized-relations",
+      "key": "temporalized-relations",
+      "file": "common-logic/temporalized-relations.cl",
+      "sha256": "968edb58bdf1db86b29c313cdfd2b0a378cf480052e8e6c427d789752e9e64a8",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/temporalized-relations.cl",
+      "sentences": 37
+    },
+    {
+      "role": "temporalized-relations",
+      "key": "temporalized-relations-profile",
+      "file": "common-logic/profiles/temporalized-relations.cl",
+      "sha256": "968edb58bdf1db86b29c313cdfd2b0a378cf480052e8e6c427d789752e9e64a8",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/temporalized-relations.cl",
+      "sentences": 37
+    },
+    {
+      "role": "contribution",
+      "key": "allen-relation-definitions",
+      "file": "common-logic/contributions/allen-relation-definitions.cl",
+      "sha256": "15f56364b05d0c3639efa3f3fb04cebe3455d9014c140db115e256e67122e737",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/allen-relations.cl",
+      "sentences": 26
+    },
+    {
+      "role": "model",
+      "key": "satisfying-model",
+      "file": "model/model.cl",
+      "sha256": "7811ab8d84cf3da0f18481c1292c0a8d87ad82672b57b0ac7f627b6b23394f46",
+      "module_iri": "https://basic-formal-ontology.org/2020/formulas/clif/satisfying-model.cl",
+      "sentences": 0,
+      "facts": 2893
+    },
+    {
+      "role": "owl-rendering",
+      "key": "bfo-core-functional-syntax",
+      "file": "owl/bfo-core.ofn",
+      "sha256": "7e2fcb7b783b3b637875170b0db080b5a0145b06856d430637944bdb0a7f2172"
+    },
+    {
+      "role": "scope",
+      "key": "common-logic-readme-copy",
+      "file": "common-logic/README.md",
+      "sha256": "288ff675125285d84409cfcdffef6b281fe7985a341b2dcd7bc1755aab0d2d88"
+    }
+  ],
+  "figures": {
+    "sentences": 342,
+    "ternary_sentences": 258,
+    "ternary_instance_of": 547,
+    "owl_object_properties": 40
+  },
+  "occurrences": [
+    {
+      "module": "universal-declaration",
+      "id": "ewm-1",
+      "ordinal": 1,
+      "sha256": "7f7bf695b1141b9500dda6054757661dbfb32288e26b62bcbca4559a1e5cb554",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "yhb-1",
+      "ordinal": 2,
+      "sha256": "0a99231efa666788eacaf03ef08f9cffd6d5a58e39c8b23befe19da80ff9ed14",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "kxo-1",
+      "ordinal": 3,
+      "sha256": "6fd3861ecf871a98c7a0c8c46d41d1eef7c1b3e947d00ef323674eb2564a66c3",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "gki-1",
+      "ordinal": 4,
+      "sha256": "6185fcc46b5ba71389f2caec7138fd31e32dca5031902444f494fb6d59d248ff",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "bsm-1",
+      "ordinal": 5,
+      "sha256": "2a869cdfb163b4e17c0aa0e3f1002df937a340ce3ca6d73d461db3ad3013c463",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "mit-1",
+      "ordinal": 6,
+      "sha256": "5d2cd15bfce5f7d867c514569630f0eadfca228170719293ea20285c03594d8a",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "rym-1",
+      "ordinal": 7,
+      "sha256": "b1dd5c14045cea951010401c680d3566cbb1b18372bf12bec8d9aa5f969071a8",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "spk-1",
+      "ordinal": 8,
+      "sha256": "8c70b07d35472e0d0d33293fba5d373c5f61017a9b72391d97846ab119e663de",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "lkt-1",
+      "ordinal": 9,
+      "sha256": "2c75fcfd0f3c801c2c5a4b800d2ee59a64e5af30c1c47dc49a473303c9645628",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "axs-1",
+      "ordinal": 10,
+      "sha256": "7952e5bde78743e629831388e0259012aa31ec9bd4786daf6793f3d94f92e59d",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "rns-1",
+      "ordinal": 11,
+      "sha256": "6e62e8a6390837a71ddc75ceb00f4bb830a8359444414b94fc15ff92b44c3c89",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "mld-1",
+      "ordinal": 12,
+      "sha256": "cc998d3bcc718d627d4ed920c080f79cc4e9cb5e621c49599cd5cd6b56d83362",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "ebw-1",
+      "ordinal": 13,
+      "sha256": "7c1aceb67255eb8fd818dd705789d72d6f7386a90068ca379167e454624bee86",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "rej-1",
+      "ordinal": 14,
+      "sha256": "3ed37c3a0a1d39976bf9817c5aaad1bc7131923d49d697c8cbd3ad111718ed82",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "hru-1",
+      "ordinal": 15,
+      "sha256": "f6b0ddf60b9b18d58993f612b9c835718f8e5a715f5379ab4c10c6c70f378980",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "toj-1",
+      "ordinal": 16,
+      "sha256": "10fcae2d34c45bb2da2bd318c38807f66bcaae8f004dde7a9957b50ceb8e61d4",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "csp-1",
+      "ordinal": 17,
+      "sha256": "c8befad596d71fa4448a52fc0fa20617bf04a9bce9965a209ae9230111544b60",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "cqv-1",
+      "ordinal": 18,
+      "sha256": "d374a2a2faaff7cae995a2f78efe0cfef5d547461c8f6e871a6d4b27e7949032",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "zqv-1",
+      "ordinal": 19,
+      "sha256": "d9f72018a677bf6ad5cd91e2218ba5fa14f99bd066164fa9ad5d210bfd38620c",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "bjs-1",
+      "ordinal": 20,
+      "sha256": "0cff58a359ee70b0c77e45aa50f8f5a909fcd8994b53f338c16b469fc93c1ccd",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "zcc-1",
+      "ordinal": 21,
+      "sha256": "d68e6d6fedf97cc0cadce84f1c59562860ad29ae97e80fe5f7915dcc215a3e33",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "gpp-1",
+      "ordinal": 22,
+      "sha256": "c15e3a194b6158a3c1ef40ecf93ae8c7de73ac63eac5ce8710df46ec7992c332",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "kuz-1",
+      "ordinal": 23,
+      "sha256": "3b8024c7698e1313b290c376f4fb3f531dea44c555412d62755cb7f4c319365b",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "zrp-1",
+      "ordinal": 24,
+      "sha256": "4c947e912d7f1b5c7c09715ea40c825773a355811ed28417b07f365708cb5c30",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "mdh-1",
+      "ordinal": 25,
+      "sha256": "c37440c8d4bdeb469b74bf4f61ee7af562b04bc69dedf59b2069b3927ac7af40",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "ufw-1",
+      "ordinal": 26,
+      "sha256": "790c95929fe8daae73ec1df68d621eb46e875288465bff8700e93abfea5ae16c",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "zvi-1",
+      "ordinal": 27,
+      "sha256": "22a5fda3548799a01c8e03c6235983c169f814f65850e2b2aae3051452e18300",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "zwl-1",
+      "ordinal": 28,
+      "sha256": "532c2227eaf41784dda4f70e30fb6a307ed16a6bb26a5fff1977aa01fa748c26",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "whi-1",
+      "ordinal": 29,
+      "sha256": "e8fcd65987299180e1181f5e4dc91472a5a35cb457cd8d9f6f3af03b7c37b1a9",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "qar-1",
+      "ordinal": 30,
+      "sha256": "001e428d4d7e82b4efa6e8a32ff76bacdf04d0f1424ebb6f225869e83c04f984",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "vij-1",
+      "ordinal": 31,
+      "sha256": "b7580c088748b4061812196786a7e299366d8c5099728b5103ddc17f2e67035c",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "qiz-1",
+      "ordinal": 32,
+      "sha256": "13b49ff10226bf457b9ae8345103af40c9827ec8624406c4cf0f58372af143f9",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "qov-1",
+      "ordinal": 33,
+      "sha256": "0cd83fb80d7e2d25c8b94b8ed33ec00df182228e48c6b857f834bc7251708b95",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "bau-1",
+      "ordinal": 34,
+      "sha256": "6569d27e27a754eb32eb2416e1f1c8b766c689e61f2ebeb813c562b3ff41bf33",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "wda-1",
+      "ordinal": 35,
+      "sha256": "4e0940bc770385a0e371285b1e7cf1fa3b52c273d28790b8ffcc4082b37e283a",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "qkp-1",
+      "ordinal": 36,
+      "sha256": "d889ea9fec0d525d11d72af819556d32fcd5b6bb0668c38aeaadd3a25b7109c3",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "zuj-1",
+      "ordinal": 37,
+      "sha256": "44a52b9884c686b1ca142844fce24a8d69624cba7e555a45e03db46b76fcf7a5",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "lso-1",
+      "ordinal": 38,
+      "sha256": "401cba5a403c67ba8827c1b419f9d1f01491e571544c9629ad84d4069aea517c",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "bwk-2",
+      "ordinal": 39,
+      "sha256": "3052c93c28c6ae4df77c1d8242f39668f8739e18622b63c34c22bd61c9923acc",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "lnj-1",
+      "ordinal": 40,
+      "sha256": "84e17c2e4f5ffe94c20a29d5bbf68b8042f62c46db7e5d64e9734c3fe83b6d6d",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "vbm-1",
+      "ordinal": 41,
+      "sha256": "e56c798e0c71b695eb9136a9e0e6b932915f0a794f585440affe19bb0f3e095b",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "tcp-1",
+      "ordinal": 42,
+      "sha256": "1ba82e18203df54ed41cb4564d2a8c0c399675d19cc65b0b40d6a5f92535c651",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "tcd-1",
+      "ordinal": 43,
+      "sha256": "ac1ba402fc106f4cadb9fd0fb115658326bcaa2b58274f0b5e4f96ca6179cbc9",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "njq-1",
+      "ordinal": 44,
+      "sha256": "843957fa432bf1a46bfff3cb2831c76a241b3a98b341a0fab05d0abbf8b0a4ae",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "wrf-2",
+      "ordinal": 45,
+      "sha256": "0d6b82da2f5a8dea3f4ab93c9df8449f537a53b28b919b0eb480f5d600bd1e2c",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "ejl-1",
+      "ordinal": 46,
+      "sha256": "ae803006e9e0baa0bc4a1e2a25745a28b01c6b7ea24ec5757b3d325b31f561e2",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "xot-1",
+      "ordinal": 47,
+      "sha256": "c2aaa719bca7b401e34b94feebe2d9d97d9bfeb441735148bf7397f800501056",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "taj-1",
+      "ordinal": 48,
+      "sha256": "fb6f9271505b5e89bc6f519b1a0ff931d6c03620891aa46e3d97d377226d2ec5",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "ksk-2",
+      "ordinal": 49,
+      "sha256": "e8e84deeb91e48422d0aff6bc681bc83d9fc7345bc3cec2e6adde791ef2c12d7",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "fxd-1",
+      "ordinal": 50,
+      "sha256": "aec838cf28e394f916914736c24f562f532eb45a3de14a9a720f48d703bf5122",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "les-1",
+      "ordinal": 51,
+      "sha256": "88f86d7f33375f5669807c483d427ece0032c8e727da74c9cc9c6f53283add7f",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "lal-1",
+      "ordinal": 52,
+      "sha256": "1461757830c9ee34a3b9666cb6c218ea94d1ad3b80c020098ee75d222897918a",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "fda-1",
+      "ordinal": 53,
+      "sha256": "10e7d76d43f7eb32f4f05dd97ff8e4f81e59c7b82474caa6412670d8c4f9f880",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "bre-1",
+      "ordinal": 54,
+      "sha256": "e3204a0b7142fe145758731151a809c84a3ff7f89d216cd67966a8209405cf54",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "wyq-1",
+      "ordinal": 55,
+      "sha256": "cd4695fe5615a4df39357e1526c36429d499ee7b8f872aea8e8b09d23381b831",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "dhy-1",
+      "ordinal": 56,
+      "sha256": "bf4ef31c875212efe4a90a3f992088f0bdab533766b4283df9c2d45ded773536",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "xlm-1",
+      "ordinal": 57,
+      "sha256": "f9ab820a0280bf98c2c77c8107750239f63277cbfae6e9d26ee54d6283356358",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "sij-2",
+      "ordinal": 58,
+      "sha256": "a3cf427f83a81baadab3c2528e01c4720661fd4710fc4d74bb3560bf9ce86053",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "kfj-1",
+      "ordinal": 59,
+      "sha256": "d8dbfa018951d328ce5cde248799ae8642b307903cb664f6f05b28eda95ab9c0",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "faf-1",
+      "ordinal": 60,
+      "sha256": "f8eb2b269e473189acdbea8af8c962a3e14babf86f3a353fde8b2c966c097905",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "bzp-1",
+      "ordinal": 61,
+      "sha256": "ea41d059ff9f4b0a7335f54fed92e9bf23c7630c8737ff637b47134192a08093",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "nbm-1",
+      "ordinal": 62,
+      "sha256": "fe70c3c48efef9fe84814ba3c11aa18366b952c4ae29d44facdbccae17346c5f",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "tgs-1",
+      "ordinal": 63,
+      "sha256": "c1a288d5cfbeedbbba226aaedec451d61fdb35a56eaafe4243e5b852ee387df8",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "zyw-1",
+      "ordinal": 64,
+      "sha256": "dc9edddd7ba23ce8fc3dff7bf2dd978a70a155d17b2432d3427bc389d52b15da",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "dhv-1",
+      "ordinal": 65,
+      "sha256": "c5a95aa0f8413fae8966bc4f6159dada39eb62736773783382395c69338d4ef4",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "fzn-1",
+      "ordinal": 66,
+      "sha256": "1e2cd9a25ecf887ec650745934c547a4c5cbc0a4f0acbde069aa2cbb98790cf8",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "abo-1",
+      "ordinal": 67,
+      "sha256": "c9342096cd7797353f097d9e41de750e3bb2153297ea681b9fc5c88ecf0e8e2d",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "abh-1",
+      "ordinal": 68,
+      "sha256": "ae0d18fa11bc91ae56acd0fdd69ec321436412c1028c8fc8cf8e25b290302c5c",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "fpd-1",
+      "ordinal": 69,
+      "sha256": "164c9cd6e125d0b1e65689eaa918c01ace6c4f8fefd0b14007dd36a3e019fc9b",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "apt-1",
+      "ordinal": 70,
+      "sha256": "b949950cc0a84694c1a2a3f8b2fb0af389d1fe4faf3255e163cd3e540978357b",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "pvu-1",
+      "ordinal": 71,
+      "sha256": "54cbdb3678736bcaa8a19d9f257170c370dcc376de1c92932634fd52a842d8b3",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "bjp-1",
+      "ordinal": 72,
+      "sha256": "e1c8e598a7e55ad8251f014e303b81dd3a231defec05f68395d2689275df1ea5",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "fye-1",
+      "ordinal": 73,
+      "sha256": "148bacfeda5d0ed83091b5fbd786d9652a16a81bfd0157a589d62b1e3020db20",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "vgn-1",
+      "ordinal": 74,
+      "sha256": "608e9eb5a2dba8b6eb8b56e5811c7fcda2677182c3a59682c71270d0e268eb00",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "qix-1",
+      "ordinal": 75,
+      "sha256": "e3910d92c3ce1e00c60f2fe142d5301599019ac6284e7918225b1862d5a12354",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "hxo-1",
+      "ordinal": 76,
+      "sha256": "0dbebe0fe0eabbafc9c4763d61e1c6d5bf509e18a444a93fa3573205240d8f7c",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "txn-1",
+      "ordinal": 77,
+      "sha256": "8fab79ccb444829e2594a68cecdea5320d9697b7a7007d36790ac3a9e9b27bd4",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "zkj-2",
+      "ordinal": 78,
+      "sha256": "4185db34325f9b68fb049bd1b42ad7505ef86dd9f4fe792e6dc5698d1fddca5c",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "jdo-1",
+      "ordinal": 79,
+      "sha256": "396474386c5bce57802d46b6b47ed668200cc24833349f7b014fb766dd55ac68",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "hww-1",
+      "ordinal": 80,
+      "sha256": "f748e1471c3af013fd0fb919f955639862ee706e64d19532fe0a50e91f3e25ab",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "ylr-1",
+      "ordinal": 81,
+      "sha256": "b7cab786367432c4e4a032b4fe5341546f8f1107e69579b8941539ed1672f90a",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "ghs-1",
+      "ordinal": 82,
+      "sha256": "20bfd91ea63bce4a3c115dc2a2f0ea67d15a58e5b46ebed720c20dfdf750b585",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "cqf-1",
+      "ordinal": 83,
+      "sha256": "5fb36bd5c4139e0b1590cbb2814e622e817e5df9c0a6bf62e0318ee002fdfd01",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "ijx-1",
+      "ordinal": 84,
+      "sha256": "0d7c754ceb124c9ff243d74a5a9d3afb58f54abf1ebac3b105d81a2874e52863",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "dyv-1",
+      "ordinal": 85,
+      "sha256": "a303e264da476c7154010c4648f6da98f183eb0a9a7aefe408bd36235d583308",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "thk-1",
+      "ordinal": 86,
+      "sha256": "e02d8af16f86a35e1c456a66026363207547369a6e1c63a32b03c7f2816820ca",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "opd-1",
+      "ordinal": 87,
+      "sha256": "0836617b1e68c87e2c10cfaf265fad2b91aff5d4c009297455e79c8d94efaca2",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "ayr-2",
+      "ordinal": 88,
+      "sha256": "044c3e4b6a5dd8ec11ce19554c5a6baeeb77e9109fdfbebfa0278637a35441c9",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "nlc-1",
+      "ordinal": 89,
+      "sha256": "d9de43694d334c4bc3baf1be5c8e06f2e5e274a46925aa2972003da35100ea63",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "gsg-1",
+      "ordinal": 90,
+      "sha256": "e7e6e7252a6855625d2e3969c53496a911b7e0a5fe8b2aa67571b13235ef1ec4",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "jyh-1",
+      "ordinal": 91,
+      "sha256": "91ac9797f13e8fa1bd08224153c2569fe1045434ed57523b3bea1acebb34a217",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "otk-1",
+      "ordinal": 92,
+      "sha256": "aa275ab66aed6118345996c6da86ef5bc59977f880983dd35ca533eb6449bf6f",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "yuh-1",
+      "ordinal": 93,
+      "sha256": "3291b5f19da7a5877281ca90d12f80618a58c02aa9b798f8f3db89e70793a01b",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "bld-1",
+      "ordinal": 94,
+      "sha256": "fa80afdffd6f8eb53b4765d1ab91468c42bf5e2bbe94d7faad0aa95c76723a0e",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "uld-1",
+      "ordinal": 95,
+      "sha256": "0cf94167ca2133496852b1b4e84f887b3be196b7aebc3d26d469b7f79cde2be5",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "vsa-1",
+      "ordinal": 96,
+      "sha256": "46b4ea1652661c46d1e8a8021f05bf76e782b9a7ddaccdec406a0531f7ebbbd5",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "iup-1",
+      "ordinal": 97,
+      "sha256": "958b9b60cc31bdbf503e58fae1b90157509e98506741d4e286cf142e1d4248f2",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "qpr-1",
+      "ordinal": 98,
+      "sha256": "bebf399912f9578223283538957005e5eaf926b5dbc5b9e6039b2e5465c9300e",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "hke-1",
+      "ordinal": 99,
+      "sha256": "9c48b6aaeca58773ff459bc912a827cd76db0e996c915dbb788cd6b8c512e70d",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "sjf-1",
+      "ordinal": 100,
+      "sha256": "06eee5f6f46966c7186bb4fde9078bb4ad3261a2482ada6c19bdeae831b7ad4e",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "twc-1",
+      "ordinal": 101,
+      "sha256": "663b68972af50caa026a48501e846d6a022d772ca82262c93bbe3793941b856f",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "cig-1",
+      "ordinal": 102,
+      "sha256": "d7c21a4603667900b504790de0fe18ba23976d09a5d086af89a62fb893f6d814",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "mem-1",
+      "ordinal": 103,
+      "sha256": "b929e7c69980fcf5c3e2c926af8a3ce0625544ec3a733d73d89e73c852af3ded",
+      "ternary": true
+    },
+    {
+      "module": "universal-declaration",
+      "id": "xtf-1",
+      "ordinal": 104,
+      "sha256": "11841c989bc144ceea21981d7e6f94775f416aa95ceceec61a704c0257ac5381",
+      "ternary": false
+    },
+    {
+      "module": "universal-declaration",
+      "id": "luc-1",
+      "ordinal": 105,
+      "sha256": "ef93deb40ae9d7d943c66a72a9ac2643f7e83a1823b18c64e1cd93a87ba2c6c8",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "eld-1",
+      "ordinal": 1,
+      "sha256": "c9caa52f11fb6eafbe069355683c70771733e53bce7ada6502e7c96c82188b1f",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "mcd-1",
+      "ordinal": 2,
+      "sha256": "2167273e781c3082208634a1d0db628357cc6a8da01dff6306e1f2c7b6bcd990",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "hpm-1",
+      "ordinal": 3,
+      "sha256": "2fb07c14bfa6a7d38c643332e8af319f1f723aa9c6ffa0c4ac44d637428219bc",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "uns-1",
+      "ordinal": 4,
+      "sha256": "d22a011f4969de417e927d827e7ef35c97a8c66bea7d914b8db8a8f12b0218b7",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "jgo-1",
+      "ordinal": 5,
+      "sha256": "27b0f349ac60170eb8da3b30cf830750278a6ed316f2e4118c7101963df67ab6",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "mqp-1",
+      "ordinal": 6,
+      "sha256": "0db00acf2a412fcf6b5cc7358eb772d0e31b1316a87a7139574229d1880f9a7b",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "jqd-1",
+      "ordinal": 7,
+      "sha256": "b3b8baeaf5f788090b328322c6c804aed827f016a855d315b4eeef4f12b6447d",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "kbr-2",
+      "ordinal": 8,
+      "sha256": "2cb68693b6d63fd856df3b79c0bfdf38e959735e1285ef8c91a89373df6ff727",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "sls-1",
+      "ordinal": 9,
+      "sha256": "e609a0c3eb9101086d79ddd34a61ab1741c851d0914aabebbaed52bd6bf6efb7",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "vjv-1",
+      "ordinal": 10,
+      "sha256": "9e425aa44689194a26ce8d400b980db12b00cc6e2092f3a0e098f4ef5f02cc40",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "dok-1",
+      "ordinal": 11,
+      "sha256": "59d2b27bd515390fc95d714b8890d29128caaff7644e162c1eb4e7db64a13b0e",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "ysp-1",
+      "ordinal": 12,
+      "sha256": "7adc63004a4efd686f213d75c9dbe068b0070f13884725d8197af0fb49662e59",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "cez-2",
+      "ordinal": 13,
+      "sha256": "88b87caac1a7578b37cb8b26903e21f02c3f173980bba5bf276399110307bc01",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "fzg-1",
+      "ordinal": 14,
+      "sha256": "0ebc327e11f8c2c865eb003261654bf93762147df91da46a39795730243f5aff",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "ixo-1",
+      "ordinal": 15,
+      "sha256": "8ae092be8744d74264f869e79160552519eab0f6316fe8549b4a0cc0a9224e10",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "izr-1",
+      "ordinal": 16,
+      "sha256": "8e7c700e957544fb1305d948b5414aa37b09eb175cfb2aea026d917a74f13716",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "plp-1",
+      "ordinal": 17,
+      "sha256": "08edf12e0c4957e69c09e9ec4a539cc1f06106fed4a5ac8cc5837e06a7e43490",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "bdd-1",
+      "ordinal": 18,
+      "sha256": "ebd98655c81754b43555cd0bf3311e7df9e7723c5ad1598f9b565cb036dc1c2b",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "cwp-1",
+      "ordinal": 19,
+      "sha256": "d554876bad0a3ec6da01b0060e3da6a01f2716d3f2ffa9ae973b894eeb1edb61",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "mjj-1",
+      "ordinal": 20,
+      "sha256": "23cc5b7e005e58a0f3c9d3f79328820426b7b6a607681c09853da8addc3fc777",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "kte-1",
+      "ordinal": 21,
+      "sha256": "fdbd9cb8067bdb0d16396462dd98ddb43d5ec29e99962f4fcc47eb42c2e3bc66",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "bfv-1",
+      "ordinal": 22,
+      "sha256": "ff953dba00124707408279c42b307c864668ed9a81bde7fc0a8565b21492d5be",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "xpg-1",
+      "ordinal": 23,
+      "sha256": "a7306e89cf4d7cc511885dae8a899b4636d8892d4b69f69888e6727872b18ea4",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "kcq-2",
+      "ordinal": 24,
+      "sha256": "443d3357b32ef8a8566e29c7f749c1073c974bae64b6aefbc3d0f28d19f014ae",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "alm-2",
+      "ordinal": 25,
+      "sha256": "fba7832f6546d756ca78636e085d994260be3c4c5e587340d3e55dbf59c6a962",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "fpl-2",
+      "ordinal": 26,
+      "sha256": "8dabdf4567c78e8940b644c3aa9ed73e4acfda933a24e9e81b157569a746e3a3",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "mic-1",
+      "ordinal": 27,
+      "sha256": "62c354dbeb75989e52ff82d7be1e077c568c13c2b71dec394ec674d5eb7c4ecb",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "wne-1",
+      "ordinal": 28,
+      "sha256": "cbaf23b15e317bcd380a621113c5e76c63877f66db16a9ddec57de41c020f203",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "qfe-1",
+      "ordinal": 29,
+      "sha256": "9ff0671297418ee148141afe9547191290a3d4e76ea29747bb80bde5752c078a",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "dor-1",
+      "ordinal": 30,
+      "sha256": "518c106c20fec83e94f28080f3559a8bafe687f9d8a42be9bcec948fd45670eb",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "fok-1",
+      "ordinal": 31,
+      "sha256": "0fee41768e5590131907504b5ecb511ecbfe1a936f6036bf45d037fa54e59112",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "rlf-1",
+      "ordinal": 32,
+      "sha256": "028f1126761b17820994d48ee6052ba8e704e858333de0dd368e2563027e6cf0",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "adm-1",
+      "ordinal": 33,
+      "sha256": "dffa47ac7fe02c4edb4c794992c51669459d6b4910edf70dbf6d6cd69b7dc1eb",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "hbn-1",
+      "ordinal": 34,
+      "sha256": "0a42c7d2669315daf9f16f0f016b5c3c3e0dbdb54e5fbf808bea7bef38001ac6",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "tab-1",
+      "ordinal": 35,
+      "sha256": "fd6a981498ab359cc67e65863ef6415563584701d2ccb74be804b2788ad9eff7",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "glc-3",
+      "ordinal": 36,
+      "sha256": "c01b6e199e41f34d308d708d257a86a557e176db1201ca92b7cecda29483003e",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "fyf-2",
+      "ordinal": 37,
+      "sha256": "187c85664823b960e256f0961c72aafe93e44f0b7869900c52d2035778638e9d",
+      "ternary": true
+    },
+    {
+      "module": "continuant-mereology",
+      "id": "gzr-1",
+      "ordinal": 38,
+      "sha256": "b3236fd95da9ea3a768c43728081fa36e5fd544fde9bca0686b83ef81bf9c906",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "yvi-1",
+      "ordinal": 1,
+      "sha256": "83fe30d46551050a26dde5df435f0b25a03613a9c95c66644faacf9a08468eb2",
+      "ternary": false
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "wim-1",
+      "ordinal": 2,
+      "sha256": "4d97b31ebe2b101de69d24f17bc911a8fbfde0bc160e6f46fbc3c876f52791b2",
+      "ternary": false
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "hbj-1",
+      "ordinal": 3,
+      "sha256": "6dd669d17bca09ce9de7a108ca5fbb98c1b93f65007e0a48b596b9ace26b9ffe",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "xlu-1",
+      "ordinal": 4,
+      "sha256": "2760e385ead6171f5535b1b0274229c7ee0a83ba6825410cf035a68df73c8045",
+      "ternary": false
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "okr-1",
+      "ordinal": 5,
+      "sha256": "27b37ed1e1651b68b89c459233d14a47a8738d31e90d458d56ca2ea3530bd3bd",
+      "ternary": false
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "kad-1",
+      "ordinal": 6,
+      "sha256": "16fe31287b395a6dbdf21172f2a2f396358044c53f9e503a79e643d393931178",
+      "ternary": false
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "ybr-1",
+      "ordinal": 7,
+      "sha256": "fede08ee3dc23dcb5428b5a69f2ba2ebaa439d4421dfc6ef4a50ff35c9b57e4f",
+      "ternary": false
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "gjl-2",
+      "ordinal": 8,
+      "sha256": "fe026af92416b2a1aac4a9da0ff0a344919eb0f12be80ca2207b48d9e8625721",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "zmr-1",
+      "ordinal": 9,
+      "sha256": "90daaddd7f8166ff28800704be51a83695687394db146f170f569ec901092937",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "csk-1",
+      "ordinal": 10,
+      "sha256": "a6e8a140b2d11949e835442c8b4192e65e3fdfa8f007a6ffeada30ef67a88ac9",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "ees-1",
+      "ordinal": 11,
+      "sha256": "4a9294dbcbaa672f11dca2ff9a875b273b723f803d51b4e4bddd8b44452891b2",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "yhc-1",
+      "ordinal": 12,
+      "sha256": "41bf8f619b3167d70bd00c71d072a19796a694c0a63194e5855c366162b78be1",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "aff-1",
+      "ordinal": 13,
+      "sha256": "09eb9ded5166c94030d1b466dc71f01b6a1d2d935ed97b151b7fb2c63fbeb072",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "cmy-2",
+      "ordinal": 14,
+      "sha256": "df7b93ded59e9f85e6a0997c03e544c3a2d9d376b85075cab415cafdb2d5d2ac",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "hdk-1",
+      "ordinal": 15,
+      "sha256": "22416b6f22bb67302bebdb9f1ab7919332c126e237afb16b1888789e16541c46",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "myl-1",
+      "ordinal": 16,
+      "sha256": "20f3ac58507d221d8550d77d8e5dd1665768fc24177cd469aa1e54481a10f551",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "ccz-1",
+      "ordinal": 17,
+      "sha256": "4581f9814b2a283c74cabc4314fba691029b21dc1d6f0a5bba384bc1e9ed5f9b",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "ptm-1",
+      "ordinal": 18,
+      "sha256": "0cc3837c9e94ad45ad01762cda61d93bb5ff16efe5c98b84ea263b8ced087a38",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "esh-2",
+      "ordinal": 19,
+      "sha256": "660d260608bb2185768229dc8188ebfd60d96100b632d18726ed7ef5dfccc4dc",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "hpc-1",
+      "ordinal": 20,
+      "sha256": "8e01da8ef4bb8153f656a9c75874b687f9d5709b70fbc8684aac6de643b0447e",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "qsp-1",
+      "ordinal": 21,
+      "sha256": "61f51b85d662d487322fc334b3cae7ba9f7e448b34c28199b02a8d7e1bbf172c",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "eom-2",
+      "ordinal": 22,
+      "sha256": "3e065cd97a90060c90f9f5f96c3af67c56e695ece73e184307b616c0c96184c8",
+      "ternary": true
+    },
+    {
+      "module": "occurrent-mereology",
+      "id": "txf-1",
+      "ordinal": 23,
+      "sha256": "cce51db0b3473bd6980a86d9df5f53a940d5852c2a872cf1fb9551b3a40b01e9",
+      "ternary": true
+    },
+    {
+      "module": "generic-dependence",
+      "id": "zba-1",
+      "ordinal": 1,
+      "sha256": "363643b8590d358c3a95bd889a34fe30dd8473d022ac50e99a70b6c5563b7e85",
+      "ternary": true
+    },
+    {
+      "module": "generic-dependence",
+      "id": "mvp-1",
+      "ordinal": 2,
+      "sha256": "50d6bfc81a8cff5facb9dfe02ea56a3aed7539c1bda051e433d646b09077392f",
+      "ternary": true
+    },
+    {
+      "module": "generic-dependence",
+      "id": "nyz-1",
+      "ordinal": 3,
+      "sha256": "fcacf98ca6f7d91bb864db3eb5076edf91474d7f0d36e39db6dc94bdf1809d95",
+      "ternary": true
+    },
+    {
+      "module": "generic-dependence",
+      "id": "ibk-1",
+      "ordinal": 4,
+      "sha256": "d375bf74d34672be6d4d1d36650c662114a4fe9362aac63cb5d59d184efbd5eb",
+      "ternary": true
+    },
+    {
+      "module": "generic-dependence",
+      "id": "otx-1",
+      "ordinal": 5,
+      "sha256": "2439b616f4d9585bb8241a5b854a2924e0fd91ebb49c84991f3ed11d427fc658",
+      "ternary": true
+    },
+    {
+      "module": "generic-dependence",
+      "id": "rog-1",
+      "ordinal": 6,
+      "sha256": "c4d42551583b1115af1f4b5943456b8b8d68b745136b10313dce03e61196bd86",
+      "ternary": true
+    },
+    {
+      "module": "generic-dependence",
+      "id": "ekp-1",
+      "ordinal": 7,
+      "sha256": "e253874576062447c27f2278ccbcba108ebfeeb8e98693fb35b97e85b9f3697c",
+      "ternary": true
+    },
+    {
+      "module": "generic-dependence",
+      "id": "cik-1",
+      "ordinal": 8,
+      "sha256": "88da3fc88ebde64faab76bd3ab322f2356d0a6f3a21d4d800d0ed44340694d0a",
+      "ternary": true
+    },
+    {
+      "module": "generic-dependence",
+      "id": "fmm-1",
+      "ordinal": 9,
+      "sha256": "62601cbcbd3919ed2b49356c8d50669b6ec699ef267871da66910030a9abdc82",
+      "ternary": true
+    },
+    {
+      "module": "specific-dependency",
+      "id": "dzz-1",
+      "ordinal": 1,
+      "sha256": "1fd4b0a7f6ac2a4671ce41def1a8b9d5b18db0effe701e6cd4bfc72f2dec3200",
+      "ternary": false
+    },
+    {
+      "module": "specific-dependency",
+      "id": "pvk-1",
+      "ordinal": 2,
+      "sha256": "7f05f62e4bd8d4f950a226726333e6847e86e9fff621a48f6d6537690c174008",
+      "ternary": false
+    },
+    {
+      "module": "specific-dependency",
+      "id": "tla-1",
+      "ordinal": 3,
+      "sha256": "9d021dee2da894269d64624f582c056fb189e160746a4d5f7798cf191b175dae",
+      "ternary": true
+    },
+    {
+      "module": "specific-dependency",
+      "id": "yct-1",
+      "ordinal": 4,
+      "sha256": "77d68728d709bce68f317651cbe23be54504983bdf8540e99943ec4c15ff837f",
+      "ternary": false
+    },
+    {
+      "module": "specific-dependency",
+      "id": "grx-1",
+      "ordinal": 5,
+      "sha256": "8056350754f5549afe186d43ab7220641791ab3c6db62c62fdb31e928483c3f8",
+      "ternary": true
+    },
+    {
+      "module": "specific-dependency",
+      "id": "hnl-1",
+      "ordinal": 6,
+      "sha256": "bd426e0f067edd9ad54318344b9b6dbe28a34daeb9185f434e23fbaaf8f144e0",
+      "ternary": true
+    },
+    {
+      "module": "specific-dependency",
+      "id": "oot-1",
+      "ordinal": 7,
+      "sha256": "c3f95900ef0a1239475cc74662a3866e0a0ba642b0f83fd6d12234539f9fdfd8",
+      "ternary": true
+    },
+    {
+      "module": "specific-dependency",
+      "id": "bks-2",
+      "ordinal": 8,
+      "sha256": "76605ff5644a7be8996b54707a2f73a97c8b75b75c27d4cc1f709e638707285e",
+      "ternary": true
+    },
+    {
+      "module": "specific-dependency",
+      "id": "myu-1",
+      "ordinal": 9,
+      "sha256": "0799b68fcfb52006a96a9f6b344b3aab2a0c2c8d5bb232567d46bb916c9c20ce",
+      "ternary": false
+    },
+    {
+      "module": "specific-dependency",
+      "id": "nfe-1",
+      "ordinal": 10,
+      "sha256": "7ad14f623ec250bb5233f7357a8415fb1005cd6512477a6b71ec68615822f040",
+      "ternary": true
+    },
+    {
+      "module": "specific-dependency",
+      "id": "vhg-1",
+      "ordinal": 11,
+      "sha256": "a42c4ea0e96af4c1325e64138d9d7cc3814cabbe99df5ccf9c126e1498c910ba",
+      "ternary": false
+    },
+    {
+      "module": "specific-dependency",
+      "id": "cfs-1",
+      "ordinal": 12,
+      "sha256": "c8a6d1af457adae89a41367d0bd24ede14144002fb464d87c083ad05b29dcd8d",
+      "ternary": true
+    },
+    {
+      "module": "specific-dependency",
+      "id": "iyu-1",
+      "ordinal": 13,
+      "sha256": "06053a85d541f4a0e659f48e27015e09be7924160132e2060437f66278db2e37",
+      "ternary": false
+    },
+    {
+      "module": "specific-dependency",
+      "id": "dbp-4",
+      "ordinal": 14,
+      "sha256": "fbf0608c432eedcd279337b625f911fa4c41e71aaa542a772e15fe948a835e6f",
+      "ternary": true
+    },
+    {
+      "module": "specific-dependency",
+      "id": "tht-1",
+      "ordinal": 15,
+      "sha256": "8b259aae313925bb3921f25c4f504037a5d4b4a4da387d7d26890e591d45f37e",
+      "ternary": true
+    },
+    {
+      "module": "specific-dependency",
+      "id": "akq-1",
+      "ordinal": 16,
+      "sha256": "0d24e3941d94b78ec8e10c0be4b1a767ff32dfe3a2621d0bf29f06bbf5ea7879",
+      "ternary": true
+    },
+    {
+      "module": "specific-dependency",
+      "id": "uxo-1",
+      "ordinal": 17,
+      "sha256": "db23cf1fba087cddd1e68d46562bfad8b0a5360a48f3a00e5310c9997fd72bb0",
+      "ternary": true
+    },
+    {
+      "module": "specific-dependency",
+      "id": "kkl-1",
+      "ordinal": 18,
+      "sha256": "1bd963dc2b35a3651ca9e8cb8b89bfca1cbc866411ff1103dc4a2efebe76ffc9",
+      "ternary": true
+    },
+    {
+      "module": "specific-dependency",
+      "id": "cgn-1",
+      "ordinal": 19,
+      "sha256": "65fd57a4f5e238576a67abd243043b99439ac31030edd0daa6cd4a2ddd040957",
+      "ternary": true
+    },
+    {
+      "module": "material-entity",
+      "id": "jrm-1",
+      "ordinal": 1,
+      "sha256": "bbc0509f2d819ce0109bd6062bc38b4a224d58348c8e735e0672ae0a60c8ed00",
+      "ternary": true
+    },
+    {
+      "module": "material-entity",
+      "id": "yip-1",
+      "ordinal": 2,
+      "sha256": "7072ac3309f80e390459ec34e838e8d7ed2f352a60b4793df4da75f5bd5135fc",
+      "ternary": true
+    },
+    {
+      "module": "material-entity",
+      "id": "uhs-1",
+      "ordinal": 3,
+      "sha256": "c2ca57e75334d35881679cbc62132e6d84b59ca298044f2e7b79c815430e6cab",
+      "ternary": true
+    },
+    {
+      "module": "material-entity",
+      "id": "dvq-1",
+      "ordinal": 4,
+      "sha256": "38c123abf1450372ac884cdfef686dc84c6a2feb4e30f72e6fe06cbf6bc0da1f",
+      "ternary": true
+    },
+    {
+      "module": "material-entity",
+      "id": "yir-1",
+      "ordinal": 5,
+      "sha256": "e99aaa3ecdf3f66f551650adc90e8ff582416ae8d967285747621d2b11270074",
+      "ternary": true
+    },
+    {
+      "module": "material-entity",
+      "id": "udu-1",
+      "ordinal": 6,
+      "sha256": "9d25fb75b7df687f8bf494c970e4f30eeeb527aeecc38b11d453c0e996955df3",
+      "ternary": true
+    },
+    {
+      "module": "material-entity",
+      "id": "ilw-1",
+      "ordinal": 7,
+      "sha256": "d8fa0945c38263f763ecb88f10c0bd74087a69ee1db9864257fd2e1ef42e3a56",
+      "ternary": true
+    },
+    {
+      "module": "material-entity",
+      "id": "ibd-1",
+      "ordinal": 8,
+      "sha256": "b4ea2cc8d336196475c748610e7985123d73427f2dcb795f200d768dd1b900fa",
+      "ternary": true
+    },
+    {
+      "module": "material-entity",
+      "id": "fsy-1",
+      "ordinal": 9,
+      "sha256": "99620b1af03d7ef4ba3e77576e2fea9b074e17c1ab1b060e80c836f23fc5ec3d",
+      "ternary": true
+    },
+    {
+      "module": "material-entity",
+      "id": "adm-1",
+      "ordinal": 10,
+      "sha256": "dffa47ac7fe02c4edb4c794992c51669459d6b4910edf70dbf6d6cd69b7dc1eb",
+      "ternary": true
+    },
+    {
+      "module": "material-entity",
+      "id": "evk-1",
+      "ordinal": 11,
+      "sha256": "81d617ecb50d3417d75d57cb6518814d57ae1f5a21ba468c11093935bfd5f77f",
+      "ternary": true
+    },
+    {
+      "module": "history",
+      "id": "abx-1",
+      "ordinal": 1,
+      "sha256": "2f82eed16af4980b346cbfbb51839322832c9ddacf9766efb82a18660840c3a2",
+      "ternary": false
+    },
+    {
+      "module": "history",
+      "id": "zek-1",
+      "ordinal": 2,
+      "sha256": "325ca8b8c2887b08fa2cac4a78800e5b798b0395952c2d37dad97dc6a1d14e3d",
+      "ternary": false
+    },
+    {
+      "module": "history",
+      "id": "woe-1",
+      "ordinal": 3,
+      "sha256": "b7620a8076e43bf761e3765fc583515f6947290895a44d1fa70144e3292f2e42",
+      "ternary": false
+    },
+    {
+      "module": "history",
+      "id": "vvy-1",
+      "ordinal": 4,
+      "sha256": "06cd41178b527802a3527681229ce767666430030e1edf32d74243cc14741869",
+      "ternary": true
+    },
+    {
+      "module": "history",
+      "id": "okt-1",
+      "ordinal": 5,
+      "sha256": "c3ae5ff6b2756b349906a038c1e81c021e1b6bf4711799b083ec2409764e0937",
+      "ternary": true
+    },
+    {
+      "module": "history",
+      "id": "lga-1",
+      "ordinal": 6,
+      "sha256": "7b0f05668f1c6f6220f7b26492c427c102193a5dfb784d8f71200c1fb7b4551e",
+      "ternary": true
+    },
+    {
+      "module": "history",
+      "id": "uzz-1",
+      "ordinal": 7,
+      "sha256": "54228b6283a2536ee00daa347e8c388c770bdff0b889e846dfa945fa3b74640a",
+      "ternary": true
+    },
+    {
+      "module": "history",
+      "id": "rph-1",
+      "ordinal": 8,
+      "sha256": "6bb0dc2676c547a390bab194a8a35f67b275ba2f2f163110315f4414adbe9450",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "uys-1",
+      "ordinal": 1,
+      "sha256": "a3bde157a6707d1b7d2bee14b5da6d42c84413d68fb4f0b32256b51d6c6c7b53",
+      "ternary": false
+    },
+    {
+      "module": "spatial",
+      "id": "kaw-1",
+      "ordinal": 2,
+      "sha256": "5539556e120aa373f0df63cf096f07fd8c8f78d7e9e392bf6afe35a65a5b87d3",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "jil-1",
+      "ordinal": 3,
+      "sha256": "04bf36af0f77a8a1be96723145b59c6951399c55282680f93fd256d6718aaa23",
+      "ternary": false
+    },
+    {
+      "module": "spatial",
+      "id": "dxv-1",
+      "ordinal": 4,
+      "sha256": "ad3519834010c64dda0d9c69b7593a4f99aac1e9776d0dfa000b89328cf3d26c",
+      "ternary": false
+    },
+    {
+      "module": "spatial",
+      "id": "put-1",
+      "ordinal": 5,
+      "sha256": "f134745342cec2dd61cfd0f676445399f2517077ce175203683803abf1c2bb2b",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "evu-1",
+      "ordinal": 6,
+      "sha256": "1c7981df4a1318d81f5acc25dae747e8e1c87526045cb2b2354141325c2b89c4",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "wty-1",
+      "ordinal": 7,
+      "sha256": "dfaf2fe070bd5667efcbfe7bf2e6f87d7268a2c4aa32b07fad7d970c9d2f8fa4",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "zls-1",
+      "ordinal": 8,
+      "sha256": "8f5628100f475496835b89b25636bc91f565db376f25d9b7ad46fdef32f28709",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "csx-1",
+      "ordinal": 9,
+      "sha256": "b4ea51126d02dcd026e80c1d27b958c94dfc5959a11a3402ea982b3cef6c179a",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "mud-1",
+      "ordinal": 10,
+      "sha256": "cef38f765de2790131089f194494a89f42414cac3301445e894723d33742b595",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "ivt-1",
+      "ordinal": 11,
+      "sha256": "1e5acded74bab3671c4b80b6fe174da5bf3b1e4afbdd52c5e9d133e8bb2b4042",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "ets-1",
+      "ordinal": 12,
+      "sha256": "3e22097e1266ac6f616593b1b5a258f569629e438d2e0f2d0d47e8629b4b31aa",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "wte-1",
+      "ordinal": 13,
+      "sha256": "cd8a242bce447fa1e45d9d2bd4e07d02d9d20cdfb63e82fb82f955ce4644b0cb",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "czc-2",
+      "ordinal": 14,
+      "sha256": "5b4d874998b3e24257014f4c37e22b2777d29673c216fc48f47c0e62a6c16c6e",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "xcx-1",
+      "ordinal": 15,
+      "sha256": "a5e20015c01b44f7a0ae44cac0ea0f2588d417bb188a108c855b031a9913350a",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "mlb-2",
+      "ordinal": 16,
+      "sha256": "4e4f69c6f63e93706893f74796c81c9742e7d7af2dac6984e828dbaca05fa539",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "hpz-1",
+      "ordinal": 17,
+      "sha256": "c00598d948945082a7a1f40cafd00d4135e8beb8d3aa1adb121727317a21823b",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "uas-1",
+      "ordinal": 18,
+      "sha256": "c206fd271d9b6df4fd1bd56a9342042bac38b07a77aebec3d3c88277213704ef",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "tfw-1",
+      "ordinal": 19,
+      "sha256": "df20978fca211af15babc51a56a277b50834cccecd2b79d5c7d86e41e51911e9",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "lzw-1",
+      "ordinal": 20,
+      "sha256": "192a85ab6fc7994a3f7ce60713990bc885efb052c727bf71f6c06ac1edd80367",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "bao-1",
+      "ordinal": 21,
+      "sha256": "9e6dd20392df7952c22a93599bdfab97c4aa41c806db534b2a35835189fd5fd1",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "wnm-1",
+      "ordinal": 22,
+      "sha256": "39f31b952dd1ca6d77a687afcf8f9f6a0d04b257c92efaf1d82364ed79cb7378",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "scr-1",
+      "ordinal": 23,
+      "sha256": "f34bbe158d093b96cda45b733e844b935ad4cbc0116974fcc620068669a389f1",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "bge-1",
+      "ordinal": 24,
+      "sha256": "a937a7a3d4d79937dd430495332cbb630477ebbdaad5f917a603627cd4c28736",
+      "ternary": true
+    },
+    {
+      "module": "spatial",
+      "id": "grv-1",
+      "ordinal": 25,
+      "sha256": "fe0bebb755537d5d85adbbaac699cec1564d9c41c225d66ec79e6ff0c6334c44",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "wal-1",
+      "ordinal": 1,
+      "sha256": "3c224dad661424a853b6c42cfc591485f57b42616c0953daddbaad34f4d9b71f",
+      "ternary": false
+    },
+    {
+      "module": "temporal-region",
+      "id": "bon-1",
+      "ordinal": 2,
+      "sha256": "048680daadcdc582d0a849c830fb3c1a9061e5c3e8a0be047bf24decccd96bc7",
+      "ternary": false
+    },
+    {
+      "module": "temporal-region",
+      "id": "boo-1",
+      "ordinal": 3,
+      "sha256": "3507bfbf4a55eef62309b676111e1b52fb79f64ac7d185d6cec90bcef4cfa43c",
+      "ternary": false
+    },
+    {
+      "module": "temporal-region",
+      "id": "bal-1",
+      "ordinal": 4,
+      "sha256": "4870337f067ee94284fdb39d4cbaec0d892601bac278579339b489e77d0affbe",
+      "ternary": false
+    },
+    {
+      "module": "temporal-region",
+      "id": "dbc-1",
+      "ordinal": 5,
+      "sha256": "7f152c18bdd34571a763c990201eb729324e7e994f785d074424c81df20d71ea",
+      "ternary": false
+    },
+    {
+      "module": "temporal-region",
+      "id": "njq-1",
+      "ordinal": 6,
+      "sha256": "843957fa432bf1a46bfff3cb2831c76a241b3a98b341a0fab05d0abbf8b0a4ae",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "bvr-1",
+      "ordinal": 7,
+      "sha256": "5ec7c51bcb81791e39c9e4e1c37fe1e41ed3eb9b1aee059789e8eb1343c4416a",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "zdq-1",
+      "ordinal": 8,
+      "sha256": "f9df4f50550955f621c07711caf01e9e57e217351b47f98d66e9784d7fa75e5d",
+      "ternary": false
+    },
+    {
+      "module": "temporal-region",
+      "id": "aqu-1",
+      "ordinal": 9,
+      "sha256": "4ca4f76fdee4c7b9c4f1c1e0469d2173b3fc4d0c996f3de4b0b6eede6f7e45e7",
+      "ternary": false
+    },
+    {
+      "module": "temporal-region",
+      "id": "ogd-1",
+      "ordinal": 10,
+      "sha256": "74ce76267fe61e73a8b3fe1869f3e5d0e458fceb9c29c206a252ff18c5971cee",
+      "ternary": false
+    },
+    {
+      "module": "temporal-region",
+      "id": "fwf-1",
+      "ordinal": 11,
+      "sha256": "9291fa8e3092a2b704f5ced7afee3acdab0516bb2b41dbb266895e2a098e63e6",
+      "ternary": false
+    },
+    {
+      "module": "temporal-region",
+      "id": "aeu-1",
+      "ordinal": 12,
+      "sha256": "21df6e7cd7b5cba2de637a60396d5a0a8a0828e76e3b216b3233886e7fb9c492",
+      "ternary": false
+    },
+    {
+      "module": "temporal-region",
+      "id": "pir-2",
+      "ordinal": 13,
+      "sha256": "2e51011a4d909e6baf0448c22463ba203ce268db5b831d9b9a42189d1c7b0738",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "qaf-1",
+      "ordinal": 14,
+      "sha256": "8b030aa9fb45b39740abaa83828e5d4e199e4af3e6a096804fec4b0b61ce4768",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "bfq-1",
+      "ordinal": 15,
+      "sha256": "527c1772c6e0721e2b965c4e07bc55bc077f489fb55c5a424c19f4a9445bf4de",
+      "ternary": false
+    },
+    {
+      "module": "temporal-region",
+      "id": "nfo-1",
+      "ordinal": 16,
+      "sha256": "d7052b27e28c09d80b4440a0515acd0a007dd6d0ae1828dd54f462321dc088ff",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "mjn-2",
+      "ordinal": 17,
+      "sha256": "2e6012c809dc5b88020c94fa04b1ae430af1a53e0e0766204be88464ebe77dd9",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "jtk-2",
+      "ordinal": 18,
+      "sha256": "fa154ac7d701c0e4c8df3fdc08c418672960d2887912422463f786ac168b1b07",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "mns-1",
+      "ordinal": 19,
+      "sha256": "79a1a26558d1021b3d04cb609efdeac6e8756b6780d001b3bb78bd805bc37f0f",
+      "ternary": false
+    },
+    {
+      "module": "temporal-region",
+      "id": "fwk-2",
+      "ordinal": 20,
+      "sha256": "1d943aa2ba0b705e3b97148c58ab920bfd0b52bdc172452e86f20a81489f9939",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "qqv-1",
+      "ordinal": 21,
+      "sha256": "b57c3f2c1b687e2263d78b3231ca84911c42746315d4bcac0e283f1f7903affe",
+      "ternary": false
+    },
+    {
+      "module": "temporal-region",
+      "id": "daf-1",
+      "ordinal": 22,
+      "sha256": "abf1d9f26a404b8343a4fc983af1aac289895f40db15ed10f8a635d5f3fe8404",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "mvd-1",
+      "ordinal": 23,
+      "sha256": "d450c76ea076a931b3251a6569375d90ae69675e08be9f344476a234fe807c12",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "ruj-1",
+      "ordinal": 24,
+      "sha256": "abbf139ec950111708c0d8fa34e8ce4af6038faeb23bf3581c4116b0a7a7aab1",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "rzv-1",
+      "ordinal": 25,
+      "sha256": "0b766599480a03dffc97bbc2e611fbee079146dcafddb54ac2db5b182aff5724",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "miz-1",
+      "ordinal": 26,
+      "sha256": "a5e889e32eb8f8c08005bafd0c5ad6875465c4036d48356a99f90fcce004a0f6",
+      "ternary": false
+    },
+    {
+      "module": "temporal-region",
+      "id": "jhe-2",
+      "ordinal": 27,
+      "sha256": "f78b03350e0b8472058098fd497ef127458a3d17ecfd3ee908d7f0ed43c211dc",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "mei-2",
+      "ordinal": 28,
+      "sha256": "d65438ac003a5668f98632b3b92ffb543f6bc47f76449e5d9ab33e7d954b5d3a",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "bnt-2",
+      "ordinal": 29,
+      "sha256": "f67c48ac24d3a58a6b2ae5e6c28248c3e00204841f8bca6c37747917b902ef98",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "qnf-1",
+      "ordinal": 30,
+      "sha256": "be095a3d817db1ff714e13ab75cbf63985aa19bed0b5eec48d5d6e1c052c391a",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "hgs-1",
+      "ordinal": 31,
+      "sha256": "0101662f7524930d0a291d981cec1c6af1e2bb52677191eaa8cfd131f2264783",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "nhd-3",
+      "ordinal": 32,
+      "sha256": "f634f8037d846e3a251c3dc841e77aae8fcec5baea14e0e29fcd905b8821bbd4",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "ixz-2",
+      "ordinal": 33,
+      "sha256": "b0062460e649d3bb0a77ef054e3501428c7bf420d41f0ff465b9e8e755b344a4",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "tvx-3",
+      "ordinal": 34,
+      "sha256": "edcc581b689f9d21fdbf30a91977c7ba34f49d9e372d2e577bf732b7da5f6a80",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "suk-1",
+      "ordinal": 35,
+      "sha256": "e9aa759c71f0aa046fd129a4f547880ffbc67d1d58df775b6a1d2e45f6451643",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "eeg-2",
+      "ordinal": 36,
+      "sha256": "b22f136c10611a2b6ef29b39130099562952fff9f272e659aeb15b36178ccf34",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "acg-1",
+      "ordinal": 37,
+      "sha256": "4023d0ef1ad6aaac6d1c584fea0e9856f6ff96c5e7f37826902dfee6aeb7c061",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "qga-1",
+      "ordinal": 38,
+      "sha256": "abe723db0634e68a81aba5580e9f499c2980e4f54a021ec81c15a31f885ddafe",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "owb-1",
+      "ordinal": 39,
+      "sha256": "409f66601a9556180df4771f1c39edf96c7e0116b9ff9d99db487a361c9e5516",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "ekm-1",
+      "ordinal": 40,
+      "sha256": "2aa7c806a51efac08da7778c2a6b625e32c93d84206702be96a6a3312193514f",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "vbw-1",
+      "ordinal": 41,
+      "sha256": "175ae529a1e4855fbf9570871bb123f54a92563cf97bb04c6e4204bc01dd000b",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "zlp-1",
+      "ordinal": 42,
+      "sha256": "159a2f71b234728d65f98a343f518a68dec304978bebd26f90ae8d7d7fd76cc5",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "xkl-1",
+      "ordinal": 43,
+      "sha256": "7a570b981dfff4d3e5262c56a8ca78b7a1de0fdd8755e28fc4d8bac7c39ffc26",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "wsg-2",
+      "ordinal": 44,
+      "sha256": "731d28fa28a30a11c8b451c0fc101ca45e9072498949fc4b21648084e17affc7",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "nui-1",
+      "ordinal": 45,
+      "sha256": "5e840d29aea63adc37840a25a50257860ea9e5a3b937d705633d48aa5df49161",
+      "ternary": true
+    },
+    {
+      "module": "temporal-region",
+      "id": "cop-1",
+      "ordinal": 46,
+      "sha256": "561d08bd25f9562bb03f13a8b5a61b56f981605bc46fa8669ba4e893f0bfb156",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "bmc-1",
+      "ordinal": 1,
+      "sha256": "9abec9343ffd8a049b5c9c66dd8a02ef70b757b4cb4276bd4e93649e5a4f6b26",
+      "ternary": false
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "jqz-1",
+      "ordinal": 2,
+      "sha256": "d6ed787e52bf9afe45a6606e3db5ab2b9ddb01a6258c334111f27b5beff8bbb8",
+      "ternary": false
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "wzd-1",
+      "ordinal": 3,
+      "sha256": "f2d26074889040f19374b7d8a93efbfc1739bbddb656eadcd04b2353d3aeea29",
+      "ternary": false
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "jtq-1",
+      "ordinal": 4,
+      "sha256": "25a4239c17bdd306dbdcf5161392e4930b42b04aad4aeb059375491dae804798",
+      "ternary": false
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "fdb-1",
+      "ordinal": 5,
+      "sha256": "b2ac7fca86fdf89e30842b510fdf8958fcfa795448f2b71d701cedf5f9aa2f10",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "uqt-1",
+      "ordinal": 6,
+      "sha256": "115e5023f768d2a6124fe2d21c270a8a32854356cbf086f40f51a31c3c338ce5",
+      "ternary": false
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "yex-2",
+      "ordinal": 7,
+      "sha256": "d02f02c7276cdbb0d419ebe9cadc5d5c55a4116b9fda3e5c9381fa917ef28781",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "uqb-1",
+      "ordinal": 8,
+      "sha256": "bf164b50984abd1a61d7d1c0756180579c55b7725cb24f1b732a26acb2fca5e1",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "cur-1",
+      "ordinal": 9,
+      "sha256": "6e84bd1582bd4530ebc7345ad397ed1f81703c4f2eadd1437a6414204bd0c565",
+      "ternary": false
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "cvr-2",
+      "ordinal": 10,
+      "sha256": "736973aff521d2c6db39066d71ba9e547e6dda6862be8b3e43fc19f1c9aa545c",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "ocw-1",
+      "ordinal": 11,
+      "sha256": "e8e2f043196137b3dba1f4d620dde2e08e1600a151aa139c4abb7da4745652ad",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "atz-1",
+      "ordinal": 12,
+      "sha256": "9d3946b87b7f58145bf957fe5eab81f44747b32306d5300f518f919bd7eafad7",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "qyy-1",
+      "ordinal": 13,
+      "sha256": "d97a9b24fd4c6f9fa2ab9858beea998100a74773352f0fc2cfcb78308d66c0c8",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "scq-1",
+      "ordinal": 14,
+      "sha256": "6bf2dd43dcbb0066c4b494a9a255888a4f5c58a5bc6dad72a12c6f99d318568b",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "xco-2",
+      "ordinal": 15,
+      "sha256": "3ccfb71c12452091c7552538caefa51b7dfe39d82f52a3f9cda8810c78341ca2",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "blj-1",
+      "ordinal": 16,
+      "sha256": "a179e7df86ab60f9a0863c5e28f39f9eea509404814ab3cca7967306c0fa15a0",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "lyx-2",
+      "ordinal": 17,
+      "sha256": "caa7152abc9b90c1ec234dc0397ef8c4724cc5fe39ecb55c8d31cd9322ff475a",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "geq-1",
+      "ordinal": 18,
+      "sha256": "7f6adba0d06de5825943dc31b166c77149f4bac787c76b06962269b16b9b17ef",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "mdb-1",
+      "ordinal": 19,
+      "sha256": "bdfee191f9ec690bf2fae0cf89bd0e5ef0f8166ca406a86f3b98da5f185d0203",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "vvo-1",
+      "ordinal": 20,
+      "sha256": "9df1b3b9b7f5505b48f24e94f698b5d16f22bacb223c08f496fe295933f15422",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "fzy-1",
+      "ordinal": 21,
+      "sha256": "8dc381891888dc3ad693270523b381c3ae787bdad457800d981cd5eb2b05865b",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "jiv-1",
+      "ordinal": 22,
+      "sha256": "de3a2eeda3937f74252d616abb086d1ad8618da588af71abcd6e17e5a9838064",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "iqe-1",
+      "ordinal": 23,
+      "sha256": "6b0949836689663d93ba89e7264745481367f1ede88bf155a112a0f1ce776487",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "kqv-2",
+      "ordinal": 24,
+      "sha256": "1a12a55909cfc7c9aec4f2a87f74556ecc114d11b0b6468d7af2875925fc0521",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "tao-1",
+      "ordinal": 25,
+      "sha256": "3098e432316238004b536318c947a5cf01a1bc3c7f3040fe6e1622bb15073840",
+      "ternary": true
+    },
+    {
+      "module": "spatiotemporal",
+      "id": "dki-1",
+      "ordinal": 26,
+      "sha256": "39f01d0fd32d9386bfcf32fc39ba53ec4b18ca97a8ca62e4ea688948d5fc017c",
+      "ternary": true
+    },
+    {
+      "module": "participation",
+      "id": "xjr-1",
+      "ordinal": 1,
+      "sha256": "89faa700ed58f03b379128d3b888c96cc81c1a47da8f6d7e66295489fd58a082",
+      "ternary": true
+    },
+    {
+      "module": "participation",
+      "id": "trl-1",
+      "ordinal": 2,
+      "sha256": "7493b2232decc2b689bc66650740db5ea49f23a5ef74123d513816a900cdc20d",
+      "ternary": true
+    },
+    {
+      "module": "participation",
+      "id": "yjm-1",
+      "ordinal": 3,
+      "sha256": "81da066c7f1446782f35956dcd93f800430a317797dcdce5adb19a584c9436ec",
+      "ternary": true
+    },
+    {
+      "module": "participation",
+      "id": "kxe-1",
+      "ordinal": 4,
+      "sha256": "c41240aa21bfd2032c6b2003c6cbe5b0586f44c27ee5ef0221ff0774931a1201",
+      "ternary": true
+    },
+    {
+      "module": "participation",
+      "id": "ild-2",
+      "ordinal": 5,
+      "sha256": "4078d6e2d90d245de3da9553122074202a7b54a50b44ce298d3e9b9d88429010",
+      "ternary": true
+    },
+    {
+      "module": "participation",
+      "id": "cgn-1",
+      "ordinal": 6,
+      "sha256": "65fd57a4f5e238576a67abd243043b99439ac31030edd0daa6cd4a2ddd040957",
+      "ternary": true
+    },
+    {
+      "module": "participation",
+      "id": "fmm-1",
+      "ordinal": 7,
+      "sha256": "62601cbcbd3919ed2b49356c8d50669b6ec699ef267871da66910030a9abdc82",
+      "ternary": true
+    },
+    {
+      "module": "order",
+      "id": "tib-1",
+      "ordinal": 1,
+      "sha256": "ec40e453eb65d39cc9582f03a0e98a8fbe6e1fe70ce843cdd7667c62f8e4e87e",
+      "ternary": false
+    },
+    {
+      "module": "order",
+      "id": "hew-1",
+      "ordinal": 2,
+      "sha256": "30ef30d81f7ac0389b9d51e6e9d4ff049ebddfe2441bb04d3f31858285b777ad",
+      "ternary": false
+    },
+    {
+      "module": "order",
+      "id": "ctz-1",
+      "ordinal": 3,
+      "sha256": "0f5bf65e20c8b96c35b230b3c64275693f0eca4afca6feaf266c17a8f7477cf3",
+      "ternary": false
+    },
+    {
+      "module": "order",
+      "id": "qqv-1",
+      "ordinal": 4,
+      "sha256": "b57c3f2c1b687e2263d78b3231ca84911c42746315d4bcac0e283f1f7903affe",
+      "ternary": false
+    },
+    {
+      "module": "order",
+      "id": "sen-1",
+      "ordinal": 5,
+      "sha256": "881a17217213bdb97d0c7391c498cc1988f0ac79eb23d15dbde7715445291166",
+      "ternary": true
+    },
+    {
+      "module": "order",
+      "id": "wix-1",
+      "ordinal": 6,
+      "sha256": "eda9edf407ea57e20f99893159a432024f494711e8ff84fe84e3d60f7ff96210",
+      "ternary": false
+    },
+    {
+      "module": "order",
+      "id": "rzv-1",
+      "ordinal": 7,
+      "sha256": "0b766599480a03dffc97bbc2e611fbee079146dcafddb54ac2db5b182aff5724",
+      "ternary": true
+    },
+    {
+      "module": "order",
+      "id": "miz-1",
+      "ordinal": 8,
+      "sha256": "a5e889e32eb8f8c08005bafd0c5ad6875465c4036d48356a99f90fcce004a0f6",
+      "ternary": false
+    },
+    {
+      "module": "order",
+      "id": "aou-1",
+      "ordinal": 9,
+      "sha256": "2f2286e086b1d9ead407c467795755ebd97e07e7c64813739e61c142d9031828",
+      "ternary": false
+    },
+    {
+      "module": "order",
+      "id": "qnf-1",
+      "ordinal": 10,
+      "sha256": "be095a3d817db1ff714e13ab75cbf63985aa19bed0b5eec48d5d6e1c052c391a",
+      "ternary": true
+    },
+    {
+      "module": "order",
+      "id": "suk-1",
+      "ordinal": 11,
+      "sha256": "e9aa759c71f0aa046fd129a4f547880ffbc67d1d58df775b6a1d2e45f6451643",
+      "ternary": true
+    },
+    {
+      "module": "order",
+      "id": "acg-1",
+      "ordinal": 12,
+      "sha256": "4023d0ef1ad6aaac6d1c584fea0e9856f6ff96c5e7f37826902dfee6aeb7c061",
+      "ternary": true
+    },
+    {
+      "module": "order",
+      "id": "qga-1",
+      "ordinal": 13,
+      "sha256": "abe723db0634e68a81aba5580e9f499c2980e4f54a021ec81c15a31f885ddafe",
+      "ternary": true
+    },
+    {
+      "module": "order",
+      "id": "owb-1",
+      "ordinal": 14,
+      "sha256": "409f66601a9556180df4771f1c39edf96c7e0116b9ff9d99db487a361c9e5516",
+      "ternary": true
+    },
+    {
+      "module": "order",
+      "id": "wff-1",
+      "ordinal": 15,
+      "sha256": "8262cf7418f0b0871526aa3361666be82ae0ad84479d48400d5b1e6fe9dc8076",
+      "ternary": false
+    },
+    {
+      "module": "order",
+      "id": "duz-1",
+      "ordinal": 16,
+      "sha256": "20681bcd91f3296ea88e418660b4e6a3067b2794cd03549425076db08b7d9de0",
+      "ternary": true
+    },
+    {
+      "module": "existence-instantiation",
+      "id": "nmq-1",
+      "ordinal": 1,
+      "sha256": "e30b9e62019a3403a34656b7a62b8f2170f7fbf49bd73f78b572a9c7299ed20b",
+      "ternary": false
+    },
+    {
+      "module": "existence-instantiation",
+      "id": "mbf-1",
+      "ordinal": 2,
+      "sha256": "329051f2d4d7b548837e05fb703f3b8a9cbbee1375607b6eadc951cde70519f7",
+      "ternary": true
+    },
+    {
+      "module": "existence-instantiation",
+      "id": "uns-1",
+      "ordinal": 3,
+      "sha256": "d22a011f4969de417e927d827e7ef35c97a8c66bea7d914b8db8a8f12b0218b7",
+      "ternary": true
+    },
+    {
+      "module": "existence-instantiation",
+      "id": "qaf-1",
+      "ordinal": 4,
+      "sha256": "8b030aa9fb45b39740abaa83828e5d4e199e4af3e6a096804fec4b0b61ce4768",
+      "ternary": true
+    },
+    {
+      "module": "existence-instantiation",
+      "id": "oap-1",
+      "ordinal": 5,
+      "sha256": "164592f60077036815c9009f2f8abea6e468634bbbf4d0a5e31c0f8a60fb9a16",
+      "ternary": true
+    },
+    {
+      "module": "existence-instantiation",
+      "id": "lqn-1",
+      "ordinal": 6,
+      "sha256": "8829b88e52b3fb8e7567654e9ef6353c141a20901e1ab2ea00ec296ca9f23832",
+      "ternary": true
+    },
+    {
+      "module": "existence-instantiation",
+      "id": "nis-1",
+      "ordinal": 7,
+      "sha256": "c731d82d9c7ab5b902dc3d2782f05ffd3aa9eefd8025c1161bca82484c9b7a50",
+      "ternary": true
+    },
+    {
+      "module": "existence-instantiation",
+      "id": "zuw-1",
+      "ordinal": 8,
+      "sha256": "d1446aa3eace639cbf0d4759915731b5b5901b9f055a1e0a912470c75c4f5e34",
+      "ternary": true
+    },
+    {
+      "module": "existence-instantiation",
+      "id": "bee-1",
+      "ordinal": 9,
+      "sha256": "dd9897427077aee1aaef18fa55849c03f1dbcd437490661689f51f72cd2b7925",
+      "ternary": true
+    }
+  ],
+  "relations": [
+    {
+      "name": "bearer-of",
+      "arity": 2,
+      "declared_in": [
+        "specific-dependency"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "concretizes",
+      "arity": 3,
+      "declared_in": [
+        "generic-dependence",
+        "participation"
+      ],
+      "applications": 9
+    },
+    {
+      "name": "continuant-part-of",
+      "arity": 3,
+      "declared_in": [
+        "continuant-mereology",
+        "existence-instantiation",
+        "material-entity",
+        "occurrent-mereology",
+        "spatial",
+        "specific-dependency"
+      ],
+      "applications": 56
+    },
+    {
+      "name": "entity",
+      "arity": 1,
+      "declared_in": [
+        "universal-declaration"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "environs",
+      "arity": 2,
+      "declared_in": [
+        "spatial"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "exists-at",
+      "arity": 2,
+      "declared_in": [
+        "continuant-mereology",
+        "existence-instantiation",
+        "generic-dependence",
+        "history",
+        "occurrent-mereology",
+        "participation",
+        "spatial",
+        "spatiotemporal",
+        "specific-dependency",
+        "universal-declaration"
+      ],
+      "applications": 53
+    },
+    {
+      "name": "first-instant-of",
+      "arity": 2,
+      "declared_in": [
+        "temporal-region"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "generically-depends-on",
+      "arity": 3,
+      "declared_in": [
+        "generic-dependence",
+        "material-entity"
+      ],
+      "applications": 5
+    },
+    {
+      "name": "has-continuant-part",
+      "arity": 3,
+      "declared_in": [
+        "continuant-mereology"
+      ],
+      "applications": 11
+    },
+    {
+      "name": "has-first-instant",
+      "arity": 2,
+      "declared_in": [
+        "occurrent-mereology",
+        "order",
+        "specific-dependency",
+        "temporal-region"
+      ],
+      "applications": 29
+    },
+    {
+      "name": "has-history",
+      "arity": 2,
+      "declared_in": [
+        "history"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "has-last-instant",
+      "arity": 2,
+      "declared_in": [
+        "occurrent-mereology",
+        "order",
+        "temporal-region"
+      ],
+      "applications": 28
+    },
+    {
+      "name": "has-material-basis",
+      "arity": 3,
+      "declared_in": [
+        "specific-dependency"
+      ],
+      "applications": 5
+    },
+    {
+      "name": "has-member-part",
+      "arity": 3,
+      "declared_in": [
+        "material-entity"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "has-occurrent-part",
+      "arity": 2,
+      "declared_in": [
+        "occurrent-mereology"
+      ],
+      "applications": 3
+    },
+    {
+      "name": "has-participant",
+      "arity": 3,
+      "declared_in": [
+        "participation"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "has-proper-continuant-part",
+      "arity": 3,
+      "declared_in": [
+        "continuant-mereology"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "has-proper-occurrent-part",
+      "arity": 2,
+      "declared_in": [
+        "occurrent-mereology"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "has-proper-temporal-part",
+      "arity": 2,
+      "declared_in": [
+        "temporal-region"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "has-realization",
+      "arity": 2,
+      "declared_in": [
+        "specific-dependency"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "has-temporal-part",
+      "arity": 2,
+      "declared_in": [
+        "temporal-region"
+      ],
+      "applications": 4
+    },
+    {
+      "name": "history-of",
+      "arity": 2,
+      "declared_in": [
+        "history"
+      ],
+      "applications": 10
+    },
+    {
+      "name": "inheres-in",
+      "arity": 2,
+      "declared_in": [
+        "generic-dependence",
+        "specific-dependency"
+      ],
+      "applications": 6
+    },
+    {
+      "name": "instance-of",
+      "arity": 3,
+      "declared_in": [
+        "continuant-mereology",
+        "existence-instantiation",
+        "generic-dependence",
+        "history",
+        "material-entity",
+        "occurrent-mereology",
+        "order",
+        "participation",
+        "spatial",
+        "spatiotemporal",
+        "specific-dependency",
+        "temporal-region",
+        "universal-declaration"
+      ],
+      "applications": 547
+    },
+    {
+      "name": "is-carrier-of",
+      "arity": 3,
+      "declared_in": [
+        "generic-dependence"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "is-concretized-by",
+      "arity": 3,
+      "declared_in": [
+        "generic-dependence"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "last-instant-of",
+      "arity": 2,
+      "declared_in": [
+        "temporal-region"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "located-in",
+      "arity": 3,
+      "declared_in": [
+        "spatial",
+        "spatiotemporal"
+      ],
+      "applications": 14
+    },
+    {
+      "name": "location-of",
+      "arity": 3,
+      "declared_in": [
+        "spatial"
+      ],
+      "applications": 2
+    },
+    {
+      "name": "material-basis-of",
+      "arity": 3,
+      "declared_in": [
+        "specific-dependency"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "member-part-of",
+      "arity": 3,
+      "declared_in": [
+        "material-entity"
+      ],
+      "applications": 10
+    },
+    {
+      "name": "occupies-spatial-region",
+      "arity": 3,
+      "declared_in": [
+        "continuant-mereology",
+        "spatial",
+        "spatiotemporal"
+      ],
+      "applications": 28
+    },
+    {
+      "name": "occupies-spatiotemporal-region",
+      "arity": 2,
+      "declared_in": [
+        "spatiotemporal"
+      ],
+      "applications": 12
+    },
+    {
+      "name": "occupies-temporal-region",
+      "arity": 2,
+      "declared_in": [
+        "occurrent-mereology",
+        "order",
+        "participation",
+        "spatiotemporal",
+        "specific-dependency"
+      ],
+      "applications": 21
+    },
+    {
+      "name": "occurrent-part-of",
+      "arity": 2,
+      "declared_in": [
+        "generic-dependence",
+        "occurrent-mereology",
+        "order",
+        "participation",
+        "spatial",
+        "spatiotemporal",
+        "temporal-region"
+      ],
+      "applications": 42
+    },
+    {
+      "name": "occurs-in",
+      "arity": 2,
+      "declared_in": [
+        "spatial",
+        "spatiotemporal"
+      ],
+      "applications": 9
+    },
+    {
+      "name": "participates-in",
+      "arity": 3,
+      "declared_in": [
+        "generic-dependence",
+        "history",
+        "participation",
+        "specific-dependency"
+      ],
+      "applications": 16
+    },
+    {
+      "name": "particular",
+      "arity": 1,
+      "declared_in": [
+        "existence-instantiation",
+        "universal-declaration"
+      ],
+      "applications": 7
+    },
+    {
+      "name": "preceded-by",
+      "arity": 2,
+      "declared_in": [
+        "order"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "precedes",
+      "arity": 2,
+      "declared_in": [
+        "order",
+        "temporal-region"
+      ],
+      "applications": 50
+    },
+    {
+      "name": "proper-continuant-part-of",
+      "arity": 3,
+      "declared_in": [
+        "continuant-mereology",
+        "material-entity"
+      ],
+      "applications": 13
+    },
+    {
+      "name": "proper-occurrent-part-of",
+      "arity": 2,
+      "declared_in": [
+        "occurrent-mereology"
+      ],
+      "applications": 3
+    },
+    {
+      "name": "proper-temporal-part-of",
+      "arity": 2,
+      "declared_in": [
+        "occurrent-mereology",
+        "temporal-region"
+      ],
+      "applications": 11
+    },
+    {
+      "name": "realizes",
+      "arity": 2,
+      "declared_in": [
+        "specific-dependency"
+      ],
+      "applications": 4
+    },
+    {
+      "name": "spatially-projects-onto",
+      "arity": 3,
+      "declared_in": [
+        "occurrent-mereology",
+        "spatial",
+        "spatiotemporal"
+      ],
+      "applications": 12
+    },
+    {
+      "name": "specifically-depended-on-by",
+      "arity": 2,
+      "declared_in": [
+        "specific-dependency"
+      ],
+      "applications": 1
+    },
+    {
+      "name": "specifically-depends-on",
+      "arity": 2,
+      "declared_in": [
+        "generic-dependence",
+        "material-entity",
+        "participation",
+        "specific-dependency"
+      ],
+      "applications": 16
+    },
+    {
+      "name": "temporal-part-of",
+      "arity": 2,
+      "declared_in": [
+        "continuant-mereology",
+        "existence-instantiation",
+        "generic-dependence",
+        "material-entity",
+        "occurrent-mereology",
+        "order",
+        "participation",
+        "spatial",
+        "spatiotemporal",
+        "specific-dependency",
+        "temporal-region",
+        "universal-declaration"
+      ],
+      "applications": 86
+    },
+    {
+      "name": "temporally-projects-onto",
+      "arity": 2,
+      "declared_in": [
+        "occurrent-mereology",
+        "order",
+        "spatiotemporal"
+      ],
+      "applications": 12
+    },
+    {
+      "name": "universal",
+      "arity": 1,
+      "declared_in": [
+        "existence-instantiation",
+        "universal-declaration"
+      ],
+      "applications": 40
+    }
+  ]
+}

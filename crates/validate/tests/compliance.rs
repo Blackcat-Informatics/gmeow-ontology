@@ -17,7 +17,7 @@ use gmeow_validate::compliance::{self, GateRun, META, RUNNER_NAMES, assumed_pass
 use gmeow_validate::constitution::{
     Enforcement, Principle, collect_enforcements, collect_principles,
 };
-use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef, TermValue};
+use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef};
 
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -63,12 +63,8 @@ fn parse_report(report: &str) -> Arc<RdfDataset> {
     purrdf::parse_dataset(report.as_bytes(), "text/turtle", None).expect("report is valid Turtle")
 }
 
-fn term_id(ds: &RdfDataset, iri: &str) -> Option<TermId> {
-    ds.term_id_by_value(&TermValue::iri(iri))
-}
-
 fn literal_objects(ds: &RdfDataset, subj: TermId, pred_iri: &str) -> Vec<String> {
-    let Some(pid) = term_id(ds, pred_iri) else {
+    let Some(pid) = ds.term_id_by_iri(pred_iri) else {
         return Vec::new();
     };
     ds.quads_for_pattern(Some(subj), Some(pid), None, GraphMatch::Any)
@@ -79,25 +75,22 @@ fn literal_objects(ds: &RdfDataset, subj: TermId, pred_iri: &str) -> Vec<String>
         .collect()
 }
 
-fn iri_objects(ds: &RdfDataset, subj: TermId, pred_iri: &str) -> Vec<String> {
-    let Some(pid) = term_id(ds, pred_iri) else {
-        return Vec::new();
-    };
-    ds.quads_for_pattern(Some(subj), Some(pid), None, GraphMatch::Any)
-        .filter_map(|q| match ds.resolve(q.o) {
-            TermRef::Iri(iri) => Some(iri.to_string()),
-            _ => None,
-        })
-        .collect()
-}
-
 fn has_triple(ds: &RdfDataset, subj_iri: &str, pred_iri: &str, obj_iri: &str) -> bool {
-    let Some(sid) = term_id(ds, subj_iri) else {
+    let (Some(subject), Some(predicate), Some(object)) = (
+        ds.term_id_by_iri(subj_iri),
+        ds.term_id_by_iri(pred_iri),
+        ds.term_id_by_iri(obj_iri),
+    ) else {
         return false;
     };
-    iri_objects(ds, sid, pred_iri)
-        .iter()
-        .any(|object| object == obj_iri)
+    ds.quads_for_pattern(
+        Some(subject),
+        Some(predicate),
+        Some(object),
+        GraphMatch::Any,
+    )
+    .next()
+    .is_some()
 }
 
 fn principle_result_iri(number: i64) -> String {
@@ -105,7 +98,7 @@ fn principle_result_iri(number: i64) -> String {
 }
 
 fn enforcement_local_names(ds: &RdfDataset) -> BTreeMap<TermId, String> {
-    let pred = term_id(ds, &format!("{META}enforcement"));
+    let pred = ds.term_id_by_iri(&format!("{META}enforcement"));
     let Some(pred) = pred else {
         return BTreeMap::new();
     };
@@ -140,9 +133,12 @@ fn report_is_valid_turtle_covering_every_principle() {
     let ds = parse_report(&report);
     let (principles, _enf) = manifest_projection();
 
-    let type_id =
-        term_id(&ds, "http://www.w3.org/1999/02/22-rdf-syntax-ns#type").expect("rdf:type");
-    let class_id = term_id(&ds, &format!("{META}PrincipleResult")).expect("PrincipleResult");
+    let type_id = ds
+        .term_id_by_iri("http://www.w3.org/1999/02/22-rdf-syntax-ns#type")
+        .expect("rdf:type");
+    let class_id = ds
+        .term_id_by_iri(&format!("{META}PrincipleResult"))
+        .expect("PrincipleResult");
     let count = ds
         .quads_for_pattern(None, Some(type_id), Some(class_id), GraphMatch::Any)
         .count();
@@ -269,7 +265,7 @@ fn prior_gate_evidence_mode_marks_runnable_gates_passed() {
             "runnable enforcement {local} must have errorCount 0"
         );
 
-        let warning_pred = term_id(&ds, &format!("{META}warningCount"));
+        let warning_pred = ds.term_id_by_iri(&format!("{META}warningCount"));
         if let Some(pid) = warning_pred {
             let has_warning = ds
                 .quads_for_pattern(Some(*bn), Some(pid), None, GraphMatch::Any)

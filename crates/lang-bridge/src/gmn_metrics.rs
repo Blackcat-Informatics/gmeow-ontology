@@ -332,17 +332,13 @@ fn measure_source(
     // substitute for the flattened GMN-0 model at this boundary.
     let normalized = model.to_dataset()?;
     let reconstructed = back.to_dataset()?;
-    if purrdf::try_canonicalize(
-        &normalized,
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
-    )?
-    .nquads()
-        != purrdf::try_canonicalize(
-            &reconstructed,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
-        )?
-        .nquads()
-    {
+    if purrdf::try_canonical_digest_view(
+        &*normalized,
+        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+    )? != purrdf::try_canonical_digest_view(
+        &*reconstructed,
+        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+    )? {
         return Ok(Some(measured));
     }
     drop(reconstructed);

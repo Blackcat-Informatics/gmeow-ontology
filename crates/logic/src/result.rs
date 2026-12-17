@@ -42,6 +42,8 @@ pub use native::NativeExecutionEvidence;
 pub(crate) use native::validate_committed_native;
 
 mod provenance_cbor;
+mod publication;
+pub(crate) use publication::AssessmentCommitment;
 
 use std::collections::BTreeSet;
 use std::fmt;
@@ -397,6 +399,24 @@ pub struct PreservationClaim {
     pub unsupported_constructs: BTreeSet<String>,
 }
 
+/// Resolve the construct identifiers carried by native reasoning diagnostics.
+/// Preserve the vocabulary IRI where known and encode an opaque engine label
+/// reversibly in the dedicated construct namespace.
+pub(crate) fn construct_iri(value: &str) -> String {
+    if let Some(local) = value.strip_prefix("owl:") {
+        return purrdf::turtle::rule_iri("http://www.w3.org/2002/07/owl#", local);
+    }
+    if let Some(local) = value.strip_prefix("logic:") {
+        return purrdf::turtle::rule_iri("https://blackcatinformatics.ca/logic/", local);
+    }
+    if (value.starts_with("https://") || value.starts_with("http://") || value.starts_with("urn:"))
+        && purrdf::slice::NamedNode::new(value).is_ok()
+    {
+        return value.to_owned();
+    }
+    purrdf::turtle::rule_iri("https://blackcatinformatics.ca/logic/construct/", value)
+}
+
 impl PreservationClaim {
     /// `{exact}` with no unsupported constructs: passed through no lowering
     /// (SEMANTICS:283).
@@ -453,9 +473,8 @@ impl PreservationClaim {
     /// legalization floor with disclosure. Like [`Self::unsupported`] (the program
     /// was refused and never evaluated, so no answer-preservation polarity applies),
     /// but the refused constructs are NAMED in `unsupported_constructs` so a consumer
-    /// sees exactly what could not be carried (never silently truncated). The single
-    /// place the unsupported-with-disclosure shape is built (One-Path), used by the
-    /// DAG-workflow certifier for the offending cycle members.
+    /// sees exactly what could not be carried. A DAG refusal identifies
+    /// `logic:planFlowEdge` here and carries the cycle members in the payload.
     pub fn unsupported_with<I, S>(constructs: I) -> Self
     where
         I: IntoIterator<Item = S>,
@@ -752,7 +771,7 @@ pub struct ResultProvenance {
     /// Complete retained forward-native evidence when this operation executed a
     /// native closure. No native closure result may omit it; operations without
     /// such an execution carry their existing proof/counterproof evidence.
-    pub native_execution: Option<Box<NativeExecutionEvidence>>,
+    pub native_execution: Option<std::sync::Arc<NativeExecutionEvidence>>,
     /// The declared closure/identity/revision/witness-policy assumptions (sorted).
     pub assumptions: BTreeSet<Assumption>,
 }
@@ -800,6 +819,8 @@ pub enum ResultPayload {
     Marginals(Vec<ProbBinding>),
     /// No answer payload (a pure verdict, an invalid request).
     Empty,
+    /// Cycle members outside the DAG profile, scoped to the evaluated plan.
+    DagCycleWitness(BTreeSet<String>),
 }
 
 // --------------------------------------------------------------------------- //
@@ -807,7 +828,7 @@ pub enum ResultPayload {
 // --------------------------------------------------------------------------- //
 
 /// The typed `logic:ReasoningResult` — the single shared result model.
-#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
+#[derive(Debug, Clone, serde::Serialize)]
 pub struct ReasoningResult {
     /// Was the request well-formed?
     pub input: InputStatus,
@@ -822,7 +843,7 @@ pub struct ReasoningResult {
     /// The full provenance bundle.
     pub provenance: ResultProvenance,
     /// The surface-specific answer payload.
-    pub payload: ResultPayload,
+    payload: ResultPayload,
     /// The declared row-schema facet: the typed [`ResultShape`](crate::result_shape::ResultShape)
     /// the result's bindings are contracted to. `None` for surfaces with no row
     /// schema (e.g. a pure DL-consistency verdict). This is the DECLARED contract a
@@ -830,9 +851,31 @@ pub struct ReasoningResult {
     /// result's own bindings (that would be a tautology) — against which a consumer
     /// validates the bindings.
     pub row_schema: Option<crate::result_shape::ResultShape>,
+    /// Runtime admission is never inherited from a generic data deserializer.
+    #[serde(skip)]
+    native_authority: std::sync::OnceLock<publication::NativeAuthority>,
+}
+
+impl PartialEq for ReasoningResult {
+    fn eq(&self, other: &Self) -> bool {
+        self.input == other.input
+            && self.evaluation == other.evaluation
+            && self.completeness == other.completeness
+            && self.preservation == other.preservation
+            && self.information == other.information
+            && self.provenance == other.provenance
+            && self.payload == other.payload
+            && self.row_schema == other.row_schema
+    }
 }
 
 impl ReasoningResult {
+    /// Borrow the surface payload without transferring its producer ownership.
+    #[must_use]
+    pub fn payload(&self) -> &ResultPayload {
+        &self.payload
+    }
+
     /// The inferred closure this result carries, or an empty slice when the
     /// payload is not an [`ResultPayload::Inferred`] surface.
     pub fn inferred(&self) -> &[InferredAxiom] {
@@ -879,6 +922,10 @@ impl ReasoningResult {
     /// 2. The preservation polarity set excludes `ValidationOnly`.
     /// 3. [`InformationState::Both`] must carry at least one proof/counterproof or
     ///    contradiction witness justifying the glut (it is never a bare claim).
+    /// 4. A `complete-for-fragment` counterfactual result (a bindings payload) or
+    ///    probabilistic result (a marginals payload) carries its evaluator's own
+    ///    certified fragment; completeness without the fragment that warrants it
+    ///    is refused.
     ///
     /// # Errors
     /// Returns `Err` describing the first violated invariant.
@@ -917,6 +964,21 @@ impl ReasoningResult {
             ));
         }
         self.preservation.validate()?;
+        if let ResultPayload::DagCycleWitness(members) = &self.payload
+            && (members.is_empty()
+                || members.iter().any(|m| m.trim().is_empty())
+                || self.evaluation != EvaluationStatus::Unsupported
+                || self.completeness != CompletenessStatus::Unknown
+                || self.information != InformationState::NotEvaluated
+                || self.preservation
+                    != PreservationClaim::unsupported_with([crate::dag_profile::cycle_construct()]))
+        {
+            return Err(result_err(
+                "DAG cycle witnesses require members and an unsupported planFlowEdge verdict"
+                    .into(),
+            ));
+        }
+        self.validate_certified_fragment()?;
         if self.information == InformationState::Both
             && (self.provenance.proof.is_none() || self.provenance.counterproof.is_none())
             && self.provenance.contradiction_witnesses.is_empty()
@@ -935,6 +997,33 @@ impl ReasoningResult {
             ));
         }
         Ok(())
+    }
+
+    /// The bindings payload is the counterfactual result kind and the marginals
+    /// payload the probabilistic one; each states its completeness relative to
+    /// exactly one certified fragment, which the result must name.
+    fn validate_certified_fragment(&self) -> gmeow_errors::Result<()> {
+        if self.completeness != CompletenessStatus::CompleteForFragment {
+            return Ok(());
+        }
+        let (kind, required) = match &self.payload {
+            ResultPayload::Bindings(_) => ("counterfactual", crate::counterfactual::FRAGMENT),
+            ResultPayload::Marginals(_) => ("probabilistic", crate::probabilistic::FRAGMENT),
+            ResultPayload::Inferred(_)
+            | ResultPayload::DagCycleWitness(_)
+            | ResultPayload::Empty => return Ok(()),
+        };
+        match self.provenance.certified_fragment.as_deref() {
+            Some(fragment) if fragment == required => Ok(()),
+            Some(fragment) => Err(result_err(format!(
+                "ReasoningResult: a complete-for-fragment {kind} result must certify \
+                 {required}, not {fragment}"
+            ))),
+            None => Err(result_err(format!(
+                "ReasoningResult: a complete-for-fragment {kind} result requires its \
+                 certified fragment {required}"
+            ))),
+        }
     }
 
     /// Require the complete evidence of an explicitly selected native closure.
@@ -969,6 +1058,7 @@ impl ReasoningResult {
     /// # Errors
     /// Rejects missing evidence, the wrong payload surface, and uncommitted receipts.
     pub fn validate_native_closure(&self) -> gmeow_errors::Result<()> {
+        self.original_assessment()?;
         self.validate()?;
         if self.provenance.claim != ResultClaim::WorldConsistency {
             return Err(result_err(
@@ -1054,7 +1144,7 @@ impl ReasoningResult {
             .map(ContradictionWitness::from)
             .collect();
         provenance.contradiction_witnesses.sort();
-        provenance.native_execution = Some(Box::new(execution));
+        provenance.native_execution = Some(std::sync::Arc::new(execution));
         preservation.validate()?;
         let result = Self {
             input: InputStatus::Valid,
@@ -1069,8 +1159,10 @@ impl ReasoningResult {
             provenance,
             payload: ResultPayload::Inferred(inferred),
             row_schema: None,
+            native_authority: std::sync::OnceLock::new(),
         };
         result.validate_surface()?;
+        result.issue_original_authority()?;
         Ok(result)
     }
 
@@ -1096,6 +1188,7 @@ impl ReasoningResult {
             provenance,
             payload,
             row_schema: None,
+            native_authority: std::sync::OnceLock::new(),
         };
         debug_assert!(
             result.validate().is_ok(),
@@ -1103,6 +1196,32 @@ impl ReasoningResult {
             result.validate()
         );
         result
+    }
+
+    /// Admit parsed summary fields without panicking on an invalid external
+    /// facade or granting original native producer authority.
+    pub(crate) fn from_summary(
+        input: InputStatus,
+        evaluation: EvaluationStatus,
+        completeness: CompletenessStatus,
+        preservation: PreservationClaim,
+        information: InformationState,
+        provenance: ResultProvenance,
+        payload: ResultPayload,
+    ) -> gmeow_errors::Result<Self> {
+        let result = Self {
+            input,
+            evaluation,
+            completeness,
+            preservation,
+            information,
+            provenance,
+            payload,
+            row_schema: None,
+            native_authority: std::sync::OnceLock::new(),
+        };
+        result.validate()?;
+        Ok(result)
     }
 
     /// Attach the declared row-schema facet — the typed
@@ -1164,8 +1283,10 @@ impl ReasoningResult {
                         .collect()
                 })
                 .collect(),
-            // Inferred / Empty payloads carry no SELECT-style bindings; validate as zero rows.
-            ResultPayload::Inferred(_) | ResultPayload::Empty => vec![],
+            // These payloads carry no SELECT-style bindings.
+            ResultPayload::Inferred(_)
+            | ResultPayload::DagCycleWitness(_)
+            | ResultPayload::Empty => vec![],
         };
 
         schema.validate_bindings(&rows)?;

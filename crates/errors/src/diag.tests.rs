@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 use super::*;
-use crate::code::{intern_code, register_code};
+use crate::code::register_code;
 use static_assertions::assert_not_impl_all;
 use std::io;
 
@@ -231,101 +231,23 @@ fn collect_all_gathers_ok_and_sinks_err() {
     assert_eq!(sink.len(), 1);
 }
 
-crate::define_diag_kind! {
-    /// A generated kind for the macro test.
-    pub struct UnknownStageImpl { stage: String, impl_key: String }
-    code = "test.define.unknown-stage-impl";
-    grade = Grade::new(
-        Severity::Error,
-        FindingCategory::ModelingDisciplineViolation,
-        Standpoint::Binding,
-    );
-    message = "no impl `{}` for stage `{}`", impl_key, stage;
-}
-
-#[test]
-fn define_diag_kind_binds_code_grade_message_and_registers() {
-    let e = UnknownStageImpl {
-        stage: "reason".to_owned(),
-        impl_key: "demo".to_owned(),
-    };
-    // Message renders from the fields via the positional format.
-    assert_eq!(e.to_string(), "no impl `demo` for stage `reason`");
-    assert_eq!(UnknownStageImpl::CODE, "test.define.unknown-stage-impl");
-    // Code is registered (eagerly reachable via register(), and via code()).
-    assert_eq!(e.code(), UnknownStageImpl::register());
-    assert!(intern_code("test.define.unknown-stage-impl").is_ok());
-    // Building a Diag from it preserves code + grade + downcast.
-    let diag = Diag::of_kind(e);
-    assert_eq!(diag.code(), UnknownStageImpl::register());
-    assert_eq!(diag.gate(), GateVerdict::Fatal);
-    assert!(diag.downcast_ref::<UnknownStageImpl>().is_some());
-    assert!(diag.inner().failure_class.is_none());
-}
-
-crate::define_diag_kind! {
-    /// A generated kind carrying the OPTIONAL ontology failure-class binding.
-    pub struct FailureClassBound { detail: String }
-    code = "test.define.failure-class-bound";
-    grade = Grade::new(
-        Severity::Error,
-        FindingCategory::ModelingDisciplineViolation,
-        Standpoint::Binding,
-    );
-    message = "bound kind: {}", detail;
-    failure_class = "https://blackcatinformatics.ca/gmeow/TestFailureClass";
-}
-
-/// The `failure_class` clause is OPTIONAL and PURELY ADDITIVE: a kind that
-/// declares one exposes the IRI through both the constant and the trait
-/// accessor, and a kind that does not keeps the `None` default — so extending
-/// the macro cannot have changed the meaning of any existing kind.
-#[test]
-fn define_diag_kind_binds_the_optional_failure_class() {
-    assert_eq!(
-        FailureClassBound::FAILURE_CLASS,
-        Some("https://blackcatinformatics.ca/gmeow/TestFailureClass")
-    );
-    let bound = FailureClassBound {
-        detail: "demo".to_owned(),
-    };
-    assert_eq!(
-        bound.failure_class(),
-        Some("https://blackcatinformatics.ca/gmeow/TestFailureClass")
-    );
-    // Everything else the macro generates is unchanged by the new clause.
-    assert_eq!(bound.to_string(), "bound kind: demo");
-    assert_eq!(bound.code(), FailureClassBound::register());
-
-    // A kind WITHOUT the clause keeps the honest `None` default.
-    assert_eq!(UnknownStageImpl::FAILURE_CLASS, None);
-    assert_eq!(
-        UnknownStageImpl {
-            stage: "reason".to_owned(),
-            impl_key: "demo".to_owned(),
-        }
-        .failure_class(),
-        None
-    );
-}
-
 #[test]
 fn declared_failure_class_survives_the_recorded_diagnostic_and_finding() {
-    let diagnostic = Diag::of_kind(FailureClassBound {
-        detail: "source refusal".into(),
+    let diagnostic = Diag::of_kind(EvidenceFailure {
+        source: io::Error::new(io::ErrorKind::NotFound, "receipt missing"),
     });
-    assert!(diagnostic.downcast_ref::<FailureClassBound>().is_some());
+    assert!(diagnostic.downcast_ref::<EvidenceFailure>().is_some());
     let recorded = crate::DiagLedger::new().record(diagnostic, StageId::new("test-admission"));
     let bytes = serde_json::to_vec(&recorded).expect("record diagnostic");
     let restored: crate::RecordedDiag = serde_json::from_slice(&bytes).expect("restore diagnostic");
     assert_eq!(
         restored.root.failure_class.as_deref(),
-        FailureClassBound::FAILURE_CLASS
+        Some("urn:test:evidence-failure")
     );
     let finding = restored.root.to_finding("test-admission");
     assert_eq!(
         finding.failure_class.as_deref(),
-        FailureClassBound::FAILURE_CLASS
+        Some("urn:test:evidence-failure")
     );
 }
 

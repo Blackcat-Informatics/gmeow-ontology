@@ -1375,9 +1375,7 @@ fn is_absolute_iri(iri: &str) -> bool {
 
 /// The local name after the last `/` or `#` — a fallback claim word when a
 /// canonical term has no `rdfs:label`.
-fn local_name(iri: &str) -> &str {
-    iri.rsplit(['/', '#']).next().unwrap_or(iri)
-}
+use gmeow_ns::local_name;
 
 /// The registry namespace (up to and including the last `/` or `#`) of an IRI.
 fn namespace_of(iri: &str) -> &str {

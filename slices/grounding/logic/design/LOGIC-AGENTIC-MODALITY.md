@@ -3,6 +3,8 @@
 
 # Agentic modality
 
+[Grounding](../../README.md) · [Logic](../docs.md) · [Relations and sets](../../math/design/MATHEMATICS-NUMBERS-AND-SETS.md) · [Meaning](../../lang/design/LANG-MEANING.md)
+
 This design composes the typed context algebra in [LOGIC-SEMANTICS.md](./LOGIC-SEMANTICS.md)
 with [LOGIC-TELEOLOGY.md](./LOGIC-TELEOLOGY.md) and the finite journals in
 [LOGIC-ENACTMENT.md](./LOGIC-ENACTMENT.md). Its semantic owner is the grounding kernel.
@@ -102,8 +104,16 @@ about a norm violation does not assert an issuer-independent ought.
 
 ## Supplied-data assessment
 
-`gmeow logic evaluate assessment.trig --request urn:example:query` selects one
-request from caller-supplied RDF. For example, `assessment.trig` can contain:
+`gmeow logic evaluate` selects one request from caller-supplied RDF and writes a
+complete binary GTS artifact to standard output. Save the artifact to a `.gts`
+file, then inspect its RDF projection with `gmeow gts fold`:
+
+```sh
+gmeow logic evaluate assessment.trig --request urn:example:query > assessment.gts
+gmeow gts fold assessment.gts
+```
+
+For example, `assessment.trig` can contain:
 
 ```trig
 @prefix logic: <https://blackcatinformatics.ca/logic/> .
@@ -127,12 +137,16 @@ ex:world {
 }
 ```
 
-The command emits an RDF 1.2 N-Quads assessment and proof in `graph/reasoning`,
-with any fragment-refusal findings in `graph/diagnostics`. This input produces
+The GTS artifact carries the RDF 1.2 assessment and proof in `graph/reasoning`,
+with any fragment-refusal findings in `graph/diagnostics`. Its shared contextual
+reader requires the exact request IRI and preserves the nested-context invariant
+that forbids native execution attachments. This input produces
 supported information under `ex:view`; the output does not assert the quoted
 proposition as an unconditional fact. `--max-steps N` bounds formula/context
-evaluation steps. Exhaustion and unsupported syntax return a nonzero exit status;
-an opposed or undetermined semantic result can still be a completed computation.
+evaluation steps. Exhaustion and unsupported syntax still emit the complete
+artifact and return a nonzero exit status; an opposed or undetermined semantic
+result can still be a completed computation. An output write or flush failure
+returns a nonzero exit status.
 
 The repository's [nested contextual example](../examples/contextual-assessment.ttl)
 is a canonical producer input. The producer assigns its statements to
@@ -157,7 +171,7 @@ a finalized, nonempty journal:
 | globally φ | φ at every current or later position |
 
 The classical two-valued restriction follows the formal clauses in
-[De Giacomo and Vardi (2013), section 2](https://www.ijcai.org/Proceedings/13/Papers/132.pdf).
+[Linear Temporal Logic and Linear Dynamic Logic on Finite Traces, §2](https://www.ijcai.org/Proceedings/13/Papers/132.pdf)<!-- cite:a117b8d20f1abd95 -->.
 The independent evidence coordinates and open-prefix treatment below are this
 kernel's declared extension. The general interpretation retains
 independent support and counter-support. Temporal recurrence is evaluated over
@@ -246,6 +260,56 @@ A role cannot be instructed to branch on an event it cannot observe. Unsupported
 or unprojectable interactions produce a typed refusal and a loss record.
 Hohfeldian powers change the normative state only when their declared authority
 and triggering message evidence are present.
+
+### Finite role projection
+
+Project the provider in the [delivery example](../examples/protocol.ttl) with
+
+```sh
+gmeow logic project-protocol slices/grounding/logic/examples/protocol.ttl \
+  http://example.org/protocol/delivery http://example.org/protocol/provider
+```
+
+The input is one RDF 1.2 default graph of named records. A `logic:Plan` lists
+`logic:ProtocolMessage` schemas with `logic:protocolMessage`. It names a
+`gmeow:Goal` through `logic:planGoal` and selects weak or strong success
+through `logic:planSuccessMode`. Each schema retains its `logic:precondition`
+and `logic:capability`. A plan can name one `gmeow:accordingTo` standpoint.
+Absence leaves the standpoint unspecified.
+Each `logic:messageSender` and `logic:messageReceiver` names a
+`logic:ProtocolScope` with the selected `logic:protocolIdentity` and a
+`logic:protocolRole`. The selected fragment binds each role once through
+`logic:protocolAgent`. Each message has two distinct participant roles.
+
+The projection retains a send or receive step for every message involving
+the selected role. `logic:messagePrerequisite` names direct causal predecessors.
+The graph must be acyclic and every retained step must retain all its
+predecessors. A stable order among independent messages adds no causal edge.
+The report lists hidden messages and records the resulting under-approximation.
+
+A `logic:messageMove` names a `logic:AxisMove`. Its `logic:moveAuthority`
+must be the sender scope. Its `logic:moveCommitment` names a
+`gmeow:Commitment` with a distinct committed agent and beneficiary and an
+explicit `gmeow:intentionGoal`. Those agents must occupy the two participant
+roles. The debtor creates, cancels or discharges the commitment. Only the
+creditor can release it. The first move starts at `logic:ApprovalNull`.
+Every subsequent move on the same commitment requires the preceding message
+directly and starts at its resulting position. The native enactment rules
+enforce `logic:ApprovalStateTransitionConstraint`.
+
+An occurrence links to the plan with `logic:instantiatesPlan` and to its
+message with `logic:instantiatesSchema`. Its `gmeow:wasAssociatedWith`
+agent must match the sender. The finite fragment admits one
+occurrence per schema and requires a causally closed observed prefix. The
+example supplies only the offer. The projected plan includes discharge,
+while the observed commitment remains at `logic:ApprovalCreated`.
+
+Missing participants, hidden prerequisites, cycles, unauthorized moves,
+invalid transitions and incomplete observations produce distinct refusal
+reports. Named graphs, statement annotations, unsupported fields and other
+unconsumed records are outside the fragment. Malformed records fail admission.
+This operation evaluates message-level authority only. General delegation,
+branching and nested temporal or deontic policies require separate judgments.
 
 ## Production boundary
 

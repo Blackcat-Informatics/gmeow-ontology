@@ -503,15 +503,16 @@ fn source_optional_text<'de, D: serde::Deserializer<'de>>(
 }
 
 impl TryFrom<SourceLiteralWire> for purrdf_core::RdfLiteral {
-    type Error = String;
+    type Error = crate::Diag;
 
     fn try_from(value: SourceLiteralWire) -> Result<Self, Self::Error> {
         let direction = value
             .direction
             .as_deref()
             .map(|token| {
-                purrdf_core::RdfTextDirection::from_str_token(token)
-                    .ok_or_else(|| format!("invalid literal direction {token:?}"))
+                purrdf_core::RdfTextDirection::from_str_token(token).ok_or_else(|| {
+                    refuse_source_literal(format!("invalid literal direction {token:?}"))
+                })
             })
             .transpose()?;
         let literal = Self {
@@ -539,12 +540,14 @@ impl From<purrdf_core::RdfLiteral> for SourceLiteralWire {
 }
 
 impl TryFrom<SourceAnnotationWire> for SourceAnnotation {
-    type Error = String;
+    type Error = crate::Diag;
 
     fn try_from(value: SourceAnnotationWire) -> Result<Self, Self::Error> {
         Self::new(
-            purrdf_core::BaseIri::parse(&value.subject).map_err(|error| error.to_string())?,
-            purrdf_core::BaseIri::parse(&value.predicate).map_err(|error| error.to_string())?,
+            purrdf_core::BaseIri::parse(&value.subject)
+                .map_err(|error| refuse_source_literal(error.to_string()))?,
+            purrdf_core::BaseIri::parse(&value.predicate)
+                .map_err(|error| refuse_source_literal(error.to_string()))?,
             value.object.try_into()?,
         )
     }
@@ -562,9 +565,10 @@ impl From<SourceAnnotation> for SourceAnnotationWire {
 
 /// Serve the existing text-valued source-annotation admission and wire contract.
 /// Native component messages are presented verbatim at this boundary.
-fn validate_source_literal(literal: &purrdf_core::RdfLiteral) -> Result<(), String> {
+fn validate_source_literal(literal: &purrdf_core::RdfLiteral) -> crate::Result<()> {
     if let Some(datatype) = &literal.datatype {
-        purrdf_core::BaseIri::parse(datatype).map_err(|error| error.to_string())?;
+        purrdf_core::BaseIri::parse(datatype)
+            .map_err(|error| refuse_source_literal(error.to_string()))?;
     }
     purrdf_core::RdfLiteral::validate_components(
         literal
@@ -574,7 +578,21 @@ fn validate_source_literal(literal: &purrdf_core::RdfLiteral) -> Result<(), Stri
         literal.language.as_deref(),
         literal.direction,
     )
-    .map_err(|cause| cause.message().to_owned())
+    .map_err(|cause| refuse_source_literal(cause.message()))
+}
+
+/// The refusal of a source-annotation statement whose IRI, datatype, language tag or
+/// direction the native RDF component rejects. The message is the component's own.
+fn refuse_source_literal(message: impl Into<String>) -> crate::Diag {
+    crate::Diag::new(
+        crate::code::register_code("errors.model.invalid-source-literal"),
+        crate::grade::Grade::new(
+            crate::grade::Severity::Error,
+            FindingCategory::DataShapeViolation,
+            crate::grade::Standpoint::Binding,
+        ),
+        message,
+    )
 }
 
 impl SourceAnnotation {
@@ -586,7 +604,7 @@ impl SourceAnnotation {
         subject: purrdf_core::BaseIri,
         predicate: purrdf_core::BaseIri,
         object: purrdf_core::RdfLiteral,
-    ) -> Result<Self, String> {
+    ) -> crate::Result<Self> {
         validate_source_literal(&object)?;
         Ok(Self {
             subject,

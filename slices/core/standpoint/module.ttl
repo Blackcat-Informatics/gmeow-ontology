@@ -45,7 +45,7 @@ gmeow:StandpointModality
     rdfs:label "Standpoint Modality"@x-gmeow-english ;
     logic:instantiatesFramework logic:ModalFramework ;
     rdfs:subClassOf logic:QualityValue ;
-    skos:definition "The belief value a standpoint assigns a proposition — a closed value vocabulary spanning the Standpoint-Logic □/◊ and the CRMinf belief value (true/false/probable/possible), plus the Frankfurt bullshit modality: gmeow:unequivocal, gmeow:probable, gmeow:conceivable, gmeow:refuted, gmeow:bullshit. Absence of a value is read as unequivocal."@x-gmeow-english ;
+    skos:definition "A summary of how a standpoint holds a proposition. The five explicit values are gmeow:unequivocal, gmeow:probable, gmeow:conceivable, gmeow:refuted and gmeow:bullshit. An absent value leaves modality unspecified."@x-gmeow-english ;
     skos:example "ex:claim gmeow:standpointModality gmeow:refuted ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid conflating it with gmeow:confidence (our certainty about the stance) or with gmeow:accordingTo (whose frame); modality is how settled the standpoint itself holds the claim, an axis orthogonal to those. Never use a refuted value to mark a proposition globally false — refutation is one standpoint's denial, never a winner over the rest (Principle 9)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxCBox ,
@@ -261,7 +261,7 @@ gmeow:standpointModality
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/standpoint> ;
     rdfs:label "standpoint modality"@x-gmeow-english ;
     rdfs:range gmeow:StandpointModality ;
-    skos:definition "The belief value a standpoint assigns the annotated proposition — *how* the standpoint holds it, not merely *that* it holds it. This single axis is at least as expressive as BOTH the Standpoint-Logic modal operators (□_S / ◊_S) AND the CRMinf belief value (true / false / probable / possible): gmeow:unequivocal (□, settled true), gmeow:probable (likely true), gmeow:conceivable (◊, possible), gmeow:refuted (□¬, settled false — the standpoint DENIES the proposition), gmeow:bullshit (indifference to truth — Frankfurt). Optional; ABSENT is read as unequivocal. Orthogonal to gmeow:confidence (our certainty about the standpoint's stance) and gmeow:accordingTo (whose frame). Refutation is what lets GMEOW distinguish a standpoint's explicit denial from its silence — the neutral-stance ambiguity flat models cannot resolve. PROJECTION SURFACE: this five-value axis is now the lossless projection of the six canonical axes (gmeow:standpointPolarity, gmeow:standpointModalForce, gmeow:standpointCredence / gmeow:standpointCredenceLevel, gmeow:standpointAssertoricForce, gmeow:standpointTruthDirectedness, gmeow:standpointSupportStatus); author the axes, not this convenience twin."@x-gmeow-english ;
+    skos:definition "The explicit belief value a standpoint assigns to the annotated proposition. A refutation records a denial within that frame. Silence supplies no modal force. A summary preserves all six independent axes only for an exact declared decomposition."@x-gmeow-english ;
     gmeow:docsConcern gmeow:concernStandpoints ,
         gmeow:concernStatementMetadata ;
     gmeow:graphBoxRole gmeow:boxCBox ,
@@ -825,7 +825,7 @@ DOCTRINE.
   * DL-clean by construction (Principle 3): the standpoint axis is an OWL AnnotationProperty, so the generated OWL downcast stays OWL 2 DL.
   * Factored modality: claim modality is six orthogonal canonical axes — gmeow:Polarity (affirm/deny/suspend) ⟂ gmeow:ModalForce (necessary/actual/possible/counterfactual) ⟂ gmeow:CredenceLevel + numeric gmeow:standpointCredence ⟂ gmeow:AssertoricForce (assert/conjecture/assume/retract) ⟂ gmeow:TruthDirectedness (truth-aimed/indifferent/strategic) ⟂ gmeow:SupportStatus (Belnap supported/opposed/both/neither). The legacy five-value gmeow:StandpointModality is RETAINED as a lossless projection of the axes (each value carries its canonical decomposition via gmeow:decomposesToAxis; absence supplies no legacy value; an axis tuple without an exact declared decomposition has no lossless legacy equivalent). bullshit = truthDirectedness indifferent (not a truth value); refuted = polarity deny (frame-relative, never global-false). The logic: machinery (Standpoint-Logic □/◊, Belnap support) stays central in slices/grounding/logic, referenced here by prose only — no asserted logic: triples.
 
-FORMAL GROUNDING. The facility realises Standpoint Logic (Gómez Álvarez & Rudolph): gmeow:accordingTo is the axiom-level standpoint label (cf. Standpoint-OWL 2 standpointLabel); gmeow:standpointModality unequivocal / conceivable are the □_S / ◊_S operators (gmeow:modalForceNecessary / gmeow:modalForcePossible on the factored axis); gmeow:sharpens is the standpoint ⊆ / precisification relation; gmeow:universalStandpoint is the universal standpoint *. See docs/standpoints.md."""@x-gmeow-english ;
+Standpoint EL interprets sharpening as inclusion of admissible precisifications. See slices/core/standpoint/docs.md for the formal source and the limits of the projections."""@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/standpoint> ;
     rdfs:label "GMEOW Standpoint Module"@x-gmeow-english ;
     skos:definition "The GMEOW Standpoint Module — classes, properties, and individuals of the GMEOW super-vocabulary."@x-gmeow-english ;
@@ -1115,7 +1115,7 @@ gmeow:StandpointTenure logic:subClassOf
 # the condition, and the OWL grounding view projects OWL FunctionalProperty (and friends)
 # from it. Authored here rather than in the logic slice because the fact asserted is a
 # fact about this slice's own term, and a grounding slice never depends on a non-grounding
-# slice (docs/GROUNDING.md, the tier rule): the logic: assertion vocabulary is CONSUMED
+# slice (slices/grounding/README.md, the tier rule): the logic: assertion vocabulary is CONSUMED
 # here (gmeow:sliceDependsOn logic), never owned.
 #   logic:PropertyCharacteristicAssertion — logic:characterizes names the property, logic:characteristicSort its characteristic.
 
@@ -1567,44 +1567,44 @@ gmeow:tenureStandpointFunctionality
 
 gmeow:succeedsClaim
     a logic:ObjectProperty ;
-    logic:domain gmeow:Entity ;
-    logic:range gmeow:Entity ;
+    logic:domain logic:Thing ;
+    logic:range logic:Thing ;
     logic:subPropertyOf gmeow:supersedes ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/standpoint> ;
     rdfs:label "succeeds claim"@x-gmeow-english ;
-    skos:definition "Relates a successor claim-bearing entity to its predecessor when the claimed state changes. The predecessor remains valid during its earlier fact-time interval according to the stated standpoint."@x-gmeow-english ;
+    skos:definition "Relates a successor claim to its predecessor when the claimed state changes. The predecessor remains valid during its earlier fact-time interval according to the stated standpoint."@x-gmeow-english ;
     gmeow:howToUse "Annotate the relation with accordingTo and validFrom for its effective time; retain separate fact-time intervals on the claims or name usages."@x-gmeow-english ;
-    gmeow:useWhen "Relates a successor claim-bearing entity to its predecessor when the claimed state changes. The predecessor remains valid during its earlier fact-time interval according to the stated standpoint."@x-gmeow-english ;
+    gmeow:useWhen "Relates a successor claim to its predecessor when the claimed state changes. The predecessor remains valid during its earlier fact-time interval according to the stated standpoint."@x-gmeow-english ;
     gmeow:avoidWhen "Do not infer global truth, deletion, a preferred claim or a change in another standpoint. A succession asserted by another party is that party's claim about the target: it does not end the target's liveness for a reader, and no constraint reads it as the holder revising its own record."@x-gmeow-english ;
-    skos:scopeNote "The effective time of a lifecycle relation is distinct from the fact-time interval of the proposition. Display suppression is a projection policy, not a global truth judgment."@x-gmeow-english ;
+    skos:scopeNote "The universal logic:Thing bound accepts claim tokens, claim-bearing records and RDF reifiers without converting one into another or inferring gmeow:Entity. The effective time of a lifecycle relation is distinct from the fact-time interval of the proposition. Display suppression is a projection policy, not a global truth judgment."@x-gmeow-english ;
     skos:example "ex:janet gmeow:succeedsClaim ex:bob ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 gmeow:correctsClaim
     a logic:ObjectProperty ;
-    logic:domain gmeow:Entity ;
-    logic:range gmeow:Entity ;
+    logic:domain logic:Thing ;
+    logic:range logic:Thing ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/standpoint> ;
     rdfs:label "corrects claim"@x-gmeow-english ;
-    skos:definition "Relates a correcting claim-bearing entity to a claim that the correcting standpoint states is wrong, including its purported earlier validity. A correction is a statement by that standpoint and nothing more: the corrected claim is retained unchanged, is not superseded, is not suppressed from display, and is not made false in any other standpoint."@x-gmeow-english ;
+    skos:definition "Relates a correcting claim to a claim that the correcting standpoint states is wrong, including its purported earlier validity. A correction is a statement by that standpoint and nothing more: the corrected claim is retained unchanged, is not superseded, is not suppressed from display, and is not made false in any other standpoint."@x-gmeow-english ;
     gmeow:howToUse "Annotate the relation with accordingTo for the standpoint that makes the correction and with validFrom for when the correction took effect. Leave the corrected claim as it stands: do not set gmeow:displayable false on it and do not assert gmeow:supersedes because of the correction. Which of the two claims a reader is shown is decided at projection, not in the data."@x-gmeow-english ;
     gmeow:useWhen "Use when a standpoint states, on a codified basis such as a checked record or a rule that decides between the two claims, that another claim is wrong and states its own claim against it. When two parties simply disagree and nothing is corrected, record a gmeow:ClaimEvaluation that gmeow:evaluates the claim instead."@x-gmeow-english ;
     gmeow:avoidWhen "Do not infer global truth, deletion, a preferred claim, a supersession or a change in another standpoint. Avoid it for a claimed state that changed (use gmeow:succeedsClaim) and for a standpoint withdrawing its own claim (use gmeow:retractsClaim)."@x-gmeow-english ;
-    skos:scopeNote "The effective time of a lifecycle relation is distinct from the fact-time interval of the proposition. A correction is not a display instruction: whether a reader is shown the corrected claim is reader policy applied at projection."@x-gmeow-english ;
+    skos:scopeNote "The universal logic:Thing bound accepts claim tokens, claim-bearing records and RDF reifiers without converting one into another or inferring gmeow:Entity. The effective time of a lifecycle relation is distinct from the fact-time interval of the proposition. A correction is not a display instruction: whether a reader is shown the corrected claim is reader policy applied at projection."@x-gmeow-english ;
     skos:example "ex:correction gmeow:correctsClaim ex:mistakenName ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 gmeow:retractsClaim
     a logic:ObjectProperty ;
     logic:domain gmeow:Activity ;
-    logic:range gmeow:Entity ;
+    logic:range logic:Thing ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/standpoint> ;
     rdfs:label "retracts claim"@x-gmeow-english ;
-    skos:definition "Relates a withdrawal activity to the claim-bearing entity it withdraws in a stated standpoint. This relation is the canonical lifecycle encoding; a speech-act force alone performs no withdrawal."@x-gmeow-english ;
+    skos:definition "Relates a withdrawal activity to the claim it withdraws in a stated standpoint. This relation is the canonical lifecycle encoding; a speech-act force alone performs no withdrawal."@x-gmeow-english ;
     gmeow:howToUse "Type the subject Activity, name its actor with wasAssociatedWith, and annotate the relation with accordingTo and validFrom. Retraction suppresses retained history for ordinary revision; erasure requires separate authorization."@x-gmeow-english ;
-    gmeow:useWhen "Relates a withdrawal activity to the claim-bearing entity it withdraws in a stated standpoint. This relation is the canonical lifecycle encoding; a speech-act force alone performs no withdrawal."@x-gmeow-english ;
+    gmeow:useWhen "Relates a withdrawal activity to the claim it withdraws in a stated standpoint. This relation is the canonical lifecycle encoding; a speech-act force alone performs no withdrawal."@x-gmeow-english ;
     gmeow:avoidWhen "Do not infer global truth, deletion, a preferred claim or a change in another standpoint. Only the claim's own holder withdraws it: a retraction by an activity associated with another party is that party's statement about the claim and does not end its liveness or prompt its suppression."@x-gmeow-english ;
-    skos:scopeNote "The effective time of a lifecycle relation is distinct from the fact-time interval of the proposition. Display suppression is a projection policy, not a global truth judgment."@x-gmeow-english ;
+    skos:scopeNote "The universal logic:Thing bound accepts claim tokens, claim-bearing records and RDF reifiers without converting one into another or inferring gmeow:Entity. The effective time of a lifecycle relation is distinct from the fact-time interval of the proposition. Display suppression is a projection policy, not a global truth judgment."@x-gmeow-english ;
     skos:example "ex:withdrawal a gmeow:Activity ; gmeow:retractsClaim ex:claim ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 

@@ -6,7 +6,7 @@
 //! The rubric loader and every axis producer read the same way: resolve an IRI to
 //! a term id, then walk `quads_for_pattern`. These helpers centralise that idiom.
 
-use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef, TermValue};
+use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef};
 
 use crate::model::GMEOW;
 
@@ -21,12 +21,6 @@ pub const RDFS_LABEL: &str = "http://www.w3.org/2000/01/rdf-schema#label";
 #[must_use]
 pub fn g(local: &str) -> String {
     format!("{GMEOW}{local}")
-}
-
-/// Resolve an IRI to a term id, if present in the dataset.
-#[must_use]
-pub fn id(ds: &RdfDataset, iri: &str) -> Option<TermId> {
-    ds.term_id_by_value(&TermValue::iri(iri))
 }
 
 /// The single object IRI for `(subject, predicate)`, if any IRI object.
@@ -143,7 +137,9 @@ pub fn has_any_object(ds: &RdfDataset, pred: TermId, object: TermId) -> bool {
 /// Every subject IRI typed `class_iri`, sorted and deduped.
 #[must_use]
 pub fn instances_of(ds: &RdfDataset, class_iri: &str) -> Vec<String> {
-    let (Some(type_id), Some(class_id)) = (id(ds, RDF_TYPE), id(ds, class_iri)) else {
+    let (Some(type_id), Some(class_id)) =
+        (ds.term_id_by_iri(RDF_TYPE), ds.term_id_by_iri(class_iri))
+    else {
         return Vec::new();
     };
     let mut out: Vec<String> = ds
@@ -161,7 +157,7 @@ pub fn instances_of(ds: &RdfDataset, class_iri: &str) -> Vec<String> {
 /// The `rdfs:label` literal of a subject, or the empty string.
 #[must_use]
 pub fn label_of(ds: &RdfDataset, subject: TermId) -> String {
-    id(ds, RDFS_LABEL)
+    ds.term_id_by_iri(RDFS_LABEL)
         .and_then(|p| display_lit(ds, subject, p))
         .unwrap_or_default()
 }

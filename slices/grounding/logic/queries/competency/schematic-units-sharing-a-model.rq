@@ -1,0 +1,9 @@
+# Competency: which distinct units share a model? Every unit built to the model or to any
+# determination of it realizes the model.
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/logic/schematic/>
+
+SELECT DISTINCT ?unit WHERE {
+    ?unit logic:isConcretizationOf/logic:isDeterminationOf* ex:pumpModel .
+}
+ORDER BY ?unit

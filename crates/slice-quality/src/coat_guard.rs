@@ -27,7 +27,7 @@ use std::path::Path;
 use gmeow_validate::distinctiveness::{Collision, collisions, skeleton};
 use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef};
 
-use crate::graph::{self, all_lits, g, id};
+use crate::graph::{self, all_lits, g};
 use crate::score::slice_terms;
 
 /// The `skos:definition` IRI.
@@ -43,7 +43,7 @@ const USAGE_COATS: &[&str] = &["useWhen", "avoidWhen", "howToUse"];
 /// distinguishing definitions are a TBox-term bar, so an A-Box value-vocabulary
 /// individual is never checked here.
 fn is_tbox(ds: &RdfDataset, subject: TermId) -> bool {
-    let Some(type_p) = id(ds, graph::RDF_TYPE) else {
+    let Some(type_p) = ds.term_id_by_iri(graph::RDF_TYPE) else {
         return false;
     };
     ds.quads_for_pattern(Some(subject), Some(type_p), None, GraphMatch::Any)
@@ -90,7 +90,7 @@ pub fn slice_coat_collisions(slice_dir: &Path) -> gmeow_errors::Result<Vec<Strin
     // The TBox subset of the slice's own terms, resolved once.
     let tbox: Vec<(String, TermId)> = terms
         .iter()
-        .filter_map(|iri| id(&ds, iri).map(|sid| (iri.clone(), sid)))
+        .filter_map(|iri| ds.term_id_by_iri(iri).map(|sid| (iri.clone(), sid)))
         .filter(|(_, sid)| is_tbox(&ds, *sid))
         .collect();
 
@@ -99,7 +99,7 @@ pub fn slice_coat_collisions(slice_dir: &Path) -> gmeow_errors::Result<Vec<Strin
     // Usage coats, one predicate at a time (a shared avoidWhen is a distinct kind of
     // near-duplicate from a shared useWhen).
     for local in USAGE_COATS {
-        let Some(pred) = id(&ds, &g(local)) else {
+        let Some(pred) = ds.term_id_by_iri(&g(local)) else {
             continue; // predicate never used in this slice
         };
         for c in collisions(tbox.iter().flat_map(|(iri, sid)| {
@@ -112,7 +112,7 @@ pub fn slice_coat_collisions(slice_dir: &Path) -> gmeow_errors::Result<Vec<Strin
     }
 
     // Definitions: same exact-match skeleton (load-bearing CURIEs kept as content).
-    if let Some(def_p) = id(&ds, SKOS_DEFINITION) {
+    if let Some(def_p) = ds.term_id_by_iri(SKOS_DEFINITION) {
         for c in collisions(tbox.iter().flat_map(|(iri, sid)| {
             all_lits(&ds, *sid, def_p)
                 .into_iter()

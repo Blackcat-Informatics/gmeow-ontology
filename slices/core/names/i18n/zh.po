@@ -484,3 +484,19 @@ msgstr "通用、多文化、包容的命名模型（schema.org / vCard N / GEDC
 msgctxt "https://blackcatinformatics.ca/gmeow/usageInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid gmeow:duringInterval for a relator's own period (use this, matching contacts' relationshipInterval) and avoid deleting a lapsed usage: it stays in the data with its interval closed and takes no display flag from lapsing; set gmeow:displayable false only on a name its holder superseded."
 msgstr "避免对关系体自身的时期使用 gmeow:duringInterval（请使用本属性，与联系人模块的 relationshipInterval 一致），也避免删除已失效的用法：它连同已关闭的区间保留在数据中，不因失效而获得显示标志；仅对其持有者已取代的名称设置 gmeow:displayable false。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/names|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "names"
+msgstr "名称"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/names|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Names Module"
+msgstr "GMEOW 名称模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/names|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The names slice of the GMEOW ontology (core tier): the universal, multi-culture, anti-colonial naming model. A name is never a bare attribute — it is a reified gmeow:Appellation (with typed gmeow:NamePart components) borne co-equally by an entity, and gmeow:NameUsage is the gufo:Relator binding who-is-named, which-appellation, toward-whom, in-what-register, over-what-period. No name is primary (Principle 9): co-equal multilingual/multiscript names, endonym/exonym parity, perspectival usages, and suppression-not-deletion (gmeow:displayable false) for deadnames. Also seeds the open value vocabularies (name-part types, purposes, registers, pronoun sets, honorifics) and the gmeow:Register umbrella. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 names 切片（核心层）：通用、多文化、反殖民的命名模型。名称从来不是简单属性：它是一个具体化的 gmeow:Appellation（带有类型化的 gmeow:NamePart 组件），由实体共同承载；gmeow:NameUsage 是 gufo:Relator，用于绑定谁被命名、使用哪一称谓、面向谁、在何种语域、于何时段。没有任何名称是主要的（原则 9）：多语言与多书写系统的名称共同平等，本名与他称平等，视角化的使用方式，对逝名（deadname）采用抑制而非删除（gmeow:displayable false）。该切片还引入开放值词汇（名称组件类型、用途、语域、代词集、敬称）以及 gmeow:Register 伞形概念。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/names|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Names Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 名称模块——GMEOW 超级词汇表中的类、属性与个体。"

@@ -45,6 +45,7 @@
 //! All identities are content-addressed and the N-Triples are sorted + deduped, so the
 //! corpus is byte-reproducible (no clock, no randomness).
 
+use gmeow_docs_catalog::identity::triple_lit;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
@@ -95,7 +96,7 @@ use gmeow_ns::GMEOW_NS;
 use gmeow_ns::LANG_NS;
 use gmeow_ns::LOGIC_NS;
 /// The OntoLex-Lemon core namespace — the RDF-native terminology structure the vartrans
-/// lowering reuses (`ontolex:LexicalEntry`/`LexicalSense`/`Form`/`writtenRep`/`reference`).
+/// lowering reuses (`ontolex:LexicalEntry`/`LexicalSense`/`Form`/`writtenRep`/`isLexicalizedSenseOf`).
 const ONTOLEX_NS: &str = "http://www.w3.org/ns/lemon/ontolex#";
 /// The OntoLex-Lemon variation-and-translation module namespace — the crossing itself
 /// (`vartrans:Translation`/`translation`/`source`/`target`/`TranslationSet`/`trans`).
@@ -363,10 +364,6 @@ fn triple(subject: &str, predicate: &str, object: &str) -> String {
     format!("<{subject}> <{predicate}> <{object}> .")
 }
 
-fn triple_lit(subject: &str, predicate: &str, literal: &str) -> String {
-    format!("<{subject}> <{predicate}> {} .", nt_literal(literal))
-}
-
 /// Escape a string as an N-Triples quoted literal (UTF-8 passes through verbatim).
 fn nt_literal(value: &str) -> String {
     let mut out = String::with_capacity(value.len() + 2);
@@ -488,7 +485,7 @@ fn render_glossary_table(entries: &[Entry]) -> String {
 /// Render the OntoLex `vartrans:translation` lowering as deterministic N-Triples/Turtle-subset
 /// statements: each reviewed crossing becomes a `vartrans:Translation` relating a source
 /// `ontolex:LexicalSense` (REUSING the carried `lang:Sense` identity, the OntoLex peer) to a
-/// per-crossing target `ontolex:LexicalSense`, both `ontolex:reference`-ing the carried
+/// per-crossing target `ontolex:LexicalSense`, both linked by `ontolex:isLexicalizedSenseOf` to the shared
 /// `lang:LexicalConcept`, and grouped in a per-language `vartrans:TranslationSet`. Sorted +
 /// deduped over full-IRI statements (a valid Turtle subset — no banner, no prefixes), so it
 /// canonicalizes to the exact fanout fold in [`vartrans_fanout_ttl`] and is byte-reproducible
@@ -536,7 +533,7 @@ fn render_vartrans_statements(entries: &[Entry]) -> String {
         ));
         lines.push(triple(
             &src_sense,
-            &iri(ONTOLEX_NS, "reference"),
+            &iri(ONTOLEX_NS, "isLexicalizedSenseOf"),
             &e.concept_iri,
         ));
 
@@ -566,7 +563,7 @@ fn render_vartrans_statements(entries: &[Entry]) -> String {
         ));
         lines.push(triple(
             &tgt_sense,
-            &iri(ONTOLEX_NS, "reference"),
+            &iri(ONTOLEX_NS, "isLexicalizedSenseOf"),
             &e.concept_iri,
         ));
 
@@ -729,12 +726,12 @@ pub struct GlossaryLoweringCorpus {
 
 /// One glossary interop target: its human-readable emission name, its loss-ledger focus key,
 /// whether its artifact is RDF, and the ordered list of constructs it drops (the honest
-/// `lang:unsupportedConstruct` set — enumerated because both targets are lossy).
+/// `logic:unsupportedConstruct` set — enumerated because both targets are lossy).
 struct LoweringTarget {
     name: &'static str,
     ledger_key: &'static str,
     is_rdf: bool,
-    drops: &'static [&'static str],
+    drops: &'static [(&'static str, &'static str)],
 }
 
 /// The two shipped glossary interop lowerings. Every drop is a construct the glossary corpus
@@ -748,10 +745,22 @@ const LOWERING_TARGETS: &[LoweringTarget] = &[
         // vartrans is RDF-native and keeps the sense/concept structure; it still drops the
         // crossing's law-spine and provenance.
         drops: &[
-            "the lang:TranslationUnit crossing's logic:Correspondence law-spine (gmeow:glossaryUnit)",
-            "the crossing's logic:preservationKind judgment",
-            "the gmeow:glossaryPredicate annotation-predicate provenance",
-            "the lang:DeclaredTerminologyHomograph declaration that split the concept",
+            (
+                "https://blackcatinformatics.ca/gmeow/glossaryUnit",
+                "the lang:TranslationUnit crossing's logic:Correspondence law-spine (gmeow:glossaryUnit)",
+            ),
+            (
+                "https://blackcatinformatics.ca/logic/preservationKind",
+                "the crossing's logic:preservationKind judgment",
+            ),
+            (
+                "https://blackcatinformatics.ca/gmeow/glossaryPredicate",
+                "the gmeow:glossaryPredicate annotation-predicate provenance",
+            ),
+            (
+                "https://blackcatinformatics.ca/lang/DeclaredTerminologyHomograph",
+                "the lang:DeclaredTerminologyHomograph declaration that split the concept",
+            ),
         ],
     },
     LoweringTarget {
@@ -761,12 +770,30 @@ const LOWERING_TARGETS: &[LoweringTarget] = &[
         // TBX is a flat concept/langSet/term termbase; it flattens the whole Frege triangle and
         // the term IRI grounding on top of the crossing law-spine and provenance.
         drops: &[
-            "the OntoLex Frege-triangle sense structure (lang:Sense / lang:evokes / lang:LexicalConcept)",
-            "the lang:TranslationUnit crossing's logic:Correspondence law-spine (gmeow:glossaryUnit)",
-            "the crossing's logic:preservationKind judgment",
-            "the gmeow:glossaryPredicate annotation-predicate provenance",
-            "the lang:DeclaredTerminologyHomograph declaration that split the concept",
-            "the gmeow:glossaryTerm IRI grounding (TBX terms are plain strings)",
+            (
+                "https://blackcatinformatics.ca/lang/Sense",
+                "the OntoLex Frege-triangle sense structure (lang:Sense / lang:evokes / lang:LexicalConcept)",
+            ),
+            (
+                "https://blackcatinformatics.ca/gmeow/glossaryUnit",
+                "the lang:TranslationUnit crossing's logic:Correspondence law-spine (gmeow:glossaryUnit)",
+            ),
+            (
+                "https://blackcatinformatics.ca/logic/preservationKind",
+                "the crossing's logic:preservationKind judgment",
+            ),
+            (
+                "https://blackcatinformatics.ca/gmeow/glossaryPredicate",
+                "the gmeow:glossaryPredicate annotation-predicate provenance",
+            ),
+            (
+                "https://blackcatinformatics.ca/lang/DeclaredTerminologyHomograph",
+                "the lang:DeclaredTerminologyHomograph declaration that split the concept",
+            ),
+            (
+                "https://blackcatinformatics.ca/gmeow/glossaryTerm",
+                "the gmeow:glossaryTerm IRI grounding (TBX terms are plain strings)",
+            ),
         ],
     },
 ];
@@ -826,18 +853,27 @@ fn build_lowering_from_entries(entries: &[Entry]) -> GlossaryLoweringCorpus {
             &iri(LOGIC_NS, "preservationKind"),
             &PreservationKind::SoundUnder.iri(),
         ));
-        for drop in target.drops {
+        for (term, note) in target.drops {
+            lines.push(triple(
+                &emission_iri,
+                &iri(LOGIC_NS, "unsupportedConstruct"),
+                term,
+            ));
             lines.push(triple_lit(
                 &emission_iri,
-                &iri(LANG_NS, "unsupportedConstruct"),
-                drop,
+                "http://www.w3.org/2000/01/rdf-schema#comment",
+                note,
             ));
         }
 
         // The honest lossy ledger row + its interned drops (the same overclaim-floored
         // plumbing the sibling `lang:` lowerings use). SoundUnder with a non-empty residue
         // clears assert_no_overclaim.
-        let drops_owned: Vec<String> = target.drops.iter().map(|d| (*d).to_owned()).collect();
+        let drops_owned: Vec<String> = target
+            .drops
+            .iter()
+            .map(|(term, _)| (*term).to_owned())
+            .collect();
         loss.record_projection_drops(
             target.ledger_key,
             PreservationKind::SoundUnder,

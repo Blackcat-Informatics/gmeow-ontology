@@ -486,7 +486,8 @@ fn read_source_annotation(value: &Value) -> Result<SourceAnnotation, DiagnosticC
             direction: optional("direction")?,
         },
     };
-    wire.try_into().map_err(DiagnosticCborError::invalid)
+    wire.try_into()
+        .map_err(|diag: crate::Diag| DiagnosticCborError::invalid(diag.message()))
 }
 
 impl Finding {

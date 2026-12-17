@@ -6,7 +6,7 @@
 //! This crate is the shippable CLI a wheel installs: every subcommand it exposes
 //! runs WITHOUT the repository (the `gmeow` vs `gmeow-dev` razor). It is a single
 //! self-contained, repo-free binary — the canonical `generated/dist/gmeow.gts`
-//! snapshot is [embedded](BUNDLE_GTS) with `include_bytes!`, so every command that
+//! snapshot is embedded in [`BUNDLE_GTS`] with `include_bytes!`, so every command that
 //! defaults to "the bundle" reads those baked-in bytes unless the user passes a
 //! file or `--gts`.
 //!
@@ -21,6 +21,7 @@
 mod commands;
 mod error;
 mod gmn;
+mod output;
 mod passthrough;
 
 pub use gmn::{DecodeFormat, DigestFormat};
@@ -118,12 +119,39 @@ pub struct Cli {
 /// The consumer subcommands.
 ///
 /// This is the top-level clap dispatch enum, constructed exactly once per
-/// process from parsed arguments; the flag-rich `HybridQuery` variant makes it
-/// the largest, but there is no hot path allocating many of these, so the
-/// per-variant size difference is immaterial here.
-#[allow(clippy::large_enum_variant)]
+/// process from parsed arguments. Variants with large argument sets carry a
+/// boxed `Args` struct so the enum stays small.
+///
+/// The derived `augment_subcommands` builds one clap `Command` per variant at
+/// startup, so its frame in an unoptimized build grows with the variant count.
+/// It runs once on the main thread, which has ample stack, and is not reachable
+/// from a recursive or worker path; the lint targets exactly that recursion
+/// hazard.
+#[allow(clippy::large_unopt_stack_frames)]
 #[derive(Debug, Subcommand)]
 pub enum Commands {
+    /// Trace a claim's readings, arguments, measurements and evidence in each graph.
+    Trace {
+        /// Full IRI of the subject to trace.
+        iri: String,
+        /// Read this snapshot instead of the embedded bundle.
+        #[arg(long)]
+        gts: Option<PathBuf>,
+        /// Render text or JSON.
+        #[arg(long, short = 'f', value_enum, default_value_t = OutputFormat::Text)]
+        format: OutputFormat,
+    },
+    /// Repository inspection and conversion commands.
+    #[command(flatten)]
+    Core(CoreCommands),
+    /// Reasoning, domain-pack and conformance commands.
+    #[command(flatten)]
+    Engine(EngineCommands),
+}
+
+/// The inspection, validation and conversion subcommands.
+#[derive(Debug, Subcommand)]
+pub enum CoreCommands {
     /// Print the gmeow package version; `--verbose` adds the full build identity.
     Version {
         /// Also report the source revision and tree state, the purrdf version, the
@@ -176,7 +204,9 @@ pub enum Commands {
         public_key: Option<PathBuf>,
         /// Also require the bundle to carry dictionary evidence records (the strict form the
         /// pre-publish check uses). Without it only a positively stale record is refused, so
-        /// an authentic earlier release that predates the records still verifies.
+        /// this command verifies an authentic earlier release that predates the records.
+        /// The `gmeow medium` readers of realization records do not: they require the
+        /// evidence fields and refuse such a bundle.
         #[arg(long = "require-dictionary-evidence")]
         require_dictionary_evidence: bool,
     },
@@ -270,7 +300,8 @@ pub enum Commands {
         #[arg(long = "gts")]
         gts: Option<PathBuf>,
     },
-    /// Transcode any RDF-1.2 syntax/projection to any other, recording loss.
+    /// Transcode RDF 1.2 with loss records. Conforming GTS identity preserves every blob;
+    /// nonconforming blob-bearing GTS refuses, while blob-free GTS can be re-emitted.
     Convert {
         /// Input RDF document, or `-` to read from stdin.
         source: String,
@@ -311,6 +342,11 @@ pub enum Commands {
     },
     /// Start the consumer-safe GMEOW MCP server (stdio transport).
     Mcp,
+}
+
+/// The reasoning, domain-pack and conformance subcommands.
+#[derive(Debug, Subcommand)]
+pub enum EngineCommands {
     /// GTS container tools, run in-process (no other program is started): `info`,
     /// `verify`, `heads`, `extract-key`, `ls`, `fold`. Each reads FILE, or the
     /// embedded bundle when none is given.
@@ -369,8 +405,8 @@ pub enum Commands {
     },
     /// Decide whether an ontology has a model (OWL 2 Direct-Semantics consistency),
     /// natively over the purrdf DL reasoner. The input is read in OWL/RDFS spelling
-    /// only: canonical `logic:` axioms, formulas and rules are not read by this
-    /// command (use `gmeow prove` for a `logic:` selection). Prints the three-valued verdict
+    /// only. Asserted `logic:` predicates and types return unsupported. Use
+    /// `gmeow prove` for a canonical selection. Prints the three-valued verdict
     /// (`true` / `false` / `unknown`), the completeness of the run, its measured
     /// cost, and every construct boundary the reverse mapping could not turn into a
     /// DL clause. Syntax is inferred from the file's extension (`.ttl`, `.nt`,
@@ -391,8 +427,11 @@ pub enum Commands {
         #[arg(long)]
         gate: bool,
     },
-    /// Decide the consistency of an exact `logic:` source selection in-process,
-    /// under GMEOW native `logic:` semantics (not classical first-order logic).
+    /// Prove a typed goal against the embedded canon, or decide the
+    /// consistency of a supplied `logic:` source selection in-process.
+    ///
+    /// A single JSON request supplies positive ground premises and a goal.
+    /// With RDF source inputs, consistency follows GMEOW native `logic:` semantics.
     /// The native rule engine reads the whole selection; the OWL 2 DL tableau reads
     /// its OWL view as a second refuter. The verdict is exactly one of
     /// `consistent`, `inconsistent` or `not-decided`: a clash found by either
@@ -405,12 +444,15 @@ pub enum Commands {
     /// carries its law and witness premises. No external program is run and no
     /// wall clock is read.
     Prove {
-        /// RDF source documents to compose. Each file keeps an independent blank scope.
+        /// One JSON goal request for the embedded canon or RDF source documents to compose.
         #[arg(required_unless_present = "dir")]
         inputs: Vec<PathBuf>,
         /// Recursively add `module.ttl` and `*.logic.ttl` below this corpus root.
         #[arg(long)]
         dir: Option<PathBuf>,
+        /// Compose these explicit module IRIs, their actual imports and top-level obligations into one theory. Repeat for multiple roots.
+        #[arg(long = "module", action = clap::ArgAction::Append)]
+        modules: Vec<String>,
         /// Native derivation-step allowance. Reaching it yields `not-decided`.
         #[arg(long = "max-steps", conflicts_with = "check_proof")]
         max_steps: Option<u64>,
@@ -422,8 +464,8 @@ pub enum Commands {
         /// Output serialization.
         #[arg(long = "format", short = 'f', value_enum, default_value_t = OutputFormat::Text)]
         format: OutputFormat,
-        /// Apply the gate-exit contract: consistent 0, inconsistent 1,
-        /// not-decided 3. Malformed input is 4 and execution failure 5 in either mode.
+        /// Apply the evidence gate: native attestations exit 3, including decided
+        /// verdicts. Malformed input exits 4 and execution failure exits 5.
         #[arg(long, conflicts_with = "check_proof")]
         gate: bool,
         /// Write the complete machine-readable report regardless of stdout format.
@@ -550,118 +592,7 @@ pub enum Commands {
     /// query-scoped external-relation engine runs on the shipped `gmeow`
     /// binary, not only inside `crates/logic`'s own test binary.
     #[command(name = "hybrid-query")]
-    HybridQuery {
-        /// RDF facts (Turtle `.ttl`/`.turtle` or N-Triples `.nt`/`.ntriples`)
-        /// re-homed into an isolated query world and joined against the
-        /// provider relation.
-        #[arg(long = "facts")]
-        facts: PathBuf,
-        /// A Datalog query program (`:- prefix(...)` directives, rules, and a
-        /// single `?-` goal) that references the registered provider relation
-        /// IRI (`--relation`) plus any ordinary RDF predicates from `--facts`.
-        #[arg(long = "program")]
-        program: PathBuf,
-        /// TABLE MODE. The external provider's candidate tuples: DERIVED QUERY
-        /// INPUTS, never asserted ontology facts, so this is deliberately a plain
-        /// line-oriented table, not RDF. One tuple per line:
-        /// `<arg1-iri> <arg2-iri> annotation order-key`, whitespace-separated
-        /// (tabs or spaces, repeated whitespace collapses); blank lines and
-        /// lines starting with `#` are ignored. `arg1-iri`/`arg2-iri` MUST be
-        /// bracketed absolute IRIs (`<https://example.org/x>`); `annotation`
-        /// is a signed 64-bit ZWeight integer; `order-key` is the provider's
-        /// own lexical rank key for the pushed-down ascending total order
-        /// (ties break on canonical tuple order). Mutually exclusive with
-        /// `--purremb`; exactly one mode must be selected.
-        #[arg(long = "candidates")]
-        candidates: Option<PathBuf>,
-        /// PURREMB MODE. A `.purremb` artifact to open and fully verify
-        /// (verify-once and source-pack certify), then expose as a query-scoped
-        /// nearest-neighbour relation whose retrieved rows are RDF 1.2 identities.
-        /// Requires `--source` and the full selection surface below; mutually
-        /// exclusive with `--candidates`.
-        #[arg(long = "purremb")]
-        purremb: Option<PathBuf>,
-        /// PURREMB MODE. The exact source pack the `--purremb` artifact is bound
-        /// to (fully verified against exact bytes, RDF identity and ordinal hints).
-        #[arg(long = "source")]
-        source: Option<PathBuf>,
-        /// PURREMB MODE. Target-set identity (64 hex characters).
-        #[arg(long = "target-set")]
-        target_set: Option<String>,
-        /// PURREMB MODE. Embedding-family identity (64 hex characters).
-        #[arg(long = "family")]
-        family: Option<String>,
-        /// PURREMB MODE. Effective vector-space identity (64 hex characters).
-        #[arg(long = "vector-space")]
-        vector_space: Option<String>,
-        /// PURREMB MODE. Stored-matrix identity (64 hex characters).
-        #[arg(long = "matrix")]
-        matrix: Option<String>,
-        /// PURREMB MODE. Effective-projection identity (64 hex characters);
-        /// required only for the Matryoshka prefix-then-rerank policy.
-        #[arg(long = "projection")]
-        projection: Option<String>,
-        /// PURREMB MODE. Declared distance metric: `cosine`, `negative-dot`, or
-        /// `squared-euclidean`.
-        #[arg(long = "metric", default_value = "cosine")]
-        metric: String,
-        /// PURREMB MODE. Effective (leading-prefix) dimension scored against.
-        #[arg(long = "effective-dimension", default_value_t = 0)]
-        effective_dimension: u32,
-        /// PURREMB MODE. Declared stored scalar type: `f32` or `f64`.
-        #[arg(long = "dtype", default_value = "f32")]
-        dtype: String,
-        /// PURREMB MODE. Effective-space prefix postprocessing: `none` or
-        /// `deterministic-l2`.
-        #[arg(long = "postprocessing", default_value = "none")]
-        postprocessing: String,
-        /// PURREMB MODE. Selected retrieval branch: `exact-full-space` or
-        /// `matryoshka-prefix-then-rerank`.
-        #[arg(long = "retrieval-policy", default_value = "exact-full-space")]
-        retrieval_policy: String,
-        /// PURREMB MODE. RDF 1.2 term kind of the corpus target rows, applied to
-        /// both the query and candidate columns: `iri` (default), `triple-term`,
-        /// or `literal`. A `triple-term` corpus is queried with a `<<( s p o )>>`
-        /// goal term and its candidates round-trip as quoted triples.
-        #[arg(long = "term-kind", default_value = "iri")]
-        term_kind: String,
-        /// The provider relation IRI referenced by `--program` (fixed arity 2,
-        /// both arguments IRIs). Table mode carries a
-        /// `logic:SimilarityAnnotation`; PURREMB mode carries a
-        /// `logic:DistanceAnnotation`.
-        #[arg(long = "relation")]
-        relation: String,
-        /// Provider identity IRI (provenance only).
-        #[arg(
-            long = "provider-iri",
-            default_value = "https://blackcatinformatics.ca/gmeow/hybrid-query/provider"
-        )]
-        provider_iri: String,
-        /// Model/algorithm identity IRI (provenance only).
-        #[arg(
-            long = "model-iri",
-            default_value = "https://blackcatinformatics.ca/gmeow/hybrid-query/model"
-        )]
-        model_iri: String,
-        /// Artifact-generation IRI. Table mode: the immutable generation the
-        /// `--candidates` table is pinned to. PURREMB mode: the BASE IRI the
-        /// pinned artifact root and the explicit selection (policy + source
-        /// mode) are folded into, so a differing selection is never cache-aliased.
-        #[arg(
-            long = "artifact-generation",
-            default_value = "https://blackcatinformatics.ca/gmeow/hybrid-query/generation/1"
-        )]
-        artifact_generation: String,
-        /// Ordered-prefix row limit pushed into the provider on each call.
-        #[arg(long = "per-call-limit", default_value_t = 64)]
-        per_call_limit: usize,
-        /// Deterministic operation-wide provider call budget.
-        #[arg(long = "max-calls", default_value_t = 64)]
-        max_calls: u64,
-        /// Deterministic operation-wide provider row budget.
-        #[arg(long = "max-rows", default_value_t = 4096)]
-        max_rows: u64,
-    },
+    HybridQuery(Box<HybridQueryInputs>),
 }
 
 /// The `gmeow medium` nested subcommands — the consumer read of the MEDIUM axis.
@@ -911,6 +842,9 @@ pub enum ConjectureCommands {
     /// scenario world, print the engine verdict, and — unless `--dry-run` — APPEND it to the
     /// append-only conjecture library (`GMEOW_CONJECTURE_PATH`, else `~/.gmeow/conjectures.gts`).
     Test {
+        /// Required complete binary GTS evaluation artifact, also written for dry runs.
+        #[arg(long)]
+        out: PathBuf,
         /// A Turtle `logic:` document naming exactly one candidate formula.
         #[arg(long = "formula")]
         formula: PathBuf,
@@ -949,8 +883,11 @@ pub enum CandidateCommands {
     /// Test a candidate `logic:` formula against a KB and — ONLY if the isolated-world verdict
     /// CORROBORATES it (admissible) — APPEND it to the append-only candidate library
     /// (`GMEOW_CANDIDATE_PATH`, else `~/.gmeow/candidates.gts`). A refuted or open candidate is
-    /// never admitted and writes nothing.
+    /// never admitted to the library; its complete evaluation artifact is still written.
     Submit {
+        /// Required complete GTS evaluation artifact, including refused admission.
+        #[arg(long)]
+        out: PathBuf,
         /// A Turtle `logic:` document naming exactly one candidate formula.
         #[arg(long = "formula")]
         formula: PathBuf,
@@ -1004,9 +941,92 @@ pub enum CandidateCommands {
     },
 }
 
+/// Explicit location for the witness carried by a blood pressure projection.
+#[derive(Debug, clap::Args)]
+#[group(required = true, multiple = false)]
+pub struct WitnessLocation {
+    /// Store or read the witness in the composition.
+    #[arg(long)]
+    embedded: bool,
+    /// Store or read the bound witness in this separate JSON file.
+    #[arg(long)]
+    sidecar: Option<PathBuf>,
+}
+
+/// Operations on a Blutdruck composition and its RDF source.
+#[derive(Debug, Subcommand)]
+pub enum BloodPressureCommands {
+    /// Project source Turtle into the supplied composition and write a witness.
+    Get {
+        /// Original observation in Turtle.
+        source: PathBuf,
+        /// Input composition in JSON.
+        prior: PathBuf,
+        /// Destination composition.
+        output: PathBuf,
+        #[command(flatten)]
+        witness: WitnessLocation,
+    },
+    /// Recover the source Turtle from the witnessed JSON composition.
+    Recover {
+        /// Witnessed composition.
+        composition: PathBuf,
+        /// Destination Turtle.
+        output: PathBuf,
+        #[command(flatten)]
+        witness: WitnessLocation,
+    },
+    /// Apply permitted magnitude edits to the witnessed source.
+    Put {
+        /// Prior observation in Turtle.
+        source: PathBuf,
+        /// Original witnessed composition.
+        composition: PathBuf,
+        /// Edited JSON composition.
+        edited: PathBuf,
+        /// Destination Turtle.
+        output: PathBuf,
+        #[command(flatten)]
+        witness: WitnessLocation,
+    },
+}
+
 /// The `gmeow correspondence` repo-free calculus surface.
 #[derive(Debug, Subcommand)]
 pub enum CorrespondenceCommands {
+    /// Project, recover or edit a typed openEHR blood pressure observation.
+    BloodPressure {
+        /// Operational template for the selected composition.
+        #[arg(long)]
+        template: PathBuf,
+        #[command(subcommand)]
+        operation: BloodPressureCommands,
+    },
+    /// Acquire one mapping or lens view. Only executable inverses admit edits or recovery.
+    Cell {
+        /// Exact correspondence IRI from correspondence inspect, including per-profile bindings.
+        correspondence: String,
+        /// Source RDF for acquisition.
+        source: PathBuf,
+        /// Independent prior state for updates.
+        #[arg(long)]
+        prior: Option<PathBuf>,
+        /// First edited view.
+        #[arg(long, requires = "prior")]
+        edit: Option<PathBuf>,
+        /// Successive edited view for PutPut.
+        #[arg(long, requires = "edit")]
+        second_edit: Option<PathBuf>,
+        /// Independently supplied residual for augmented recovery.
+        #[arg(long)]
+        complement: Option<PathBuf>,
+        /// Read this snapshot instead of the embedded bundle.
+        #[arg(long)]
+        gts: Option<PathBuf>,
+        /// Render text or JSON, including each output dataset as TriG.
+        #[arg(long, short = 'f', value_enum, default_value_t = OutputFormat::Text)]
+        format: OutputFormat,
+    },
     /// Inspect the complete typed program and every certified physical plan.
     Inspect {
         /// Read the correspondence program from this GTS snapshot instead of the embedded one.
@@ -1103,8 +1123,26 @@ pub enum CorrespondenceCommands {
 /// The `gmeow logic` nested subcommands (native `gmeow_logic` engine).
 #[derive(Debug, Subcommand)]
 pub enum LogicCommands {
+    /// Evaluate all graph-local goal requests and print their evidence as JSON.
+    Goals {
+        /// RDF containing goal expressions, requests and their observed paths.
+        input: PathBuf,
+        /// Shared judgment budget. Incomplete execution returns a nonzero status.
+        #[arg(long)]
+        max_steps: Option<u64>,
+    },
+    /// Project a protocol to one role and print the checked JSON report.
+    ProjectProtocol {
+        /// RDF source with a protocol scope.
+        input: PathBuf,
+        /// Exact protocol IRI.
+        protocol: String,
+        /// Exact role IRI.
+        role: String,
+    },
     /// Evaluate an attributed modal request in supplied RDF and emit its complete
-    /// reasoning, proof, and diagnostic graphs as RDF 1.2 N-Quads. No checkout is required.
+    /// reasoning, proof, and diagnostic graphs as binary GTS on stdout. Redirect
+    /// stdout to a .gts file. No checkout is required.
     Evaluate {
         /// RDF containing a typed request, its contexts, and attributed evidence.
         input: PathBuf,
@@ -1185,7 +1223,9 @@ pub enum LogicCommands {
         /// result, never a silently truncated roster presented as closed.
         #[arg(long = "budget", default_value_t = 1000)]
         budget: u32,
-        /// The declared logic:SearchFragment IRI.
+        /// The declared logic:SearchFragment IRI. logic:FragmentBoundedDepth reads its
+        /// maximum depth from a logic:fragmentMaxDepth on a logic:RefinementEpisode that
+        /// logic:refinesStep the task, and refuses a method set that decomposes deeper.
         #[arg(
             long = "fragment",
             default_value = "https://blackcatinformatics.ca/logic/FragmentAcyclicMethod"
@@ -1512,14 +1552,14 @@ pub enum AffectCommands {
 /// Financial computations admitted against authenticated installed owner contracts.
 #[derive(Debug, Subcommand)]
 pub enum FinanceCommands {
-    /// Derive exact simple interest or holding-period return from a complete financial contract.
+    /// Derive exact simple interest, holding-period return or unit-price totals from a complete financial contract.
     Evaluate {
         /// User Turtle input; '-' reads standard input. No checkout is needed.
         source: PathBuf,
         /// Named financial calculation with complete observation context.
         #[arg(long)]
         subject: String,
-        /// Required derived result and native proof output.
+        /// Required complete binary GTS result, native receipt and RDF closure.
         #[arg(long)]
         out: PathBuf,
     },
@@ -1551,7 +1591,7 @@ pub enum MathCommands {
         /// Explicit MathematicalSymbol=Quantity binding, repeatable; duplicates fail.
         #[arg(long = "bind")]
         bindings: Vec<String>,
-        /// Required derived quantity and proof artifact output path.
+        /// Required complete binary GTS quantity, native receipt and RDF closure.
         #[arg(long)]
         out: PathBuf,
     },
@@ -1739,7 +1779,8 @@ pub(crate) fn resolve_console(flag: Option<ConsoleMode>) -> ConsoleMode {
 /// process exit code.
 pub fn report_stage_memory_log_failure(error: &gmeow_cli_core::StageMemoryLogError) -> i32 {
     let reporter = gmeow_cli_core::reporter_for(resolve_console(None));
-    let diag = commands::error_diag("gmeow.stage-memory-log.failed", error.to_string());
+    let diag =
+        gmeow_errors::Diag::modeling_error("gmeow.stage-memory-log.failed", error.to_string());
     gmeow_cli_core::emit_and_exit(reporter.as_ref(), diag, "gmeow")
 }
 
@@ -1755,9 +1796,24 @@ pub fn run() -> i32 {
     let reporter = reporter.as_ref();
     let lang = cli.lang;
     match cli.command {
-        Commands::Version { verbose, format } => commands::version(verbose, format),
-        Commands::Info { file } => commands::info(reporter, file.as_deref()),
-        Commands::Medium { command } => match command {
+        Commands::Trace { iri, gts, format } => {
+            commands::trace(reporter, &iri, gts.as_deref(), format)
+        }
+        Commands::Core(command) => run_core(reporter, lang.as_deref(), command),
+        Commands::Engine(command) => run_engine(reporter, command),
+    }
+}
+
+/// Dispatch an inspection, validation or conversion subcommand.
+fn run_core(
+    reporter: &dyn gmeow_cli_core::Reporter,
+    lang: Option<&str>,
+    command: CoreCommands,
+) -> i32 {
+    match command {
+        CoreCommands::Version { verbose, format } => commands::version(verbose, format),
+        CoreCommands::Info { file } => commands::info(reporter, file.as_deref()),
+        CoreCommands::Medium { command } => match command {
             MediumCommands::List { file } => commands::medium_list(reporter, file.as_deref()),
             MediumCommands::Verify { file, registry } => {
                 commands::medium_verify(reporter, file.as_deref(), registry.as_deref())
@@ -1766,7 +1822,7 @@ pub fn run() -> i32 {
                 commands::medium_explain(reporter, &dictionary, file.as_deref())
             }
         },
-        Commands::Verify {
+        CoreCommands::Verify {
             file,
             trusted_key,
             allow_unsigned,
@@ -1780,7 +1836,7 @@ pub fn run() -> i32 {
             &format,
             deep,
         ),
-        Commands::VerifyReleaseBundle {
+        CoreCommands::VerifyReleaseBundle {
             bundle,
             public_key,
             require_dictionary_evidence,
@@ -1790,7 +1846,7 @@ pub fn run() -> i32 {
             public_key.as_deref(),
             require_dictionary_evidence,
         ),
-        Commands::Substrate {
+        CoreCommands::Substrate {
             gts,
             component,
             dimension,
@@ -1802,48 +1858,29 @@ pub fn run() -> i32 {
             dimension.as_deref(),
             &format,
         ),
-        Commands::Describe { term, gts, format } => commands::describe(
-            reporter,
-            &term,
-            gts.as_deref(),
-            lang.as_deref(),
-            format.into(),
-        ),
-        Commands::Validate {
+        CoreCommands::Describe { term, gts, format } => {
+            commands::describe(reporter, &term, gts.as_deref(), lang, format.into())
+        }
+        CoreCommands::Validate {
             instance,
             schema,
             format,
             deep,
         } => commands::validate(reporter, &instance, schema.as_deref(), &format, deep),
-        Commands::Build { out, gts } => commands::build(reporter, &out, gts.as_deref()),
-        Commands::Project {
+        CoreCommands::Build { out, gts } => commands::build(reporter, &out, gts.as_deref()),
+        CoreCommands::Project {
             source,
             profile,
             out,
             format,
-        } => commands::project(
-            reporter,
-            source.as_deref(),
-            &profile,
-            &out,
-            &format,
-            lang.as_deref(),
-        ),
-        Commands::Transpile {
+        } => commands::project(reporter, source.as_deref(), &profile, &out, &format, lang),
+        CoreCommands::Transpile {
             source,
             out,
             profiles,
-        } => commands::transpile(
-            reporter,
-            &source,
-            out.as_deref(),
-            &profiles,
-            lang.as_deref(),
-        ),
-        Commands::Export { out, gts } => {
-            commands::export(reporter, &out, gts.as_deref(), lang.as_deref())
-        }
-        Commands::Convert {
+        } => commands::transpile(reporter, &source, out.as_deref(), &profiles, lang),
+        CoreCommands::Export { out, gts } => commands::export(reporter, &out, gts.as_deref(), lang),
+        CoreCommands::Convert {
             source,
             from,
             to,
@@ -1859,16 +1896,23 @@ pub fn run() -> i32 {
             loss_report.as_deref(),
             base.as_deref(),
         ),
-        Commands::Crossref { out, gts } => commands::crossref(reporter, &out, gts.as_deref()),
-        Commands::Explain { target_iri, file } => commands::explain(reporter, target_iri, file),
-        Commands::Mcp => commands::mcp(reporter),
-        Commands::Gts { command } => passthrough::gts(reporter, &command),
-        Commands::Music { command } => passthrough::music(reporter, &command),
-        Commands::Affect { command } => passthrough::affect(reporter, &command),
-        Commands::Math { command } => passthrough::math(reporter, &command),
-        Commands::Finance { command } => passthrough::finance(reporter, &command),
-        Commands::Conjecture { command } => match command {
+        CoreCommands::Crossref { out, gts } => commands::crossref(reporter, &out, gts.as_deref()),
+        CoreCommands::Explain { target_iri, file } => commands::explain(reporter, target_iri, file),
+        CoreCommands::Mcp => commands::mcp(reporter),
+    }
+}
+
+/// Dispatch a reasoning, domain-pack or conformance subcommand.
+fn run_engine(reporter: &dyn gmeow_cli_core::Reporter, command: EngineCommands) -> i32 {
+    match command {
+        EngineCommands::Gts { command } => passthrough::gts(reporter, &command),
+        EngineCommands::Music { command } => passthrough::music(reporter, &command),
+        EngineCommands::Affect { command } => passthrough::affect(reporter, &command),
+        EngineCommands::Math { command } => passthrough::math(reporter, &command),
+        EngineCommands::Finance { command } => passthrough::finance(reporter, &command),
+        EngineCommands::Conjecture { command } => match command {
             ConjectureCommands::Test {
+                out,
                 formula,
                 kb,
                 standpoint,
@@ -1878,6 +1922,7 @@ pub fn run() -> i32 {
                 max_answers,
             } => commands::conjecture_test(
                 reporter,
+                &out,
                 &formula,
                 &kb,
                 &standpoint,
@@ -1887,8 +1932,9 @@ pub fn run() -> i32 {
                 max_answers,
             ),
         },
-        Commands::Candidate { command } => match command {
+        EngineCommands::Candidate { command } => match command {
             CandidateCommands::Submit {
+                out,
                 formula,
                 kb,
                 standpoint,
@@ -1900,6 +1946,7 @@ pub fn run() -> i32 {
                 max_answers,
             } => commands::candidate_submit(
                 reporter,
+                &out,
                 &formula,
                 &kb,
                 &standpoint,
@@ -1919,21 +1966,22 @@ pub fn run() -> i32 {
                 commands::candidate_list(reporter, slice.as_deref(), disposition.as_deref())
             }
         },
-        Commands::Entails {
+        EngineCommands::Entails {
             premise,
             conclusion,
             format,
             gate,
         } => commands::entails(reporter, &premise, &conclusion, format, gate),
-        Commands::Consistency {
+        EngineCommands::Consistency {
             ontology,
             step_cap,
             format,
             gate,
         } => commands::consistency(reporter, &ontology, step_cap, format, gate),
-        Commands::Prove {
+        EngineCommands::Prove {
             inputs,
             dir,
+            modules,
             max_steps,
             step_cap,
             format,
@@ -1947,6 +1995,7 @@ pub fn run() -> i32 {
             &commands::ProveRequest {
                 inputs: &inputs,
                 dir: dir.as_deref(),
+                modules: &modules,
                 max_steps,
                 step_cap,
                 format,
@@ -1957,23 +2006,49 @@ pub fn run() -> i32 {
                 out: out.as_deref(),
             },
         ),
-        Commands::Profile { ontology } => commands::profile(reporter, &ontology),
-        Commands::Classify {
+        EngineCommands::Profile { ontology } => commands::profile(reporter, &ontology),
+        EngineCommands::Classify {
             ontology,
             format,
             gate,
         } => commands::classify(reporter, &ontology, format, gate),
-        Commands::Realize {
+        EngineCommands::Realize {
             ontology,
             format,
             gate,
         } => commands::realize(reporter, &ontology, format, gate),
-        Commands::Module {
+        EngineCommands::Module {
             ontology,
             seed,
             method,
         } => commands::module(reporter, &ontology, &seed, &method),
-        Commands::Correspondence { command } => match command {
+        EngineCommands::Correspondence { command } => match command {
+            CorrespondenceCommands::BloodPressure {
+                template,
+                operation,
+            } => commands::blood_pressure(reporter, &template, &operation),
+            CorrespondenceCommands::Cell {
+                correspondence,
+                source,
+                prior,
+                edit,
+                second_edit,
+                complement,
+                gts,
+                format,
+            } => commands::correspondence_cell(
+                reporter,
+                &correspondence,
+                &source,
+                [
+                    prior.as_deref(),
+                    edit.as_deref(),
+                    second_edit.as_deref(),
+                    complement.as_deref(),
+                ],
+                gts.as_deref(),
+                format,
+            ),
             CorrespondenceCommands::Inspect { gts, format } => {
                 commands::correspondence_inspect(reporter, gts.as_deref(), format)
             }
@@ -2035,7 +2110,15 @@ pub fn run() -> i32 {
                 format,
             ),
         },
-        Commands::Logic { command } => match command {
+        EngineCommands::Logic { command } => match command {
+            LogicCommands::Goals { input, max_steps } => {
+                commands::logic_goals(reporter, &input, max_steps)
+            }
+            LogicCommands::ProjectProtocol {
+                input,
+                protocol,
+                role,
+            } => commands::project_protocol(reporter, &input, &protocol, &role),
             LogicCommands::Evaluate {
                 input,
                 request,
@@ -2150,7 +2233,7 @@ pub fn run() -> i32 {
                 commands::logic_fragments(reporter, bundle.as_deref(), format)
             }
         },
-        Commands::Slice { command } => match command {
+        EngineCommands::Slice { command } => match command {
             SliceCommands::Quality {
                 dir,
                 format,
@@ -2182,13 +2265,13 @@ pub fn run() -> i32 {
                 commands::slice_projection_debt(reporter, &dir, &format)
             }
         },
-        Commands::Docs { cmd } => match cmd {
+        EngineCommands::Docs { cmd } => match cmd {
             DocsCmd::Matrix => commands::docs_matrix(reporter),
             DocsCmd::Verify { dir, format } => {
                 commands::docs_verify(reporter, &dir, format.as_deref())
             }
         },
-        Commands::Gmn { command } => match command {
+        EngineCommands::Gmn { command } => match command {
             GmnCommands::Digest {
                 input,
                 lang_module,
@@ -2233,85 +2316,122 @@ pub fn run() -> i32 {
                 lang_module.as_deref(),
             ),
         },
-        Commands::HybridQuery {
-            facts,
-            program,
-            candidates,
-            purremb,
-            source,
-            target_set,
-            family,
-            vector_space,
-            matrix,
-            projection,
-            metric,
-            effective_dimension,
-            dtype,
-            postprocessing,
-            retrieval_policy,
-            term_kind,
-            relation,
-            provider_iri,
-            model_iri,
-            artifact_generation,
-            per_call_limit,
-            max_calls,
-            max_rows,
-        } => dispatch_hybrid_query(
-            reporter,
-            HybridQueryInputs {
-                facts,
-                program,
-                candidates,
-                purremb,
-                source,
-                target_set,
-                family,
-                vector_space,
-                matrix,
-                projection,
-                metric,
-                effective_dimension,
-                dtype,
-                postprocessing,
-                retrieval_policy,
-                term_kind,
-                relation,
-                provider_iri,
-                model_iri,
-                artifact_generation,
-                per_call_limit,
-                max_calls,
-                max_rows,
-            },
-        ),
+        EngineCommands::HybridQuery(inputs) => dispatch_hybrid_query(reporter, *inputs),
     }
 }
 
 /// Owned `hybrid-query` inputs, threaded from clap to the mode selector.
-struct HybridQueryInputs {
+#[derive(Debug, clap::Args)]
+pub struct HybridQueryInputs {
+    /// RDF facts (Turtle `.ttl`/`.turtle` or N-Triples `.nt`/`.ntriples`)
+    /// re-homed into an isolated query world and joined against the
+    /// provider relation.
+    #[arg(long = "facts")]
     facts: PathBuf,
+    /// A Datalog query program (`:- prefix(...)` directives, rules, and a
+    /// single `?-` goal) that references the registered provider relation
+    /// IRI (`--relation`) plus any ordinary RDF predicates from `--facts`.
+    #[arg(long = "program")]
     program: PathBuf,
+    /// TABLE MODE. The external provider's candidate tuples: DERIVED QUERY
+    /// INPUTS, never asserted ontology facts, so this is deliberately a plain
+    /// line-oriented table, not RDF. One tuple per line:
+    /// `<arg1-iri> <arg2-iri> annotation order-key`, whitespace-separated
+    /// (tabs or spaces, repeated whitespace collapses); blank lines and
+    /// lines starting with `#` are ignored. `arg1-iri`/`arg2-iri` MUST be
+    /// bracketed absolute IRIs (`<https://example.org/x>`); `annotation`
+    /// is a signed 64-bit ZWeight integer; `order-key` is the provider's
+    /// own lexical rank key for the pushed-down ascending total order
+    /// (ties break on canonical tuple order). Mutually exclusive with
+    /// `--purremb`; exactly one mode must be selected.
+    #[arg(long = "candidates")]
     candidates: Option<PathBuf>,
+    /// PURREMB MODE. A `.purremb` artifact to open and fully verify
+    /// (verify-once and source-pack certify), then expose as a query-scoped
+    /// nearest-neighbour relation whose retrieved rows are RDF 1.2 identities.
+    /// Requires `--source` and the full selection surface below; mutually
+    /// exclusive with `--candidates`.
+    #[arg(long = "purremb")]
     purremb: Option<PathBuf>,
+    /// PURREMB MODE. The exact source pack the `--purremb` artifact is bound
+    /// to (fully verified against exact bytes, RDF identity and ordinal hints).
+    #[arg(long = "source")]
     source: Option<PathBuf>,
+    /// PURREMB MODE. Target-set identity (64 hex characters).
+    #[arg(long = "target-set")]
     target_set: Option<String>,
+    /// PURREMB MODE. Embedding-family identity (64 hex characters).
+    #[arg(long = "family")]
     family: Option<String>,
+    /// PURREMB MODE. Effective vector-space identity (64 hex characters).
+    #[arg(long = "vector-space")]
     vector_space: Option<String>,
+    /// PURREMB MODE. Stored-matrix identity (64 hex characters).
+    #[arg(long = "matrix")]
     matrix: Option<String>,
+    /// PURREMB MODE. Effective-projection identity (64 hex characters);
+    /// required only for the Matryoshka prefix-then-rerank policy.
+    #[arg(long = "projection")]
     projection: Option<String>,
+    /// PURREMB MODE. Declared distance metric: `cosine`, `negative-dot`, or
+    /// `squared-euclidean`.
+    #[arg(long = "metric", default_value = "cosine")]
     metric: String,
+    /// PURREMB MODE. Effective (leading-prefix) dimension scored against.
+    #[arg(long = "effective-dimension", default_value_t = 0)]
     effective_dimension: u32,
+    /// PURREMB MODE. Declared stored scalar type: `f32` or `f64`.
+    #[arg(long = "dtype", default_value = "f32")]
     dtype: String,
+    /// PURREMB MODE. Effective-space prefix postprocessing: `none` or
+    /// `deterministic-l2`.
+    #[arg(long = "postprocessing", default_value = "none")]
     postprocessing: String,
+    /// PURREMB MODE. Selected retrieval branch: `exact-full-space` or
+    /// `matryoshka-prefix-then-rerank`.
+    #[arg(long = "retrieval-policy", default_value = "exact-full-space")]
     retrieval_policy: String,
+    /// PURREMB MODE. RDF 1.2 term kind of the corpus target rows, applied to
+    /// both the query and candidate columns: `iri` (default), `triple-term`,
+    /// or `literal`. A `triple-term` corpus is queried with a `<<( s p o )>>`
+    /// goal term and its candidates round-trip as quoted triples.
+    #[arg(long = "term-kind", default_value = "iri")]
     term_kind: String,
+    /// The provider relation IRI referenced by `--program` (fixed arity 2,
+    /// both arguments IRIs). Table mode carries a
+    /// `logic:SimilarityAnnotation`; PURREMB mode carries a
+    /// `logic:DistanceAnnotation`.
+    #[arg(long = "relation")]
     relation: String,
+    /// Provider identity IRI (provenance only).
+    #[arg(
+        long = "provider-iri",
+        default_value = "https://blackcatinformatics.ca/gmeow/hybrid-query/provider"
+    )]
     provider_iri: String,
+    /// Model/algorithm identity IRI (provenance only).
+    #[arg(
+        long = "model-iri",
+        default_value = "https://blackcatinformatics.ca/gmeow/hybrid-query/model"
+    )]
     model_iri: String,
+    /// Artifact-generation IRI. Table mode: the immutable generation the
+    /// `--candidates` table is pinned to. PURREMB mode: the BASE IRI the
+    /// pinned artifact root and the explicit selection (policy + source
+    /// mode) are folded into, so a differing selection is never cache-aliased.
+    #[arg(
+        long = "artifact-generation",
+        default_value = "https://blackcatinformatics.ca/gmeow/hybrid-query/generation/1"
+    )]
     artifact_generation: String,
+    /// Ordered-prefix row limit pushed into the provider on each call.
+    #[arg(long = "per-call-limit", default_value_t = 64)]
     per_call_limit: usize,
+    /// Deterministic operation-wide provider call budget.
+    #[arg(long = "max-calls", default_value_t = 64)]
     max_calls: u64,
+    /// Deterministic operation-wide provider row budget.
+    #[arg(long = "max-rows", default_value_t = 4096)]
     max_rows: u64,
 }
 

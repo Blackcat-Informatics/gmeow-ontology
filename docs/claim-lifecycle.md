@@ -3,6 +3,9 @@
 
 # Claim lifecycle
 
+Read [revision and erasure](POSITIONS/revision-and-erasure.md) for a worked
+example of the differences between correction, withdrawal and removal.
+
 Ordinary revision retains history and suppresses a record its holder withdrew or
 superseded from display with `gmeow:displayable false` (Constitution Principle 10). Suppression
 does not establish whether the earlier claim was valid. Lifecycle relations carry
@@ -15,8 +18,13 @@ that distinction, indexed to the standpoint making it.
 | `gmeow:retractsClaim` | withdrawal activity → withdrawn claim | The standpoint withdraws its endorsement; withdrawal alone does not establish falsity. |
 
 Only `gmeow:succeedsClaim` specializes `gmeow:supersedes`. The relations accept
-claim-bearing entities, including name usages; they do not require turning every
-name usage into a `StandpointClaim`. None selects a global winner or changes
+claim tokens, claim-bearing records (including name usages), and RDF reifiers.
+Their universal `logic:Thing` bounds preserve those distinct identities: a claim
+token stays an activity, a reifier stays a reifier, and no claim becomes a
+`gmeow:Entity` merely by participating. The withdrawal subject remains an
+`Activity`. The generic `supersedes` and inverse `supersededBy` share the universal
+bound, so succession cannot reintroduce entity typing through its superproperty.
+None selects a global winner or changes
 another standpoint. Annotate each relation with `gmeow:accordingTo` and
 `gmeow:validFrom` for its standpoint and effective time. Keep the proposition's
 fact-time interval separate. For a withdrawal activity, `gmeow:wasAssociatedWith`
@@ -24,8 +32,8 @@ names the performing agent.
 
 ## Correction is not suppression
 
-Correction and suppression are two different acts. "It is blue" answered by "No, it
-is red, you are wrong, I checked" does not erase the evidence of blue.
+In the [door example](POSITIONS/standpoints.md), the inspection disputes the
+reported colour. The archive retains both accounts.
 
 - A correction derives no `gmeow:supersedes` and no `gmeow:supersededBy`, and it is
   no reason to set `gmeow:displayable false` on the corrected claim. The corrected
@@ -35,7 +43,7 @@ is red, you are wrong, I checked" does not erase the evidence of blue.
   projection. Principle 10 names the cases that do prompt suppression.
 - A succession or a retraction is a standpoint changing its own position. Neither
   is a dispute, and neither is weakened by the rule above.
-- Only the claim's own holder ends its liveness or supersedes it. A succession or a
+- Only the holder can end or replace a claim. A succession or a
   retraction asserted by another party is that party's claim about the target and
   neither ends the target's liveness for a reader nor prompts its suppression. The
   ranking constraints read a succession, correction or retraction only when it is made

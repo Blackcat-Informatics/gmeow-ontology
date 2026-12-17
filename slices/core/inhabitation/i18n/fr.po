@@ -808,3 +808,19 @@ msgstr "Une StageRestorationReading possède des étapes source et intermédiair
 msgctxt "https://blackcatinformatics.ca/gmeow/ProspectiveContinuityTargetConstraint|https://blackcatinformatics.ca/logic/message"
 msgid "No assessmentToStage link may target a SubjectStageProspect, including a prospect also typed as SubjectStage; actual-stage endpoint admission is required separately."
 msgstr "Aucun lien assessmentToStage ne peut cibler une SubjectStageProspect, y compris une description également typée SubjectStage ; l’admission d’une extrémité d’étape réelle est requise séparément."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inhabitation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inhabitation"
+msgstr "habitation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inhabitation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Inhabitation Module"
+msgstr "Module GMEOW Habitation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inhabitation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inhabitation slice of the GMEOW ontology (core tier): GMEOW Inhabitation Module. It supplies the connecting topology that says which transformations preserve the same durable digital subject and which do not — a subject inhabiting a host over a tenure, in a time-scoped configuration, without asserting metaphysical singularity (Principle 9). Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier. Authored from the ratified design set in design/*.md."
+msgstr "La tranche « inhabitation » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Habitation. Elle fournit la topologie de liaison qui précise quelles transformations préservent le même sujet numérique durable et lesquelles ne le font pas : un sujet habitant un hôte sur une période de détention, dans une configuration bornée dans le temps, sans affirmer de singularité métaphysique (principe 9). La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche. Rédigée à partir de l’ensemble de conception validé dans design/*.md."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inhabitation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Inhabitation Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Habitation — classes, propriétés et individus du super-vocabulaire GMEOW."

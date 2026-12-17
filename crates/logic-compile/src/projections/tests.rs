@@ -59,21 +59,14 @@ fn rdf_projections_preserve_blank_subjects_as_blank_resources() {
     let (program, diagnostics) = parse_logic_str(source, None).expect("parse blank subject");
     assert!(diagnostics.is_empty(), "{diagnostics:?}");
     assert!(
-        program
-            .axioms
-            .iter()
-            .any(|axiom| axiom.subject.starts_with("c14n")),
+        program.axioms.iter().any(|axiom| axiom.subject == "0"),
         "the fixture must exercise a canonical blank-node subject"
     );
 
     let canonical = rdf::project_canonical_rdf12(&program).expect("canonical projection");
-    assert!(
-        canonical.content.contains("_:c14n"),
-        "{}",
-        canonical.content
-    );
+    assert!(canonical.content.contains("_:0 "), "{}", canonical.content);
     let dl = rdf::project_owl_dl(&program, &mut LossLedger::new()).expect("OWL projection");
-    assert!(dl.content.contains("_:c14n"), "{}", dl.content);
+    assert!(dl.content.contains("_:0 "), "{}", dl.content);
 }
 
 #[test]
@@ -1300,7 +1293,7 @@ fn down_projections_disclose_formula_residue_and_gate_passes() {
     let program = LogicProgram::new(vec![], vec![], vec![], None).with_formulas(sample_formulas());
 
     // The Horn-fragment targets disclose the full-FOL formula layer as a per-instance
-    // actual drop — carried+flagged, never silently dropped (take1 §10.1 legalization).
+    // actual drop — carried+flagged, never silently dropped.
     let mut loss = LossLedger::new();
     let owl = rdf::project_owl_dl(&program, &mut loss).expect("owl-dl ok");
     let owl_drops = actual_drops(&loss, "owl-dl");
@@ -1465,6 +1458,85 @@ fn functional_metadata_projection_preserves_datatype_property_kind() {
         )),
         "a scalar metadata field must not become an object property: {triples:?}"
     );
+}
+
+/// OWL class catalogs distinguish class typing from individual membership.
+#[test]
+fn owl_sort_projection_preserves_asserted_roles() {
+    let program = parse(
+        "ex:value a logic:QualityValue .
+         ex:claim rdf:reifies <<( ex:value rdf:type logic:Class )>> ;
+             logic:modality logic:epistemic .
+         ex:bound a logic:Type .
+         ex:state a logic:Situation .
+         ex:meeting a logic:Event .
+         ex:person a logic:Object .
+         ex:heavierThan a logic:ComparativeRelationshipType, logic:ObjectProperty .
+         ex:Category a logic:Kind .
+         ex:Both a logic:QualityValue, logic:Class .
+         ex:State a logic:Situation, logic:Class .
+         ex:Meeting a logic:Event, logic:Class .
+         ex:hearsay rdf:reifies <<( ex:unconfirmedMeeting rdf:type logic:Event )>> ;
+             logic:modality logic:epistemic .",
+    );
+    let cases = [
+        ("value", "QualityValue", false),
+        ("bound", "Type", false),
+        ("state", "Situation", false),
+        ("meeting", "Event", false),
+        ("person", "Object", false),
+        ("heavierThan", "ComparativeRelationshipType", false),
+        ("Category", "Kind", true),
+        ("Both", "QualityValue", true),
+        ("State", "SituationType", true),
+        ("Meeting", "EventType", true),
+    ];
+    let typing = |subject: &str, class: &str| {
+        format!("<https://example.org/test/{subject}> <{RDF_TYPE}> <{class}>")
+    };
+    let mut loss = LossLedger::new();
+    let gufo = rdf::project_gufo(&program, &mut loss).expect("project gUFO");
+    let gufo_triples = triple_set(&gufo.content);
+    for (subject, gufo_type, _) in cases {
+        let gufo_iri = format!("http://purl.org/nemo/gufo#{gufo_type}");
+        assert!(
+            gufo_triples.contains(&typing(subject, &gufo_iri)),
+            "{subject}"
+        );
+    }
+    assert!(!gufo.content.contains("unconfirmedMeeting"));
+    assert!(
+        actual_drops(&loss, "gufo")
+            .iter()
+            .any(|note| note.contains("unconfirmedMeeting"))
+    );
+
+    type ProjectOwl = fn(&LogicProgram, &mut LossLedger) -> gmeow_errors::Result<ProjectionResult>;
+    let owl_projections: [(&str, ProjectOwl); 2] = [
+        ("owl-dl", rdf::project_owl_dl),
+        ("owl-el", rdf::project_owl_el),
+    ];
+    for (target, project) in owl_projections {
+        let mut loss = LossLedger::new();
+        let projected = project(&program, &mut loss).expect("project OWL");
+        let triples = triple_set(&projected.content);
+
+        for (subject, gufo_type, class) in cases {
+            let gufo_iri = format!("http://purl.org/nemo/gufo#{gufo_type}");
+            assert!(triples.contains(&typing(subject, &gufo_iri)), "{subject}");
+            assert_eq!(
+                triples.contains(&typing(subject, "http://www.w3.org/2002/07/owl#Class")),
+                class,
+                "{subject}"
+            );
+        }
+        assert!(!projected.content.contains("unconfirmedMeeting"));
+        assert!(
+            actual_drops(&loss, target)
+                .iter()
+                .any(|note| note.contains("unconfirmedMeeting"))
+        );
+    }
 }
 
 #[test]

@@ -49,6 +49,21 @@
 // is unchanged and there is still exactly one definition site.
 pub mod graph_iris;
 
+/// Return the portion of an IRI after its final slash or fragment delimiter.
+///
+/// Without either delimiter, return the entire IRI. Colons are part of the
+/// returned text, including in opaque identifiers and path segments.
+#[must_use]
+pub fn local_name(iri: &str) -> &str {
+    iri.rsplit(['/', '#']).next().unwrap_or(iri)
+}
+
+mod calculus;
+pub use calculus::{
+    SchemaPredicateRole, SchemaTypeRole, calculus_vocabulary, canonical_calculus_symbol,
+    schema_predicate_role, schema_type_role,
+};
+
 use purrdf::{Namespaces, OntologyProfile, SliceVocab};
 
 /// GMEOW's canonical ontology namespace (trailing `/` for term concatenation).

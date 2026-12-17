@@ -760,3 +760,19 @@ msgstr "所提供字节摘要的准入"
 msgctxt "https://blackcatinformatics.ca/gmeow/RecordedSourceByteDigestValueConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Every supplied byte digest on the selected properties retains an admitted algorithm datatype and its exact lowercase hexadecimal width, without a prefix. This check does not compute a digest or prove that source bytes were verified."
 msgstr "所选属性上的每个所提供字节摘要都保留获准的算法数据类型和精确位数的不带前缀小写十六进制。此检查既不计算摘要，也不证明来源字节已被验证。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/embedding-projection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "embedding-projection"
+msgstr "嵌入投影"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/embedding-projection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Embedding Projection Module"
+msgstr "GMEOW 嵌入投影模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/embedding-projection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The embedding-projection slice of the GMEOW ontology (extension tier): GMEOW Embedding Projection Module. It models the .purremb pack-level embedding projection as auditable ontology content — a generated, content-addressed, LOSSY projection over an exact source pack that AGGREGATES the core ai slice's per-object gmeow:Embedding rows under a comparability contract (gmeow:VectorSpaceContract, identified by its gmeow:contentDigest), binds each vector row to its exact target (gmeow:VectorTarget), records operational ranked-retrieval as gmeow:SimilarityObservation (never entailment), carries get-leg determinism (gmeow:reproducibilityLevel) and disclosure sensitivity with an explicit gmeow:DeclassificationAct, and exposes non-authoritative accelerators (gmeow:DerivedVectorIndex, specializing the core ai slice's gmeow:VectorIndex). Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 embedding-projection 切片（扩展层）：GMEOW 嵌入投影模块。它将 .purremb 包级嵌入投影建模为可审计的本体内容：一种生成的、按内容寻址的、基于精确源包的有损投影，它在可比性契约（gmeow:VectorSpaceContract，由其 gmeow:contentDigest 标识）之下汇总核心 ai 切片中逐对象的 gmeow:Embedding 行，将每个向量行绑定到其精确目标（gmeow:VectorTarget），把排序检索的运行结果记录为 gmeow:SimilarityObservation（从不是蕴含），承载读取的确定性（gmeow:reproducibilityLevel）以及带有明确 gmeow:DeclassificationAct 的披露敏感性，并提供不具权威性的加速器（gmeow:DerivedVectorIndex，特化核心 ai 切片的 gmeow:VectorIndex）。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/embedding-projection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The .purremb pack-level embedding projection as auditable ontology content: a generated, content-addressed, lossy projection over an exact source pack that aggregates the core ai slice's per-object gmeow:Embedding rows under a comparability contract (gmeow:VectorSpaceContract, identified by its reused gmeow:contentDigest), binds each vector row to its exact target (gmeow:VectorTarget over the open gmeow:VectorTargetKind vocabulary), records operational ranked-retrieval as gmeow:SimilarityObservation (logic:Vague, never entailment, disjoint from the core ai slice's gmeow:RetrievalEvent), carries get-leg determinism (gmeow:reproducibilityLevel, distinct from correspondence preservation) with an explicit gmeow:DeclassificationAct guarding disclosure sensitivity, and exposes non-authoritative accelerators (gmeow:DerivedVectorIndex) whose approximation profile stays explicit. Vector payloads stay outside the graph by reference (P12)."
+msgstr "嵌入投影以 .purremb 包级内容的形式作为可审计的本体内容：一种生成的、按内容寻址的、有损的投影，基于精确的源包，在可比性契约（gmeow:VectorSpaceContract，由其复用的 gmeow:contentDigest 标识）之下汇总核心 ai 切片中逐对象的 gmeow:Embedding 行，将每个向量行绑定到其精确目标（基于开放词汇 gmeow:VectorTargetKind 的 gmeow:VectorTarget），把排序检索的运行结果记录为 gmeow:SimilarityObservation（logic:Vague，从不是蕴含，并与核心 ai 切片的 gmeow:RetrievalEvent 不相交），承载读取的确定性（gmeow:reproducibilityLevel，区别于对应保留），并以明确的 gmeow:DeclassificationAct 守护披露敏感性，同时提供不具权威性的加速器（gmeow:DerivedVectorIndex），其近似配置保持明确。向量载荷通过引用留在图之外（P12）。"

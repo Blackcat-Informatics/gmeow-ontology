@@ -1067,3 +1067,19 @@ msgstr "Un récit de rêve est un épisode de remémoration : une instance de gm
 msgctxt "https://blackcatinformatics.ca/gmeow/DreamReport|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A recollection experience in which an agent reports or recalls a dream — a gmeow:Experience whose mental-process kind is gmeow:processRecollection and whose content originates in imagination (gmeow:contentOrigin gmeow:originImagined). A standpoint-indexed, low-metacognitive-reliability claim: competing reports coexist; a report its own author withdrew or replaced is suppressed, not deleted, and a report another party disputes or corrects takes no display flag."
 msgstr "Une expérience de remémoration dans laquelle un agent rapporte ou se rappelle un rêve — une gmeow:Experience dont le type de processus mental est gmeow:processRecollection et dont le contenu provient de l’imagination (gmeow:contentOrigin gmeow:originImagined). Une affirmation indexée par point de vue, à faible fiabilité métacognitive : les récits concurrents coexistent ; un récit que son propre auteur a retiré ou remplacé est masqué, jamais supprimé, et un récit qu’une autre partie conteste ou corrige ne reçoit aucun indicateur d’affichage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/dreaming|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dreaming"
+msgstr "rêve"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/dreaming|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Dreaming Module"
+msgstr "Module GMEOW Rêve"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/dreaming|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dreaming slice of the GMEOW ontology (extension tier): GMEOW Dreaming Module — a published composition over the experiential/mentation layer with no new primitives. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « dreaming » de l’ontologie GMEOW (niveau extension) : Module GMEOW Rêve — une composition publiée au-dessus de la couche expérientielle et mentale, sans nouvelle primitive. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/dreaming|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Dreaming Module — a published extension-tier composition over the experiential/mentation layer: dreams, dream reports, and dream elements are built from gmeow:Experience, gmeow:AwarenessMode, gmeow:ContentOrigin, gmeow:LearningEvent, gmeow:Analogy, and metacognition with no new primitives."
+msgstr "Module GMEOW Rêve — une composition publiée au niveau extension, au-dessus de la couche expérientielle et mentale : les rêves, les récits de rêve et les éléments oniriques sont construits à partir de gmeow:Experience, gmeow:AwarenessMode, gmeow:ContentOrigin, gmeow:LearningEvent, gmeow:Analogy et de la métacognition, sans nouvelle primitive."

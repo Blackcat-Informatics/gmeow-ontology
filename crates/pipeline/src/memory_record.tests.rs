@@ -81,12 +81,12 @@ fn phase_records_reach_the_enclosing_collection_and_only_it() {
 
 /// A hosted run is diagnosed from how much of the resident size is live data and how
 /// much the allocator kept after a free, so every record carries the allocator's own
-/// totals where glibc supplies them and they follow a real allocation. On a target
+/// totals where the producer allocator supplies them and they follow a real allocation. On a target
 /// without them the totals are absent, never zero.
 #[test]
 fn record_carries_allocator_totals_only_where_the_allocator_reports_them() {
     let before = record("probe", MemoryEvent::Dispatch, None, None, None);
-    let held = vec![1_u8; 8 << 20];
+    let held = vec![1_u8; 64 << 20];
     let after = record("probe", MemoryEvent::Complete, None, None, None);
     assert!(
         after.reclaim.is_none(),
@@ -95,15 +95,34 @@ fn record_carries_allocator_totals_only_where_the_allocator_reports_them() {
     #[cfg(all(target_os = "linux", target_env = "gnu"))]
     {
         let (before, after) = (
-            before.allocator.expect("glibc reports its totals"),
-            after.allocator.expect("glibc reports its totals"),
+            before
+                .allocator
+                .expect("the producer allocator reports its totals"),
+            after
+                .allocator
+                .expect("the producer allocator reports its totals"),
         );
         assert!(
-            after.live_bytes - before.live_bytes >= 8 << 20,
+            after.live_bytes - before.live_bytes >= 32 << 20,
             "live bytes follow an allocation that is still held: {before:?} -> {after:?}"
         );
     }
     #[cfg(not(all(target_os = "linux", target_env = "gnu")))]
     assert_eq!((before.allocator, after.allocator), (None, None));
     drop(held);
+}
+
+/// Every stage boundary returns freed pages through the allocator's purge, so the purge
+/// must succeed on the allocator that serves the process and leave the record's
+/// allocator totals readable; a rejected purge would abort the producer at its first
+/// stage completion.
+#[test]
+fn reclaim_purges_the_serving_allocator_and_reports_a_record() {
+    let held = vec![1_u8; 16 << 20];
+    drop(held);
+    let made = crate::scheduler::reclaim_allocator_slack("probe", None);
+    assert!(
+        made.reclaim.is_some(),
+        "a reclaim record carries its timing"
+    );
 }

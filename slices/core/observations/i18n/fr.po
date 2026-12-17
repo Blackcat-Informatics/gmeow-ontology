@@ -1232,3 +1232,19 @@ msgstr "Exprimez la condition par une logic:Formula ordinaire où measurementMet
 msgctxt "https://blackcatinformatics.ca/gmeow/MeasurementMetricIriConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:reading gmeow:measurementMetric ex:metricA satisfies the IRI condition; a blank node or literal value does not."
 msgstr "ex:reading gmeow:measurementMetric ex:metricA satisfait la condition d'IRI ; une valeur nœud anonyme ou littérale ne la satisfait pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/observations|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "observations"
+msgstr "observations"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/observations|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Observations Module"
+msgstr "Module GMEOW Observations"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/observations|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The observations slice of the GMEOW ontology (core tier): GMEOW Observations Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « observations » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Observations. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/observations|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Observations Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Observations — classes, propriétés et individus du super-vocabulaire GMEOW."

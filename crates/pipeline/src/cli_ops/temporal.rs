@@ -12,17 +12,18 @@
 //! parameters and runs them over an asserted graph through the native
 //! [`NativeSparqlEngine`], the same engine the projection drivers use.
 //!
-//! Parameters are bound as native SPARQL **pre-bindings** ([`SparqlRequest::substitutions`]),
+//! Parameters are bound as native SPARQL **pre-bindings** (query substitutions),
 //! the injection-free replacement for rdflib `initBindings`: a value never touches
 //! the query text, so there is no injection surface.
 
 use std::collections::BTreeMap;
 use std::path::Path;
 
+use purrdf::TermValue;
 use purrdf::sparql::NativeSparqlEngine;
-use purrdf::{SparqlEngine, SparqlRequest, SparqlResult, TermValue};
 
-use crate::stages::native_query::{Solutions, dataset_from_turtle};
+use crate::stages::native_query::dataset_from_turtle;
+use gmeow_select_rows::{SelectColumns, SelectFoldError, fold_select_rows};
 
 /// A named TQL query and the parameters it expects.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -121,14 +122,16 @@ fn query_text(query_dir: &Path, name: &str) -> Result<String, gmeow_errors::Diag
 ///
 /// The Rust port of `temporal_query.run_temporal_query`. The query is loaded from
 /// `query_dir` (the caller resolves the equivalent of `TEMPORAL_QUERY_DIR`), each
-/// declared parameter must appear in `bindings`, and the result rows come back as
-/// the dataset-independent [`Solutions`] egress shape.
+/// declared parameter must appear in `bindings`, and each result row is handed to `each` as
+/// the native cursor yields it. The count of rows delivered is returned; `each` may already
+/// have run for earlier rows when a later row or the settlement fails.
 ///
 /// * `query_dir` — directory holding the `<name>.rq` TQL sources.
 /// * `name` — a key of [`temporal_queries`].
 /// * `source_ttl` — the graph to query (ontology + instance data), as Turtle.
 /// * `bindings` — values for the query's parameters (e.g. `("focus", TermValue::iri(..))`),
-///   pre-bound via [`SparqlRequest::substitutions`] — never interpolated into the text.
+///   pre-bound as query substitutions — never interpolated into the text.
+/// * `each` — receives the projected columns and one row of optional terms.
 ///
 /// # Errors
 ///
@@ -140,7 +143,8 @@ pub fn run_temporal_query(
     name: &str,
     source_ttl: &str,
     bindings: &[(String, TermValue)],
-) -> Result<Solutions, gmeow_errors::Diag> {
+    mut each: impl FnMut(&SelectColumns, &[Option<TermValue>]),
+) -> Result<usize, gmeow_errors::Diag> {
     let spec = temporal_queries().get(name).cloned().ok_or_else(|| {
         gmeow_errors::Diag::of_kind(crate::error::StageFailed {
             cause: None,
@@ -216,35 +220,36 @@ pub fn run_temporal_query(
     let text = query_text(query_dir, name)?;
     let dataset = dataset_from_turtle(source_ttl.as_bytes(), "temporal events graph")?;
     let engine = NativeSparqlEngine::new();
-    let result = engine
-        .query(
-            &dataset,
-            SparqlRequest {
-                query: &text,
-                base_iri: None,
-                substitutions: bindings,
-            },
-        )
-        .map_err(|e| {
-            gmeow_errors::Diag::of_kind(crate::error::StageFailed {
-                cause: None,
-                stage: "temporal-query".to_string(),
-                message: format!("temporal query {name:?} evaluation failed: {e}"),
-            })
-        })?;
-
-    match result {
-        SparqlResult::Solutions {
-            variables, rows, ..
-        } => Ok(Solutions { variables, rows }),
-        SparqlResult::Boolean(_) | SparqlResult::Graph(_) => {
-            Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
-                cause: None,
-                stage: "temporal-query".to_string(),
-                message: format!("temporal query {name:?} must be a SELECT"),
-            }))
-        }
-    }
+    let failed = |message: String| {
+        gmeow_errors::Diag::of_kind(crate::error::StageFailed {
+            cause: None,
+            stage: "temporal-query".to_string(),
+            message,
+        })
+    };
+    let prepared = engine
+        .prepare_query(&text, None)
+        .map_err(|e| failed(format!("temporal query {name:?} evaluation failed: {e}")))?;
+    fold_select_rows(
+        &engine,
+        &dataset,
+        &prepared,
+        bindings,
+        &[],
+        0usize,
+        |count, columns, cells| -> Result<(), std::convert::Infallible> {
+            each(columns, cells);
+            *count += 1;
+            Ok(())
+        },
+    )
+    .map_err(|error| match error {
+        SelectFoldError::Open(_) => failed(format!("temporal query {name:?} must be a SELECT")),
+        SelectFoldError::Step(never) => match never {},
+        other => failed(format!(
+            "temporal query {name:?} evaluation failed: {other}"
+        )),
+    })
 }
 
 #[path = "temporal.tests.rs"]

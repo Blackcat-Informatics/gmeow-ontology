@@ -297,13 +297,17 @@ fn prepared_structural_units_retain_each_document_origin_and_exact_blank_mapping
                 && prepared
                     .source_graph()
                     .declares(binding.canonical, SourceUnitKind::Formula)
-                && matches!(
-                    original.resolve(binding.original.term),
-                    purrdf::TermRef::Blank { .. }
-                )
         }) {
+            let index = u32::try_from(binding.original.term).expect("native document term index");
+            let original_term = purrdf::TermId::from_index(index).expect("native document term");
+            if !matches!(
+                original.resolve(original_term),
+                purrdf::TermRef::Blank { .. }
+            ) {
+                continue;
+            }
             let selected = catalog
-                .materialized_term(&origins.document.path, binding.original.term)
+                .materialized_term(&origins.document.path, original_term)
                 .unwrap();
             assert_eq!(prepared.source_term(selected), Some(binding.canonical.term));
             blanks.insert(binding.canonical.term);
@@ -355,7 +359,7 @@ fn catalog_identity_binds_exact_bytes_roles_and_document_names() {
             purrdf::datasets_isomorphic(
                 first.materialized(),
                 changed.materialized(),
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None)
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None)
             )
             .expect("isomorphism is decided by canonical bytes")
         );
@@ -397,7 +401,7 @@ fn persistent_cache_refuses_the_ephemeral_native_source_catalog() {
     let pin = bundle
         .graph_digest(
             GRAPH_SOURCE_CATALOG,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     bundle
@@ -405,7 +409,7 @@ fn persistent_cache_refuses_the_ephemeral_native_source_catalog() {
             GRAPH_SOURCE_CATALOG,
             PipelineHandle::SourceCatalog(Arc::new(catalog)),
             pin,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     let product = StageProduct::from_bundle("stage-parse-sources", Arc::new(bundle))

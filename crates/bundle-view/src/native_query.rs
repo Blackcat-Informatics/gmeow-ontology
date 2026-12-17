@@ -19,23 +19,9 @@
 use std::sync::Arc;
 
 use gmeow_errors::DiagKind;
+use gmeow_select_rows::{SelectColumns, SelectFoldError, fold_select_rows};
 use purrdf::sparql::NativeSparqlEngine;
 use purrdf::{RdfDataset, SparqlEngine, SparqlRequest, SparqlResult, TermValue, parse_dataset};
-
-/// One SELECT result: the projected variable names (no leading `?`) and the rows of
-/// optional terms — the dataset-independent egress shape the native engine materializes.
-#[derive(Debug)]
-pub struct Solutions {
-    pub variables: Vec<String>,
-    pub rows: Vec<Vec<Option<TermValue>>>,
-}
-
-impl Solutions {
-    /// The column index of `var` in the projected variable list, if present.
-    pub fn col(&self, var: &str) -> Option<usize> {
-        self.variables.iter().position(|v| v == var)
-    }
-}
 
 /// Parse one Turtle byte buffer into a frozen dataset (the native codec).
 pub fn dataset_from_turtle(
@@ -80,31 +66,52 @@ pub fn query(dataset: &Arc<RdfDataset>, sparql: &str) -> Result<SparqlResult, gm
                 substitutions: &[],
             },
         )
-        .map_err(|error| {
-            let kind = crate::error::Parse {
-                message: error.to_string(),
-            };
-            let mut diag = gmeow_errors::Diag::new(kind.code(), kind.grade(), kind.to_string())
-                .with_rdf_source(error);
-            if let Some(class) = kind.failure_class() {
-                diag = diag.with_failure_class(class);
-            }
-            diag
-        })
+        .map_err(parse_diag)
 }
 
-/// Run a SELECT query, hard-failing if it is not a SELECT.
-pub fn select(dataset: &Arc<RdfDataset>, sparql: &str) -> Result<Solutions, gmeow_errors::Diag> {
-    match query(dataset, sparql)? {
-        SparqlResult::Solutions {
-            variables, rows, ..
-        } => Ok(Solutions { variables, rows }),
-        SparqlResult::Boolean(_) | SparqlResult::Graph(_) => {
-            Err(gmeow_errors::Diag::of_kind(crate::error::Parse {
-                message: "introspection query must be a SELECT".to_owned(),
-            }))
-        }
+/// Run a SELECT query and hand each solution row to `each` as the native cursor yields it,
+/// hard-failing if the query is not a SELECT or does not project every `required` column. The execution must settle as complete; `each`
+/// may already have run for earlier rows when a later row or the settlement fails, so a
+/// caller keeps nothing it folded when this returns `Err`.
+pub fn select_each(
+    dataset: &Arc<RdfDataset>,
+    sparql: &str,
+    required: &[&str],
+    mut each: impl FnMut(&SelectColumns, &[Option<TermValue>]) -> Result<(), gmeow_errors::Diag>,
+) -> Result<(), gmeow_errors::Diag> {
+    let engine = NativeSparqlEngine::new();
+    let prepared = engine.prepare_query(sparql, None).map_err(parse_diag)?;
+    fold_select_rows(
+        &engine,
+        dataset,
+        &prepared,
+        &[],
+        required,
+        (),
+        |(), columns, cells| each(columns, cells),
+    )
+    .map_err(|error| match error {
+        SelectFoldError::Step(diag) => diag,
+        SelectFoldError::Open(diagnostic) => parse_diag(diagnostic),
+        SelectFoldError::MissingColumn(name) => gmeow_errors::Diag::of_kind(crate::error::Parse {
+            message: format!("query must project ?{name}"),
+        }),
+        other => gmeow_errors::Diag::of_kind(crate::error::Parse {
+            message: format!("introspection query failed: {other}"),
+        }),
+    })
+}
+
+fn parse_diag(error: purrdf::RdfDiagnostic) -> gmeow_errors::Diag {
+    let kind = crate::error::Parse {
+        message: error.to_string(),
+    };
+    let mut diag =
+        gmeow_errors::Diag::new(kind.code(), kind.grade(), kind.to_string()).with_rdf_source(error);
+    if let Some(class) = kind.failure_class() {
+        diag = diag.with_failure_class(class);
     }
+    diag
 }
 
 /// The IRI a binding carries, or `None` if unbound / not an IRI.

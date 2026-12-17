@@ -439,22 +439,34 @@ ex:world {
             "native source receipts retain {predicate} on their own reifier"
         );
     }
-    let expected = gmeow_logic::result_rdf::project_reasoning_dataset(&reasoned.result).unwrap();
+    let (expected, _receipt) = gmeow_logic::result_rdf::ResultProjection::reasoning_with_receipt(
+        &reasoned.result,
+        Some(reasoned.native_receipt.as_ref()),
+    )
+    .unwrap()
+    .into_dataset()
+    .unwrap();
     assert!(
         purrdf::datasets_isomorphic(
             &graph,
             &expected,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap(),
         "direct carrier emission must retain the complete standalone statement layers"
     );
-    let expected = gmeow_logic::result_rdf::project_reasoning_dataset(&reasoned.result).unwrap();
+    let (expected, _receipt) = gmeow_logic::result_rdf::ResultProjection::reasoning_with_receipt(
+        &reasoned.result,
+        Some(reasoned.native_receipt.as_ref()),
+    )
+    .unwrap()
+    .into_dataset()
+    .unwrap();
     assert!(
         purrdf::datasets_isomorphic(
             &graph,
             &expected,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap(),
         "direct carrier emission must retain the complete standalone statement layers"
@@ -466,9 +478,12 @@ ex:world {
         }),
         "the result link is directly queryable in graph/reasoning"
     );
-    let restored =
-        gmeow_logic::result_rdf::parse_reasoning_dataset(&graph, purrdf::GraphMatch::Default)
-            .unwrap();
+    let restored = gmeow_logic::result_rdf::parse_reasoning_dataset(
+        &graph,
+        purrdf::GraphMatch::Default,
+        &reasoned.native_receipt.as_ref(),
+    )
+    .unwrap();
     assert_eq!(restored.provenance, reasoned.result.provenance);
     assert!(
         dataset.owned_quads().all(|quad| {
@@ -497,7 +512,7 @@ fn reason_stage_pins_a_reasoning_handle_to_graph_reasoning() {
     let pinned = bundle
         .graph_digest(
             GRAPH_REASONING,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .unwrap();
     bundle
@@ -505,7 +520,7 @@ fn reason_stage_pins_a_reasoning_handle_to_graph_reasoning() {
             GRAPH_REASONING,
             PipelineHandle::Reasoning(Arc::new(reasoned.result.clone())),
             pinned,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .expect("pin Reasoning handle to its backing graph");
     let entry = bundle.handle(GRAPH_REASONING).expect("handle attached");
@@ -522,13 +537,13 @@ fn reason_stage_pins_a_reasoning_handle_to_graph_reasoning() {
         bundle
             .graph_digest(
                 GRAPH_REASONING,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None)
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None)
             )
             .unwrap(),
         bundle
             .graph_digest(
                 "https://blackcatinformatics.ca/gmeow/graph/absent",
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None)
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None)
             )
             .unwrap(),
         "graph/reasoning carries the projection"
@@ -537,13 +552,13 @@ fn reason_stage_pins_a_reasoning_handle_to_graph_reasoning() {
         bundle
             .graph_digest(
                 crate::stages::carrier::GRAPH_DIAGNOSTICS,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None)
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None)
             )
             .unwrap(),
         bundle
             .graph_digest(
                 "https://blackcatinformatics.ca/gmeow/graph/absent",
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None)
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None)
             )
             .unwrap(),
         "graph/diagnostics always carries the run's native contract evidence"
@@ -775,7 +790,7 @@ fn pin_handle_hard_fails_on_a_digest_mismatch() {
             GRAPH_REASONING,
             PipelineHandle::Reasoning(Arc::new(reasoned.result)),
             wrong,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .expect_err("a mismatched pin must hard-fail");
     let _ = err;
@@ -840,11 +855,9 @@ fn demonstrator_worlds_must_publish_their_declared_certificate_class() {
     assert!(require_demonstrator_classes(&copied[..1]).is_err());
 }
 
-/// The stage hands reasoning its only owner of the assembled EDB, and the EDB's last
-/// reader is the `math:` expression-identity projection. That projection runs before
-/// the engine so the EDB is dropped before reasoning starts, not held through it; the
-/// edges it derives must still reach the shipped closure and dataset. The drop is
-/// observed through the owner's own `Drop`, ordered against the `reason-all` phase.
+/// Expression projection finishes before the canonical copy is built. The stage
+/// releases its asserted EDB before reasoning starts and publishes the projected edges
+/// in the closure and dataset.
 #[test]
 fn expression_identity_edges_reach_the_closure_from_an_owned_edb() {
     use crate::memory_record::{MemoryEvent, collecting_phases, phase};
@@ -898,6 +911,14 @@ fn expression_identity_edges_reach_the_closure_from_an_owned_edb() {
             })
             .unwrap_or_else(|| panic!("{stage}/{name} was crossed"))
     };
+    assert!(
+        position(
+            "stage-reason",
+            "project-expression-identities",
+            MemoryEvent::PhaseEnd,
+        ) < position("stage-reason", "canonicalize-edb", MemoryEvent::PhaseStart),
+        "expression projection finishes before the canonical copy is built"
+    );
     assert!(
         position("test-edb-owner", "dropped", MemoryEvent::PhaseEnd)
             < position("stage-reason", "reason-all", MemoryEvent::PhaseStart),

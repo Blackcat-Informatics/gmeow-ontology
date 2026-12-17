@@ -16,8 +16,10 @@
 //! The declaration also decides retention. A product keeps its carrier until the last
 //! consumer whose edge declares a carrier read has run. An internal `pipeline/` artifact
 //! that any consumer in the run declares is kept through every release of its producer
-//! until the run ends, whether or not that consumer has run yet; so is the source-span
-//! table until its last declared reader has run.
+//! until the run ends, whether or not that consumer has run yet. In an enforcing
+//! run that releases carriers, named representation bytes remain live through
+//! their last declared reader or a whole-carrier reader, and while another
+//! visible lookaside record references the same digest.
 
 use std::collections::BTreeSet;
 use std::sync::{Arc, Mutex, PoisonError};
@@ -287,11 +289,14 @@ pub fn mismatches(edges: &[Arc<EdgeAccess>]) -> Vec<String> {
     lines
 }
 
-/// The Turtle that declares exactly what was recorded over `edges`, for authoring.
+/// The Turtle that declares exactly what was recorded over `edges`, in edge order.
 #[must_use]
 pub fn observed_turtle(edges: &[Arc<EdgeAccess>]) -> String {
+    let mut ordered: Vec<_> = edges.iter().collect();
+    ordered
+        .sort_unstable_by(|a, b| (a.consumer(), a.producer()).cmp(&(b.consumer(), b.producer())));
     let mut out = String::new();
-    for edge in edges {
+    for edge in ordered {
         let short = |stage: &str| stage.strip_prefix("stage-").unwrap_or(stage).to_owned();
         out.push_str(&format!(
             "gmeow:pipeline-dataflow-{}-{}\n    a gmeow:BuildDataFlow ;\n    gmeow:buildFlowFrom gmeow:{} ;\n    gmeow:buildFlowTo gmeow:{}",
@@ -328,16 +333,18 @@ pub fn observed_turtle(edges: &[Arc<EdgeAccess>]) -> String {
 /// # Errors
 /// Any failure of the pipeline run itself.
 pub fn record_run(root: &std::path::Path, jobs: usize) -> Result<String, gmeow_errors::Diag> {
-    let spec =
-        crate::run::spec_for_scope(crate::full_spec(), crate::run::RunOutputScope::Committed)?;
+    let registry = crate::default_registry();
+    let spec = crate::run::spec_for_scope(
+        crate::full_spec(),
+        crate::run::RunOutputScope::Committed,
+        &registry,
+    )?;
     let graph = spec.validate()?;
-    let bound = crate::bind(&spec, &graph, &crate::default_registry())?;
+    let bound = crate::bind(&spec, &graph, &registry)?;
     let mut ctx = crate::RunContext::open_uncached(root, jobs);
     ctx.read_policy = ReadPolicy::Record;
     let result = crate::scheduler::run(&graph, &bound, &mut ctx)?;
-    let mut edges = result.recorded_reads;
-    edges.sort_by(|a, b| (a.consumer(), a.producer()).cmp(&(b.consumer(), b.producer())));
-    let mut out = observed_turtle(&edges);
+    let mut out = observed_turtle(&result.recorded_reads);
     out.push_str(&observed_writes(&result.products)?);
     Ok(out)
 }

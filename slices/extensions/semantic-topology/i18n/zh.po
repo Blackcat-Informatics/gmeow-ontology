@@ -68,3 +68,19 @@ msgstr "范围：该记录仅承载关于 gmeow:claimResult 的一项完整性�
 msgctxt "https://blackcatinformatics.ca/gmeow/computationOverCompilationFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Scope: this record carries ONE integrity obligation about gmeow:computationOverCompilation and nothing else. It is not a definition of gmeow:computationOverCompilation (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."
 msgstr "范围：该记录仅承载关于 gmeow:computationOverCompilation 的一项完整性义务，别无其他。它不是 gmeow:computationOverCompilation 的定义（定义位于术语自身），不是形状，也不是重述该术语含义的第二处位置——应撤回该记录而非扩大其范围。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/semantic-topology|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "semantic-topology"
+msgstr "语义拓扑"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/semantic-topology|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Semantic-Topology Module"
+msgstr "GMEOW 语义拓扑模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/semantic-topology|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The semantic-topology slice of the GMEOW ontology (extension tier): GMEOW Semantic-Topology Module. A consumer extension that compiles RDF 1.2 claim/evidence/proof structures into declared math: complexes, filtrations, and persistence computations, recording correspondence and preservation/loss, under the governing rule that a computed topological feature is a math:LocalSection and NEVER automatically a global truth. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 semantic-topology 切片（扩展层）：GMEOW 语义拓扑模块。一个消费者扩展，将 RDF 1.2 的主张、证据与证明结构编译为 math: 中声明的复形、滤过与持续性计算，记录对应关系以及保留或损失判断，其指导原则是：计算所得的拓扑特征是 math:LocalSection，绝非自动成为全局真理。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/semantic-topology|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The semantic-topology consumer extension: it compiles RDF 1.2 claim/evidence/proof structures into declared math: complexes and filtrations, records the cell↔source correspondence and the preservation/loss judgment, runs persistent-homology computations whose results are attributed wrappers around math: objects, and wraps a computed feature as a standpoint-relative, defeasible gmeow:TopologyClaim carrying a theorem-warranted logic:confidence. Its governing rule: a computed topological feature over a standpoint's sub-evidence is a math:LocalSection and is NEVER automatically a global truth — global truth holds IFF the local data extend to a math:GlobalSection (H⁰), and the H¹ math:GluingObstruction is the computable witness of why they may not."
+msgstr "GMEOW 本体的 semantic-topology 扩展消费者：它将 RDF 1.2 的主张、证据与证明结构编译为 math: 复形与滤过，记录胞腔与源之间的对应关系以及保留或损失判断，执行持续同调计算（其结果是 math: 对象的带归属包装），并将计算得到的特征封装为依视角而定、可废止的 gmeow:TopologyClaim，携带由定理保证的 logic:confidence。其指导原则：对某一视角的子证据所计算出的拓扑特征是 math:LocalSection，绝不自动成为全局真理——只有当局部数据能延拓为 math:GlobalSection（H⁰）时全局真理才成立，而 H¹ 的 math:GluingObstruction 则是这种不可延拓性的可计算见证。"

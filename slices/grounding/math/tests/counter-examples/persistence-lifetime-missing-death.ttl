@@ -23,7 +23,9 @@ ex:filt a math:Filtration ;
 ex:stage a math:FiltrationStage ;
     math:filtrationThreshold ex:birthThreshold ;
     math:stageStructure ex:structure .
-ex:structure a math:TopologicalSpace .
+ex:structure a math:TopologicalSpace ;
+    math:topologicalCarrier ex:carrier .
+ex:carrier a math:Set .
 ex:birthThreshold a math:MathematicalObject .
 
 # A fully-framed math:HomologyGroup so the math:persistenceFeature referent raises no finding.

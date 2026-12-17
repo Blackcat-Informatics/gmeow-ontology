@@ -22,9 +22,7 @@ fn repo_root() -> PathBuf {
 }
 
 /// The local name of an IRI (the tail after the last `/` or `#`).
-fn local_name(iri: &str) -> &str {
-    iri.rsplit(['/', '#']).next().unwrap_or(iri)
-}
+use gmeow_ns::local_name;
 
 /// Slices RETIRED since the golden was frozen.
 ///

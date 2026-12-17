@@ -7,7 +7,7 @@
 //! `SparqlEvaluator`; this module replaces both with the native stack:
 //!
 //! * the data graph is a frozen [`Arc<RdfDataset>`](RdfDataset), built by parsing
-//!   each Turtle source through the canonical native codec
+//!   each Turtle or TriG source through the canonical native codec
 //!   (`purrdf::parse_dataset`) and `RdfDataset::union`-ing them into one — the
 //!   same merge `gmeow_validate::store::build_store` did, but in the IR, never an
 //!   oxigraph `Store`;
@@ -17,14 +17,14 @@
 //!   N-Triples lexical form so a competency question's expected rows compare on the
 //!   SAME string both sides.
 //!
-//! Slice sources are Turtle (a single default graph), so the union keeps every quad
-//! in the default graph — no flattening is required (unlike the GTS-bundle conformance
-//! gate, whose `gmeow.gts` carries named graphs).
+//! Turtle contributes to the default graph. An external TriG dataset
+//! preserves the named worlds used by explicit attributed goal requests.
 
 use std::path::PathBuf;
 use std::sync::Arc;
 
 use gmeow_errors::{Diag, Result};
+use gmeow_select_rows::{SelectColumns, SelectFoldError, fold_select_rows};
 use purrdf::ir::RdfDatasetBuilder;
 use purrdf::parse_dataset;
 use purrdf::sparql::NativeSparqlEngine;
@@ -36,13 +36,6 @@ use crate::error::{DatasetRead, SparqlEval, UnexpectedResultForm};
 #[cfg(test)]
 #[path = "native_query.projection_fixtures.tests.rs"]
 mod projection_fixtures_tests;
-
-/// One SELECT result: the projected variable names and the rows of optional terms,
-/// the dataset-independent egress shape the native engine materializes.
-pub struct Solutions {
-    pub variables: Vec<String>,
-    pub rows: Vec<Vec<Option<TermValue>>>,
-}
 
 struct ParsedFile {
     digest: [u8; 32],
@@ -56,7 +49,7 @@ static PARSE_CACHE: std::sync::LazyLock<
     std::sync::Mutex<std::collections::BTreeMap<std::path::PathBuf, ParsedFile>>,
 > = std::sync::LazyLock::new(|| std::sync::Mutex::new(std::collections::BTreeMap::new()));
 
-/// Parse one Turtle file into a frozen dataset (the native codec, lenient on the
+/// Parse one Turtle or TriG file into a frozen dataset (the native codec, lenient on the
 /// private-use `@x-gmeow-*` language tags, exactly as `gmeow_validate`'s `parse_file`).
 /// Unchanged content reuses its frozen parse (see [`PARSE_CACHE`]).
 ///
@@ -75,7 +68,15 @@ pub fn dataset_from_file(path: &std::path::Path) -> Result<Arc<RdfDataset>> {
     {
         return Ok(Arc::clone(&parsed.dataset));
     }
-    let ds = parse_dataset(&bytes, "text/turtle", None).map_err(|e| {
+    let media = if path
+        .extension()
+        .is_some_and(|extension| extension == "trig")
+    {
+        "application/trig"
+    } else {
+        "text/turtle"
+    };
+    let ds = parse_dataset(&bytes, media, None).map_err(|e| {
         Diag::of_kind(DatasetRead {
             detail: format!("parse {}: {e}", path.display()),
         })
@@ -137,6 +138,10 @@ pub fn with_owl_rdfs_projection(dataset: &Arc<RdfDataset>) -> Result<Arc<RdfData
 pub fn merge_preserving_blanks(datasets: &[&RdfDataset]) -> Result<Arc<RdfDataset>> {
     let mut builder = RdfDatasetBuilder::new();
     for ds in datasets {
+        for graph in ds.owned_named_graphs() {
+            let id = builder.intern_owned_term(&graph)?;
+            builder.declare_named_graph(id)?;
+        }
         for quad in ds.owned_quads() {
             builder.push_owned_quad(&quad)?;
         }
@@ -184,21 +189,38 @@ pub fn query(dataset: &Arc<RdfDataset>, sparql: &str) -> Result<SparqlResult> {
         })
 }
 
-/// Run a SELECT query, hard-failing if it is not a SELECT.
+/// Run a SELECT query and hand each solution row to `each` as the native cursor yields it,
+/// hard-failing if the query is not a SELECT. `each` may already have run for earlier rows
+/// when a later row or the settlement fails, so a caller keeps nothing it folded on `Err`.
 ///
 /// # Errors
-/// Hard-fails on a parse/eval error or if the form is not SELECT.
-pub fn select(dataset: &Arc<RdfDataset>, sparql: &str) -> Result<Solutions> {
-    match query(dataset, sparql)? {
-        SparqlResult::Solutions {
-            variables, rows, ..
-        } => Ok(Solutions { variables, rows }),
-        SparqlResult::Boolean(_) | SparqlResult::Graph(_) => {
-            Err(Diag::of_kind(UnexpectedResultForm {
-                detail: "query must be a SELECT".to_owned(),
-            }))
-        }
-    }
+/// Hard-fails on a parse/eval error, if the form is not SELECT, or with `each`'s own error.
+pub fn select_each(
+    dataset: &Arc<RdfDataset>,
+    sparql: &str,
+    mut each: impl FnMut(&SelectColumns, &[Option<TermValue>]) -> Result<()>,
+) -> Result<()> {
+    let engine = NativeSparqlEngine::new();
+    let eval = |e: String| Diag::of_kind(SparqlEval { detail: e });
+    let prepared = engine
+        .prepare_query(sparql, None)
+        .map_err(|e| eval(e.to_string()))?;
+    fold_select_rows(
+        &engine,
+        dataset,
+        &prepared,
+        &[],
+        &[],
+        (),
+        |(), columns, cells| each(columns, cells),
+    )
+    .map_err(|error| match error {
+        SelectFoldError::Step(diag) => diag,
+        SelectFoldError::Open(_) => Diag::of_kind(UnexpectedResultForm {
+            detail: "query must be a SELECT".to_owned(),
+        }),
+        other => eval(other.to_string()),
+    })
 }
 
 /// Render a [`TermValue`] to a canonical N-Triples lexical form. Used on BOTH the

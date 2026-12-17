@@ -19,9 +19,12 @@
 //! decode-side expectations, and a realization silently claiming the authored intent
 //! would be a second source of truth for what actually happened.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
-use purrdf::{RdfLiteral, RdfQuad, RdfTerm};
+use purrdf::ir::RecordKind;
+use purrdf::{
+    DatasetView, GraphMatch, QuadIds, RdfDataset, RdfLiteral, RdfQuad, RdfTerm, TermId, TermRef,
+};
 
 use gmeow_logic::certificate::CanonProfileMarker;
 
@@ -520,6 +523,18 @@ pub enum EvidenceRequirement {
     RequireRecords,
 }
 
+/// The value of an `xsd:boolean` lexical form: `true` and `1` are true, `false` and `0`
+/// are false, and anything else is not a boolean. Both evidence readers use it, so a
+/// stale flag means the same thing to the tolerant and the strict form.
+#[must_use]
+fn xsd_boolean(lexical: &str) -> Option<bool> {
+    match lexical {
+        "true" | "1" => Some(true),
+        "false" | "0" => Some(false),
+        _ => None,
+    }
+}
+
 /// Describe every realization the bundle itself flags `gmeow:evidenceCorpusStale true`,
 /// read tolerantly (only the flag and the two digests, as recorded) so a bundle that
 /// predates part of the record shape is never misread as stale.
@@ -541,7 +556,9 @@ fn positively_stale(dataset: &purrdf::RdfDataset) -> Vec<String> {
     let mut stale: Vec<String> = quads
         .iter()
         .filter(|q| q.predicate == gm("evidenceCorpusStale"))
-        .filter(|q| matches!(&q.object, T::Literal(l) if l.lexical_form == "true"))
+        .filter(
+            |q| matches!(&q.object, T::Literal(l) if xsd_boolean(&l.lexical_form) == Some(true)),
+        )
         .map(|q| {
             let dictionary = quads
                 .iter()
@@ -721,14 +738,10 @@ pub fn realizations(
             zstd_dictionary_id: u32::try_from(number("zstdDictionaryId")?).unwrap_or(u32::MAX),
         };
         let stale = required(literal_of("evidenceCorpusStale"), "evidenceCorpusStale")?;
-        let stale = match stale.as_str() {
-            "true" => true,
-            "false" => false,
-            other => {
-                return Err(super::invalid_declaration(format!(
-                    "<{subject}> gmeow:evidenceCorpusStale {other:?} is not an xsd:boolean"
-                )));
-            }
+        let Some(stale) = xsd_boolean(&stale) else {
+            return Err(super::invalid_declaration(format!(
+                "<{subject}> gmeow:evidenceCorpusStale {stale:?} is not an xsd:boolean"
+            )));
         };
         if stale != realization.evidence_stale() {
             return Err(super::invalid_declaration(format!(
@@ -783,6 +796,46 @@ fn blake3_digest_value(
     })
 }
 
+/// Select the registry's native rows without copying the rest of the artifact.
+pub(crate) fn registry_records(
+    dataset: &RdfDataset,
+) -> impl Iterator<Item = (RecordKind, QuadIds)> + '_ {
+    dataset
+        .term_id_by_iri(MEDIUM_REGISTRY_GRAPH)
+        .into_iter()
+        .flat_map(move |graph| {
+            let graph = GraphMatch::Named(graph);
+            dataset
+                .quads_for_pattern(None, None, None, graph)
+                .map(|row| (RecordKind::Ordinary, row))
+                .chain(
+                    dataset
+                        .reifier_quads_in_graph(graph)
+                        .map(|row| (RecordKind::Reifier, row)),
+                )
+                .chain(
+                    dataset
+                        .annotation_quads_in_graph(graph)
+                        .map(|row| (RecordKind::Annotation, row)),
+                )
+        })
+}
+
+/// IRI subjects declared as medium envelopes in the registry graph.
+pub(crate) fn envelope_subjects(dataset: &RdfDataset) -> BTreeSet<TermId> {
+    let Some(predicate) = dataset.term_id_by_iri(RDF_TYPE) else {
+        return BTreeSet::new();
+    };
+    let Some(class) = dataset.term_id_by_iri(&gm("MediumEnvelope")) else {
+        return BTreeSet::new();
+    };
+    registry_records(dataset)
+        .filter(|(_, row)| row.p == predicate && row.o == class)
+        .map(|(_, row)| row.s)
+        .filter(|id| matches!(dataset.resolve(*id), TermRef::Iri(_)))
+        .collect()
+}
+
 /// Read the emitted `gmeow:MediumEnvelope` records back off a folded artifact.
 ///
 /// The inverse of the envelope half of [`project`], and the door
@@ -793,21 +846,31 @@ fn blake3_digest_value(
 /// An envelope missing one of its six payload coordinates (`invalid_declaration`) or any of
 /// its four canonical-profile coordinates (`MediumProfileMismatch`), or naming a
 /// `gmeow:DigestStratum` individual the vocabulary does not declare.
-pub fn envelopes(graph: &purrdf::RdfDataset) -> Result<Vec<MediumEnvelope>, gmeow_errors::Diag> {
+pub fn envelopes(dataset: &RdfDataset) -> Result<Vec<MediumEnvelope>, gmeow_errors::Diag> {
     use purrdf::RdfTerm as T;
 
-    let quads = purrdf::flat_rdf_quads_from_dataset(graph);
-    let subjects: Vec<&str> = quads
-        .iter()
-        .filter(|q| q.predicate == RDF_TYPE && q.object == T::iri(gm("MediumEnvelope")))
-        .filter_map(|q| match &q.subject {
-            T::Iri(iri) => Some(iri.as_str()),
-            _ => None,
+    let subjects = envelope_subjects(dataset);
+    let quads = registry_records(dataset)
+        .filter(|(_, row)| subjects.contains(&row.s))
+        .map(|(_, row)| {
+            let TermRef::Iri(predicate) = dataset.resolve(row.p) else {
+                return Err(super::invalid_declaration(
+                    "medium envelope predicate must be an IRI",
+                ));
+            };
+            Ok(RdfQuad::new(
+                dataset.to_owned_term(row.s),
+                predicate,
+                dataset.to_owned_term(row.o),
+            ))
         })
-        .collect();
+        .collect::<Result<Vec<_>, gmeow_errors::Diag>>()?;
 
     let mut out = Vec::with_capacity(subjects.len());
-    for subject in subjects {
+    for subject in subjects.iter().filter_map(|id| match dataset.resolve(*id) {
+        TermRef::Iri(iri) => Some(iri),
+        _ => None,
+    }) {
         let iri_of = |predicate: &str| -> Option<String> {
             quads
                 .iter()

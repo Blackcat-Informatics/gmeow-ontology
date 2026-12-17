@@ -128,6 +128,7 @@ pub(super) fn extract(
                         family,
                         disposition: OwnerDisposition::Emitted { index },
                         diagnostics: Vec::new(),
+                        record_support: Default::default(),
                     });
                 }
             }
@@ -155,6 +156,7 @@ pub(super) fn extract(
                         family,
                         disposition: OwnerDisposition::Rejected,
                         diagnostics: vec![diagnostic],
+                        record_support: Default::default(),
                     });
                     PresentationSourceRef {
                         term: PresentationTerm(dataset.term_value(source.term)),
@@ -484,11 +486,7 @@ impl Reader<'_> {
         }
         let mut unsupported_constructs = BTreeSet::new();
         for value in self.values(node, "unsupportedConstruct")? {
-            let value = self.string(value, "unsupportedConstruct")?;
-            if value.trim().is_empty() {
-                return Err(self.error(node, "unsupportedConstruct requires a nonempty xsd:string"));
-            }
-            unsupported_constructs.insert(value);
+            unsupported_constructs.insert(self.named(value)?);
         }
         self.data.evidence.insert(
             name.clone(),

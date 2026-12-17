@@ -61,10 +61,8 @@ fn repo_root() -> std::path::PathBuf {
 }
 
 #[test]
-/// Fold required reasoning observations from inert stage products and reject omissions.
-fn build_reasoning_blob_folds_the_report_artifacts() {
-    // Construct a fake stage-reason product with the two report artifacts (avoids
-    // running the reasoner); proves the wiring (rep, keys, fail-closed).
+/// Reports, prepared runtime inputs and canon proof admission retain exact stage bytes.
+fn reasoning_representations_keep_runtime_inputs_separate_from_reports() {
     let mut artifacts: BTreeMap<String, Vec<u8>> = BTreeMap::new();
     artifacts.insert(
         crate::stages::reason::EXPLANATIONS_PATH.to_string(),
@@ -83,10 +81,16 @@ fn build_reasoning_blob_folds_the_report_artifacts() {
         "stage-compile-logic".into(),
         StageProduct::from_artifacts(
             "stage-compile-logic",
-            BTreeMap::from([(
-                gmeow_logic_compile::tptp::CANON_ADMISSION_CHANNEL.into(),
-                b"synthetic canon admission observation".to_vec(),
-            )]),
+            BTreeMap::from([
+                (
+                    gmeow_logic_compile::tptp::CANON_ADMISSION_CHANNEL.into(),
+                    b"synthetic canon admission observation".to_vec(),
+                ),
+                (
+                    gmeow_logic::reason::prepared_canon::CHANNEL.into(),
+                    b"synthetic prepared native canon".to_vec(),
+                ),
+            ]),
         )
         .expect("the stage carrier digests"),
     );
@@ -122,41 +126,75 @@ fn build_reasoning_blob_folds_the_report_artifacts() {
         )
         .expect("the stage carrier digests"),
     );
-    let blob = build_reasoning_blob(&upstream).expect("reasoning blob");
-    assert_eq!(blob.rep, REP_REASONING);
-    assert_eq!(blob.media_type, ARCHIVE_MEDIA_TYPE);
-    let members = parse(&blob.data);
-    let names: std::collections::BTreeSet<&str> = members.iter().map(|(n, _)| n.as_str()).collect();
+    let [reports, prepared, canon, native_canon] =
+        build_reasoning_blobs(&upstream).expect("required reasoning representations");
+    assert_eq!(reports.rep, REP_REASONING);
     assert_eq!(
-        names,
+        parse(&reports.data),
         [
-            "reason/dl-el-crosscheck-report.ttl",
-            "reason/perf-ledger.ttl",
-            gmeow_logic_compile::tptp::CANON_ADMISSION_MEMBER,
-            gmeow_bundle_view::bundle_blobs::REASONED_GATES_MEMBER,
-            gmeow_logic_compile::action_policy::BUNDLE_MEMBER,
-            gmeow_logic::operator_rules::PREPARED_OPERATOR_MEMBER,
-            "reason/reasoning-explanations.rdf12.ttl"
-        ]
-        .into_iter()
-        .collect::<std::collections::BTreeSet<&str>>(),
-        "REP_REASONING carries the report artifacts under bundle-relative keys"
+            (
+                "reason/reasoning-explanations.rdf12.ttl".into(),
+                b"# explanations".to_vec()
+            ),
+            (
+                "reason/dl-el-crosscheck-report.ttl".into(),
+                b"# ledger".to_vec()
+            ),
+            ("reason/perf-ledger.ttl".into(), b"# perf ledger".to_vec()),
+        ],
     );
-    // Missing artifact HARD-fails (no-optionality, fail-closed).
+    assert_eq!(
+        prepared.rep,
+        gmeow_gts_profile::archive::PREPARED_REASONING_REP
+    );
+    assert_eq!(
+        parse(&prepared.data),
+        [
+            (
+                gmeow_logic::operator_rules::PREPARED_OPERATOR_MEMBER.into(),
+                b"synthetic operator rules".to_vec()
+            ),
+            (
+                gmeow_logic_compile::action_policy::BUNDLE_MEMBER.into(),
+                b"synthetic policy".to_vec()
+            ),
+            (
+                gmeow_bundle_view::bundle_blobs::REASONED_GATES_MEMBER.into(),
+                b"synthetic prepared laws".to_vec()
+            ),
+        ],
+    );
+    assert_eq!(canon.rep, gmeow_gts_profile::archive::CANON_ADMISSION_REP);
+    assert_eq!(canon.media_type, "application/json");
+    assert_eq!(
+        canon.data.as_ref(),
+        b"synthetic canon admission observation"
+    );
+    assert_eq!(
+        native_canon.rep,
+        gmeow_gts_profile::archive::PREPARED_CANON_REP
+    );
+    assert_eq!(native_canon.media_type, "application/cbor");
+    assert_eq!(
+        native_canon.data.as_ref(),
+        b"synthetic prepared native canon"
+    );
+
     let compile_logic = upstream.remove("stage-compile-logic").unwrap();
     assert!(
-        build_reasoning_blob(&upstream).is_err(),
+        build_reasoning_blobs(&upstream).is_err(),
         "canon admission is required"
     );
     upstream.insert("stage-compile-logic".into(), compile_logic);
-    upstream.remove("stage-verify-attestation");
+    let attestation = upstream.remove("stage-verify-attestation").unwrap();
     assert!(
-        build_reasoning_blob(&upstream).is_err(),
+        build_reasoning_blobs(&upstream).is_err(),
         "prepared native laws are required"
     );
-    let empty: BTreeMap<String, StageProduct> = BTreeMap::new();
+    upstream.insert("stage-verify-attestation".into(), attestation);
+    upstream.remove("stage-reason");
     assert!(
-        build_reasoning_blob(&empty).is_err(),
+        build_reasoning_blobs(&upstream).is_err(),
         "a missing stage-reason product must fail closed"
     );
 }
@@ -303,6 +341,7 @@ fn small_docs_model() -> gmeow_docs::model::DocsModel {
 
 /// A minimal valid BibTeX database, the stand-in for the `stage-export-references`
 /// product's `references.bib` in the print-blob tests.
+#[cfg(feature = "print")]
 fn fixture_bib() -> Vec<u8> {
     b"@article{gmeow2026,\n  title = {The GMEOW Ontology},\n  author = {Audley, Patrick},\n  year = {2026},\n  journal = {Journal of Ontology},\n}\n".to_vec()
 }
@@ -311,6 +350,7 @@ fn fixture_bib() -> Vec<u8> {
 /// reads: `stage-export-references` (the bibliography) and `stage-compile-logic` (the
 /// axiom listings). Each axiom file carries small synthetic bytes — the PDF lists them
 /// verbatim, so their content need not be the real projection for a wiring test.
+#[cfg(feature = "print")]
 fn print_upstream() -> BTreeMap<String, StageProduct> {
     let mut upstream: BTreeMap<String, StageProduct> = BTreeMap::new();
     let mut refs: BTreeMap<String, Vec<u8>> = BTreeMap::new();
@@ -380,6 +420,7 @@ fn build_docs_book_archive_packs_the_mdbook_tree() {
 }
 
 #[test]
+#[cfg(feature = "print")]
 fn build_docs_print_blob_packs_pdf_and_typ() {
     let model = small_docs_model();
     let upstream = print_upstream();
@@ -426,6 +467,7 @@ fn build_docs_print_blob_packs_pdf_and_typ() {
 /// The threaded PDF digest must bind the raw `gmeow.pdf` bytes, not the tar that
 /// packs them. The producer-stage gate owns the corpus-level attestation assertion.
 #[test]
+#[cfg(feature = "print")]
 fn shipped_pdf_attestation_binds_the_raw_pdf_bytes() {
     let model = small_docs_model();
     let upstream = print_upstream();
@@ -447,6 +489,7 @@ fn shipped_pdf_attestation_binds_the_raw_pdf_bytes() {
 }
 
 #[test]
+#[cfg(feature = "print")]
 fn docs_book_and_print_resolve_via_bundle_round_trip() {
     let root = repo_root();
     let model = small_docs_model();

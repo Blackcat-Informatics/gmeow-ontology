@@ -3,29 +3,16 @@
 
 # GMEOW Mathematics — Runtime, Ingestion, and the Solver Seam
 
-> The **runtime charter** of the GMEOW Mathematics design set: how mathematical, probabilistic, and
-> statistical objects get *into* the canonical form, how the reified graph stays tractable, and how
-> heavy computation is handed off to external engines and returned as provenance-bearing
-> observations. It makes precise the seam the manifesto ([`MATHEMATICS.md`](MATHEMATICS.md)) names in
-> passing as "future solver profiles", and it answers the three engineering-friction questions a
-> maximal, fully-reified design necessarily raises: ingestion, ABox density, and the execution
-> handoff. General ingestion and solver-profile implementation is **design-only** here and gated
-> (§ Acceptance). The bounded exact Clifford calculation and selected exact scalar profile
-> described below are separate implementations with separate acceptance evidence; neither
-> establishes general solver handoff. This charter fixes the posture for later Rust work.
->
-> **Reading this charter.** The declarative present tense is normative: "X is" means a conforming
-> realization implements X, established by the slice's gates and the projection loss ledger — not a
-> claim that any implementation already realizes X except as those gates demonstrate.
+[Grounding](../../README.md) · [Mathematics](../docs.md) · [Logic](../../logic/docs.md) · [Language](../../lang/docs.md)
 
 ## Purpose
 
-The mathematics slice defines the *objects* of mathematics; `logic:` owns the *reasoning
-semantics*; the `observations` spine holds *results*. Between those three sits a runtime seam with
-three jobs: **lift** external artifacts into the canonical AST, **keep** the reified graph
-tractable, and **hand off** computation that neither the ontology source nor a classifier can
-perform. This charter is that seam's doctrine. It is the mathematical peer of
-`slices/grounding/logic/design/LOGIC-RUNTIME.md`.
+Use [expressions](MATHEMATICS-EXPRESSIONS.md) for mathematical objects,
+[logic](../../logic/design/LOGIC-RUNTIME.md) for reasoning and
+[observations](../../../core/observations/docs.md) for attributed results.
+The exact scalar and Clifford calculations below have bounded domains.
+The general solver section specifies design requirements. No solver handoff
+follows from the availability of an arithmetic command.
 
 ## Selected exact scalar execution
 
@@ -37,7 +24,7 @@ file and runs outside a repository. The standalone input in
 ```sh
 gmeow math evaluate exact-scalar.ttl --subject urn:scalar:quotient \
   --bind urn:scalar:dividend=urn:scalar:seven \
-  --bind urn:scalar:divisor=urn:scalar:two --out result.ttl
+  --bind urn:scalar:divisor=urn:scalar:two --out result.gts
 ```
 
 This profile admits named `math:ApplicationExpression` and `math:SymbolReference`
@@ -63,7 +50,11 @@ semantics retain their existing behavior.
 
 The result is a fresh content-addressed `math:Quantity`, its derived numeric
 value and explicit dimensionless dimension, accompanied by the normal native
-closure proofs and `logic:ReasoningResult` RDF projection. The profile, selected
+closure proofs and `logic:ReasoningResult` RDF projection. The output is a complete
+binary GTS artifact containing the native execution receipt and the asserted and
+inferred RDF closure. Retain that artifact when retaining independently verifiable
+evidence; a text RDF conversion carries only the selected RDF projection.
+The profile, selected
 root, bindings, source AST edges and complete bound literal identities determine
 the operation identity; original quantity/value/dimension and expression/slot
 facts remain positive proof premises. An already asserted result identity is
@@ -75,35 +66,19 @@ general solver handoff is claimed by this profile. Domain callers must admit
 their own role/frame/basis contracts before using it and must supply their own
 explicit observation context.
 
-## Ingestion is a projection, run backwards
+## Ingestion and canonical structure
 
-Researchers write `y ~ x1 + x2`, LaTeX, PyTorch, or a Jupyter lineage trace — never dense GMEOW
-Turtle by hand. This is not a threat to the design; it is the projection doctrine applied to
-*input*. Just as MathML and RDF Data Cube are lossy lowerings *out* of the canonical form
-([`MATHEMATICS-PROJECTIONS.md`](MATHEMATICS-PROJECTIONS.md)), R formulas, LaTeX, MathML, and
-OpenMath are **ingest surfaces** lifted *into* it. GMEOW already makes exactly this move for
-queries: RDFQuery is "a front-end that parses **into** `logic:`", not a stack bolted onto SPARQL
-(`slices/grounding/logic/design/LOGIC-RDFQUERY.md`). The mathematics slice repeats it for formulas and
-models.
+Both authored and lifted mathematical expressions use the same typed AST.
+For example, the [R formula bridge](MATHEMATICS-BRIDGES.md) identifies model
+terms and the [MathML and OpenMath codecs](MATHEMATICS-PROJECTIONS.md#executable-selection-and-codec-profiles)
+admit explicit content fragments. In each case check the language, symbol
+environment and supported fragment before assigning computable content.
 
-Two authoring paths converge on **one** canonical AST:
-
-- **Lift** — Rust parser-compilers (the anticipated `math-parse` crate) ingest a stringified R
-  model, a LaTeX or MathML fragment, an OpenMath object, or a notebook lineage trace and unpack it
-  into the hyper-factored `math:MathematicalExpression` AST, symbol references, argument slots, and
-  — for statistical inputs — the `math:StatisticalModel` / `math:ModelFormula` / `math:DatasetMatrix`
-  structures. The ingested string is retained as a `math:parseSource` on the resulting AST for
-  audit, never as the identity.
-- **Author** — hand-authored content is written through a DSL/API over the AST (author in the
-  canon, never in a generated projection — the project's standing "author in the DSL, not the
-  generated artifact" rule), so a human never assembles raw reified Turtle.
-
-The invariant across both paths: **the canonical form is always the AST.** A display or source
-string is canonical identity only when a formula was ingested *only* at that fidelity and is
-explicitly marked as such (the manifesto's rendering rule). A lift that cannot resolve a symbol,
-that produces a variable neither bound nor declared free, or that would silently flatten structure
-to a string, **hard-fails** with a typed diagnostic rather than emitting a degraded AST — the same
-no-silent-fallback posture the whole slice enforces.
+Retain `math:parseSource` on the ingest run. A presentation-only record
+can document how a formula looks. An unresolved symbol or unscoped variable
+prevents the corresponding computable lift. Lifting and projection have
+independent preservation judgments. To claim a round trip, give the
+[recovery law and its witness](../../logic/design/LOGIC-CORRESPONDENCE.md#mnemomorphism).
 
 > **Ingestion hard rules.**
 >
@@ -116,95 +91,51 @@ no-silent-fallback posture the whole slice enforces.
 
 ## ABox density and content-addressed interning
 
-Full reification is deliberate and it is dense: a three-variable OLS regression generates a large
-fact set describing the formula AST, the model assumptions, the data matrix, and the provenance.
-The design does not apologize for this — the density *is* the fidelity — but it does not pay for it
-by duplication.
+An application with repeated subexpressions needs distinct argument positions.
+It can reuse one representation of a repeated subtree within the interning
+scope. Compute `math:structuralKey` from admitted expression structure.
+Preserve each occurrence’s slot and the provenance of its source.
 
-**Shared subexpressions are interned by content-addressed identity, not copied.** The `logic:` IR
-already gives formulas an alpha-normalized content-key identity (`content_key`, append-only formula
-collection); the mathematics AST reuses that discipline. Two occurrences of the same normalized
-subexpression — a repeated `xᵢ` term, a shared covariance structure, a common distribution-family
-individual — resolve to **one** interned node referenced N times, keyed by its normal form
-(`math:normalForm`, [`MATHEMATICS-EXPRESSIONS.md`](MATHEMATICS-EXPRESSIONS.md)). Structural
-memoization is therefore a property of the canonical model, not an optional runtime cache: identical
-structure has identical identity, so the graph grows with *distinct* structure, not with textual
-repetition.
+A declared `math:normalForm` can make a stronger claim than structural sharing.
+The [normalization rules](MATHEMATICS-CONFORMANCE.md#normalization-identity-rules)
+distinguish structural identity from equivalences that require an attributed
+procedure. A reused node cannot justify a new mathematical equality.
 
 The consequences for the runtime:
 
-- Named constants, distribution families, parameter roles, and standard operators are **library
-  individuals** interned once and shared across every analysis that references them, not re-minted
-  per document.
+- Reuse named constants, distribution families, parameter roles and standard operators
+  across analyses when their identities agree.
 - Query access to dense ASTs relies on the property-path machinery `logic:` already projects
-  (`slices/grounding/logic/design/LOGIC-PATHS.md`) — bounded-depth, named parametric paths over the
+  ([logical paths](../../logic/design/LOGIC-PATHS.md)) — bounded-depth, named parametric paths over the
   slot/operand structure — rather than hand-unrolled joins.
-- Blob-scale inputs (a full data matrix, an MCMC sample) are held **by reference**, not inlined: the
-  IR carries a blob reference and origin, never the payload bytes, per the project's blob-by-
-  reference doctrine. `math:DatasetMatrix` names and frames the data; it does not embed it.
+- For a large referenced matrix or sample, carry its identity and origin. Check that the
+  selected operation has access to the required payload before claiming a calculation.
+  A `math:DatasetMatrix` description alone supplies no values.
 
 ## The solver seam — profiles, engines, and results as observations
 
-`logic:` decides how facts participate in inference, but it does not — and must not — compute a
-matrix inverse, run an MCMC sampler, or discharge a proof obligation inside an OWL/SHACL framework.
-Heavy computation is handed off across a **solver profile**: a well-defined serialization interface
-that pipes a GMEOW AST or model object out to an external engine and maps the returned output back
-into the canon.
+A general solver profile must specify the selected operation, input serialization,
+backend identity, solver parameters, supported domain and return contract. Record losses
+on both legs. Preserve a solver's verdict as an attributed result, including any
+numerical tolerances or proof obligations.
 
-The discipline mirrors the `logic:` oracle contract exactly:
-
-- **The external engine is a vantage.** SymPy or a CAS for symbolic manipulation, SciPy/NumPy for
-  numerical linear algebra, Stan/PyMC for Bayesian sampling, Coq/Lean/an SMT solver for proof
-  checking — each is a named vantage, and its output is not a free-floating truth.
 - **The result returns through the process/result/claim split.** The solver run is a
   `math:InferenceRun` (a `gmeow:Activity`); its output is a structured *result object* (a
   `math:Estimate`, posterior, or test statistic; a `math:FormalVerificationResult` for a discharged
   proof obligation); and the *held claim* is a `gmeow:Observation` with the engine as `gmeow:vantage`
   and `gmeow:wasGeneratedBy` the run. None is typed as another
   ([`MATHEMATICS-EXPRESSIONS.md`](MATHEMATICS-EXPRESSIONS.md),
-  [`MATHEMATICS-STATISTICS.md`](MATHEMATICS-STATISTICS.md)). A number that comes back from SciPy is a
-  provenance-heavy statistical result, never a bare scalar re-injected without its act.
-- **Native ⊇ oracle.** Where GMEOW's own native routines and an external engine overlap, the
-  external engine is an oracle held to the native-superset discipline `logic:` applies to its FOL
-  oracle: the engine cross-checks the native path; it is not silently the authority. Divergence is
-  recorded, not averaged away.
-- **The handoff is serialization, not semantics.** The AST is serialized to the engine's input
-  (a projection, with its loss recorded if lossy) and the engine's output is lifted back (an
-  ingestion, § above). No solver profile lets an external engine's model *become* the canonical
-  model; it stays a computation over a projection, with the canon retained.
+  [`MATHEMATICS-STATISTICS.md`](MATHEMATICS-STATISTICS.md)). Keep observations
+  distinct even if two engines return identical numbers.
+- **Independent check.** When an engine checks a native routine, record disagreements with
+  both inputs and both profiles. Resolve the discrepancy before claiming agreement.
 
-> **Solver hard rules.**
->
-> - No computation is performed inside the OWL/SHACL classification path; heavy computation crosses
->   a solver profile.
-> - Every solver result re-enters as an `InferenceRun` / `FormalVerificationResult` observation with
->   the engine as vantage and recorded provenance.
-> - No silently approximate model: a bounded or approximate solver path declares its loss.
+## Implementation boundary
 
-## Rust-first implementation posture
-
-General-purpose ingestion and solver-profile implementation remains outside this charter's realized
-surface, but the posture is fixed so later work is not improvised. The anticipated crate map:
-
-```text
-crates/math-ast/          typed expression AST, symbol resolution, content-addressed normalization
-crates/math-parse/        parser-compilers/lifters from MathML, LaTeX-like, R-formula, OpenMath-like inputs
-crates/math-proj/         projection emitters and loss ledgers (MathML, RDF Data Cube, STATO, QUDT, …)
-crates/stats-model/       typed probability/statistics model validation (not inference-heavy at first)
-crates/gmeow-python/      PyO3 surface, if and where needed
-```
-
-The hard posture when work begins:
-
-- Rust owns parsing, AST validation, content-addressed normalization, and projection-loss
-  accounting.
-- Python exposes ergonomic DTOs and CLI bindings only — a surface over Rust behavior, never a second
-  semantics (adding any Python requires explicit authorization).
-- No optional math-parser backends; no feature-gated lifters.
-- No silent fallback from a structured expression to a string.
-- No silently approximate probability or statistical model.
-- Every lossy transformation — ingest, projection, or solver handoff — produces a machine-readable
-  preservation/loss record.
+The parser, canonical validation, interning and loss accounting belong to Rust.
+Expose the same interpretation through each selected interface. An unsupported
+input or unavailable required backend must fail explicitly. An approximation
+requires a declared policy and a record of its effect.
 
 ### Realized exact Clifford calculation
 

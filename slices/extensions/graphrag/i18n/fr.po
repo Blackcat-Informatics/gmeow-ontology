@@ -188,3 +188,19 @@ msgstr "Attachez exactement une gmeow:Community ; la propriété est fonctionnel
 msgctxt "https://blackcatinformatics.ca/gmeow/summarizesCommunity|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:summary1 gmeow:summarizesCommunity gmeow:community1 ."
 msgstr "gmeow:summary1 gmeow:summarizesCommunity gmeow:community1 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/graphrag|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "graphrag"
+msgstr "graphrag"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/graphrag|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW GraphRAG Module"
+msgstr "Module GMEOW GraphRAG"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/graphrag|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The graphrag slice of the GMEOW ontology (extension tier): GMEOW GraphRAG Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « graphrag » de l’ontologie GMEOW (niveau extension) : Module GMEOW GraphRAG. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/graphrag|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Pipeline observability for retrieval-augmented and GraphRAG systems (GraphRAG provenance design facets A/B/F): the corpus and derived entity-graph artifacts (extracted entities/relationships, communities, community summaries), plus the graphrag-specific corpus/index/retrieval wiring (gmeow:Corpus, gmeow:indexAlgorithm/gmeow:indexParameters/gmeow:indexesCorpus, gmeow:retrievedChunk/gmeow:retrievalScore/gmeow:forQuery) — every artifact content-addressed, every step an attributed activity, so the derived graph is AUDITABLE and revisable rather than a black box (GraphRAG, arXiv:2404.16130). The generic vector/embedding primitives (gmeow:Embedding, gmeow:VectorIndex, gmeow:DistanceMetric, gmeow:RetrievalEvent, and their properties) are CORE-tier infrastructure owned by the ai slice (any embedding consumer needs them, not only GraphRAG) and reused here via the EXISTING gmeow:sliceDependsOn ai edge. Claims extracted by the pipeline are the CORE ai slice's business (a StandpointClaim with model vantage); this extension carries the graphrag-specific machinery around them. Vector payloads stay outside the graph by reference (P12)."
+msgstr "Observabilité des pipelines de génération augmentée par récupération et GraphRAG (facettes A, B et F de la conception de provenance GraphRAG) : le corpus et les artefacts dérivés de graphe d’entités (entités et relations extraites, communautés, résumés de communautés), ainsi que le câblage propre à graphrag du corpus, de l’index et de la récupération (gmeow:Corpus, gmeow:indexAlgorithm, gmeow:indexParameters, gmeow:indexesCorpus, gmeow:retrievedChunk, gmeow:retrievalScore, gmeow:forQuery) — chaque artefact adressé par son contenu, chaque étape une activité attribuée, de sorte que le graphe dérivé est AUDITABLE et révisable plutôt qu’une boîte noire (GraphRAG, arXiv:2404.16130). Les primitives génériques de vecteurs et d’enchâssements (gmeow:Embedding, gmeow:VectorIndex, gmeow:DistanceMetric, gmeow:RetrievalEvent et leurs propriétés) relèvent de l’infrastructure de niveau CENTRAL, propriété de la tranche ai (tout consommateur d’enchâssements en a besoin, pas seulement GraphRAG), et sont réutilisées ici par l’arête EXISTANTE gmeow:sliceDependsOn vers ai. Les revendications extraites par le pipeline relèvent de la tranche centrale ai (une StandpointClaim avec un point de vue de modèle) ; cette extension porte la machinerie propre à graphrag qui les entoure. Les charges vectorielles restent hors du graphe, par référence (P12)."

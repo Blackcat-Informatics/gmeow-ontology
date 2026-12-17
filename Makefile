@@ -11,6 +11,13 @@ TARGET ?= foaf
 # Override: make commit MESSAGE="feat: add foaf alignment"
 MESSAGE ?= chore: synchronize checked-in artifacts
 GMEOW_DEV ?= cargo xtask producer run --
+
+# Fail before the producer build when a generated input a gate reads is absent. The gate
+# DAG (`make check`) materializes generated/ first and calls each target while it holds
+# the host gate lock, so a target must not re-run the pipeline itself.
+define require-generated
+	@test -e "$(1)" || { echo "error: $(1) is missing; materialize generated/ first with: make check-sync SYNC_MODE=update" >&2; exit 1; }
+endef
 # The single producer's two selectors (see the `check-sync` target). ONE variable
 # names the mode: `check` is read-only verification, `update` materializes. The
 # default is deliberately read-only so a bare `make check-sync` can never mutate the
@@ -194,6 +201,10 @@ BUNDLE_IMPORT_CACHE_ENV = GMEOW_BUNDLE_IMPORT_CACHE="$(BUNDLE_IMPORT_CACHE_ROOT)
 BUNDLE_IMPORT_CACHE_ARGS = --bundle-import-cache-root "$(BUNDLE_IMPORT_CACHE_ROOT)" --expected-source-digest "$$(sha256sum generated/dist/gmeow.gts | cut -d ' ' -f1)"
 TEST_FIXTURE_MANIFEST ?= $(abspath .cache/gmeow-sync/test-fixture-manifest-v2.json)
 WASM_CODEBOOK_MANIFEST := $(abspath .cache/gmeow-sync/wasm-codebook-manifest-v2.json)
+COMPILER_OWNER_MANIFEST := $(abspath .cache/gmeow-sync/compiler-owner-fixture-manifest-v2.json)
+COMPILER_OWNER_FIXTURE_ENV = GMEOW_TEST_FIXTURE_MANIFEST="$(COMPILER_OWNER_MANIFEST)" GMEOW_TEST_FIXTURE_MANIFEST_SHA256="$$(sha256sum "$(COMPILER_OWNER_MANIFEST)" | cut -d ' ' -f1)"
+DOCS_FIXTURE_MANIFEST := $(abspath .cache/gmeow-sync/docs-fixture-manifest-v2.json)
+DOCS_FIXTURE_ENV = GMEOW_TEST_FIXTURE_MANIFEST="$(DOCS_FIXTURE_MANIFEST)" GMEOW_TEST_FIXTURE_MANIFEST_SHA256="$$(sha256sum "$(DOCS_FIXTURE_MANIFEST)" | cut -d ' ' -f1)"
 # The selector is written only by the explicit producer. Each consumer receives its
 # exact digest before process start, so a missing, stale, or test-mutated selector fails
 # rather than causing a dependency walk or producer fallback.
@@ -241,6 +252,7 @@ print-mdbook-ver: ## Print the pinned mdBook lane-tool version (Pages caches exa
 	maint-bench-engines maint-bench-cost-baseline maint-medium-sweep maint-refresh-term-release-authority \
 	maint-medium-model-facing-diff maint-rust-heavy \
 	maint-mdbook-smoke \
+	maint-pydantic-conformance \
 	maint-external-corpora maint-tptp-corpus \
 	maint-chasebench-corpus maint-gmn-cost-matrix
 
@@ -290,7 +302,7 @@ reason: ## Run the native Docker-free EL/DL reasoning authority.
 verify: ## Run native reasoned-graph negative tests.
 	$(GMEOW_DEV) verify --mode native
 
-reason-verify: ## Run native reasoning + reasoned-graph verify with one closure.
+reason-verify: ## Run native reasoning + reasoned-graph verify with one closure, then the math slice's frozen moded-builtin answers.
 	$(GMEOW_DEV) reason-verify $(REASON_VERIFY_TIMINGS_ARG)
 
 rust-build: test-corpus-purity $(RUST_READY_STAMP) ## Compile Rust workspace test binaries without running them.
@@ -308,6 +320,7 @@ gts-frame-profile-gate: ## Enforce zstd-rsyncable level 12 on every materialized
 	$(GMEOW_DEV) gts-frame-profile generated/dist/gmeow.gts
 
 medium-gate: ## Audit the whole medium axis of the materialized bundle: every frame decoded, every envelope re-derived, every dictionary paid for, and the declared reader contract matched.
+	$(call require-generated,generated/dist/gmeow.gts)
 	$(GMEOW_DEV) medium-gate generated/dist/gmeow.gts
 
 medium-consumer-surface: test-corpus-purity ## HEAVY (CI-only lane, `make heavy`) the two CONSUMER-SURFACE medium suites over the authenticated producer-materialized bundle.
@@ -343,6 +356,10 @@ producer-build: ## Build and authenticate the O3/full-LTO producer independently
 
 producer-verify: ## Authenticate the staged producer against the current build recipe without compiling it.
 	cargo xtask producer verify
+
+.PHONY: pipeline-scope-check
+pipeline-scope-check: ## Compare the authored pipeline scope query with both executable build profiles without running stage bodies.
+	$(GMEOW_DEV) pipeline-scope-check
 
 producer-recipe: ## Print the resolved producer recipe digest for exact binary-cache admission.
 	@cargo xtask producer recipe
@@ -566,12 +583,12 @@ full-release: ## Signed release-as-evidence: gate + oracle lane + conformance + 
 	$(MAKE) crossref
 	@echo "full-release: signed evidence bundle written to $(GTS_OUT)"
 
-verify-release: ## Consumer verification of a signed release bundle: signature + trust policy + attestation frames (§18).
+verify-release: ## Consumer verification of a signed release bundle: signature + trust policy + attestation frames + current dictionary evidence (§18).
 	@if [ ! -f "$(GTS_OUT)" ]; then \
 		echo "no signed release bundle at $(GTS_OUT); run 'make full-release SIGN_KEY=...' first"; exit 1; \
 	fi
 	cargo run --release --locked -p gmeow-cli -- verify-release-bundle --require-dictionary-evidence --bundle "$(GTS_OUT)" $(if $(PUBLIC_KEY),--public-key "$(PUBLIC_KEY)",)
-	@echo "verify-release: signature + trust policy + attestation frames verified over $(GTS_OUT)"
+	@echo "verify-release: signature + trust policy + attestation frames + current dictionary evidence verified over $(GTS_OUT)"
 
 release-publish: ## USER-driven publish of a verified signed bundle: content-addressed GitHub release + Crossref DOI deposit (§18 step 7).
 	@if [ ! -f "$(GTS_OUT)" ]; then \
@@ -673,6 +690,8 @@ lint-alignment: ## Lint SSSOM mappings for inverse and domain/range mismatches.
 	$(GMEOW_DEV) lint-alignment
 
 doc-lint: ## Lint ontology-docs for dangling links and coverage gaps.
+	$(call require-generated,generated/catalog/constraint-catalog.nq)
+	$(call require-generated,generated/catalog/term-content-manifest.nq)
 	$(GMEOW_DEV) doc-lint
 
 # The three Rust lanes are INDEPENDENT once `rust-build` has warmed the workspace: none
@@ -692,6 +711,30 @@ produce-producer-independent-test-fixtures: ## Explicitly produce optimized DAG-
 .PHONY: produce-wasm-codebook
 produce-wasm-codebook: ## Produce only the authenticated browser codebook closure before rebuilding assets.
 	$(GMEOW_DEV) test-fixtures produce --scope wasm-codebook $(FIXTURE_TIMINGS_ARG)
+
+.PHONY: produce-compiler-owner-test-fixtures verify-compiler-owner-test-fixtures nextest-compiler-owner
+produce-compiler-owner-test-fixtures: ## Explicitly produce only authenticated compiler-owned module fixtures.
+	$(GMEOW_DEV) test-fixtures produce --scope compiler-owner $(FIXTURE_TIMINGS_ARG)
+
+verify-compiler-owner-test-fixtures: ## Authenticate the compiler-owner closure and outputs against current inputs read-only.
+	$(COMPILER_OWNER_FIXTURE_ENV) $(TEST_FIXTURE_TOOL) test-fixtures verify --scope compiler-owner
+
+nextest-compiler-owner: test-corpus-purity verify-compiler-owner-test-fixtures ## Run an explicit NEXTEST_FILTER against compiler-owner fixtures without any producer path.
+	@test -n "$(strip $(NEXTEST_FILTER))" || { echo "NEXTEST_FILTER is required for nextest-compiler-owner"; exit 2; }
+	$(COMPILER_OWNER_FIXTURE_ENV) cargo nextest run --manifest-path $(CURDIR)/Cargo.toml --profile ci -p gmeow-pipeline --lib $(NEXTEST_FILTER_ARG) --no-tests=fail
+
+.PHONY: produce-docs-test-fixtures verify-docs-test-fixtures nextest-docs-fixtures
+produce-docs-test-fixtures: ## Produce the complete authenticated docs fixture selection before bundle materialization.
+	$(GMEOW_DEV) test-fixtures produce --scope docs $(FIXTURE_TIMINGS_ARG)
+
+verify-docs-test-fixtures: ## Authenticate the selected docs model, render actions and catalog artifacts read-only.
+	$(DOCS_FIXTURE_ENV) $(TEST_FIXTURE_TOOL) test-fixtures verify --scope docs
+
+nextest-docs-fixtures: test-corpus-purity ## Run the documentation goldens with the authenticated docs selector.
+	export $(DOCS_FIXTURE_ENV) && \
+	  $(TEST_FIXTURE_TOOL) test-fixtures verify --scope docs && \
+	  cargo nextest run --manifest-path $(CURDIR)/Cargo.toml --profile ci \
+	  -p gmeow-docs --test render_golden --test pydantic_rust_tabs_golden $(NEXTEST_FILTER_ARG) --no-tests=fail
 
 produce-producer-bound-test-fixtures: ## Explicitly produce docs plus exact generated-bundle import fixtures before archive/test execution.
 	$(BUNDLE_IMPORT_CACHE_ENV) $(GMEOW_DEV) test-fixtures produce --scope producer-bound $(BUNDLE_IMPORT_CACHE_ARGS) $(FIXTURE_TIMINGS_ARG)
@@ -729,7 +772,7 @@ nextest: rust-build verify-test-fixtures ## Run the Rust workspace test suite on
 	$(TEST_FIXTURE_ENV) $(BUNDLE_IMPORT_CACHE_ENV) cargo nextest run --profile ci $(RUST_TEST_WORKSPACE_ARGS) $(NEXTEST_PARTITION_ARG) $(NEXTEST_FILTER_ARG)
 
 .PHONY: nextest-synthetic test-corpus-scanner
-nextest-synthetic: test-corpus-purity ## Run an explicit NEXTEST_FILTER over synthetic tests without admitting any corpus fixture; development only.
+nextest-synthetic: test-corpus-purity ## Run selected synthetic tests without a corpus. Run make maint-native-receipt-vectors before selecting native receipt reference cases.
 	@test -n "$(strip $(NEXTEST_FILTER))" || { echo "NEXTEST_FILTER is required for nextest-synthetic"; exit 2; }
 	@# This diagnostic selection uses the producer-independent workspace build graph.
 	@# It grants no corpus access: selected corpus consumers fail in their authenticated
@@ -886,6 +929,10 @@ validate-wasm-pkg-test: validate-wasm-pkg ## Build the validator npm package and
 reason-wasm-pkg: ## Build the gmeow-reason-wasm npm/ESM package (release wasm + wasm-bindgen web bindings).
 	$(call BUILD_WASM_PKG,reason,)
 
+.PHONY: maint-native-receipt-vectors
+maint-native-receipt-vectors: ## Refresh strict native receipt references with the authenticated producer; tests only read them.
+	$(GMEOW_DEV) native-receipt-vectors
+
 maint-refresh-reason-witness: ## Refresh both verified native reasoner attestations consumed read-only by parity tests.
 	cargo run -p gmeow-reason-wasm --example refresh-witness-reason
 
@@ -894,6 +941,7 @@ maint-refresh-reason-asset: ## Refresh both native witnesses, prove Node parity,
 	$(MAKE) reason-wasm-pkg
 	cd crates/reason-wasm/js && node --test tests/*.test.mjs
 	@echo "OK: gmeow-reason-wasm Node native↔wasm parity witness lane passed"
+	cp crates/reason-wasm/tests/WITNESS.reason.json crates/reason-wasm/tests/WITNESS.reason.gts crates/docs/assets/reason/
 	$(call REVENDOR_WASM_ASSET,reason,REASON)
 
 reason-wasm-pkg-test: reason-wasm-pkg ## Build the reasoner npm package and run its Node native↔wasm parity witness lane.
@@ -946,7 +994,7 @@ maint-prepare-wasm-assets: ## Prepare all six browser assets and stamps; verific
 	cp crates/mcp-wasm/tests/WITNESS.mcp.json crates/docs/assets/mcp/WITNESS.mcp.json
 	cp crates/mcp-core-wasm/js/index.mjs crates/docs/assets/mcp-core/index.mjs
 	cp crates/mcp-core-wasm/tests/WITNESS.core-deferral.json crates/docs/assets/mcp-core/WITNESS.core-deferral.json
-	cp crates/reason-wasm/tests/WITNESS.reason.nq crates/docs/assets/reason/WITNESS.reason.nq
+	cp crates/reason-wasm/tests/WITNESS.reason.json crates/reason-wasm/tests/WITNESS.reason.gts crates/docs/assets/reason/
 	@# Refresh all metadata in one process, after every embedded asset has changed.
 	cargo run -p gmeow-docs --example refresh-vendored-asset -- all
 	@echo "Prepared assets only; the full gate and six parity lanes are still required."
@@ -969,18 +1017,24 @@ maint-refresh-wasm-assets: ## Prepare all browser assets, produce and gate once,
 	done
 	@echo "OK: all six browser assets passed the full gate and Node parity."
 
+# Every PurRDF package the workspace manifest declares; all of them lock to one release.
+PURRDF_PACKAGES := $(shell sed -n 's/^\(purrdf[a-z0-9-]*\) = .*/\1/p' Cargo.toml)
+
 .PHONY: maint-pin-purrdf
 maint-pin-purrdf: ## Resolve the authored PurRDF dependency requirements in all three committed workspace locks; qualification is separate.
-	cargo update -p purrdf
+	cargo update $(addprefix -p ,$(PURRDF_PACKAGES))
 	cargo update --manifest-path fuzz/Cargo.toml -p purrdf
 	cargo update --manifest-path validations/common-logic-fol/clif2tptp/Cargo.toml -p purrdf
 
-maint-bump-purrdf: ## Select VERSION within the declared PurRDF requirements, update both locks, and gate every wasm engine.
+maint-bump-purrdf: ## Select VERSION within the declared PurRDF requirements, update all three locks, and gate every wasm engine.
 	@test -n "$(VERSION)" || { echo "ERROR: VERSION is required, e.g. make maint-bump-purrdf VERSION=3.0.0"; exit 1; }
-	@# Requirements stay authored in the manifests. Both committed lockfiles select
+	@# Requirements stay authored in the manifests. The committed lockfiles select
 	@# exact releases; every statically linked browser engine must be rebuilt too.
-	cargo update -p purrdf --precise $(VERSION)
+	@# The native substrate refuses mixed PurRDF versions, so every package the
+	@# workspace declares is selected, including those outside the facade's graph.
+	@set -e; for package in $(PURRDF_PACKAGES); do cargo update -p "$$package" --precise $(VERSION); done
 	cargo update --manifest-path fuzz/Cargo.toml -p purrdf --precise $(VERSION)
+	cargo update --manifest-path validations/common-logic-fol/clif2tptp/Cargo.toml -p purrdf --precise $(VERSION)
 	$(MAKE) maint-refresh-wasm-assets
 	@# Every engine must stamp the selected substrate AND carry current digests.
 	@# Each explicit refresh updates only its own files. The MCP digest inventories
@@ -1287,6 +1341,14 @@ compliance-report: ## Emit dist/compliance-report.ttl from already-passing gates
 	$(GMEOW_DEV) compliance-report --from-passing-check
 
 ##@ Maintainer Tasks
+
+PYDANTIC_CONFORMANCE_DIR ?= $(CURDIR)/.stage/pydantic-conformance
+
+maint-pydantic-conformance: ## Import the produced gmeow_models wheel and check version, model_json_schema() agreement and term metadata (off-gate; refuses when the package is absent or stale, never produces it).
+	python3 -I packages/python/tests/conformance.py --preflight
+	rm -rf "$(PYDANTIC_CONFORMANCE_DIR)"
+	uv build --wheel --out-dir "$(PYDANTIC_CONFORMANCE_DIR)" packages/python
+	uv run --isolated --no-project --with pydantic --with "$(PYDANTIC_CONFORMANCE_DIR)"/gmeow_ontology-*.whl python -I packages/python/tests/conformance.py
 
 maint-mdbook-smoke: ## Build and audit the emitted interactive mdBook with pinned off-gate mdBook lane tooling.
 	$(MAKE) check-sync SYNC_MODE=update SYNC_OUTPUTS=docs

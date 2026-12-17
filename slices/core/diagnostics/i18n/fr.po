@@ -272,3 +272,19 @@ msgstr "ex:ruleRelatorMediation gmeow:ruleCode \"discipline/relator-mediation\" 
 msgctxt "https://blackcatinformatics.ca/gmeow/findingTool|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:f1 gmeow:findingTool \"shacl\" ."
 msgstr "ex:f1 gmeow:findingTool \"shacl\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/diagnostics|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "diagnostics"
+msgstr "diagnostics"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/diagnostics|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Diagnostics Module"
+msgstr "Module GMEOW Diagnostics"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/diagnostics|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The diagnostics slice of the GMEOW ontology (core tier): GMEOW Diagnostics Module — gmeow:Finding as a specialization of gmeow:Observation, the universal claim construct, so a validation/lint/reasoning diagnostic is a reified observation ABOUT an RDF statement. The diagnostic tool is the gmeow:vantage, the offending statement (located by GTS wire coordinates) is the gmeow:observedFeature, and the verdict is a gmeow:DiagnosticSeverity gmeow:observationResult. This is the gmeow: RDF projection of the Rust-owned Finding/Report engine model: SARIF/JSON/HTML/CLI and this RDF named graph are all projections of one canonical report (Principle 4). Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « diagnostics » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Diagnostics — gmeow:Finding comme spécialisation de gmeow:Observation, la construction universelle de revendication : un diagnostic de validation, de lint ou de raisonnement est une observation réifiée PORTANT SUR un énoncé RDF. L’outil de diagnostic est le gmeow:vantage, l’énoncé fautif (repéré par ses coordonnées de fil GTS) est le gmeow:observedFeature, et le verdict est une gmeow:DiagnosticSeverity dans gmeow:observationResult. C’est la projection RDF gmeow: du modèle de moteur Finding/Report, écrit en Rust : SARIF, JSON, HTML, CLI et ce graphe nommé RDF sont toutes des projections d’un même rapport canonique (principe 4). La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/diagnostics|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Diagnostics Module — gmeow:Finding as a specialization of gmeow:Observation: a validation, lint, or reasoning diagnostic modelled as a reified observation about an RDF statement, with the tool as gmeow:vantage, the offending statement (located by GTS wire coordinates) as gmeow:observedFeature, and a gmeow:DiagnosticSeverity verdict as gmeow:observationResult. The gmeow: RDF projection of the Rust-owned Finding/Report engine model."
+msgstr "Module GMEOW Diagnostics — gmeow:Finding comme spécialisation de gmeow:Observation : un diagnostic de validation, de lint ou de raisonnement modélisé comme observation réifiée portant sur un énoncé RDF, avec l’outil comme gmeow:vantage, l’énoncé fautif (repéré par ses coordonnées de fil GTS) comme gmeow:observedFeature, et un verdict gmeow:DiagnosticSeverity dans gmeow:observationResult. La projection RDF gmeow: du modèle de moteur Finding/Report écrit en Rust."

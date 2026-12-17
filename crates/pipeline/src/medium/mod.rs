@@ -44,7 +44,7 @@
 //! The registry is read off the live [`purrdf::RdfDataset`] a stage was handed,
 //! never re-parsed from a committed file, and every corpus sample comes from an
 //! upstream product's in-memory lane — the same "stale-disk-fold" refusal
-//! [`crate::docs_measure`] documents. The single exception is deliberate and
+//! `crate::docs_measure` documents. The single exception is deliberate and
 //! narrow: a `gmeow:corpusSelectsPathPrefix` naming an AUTHORED source tree
 //! (`slices/…`) reads the repo, exactly as `stage-archive-blobs` does for the
 //! authored trees it tars — a prefix under `generated/` NEVER does, because the

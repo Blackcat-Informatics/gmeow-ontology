@@ -2106,3 +2106,19 @@ msgstr "可选且非函数性：省略表示未说明；同时提供的代码仍
 msgctxt "https://blackcatinformatics.ca/gmeow/contentLanguageCode|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:report a gmeow:InformationObject ; gmeow:contentLanguageCode \"FR-ca-x-Desk\"^^xsd:token ."
 msgstr "ex:report a gmeow:InformationObject ; gmeow:contentLanguageCode \"FR-ca-x-Desk\"^^xsd:token ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documents|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documents"
+msgstr "文件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documents|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Documents Module"
+msgstr "GMEOW 文件模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documents|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The documents slice of the GMEOW ontology (core tier): GMEOW Documents Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 documents 切片（核心层）：GMEOW 文件模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documents|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Documents Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 文件模块——GMEOW 超级词汇表中的类、属性与个体。"

@@ -1977,7 +1977,7 @@ gmeow:gtsProducerRuntimeStores
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/gts> ;
     rdfs:label "GTS producer — the append-only runtime stores"@x-gmeow-english ;
     skos:definition "The MCP agent-memory, conjecture-library and compaction lanes. They carry no graph/medium-registry — they cite bundle dictionaries by id, read out of the shipped pack's in-band \"dct\" map — so they resolve their dictionary from the segment header, which is what gmeow:mediumProfileStoreL12 declares."@x-gmeow-english ;
-    gmeow:producerCallSite "crates/mcp/src/lib.rs" ;
+    gmeow:producerCallSite "crates/mcp/src/libraries.rs" ;
     gmeow:producerMedium gmeow:mediumProfileStoreL12 ;
     gmeow:graphBoxRole gmeow:boxABox ,
         gmeow:boxConfigBox .
@@ -2063,6 +2063,26 @@ gmeow:gtsProducerReleaseBundle
     gmeow:graphBoxRole gmeow:boxABox ,
         gmeow:boxConfigBox .
 
+gmeow:gtsProducerContextualResultArtifact
+    a gmeow:GtsProducer ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/gts> ;
+    rdfs:label "GTS producer — the contextual and runtime reasoning result artifacts"@x-gmeow-english ;
+    skos:definition "The reasoning result publisher. It authors a contextual-result snapshot and a runtime reasoning-result segment, each read back and compared with the original before it is returned. Neither carries a payload-schema registry, so one declared medium governs the whole artifact."@x-gmeow-english ;
+    gmeow:producerCallSite "crates/logic/src/result_rdf.rs" ;
+    gmeow:producerMedium gmeow:mediumProfileBaselineL12 ;
+    gmeow:graphBoxRole gmeow:boxABox ,
+        gmeow:boxConfigBox .
+
+gmeow:gtsProducerClosurePublication
+    a gmeow:GtsProducer ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/gts> ;
+    rdfs:label "GTS producer — the reasoning closure publication"@x-gmeow-english ;
+    skos:definition "The closure publisher. It serializes the native closure dataset of one reasoning result as a whole-artifact snapshot and checks that every declared world survives ingestion, so one declared medium governs the artifact."@x-gmeow-english ;
+    gmeow:producerCallSite "crates/logic/src/result_rdf/closure.rs" ;
+    gmeow:producerMedium gmeow:mediumProfileBaselineL12 ;
+    gmeow:graphBoxRole gmeow:boxABox ,
+        gmeow:boxConfigBox .
+
 # --- The losslessness correspondences (meta-level; graph/correspondence-laws) - #
 # Each medium's dec ∘ enc = id claim is a judged crossing, never a boolean. The
 # rung is logic:SectionRetraction (put ∘ get = id_S on the declared content
@@ -2076,7 +2096,7 @@ gmeow:gtsProducerReleaseBundle
 # with its executed lens-law verdicts attached, OUTSIDE object-level closure.
 # Both endpoints are internal gmeow: terms — this is the medium's OWN round-trip
 # law, not a grounding to an external formalism (external grounding is owned by
-# logic:/lang:/math: alone, docs/GROUNDING.md), so no competing grounding is
+# logic:/lang:/math: alone, slices/grounding/README.md), so no competing grounding is
 # minted here and the zstd/GTS-SPEC references stay prose citations.
 
 gmeow:mediumCorrBaselineL12
@@ -2552,12 +2572,44 @@ gmeow:payloadSchemaQueriesArchive
     gmeow:graphBoxRole gmeow:boxABox ,
         gmeow:boxConfigBox .
 
+gmeow:payloadSchemaNativeExecutionReceipt
+    a gmeow:PayloadSchema ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/gts> ;
+    rdfs:label "payload schema — native execution receipt"@x-gmeow-english ;
+    skos:definition "The complete binary native execution receipt addressed by a reasoning result. Every physical dedicated blob retains its canonical digest, native-execution-receipt representation and application/cbor media type. The distribution frame uses the prooftrace dictionary; its training corpus remains the separately declared textual report family."@x-gmeow-english ;
+    gmeow:payloadSchemaId "native-execution-receipt" ;
+    gmeow:payloadSchemaMedium gmeow:mediumProfileDistL12 ;
+    gmeow:payloadSchemaDictionary gmeow:dictGmeowProoftraceV1 ;
+    gmeow:graphBoxRole gmeow:boxABox , gmeow:boxConfigBox .
+
 gmeow:payloadSchemaReasoningArchive
     a gmeow:PayloadSchema ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/gts> ;
     rdfs:label "payload schema — reasoning archive"@x-gmeow-english ;
-    skos:definition "The native reasoner's report artifacts — explanations plus the DL/EL ledger. SINK-FOLDED, which is why gmeow:corpusGmeowProoftraceV1 selects gmeow:stage-reason's product rather than this rep."@x-gmeow-english ;
+    skos:definition "The native explanations, DL/EL cross-check, and performance ledger from the reasoner's stage product."@x-gmeow-english ;
     gmeow:payloadSchemaId "reasoning-archive" ;
+    gmeow:payloadSchemaMedium gmeow:mediumProfileDistL12 ;
+    gmeow:payloadSchemaDictionary gmeow:dictGmeowProoftraceV1 ;
+    gmeow:graphBoxRole gmeow:boxABox ,
+        gmeow:boxConfigBox .
+
+gmeow:payloadSchemaPreparedReasoningArchive
+    a gmeow:PayloadSchema ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/gts> ;
+    rdfs:label "payload schema — prepared reasoning archive"@x-gmeow-english ;
+    skos:definition "Prepared operator rules, MCP action policy, and verification gates for the bundle's reasoning result."@x-gmeow-english ;
+    gmeow:payloadSchemaId "prepared-reasoning-archive" ;
+    gmeow:payloadSchemaMedium gmeow:mediumProfileDistL12 ;
+    gmeow:payloadSchemaDictionary gmeow:dictGmeowProoftraceV1 ;
+    gmeow:graphBoxRole gmeow:boxABox ,
+        gmeow:boxConfigBox .
+
+gmeow:payloadSchemaCanonProofAdmission
+    a gmeow:PayloadSchema ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/gts> ;
+    rdfs:label "payload schema — canon proof admission"@x-gmeow-english ;
+    skos:definition "The JSON record of admission and refusal for the complete canon proof source."@x-gmeow-english ;
+    gmeow:payloadSchemaId "canon-proof-admission" ;
     gmeow:payloadSchemaMedium gmeow:mediumProfileDistL12 ;
     gmeow:payloadSchemaDictionary gmeow:dictGmeowProoftraceV1 ;
     gmeow:graphBoxRole gmeow:boxABox ,
@@ -2571,6 +2623,17 @@ gmeow:payloadSchemaSchemasArchive
     gmeow:payloadSchemaId "schemas-archive" ;
     gmeow:payloadSchemaMedium gmeow:mediumProfileDistL12 ;
     gmeow:payloadSchemaDictionary gmeow:dictGmeowCoreV1 ;
+    gmeow:graphBoxRole gmeow:boxABox ,
+        gmeow:boxConfigBox .
+
+gmeow:payloadSchemaPreparedNativeCanon
+    a gmeow:PayloadSchema ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/gts> ;
+    rdfs:label "payload schema — prepared native canon"@x-gmeow-english ;
+    skos:definition "The native lowering of the original canon and its source attribution and refusal evidence, encoded as CBOR. Reading this payload does not authorize proof execution."@x-gmeow-english ;
+    gmeow:payloadSchemaId "prepared-native-canon" ;
+    gmeow:payloadSchemaMedium gmeow:mediumProfileDistL12 ;
+    gmeow:payloadSchemaDictionary gmeow:dictGmeowProoftraceV1 ;
     gmeow:graphBoxRole gmeow:boxABox ,
         gmeow:boxConfigBox .
 
@@ -3665,7 +3728,7 @@ logic:mdtDeclared a logic:Formula ; logic:relation gmeow:dictionaryVersion ;
 # the condition, and the OWL grounding view projects OWL FunctionalProperty (and friends)
 # from it. Authored here rather than in the logic slice because the fact asserted is a
 # fact about this slice's own term, and a grounding slice never depends on a non-grounding
-# slice (docs/GROUNDING.md, the tier rule): the logic: assertion vocabulary is CONSUMED
+# slice (slices/grounding/README.md, the tier rule): the logic: assertion vocabulary is CONSUMED
 # here (gmeow:sliceDependsOn logic), never owned.
 #   logic:PropertyCharacteristicAssertion — logic:characterizes names the property, logic:characteristicSort its characteristic.
 #   logic:KeyAssertion — logic:keyProperty's value uniquely identifies a logic:keyClass instance.

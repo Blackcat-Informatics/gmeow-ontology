@@ -52,9 +52,10 @@ fn a_release_source_without_dictionary_evidence_records_is_refused_after_its_rec
     let dir = tempfile::tempdir().expect("temp dir");
     let path = record_less_source(dir.path());
     let bytes = std::fs::read(&path).expect("read the source");
-    let Err(message) = admit_release_source(&path, &bytes) else {
+    let Err(refusal) = admit_release_source(&path, &bytes) else {
         panic!("a source with no dictionary evidence must not be admitted");
     };
+    let message = refusal.to_string();
     assert!(
         message.contains("cannot be released")
             && !message.contains("invalid release input receipt"),

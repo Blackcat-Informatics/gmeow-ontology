@@ -9,7 +9,7 @@
 //! (`crates/gmeow-dev-cli`'s `sync_docs`). It never re-implements a serializer —
 //! [`render_serialization_distributions`] calls ONLY
 //! [`crate::stages::export::collect_term_surface`] + [`crate::stages::okf::render_okf`]
-//! (OKF) — the same single-authority call [`crate::docs_measure`] already makes off the
+//! (OKF) — the same single-authority call `crate::docs_measure` already makes off the
 //! SAME carrier dataset shape.
 //!
 //! JSON-LD-star / YAML-LD-star are DELIBERATELY absent here: `make build`
@@ -24,7 +24,7 @@
 //!
 //! [`distribution_blake3`] is the shared content-addressing idiom every rendered
 //! distribution tree goes through before it is named in the release manifest: pack the
-//! tree into one deterministic USTAR archive (mirroring [`crate::docs_measure`]'s
+//! tree into one deterministic USTAR archive (mirroring `crate::docs_measure`'s
 //! packing convention so the digests stay directly comparable) and `blake3` the archive
 //! bytes, formatted `blake3:<hex>`.
 //!
@@ -130,7 +130,7 @@ pub fn read_build_serialization_tree(
 
 /// Pack `tree` into one deterministic USTAR archive (sorted members — `tree` is
 /// already a `BTreeMap`) and `blake3` the archive bytes, formatted `blake3:<hex>`.
-/// Mirrors [`crate::docs_measure`]'s packing convention exactly, so a digest computed
+/// Mirrors `crate::docs_measure`'s packing convention exactly, so a digest computed
 /// here is directly comparable to one computed there.
 ///
 /// Returns `Err` (never panics) on the same rare, well-formed-input-only USTAR

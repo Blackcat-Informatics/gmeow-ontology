@@ -2,12 +2,9 @@
 
 # Migrating hand-authored SHACL shapes to `logic:` projections
 
-**Doctrine (Principle 17, [`slices/grounding/logic/design/LOGIC-VALIDATION.md`](../slices/grounding/logic/design/LOGIC-VALIDATION.md)).**
-The only authored validation form is `logic:`. SHACL (and ShEx) exist **solely** as
-ephemeral pipeline derivations of authored `logic:` nodes — a hand-authored
-`slices/**/shapes.ttl` or root `shapes/*.ttl` is a *second source of truth* that is
-unreasoned, ungoverned by the loss ledger, and free to drift. Every such shape must
-become a projection of an authored `logic:` node.
+Read [inference and validation](../slices/grounding/logic/design/LOGIC-VALIDATION.md#inference-and-validation)
+before choosing a replacement. Author constraints in `logic:`. Verify the
+generated SHACL or ShEx behavior before removing a shape.
 
 The repository-static purity check scans authored Turtle in `slices/`, `shapes/`,
 `dsl/` and `governance/` once per file. It checks SHACL computation and validation,

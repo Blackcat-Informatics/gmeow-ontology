@@ -24,9 +24,10 @@
 use std::collections::BTreeMap;
 
 use crate::ir::{
-    Correspondence, CorrespondenceLaw, DischargeCondition, DischargeVerdict, MorphismClass,
-    PreservationKind,
+    Correspondence, CorrespondenceLaw, Determinacy, DischargeCondition, DischargeVerdict,
+    MorphismClass, MorphismKind, PreservationKind,
 };
+use purrdf_lex::json::{Object, Value, record::ToJson};
 
 use super::OverclaimError;
 use super::correspondence::CorrespondenceProgram;
@@ -100,6 +101,18 @@ impl ExecutedCorrespondenceLaws {
 /// supplies all four obligations independently; the compiler consumes their
 /// verdicts and conditions without re-deriving inversion from path syntax.
 pub type CorrespondenceVerdicts = BTreeMap<String, ExecutedCorrespondenceLaws>;
+
+::purrdf_lex::json_record!(impl ToJson for ExecutedLaw {
+    "verdict" => verdict,
+    "condition" => condition,
+});
+
+::purrdf_lex::json_record!(impl ToJson for ExecutedCorrespondenceLaws {
+    "get_put" => get_put,
+    "put_get" => put_get,
+    "put_put" => put_put,
+    "section" => section,
+});
 
 /// Read the supplied executed verdict for a correspondence.
 ///
@@ -223,13 +236,6 @@ pub struct CorrespondenceGateReport {
     pub per_composition: Vec<CompositionGateReport>,
 }
 
-/// Whether the rung is injective enough to carry a full round-trip / section claim
-/// (the top three rungs). Delegates to [`MorphismClass::is_injective_rung`], the single
-/// source of truth — an explicit `matches!`, never the fragile derived-`Ord` comparison.
-fn is_injective_rung(class: MorphismClass) -> bool {
-    class.is_injective_rung()
-}
-
 /// The **Law gate**: a discharged law must have a passing witness; a violated law may not
 /// ship. An authored-but-unverified (`ObligationUnknown`) law is honest and passes. The
 /// witness is the matching EXECUTED law verdict threaded in `verdicts` — a claim of
@@ -327,8 +333,19 @@ fn overclaim_gate(c: &Correspondence) -> GateVerdict {
 fn round_trip_gate(verdicts: &CorrespondenceVerdicts, c: &Correspondence) -> GateVerdict {
     match c.morphism_class {
         MorphismClass::Isomorphism | MorphismClass::SectionRetraction => {
-            let executed = verdict_for(verdicts, &c.iri).section.verdict;
-            if executed == DischargeVerdict::ObligationDischarged {
+            let evidence = verdict_for(verdicts, &c.iri);
+            let executed = evidence.section.verdict;
+            if executed == DischargeVerdict::ObligationDischarged
+                && c.morphism_class == MorphismClass::Isomorphism
+                && evidence.put_get.verdict != DischargeVerdict::ObligationDischarged
+            {
+                GateVerdict::Red {
+                    reason: format!(
+                        "logic:Isomorphism requires independent edited-view PutGet evidence, observed logic:{}",
+                        evidence.put_get.verdict.as_str()
+                    ),
+                }
+            } else if executed == DischargeVerdict::ObligationDischarged {
                 GateVerdict::Pass
             } else {
                 GateVerdict::Red {
@@ -347,26 +364,22 @@ fn round_trip_gate(verdicts: &CorrespondenceVerdicts, c: &Correspondence) -> Gat
 }
 
 /// The **Mnemomorphism gate**: a declared-recoverable cell's retained witness must
-/// actually recover the source — evidenced by the EXECUTED recovery `put` leg. A witness
-/// declared on a non-injective rung cannot recover `S ∖ im(get)` and is a build failure.
+/// actually recover the source. The augmented view must distinguish any two
+/// inputs that project to the same unaugmented view.
 fn mnemomorphism_gate(verdicts: &CorrespondenceVerdicts, c: &Correspondence) -> GateVerdict {
     if !c.mnemomorphic {
         return GateVerdict::NotApplicable {
             reason: "the cell is not declared mnemomorphic".to_owned(),
         };
     }
-    if !is_injective_rung(c.morphism_class) {
+    if !c.morphism_class.is_injective_rung() {
         return GateVerdict::Red {
             reason: format!(
-                "declared mnemomorphic but its rung is logic:{} (non-injective); a retained \
-                 witness cannot recover S ∖ im(get)",
+                "declared mnemomorphic but logic:{} does not require an injective augmented view",
                 c.morphism_class.as_str()
             ),
         };
     }
-    // The witness recovers the source iff the executed put ∘ get discharge holds. A
-    // `WellBehavedLens` makes no full round-trip claim but, when declared mnemomorphic, must
-    // still carry a recovering inverse leg — so the recovery evidence is the same verdict.
     let executed = verdict_for(verdicts, &c.iri).section.verdict;
     if executed == DischargeVerdict::ObligationDischarged {
         GateVerdict::Pass
@@ -380,15 +393,19 @@ fn mnemomorphism_gate(verdicts: &CorrespondenceVerdicts, c: &Correspondence) -> 
     }
 }
 
-/// The **Preservation-consistency gate**: a correspondence on a non-injective rung
-/// (`logic:LossyLens` / `logic:Prism` / `logic:AffineCorrespondence` — the SAME set the
-/// overclaim gate keys on) MUST NOT declare `logic:ExactPreservation`. A many-to-one,
-/// non-invertible `get` cannot be exactly preserving (the round-trip is undecidable in the
-/// lossy direction), so an `Exact` claim on such a rung overclaims its own preservation
-/// judgment — a build failure. An injective / bridge rung is unconstrained here
-/// (`NotApplicable`); a non-injective rung authoring no rung, or any non-`Exact` kind
-/// (e.g. `corrSzsToVerdict`'s `SoundUnderApproximation`), passes.
+/// Only a section or isomorphism can claim exact source preservation.
 fn preservation_gate(c: &Correspondence) -> GateVerdict {
+    if c.preservation == Some(PreservationKind::Exact)
+        && (matches!(
+            c.morphism_class,
+            MorphismClass::WellBehavedLens | MorphismClass::BridgeView
+        ) || c.morphism_kind == crate::ir::MorphismKind::CommitmentShiftingBridge)
+    {
+        return GateVerdict::Red {
+            reason: "exact preservation requires an injective, satisfaction-preserving crossing"
+                .into(),
+        };
+    }
     let non_injective = matches!(
         c.morphism_class,
         MorphismClass::LossyLens | MorphismClass::Prism | MorphismClass::AffineCorrespondence
@@ -415,7 +432,7 @@ fn preservation_gate(c: &Correspondence) -> GateVerdict {
     }
 }
 
-/// The **Composition gate** (take1 §8.1): a sequential composite may only *weaken* the
+/// The **Composition gate**: a sequential composite may only *weaken* the
 /// rung. The weaker declaration is a necessary lower bound, not a proof that
 /// the two optics compose at that type. Each claimed law has its own premises.
 fn composition_gate(
@@ -509,8 +526,220 @@ fn composition_gate(
     }
 }
 
-/// Validate an authored declaration against the complete selected program. This
-/// checks explicit endpoint references, not theory equivalence or a rewrite theorem.
+/// Necessary restrictions inherited by an ordered pair of declarations.
+/// The operands retain ownership of their caveats, losses and witnesses.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CompositionBounds {
+    pub class: MorphismClass,
+    pub kind: MorphismKind,
+    pub determinacy: Option<Determinacy>,
+    pub preservation: Option<PreservationKind>,
+}
+
+impl CompositionBounds {
+    /// Compose declarations without identifying different one-sided guarantees.
+    /// Only exact preservation acts as an identity. Different approximation
+    /// directions share no entailment guarantee on the complete chain.
+    #[must_use]
+    pub fn of(first: &Correspondence, second: &Correspondence) -> Self {
+        use PreservationKind::{Exact, Unsupported, ValidationOnly};
+        let preservation = match (first.preservation, second.preservation) {
+            (Some(Unsupported), _) | (_, Some(Unsupported)) => Some(Unsupported),
+            (Some(Exact), other) | (other, Some(Exact)) => other,
+            (Some(a), Some(b)) if a == b => Some(a),
+            (Some(_), Some(_)) => Some(ValidationOnly),
+            _ => None,
+        };
+        let determinacy = match (first.determinacy, second.determinacy) {
+            (Some(Determinacy::Vague), _) | (_, Some(Determinacy::Vague)) => {
+                Some(Determinacy::Vague)
+            }
+            (Some(Determinacy::Crisp), Some(Determinacy::Crisp)) => Some(Determinacy::Crisp),
+            _ => None,
+        };
+        let kind = if [first, second]
+            .iter()
+            .any(|cell| cell.morphism_kind == MorphismKind::CommitmentShiftingBridge)
+        {
+            MorphismKind::CommitmentShiftingBridge
+        } else {
+            MorphismKind::InstitutionMorphism
+        };
+        Self {
+            class: first.morphism_class.max(second.morphism_class),
+            kind,
+            determinacy,
+            preservation,
+        }
+    }
+
+    fn refusal(self, result: &Correspondence) -> Option<&'static str> {
+        if result.morphism_class < self.class {
+            return Some(
+                "authored composition result rung is stronger than the lattice join of its members",
+            );
+        }
+        if self.kind == MorphismKind::CommitmentShiftingBridge
+            && (result.morphism_kind != self.kind
+                || result.relation == crate::ir::CorrespondenceRelation::Equiv
+                || result.preservation == Some(PreservationKind::Exact))
+        {
+            return Some("a commitment shift cannot produce a satisfaction-preserving composition");
+        }
+        if result.determinacy == Some(Determinacy::Crisp) && self.determinacy != result.determinacy
+        {
+            return Some("a crisp result requires two crisp member declarations");
+        }
+        if let Some(claim) = result.preservation {
+            use PreservationKind::{Exact, Unsupported, ValidationOnly};
+            let allowed = match self.preservation {
+                Some(Exact) => true,
+                Some(Unsupported) => claim == Unsupported,
+                bound => Some(claim) == bound || matches!(claim, ValidationOnly | Unsupported),
+            };
+            if !allowed {
+                return Some(
+                    "composite preservation is unsupported by its members' approximation directions",
+                );
+            }
+        }
+        None
+    }
+}
+
+/// Retain the complete loss and caveat records with the leg that owns them.
+/// The same lexical message on two legs still has two distinct origins.
+///
+/// # Errors
+/// Refuses missing or ambiguous members and inadmissible declarations.
+pub fn composition_evidence(program: &CorrespondenceProgram) -> Result<Value, OverclaimError> {
+    if let Some((iri, reason)) = composition_refusals(program).into_iter().next() {
+        return Err(OverclaimError(format!("composition <{iri}>: {reason}")));
+    }
+    let members: BTreeMap<_, _> = program
+        .correspondences
+        .iter()
+        .map(|cell| (cell.iri.as_str(), cell))
+        .collect();
+    let mut chains = BTreeMap::new();
+    for declaration in &program.compositions {
+        let [Some(first), Some(second), Some(result)] = [
+            &declaration.first,
+            &declaration.second,
+            &declaration.composite,
+        ]
+        .map(|iri| members.get(iri.as_str()).copied()) else {
+            return Err(OverclaimError(format!(
+                "composition <{}> lacks a member",
+                declaration.iri
+            )));
+        };
+        let bounds = CompositionBounds::of(first, second);
+        let origins = [first, second, result].map(|cell| {
+            Value::from(
+                Object::new()
+                    .with("owner", cell.iri.to_json())
+                    .with("preservation", cell.preservation.to_json())
+                    .with("caveats", cell.caveats.to_json())
+                    .with(
+                        "losses",
+                        crate::ir::literal_serde::to_json(&cell.loss_evidence),
+                    )
+                    .with("requires_witness", cell.mnemomorphic.to_json()),
+            )
+        });
+        let chain = Object::new()
+            .with("standpoint", first.according_to.to_json())
+            .with("rung_bound", bounds.class.to_json())
+            .with("kind", bounds.kind.to_json())
+            .with("determinacy", bounds.determinacy.to_json())
+            .with("preservation_bound", bounds.preservation.to_json())
+            .with("origins", Value::Array(Vec::from(origins)));
+        chains.insert(declaration.iri.clone(), chain);
+    }
+    Ok(chains.to_json())
+}
+
+/// Return the reason a declaration fails endpoint, context or preservation
+/// admission. A commuting declaration still requires independent law evidence.
+#[must_use]
+pub fn commutation_refusal(
+    first: &Correspondence,
+    second: &Correspondence,
+    result: &Correspondence,
+) -> Option<&'static str> {
+    let (
+        Some(source),
+        Some(middle),
+        Some(next_source),
+        Some(target),
+        Some(result_source),
+        Some(result_target),
+    ) = (
+        &first.source_endpoint,
+        &first.target_endpoint,
+        &second.source_endpoint,
+        &second.target_endpoint,
+        &result.source_endpoint,
+        &result.target_endpoint,
+    )
+    else {
+        return Some(
+            "authored composition requires explicit source and target endpoints on both members and its result",
+        );
+    };
+    if middle != next_source || source != result_source || target != result_target {
+        Some("authored composition endpoint references do not commute in acquisition order")
+    } else if first.according_to != second.according_to || first.according_to != result.according_to
+    {
+        Some(
+            "authored composition standpoint references differ; an unspecified standpoint is not universal and no context transport is declared",
+        )
+    } else {
+        CompositionBounds::of(first, second).refusal(result)
+    }
+}
+
+/// Refusals of the authored compositions of `program` that need no executed lens-law verdicts:
+/// an unresolved or ambiguous member, endpoints that do not commute, differing standpoints, or a
+/// result rung stronger than its members'. Returns `(declaration, reason)` pairs in program
+/// order. The full five-gate report additionally needs every correspondence discharged.
+#[must_use]
+pub fn composition_refusals(program: &CorrespondenceProgram) -> Vec<(String, String)> {
+    let mut by_iri: BTreeMap<&str, Option<&Correspondence>> = BTreeMap::new();
+    for correspondence in &program.correspondences {
+        by_iri
+            .entry(correspondence.iri.as_str())
+            .and_modify(|entry| *entry = None)
+            .or_insert(Some(correspondence));
+    }
+    let mut identities = std::collections::BTreeSet::new();
+    let mut out = Vec::new();
+    for declaration in &program.compositions {
+        let reason = if !identities.insert(declaration.iri.as_str()) {
+            Some(
+                "duplicate authored composition identity; every declaration must have one definition",
+            )
+        } else {
+            let member = |iri: &str| by_iri.get(iri).copied().flatten();
+            match (
+                member(&declaration.first),
+                member(&declaration.second),
+                member(&declaration.composite),
+            ) {
+                (Some(first), Some(second), Some(result)) => {
+                    commutation_refusal(first, second, result)
+                }
+                _ => Some("a member is absent from the program or has an ambiguous identity"),
+            }
+        };
+        if let Some(reason) = reason {
+            out.push((declaration.iri.clone(), reason.to_owned()));
+        }
+    }
+    out
+}
+
 fn authored_composition_gate(
     by_iri: &BTreeMap<&str, Option<&Correspondence>>,
     verdicts: &CorrespondenceVerdicts,
@@ -542,38 +771,9 @@ fn authored_composition_gate(
             .get(declaration.composite.as_str())
             .copied()
             .flatten(),
-    ) {
-        if let (
-            Some(source),
-            Some(middle),
-            Some(next_source),
-            Some(target),
-            Some(result_source),
-            Some(result_target),
-        ) = (
-            &first.source_endpoint,
-            &first.target_endpoint,
-            &second.source_endpoint,
-            &second.target_endpoint,
-            &result.source_endpoint,
-            &result.target_endpoint,
-        ) {
-            if middle != next_source || source != result_source || target != result_target {
-                refuse(
-                    "authored composition endpoint references do not commute in acquisition order",
-                );
-            } else if first.according_to != second.according_to
-                || first.according_to != result.according_to
-            {
-                refuse(
-                    "authored composition standpoint references differ; an unspecified standpoint is not universal and no context transport is declared",
-                );
-            }
-        } else {
-            refuse(
-                "authored composition requires explicit source and target endpoints on both members and its result",
-            );
-        }
+    ) && let Some(reason) = commutation_refusal(first, second, result)
+    {
+        refuse(reason);
     }
     report
 }

@@ -36,3 +36,19 @@ msgstr "Employer sensoryProperty sur les mesures instrumentales avec une Sensory
 msgctxt "https://blackcatinformatics.ca/gmeow/observablePropertyOdor|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use when a sensing record concerns smell rather than light, sound or another observable property."
 msgstr "À employer lorsqu’un enregistrement sensoriel porte sur l’odeur plutôt que la lumière, le son ou une autre propriété observable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/sensory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sensory"
+msgstr "sensoriel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/sensory|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Sensory Module"
+msgstr "Module GMEOW Sensoriel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/sensory|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The sensory slice of the GMEOW ontology (extension tier): GMEOW Sensory Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « sensory » de l’ontologie GMEOW (niveau extension) : Module GMEOW Sensoriel. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/sensory|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Sensory Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Sensoriel — classes, propriétés et individus du super-vocabulaire GMEOW."

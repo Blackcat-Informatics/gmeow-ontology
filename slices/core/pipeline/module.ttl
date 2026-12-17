@@ -566,13 +566,14 @@ gmeow:pipeline-dataflow-verify-reason
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "dataflow: reason → verify attestation"@x-gmeow-english ;
     gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The typed dataflow edge from gmeow:stage-reason to gmeow:stage-verify-attestation: the verifier consumes the already-built typed ReasoningResult pinned to graph/reasoning and evaluates every embedded bad-example query against it. Narrowing the edge to graph/reasoning keys the bounded persistent attestation on the exact logical result while excluding the reason stage's committed prose and report byte lanes; no second closure is constructed."@x-gmeow-english ;
+    skos:definition "The typed dataflow edge from gmeow:stage-reason to gmeow:stage-verify-attestation: the verifier consumes the already-built typed ReasoningResult pinned to graph/reasoning and evaluates every embedded bad-example query against it. Narrowing the edge to graph/reasoning keys the bounded persistent attestation on the exact logical result while excluding the reason stage's committed prose and report byte lanes; no second closure is constructed. It also borrows the required binary native execution artifact for exact transport normalization without another publication encoding."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     gmeow:buildFlowFrom gmeow:stage-reason ;
     gmeow:buildFlowTo gmeow:stage-verify-attestation ;
     gmeow:flowEntity
         <https://blackcatinformatics.ca/gmeow/graph/reasoning> ;
-    gmeow:flowReadsHandle <https://blackcatinformatics.ca/gmeow/graph/reasoning> .
+    gmeow:flowReadsHandle <https://blackcatinformatics.ca/gmeow/graph/reasoning> ;
+    gmeow:flowReadsArtifact "pipeline/reason/native-execution.cbor" .
 
 # stage-validate reads the validation-shape byte artifacts of stage-compile-logic's
 # product (generated/shapes/validation-shapes.ttl + procedural-constraints.ttl —
@@ -603,7 +604,7 @@ gmeow:pipeline-dataflow-json-schema-compile-logic
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "dataflow: compile-logic → json-schema"@x-gmeow-english ;
     gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The typed dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-json-schema: the JSON Schema exporter reads the compile-logic product's projected validation-shape byte artifacts (the fresh generated/shapes union members), keyed by the complete logic, relational-core, and correspondence carrier graph set — the program-level digest those projections are functions of. The narrowing keeps the exporter's graph/diagnostics attachment a genuine delta over its inputs while source projections retain the complete compiled program identity."@x-gmeow-english ;
+    skos:definition "The typed dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-json-schema carries the fresh OWL 2 DL projection and validation-shape artifacts for schema compilation. The edge also declares the logic, relational-core, and correspondence carrier graphs that determine the compiled program's identity."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     gmeow:buildFlowFrom gmeow:stage-compile-logic ;
     gmeow:buildFlowTo gmeow:stage-export-json-schema ;
@@ -611,6 +612,7 @@ gmeow:pipeline-dataflow-json-schema-compile-logic
         <https://blackcatinformatics.ca/gmeow/graph/correspondence> ,
         <https://blackcatinformatics.ca/gmeow/graph/logic> ,
         <https://blackcatinformatics.ca/gmeow/graph/relational-core> ;
+    gmeow:flowReadsArtifact "generated/owl/gmeow-dl.ttl" ;
     gmeow:flowReadsArtifact "generated/shapes/procedural-constraints.ttl" ;
     gmeow:flowReadsArtifact "generated/shapes/validation-shapes.ttl" .
 
@@ -944,10 +946,11 @@ gmeow:pipeline-dataflow-export-pydantic-compile-logic
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "dataflow: compile-logic → export-pydantic"@x-gmeow-english ;
     gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-pydantic: export-pydantic reads the artifact 'generated/shapes/procedural-constraints.ttl', the artifact 'generated/shapes/validation-shapes.ttl' of the producer's product."@x-gmeow-english ;
+    skos:definition "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-pydantic carries the fresh OWL 2 DL projection and the procedural-constraints and validation-shapes artifacts for schema compilation."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     gmeow:buildFlowFrom gmeow:stage-compile-logic ;
     gmeow:buildFlowTo gmeow:stage-export-pydantic ;
+    gmeow:flowReadsArtifact "generated/owl/gmeow-dl.ttl" ;
     gmeow:flowReadsArtifact "generated/shapes/procedural-constraints.ttl" ;
     gmeow:flowReadsArtifact "generated/shapes/validation-shapes.ttl" .
 
@@ -1034,10 +1037,11 @@ gmeow:pipeline-dataflow-export-schemas-compile-logic
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "dataflow: compile-logic → export-schemas"@x-gmeow-english ;
     gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-schemas: export-schemas reads the artifact 'generated/shapes/procedural-constraints.ttl', the artifact 'generated/shapes/validation-shapes.ttl' of the producer's product."@x-gmeow-english ;
+    skos:definition "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-schemas carries the fresh OWL 2 DL projection and the procedural-constraints and validation-shapes artifacts for schema compilation."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     gmeow:buildFlowFrom gmeow:stage-compile-logic ;
     gmeow:buildFlowTo gmeow:stage-export-schemas ;
+    gmeow:flowReadsArtifact "generated/owl/gmeow-dl.ttl" ;
     gmeow:flowReadsArtifact "generated/shapes/procedural-constraints.ttl" ;
     gmeow:flowReadsArtifact "generated/shapes/validation-shapes.ttl" .
 
@@ -1135,7 +1139,7 @@ gmeow:pipeline-dataflow-gts-sink-compile-logic
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "dataflow: compile-logic → gts-sink"@x-gmeow-english ;
     gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-gts-sink: gts-sink reads the artifact 'generated/cl/gmeow.cgif', the artifact 'generated/cl/gmeow.clif', the artifact 'generated/cl/gmeow.xcl', the artifact 'generated/diagnostics/logic-compile.html', the artifact 'generated/diagnostics/logic-compile.json', the artifact 'generated/diagnostics/logic-compile.sarif', the artifact 'generated/n3/gmeow.n3', the artifact 'generated/shacl-af/gmeow.shacl-af.ttl', the artifact 'generated/shapes/validation-shapes.shex', the artifact 'generated/shapes/validation-shapes.ttl', the artifact 'pipeline/canon-proof-admission.json' of the producer's product."@x-gmeow-english ;
+    skos:definition "The sink reads the compiler's individual artifacts, including the classical admission report and the separate prepared native canon. This edge does not give the sink access to the compiler's carrier."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     gmeow:buildFlowFrom gmeow:stage-compile-logic ;
     gmeow:buildFlowTo gmeow:stage-gts-sink ;
@@ -1149,7 +1153,8 @@ gmeow:pipeline-dataflow-gts-sink-compile-logic
     gmeow:flowReadsArtifact "generated/shacl-af/gmeow.shacl-af.ttl" ;
     gmeow:flowReadsArtifact "generated/shapes/validation-shapes.shex" ;
     gmeow:flowReadsArtifact "generated/shapes/validation-shapes.ttl" ;
-    gmeow:flowReadsArtifact "pipeline/canon-proof-admission.json" .
+    gmeow:flowReadsArtifact "pipeline/canon-proof-admission.json" ;
+    gmeow:flowReadsArtifact "pipeline/prepared-native-canon.cbor" .
 
 gmeow:pipeline-dataflow-gts-sink-conformance
     a gmeow:BuildDataFlow ;
@@ -1353,14 +1358,15 @@ gmeow:pipeline-dataflow-gts-sink-reason
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "dataflow: reason → gts-sink"@x-gmeow-english ;
     gmeow:flowReason gmeow:flowReasonDataflow ;
-    skos:definition "The dataflow edge from gmeow:stage-reason to gmeow:stage-gts-sink: gts-sink reads the artifact 'generated/logic/dl-el-crosscheck-report.ttl', the artifact 'generated/logic/inferred-closure.rdf12.ttl', the artifact 'generated/logic/perf-ledger.ttl', the artifact 'generated/logic/reasoning-explanations.rdf12.ttl' of the producer's product."@x-gmeow-english ;
+    skos:definition "The dataflow edge from gmeow:stage-reason to gmeow:stage-gts-sink: gts-sink reads the artifact 'generated/logic/dl-el-crosscheck-report.ttl', the artifact 'generated/logic/inferred-closure.rdf12.ttl', the artifact 'generated/logic/perf-ledger.ttl', the artifact 'generated/logic/reasoning-explanations.rdf12.ttl' of the producer's product. It also reads the required binary native execution artifact and emits its dedicated receipt frame without retaining the rich reasoning carrier."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     gmeow:buildFlowFrom gmeow:stage-reason ;
     gmeow:buildFlowTo gmeow:stage-gts-sink ;
     gmeow:flowReadsArtifact "generated/logic/dl-el-crosscheck-report.ttl" ;
     gmeow:flowReadsArtifact "generated/logic/inferred-closure.rdf12.ttl" ;
     gmeow:flowReadsArtifact "generated/logic/perf-ledger.ttl" ;
-    gmeow:flowReadsArtifact "generated/logic/reasoning-explanations.rdf12.ttl" .
+    gmeow:flowReadsArtifact "generated/logic/reasoning-explanations.rdf12.ttl" ;
+    gmeow:flowReadsArtifact "pipeline/reason/native-execution.cbor" .
 
 gmeow:pipeline-dataflow-gts-sink-snapshot
     a gmeow:BuildDataFlow ;
@@ -2189,53 +2195,53 @@ gmeow:pipeline-build
 # The production DAG's cache algebra. Every build stage is deterministic for the
 # same declared inputs. Independently bounded contributions are persistable; the
 # four cumulative carrier aggregates are reconstructed from the live frontier.
-gmeow:stage-parse-sources gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate .
-gmeow:stage-source-load gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-statements gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-compile-logic gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-mappings gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-native-codebook gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-math-producers gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-gmn-training-corpus gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-slice-brief gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-reason gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate .
-gmeow:stage-verify-attestation gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-goal-directed gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-validate gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-conformance gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-constraint-catalog gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-term-manifest gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-docs-render gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate .
-gmeow:stage-snapshot gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate .
-gmeow:stage-export-schemas gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-catalog gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-profiles gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-export gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate .
-gmeow:stage-export-okf gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate .
-gmeow:stage-export-apache gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-frame-shapes gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-constraint-shapes gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-governance-floors gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-projection-ceilings gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-result-shapes gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-validate-result-shape-composition gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-json-schema gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-pydantic gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-matrix gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-glossary gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate .
-gmeow:stage-export-skos-surface gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-metadata gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-research-objects gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-references gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-evals gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-bench gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-cost-ledger gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-agreement gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-lpg gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-export-yaml-ld gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate .
-gmeow:stage-archive-blobs gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-medium-dictionaries gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
-gmeow:stage-gts-sink gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution .
+gmeow:stage-parse-sources gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-source-load gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-statements gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-compile-logic gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-mappings gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-native-codebook gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-math-producers gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-gmn-training-corpus gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-slice-brief gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-reason gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-verify-attestation gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-goal-directed gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-validate gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-conformance gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-constraint-catalog gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-term-manifest gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-docs-render gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-snapshot gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-schemas gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-catalog gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-profiles gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-export gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate ; gmeow:stageOutputFamily gmeow:outputRuntimeProjection .
+gmeow:stage-export-okf gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate ; gmeow:stageOutputFamily gmeow:outputRuntimeProjection .
+gmeow:stage-export-apache gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-frame-shapes gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-constraint-shapes gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-governance-floors gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-projection-ceilings gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-result-shapes gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-validate-result-shape-composition gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-json-schema gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-pydantic gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-matrix gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-glossary gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-skos-surface gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-metadata gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-research-objects gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-references gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-evals gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-bench gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-cost-ledger gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-agreement gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-lpg gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-export-yaml-ld gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cacheRecomputeAggregate ; gmeow:stageOutputFamily gmeow:outputRuntimeProjection .
+gmeow:stage-archive-blobs gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-medium-dictionaries gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
+gmeow:stage-gts-sink gmeow:stageStability gmeow:stabilityStablePrefix ; gmeow:stageCacheDisposition gmeow:cachePersistentContribution ; gmeow:stageOutputFamily gmeow:outputGenerated .
 
 # ── Spine ──
 
@@ -2322,7 +2328,7 @@ gmeow:stage-gmn-training-corpus
     a gmeow:PipelineStage ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "gmn-training-corpus"@x-gmeow-english ;
-    skos:definition "Emit the rejection-sampled, proof-carrying GMN training corpus (req #21/#20): a productive functor over the carrier's glyph signature that DETERMINISTICALLY enumerates well-typed GMN terms up to a bounded depth over the binary operator forms (resolve_operator_forms) applied to a small typed constant base, then REJECTION-SAMPLES each candidate through five deterministic verifiers — (1) it parses via gmn1_read, (2) round-trips via gmn0_canonically_equal, (3) typechecks under the logic-compile IR + native order-sorted backward prover, (4) discharges a Curry–Howard proof obligation, and (5) carries no security-ring leakage (the Task 9 consume-path filter). Each KEPT candidate is folded as a gmeow:GmnTrainingExample carrying task/input/target, the five verdicts, the discharged proof-obligation derivation IRI, and its gmnSchemaVersion provenance; each REJECTED candidate is recorded (never silently dropped) as a gmeow:GmnRejectedCandidate carrying its typed lang: failure class. It consumes gmeow:stage-compile-logic (the typechecker/prover lane) and gmeow:stage-mappings (the projected GMN forms / glyph registry lane), and attaches the corpus as the bundle-internal graph/gmn-training-corpus (folded into gmeow.gts by gmeow:stage-snapshot). Corpus GENERATION only — it never trains a model."@x-gmeow-english ;
+    skos:definition "Emit the rejection-sampled, proof-carrying GMN training corpus: a productive functor over the carrier's glyph signature that DETERMINISTICALLY enumerates well-typed GMN terms up to a bounded depth over the binary operator forms (resolve_operator_forms) applied to a small typed constant base, then REJECTION-SAMPLES each candidate through five deterministic verifiers — (1) it parses via gmn1_read, (2) round-trips via gmn0_canonically_equal, (3) typechecks under the logic-compile IR + native order-sorted backward prover, (4) discharges a Curry–Howard proof obligation, and (5) carries no security-ring leakage (the consume-path filter). Each KEPT candidate is folded as a gmeow:GmnTrainingExample carrying task/input/target, the five verdicts, the discharged proof-obligation derivation IRI, and its gmnSchemaVersion provenance; each REJECTED candidate is recorded (never silently dropped) as a gmeow:GmnRejectedCandidate carrying its typed lang: failure class. It consumes gmeow:stage-compile-logic (the typechecker/prover lane) and gmeow:stage-mappings (the projected GMN forms / glyph registry lane), and attaches the corpus as the bundle-internal graph/gmn-training-corpus (folded into gmeow.gts by gmeow:stage-snapshot). Corpus GENERATION only — it never trains a model."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
@@ -2360,7 +2366,7 @@ gmeow:stage-reason
         gmeow:stage-source-load ,
         gmeow:stage-statements ;
     gmeow:producesFormat "rdf12-turtle" ;
-    gmeow:requiresResource gmeow:engineResource .
+    gmeow:requiresResource gmeow:engineResource , gmeow:serializationBufferResource .
 
 gmeow:stage-verify-attestation
     a gmeow:PipelineStage ;
@@ -2475,6 +2481,7 @@ gmeow:stage-snapshot
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "snapshot" ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
     gmeow:dataflowConsumes
         gmeow:stage-compile-logic ,
         gmeow:stage-conformance ,
@@ -2509,6 +2516,7 @@ gmeow:stage-export-json-schema
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "json_schema" ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
     gmeow:dataflowConsumes
         gmeow:stage-compile-logic ,
         gmeow:stage-export-constraint-shapes ,
@@ -2525,6 +2533,7 @@ gmeow:stage-export-pydantic
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "pydantic" ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
     gmeow:dataflowConsumes
         gmeow:stage-compile-logic ,
         gmeow:stage-constraint-catalog ,
@@ -2543,6 +2552,7 @@ gmeow:stage-export-schemas
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "schemas" ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
     gmeow:dataflowConsumes
         gmeow:stage-compile-logic ,
         gmeow:stage-export-constraint-shapes ,
@@ -2832,6 +2842,7 @@ gmeow:stage-archive-blobs
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "archive-blobs" ;
+    gmeow:requiresResource gmeow:serializationBufferResource ;
     gmeow:dataflowConsumes
         gmeow:stage-compile-logic ,
         gmeow:stage-export-constraint-shapes ,
@@ -3038,6 +3049,7 @@ gmeow:stage-snapshot
         <https://blackcatinformatics.ca/gmeow/graph/fanout/profiles/memory.ttl> ,
         <https://blackcatinformatics.ca/gmeow/graph/fanout/profiles/music.ttl> ,
         <https://blackcatinformatics.ca/gmeow/graph/fanout/profiles/narrative.ttl> ,
+        <https://blackcatinformatics.ca/gmeow/graph/fanout/profiles/operational-conditions.ttl> ,
         <https://blackcatinformatics.ca/gmeow/graph/fanout/profiles/purremb.ttl> ,
         <https://blackcatinformatics.ca/gmeow/graph/fanout/projections/core-prefixes.ttl> ,
         <https://blackcatinformatics.ca/gmeow/graph/fanout/projections/functions.fno.ttl> ,
@@ -3612,6 +3624,7 @@ gmeow:pipeline-build gmeow:expectsGeneratedOutput
     "generated/profiles/memory.ttl",
     "generated/profiles/music.ttl",
     "generated/profiles/narrative.ttl",
+    "generated/profiles/operational-conditions.ttl",
     "generated/profiles/purremb.ttl",
     "generated/projections/activitystreams.edoal.ttl",
     "generated/projections/bibframe.edoal.ttl",
@@ -4024,6 +4037,57 @@ gmeow:stabilityPerTurnVariance
     skos:definition "The stage's output VARIES turn to turn (a live fetch, a sampled model call, a timestamped record) and therefore cannot be prefix-cached: it must be placed after the stable prefix, and everything downstream of it inherits the variance."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox .
 
+gmeow:StageOutputFamily
+    a logic:Kind , logic:Class ;
+    logic:subClassOf logic:QualityValue ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "Stage Output Family"@x-gmeow-english ;
+    skos:definition "A class of quality values describing which explicit output scopes select a pipeline stage as a root. The stage profile admits generated output and runtime projection values; each scope also retains every transitive producer of its selected roots. This classification controls stage selection, while selected stages and their required outputs remain mandatory."@x-gmeow-english ;
+    skos:example "gmeow:stage-export-yaml-ld gmeow:stageOutputFamily gmeow:outputRuntimeProjection ."@x-gmeow-english ;
+    skos:scopeNote "Scope: output selection for a declared pipeline stage. A runtime projection can still be required by a generated stage; the two profile values do not close this class globally."@x-gmeow-english ;
+    gmeow:useWhen "Use a Stage Output Family to describe the scope roots of a stage without inferring its role from file names or execution timings."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use an output family as a success status, cache policy, effect class or permission to omit a dependency."@x-gmeow-english ;
+    gmeow:howToUse "Declare exactly one allowed family for each pipeline stage. Admit its implementation identity and family before filtering, then retain the complete producer closure."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:stageOutputFamily
+    a logic:ObjectProperty ;
+    logic:domain gmeow:PipelineStage ;
+    logic:range gmeow:StageOutputFamily ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "stage output family"@x-gmeow-english ;
+    skos:definition "Relates a pipeline stage to the output family used to select it as a scope root. Every stage declares exactly one allowed value. Native admission checks its identity and family against the selected executable registry before either output scope can filter stages, so a false runtime projection declaration cannot hide a required generated stage."@x-gmeow-english ;
+    skos:example "gmeow:stage-gts-sink gmeow:stageOutputFamily gmeow:outputGenerated ."@x-gmeow-english ;
+    skos:scopeNote "Scope: the declared output selection role of one stage, separate from its cache disposition, dependencies and execution outcome."@x-gmeow-english ;
+    gmeow:useWhen "Use this property to make scope selection readable from the same authored graph that declares the pipeline."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not omit this property on an internal stage or use it to erase a required producer from a selected scope."@x-gmeow-english ;
+    gmeow:howToUse "Set outputGenerated or outputRuntimeProjection on every stage. Select generated roots for the committed scope and all roots for the all scope, retaining their transitive dataflowConsumes producers."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:outputGenerated
+    a gmeow:StageOutputFamily ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "output: generated"@x-gmeow-english ;
+    skos:definition "The stage output family selected as a root by both the committed/generated scope and the all scope. A member can supply an internal intermediate rather than write a committed path itself. Selection always includes its transitive producers and does not change the stage's computation or required outputs."@x-gmeow-english ;
+    skos:example "gmeow:stage-parse-sources gmeow:stageOutputFamily gmeow:outputGenerated ."@x-gmeow-english ;
+    skos:scopeNote "Scope: selection of generated output roots, including internal work in that family. This value does not assert that every member writes a file."@x-gmeow-english ;
+    gmeow:useWhen "Use outputGenerated for a stage whose contribution belongs to the generated output branch."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not infer a committed file path or successful artifact publication from this family value."@x-gmeow-english ;
+    gmeow:howToUse "Declare this value explicitly and keep the executable family identical. Retain every declared upstream producer when deriving the committed scope."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
+gmeow:outputRuntimeProjection
+    a gmeow:StageOutputFamily ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "output: runtime projection"@x-gmeow-english ;
+    skos:definition "The stage output family selected as a direct runtime projection root by the all scope. The committed/generated scope also retains a member when a selected generated stage needs it as a transitive producer. This family classifies selection roots, not whether a stage is allowed to run or whether its outputs are optional."@x-gmeow-english ;
+    skos:example "gmeow:stage-export-okf gmeow:stageOutputFamily gmeow:outputRuntimeProjection ."@x-gmeow-english ;
+    skos:scopeNote "Scope: direct runtime projection roots. The current independent runtime exporters are omitted from committed selection because no generated root needs them."@x-gmeow-english ;
+    gmeow:useWhen "Use outputRuntimeProjection for a stage dedicated to runtime presentation output selected by the all scope."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not treat this value as a promise that the stage can never occur in a committed producer closure."@x-gmeow-english ;
+    gmeow:howToUse "Declare this value explicitly, admit agreement with the selected executable registry and retain the stage whenever a selected root transitively consumes it."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
 gmeow:StageCacheDisposition
     a logic:Kind ,
         logic:Class ;
@@ -4066,6 +4130,12 @@ gmeow:cacheRecomputeAggregate
     skos:definition "Rebuild this stage's large aggregate from its already-live upstream products on every admitted DAG run because persisting and hydrating its canonical representation would duplicate the carrier and cost at least as much as the native assembly. The stage still emits an immutable receipt and remains fully verified."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox .
 
+gmeow:PipelineStage logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty gmeow:stageOutputFamily ; logic:allValuesFrom [ logic:oneOf ( gmeow:outputGenerated gmeow:outputRuntimeProjection ) ] ] ,
+    [ a logic:Restriction ; logic:onProperty gmeow:stageOutputFamily ; logic:minQualifiedCardinality 1 ; logic:onClass gmeow:StageOutputFamily ] ,
+    [ a logic:Restriction ; logic:onProperty gmeow:stageOutputFamily ; logic:maxQualifiedCardinality 1 ; logic:onClass gmeow:StageOutputFamily ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:PipelineStage ; logic:closureKey "https://blackcatinformatics.ca/gmeow/stageOutputFamily" ; logic:closureValue logic:ClosedWorldClosure ] .
+
 # ── (4) Per-stage resource budgets ─────────────────────────────────────────── #
 
 gmeow:StageBudget
@@ -4074,7 +4144,7 @@ gmeow:StageBudget
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "Stage Budget"@x-gmeow-english ;
     rdfs:subClassOf gmeow:SocialObject ;
-    skos:definition "A reified per-stage RESOURCE BUDGET: the declared ceilings one gmeow:PipelineStage is permitted to consume in a run, gathered through gmeow:hasStageBudget. Grouped as a class (like gmeow:BuildDataFlow and gmeow:FanoutExtraction) rather than scattered as bare stage properties so a whole budget is one addressable record the planner reads and a run can echo. Carries the typed-literal ceilings gmeow:budgetDeadline, gmeow:budgetMaxSteps, gmeow:budgetMaxAnswers, gmeow:budgetMaxInputBytes and gmeow:budgetMaxMemoryBytes. A budget is a permit for a real cost, not a repair; exceeding gmeow:budgetDeadline yields a gmeow:dispositionTimedOut execution."@x-gmeow-english ;
+    skos:definition "A reified per-stage RESOURCE BUDGET: the bounds declared for one gmeow:PipelineStage, gathered through gmeow:hasStageBudget. Grouped as a class (like gmeow:BuildDataFlow and gmeow:FanoutExtraction) rather than scattered as bare stage properties so a whole budget is one addressable record the planner reads and a run can echo. Carries the typed-literal bounds gmeow:budgetDeadline, gmeow:budgetMaxSteps, gmeow:budgetMaxAnswers, gmeow:budgetMaxInputBytes and gmeow:budgetMaxMemoryBytes. A bound is a declaration, not a cap: only gmeow:budgetMaxMemoryBytes is compared with an observation, and a breach is reported, never enforced."@x-gmeow-english ;
     skos:example "gmeow:budget-enrich a gmeow:StageBudget ; gmeow:budgetDeadline \"PT30S\"^^xsd:duration ; gmeow:budgetMaxSteps 1000 ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
@@ -4084,11 +4154,11 @@ gmeow:hasStageBudget
     rdfs:label "has stage budget"@x-gmeow-english ;
     rdfs:domain gmeow:PipelineStage ;
     rdfs:range gmeow:StageBudget ;
-    skos:definition "Relates a gmeow:PipelineStage to the gmeow:StageBudget declaring its per-run resource ceilings. The planner reads it to admit or throttle the stage and to detect a budget breach (which yields a gmeow:dispositionTimedOut for the deadline, or a candidate-fatal outcome for a hard resource ceiling). It relates a stage to its standing pre-run permit, distinct from gmeow:hasStageReceipt, which gathers a run's after-the-fact records rather than a budget."@x-gmeow-english ;
+    skos:definition "Relates a gmeow:PipelineStage to the gmeow:StageBudget declaring its per-run resource bounds. The scheduler compares gmeow:budgetMaxMemoryBytes with the stage's retained product bytes when the stage completes and reports pipeline.stage.memory-overrun when it is exceeded, without stopping or throttling anything. It relates a stage to its standing declared bounds, distinct from gmeow:hasStageReceipt, which gathers a run's after-the-fact records rather than a budget."@x-gmeow-english ;
     skos:example "gmeow:stage-enrich gmeow:hasStageBudget gmeow:budget-enrich ."@x-gmeow-english ;
-    gmeow:useWhen "Attach a budget to a stage whose resource consumption must be bounded — a deadline, a step/answer count, an input size, or a memory peak."@x-gmeow-english ;
+    gmeow:useWhen "Attach a budget to a stage whose resource bounds are to be declared — a deadline, a step/answer count, an input size, or a memory peak."@x-gmeow-english ;
     gmeow:avoidWhen "Do NOT scatter the individual budget literals directly on the stage — group them in one gmeow:StageBudget record so the whole budget is addressable — and do NOT use it to model the exclusive-resource conflict lane (that is gmeow:requiresResource)."@x-gmeow-english ;
-    gmeow:howToUse "Mint one gmeow:StageBudget per budgeted stage, set the ceilings that apply, and link it with gmeow:hasStageBudget; an unset ceiling means unbounded on that axis."@x-gmeow-english ;
+    gmeow:howToUse "Mint one gmeow:StageBudget per budgeted stage, set the bounds that apply, and link it with gmeow:hasStageBudget; an unset bound declares none on that axis."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 gmeow:budgetDeadline
@@ -4097,7 +4167,7 @@ gmeow:budgetDeadline
     rdfs:label "budget deadline"@x-gmeow-english ;
     rdfs:domain gmeow:StageBudget ;
     rdfs:range xsd:duration ;
-    skos:definition "The wall-clock time budget a stage is permitted to run before it is stopped — an xsd:duration RELATIVE to the stage's start, deliberately chosen over an absolute xsd:dateTime: a relative budget is turn-invariant and replayable (the same declared budget yields the same admission decision on every run and in a replayed interleaved trace), whereas an absolute deadline would bake a specific run's clock into the canon and defeat deterministic replay. Exceeding it yields a gmeow:dispositionTimedOut execution. A ceiling on elapsed time, distinct from gmeow:budgetMaxSteps, which bounds internal iterations rather than wall-clock duration."@x-gmeow-english ;
+    skos:definition "The declared wall-clock time bound for a stage — an xsd:duration RELATIVE to the stage's start, deliberately chosen over an absolute xsd:dateTime: a relative bound is turn-invariant and replayable (the same declared budget reads the same on every run and in a replayed interleaved trace), whereas an absolute deadline would bake a specific run's clock into the canon and defeat deterministic replay. Nothing enforces or reports it. A bound on elapsed time, distinct from gmeow:budgetMaxSteps, which bounds internal iterations rather than wall-clock duration."@x-gmeow-english ;
     skos:example "gmeow:budget-enrich gmeow:budgetDeadline \"PT30S\"^^xsd:duration ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -4107,7 +4177,7 @@ gmeow:budgetMaxSteps
     rdfs:label "budget max steps"@x-gmeow-english ;
     rdfs:domain gmeow:StageBudget ;
     rdfs:range xsd:nonNegativeInteger ;
-    skos:definition "The maximum number of internal steps (iterations, reasoning rounds, sub-calls) a stage may take before it is stopped — an xsd:nonNegativeInteger ceiling. Zero means the stage may take no steps (a pure pass-through); an unset value means unbounded on this axis. It bounds internal iterations, distinct from gmeow:budgetMaxAnswers, which bounds emitted results rather than steps taken."@x-gmeow-english ;
+    skos:definition "The declared maximum number of internal steps (iterations, reasoning rounds, sub-calls) of a stage — an xsd:nonNegativeInteger bound. Zero declares no steps (a pure pass-through); an unset value declares no bound on this axis. Nothing enforces or reports it. It bounds internal iterations, distinct from gmeow:budgetMaxAnswers, which bounds emitted results rather than steps taken."@x-gmeow-english ;
     skos:example "gmeow:budget-enrich gmeow:budgetMaxSteps 1000 ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -4117,7 +4187,7 @@ gmeow:budgetMaxAnswers
     rdfs:label "budget max answers"@x-gmeow-english ;
     rdfs:domain gmeow:StageBudget ;
     rdfs:range xsd:nonNegativeInteger ;
-    skos:definition "The maximum number of answers (result rows, enrichment candidates, emitted records) a stage may produce before it stops — an xsd:nonNegativeInteger ceiling bounding output cardinality. An unset value means unbounded. It caps emitted results, distinct from gmeow:budgetMaxSteps, which caps internal work rather than answers produced."@x-gmeow-english ;
+    skos:definition "The declared maximum number of answers (result rows, enrichment candidates, emitted records) of a stage — an xsd:nonNegativeInteger bound on output cardinality. An unset value declares no bound. Nothing enforces or reports it. It bounds emitted results, distinct from gmeow:budgetMaxSteps, which bounds internal work rather than answers produced."@x-gmeow-english ;
     skos:example "gmeow:budget-enrich gmeow:budgetMaxAnswers 50 ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -4127,7 +4197,7 @@ gmeow:budgetMaxInputBytes
     rdfs:label "budget max input bytes"@x-gmeow-english ;
     rdfs:domain gmeow:StageBudget ;
     rdfs:range xsd:nonNegativeInteger ;
-    skos:definition "The maximum size, in bytes, of the input a stage will accept before it rejects the candidate — an xsd:nonNegativeInteger ceiling guarding against oversized inputs. An unset value means unbounded. It caps accepted input size, distinct from gmeow:budgetMaxMemoryBytes, which caps resident memory rather than input volume."@x-gmeow-english ;
+    skos:definition "The declared maximum size, in bytes, of the input of a stage — an xsd:nonNegativeInteger bound on input volume. An unset value declares no bound. Nothing enforces or reports it. It bounds input size, distinct from gmeow:budgetMaxMemoryBytes, which bounds resident memory rather than input volume."@x-gmeow-english ;
     skos:example "gmeow:budget-enrich gmeow:budgetMaxInputBytes 1048576 ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -4137,9 +4207,28 @@ gmeow:budgetMaxMemoryBytes
     rdfs:label "budget max memory bytes"@x-gmeow-english ;
     rdfs:domain gmeow:StageBudget ;
     rdfs:range xsd:nonNegativeInteger ;
-    skos:definition "The maximum resident memory, in bytes, a stage's execution may occupy before it is stopped — an xsd:nonNegativeInteger peak-residency ceiling, the per-stage analogue of the whole-dataset gmeow:serializationBufferResource peak the build DAG guards. An unset value means unbounded. It caps peak resident memory, distinct from gmeow:budgetMaxInputBytes, which caps accepted input size, not runtime residency."@x-gmeow-english ;
-    skos:example "gmeow:budget-enrich gmeow:budgetMaxMemoryBytes 2147483648 ."@x-gmeow-english ;
+    skos:definition "The declared upper bound in bytes on the resident memory of one stage execution. The scheduler compares it with the stage's retained product bytes when the stage completes and reports a breach as pipeline.stage.memory-overrun, never stopping the stage. An unset value declares no stage-specific bound. Unlike gmeow:budgetMaxInputBytes, this bound describes runtime residency rather than accepted input size."@x-gmeow-english ;
+    skos:example "gmeow:budget-enrich gmeow:budgetMaxMemoryBytes \"2147483648\"^^xsd:nonNegativeInteger ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:stage-mappings gmeow:hasStageBudget gmeow:budget-pipeline-mappings .
+gmeow:stage-reason gmeow:hasStageBudget gmeow:budget-pipeline-reason .
+
+gmeow:budget-pipeline-mappings
+    a gmeow:StageBudget ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "Mappings stage memory budget"@x-gmeow-english ;
+    skos:definition "The declared memory budget against which the retained product of the mappings stage is checked when the stage completes."@x-gmeow-english ;
+    gmeow:budgetMaxMemoryBytes "8365936640"^^xsd:nonNegativeInteger ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
+gmeow:budget-pipeline-reason
+    a gmeow:StageBudget ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "Reasoning stage memory budget"@x-gmeow-english ;
+    skos:definition "The declared memory budget against which the retained product of the reasoning stage is checked when the stage completes."@x-gmeow-english ;
+    gmeow:budgetMaxMemoryBytes "10126553088"^^xsd:nonNegativeInteger ;
+    gmeow:graphBoxRole gmeow:boxABox .
 
 # ── (5) Run receipts — content-addressed, topologically ordered ────────────── #
 
@@ -4483,7 +4572,7 @@ gmeow:pcc-pipeline-sh a gmeow:ProjectionCeilingCommitment ; rdfs:label "projecti
 # the condition, and the OWL grounding view projects OWL FunctionalProperty (and friends)
 # from it. Authored here rather than in the logic slice because the fact asserted is a
 # fact about this slice's own term, and a grounding slice never depends on a non-grounding
-# slice (docs/GROUNDING.md, the tier rule): the logic: assertion vocabulary is CONSUMED
+# slice (slices/grounding/README.md, the tier rule): the logic: assertion vocabulary is CONSUMED
 # here (gmeow:sliceDependsOn logic), never owned.
 #   logic:PropertyCharacteristicAssertion — logic:characterizes names the property, logic:characteristicSort its characteristic.
 
@@ -4632,3 +4721,61 @@ gmeow:pipeline-build gmeow:expectsGeneratedOutput "generated/queries/math-projec
 
 gmeow:pipeline-build gmeow:expectsGeneratedOutput "generated/projections/math/mathml-de8939b2eeedfa5c3c9cdce35c4ac4d00a2434ac883d3558b1f980f36baa02cc.mml" .
 gmeow:pipeline-build gmeow:expectsGeneratedOutput "generated/projections/math/openmath-afe42ee45d1234475e655935b18b8841ac0ba751b09d5b66f2544c7a35e733d9.omobj" .
+
+# Failure classes raised by the pipeline's carriers, span encoding and RDF output.
+# Each class is enforced by a boundary individual that names the operation it governs.
+gmeow:PipelineCarrierDigestUnavailable
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline carrier digest unavailable"@x-gmeow-english ;
+    skos:definition "The operational failure of a stage carrier that cannot acquire the content identity it requires, retaining the original bundle refusal."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:PipelineCarrierIdentityBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:PipelineCarrierDigestUnavailable ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline carrier identity boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring every stage carrier to acquire its required content identity before the stage consumes it."@x-gmeow-english .
+
+gmeow:PipelineSpanPathIdOverflow
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline span path identifier overflow"@x-gmeow-english ;
+    skos:definition "The operational failure of a source-span path reference whose index exceeds the fixed u32 wire width of its encoding."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:PipelineSpanPathIdWidthBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:PipelineSpanPathIdOverflow ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline span path identifier width boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring every source-span path reference to fit the fixed u32 wire width of its encoding."@x-gmeow-english .
+
+gmeow:PipelineNQuadsWriteRefused
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline N-Quads write refused"@x-gmeow-english ;
+    skos:definition "The operational refusal of an output destination that rejects an N-Quads write or flush, retaining the original I/O cause."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:PipelineNQuadsWriteBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:PipelineNQuadsWriteRefused ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline N-Quads write boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring every N-Quads write and flush to reach its output destination, with any refusal retained."@x-gmeow-english .
+
+gmeow:PipelineStageMemoryOverrun
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline stage memory overrun"@x-gmeow-english ;
+    skos:definition "The advisory observation of a stage whose memory attributable to that stage, measured when it completes, exceeds the bound authored with gmeow:budgetMaxMemoryBytes. The run continues."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:PipelineStageMemoryBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:PipelineStageMemoryOverrun ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "pipeline stage memory boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary reporting every stage that completes above its authored gmeow:budgetMaxMemoryBytes, with the stage, the observed bytes and the declared bound."@x-gmeow-english .

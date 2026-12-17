@@ -1,0 +1,4352 @@
+{
+  "schema": "gmeow.loze-inventory/1",
+  "source": {
+    "repository": "https://github.com/Semantic-partners/loze",
+    "commit": "8c4910104c778be55eed565c290eed85baf1f089"
+  },
+  "modules": [
+    {
+      "key": "foundation",
+      "file": "loze-foundation.ttl",
+      "ontology_iri": "https://loze-ontology.org/",
+      "sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "named_constructs": 63
+    },
+    {
+      "key": "materials-and-composition",
+      "file": "materials-and-composition.ttl",
+      "ontology_iri": "https://loze-ontology.org/materials-and-composition",
+      "sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "named_constructs": 8
+    },
+    {
+      "key": "temporal-relations",
+      "file": "temporal-relations.ttl",
+      "ontology_iri": "https://loze-ontology.org/temporal-relations",
+      "sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "named_constructs": 15
+    },
+    {
+      "key": "artefacts-information-and-instructions",
+      "file": "artefacts-information-and-instructions.ttl",
+      "ontology_iri": "https://loze-ontology.org/artefacts-information-and-instructions",
+      "sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "named_constructs": 9
+    },
+    {
+      "key": "suggested-social-extension",
+      "file": "suggested-social-extension.ttl",
+      "ontology_iri": "https://loze-ontology.org/suggested-social-extension",
+      "sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "named_constructs": 14
+    }
+  ],
+  "rule": {
+    "file": "inference-rules/concretization-inheritance.rq",
+    "sha256": "50856223101250abd583ab49c2a616f5bbfea386a3c77d0658149ac8a302de06"
+  },
+  "named_constructs": 109,
+  "rows": [
+    {
+      "target": "named",
+      "form": "class",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Aggregate",
+      "detail": "<https://loze-ontology.org/Aggregate>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Composition",
+      "detail": "<https://loze-ontology.org/Composition>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/ConcreteParticular",
+      "detail": "<https://loze-ontology.org/ConcreteParticular>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Constitution",
+      "detail": "<https://loze-ontology.org/Constitution>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Containment",
+      "detail": "<https://loze-ontology.org/Containment>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Entity",
+      "detail": "<https://loze-ontology.org/Entity>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Eventuality",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Object",
+      "detail": "<https://loze-ontology.org/Object>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Parthood",
+      "detail": "<https://loze-ontology.org/Parthood>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Particular",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/PeriodOfTime",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Place",
+      "detail": "<https://loze-ontology.org/Place>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/PlaceOccupation",
+      "detail": "<https://loze-ontology.org/PlaceOccupation>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/SchematicParticular",
+      "detail": "<https://loze-ontology.org/SchematicParticular>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Thing",
+      "detail": "<https://loze-ontology.org/Thing>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasAffected",
+      "detail": "<https://loze-ontology.org/hasAffected>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasAgent",
+      "detail": "<https://loze-ontology.org/hasAgent>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasBeneficiary",
+      "detail": "<https://loze-ontology.org/hasBeneficiary>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasCause",
+      "detail": "<https://loze-ontology.org/hasCause>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasComponent",
+      "detail": "<https://loze-ontology.org/hasComponent>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasComposite",
+      "detail": "<https://loze-ontology.org/hasComposite>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasConcretization",
+      "detail": "<https://loze-ontology.org/hasConcretization>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasContent",
+      "detail": "<https://loze-ontology.org/hasContent>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasDestination",
+      "detail": "<https://loze-ontology.org/hasDestination>"
+    },
+    {
+      "target": "named",
+      "form": "transitive-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasDetermination",
+      "detail": "<https://loze-ontology.org/hasDetermination>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasHeld",
+      "detail": "<https://loze-ontology.org/hasHeld>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasHolder",
+      "detail": "<https://loze-ontology.org/hasHolder>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasHost",
+      "detail": "<https://loze-ontology.org/hasHost>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasInstrument",
+      "detail": "<https://loze-ontology.org/hasInstrument>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasOrigin",
+      "detail": "<https://loze-ontology.org/hasOrigin>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasParticipant",
+      "detail": "<https://loze-ontology.org/hasParticipant>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasProduct",
+      "detail": "<https://loze-ontology.org/hasProduct>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasRecipient",
+      "detail": "<https://loze-ontology.org/hasRecipient>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasReferencePoint",
+      "detail": "<https://loze-ontology.org/hasReferencePoint>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasSetting",
+      "detail": "<https://loze-ontology.org/hasSetting>"
+    },
+    {
+      "target": "named",
+      "form": "transitive-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasStage",
+      "detail": "<https://loze-ontology.org/hasStage>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasTheme",
+      "detail": "<https://loze-ontology.org/hasTheme>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasTopic",
+      "detail": "<https://loze-ontology.org/hasTopic>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasWaypoint",
+      "detail": "<https://loze-ontology.org/hasWaypoint>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isAffectedIn",
+      "detail": "<https://loze-ontology.org/isAffectedIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isAgentIn",
+      "detail": "<https://loze-ontology.org/isAgentIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isBeneficiaryIn",
+      "detail": "<https://loze-ontology.org/isBeneficiaryIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isCauseOf",
+      "detail": "<https://loze-ontology.org/isCauseOf>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isComponentIn",
+      "detail": "<https://loze-ontology.org/isComponentIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isCompositeIn",
+      "detail": "<https://loze-ontology.org/isCompositeIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isConcretizationOf",
+      "detail": "<https://loze-ontology.org/isConcretizationOf>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isContentIn",
+      "detail": "<https://loze-ontology.org/isContentIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isDestinationIn",
+      "detail": "<https://loze-ontology.org/isDestinationIn>"
+    },
+    {
+      "target": "named",
+      "form": "transitive-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isDeterminationOf",
+      "detail": "<https://loze-ontology.org/isDeterminationOf>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isHeldIn",
+      "detail": "<https://loze-ontology.org/isHeldIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isHolderIn",
+      "detail": "<https://loze-ontology.org/isHolderIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isHostIn",
+      "detail": "<https://loze-ontology.org/isHostIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isInstrumentIn",
+      "detail": "<https://loze-ontology.org/isInstrumentIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isOriginIn",
+      "detail": "<https://loze-ontology.org/isOriginIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isParticipantIn",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isProductIn",
+      "detail": "<https://loze-ontology.org/isProductIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isRecipientIn",
+      "detail": "<https://loze-ontology.org/isRecipientIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isReferencePointIn",
+      "detail": "<https://loze-ontology.org/isReferencePointIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isSettingIn",
+      "detail": "<https://loze-ontology.org/isSettingIn>"
+    },
+    {
+      "target": "named",
+      "form": "transitive-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isStageOf",
+      "detail": "<https://loze-ontology.org/isStageOf>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isThemeIn",
+      "detail": "<https://loze-ontology.org/isThemeIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isTopicIn",
+      "detail": "<https://loze-ontology.org/isTopicIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isWaypointIn",
+      "detail": "<https://loze-ontology.org/isWaypointIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Aggregate",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Thing>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Composition",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/ConcreteParticular",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Constitution",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Composition>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Containment",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "equivalent-class",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Entity",
+      "commitment": "formal-axiom",
+      "detail": "<http://www.w3.org/2002/07/owl#Thing>"
+    },
+    {
+      "target": "axiom",
+      "form": "partition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Entity",
+      "commitment": "formal-axiom",
+      "partition": {
+        "ordinal": 1,
+        "of": 1
+      },
+      "detail": "( <http://www.w3.org/2002/07/owl#Class> <https://loze-ontology.org/Particular> )"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Eventuality",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Object",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Thing>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Parthood",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Composition>"
+    },
+    {
+      "target": "axiom",
+      "form": "partition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Particular",
+      "commitment": "formal-axiom",
+      "partition": {
+        "ordinal": 1,
+        "of": 2
+      },
+      "detail": "( <https://loze-ontology.org/SchematicParticular> <https://loze-ontology.org/ConcreteParticular> )"
+    },
+    {
+      "target": "axiom",
+      "form": "partition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Particular",
+      "commitment": "formal-axiom",
+      "partition": {
+        "ordinal": 2,
+        "of": 2
+      },
+      "detail": "( <https://loze-ontology.org/Thing> <https://loze-ontology.org/Eventuality> )"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Particular",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Entity>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/PeriodOfTime",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Thing>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Place",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Thing>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/PlaceOccupation",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/SchematicParticular",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "partition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Thing",
+      "commitment": "formal-axiom",
+      "partition": {
+        "ordinal": 1,
+        "of": 1
+      },
+      "detail": "( <https://loze-ontology.org/Object> <https://loze-ontology.org/Aggregate> <https://loze-ontology.org/Place> <https://loze-ontology.org/PeriodOfTime> )"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Thing",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasAffected",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasAffected",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isAffectedIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasAffected",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Thing>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasAgent",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasAgent",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isAgentIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasAgent",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Thing>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasBeneficiary",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasBeneficiary",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isBeneficiaryIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasBeneficiary",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasCause",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasCause",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isCauseOf>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasCause",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasComponent",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Composition>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasComponent",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isComponentIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasComponent",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasComposite",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Composition>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasComposite",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isCompositeIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasComposite",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasConcretization",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/SchematicParticular>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasConcretization",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isConcretizationOf>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasConcretization",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/ConcreteParticular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasContent",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasContent",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isContentIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasContent",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasDestination",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasDestination",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isDestinationIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasDestination",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasDetermination",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/SchematicParticular>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasDetermination",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isDeterminationOf>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasDetermination",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/SchematicParticular>"
+    },
+    {
+      "target": "axiom",
+      "form": "transitive",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasDetermination",
+      "commitment": "formal-axiom",
+      "detail": "<http://www.w3.org/2002/07/owl#TransitiveProperty>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasHeld",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasHeld",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isHeldIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasHeld",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Entity>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasHolder",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasHolder",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isHolderIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasHolder",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Entity>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasHost",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasHost",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isHostIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasHost",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasInstrument",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasInstrument",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isInstrumentIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasInstrument",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasOrigin",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasOrigin",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isOriginIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasOrigin",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasParticipant",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasParticipant",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasParticipant",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Entity>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasProduct",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasProduct",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isProductIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasProduct",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasRecipient",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasRecipient",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isRecipientIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasRecipient",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasReferencePoint",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasReferencePoint",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isReferencePointIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasReferencePoint",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasSetting",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasSetting",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isSettingIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasSetting",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Object>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasStage",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasStage",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isStageOf>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasStage",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "transitive",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasStage",
+      "commitment": "formal-axiom",
+      "detail": "<http://www.w3.org/2002/07/owl#TransitiveProperty>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasTheme",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasTheme",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isThemeIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasTheme",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasTopic",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasTopic",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isTopicIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasTopic",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Entity>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasWaypoint",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasWaypoint",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isWaypointIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasWaypoint",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isAffectedIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Thing>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isAffectedIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isAffectedIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isAgentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Thing>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isAgentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isAgentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isBeneficiaryIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isBeneficiaryIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isBeneficiaryIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isCauseOf",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isCauseOf",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isComponentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isComponentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Composition>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isComponentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isCompositeIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isCompositeIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Composition>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isCompositeIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isConcretizationOf",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/ConcreteParticular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isConcretizationOf",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/SchematicParticular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isContentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isContentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isContentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isThemeIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isDestinationIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isDestinationIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isDestinationIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isDeterminationOf",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/SchematicParticular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isDeterminationOf",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/SchematicParticular>"
+    },
+    {
+      "target": "axiom",
+      "form": "transitive",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isDeterminationOf",
+      "commitment": "formal-axiom",
+      "detail": "<http://www.w3.org/2002/07/owl#TransitiveProperty>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isHeldIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Entity>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isHeldIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isHeldIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isThemeIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isHolderIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Entity>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isHolderIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isHolderIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isHostIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isHostIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isHostIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isInstrumentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isInstrumentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isInstrumentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isOriginIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isOriginIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isOriginIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isParticipantIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Entity>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isParticipantIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isProductIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isProductIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isProductIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isRecipientIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isRecipientIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isRecipientIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isReferencePointIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isReferencePointIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isReferencePointIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isSettingIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Object>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isSettingIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isSettingIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isStageOf",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isStageOf",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "transitive",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isStageOf",
+      "commitment": "formal-axiom",
+      "detail": "<http://www.w3.org/2002/07/owl#TransitiveProperty>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isThemeIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Entity>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isThemeIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isThemeIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isTopicIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Entity>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isTopicIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isTopicIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isWaypointIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isWaypointIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isWaypointIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isParticipantIn>"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Aggregate",
+      "commitment": "definition-only",
+      "detail": "A thing that is individuated by some stable material composition or spatial contiguity"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Composition",
+      "commitment": "definition-only",
+      "detail": "An eventuality that consists in one entity being made up or incorporating some other entity"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/ConcreteParticular",
+      "commitment": "definition-only",
+      "detail": "A particular that is confined to one spatial location at a time"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Constitution",
+      "commitment": "definition-only",
+      "detail": "A composition that consists in one particular being entirely made up by repeated occurrences of a given schematic particular"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Containment",
+      "commitment": "definition-only",
+      "detail": "An eventuality in which a particular is positioned within and physically constrained by another object"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Entity",
+      "commitment": "definition-only",
+      "detail": "Anything that exists, is real, or is in the world"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Eventuality",
+      "commitment": "definition-only",
+      "detail": "A particular entity that is a way of being or a modification of one or more other entities - qualifying them or making them be or go in a certain way - and is individuated by those entities"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Object",
+      "commitment": "definition-only",
+      "detail": "A thing that is individuated by a certain internal organisation, function, or form"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Parthood",
+      "commitment": "definition-only",
+      "detail": "A composition that consists in one particular being part of another particular"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Particular",
+      "commitment": "definition-only",
+      "detail": "An entity that is not a class or type of entities"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/PeriodOfTime",
+      "commitment": "definition-only",
+      "detail": "A thing that is individuated by its coordinates along the temporal axis"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Place",
+      "commitment": "definition-only",
+      "detail": "A thing that is individuated by its position relative to other things - such as being enclosed by an object, being to the left side of an object, or being immediately North of another place"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/PlaceOccupation",
+      "commitment": "definition-only",
+      "detail": "An eventuality that consists in one particular entity occupying a place partly or entirely"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/SchematicParticular",
+      "commitment": "definition-only",
+      "detail": "A particular that is not confined to one spatial location at a time and that can be concretized by concrete particulars"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/Thing",
+      "commitment": "definition-only",
+      "detail": "A particular entity that is not a way of being or a modification of other entities"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasAffected",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a thing t if and only if t is affected in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasAgent",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a thing t if and only if t is an agent in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasBeneficiary",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a particular p if and only if p is a beneficiary in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasCause",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and an eventuality e' if and only if e' is a cause of e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasComponent",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a composition c and a particular p if and only if p is a component in c"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasComposite",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a composition c and a particular p if and only if p is the composite in c"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasConcretization",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a schematic particular s and a concrete particular c if and only if c is a concretization of s"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasContent",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a particular p if and only if p is the content in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasDestination",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a particular p if and only if p is the destination in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasDetermination",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a schematic particular x and a schematic particular y if and only if y is a determination of x"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasHeld",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e' and an entity e if and only if e is held in e'"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasHolder",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e' and an entity e if and only if e is the holder in e'"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasHost",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a particular p if and only if p is the host in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasInstrument",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a particular p if and only if p is an instrument in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasOrigin",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a particular p if and only if p is the origin in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasParticipant",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e' and an entity e if and only if e is a participant in e'"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasProduct",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a particular p if and only if p is a product in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasRecipient",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a particular p if and only if p is a recipient in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasReferencePoint",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a particular p if and only if p is the reference point in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasSetting",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and an object o if and only if o is the setting in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasStage",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and an eventuality e' if and only if e' is a stage of e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasTheme",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a particular p if and only if p is a theme in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasTopic",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e' and an entity e if and only if e is a topic in e'"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/hasWaypoint",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a particular p if and only if p is a waypoint in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isAffectedIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a thing t and an eventuality e if and only if t is affected by a thing - the agent - in the context of e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isAgentIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a thing t and an eventuality e if and only if t acts or causes changes in some thing in the context of e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isBeneficiaryIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a particular p and an eventuality e if and only if p benefits from what happens in the context of e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isCauseOf",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between two eventualities e and e' if and only if the occurrence of e contributes to make e' occur"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isComponentIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a particular p and a composition c if and only if p composes some other particular in the context of c"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isCompositeIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a particular p and a composition c if and only if p has as component some other particular in the context of c"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isConcretizationOf",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a concrete particular c and a schematic particular s if and only if (1) c exemplifies or has the main features of s, and (2) s provides the benchmark or the norm for the properties and the behaviour of c"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isContentIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a particular p and an eventuality e if and only if p is enclosed or contained by some other particular in the context of e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isDestinationIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a particular p and an eventuality e if and only if p is the terminal point of movement or change in the context of e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isDeterminationOf",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a schematic particular x and another schematic particular y if and only if x has all the essential properties of y together with further essential properties that y lacks"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isHeldIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an entity e and an eventuality e' if and only if e is controlled by or subordinated to some other entity in the context of e' "
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isHolderIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an entity e and an eventuality e' if and only if e controls or ranks above some other entity in the context of e' "
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isHostIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a particular p and an eventuality e if and only if p encloses, accommodates or contains some other particular in the context of e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isInstrumentIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a particular p and an eventuality e if and only if p enables an agent to affect some thing in the context of e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isOriginIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a particular entity p and an eventuality e if and only if p is the initial point of a movement or change in the context of e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isParticipantIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an entity e and an eventuality e' if and only if e' determines, modifies or qualifies e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isProductIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a particular p and an eventuality e if and only if p is brought into existence by some other particular in the context of e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isRecipientIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a particular p and an eventuality e if and only if some other particular is transferred or put under the hold of p in the context of e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isReferencePointIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a particular p and an eventuality e if and only if p is the term of reference point or the reference framework for a movement, change, or comparison in the context of e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isSettingIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an object o and an eventuality e if and only if o is the setting or context in which e is the case"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isStageOf",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between two eventualities e and e' if and only if e is a stage or phase in the occurrence of e' "
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isThemeIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a particular p and an eventuality e if and only if p is in a certain state or occupies a position in the context of e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isTopicIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an entity e and an eventuality e' if and only if e is a subject matter of cognition or meaning in the context of e' "
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "foundation",
+      "module_sha256": "b89995289caf3b48ee3abaa643727054aa15040a22601e102ec044581ee0e842",
+      "owner": "https://loze-ontology.org/isWaypointIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a particular p and an eventuality e if and only if p is an intermediate point of movement or change in the context of e"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/Substance",
+      "detail": "<https://loze-ontology.org/Substance>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasIngredient",
+      "detail": "<https://loze-ontology.org/hasIngredient>"
+    },
+    {
+      "target": "named",
+      "form": "datatype-property",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasNumberOfOccurrences",
+      "detail": "<https://loze-ontology.org/hasNumberOfOccurrences>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasRepeatedComponent",
+      "detail": "<https://loze-ontology.org/hasRepeatedComponent>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasRepeatedContent",
+      "detail": "<https://loze-ontology.org/hasRepeatedContent>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/isIngredientIn",
+      "detail": "<https://loze-ontology.org/isIngredientIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/isRepeatedComponentIn",
+      "detail": "<https://loze-ontology.org/isRepeatedComponentIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/isRepeatedContentIn",
+      "detail": "<https://loze-ontology.org/isRepeatedContentIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/Substance",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/SchematicParticular>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/Substance",
+      "commitment": "formal-axiom",
+      "anonymous": true,
+      "detail": "[ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> ; <http://www.w3.org/2002/07/owl#unionOf> ( <https://loze-ontology.org/Object> <https://loze-ontology.org/Aggregate> ) ]"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasIngredient",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Composition>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasIngredient",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isIngredientIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasIngredient",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Substance>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasNumberOfOccurrences",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasNumberOfOccurrences",
+      "commitment": "formal-axiom",
+      "detail": "<http://www.w3.org/2001/XMLSchema#nonNegativeInteger>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasRepeatedComponent",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Composition>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasRepeatedComponent",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isRepeatedComponentIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasRepeatedComponent",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/SchematicParticular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasRepeatedContent",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Containment>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasRepeatedContent",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isRepeatedContentIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasRepeatedContent",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/SchematicParticular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/isIngredientIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Substance>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/isIngredientIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Composition>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/isIngredientIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isComponentIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/isRepeatedComponentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/SchematicParticular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/isRepeatedComponentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Composition>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/isRepeatedComponentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isComponentIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/isRepeatedContentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/SchematicParticular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/isRepeatedContentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Containment>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/isRepeatedContentIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isContentIn>"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/Substance",
+      "commitment": "definition-only",
+      "detail": "A schematic particular that (i) is either an object or an aggregate and (ii) is highly dissectable"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasIngredient",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a composition c and a substance s if and only if s is the ingredient in c"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasNumberOfOccurrences",
+      "commitment": "definition-only",
+      "detail": "The relation that assigns to an eventuality the number of occurrences in which a certain schematic particular is repeated in the context of that eventuality"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasRepeatedComponent",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a composition c and a schematic particular s if and only if s is the repeated component in c"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/hasRepeatedContent",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a containment c and a schematic particular s if and only if s is the repeated content in c"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/isIngredientIn",
+      "commitment": "definition-only",
+      "detail": "The sub-relation of loze:isComponentIn that obtains whenever the component is a substance that occurs in the composite in a given amount"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/isRepeatedComponentIn",
+      "commitment": "definition-only",
+      "detail": "The sub-relation of loze:isComponentIn that obtains whenever the component is a schematic particular that is repeated in the composite in multiple occurrences"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "materials-and-composition",
+      "module_sha256": "b7571192eb59de137a967f8088c34d84bef3b9529b13a1d4dac3abe8146a32c4",
+      "owner": "https://loze-ontology.org/isRepeatedContentIn",
+      "commitment": "definition-only",
+      "detail": "The sub-relation of loze:isContentIn that obtains whenever the content is a schematic particular that is repeated in the host in multiple occurrences"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/afterTime",
+      "detail": "<https://loze-ontology.org/afterTime>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/atTime",
+      "detail": "<https://loze-ontology.org/atTime>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/beforeTime",
+      "detail": "<https://loze-ontology.org/beforeTime>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/fromTime",
+      "detail": "<https://loze-ontology.org/fromTime>"
+    },
+    {
+      "target": "named",
+      "form": "datatype-property",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasDuration",
+      "detail": "<https://loze-ontology.org/hasDuration>"
+    },
+    {
+      "target": "named",
+      "form": "transitive-property",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasSubperiod",
+      "detail": "<https://loze-ontology.org/hasSubperiod>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasSubsequentPeriod",
+      "detail": "<https://loze-ontology.org/hasSubsequentPeriod>"
+    },
+    {
+      "target": "named",
+      "form": "datatype-property",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasTemporalCoordinate",
+      "detail": "<https://loze-ontology.org/hasTemporalCoordinate>"
+    },
+    {
+      "target": "named",
+      "form": "transitive-property",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isEarlierThanPeriod",
+      "detail": "<https://loze-ontology.org/isEarlierThanPeriod>"
+    },
+    {
+      "target": "named",
+      "form": "transitive-property",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isLaterThanPeriod",
+      "detail": "<https://loze-ontology.org/isLaterThanPeriod>"
+    },
+    {
+      "target": "named",
+      "form": "transitive-property",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isSubperiodOf",
+      "detail": "<https://loze-ontology.org/isSubperiodOf>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isSubsequentPeriodTo",
+      "detail": "<https://loze-ontology.org/isSubsequentPeriodTo>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/throughoutTime",
+      "detail": "<https://loze-ontology.org/throughoutTime>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/untilTime",
+      "detail": "<https://loze-ontology.org/untilTime>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/withinTime",
+      "detail": "<https://loze-ontology.org/withinTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/afterTime",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/afterTime",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/atTime",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/atTime",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/beforeTime",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/beforeTime",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/fromTime",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/fromTime",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasDuration",
+      "commitment": "formal-axiom",
+      "anonymous": true,
+      "detail": "[ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> ; <http://www.w3.org/2002/07/owl#unionOf> ( <https://loze-ontology.org/Eventuality> <https://loze-ontology.org/PeriodOfTime> ) ]"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasDuration",
+      "commitment": "formal-axiom",
+      "detail": "<http://www.w3.org/2001/XMLSchema#duration>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasSubperiod",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasSubperiod",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isSubperiodOf>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasSubperiod",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "transitive",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasSubperiod",
+      "commitment": "formal-axiom",
+      "detail": "<http://www.w3.org/2002/07/owl#TransitiveProperty>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasSubsequentPeriod",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasSubsequentPeriod",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isSubsequentPeriodTo>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasSubsequentPeriod",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasTemporalCoordinate",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasTemporalCoordinate",
+      "commitment": "formal-axiom",
+      "anonymous": true,
+      "detail": "[ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2000/01/rdf-schema#Datatype> ; <http://www.w3.org/2002/07/owl#unionOf> ( <http://www.w3.org/2001/XMLSchema#dateTime> <http://www.w3.org/2001/XMLSchema#dateTimeStamp> <http://www.w3.org/2001/XMLSchema#date> <http://www.w3.org/2001/XMLSchema#time> <http://www.w3.org/2001/XMLSchema#gYear> <http://www.w3.org/2001/XMLSchema#gYearMonth> <http://www.w3.org/2001/XMLSchema#gMonth> <http://www.w3.org/2001/XMLSchema#gMonthDay> <http://www.w3.org/2001/XMLSchema#gDay> ) ]"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isEarlierThanPeriod",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isEarlierThanPeriod",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isLaterThanPeriod>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isEarlierThanPeriod",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "transitive",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isEarlierThanPeriod",
+      "commitment": "formal-axiom",
+      "detail": "<http://www.w3.org/2002/07/owl#TransitiveProperty>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isLaterThanPeriod",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isLaterThanPeriod",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "transitive",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isLaterThanPeriod",
+      "commitment": "formal-axiom",
+      "detail": "<http://www.w3.org/2002/07/owl#TransitiveProperty>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isSubperiodOf",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isSubperiodOf",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "transitive",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isSubperiodOf",
+      "commitment": "formal-axiom",
+      "detail": "<http://www.w3.org/2002/07/owl#TransitiveProperty>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isSubsequentPeriodTo",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isSubsequentPeriodTo",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isSubsequentPeriodTo",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isLaterThanPeriod>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/throughoutTime",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/throughoutTime",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/untilTime",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/untilTime",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/withinTime",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/withinTime",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/PeriodOfTime>"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/afterTime",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a period of time t if and only if e occurs entirely after t"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/atTime",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a period of time t if and only if e is the case or is occurring at t"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/beforeTime",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a period of time t if and only if e occurs entirely before t"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/fromTime",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a period of time t if and only if e starts occurring at t"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasDuration",
+      "commitment": "definition-only",
+      "detail": "The relation that assigns a duration to an eventuality or a period of time"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasSubperiod",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between two periods of time when the former has as part or segment the latter"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasSubsequentPeriod",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a period of time p and another period of time p' if and only if p' immediately follows the end of p along the temporal axis"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/hasTemporalCoordinate",
+      "commitment": "definition-only",
+      "detail": "The relation that assigns a temporal coordinates representation to a period of time"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isEarlierThanPeriod",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a period of time p and another period of time p' if and only if p is entirely anterior to p' along the temporal axis"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isLaterThanPeriod",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a period of time p and another period of time p' if and only if p is entirely posterior to p' along the temporal axis"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isSubperiodOf",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between two periods of time of which the former is a part or segment of the latter"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/isSubsequentPeriodTo",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a period of time p and another period of time p' if and only if p immediately follows the end of p' along the temporal axis"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/throughoutTime",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a period t if and only if e occurs starting from the beginning of t and until the end of t"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/untilTime",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a period of time t if and only if e ends at t"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "temporal-relations",
+      "module_sha256": "3d17f527773457c4fd0a2f872bb9fe0ddf18e6824d95120cff7702e940e2fd3d",
+      "owner": "https://loze-ontology.org/withinTime",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a period of time t if and only if e occurs throughout a sub-period of t"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/Artefact",
+      "detail": "<https://loze-ontology.org/Artefact>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/InformationArtefact",
+      "detail": "<https://loze-ontology.org/InformationArtefact>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/Text",
+      "detail": "<https://loze-ontology.org/Text>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/hasInstruction",
+      "detail": "<https://loze-ontology.org/hasInstruction>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/hasRecipe",
+      "detail": "<https://loze-ontology.org/hasRecipe>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/hasStandard",
+      "detail": "<https://loze-ontology.org/hasStandard>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/isInstructionIn",
+      "detail": "<https://loze-ontology.org/isInstructionIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/isRecipeIn",
+      "detail": "<https://loze-ontology.org/isRecipeIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/isStandardIn",
+      "detail": "<https://loze-ontology.org/isStandardIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/Artefact",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Object>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/InformationArtefact",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Artefact>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/Text",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/InformationArtefact>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/hasInstruction",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/hasInstruction",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isInstructionIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/hasInstruction",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/InformationArtefact>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/hasRecipe",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/hasRecipe",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isRecipeIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/hasRecipe",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/InformationArtefact>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/hasStandard",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/hasStandard",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isStandardIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/hasStandard",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/isInstructionIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/InformationArtefact>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/isInstructionIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/isInstructionIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isStandardIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/isRecipeIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/InformationArtefact>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/isRecipeIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/isRecipeIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isInstructionIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/isStandardIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Particular>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/isStandardIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Eventuality>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/isStandardIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isTopicIn>"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/Artefact",
+      "commitment": "definition-only",
+      "detail": "An object that is designed and made by humans for serving certain purposes or functions"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/InformationArtefact",
+      "commitment": "definition-only",
+      "detail": "An artefact that consists of a structured system of symbols' occurrences meant to convey information"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/Text",
+      "commitment": "definition-only",
+      "detail": "An information artefact that consists of sentences in some human-readable language and is meant to convey meaning to humans"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/hasInstruction",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and an information artefact i if and only if i is the instruction in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/hasRecipe",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and an information artefact i if and only if i is the recipe in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/hasStandard",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an eventuality e and a particular p if and only if p is the standard in e"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/isInstructionIn",
+      "commitment": "definition-only",
+      "detail": "The sub-relation of loze:isStandardIn that obtains when the standard in question is an information artefact consisting of instructions for performing the eventuality"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/isRecipeIn",
+      "commitment": "definition-only",
+      "detail": "The sub-relation of loze:isInstructionIn that obtains when the instructions in question prescribe the ingredient ratios and quantities and the procedure for producing concrete particulars of a certain type or with certain features"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "artefacts-information-and-instructions",
+      "module_sha256": "7f8dfa39a8dbc5240933f81485a1424a5b2b7cbfe2146264932ee956678b31af",
+      "owner": "https://loze-ontology.org/isStandardIn",
+      "commitment": "definition-only",
+      "detail": "The sub-relation of loze:isTopicIn that obtains when the topic provides the rules or standard for the performance of the eventuality"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Actor",
+      "detail": "<https://loze-ontology.org/Actor>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Animal",
+      "detail": "<https://loze-ontology.org/Animal>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Group",
+      "detail": "<https://loze-ontology.org/Group>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/LivingBeing",
+      "detail": "<https://loze-ontology.org/LivingBeing>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Membership",
+      "detail": "<https://loze-ontology.org/Membership>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/NonHumanAnimal",
+      "detail": "<https://loze-ontology.org/NonHumanAnimal>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Organisation",
+      "detail": "<https://loze-ontology.org/Organisation>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/OrganisationSubdivision",
+      "detail": "<https://loze-ontology.org/OrganisationSubdivision>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Person",
+      "detail": "<https://loze-ontology.org/Person>"
+    },
+    {
+      "target": "named",
+      "form": "class",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Plant",
+      "detail": "<https://loze-ontology.org/Plant>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/hasCompositeGroup",
+      "detail": "<https://loze-ontology.org/hasCompositeGroup>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/hasMember",
+      "detail": "<https://loze-ontology.org/hasMember>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/isCompositeGroupIn",
+      "detail": "<https://loze-ontology.org/isCompositeGroupIn>"
+    },
+    {
+      "target": "named",
+      "form": "object-property",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/isMemberIn",
+      "detail": "<https://loze-ontology.org/isMemberIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "partition",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Actor",
+      "commitment": "formal-axiom",
+      "partition": {
+        "ordinal": 1,
+        "of": 1
+      },
+      "detail": "( <https://loze-ontology.org/Person> <https://loze-ontology.org/Organisation> )"
+    },
+    {
+      "target": "axiom",
+      "form": "partition",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Animal",
+      "commitment": "formal-axiom",
+      "partition": {
+        "ordinal": 1,
+        "of": 1
+      },
+      "detail": "( <https://loze-ontology.org/Person> <https://loze-ontology.org/NonHumanAnimal> )"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Animal",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/LivingBeing>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Group",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Object>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/LivingBeing",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Object>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Membership",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Composition>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/NonHumanAnimal",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Animal>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Organisation",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Group>"
+    },
+    {
+      "target": "axiom",
+      "form": "disjoint-with",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/OrganisationSubdivision",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Organisation>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/OrganisationSubdivision",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Group>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Person",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Animal>"
+    },
+    {
+      "target": "axiom",
+      "form": "disjoint-with",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Plant",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Animal>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-class-of",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Plant",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/LivingBeing>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/hasCompositeGroup",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Membership>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/hasCompositeGroup",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isCompositeGroupIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/hasCompositeGroup",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Group>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/hasMember",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Group>"
+    },
+    {
+      "target": "axiom",
+      "form": "inverse-of",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/hasMember",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isMemberIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/hasMember",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Actor>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/isCompositeGroupIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Group>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/isCompositeGroupIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Membership>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/isCompositeGroupIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isCompositeIn>"
+    },
+    {
+      "target": "axiom",
+      "form": "domain",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/isMemberIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Actor>"
+    },
+    {
+      "target": "axiom",
+      "form": "range",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/isMemberIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/Group>"
+    },
+    {
+      "target": "axiom",
+      "form": "sub-property-of",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/isMemberIn",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isComponentIn>"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Actor",
+      "commitment": "definition-only",
+      "detail": "An object that is either a person or an organisation"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Animal",
+      "commitment": "definition-only",
+      "detail": "A living being that (i) is eukaryotic - that is, has cells with a membrane-bound nucleus and organelles - and (ii) is heterotrophic - that is, derives its nourishment from the consumption of other living beings"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Group",
+      "commitment": "definition-only",
+      "detail": "An object that consists of persons that are associated with each other by some socially significant relations or recurrent interactions"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/LivingBeing",
+      "commitment": "definition-only",
+      "detail": "An object that displays properties such as responsiveness, growth, metabolism, energy transformation, and reproduction"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Membership",
+      "commitment": "definition-only",
+      "detail": "A composition that consists in an actor joining the goals and/or the activities of a group"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/NonHumanAnimal",
+      "commitment": "definition-only",
+      "detail": "An animal that is not a specimen of the species Homo sapiens"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Organisation",
+      "commitment": "definition-only",
+      "detail": "A group whose members are acting together in the pursuit of one or more common goals, based on an agreed-upon system of commitments and rules"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/OrganisationSubdivision",
+      "commitment": "definition-only",
+      "detail": "A group that (i) is part of an organisation, (ii) it serves a specific function in the organisation in question, and (iii) is not itself an organisation"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Person",
+      "commitment": "definition-only",
+      "detail": "An animal that is a specimen of the species Homo sapiens"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/Plant",
+      "commitment": "definition-only",
+      "detail": "A living being that (i) is eukaryotic - that is, has cells with a membrane-bound nucleus and organelles - and (ii) derives its nourishment from photosynthesis"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/hasCompositeGroup",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a membership m and the group g if and only if g has some member in the context of m"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/hasMember",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a membership m and an actor a if and only if a joins the activities of a group in the context of m"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/isCompositeGroupIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between a group g and a membership m if and only if g has some member in the context of m"
+    },
+    {
+      "target": "definition",
+      "form": "skos-definition",
+      "module": "suggested-social-extension",
+      "module_sha256": "59c6a2541bfc3131fd9cfe4a939957a50cd5f1e0e8e8cd28b98867f9cea75a5f",
+      "owner": "https://loze-ontology.org/isMemberIn",
+      "commitment": "definition-only",
+      "detail": "The relation that obtains between an actor a and a membership m if and only if a joins the goals and/or the activities of a group in the context of that m"
+    },
+    {
+      "target": "rule",
+      "form": "sparql-construct",
+      "module": "concretization-rule",
+      "module_sha256": "50856223101250abd583ab49c2a616f5bbfea386a3c77d0658149ac8a302de06",
+      "owner": "inference-rules/concretization-inheritance.rq",
+      "commitment": "formal-axiom",
+      "detail": "<https://loze-ontology.org/isConcretizationOf> <https://loze-ontology.org/isDeterminationOf>"
+    }
+  ]
+}

@@ -22,7 +22,7 @@ fn source_presentation_merges_reach_the_production_executor() {
     const SOURCE: &str =
         include_str!("../../../logic-compile/tests/fixtures/presentation-merge.ttl");
     let theory = source_theory(SOURCE);
-    let (_, merges, _) = compile_source_projections(&theory, theory.program()).unwrap();
+    let (_, merges, _, _) = compile_source_projections(&theory, theory.program()).unwrap();
     let result = &merges.merges()["urn:presentation-example:merge"];
     assert_eq!(result.output().symbols().len(), 4);
     assert_eq!(result.output().sentences().len(), 3);
@@ -60,7 +60,13 @@ fn source_composition_obligations_reach_the_production_gate() {
     }
     source.push_str("ex:chain a logic:CorrespondenceComposition ; logic:compositionFirst ex:first ; logic:compositionSecond ex:second ; logic:compositionResult ex:result .");
     let theory = source_theory(&source);
-    let (artifacts, _, _) = compile_source_projections(&theory, theory.program()).unwrap();
+    let (artifacts, _, _, laws) = compile_source_projections(&theory, theory.program()).unwrap();
+    let laws = laws.expect("the compiled correspondence program supplies its own law report");
+    assert_eq!(laws.verdicts, artifacts.correspondence_verdicts);
+    assert!(
+        laws.receipts.values().all(Vec::is_empty),
+        "these declarations have no executable legs"
+    );
     assert_eq!(
         artifacts
             .correspondence_gates
@@ -222,7 +228,7 @@ fn stage_pins_logic_handle_re_derivable_to_isomorphic_ir() {
         bundle
             .graph_digest(
                 GRAPH_LOGIC,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None)
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None)
             )
             .unwrap(),
         "the Logic handle is digest-pinned to its backing graph/logic"
@@ -308,7 +314,7 @@ fn pin_logic_handle_hard_fails_on_digest_mismatch() {
             GRAPH_LOGIC,
             PipelineHandle::Logic(Arc::new(program)),
             wrong,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .expect_err("a mismatched pin must HARD-fail");
     assert!(
@@ -340,7 +346,7 @@ fn stage_pins_relational_core_handle_re_derivable_to_equal_dialect() {
         bundle
             .graph_digest(
                 GRAPH_RELATIONAL_CORE,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None)
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None)
             )
             .unwrap(),
         "the RelationalCore handle is digest-pinned to its backing graph/relational-core"
@@ -379,7 +385,7 @@ fn pin_relational_core_handle_hard_fails_on_digest_mismatch() {
             GRAPH_RELATIONAL_CORE,
             PipelineHandle::RelationalCore(Arc::new(lowered)),
             wrong,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .expect_err("a mismatched pin must HARD-fail");
     assert!(
@@ -485,7 +491,7 @@ fn stage_pins_correspondence_handle_re_derivable_with_no_overclaim() {
         bundle
             .graph_digest(
                 GRAPH_CORRESPONDENCE,
-                &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None)
+                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None)
             )
             .unwrap(),
         "the Correspondence handle is digest-pinned to its backing graph/correspondence"
@@ -932,7 +938,7 @@ fn pin_correspondence_handle_hard_fails_on_digest_mismatch() {
             GRAPH_CORRESPONDENCE,
             PipelineHandle::Correspondence(Arc::new(program)),
             wrong,
-            &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
         )
         .expect_err("a mismatched pin must HARD-fail");
     assert!(

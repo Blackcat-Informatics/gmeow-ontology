@@ -16,7 +16,7 @@ ex:stddevRole a math:DistributionParameterRole ;
     math:requiresPositiveValue true .
 
 ex:negativeQuantity a math:Quantity ;
-    math:quantityValue "-1" .
+    math:quantityValue -1 .
 
 ex:negativeParameter a math:DistributionParameter ;
     math:parameterRole ex:stddevRole ;

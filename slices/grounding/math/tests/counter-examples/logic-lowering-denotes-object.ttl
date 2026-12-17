@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix math:  <https://blackcatinformatics.ca/math/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix ex:    <http://example.org/math/> .
+
+ex:expression a math:SymbolReference ;
+    math:hasMathematicalSymbol ex:symbol ;
+    math:denotationKind math:denotesObject ;
+    math:logicLoweringPreservation logic:ExactPreservation ;
+    math:compilesToLogicFormula ex:formula .
+ex:symbol a math:MathematicalSymbol .
+ex:formula a logic:Formula ;
+    logic:relation ex:holds ;
+    logic:argument [ logic:termIndex 0 ; logic:termIri ex:symbol ] .

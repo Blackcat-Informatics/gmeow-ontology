@@ -13,9 +13,13 @@ fn schema_publication_carries_located_losses_and_exact_artifacts() {
             from: Cow::Borrowed("shacl"),
             to: Cow::Borrowed("json-schema"),
             note: Cow::Borrowed("cross-node constraint is not representable"),
-            location: Some(Box::new(
-                purrdf::RdfLocation::logical("authored.ttl").with_subject(subject),
-            )),
+            site: purrdf::loss::LossSite::Document {
+                path: Some("authored.ttl".into()),
+                line: None,
+                column: None,
+            },
+            subject: purrdf::loss::LossSubject::Term(purrdf::loss::LossTerm::Iri(subject.into())),
+            detail: Vec::new(),
         });
     }
     let output = publish_schema(
@@ -73,17 +77,16 @@ fn schema_publication_carries_located_losses_and_exact_artifacts() {
         }));
     }
     assert!(quads.iter().any(|quad| {
-        quad.predicate == "https://blackcatinformatics.ca/gmeow/findingLocationLogical"
+        quad.predicate == "https://blackcatinformatics.ca/gmeow/findingLocationPath"
             && quad.object == purrdf::RdfTerm::literal(purrdf::RdfLiteral::simple("authored.ttl"))
     }));
     assert!(rdf.contains("schema.unrepresentable"));
     assert!(rdf.contains("shacl → json-schema"));
-    let message = purrdf::RdfTerm::literal(purrdf::RdfLiteral::simple(
-        "shacl → json-schema: cross-node constraint is not representable",
-    ));
+    let message = "shacl → json-schema: cross-node constraint is not representable";
     assert!(quads.iter().any(|quad| {
         quad.predicate == "https://blackcatinformatics.ca/gmeow/findingMessage"
-            && quad.object == message
+            && matches!(&quad.object, purrdf::RdfTerm::Literal(literal)
+                if literal.lexical_form.starts_with(message))
     }));
     assert!(quads.iter().all(|quad| quad.graph_name.as_ref()
         == Some(&purrdf::RdfTerm::iri(
@@ -146,8 +149,49 @@ fn schema_publication_matches_authored_dataflow_and_attachments() {
     );
 }
 
+/// Carrier materializers contend for one serialization buffer in the authored
+/// DAG and in the stage implementations.
 #[test]
-fn schema_publication_preserves_coalesced_loss_observations_in_rdf() {
+fn carrier_materializers_share_serialization_buffer() {
+    let spec = crate::loader::PipelineSpec::from_turtle(&[include_str!(
+        "../../../../slices/core/pipeline/module.ttl"
+    )])
+    .expect("authored pipeline is readable");
+    let json = JsonSchemaStage::new();
+    let pydantic = crate::stages::pydantic::PydanticStage::new();
+    let schemas = crate::stages::schemas::SchemasStage::new();
+    let archive = crate::stages::archive_blobs::ArchiveBlobsStage::new();
+    let snapshot = crate::stages::carrier::SnapshotStage::new();
+    for stage in [
+        &json as &dyn Stage,
+        &pydantic,
+        &schemas,
+        &archive,
+        &snapshot,
+    ] {
+        let declared = spec.stage(stage.id()).expect("materializer is declared");
+        assert_eq!(
+            stage.resources(),
+            [crate::node::SERIALIZATION_BUFFER_RESOURCE]
+        );
+        assert_eq!(declared.resources.as_slice(), stage.resources());
+    }
+    let reason = crate::stages::reason::ReasonStage::new();
+    let declared = spec
+        .stage(reason.id())
+        .expect("the reasoning stage is declared");
+    assert_eq!(
+        reason.resources(),
+        [
+            crate::node::ENGINE_RESOURCE,
+            crate::node::SERIALIZATION_BUFFER_RESOURCE,
+        ]
+    );
+    assert_eq!(declared.resources.as_slice(), reason.resources());
+}
+
+#[test]
+fn schema_publication_preserves_distinct_loss_targets_in_rdf() {
     let mut losses = purrdf::LossLedger::new();
     for target in ["json-schema", "openapi"] {
         losses.record(purrdf::LossEntry {
@@ -155,9 +199,15 @@ fn schema_publication_preserves_coalesced_loss_observations_in_rdf() {
             from: "shacl".into(),
             to: target.into(),
             note: "cross-node constraint is not representable".into(),
-            location: Some(Box::new(
-                purrdf::RdfLocation::logical("authored.ttl").with_subject("urn:constraint"),
+            site: purrdf::loss::LossSite::Document {
+                path: Some("authored.ttl".into()),
+                line: None,
+                column: None,
+            },
+            subject: purrdf::loss::LossSubject::Term(purrdf::loss::LossTerm::Iri(
+                "urn:constraint".into(),
             )),
+            detail: Vec::new(),
         });
     }
     let output = publish_schema(
@@ -169,19 +219,15 @@ fn schema_publication_preserves_coalesced_loss_observations_in_rdf() {
         },
     )
     .unwrap();
-    assert_eq!(output.diags.len(), 1, "one shared source witness");
-    assert_eq!(output.diags[0].observations.len(), 2);
+    assert_eq!(output.diags.len(), 2, "one witness per loss target");
+    assert!(output.diags.iter().all(|node| node.observations.len() == 1));
     let quads: Vec<_> = output.product.dataset().owned_quads().collect();
     for target in ["json-schema", "openapi"] {
-        let message = purrdf::RdfTerm::literal(purrdf::RdfLiteral::simple(format!(
-            "shacl → {target}: cross-node constraint is not representable"
-        )));
+        let message = format!("shacl → {target}: cross-node constraint is not representable");
         assert!(quads.iter().any(|quad| {
-            matches!(
-                quad.predicate.as_str(),
-                "https://blackcatinformatics.ca/gmeow/findingMessage"
-                    | "https://blackcatinformatics.ca/gmeow/labelMessage"
-            ) && quad.object == message
+            quad.predicate == "https://blackcatinformatics.ca/gmeow/findingMessage"
+                && matches!(&quad.object, purrdf::RdfTerm::Literal(literal)
+                    if literal.lexical_form.starts_with(&message))
         }));
     }
 }

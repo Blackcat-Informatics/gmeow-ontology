@@ -544,3 +544,19 @@ msgstr "生成的验证表面执行此规范定律。不声称提供本机失败
 msgctxt "https://blackcatinformatics.ca/gmeow/IntroducerWeightRangeConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:w a gmeow:IntroducerWeight ; math:quantityValue 120 ."
 msgstr "ex:w a gmeow:IntroducerWeight ; math:quantityValue 120 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/trust|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "trust"
+msgstr "信任"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/trust|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Trust Module"
+msgstr "GMEOW 信任模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/trust|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The trust slice of the GMEOW ontology (core tier): GMEOW Trust Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 trust 切片（核心层）：GMEOW 信任模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/trust|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Trust Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 信任模块——GMEOW 超级词汇表中的类、属性与个体。"

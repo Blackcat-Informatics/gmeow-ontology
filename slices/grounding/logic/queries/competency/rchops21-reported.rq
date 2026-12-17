@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+
+SELECT ?event ?schema WHERE {
+  ?event a gmeow:Event ;
+      logic:instantiatesPlan <urn:gmeow:plan:rchops21> ;
+      logic:instantiatesSchema ?schema .
+  ?schema a logic:ActionSchema .
+  <urn:gmeow:plan:rchops21> a logic:Plan ;
+      logic:body [ a logic:Loop ; logic:loopCount 6 ] .
+  <urn:gmeow:guard:patient-fit> a logic:GuardedBranch ;
+      logic:then <urn:gmeow:action:administer-regime> ;
+      logic:else <urn:gmeow:action:defer-cycle> .
+  <urn:gmeow:action:administer-regime> logic:outcome [
+      logic:compensation <urn:gmeow:action:manage-reaction>
+  ] .
+}

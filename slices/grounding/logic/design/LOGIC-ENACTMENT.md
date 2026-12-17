@@ -3,6 +3,8 @@
 
 # GMEOW Logic — Enactment: Prescription, Enactment, and Commitment
 
+[Grounding](../../README.md) · [Logic](../docs.md) · [Mathematical expressions](../../math/design/MATHEMATICS-EXPRESSIONS.md) · [Process notation](../../lang/design/LANG-GMN.md)
+
 > The **enactment** member of the GMEOW Logic design set ([`LOGIC.md`](LOGIC.md)). It gives the
 > meaning of *carrying a plan out durably* in `logic:`: the immutable versioned prescription, the
 > immutable occurrence that enacts it, the hash-linked journal and checkpoints that make the
@@ -11,9 +13,9 @@
 > known about it. The plan it enacts is [`LOGIC-TELEOLOGY.md`](LOGIC-TELEOLOGY.md)'s `logic:Plan`,
 > unmodified. The state-change substrate is [`LOGIC-TRANSACTION.md`](LOGIC-TRANSACTION.md); the Rust
 > operational façade whose constructs this layer twins ontologically is
-> [`LOGIC-SESSION.md`](LOGIC-SESSION.md); the lens laws that govern revision and restore are in
+> [`LOGIC-SESSION.md`](LOGIC-SESSION.md); the lens laws that govern revision are in
 > [`LOGIC-CORRESPONDENCE.md`](LOGIC-CORRESPONDENCE.md). The domain binding — work clusters,
-> guidance sets, and the operator review projection — is charted outside this slice, in
+> guidance sets, and the review projection — is charted outside this slice, in
 > `slices/core/work-orchestration/design/WORK-ORCHESTRATION.md`; **no term this charter governs
 > names a `gmeow:` term**.
 
@@ -142,7 +144,7 @@ contract, not any other artifact's identity or admission evidence.
 | `logic:ApprovalBindingFault` | the value individual (one of four) | the record that exhibits it |
 | `logic:DeadlineConsumption` | equal (bounded resource, enactment, attributed clock, consumption reading) tuple | the deadline itself |
 | `logic:ActionableFrontier` | equal (enactment, classifying standpoint, saturation witness) triple | the label set, which is derived |
-| `logic:FrontierLabel` | the value individual; each is a total function of the axis tuple, and carries the tuple witness that produced it | the operator's reading of it |
+| `logic:FrontierLabel` | the value individual; each is a total function of the axis tuple, and carries the tuple witness that produced it | its interpretation in consuming systems |
 | `logic:SkipReason` | the value individual | the step that carries it |
 | `logic:OperationOutcome` | the value individual (one of six) | the evidence payload it carries |
 | `logic:ContextAssembly` | equal (served enactment/step, inclusion roster digest, exclusion roster digest, assembly budget) tuple | the decision that followed it |
@@ -294,9 +296,24 @@ observed transition of record r from s₁ to s₂ on axis A
 This is explanatory mathematical notation. The concrete formula supplies its own
 authored relations and ordered arguments through the existing `logic:Formula`
 vocabulary. A transition law describes admitted moves; an authored
-`logic:Constraint` is a separate integrity obligation. The tables below describe
-the transition policies without asserting that each has an encoded formula,
-enforcing constraint or executed certificate.
+`logic:Constraint` is a separate integrity obligation.
+
+**Evidence classification.** The tables for axes 1, 2, 3, 4 and 7 are encoded and executed.
+Each of those axes has a `logic:AxisTransitionLaw` in the logic module
+(`logic:EnactmentStateTransitionLaw`, `logic:StepStateTransitionLaw`,
+`logic:ApprovalStateTransitionLaw`, `logic:EffectProtocolPositionTransitionLaw` and
+`logic:RecurrenceStateTransitionLaw`). The formula named by `logic:lawAdmits` is the same node
+as the `logic:integrity` formula of the law's enforcing constraint, so the formula that states the
+admitted moves is the formula the production verification path runs. A move is recorded as a
+`logic:AxisMove` naming `logic:moveFromPosition` and `logic:moveToPosition`. For each origin the
+formula either lists the admitted destinations with `logic:termIn` or, for a quiescent origin,
+forbids any move out of it. The enactment gate lowers each constraint into violation rules and
+condemns every `logic:AxisMove` whose pair of positions is not an admitted edge, including a
+self move, a move out of a quiescent position and a pair that spans two axes, each under the law of
+its origin axis. `logic:AxisMoveNamesBothPositionsConstraint` condemns a move that names only one
+end, which no transition law would judge. Axis 5 is a monotonicity law and axis 6 a
+minting-and-supersession law; neither is encoded as a transition formula. No liveness
+certificate over these relations is computed.
 
 ### Axis 1 — `logic:EnactmentState`
 
@@ -337,7 +354,7 @@ straight to running would let a stale gate verdict authorize execution.
 | `ApprovalDischarged` · `ApprovalExpired` · `ApprovalViolated` · `ApprovalCancelled` · `ApprovalReleased` | — (quiescent) |
 
 The load-bearing omission is `ApprovalDetached → ApprovalCancelled`. Once the antecedent has been
-satisfied — the exact dispatch intent exists, its digest matches, the operator's window is open — the
+satisfied — the exact dispatch intent exists, its digest matches, the approval validity window is open — the
 debtor's unilateral withdrawal is a **violation**, not a cancellation. `ApprovalReleased` remains
 admitted from `Detached` because the creditor may always waive what is owed to it. That asymmetry is
 what turns "the approval must bind the exact intent" from a comparison someone remembers to write
@@ -376,14 +393,27 @@ The displayed history predicates are mathematical metavariables. The actual
 `logic:knowledgePrecedes` property names the strict knowledge order; allowing an
 unchanged value supplies its reflexive closure. A genuine committed-then-not-committed
 disagreement can move `InfoSupported → InfoBoth`, preserving both reports for
-attributed adjudication. This design condition does not claim a separately named
-reconciliation constraint has been authored or executed.
+attributed adjudication.
+
+`logic:EffectKnowledgeMonotonicityConstraint` enforces the law on the production
+verification path. A move of the axis is one `logic:ReconciliationProbe` and the
+`logic:ReconciliationResult` it produced: the probe carries the `logic:effectKnowledge`
+standing when it was issued, the result carries the value standing after, and they are
+joined through `logic:resultOfProbe`. The constraint condemns a result whose value is
+neither equal to its probe's value nor reachable from it by `logic:knowledgePrecedes`,
+so a decrease and a swap between the incomparable `InfoSupported` and `InfoOpposed` are
+both findings. The order is read from the nine authored `logic:knowledgePrecedes`
+statements in the logic module, which state the strict order in full; a graph under
+verification that omits them condemns every move that changes the value. The law judges
+the pair of records a probe and its result form. It does not infer a history from a single
+record carrying several `logic:effectKnowledge` values, and it does not read the
+declaration order of `logic:InformationState`.
 
 ### Axis 6 — `logic:GoalEvaluationStatus`: a minting-and-supersession law
 
 A `logic:GoalEvaluation` is a reified record over (goal, world, evaluator, time, criterion). Its
-status does not transition in place — a changed verdict **mints a new attributed evaluation and
-supersedes the prior one** through the supersession quartet, so both remain auditable and two
+status does not transition in place — a changed verdict **mints a new attributed evaluation**, which
+the supersession quartet links to the prior one, so both remain auditable and two
 vantages that disagree coexist. The law is therefore:
 
 ```text
@@ -451,24 +481,22 @@ A certificate for combined coordination must address the **product** of the five
 membership axes as well as each axis, because a tuple can be individually live on
 each coordinate and jointly stuck — a
 step at `StepWaiting` whose approval is at `ApprovalExpired` has an admitted successor on each axis
-and no admissible joint move. Checking only per-axis liveness would prove nothing about the system
-the operator actually faces.
+and no admissible joint move. Checking only per-axis liveness would prove nothing about the joint system, which is what an
+enactment actually presents.
 
 ## The ⊑ₖ knowledge order
 
 The commitment layer has an explicit knowledge order. Its meaning comes from
 `logic:knowledgePrecedes`, independently of enumeration declaration order.
 
-### The trap, stated plainly
+### Evidence and ordering
 
-`logic:InformationState` (`crates/logic/src/result.rs:247`) is the Belnap four —
-`Supported`, `Opposed`, `Both`, `Neither` — **plus two explicit non-results**, `Undetermined` and
-`NotEvaluated`, which `result.rs:239-246` documents as *"never interchangeable with `Neither`"*. The
-enum derives `Ord`. That derived `Ord` is **declaration order** — `Supported < Opposed < Both <
-Neither < Undetermined < NotEvaluated` — and it is **not** ⊑ₖ. It is worse than merely unrelated: it
-places `NotEvaluated`, which carries the *least* information of any value, at the **top**, exactly
-inverting the order, while accidentally agreeing with ⊑ₖ on `Supported < Both`. A partially-correct
-order is the most dangerous kind, because a spot check passes.
+The [four-valued account of information](https://doi.org/10.1007/978-94-010-1161-7_2)<!-- cite:logic-enactment-belnap -->
+provides a comparison for `Supported`, `Opposed`, `Both` and `Neither`.
+GMEOW's `logic:InformationState` also distinguishes `Undetermined` and
+`NotEvaluated`. Sorting the enum by its declaration order would put
+`NotEvaluated` after `Both`, even though an unevaluated operation supplies
+no proof or counterproof.
 
 > **The derived `Ord` is for deterministic keying only** — `BTreeMap` ordering and canonical row sort,
 > the determinism contract's fourth clause. **No kernel law may read it.** Every monotonicity check,
@@ -495,7 +523,8 @@ The kernel admits five values for `logic:effectKnowledge` — `InfoNotEvaluated`
 antisymmetric, transitive, with bottom `InfoNotEvaluated`, top `InfoBoth`, and all binary joins —
 notably `InfoSupported ⊔ InfoOpposed = InfoBoth`. The strict part is represented by
 `logic:knowledgePrecedes`; equality supplies reflexivity for the non-strict order.
-A declaration of that relation does not itself certify its runtime evaluation.
+The logic module states the strict order in full as authored statements, and the
+monotonicity constraint evaluates them on the verification path.
 
 `InfoNotEvaluated ⊏ₖ InfoUndetermined` is a real strictness, not a tidy-up. `NotEvaluated` means the
 engine *could not look* — no probe was possible, no semantics were available. `Undetermined` means a
@@ -507,7 +536,7 @@ different boundary situations an operator faces.
 
 ### Why `InfoNeither` is banned for effect knowledge
 
-`InformationState::classify` (`result.rs:335`) yields `Neither` **only when the run is conclusive** —
+`InformationState::classify` yields `Neither` **only when the run is conclusive** —
 `evaluation == Completed || completeness == CompleteForFragment`. That is a **closed-world reading**:
 "we looked exhaustively and there is neither proof nor counterproof". For an internal derivation over
 a declared closure that is correct and useful.
@@ -522,12 +551,11 @@ looks principled. The ban is enforced two ways: by a `logic:Constraint` + `logic
 the profile gate), and by a negative fixture asserting `InfoNeither` on an external effect and
 tripping exactly that gate and no other.
 
-The ban also explains why `InfoNeither` is not merely "unused but harmless" in the order above.
-Belnap's own knowledge order places `Neither` at ⊥ — *no information*. The repo's `Neither` is the
-opposite: a **conclusive** verdict, which under any honest reading sits *above* `Undetermined`.
-Importing the textbook lattice unexamined would have placed a conclusive closed-world verdict at the
-bottom of the knowledge order. Excluding the value from the admitted set removes the question rather
-than answering it wrongly.
+The information order answers how much evidence has accumulated. The
+evaluation status answers whether a search completed. A conclusive search
+with neither support nor opposition may lie at the bottom of an evidence
+order and still be conclusive. The local effect vocabulary excludes
+`InfoNeither` because the provider's state lies outside the local closure.
 
 ### Why `InfoBoth` is a reachable sink with a mandatory escape
 
@@ -580,7 +608,7 @@ indistinguishable that consumers must distinguish.
 | `WorkCluster` | **MINT** `gmeow:WorkCluster` (domain binding, not the kernel) | Identified by its continuing goal plus the standpoint that holds it — a *domain* identity binding a `gmeow:Goal`, a `gmeow:Norm`, and a `gmeow:EventSchedule`. It cannot live in `logic:`, which takes no axiom edge into `gmeow:`. The kernel-side continuing structure it needs is already covered by `logic:PrescriptionVersion` + supersession, so the kernel mints no cluster class of its own. |
 | `WorkPlanVersion` | **MINT** `logic:PrescriptionVersion` | Identified by the selected version identity contract plus its `logic:prescriptionOf` target. Content addressing remains the default; explicit immutable IRI identity requires external immutable resolution and retention. A version is distinct from the continuing plan under either contract. Named domain-neutrally: a curriculum version and a SCADA recipe version are the same construct. |
 | `WorkRun` | **MINT** `logic:Enactment` (the candidate name is not minted) | Identified as an occurrence, not by its (version, snapshot) pair — because a repeat legitimately shares both. `logic:TransactionOutcome` records one program run's success under executional entailment and is identified by (program, start state); it is a *verdict*, not a durable resumable occurrence with a journal, checkpoints, and a continuation kind. The candidate name is rejected under the generality obligations: a curriculum enrolment and a SCADA control session are not "work runs". |
-| `PlanExecution` | **MINT** `logic:Enactment` (the candidate name is not minted; it is the same term as the row above) | The same identity criterion, reached from the other direction. The "execution" spelling is rejected because it is already taken by a hand-authored process-model surface that this kernel **supersedes and removes** rather than retains beside it: keeping a second execution class as a projection surface would be a second source of truth by construction, and lossy compatibility for consumers belongs in generated projections, never in the canon. One occurrence class, one name. |
+| `PlanExecution` | **MINT** `logic:Enactment` (the candidate name is not minted; it is the same term as the row above) | The same identity criterion, reached from the other direction. The "execution" spelling is rejected because it is already taken by a hand-authored process-model surface that this kernel **replaces and removes** rather than retains beside it: keeping a second execution class as a projection surface would be a second source of truth by construction, and lossy compatibility for consumers belongs in generated projections, never in the canon. One occurrence class, one name. |
 | `PlanRefinementEpisode` | **MINT** `logic:RefinementEpisode` | Identified by (refined step, served goal, world snapshot, vantage, decision time). Nothing existing reifies a *bounded, attributed act of deciding how to decompose*; `logic:refinesGoal` is a standing relation between goals with no episode, no budget, and no closed candidate roster. |
 | `PreparationReceipt` | **MINT** `logic:PreparationReceipt` | Identified by (preparation step, enactment, evidence digest). Distinct from `logic:ExternalEffectReceipt`, whose identity involves a *provider-side* receipt identity: a preparation receipt attests local readiness work, and conflating the two would let an internal readiness note be read as evidence of an external commitment. |
 | `DispatchIntent` | **MINT** `logic:DispatchIntent` | Identified by the digest over its nine mandatory bindings including the normalized arguments and `logic:expectedJournalHead`. No existing term binds an action-schema version, a normalized argument set, an approval requirement, and a journal head into one immutable pre-effect record. Carrying the expected head is what makes no-blind-retry a structural property of the hash chain rather than an ABox rule. |
@@ -592,7 +620,7 @@ indistinguishable that consumers must distinguish.
 | `ReconciliationAttempt` | **MINT** `logic:ReconciliationAttempt` | Identified by (attempt under reconciliation, probe roster). One reconciliation attempt may issue several probes; identifying it with a single probe would make a multi-probe reconciliation unrepresentable and its verdict unattributable. |
 | `CompensationAttempt` | **MINT** `logic:CompensationAttempt` | Identified by (compensating schema, `logic:compensatesEffect` target receipt, intent digest). The existing `logic:compensation` facet names *which action undoes a schema's realized outcome* — a type-level fact. An attempt is an occurrence bound to the exact forward receipt, and one forward effect may be compensated by several distinct attempts. |
 | `ApprovalGrant` | **MINT** `logic:ApprovalCommitment` (the candidate name is not minted) | Identified by its six mandatory bindings: the exact dispatch-intent digest, the enactment/step, the authorized operator identity, the governing policy, the decision, and the validity window. A "grant" is a snapshot of one state of a social commitment; modelling the commitment itself makes revocation, delegation, escalation, quorum, and expiry first-class instead of absent, and turns "exact binding" into a detachment law. `gmeow:Commitment` is the intentional-mode relator between agents and is not the artifact that authorizes one intent. |
-| `OperationalCapabilityGap` | **MINT** `logic:OperationalCapabilityGap` | Identified by (blocked step, missing capability contract, enactment). It is **disjoint** from `gmeow:CapabilityGap`, which reifies a committed *reasoning-profile* expressiveness gap. One says "this engine profile cannot express that"; the other says "no available tool can do this work". Same word, different identity criteria, different remedies. |
+| `OperationalCapabilityGap` | **MINT** `logic:OperationalCapabilityGap` | Identified by (blocked step, missing capability contract, enactment). It is **disjoint** from `gmeow:CapabilityGap`, which reifies a committed *reasoning-profile* expressiveness gap. One states that this engine profile cannot express a construct; the other states that no available tool can do the work. Same word, different identity criteria, different remedies. |
 | `CapabilityGapProposal` | **MINT** `logic:CapabilityGapProposal` | Identified by (gap, digest over its eight mandatory fields): missing capability, required contract, expected inputs, expected outputs, expected effects, verification method, security/lifecycle needs, and the blocked step. All eight are gated by `logic:CapabilityGapProposalCompletenessConstraint`; a seven-field gate would let the blocked step be omitted, which is the field that makes the proposal actionable. |
 | `gmeow:EventSeries` | **REUSE** | Reused as the cluster's **occurrence series** — the group of generated occurrences reached through `gmeow:hasRecurrenceRule` / `gmeow:seriesOccurrence`. Each occurrence *generates* a `logic:Enactment`; `gmeow:EnactmentIsNotOccurrenceConstraint` forbids identifying the two. |
 | `gmeow:RecurrenceRule` | **REUSE** | Reused verbatim as the recurrence generator. Re-minting a recurrence rule in either new surface is a second source of truth for calendar semantics, and is banned by the structural cell `saRecurrenceReusesCalendar` with a fail witness that mints a local rule. |
@@ -606,7 +634,7 @@ indistinguishable that consumers must distinguish.
 | `logic:AdviceGuidance` | **REUSE**, and held strictly apart from `logic:Advisory` | See the non-conflation rules. |
 | `logic:ClosureEntry` | **REUSE** | Certifies the refinement candidate roster as closed, rather than a bespoke "isClosed" boolean. |
 | `logic:BudgetBoundedResource` / `logic:BudgetExhausted` / `logic:resourceExhausted` / `logic:consumedBudget` | **REUSE** | Every budget in the kernel. `logic:DeadlineConsumption` is the one mint here, because a deadline is consumed against an **attributed clock** and the existing budget terms carry no clock attribution. |
-| `logic:Correspondence` with its `get`/`put` legs | **REUSE** | `logic:ContinuationRevise` **is** a `put`; checkpoint-restore **is** `get∘put`. The lens laws replace what would otherwise be ad-hoc revision constraints. |
+| `logic:Correspondence` with its `get`/`put` legs | **REUSE** | `logic:ContinuationRevise` **is** a `put`, so the lens laws replace what would otherwise be ad-hoc revision constraints. Checkpoint restore is not a correspondence: it rebuilds the base closure from the authorized inputs, replays the checkpoint's committed deltas, and is refused unless the replayed journal head equals the recorded head ([`LOGIC-SESSION.md`](LOGIC-SESSION.md#content-addressed-checkpoints)). No lens law is executed over it. |
 | `logic:prescriptionDigest` / `logic:enactedPrescriptionDigest` | **REUSE** | Frozen prescription content and the independently recorded run-pinned witness; neither is replaced by an IRI identity selection. |
 | `gmeow:supersededBy` and the supersession quartet | **REUSE** | The only revision path for a prescription version, and the mechanism by which a superseded goal evaluation stays auditable. |
 | `gmeow:CapabilityGap` | **REUSE**, disjoint | Retained for what it means; explicitly disjoint from the operational gap. |
@@ -720,30 +748,41 @@ it, so the authority behind a pin is checkable rather than merely cited.
 
 ### The declared decidable search fragment
 
-Hierarchical planning is undecidable in general: with arbitrary recursive methods, plan existence for
-an HTN problem is not decidable. The kernel does not pretend otherwise and does not hide behind a
-budget. `logic:SearchFragment` **declares** the fragment within which means–end search is decidable,
-by three admission conditions, all checkable statically over the method set:
+The [HTN planning results, §3.1](https://www.cs.umd.edu/~nau/papers/erol1996complexity.pdf)<!-- cite:logic-enactment-htn -->
+show that ordering each method's subtasks can still allow interleavings
+between tasks of an initial partially ordered network. Total order within
+methods alone cannot justify a decision procedure.
 
-1. **Total order within each method.** Every `logic:DecompositionMethod`'s subtask structure is
-   totally ordered. Partially-ordered HTN planning is where the undecidability bites hardest; total
-   order removes the interleaving that produces it.
-2. **Acyclic method dependency.** The graph whose nodes are abstract task types and whose edges run
-   from a task to the task types appearing in an applicable method's expansion is acyclic. No method
-   set may reintroduce recursion through a cycle.
-3. **Bounded decomposition depth.** A declared maximum depth, carried on the fragment.
+For a finite choice of ground tasks, bindings and methods, distinguish the
+following restrictions on `logic:SearchFragment`. Each applies to the
+fragment that selects it.
 
-The three conditions together bound the decomposition tree, so search terminates and a **closed**
-candidate roster is a claim the engine can certify rather than assert.
+1. **Total order within each method.** Every `logic:DecompositionMethod`
+   orders its own subtasks. State the initial task order separately.
+2. **Acyclic method dependency.** In the acyclic fragment, draw an edge
+   from each abstract task type to every type in an applicable expansion.
+   Reject any cycle.
+3. **Bounded decomposition depth.** A declared maximum depth, carried by the refinement episode
+   that selects `logic:FragmentBoundedDepth` as `logic:fragmentMaxDepth` and counted in chained
+   method applications along the longest chain below the refined step that repeats no task. Refinement
+   reads it from the input: a bounded-depth request with no declared maximum, a value that is not
+   an integer of at least one, or two disagreeing values is a malformed request, never a fallback
+   to the step budget. A method set containing a longer chain is out of fragment. A
+   method cycle cannot lengthen a chain that repeats no task, so a cyclic method set within the
+   maximum is admitted. An acyclic method set is measured in time linear in its size. Where a
+   cycle is reachable, the search looks only for a chain one application beyond the declared
+   maximum; its cost is exponential in the worst case in the graph's simple paths within that bound.
 
-The corresponding honesty requirement is that the two ways a search can fail to be closed are **not**
-collapsed. A method set violating any admission condition is **out of fragment** and yields a typed
-refusal — `logic:OperationOutcome` `OutcomeUnsupportedFragment` with its
-`logic:UnsupportedFragmentCondition`, mirroring the engine's existing typed unsupported disposition. A
-method set inside the fragment whose search exceeded its budget yields `OutcomeIncomplete` with a
-step-budget `logic:IncompleteCause`. These are different facts about the world with different
-remedies (restructure the methods versus raise the budget), and merging them into
-"incomplete-by-budget" would misdirect every operator who hit the first one.
+A finite branching factor and a bound on every expansion path suffice to bound
+the search tree. A bound on simple paths alone does not bound repeated visits
+around a cycle. A complete result requires evidence that all admitted candidates
+have been covered by the selected evaluation, including any recursive cases.
+
+A request outside the selected fragment receives
+`OutcomeUnsupportedFragment` and a `logic:UnsupportedFragmentCondition`.
+If the request is admitted but spends its step budget, it receives
+`OutcomeIncomplete` and a `logic:IncompleteCause`. A larger budget
+cannot make an unsupported method admissible.
 
 Closedness itself is never asserted. It is certified from the engine's own
 `StrataProgress.saturated_preds` — the provably-final predicate set under a budget cut, carried
@@ -753,36 +792,18 @@ impossible rather than forbidden by convention.
 
 ## P12 and P17 — bounded search under a declared budget
 
-Principle 17 already licenses this layer's computation, in terms: *`logic:` is deliberately
-Turing-complete: a computational substrate, not merely a description language.* Bounded means–end
-search over a declared decidable fragment, under an explicit `logic:resourcePolicy` budget, returning
-a typed outcome that distinguishes complete, budget-cut, and out-of-fragment, is exactly the
-solver-side computation P17 contemplates. **No constitutional amendment is required and none is
-proposed.** Constitutional amendment is an owner-only act through the governance surface, and it is
-out of bounds for this work.
+The [teleology evaluator](LOGIC-TELEOLOGY.md) assesses a supplied plan.
+Means–end search selects a plan from candidates. Under Principles 12 and 17,
+the two operations have separate contracts. Search uses the selected
+`logic:resourcePolicy` and distinguishes completion, budget exhaustion and
+a request outside the declared fragment.
 
-The apparent tension is with `crates/logic/src/teleology.rs:13-19`, which states that the teleology
-evaluator does *no means–end search — it never finds a plan*, and that *every computation is a pure
-function over the given structure*. That block is a **module purity contract**, golden-pinned beside
-the determinism contract, and it is true and valuable exactly as written. It constrains
-`crate::teleology`; it does not constrain `logic:` the language, and it makes no claim about other
-modules.
-
-The resolution is placement, not amendment. Means–end search lives in
-`crates/logic/src/reason/enactment/`, a different module, under its own contract:
-
-- the teleology evaluator's four-clause determinism contract is **copied verbatim** — insertion-order
-  enumeration, first-wins dedup, reused provenance minting, canonical row sort — plus the
-  no-optionality clause, and golden-pinned, so the search lane cannot become the one
-  non-deterministic evaluator;
-- every search runs under a declared `logic:SearchFragment` and an explicit `logic:resourcePolicy`
-  budget, driven through the existing budget and step-governor chain, so there is no second budget;
-- the outcome is a `logic:OperationOutcome`, so an incomplete search is *labelled* incomplete rather
-  than presented as a closed answer.
-
-`teleology.rs` gains **one cross-reference line** naming where search lives and under which budget.
-Its purity contract is preserved word for word: weakening it would destroy a real invariant that the
-conformance runner depends on, in exchange for nothing.
+The search contract in `crates/logic/src/reason/enactment/` applies
+deterministic enumeration, first-wins deduplication, shared provenance
+minting and canonical row ordering. Each search names its
+`logic:SearchFragment`, uses the existing step governor and returns a
+`logic:OperationOutcome`. An incomplete search cannot certify a closed
+roster.
 
 ## Generality obligations
 

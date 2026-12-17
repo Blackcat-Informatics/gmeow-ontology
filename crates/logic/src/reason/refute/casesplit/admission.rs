@@ -180,10 +180,13 @@ impl PreparedClassAnalysis {
 
     /// Reuse the joint ingress's exact original occurrences and selected graph.
     /// No family reparses or reconstructs an RDF dataset from the shared native store.
+    /// `writable` answers whether some writer of the native closure can produce a statement
+    /// with the given predicate in this world; it must over-approximate every such writer.
     pub(crate) fn from_native_sources(
         world: &str,
         graph: Option<&purrdf::TermValue>,
         originals: &[RefutationPremise],
+        writable: impl Fn(&str) -> bool,
     ) -> gmeow_errors::Result<Self> {
         if graph_world(graph)? != world || originals.iter().any(|row| row.graph.as_ref() != graph) {
             return Err(fail(
@@ -206,7 +209,25 @@ impl PreparedClassAnalysis {
                 graph: graph.cloned(),
                 assertions: 0,
             });
-        scan.worlds.entry(world.to_owned()).or_default();
+        super::world_entry(&mut scan.worlds, world.to_owned(), false);
+        // A property a closure writer can produce holds between elements as surely as one a
+        // source statement uses, so both count as used predicates of the world. The checked
+        // terms are retained: a property term that appears later was never checked.
+        for data in scan.worlds.values_mut() {
+            let checked: std::collections::BTreeSet<String> = data
+                .property_terms()
+                .into_iter()
+                .map(str::to_owned)
+                .collect();
+            data.predicates.extend(
+                checked
+                    .iter()
+                    .filter(|property| writable(property))
+                    .cloned(),
+            );
+            data.writers = super::WriterCheck::Checked(checked);
+        }
+        scan.joint = true;
         Self::from_scan(scan)
     }
 

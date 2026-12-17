@@ -7,18 +7,22 @@
 use std::sync::Arc;
 
 use gmeow_errors::{Diag, ResultExt};
+use gmeow_logic::correspondence_exec::{CellInputs, CellReport};
 use gmeow_logic_compile::projections::{
-    grounding_catalog::GroundingCatalog, profile_program::ProjectionProfileProgram,
+    grounding_catalog::GroundingCatalog,
+    profile_program::{ProjectionInputCheck, ProjectionProfileProgram},
 };
+use gmeow_select_rows::{SelectFoldError, fold_select_rows};
 use purrdf::sparql::{NativeSparqlEngine, PreparedQuery, QueryOptions};
 use purrdf::{RdfDataset, SparqlResult, TermValue};
 
 /// Prepared native programs retain the complete selected capability/proof input.
 #[derive(Debug, Clone)]
 pub struct PreparedProjectionProfile {
-    program: ProjectionProfileProgram,
+    profile: String,
+    identity: String,
     forward: Arc<PreparedQuery>,
-    checks: Vec<Arc<PreparedQuery>>,
+    checks: Vec<(ProjectionInputCheck, Arc<PreparedQuery>)>,
 }
 
 /// Capability token for one immutable input. Only complete native input
@@ -45,13 +49,13 @@ impl AdmittedProjection<'_> {
                 &[],
                 &QueryOptions::EMPTY,
             )
-            .with_ctx(|| format!("execute required projection {}", self.program.program.id))?;
+            .with_ctx(|| format!("execute required projection {}", self.identity()))?;
         if !matches!(result, SparqlResult::Graph(_)) {
             return Err(Diag::of_kind(crate::error::Projection {
                 cause: None,
                 message: format!(
                     "{}: forward projection did not return a graph",
-                    self.program.program.id
+                    self.identity()
                 ),
             }));
         }
@@ -71,32 +75,46 @@ impl PreparedProjectionProfile {
         catalog: &GroundingCatalog,
     ) -> gmeow_errors::Result<Self> {
         program.validate(catalog)?;
-        let engine = NativeSparqlEngine::new();
-        let forward = engine
+        let forward = NativeSparqlEngine::new()
             .prepare_query(&program.payload.forward, None)
             .with_ctx(|| format!("prepare required projection {}", program.id))?;
-        let checks = program
-            .payload
-            .checks
-            .iter()
+        Self::compile(
+            &program.payload.profile,
+            &program.id,
+            forward,
+            &program.payload.checks,
+        )
+    }
+
+    fn compile<'a>(
+        profile: &str,
+        identity: &str,
+        forward: Arc<PreparedQuery>,
+        checks: impl IntoIterator<Item = &'a ProjectionInputCheck>,
+    ) -> gmeow_errors::Result<Self> {
+        let engine = NativeSparqlEngine::new();
+        let checks = checks
+            .into_iter()
             .map(|check| {
                 engine
                     .prepare_query(&check.query, None)
                     .with_ctx(|| format!("prepare required native input check {}", check.id))
+                    .map(|query| (check.clone(), query))
             })
             .collect::<gmeow_errors::Result<_>>()?;
         Ok(Self {
-            program: program.clone(),
+            profile: profile.to_owned(),
+            identity: identity.to_owned(),
             forward,
             checks,
         })
     }
 
     pub fn profile(&self) -> &str {
-        &self.program.payload.profile
+        &self.profile
     }
     pub fn identity(&self) -> &str {
-        &self.program.id
+        &self.identity
     }
 
     /// A single malformed matched value refuses the whole selected projection.
@@ -107,84 +125,54 @@ impl PreparedProjectionProfile {
 
     fn admit<'a>(&'a self, source: &'a RdfDataset) -> gmeow_errors::Result<AdmittedProjection<'a>> {
         let engine = NativeSparqlEngine::new();
-        for (check, query) in self.program.payload.checks.iter().zip(&self.checks) {
-            let result = engine
-                .query_prepared_view(source, query, &[], &QueryOptions::EMPTY)
-                .with_ctx(|| format!("execute required native input check {}", check.id))?;
-            let SparqlResult::Solutions {
-                variables, rows, ..
-            } = result
-            else {
-                return Err(Diag::of_kind(crate::error::Projection {
-                    cause: None,
-                    message: format!(
-                        "{}: native input check did not return SELECT solutions",
-                        check.id
-                    ),
-                }));
-            };
+        for (check, query) in &self.checks {
             let variable = check.checked_variable();
-            let columns: Vec<_> = variables
-                .iter()
-                .enumerate()
-                .filter_map(|(index, name)| (name == &variable).then_some(index))
-                .collect();
-            let [column] = columns.as_slice() else {
-                return Err(Diag::of_kind(crate::error::Projection {
-                    cause: None,
-                    message: format!(
-                        "{}: required source variable ?{variable} is absent or ambiguous",
-                        check.id
-                    ),
-                }));
-            };
             let subject_variable = check.checked_subject();
-            let subjects: Vec<_> = variables
-                .iter()
-                .enumerate()
-                .filter_map(|(index, name)| (name == &subject_variable).then_some(index))
-                .collect();
-            let [subject_column] = subjects.as_slice() else {
-                return Err(Diag::of_kind(crate::error::Projection {
-                    cause: None,
-                    message: format!(
-                        "{}: required source subject ?{subject_variable} is absent or ambiguous",
-                        check.source_mapping
-                    ),
-                }));
-            };
-            for (row_index, row) in rows.iter().enumerate() {
-                if row.len() != variables.len() {
-                    return Err(Diag::of_kind(crate::error::Projection {
-                        cause: None,
-                        message: format!("{}: malformed native SELECT row {row_index}", check.id),
-                    }));
-                }
-                let Some(Some(TermValue::Literal {
-                    datatype,
-                    language,
-                    direction,
-                    ..
-                })) = row.get(*column)
-                else {
-                    let subject = diagnostic_term(row[*subject_column].as_ref())?;
-                    let value = diagnostic_term(row[*column].as_ref())?;
-                    return Err(Diag::of_kind(crate::error::Projection {
-                        cause: None,
-                        message: format!(
-                            "profile {} mapping <{}> binding <{}>: subject {} <{}> value {} for ?{} in row {} must be a complete RDF literal; IRI, blank, quoted and unbound values are refused before projection",
-                            self.program.payload.profile,
-                            check.source_mapping,
-                            check.binding_iri,
-                            subject,
-                            check.selected.support.source_property,
-                            value,
-                            check.selected.object_variable,
-                            row_index
-                        ),
-                    }));
-                };
-                purrdf::RdfLiteral::validate_components(datatype, language.as_deref(), *direction)
+            // Each matched row is admitted as the cursor yields it; the first malformed value
+            // refuses the whole projection and no prefix is ever accepted.
+            fold_select_rows(
+                &engine,
+                source,
+                query,
+                &[],
+                &[variable.as_str(), subject_variable.as_str()],
+                0usize,
+                |row_index, columns, cells| -> gmeow_errors::Result<()> {
+                    let &[column, subject_column] = columns.required() else {
+                        return Err(Diag::of_kind(crate::error::Projection {
+                            cause: None,
+                            message: format!("{}: required columns were not resolved", check.id),
+                        }));
+                    };
+                    let Some(Some(TermValue::Literal {
+                        datatype,
+                        language,
+                        direction,
+                        ..
+                    })) = cells.get(column)
+                    else {
+                        let subject = diagnostic_term(cells[subject_column].as_ref())?;
+                        let value = diagnostic_term(cells[column].as_ref())?;
+                        return Err(Diag::of_kind(crate::error::Projection {
+                            cause: None,
+                            message: format!(
+                                "profile {} mapping <{}> binding <{}>: subject {} <{}> value {} for ?{} in row {} must be a complete RDF literal; IRI, blank, quoted and unbound values are refused before projection",
+                                self.profile,
+                                check.source_mapping,
+                                check.binding_iri,
+                                subject,
+                                check.selected.support.source_property,
+                                value,
+                                check.selected.object_variable,
+                                row_index
+                            ),
+                        }));
+                    };
+                    purrdf::RdfLiteral::validate_components(
+                        datatype,
+                        language.as_deref(),
+                        *direction,
+                    )
                     .map_err(|why| {
                         Diag::of_kind(crate::error::Projection::caused_by(
                             format!(
@@ -194,13 +182,123 @@ impl PreparedProjectionProfile {
                             why,
                         ))
                     })?;
-            }
+                    *row_index += 1;
+                    Ok(())
+                },
+            )
+            .map_err(|error| match error {
+                SelectFoldError::Step(diag) => diag,
+                SelectFoldError::MissingColumn(name) => {
+                    let owner = if name == variable {
+                        &check.id
+                    } else {
+                        &check.source_mapping
+                    };
+                    Diag::of_kind(crate::error::Projection {
+                        cause: None,
+                        message: format!("{owner}: required source variable ?{name} is absent"),
+                    })
+                }
+                other => Diag::of_kind(crate::error::Projection {
+                    cause: None,
+                    message: format!("execute required native input check {}: {other}", check.id),
+                }),
+            })?;
         }
         Ok(AdmittedProjection {
             program: self,
             source,
         })
     }
+}
+
+/// Acquire one forward mapping view by its exact correspondence IRI. The
+/// profile product and source authority must come from the same selected bundle.
+///
+/// # Errors
+/// Refuses an absent binding, damaged product, named source graph, invalid
+/// matched input or request for a reverse operation.
+pub fn execute_projection_cell(
+    graph: &purrdf::gts::model::Graph,
+    correspondence: &str,
+    inputs: &CellInputs,
+) -> gmeow_errors::Result<(CellReport, purrdf::backend::DatasetHandle)> {
+    let catalog = GroundingCatalog::from_graph(graph)?;
+    let archive = gmeow_gts_profile::archive::required_blob(graph, "queries-archive")?;
+    execute_binding(&catalog, correspondence, &archive, inputs)
+}
+
+fn execute_binding(
+    catalog: &GroundingCatalog,
+    correspondence: &str,
+    archive: &[u8],
+    inputs: &CellInputs,
+) -> gmeow_errors::Result<(CellReport, purrdf::backend::DatasetHandle)> {
+    let binding = catalog
+        .program()
+        .projection_bindings
+        .iter()
+        .find(|binding| binding.correspondence == correspondence)
+        .ok_or_else(|| {
+            Diag::of_kind(crate::error::Projection::new(format!(
+                "no admitted projection binding for <{correspondence}>"
+            )))
+        })?;
+    if inputs.prior.is_some()
+        || inputs.first_edit.is_some()
+        || inputs.second_edit.is_some()
+        || inputs.complement.is_some()
+    {
+        return Err(Diag::of_kind(crate::error::Projection::new(format!(
+            "<{}> supplies only a forward mapping. Recovery and updates require an executable inverse",
+            binding.correspondence
+        ))));
+    }
+    if inputs.source.owned_named_graphs().next().is_some() {
+        return Err(Diag::of_kind(crate::error::Projection::new(format!(
+            "<{}> requires a default-graph source",
+            binding.correspondence
+        ))));
+    }
+    // Admit the complete profile, then select only this binding's body and checks.
+    let profiles = programs_from_required_archive(archive, &[&binding.profile], catalog)?;
+    let [program] = profiles.as_slice() else {
+        return Err(Diag::of_kind(crate::error::Projection::new(format!(
+            "expected one profile for binding <{correspondence}>"
+        ))));
+    };
+    let forward = NativeSparqlEngine::new()
+        .prepare_algebra(binding.forward_cell()?, &QueryOptions::EMPTY)
+        .with_ctx(|| format!("prepare projection binding {}", binding.id))?;
+    let prepared = PreparedProjectionProfile::compile(
+        &binding.profile,
+        &binding.id,
+        forward,
+        program
+            .payload
+            .checks
+            .iter()
+            .filter(|check| check.binding_program == binding.id),
+    )?;
+    if binding.profile == "dcat"
+        && binding.source_mapping == "https://blackcatinformatics.ca/gmeow/mapDcatChecksum"
+    {
+        crate::projections::admit_dcat_digest_sources(&inputs.source)?;
+    }
+    let SparqlResult::Graph(view) = prepared.execute(&inputs.source)? else {
+        return Err(Diag::of_kind(crate::error::Projection::new(format!(
+            "binding {} returned no graph",
+            binding.id
+        ))));
+    };
+    let report = CellReport::projection(
+        catalog.program(),
+        binding,
+        &program.id,
+        &inputs.source,
+        &view,
+    )?;
+    Ok((report, view))
 }
 
 fn diagnostic_term(value: Option<&TermValue>) -> gmeow_errors::Result<String> {

@@ -160,3 +160,427 @@ msgstr "contrainte de discordance entre niveau et échelle d'une SkillProficienc
 msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiencyScaleMismatchConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity warning: a gmeow:SkillProficiency's gmeow:skillProficiencyLevel must be read on the gmeow:ProficiencyScale the relator itself names via gmeow:skillProficiencyScale — a level whose gmeow:levelScale differs from the relator's declared scale is a mismatch."
 msgstr "Un avertissement d'intégrité en monde clos : le gmeow:skillProficiencyLevel d'une gmeow:SkillProficiency se lit sur la gmeow:ProficiencyScale que le relateur nomme lui-même par gmeow:skillProficiencyScale — un niveau dont la gmeow:levelScale diffère de l'échelle déclarée par le relateur constitue une discordance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Credential|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Credential"
+msgstr "Titre de qualification"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Skill|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Skill"
+msgstr "Compétence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiency|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Skill Proficiency"
+msgstr "Maîtrise d’une compétence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialFor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "credential for"
+msgstr "titre de qualification pour"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialIssuer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "credential issuer"
+msgstr "émetteur du titre de qualification"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusAdvancedBeginner|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dreyfus advanced beginner"
+msgstr "débutant avancé (Dreyfus)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusCompetent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dreyfus competent"
+msgstr "compétent (Dreyfus)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusExpert|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dreyfus expert"
+msgstr "expert (Dreyfus)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusNovice|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dreyfus novice"
+msgstr "novice (Dreyfus)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusProficient|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dreyfus proficient"
+msgstr "performant (Dreyfus)"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has occupation"
+msgstr "a pour profession"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSkill|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has skill"
+msgstr "a pour compétence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsCredential|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "holds credential"
+msgstr "détient un titre de qualification"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupationClassification|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "occupation classification"
+msgstr "classification de la profession"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleDreyfus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dreyfus"
+msgstr "échelle de Dreyfus"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyAgent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "skill proficiency agent"
+msgstr "agent de la maîtrise de compétence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyInterval|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "skill proficiency interval"
+msgstr "intervalle de la maîtrise de compétence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyLevel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "skill proficiency level"
+msgstr "niveau de la maîtrise de compétence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "skill proficiency of"
+msgstr "compétence visée par la maîtrise"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyScale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "skill proficiency scale"
+msgstr "échelle de la maîtrise de compétence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/expertise|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Expertise Module"
+msgstr "Module Expertise GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CredentialAttestationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Credential attestation constraint"
+msgstr "Contrainte d’attestation du titre de qualification"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiencyOfRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "SkillProficiency skill requiredness constraint"
+msgstr "Contrainte d’obligation de la compétence de SkillProficiency"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiencyLevelRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "SkillProficiency level requiredness constraint"
+msgstr "Contrainte d’obligation du niveau de SkillProficiency"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Credential|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An educational or occupational credential held by an agent — a degree, certification, badge, license, or other attestation of qualification. Its issuer is gmeow:credentialIssuer, its subject matter is gmeow:credentialFor, and its verification is borne by a gmeow:Attestation (Principle 4)."
+msgstr "Un titre de qualification scolaire ou professionnel détenu par un agent — diplôme, certification, badge, licence ou autre attestation de qualification. Son émetteur est gmeow:credentialIssuer, son objet est gmeow:credentialFor, et sa vérification est portée par une gmeow:Attestation (Principe 4)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Skill|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A competency or ability an agent possesses — a knowledge, ability, or expertise that can be applied to perform a task. Occupation-independent; aligned to esco:Skill by reference."
+msgstr "Une compétence ou capacité que possède un agent — un savoir, une aptitude ou une expertise applicable à l’exécution d’une tâche. Indépendante de la profession ; alignée sur esco:Skill par référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiency|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reified, leveled proficiency of an agent in a skill — the gufo:Relator binding {agent} × {skill} × {level on a scale} × {interval}, mirroring languages' gmeow:LanguageProficiency. Mint one per (agent, skill) so per-skill levels coexist; the flat gmeow:hasSkill relation states that an agent has a skill, this relator adds the level and the scale."
+msgstr "Une maîtrise réifiée et graduée d’une compétence par un agent — le gufo:Relator liant {agent} × {compétence} × {niveau sur une échelle} × {intervalle}, à l’image de gmeow:LanguageProficiency pour les langues. En créer une par couple (agent, compétence) afin que les niveaux par compétence coexistent ; la relation plate gmeow:hasSkill indique qu’un agent possède une compétence, ce relateur y ajoute le niveau et l’échelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialFor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The skill or occupation that a credential certifies. Non-functional — a credential may certify several skills or both a skill and an occupation. The union range (Skill|Occupation) is an EL-safe existential restriction on gmeow:Credential (authored as a logic:someValuesFrom existential over an anonymous logic:unionOf class, projected to the matching OWL restriction), never a direct rdfs:range union, which would violate OWL 2 RL/EL; the pipeline derives the projected sh:or shape from it (Principle 17)."
+msgstr "La compétence ou la profession que certifie un titre de qualification. Non fonctionnelle — un titre peut certifier plusieurs compétences, ou à la fois une compétence et une profession. Le codomaine union (Skill|Occupation) est une restriction existentielle sûre pour EL sur gmeow:Credential (rédigée comme existentielle logic:someValuesFrom sur une classe anonyme logic:unionOf, projetée vers la restriction OWL correspondante), jamais une union directe rdfs:range, qui violerait OWL 2 RL/EL ; le pipeline en dérive la forme projetée sh:or (Principe 17)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialIssuer|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The organization that issued a credential. Functional per credential: one issuer is constitutive of the credential's identity (a different issuer is a different credential, even for the same subject matter)."
+msgstr "L’organisation qui a délivré un titre de qualification. Fonctionnelle par titre : un émetteur unique est constitutif de l’identité du titre (un émetteur différent donne un titre différent, même pour le même objet)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusAdvancedBeginner|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The advanced-beginner level of the Dreyfus scale — beginning to recognise recurring situational elements, still leaning on rules but accumulating practical experience."
+msgstr "Le niveau débutant avancé de l’échelle de Dreyfus — commence à reconnaître des éléments situationnels récurrents, s’appuie encore sur des règles mais accumule une expérience pratique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusCompetent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The competent level of the Dreyfus scale — planning deliberately and selecting among situational elements toward a goal, taking responsibility for outcomes."
+msgstr "Le niveau compétent de l’échelle de Dreyfus — planifie délibérément et choisit parmi les éléments situationnels en vue d’un objectif, en assumant la responsabilité des résultats."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusExpert|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The expert level of the Dreyfus scale — fluent, intuitive performance in which situation-recognition and response are fused, with deliberation reserved for the genuinely novel."
+msgstr "Le niveau expert de l’échelle de Dreyfus — performance fluide et intuitive où reconnaissance de la situation et réponse sont fusionnées, la délibération étant réservée aux situations réellement nouvelles."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusNovice|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The novice level of the Dreyfus scale — rule-bound, context-free application of taught procedures, with little situational judgement."
+msgstr "Le niveau novice de l’échelle de Dreyfus — application des procédures apprises liée aux règles et indépendante du contexte, avec peu de jugement situationnel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dreyfusProficient|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The proficient level of the Dreyfus scale — perceiving situations holistically and intuitively, while still deciding the response analytically."
+msgstr "Le niveau performant de l’échelle de Dreyfus — perçoit les situations de manière globale et intuitive, tout en décidant encore la réponse de manière analytique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a person to an occupation they hold or have held. Non-functional — a person may have several occupations over time."
+msgstr "Relie une personne à une profession qu’elle exerce ou a exercée. Non fonctionnelle — une personne peut avoir plusieurs professions au fil du temps."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSkill|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an agent to a skill it possesses. Non-functional — an agent may have many skills. The leveled, scaled detail is carried by the reified gmeow:SkillProficiency. Possessing a skill is DEFEASIBLE evidence for knowing about its subject, NOT a strict subproperty entailment of gmeow:knowsAbout (cognition slice): tacit can-do competence and propositional knowing-about come apart — an agent may be skilled without articulable knowledge, and knowledgeable without the skill (Principle 9, the axes stay orthogonal). The defeasible evidential link is formalized centrally as a logic:DefeasibleEvidence in the logic slice (logic:skillEvidenceForKnowsAbout), so the shipped reasoning never materializes gmeow:knowsAbout from a skill; a consumer opting into defeasible reasoning may draw it, defeated when the competence is purely tacit."
+msgstr "Relie un agent à une compétence qu’il possède. Non fonctionnelle — un agent peut avoir de nombreuses compétences. Le détail gradué et rapporté à une échelle est porté par la gmeow:SkillProficiency réifiée. Posséder une compétence est une preuve RÉFUTABLE de connaissance de son objet, NON une implication stricte de sous-propriété de gmeow:knowsAbout (tranche cognition) : la compétence tacite du savoir-faire et la connaissance propositionnelle divergent — un agent peut être compétent sans connaissance articulable, et savant sans la compétence (Principe 9, les axes restent orthogonaux). Le lien probatoire réfutable est formalisé de manière centrale comme logic:DefeasibleEvidence dans la tranche logic (logic:skillEvidenceForKnowsAbout), de sorte que le raisonnement livré ne matérialise jamais gmeow:knowsAbout à partir d’une compétence ; un consommateur qui opte pour le raisonnement réfutable peut le tirer, ce lien étant défait lorsque la compétence est purement tacite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsCredential|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an agent to a credential it holds. Non-functional — an agent may hold many credentials, and a single credential may be held by many agents (shared license, group certification)."
+msgstr "Relie un agent à un titre de qualification qu’il détient. Non fonctionnelle — un agent peut détenir de nombreux titres, et un même titre peut être détenu par de nombreux agents (licence partagée, certification de groupe)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupationClassification|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An external classification code for an occupation (ESCO, SOC, O*NET, ISCO, NOC). Non-functional — an occupation may carry codes from several schemes. The scheme is solver-side; the literal is the raw code value (Principle 12)."
+msgstr "Un code de classification externe pour une profession (ESCO, SOC, O*NET, ISCO, NOC). Non fonctionnelle — une profession peut porter des codes de plusieurs schémas. Le schéma relève du solveur ; le littéral est la valeur brute du code (Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleDreyfus|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The Dreyfus model of skill acquisition — an ordered skill-proficiency scale (novice ≺ advanced beginner ≺ competent ≺ proficient ≺ expert) describing how an agent's command of a skill deepens from rule-following toward fluent, intuitive mastery as experience accrues."
+msgstr "Le modèle d’acquisition des compétences de Dreyfus — une échelle ordonnée de maîtrise (novice ≺ débutant avancé ≺ compétent ≺ performant ≺ expert) décrivant comment la maîtrise d’une compétence par un agent s’approfondit, du suivi des règles vers une maîtrise fluide et intuitive, à mesure que l’expérience s’accumule."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyAgent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The agent whose proficiency a skill-proficiency expresses. Functional — constitutive of the proficiency."
+msgstr "L’agent dont une maîtrise de compétence exprime la maîtrise. Fonctionnelle — constitutive de la maîtrise."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyInterval|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The interval over which a skill-proficiency held (proficiency changes over a life). Lighter cases use gmeow:validFrom/validUntil on the statement."
+msgstr "L’intervalle pendant lequel une maîtrise de compétence a été détenue (la maîtrise évolue au cours d’une vie). Les cas plus légers utilisent gmeow:validFrom/validUntil sur l’énoncé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyLevel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The attained level of a skill-proficiency (a gmeow:ProficiencyLevel value, e.g. dreyfusExpert, assessedCompetent). Functional."
+msgstr "Le niveau atteint d’une maîtrise de compétence (une valeur gmeow:ProficiencyLevel, par exemple dreyfusExpert, assessedCompetent). Fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The skill a skill-proficiency concerns. Functional — constitutive."
+msgstr "La compétence que concerne une maîtrise de compétence. Fonctionnelle — constitutive."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyScale|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The framework/scale a skill-proficiency level is measured on (Dreyfus, NIH, assessed, self-reported) — a gmeow:ProficiencyScale value. Functional."
+msgstr "Le cadre ou l’échelle sur lequel est mesuré un niveau de maîtrise de compétence (Dreyfus, NIH, évalué, auto-déclaré) — une valeur gmeow:ProficiencyScale. Fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/expertise|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Expertise Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Le Module Expertise GMEOW — classes, propriétés et individus du super-vocabulaire GMEOW."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CredentialAttestationConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: a gmeow:Credential references a gmeow:Attestation through gmeow:attestedSubject or gmeow:hasAttestation."
+msgstr "Une contrainte d’intégrité en monde clos : un gmeow:Credential référence une gmeow:Attestation par gmeow:attestedSubject ou gmeow:hasAttestation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiencyOfRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world requiredness constraint: a gmeow:SkillProficiency relator must reference a gmeow:Skill through gmeow:skillProficiencyOf."
+msgstr "Une contrainte d’obligation en monde clos : un relateur gmeow:SkillProficiency doit référencer une gmeow:Skill par gmeow:skillProficiencyOf."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiencyLevelRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world requiredness constraint: a gmeow:SkillProficiency relator must carry a gmeow:ProficiencyLevel through gmeow:skillProficiencyLevel."
+msgstr "Une contrainte d’obligation en monde clos : un relateur gmeow:SkillProficiency doit porter un gmeow:ProficiencyLevel par gmeow:skillProficiencyLevel."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Credential|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a degree, certification, badge, or license that qualifies an agent in a skill or occupation — the credential carries the qualification content, an agent holds it via gmeow:holdsCredential."
+msgstr "À utiliser pour un diplôme, une certification, un badge ou une licence qui qualifie un agent dans une compétence ou une profession — le titre porte le contenu de la qualification, un agent le détient via gmeow:holdsCredential."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Skill|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to mint a competency or ability an agent can apply to a task — a skill in its own right, independent of any occupation, that an agent reaches via gmeow:hasSkill or a leveled gmeow:SkillProficiency."
+msgstr "À utiliser pour créer une compétence ou capacité qu’un agent peut appliquer à une tâche — une compétence à part entière, indépendante de toute profession, qu’un agent atteint via gmeow:hasSkill ou une gmeow:SkillProficiency graduée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiency|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to promote a flat gmeow:hasSkill to a leveled claim — when the attained level, the scale it is rated on, the temporal scope, or a standpoint (who avows or attributes it) must become first-class; contested levels then coexist as separate standpoint-indexed relators (Principle 9)."
+msgstr "À utiliser pour promouvoir un gmeow:hasSkill plat en affirmation graduée — lorsque le niveau atteint, l’échelle de notation, la portée temporelle ou un point de vue (qui l’affirme ou l’attribue) doivent devenir de premier rang ; les niveaux contestés coexistent alors comme relateurs distincts indexés par point de vue (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialFor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name what a credential certifies — a gmeow:Skill, a gmeow:Occupation, or both — when relating the qualification to its subject matter."
+msgstr "À utiliser pour nommer ce que certifie un titre de qualification — une gmeow:Skill, une gmeow:Occupation, ou les deux — lorsqu’on relie la qualification à son objet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialIssuer|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single organization that issued a credential — the awarding body whose identity is constitutive of which credential this is."
+msgstr "À utiliser pour nommer l’unique organisation qui a délivré un titre de qualification — l’organisme décernant dont l’identité est constitutive du titre dont il s’agit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to relate a person to an occupation or job role they hold or have held — distinct from the skills that role exercises."
+msgstr "À utiliser pour relier une personne à une profession ou un rôle professionnel qu’elle exerce ou a exercé — distinct des compétences que ce rôle met en œuvre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSkill|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the flat 80% shortcut stating that an agent possesses a skill, when the level, scale, temporal scope, and standpoint do not need to be first-class."
+msgstr "À utiliser comme raccourci plat couvrant 80 % des cas pour indiquer qu’un agent possède une compétence, lorsque le niveau, l’échelle, la portée temporelle et le point de vue n’ont pas besoin d’être de premier rang."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsCredential|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state that an agent holds a credential — a degree, certification, badge, or license — when the bare holding relation is what matters."
+msgstr "À utiliser pour indiquer qu’un agent détient un titre de qualification — diplôme, certification, badge ou licence — lorsque seule compte la simple relation de détention."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupationClassification|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to attach an external occupation-classification code (ESCO, SOC, O*NET, ISCO, NOC) to a gmeow:Occupation as a raw literal — the cross-walk handle a solver resolves to a scheme (Principle 12)."
+msgstr "À utiliser pour attacher un code de classification professionnelle externe (ESCO, SOC, O*NET, ISCO, NOC) à une gmeow:Occupation sous forme de littéral brut — la poignée de correspondance qu’un solveur résout vers un schéma (Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyAgent|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single agent a gmeow:SkillProficiency relator is about — the person, organization, or software agent whose level in the skill it records."
+msgstr "À utiliser pour nommer l’unique agent que concerne un relateur gmeow:SkillProficiency — la personne, l’organisation ou l’agent logiciel dont il consigne le niveau dans la compétence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyInterval|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bound a gmeow:SkillProficiency in time when the span over which a level held is itself a first-class gmeow:TimeInterval — a proficiency that rose and then lapsed over a career."
+msgstr "À utiliser pour borner dans le temps une gmeow:SkillProficiency lorsque la période pendant laquelle un niveau a été détenu est elle-même un gmeow:TimeInterval de premier rang — une maîtrise qui a progressé puis s’est éteinte au cours d’une carrière."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyLevel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the attained level of a gmeow:SkillProficiency — a gmeow:ProficiencyLevel value such as dreyfusExpert or assessedCompetent — read against the scale named by gmeow:skillProficiencyScale."
+msgstr "À utiliser pour consigner le niveau atteint d’une gmeow:SkillProficiency — une valeur gmeow:ProficiencyLevel telle que dreyfusExpert ou assessedCompetent — lue par rapport à l’échelle nommée par gmeow:skillProficiencyScale."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the single gmeow:Skill a gmeow:SkillProficiency relator rates — the competency the level is attained in."
+msgstr "À utiliser pour nommer l’unique gmeow:Skill qu’évalue un relateur gmeow:SkillProficiency — la compétence dans laquelle le niveau est atteint."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyScale|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the rating framework a gmeow:SkillProficiency level is measured on — Dreyfus, NIH, assessed, self-reported — so the level read against it is meaningful and comparable only within that scale."
+msgstr "À utiliser pour nommer le cadre de notation sur lequel est mesuré un niveau de gmeow:SkillProficiency — Dreyfus, NIH, évalué, auto-déclaré — de sorte que le niveau lu par rapport à lui n’a de sens et n’est comparable qu’au sein de cette échelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Credential|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the signed verification envelope (that is a gmeow:Attestation, attestation.ttl — expertise supplies the content, attestation the proof) and for the bare skill or occupation a credential certifies (gmeow:Skill, gmeow:Occupation)."
+msgstr "À éviter pour l’enveloppe de vérification signée (c’est une gmeow:Attestation, attestation.ttl — l’expertise fournit le contenu, l’attestation la preuve) et pour la simple compétence ou profession que certifie un titre (gmeow:Skill, gmeow:Occupation)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Skill|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the agent's leveled standing in the skill (that is gmeow:SkillProficiency) and for an occupation or job role (gmeow:Occupation); a skill is the ability itself, not the rating of it nor the role it serves."
+msgstr "À éviter pour la position graduée de l’agent dans la compétence (c’est gmeow:SkillProficiency) et pour une profession ou un rôle professionnel (gmeow:Occupation) ; une compétence est la capacité elle-même, ni sa notation ni le rôle qu’elle sert."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiency|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the 80% case where merely having the skill is enough (assert flat gmeow:hasSkill and reify on demand) and for language ratings specifically (use gmeow:LanguageProficiency, which specializes the same machinery)."
+msgstr "À éviter pour les 80 % de cas où le simple fait d’avoir la compétence suffit (affirmer gmeow:hasSkill plat et réifier au besoin) et spécifiquement pour les niveaux en langues (utiliser gmeow:LanguageProficiency, qui spécialise le même mécanisme)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialFor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the issuer (gmeow:credentialIssuer) or the holder (gmeow:holdsCredential); and avoid asserting a direct rdfs:range union — the Skill|Occupation union is carried by the existential restriction on gmeow:Credential instead."
+msgstr "À éviter pour l’émetteur (gmeow:credentialIssuer) ou le détenteur (gmeow:holdsCredential) ; et à éviter d’affirmer une union directe rdfs:range — l’union Skill|Occupation est portée à la place par la restriction existentielle sur gmeow:Credential."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialIssuer|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the holder (gmeow:holdsCredential) or the certified subject matter (gmeow:credentialFor); and avoid two issuers — it is functional, so the same qualification from a different body is a different credential."
+msgstr "À éviter pour le détenteur (gmeow:holdsCredential) ou l’objet certifié (gmeow:credentialFor) ; et à éviter deux émetteurs — elle est fonctionnelle, de sorte que la même qualification délivrée par un autre organisme est un titre différent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for an individual competency (that is gmeow:hasSkill) or a qualifying credential (gmeow:holdsCredential); an occupation is the role, not the ability nor the certificate. Avoid forcing one — a person may hold several over time."
+msgstr "À éviter pour une compétence individuelle (c’est gmeow:hasSkill) ou un titre de qualification (gmeow:holdsCredential) ; une profession est le rôle, ni la capacité ni le certificat. À éviter d’en imposer une seule — une personne peut en exercer plusieurs au fil du temps."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSkill|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid when the attained level or its scale matters (promote to gmeow:SkillProficiency, the paired reified form) and avoid reading it as a knowing, understanding, or mastery claim — a skill is the orthogonal 'can do' axis and provides only defeasible evidence for gmeow:knowsAbout, never entailment (Principle 9)."
+msgstr "À éviter lorsque le niveau atteint ou son échelle compte (promouvoir en gmeow:SkillProficiency, la forme réifiée associée) et à éviter de la lire comme une affirmation de connaissance, de compréhension ou de maîtrise — une compétence est l’axe orthogonal du « savoir-faire » et ne fournit qu’une preuve réfutable pour gmeow:knowsAbout, jamais une implication (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsCredential|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the issuing organization (gmeow:credentialIssuer) or the certified subject matter (gmeow:credentialFor), and avoid treating it as proof of validity — verification is a gmeow:Attestation over the credential (Principle 4)."
+msgstr "À éviter pour l’organisation émettrice (gmeow:credentialIssuer) ou l’objet certifié (gmeow:credentialFor), et à éviter de la traiter comme une preuve de validité — la vérification est une gmeow:Attestation portant sur le titre (Principe 4)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupationClassification|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid trying to encode the scheme in the property or value (the scheme is solver-side; keep the literal the raw code) and avoid forcing one code — an occupation legitimately carries codes from several schemes at once."
+msgstr "À éviter d’essayer d’encoder le schéma dans la propriété ou la valeur (le schéma relève du solveur ; garder le littéral comme code brut) et à éviter d’imposer un seul code — une profession porte légitimement des codes de plusieurs schémas à la fois."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyAgent|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the skill itself (gmeow:skillProficiencyOf) and for the agent who attributes the rating when that differs (carry the asserter on the statement layer's gmeow:accordingTo); and avoid two agents — it is functional, one per relator."
+msgstr "À éviter pour la compétence elle-même (gmeow:skillProficiencyOf) et pour l’agent qui attribue la notation lorsqu’il diffère (porter l’auteur de l’assertion sur le gmeow:accordingTo de la couche des énoncés) ; et à éviter deux agents — elle est fonctionnelle, un par relateur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the lighter case where a simple statement-layer gmeow:validFrom/validUntil is enough (reserve the reified interval for when the span needs its own identity) and for the attained level (gmeow:skillProficiencyLevel)."
+msgstr "À éviter pour le cas plus léger où un simple gmeow:validFrom/validUntil de la couche des énoncés suffit (réserver l’intervalle réifié aux cas où la période a besoin de sa propre identité) et pour le niveau atteint (gmeow:skillProficiencyLevel)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyLevel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming a level without its scale (a Dreyfus level and an NIH level are not comparable bare — pair it with gmeow:skillProficiencyScale) and avoid minting per-level subclasses; levels are gmeow:ProficiencyLevel individuals (Principle 9). Functional, so one level per relator — a different level is a different proficiency."
+msgstr "À éviter de nommer un niveau sans son échelle (un niveau Dreyfus et un niveau NIH ne sont pas comparables tels quels — l’associer à gmeow:skillProficiencyScale) et à éviter de créer des sous-classes par niveau ; les niveaux sont des individus gmeow:ProficiencyLevel (Principe 9). Fonctionnelle, donc un niveau par relateur — un niveau différent est une maîtrise différente."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the bearing agent (gmeow:skillProficiencyAgent) or the attained level (gmeow:skillProficiencyLevel); and avoid binding two skills — it is functional, so a second skill is a second proficiency relator."
+msgstr "À éviter pour l’agent porteur (gmeow:skillProficiencyAgent) ou le niveau atteint (gmeow:skillProficiencyLevel) ; et à éviter de lier deux compétences — elle est fonctionnelle, de sorte qu’une seconde compétence est un second relateur de maîtrise."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyScale|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for the attained level itself (gmeow:skillProficiencyLevel) and avoid comparing levels across scales without an explicit alignment; and avoid two scales on one relator — it is functional."
+msgstr "À éviter pour le niveau atteint lui-même (gmeow:skillProficiencyLevel) et à éviter de comparer des niveaux entre échelles sans alignement explicite ; et à éviter deux échelles sur un même relateur — elle est fonctionnelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Credential|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the credential, name its gmeow:credentialIssuer and gmeow:credentialFor, link the holder with gmeow:holdsCredential, and route verification through a gmeow:Attestation rather than re-modelling the signature here (Principle 4)."
+msgstr "Créer le titre, nommer son gmeow:credentialIssuer et son gmeow:credentialFor, relier le détenteur par gmeow:holdsCredential, et faire passer la vérification par une gmeow:Attestation plutôt que de remodéliser la signature ici (Principe 4)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Skill|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the skill, align it to esco:Skill by reference where one exists, and link agents through gmeow:hasSkill for the flat case or gmeow:SkillProficiency when level, scale, or temporal scope matters."
+msgstr "Créer la compétence, l’aligner sur esco:Skill par référence lorsqu’il en existe une, et relier les agents par gmeow:hasSkill pour le cas plat ou par gmeow:SkillProficiency lorsque le niveau, l’échelle ou la portée temporelle comptent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiency|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one relator per (agent, skill), bind the functional roles gmeow:skillProficiencyAgent / gmeow:skillProficiencyOf / gmeow:skillProficiencyLevel / gmeow:skillProficiencyScale and the temporal gmeow:skillProficiencyInterval; carry an avowed-versus-attributed distinction through the statement layer's gmeow:accordingTo, and route any endorsement through a gmeow:Attestation over the relator."
+msgstr "Créer un relateur par couple (agent, compétence), lier les rôles fonctionnels gmeow:skillProficiencyAgent / gmeow:skillProficiencyOf / gmeow:skillProficiencyLevel / gmeow:skillProficiencyScale et le gmeow:skillProficiencyInterval temporel ; porter la distinction entre auto-déclaré et attribué par le gmeow:accordingTo de la couche des énoncés, et faire passer toute approbation par une gmeow:Attestation portant sur le relateur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialFor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the credential at one or more gmeow:Skill or gmeow:Occupation targets; it is non-functional, so a credential certifying several skills lists them all, and the derived SHACL shape enforces the union range."
+msgstr "Faire pointer le titre vers une ou plusieurs cibles gmeow:Skill ou gmeow:Occupation ; elle est non fonctionnelle, de sorte qu’un titre certifiant plusieurs compétences les énumère toutes, et la forme SHACL dérivée impose le codomaine union."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialIssuer|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the credential at one issuing gmeow:Organization; model a jointly-awarded qualification as separate credentials per issuer rather than asserting several issuers on one."
+msgstr "Faire pointer le titre vers une seule gmeow:Organization émettrice ; modéliser une qualification décernée conjointement comme des titres distincts par émetteur plutôt que d’affirmer plusieurs émetteurs sur un seul."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the person → occupation triple; record temporal scope with statement-layer gmeow:validFrom/validUntil where the occupation has start and end, and attach external classification codes through gmeow:occupationClassification on the occupation itself."
+msgstr "Affirmer le triplet personne → profession ; consigner la portée temporelle par gmeow:validFrom/validUntil de la couche des énoncés lorsque la profession a un début et une fin, et attacher les codes de classification externes par gmeow:occupationClassification sur la profession elle-même."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSkill|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the flat triple agent → skill; when level, scale, interval, or a contested standpoint appears, mint a gmeow:SkillProficiency for the same (agent, skill). Do not expect generic consumers to read gmeow:knowsAbout from a skill — that link is defeasible evidence (logic:skillEvidenceForKnowsAbout), not a subproperty entailment; record a logic:CognitiveAssessment on the declarative-familiarity dimension when knowing-about should hold."
+msgstr "Affirmer le triplet plat agent → compétence ; lorsqu’apparaissent un niveau, une échelle, un intervalle ou un point de vue contesté, créer une gmeow:SkillProficiency pour le même couple (agent, compétence). Ne pas attendre des consommateurs génériques qu’ils lisent gmeow:knowsAbout à partir d’une compétence — ce lien est une preuve réfutable (logic:skillEvidenceForKnowsAbout), non une implication de sous-propriété ; consigner une logic:CognitiveAssessment sur la dimension de familiarité déclarative lorsque la connaissance doit valoir."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsCredential|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the agent → credential triple; many-to-many is allowed (shared licenses, group certifications), and a signed gmeow:Attestation carries whether the holding is verified rather than this property asserting it."
+msgstr "Affirmer le triplet agent → titre ; la relation plusieurs-à-plusieurs est permise (licences partagées, certifications de groupe), et c’est une gmeow:Attestation signée qui indique si la détention est vérifiée, non cette propriété."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupationClassification|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the bare code string per scheme on the occupation; let the solver layer map each literal to its classification scheme rather than over-typing the value here (Principle 12)."
+msgstr "Indiquer la chaîne de code brute par schéma sur la profession ; laisser la couche du solveur faire correspondre chaque littéral à son schéma de classification plutôt que de surtyper la valeur ici (Principe 12)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyAgent|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Bind the bearer agent on the relator; for an avowed claim the agent and the gmeow:accordingTo standpoint coincide, while an attributed claim keeps the asserting standpoint distinct so avowed and attributed levels coexist (Principle 9)."
+msgstr "Lier l’agent porteur sur le relateur ; pour une affirmation auto-déclarée, l’agent et le point de vue gmeow:accordingTo coïncident, tandis qu’une affirmation attribuée garde distinct le point de vue de l’auteur, afin que les niveaux auto-déclarés et attribués coexistent (Principe 9)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyInterval|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the relator at a gmeow:TimeInterval covering the span the level held; model a rise from competent to expert as successive gmeow:SkillProficiency relators, each with its own interval, rather than mutating one."
+msgstr "Faire pointer le relateur vers un gmeow:TimeInterval couvrant la période pendant laquelle le niveau a été détenu ; modéliser une progression de compétent à expert comme des relateurs gmeow:SkillProficiency successifs, chacun avec son propre intervalle, plutôt que d’en modifier un seul."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyLevel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference one seeded gmeow:ProficiencyLevel individual and always pair it with the gmeow:skillProficiencyScale it sits on; record contested levels as separate standpoint-indexed gmeow:SkillProficiency relators rather than overwriting one."
+msgstr "Référencer un individu gmeow:ProficiencyLevel prévu et toujours l’associer au gmeow:skillProficiencyScale dont il relève ; consigner les niveaux contestés comme des relateurs gmeow:SkillProficiency distincts indexés par point de vue plutôt que d’en écraser un."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the relator at one gmeow:Skill; mint a separate gmeow:SkillProficiency per skill so an agent's per-skill levels each carry their own scale, interval, and standpoint."
+msgstr "Faire pointer le relateur vers une seule gmeow:Skill ; créer une gmeow:SkillProficiency distincte par compétence afin que les niveaux d’un agent pour chaque compétence portent chacun leur propre échelle, intervalle et point de vue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyScale|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference one gmeow:ProficiencyScale individual and keep the level (gmeow:skillProficiencyLevel) consistent with it; for a self-reported versus assessed contrast, mint distinct standpoint-indexed relators each naming their own scale."
+msgstr "Référencer un individu gmeow:ProficiencyScale et garder le niveau (gmeow:skillProficiencyLevel) cohérent avec lui ; pour un contraste entre auto-déclaré et évalué, créer des relateurs distincts indexés par point de vue, chacun nommant sa propre échelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Credential|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rnLicense a gmeow:Credential ; gmeow:credentialIssuer ex:nursingBoard ; gmeow:credentialFor ex:nursing ."
+msgstr "ex:rnLicense a gmeow:Credential ; gmeow:credentialIssuer ex:nursingBoard ; gmeow:credentialFor ex:nursing ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Skill|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:welding a gmeow:Skill ; rdfs:label \"arc welding\"@en ."
+msgstr "ex:welding a gmeow:Skill ; rdfs:label \"soudage à l’arc\"@fr ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SkillProficiency|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceWeldingProf a gmeow:SkillProficiency ; gmeow:skillProficiencyAgent ex:alice ; gmeow:skillProficiencyOf ex:welding ; gmeow:skillProficiencyLevel gmeow:dreyfusExpert ."
+msgstr "ex:aliceWeldingProf a gmeow:SkillProficiency ; gmeow:skillProficiencyAgent ex:alice ; gmeow:skillProficiencyOf ex:welding ; gmeow:skillProficiencyLevel gmeow:dreyfusExpert ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialFor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rnLicense gmeow:credentialFor ex:nursing ."
+msgstr "ex:rnLicense gmeow:credentialFor ex:nursing ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/credentialIssuer|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rnLicense gmeow:credentialIssuer ex:nursingBoard ."
+msgstr "ex:rnLicense gmeow:credentialIssuer ex:nursingBoard ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasOccupation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:alice gmeow:hasOccupation ex:nurse ."
+msgstr "ex:alice gmeow:hasOccupation ex:nurse ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasSkill|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:alice gmeow:hasSkill ex:welding ."
+msgstr "ex:alice gmeow:hasSkill ex:welding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/holdsCredential|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:alice gmeow:holdsCredential ex:rnLicense ."
+msgstr "ex:alice gmeow:holdsCredential ex:rnLicense ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/occupationClassification|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:nurse gmeow:occupationClassification \"29-1141\" ."
+msgstr "ex:nurse gmeow:occupationClassification \"29-1141\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyAgent|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceWeldingProf gmeow:skillProficiencyAgent ex:alice ."
+msgstr "ex:aliceWeldingProf gmeow:skillProficiencyAgent ex:alice ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyInterval|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceWeldingProf gmeow:skillProficiencyInterval ex:apprenticeshipYears ."
+msgstr "ex:aliceWeldingProf gmeow:skillProficiencyInterval ex:apprenticeshipYears ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyLevel|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceWeldingProf gmeow:skillProficiencyLevel gmeow:dreyfusExpert ."
+msgstr "ex:aliceWeldingProf gmeow:skillProficiencyLevel gmeow:dreyfusExpert ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceWeldingProf gmeow:skillProficiencyOf ex:welding ."
+msgstr "ex:aliceWeldingProf gmeow:skillProficiencyOf ex:welding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/skillProficiencyScale|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceWeldingProf gmeow:skillProficiencyScale gmeow:scaleDreyfus ."
+msgstr "ex:aliceWeldingProf gmeow:skillProficiencyScale gmeow:scaleDreyfus ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/expertise|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "expertise"
+msgstr "expertise"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/expertise|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The expertise slice of the GMEOW ontology (core tier): GMEOW Expertise Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « expertise » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Expertise. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."

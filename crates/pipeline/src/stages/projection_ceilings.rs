@@ -60,9 +60,7 @@ const CEILINGS_LOSS_TARGET: &str = "projection-ceiling:ceilings";
 const VOCABULARIES_LOSS_TARGET: &str = "projection-ceiling:vocabularies";
 
 /// The local name of a `gmeow:` IRI (the part after the last `/` or `#`).
-fn local(iri: &str) -> &str {
-    iri.rsplit(['/', '#']).next().unwrap_or(iri)
-}
+use gmeow_ns::local_name as local;
 
 /// Render the per-(slice, vocabulary) ceiling TSV: the `gmeow:ProjectionCeilingCommitment`
 /// set projected to `<slice-iri>\t<vocab-prefix>\t<count>` rows, sorted by

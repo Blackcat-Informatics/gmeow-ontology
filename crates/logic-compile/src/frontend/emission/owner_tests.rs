@@ -1,6 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 // SPDX-License-Identifier: AGPL-3.0-only
 
+use std::collections::BTreeSet;
+
+use crate::frontend::SourceCarrier::{Annotation, Statement};
+
 use super::tests::{node, prepared};
 use super::*;
 
@@ -23,6 +27,180 @@ fn index(owner: &OwnerLowering) -> usize {
         panic!("owner did not emit: {owner:?}")
     };
     index
+}
+
+/// Authored integrity owners bind the reused formula reads without annexing other source facts.
+#[test]
+fn authored_constraint_owner_retains_exact_integrity_carriers() {
+    let data = purrdf::parse_dataset(
+        br#"
+        @prefix ex: <https://example.org/> .
+        @prefix logic: <https://blackcatinformatics.ca/logic/> .
+        ex:law a logic:Constraint ; logic:integrity ex:root ; ex:noise ex:elsewhere .
+        ex:root a logic:Formula ;
+            logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "record" ],
+                [ logic:termIndex 1 ; logic:termVariable "revision" ] ;
+            logic:forall [ a logic:Formula ;
+                logic:antecedent [ a logic:Formula ; logic:relation ex:source ;
+                    logic:argument [ logic:termIndex 0 ; logic:termVariable "record" ],
+                        [ logic:termIndex 1 ; logic:termVariable "revision" ] ] ;
+                logic:consequent [ a logic:Formula ;
+                    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "digest" ] ;
+                    logic:exists ex:witness ] ] .
+        ex:witness a logic:Formula ; logic:relation ex:contentDigest ;
+            logic:argument [ logic:termIndex 0 ; logic:termVariable "revision" ],
+                [ logic:termIndex 1 ; logic:termVariable "digest" ] ;
+            ex:noise ex:elsewhere .
+        ex:otherGraph { ex:witness logic:relation ex:otherDigest . }
+        "#,
+        "application/trig",
+        None,
+    )
+    .expect("parse a source-scoped existential integrity law");
+    let mut builder = purrdf::RdfDatasetBuilder::new();
+    for quad in data.owned_quads() {
+        builder
+            .push_owned_quad(&quad)
+            .expect("copy the source quad");
+    }
+    let witness = builder.intern_iri("https://example.org/witness").unwrap();
+    let relation = builder
+        .intern_iri("https://blackcatinformatics.ca/logic/relation")
+        .unwrap();
+    let digest = builder
+        .intern_iri("https://example.org/contentDigest")
+        .unwrap();
+    builder.push_annotation(witness, relation, digest).unwrap();
+    let source = PreparedLogicSource::new(&builder.freeze().unwrap()).unwrap();
+    let compiled = source.compile_with_sources(None).unwrap();
+    let law = owner(&compiled, "law", OwnerFamily::Constraint);
+    assert_eq!(
+        compiled.program().constraints[index(law)].iri,
+        "https://example.org/law"
+    );
+
+    let dataset = compiled.source().dataset();
+    let has = |subject, predicate, object, carrier| {
+        law.record_support.iter().any(|binding| {
+            let quad = binding.canonical;
+            binding.carrier == carrier
+                && matches!(dataset.resolve(quad.s), purrdf::TermRef::Iri(iri) if iri == subject)
+                && matches!(dataset.resolve(quad.p), purrdf::TermRef::Iri(iri) if iri == predicate)
+                && matches!(dataset.resolve(quad.o), purrdf::TermRef::Iri(iri) if iri == object)
+        })
+    };
+    assert!(has(
+        "https://example.org/law",
+        "https://blackcatinformatics.ca/logic/integrity",
+        "https://example.org/root",
+        Statement,
+    ));
+    for carrier in [Statement, Annotation] {
+        assert!(has(
+            "https://example.org/witness",
+            "https://blackcatinformatics.ca/logic/relation",
+            "https://example.org/contentDigest",
+            carrier,
+        ));
+    }
+    assert!(law.record_support.iter().all(|binding| {
+        binding.canonical.g.is_none()
+            && !matches!(
+                dataset.resolve(binding.canonical.p),
+                purrdf::TermRef::Iri("https://example.org/noise")
+            )
+    }));
+}
+
+/// The compact constraint binds its selected source rows and refuses ambiguous fields.
+#[test]
+fn forbidden_pattern_owner_preserves_physical_field_support() {
+    let data = purrdf::parse_dataset(
+        br#"
+        @prefix ex: <https://example.org/> .
+        @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+        @prefix logic: <https://blackcatinformatics.ca/logic/> .
+        ex:ban a logic:ForbiddenPatternConstraint ; logic:onClass ex:C ;
+            logic:forbiddenPredicate ex:p ; logic:forbiddenValue ex:v ; logic:formalizes ex:C ;
+            logic:message "Forbidden value" ; logic:severity "Violation" ;
+            gmeow:enforcesFailureClass ex:ForbiddenValue .
+        ex:otherGraph { ex:ban logic:forbiddenPredicate ex:unselected . }
+        ex:ambiguous a logic:ForbiddenPatternConstraint ; logic:onClass gmeow:TestClass ;
+            logic:forbiddenPredicate ex:p, ex:q ; logic:forbiddenValue 0 ;
+            logic:formalizes gmeow:TestClass .
+        "#,
+        "application/trig",
+        None,
+    )
+    .expect("parse the selected and unselected source rows");
+    let mut builder = purrdf::RdfDatasetBuilder::new();
+    for quad in data.owned_quads() {
+        builder
+            .push_owned_quad(&quad)
+            .expect("copy the source quad");
+    }
+    let ban = builder.intern_iri("https://example.org/ban").unwrap();
+    let on_class = builder
+        .intern_iri("https://blackcatinformatics.ca/logic/onClass")
+        .unwrap();
+    let class = builder.intern_iri("https://example.org/C").unwrap();
+    builder.push_annotation(ban, on_class, class).unwrap();
+    let source = PreparedLogicSource::new(&builder.freeze().unwrap()).unwrap();
+    let compiled = source.compile_with_sources(None).unwrap();
+
+    let valid = owner(&compiled, "ban", OwnerFamily::Constraint);
+    assert_eq!(
+        compiled.program().constraints[index(valid)].iri,
+        "https://example.org/ban"
+    );
+    let dataset = compiled.source().dataset();
+    let recorded: BTreeSet<_> = valid
+        .record_support
+        .iter()
+        .map(|binding| {
+            assert_eq!(binding.canonical.g, None);
+            let purrdf::TermRef::Iri(predicate) = dataset.resolve(binding.canonical.p) else {
+                panic!("recorded field must have an IRI predicate");
+            };
+            (predicate, binding.carrier)
+        })
+        .collect();
+    assert_eq!(
+        recorded,
+        BTreeSet::from([
+            ("http://www.w3.org/1999/02/22-rdf-syntax-ns#type", Statement),
+            ("https://blackcatinformatics.ca/logic/onClass", Annotation),
+            ("https://blackcatinformatics.ca/logic/onClass", Statement),
+            (
+                "https://blackcatinformatics.ca/logic/forbiddenPredicate",
+                Statement
+            ),
+            (
+                "https://blackcatinformatics.ca/logic/forbiddenValue",
+                Statement
+            ),
+            ("https://blackcatinformatics.ca/logic/formalizes", Statement),
+            ("https://blackcatinformatics.ca/logic/message", Statement),
+            ("https://blackcatinformatics.ca/logic/severity", Statement),
+            (
+                "https://blackcatinformatics.ca/gmeow/enforcesFailureClass",
+                Statement
+            ),
+        ])
+    );
+    let ambiguous = owner(&compiled, "ambiguous", OwnerFamily::Constraint);
+    assert_eq!(ambiguous.disposition, OwnerDisposition::Rejected);
+    assert!(ambiguous.diagnostics.iter().any(|&index| {
+        compiled.diagnostics()[index]
+            .message
+            .contains("multiple distinct logic:forbiddenPredicate values")
+    }));
+    assert!(
+        crate::frontend::derive_validation_shapes(dataset)
+            .expect("derive Core shapes from the same source")
+            .is_empty(),
+        "an ambiguous predicate cannot turn into a literal-pinned Core shape"
+    );
 }
 
 #[test]
@@ -163,10 +341,15 @@ fn rejected_owners_bind_their_own_or_shared_original_diagnostics() {
     );
 }
 
+/// Protects diagnostic ownership when a contract declares incompatible facets.
 #[test]
 fn emitted_unsupported_contract_keeps_its_admission_error() {
     let source = prepared(
-        "ex:contract a logic:ReasoningContract ; logic:uncertaintyMeasure logic:ProbabilisticMeasure .",
+        r#"
+        ex:contract a logic:ReasoningContract ;
+            logic:modelSemantics logic:StableModelSemantics ;
+            logic:uncertaintyMeasure logic:ProbabilisticMeasure .
+        "#,
     );
     let compiled = source.compile_with_sources(None).unwrap();
     let contract = owner(&compiled, "contract", OwnerFamily::Contract);
@@ -182,6 +365,8 @@ fn emitted_unsupported_contract_keeps_its_admission_error() {
     );
 }
 
+/// PROTECTS: successful shared correspondence reads retain exact physical fields
+/// and memoized recovery syntax without owning other graphs, types or leg records.
 #[test]
 fn native_correspondence_owners_and_shared_leg_use_only_selected_graph_fields() {
     let mut builder = purrdf::RdfDatasetBuilder::new();
@@ -227,6 +412,28 @@ fn native_correspondence_owners_and_shared_leg_use_only_selected_graph_fields() 
         .unwrap();
     let step = builder.intern_iri("https://example.org/p").unwrap();
     builder.push_annotation(leg, path, step).unwrap();
+    let recovery = purrdf::parse_dataset(
+        br#"
+        @prefix ex: <https://example.org/> .
+        @prefix logic: <https://blackcatinformatics.ca/logic/> .
+        ex:first logic:recoveryCase ex:firstCase .
+        ex:second logic:recoveryCase ex:secondCase .
+        ex:first a ex:DomainType . ex:second a ex:DomainType .
+        ex:firstCase a logic:RecoveryCase ; logic:recoveryTransform ex:formula .
+        ex:secondCase a logic:RecoveryCase ; logic:recoveryTransform ex:formula .
+        ex:formula a logic:Formula ; logic:relation ex:p ; logic:argument ex:aTerm, ex:bTerm .
+        ex:aTerm logic:termIndex 0 ; logic:termIri ex:a .
+        ex:bTerm logic:termIndex 1 ; logic:termIri ex:b .
+    "#,
+        "text/turtle",
+        None,
+    )
+    .expect("the shared recovery fixture is valid Turtle");
+    for quad in recovery.owned_quads() {
+        builder
+            .push_owned_quad(&quad)
+            .expect("a parsed recovery statement enters the same native builder");
+    }
     let source = PreparedLogicSource::new(&builder.freeze().unwrap()).unwrap();
     let compiled = source.compile_with_sources(None).unwrap();
     assert!(
@@ -251,6 +458,40 @@ fn native_correspondence_owners_and_shared_leg_use_only_selected_graph_fields() 
             .iri,
             format!("https://example.org/{name}")
         );
+        let support = &owner(&compiled, name, OwnerFamily::Correspondence).record_support;
+        let dataset = compiled.source().dataset();
+        assert!(
+            support.iter().all(|binding| binding.canonical.g.is_none()
+                && !matches!(
+                    dataset.resolve(binding.canonical.o),
+                    purrdf::TermRef::Iri("https://example.org/DomainType")
+                )
+                && !matches!(
+                    dataset.resolve(binding.canonical.s),
+                    purrdf::TermRef::Iri("https://example.org/sharedLeg")
+                )),
+            "record support neither imports another graph nor owns referenced leg descriptions or unrelated types"
+        );
+        assert!(
+            support.iter().any(|binding| matches!(
+                dataset.resolve(binding.canonical.p),
+                purrdf::TermRef::Iri("https://blackcatinformatics.ca/logic/relation")
+            )),
+            "both shared recovery owners retain actual consumed syntax, including memo hits"
+        );
+        for carrier in [
+            crate::frontend::SourceCarrier::Statement,
+            crate::frontend::SourceCarrier::Annotation,
+        ] {
+            assert!(
+                support.iter().any(|binding| binding.carrier == carrier
+                    && matches!(
+                        dataset.resolve(binding.canonical.p),
+                        purrdf::TermRef::Iri("https://blackcatinformatics.ca/logic/morphismKind")
+                    )),
+                "one semantic scalar preserves both physical source bindings"
+            );
+        }
     }
 }
 

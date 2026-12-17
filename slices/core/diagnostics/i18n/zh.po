@@ -272,3 +272,19 @@ msgstr "ex:ruleRelatorMediation gmeow:ruleCode \"discipline/relator-mediation\" 
 msgctxt "https://blackcatinformatics.ca/gmeow/findingTool|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:f1 gmeow:findingTool \"shacl\" ."
 msgstr "ex:f1 gmeow:findingTool \"shacl\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/diagnostics|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "diagnostics"
+msgstr "诊断"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/diagnostics|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Diagnostics Module"
+msgstr "GMEOW 诊断模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/diagnostics|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The diagnostics slice of the GMEOW ontology (core tier): GMEOW Diagnostics Module — gmeow:Finding as a specialization of gmeow:Observation, the universal claim construct, so a validation/lint/reasoning diagnostic is a reified observation ABOUT an RDF statement. The diagnostic tool is the gmeow:vantage, the offending statement (located by GTS wire coordinates) is the gmeow:observedFeature, and the verdict is a gmeow:DiagnosticSeverity gmeow:observationResult. This is the gmeow: RDF projection of the Rust-owned Finding/Report engine model: SARIF/JSON/HTML/CLI and this RDF named graph are all projections of one canonical report (Principle 4). Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 diagnostics 切片（核心层）：GMEOW 诊断模块——gmeow:Finding 是 gmeow:Observation（通用主张结构）的特化，因此验证、lint 或推理诊断是一个关于 RDF 语句的具体化观察。诊断工具即 gmeow:vantage，有问题的语句（由 GTS 线坐标定位）即 gmeow:observedFeature，判定则是 gmeow:observationResult 中的 gmeow:DiagnosticSeverity。这是 Rust 实现的 Finding/Report 引擎模型在 gmeow: 中的 RDF 投影：SARIF、JSON、HTML、CLI 以及这一 RDF 命名图都是同一份规范报告的投影（原则 4）。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/diagnostics|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Diagnostics Module — gmeow:Finding as a specialization of gmeow:Observation: a validation, lint, or reasoning diagnostic modelled as a reified observation about an RDF statement, with the tool as gmeow:vantage, the offending statement (located by GTS wire coordinates) as gmeow:observedFeature, and a gmeow:DiagnosticSeverity verdict as gmeow:observationResult. The gmeow: RDF projection of the Rust-owned Finding/Report engine model."
+msgstr "GMEOW 诊断模块——gmeow:Finding 是 gmeow:Observation 的特化：验证、lint 或推理诊断被建模为关于 RDF 语句的具体化观察，工具为 gmeow:vantage，有问题的语句（由 GTS 线坐标定位）为 gmeow:observedFeature，gmeow:DiagnosticSeverity 判定位于 gmeow:observationResult。这是 Rust 实现的 Finding/Report 引擎模型的 gmeow: RDF 投影。"

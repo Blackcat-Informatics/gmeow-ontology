@@ -2779,3 +2779,115 @@ msgstr "将 timeJoinBasis 设为此值，并保留带时间记录、双方所提
 msgctxt "https://blackcatinformatics.ca/gmeow/timeJoinPacket|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:join gmeow:timeJoinBasis gmeow:timeJoinPacket ."
 msgstr "ex:join gmeow:timeJoinBasis gmeow:timeJoinPacket ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "awaiting habit day part"
+msgstr "等待习惯日段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an open-item reading that is waiting for a habit figure to the day part of the figure it is waiting for."
+msgstr "将等待习惯数值的开放项读数与其所等待数值的日段相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Set only while the figure does not yet exist. It is asserted together with awaitingHabitActivity, and the pair names the one figure the reading waits for."
+msgstr "仅在数值尚不存在时设置。它与 awaitingHabitActivity 一同断言，二者共同指明读数所等待的唯一数值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|http://www.w3.org/2004/02/skos/core#example"
+msgid "An open-item reading written before the habit figure for the morning day part and a drafting activity exists states both awaiting properties, naming that day part and that activity."
+msgstr "在早间日段与起草活动的习惯数值存在之前写入的开放项读数，陈述这两个等待属性，分别指明该日段与该活动。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to let a consumer select the readings waiting for one day part’s habit figure by exact IRI."
+msgstr "用于让消费者按精确 IRI 选择等待某一日段习惯数值的读数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it for a reading whose figure already exists, or without the matching awaitingHabitActivity value."
+msgstr "避免为数值已存在的读数断言它，或在缺少对应 awaitingHabitActivity 值时断言它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitDayPart|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the day part’s IRI as the object, together with awaitingHabitActivity on the same reading."
+msgstr "以日段的 IRI 作为宾语，并与同一读数上的 awaitingHabitActivity 一同断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "awaiting habit activity"
+msgstr "等待习惯活动"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an open-item reading that is waiting for a habit figure to the activity whose figure it is waiting for."
+msgstr "将等待习惯数值的开放项读数与其所等待数值的活动相关联。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Set only while the figure does not yet exist. It is asserted together with awaitingHabitDayPart, and the pair names the one figure the reading waits for."
+msgstr "仅在数值尚不存在时设置。它与 awaitingHabitDayPart 一同断言，二者共同指明读数所等待的唯一数值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|http://www.w3.org/2004/02/skos/core#example"
+msgid "An open-item reading written before the habit figure for the morning day part and a drafting activity exists states the drafting activity here."
+msgstr "在早间日段与起草活动的习惯数值存在之前写入的开放项读数，在此陈述起草活动。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to let a consumer select the readings waiting for one activity’s habit figure by exact IRI."
+msgstr "用于让消费者按精确 IRI 选择等待某一活动习惯数值的读数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting it for a reading whose figure already exists, or without the matching awaitingHabitDayPart value."
+msgstr "避免为数值已存在的读数断言它，或在缺少对应 awaitingHabitDayPart 值时断言它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/awaitingHabitActivity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the activity’s IRI as the object, together with awaitingHabitDayPart on the same reading."
+msgstr "以活动的 IRI 作为宾语，并与同一读数上的 awaitingHabitDayPart 一同断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "open item evidence"
+msgstr "开放项证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an open-item reading to the habit figure that the reading rests on, so the basis of the reading is recoverable from the reading alone."
+msgstr "将一条开放项读数与其所依据的习惯数值相关联，使读数的依据仅凭该读数即可追溯。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A reading that used no habit figure has no value for this property. The property names the figure only; the window the figure covers is stated by openItemEvidenceWindow."
+msgstr "未使用任何习惯数值的读数对此属性没有取值。该属性仅指明数值本身；数值所覆盖的窗口由 openItemEvidenceWindow 陈述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidence|http://www.w3.org/2004/02/skos/core#example"
+msgid "An open-item reading that rests on the habit figure for one day part and one activity states that figure here, and its window size with openItemEvidenceWindow."
+msgstr "依据某一日段与某一活动的习惯数值的开放项读数，在此陈述该数值，并以 openItemEvidenceWindow 陈述其窗口大小。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which measured habit figure an open-item reading rested on."
+msgstr "用于记录开放项读数所依据的已测习惯数值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recording a figure the reading did not use, or the figure belonging to another reading."
+msgstr "避免记录读数未使用的数值，或属于另一读数的数值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give the habit figure’s IRI as the object, and assert openItemEvidenceWindow on the same reading so the window is recoverable with the figure."
+msgstr "以习惯数值的 IRI 作为宾语，并在同一读数上断言 openItemEvidenceWindow，使窗口可随数值一并追溯。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidenceWindow|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "open item evidence window"
+msgstr "开放项证据窗口"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidenceWindow|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States the window size of the habit figure that an open-item reading used, as the number of recent situations the figure’s measurement covers."
+msgstr "陈述开放项读数所使用的习惯数值的窗口大小，即该数值的测量所覆盖的近期情境数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidenceWindow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The window is a fact about the figure the reading used, not a setting of a rule. It has the kind of quantity that habitWindow states for a rule, and it is asserted only together with openItemEvidence."
+msgstr "窗口是关于读数所用数值的事实，而非规则的设置。它的量的性质与 habitWindow 为规则所陈述的相同，并且只与 openItemEvidence 一同断言。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidenceWindow|http://www.w3.org/2004/02/skos/core#example"
+msgid "An open-item reading that rests on a figure measured over the last twenty recent situations states a window quantity of twenty."
+msgstr "依据过去二十个近期情境上测得的数值的开放项读数，陈述窗口量为二十。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidenceWindow|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the window size of the habit figure an open-item reading rested on."
+msgstr "用于记录开放项读数所依据的习惯数值的窗口大小。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidenceWindow|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid stating a window for a reading that used no habit figure, or stating the window a rule configured rather than the one the figure measured."
+msgstr "避免为未使用习惯数值的读数陈述窗口，或陈述规则所配置而非数值所测得的窗口。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/openItemEvidenceWindow|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert a math:Quantity as the object, with the value the figure’s measurement covered, and assert it together with openItemEvidence on the same reading."
+msgstr "以 math:Quantity 作为宾语，取数值测量所覆盖的值，并与 openItemEvidence 一同断言于同一读数上。"

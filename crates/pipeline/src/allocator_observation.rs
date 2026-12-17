@@ -1,20 +1,35 @@
 // SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! Explicitly selected, process-wide libc allocator observations for producer diagnosis,
-//! and the allocator totals every per-stage memory record carries ([`allocator_totals`]).
+//! The producer allocator: its type, the totals every per-stage memory record carries
+//! ([`allocator_totals`]), its purge of free pages ([`purge_free_pages`]), and the
+//! explicitly selected statistics observations used for producer diagnosis.
 //!
-//! The `glibc` profile records native, all-arena `malloc_info` XML. It does not
-//! measure Rust ownership or RSS, and concurrent allocations mean the report is
-//! not an atomic process snapshot. Collection allocates a diagnostic thread
-//! stack, a native stream, and XML buffers, and can contend for allocator and IO
-//! locks. Observed bytes never enter products or cache identities.
+//! The producer binary installs [`ProducerAllocator`], a jemalloc, as its global
+//! allocator. glibc's per-thread arenas kept freed pages resident across a long run of
+//! stages, so the resident size ran far above the live data; jemalloc decays freed pages
+//! back to the system on a background thread and purges them on request. A binary that
+//! does not install it reports no totals and purges nothing: the figures are read from
+//! the allocator only when it is the one serving this process, never from an idle copy.
+//!
+//! The `jemalloc` profile records the allocator's own JSON statistics. It does not
+//! measure Rust ownership or RSS, and concurrent allocations mean the report is not an
+//! atomic process snapshot. Collection allocates a diagnostic thread stack and a text
+//! buffer, and can contend for allocator and IO locks. Observed bytes never enter
+//! products or cache identities.
 
 use std::fmt;
 use std::io::{self, Write};
+use std::sync::OnceLock;
 use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+
+/// The global allocator of the producer binary. The binary declares
+/// `#[global_allocator] static` of this type and enables background purging through its
+/// malloc configuration.
+#[cfg(all(target_os = "linux", target_env = "gnu"))]
+pub use tikv_jemallocator::Jemalloc as ProducerAllocator;
 
 const PROFILE_ENV: &str = "GMEOW_ALLOCATOR_OBSERVATIONS";
 const INTERVAL: Duration = Duration::from_secs(30);
@@ -28,7 +43,7 @@ pub struct AllocatorObserver {
 }
 
 impl AllocatorObserver {
-    /// Start only when `GMEOW_ALLOCATOR_OBSERVATIONS=glibc` is selected.
+    /// Start only when `GMEOW_ALLOCATOR_OBSERVATIONS=jemalloc` is selected.
     ///
     /// An absent variable leaves the ordinary CLI path unchanged. Unknown
     /// profiles, unsupported targets, and failed baseline observations are errors.
@@ -38,11 +53,11 @@ impl AllocatorObserver {
     pub fn start_from_env() -> io::Result<Option<Self>> {
         match std::env::var(PROFILE_ENV) {
             Err(std::env::VarError::NotPresent) => return Ok(None),
-            Ok(profile) if profile == "glibc" => {}
+            Ok(profile) if profile == "jemalloc" => {}
             profile => {
                 return Err(io::Error::new(
                     io::ErrorKind::InvalidInput,
-                    format!("{PROFILE_ENV} requires the profile glibc; received {profile:?}"),
+                    format!("{PROFILE_ENV} requires the profile jemalloc; received {profile:?}"),
                 ));
             }
         }
@@ -148,20 +163,20 @@ fn observe(phase: &str, started: Instant) -> io::Result<()> {
         .duration_since(UNIX_EPOCH)
         .map_err(io::Error::other)?
         .as_millis();
-    let xml = capture_glibc()?;
+    let report = capture_jemalloc()?;
     let mut stderr = io::stderr().lock();
     let result = (|| {
         writeln!(
             stderr,
-            "allocator-observation start profile=glibc pid={} phase={phase} unix_ms={unix_ms} elapsed_ms={} bytes={}",
+            "allocator-observation start profile=jemalloc pid={} phase={phase} unix_ms={unix_ms} elapsed_ms={} bytes={}",
             std::process::id(),
             started.elapsed().as_millis(),
-            xml.len(),
+            report.len(),
         )?;
-        stderr.write_all(&xml)?;
+        stderr.write_all(&report)?;
         writeln!(
             stderr,
-            "\nallocator-observation end profile=glibc pid={} phase={phase}",
+            "\nallocator-observation end profile=jemalloc pid={} phase={phase}",
             std::process::id(),
         )?;
         stderr.flush()
@@ -169,98 +184,113 @@ fn observe(phase: &str, started: Instant) -> io::Result<()> {
     result.map_err(|error| context("write allocator observation to stderr", error))
 }
 
-/// GNU documents `malloc_info` as MT-Safe and covering all arenas. It reports each
-/// arena on its own, with the sizes of its free chunks, which the process totals
-/// [`allocator_totals`] reads from `mallinfo2` do not. Preserve its versioned XML
-/// without assuming a fixed schema or deriving figures from it.
+/// The allocator's versioned JSON statistics, all arenas, preserved without assuming a
+/// fixed schema or deriving figures from them.
 #[cfg(all(target_os = "linux", target_env = "gnu"))]
-fn capture_glibc() -> io::Result<Vec<u8>> {
-    use std::io::{Read, Seek, SeekFrom};
-    use std::os::fd::{AsRawFd, IntoRawFd};
-
-    let mut file = tempfile::tempfile()
-        .map_err(|error| context("create allocator observation temporary file", error))?;
-    let duplicate = file
-        .try_clone()
-        .map_err(|error| context("clone allocator observation descriptor", error))?;
-    // SAFETY: the live duplicate is writable and uniquely owned here. `fdopen`
-    // does not duplicate it. Failure leaves its ownership with Rust; success
-    // transfers ownership below, before any other operation uses the stream.
-    let stream = unsafe { libc::fdopen(duplicate.as_raw_fd(), c"w".as_ptr()) };
-    if stream.is_null() {
-        return Err(context(
-            "fdopen allocator observation",
-            io::Error::last_os_error(),
+fn capture_jemalloc() -> io::Result<Vec<u8>> {
+    if !producer_allocator_installed() {
+        return Err(io::Error::new(
+            io::ErrorKind::Unsupported,
+            "the jemalloc observation profile requires the producer allocator to be installed",
         ));
     }
-    let _transferred_descriptor = duplicate.into_raw_fd();
-    // SAFETY: the stream owns the duplicate until the exactly one fclose below.
-    // No Rust IO accesses the shared file offset in this interval. glibc declares
-    // malloc_info MT-Safe; options=0 is its required argument. These calls and
-    // errno captures cannot unwind, so every opened stream reaches fclose even
-    // when malloc_info or stream IO fails. No pointer/length from a possibly
-    // failed memory-stream flush is ever exposed to Rust.
-    let (status, native_error, stream_failed, close_error) = unsafe {
-        let status = libc::malloc_info(0, stream);
-        let native_error = io::Error::last_os_error();
-        let stream_failed = libc::ferror(stream) != 0;
-        let close_status = libc::fclose(stream);
-        let close_error = (close_status != 0).then(io::Error::last_os_error);
-        (status, native_error, stream_failed, close_error)
-    };
-    let capture_result = if status != 0 {
-        Err(context("malloc_info", native_error))
-    } else if stream_failed {
-        Err(context("malloc_info stream write", native_error))
-    } else {
-        Ok(())
-    };
-    let close_result = close_error.map_or(Ok(()), |error| {
-        Err(context("fclose allocator observation", error))
-    });
-    combine(capture_result, close_result)?;
-    file.seek(SeekFrom::Start(0))
-        .map_err(|error| context("rewind allocator observation", error))?;
-    let mut xml = Vec::new();
-    file.read_to_end(&mut xml)
-        .map_err(|error| context("read allocator observation", error))?;
-    Ok(xml)
+    let mut report = Vec::new();
+    let mut options = tikv_jemalloc_ctl::stats_print::Options::default();
+    options.json_format = true;
+    tikv_jemalloc_ctl::stats_print::stats_print(&mut report, options)
+        .map_err(|error| context("jemalloc stats print", error))?;
+    Ok(report)
 }
 
 #[cfg(not(all(target_os = "linux", target_env = "gnu")))]
-fn capture_glibc() -> io::Result<Vec<u8>> {
+fn capture_jemalloc() -> io::Result<Vec<u8>> {
     Err(io::Error::new(
         io::ErrorKind::Unsupported,
-        "the selected glibc allocator observation profile requires GNU/Linux",
+        "the selected jemalloc allocator observation profile requires GNU/Linux",
     ))
 }
 
-/// The allocator's own live and free byte totals, for the per-stage memory record.
-///
-/// This is the cheap companion of the `malloc_info` profile above: one `mallinfo2`
-/// call with no thread, stream or text, made at every memory record whether or not a
-/// profile is selected. glibc sums every arena under that arena's lock; a run on glibc
-/// 2.44 showed allocations made and freed on other threads in the totals, although the
-/// Linux manual page still describes the figures as those of the main arena. Live bytes
-/// are the arena bytes in use plus the mapped chunks, which glibc counts apart.
+/// Whether jemalloc is the allocator serving this process. The check allocates once and
+/// sees whether this thread's jemalloc allocation counter moved; a process on another
+/// allocator leaves the counter still, and its statistics would describe nothing.
 #[cfg(all(target_os = "linux", target_env = "gnu"))]
-pub(crate) fn allocator_totals() -> Option<crate::memory_record::AllocatorMemory> {
-    // SAFETY: `mallinfo2` takes no argument and returns its totals by value. glibc
-    // marks it unsafe to call from several threads in two cases only: while the
-    // allocator is first initializing, and beside a `mallopt` call. This process has
-    // allocated long before any memory record is made, and no code in this workspace
-    // calls `mallopt`. The call reads allocator bookkeeping under each arena's lock
-    // and exposes no Rust allocation.
-    let totals = unsafe { libc::mallinfo2() };
-    let bytes = |count: libc::size_t| u64::try_from(count).unwrap_or(u64::MAX);
-    Some(crate::memory_record::AllocatorMemory {
-        live_bytes: bytes(totals.uordblks).saturating_add(bytes(totals.hblkhd)),
-        free_bytes: bytes(totals.fordblks),
+fn producer_allocator_installed() -> bool {
+    static INSTALLED: OnceLock<bool> = OnceLock::new();
+    *INSTALLED.get_or_init(|| {
+        let Ok(counter) = tikv_jemalloc_ctl::thread::allocatedp::read() else {
+            return false;
+        };
+        let before = counter.get();
+        let probe = std::hint::black_box(Box::new([0_u8; 4096]));
+        let after = counter.get();
+        drop(probe);
+        after > before
     })
 }
 
-/// A target without glibc offers no such totals, so the record carries none.
+/// The allocator's own live and resident byte totals, for the per-stage memory record.
+///
+/// One statistics-epoch advance and two counter reads, with no thread, stream or text,
+/// made at every memory record whether or not a profile is selected. The counters merge
+/// every arena and are not an atomic snapshot. Live bytes are the bytes of allocations
+/// not yet freed. Free bytes are the resident bytes beyond them: freed memory the
+/// allocator still holds in dirty pages, fragmented extents and its own metadata. Absent
+/// when the producer allocator is not the one serving the process.
+#[cfg(all(target_os = "linux", target_env = "gnu"))]
+pub(crate) fn allocator_totals() -> Option<crate::memory_record::AllocatorMemory> {
+    use tikv_jemalloc_ctl::{epoch, stats};
+
+    if !producer_allocator_installed() {
+        return None;
+    }
+    epoch::advance().expect("INVARIANT: the installed jemalloc accepts a statistics epoch advance");
+    let live = stats::allocated::read()
+        .expect("INVARIANT: the installed jemalloc was built with statistics");
+    let resident = stats::resident::read()
+        .expect("INVARIANT: the installed jemalloc was built with statistics");
+    let bytes = |count: usize| u64::try_from(count).unwrap_or(u64::MAX);
+    Some(crate::memory_record::AllocatorMemory {
+        live_bytes: bytes(live),
+        free_bytes: bytes(resident).saturating_sub(bytes(live)),
+    })
+}
+
+/// A target without the producer allocator offers no such totals, so the record carries none.
 #[cfg(not(all(target_os = "linux", target_env = "gnu")))]
 pub(crate) fn allocator_totals() -> Option<crate::memory_record::AllocatorMemory> {
     None
 }
+
+/// Return every arena's free pages to the system now, instead of at the allocator's
+/// next decay. Does nothing when the producer allocator is not serving the process.
+///
+/// # Panics
+/// Panics when the installed jemalloc rejects the purge request, which means the
+/// allocator is not the version this workspace builds.
+#[cfg(all(target_os = "linux", target_env = "gnu"))]
+pub(crate) fn purge_free_pages() {
+    /// `arena.<MALLCTL_ARENAS_ALL>.purge`: purge every arena.
+    const PURGE_ALL_ARENAS: &std::ffi::CStr = c"arena.4096.purge";
+    if !producer_allocator_installed() {
+        return;
+    }
+    // SAFETY: the name is NUL-terminated. The control is a void control, so jemalloc
+    // requires null input and output pointers and zero lengths, which are passed. Purging
+    // is MT-safe and exposes no live allocation.
+    let status = unsafe {
+        tikv_jemalloc_sys::mallctl(
+            PURGE_ALL_ARENAS.as_ptr(),
+            std::ptr::null_mut(),
+            std::ptr::null_mut(),
+            std::ptr::null_mut(),
+            0,
+        )
+    };
+    assert_eq!(
+        status, 0,
+        "INVARIANT: the installed jemalloc accepts a purge of all arenas"
+    );
+}
+
+#[cfg(not(all(target_os = "linux", target_env = "gnu")))]
+pub(crate) fn purge_free_pages() {}

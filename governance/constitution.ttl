@@ -157,7 +157,7 @@ meta:tests-reference-frames a meta:TestSuite ;
 meta:lint-reasoning-invariants a meta:Lint ;
     rdfs:label "closed-world reasoning invariants (solver boundary)"@x-gmeow-english ;
     meta:artifact "crates/validate/src/gufo.rs" ;
-    meta:symbol "reasoning_invariants" .
+    meta:symbol "reasoning_findings" .
 
 meta:tests-reasoning a meta:TestSuite ;
     rdfs:label "entailment and reasoning-lint tests"@x-gmeow-english ;
@@ -166,14 +166,14 @@ meta:tests-reasoning a meta:TestSuite ;
 meta:gate-products a meta:Gate ;
     rdfs:label "the product surfaces: pip client, MCP memory triad, GTS engine"@x-gmeow-english ;
     meta:artifact "crates/pipeline/src/stages/gts_sink.rs",
-        "crates/mcp/src/lib.rs", "docs/mcp-server.md" ;
+        "crates/mcp/src/surface.rs", "docs/mcp-server.md" ;
     meta:symbol "tool_store_claim" ;
     meta:cliCommand "mcp" .
 
 meta:tests-products a meta:TestSuite ;
     rdfs:label "client / MCP memory / GTS engine tests"@x-gmeow-english ;
     meta:artifact "crates/pipeline/src/stages/gts_sink.rs",
-        "crates/mcp/src/lib.rs" .
+        "crates/mcp/src/surface.rs" .
 
 meta:tests-claim-spine a meta:TestSuite ;
     rdfs:label "claim provenance, attestation, and trust tests"@x-gmeow-english ;
@@ -279,8 +279,10 @@ meta:tests-claim-pattern a meta:TestSuite ;
 meta:gate-logic-conformance a meta:Gate ;
     rdfs:label "the logic: conformance corpus — native solver ≡ committed goldens (Principle 7/17)"@x-gmeow-english ;
     meta:artifact "crates/conformance/src/discover.rs", "crates/conformance/src/run.rs",
-        "crates/conformance/tests/conformance.rs", "conformance/logic/README.md" ;
-    meta:symbol "discover_cases", "run_case" ;
+        "crates/pipeline/src/stages/conformance/execution.rs",
+        "crates/pipeline/src/stages/conformance/execution.tests.rs",
+        "conformance/logic/README.md" ;
+    meta:symbol "discover_cases", "run_case", "corpus_native_conformance_goldens" ;
     meta:makeTarget "conformance" .
 
 meta:gate-logic-round-trip a meta:Gate ;
@@ -294,9 +296,9 @@ meta:gate-foundation-conformance a meta:Gate ;
     meta:symbol "evaluate" .
 
 meta:gate-logic-gufo-superset a meta:Gate ;
-    rdfs:label "gmeow:logic ⊇ gUFO floor — every gUFO class has a logic: correspondence"@x-gmeow-english ;
-    meta:artifact "crates/logic/tests/gufo_superset.rs", "crates/logic-compile/src/adapter.rs" ;
-    meta:symbol "GUFO_CLASS_TO_LOGIC", "every_gufo_class_has_logic_correspondence" .
+    rdfs:label "gmeow:logic ⊇ gUFO floor — every vendored gUFO term is measured by kind and judged on its native claim"@x-gmeow-english ;
+    meta:artifact "crates/pipeline/src/stages/conformance/corpus_tests/gufo_floor.rs", "crates/pipeline/src/stages/conformance/corpus_tests/gufo_superset.rs" ;
+    meta:symbol "measure", "authored_gufo_superset_contracts" .
 
 # Principle 18 enforcement — the native reasoning authority. The native
 # EL/DL lane is the Java/Docker-free authoritative gate and the SINGLE reasoning
@@ -327,7 +329,7 @@ meta:gate-dl-el-crosscheck a meta:Gate ;
 # differential cross-check is gone; only this committed golden remains.
 meta:gate-native-oracle-superset a meta:Gate ;
     rdfs:label "native ⊇ frozen-oracle-gold anti-regression superset gate — offline, committed engine-independent golden, no live oracle"@x-gmeow-english ;
-    meta:artifact "crates/conformance/tests/dl_oracle_gold.rs",
+    meta:artifact "crates/pipeline/src/stages/conformance/corpus_tests/dl_oracle_gold.rs",
         "coverage/external/697-dl-oracle-gold/README.md" ;
     meta:symbol "native_reasoner_is_a_superset_of_the_frozen_oracle_gold" ;
     meta:makeTarget "conformance" .
@@ -341,7 +343,8 @@ meta:gate-native-oracle-superset a meta:Gate ;
 # signature + trust-policy verification path.
 meta:gate-release-evidence a meta:Gate ;
     rdfs:label "release-as-evidence gate — signed full-release folds attestations into gmeow.gts, consumer-verifiable"@x-gmeow-english ;
-    meta:artifact "crates/pipeline/src/stages/release.rs" ;
+    meta:artifact "crates/pipeline/src/stages/release.rs",
+        "crates/pipeline/src/stages/release.tests.rs" ;
     meta:symbol "fold_release_bundle",
         "verify_release_bundle",
         "round_trip_carries_signature_attestations_and_blobs",

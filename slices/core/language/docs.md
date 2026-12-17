@@ -1,142 +1,100 @@
 <!-- SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca> -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 
-# Language — first-class languages, registry-independent by design
+# Language for documents and names
 
-> **Slice:** `https://blackcatinformatics.ca/gmeow/slices/language` · **tier: core**
-> The slim language foundation every slice depends on: `Language` (now a
-> `lang:SignSystem`), the scripts it binds via `lang:Orthography`, and the seed
-> languages the framework itself speaks.
-
-The standard pattern — `inLanguage "ja"` — makes a registry code the *identity* of a
-language. GMEOW inverts this: a language is a **first-class information object with a
-self-minted IRI**, and every registry (BCP-47, ISO 639, Glottolog, Wikidata) is an
-*optional alignment*, never identity (Principle 5: bridge by reference). The payoff is
-anti-colonial in both directions (Principle 9): a language is not less real for lacking a
-committee-issued code — a conlang, an Indigenous language absent from a Western registry,
-or an AI-generated language is exactly as first-class as English — and a richly-coded
-language is not flattened to whichever single tag a schema happened to standardize.
-Language sits in **core** (Principle 16) because every GMEOW literal depends on it: this is
-the slim half of the slice-dependency doctrine dependency split, with the rich sociolinguistic machinery
-(proficiency, varieties, diachronic states, conlang lineage) in the `languages` extension.
-
-Internally, GMEOW's own literals carry **private-use tags** (`@x-gmeow-english`, never
-`@en`) so that the canonical graph never pretends a registry tag is ground truth; standard
-BCP-47 is *reconstructed on projection* (Principle 4: one canonical source, lossy
-projections generated outward).
+Use the [core language module](module.ttl) to identify the languages of a
+document or name. The [language identity position](../../../docs/POSITIONS/languages.md)
+explains why an individual can have several codes or none.
+[Language grounding](../../grounding/lang/docs.md) owns sign systems, scripts,
+forms and carriers. The [languages extension](../../extensions/languages/docs.md)
+owns proficiency, versions and claims about classification.
 
 ## The classes
 
 ### gmeow:Language
 
-A system of signs and rules for communication or computation, under
-`gmeow:InformationObject`. Identity is the IRI; codes are data (`languageCode`), registry
-coreference is `skos:exactMatch` + `gmeow:authorityLink`. Its names are co-equal
-`gmeow:Appellation`s — endonym and exonym, never preferred-vs-alternate (the names
-doctrine); the scripts it is written in bind co-equally via the grounding layer's
-`lang:Orthography`.
+A language is an information object and a `lang:SignSystem`. Give it a
+stable IRI. Reuse a known individual when the identity agrees. For a
+new language without an external code, mint the IRI and record the
+available evidence. Keep endonyms and exonyms as separate appellations.
 
 ### lang:Script · lang:Orthography
 
-A script is a first-class object — Latin, Han, Hiragana, Arabic, Braille, or a bespoke
-conlang/AI script — now a **`lang:Script`** in the `lang:` grounding layer (the former
-`gmeow:WritingSystem`). Its ISO 15924 code, when one exists, rides `skos:notation` (e.g.
-`skos:notation "Latn"^^xsd:string`); the old `gmeow:writingSystemType` (alphabet /
-syllabary / …) and `gmeow:textDirection` (ltr / rtl / …) facets are a **declared loss** in
-the graft — they have no `lang:` equivalent and are no longer modelled.
-
-A language binds to a script through a **`lang:Orthography`** individual —
-`lang:orthographyFor <language>` and `lang:usesScript <script>` — one orthography per
-(language, script) pair. A language co-mingling several scripts (Japanese = Han + Hiragana +
-Katakana + Latin) simply has several co-equal `lang:Orthography` individuals, so multiple
-concurrent scripts remain the normal case, not an edge case. The former reified
-`gmeow:WritingSystemUsage` relator with its script-role and usage-interval facets is
-retired in the graft (declared loss).
+Identify the script separately, then use `lang:orthographyFor` and
+`lang:usesScript` on the orthography. This accommodates multiple writing
+conventions for one language. See [systems and forms](../../grounding/lang/design/LANG-FORMS.md).
+A script identifier alone does not tell a renderer the base direction of
+a particular literal.
 
 ## The tag machinery
 
-### lang:carrierTag (internal tags retired)
-
-The per-language internal private-use tag (the former `gmeow:languageTag`, `"x-gmeow-english"`)
-is **retired in the graft**: a language's self-minted IRI is now its identity, so most
-languages carry no internal tag at all. The framework's own `@x-gmeow-*` authoring tags now
-ride **`lang:carrierTag`** on exactly three carrier-variety individuals —
-`lang:gmeowEnglish`, `lang:gmeowFrench`, and `lang:gmeowMandarin`, each a
-`lang:LanguageVariety` of the corresponding sign system. Those three are the join key
-between literal-space and IRI-space for GMEOW's own labels and definitions; no other
-language needs one.
-
-### gmeow:bcp47Tag
-
-The optional **external** tag (`"en"`, `xsd:language`) used only when projecting into
-vocabularies that demand standard tags. Non-functional: one language legitimately exposes
-several BCP-47 tags across script/region/variant contexts — another reason a single flat
-tag was never going to be identity.
-
 ### gmeow:languageCode
 
-Any registry code — BCP-47 `"ja"`, ISO 639-3 `"jpn"`, a Glottocode — as a see-also
-alignment value, **never identity**. Non-functional: a language carries codes in several
-registries at once, and a code-less language carries none and loses nothing.
+Record a code on the language individual as a literal. A code can help
+find candidates for reconciliation. To assert an external correspondence,
+identify the authority, scope and evidence in a mapping. See the
+[grounding contract](../../grounding/README.md) for ownership.
 
-## The seed languages
+### lang:carrierTag
+
+A private-use tag is meaningful by agreement under
+[RFC 5646, §2.2.7](https://www.rfc-editor.org/rfc/rfc5646.txt)<!-- cite:lang-core-rfc -->.
+GMEOW uses `lang:carrierTag` to identify the controlled varieties of
+its authored prose. This supports a lookup from tag to variety,
+orthography and script. A supplied tag on consumer data does not register
+a new project carrier.
 
 ### lang:english · lang:mandarin · lang:french
 
-The languages the framework itself speaks — unified with the `lang:` grounding sign systems
-(same identity). GMEOW's own labels and definitions are authored against these three via the
-`@x-gmeow-english` / `@x-gmeow-mandarin` / `@x-gmeow-french` carrier tags (which now ride
-`lang:carrierTag` on the carrier varieties, not the languages themselves). They are ordinary
-data, not schema: any slice or dataset mints further languages the same way (the exhaustive
-reference catalog is the design).
+The [grounding module](../../grounding/lang/module.ttl) defines the following
+bindings. Use the language for the subject matter of a statement and the
+carrier on the text in which it is expressed.
 
-```turtle
-ex:langKlingon a gmeow:Language ;            # code-less, fully first-class
-    rdfs:label "tlhIngan Hol"@x-gmeow-klingon ;
-    gmeow:languageCode "tlh" .               # alignment, not identity
-```
+| Sign system | Controlled variety | Carrier tag |
+|---|---|---|
+| `lang:english` | `lang:gmeowEnglish` | `x-gmeow-english` |
+| `lang:french` | `lang:gmeowFrench` | `x-gmeow-french` |
+| `lang:mandarin` | `lang:gmeowMandarin` | `x-gmeow-mandarin` |
+
+For example, the local notation `zh` on `lang:mandarin` cannot identify
+Mandarin uniquely. The [IANA registry](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry)<!-- cite:lang-core-iana -->
+lists `zh` for the Chinese macrolanguage and `cmn` for Mandarin Chinese.
+Preserve the supplied tag and the intended language identity separately.
 
 ## Formal languages and transliteration
 
-### lang:signSystemKind — formal and programming languages
+### lang:signSystemKind
 
-Grammar-defined languages with machine modality and no native speakers — programming,
-markup, query, logic, schema languages. The old `gmeow:FormalLanguage` → `gmeow:ProgrammingLanguage`
-subclass ladder is retired: `gmeow:Language` (now `rdfs:subClassOf lang:SignSystem`) carries
-the distinction as data via **`lang:signSystemKind`** pointing at kind individuals —
-`lang:formalLanguageKind` for formal languages, and `lang:programmingLanguageKind` (which
-refines `formalLanguageKind` via `skos:broader`) for programming languages. A programming
-language is thus written `a gmeow:Language ; lang:signSystemKind lang:programmingLanguageKind ;
-lang:modality lang:writtenModality`, and remains the first-class target of `writtenInLanguage`
-for the software slice's source trees.
+Use `lang:formalLanguageKind` or `lang:programmingLanguageKind` where
+appropriate. A source tree can have several languages. Its program text
+remains source material even if it contains translatable comments.
 
 ### gmeow:transliterationScheme · gmeow:TransliterationScheme
 
-*How* a romanization was derived — Hepburn vs Kunrei, Pinyin vs Wade-Giles — attached to a
-`gmeow:Appellation` beside its `gmeow:romanization`. This is the bridge into the names
-slice's doctrine that a romanization relates a name only to a transliteration of *itself*;
-recording the scheme makes the derivation reproducible. The major schemes are catalogued as
-FnO functions in the projection layer (`projections/functions.fno.ttl`).
+An appellation can name the scheme behind its `gmeow:romanization` through
+`gmeow:transliterationScheme`. To describe the operation, put the scheme on
+a `lang:TransliterationMap` with `lang:transliterationScheme` and identify
+the source and target orthographies. The [rendering guide](../../grounding/lang/design/LANG-TRANSLATION.md)
+explains where to record the preservation judgment.
 
 ### gmeow:writtenInLanguage
 
-The generic written-in relation (FRBR's language-of-expression, domain-wide): any
-`InformationObject` — a document, an expression, a source tree, an inscription reading — is
-written in a first-class `Language` IRI, never a code literal. Non-functional: content
-mixes languages, and a codebase uses several. The registry-independent replacement for the
-`inLanguage "ja"` anti-pattern GMEOW's own doctrine names.
+The [multilingual manual](examples/multilingual-document.ttl) has two title
+literals and two coequal document languages. This excerpt uses its prefixes.
 
-## Solver and projection notes
+```turtle
+ex:japanese a gmeow:Language ;
+    gmeow:languageCode "ja" .
 
-Tag work is computation, not assertion (Principle 12): reconstructing a standard BCP-47 tag
-from `bcp47Tag` (+ script/region context), executing a transliteration scheme, and matching
-a name's language to an audience locale all happen in the solver/projection layer — the
-canonical graph stores the first-class objects and their alignments, nothing derived.
-Projections to schema.org (`schema:inLanguage`), Dublin Core (`dcterms:language`), and
-Wikidata are downcasts; the private-use-tag discipline is canonical and internal.
+ex:manual a gmeow:InformationObject ;
+    gmeow:writtenInLanguage lang:english, ex:japanese .
+```
 
-## Dependencies
-
-Depends on `kernel` and `names` (Appellation, romanization). Depended on by effectively
-everything: every `x-gmeow-*` literal in every slice resolves here, names' romanizations
-cite its schemes, and software's `writtenInLanguage` targets its classes (P16 slim core).
+A title's tag describes that literal. `gmeow:writtenInLanguage` relates
+an information object to a language individual. Neither supplies all
+the information in the other. For natural-language fields see the
+[literal contract](../../grounding/lang/design/LANG-FORMS.md#literal-language-and-direction).
+For comparison, [Schema.org inLanguage](https://schema.org/inLanguage)<!-- cite:lang-core-schema -->
+admits both Language and Text. A text-only export cannot reconstruct the
+document's language individuals without additional evidence.

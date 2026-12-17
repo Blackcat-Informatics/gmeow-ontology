@@ -3,6 +3,8 @@
 
 # GMEOW Mathematics — The Mathematical Core
 
+[Grounding](../../README.md) · [Mathematics](../docs.md) · [Logic](../../logic/docs.md) · [Language](../../lang/docs.md)
+
 > The **mathematical-core charter** of the GMEOW Mathematics design set: the mathematical reference
 > layer, the typed expression AST, the object-and-structure layer, and the statement/proof/theory
 > layer. It makes precise the claims the manifesto ([`MATHEMATICS.md`](MATHEMATICS.md)) states once —
@@ -59,7 +61,7 @@ This keeps the TBox small and the ABox expressive, matching the project's frame-
 established repository pattern: native RDF-1.2 alignment cells — reified `S skos:*Match O {| … |}`
 statements — in the slice's `mappings/equivalences.ttl` (carrying `gmeow:sssomFile`,
 a `semapv:` justification, and a confidence), lowered as a `logic:Correspondence` — the ninth
-`logic:` IR node kind (`slices/grounding/logic/design/LOGIC-CORRESPONDENCE.md`). The mathematics slice
+`logic:` IR node kind ([correspondence calculus](../../logic/design/LOGIC-CORRESPONDENCE.md)). The mathematics slice
 introduces **no** free-standing `authorityLink` predicate; a Wikidata QID for a named concept is a
 `skos:exactMatch`/`skos:closeMatch` alignment carrying its preservation judgment in the loss ledger,
 exactly as every other slice records its external links.
@@ -121,7 +123,7 @@ with a rendering carried separately:
 ```ttl
 ex:matMulAB
     a math:ApplicationExpression ;
-    math:operator ex:matmulSymbol ;
+    math:operator ex:matrixProduct ;
     math:argumentSlot ex:matMulAB_s0 , ex:matMulAB_s1 ;
     math:expressionType ex:matrixExpressionType ;
     math:rendersAs ex:matMulAB_mathml .
@@ -136,17 +138,25 @@ ex:matMulAB_s1
     math:slotIndex 1 ;
     math:slotExpression ex:refB .
 
+ex:matrixProduct a math:Operation .
 ex:refA a math:SymbolReference ; math:hasMathematicalSymbol ex:symbolA .
 ex:refB a math:SymbolReference ; math:hasMathematicalSymbol ex:symbolB .
+ex:symbolA a math:MathematicalSymbol .
+ex:symbolB a math:MathematicalSymbol .
 
-ex:matMulAB_mathml
-    a math:ExpressionRendering ;
-    math:parseSource "<mrow><mi>A</mi><mo>&#x22C5;</mo><mi>B</mi></mrow>" .
+ex:matMulAB_mathml a lang:Form ; lang:inSignSystem ex:presentationMathML .
+ex:display a math:ExpressionRendering , lang:Rendering ;
+    lang:renderedContent ex:matMulAB ;
+    lang:renderingForm ex:matMulAB_mathml ;
+    lang:renderingConvention ex:presentationMathML ;
+    lang:renderingKind lang:renderingNotation ;
+    lang:renderingPreservation logic:ValidationOnly .
 ```
 
-Operand order (`A` then `B`) is explicit and non-commutative-safe: swapping the slot expressions is
-a different expression, and the shape gate forbids the two slots from sharing index `0`. The MathML
-is a rendering hung off `math:rendersAs`, not the identity of the product.
+This fragment shows the links between the application and its display.
+Operand order is explicit. Swapping the slot expressions changes the tree.
+`math:rendersAs` names the produced form. The separate rendering record names
+the convention and preservation claim.
 
 ### Normalization and declared equivalence
 
@@ -189,13 +199,16 @@ The arithmetic operators gain a **signature over number systems**. `math:Negatio
 unary additive-inverse operator (`−x`), so `x⁻ᵖ` is `Exponentiation(x, Negation(p))` — a unary
 minus, distinct from the binary `math:Subtraction`. Every `math:ArithmeticOperation` now names the
 number system its operands are drawn from through `math:operatorDomain` and the system its result
-lies in through `math:operatorCodomain`, each a `math:NumberSystem`. An operator is not a bare glyph:
-addition and its field siblings are framed `ℝ → ℝ`, an even root or a real logarithm lands in `ℂ`
-(`ℝ → ℂ`, stated honestly rather than pretending the result stays real), and `math:Negation` ranges
-over the signed extended real line `ℝ̄ → ℝ̄` so `−(+∞) = −∞` is data, not an undefined edge. The
-signature is **required on every operator** — an operator missing either half is a
-`math:UnframedOperator` — so the operator filling a `math:operator` slot always says what system it
-computes over.
+lies in through `math:operatorCodomain`, each a `math:NumberSystem`. The operand system
+does not specify arity. For example, real addition takes an ordered pair, ℝ² → ℝ.
+`math:Negation` takes one argument and exchanges the infinite poles.
+
+`math:Root` and `math:Logarithm` declare a complex result carrier. A carrier
+does not guarantee a unique value for every input. The ordinary real logarithm
+requires a positive argument and a positive base different from one. Choosing a
+complex value for log(−1) requires a branch convention. Likewise, distinguish
+a selected square root from the set of solutions of `z² = 4`. The
+[arithmetic declarations](../module.ttl) specify the applicable frames.
 
 A **closed-form function** is a `math:ClosedFormFunction`, a subclass of `math:Function` (so it
 inherits the obligation to declare its `math:domain` and `math:codomain`, an unframed one being
@@ -215,18 +228,18 @@ worked example rather than by a general runtime constraint.
 This is the general algebra: `math:Addition`, `math:Multiplication`, `math:Negation`,
 `math:Exponentiation` and the rest compose over `math:NumberLiteral` leaves and
 `math:VariableExpression` leaves into a `math:ClosedFormFunction`'s `math:definingExpression`,
-stating any parameterized closed form exactly. A concrete curve such as `T(x)` is authored as an
-instance of this facility, not as a bespoke class.
+representing closed forms built from the selected operators. For the example
+curve, taking `0 < x < 1` ensures that both real power bases are positive.
 
 ### Denotation and lowering into `logic:`
 
 The expression AST is **not** a second logic. `logic:` already owns a typed, full first-order IR —
 terms, formulas, types, predicates, and proof objects
-(`slices/grounding/logic/design/LOGIC-IR.md`). The mathematical AST must therefore declare, for any
+([logical IR](../../logic/design/LOGIC-IR.md)). The mathematical AST must therefore declare, for any
 expression that crosses into reasoning, *what it denotes* and *how it lowers*, so the two layers
 compose instead of duplicating.
 
-Every `math:MathematicalExpression` carries a `math:denotationKind` — one of:
+For a lowering, identify the denotation kind and its corresponding target.
 
 ```text
 MathematicalExpression
@@ -242,15 +255,15 @@ The lowering is explicit and preservation-judged: `math:compilesToLogicFormula`,
 node it lowers to, and `math:logicLoweringPreservation` records the polarity in the shared
 `logic:preservationKind` vocabulary ([`MATHEMATICS-CONFORMANCE.md`](MATHEMATICS-CONFORMANCE.md)).
 
-> **Hard rule.** A truth-valued mathematical expression does **not** become a `logic:` formula
-> unless its `math:denotationKind` and its lowering preservation are declared. Silent promotion of
-> a mathematical expression to a logical assertion is forbidden — an equation is a denotable object
-> until something declares it a proposition and lowers it, with recorded preservation, into the
-> reasoning layer.
+For a computation statement, point `math:hasConclusion` at a structured expression.
+Place `math:compilesToLogicFormula`, `math:denotationKind math:denotesProposition` and
+`math:logicLoweringPreservation` on that expression. Each target is a `logic:Formula`
+and each judgment is a `logic:PreservationKind`.
 
-This is the seam that keeps the mathematics slice from re-implementing the IR: the AST is the
-*mathematical* surface, `logic:` is the *reasoning* surface, and the lowering is a declared,
-preservation-judged map between them — the same discipline every other `logic:` projection follows.
+The [shared inequality](../../lang/examples/shared-inequality.ttl) demonstrates this
+distinction. The application and the English sentence point to one ordered formula.
+Denoting that formula does not assert it. A reasoning request must still supply the
+world, assumptions and assertion or query that uses it.
 
 ## The object and structure layer
 
@@ -281,8 +294,8 @@ Design posture, stated as three rules:
   class-level terms only where a genuine class is needed.
 - **Structure-preserving maps are first-class.** A morphism carries `math:sourceObject`/
   `math:targetObject` and, where relevant, `math:preservesStructure`; a functor and a natural
-  transformation are objects, not annotations, so category-theoretic alignment (used elsewhere in
-  the project under `docs/APPLIED_CATEGORY_THEORY/`) has real referents to point at.
+  transformation supply the mathematical referents used by the
+  [correspondence calculus](../../logic/design/correspondence/rationale.md).
 - **Shape and dimension are data.** A matrix's shape and a tensor's dimensions are carried by
   `math:hasShape`/`math:hasDimension`, so that expression-level dimension-compatibility
   constraints (matrix multiplication's inner-dimension match) are checkable against the operands.
@@ -322,6 +335,11 @@ theory, not an unconditional global fact. The named classes `math:Theorem`, `mat
 rest are retained as **convenience projections** (shaped subclasses generated from the role for
 consumers that want a flat type), never as the canonical bearer of truth. This prevents the failure
 mode where a consumer reads `a math:Theorem` as "proved, everywhere, unconditionally".
+
+Represent the same conclusion under different theories with separate statement nodes
+that share the conclusion expression. Target the scoped theorem statement with
+`math:provesStatement` from a `math:Proof`, or declare an external warrant on that
+statement. A proof for one claim supplies no evidence for another claim sharing its conclusion.
 
 ### Process, result, and claim are three objects
 
@@ -382,13 +400,15 @@ This statement-role layer is **materialized** in the slice: `math:MathematicalSt
 `math:ProofMethod`/`math:usesProofMethod`, the three-object verification split
 (`math:ProofCheckActivity` process, `math:FormalVerificationResult` result object, and the
 `gmeow:Observation` held claim) with `math:verifiedByEngine`/`math:verificationResult` and the
-closed `math:VerificationOutcome` value class, and the strictly one-way math→logic bridge
-`math:conjectureUnderTest` all live in `module.ttl`. The theorem-is-not-a-truth-bit gate is
-`math:TheoremGroundingShape` (raising `math:UngroundedTheoremClaim`) and the result-grounding gate
-is `math:FormalVerificationResultShape` (raising `math:UngroundedVerificationResult`), both with
-negative fixtures in `tests/example-conformance.ttl`; the worked example above is
-`examples/theorem-proof-claim.ttl`, and competency question 5 is pinned by
-`queries/competency/theorem-proof-theory-engine.rq`.
+closed `math:VerificationOutcome` value class. The
+[module](../module.ttl) also declares `math:conjectureUnderTest`.
+
+The theorem warrant and verification vantage checks are
+`math:TheoremWarrantConstraint` and `math:FormalVerificationResultVantageGroundingConstraint`.
+See the [fixture registry](../tests/example-conformance.ttl),
+[theorem example](../examples/theorem-proof-claim.ttl) and
+[competency query](../queries/competency/theorem-proof-theory-engine.rq).
+A named proof object in a result row supplies no independent proof check.
 
 ## Canonical validation and lint gates
 
@@ -419,7 +439,7 @@ The core is accepted only when it can answer these structurally
 1. What symbols does this formula reference, and which theory or context defines each symbol?
 2. Which variables are bound, and which are free — and what type/domain does each free variable
    carry?
-3. What is the operator and the argument order of this expression?
+3. Which operation does this expression apply, and in what argument order?
 4. Which formulas are equivalent by declared normalization, and who or what declared that
    equivalence?
 5. Which theorem does this proof claim to prove, under which axioms and which theory version — and
@@ -427,30 +447,20 @@ The core is accepted only when it can answer these structurally
 
 ## Projection note
 
-Every artifact named here has lossy lowerings — MathML and OpenMath for expressions and symbols,
-Wikidata for concept identity, OMDoc/MMT for theories. Each lowering declares its unsupported
-constructs and its preservation polarity in the loss ledger; the projection contract is in
-[`MATHEMATICS-PROJECTIONS.md`](MATHEMATICS-PROJECTIONS.md). Canonical computable content is always
-the GMEOW expression AST; a MathML tree is canonical identity only when a formula was ingested at
-that fidelity and marked as such.
+The [codec profiles](MATHEMATICS-PROJECTIONS.md#executable-selection-and-codec-profiles)
+state which expression forms cross each boundary. Retaining a rendering alone
+cannot restore an omitted binder or symbol context.
 
-### The GMN glyph plane is a rendering, never a rival identity
+### Mathematical notation and interpretation
 
-The GMEOW Model Notation gives a mathematical operator or symbol a token-compact glyph — `∈` for
-`math:hasElement`, `⊆` for `math:subsetOf`, `∘` for `math:functionComposition`, `→` for
-`math:Morphism`, the `ℕ ℤ ℚ ℝ ℂ` number-space signs, the structured `L¹M¹T⁻²` dimension vector.
-A GMN glyph is a **`lang:Rendering`/`lang:Denotation` of the canonical AST or term** — the exact
-sibling of `math:ExpressionRendering`, which is itself grafted onto the general `lang:Rendering`
-theory — never a second identity. The canonical computable object is the expression AST (or the
-`math:` term the glyph denotes); the glyph is one of its surfaces, so two glyphs that denote the
-same term are the same object, and a glyph carries no meaning the term does not already own. The
-notation-to-AST relationship is a declared grounding lens (get = parse, put = render) shipped as a
-`logic:GroundingCorrespondence` in the `lang:` grounding slice.
+The [mathematical symbology plane](../../lang/design/LANG-GMN.md#mathematical-and-logical-symbols)
+relates GMN forms to mathematical identities. Distinct signs may denote the same
+term without becoming the same form. Resolve the selected dictionary, denotation,
+fixity, precedence and arity before parsing. Check the direction of a relation as
+well. In `x ∈ S`, the set occupies the right side of the display, while
+`S math:hasElement x` places it in subject position.
 
-Because the glyph is a rendering, the GMN operator form's **fixity, precedence, and arity are a
-checked signature projection of the term's structure, not free-floating numbers**. A binary
-relational operator that denotes an `owl:ObjectProperty` (`∈`, `⊆`, `∘`) is inherently binary, so
-its form must declare `gmeow:gmnArity 2`; and any form that declares a fixity must also declare its
-precedence and arity, so a parser reads a complete operator signature. Both invariants are enforced
-by whole-graph coherence gates (the GMN signature-coherence verify queries in the `lang:` slice),
-so the signature can never drift from the term it renders.
+Compare a [rendering](../../lang/design/LANG-TRANSLATION.md) with an
+[expression’s denotation](#denotation-and-lowering-into-logic). One relates
+content to a form. The other identifies the object or proposition that the
+expression contributes to reasoning.

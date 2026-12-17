@@ -3,27 +3,14 @@
 
 # GMEOW Mathematics — Algebra: Structures, Symmetry, and Homomorphisms
 
-> The **algebra charter** of the GMEOW Mathematics design set: the algebraic-structure hierarchy
-> (groups → rings → fields → modules → algebras), structure-preserving maps, Lie theory and root
-> systems, and the homomorphism as a first-class law. It carries two of the layer's flagships — the
-> **symmetry groups of E8** and **how homomorphic encryption works** — because both are, at root,
-> structure and the maps that preserve it. It deepens the object layer of
-> [`MATHEMATICS-EXPRESSIONS.md`](MATHEMATICS-EXPRESSIONS.md), aligns to Lean mathlib and Wikidata
-> ([`MATHEMATICS-REFERENCES.md`](MATHEMATICS-REFERENCES.md)), and gates through
-> [`MATHEMATICS-CONFORMANCE.md`](MATHEMATICS-CONFORMANCE.md).
->
-> **Reading this charter.** The declarative present tense is normative: "X is" means a conforming
-> realization implements X, established by the slice's canonical `module.ttl` axioms and `logic:Constraint` records, competency queries, and the
-> projection loss ledger.
+[Grounding](../../README.md) · [Mathematics](../docs.md) · [Logic](../../logic/docs.md) · [Language](../../lang/docs.md)
 
 ## Purpose
 
-Algebra is where the object layer's `math:Morphism` / `math:preservesStructure` primitives earn their
-keep. The charter's discipline is that **a structure declares its operations and laws, and a map
-between structures declares what it preserves.** A group is not a labelled set; it is a set with an
-operation satisfying stated axioms. A homomorphism is not an annotation; it is a map with a preserved
-law that lowers to a `logic:` formula. This is the through-line that makes E8's symmetry and
-homomorphic encryption the *same kind of object*.
+A structure declares its carrier, operations and laws. A map names the laws it preserves.
+The [expression model](MATHEMATICS-EXPRESSIONS.md) gives those laws a form that can enter
+a derivation. A structural check establishes that a law is present. A derivation, proof or
+bounded calculation supplies distinct evidence for its truth.
 
 ## The algebraic-structure hierarchy
 
@@ -49,8 +36,9 @@ Core classes: `math:QuadraticSpace`, `math:QuadraticForm`, `math:GradedAlgebra`,
 `math:GradeProjection`, the Clifford involutions, and `math:CliffordExtension` /
 `math:CliffordModuleDecomposition`.
 
-A Clifford algebra reuses the shared field, carrier, basis, metric-signature, operation, and axiom
-spine. Its scalar field, ordered `(p,q)` signature, carrier basis, grading, involutions, exact
+In the convention used here, a generator squares to its value under the quadratic form.
+See [the Clifford construction, §§2.1–2.3](https://arxiv.org/pdf/0907.5356)<!-- cite:math-clifford-product -->.
+The GMEOW record makes the scalar field, ordered `(p,q)` signature, carrier basis, grading, involutions, exact
 dimension, and pseudoscalar square are explicit. An extension additionally names its base algebra,
 extended algebra, and last generator; its module decomposition records the old-algebra summand, the
 new-generator summand, and an exact split/join witness. The native `gmeow_math::clifford` kernel is
@@ -89,24 +77,19 @@ Core properties: `math:hasRootSystem`, `math:hasSimpleRoot`, `math:cartanMatrix`
 `math:dynkinDiagram`, `math:weylGroup`, `math:rootSystemRank`, `math:representationOf`,
 `math:actingGroup`, and `math:actsOn`.
 
-A `math:LieGroup` and its `math:LieAlgebra` carry a `math:RootSystem` — for E8, 240 roots in an
+The [E8 example](../examples/e8-symmetry.ttl) links the Lie group and Lie algebra
+separately to the same root system. The [module](../module.ttl) requires a root anchor
+for a `math:LieGroup` record. This local requirement does not apply to every
+`math:LieAlgebra` or follow from the definition of a smooth group.
+The E8 data describe 240 roots in an
 8-dimensional space with a rank-8 `math:CartanMatrix`, a `math:DynkinDiagram`, and a `math:WeylGroup`
 (order 696,729,600) that, in this E8 case, equals the full automorphism group of the root system.
 Every Weyl reflection group inherits `math:Group` and anchors to a typed `math:RootSystem` through
 `math:hasRootSystem`. This does not make it universally a `math:AutomorphismGroup`: for A2 the Weyl
 group has order 6, while the full automorphism group of the hexagonal root system has order 12.
 E8's group explicitly carries both types, retaining both the root anchor and the full
-`math:automorphismGroupOf` anchor. The E8 lattice is a
-`math:Lattice`; representations are `math:GroupRepresentation`s. The depth is **authored** (no
-external ontology holds it), **aligned** to Lean mathlib's root-system and Lie-algebra formalizations
-and to a Wikidata QID for concept identity, and **cited** to the ATLAS/GAP for group data
-([`MATHEMATICS-REFERENCES.md`](MATHEMATICS-REFERENCES.md)).
-
-> **Flagship — E8.** "The symmetry groups of E8" is answerable when the layer can name E8's root
-> system, simple roots, Cartan matrix, Dynkin diagram, and Weyl group, and explicitly model the
-> E8 equality with the full root-system automorphism group — with concept identity anchored to
-> Wikidata and structure aligned to mathlib. That specific equality does not assert a universal
-> superclass relation for Weyl groups.
+`math:automorphismGroupOf` anchor. The E8 lattice is a `math:Lattice`.
+A `math:GroupRepresentation` needs a separate description of its action on a carrier.
 
 A GroupAction descriptor identifies exactly one acting Group with `math:actingGroup` and keeps
 its target on the open `math:actsOn` property. The actor declaration is a class-local closed-path,
@@ -115,11 +98,9 @@ primary gate and `math:MalformedGroupActionActor` as its failure. This reader-vi
 not depend on native inference of a Group type or equality between several actor resources.
 
 For `exa:e8WeylAction`, the actor is `exa:e8Weyl`, denoting W(E8), and the target is `exa:e8Roots`.
-Winter and van Luijk, *The Action of the Weyl Group on the E8 Root System*, Graphs and Combinatorics
-37 (2021), 1965–2064, [DOI 10.1007/s00373-021-02315-8](https://doi.org/10.1007/s00373-021-02315-8),
-section 2, identifies this reflection-generated group acting on the roots and the E8-specific
-agreement with the full root-system/lattice automorphism group. The canonical citation act and
-source selector are in `metadata/references.ttl`. This does not identify the actor with the
+[The Action of the Weyl Group on the E8 Root System, §2](https://doi.org/10.1007/s00373-021-02315-8)<!-- cite:math-e8-weyl-root-action -->
+gives the reflection generators, order and agreement with the full root-system and lattice
+automorphism groups. The action does not identify the actor with the
 exceptional Lie group, its Lie algebra, the lattice, the root system or the separate adjoint
 representation. A genuine subgroup can define a different action without becoming the full group.
 
@@ -132,8 +113,10 @@ Formula and small witness establish their stated composition-compatibility conse
 not realize the identity action, bind all witness symbols to E8 coordinates, construct the complete
 action or prove faithfulness. Those obligations remain distinct from actor declaration validation.
 
-The target of an action does not identify its actor. `examples/a2-acting-groups.ttl` records three
-actions on the six A2 roots: the full automorphism group of order 12, the Weyl group of order 6 and
+The [A2 example](../examples/a2-acting-groups.ttl) distinguishes three actions on
+the same six roots. Their hexagon has six rotations and six reflections. Root reflections
+generate only three rotations and three reflections, since their axes are spaced by 60°.
+The full automorphism group of order 12, the Weyl group of order 6 and
 the rotation subgroup of order 3 each act on the same roots, and each descriptor names its own
 group. There the Weyl group is a proper normal subgroup of the full automorphism group, so the two
 roles that coincide for E8 are held by different resources. `math:actingGroup` therefore carries no
@@ -154,9 +137,10 @@ These controls check what is declared. The four actor conformance cells cover th
 
 ## Homomorphic encryption — the HE flagship
 
-Homomorphic encryption is a `math:RingHomomorphism` (partial or full) whose preservation law is
-exactly the property that makes it useful. It is expressed with the machinery above plus the lattice
-grounding:
+For an admitted circuit C, compare decrypting the evaluated ciphertext with evaluating
+C on the plaintext inputs. [Definition 2.1.1](https://crypto.stanford.edu/craig/craig-thesis.pdf)<!-- cite:math-encryption-correctness -->
+allows randomized encryption and negligible error over evaluation randomness. This
+correctness condition alone proves neither security nor a deterministic ring map.
 
 Core classes: `math:EncryptionScheme`, `math:HomomorphicEncryptionScheme`,
 `math:LatticeHardnessAssumption` (LWE/RLWE), with `math:PolynomialRing`/`math:Ideal` from the
@@ -166,41 +150,40 @@ hierarchy; and the scheme's operations (`math:encryptOperation`, `math:evaluateO
 Core properties: `math:homomorphicOver`, `math:noiseModel`, `math:securityAssumption`, and
 `math:preservationLaw`.
 
-The homomorphic property `Dec(E(a) ⊗ E(b)) = a ⊕ b` is a `math:preservationLaw` — a `logic:` formula
-grounded in the ring/lattice structure the scheme operates over. The scheme names the operation it is
-homomorphic over (`math:homomorphicOver`), its hardness assumption
-(`math:securityAssumption` → `math:LatticeHardnessAssumption`), and its noise model; encryption,
-evaluation, and decryption are processes (the process/result/claim split,
-[`MATHEMATICS-CONFORMANCE.md`](MATHEMATICS-CONFORMANCE.md)). No external ontology exists — GMEOW
-authors it, and it dogfoods GMEOW's own privacy reasoning.
+The [worked scheme](../examples/homomorphic-encryption.ttl) specializes the comparison
+to a ring operation. The shorthand `Dec(E(a) ⊗ E(b)) = a ⊕ b` suppresses keys and
+randomness. Here ⊗ denotes the selected ciphertext evaluation and ⊕ the corresponding
+plaintext operation. Keep the security assumption, noise model and activity records
+separate from this comparison.
 
-> **Flagship — homomorphic encryption.** "How homomorphic encryption works" is answerable when the
-> scheme is a ring homomorphism whose homomorphic law is a `logic:` formula over declared ring/lattice
-> structure, whose hardness assumption and noise model are named, and whose encrypt/evaluate/decrypt
-> steps are activities — the purest exercise of the one-way `math:` → `logic:` bridge.
+The [module](../module.ttl) classifies `math:HomomorphicEncryptionScheme` under
+`math:EncryptionScheme` and `math:Homomorphism`, with a law for the selected operation.
+Classify a map as a `math:RingHomomorphism` when its declared carriers are rings and it
+preserves both addition and multiplication.
 
 ## A worked example — a group homomorphism with its preserved law
 
 ```ttl
 ex:detHom
     a math:GroupHomomorphism ;
-    math:domain ex:GL2R ;                      # (ℝ², ×) general linear group
+    math:domain ex:GL2R ;                      # GL₂(ℝ), invertible 2×2 real matrices
     math:codomain ex:RstarMultiplicative ;     # (ℝ*, ×)
     math:preservedOperation ex:matrixMultiplication ;
     math:preservationLaw ex:detProductLaw ;    # ⟦∀A,B: det(A·B) = det(A)·det(B)⟧ as a logic: formula
     math:kernel ex:SL2R .                       # the special linear group
 ```
 
-`det` is a homomorphism because it preserves multiplication; its kernel (matrices of determinant 1)
-is itself a group. The same shape — a map, a preserved operation, a law — is what E8's Weyl action
-and a homomorphic-encryption scheme instantiate.
+For invertible real matrices, `det(AB) = det(A)det(B)` and the image lies in the
+nonzero reals. Matrices with determinant 1 form the kernel, SL₂(ℝ). Closure follows
+from the product law, and the determinant of an inverse is the reciprocal.
 
 ## Shape and lint gates
 
 Catalogued in [`MATHEMATICS-CONFORMANCE.md`](MATHEMATICS-CONFORMANCE.md): a structure declares its
 operation, identity, and axioms; a homomorphism declares its preserved operation and preservation
-law (a `logic:` formula, not a string); a Lie group/algebra carries its root system, which declares
-its Cartan matrix, Weyl group and rank. A Weyl group requires a typed root anchor independently of
+law (a `logic:` formula). Check the Lie group root anchor separately from the
+Cartan matrix, Weyl group and rank of a root system. A Weyl group requires a typed
+root anchor independently of
 the full automorphism-group anchor. A homomorphic-encryption scheme declares its homomorphic
 operation, hardness assumption, and noise model, with its steps as activities.
 

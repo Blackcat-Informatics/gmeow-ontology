@@ -48,7 +48,7 @@ beyond the explicit intrinsic checks. No parser, ordering executor or statistica
 framework is added.
 
 External grounding belongs to the logic, language and mathematics owners under
-[the grounding contract](../../../../docs/GROUNDING.md). Existing upper sorts and
+[the grounding contract](../../../grounding/README.md). Existing upper sorts and
 provenance/observation relation owners supply the applicable bridges. Scoped
 first-occurrence claims and zero-capable limit aggregates have no justified
 exact external equivalence from this source review; no downstream duplicate

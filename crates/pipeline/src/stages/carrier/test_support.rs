@@ -47,7 +47,14 @@ pub(super) fn stratum_nquads(
     carrier: &std::sync::Arc<purrdf::RdfDataset>,
     extra_graphs: &[std::sync::Arc<purrdf::RdfDataset>],
 ) -> Result<String, gmeow_errors::Diag> {
-    with_stratum_canonical(carrier, extra_graphs, str::to_owned)
+    let stratum = compose_stratum(carrier, extra_graphs)?;
+    let canonical = purrdf::rdfc12::try_canonicalize_flat_view(
+        &stratum,
+        purrdf::rdfc12::CanonHash::Sha256,
+        &mut purrdf::CanonicalizationControl::new(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
+    )
+    .map_err(|e| stage_err(&format!("canonicalize the pass-one stratum: {e}")))?;
+    Ok(canonical.nquads().to_owned())
 }
 
 /// Render the mdbook `src/` source tree and pack it into the single `docs-book` archive blob
@@ -67,13 +74,13 @@ pub(super) fn build_docs_book_archive(
     let catalog = purrdf::slice::SliceCatalog::discover(
         &root.join("slices"),
         gmeow_ns::gmeow_slice_vocab(),
-        &mut purrdf::CanonicalizationControl::new(purrdf::RDFC_V2_CORPUS_POLICY, None),
+        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map_err(|e| stage_err(&format!("slice catalog: {e}")))?;
-    let translations = gmeow_docs::Translations::from_catalog(&catalog);
+    let translations = gmeow_docs::Translations::from_catalog(&catalog)?;
     let prefix = translations.internal_tag(gmeow_docs::i18n::ENGLISH);
 
-    let site = gmeow_docs::mdbook::render_book(model, exec);
+    let site = gmeow_docs::mdbook::render_book(model, exec)?;
     let mut members: Vec<(String, Vec<u8>)> = site
         .files
         .into_iter()
@@ -93,7 +100,7 @@ pub(super) fn build_docs_book_archive(
 /// database from the `stage-export-references` product. The loss appendix reads the shared
 /// per-format capability table. Both `gmeow.pdf` and `gmeow.typ` ride under English's internal
 /// tag (`x-gmeow-english/…`) so the member scheme matches the sibling docs archives.
-#[cfg(test)]
+#[cfg(all(test, feature = "print"))]
 pub(super) fn build_docs_print_blob(
     model: &gmeow_docs::model::DocsModel,
     upstream: &BTreeMap<String, StageProduct>,
@@ -127,8 +134,8 @@ pub(super) fn build_docs_print_blob(
     .map(gmeow_docs::formats::format_capabilities)
     .collect();
 
-    let typ = docs_print::render_typ(model, &axioms, &bib, &losses);
-    let pdf = docs_print::compile_pdf(&typ, &bib)?;
+    let typ = docs_print::render_typ(model, &axioms, bib, &losses);
+    let pdf = docs_print::compile_pdf(&typ, bib)?;
     // The raw `gmeow.pdf` byte digest — BEFORE it is packed into the docs-print tar —
     // so the docs-format grounding graph (F4) can attest the PDF itself, not just the
     // archive that carries it. Computed here, the ONLY point the un-tarred bytes exist.
