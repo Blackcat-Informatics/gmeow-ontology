@@ -165,7 +165,8 @@ an opaque IRI.
 ## Qualitative placement in a frame
 
 `besideOf`, `onTopOf`, `insideOf`, `seenThrough`, `hangsFrom` and `nearTo` relate entities in a
-selected spatial frame:
+selected spatial frame. `placedIn` relates an entity to a named place, and `madeOf` relates a
+physical thing to the material it is made of:
 
 - `besideOf` is lateral placement and is symmetric within that frame. It requires
   neither contact nor a shared boundary and does not supply a distance.
@@ -180,6 +181,13 @@ selected spatial frame:
   not transitive, and is not the support from below that `onTopOf` expresses.
 - `nearTo` is proximity without containment or support. It is symmetric within
   that frame and asserts no distance, contact or shared boundary.
+- `placedIn` states that an entity is located inside a named `Place`, without stating its
+  relation to other things there. It is not transitive and does not assert parthood. Use
+  `containedInLocation` for Location-to-Location containment and `containedInPlace` for
+  Place-to-Place containment.
+- `madeOf` states the material a physical thing is made of. Its range is a plain `Entity`
+  because the vocabulary declares no material class. It is not parthood, which is `partOf`,
+  and not concept decomposition, which is `composedOf`.
 
 These relations do not alias `adjacentTo` between bordering Locations or
 `containedInLocation`, the stronger transitive Location part-whole relation.

@@ -1440,8 +1440,8 @@ msgid "The target is the aperture, not an occluder. The relation asserts visibil
 msgstr "La cible est l’ouverture, non un occulteur. La relation affirme seulement la visibilité ; elle n’affirme pas que le sujet est à l’intérieur, derrière ou en contact avec la cible."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid using it for a subject inside or behind an opaque object, which is insideOf or besideOf."
-msgstr "Éviter de l’utiliser pour un sujet à l’intérieur ou derrière un objet opaque, cas relevant de insideOf ou besideOf."
+msgid "Do not use it for an opaque occluder: it asserts visibility through an aperture, not occlusion. No term in this slice expresses being behind an opaque object."
+msgstr "Ne pas l’utiliser pour un occulteur opaque : elle affirme une visibilité à travers une ouverture, non une occultation. Aucun terme de ce module n’exprime le fait d’être derrière un objet opaque."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Record the spatial frame and attributing vantage with the visibility claim."

@@ -6459,7 +6459,7 @@ gmeow:seenThrough
     skos:definition "A qualitative visibility relation in which the subject is visible through an intervening aperture of the target, relative to the selected frame."@x-gmeow-english ;
     skos:example "ex:figure gmeow:seenThrough ex:window ."@x-gmeow-english ;
     skos:scopeNote "The target is the aperture, not an occluder. The relation asserts visibility only; it does not assert that the subject is inside, behind or in contact with the target."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid using it for a subject inside or behind an opaque object, which is insideOf or besideOf."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use it for an opaque occluder: it asserts visibility through an aperture, not occlusion. No term in this slice expresses being behind an opaque object."@x-gmeow-english ;
     gmeow:howToUse "Record the spatial frame and attributing vantage with the visibility claim."@x-gmeow-english ;
     gmeow:useWhen "Use for a figure visible through a window or doorway in a described scene."@x-gmeow-english .
 

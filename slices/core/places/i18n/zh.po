@@ -1440,8 +1440,8 @@ msgid "The target is the aperture, not an occluder. The relation asserts visibil
 msgstr "目标是开口，而不是遮挡物。该关系只断言可见性；不断言主体位于目标之内、之后或与之接触。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid using it for a subject inside or behind an opaque object, which is insideOf or besideOf."
-msgstr "不要用它表示位于不透明物体内部或后方的主体，那种情况属于 insideOf 或 besideOf。"
+msgid "Do not use it for an opaque occluder: it asserts visibility through an aperture, not occlusion. No term in this slice expresses being behind an opaque object."
+msgstr "不要将它用于不透明遮挡物：它断言的是经由开口的可见性，而非遮挡。本模块中没有任何术语表示位于不透明物体之后。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Record the spatial frame and attributing vantage with the visibility claim."
@@ -1537,7 +1537,7 @@ msgstr "用于场景或描述说明某事物由何构成的情形。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/placedIn|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "placed in"
-msgstr "位于"
+msgstr "置于"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/placedIn|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The subject is located inside the target place."
