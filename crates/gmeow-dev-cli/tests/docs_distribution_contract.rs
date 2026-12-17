@@ -66,8 +66,10 @@ fn docs_distribution_source() -> String {
     read("crates/pipeline/src/docs_distribution.rs")
 }
 
+/// The `bundle_blobs` unit-test module, which owns the forbidden-embed gate (the
+/// production module only mentions it in its documentation).
 fn bundle_blobs_source() -> String {
-    read("crates/bundle-view/src/bundle_blobs.rs")
+    read("crates/bundle-view/src/bundle_blobs.tests.rs")
 }
 
 fn reasoning_graphs_source() -> String {
@@ -641,12 +643,16 @@ fn ac2_ac6_docs_distribution_jsonld_yamlld_are_byte_identical_to_the_build_outpu
 
 // ── AC5 — forbidden-embed + no size gate + no carrier digest ───────────────────────
 
+/// Protects the invariant that the shipped bundle never embeds a documentation projection.
+/// The gate is a test, so it lives in the `bundle_blobs` test module
+/// (`bundle_blobs.tests.rs`), not in the production module; a pin on the production file
+/// drifted when the tests moved out of it.
 #[test]
 fn ac5_forbidden_embed_gate_stays_present() {
     let source = bundle_blobs_source();
     assert!(
         source.contains("fn documentation_projections_are_absent"),
-        "AC5 (forbidden-embed): crates/bundle-view/src/bundle_blobs.rs must keep the \
+        "AC5 (forbidden-embed): crates/bundle-view/src/bundle_blobs.tests.rs must keep the \
          `documentation_projections_are_absent` gate — the shipped gmeow.gts bundle must never \
          embed a documentation projection"
     );
