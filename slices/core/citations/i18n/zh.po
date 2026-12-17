@@ -652,3 +652,59 @@ msgstr "避免绝对或私有位置，也避免文件内的位置，后者属于
 msgctxt "https://blackcatinformatics.ca/gmeow/sourcePath|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "State the root directory in the same citation record so the relative path can be resolved."
 msgstr "在同一引用记录中声明根目录，以便解析相对路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceLocator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "source locator"
+msgstr "源定位符"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceLocator|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The position of a cited span within its source file: a JSON pointer, a section heading, a line range, or an identifier of a sub-record."
+msgstr "被引片段在其源文件中的位置：JSON 指针、章节标题、行范围或子记录的标识符。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceLocator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The locator addresses a position inside one file. The file itself is named by sourcePath, and the byte or character offsets of a span are not recorded here."
+msgstr "定位符只定位单个文件内部的位置。文件本身由 sourcePath 指明，片段的字节或字符偏移不在此记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceLocator|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:span-1 gmeow:sourceLocator \"/scenes/3/stage\" ."
+msgstr "ex:span-1 gmeow:sourceLocator \"/scenes/3/stage\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceLocator|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record where inside its source file a cited span sits, in the addressing form that file's format provides."
+msgstr "用于记录被引片段位于其源文件内的何处，采用该文件格式所提供的寻址形式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceLocator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a file path, which belongs to sourcePath, and avoid a locator that does not resolve inside the named file."
+msgstr "避免文件路径（属于 sourcePath），也避免在所指文件内无法解析的定位符。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceLocator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give one locator per span, in the form the source format defines, and pair it with sourcePath."
+msgstr "每个片段给出一个定位符，采用源格式所定义的形式，并与 sourcePath 配对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unit digest"
+msgstr "单元摘要"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A digest of the source unit that a cited span is a verbatim part of."
+msgstr "被引片段所逐字取自的源单元的摘要。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The digest covers the whole unit the span was taken from, not the span alone. The lexical form is bare lowercase hexadecimal, and the algorithm is stated in the same citation record."
+msgstr "该摘要覆盖片段所取自的整个单元，而不仅是片段本身。词法形式为不带前缀的小写十六进制，算法在同一引用记录中声明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:span-1 gmeow:unitDigest \"9f2c0a41d7b3e8a65c1d04f2b7a9e3c8d5f1a6b2c4e7d0938a1b5c6e2f4d7a90\" ."
+msgstr "ex:span-1 gmeow:unitDigest \"9f2c0a41d7b3e8a65c1d04f2b7a9e3c8d5f1a6b2c4e7d0938a1b5c6e2f4d7a90\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to let a consumer check that a cited span still matches the unit it was taken from."
+msgstr "用于让使用方核对被引片段是否仍与其所取自的单元一致。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a digest of the span itself, and avoid a digest of an artifact that is not the span's source unit."
+msgstr "避免片段本身的摘要，也避免并非该片段源单元的制品的摘要。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compute the digest over the exact bytes of the source unit and state the algorithm beside it."
+msgstr "对源单元的精确字节计算摘要，并在旁注明算法。"

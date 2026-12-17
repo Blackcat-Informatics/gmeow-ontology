@@ -652,3 +652,59 @@ msgstr "Évitez un emplacement absolu ou privé, et une position à l’intérie
 msgctxt "https://blackcatinformatics.ca/gmeow/sourcePath|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "State the root directory in the same citation record so the relative path can be resolved."
 msgstr "Indiquez le répertoire racine dans le même enregistrement de citation afin que le chemin relatif puisse être résolu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceLocator|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "source locator"
+msgstr "localisateur de source"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceLocator|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The position of a cited span within its source file: a JSON pointer, a section heading, a line range, or an identifier of a sub-record."
+msgstr "La position d’un passage cité dans son fichier source : un pointeur JSON, un intitulé de section, une plage de lignes ou l’identifiant d’un sous-enregistrement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceLocator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The locator addresses a position inside one file. The file itself is named by sourcePath, and the byte or character offsets of a span are not recorded here."
+msgstr "Le localisateur adresse une position à l’intérieur d’un seul fichier. Le fichier lui-même est désigné par sourcePath, et les décalages en octets ou en caractères d’un passage ne sont pas consignés ici."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceLocator|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:span-1 gmeow:sourceLocator \"/scenes/3/stage\" ."
+msgstr "ex:span-1 gmeow:sourceLocator \"/scenes/3/stage\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceLocator|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record where inside its source file a cited span sits, in the addressing form that file's format provides."
+msgstr "À utiliser pour consigner où, dans son fichier source, se situe un passage cité, selon la forme d’adressage que fournit le format de ce fichier."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceLocator|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a file path, which belongs to sourcePath, and avoid a locator that does not resolve inside the named file."
+msgstr "Évitez un chemin de fichier, qui relève de sourcePath, et un localisateur qui ne se résout pas dans le fichier nommé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceLocator|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give one locator per span, in the form the source format defines, and pair it with sourcePath."
+msgstr "Donnez un localisateur par passage, sous la forme que définit le format source, et associez-le à sourcePath."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unit digest"
+msgstr "empreinte d’unité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A digest of the source unit that a cited span is a verbatim part of."
+msgstr "Une empreinte de l’unité source dont un passage cité est une partie littérale."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The digest covers the whole unit the span was taken from, not the span alone. The lexical form is bare lowercase hexadecimal, and the algorithm is stated in the same citation record."
+msgstr "L’empreinte couvre l’unité entière d’où le passage a été tiré, et non le passage seul. La forme lexicale est de l’hexadécimal minuscule nu, et l’algorithme est indiqué dans le même enregistrement de citation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:span-1 gmeow:unitDigest \"9f2c0a41d7b3e8a65c1d04f2b7a9e3c8d5f1a6b2c4e7d0938a1b5c6e2f4d7a90\" ."
+msgstr "ex:span-1 gmeow:unitDigest \"9f2c0a41d7b3e8a65c1d04f2b7a9e3c8d5f1a6b2c4e7d0938a1b5c6e2f4d7a90\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to let a consumer check that a cited span still matches the unit it was taken from."
+msgstr "À utiliser pour permettre à un consommateur de vérifier qu’un passage cité correspond toujours à l’unité dont il provient."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a digest of the span itself, and avoid a digest of an artifact that is not the span's source unit."
+msgstr "Évitez l’empreinte du passage lui-même et celle d’un artefact qui n’est pas l’unité source du passage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/unitDigest|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Compute the digest over the exact bytes of the source unit and state the algorithm beside it."
+msgstr "Calculez l’empreinte sur les octets exacts de l’unité source et indiquez l’algorithme à côté."
