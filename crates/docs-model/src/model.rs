@@ -14,8 +14,8 @@ use std::path::Path;
 
 use gmeow_errors::PreservedDiagnostic;
 use gmeow_logic_compile::ingest::DslView;
-pub use gmeow_validate::dsl_coverage::COMPETENCY_QUERY_ROOTS;
-use gmeow_validate::dsl_coverage::is_competency_query_path;
+pub use gmeow_validate::competency_query::COMPETENCY_QUERY_ROOTS;
+use gmeow_validate::competency_query::is_competency_query_path;
 use serde::{Deserialize, Serialize};
 
 use purrdf::slice::{

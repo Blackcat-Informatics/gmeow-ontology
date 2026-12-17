@@ -8,7 +8,7 @@ use gmeow_errors::{
     Diag, DiagKind, DiagLedger, Location, PreservedDiagnostic, Report, Result, StageId,
 };
 use gmeow_ns::GMEOW_NS;
-use gmeow_validate::dsl_coverage::{COMPETENCY_QUERY_ROOTS, is_competency_query_path};
+use gmeow_validate::competency_query::{COMPETENCY_QUERY_ROOTS, is_competency_query_path};
 use purrdf::{DatasetView as _, GraphMatch, TermRef};
 
 use super::{fail, flagship_manifests, resolve_source_input, slice_test_sources};
