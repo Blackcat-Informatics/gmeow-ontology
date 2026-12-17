@@ -137,11 +137,14 @@ struct StampedClaim {
 }
 
 /// Parse every two-token stamp entry, retaining versions and Git identity as
-/// distinct dimensions. Git selections require the exact selected revision;
-/// registry selections reject Git metadata. Duplicate and malformed entries fail.
+/// distinct dimensions. A Git selection requires the stamp to carry a Git revision,
+/// and a stamp's revision may differ from the selected source: the build records that
+/// difference as a claim, and reconciliation reports it as drift. The post-build asset
+/// verification refuses it. A registry selection rejects Git metadata. Duplicate and
+/// malformed entries fail.
 fn parse_substrate_stamp(
     stamp: &str,
-    git_revision: Option<&str>,
+    git_selected: bool,
 ) -> Result<Vec<StampedClaim>, gmeow_errors::Diag> {
     let mut out = Vec::new();
     let mut seen = std::collections::BTreeSet::new();
@@ -164,15 +167,20 @@ fn parse_substrate_stamp(
                         )));
                     }
                     let (component, dimension) = if name == "purrdf.git-rev" {
+                        if !git_selected {
+                            return Err(stage_err(&format!(
+                                "substrate carrier: registry selection rejects shipped Git \
+                                 revision {value:?}"
+                            )));
+                        }
                         if value.len() != 40
                             || !value
                                 .bytes()
                                 .all(|byte| byte.is_ascii_hexdigit() && !byte.is_ascii_uppercase())
-                            || git_revision != Some(value)
                         {
                             return Err(stage_err(&format!(
-                                "substrate carrier: shipped Git revision {value:?} \
-                                 differs from the selected source {git_revision:?}"
+                                "substrate carrier: shipped Git revision {value:?} is not a \
+                                 40-character lowercase hexadecimal revision"
                             )));
                         }
                         ("purrdf", DIM_GIT_REV)
@@ -199,7 +207,7 @@ fn parse_substrate_stamp(
             "substrate carrier: SUBSTRATE.txt stamp has no PurRDF version",
         ));
     }
-    if git_revision.is_some() && !seen.contains("purrdf.git-rev") {
+    if git_selected && !seen.contains("purrdf.git-rev") {
         return Err(stage_err(
             "substrate carrier: SUBSTRATE.txt stamp omits the required PurRDF Git revision",
         ));
@@ -564,7 +572,7 @@ pub fn build_substrate_projection(root: &Path) -> Result<String, gmeow_errors::D
             name: format!("{engine}-engine"),
             expected_sites: Vec::new(),
         });
-        for entry in parse_substrate_stamp(&stamp, git_revision.as_deref())? {
+        for entry in parse_substrate_stamp(&stamp, git_revision.is_some())? {
             let slug = checked_slug(&entry.component)?;
             if entry.dimension == DIM_CRATE_VERSION {
                 embedded_names.insert(slug.clone());

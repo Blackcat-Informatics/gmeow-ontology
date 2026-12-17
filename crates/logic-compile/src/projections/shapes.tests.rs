@@ -513,6 +513,30 @@ fn multiple_qualified_counts_preserve_each_fillers_obligation() {
 }
 
 #[test]
+fn node_level_qualified_bounds_on_one_filler_share_one_value() {
+    // A subject holds one sh:qualifiedValueShape value (SHACL §4.7.3). A minimum and a
+    // maximum over the same filler merge into that one value, carrying both bounds.
+    let filler = |min, max| ConstraintComponent::QualifiedValueShape {
+        shape: vec![ConstraintComponent::Class("https://ex/Q".into())],
+        min,
+        max,
+    };
+    let ir = ValidationShapeIr::new(
+        "https://ex/node-count-shape",
+        ShapeTarget::Class("https://ex/C".into()),
+        vec![],
+        None,
+    )
+    .unwrap()
+    .with_node_components(vec![filler(Some(1), None), filler(None, Some(3))])
+    .unwrap();
+    let ttl = project_validation_shape_shacl(&ir);
+    assert_eq!(ttl.matches("sh:qualifiedValueShape").count(), 1, "{ttl}");
+    assert!(ttl.contains("sh:qualifiedMinCount 1"), "{ttl}");
+    assert!(ttl.contains("sh:qualifiedMaxCount 3"), "{ttl}");
+}
+
+#[test]
 fn domain_range_targets_and_node_components_emit_shacl() {
     // rdfs:domain P C → targetSubjectsOf P + node-level sh:class C.
     let domain_shape = ValidationShapeIr::new(

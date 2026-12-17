@@ -815,6 +815,11 @@ gmeow:relocationDate
 #################################################################
 
 gmeow:projVocab-sh
+    skos:scopeNote "The count covers hand-authored SHACL shape structure. A shape with a resolvable logic:formalizes back-reference is grounded and leaves the residue."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid new sh:NodeShape or sh:PropertyShape blocks without a logic:formalizes back-reference. Each one is second-source authoring, and the ratchet counts it."@x-gmeow-english ;
+    gmeow:howToUse "Declare the SHACL vocabulary once with its prefix, namespace, subsumer, owner, count kind and preservation judgment. The counter applies structural-role counting from the count kind."@x-gmeow-english ;
+    gmeow:useWhen "Use on the SHACL guarded vocabulary to record how its hand-authored shapes are counted and what its ceiling measures."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-sh gmeow:vocabularyCountKind \"countKindShape\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — SHACL (sh)"@x-gmeow-english ;
     skos:definition "The SHACL vocabulary (sh:) guarded by the projection-vocabulary ratchet — a generated lossy projection of logic: validation obligations (Principle 17). Its hand-authored constructs are counted by STRUCTURAL ROLE (gmeow:vocabularyCountKind \"countKindShape\": typed sh:NodeShape/sh:PropertyShape plus subjects of sh:path/sh:sparql/sh:rule), so an anonymous nested sh:property block in module.ttl is caught, not only a typed top-level shape in shapes.ttl. It carries no by-reference alignment predicate: a SHACL construct either carries a RESOLVABLE logic:formalizes/logic:grounds back-ref (grounded, excluded from the residue) or is counted in full."@x-gmeow-english ;
@@ -829,6 +834,11 @@ gmeow:projVocab-sh
     gmeow:vocabularyPreservation logic:SoundUnderApproximation .
 
 gmeow:projVocab-gufo
+    skos:scopeNote "The count is by typed axiom: a triple counts when its predicate or object lies in the gufo namespace. An external gufo object under a declared alignment predicate is exempt."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid hand-authoring gUFO axioms in a slice without a grounded back-reference. gUFO is a projection of logic:, so each such axiom is counted as second-source residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the gUFO vocabulary once with its prefix, namespace and alignment predicates. The counter subtracts a matched triple only when its object lies outside gmeow."@x-gmeow-english ;
+    gmeow:useWhen "Use on the gUFO guarded vocabulary to record how its hand-authored axioms are counted and which bridge predicates it exempts."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-gufo gmeow:vocabularyPrefix \"gufo\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — gUFO"@x-gmeow-english ;
     skos:definition "The gUFO upper-ontology vocabulary guarded by the projection-vocabulary ratchet — a generated lossy down-projection of the logic: UFO+ foundation (Principle 17; logic: terms are authored standalone, carrying no gUFO parentage, precisely because gUFO is a projection of logic:, not its ground). Its hand-authored constructs are counted by TYPED AXIOM (gmeow:vocabularyCountKind \"countKindTypedAxiom\": distinct triples whose predicate or object IRI falls in gufo:'s namespace). Its declared gmeow:vocabularyAlignmentPredicate set exempts genuine by-reference foundational bridging (Principle 5, \"MORE is always BETTER\") to an EXTERNAL gufo: object from the residue; an internal gmeow-to-gmeow triple under the same predicate stays in the residue as a genuine second source of truth."@x-gmeow-english ;
@@ -852,6 +862,11 @@ gmeow:projVocab-gufo
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-bfo
+    skos:scopeNote "The count is by typed axiom over the OBO BFO namespace. An external bfo object under a declared alignment predicate is exempt."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting a BFO class as a local stand-in for a foundational category. Bridge to the external BFO term by reference, or the axiom counts as residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the BFO vocabulary once with its prefix and OBO namespace. Its alignment predicates exempt by-reference bridges to external bfo: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the BFO guarded vocabulary to record its foundational namespace and the bridge predicates that exempt by-reference alignment."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-bfo gmeow:vocabularyPrefix \"bfo\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — BFO"@x-gmeow-english ;
     skos:definition "The Basic Formal Ontology (BFO) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of the logic: foundation (Principle 17), adopted by reference as a top-level alignment target rather than vendored (Principle 5). Its hand-authored constructs are counted by TYPED AXIOM (gmeow:vocabularyCountKind \"countKindTypedAxiom\": distinct triples whose predicate or object IRI falls in bfo:'s OBO namespace). Its declared gmeow:vocabularyAlignmentPredicate set exempts genuine by-reference foundational bridging to an EXTERNAL bfo: object from the residue; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -875,6 +890,11 @@ gmeow:projVocab-bfo
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-dul
+    skos:scopeNote "DOLCE may be authored under aliased namespaces, so its namespace is a list. A triple counts when its predicate or object falls in any one of them."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid leaving DOLCE with no namespace value. The counter would match nothing, and the ratchet would be silently empty for it."@x-gmeow-english ;
+    gmeow:howToUse "Assert one vocabularyNamespace per alias under which DOLCE is authored. A candidate IRI counts as in-vocabulary if it starts with any asserted value."@x-gmeow-english ;
+    gmeow:useWhen "Use on the DOLCE guarded vocabulary to name each namespace alias whose triples the counter should recognize as its constructs."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-dul gmeow:vocabularyPrefix \"dul\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — DOLCE (dul)"@x-gmeow-english ;
     skos:definition "The DOLCE Ultra-Lite (dul:) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of the logic: foundation (Principle 17), adopted by reference as a top-level alignment target rather than vendored (Principle 5). Its hand-authored constructs are counted by TYPED AXIOM (gmeow:vocabularyCountKind \"countKindTypedAxiom\": distinct triples whose predicate or object IRI falls in ANY of its asserted gmeow:vocabularyNamespace values — a Vec because DOLCE may be authored under aliased namespaces). Its declared gmeow:vocabularyAlignmentPredicate set exempts genuine by-reference foundational bridging to an EXTERNAL dul: object from the residue; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -898,6 +918,11 @@ gmeow:projVocab-dul
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-fno
+    skos:scopeNote "Callable signatures live in their owning slices and lower to the generated FnO catalog. The FnO vocabulary holds no hand-authored catalog exception."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid hand-authoring an FnO catalog in a slice. Declare the callable signature in its owning slice, so the generator produces the catalog."@x-gmeow-english ;
+    gmeow:howToUse "Declare the FnO vocabulary once with its prefix and namespace. Its alignment predicates exempt by-reference bridges to external fno: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the FnO guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment to external function objects."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-fno gmeow:vocabularyPrefix \"fno\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — Function Ontology (fno)"@x-gmeow-english ;
     skos:definition "The Function Ontology (fno:) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic: (Principle 17), part of the alignment stack alongside EDOAL and SSSOM. Its hand-authored constructs are counted by TYPED AXIOM (gmeow:vocabularyCountKind \"countKindTypedAxiom\": distinct triples whose predicate or object IRI falls in fno:'s namespace). Canonical callable signatures live in their owning slices and lower to the generated FnO catalog; there is no hand-authored catalog exception. Its declared gmeow:vocabularyAlignmentPredicate set exempts genuine by-reference bridging to an EXTERNAL fno: object from the residue."@x-gmeow-english ;
@@ -921,6 +946,11 @@ gmeow:projVocab-fno
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-edoal
+    skos:scopeNote "A triple counts when its predicate or object lies in the edoal namespace. An external edoal object under a declared alignment predicate is exempt."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid hand-authoring EDOAL cells outside the grounding slice that owns them. Each cell authored elsewhere is second-source residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the EDOAL vocabulary once with its prefix and namespace. Its alignment predicates exempt by-reference bridges to external edoal: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the EDOAL guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-edoal gmeow:vocabularyPrefix \"edoal\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — EDOAL"@x-gmeow-english ;
     skos:definition "The Expressive and Declarative Ontology Alignment Language (edoal:) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic: (Principle 17), part of the alignment stack alongside FnO and SSSOM. Its hand-authored constructs are counted by TYPED AXIOM (gmeow:vocabularyCountKind \"countKindTypedAxiom\": distinct triples whose predicate or object IRI falls in edoal:'s namespace). Its declared gmeow:vocabularyAlignmentPredicate set exempts genuine by-reference bridging to an EXTERNAL edoal: object from the residue; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -944,6 +974,11 @@ gmeow:projVocab-edoal
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-sssom
+    skos:scopeNote "A triple counts when its predicate or object lies in the sssom namespace. An external sssom object under a declared alignment predicate is exempt."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid hand-authoring SSSOM mapping rows in a slice. SSSOM is a generated view of the alignment cells, so authored rows are second-source residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the SSSOM vocabulary once with its prefix and namespace. Its alignment predicates exempt by-reference bridges to external sssom: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the SSSOM guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-sssom gmeow:vocabularyPrefix \"sssom\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — SSSOM"@x-gmeow-english ;
     skos:definition "The Simple Standard for Sharing Ontological Mappings (sssom:) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic: (Principle 17), part of the alignment stack alongside FnO and EDOAL. Its hand-authored constructs are counted by TYPED AXIOM (gmeow:vocabularyCountKind \"countKindTypedAxiom\": distinct triples whose predicate or object IRI falls in sssom:'s namespace). Its declared gmeow:vocabularyAlignmentPredicate set exempts genuine by-reference bridging to an EXTERNAL sssom: object from the residue; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -967,6 +1002,11 @@ gmeow:projVocab-sssom
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-datalog
+    skos:scopeNote "Datalog is documentary only. Its residue is zero by construction, because Datalog syntax is not RDF and cannot appear as a triple."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid enforcing a Datalog rule through this vocabulary. It is a registry row only, and no counter-example fixture reds on it."@x-gmeow-english ;
+    gmeow:howToUse "Declare the Datalog registry row once with its documentary marker namespace and the nonrdf count kind. The counter then enumerates nothing for it."@x-gmeow-english ;
+    gmeow:useWhen "Use to record Datalog as a documentary projection surface, so its absence from the enforceable ratchet is explicit."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-datalog gmeow:vocabularyCountKind \"countKindNonRdfSurface\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — Datalog (documentary-only)"@x-gmeow-english ;
     skos:definition "The Datalog projection-surface registry entry — DOCUMENTARY-ONLY, never an enforceable gate. Per Principle 17, Datalog is one of the generated lossy projections logic: enumerates, but Datalog rule/fact syntax is NOT RDF: it cannot be hand-authored as triples inside a TTL slice, so no Datalog construct can ever appear as a real triple predicate or object here. Its gmeow:vocabularyCountKind is \"countKindNonRdfSurface\", which the shared counter resolves to an always-empty enumeration, making its residue structurally 0 by construction rather than by an unenforced policy. gmeow:vocabularyNamespace is a stable documentary marker IRI under the gmeow: authority — not a dereferenceable external vocabulary namespace and never matched against any real triple — chosen precisely because it can never collide with an authored predicate or object. No counter-example fixture claims this vocabulary reds."@x-gmeow-english ;
@@ -981,6 +1021,11 @@ gmeow:projVocab-datalog
     gmeow:vocabularyPreservation logic:SoundUnderApproximation .
 
 gmeow:projVocab-prolog
+    skos:scopeNote "Prolog is documentary only. Its residue is zero by construction, because Prolog clause syntax is not RDF and cannot appear as a triple."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid enforcing a Prolog clause through this vocabulary. It is a registry row only, and no counter-example fixture reds on it."@x-gmeow-english ;
+    gmeow:howToUse "Declare the Prolog registry row once with its documentary marker namespace and the nonrdf count kind. The counter then enumerates nothing for it."@x-gmeow-english ;
+    gmeow:useWhen "Use to record Prolog as a documentary projection surface, so its absence from the enforceable ratchet is explicit."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-prolog gmeow:vocabularyCountKind \"countKindNonRdfSurface\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — Prolog (documentary-only)"@x-gmeow-english ;
     skos:definition "The Prolog projection-surface registry entry — DOCUMENTARY-ONLY, never an enforceable gate. Per Principle 17, Prolog is one of the generated lossy projections logic: enumerates, but Prolog clause syntax is NOT RDF: it cannot be hand-authored as triples inside a TTL slice, so no Prolog construct can ever appear as a real triple predicate or object here. Its gmeow:vocabularyCountKind is \"countKindNonRdfSurface\", which the shared counter resolves to an always-empty enumeration, making its residue structurally 0 by construction rather than by an unenforced policy. gmeow:vocabularyNamespace is a stable documentary marker IRI under the gmeow: authority — not a dereferenceable external vocabulary namespace and never matched against any real triple — chosen precisely because it can never collide with an authored predicate or object. No counter-example fixture claims this vocabulary reds."@x-gmeow-english ;
@@ -995,6 +1040,11 @@ gmeow:projVocab-prolog
     gmeow:vocabularyPreservation logic:SoundUnderApproximation .
 
 gmeow:projVocab-n3
+    skos:scopeNote "Notation3 is documentary only. Its residue is zero by construction, because log: rules and formulae are not plain RDF triples."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid enforcing an N3 formula through this vocabulary. It is a registry row only, and no counter-example fixture reds on it."@x-gmeow-english ;
+    gmeow:howToUse "Declare the Notation3 registry row once with its documentary marker namespace and the nonrdf count kind. The counter then enumerates nothing for it."@x-gmeow-english ;
+    gmeow:useWhen "Use to record Notation3 as a documentary projection surface, so its absence from the enforceable ratchet is explicit."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-n3 gmeow:vocabularyCountKind \"countKindNonRdfSurface\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — Notation3 (documentary-only)"@x-gmeow-english ;
     skos:definition "The Notation3 (N3) projection-surface registry entry — DOCUMENTARY-ONLY, never an enforceable gate. Per Principle 17, N3 is one of the generated lossy projections logic: enumerates, but N3's log:-rule surface (formulae, {}-quoted graphs, N3 built-ins) is NOT plain RDF triples: it cannot be hand-authored inside a TTL slice's triple surface, so no N3-rule construct can ever appear as a real triple predicate or object here. Its gmeow:vocabularyCountKind is \"countKindNonRdfSurface\", which the shared counter resolves to an always-empty enumeration, making its residue structurally 0 by construction rather than by an unenforced policy. gmeow:vocabularyNamespace is a stable documentary marker IRI under the gmeow: authority — not a dereferenceable external vocabulary namespace and never matched against any real triple — chosen precisely because it can never collide with an authored predicate or object. No counter-example fixture claims this vocabulary reds."@x-gmeow-english ;
@@ -1011,6 +1061,11 @@ gmeow:projVocab-n3
 # --- RDFS structural axioms (minimum useful structural set) -----------------
 
 gmeow:projVocab-rdfs
+    skos:scopeNote "Only the allowlisted structural predicates count. Annotation predicates such as rdfs:label and rdfs:comment never count."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid adding a pure annotation predicate to the allowlist. The ratchet caps reasoning axioms, and an annotation is not one."@x-gmeow-english ;
+    gmeow:howToUse "Assert one vocabularyCountPredicate per structural predicate the RDFS surface counts. The counter treats a triple as a construct only when its predicate is on this list."@x-gmeow-english ;
+    gmeow:useWhen "Use on the RDFS guarded vocabulary to declare the structural predicate set the ratchet counts, excluding annotations."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-rdfs gmeow:vocabularyCountKind \"countKindStructuralAxiom\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — RDFS structural axioms"@x-gmeow-english ;
     skos:definition "The RDFS structural-axiom surface (rdfs:) guarded by the projection-vocabulary ratchet — a generated lossy projection of logic: (Principle 17). Counted by STRUCTURAL AXIOM (gmeow:vocabularyCountKind \"countKindStructuralAxiom\"): only triples whose predicate is in the gmeow:vocabularyCountPredicate allowlist — the minimum useful structural set rdfs:subClassOf/subPropertyOf (the subsumption taxonomy) — count, so pure annotations (rdfs:label/comment/isDefinedBy/seeAlso) are never counted and OWL is not guarded at all. A hand-authored structural axiom is ungrounded second-source residue unless it carries a resolvable logic: back-reference; the taxonomy/typing it encodes should be authored as logic: and projected. It is owned by the logic: core."@x-gmeow-english ;
@@ -1029,6 +1084,11 @@ gmeow:projVocab-rdfs
 # --- OBO families (split out of the former broad obo/ bfo guard) ------------
 
 gmeow:projVocab-ro
+    skos:scopeNote "A triple counts when its predicate or object lies in the OBO RO namespace. An external RO object under a declared alignment predicate is exempt."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid defining a local relation that duplicates an RO relation. Bridge to the external RO term by reference, or the axiom counts as residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the RO vocabulary once with its prefix and OBO namespace. Its alignment predicates exempt by-reference bridges to external ro: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the RO guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference relation alignment."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-ro gmeow:vocabularyPrefix \"ro\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — OBO Relation Ontology (RO)"@x-gmeow-english ;
     skos:definition "The OBO Relation Ontology (obo/RO_) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic: (Principle 17), owned by the logic: core as a relational upper surface. Counted by TYPED AXIOM over the obo/RO_ stem, split out of the former broad obo/ bfo guard so RO relations are no longer conflated with BFO-core. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL RO object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1052,6 +1112,11 @@ gmeow:projVocab-ro
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-iao
+    skos:scopeNote "A triple counts when its predicate or object lies in the OBO IAO namespace. An external IAO object under a declared alignment predicate is exempt."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid defining a local information-artifact class that duplicates an IAO term. Bridge by reference, or the duplicate counts as residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the IAO vocabulary once with its prefix and OBO IAO_ namespace. Its alignment predicates exempt by-reference bridges to external iao: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the IAO guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-iao gmeow:vocabularyPrefix \"iao\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — OBO Information Artifact Ontology (IAO)"@x-gmeow-english ;
     skos:definition "The OBO Information Artifact Ontology (obo/IAO_) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic: (Principle 17), owned by the logic: core. Counted by TYPED AXIOM over the obo/IAO_ stem, split out of the former broad obo/ bfo guard. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL IAO object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1075,6 +1140,11 @@ gmeow:projVocab-iao
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-pato
+    skos:scopeNote "A triple counts when its predicate or object lies in the OBO PATO namespace. An external PATO object under a declared alignment predicate is exempt."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid defining a local quality class that duplicates a PATO term. Bridge to the external term by reference, or the duplicate counts as residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the PATO vocabulary once with its prefix and OBO PATO_ namespace. Its alignment predicates exempt by-reference bridges to external pato: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the PATO guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-pato gmeow:vocabularyPrefix \"pato\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — OBO Phenotype And Trait Ontology (PATO)"@x-gmeow-english ;
     skos:definition "The OBO Phenotype And Trait Ontology (obo/PATO_) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic: (Principle 17), owned by the logic: core as a quality surface. Counted by TYPED AXIOM over the obo/PATO_ stem, split out of the former broad obo/ bfo guard. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL PATO object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1098,6 +1168,11 @@ gmeow:projVocab-pato
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-so
+    skos:scopeNote "A triple counts when its predicate or object lies in the OBO SO namespace. An external SO object under a declared alignment predicate is exempt."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid defining a local sequence-feature class that duplicates an SO term. Bridge by reference, or the duplicate counts as residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the SO vocabulary once with its prefix and OBO SO_ namespace. Its alignment predicates exempt by-reference bridges to external so: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the SO guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-so gmeow:vocabularyPrefix \"so\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — OBO Sequence Ontology (SO)"@x-gmeow-english ;
     skos:definition "The OBO Sequence Ontology (obo/SO_) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic: (Principle 17), owned by the logic: core. Counted by TYPED AXIOM over the obo/SO_ stem, split out of the former broad obo/ bfo guard. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL SO object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1121,6 +1196,11 @@ gmeow:projVocab-so
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-mfoem
+    skos:scopeNote "A triple counts when its predicate or object lies in the OBO MFOEM namespace. An external MFOEM object under a declared alignment predicate is exempt."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid defining a local emotion class that duplicates an MFOEM term. Bridge by reference, or the duplicate counts as residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the MFOEM vocabulary once with its prefix and OBO MFOEM_ namespace. Its alignment predicates exempt by-reference bridges to external mfoem: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the MFOEM guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-mfoem gmeow:vocabularyPrefix \"mfoem\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — OBO Emotion Ontology (MFOEM)"@x-gmeow-english ;
     skos:definition "The OBO Emotion Ontology (obo/MFOEM_) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic: (Principle 17), owned by the logic: core. Counted by TYPED AXIOM over the obo/MFOEM_ stem, split out of the former broad obo/ bfo guard. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL MFOEM object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1144,6 +1224,11 @@ gmeow:projVocab-mfoem
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-stato
+    skos:scopeNote "A triple counts when its predicate or object lies in the OBO STATO namespace. The math slice owns STATO, so the owner set is math."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid authoring STATO statistical classes in a domain slice. The math owner holds that grounding, and a copy elsewhere is residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the STATO vocabulary once with its prefix, OBO STATO_ namespace and the math owner. Its alignment predicates exempt by-reference bridges to external stato: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the STATO guarded vocabulary to record its namespace and the math owner that may author its correspondences."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-stato gmeow:vocabularyPrefix \"stato\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — OBO Statistics Ontology (STATO)"@x-gmeow-english ;
     skos:definition "The OBO Statistics Ontology (obo/STATO_) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic: (Principle 17), owned by the math: grounding slice as a statistical surface. Counted by TYPED AXIOM over the obo/STATO_ stem, split out of the former broad obo/ bfo guard. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL STATO object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1167,6 +1252,11 @@ gmeow:projVocab-stato
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-obcs
+    skos:scopeNote "A triple counts when its predicate or object lies in the OBO OBCS namespace. The math slice owns OBCS, so the owner set is math."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid authoring OBCS clinical-statistics classes in a domain slice. The math owner holds that grounding, and a copy elsewhere is residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the OBCS vocabulary once with its prefix, OBO OBCS_ namespace and the math owner. Its alignment predicates exempt by-reference bridges to external obcs: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the OBCS guarded vocabulary to record its namespace and the math owner that may author its correspondences."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-obcs gmeow:vocabularyPrefix \"obcs\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — OBO Biological/Clinical Statistics (OBCS)"@x-gmeow-english ;
     skos:definition "The OBO Ontology of Biological and Clinical Statistics (obo/OBCS_) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic: (Principle 17), owned by the math: grounding slice as a statistical surface. Counted by TYPED AXIOM over the obo/OBCS_ stem, split out of the former broad obo/ bfo guard. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL OBCS object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1192,6 +1282,11 @@ gmeow:projVocab-obcs
 # --- SUMO upper ontology (logic-owned) -------------------------------------
 
 gmeow:projVocab-sumo
+    skos:scopeNote "A triple counts when its predicate or object lies in the SUMO namespace. An external sumo object under a declared alignment predicate is exempt."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting a SUMO class as a local stand-in for an upper-ontology category. Bridge to the external SUMO term by reference, or the axiom counts as residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the SUMO vocabulary once with its prefix and namespace. Its alignment predicates exempt by-reference bridges to external sumo: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the SUMO guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-sumo gmeow:vocabularyPrefix \"sumo\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — SUMO"@x-gmeow-english ;
     skos:definition "The Suggested Upper Merged Ontology (sumo:) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic: (Principle 17), owned by the logic: core as an upper-ontology alignment target. Counted by TYPED AXIOM over sumo:'s namespace. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL SUMO object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1215,6 +1310,11 @@ gmeow:projVocab-sumo
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-yamato
+    skos:scopeNote "The namespace is pinned to the 2021-08-08 release. A triple under any other YAMATO release does not count."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid repointing the namespace to a newer YAMATO release without re-counting. The ceiling was measured against the pinned release."@x-gmeow-english ;
+    gmeow:howToUse "Declare the YAMATO vocabulary once with its prefix and the pinned release namespace. Its alignment predicates exempt by-reference bridges to external yamato: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the YAMATO guarded vocabulary to record which release its residue is counted against."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-yamato gmeow:vocabularyPrefix \"yamato\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — YAMATO 2021-08-08"@x-gmeow-english ;
     skos:definition "The version-pinned YAMATO top-level ontology vocabulary guarded by the projection-vocabulary ratchet — a commitment-shifting view owned by the logic: grounding slice. Counted by TYPED AXIOM over the YAMATO 2021-08-08 namespace. Its alignment predicates exempt only complete by-reference grounding correspondences to an EXTERNAL YAMATO object; other authored use remains residue."@x-gmeow-english ;
@@ -1238,6 +1338,11 @@ gmeow:projVocab-yamato
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-opencyc
+    skos:scopeNote "Only the permanent identifier namespace counts. A triple with an OpenCyc concept IRI under that namespace is counted; other OpenCyc IRIs are not."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid counting OpenCyc concepts through a non-permanent IRI. Those names change between releases and would make the residue unstable."@x-gmeow-english ;
+    gmeow:howToUse "Declare the OpenCyc vocabulary once with its prefix and permanent-identifier namespace. Its alignment predicates exempt by-reference bridges to external opencyc: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the OpenCyc guarded vocabulary to record the permanent-identifier namespace its residue is counted under."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-opencyc gmeow:vocabularyPrefix \"opencyc\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — OpenCyc permanent identifiers"@x-gmeow-english ;
     skos:definition "The OpenCyc permanent-concept namespace guarded by the projection-vocabulary ratchet — a commitment-shifting view owned by the logic: grounding slice. Counted by TYPED AXIOM over sw.opencyc.org/concept. Its alignment predicates exempt only complete by-reference grounding correspondences to an EXTERNAL OpenCyc object; other authored use remains residue."@x-gmeow-english ;
@@ -1263,6 +1368,11 @@ gmeow:projVocab-opencyc
 # --- Math projection families (math-owned) ---------------------------------
 
 gmeow:projVocab-qb
+    skos:scopeNote "A triple counts when its predicate or object lies in the Data Cube namespace. Data Cube is owned by the math slice, not the logic slice."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid hand-authoring Data Cube structure in the logic slice. Its owner is the math slice, and a logic-side copy is second-source residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the Data Cube vocabulary once with its prefix, namespace and the math owner set. Its alignment predicates exempt by-reference bridges to external qb: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the Data Cube guarded vocabulary to record its namespace and the math owner set that may author its correspondences."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-qb gmeow:vocabularyPrefix \"qb\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — RDF Data Cube"@x-gmeow-english ;
     skos:definition "The W3C RDF Data Cube (qb:) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic:/math: (Principle 17), owned by the math: grounding slice. Counted by TYPED AXIOM over the Data Cube namespace. Its alignment predicates exempt only complete by-reference grounding correspondences to an EXTERNAL qb object; ordinary in-slice cube authoring remains residue."@x-gmeow-english ;
@@ -1286,6 +1396,11 @@ gmeow:projVocab-qb
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-qudt
+    skos:scopeNote "The namespace may be asserted under the QUDT schema, unit or quantitykind namespaces. A triple in any of them counts, and the math owner governs all of them."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid adding a QUDT namespace outside its schema, unit and quantitykind vocabularies. An unrelated namespace would widen the count without reason."@x-gmeow-english ;
+    gmeow:howToUse "Assert one vocabularyNamespace per QUDT namespace that the vocabulary is authored under. Its alignment predicates exempt by-reference bridges to external qudt: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the QUDT guarded vocabulary to name the schema and unit namespaces whose triples the counter should recognize."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-qudt gmeow:vocabularyPrefix \"qudt\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — QUDT"@x-gmeow-english ;
     skos:definition "The QUDT quantity/unit/dimension vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic:/math: (Principle 17), owned by the math: grounding slice. Counted by TYPED AXIOM over QUDT's schema, unit, and quantitykind namespaces. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL QUDT object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1311,6 +1426,11 @@ gmeow:projVocab-qudt
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-openmath
+    skos:scopeNote "The namespace covers the content dictionaries under the OpenMath CD root. A triple whose predicate or object lies under that root counts."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid counting a content dictionary outside the OpenMath CD root. Those symbols are not OpenMath, and counting them mixes two vocabularies."@x-gmeow-english ;
+    gmeow:howToUse "Declare the OpenMath vocabulary once with its prefix and the CD root namespace. Its alignment predicates exempt by-reference bridges to external openmath: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the OpenMath guarded vocabulary to record the content-dictionary root its residue is counted under."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-openmath gmeow:vocabularyPrefix \"openmath\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — OpenMath"@x-gmeow-english ;
     skos:definition "The OpenMath content-dictionary vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic:/math: (Principle 17), owned by the math: grounding slice. Counted by TYPED AXIOM over the OpenMath CD namespaces. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL OpenMath object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1335,6 +1455,11 @@ gmeow:projVocab-openmath
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-mathml
+    skos:scopeNote "The namespace is the MathML 1998 namespace. A MathML element counts only when it appears as a predicate or object IRI in the triple surface."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid embedding MathML markup as literal text in a triple. The counter sees only IRIs, so an embedded string is not counted and is not checked."@x-gmeow-english ;
+    gmeow:howToUse "Declare the MathML vocabulary once with its prefix and namespace. Its alignment predicates exempt by-reference bridges to external mathml: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the MathML guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-mathml gmeow:vocabularyPrefix \"mathml\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — MathML"@x-gmeow-english ;
     skos:definition "The MathML vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic:/math: (Principle 17), owned by the math: grounding slice. Counted by TYPED AXIOM over the MathML namespace. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL MathML object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1358,6 +1483,11 @@ gmeow:projVocab-mathml
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-om2
+    skos:scopeNote "A triple counts when its predicate or object lies in the OM-2 namespace. The namespace is the units-of-measure ontology, owned by the math slice."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid hand-authoring unit-of-measure terms in the logic slice. Quantity and unit structure belongs to the math owner."@x-gmeow-english ;
+    gmeow:howToUse "Declare the OM-2 vocabulary once with its prefix and namespace. Its alignment predicates exempt by-reference bridges to external om2: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the OM-2 guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-om2 gmeow:vocabularyPrefix \"om2\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — OM-2 (Ontology of units of Measure)"@x-gmeow-english ;
     skos:definition "The OM-2 Ontology of units of Measure vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic:/math: (Principle 17), owned by the math: grounding slice. Counted by TYPED AXIOM over the om-2 resource namespace. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL OM-2 object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1381,6 +1511,11 @@ gmeow:projVocab-om2
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-ucum
+    skos:scopeNote "The namespace is the UCUM host. A triple whose predicate or object lies under it counts, and the math owner governs the unit codes."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inventing a UCUM unit code that is not in the UCUM registry. An invented code is second-source residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the UCUM vocabulary once with its prefix and namespace. Its alignment predicates exempt by-reference bridges to external ucum: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the UCUM guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference unit alignment."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-ucum gmeow:vocabularyPrefix \"ucum\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — UCUM"@x-gmeow-english ;
     skos:definition "The Unified Code for Units of Measure (UCUM) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic:/math: (Principle 17), owned by the math: grounding slice. Counted by TYPED AXIOM over the UCUM namespace. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL UCUM object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1404,6 +1539,11 @@ gmeow:projVocab-ucum
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-sio
+    skos:scopeNote "A triple counts when its predicate or object lies in the SIO_ namespace. SIO is owned by the math slice."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid authoring SIO classes as local duplicates of the external SIO terms. Bridge by reference instead, or each duplicate counts as residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the SIO vocabulary once with its prefix and SIO_ namespace. Its alignment predicates exempt by-reference bridges to external sio: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the SIO guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-sio gmeow:vocabularyPrefix \"sio\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — Semanticscience Integrated Ontology"@x-gmeow-english ;
     skos:definition "The SIO vocabulary guarded by the projection-vocabulary ratchet — its data/statistics-facing surface is owned by the math: grounding slice. Counted by TYPED AXIOM over the SIO resource stem. Its alignment predicates exempt only complete by-reference grounding correspondences to an EXTERNAL SIO object; other authored use remains residue."@x-gmeow-english ;
@@ -1427,6 +1567,11 @@ gmeow:projVocab-sio
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-obi
+    skos:scopeNote "A triple counts when its predicate or object lies in the OBI_ namespace. The logic slice owns OBI, so the owner set is logic."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid hand-authoring OBI investigation classes outside the logic slice. A copy elsewhere is second-source residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the OBI vocabulary once with its prefix and OBI_ namespace. Its alignment predicates exempt by-reference bridges to external obi: objects only when the bridge is a complete, validated grounding correspondence on the logic: owner surface. An off-owner bridge stays in the residue."@x-gmeow-english ;
+    gmeow:useWhen "Use on the OBI guarded vocabulary to record its namespace and the bridge predicates that exempt by-reference alignment."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-obi gmeow:vocabularyPrefix \"obi\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — Ontology for Biomedical Investigations"@x-gmeow-english ;
     skos:definition "The OBI vocabulary guarded by the projection-vocabulary ratchet. OBI's backbone is a planned-process upper ontology (protocol, planned process, assay, device), so its catalog is owned by the logic: grounding slice — the owner named by slices/grounding/README.md's domain table for upper ontologies and logical formalisms, and the slice this vocabulary was already declared SUBSUMED BY. The math: slice keeps its one data-transformation bridge onto OBI_0200000 as an explicitly ceilinged off-owner row rather than re-minting the concept. Counted by TYPED AXIOM over the OBI OBO stem. Its alignment predicates exempt only complete by-reference grounding correspondences to an EXTERNAL OBI object, and only on the owner surface; other authored use remains residue."@x-gmeow-english ;
@@ -1452,6 +1597,11 @@ gmeow:projVocab-obi
 # --- Lang projection families (lang-owned) ---------------------------------
 
 gmeow:projVocab-ontolex
+    skos:scopeNote "A triple counts when its predicate or object lies in the OntoLex namespace. The lang slice owns OntoLex, so the owner set is lang."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid authoring OntoLex lexical entries in a domain slice. Lexical grounding belongs to the lang owner, and a domain copy is residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the OntoLex vocabulary once with its prefix and ontolex namespace. Its alignment predicates exempt by-reference bridges to external ontolex: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the OntoLex guarded vocabulary to record its namespace and the lang owner set that may author its correspondences."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-ontolex gmeow:vocabularyPrefix \"ontolex\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — OntoLex-Lemon"@x-gmeow-english ;
     skos:definition "The OntoLex-Lemon lexical vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic:/lang: (Principle 17), owned by the lang: grounding slice. Counted by TYPED AXIOM over the ontolex namespace. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL OntoLex object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1475,6 +1625,11 @@ gmeow:projVocab-ontolex
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-lexinfo
+    skos:scopeNote "A triple counts when its predicate or object lies in the LexInfo namespace. The lang slice owns LexInfo, so the owner set is lang."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid authoring LexInfo linguistic categories in a domain slice. Lexical grounding belongs to the lang owner, and a domain copy is residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the LexInfo vocabulary once with its prefix, namespace and the lang owner. Its alignment predicates exempt by-reference bridges to external lexinfo: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the LexInfo guarded vocabulary to record its namespace and the lang owner that may author its correspondences."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-lexinfo gmeow:vocabularyPrefix \"lexinfo\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — LexInfo"@x-gmeow-english ;
     skos:definition "The LexInfo linguistic-category vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic:/lang: (Principle 17), owned by the lang: grounding slice. Counted by TYPED AXIOM over the lexinfo namespace. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL LexInfo object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1498,6 +1653,11 @@ gmeow:projVocab-lexinfo
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-wordnet
+    skos:scopeNote "The namespaces are the Global WordNet schema and the Princeton WordNet RDF ontology. A triple in either counts when its predicate or object lies in it. The lang slice owns WordNet."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid minting synsets that duplicate WordNet entries. Reference the external synset by IRI, or each duplicate counts as residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the WordNet vocabulary once with its prefix, namespace and the lang owner. Its alignment predicates exempt by-reference bridges to external wordnet: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the WordNet guarded vocabulary to record its namespace and the lang owner that may author its correspondences."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-wordnet gmeow:vocabularyPrefix \"wordnet\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — WordNet"@x-gmeow-english ;
     skos:definition "The WordNet (Global WordNet + Princeton RDF) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic:/lang: (Principle 17), owned by the lang: grounding slice. Counted by TYPED AXIOM over the WordNet schema namespaces. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL WordNet object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1522,6 +1682,11 @@ gmeow:projVocab-wordnet
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-nif
+    skos:scopeNote "A triple counts when its predicate or object lies in the NIF core namespace. The lang slice owns NIF, so the owner set is lang."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid authoring NIF text-offset classes in a domain slice. Annotation grounding belongs to the lang owner, and a domain copy is residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the NIF vocabulary once with its prefix, namespace and the lang owner. Its alignment predicates exempt by-reference bridges to external nif: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the NIF guarded vocabulary to record its namespace and the lang owner that may author its correspondences."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-nif gmeow:vocabularyPrefix \"nif\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — NLP Interchange Format"@x-gmeow-english ;
     skos:definition "The NIF Core vocabulary guarded by the projection-vocabulary ratchet — an anchoring view owned by the lang: grounding slice. Counted by TYPED AXIOM over the NIF Core namespace. Its alignment predicates exempt only complete by-reference grounding correspondences to an EXTERNAL NIF object; other authored use remains residue."@x-gmeow-english ;
@@ -1545,6 +1710,11 @@ gmeow:projVocab-nif
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-oa
+    skos:scopeNote "A triple counts when its predicate or object lies in the W3C Web Annotation namespace. The lang slice owns Web Annotation."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid authoring annotation-target classes in a domain slice. Web Annotation grounding belongs to the lang owner, and a domain copy is residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the Web Annotation vocabulary once with its prefix, namespace and the lang owner. Its alignment predicates exempt by-reference bridges to external oa: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the Web Annotation guarded vocabulary to record its namespace and the lang owner that may author its correspondences."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-oa gmeow:vocabularyPrefix \"oa\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — W3C Web Annotation"@x-gmeow-english ;
     skos:definition "The W3C Web Annotation vocabulary guarded by the projection-vocabulary ratchet — an anchoring view owned by the lang: grounding slice. Counted by TYPED AXIOM over the oa namespace. Its alignment predicates exempt only complete by-reference grounding correspondences to an EXTERNAL Web Annotation object; other authored use remains residue."@x-gmeow-english ;
@@ -1568,6 +1738,11 @@ gmeow:projVocab-oa
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-ud
+    skos:scopeNote "A triple counts when its predicate or object lies in the Universal Dependencies namespace. The lang slice owns it, so the owner set is lang."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid authoring dependency-relation labels in a domain slice. Those labels are lang grounding, and a domain copy is residue."@x-gmeow-english ;
+    gmeow:howToUse "Declare the Universal Dependencies vocabulary once with its prefix, namespace and the lang owner. Its alignment predicates exempt by-reference bridges to external ud: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the Universal Dependencies guarded vocabulary to record its namespace and the lang owner that may author its correspondences."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-ud gmeow:vocabularyPrefix \"ud\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — Universal Dependencies"@x-gmeow-english ;
     skos:definition "The Universal Dependencies (UD) vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic:/lang: (Principle 17), owned by the lang: grounding slice. Counted by TYPED AXIOM over the UD namespace. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL UD object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
@@ -1591,6 +1766,11 @@ gmeow:projVocab-ud
         "http://www.w3.org/2004/02/skos/core#relatedMatch"^^xsd:anyURI .
 
 gmeow:projVocab-lexvo
+    skos:scopeNote "The namespace may be asserted under more than one alias. A triple in any asserted namespace counts, and the lang owner governs all of them."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting a Lexvo namespace that is not one of its real aliases. An unrelated namespace would widen the count without reason."@x-gmeow-english ;
+    gmeow:howToUse "Assert one vocabularyNamespace per real Lexvo alias. Its alignment predicates exempt by-reference bridges to external lexvo: objects."@x-gmeow-english ;
+    gmeow:useWhen "Use on the Lexvo guarded vocabulary to name each real alias whose triples the counter should recognize."@x-gmeow-english ;
+    skos:example "gmeow:projVocab-lexvo gmeow:vocabularyPrefix \"lexvo\" ."@x-gmeow-english ;
     a gmeow:ProjectionVocabulary ;
     rdfs:label "projection vocabulary — Lexvo"@x-gmeow-english ;
     skos:definition "The Lexvo language/script vocabulary guarded by the projection-vocabulary ratchet — a generated lossy projection of logic:/lang: (Principle 17), owned by the lang: grounding slice. Counted by TYPED AXIOM over the Lexvo ontology and id namespaces. Its alignment predicates exempt genuine by-reference bridging to an EXTERNAL Lexvo object; an internal gmeow-to-gmeow triple under the same predicate stays in the residue."@x-gmeow-english ;
