@@ -1479,6 +1479,90 @@ msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|https://blackcatinformat
 msgid "Use for a lamp, sign or garment suspended from a ceiling, hook or line."
 msgstr "À employer pour une lampe, une enseigne ou un vêtement suspendu à un plafond, un crochet ou un fil."
 
+msgctxt "https://blackcatinformatics.ca/gmeow/nearTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "near to"
+msgstr "à proximité de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nearTo|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Proximity between two entities in the selected spatial frame, without containment or support between them."
+msgstr "Proximité entre deux entités dans le référentiel spatial choisi, sans contenance ni appui entre elles."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nearTo|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lamp gmeow:nearTo ex:sofa ."
+msgstr "ex:lamp gmeow:nearTo ex:sofa ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nearTo|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Symmetric within the frame. It asserts no distance, no contact and no shared boundary; a calibrated distance is not expressed by this relation."
+msgstr "Symétrique dans le référentiel. N’affirme ni distance, ni contact, ni frontière commune ; cette relation n’exprime pas de distance étalonnée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nearTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for lateral placement (use gmeow:besideOf), for bordering Locations (use gmeow:adjacentTo) and for containment or support (use gmeow:insideOf or gmeow:onTopOf)."
+msgstr "Éviter pour un placement latéral (utiliser gmeow:besideOf), pour des Locations limitrophes (utiliser gmeow:adjacentTo) et pour une contenance ou un appui (utiliser gmeow:insideOf ou gmeow:onTopOf)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nearTo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the spatial frame and attributing vantage with the claim."
+msgstr "Conserver le référentiel spatial et le point de vue attribuant avec l’affirmation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nearTo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a scene states that two things are near each other without saying where one stands relative to the other."
+msgstr "À employer lorsqu’une scène indique que deux choses sont proches l’une de l’autre sans préciser la position de l’une par rapport à l’autre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/madeOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "made of"
+msgstr "constitué de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/madeOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The subject is made of the target material."
+msgstr "Le sujet est constitué du matériau cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/madeOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:table gmeow:madeOf ex:oak ."
+msgstr "ex:table gmeow:madeOf ex:oak ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/madeOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Relates a physical thing to the material it is made of. The range is gmeow:Entity because the vocabulary declares no material class."
+msgstr "Relie une chose physique au matériau dont elle est constituée. Le codomaine est gmeow:Entity parce que le vocabulaire ne déclare aucune classe de matériau."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/madeOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for concept decomposition (use gmeow:composedOf, whose domain is gmeow:Concept) and for parthood (use gmeow:partOf)."
+msgstr "Éviter pour la décomposition d’un concept (utiliser gmeow:composedOf, dont le domaine est gmeow:Concept) et pour la partie-tout (utiliser gmeow:partOf)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/madeOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the attributed claim and the source of the material statement."
+msgstr "Énoncer l’affirmation attribuée et la source de l’énoncé sur le matériau."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/madeOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a scene or description states what a thing is made of."
+msgstr "À employer lorsqu’une scène ou une description indique de quoi une chose est faite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "placed in"
+msgstr "situé dans"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The subject is located inside the target place."
+msgstr "Le sujet est situé à l’intérieur du lieu cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placedIn|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cat gmeow:placedIn ex:kitchen ."
+msgstr "ex:cat gmeow:placedIn ex:kitchen ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placedIn|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Relates a thing to a place it is in. Unlike gmeow:containedInLocation, which relates Locations to Locations and is transitive, placedIn is not transitive and does not assert parthood."
+msgstr "Relie une chose à un lieu où elle se trouve. Contrairement à gmeow:containedInLocation, qui relie des Locations à des Locations et est transitive, placedIn n’est pas transitive et n’affirme pas de partie-tout."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placedIn|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for Location-to-Location containment (use gmeow:containedInLocation), for Place-to-Place containment (use gmeow:containedInPlace), for universal parthood (use gmeow:partOf) and for a time-scoped containment record (use gmeow:ContainmentTenure)."
+msgstr "Éviter pour la contenance entre Locations (utiliser gmeow:containedInLocation), pour la contenance entre lieux (utiliser gmeow:containedInPlace), pour la partie-tout universelle (utiliser gmeow:partOf) et pour un enregistrement de contenance daté (utiliser gmeow:ContainmentTenure)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placedIn|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the place and the attributing vantage with the placement claim."
+msgstr "Enregistrer le lieu et le point de vue attribuant avec l’affirmation de placement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placedIn|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a scene places a thing inside a named place without stating the relation between it and other things in that place."
+msgstr "À employer lorsqu’une scène place une chose à l’intérieur d’un lieu nommé sans préciser sa relation avec d’autres choses de ce lieu."
+
 msgctxt "https://blackcatinformatics.ca/gmeow/placeSupersededBy|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Links a predecessor place to the distinct place that replaced it. Retain the predecessor (Principle 10). The succession relation sets no display flag. Each reader's policy determines whether to show the predecessor at projection."
 msgstr "Relie un lieu prédécesseur au lieu distinct qui l’a remplacé. Conservez le prédécesseur (principe 10). La relation de succession ne fixe aucun indicateur d’affichage. La politique de chaque lecteur détermine, au moment de la projection, si le prédécesseur est affiché."

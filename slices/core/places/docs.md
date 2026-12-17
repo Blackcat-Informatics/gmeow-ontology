@@ -164,7 +164,7 @@ an opaque IRI.
 
 ## Qualitative placement in a frame
 
-`besideOf`, `onTopOf`, `insideOf`, `seenThrough` and `hangsFrom` relate entities in a
+`besideOf`, `onTopOf`, `insideOf`, `seenThrough`, `hangsFrom` and `nearTo` relate entities in a
 selected spatial frame:
 
 - `besideOf` is lateral placement and is symmetric within that frame. It requires
@@ -178,6 +178,8 @@ selected spatial frame:
   place the subject inside, behind or in contact with the target.
 - `hangsFrom` is suspension below a point of attachment on the target. It is directed,
   not transitive, and is not the support from below that `onTopOf` expresses.
+- `nearTo` is proximity without containment or support. It is symmetric within
+  that frame and asserts no distance, contact or shared boundary.
 
 These relations do not alias `adjacentTo` between bordering Locations or
 `containedInLocation`, the stronger transitive Location part-whole relation.
