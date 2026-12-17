@@ -20,8 +20,10 @@
 //! and the existing PDF must be byte-identical to the compiled one. Any unreadable input, compile diagnostic, stale or missing artifact or
 //! failed write exits non-zero with the diagnostic on standard error.
 
+use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+use std::sync::atomic::{AtomicU64, Ordering};
 
 use docs_print_source::{PDF_COMPILE_RECORD_REL, input_key, record_field, render_record};
 use gmeow_errors::Diag;
@@ -55,8 +57,13 @@ fn read(path: &Path) -> Result<Vec<u8>, Diag> {
     std::fs::read(path).map_err(|e| io_error(path, "read", &e))
 }
 
+/// Distinguishes the staging files one process creates.
+static STAGING_SEQUENCE: AtomicU64 = AtomicU64::new(0);
+
 /// Replace `path` with `bytes` through a sibling temporary file, so an interrupted
-/// write never leaves a partial file at `path`.
+/// write never leaves a partial file at `path`. The staging name carries the process
+/// id and a sequence number and is created exclusively, so concurrent invocations
+/// never share or truncate one another's staging file.
 fn write_atomic(path: &Path, bytes: &[u8]) -> Result<(), Diag> {
     if let Some(parent) = path
         .parent()
@@ -65,9 +72,20 @@ fn write_atomic(path: &Path, bytes: &[u8]) -> Result<(), Diag> {
         std::fs::create_dir_all(parent).map_err(|e| io_error(parent, "create", &e))?;
     }
     let mut staging = path.as_os_str().to_owned();
-    staging.push(".partial");
+    staging.push(format!(
+        ".{}.{}.partial",
+        std::process::id(),
+        STAGING_SEQUENCE.fetch_add(1, Ordering::Relaxed)
+    ));
     let staging = PathBuf::from(staging);
-    std::fs::write(&staging, bytes).map_err(|e| io_error(&staging, "write", &e))?;
+    let mut file = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(&staging)
+        .map_err(|e| io_error(&staging, "create", &e))?;
+    file.write_all(bytes)
+        .map_err(|e| io_error(&staging, "write", &e))?;
+    drop(file);
     std::fs::rename(&staging, path).map_err(|e| io_error(path, "replace", &e))
 }
 
