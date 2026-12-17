@@ -1542,7 +1542,7 @@ maint-medium-model-facing-diff: ## (maintainer) Cross-branch ZERO-MODEL-FACING-C
 	@# WHAT IT COMPARES, exactly: the set of paths the declared GMN-dialect predicate
 	@# (crates/pipeline/src/gmn_dialect.rs) selects out of each tree's materialized
 	@# generated/ directory — the EBNF / GBNF / Lark grammar surfaces, the whole versioned
-	@# GMN-1 pack, gmn1/v*/token-metrics.ttl and the operator glyph tables — first as SETS
+	@# GMN-1 pack, gmn1/v*/token-metrics.ttl and the glyph tables for operator symbols — first as SETS
 	@# (an artifact that appeared or vanished is a model-facing change) and then BYTE FOR
 	@# BYTE. Two predicate clauses are DECLARED to resolve to zero paths and are documented
 	@# in that module rather than silently absent: `abnf/**` (no authored grammar is inside
