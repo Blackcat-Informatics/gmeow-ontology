@@ -644,3 +644,19 @@ msgstr "comptes"
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/accounts|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The accounts slice of the GMEOW ontology (core tier): GMEOW Accounts Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
 msgstr "La tranche « comptes » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Comptes. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "account DID"
+msgstr "DID du compte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The decentralized identifier (DID) that names an online account and survives a change of its handle."
+msgstr "L’identifiant décentralisé (DID) qui désigne un compte en ligne et qui subsiste lorsque son nom d’utilisateur change."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the stable identifier of an account whose handle may change."
+msgstr "À utiliser pour consigner l’identifiant stable d’un compte dont le nom d’utilisateur peut changer."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the handle itself, which is gmeow:accountName, and avoid it for a key or a service endpoint."
+msgstr "À éviter pour le nom d’utilisateur lui-même, qui est gmeow:accountName, et pour une clé ou un point de terminaison de service."
