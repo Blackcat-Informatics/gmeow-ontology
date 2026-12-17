@@ -70,7 +70,7 @@ gmeow:tierLinked
     gmeow:graphBoxRole gmeow:boxABox ;
     gmeow:avoidWhen "Avoid counting a slice as Linked on alignment statements alone when it has no projection output; gmeow:axisMaximalProjection measures the projection surface separately from gmeow:axisMaximalLinkage."@x-gmeow-english ;
     gmeow:howToUse "Add the missing alignment rows under the slice’s mappings/ directory and recompute the roll-up; do not assert this rung by hand."@x-gmeow-english ;
-    gmeow:useWhen "Use for a grounded slice whose mappings and authority links reach the Linked thresholds but whose examples and tests do not; gmeow:tierExemplified is the next rung up."@x-gmeow-english .
+    gmeow:useWhen "Use for a grounded slice whose mappings and authority links reach the Linked thresholds on every axis but whose examples and tests do not; gmeow:tierExemplified is the next rung up. The roll-up is the meet, so one axis below Linked holds the slice at that axis rung."@x-gmeow-english .
 
 gmeow:tierExemplified
     a gmeow:QualityTier ;
@@ -92,7 +92,7 @@ gmeow:tierMaximal
     gmeow:graphBoxRole gmeow:boxABox ;
     gmeow:avoidWhen "Avoid asserting gmeow:tierMaximal for a slice that depends on a gmeow:AxisExemption, because the exemption stands in for a measurement the top rung would otherwise require."@x-gmeow-english ;
     gmeow:howToUse "Assert gmeow:sliceQualityTier with this value only in the slice’s manifest.ttl, after the roll-up reports the rung, so the gate enforces it as a floor."@x-gmeow-english ;
-    gmeow:useWhen "Use only when the roll-up reaches the Maximal threshold on every axis; gmeow:tierExemplified is the nearest lower rung and is the correct record for any slice that falls short on one axis."@x-gmeow-english .
+    gmeow:useWhen "Use only when the roll-up reaches the Maximal threshold on every axis. A slice that falls short on one axis takes the rung of its weakest axis, which may be below gmeow:tierExemplified."@x-gmeow-english .
 
 #################################################################
 # Per-slice tier declaration (the ratchet truth)

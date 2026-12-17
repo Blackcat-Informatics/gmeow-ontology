@@ -2039,8 +2039,8 @@ msgid "Add the missing alignment rows under the slice’s mappings/ directory an
 msgstr "在切片的 mappings/ 目录下补充缺失的对齐行，然后重新计算汇总结果；不要手动断言该档位。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/tierLinked|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for a grounded slice whose mappings and authority links reach the Linked thresholds but whose examples and tests do not; gmeow:tierExemplified is the next rung up."
-msgstr "适用于已有基础、其映射与权威链接达到 Linked 阈值，但示例与测试尚未达到的切片；gmeow:tierExemplified 是上一档位。"
+msgid "Use for a grounded slice whose mappings and authority links reach the Linked thresholds on every axis but whose examples and tests do not; gmeow:tierExemplified is the next rung up. The roll-up is the meet, so one axis below Linked holds the slice at that axis rung."
+msgstr "适用于已有基础、其映射与权威链接在每个轴上都达到 Linked 阈值，但示例与测试尚未达到的切片；gmeow:tierExemplified 是上一档位。汇总取各轴中的最低档，因此任一轴低于 Linked 时，切片即停留在该轴的档位。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/tierExemplified|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid counting an example that no test cell or competency query reaches toward this rung; gmeow:axisOptimalTesting measures reach, so an unreached example adds nothing to it."
@@ -2063,8 +2063,8 @@ msgid "Assert gmeow:sliceQualityTier with this value only in the slice’s manif
 msgstr "仅在切片的 manifest.ttl 中，在汇总结果报告该档位之后，以此值断言 gmeow:sliceQualityTier，使门禁将其作为下限执行。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/tierMaximal|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use only when the roll-up reaches the Maximal threshold on every axis; gmeow:tierExemplified is the nearest lower rung and is the correct record for any slice that falls short on one axis."
-msgstr "仅当汇总结果在每个轴上都达到 Maximal 阈值时使用；gmeow:tierExemplified 是紧邻的下一档位，适用于任一轴未达标的切片。"
+msgid "Use only when the roll-up reaches the Maximal threshold on every axis. A slice that falls short on one axis takes the rung of its weakest axis, which may be below gmeow:tierExemplified."
+msgstr "仅当汇总结果在每个轴上都达到 Maximal 阈值时使用；任一轴未达标的切片取其最弱轴的档位，该档位可能低于 gmeow:tierExemplified。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/scopeSliceLocal|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid giving one axis two gmeow:axisContextScope values; the axis names exactly one scope, and gmeow:axisContextScopeFunctionality enforces that."

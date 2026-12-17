@@ -3189,8 +3189,8 @@ msgid "Add the missing alignment rows under the slice’s mappings/ directory an
 msgstr "Ajouter les lignes d’alignement manquantes dans le répertoire mappings/ de la tranche et recalculer le cumul ; ne pas affirmer ce palier à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/tierLinked|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for a grounded slice whose mappings and authority links reach the Linked thresholds but whose examples and tests do not; gmeow:tierExemplified is the next rung up."
-msgstr "À utiliser pour une tranche fondée dont les correspondances et liens d’autorité atteignent les seuils Linked sans que ses exemples et tests les atteignent ; gmeow:tierExemplified est le palier supérieur."
+msgid "Use for a grounded slice whose mappings and authority links reach the Linked thresholds on every axis but whose examples and tests do not; gmeow:tierExemplified is the next rung up. The roll-up is the meet, so one axis below Linked holds the slice at that axis rung."
+msgstr "À utiliser pour une tranche fondée dont les correspondances et liens d’autorité atteignent les seuils Linked sur chaque axe sans que ses exemples et tests les atteignent ; gmeow:tierExemplified est le palier supérieur. Le cumul étant la borne inférieure commune, un axe en deçà de Linked maintient la tranche au palier de cet axe."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/tierExemplified|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid counting an example that no test cell or competency query reaches toward this rung; gmeow:axisOptimalTesting measures reach, so an unreached example adds nothing to it."
@@ -3213,8 +3213,8 @@ msgid "Assert gmeow:sliceQualityTier with this value only in the slice’s manif
 msgstr "Affirmer gmeow:sliceQualityTier avec cette valeur uniquement dans le manifest.ttl de la tranche, une fois le cumul ayant produit le palier, afin que la porte l’applique comme plancher."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/tierMaximal|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use only when the roll-up reaches the Maximal threshold on every axis; gmeow:tierExemplified is the nearest lower rung and is the correct record for any slice that falls short on one axis."
-msgstr "À utiliser uniquement lorsque le cumul atteint le seuil Maximal sur chaque axe ; gmeow:tierExemplified est le palier inférieur le plus proche et constitue l’enregistrement correct de toute tranche qui échoue sur un axe."
+msgid "Use only when the roll-up reaches the Maximal threshold on every axis. A slice that falls short on one axis takes the rung of its weakest axis, which may be below gmeow:tierExemplified."
+msgstr "À utiliser uniquement lorsque le cumul atteint le seuil Maximal sur chaque axe. Une tranche qui échoue sur un axe prend le palier de son axe le plus faible, qui peut être inférieur à gmeow:tierExemplified."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/scopeSliceLocal|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid giving one axis two gmeow:axisContextScope values; the axis names exactly one scope, and gmeow:axisContextScopeFunctionality enforces that."
