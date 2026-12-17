@@ -1588,7 +1588,7 @@ msgstr "链复形上降一次的平方为零运算，其同调记录闭链模边
 
 msgctxt "https://blackcatinformatics.ca/math/CoboundaryOperator|rdfs:label"
 msgid "Coboundary Operator"
-msgstr "上边缘算子"
+msgstr "上边界算子"
 
 msgctxt "https://blackcatinformatics.ca/math/CoboundaryOperator|skos:definition"
 msgid "The degree-plus-one operation on a cochain complex, dual to a boundary operator, whose square is zero. It is not an arbitrary delta operator: the cochain grading and square-zero law are required. Its square-is-zero condition δ∘δ = 0 is authored in machine form as the first-order logic:Formula math:coboundarySquareZeroLaw (math:definingLaw), the transposed dual of the boundary law; it is the adjoint of the boundary operator (math:coboundaryAdjoint, math:boundaryCoboundaryAdjunctionLaw)."
@@ -1944,7 +1944,7 @@ msgstr "恰当分量"
 
 msgctxt "https://blackcatinformatics.ca/math/ExactComponent|skos:definition"
 msgid "The component of a Hodge decomposition lying in the image of the applicable boundary or coboundary operator."
-msgstr "位于适用边界或上边缘算子像中的 Hodge 分解分量。"
+msgstr "位于适用边界或上边界算子像中的 Hodge 分解分量。"
 
 msgctxt "https://blackcatinformatics.ca/math/CoexactComponent|rdfs:label"
 msgid "Coexact Component"
@@ -1952,7 +1952,7 @@ msgstr "余恰当分量"
 
 msgctxt "https://blackcatinformatics.ca/math/CoexactComponent|skos:definition"
 msgid "The component of a Hodge decomposition lying in the image of the adjoint boundary or coboundary operator."
-msgstr "位于边界或上边缘算子伴随之像中的 Hodge 分解分量。"
+msgstr "位于边界或上边界算子伴随之像中的 Hodge 分解分量。"
 
 msgctxt "https://blackcatinformatics.ca/math/DimensionalReduction|rdfs:label"
 msgid "Dimensional Reduction"
@@ -2196,11 +2196,11 @@ msgstr "指定承载 math:SheafSection 的 math:CellularSheaf，或为 math:Hodg
 
 msgctxt "https://blackcatinformatics.ca/math/hodgeBoundaryOperator|rdfs:label"
 msgid "Hodge boundary operator"
-msgstr "霍奇边缘算子"
+msgstr "霍奇边界算子"
 
 msgctxt "https://blackcatinformatics.ca/math/hodgeBoundaryOperator|skos:definition"
 msgid "Relates a Hodge decomposition to the boundary operator whose image is the exact component and whose adjoint's image is the coexact component. Domain math:HodgeDecomposition, range math:BoundaryOperator (stated in prose). The operator is constitutive of the decomposition — the exact/coexact split is defined relative to it; a decomposition whose boundary operator is omitted or wrongly typed is ill-formed (math:IncompleteHodgeDecomposition)."
-msgstr "将霍奇分解关联到其边缘算子，该算子的像是恰当分量、其伴随的像是余恰当分量。定义域 math:HodgeDecomposition，值域 math:BoundaryOperator（以散文陈述）。该算子是分解的构成要素——恰当/余恰当的分离相对于它而定义；边缘算子被省略或类型错误的分解是不良构成的（math:IncompleteHodgeDecomposition）。"
+msgstr "将霍奇分解关联到其边界算子，该算子的像是恰当分量、其伴随的像是余恰当分量。定义域 math:HodgeDecomposition，值域 math:BoundaryOperator（以散文陈述）。该算子是分解的构成要素——恰当/余恰当的分离相对于它而定义；边界算子被省略或类型错误的分解是不良构成的（math:IncompleteHodgeDecomposition）。"
 
 msgctxt "https://blackcatinformatics.ca/math/exactComponent|rdfs:label"
 msgid "exact component"
@@ -2208,7 +2208,7 @@ msgstr "恰当分量"
 
 msgctxt "https://blackcatinformatics.ca/math/exactComponent|skos:definition"
 msgid "Relates a Hodge decomposition to its exact component — the part lying in the image of the applicable boundary or coboundary operator. Domain math:HodgeDecomposition, range math:ExactComponent (stated in prose)."
-msgstr "将霍奇分解关联到其恰当分量——位于适用边缘算子或上边缘算子像中的部分。定义域 math:HodgeDecomposition，值域 math:ExactComponent（以散文陈述）。"
+msgstr "将霍奇分解关联到其恰当分量——位于适用边界算子或上边界算子像中的部分。定义域 math:HodgeDecomposition，值域 math:ExactComponent（以散文陈述）。"
 
 msgctxt "https://blackcatinformatics.ca/math/coexactComponent|rdfs:label"
 msgid "coexact component"
@@ -2216,7 +2216,7 @@ msgstr "余恰当分量"
 
 msgctxt "https://blackcatinformatics.ca/math/coexactComponent|skos:definition"
 msgid "Relates a Hodge decomposition to its coexact component — the part lying in the image of the adjoint boundary or coboundary operator. Domain math:HodgeDecomposition, range math:CoexactComponent (stated in prose)."
-msgstr "将霍奇分解关联到其余恰当分量——位于伴随边缘算子或上边缘算子像中的部分。定义域 math:HodgeDecomposition，值域 math:CoexactComponent（以散文陈述）。"
+msgstr "将霍奇分解关联到其余恰当分量——位于伴随边界算子或上边界算子像中的部分。定义域 math:HodgeDecomposition，值域 math:CoexactComponent（以散文陈述）。"
 
 msgctxt "https://blackcatinformatics.ca/math/harmonicComponent|rdfs:label"
 msgid "harmonic component"
@@ -2264,7 +2264,7 @@ msgstr "不完整霍奇分解"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteHodgeDecomposition|skos:definition"
 msgid "The failure raised when a Hodge decomposition lacks a required frame component — the signal it decomposes, its exact, coexact, or harmonic component, its boundary operator, its carrier sheaf, the exact residual witnessing reconstruction, or one of the three exact pairwise-orthogonality inner products. A Hodge decomposition is defined only relative to a complete, declared frame; a bare split whose boundary operator, reconstruction residual, or component orthogonality is implicit is ill-formed."
-msgstr "当霍奇分解缺少必需的框架组成部分时引发的失败——它所分解的信号、其恰当、余恰当或调和分量、其边缘算子、其载体层、见证重构的精确残差，或三个精确的成对正交性内积之一。霍奇分解仅相对于完整且已声明的框架才有定义；边缘算子、重构残差或分量正交性为隐式的裸分离是不良构成的。"
+msgstr "当霍奇分解缺少必需的框架组成部分时引发的失败——它所分解的信号、其恰当、余恰当或调和分量、其边界算子、其载体层、见证重构的精确残差，或三个精确的成对正交性内积之一。霍奇分解仅相对于完整且已声明的框架才有定义；边界算子、重构残差或分量正交性为隐式的裸分离是不良构成的。"
 
 msgctxt "https://blackcatinformatics.ca/math/MetricSpace|rdfs:label"
 msgid "Metric Space"
@@ -2287,8 +2287,8 @@ msgid "Cover Element"
 msgstr "覆盖元"
 
 msgctxt "https://blackcatinformatics.ca/math/CoverElement|skos:definition"
-msgid "A single element of a math:Cover: one of the overlapping sets (typically an open set or interval) whose family covers the space. A subclass of math:Set. Two cover elements that overlap induce an edge between the clusters found in their inverse images; a cover element carries the concrete extent (for a real filter, an interval with its endpoints and inclusions) that makes the cover deterministic rather than a free resolution choice."
-msgstr "math:Cover 的单个元素：其族覆盖空间的相互重叠集合之一（通常是一个开集或区间）。math:Set 的子类。两个重叠的覆盖元在它们的逆像中所发现的聚类之间诱导一条边；覆盖元携带具体的外延（对于实值滤波，是一个带端点与包含性的区间），这使覆盖成为确定的，而非自由的分辨率选择。"
+msgid "A single element of a math:Cover: one of the overlapping sets (typically an open set or interval) whose family covers the space. A subclass of math:Set. Two cover elements induce an edge between a pair of clusters, one from each inverse image, only when those clusters intersect; overlap of the cover elements alone does not suffice; a cover element carries the concrete extent (for a real filter, an interval with its endpoints and inclusions) that makes the cover deterministic rather than a free resolution choice."
+msgstr "math:Cover 的单个元素：其族覆盖空间的相互重叠集合之一（通常是一个开集或区间）。math:Set 的子类。两个覆盖元在各自逆像中各取一个聚类所成的一对聚类之间诱导一条边，且仅当这两个聚类相交时才如此；仅覆盖元重叠并不足够；覆盖元携带具体的外延（对于实值滤波，是一个带端点与包含性的区间），这使覆盖成为确定的，而非自由的分辨率选择。"
 
 msgctxt "https://blackcatinformatics.ca/math/ClusteringRule|rdfs:label"
 msgid "Clustering Rule"
@@ -21040,7 +21040,7 @@ msgstr "当 math:GramMatrix 带有一个 math:MatrixEntry，却没有取值相�
 
 msgctxt "https://blackcatinformatics.ca/math/positiveDefinite|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Positive-definite: xᵀAx > 0 for every non-zero x. The definiteness under which a symmetric bilinear form is an inner product and induces a math:Norm; the object-layer counterpart of a Riemannian metric signature (n, 0)."
-msgstr "正定：对每个非零 x 都有 xᵀAx > 0。在此定性下，对称双线性型是内积并诱导出 math:Norm；是黎曼度量符号差 (n, 0) 在对象层的对应物。"
+msgstr "正定：对每个非零 x 都有 xᵀAx > 0。在此定性下，对称双线性型是内积并诱导出 math:Norm；是黎曼度量惯性指数对 (n, 0) 在对象层的对应物。"
 
 msgctxt "https://blackcatinformatics.ca/math/positiveSemidefinite|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Positive-semidefinite: xᵀAx ≥ 0 for every x, with equality possible for some non-zero x. A math:CovarianceOperator is positive-semidefinite; it induces a seminorm, not a norm."
@@ -22432,7 +22432,7 @@ msgstr "封闭世界完整性约束：math:GramMatrix 是对称的——位于�
 
 msgctxt "https://blackcatinformatics.ca/math/MetricSignatureDimensionConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a math:MetricSignature's math:signaturePositive p and math:signatureNegative q must sum to its manifold's math:manifoldDimension. A signature that miscounts the dimension is a silent-error class the charter forbids (math:DimensionMismatch)."
-msgstr "封闭世界完整性约束：math:MetricSignature 的 math:signaturePositive p 与 math:signatureNegative q 之和必须等于其流形的 math:manifoldDimension。误计维数的符号差是章程所禁止的静默错误类别（math:DimensionMismatch）。"
+msgstr "封闭世界完整性约束：math:MetricSignature 的 math:signaturePositive p 与 math:signatureNegative q 之和必须等于其流形的 math:manifoldDimension。误计维数的惯性指数对是章程所禁止的静默错误类别（math:DimensionMismatch）。"
 
 msgctxt "https://blackcatinformatics.ca/math/TangentSpaceDimensionConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a math:TangentSpace's math:spaceDimension equals its manifold's math:manifoldDimension. A tangent space of the wrong dimension is ill-formed (math:DimensionMismatch)."
@@ -22440,11 +22440,11 @@ msgstr "封闭世界完整性约束：math:TangentSpace 的 math:spaceDimension 
 
 msgctxt "https://blackcatinformatics.ca/math/LorentzianSignatureConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a math:lorentzianStructure manifold's math:MetricSignature has exactly one timelike direction — math:signaturePositive = 1 or math:signatureNegative = 1. A Lorentzian signature having neither is ill-formed (math:DimensionMismatch)."
-msgstr "封闭世界完整性约束：math:lorentzianStructure 流形的 math:MetricSignature 恰有一个类时方向——math:signaturePositive = 1 或 math:signatureNegative = 1。二者皆非的洛伦兹符号差属于不良构造（math:DimensionMismatch）。"
+msgstr "封闭世界完整性约束：math:lorentzianStructure 流形的 math:MetricSignature 恰有一个类时方向——math:signaturePositive = 1 或 math:signatureNegative = 1。二者皆非的洛伦兹惯性指数对属于不良构造（math:DimensionMismatch）。"
 
 msgctxt "https://blackcatinformatics.ca/math/RiemannianSignatureConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a math:riemannianStructure manifold's math:MetricSignature is positive-definite — math:signatureNegative = 0. A Riemannian signature with a non-zero negative count is ill-formed (math:DimensionMismatch)."
-msgstr "封闭世界完整性约束：math:riemannianStructure 流形的 math:MetricSignature 是正定的——math:signatureNegative = 0。负计数非零的黎曼符号差属于不良构造（math:DimensionMismatch）。"
+msgstr "封闭世界完整性约束：math:riemannianStructure 流形的 math:MetricSignature 是正定的——math:signatureNegative = 0。负计数非零的黎曼惯性指数对属于不良构造（math:DimensionMismatch）。"
 
 msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a math:FormalVerificationResult is grounded by a gmeow:Observation that names it through gmeow:observationResult and carries a gmeow:vantage. A verification result stated as unconditional truth rather than a vantage-held verdict is ill-formed (math:UngroundedVerificationResult)."
@@ -25748,11 +25748,11 @@ msgstr "具有一个相空间、一个辛形式、一个能量函数和一个流
 
 msgctxt "https://blackcatinformatics.ca/math/Coboundary|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The frame requires a coboundary to name at least one coboundary operator it is the image under. It states presence and cardinality only."
-msgstr "该框架要求上边缘至少命名一个其为其像的上边缘算子。它只陈述存在性与基数。"
+msgstr "该框架要求上边缘至少命名一个其为其像的上边界算子。它只陈述存在性与基数。"
 
 msgctxt "https://blackcatinformatics.ca/math/Coboundary|http://www.w3.org/2004/02/skos/core#example"
 msgid "A coboundary that names the coboundary operator it is the image under satisfies the frame. A coboundary that names no operator isolates math:IncompleteCoboundary."
-msgstr "命名其所为其像的上边缘算子的上边缘满足该框架。未命名任何算子的上边缘会隔离 math:IncompleteCoboundary。"
+msgstr "命名其所为其像的上边界算子的上边缘满足该框架。未命名任何算子的上边缘会隔离 math:IncompleteCoboundary。"
 
 msgctxt "https://blackcatinformatics.ca/math/GlobalSection|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The frame requires exactly one carrier sheaf and at least one section region. A region that is a proper subcomplex belongs to the separate cross-node constraint math:MisscopedSectionConstraint, not to this frame."
@@ -26951,8 +26951,8 @@ msgid "Use math:scalingPolicy for variance standardization, and this property on
 msgstr "方差标准化用 math:scalingPolicy，本属性仅用于说明是否先减去各特征的均值。不要在此记录缩放选择。"
 
 msgctxt "https://blackcatinformatics.ca/math/centeringPolicy|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:pca-run-1 math:centeringPolicy math:mean-centering-1 ."
-msgstr "math:pca-run-1 math:centeringPolicy math:mean-centering-1 ."
+msgid "math:pca-run-1 math:centeringPolicy math:meanCentered ."
+msgstr "math:pca-run-1 math:centeringPolicy math:meanCentered ."
 
 msgctxt "https://blackcatinformatics.ca/math/chainDifferenceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use math:homologousRel for the equivalence of two cycles, and this individual only for the subtraction that feeds it. Do not use it to claim two cycles are equal in homology; that also needs the difference to satisfy math:isBoundaryRel."
@@ -26963,8 +26963,8 @@ msgid "math:chainDifferenceRel a logic:Type ."
 msgstr "math:chainDifferenceRel a logic:Type ."
 
 msgctxt "https://blackcatinformatics.ca/math/chartDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:targetCoordinateSpace for the coordinate side of a chart, and this property for the part of the manifold the chart spans. Do not point it at the coordinate space ℝⁿ or ℂⁿ."
-msgstr "坐标图的坐标一侧用 math:targetCoordinateSpace，该坐标图所跨越的流形部分用本属性。不要让它指向坐标空间 ℝⁿ 或 ℂⁿ。"
+msgid "Use math:targetCoordinateSpace for the coordinate side of a chart, and this property for the part of the manifold the chart spans. It may name the coordinate space ℝⁿ or ℂⁿ itself when the chart is the identity on that space."
+msgstr "坐标图的坐标一侧用 math:targetCoordinateSpace，该坐标图所跨越的流形部分用本属性。当坐标图为该空间上的恒等映射时，它可以指向坐标空间 ℝⁿ 或 ℂⁿ 本身。"
 
 msgctxt "https://blackcatinformatics.ca/math/chartDomain|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:chart-1 math:chartDomain math:open-set-1 ."
@@ -27083,8 +27083,8 @@ msgid "math:tensor-graph-1 math:computationNode math:application-1 ."
 msgstr "math:tensor-graph-1 math:computationNode math:application-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose math:Compactification for a closure that asserts no angle preservation, such as a one-point closure of a metric space. Do not read the conformal rescaling as a claim that the metric is flat; a rescaling changes curvature, so flatness needs its own statement."
-msgstr "对于不断言保角性的闭包（例如度量空间的单点闭包），使用 math:Compactification。不要把共形因子理解为度量是平坦的断言；重标度会改变曲率，平坦性需要单独陈述。"
+msgid "Choose math:Compactification for a closure that asserts no angle preservation, such as a one-point closure of a metric space. Do not read the conformal rescaling as a claim that the metric is flat; a rescaling can change curvature, but not always, so flatness needs its own statement."
+msgstr "对于不断言保角性的闭包（例如度量空间的单点闭包），使用 math:Compactification。不要把共形因子理解为度量是平坦的断言；重标度可能改变曲率，但并非总是如此，平坦性需要单独陈述。"
 
 msgctxt "https://blackcatinformatics.ca/math/conformalFactor|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use math:metricTensor for the metric itself, and this property for the positive rescaling applied to it. Do not give the embedding here; math:compactifyingMap carries that."
@@ -27847,8 +27847,8 @@ msgid "math:mesh-complex-1 math:hasCell math:triangle-cell-1 ."
 msgstr "math:mesh-complex-1 math:hasCell math:triangle-cell-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/hasChart|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The property attaches a chart to a manifold or to an atlas. A chart covers only part of the manifold, so an atlas lists several charts whose coverage together makes up the whole."
-msgstr "该属性将坐标图附加到流形或图册上。一个坐标图只覆盖流形的一部分，因此图册列出多个坐标图，其覆盖范围合起来构成整体。"
+msgid "The property attaches a chart to a manifold or to an atlas. A chart may cover the whole manifold, so an atlas may hold a single chart; an atlas lists the charts whose coverage together makes up the whole."
+msgstr "该属性将坐标图附加到流形或图册上。一个坐标图可以覆盖整个流形，因此图册可以只含一个坐标图；图册列出的坐标图，其覆盖范围合起来构成整体。"
 
 msgctxt "https://blackcatinformatics.ca/math/hasChart|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:sphere-atlas-1 math:hasChart math:north-chart-1 ."
@@ -27992,7 +27992,7 @@ msgstr "math:hausdorff-space-1 math:separationAxiom math:hausdorffSeparation ."
 
 msgctxt "https://blackcatinformatics.ca/math/hodgeBoundaryOperator|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property gives the boundary operator of a Hodge decomposition. The exact/coexact split is defined relative to this operator, so a decomposition that omits it or types it wrongly is ill-formed."
-msgstr "该属性给出 Hodge 分解的边缘算子。恰当与余恰当的分离相对于该算子而定义，因此省略该算子或其类型有误的分解是不良构造的。"
+msgstr "该属性给出 Hodge 分解的边界算子。恰当与余恰当的分离相对于该算子而定义，因此省略该算子或其类型有误的分解是不良构造的。"
 
 msgctxt "https://blackcatinformatics.ca/math/hodgeBoundaryOperator|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:hodge-decomposition-1 math:hodgeBoundaryOperator math:boundary-operator-1 ."
@@ -28124,7 +28124,7 @@ msgstr "math:incidence-1 math:incidenceFace math:edge-cell-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/incidenceSign|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property gives the orientation sign that the boundary operator attaches to a face, +1 or −1. The value is an exact integer and never a decimal, and no other value is well-formed."
-msgstr "该属性给出边缘算子赋予某面的定向符号，即 +1 或 −1。其值为精确整数而非小数，且其他任何值都不是良构的。"
+msgstr "该属性给出边界算子赋予某面的定向符号，即 +1 或 −1。其值为精确整数而非小数，且其他任何值都不是良构的。"
 
 msgctxt "https://blackcatinformatics.ca/math/incidenceSign|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:incidence-1 math:incidenceSign 1 ."
@@ -28140,7 +28140,7 @@ msgstr "math:adjunction-atom-1 logic:relation math:incidenceSignRel ."
 
 msgctxt "https://blackcatinformatics.ca/math/incidentTo|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property relates a cell to a codimension-one face of it, the lower-dimensional cell attached along its boundary. It is the unsigned face relation that the boundary operator runs over, so the boundary-square-zero law depends on it."
-msgstr "该属性将胞腔关联到其余维为一的一个面，即沿其边界相接的低维胞腔。它是边缘算子所作用的无符号面关系，边界平方为零的定律依赖于它。"
+msgstr "该属性将胞腔关联到其余维为一的一个面，即沿其边界相接的低维胞腔。它是边界算子所作用的无符号面关系，边界平方为零的定律依赖于它。"
 
 msgctxt "https://blackcatinformatics.ca/math/incidentTo|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:triangle-cell-1 math:incidentTo math:edge-cell-1 ."
@@ -28164,7 +28164,7 @@ msgstr "当胞腔层缺少其基复形、茎或限制映射时引发该失效类
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordAlgebra|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a Clifford algebra lacks one of its frame parts: scalar field, metric signature, basis, basis blades, grading, involution, vector-space dimension, or pseudoscalar square."
-msgstr "当 Clifford 代数缺少其框架组成部分之一时引发该失效类：标量域、度规符号差、基、基刃、分次、对合，或向量空间维数，或伪标量的平方。"
+msgstr "当 Clifford 代数缺少其框架组成部分之一时引发该失效类：标量域、度规惯性指数对、基、基刃、分次、对合，或向量空间维数，或伪标量的平方。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordExtension|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a Clifford extension lacks its base algebra, its extended algebra or its additional generator. The extension is defined by these three parts together."
@@ -28172,11 +28172,11 @@ msgstr "当 Clifford 扩展缺少其基代数、扩张代数或附加生成元�
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCoboundary|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a coboundary names no coboundary operator it is the image of. Without that operator the coboundary is not grounded, and such a coboundary is ill-formed."
-msgstr "当上边界未指明其所属的上边缘算子时引发该失效类。缺少该算子，上边界即未奠基，这样的上边界属于不良构造。"
+msgstr "当上边界未指明其所属的上边界算子时引发该失效类。缺少该算子，上边界即未奠基，这样的上边界属于不良构造。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCochainComplex|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The failure class is raised when a cochain complex names no coboundary operator. The complex is defined by its coboundary operator, so a complex without one says nothing about its differential."
-msgstr "当上链复形未指明任何上边缘算子时引发该失效类。该复形由其上边缘算子定义，因此缺少它的复形对其微分毫无说明。"
+msgstr "当上链复形未指明任何上边界算子时引发该失效类。该复形由其上边界算子定义，因此缺少它的复形对其微分毫无说明。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCombinatorialLaplacian|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Choose this class rather than math:IncompleteHodgeDecomposition when the failing record is a single degree-k math:CombinatorialLaplacian. Typing a math:SheafLaplacian with this class is a misuse, because the sheaf operator takes its maps from the restriction maps of a math:CellularSheaf."
@@ -28187,16 +28187,16 @@ msgid "Choose this class rather than math:IncompleteHolonomy when the missing pa
 msgstr "当缺失的部分是联络作用的底空间、而非绕该底空间的回路时，选用此类而非 math:IncompleteHolonomy。将单个传输结果记为 math:Connection 是误用，因为该结果由 math:ParallelTransport 承载。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteDimensionalityReductionAnalysis|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose this class rather than math:IntrinsicDimension when the record is an analysis that maps data to a lower-dimensional output. Typing a coordinate-count estimate with this class is a misuse, because math:IntrinsicDimension records only the count and has no output embedding."
-msgstr "当记录是将数据映射到低维输出的分析时，选用此类而非 math:IntrinsicDimension。用此类标注坐标数估计是误用，因为 math:IntrinsicDimension 只记录该数值，没有输出嵌入。"
+msgid "Choose this class rather than math:IntrinsicDimension when the record is an analysis that maps data to a lower-dimensional output but lacks a required input, target dimension or output embedding; a complete analysis is not an instance of this class. Typing a coordinate-count estimate with this class is a misuse, because math:IntrinsicDimension records only the count and has no output embedding."
+msgstr "当记录是将数据映射到低维输出但缺少必需输入、目标维数或输出嵌入的分析时，选用此类而非 math:IntrinsicDimension；完整的分析不属于此类。用此类标注坐标数估计是误用，因为 math:IntrinsicDimension 只记录该数值，没有输出嵌入。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteGlobalSection|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Choose this class rather than math:MisscopedSection when the section has no declared region at all. Typing a math:LocalSection with this class is a misuse, because math:IncompleteSheafSection covers local sections."
 msgstr "当截面完全没有声明区域时，选用此类而非 math:MisscopedSection。用此类标注 math:LocalSection 是误用，因为 math:IncompleteSheafSection 涵盖局部截面。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteHamiltonianSystem|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose this class rather than math:HamiltonianFlow when the flow is present and the defect lies in the system’s own frame. Typing a potential or density as a math:HamiltonianFunction is a misuse, because math:ScalarField is the class for those."
-msgstr "当流已存在且缺陷位于系统自身的框架中时，选用此类而非 math:HamiltonianFlow。将势或密度标注为 math:HamiltonianFunction 是误用，因为这类对象应归入 math:ScalarField。"
+msgid "Choose this class rather than math:HamiltonianFlow when the flow is present and the defect lies in the system’s own frame. Typing a potential or density that is not the system’s generating function as a math:HamiltonianFunction is a misuse, because math:ScalarField is the class for those."
+msgstr "当流已存在且缺陷位于系统自身的框架中时，选用此类而非 math:HamiltonianFlow。将不是系统生成函数的势或密度标注为 math:HamiltonianFunction 是误用，因为这类对象应归入 math:ScalarField。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteHodgeDecomposition|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Choose this class rather than math:IncompleteCombinatorialLaplacian when the defect is a missing component of a split, not a missing frame of one operator. Typing a math:HodgeLaplacian with this class is a misuse, because the Laplacian is the source of the harmonic component and does not split a signal itself."
@@ -28336,7 +28336,7 @@ msgstr "该公式是积分的量纲复合不变量。带量纲积分所声明的
 
 msgctxt "https://blackcatinformatics.ca/math/IntegrandDimensionedConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The constraint applies to an integral that declares a result dimension. Its integrand must itself carry a dimension, so a dimensional integral with an undimensioned integrand is rejected."
-msgstr "该约束适用于声明了结果量纲的积分。其被积函数自身必须带有量纲，因此被积函数无量纲的带量纲积分会被拒绝。"
+msgstr "该约束适用于声明了结果量纲的积分。其被积函数自身必须标明量纲，因此未标明量纲的被积函数会被拒绝。"
 
 msgctxt "https://blackcatinformatics.ca/math/integrandDimensionedLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The formula states that the integrand of any integral with a declared result dimension carries at least one dimension. An integral with no declared result dimension is not constrained by it."
@@ -28500,7 +28500,7 @@ msgstr "math:expression-1 math:logicLoweringPreservation logic:ExactPreservation
 
 msgctxt "https://blackcatinformatics.ca/math/LorentzianSignatureConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The constraint checks that the metric signature of a Lorentzian manifold has exactly one timelike direction, so that either the positive or the negative count equals one. It applies only when both counts are declared, and a signature with neither count equal to one is flagged as ill-formed."
-msgstr "该约束检查洛伦兹流形的度量符号差恰有一个类时方向，即正向计数或负向计数等于一。仅当两个计数均已声明时才适用；两个计数都不为一的度量符号差被标记为不良构造。"
+msgstr "该约束检查洛伦兹流形的度量惯性指数对恰有一个类时方向，即正向计数或负向计数等于一。仅当两个计数均已声明时才适用；两个计数都不为一的度量惯性指数对被标记为不良构造。"
 
 msgctxt "https://blackcatinformatics.ca/math/lossBound|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property relates a recovery-loss contract to the exact rational value of its loss bound. The bound is zero exactly when an exact algebra makes the operation invertible, and it is a stated positive rational otherwise."
@@ -28587,8 +28587,8 @@ msgid "Choose it over math:ProjectionResidual, which is the component a subspace
 msgstr "当要记录的是分解重构误差的精确范数时，应选用本属性而非 math:ProjectionResidual（即子空间投影留下的分量）。不可将非零值记为有效 Hodge 分解的容差级近似。"
 
 msgctxt "https://blackcatinformatics.ca/math/recoveredOperand|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Apply this property to the output of an unbinding, whose inputs are math:boundVector and math:unbindingKey. Do not use it on a math:VectorBinding or a math:VectorBundling, whose inputs are math:vsaOperand."
-msgstr "本属性用于解绑的输出，解绑的输入为 math:boundVector 与 math:unbindingKey。不可用于 math:VectorBinding 或 math:VectorBundling，二者的输入为 math:vsaOperand。"
+msgid "Use the unbinding operation as the subject and its recovered vector as the object; its inputs are math:boundVector and math:unbindingKey. Do not use it on a math:VectorBinding or a math:VectorBundling, whose inputs are math:vsaOperand."
+msgstr "以解绑操作为主语，以其恢复的向量为宾语；其输入为 math:boundVector 与 math:unbindingKey。不可用于 math:VectorBinding 或 math:VectorBundling，二者的输入为 math:vsaOperand。"
 
 msgctxt "https://blackcatinformatics.ca/math/recoversHomology|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Do not use it when the restriction maps are not identities, even if every stalk is the same field. Choose it over math:BettiNumber only when the homology correspondence itself is recorded, not just the shared dimension."

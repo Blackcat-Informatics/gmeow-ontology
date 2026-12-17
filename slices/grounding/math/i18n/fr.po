@@ -2287,8 +2287,8 @@ msgid "Cover Element"
 msgstr "Élément de recouvrement"
 
 msgctxt "https://blackcatinformatics.ca/math/CoverElement|skos:definition"
-msgid "A single element of a math:Cover: one of the overlapping sets (typically an open set or interval) whose family covers the space. A subclass of math:Set. Two cover elements that overlap induce an edge between the clusters found in their inverse images; a cover element carries the concrete extent (for a real filter, an interval with its endpoints and inclusions) that makes the cover deterministic rather than a free resolution choice."
-msgstr "Un élément unique d'un math:Cover : l'un des ensembles qui se chevauchent (typiquement un ensemble ouvert ou un intervalle) dont la famille recouvre l'espace. Une sous-classe de math:Set. Deux éléments de recouvrement qui se chevauchent induisent une arête entre les groupes trouvés dans leurs images réciproques ; un élément de recouvrement porte l'étendue concrète (pour un filtre réel, un intervalle avec ses bornes et ses inclusions) qui rend le recouvrement déterministe plutôt qu'un choix de résolution libre."
+msgid "A single element of a math:Cover: one of the overlapping sets (typically an open set or interval) whose family covers the space. A subclass of math:Set. Two cover elements induce an edge between a pair of clusters, one from each inverse image, only when those clusters intersect; overlap of the cover elements alone does not suffice; a cover element carries the concrete extent (for a real filter, an interval with its endpoints and inclusions) that makes the cover deterministic rather than a free resolution choice."
+msgstr "Un élément unique d'un math:Cover : l'un des ensembles qui se chevauchent (typiquement un ensemble ouvert ou un intervalle) dont la famille recouvre l'espace. Une sous-classe de math:Set. Deux éléments de recouvrement n’induisent une arête entre une paire de groupes, un de chaque image réciproque, que si ces groupes se rencontrent ; le seul chevauchement des éléments ne suffit pas ; un élément de recouvrement porte l'étendue concrète (pour un filtre réel, un intervalle avec ses bornes et ses inclusions) qui rend le recouvrement déterministe plutôt qu'un choix de résolution libre."
 
 msgctxt "https://blackcatinformatics.ca/math/ClusteringRule|rdfs:label"
 msgid "Clustering Rule"
@@ -26951,8 +26951,8 @@ msgid "Use math:scalingPolicy for variance standardization, and this property on
 msgstr "Utilisez math:scalingPolicy pour la standardisation de la variance, et cette propriété seulement pour savoir si les moyennes des variables sont d’abord retranchées. N’y consignez pas un choix de mise à l’échelle."
 
 msgctxt "https://blackcatinformatics.ca/math/centeringPolicy|http://www.w3.org/2004/02/skos/core#example"
-msgid "math:pca-run-1 math:centeringPolicy math:mean-centering-1 ."
-msgstr "math:pca-run-1 math:centeringPolicy math:mean-centering-1 ."
+msgid "math:pca-run-1 math:centeringPolicy math:meanCentered ."
+msgstr "math:pca-run-1 math:centeringPolicy math:meanCentered ."
 
 msgctxt "https://blackcatinformatics.ca/math/chainDifferenceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use math:homologousRel for the equivalence of two cycles, and this individual only for the subtraction that feeds it. Do not use it to claim two cycles are equal in homology; that also needs the difference to satisfy math:isBoundaryRel."
@@ -26963,8 +26963,8 @@ msgid "math:chainDifferenceRel a logic:Type ."
 msgstr "math:chainDifferenceRel a logic:Type ."
 
 msgctxt "https://blackcatinformatics.ca/math/chartDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Use math:targetCoordinateSpace for the coordinate side of a chart, and this property for the part of the manifold the chart spans. Do not point it at the coordinate space ℝⁿ or ℂⁿ."
-msgstr "Utilisez math:targetCoordinateSpace pour le côté coordonnées d’une carte, et cette propriété pour la partie de la variété que la carte recouvre. Ne la dirigez pas vers l’espace de coordonnées ℝⁿ ou ℂⁿ."
+msgid "Use math:targetCoordinateSpace for the coordinate side of a chart, and this property for the part of the manifold the chart spans. It may name the coordinate space ℝⁿ or ℂⁿ itself when the chart is the identity on that space."
+msgstr "Utilisez math:targetCoordinateSpace pour le côté coordonnées d’une carte, et cette propriété pour la partie de la variété que la carte recouvre. Elle peut désigner l’espace de coordonnées ℝⁿ ou ℂⁿ lui-même lorsque la carte est l’identité sur cet espace."
 
 msgctxt "https://blackcatinformatics.ca/math/chartDomain|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:chart-1 math:chartDomain math:open-set-1 ."
@@ -27083,8 +27083,8 @@ msgid "math:tensor-graph-1 math:computationNode math:application-1 ."
 msgstr "math:tensor-graph-1 math:computationNode math:application-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose math:Compactification for a closure that asserts no angle preservation, such as a one-point closure of a metric space. Do not read the conformal rescaling as a claim that the metric is flat; a rescaling changes curvature, so flatness needs its own statement."
-msgstr "Choisir math:Compactification pour une fermeture qui n’affirme aucune préservation des angles, comme une fermeture à un point d’un espace métrique. Ne pas lire le changement d’échelle conforme comme une affirmation que la métrique est plate ; un changement d’échelle modifie la courbure, et la platitude exige un énoncé propre."
+msgid "Choose math:Compactification for a closure that asserts no angle preservation, such as a one-point closure of a metric space. Do not read the conformal rescaling as a claim that the metric is flat; a rescaling can change curvature, but not always, so flatness needs its own statement."
+msgstr "Choisir math:Compactification pour une fermeture qui n’affirme aucune préservation des angles, comme une fermeture à un point d’un espace métrique. Ne pas lire le changement d’échelle conforme comme une affirmation que la métrique est plate ; un changement d’échelle peut modifier la courbure, mais pas toujours, et la platitude exige un énoncé propre."
 
 msgctxt "https://blackcatinformatics.ca/math/conformalFactor|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use math:metricTensor for the metric itself, and this property for the positive rescaling applied to it. Do not give the embedding here; math:compactifyingMap carries that."
@@ -27416,7 +27416,7 @@ msgstr "math:distribution-1 math:hasDistributionParameter math:parameter-1 , mat
 
 msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Choose math:WrongE8WeylOrder to classify a reported failure, and this individual to name the rule that detects it. Do not cite it for a root system that declares no math:weylGroup or no math:groupOrder; it rejects only a declared order other than 696729600."
-msgstr "Choisissez math:WrongE8WeylOrder pour classer un défaut signalé, et cet individu pour nommer la règle qui le détecte. Ne le citez pas pour un système de racines qui ne déclare ni math:weylGroup ni math:groupOrder ; il rejette seulement un ordre déclaré différent de 696729600."
+msgstr "Choisissez math:WrongE8WeylOrder pour classer un défaut signalé, et cet individu pour nommer la règle qui le détecte. Ne le citez pas pour un système de racines qui ne déclare pas math:weylGroup, ou qui ne déclare pas math:groupOrder ; il rejette seulement un ordre déclaré différent de 696729600."
 
 msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:E8WeylOrderConstraint logic:integrity math:e8Forall ."
@@ -27847,8 +27847,8 @@ msgid "math:mesh-complex-1 math:hasCell math:triangle-cell-1 ."
 msgstr "math:mesh-complex-1 math:hasCell math:triangle-cell-1 ."
 
 msgctxt "https://blackcatinformatics.ca/math/hasChart|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The property attaches a chart to a manifold or to an atlas. A chart covers only part of the manifold, so an atlas lists several charts whose coverage together makes up the whole."
-msgstr "La propriété rattache une carte à une variété ou à un atlas. Une carte ne couvre qu’une partie de la variété ; un atlas énumère donc plusieurs cartes dont les couvertures réunies recouvrent l’ensemble."
+msgid "The property attaches a chart to a manifold or to an atlas. A chart may cover the whole manifold, so an atlas may hold a single chart; an atlas lists the charts whose coverage together makes up the whole."
+msgstr "La propriété rattache une carte à une variété ou à un atlas. Une carte peut couvrir toute la variété, de sorte qu’un atlas peut ne contenir qu’une seule carte ; un atlas énumère les cartes dont les couvertures réunies recouvrent l’ensemble."
 
 msgctxt "https://blackcatinformatics.ca/math/hasChart|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:sphere-atlas-1 math:hasChart math:north-chart-1 ."
@@ -28187,16 +28187,16 @@ msgid "Choose this class rather than math:IncompleteHolonomy when the missing pa
 msgstr "Choisissez cette classe plutôt que math:IncompleteHolonomy lorsque la partie manquante est la base sur laquelle agit la connexion, et non une boucle autour de cette base. Enregistrer un résultat de transport isolé comme math:Connection est un usage abusif, car math:ParallelTransport porte ce résultat."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteDimensionalityReductionAnalysis|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose this class rather than math:IntrinsicDimension when the record is an analysis that maps data to a lower-dimensional output. Typing a coordinate-count estimate with this class is a misuse, because math:IntrinsicDimension records only the count and has no output embedding."
-msgstr "Choisissez cette classe plutôt que math:IntrinsicDimension lorsque l’enregistrement est une analyse qui envoie des données vers une sortie de dimension réduite. Typer une estimation du nombre de coordonnées avec cette classe est un usage abusif, car math:IntrinsicDimension ne porte que ce nombre et n’a pas de plongement de sortie."
+msgid "Choose this class rather than math:IntrinsicDimension when the record is an analysis that maps data to a lower-dimensional output but lacks a required input, target dimension or output embedding; a complete analysis is not an instance of this class. Typing a coordinate-count estimate with this class is a misuse, because math:IntrinsicDimension records only the count and has no output embedding."
+msgstr "Choisissez cette classe plutôt que math:IntrinsicDimension lorsque l’enregistrement est une analyse qui envoie des données vers une sortie de dimension réduite mais qui manque d’une entrée requise, d’une dimension cible ou d’un plongement de sortie ; une analyse complète n’est pas une instance de cette classe. Typer une estimation du nombre de coordonnées avec cette classe est un usage abusif, car math:IntrinsicDimension ne porte que ce nombre et n’a pas de plongement de sortie."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteGlobalSection|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Choose this class rather than math:MisscopedSection when the section has no declared region at all. Typing a math:LocalSection with this class is a misuse, because math:IncompleteSheafSection covers local sections."
 msgstr "Choisissez cette classe plutôt que math:MisscopedSection lorsque la section n’a aucune région déclarée. Typer une math:LocalSection avec cette classe est un usage abusif, car math:IncompleteSheafSection couvre les sections locales."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteHamiltonianSystem|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Choose this class rather than math:HamiltonianFlow when the flow is present and the defect lies in the system’s own frame. Typing a potential or density as a math:HamiltonianFunction is a misuse, because math:ScalarField is the class for those."
-msgstr "Choisissez cette classe plutôt que math:HamiltonianFlow lorsque le flot est présent et que le défaut porte sur le cadre propre du système. Typer un potentiel ou une densité comme math:HamiltonianFunction est un usage abusif, car math:ScalarField est la classe prévue pour ceux-ci."
+msgid "Choose this class rather than math:HamiltonianFlow when the flow is present and the defect lies in the system’s own frame. Typing a potential or density that is not the system’s generating function as a math:HamiltonianFunction is a misuse, because math:ScalarField is the class for those."
+msgstr "Choisissez cette classe plutôt que math:HamiltonianFlow lorsque le flot est présent et que le défaut porte sur le cadre propre du système. Typer un potentiel ou une densité qui n’est pas la fonction génératrice du système comme math:HamiltonianFunction est un usage abusif, car math:ScalarField est la classe prévue pour ceux-ci."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteHodgeDecomposition|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Choose this class rather than math:IncompleteCombinatorialLaplacian when the defect is a missing component of a split, not a missing frame of one operator. Typing a math:HodgeLaplacian with this class is a misuse, because the Laplacian is the source of the harmonic component and does not split a signal itself."
@@ -28587,8 +28587,8 @@ msgid "Choose it over math:ProjectionResidual, which is the component a subspace
 msgstr "Choisissez-la plutôt que math:ProjectionResidual, qui est la composante laissée par une projection sur un sous-espace, lorsque la norme exacte de l’erreur de reconstruction de la décomposition est ce qui est enregistré. N’enregistrez pas une valeur non nulle comme une approximation tolérée d’une décomposition valide."
 
 msgctxt "https://blackcatinformatics.ca/math/recoveredOperand|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "Apply this property to the output of an unbinding, whose inputs are math:boundVector and math:unbindingKey. Do not use it on a math:VectorBinding or a math:VectorBundling, whose inputs are math:vsaOperand."
-msgstr "Appliquez cette propriété à la sortie d’une déliaison, dont les entrées sont math:boundVector et math:unbindingKey. Ne l’utilisez pas sur une math:VectorBinding ni sur une math:VectorBundling, dont les entrées sont math:vsaOperand."
+msgid "Use the unbinding operation as the subject and its recovered vector as the object; its inputs are math:boundVector and math:unbindingKey. Do not use it on a math:VectorBinding or a math:VectorBundling, whose inputs are math:vsaOperand."
+msgstr "Utilisez l’opération de déliaison comme sujet et le vecteur récupéré comme objet ; ses entrées sont math:boundVector et math:unbindingKey. Ne l’utilisez pas sur une math:VectorBinding ni sur une math:VectorBundling, dont les entrées sont math:vsaOperand."
 
 msgctxt "https://blackcatinformatics.ca/math/recoversHomology|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Do not use it when the restriction maps are not identities, even if every stalk is the same field. Choose it over math:BettiNumber only when the homology correspondence itself is recorded, not just the shared dimension."

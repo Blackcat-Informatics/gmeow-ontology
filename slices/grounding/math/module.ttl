@@ -6046,7 +6046,7 @@ math:spaceDimension
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:hasChart
-    skos:scopeNote "The property attaches a chart to a manifold or to an atlas. A chart covers only part of the manifold, so an atlas lists several charts whose coverage together makes up the whole."@x-gmeow-english ;
+    skos:scopeNote "The property attaches a chart to a manifold or to an atlas. A chart may cover the whole manifold, so an atlas may hold a single chart; an atlas lists the charts whose coverage together makes up the whole."@x-gmeow-english ;
     skos:example "math:sphere-atlas-1 math:hasChart math:north-chart-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -6055,7 +6055,7 @@ math:hasChart
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:chartDomain
-    skos:scopeNote "Use math:targetCoordinateSpace for the coordinate side of a chart, and this property for the part of the manifold the chart spans. Do not point it at the coordinate space ℝⁿ or ℂⁿ."@x-gmeow-english ;
+    skos:scopeNote "Use math:targetCoordinateSpace for the coordinate side of a chart, and this property for the part of the manifold the chart spans. It may name the coordinate space ℝⁿ or ℂⁿ itself when the chart is the identity on that space."@x-gmeow-english ;
     skos:example "math:chart-1 math:chartDomain math:open-set-1 ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -6188,7 +6188,7 @@ math:Compactification
     skos:example "exf:radialCompactification a math:Compactification ; math:originalSpace exf:halfLine ; math:compactifyingMap exf:phi ; math:compactifiedSpace exf:closedUnit ; math:boundaryAtInfinity exf:idealPoint ."@x-gmeow-english .
 
 math:ConformalCompactification
-    skos:scopeNote "Choose math:Compactification for a closure that asserts no angle preservation, such as a one-point closure of a metric space. Do not read the conformal rescaling as a claim that the metric is flat; a rescaling changes curvature, so flatness needs its own statement."@x-gmeow-english ;
+    skos:scopeNote "Choose math:Compactification for a closure that asserts no angle preservation, such as a one-point closure of a metric space. Do not read the conformal rescaling as a claim that the metric is flat; a rescaling can change curvature, but not always, so flatness needs its own statement."@x-gmeow-english ;
     a logic:Class ;
     rdfs:subClassOf math:Compactification ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -7113,7 +7113,7 @@ math:analysisInput
 
 math:centeringPolicy
     skos:scopeNote "Use math:scalingPolicy for variance standardization, and this property only for whether the feature means are subtracted first. Do not record a rescaling choice here."@x-gmeow-english ;
-    skos:example "math:pca-run-1 math:centeringPolicy math:mean-centering-1 ."@x-gmeow-english ;
+    skos:example "math:pca-run-1 math:centeringPolicy math:meanCentered ."@x-gmeow-english ;
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "centering policy"@x-gmeow-english ;
@@ -11276,7 +11276,7 @@ math:CoverElement
     rdfs:label "Cover Element"@x-gmeow-english ;
     skos:scopeNote "Use math:CoverElement for one member set in a math:Cover, the set that carries its own declared extent. Its nearest neighbour is math:Cover: choose math:CoverElement for one member named through math:hasCoverElement, and choose math:Cover for the whole finite family. Do not give one math:CoverElement both math:hasElement and math:memberCondition without a declared equality, and do not use it as a stand-in for a resolution or gain setting."@x-gmeow-english ;
     skos:example "Let exf:C be a math:Cover of the closed interval [0, 3] with math:hasCoverElement exf:U1 and exf:U2 (names numbered from 1). The focus is exf:U1, a math:CoverElement also typed math:Interval, with math:lowerEndpoint 0, math:lowerInclusion math:closedEndpoint, math:upperEndpoint 2 and math:upperInclusion math:closedEndpoint, so exf:U1 is [0, 2]. exf:U2 is a math:CoverElement also typed math:Interval, with math:lowerEndpoint 1, math:lowerInclusion math:closedEndpoint, math:upperEndpoint 3 and math:upperInclusion math:closedEndpoint, so exf:U2 is [1, 3]. The two elements overlap on [1, 2], and together they contain all of [0, 3]."@x-gmeow-english ;
-    skos:definition "A single element of a math:Cover: one of the overlapping sets (typically an open set or interval) whose family covers the space. A subclass of math:Set. Two cover elements that overlap induce an edge between the clusters found in their inverse images; a cover element carries the concrete extent (for a real filter, an interval with its endpoints and inclusions) that makes the cover deterministic rather than a free resolution choice."@x-gmeow-english ;
+    skos:definition "A single element of a math:Cover: one of the overlapping sets (typically an open set or interval) whose family covers the space. A subclass of math:Set. Two cover elements induce an edge between a pair of clusters, one from each inverse image, only when those clusters intersect; overlap of the cover elements alone does not suffice; a cover element carries the concrete extent (for a real filter, an interval with its endpoints and inclusions) that makes the cover deterministic rather than a free resolution choice."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:ClusteringRule
@@ -12412,7 +12412,7 @@ math:unbindingKey
     gmeow:graphBoxRole gmeow:boxRBox .
 
 math:recoveredOperand
-    skos:scopeNote "Apply this property to the output of an unbinding, whose inputs are math:boundVector and math:unbindingKey. Do not use it on a math:VectorBinding or a math:VectorBundling, whose inputs are math:vsaOperand."@x-gmeow-english ;
+    skos:scopeNote "Use the unbinding operation as the subject and its recovered vector as the object; its inputs are math:boundVector and math:unbindingKey. Do not use it on a math:VectorBinding or a math:VectorBundling, whose inputs are math:vsaOperand."@x-gmeow-english ;
     a logic:ObjectProperty ; rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "recovered operand"@x-gmeow-english ;
     skos:definition "Relates a math:VectorUnbinding to the math:Vector it produces — the retrieved estimate of the bound operand, exact when an exact algebra makes the binding invertible and a noisy approximation otherwise. Domain math:VectorUnbinding, range math:Vector (stated in prose). The recovered operand is the declared output of the unbinding; an unbinding missing it is ill-formed (math:IncompleteVectorSymbolicOperation)."@x-gmeow-english ;
@@ -12936,7 +12936,7 @@ math:IncompletePersistentHomologyAnalysis
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteDimensionalityReductionAnalysis
-    skos:scopeNote "Choose this class rather than math:IntrinsicDimension when the record is an analysis that maps data to a lower-dimensional output. Typing a coordinate-count estimate with this class is a misuse, because math:IntrinsicDimension records only the count and has no output embedding."@x-gmeow-english ;
+    skos:scopeNote "Choose this class rather than math:IntrinsicDimension when the record is an analysis that maps data to a lower-dimensional output but lacks a required input, target dimension or output embedding; a complete analysis is not an instance of this class. Typing a coordinate-count estimate with this class is a misuse, because math:IntrinsicDimension records only the count and has no output embedding."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Dimensionality-Reduction Analysis"@x-gmeow-english ;
@@ -12944,7 +12944,7 @@ math:IncompleteDimensionalityReductionAnalysis
     gmeow:graphBoxRole gmeow:boxTBox .
 
 math:IncompleteHamiltonianSystem
-    skos:scopeNote "Choose this class rather than math:HamiltonianFlow when the flow is present and the defect lies in the system’s own frame. Typing a potential or density as a math:HamiltonianFunction is a misuse, because math:ScalarField is the class for those."@x-gmeow-english ;
+    skos:scopeNote "Choose this class rather than math:HamiltonianFlow when the flow is present and the defect lies in the system’s own frame. Typing a potential or density that is not the system’s generating function as a math:HamiltonianFunction is a misuse, because math:ScalarField is the class for those."@x-gmeow-english ;
     a logic:Class ; logic:subClassOf math:MathConformanceFailure ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Incomplete Hamiltonian System"@x-gmeow-english ;
