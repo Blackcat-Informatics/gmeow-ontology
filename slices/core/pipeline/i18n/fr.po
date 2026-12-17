@@ -473,14 +473,6 @@ msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-conformance-pars
 msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-conformance: conformance reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
 msgstr "L'arête de flux de données de gmeow:stage-parse-sources à gmeow:stage-conformance : conformance lit le handle typé épinglé à <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, le jeu de données figé du produit du producteur."
 
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-constraint-catalog-reason|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "dataflow: reason → constraint-catalog"
-msgstr "flux de données : reason → constraint-catalog"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-constraint-catalog-reason|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-reason to gmeow:stage-constraint-catalog: constraint-catalog reads no lane of the producer's product; the edge orders the two stages and folds the producer's identity into the consumer's cache key."
-msgstr "L'arête de flux de données de gmeow:stage-reason à gmeow:stage-constraint-catalog : constraint-catalog ne lit aucune voie du produit du producteur ; l'arête ordonne les deux étapes et intègre l'identité du producteur dans la clé de cache du consommateur."
-
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-docs-render-compile-logic|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: compile-logic → docs-render"
 msgstr "flux de données : compile-logic → docs-render"
@@ -1193,6 +1185,46 @@ msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-snapshot-verify-
 msgid "The dataflow edge from gmeow:stage-verify-attestation to gmeow:stage-snapshot: snapshot reads the frozen dataset of the producer's product."
 msgstr "L'arête de flux de données de gmeow:stage-verify-attestation à gmeow:stage-snapshot : snapshot lit le jeu de données figé du produit du producteur."
 
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-constraint-catalog-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → constraint-catalog"
+msgstr "flux de données : parse-sources → constraint-catalog"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-constraint-catalog-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-constraint-catalog: constraint-catalog reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
+msgstr "L'arête de flux de données de gmeow:stage-parse-sources à gmeow:stage-constraint-catalog : constraint-catalog lit le handle typé épinglé à <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, le jeu de données figé du produit du producteur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-term-manifest-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → term-manifest"
+msgstr "flux de données : parse-sources → term-manifest"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-term-manifest-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-term-manifest: term-manifest reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
+msgstr "L'arête de flux de données de gmeow:stage-parse-sources à gmeow:stage-term-manifest : term-manifest lit le handle typé épinglé à <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, le jeu de données figé du produit du producteur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-frame-shapes-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → export-frame-shapes"
+msgstr "flux de données : parse-sources → export-frame-shapes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-frame-shapes-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-export-frame-shapes: export-frame-shapes reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
+msgstr "L'arête de flux de données de gmeow:stage-parse-sources à gmeow:stage-export-frame-shapes : export-frame-shapes lit le handle typé épinglé à <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, le jeu de données figé du produit du producteur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-constraint-shapes-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → export-constraint-shapes"
+msgstr "flux de données : parse-sources → export-constraint-shapes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-constraint-shapes-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-export-constraint-shapes: export-constraint-shapes reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
+msgstr "L'arête de flux de données de gmeow:stage-parse-sources à gmeow:stage-export-constraint-shapes : export-constraint-shapes lit le handle typé épinglé à <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, le jeu de données figé du produit du producteur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-docs-render-constraint-catalog|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: constraint-catalog → docs-render"
+msgstr "flux de données : constraint-catalog → docs-render"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-docs-render-constraint-catalog|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-constraint-catalog to gmeow:stage-docs-render: docs-render reads the artifact 'generated/catalog/constraint-catalog.nq' of the producer's product."
+msgstr "L'arête de flux de données de gmeow:stage-constraint-catalog à gmeow:stage-docs-render : docs-render lit l'artefact « generated/catalog/constraint-catalog.nq » du produit du producteur."
+
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-source-load-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: parse-sources → source-load"
 msgstr "flux de données : parse-sources → source-load"
@@ -1200,14 +1232,6 @@ msgstr "flux de données : parse-sources → source-load"
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-source-load-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-source-load: source-load reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
 msgstr "L'arête de flux de données de gmeow:stage-parse-sources à gmeow:stage-source-load : source-load lit le handle typé épinglé à <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, le jeu de données figé du produit du producteur."
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-term-manifest-reason|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "dataflow: reason → term-manifest"
-msgstr "flux de données : reason → term-manifest"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-term-manifest-reason|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-reason to gmeow:stage-term-manifest: term-manifest reads no lane of the producer's product; the edge orders the two stages and folds the producer's identity into the consumer's cache key."
-msgstr "L'arête de flux de données de gmeow:stage-reason à gmeow:stage-term-manifest : term-manifest ne lit aucune voie du produit du producteur ; l'arête ordonne les deux étapes et intègre l'identité du producteur dans la clé de cache du consommateur."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-validate-export-constraint-shapes|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: export-constraint-shapes → validate"
@@ -2694,12 +2718,12 @@ msgid "Render the typed documentation model (crates/docs) from the slice catalog
 msgstr "Rendre le modèle de documentation typé (crates/docs) à partir du catalogue de slices et des produits d’étapes consommés, et replier les artefacts de documentation dans le bundle. Consomme gmeow:stage-reason pour que le graphe de documentation projeté porte l’état du raisonneur natif par terme (gmeow:docReasoningStatus), gmeow:stage-validate + gmeow:stage-compile-logic pour que le modèle porte le condensat de jointure diagnostics-terme qui pilote la surface « Diagnostics que vous pourriez rencontrer » par terme, gmeow:stage-mappings pour que le modèle porte le condensat dynamique de jointure des pertes de projection par terme qui pilote la surface « comment ce terme se dégrade sous projection », et gmeow:stage-export-json-schema pour que le condensat de fragment JSON-Schema/OpenAPI par terme du modèle lise en mémoire le produit de schéma de CETTE exécution au lieu de traîner d’une régénération derrière sur les generated/schemas/*.json versionnés (la classe du repli de disque périmé)."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stage-constraint-catalog|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Generate the machine-readable constraint catalog: one gmeow:ValidationRule individual per finding code the validator can emit, carrying the code, its default grade, a logic:FindingCategory derived from the enforcement kind, and its stable catalog help URI, enriched for the frame-completeness and relator-mediation disciplines with the governed terms and formalizing axiom resolved from the reasoned graph. Consumes gmeow:stage-reason so the catalog is a projection of the axioms — the 'what GMEOW enforces' surface — rather than a hand-maintained list."
-msgstr "Engendrer le catalogue de contraintes lisible par machine : un individu gmeow:ValidationRule par code de constat que le validateur peut émettre, portant le code, sa note par défaut, une logic:FindingCategory dérivée du genre d’application et son URI d’aide de catalogue stable, enrichi pour les disciplines de complétude de trame et de médiation de relator par les termes gouvernés et l’axiome formalisant résolus à partir du graphe raisonné. Consomme gmeow:stage-reason pour que le catalogue soit une projection des axiomes — la surface « ce que GMEOW impose » — plutôt qu’une liste tenue à la main."
+msgid "Generate the machine-readable constraint catalog: one gmeow:ValidationRule individual per finding code the validator can emit, carrying the code, its default grade, a logic:FindingCategory derived from the enforcement kind, and its stable catalog help URI, enriched for the frame-completeness and relator-mediation disciplines with the governed terms and formalizing axiom resolved from the reasoned graph. Reads the governed terms from the authored documents of gmeow:stage-parse-sources so the catalog is a projection of the axioms — the 'what GMEOW enforces' surface — rather than a hand-maintained list."
+msgstr "Engendrer le catalogue de contraintes lisible par machine : un individu gmeow:ValidationRule par code de constat que le validateur peut émettre, portant le code, sa note par défaut, une logic:FindingCategory dérivée du genre d’application et son URI d’aide de catalogue stable, enrichi pour les disciplines de complétude de trame et de médiation de relator par les termes gouvernés et l’axiome formalisant résolus à partir du graphe raisonné. Lit les termes gouvernés dans les documents rédigés de gmeow:stage-parse-sources pour que le catalogue soit une projection des axiomes — la surface « ce que GMEOW impose » — plutôt qu’une liste tenue à la main."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stage-term-manifest|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Generate the machine-readable term content manifest: one gmeow:definitionDigest per documented term — the RDFC-1.0-canonical blake3 content-address of the term's defining triples (its concise bounded description with the per-term provenance predicates excluded) — plus its first-seen gmeow:addedInVersion and a reified gmeow:hasChangelogEntry for every release whose digest diverged from the tracked previous-release authority in metadata/releases/term-content-authority.json. Ordinary synchronization consumes but never advances that explicit release evidence, so clean, first, and warm fixed points carry identical computed history. Consumes gmeow:stage-reason so it runs after the reasoned closure, mirroring the constraint-catalog leaf; the computed changelog drives the per-term change detection surfaced in the docs."
-msgstr "Engendrer le manifeste de contenu des termes lisible par machine : un gmeow:definitionDigest par terme documenté — l’adresse de contenu blake3 canonique RDFC-1.0 des triplets définissant le terme (sa description concise bornée, prédicats de provenance par terme exclus) — plus son gmeow:addedInVersion de première apparition et un gmeow:hasChangelogEntry réifié pour chaque version dont le condensat a divergé de l’autorité de la version précédente suivie dans metadata/releases/term-content-authority.json. La synchronisation ordinaire consomme mais n’avance jamais cette preuve de version explicite, de sorte que les points fixes propre, premier et tiède portent un historique calculé identique. Consomme gmeow:stage-reason pour s’exécuter après la clôture raisonnée, à l’image de la feuille du catalogue de contraintes ; le journal des modifications calculé pilote la détection de changement par terme exposée dans la documentation."
+msgid "Generate the machine-readable term content manifest: one gmeow:definitionDigest per documented term — the RDFC-1.0-canonical blake3 content-address of the term's defining triples (its concise bounded description with the per-term provenance predicates excluded) — plus its first-seen gmeow:addedInVersion and a reified gmeow:hasChangelogEntry for every release whose digest diverged from the tracked previous-release authority in metadata/releases/term-content-authority.json. Ordinary synchronization consumes but never advances that explicit release evidence, so clean, first, and warm fixed points carry identical computed history. Reads the authored documents of gmeow:stage-parse-sources; the computed changelog drives the per-term change detection surfaced in the docs."
+msgstr "Engendrer le manifeste de contenu des termes lisible par machine : un gmeow:definitionDigest par terme documenté — l’adresse de contenu blake3 canonique RDFC-1.0 des triplets définissant le terme (sa description concise bornée, prédicats de provenance par terme exclus) — plus son gmeow:addedInVersion de première apparition et un gmeow:hasChangelogEntry réifié pour chaque version dont le condensat a divergé de l’autorité de la version précédente suivie dans metadata/releases/term-content-authority.json. La synchronisation ordinaire consomme mais n’avance jamais cette preuve de version explicite, de sorte que les points fixes propre, premier et tiède portent un historique calculé identique. Lit les documents rédigés de gmeow:stage-parse-sources ; le journal des modifications calculé pilote la détection de changement par terme exposée dans la documentation."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stage-snapshot|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Assemble the structured multi-named-graph dist snapshot (gmeow.gts bytes) in memory: the authored default graph plus the import closure, metadata, alignment, RDF 1.2 statement, slice-analysis, verify-attestation, and documentation metadata graph. Derived documentation payloads remain external and are regenerated by make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs. Split from the sink so every fold-reading export leaf consumes THIS run's freshly-composed fold rather than re-reading the committed file from disk (the single-pass invariant)."

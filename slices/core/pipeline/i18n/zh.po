@@ -473,14 +473,6 @@ msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-conformance-pars
 msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-conformance: conformance reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
 msgstr "从 gmeow:stage-parse-sources 到 gmeow:stage-conformance 的数据流边：conformance 读取生产者产品中的固定到 <https://blackcatinformatics.ca/gmeow/graph/source-catalog> 的类型化句柄、冻结数据集。"
 
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-constraint-catalog-reason|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "dataflow: reason → constraint-catalog"
-msgstr "数据流：reason → constraint-catalog"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-constraint-catalog-reason|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-reason to gmeow:stage-constraint-catalog: constraint-catalog reads no lane of the producer's product; the edge orders the two stages and folds the producer's identity into the consumer's cache key."
-msgstr "从 gmeow:stage-reason 到 gmeow:stage-constraint-catalog 的数据流边：constraint-catalog 不读取生产者产品的任何通道；该边仅为两个阶段排序，并将生产者的标识并入使用方的缓存键。"
-
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-docs-render-compile-logic|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: compile-logic → docs-render"
 msgstr "数据流：compile-logic → docs-render"
@@ -1193,6 +1185,46 @@ msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-snapshot-verify-
 msgid "The dataflow edge from gmeow:stage-verify-attestation to gmeow:stage-snapshot: snapshot reads the frozen dataset of the producer's product."
 msgstr "从 gmeow:stage-verify-attestation 到 gmeow:stage-snapshot 的数据流边：snapshot 读取生产者产品中的冻结数据集。"
 
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-constraint-catalog-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → constraint-catalog"
+msgstr "数据流：parse-sources → constraint-catalog"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-constraint-catalog-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-constraint-catalog: constraint-catalog reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
+msgstr "从 gmeow:stage-parse-sources 到 gmeow:stage-constraint-catalog 的数据流边：constraint-catalog 读取生产者产品中的固定到 <https://blackcatinformatics.ca/gmeow/graph/source-catalog> 的类型化句柄、冻结数据集。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-term-manifest-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → term-manifest"
+msgstr "数据流：parse-sources → term-manifest"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-term-manifest-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-term-manifest: term-manifest reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
+msgstr "从 gmeow:stage-parse-sources 到 gmeow:stage-term-manifest 的数据流边：term-manifest 读取生产者产品中的固定到 <https://blackcatinformatics.ca/gmeow/graph/source-catalog> 的类型化句柄、冻结数据集。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-frame-shapes-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → export-frame-shapes"
+msgstr "数据流：parse-sources → export-frame-shapes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-frame-shapes-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-export-frame-shapes: export-frame-shapes reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
+msgstr "从 gmeow:stage-parse-sources 到 gmeow:stage-export-frame-shapes 的数据流边：export-frame-shapes 读取生产者产品中的固定到 <https://blackcatinformatics.ca/gmeow/graph/source-catalog> 的类型化句柄、冻结数据集。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-constraint-shapes-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → export-constraint-shapes"
+msgstr "数据流：parse-sources → export-constraint-shapes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-constraint-shapes-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-export-constraint-shapes: export-constraint-shapes reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
+msgstr "从 gmeow:stage-parse-sources 到 gmeow:stage-export-constraint-shapes 的数据流边：export-constraint-shapes 读取生产者产品中的固定到 <https://blackcatinformatics.ca/gmeow/graph/source-catalog> 的类型化句柄、冻结数据集。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-docs-render-constraint-catalog|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: constraint-catalog → docs-render"
+msgstr "数据流：constraint-catalog → docs-render"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-docs-render-constraint-catalog|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-constraint-catalog to gmeow:stage-docs-render: docs-render reads the artifact 'generated/catalog/constraint-catalog.nq' of the producer's product."
+msgstr "从 gmeow:stage-constraint-catalog 到 gmeow:stage-docs-render 的数据流边：docs-render 读取生产者产品中的产物“generated/catalog/constraint-catalog.nq”。"
+
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-source-load-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: parse-sources → source-load"
 msgstr "数据流：parse-sources → source-load"
@@ -1200,14 +1232,6 @@ msgstr "数据流：parse-sources → source-load"
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-source-load-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-source-load: source-load reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
 msgstr "从 gmeow:stage-parse-sources 到 gmeow:stage-source-load 的数据流边：source-load 读取生产者产品中的固定到 <https://blackcatinformatics.ca/gmeow/graph/source-catalog> 的类型化句柄、冻结数据集。"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-term-manifest-reason|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "dataflow: reason → term-manifest"
-msgstr "数据流：reason → term-manifest"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-term-manifest-reason|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-reason to gmeow:stage-term-manifest: term-manifest reads no lane of the producer's product; the edge orders the two stages and folds the producer's identity into the consumer's cache key."
-msgstr "从 gmeow:stage-reason 到 gmeow:stage-term-manifest 的数据流边：term-manifest 不读取生产者产品的任何通道；该边仅为两个阶段排序，并将生产者的标识并入使用方的缓存键。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-validate-export-constraint-shapes|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: export-constraint-shapes → validate"
@@ -2694,12 +2718,12 @@ msgid "Render the typed documentation model (crates/docs) from the slice catalog
 msgstr "从切片目录和所消费的阶段产物渲染有类型文档模型（crates/docs），并把文档制品折入包。消费 gmeow:stage-reason，使投影出的文档图携带逐术语的原生推理器状态（gmeow:docReasoningStatus）；消费 gmeow:stage-validate + gmeow:stage-compile-logic，使模型携带驱动逐术语“你可能遇到的诊断”表面的诊断到术语的连接摘要；消费 gmeow:stage-mappings，使模型携带驱动逐术语“该术语在投影下如何降级”表面的动态逐术语投影损耗连接摘要；消费 gmeow:stage-export-json-schema，使模型逐术语的 JSON-Schema/OpenAPI 片段摘要在内存中读取“本次”运行的模式产物，而不是在已提交的 generated/schemas/*.json 上落后一次再生（陈旧磁盘折叠类）。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stage-constraint-catalog|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Generate the machine-readable constraint catalog: one gmeow:ValidationRule individual per finding code the validator can emit, carrying the code, its default grade, a logic:FindingCategory derived from the enforcement kind, and its stable catalog help URI, enriched for the frame-completeness and relator-mediation disciplines with the governed terms and formalizing axiom resolved from the reasoned graph. Consumes gmeow:stage-reason so the catalog is a projection of the axioms — the 'what GMEOW enforces' surface — rather than a hand-maintained list."
-msgstr "生成机器可读的约束目录：验证器能够发出的每个发现代码对应一个 gmeow:ValidationRule 个体，携带该代码、其默认等级、由强制种类推出的 logic:FindingCategory 及其稳定的目录帮助 URI，并针对框架完备性和 relator 居间纪律，用从经推理图解析出的受管术语和形式化公理加以丰富。消费 gmeow:stage-reason，使该目录是公理的投影——“GMEOW 强制什么”的表面——而不是手工维护的清单。"
+msgid "Generate the machine-readable constraint catalog: one gmeow:ValidationRule individual per finding code the validator can emit, carrying the code, its default grade, a logic:FindingCategory derived from the enforcement kind, and its stable catalog help URI, enriched for the frame-completeness and relator-mediation disciplines with the governed terms and formalizing axiom resolved from the reasoned graph. Reads the governed terms from the authored documents of gmeow:stage-parse-sources so the catalog is a projection of the axioms — the 'what GMEOW enforces' surface — rather than a hand-maintained list."
+msgstr "生成机器可读的约束目录：验证器能够发出的每个发现代码对应一个 gmeow:ValidationRule 个体，携带该代码、其默认等级、由强制种类推出的 logic:FindingCategory 及其稳定的目录帮助 URI，并针对框架完备性和 relator 居间纪律，用从经推理图解析出的受管术语和形式化公理加以丰富。从 gmeow:stage-parse-sources 的已编写文档中读取受管术语，使该目录是公理的投影——“GMEOW 强制什么”的表面——而不是手工维护的清单。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stage-term-manifest|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Generate the machine-readable term content manifest: one gmeow:definitionDigest per documented term — the RDFC-1.0-canonical blake3 content-address of the term's defining triples (its concise bounded description with the per-term provenance predicates excluded) — plus its first-seen gmeow:addedInVersion and a reified gmeow:hasChangelogEntry for every release whose digest diverged from the tracked previous-release authority in metadata/releases/term-content-authority.json. Ordinary synchronization consumes but never advances that explicit release evidence, so clean, first, and warm fixed points carry identical computed history. Consumes gmeow:stage-reason so it runs after the reasoned closure, mirroring the constraint-catalog leaf; the computed changelog drives the per-term change detection surfaced in the docs."
-msgstr "生成机器可读的术语内容清单：每个已文档化术语一个 gmeow:definitionDigest——该术语定义三元组（其简明有界描述，排除逐术语出处谓词）的 RDFC-1.0 规范 blake3 内容地址——外加其首次出现的 gmeow:addedInVersion，以及对每个摘要偏离 metadata/releases/term-content-authority.json 中所跟踪的上一版本权威的发布，各有一个具体化的 gmeow:hasChangelogEntry。普通同步只消费而绝不推进该显式发布证据，因此干净、首次和暖启动的不动点携带相同的计算历史。消费 gmeow:stage-reason，在推理闭包之后运行，与约束目录叶子对应；计算出的变更日志驱动文档中呈现的逐术语变更检测。"
+msgid "Generate the machine-readable term content manifest: one gmeow:definitionDigest per documented term — the RDFC-1.0-canonical blake3 content-address of the term's defining triples (its concise bounded description with the per-term provenance predicates excluded) — plus its first-seen gmeow:addedInVersion and a reified gmeow:hasChangelogEntry for every release whose digest diverged from the tracked previous-release authority in metadata/releases/term-content-authority.json. Ordinary synchronization consumes but never advances that explicit release evidence, so clean, first, and warm fixed points carry identical computed history. Reads the authored documents of gmeow:stage-parse-sources; the computed changelog drives the per-term change detection surfaced in the docs."
+msgstr "生成机器可读的术语内容清单：每个已文档化术语一个 gmeow:definitionDigest——该术语定义三元组（其简明有界描述，排除逐术语出处谓词）的 RDFC-1.0 规范 blake3 内容地址——外加其首次出现的 gmeow:addedInVersion，以及对每个摘要偏离 metadata/releases/term-content-authority.json 中所跟踪的上一版本权威的发布，各有一个具体化的 gmeow:hasChangelogEntry。普通同步只消费而绝不推进该显式发布证据，因此干净、首次和暖启动的不动点携带相同的计算历史。读取 gmeow:stage-parse-sources 的已编写文档；计算出的变更日志驱动文档中呈现的逐术语变更检测。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stage-snapshot|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Assemble the structured multi-named-graph dist snapshot (gmeow.gts bytes) in memory: the authored default graph plus the import closure, metadata, alignment, RDF 1.2 statement, slice-analysis, verify-attestation, and documentation metadata graph. Derived documentation payloads remain external and are regenerated by make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs. Split from the sink so every fold-reading export leaf consumes THIS run's freshly-composed fold rather than re-reading the committed file from disk (the single-pass invariant)."

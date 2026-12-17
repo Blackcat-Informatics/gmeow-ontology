@@ -552,8 +552,9 @@ impl Stage for SourceLoadStage {
         // the constraint-catalog stage — which cannot precede this DAG root anyway — and is
         // byte-identical to what that stage produces and the fanout writes.
         let started = Instant::now();
-        let catalog_bytes =
-            crate::stages::constraint_catalog::render_constraint_catalog(input.root)?;
+        let catalog_bytes = crate::stages::constraint_catalog::render_constraint_catalog(
+            &crate::stages::parse_sources::authored_query_dataset(&input)?,
+        )?;
         let quality =
             gmeow_slice_quality::assessment_artifacts_with_catalog(input.root, &catalog_bytes)
                 .map_err(|e| {
