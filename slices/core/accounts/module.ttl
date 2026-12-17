@@ -359,3 +359,14 @@ gmeow:serviceShutdownDateFunctionality
     skos:scopeNote "Scope: this record carries ONE integrity obligation about gmeow:serviceShutdownDate and nothing else. It is not a definition of gmeow:serviceShutdownDate (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."@x-gmeow-english ;
     skos:example "gmeow:serviceShutdownDateFunctionality logic:characterizes gmeow:serviceShutdownDate ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox .
+
+gmeow:accountDid
+    a logic:DatatypeProperty ;
+    logic:domain gmeow:OnlineAccount ;
+    logic:range xsd:string ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/accounts> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "account DID"@x-gmeow-english ;
+    skos:definition "The decentralized identifier (DID) that names an online account and survives a change of its handle."@x-gmeow-english ;
+    gmeow:useWhen "Use to record the stable identifier of an account whose handle may change."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the handle itself, which is gmeow:accountName, and avoid it for a key or a service endpoint."@x-gmeow-english .
