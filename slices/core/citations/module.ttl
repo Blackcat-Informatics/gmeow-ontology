@@ -495,3 +495,17 @@ gmeow:citingEntityFunctionality
     skos:scopeNote "Scope: this record carries ONE integrity obligation about gmeow:citingEntity and nothing else. It is not a definition of gmeow:citingEntity (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."@x-gmeow-english ;
     skos:example "gmeow:citingEntityFunctionality logic:characterizes gmeow:citingEntity ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox .
+
+gmeow:sourcePath
+    a logic:DatatypeProperty ;
+    logic:domain gmeow:EvidenceSpan ;
+    logic:range rdfs:Literal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/citations> ;
+    rdfs:label "source path"@x-gmeow-english ;
+    skos:definition "The path of the file a cited span was read from, relative to a stated root directory."@x-gmeow-english ;
+    skos:scopeNote "The path is relative to the root directory the citation record states. It locates the file only; the position of the span within that file is a sourceLocator, not part of this path."@x-gmeow-english ;
+    skos:example "ex:span-1 gmeow:sourcePath \"notes/2026-12-01.md\" ."@x-gmeow-english ;
+    gmeow:useWhen "Use to record which file, relative to a stated root, a cited span was read from."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid an absolute or private location, and avoid a position within the file, which belongs to a sourceLocator."@x-gmeow-english ;
+    gmeow:howToUse "State the root directory in the same citation record so the relative path can be resolved."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
