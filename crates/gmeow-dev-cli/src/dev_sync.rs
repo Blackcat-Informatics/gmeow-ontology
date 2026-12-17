@@ -987,6 +987,7 @@ fn manifest_is_current(
     for managed in &manifest.managed_roots {
         let mut current = Vec::new();
         collect_files(&root.join(managed), root, &mut current);
+        current.retain(|path| !is_docs_finish_output(path));
         if current.iter().map(String::as_str).collect::<BTreeSet<_>>()
             != expected
                 .iter()
@@ -1033,6 +1034,18 @@ fn is_sha256(value: &str) -> bool {
     value.len() == 64 && value.bytes().all(|byte| byte.is_ascii_hexdigit())
 }
 
+/// The two documentation files `docs-finish` writes after a docs sync: the compiled PDF
+/// and the sealed manifest. They are written after sync's witnesses exist, so sync neither
+/// captures nor compares them; `docs-finish` verifies both in the same mode.
+const DOCS_FINISH_OUTPUTS: [&str; 2] = [
+    "dist/gmeow-docs/pdf/gmeow.pdf",
+    "dist/gmeow-docs/manifest/docs-manifest.ttl",
+];
+
+fn is_docs_finish_output(path: &str) -> bool {
+    DOCS_FINISH_OUTPUTS.contains(&path)
+}
+
 fn capture_outputs(
     root: &Path,
     logical_outputs: &[String],
@@ -1046,6 +1059,7 @@ fn capture_outputs(
     for managed in managed_roots {
         collect_files(&root.join(managed), root, &mut paths);
     }
+    paths.retain(|path| !is_docs_finish_output(path));
     paths.sort();
     paths.dedup();
     paths
