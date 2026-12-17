@@ -644,3 +644,19 @@ msgstr "账户"
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/accounts|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The accounts slice of the GMEOW ontology (core tier): GMEOW Accounts Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
 msgstr "GMEOW 本体的账户切片（核心层）：GMEOW 账户模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "account DID"
+msgstr "账户 DID"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The decentralized identifier (DID) that names an online account and survives a change of its handle."
+msgstr "命名在线账户、并在其句柄变更后仍然保持不变的去中心化标识符（DID）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the stable identifier of an account whose handle may change."
+msgstr "用于记录句柄可能变更的账户的稳定标识符。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the handle itself, which is gmeow:accountName, and avoid it for a key or a service endpoint."
+msgstr "不要用于句柄本身（句柄使用 gmeow:accountName），也不要用于密钥或服务端点。"
