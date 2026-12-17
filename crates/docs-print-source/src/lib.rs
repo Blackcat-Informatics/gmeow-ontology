@@ -46,11 +46,24 @@ pub fn input_key(typ: &[u8], bib: &[u8]) -> String {
     )
 }
 
-/// The text of the compile record: the [`input_key`] and the digest of the compiler
-/// executable that produced the PDF, one `name=value` line each.
+/// The `blake3:<hex>` digest of the bytes of a compiled `gmeow.pdf`. The compile record
+/// names it, so a consumer detects a PDF that was truncated or replaced after compilation.
 #[must_use]
-pub fn render_record(input_key: &str, compiler_digest: &str) -> String {
-    format!("inputs={input_key}\ncompiler={compiler_digest}\n")
+pub fn pdf_digest(pdf: &[u8]) -> String {
+    let mut hasher = purrdf_hash::blake3::Hasher::new();
+    hasher.update(pdf);
+    format!(
+        "blake3:{}",
+        purrdf_hash::hex::encode(hasher.finalize().as_bytes())
+    )
+}
+
+/// The text of the compile record: the [`input_key`], the digest of the compiler
+/// executable that produced the PDF and the [`pdf_digest`] of the PDF, one `name=value`
+/// line each.
+#[must_use]
+pub fn render_record(input_key: &str, compiler_digest: &str, pdf_digest: &str) -> String {
+    format!("inputs={input_key}\ncompiler={compiler_digest}\npdf={pdf_digest}\n")
 }
 
 /// The value recorded under `name` in a record written by [`render_record`].

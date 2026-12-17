@@ -10,8 +10,9 @@
 //! empty tree, an absent `gmeow.pdf`, or a `gmeow.pdf` recorded against inputs other
 //! than the current `gmeow.typ` and bibliography is a hard failure: a manifest over a
 //! distribution without its PDF, or over a PDF older than its inputs, would pin a stale
-//! release. The seal checks the input key; the compiler identity recorded beside it is
-//! verified by `docs-print-pdf`, which `make docs-finish` runs first.
+//! release. The seal checks the input key and the digest of the PDF bytes; the compiler
+//! identity recorded beside them is verified by `docs-print-pdf`, which `make docs-finish`
+//! runs first.
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -100,12 +101,12 @@ fn seal_at_root(root: &Path, check: bool) -> Result<String, Diag> {
     let pdf_tree = trees
         .get("pdf")
         .expect("the distribution catalog declares the pdf distribution");
-    if !pdf_tree.contains_key(PDF_MEMBER) {
-        return Err(error::sync(format!(
+    let pdf_bytes = pdf_tree.get(PDF_MEMBER).ok_or_else(|| {
+        error::sync(format!(
             "the pdf distribution carries no {PDF_MEMBER}; compile it from gmeow.typ with \
              `docs-print-pdf` before sealing"
-        )));
-    }
+        ))
+    })?;
 
     let typ = pdf_tree.get(TYPST_MEMBER).ok_or_else(|| {
         error::sync(format!(
@@ -134,6 +135,14 @@ fn seal_at_root(root: &Path, check: bool) -> Result<String, Diag> {
         return Err(error::sync(format!(
             "{PDF_MEMBER} was not compiled from the current inputs (recorded key \
              {recorded_key:?}, current {expected}); recompile it with `docs-print-pdf`"
+        )));
+    }
+    let recorded_pdf = docs_print_source::record_field(&recorded, "pdf").unwrap_or_default();
+    let current_pdf = docs_print_source::pdf_digest(pdf_bytes);
+    if recorded_pdf != current_pdf {
+        return Err(error::sync(format!(
+            "{PDF_MEMBER} does not match the digest its compile record names (recorded \
+             {recorded_pdf:?}, current {current_pdf}); recompile it with `docs-print-pdf`"
         )));
     }
 

@@ -39,8 +39,21 @@ fn read_compiled_print(root: &Path) -> Result<CompiledPrint, gmeow_errors::Diag>
             docs_print_source::PDF_COMPILE_RECORD_REL
         ))
     })?;
+    let pdf = read(PRINT_PDF_REL)?;
+    let recorded_pdf = docs_print_source::record_field(&record, "pdf").ok_or_else(|| {
+        error::sync(format!(
+            "{} records no pdf digest; recompile with `make docs-finish SYNC_MODE=update`",
+            docs_print_source::PDF_COMPILE_RECORD_REL
+        ))
+    })?;
+    if recorded_pdf != docs_print_source::pdf_digest(&pdf).as_str() {
+        return Err(error::sync(format!(
+            "{PRINT_PDF_REL} does not match the digest its compile record names; recompile \
+             with `make docs-finish SYNC_MODE=update`"
+        )));
+    }
     Ok(CompiledPrint {
-        pdf: read(PRINT_PDF_REL)?,
+        pdf,
         input_key: input_key.to_string(),
     })
 }

@@ -10,22 +10,26 @@
 //! [`docs_print::compile_pdf`], and writes the byte-reproducible PDF. The record at
 //! `docs_print_source::PDF_COMPILE_RECORD_REL` (relative to the working directory)
 //! holds the key over the input files the compile reads (source, bibliography,
-//! embedded fonts) and the digest of this executable, which carries the resolved
-//! Typst closure and the export options. The program takes no other run-time
-//! option: no environment variable or argument beyond the three paths changes the
-//! output. When the PDF exists and the record equals both current values, nothing
-//! is compiled. Otherwise the PDF is replaced atomically and the record follows it.
+//! embedded fonts), the digest of this executable, which carries the resolved
+//! Typst closure and the export options, and the digest of the PDF itself. The program
+//! takes no other run-time option: no environment variable or argument beyond the three
+//! paths changes the output. When the record equals the current input key and compiler
+//! digest and the PDF on disk has the digest the record names, nothing is compiled.
+//! Otherwise the PDF is replaced atomically and the record follows it.
 //!
-//! With `--check` nothing is written: the record must equal both current values
-//! and the existing PDF must be byte-identical to the compiled one. Any unreadable input, compile diagnostic, stale or missing artifact or
-//! failed write exits non-zero with the diagnostic on standard error.
+//! With `--check` nothing is written: the record must equal both current values, its
+//! PDF digest must name the compiled output and the existing PDF must be byte-identical
+//! to it. Any unreadable input, compile diagnostic, stale or missing artifact or failed
+//! write exits non-zero with the diagnostic on standard error.
 
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use docs_print_source::{PDF_COMPILE_RECORD_REL, input_key, record_field, render_record};
+use docs_print_source::{
+    PDF_COMPILE_RECORD_REL, input_key, pdf_digest, record_field, render_record,
+};
 use gmeow_errors::Diag;
 
 /// The positional paths and mode of one invocation.
@@ -116,6 +120,17 @@ fn compiler_digest() -> Result<String, Diag> {
     ))
 }
 
+/// Whether the PDF on disk is the one `recorded` names: its digest equals the record's
+/// `pdf` field. An absent PDF is not current; any other read failure is an error.
+fn recorded_pdf_matches(pdf: &Path, recorded: &str) -> Result<bool, Diag> {
+    let bytes = match std::fs::read(pdf) {
+        Ok(bytes) => bytes,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(false),
+        Err(e) => return Err(io_error(pdf, "read", &e)),
+    };
+    Ok(record_field(recorded, "pdf") == Some(pdf_digest(&bytes).as_str()))
+}
+
 fn run(invocation: &Invocation) -> Result<(), Diag> {
     let typ = read(&invocation.typ)?;
     let bib = read(&invocation.bib)?;
@@ -140,6 +155,13 @@ fn run(invocation: &Invocation) -> Result<(), Diag> {
             ));
         }
         let pdf = compile(&typ, &bib, &invocation.typ)?;
+        if record_field(&recorded, "pdf") != Some(pdf_digest(&pdf).as_str()) {
+            return Err(stale(
+                record,
+                "it does not record the digest of the compiled gmeow.pdf; delete it and \
+                 rerun without --check to recompile",
+            ));
+        }
         if read(&invocation.pdf)? != pdf {
             return Err(stale(
                 &invocation.pdf,
@@ -149,12 +171,15 @@ fn run(invocation: &Invocation) -> Result<(), Diag> {
         return Ok(());
     }
 
-    if record_current && invocation.pdf.is_file() {
+    if record_current && recorded_pdf_matches(&invocation.pdf, &recorded)? {
         return Ok(());
     }
     let pdf = compile(&typ, &bib, &invocation.typ)?;
     write_atomic(&invocation.pdf, &pdf)?;
-    write_atomic(record, render_record(&key, &compiler).as_bytes())
+    write_atomic(
+        record,
+        render_record(&key, &compiler, &pdf_digest(&pdf)).as_bytes(),
+    )
 }
 
 fn main() -> ExitCode {
