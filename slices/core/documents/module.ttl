@@ -2299,7 +2299,7 @@ gmeow:HostedApplicationBinding
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documents> ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "hosted application binding"@x-gmeow-english ;
-    skos:definition "A declaration that relates a selected release to a published tree, an entry point, a logical origin, a client identity and requested operations. It is a request, not a grant of authority."@x-gmeow-english ;
+    skos:definition "A declaration that relates a selected release to a published tree, an entry point, a logical origin and requested operations. It is a request, not a grant of authority."@x-gmeow-english ;
     gmeow:useWhen "Use to declare how one release is to be hosted as an application or static website."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid it as a grant of authority, which a trusted operator or owner decides separately, and avoid it for the release itself."@x-gmeow-english .
 

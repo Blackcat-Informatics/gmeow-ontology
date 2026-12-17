@@ -2072,7 +2072,7 @@ msgstr "避免为同一轴赋予两个 gmeow:axisContextScope 值；该轴只能
 
 msgctxt "https://blackcatinformatics.ca/gmeow/scopeSliceLocal|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Assert gmeow:axisContextScope gmeow:scopeSliceLocal on each axis whose producer reads only the slice, and let the registry group it with the other slice-local axes."
-msgstr "对每个producer仅读取该切片的轴断言 gmeow:axisContextScope gmeow:scopeSliceLocal，并让注册表将其与其他切片本地轴归为一组。"
+msgstr "对每个生产者仅读取该切片的轴断言 gmeow:axisContextScope gmeow:scopeSliceLocal，并让注册表将其与其他切片本地轴归为一组。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/scopeSliceLocal|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use as the gmeow:axisContextScope of an axis whose measurement needs nothing beyond the slice under review; gmeow:scopeDepsClosure is the wider neighbour for axes that must follow declared dependencies."
@@ -2328,7 +2328,7 @@ msgstr "在 gmeow:axisProvenanceHonesty 的 gmeow:axisDimension 中引用此维�
 
 msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProvenanceHonesty|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use as the gmeow:axisDimension of gmeow:axisProvenanceHonesty, which flags rationales that justify an axiom by pointing at test evidence; gmeow:qualityDimensionProseQuality is the nearest dimension and grades wording in general."
-msgstr "用作 gmeow:axisProvenanceHonesty 的 gmeow:axisDimension，该轴标记以测试证据作为axiom依据的理由；最近的相邻维度是 gmeow:qualityDimensionProseQuality，泛指表述质量。"
+msgstr "用作 gmeow:axisProvenanceHonesty 的 gmeow:axisDimension，该轴标记以测试证据作为公理依据的理由；最近的相邻维度是 gmeow:qualityDimensionProseQuality，泛指表述质量。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionTranslationCoverage|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid counting an English-only pass as this dimension’s coverage; the dimension measures every required language separately."

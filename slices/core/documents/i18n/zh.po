@@ -2168,8 +2168,8 @@ msgid "hosted application binding"
 msgstr "托管应用绑定"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedApplicationBinding|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A declaration that relates a selected release to a published tree, an entry point, a logical origin, a client identity and requested operations. It is a request, not a grant of authority."
-msgstr "一种声明，将所选发布版本与已发布的目录树、入口点、逻辑源、客户端身份及所请求的操作相关联。它是一项请求，而非授权。"
+msgid "A declaration that relates a selected release to a published tree, an entry point, a logical origin and requested operations. It is a request, not a grant of authority."
+msgstr "一种声明，将所选发布版本与已发布的目录树、入口点、逻辑源及所请求的操作相关联。它是一项请求，而非授权。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedApplicationBinding|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use to declare how one release is to be hosted as an application or static website."

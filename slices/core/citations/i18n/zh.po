@@ -634,8 +634,8 @@ msgid "The path of the file a cited span was read from, relative to a stated roo
 msgstr "被引片段所读取文件的路径，相对于所声明的根目录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourcePath|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The path is relative to the root directory the citation record states. It locates the file only; the position of the span within that file is a sourceLocator, not part of this path."
-msgstr "该路径相对于引用记录所声明的根目录。它只定位文件；片段在该文件中的位置属于 sourceLocator，不属于本路径。"
+msgid "The path is relative to the root directory that the citing context names. It locates the file only; the position of the span within that file is a sourceLocator, not part of this path."
+msgstr "该路径相对于引用上下文指明的根目录。它只定位文件；片段在该文件中的位置属于 sourceLocator，不属于本路径。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourcePath|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:span-1 gmeow:sourcePath \"notes/2026-12-01.md\" ."
@@ -650,8 +650,8 @@ msgid "Avoid an absolute or private location, and avoid a position within the fi
 msgstr "避免绝对或私有位置，也避免文件内的位置，后者属于 sourceLocator。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourcePath|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "State the root directory in the same citation record so the relative path can be resolved."
-msgstr "在同一引用记录中声明根目录，以便解析相对路径。"
+msgid "Resolve the path against the root directory that the citing context names, because the citation record does not carry the root."
+msgstr "相对于引用上下文指明的根目录解析该路径，因为引用记录本身不包含根目录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceLocator|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "source locator"

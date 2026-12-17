@@ -634,8 +634,8 @@ msgid "The path of the file a cited span was read from, relative to a stated roo
 msgstr "Le chemin du fichier à partir duquel un passage cité a été lu, relatif à un répertoire racine indiqué."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourcePath|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The path is relative to the root directory the citation record states. It locates the file only; the position of the span within that file is a sourceLocator, not part of this path."
-msgstr "Le chemin est relatif au répertoire racine que l’enregistrement de citation indique. Il ne localise que le fichier ; la position du passage dans ce fichier relève d’un sourceLocator et ne fait pas partie de ce chemin."
+msgid "The path is relative to the root directory that the citing context names. It locates the file only; the position of the span within that file is a sourceLocator, not part of this path."
+msgstr "Le chemin est relatif au répertoire racine que nomme le contexte de citation. Il ne localise que le fichier ; la position du passage dans ce fichier relève d’un sourceLocator et ne fait pas partie de ce chemin."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourcePath|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:span-1 gmeow:sourcePath \"notes/2026-12-01.md\" ."
@@ -650,8 +650,8 @@ msgid "Avoid an absolute or private location, and avoid a position within the fi
 msgstr "Évitez un emplacement absolu ou privé, et une position à l’intérieur du fichier, qui relève d’un sourceLocator."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourcePath|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "State the root directory in the same citation record so the relative path can be resolved."
-msgstr "Indiquez le répertoire racine dans le même enregistrement de citation afin que le chemin relatif puisse être résolu."
+msgid "Resolve the path against the root directory that the citing context names, because the citation record does not carry the root."
+msgstr "Résolvez le chemin par rapport au répertoire racine que nomme le contexte de citation, car l’enregistrement de citation ne porte pas la racine."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceLocator|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "source locator"

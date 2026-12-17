@@ -503,11 +503,11 @@ gmeow:sourcePath
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/citations> ;
     rdfs:label "source path"@x-gmeow-english ;
     skos:definition "The path of the file a cited span was read from, relative to a stated root directory."@x-gmeow-english ;
-    skos:scopeNote "The path is relative to the root directory the citation record states. It locates the file only; the position of the span within that file is a sourceLocator, not part of this path."@x-gmeow-english ;
+    skos:scopeNote "The path is relative to the root directory that the citing context names. It locates the file only; the position of the span within that file is a sourceLocator, not part of this path."@x-gmeow-english ;
     skos:example "ex:span-1 gmeow:sourcePath \"notes/2026-12-01.md\" ."@x-gmeow-english ;
     gmeow:useWhen "Use to record which file, relative to a stated root, a cited span was read from."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid an absolute or private location, and avoid a position within the file, which belongs to a sourceLocator."@x-gmeow-english ;
-    gmeow:howToUse "State the root directory in the same citation record so the relative path can be resolved."@x-gmeow-english ;
+    gmeow:howToUse "Resolve the path against the root directory that the citing context names, because the citation record does not carry the root."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 gmeow:sourceLocator
