@@ -3155,3 +3155,483 @@ msgstr "Utiliser sur le vocabulaire Lexvo sous garde pour nommer chaque alias r�
 msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-lexvo|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:projVocab-lexvo gmeow:vocabularyPrefix \"lexvo\" ."
 msgstr "gmeow:projVocab-lexvo gmeow:vocabularyPrefix \"lexvo\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierRegistered|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid declaring gmeow:tierRegistered as a slice’s gmeow:sliceQualityTier: a declaration at the floor enforces nothing, so it works as a placeholder rather than a bar."
+msgstr "Éviter de déclarer gmeow:tierRegistered comme gmeow:sliceQualityTier d’une tranche : une déclaration au plancher n’impose rien et sert de simple marqueur, non de barre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierRegistered|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the registered rung from the computed roll-up for a slice that meets no grounding threshold, and do not assert it by hand as a tier value."
+msgstr "Lire le palier d’enregistrement dans le cumul calculé pour une tranche qui n’atteint aucun seuil de fondation, et ne pas l’affirmer à la main comme valeur de palier."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierRegistered|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a slice that is registered but has not yet cleared the gmeow:thrGroundingGrounded threshold; gmeow:tierGrounded is the next rung up and the first one that requires that threshold."
+msgstr "À utiliser pour une tranche enregistrée qui n’a pas encore franchi le seuil gmeow:thrGroundingGrounded ; gmeow:tierGrounded est le palier suivant et le premier à exiger ce seuil."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierGrounded|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting gmeow:tierGrounded from annotation labels alone; gmeow:axisMaximalGrounding measures foundation stereotypes, and label presence does not move it."
+msgstr "Éviter d’affirmer gmeow:tierGrounded à partir des seules étiquettes d’annotation ; gmeow:axisMaximalGrounding mesure les stéréotypes de fondation, et la présence d’étiquettes ne le modifie pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierGrounded|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Read the rung from the computed roll-up once the grounding axis is measured, and declare gmeow:sliceQualityTier at this rung only when that roll-up reaches it."
+msgstr "Lire le palier dans le cumul calculé une fois l’axe de fondation mesuré, et ne déclarer gmeow:sliceQualityTier à ce palier que si ce cumul l’atteint."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierGrounded|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a slice whose axis grades meet the Grounded thresholds but not the Linked ones; gmeow:tierLinked is the next rung and adds mapping and projection evidence."
+msgstr "À utiliser pour une tranche dont les notes d’axes atteignent les seuils Grounded sans atteindre les seuils Linked ; gmeow:tierLinked est le palier suivant et ajoute des preuves de mise en correspondance et de projection."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierLinked|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid counting a slice as Linked on alignment statements alone when it has no projection output; gmeow:axisMaximalProjection measures the projection surface separately from gmeow:axisMaximalLinkage."
+msgstr "Éviter de compter une tranche comme Linked sur les seules déclarations d’alignement lorsqu’elle ne produit aucune projection ; gmeow:axisMaximalProjection mesure la surface de projection séparément de gmeow:axisMaximalLinkage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierLinked|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add the missing alignment rows under the slice’s mappings/ directory and recompute the roll-up; do not assert this rung by hand."
+msgstr "Ajouter les lignes d’alignement manquantes dans le répertoire mappings/ de la tranche et recalculer le cumul ; ne pas affirmer ce palier à la main."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierLinked|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a grounded slice whose mappings and authority links reach the Linked thresholds on every axis but whose examples and tests do not; gmeow:tierExemplified is the next rung up. The roll-up is the meet, so one axis below Linked holds the slice at that axis rung."
+msgstr "À utiliser pour une tranche fondée dont les correspondances et liens d’autorité atteignent les seuils Linked sur chaque axe sans que ses exemples et tests les atteignent ; gmeow:tierExemplified est le palier supérieur. Le cumul étant la borne inférieure commune, un axe en deçà de Linked maintient la tranche au palier de cet axe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierExemplified|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid counting an example that no test cell or competency query reaches toward this rung; gmeow:axisOptimalTesting measures reach, so an unreached example adds nothing to it."
+msgstr "Éviter de compter pour ce palier un exemple qu’aucune cellule de test ni requête de compétence n’atteint ; gmeow:axisOptimalTesting mesure l’atteinte, donc un exemple non atteint n’y ajoute rien."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierExemplified|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add worked examples, counter-examples and cells that answer competency questions under the slice’s examples/ and tests/ directories, then recompute the roll-up."
+msgstr "Ajouter les exemples travaillés, les contre-exemples et les cellules répondant à des questions de compétence dans les répertoires examples/ et tests/ de la tranche, puis recalculer le cumul."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierExemplified|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a linked slice that carries worked examples, counter-examples and cells that answer competency questions the testing axis reaches; gmeow:tierMaximal is the nearest rung above and requires every axis at its richest configuration."
+msgstr "À utiliser pour une tranche liée qui porte des exemples travaillés, des contre-exemples et des cellules répondant à des questions de compétence atteintes par l’axe de test ; gmeow:tierMaximal est le palier immédiatement supérieur et exige que chaque axe soit à sa configuration la plus riche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierMaximal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting gmeow:tierMaximal for a slice that depends on a gmeow:AxisExemption, because the exemption stands in for a measurement the top rung would otherwise require."
+msgstr "Éviter d’affirmer gmeow:tierMaximal pour une tranche qui dépend d’un gmeow:AxisExemption, car l’exemption tient lieu d’une mesure que le palier supérieur exigerait sinon."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierMaximal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:sliceQualityTier with this value only in the slice’s manifest.ttl, after the roll-up reports the rung, so the gate enforces it as a floor."
+msgstr "Affirmer gmeow:sliceQualityTier avec cette valeur uniquement dans le manifest.ttl de la tranche, une fois le cumul ayant produit le palier, afin que la porte l’applique comme plancher."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/tierMaximal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use only when the roll-up reaches the Maximal threshold on every axis. A slice that falls short on one axis takes the rung of its weakest axis, which may be below gmeow:tierExemplified."
+msgstr "À utiliser uniquement lorsque le cumul atteint le seuil Maximal sur chaque axe. Une tranche qui échoue sur un axe prend le palier de son axe le plus faible, qui peut être inférieur à gmeow:tierExemplified."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeSliceLocal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid giving one axis two gmeow:axisContextScope values; the axis names exactly one scope, and gmeow:axisContextScopeFunctionality enforces that."
+msgstr "Éviter de donner à un même axe deux valeurs de gmeow:axisContextScope ; l’axe nomme exactement une portée, ce que gmeow:axisContextScopeFunctionality impose."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeSliceLocal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:axisContextScope gmeow:scopeSliceLocal on each axis whose producer reads only the slice, and let the registry group it with the other slice-local axes."
+msgstr "Affirmer gmeow:axisContextScope gmeow:scopeSliceLocal sur chaque axe dont le producteur ne lit que la tranche, et laisser le registre le regrouper avec les autres axes locaux à la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeSliceLocal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisContextScope of an axis whose measurement needs nothing beyond the slice under review; gmeow:scopeDepsClosure is the wider neighbour for axes that must follow declared dependencies."
+msgstr "À utiliser comme gmeow:axisContextScope d’un axe dont la mesure n’exige rien au-delà de la tranche examinée ; gmeow:scopeDepsClosure est le voisin plus large pour les axes qui doivent suivre les dépendances déclarées."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeDepsClosure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this scope for an axis that needs the reasoned inferences of the whole graph; gmeow:scopeMergedClosure is the scope for those, and a dependency read cannot supply them."
+msgstr "Éviter cette portée pour un axe qui requiert les inférences raisonnées de tout le graphe ; gmeow:scopeMergedClosure est la portée prévue pour ceux-ci, et une lecture des dépendances ne peut pas les fournir."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeDepsClosure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:axisContextScope gmeow:scopeDepsClosure on each axis whose primitive loads the dependency set declared for the slice under review, as gmeow:axisMaximalProjection and gmeow:axisShapeMigration do."
+msgstr "Affirmer gmeow:axisContextScope gmeow:scopeDepsClosure sur chaque axe dont la primitive charge l’ensemble de dépendances déclaré pour la tranche examinée, comme le font gmeow:axisMaximalProjection et gmeow:axisShapeMigration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeDepsClosure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisContextScope of an axis that must follow the declared dependencies, such as gmeow:axisOptimalTesting, whose test reach crosses dependencies; gmeow:scopeSliceLocal is the narrower neighbour."
+msgstr "À utiliser comme gmeow:axisContextScope d’un axe devant suivre les dépendances déclarées, comme gmeow:axisOptimalTesting dont l’atteinte des tests traverse les dépendances ; gmeow:scopeSliceLocal est le voisin plus étroit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeMergedClosure|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this scope on an axis that scores only the target’s own content, such as gmeow:axisDocumentation, which uses gmeow:scopeSliceLocal."
+msgstr "Éviter cette portée sur un axe qui n’évalue que le contenu propre de la cible, comme gmeow:axisDocumentation, qui utilise gmeow:scopeSliceLocal."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeMergedClosure|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert gmeow:axisContextScope gmeow:scopeMergedClosure on each axis whose primitive needs the reasoned merged graph, and keep the advice text addressed to the slice under review."
+msgstr "Affirmer gmeow:axisContextScope gmeow:scopeMergedClosure sur chaque axe dont la primitive a besoin du graphe fusionné raisonné, et garder le texte de conseil adressé à la tranche examinée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scopeMergedClosure|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisContextScope of an axis that depends on reasoned inference across the whole graph, such as gmeow:axisReasonerDerived; gmeow:scopeDepsClosure is the neighbour for axes that stop at dependencies."
+msgstr "À utiliser comme gmeow:axisContextScope d’un axe qui dépend d’une inférence raisonnée sur tout le graphe, comme gmeow:axisReasonerDerived ; gmeow:scopeDepsClosure est le voisin pour les axes qui s’arrêtent aux dépendances."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-glottolog|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid naming a vocabularyOwner outside lang:, since Glottolog grounding is authored in one grounding slice only."
+msgstr "Éviter de nommer un vocabularyOwner en dehors de lang:, car la fondation Glottolog n’est rédigée que dans une seule tranche de fondation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-glottolog|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix, its resource namespace for Glottolog terms and the lang: slice as its owner, then assert the alignment predicates only where a by-reference bridge points at an outside Glottolog term."
+msgstr "Déclarer la garde une seule fois avec son préfixe, son espace de noms de ressources pour les termes Glottolog et la tranche lang: comme propriétaire, puis affirmer les prédicats d’alignement uniquement là où un pont par référence pointe vers un terme Glottolog externe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-glottolog|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the Glottolog namespace when a lang-owned slice asserts Glottolog objects by reference; gmeow:projVocab-lexvo is the nearest guard, for the Lexvo namespace owned by the same slice."
+msgstr "À utiliser pour garder l’espace de noms Glottolog lorsqu’une tranche possédée par lang: affirme des objets Glottolog par référence ; gmeow:projVocab-lexvo est la garde voisine, pour l’espace de noms Lexvo détenu par la même tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-pplan|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid authoring an alignment onto P-Plan terms in any slice other than the logic: owner surface, since only that surface earns the by-reference exemption."
+msgstr "Éviter de rédiger un alignement vers des termes P-Plan dans une tranche autre que la surface propriétaire logic:, car seule cette surface obtient l’exemption par référence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-pplan|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix, its namespace stem for P-Plan terms and the logic: owner, then assert the alignment predicates on by-reference correspondences that are complete."
+msgstr "Déclarer la garde une seule fois avec son préfixe, sa racine d’espace de noms pour les termes P-Plan et le propriétaire logic:, puis affirmer les prédicats d’alignement sur les correspondances par référence complètes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-pplan|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard by-reference bridges from the logic: plan spine onto P-Plan terms; gmeow:projVocab-opmw is the sibling guard for OPMW terms, which has its own namespace."
+msgstr "À utiliser pour garder les ponts par référence depuis l’axe logic: plan vers les termes P-Plan ; gmeow:projVocab-opmw est la garde voisine pour les termes OPMW, qui possède son propre espace de noms."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-opmw|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using this guard for a P-Plan plan or step term: those belong to gmeow:projVocab-pplan, and a P-Plan term counted here lands under the wrong ceiling."
+msgstr "Éviter d’utiliser cette garde pour un terme de plan ou d’étape P-Plan : ceux-ci relèvent de gmeow:projVocab-pplan, et un terme P-Plan compté ici tombe sous le mauvais plafond."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-opmw|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix, its namespace stem for OPMW terms and the logic: owner, then assert alignment predicates on by-reference correspondences that are complete."
+msgstr "Déclarer la garde une seule fois avec son préfixe, sa racine d’espace de noms pour les termes OPMW et le propriétaire logic:, puis affirmer les prédicats d’alignement sur les correspondances par référence complètes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-opmw|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the OPMW namespace for workflow templates and executions; gmeow:projVocab-pplan is the nearest guard, for plan and step terms rather than workflow executions."
+msgstr "À utiliser pour garder l’espace de noms OPMW des modèles et exécutions de workflow ; gmeow:projVocab-pplan est la garde voisine, pour les termes de plan et d’étape plutôt que pour les exécutions."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-bpmn|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an owl:equivalentClass row against a BPMN MODEL term; this guard admits by-reference related matches, so an equivalence there is a misuse."
+msgstr "Éviter une ligne owl:equivalentClass contre un terme BPMN MODEL ; cette garde n’admet que des correspondances liées par référence, donc une équivalence y est un mauvais usage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-bpmn|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix and the BPMN MODEL namespace, then author each by-reference bridge as a related match from the logic: owner term."
+msgstr "Déclarer la garde une seule fois avec son préfixe et l’espace de noms BPMN MODEL, puis rédiger chaque pont par référence comme correspondance liée depuis le terme du propriétaire logic:."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-bpmn|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a term of the BPMN process notation that a plan bridges to by reference; gmeow:projVocab-opmw is the nearest guard, for workflow-execution terms rather than notation."
+msgstr "À utiliser pour un terme de la notation de processus BPMN qu’un plan relie par référence ; gmeow:projVocab-opmw est la garde voisine, pour les termes d’exécution de workflow plutôt que de notation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ro-crate|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid mapping a crate entry to a gmeow class through an equivalence predicate; the guard admits only related matches for this profile."
+msgstr "Éviter de relier une entrée de crate à une classe gmeow par un prédicat d’équivalence ; la garde n’admet que des correspondances liées pour ce profil."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ro-crate|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix and the namespace stem of the crate packaging vocabulary, then author each by-reference crate element as a related match from the logic: owner."
+msgstr "Déclarer la garde une seule fois avec son préfixe et la racine d’espace de noms du vocabulaire d’empaquetage en crate, puis rédiger chaque élément de crate par référence comme correspondance liée depuis le propriétaire logic:."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-ro-crate|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the crate-packaging namespace when a plan’s run record is packaged as a crate; gmeow:projVocab-ro is the nearest guard, for the OBO Relation Ontology, which states relations rather than packaging."
+msgstr "À utiliser pour garder l’espace de noms d’empaquetage en crate lorsque l’enregistrement d’exécution d’un plan est empaqueté en crate ; gmeow:projVocab-ro est la garde voisine, pour l’OBO Relation Ontology, qui énonce des relations plutôt qu’un empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-airflow|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid citing an Airflow concept IRI as if a vendor-published RDF ontology defined it; the namespace is a spec-anchored set maintained under one authority path."
+msgstr "Éviter de citer un IRI de concept Airflow comme si une ontologie RDF publiée par l’éditeur le définissait ; l’espace de noms est un ensemble ancré dans la spécification et maintenu sous un seul chemin d’autorité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-airflow|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix and concept namespace, then author each Airflow bridge row as a related match from the logic: owner term."
+msgstr "Déclarer la garde une seule fois avec son préfixe et son espace de noms de concepts, puis rédiger chaque ligne de pont Airflow comme correspondance liée depuis le terme du propriétaire logic:."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-airflow|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the Airflow concept namespace when a logic: plan lowers to a scheduled DAG; gmeow:projVocab-nextflow is the nearest guard, for a dataflow engine rather than a scheduler."
+msgstr "À utiliser pour garder l’espace de noms de concepts Airflow lorsqu’un plan logic: se réduit à un DAG planifié ; gmeow:projVocab-nextflow est la garde voisine, pour un moteur de flux de données plutôt qu’un ordonnanceur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-cwl|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid emitting a CWL bridge for the logic:Iteration term while it remains in loop form; the acyclic schema cannot carry a loop."
+msgstr "Éviter d’émettre un pont CWL pour le terme logic:Iteration tant qu’il reste sous forme de boucle ; le schéma acyclique ne peut pas porter de boucle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-cwl|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix and the schema namespace of CWL, then author each bridge as a related match, and leave a per-outcome compensation without a CWL counterpart in the residue."
+msgstr "Déclarer la garde une seule fois avec son préfixe et l’espace de noms de schéma de CWL, rédiger chaque pont comme correspondance liée, et laisser toute compensation par résultat sans équivalent CWL dans le résidu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-cwl|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the schema namespace of CWL when a workflow is emitted as a CWL description; gmeow:projVocab-wdl is the nearest guard, for a different engine’s concept namespace."
+msgstr "À utiliser pour garder l’espace de noms de schéma de CWL lorsqu’un workflow est émis comme description CWL ; gmeow:projVocab-wdl est la garde voisine, pour l’espace de noms de concepts d’un autre moteur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-wdl|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pairing a WDL concept with a CWL schema term in one bridge row; each engine keeps its own guard and namespace."
+msgstr "Éviter d’associer un concept WDL et un terme de schéma CWL dans une même ligne de pont ; chaque moteur conserve sa propre garde et son propre espace de noms."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-wdl|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix and WDL concept namespace, then author each bridge as a related match from the logic: owner term."
+msgstr "Déclarer la garde une seule fois avec son préfixe et son espace de noms de concepts WDL, puis rédiger chaque pont comme correspondance liée depuis le terme du propriétaire logic:."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-wdl|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the WDL concept namespace when a plan lowers to WDL; gmeow:projVocab-cwl is the nearest guard, for a different engine’s schema."
+msgstr "À utiliser pour garder l’espace de noms de concepts WDL lorsqu’un plan se réduit à WDL ; gmeow:projVocab-cwl est la garde voisine, pour le schéma d’un autre moteur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-temporal-io|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using this guard for SDK identifiers from the Temporal client libraries; it counts only concept rows in the guarded namespace."
+msgstr "Éviter d’utiliser cette garde pour les identifiants de SDK des bibliothèques client Temporal ; elle ne compte que les lignes de concepts de l’espace de noms gardé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-temporal-io|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix and concept namespace, then author each bridge row as a related match from the logic: owner term."
+msgstr "Déclarer la garde une seule fois avec son préfixe et son espace de noms de concepts, puis rédiger chaque ligne de pont comme correspondance liée depuis le terme du propriétaire logic:."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-temporal-io|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the Temporal concept namespace when a plan is lowered onto a stateful runtime; gmeow:projVocab-nextflow is the nearest guard, for a dataflow runtime without durable state."
+msgstr "À utiliser pour garder l’espace de noms de concepts Temporal lorsqu’un plan est réduit à un environnement d’exécution avec état ; gmeow:projVocab-nextflow est la garde voisine, pour un environnement de flux de données sans état durable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-nextflow|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid bridging a Nextflow concept with owl:equivalentClass; this guard admits by-reference related matches only, and an equivalence is outside its exemption."
+msgstr "Éviter de relier un concept Nextflow par owl:equivalentClass ; cette garde n’admet que des correspondances liées par référence, et une équivalence sort de son exemption."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-nextflow|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix and Nextflow concept namespace, then author each bridge as a related match from the logic: owner term."
+msgstr "Déclarer la garde une seule fois avec son préfixe et son espace de noms de concepts Nextflow, puis rédiger chaque pont comme correspondance liée depuis le terme du propriétaire logic:."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-nextflow|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the concept namespace of Nextflow when a dataflow plan is lowered to channel-based execution; gmeow:projVocab-airflow is the nearest guard, for a scheduler’s DAG concepts."
+msgstr "À utiliser pour garder l’espace de noms de concepts de Nextflow lorsqu’un plan de flux de données est réduit à une exécution fondée sur des canaux ; gmeow:projVocab-airflow est la garde voisine, pour les concepts de DAG d’un ordonnanceur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-openehr-tp|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid bridging a clinical task to a P-Plan step as an equivalence; the PROC surface admits by-reference related matches and nothing stronger."
+msgstr "Éviter de relier une tâche clinique à une étape P-Plan par équivalence ; la surface PROC n’admet que des correspondances liées par référence, et rien de plus fort."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-openehr-tp|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Declare the guard once with its prefix and the openEHR PROC specification namespace, then author each clinical bridge as a related match from the logic: owner term."
+msgstr "Déclarer la garde une seule fois avec son préfixe et l’espace de noms de spécification openEHR PROC, puis rédiger chaque pont clinique comme correspondance liée depuis le terme du propriétaire logic:."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/projVocab-openehr-tp|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to guard the openEHR PROC surface when clinical tasks are bridged by reference from the logic: spine; gmeow:projVocab-pplan is the nearest guard, for the generic P-Plan plan surface rather than a clinical one."
+msgstr "À utiliser pour garder la surface openEHR PROC lorsque des tâches cliniques sont reliées par référence depuis l’axe logic: ; gmeow:projVocab-pplan est la garde voisine, pour la surface générique de plan P-Plan plutôt qu’une surface clinique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionGrounding|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid filing a reasoner-measured score under this dimension; gmeow:axisReasonerDerived is emitted under gmeow:qualityDimensionInferentialDensity."
+msgstr "Éviter de ranger sous cette dimension un score mesuré par le raisonneur ; gmeow:axisReasonerDerived est émis sous gmeow:qualityDimensionInferentialDensity."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionGrounding|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of the grounding axis, so the renderer emits its score as an assessment under it."
+msgstr "Référencer cette dimension depuis le gmeow:axisDimension de l’axe de fondation, afin que le moteur de rendu émette son score comme évaluation sous cette dimension."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionGrounding|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisMaximalGrounding, which measures foundation stereotypes; gmeow:qualityDimensionInferentialDensity is the nearest dimension, and it takes reasoner-measured load instead."
+msgstr "À utiliser comme gmeow:axisDimension de gmeow:axisMaximalGrounding, qui mesure les stéréotypes de fondation ; gmeow:qualityDimensionInferentialDensity est la dimension voisine, qui reprend plutôt la charge mesurée par le raisonneur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionInferentialDensity|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid placing a score from a string or prose check under this dimension; only reasoner measurements belong here."
+msgstr "Éviter de placer sous cette dimension un score issu d’un contrôle de chaîne ou de prose ; seules les mesures du raisonneur y appartiennent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionInferentialDensity|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisReasonerDerived, so the reasoner-measured score publishes under it."
+msgstr "Référencer cette dimension depuis le gmeow:axisDimension de gmeow:axisReasonerDerived, afin que le score mesuré par le raisonneur soit publié sous elle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionInferentialDensity|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisReasonerDerived; gmeow:qualityDimensionGrounding is the nearest dimension and covers stereotype coverage instead."
+msgstr "À utiliser comme gmeow:axisDimension de gmeow:axisReasonerDerived ; gmeow:qualityDimensionGrounding est la dimension voisine et couvre plutôt la couverture des stéréotypes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionLinkage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reporting a projection-surface score under linkage; projection views are published under gmeow:qualityDimensionProjection."
+msgstr "Éviter de rapporter un score de surface de projection sous la liaison ; les vues de projection sont publiées sous gmeow:qualityDimensionProjection."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionLinkage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisMaximalLinkage, so the alignment score publishes under it."
+msgstr "Référencer cette dimension depuis le gmeow:axisDimension de gmeow:axisMaximalLinkage, afin que le score d’alignement soit publié sous elle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionLinkage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisMaximalLinkage, which measures alignment adoption; gmeow:qualityDimensionProjection is the nearest dimension and covers validation projection instead."
+msgstr "À utiliser comme gmeow:axisDimension de gmeow:axisMaximalLinkage, qui mesure l’adoption des alignements ; gmeow:qualityDimensionProjection est la dimension voisine et couvre plutôt la projection de validation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProjection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid placing a glyph ruling under this dimension; glyph optimality has its own dimension, gmeow:qualityDimensionGlyphOptimality."
+msgstr "Éviter de placer une décision de glyphe sous cette dimension ; l’optimalité des glyphes possède sa propre dimension, gmeow:qualityDimensionGlyphOptimality."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProjection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of each projection-facing axis, and keep any gmeow:AxisExemption on one of those axes tied to its sub-target."
+msgstr "Référencer cette dimension depuis le gmeow:axisDimension de chaque axe tourné vers la projection, et garder tout gmeow:AxisExemption porté par l’un de ces axes lié à sa sous-cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProjection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisMaximalProjection, gmeow:axisShapeMigration and gmeow:axisGmn1Coverage; gmeow:qualityDimensionLinkage is the nearest dimension and covers alignment rather than validation views."
+msgstr "À utiliser comme gmeow:axisDimension de gmeow:axisMaximalProjection, gmeow:axisShapeMigration et gmeow:axisGmn1Coverage ; gmeow:qualityDimensionLinkage est la dimension voisine et couvre l’alignement plutôt que les vues de validation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionTesting|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading one passing test as this dimension’s score; the dimension counts every term’s reach, so a single test over one term leaves the other terms unreached."
+msgstr "Éviter de lire un seul test réussi comme score de cette dimension ; la dimension compte l’atteinte de chaque terme, donc un test unique sur un terme laisse les autres non atteints."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionTesting|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisOptimalTesting, so each term’s reach publishes under it."
+msgstr "Référencer cette dimension depuis le gmeow:axisDimension de gmeow:axisOptimalTesting, afin que l’atteinte de chaque terme soit publiée sous elle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionTesting|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisOptimalTesting, which measures per-term reach; gmeow:qualityDimensionProvenanceHonesty is the nearest dimension and grades rationale wording instead."
+msgstr "À utiliser comme gmeow:axisDimension de gmeow:axisOptimalTesting, qui mesure l’atteinte par terme ; gmeow:qualityDimensionProvenanceHonesty est la dimension voisine et évalue plutôt la formulation des justifications."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionDocumentation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid placing the docs-panels exemption under another dimension; gmeow:exemptionDocsPanels exempts a sub-metric of gmeow:axisDocumentation, so it belongs with this dimension’s axes."
+msgstr "Éviter de placer l’exemption des panneaux de documentation sous une autre dimension ; gmeow:exemptionDocsPanels exempte une sous-mesure de gmeow:axisDocumentation, elle relève donc des axes de cette dimension."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionDocumentation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisDocumentation and gmeow:axisDocMaturity, so both documentation scores publish under it."
+msgstr "Référencer cette dimension depuis le gmeow:axisDimension de gmeow:axisDocumentation et gmeow:axisDocMaturity, afin que les deux scores de documentation soient publiés sous elle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionDocumentation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisDocumentation and gmeow:axisDocMaturity; gmeow:qualityDimensionProseQuality is the nearest dimension and grades definitions and examples rather than the narrative thesis."
+msgstr "À utiliser comme gmeow:axisDimension de gmeow:axisDocumentation et gmeow:axisDocMaturity ; gmeow:qualityDimensionProseQuality est la dimension voisine et évalue les définitions et exemples plutôt que la thèse narrative."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProseQuality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid publishing the narrative docs.md thesis under this dimension; that belongs under gmeow:qualityDimensionDocumentation."
+msgstr "Éviter de publier la thèse narrative de docs.md sous cette dimension ; elle relève de gmeow:qualityDimensionDocumentation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProseQuality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisProseQuality, so the definition and example grades publish under it."
+msgstr "Référencer cette dimension depuis le gmeow:axisDimension de gmeow:axisProseQuality, afin que les notes des définitions et des exemples soient publiées sous elle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProseQuality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisProseQuality, which grades TBox definitions and examples; gmeow:qualityDimensionDocumentation is the nearest dimension and grades the narrative thesis."
+msgstr "À utiliser comme gmeow:axisDimension de gmeow:axisProseQuality, qui évalue les définitions TBox et les exemples ; gmeow:qualityDimensionDocumentation est la dimension voisine et évalue la thèse narrative."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProvenanceHonesty|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using this dimension to grade whether an axiom is true; it grades only the stated reason, and reasoner load-bearing belongs to gmeow:qualityDimensionInferentialDensity."
+msgstr "Éviter d’utiliser cette dimension pour juger si un axiome est vrai ; elle n’évalue que la raison énoncée, et le poids porteur sous raisonneur relève de gmeow:qualityDimensionInferentialDensity."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProvenanceHonesty|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisProvenanceHonesty, so each flagged rationale publishes under it."
+msgstr "Référencer cette dimension depuis le gmeow:axisDimension de gmeow:axisProvenanceHonesty, afin que chaque justification signalée soit publiée sous elle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionProvenanceHonesty|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisProvenanceHonesty, which flags rationales that justify an axiom by pointing at test evidence; gmeow:qualityDimensionProseQuality is the nearest dimension and grades wording in general."
+msgstr "À utiliser comme gmeow:axisDimension de gmeow:axisProvenanceHonesty, qui signale les justifications qui fondent un axiome sur des preuves de test ; gmeow:qualityDimensionProseQuality est la dimension voisine et évalue la formulation en général."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionTranslationCoverage|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid counting an English-only pass as this dimension’s coverage; the dimension measures every required language separately."
+msgstr "Éviter de compter une passe uniquement anglaise comme couverture de cette dimension ; la dimension mesure séparément chaque langue requise."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionTranslationCoverage|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisTranslationCoverage, so each language’s audited share publishes under it."
+msgstr "Référencer cette dimension depuis le gmeow:axisDimension de gmeow:axisTranslationCoverage, afin que la part auditée de chaque langue soit publiée sous elle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionTranslationCoverage|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisTranslationCoverage, which measures the audited share of each language; gmeow:qualityDimensionProseQuality is the nearest dimension and grades the quality of prose rather than its translation."
+msgstr "À utiliser comme gmeow:axisDimension de gmeow:axisTranslationCoverage, qui mesure la part auditée de chaque langue ; gmeow:qualityDimensionProseQuality est la dimension voisine et évalue la qualité de la prose plutôt que sa traduction."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionCounterExampleDepth|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid counting toward this dimension a flagship scenario that a shape check alone rules out; only reasoner-driven failures count here."
+msgstr "Éviter de compter pour cette dimension un scénario phare qu’un seul contrôle de forme écarte ; seuls les échecs pilotés par le raisonneur comptent ici."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionCounterExampleDepth|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisFlagshipCounterExampleDepth, so the reasoner-depth ratio publishes under it."
+msgstr "Référencer cette dimension depuis le gmeow:axisDimension de gmeow:axisFlagshipCounterExampleDepth, afin que le ratio de profondeur du raisonneur soit publié sous elle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionCounterExampleDepth|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisFlagshipCounterExampleDepth, which measures reasoner-driven failures; gmeow:qualityDimensionInferentialDensity is the nearest dimension and measures load-bearing axioms instead."
+msgstr "À utiliser comme gmeow:axisDimension de gmeow:axisFlagshipCounterExampleDepth, qui mesure les échecs pilotés par le raisonneur ; gmeow:qualityDimensionInferentialDensity est la dimension voisine et mesure plutôt les axiomes porteurs."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionGlyphOptimality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid filing a round-trip result under this dimension; gmeow:axisGmn1Coverage measures how much of the vocabulary round-trips and reports under gmeow:qualityDimensionProjection."
+msgstr "Éviter de ranger un résultat d’aller-retour sous cette dimension ; gmeow:axisGmn1Coverage mesure la part du vocabulaire qui fait l’objet d’un aller-retour et se rapporte sous gmeow:qualityDimensionProjection."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionGlyphOptimality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference this dimension from the gmeow:axisDimension of gmeow:axisGmnGlyphOptimality, so the audited glyph ruling publishes under it."
+msgstr "Référencer cette dimension depuis le gmeow:axisDimension de gmeow:axisGmnGlyphOptimality, afin que la décision de glyphe auditée soit publiée sous elle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qualityDimensionGlyphOptimality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the gmeow:axisDimension of gmeow:axisGmnGlyphOptimality, which scores audited glyph rulings; gmeow:qualityDimensionProjection is the nearest dimension and covers the GMN round-trip axis."
+msgstr "À utiliser comme gmeow:axisDimension de gmeow:axisGmnGlyphOptimality, qui évalue les décisions de glyphes auditées ; gmeow:qualityDimensionProjection est la dimension voisine et couvre l’axe d’aller-retour GMN."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemptionGmnProjection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid keeping this exemption once its gmeow:exemptionProducer symbol is defined in the repository; the gate then fails until the exemption is removed."
+msgstr "Éviter de conserver cette exemption une fois son symbole gmeow:exemptionProducer défini dans le dépôt ; la porte échoue alors jusqu’à la suppression de l’exemption."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemptionGmnProjection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the exemption with gmeow:exemptsAxis to gmeow:axisMaximalProjection, a gmeow:exemptionReason, a gmeow:exemptionDate and the producer symbol, and remove it when that symbol is defined."
+msgstr "Créer l’exemption avec gmeow:exemptsAxis vers gmeow:axisMaximalProjection, une gmeow:exemptionReason, une gmeow:exemptionDate et le symbole du producteur, puis la supprimer lorsque ce symbole est défini."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemptionGmnProjection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to stand in for the GMN surface of gmeow:axisMaximalProjection until its producer lands; gmeow:exemptionDocsPanels is the nearest sibling, which stands in for a documentation sub-metric instead."
+msgstr "À utiliser pour tenir lieu de la surface GMN de gmeow:axisMaximalProjection jusqu’à l’arrivée de son producteur ; gmeow:exemptionDocsPanels est l’exemption voisine, qui tient plutôt lieu d’une sous-mesure de documentation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemptionDocsPanels|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid this exemption for the narrative docs.md check; it covers only the panel measure, so the thesis measure on gmeow:axisDocumentation still applies."
+msgstr "Éviter cette exemption pour le contrôle narratif de docs.md ; elle ne couvre que la mesure des panneaux, donc la mesure de thèse de gmeow:axisDocumentation s’applique toujours."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemptionDocsPanels|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint the exemption with gmeow:exemptsAxis to gmeow:axisDocumentation, a gmeow:exemptionReason, a gmeow:exemptionDate and the gmeow:exemptionProducer symbol, and remove it when that producer is defined."
+msgstr "Créer l’exemption avec gmeow:exemptsAxis vers gmeow:axisDocumentation, une gmeow:exemptionReason, une gmeow:exemptionDate et le symbole gmeow:exemptionProducer, puis la supprimer lorsque ce producteur est défini."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exemptionDocsPanels|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to stand in for the panel measure of gmeow:axisDocumentation covering several output formats, while those panels have no producer in the repository; gmeow:exemptionGmnProjection is the nearest sibling, for the projection axis."
+msgstr "À utiliser pour tenir lieu de la mesure des panneaux de gmeow:axisDocumentation couvrant plusieurs formats de sortie, tant que ces panneaux n’ont pas de producteur dans le dépôt ; gmeow:exemptionGmnProjection est l’exemption voisine, pour l’axe de projection."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/QualityAssessmentCorpusWitnessedConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid restating this witness requirement as a sh:NodeShape or a test over the corpus; this constraint is the single source for that obligation."
+msgstr "Éviter de reformuler cette exigence de témoins en sh:NodeShape ou en test sur le corpus ; cette contrainte est la source unique de cette obligation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/QualityAssessmentCorpusWitnessedConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the requirement in logic:integrity and its formula children; the pipeline lowers it to a SPARQL constraint, so the requirement is never hand-written as a shape."
+msgstr "Garder l’exigence dans logic:integrity et ses formules filles ; le pipeline la réduit à une contrainte SPARQL, donc elle n’est jamais écrite à la main comme forme."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/QualityAssessmentCorpusWitnessedConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a consumer needs a pass or fail on whether each recorded sweep carries both of its witnesses; gmeow:QualityAssessmentCorpus is the class it formalizes, and gmeow:qacwForall is the tree it carries."
+msgstr "À utiliser lorsqu’un consommateur a besoin d’un verdict sur la présence des deux témoins de chaque balayage enregistré ; gmeow:QualityAssessmentCorpus est la classe qu’elle formalise, et gmeow:qacwForall est l’arbre qu’elle porte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwForall|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reusing this root from another constraint; each integrity tree has one root, and a second constraint should have its own quantified formula."
+msgstr "Éviter de réutiliser cette racine depuis une autre contrainte ; chaque arbre d’intégrité a une seule racine, et une seconde contrainte doit avoir sa propre formule quantifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwForall|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Keep the logic:quantifiedVariable of this node bound to the corpus variable and point logic:forall at gmeow:qacwImpl; the tree is traversed from here."
+msgstr "Garder le logic:quantifiedVariable de ce nœud lié à la variable du corpus et faire pointer logic:forall vers gmeow:qacwImpl ; l’arbre est parcouru à partir d’ici."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwForall|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the root that logic:integrity points at on the witnessed constraint; gmeow:qacwImpl is the node it quantifies over ?this."
+msgstr "À utiliser comme racine que logic:integrity désigne sur la contrainte à témoins ; gmeow:qacwImpl est le nœud sur lequel elle quantifie ?this."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwImpl|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid an implication with no antecedent: without gmeow:qacwGuard the witness requirement would apply to every node, not only corpora."
+msgstr "Éviter une implication sans antécédent : sans gmeow:qacwGuard, l’exigence de témoins s’appliquerait à chaque nœud et non aux seuls corpus."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwImpl|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert logic:antecedent gmeow:qacwGuard and logic:consequent gmeow:qacwCons on this node, and change the guard to widen or narrow the corpora it covers."
+msgstr "Affirmer logic:antecedent gmeow:qacwGuard et logic:consequent gmeow:qacwCons sur ce nœud, et modifier la garde pour élargir ou restreindre les corpus couverts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwImpl|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the per-node implication that logic:forall applies; gmeow:qacwGuard selects the corpora and gmeow:qacwCons is the requirement it gates."
+msgstr "À utiliser comme implication par nœud que logic:forall applique ; gmeow:qacwGuard sélectionne les corpus et gmeow:qacwCons est l’exigence qu’elle conditionne."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwGuard|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid replacing this class test with a test on a witness property; a corpus that lacks both witnesses must still be selected by its class to be caught."
+msgstr "Éviter de remplacer ce test de classe par un test sur une propriété de témoin ; un corpus privé des deux témoins doit encore être sélectionné par sa classe pour être détecté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwGuard|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert logic:relation rdf:type with the variable this as argument zero and the gmeow:QualityAssessmentCorpus term as argument one, as the existing term index shows."
+msgstr "Affirmer logic:relation rdf:type avec la variable this comme argument zéro et le terme gmeow:QualityAssessmentCorpus comme argument un, selon l’index de termes existant."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwGuard|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the antecedent of gmeow:qacwImpl, the type test that picks out gmeow:QualityAssessmentCorpus nodes; gmeow:qacwCons is the consequent it gates."
+msgstr "À utiliser comme antécédent de gmeow:qacwImpl, le test de type qui isole les nœuds gmeow:QualityAssessmentCorpus ; gmeow:qacwCons est le conséquent qu’il conditionne."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwCons|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid binding only one of the two variables here; the existential introduces the fingerprint and the digest together, so one witness cannot satisfy it."
+msgstr "Éviter de ne lier qu’une seule des deux variables ici ; l’existentielle introduit l’empreinte et le condensat ensemble, donc un seul témoin ne peut la satisfaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwCons|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the quantified variables f and d with logic:quantifiedVariable, and assert logic:exists gmeow:qacwBody on this node; keep the variable set to these two."
+msgstr "Affirmer les variables quantifiées f et d avec logic:quantifiedVariable, et affirmer logic:exists gmeow:qacwBody sur ce nœud ; garder l’ensemble de variables à ces deux-là."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwCons|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the right-hand side of gmeow:qacwImpl, the existential that binds the fingerprint and digest variables; gmeow:qacwBody is the conjunction it wraps."
+msgstr "À utiliser comme membre droit de gmeow:qacwImpl, l’existentielle qui lie les variables d’empreinte et de condensat ; gmeow:qacwBody est la conjonction qu’elle enveloppe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwBody|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid a disjunction in place of this conjunction; a corpus that carries only the version fingerprint would then satisfy the consequent."
+msgstr "Éviter une disjonction à la place de cette conjonction ; un corpus ne portant que l’empreinte de version satisferait alors le conséquent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwBody|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert logic:and with gmeow:qacwFingerprintAtom and gmeow:qacwDigestAtom as its only operands."
+msgstr "Affirmer logic:and avec gmeow:qacwFingerprintAtom et gmeow:qacwDigestAtom comme seuls opérandes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwBody|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the conjunction nested in gmeow:qacwCons that joins gmeow:qacwFingerprintAtom and gmeow:qacwDigestAtom; no other operand belongs in it."
+msgstr "À utiliser comme conjonction imbriquée dans gmeow:qacwCons qui réunit gmeow:qacwFingerprintAtom et gmeow:qacwDigestAtom ; aucun autre opérande n’y appartient."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwFingerprintAtom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid pointing this atom at gmeow:qualityRecordFingerprint: that relation belongs to gmeow:qacwDigestAtom, and swapping them checks the wrong witness."
+msgstr "Éviter de faire pointer cet atome vers gmeow:qualityRecordFingerprint : cette relation relève de gmeow:qacwDigestAtom, et les intervertir vérifierait le mauvais témoin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwFingerprintAtom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert logic:relation gmeow:versionFingerprint with the corpus variable as argument zero and the variable f as argument one."
+msgstr "Affirmer logic:relation gmeow:versionFingerprint avec la variable du corpus comme argument zéro et la variable f comme argument un."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwFingerprintAtom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the first operand of gmeow:qacwBody, the atom for the version fingerprint; gmeow:qacwDigestAtom is its sibling for the quality record fingerprint."
+msgstr "À utiliser comme premier opérande de gmeow:qacwBody, l’atome de l’empreinte de version ; gmeow:qacwDigestAtom est son frère pour l’empreinte de l’enregistrement de qualité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwDigestAtom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid binding this atom to gmeow:versionFingerprint; swapping the two atoms checks the sources witness against the grades witness."
+msgstr "Éviter de lier cet atome à gmeow:versionFingerprint ; intervertir les deux atomes confronterait le témoin des sources à celui des notes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwDigestAtom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert logic:relation gmeow:qualityRecordFingerprint with the corpus variable as argument zero and the variable d as argument one."
+msgstr "Affirmer logic:relation gmeow:qualityRecordFingerprint avec la variable du corpus comme argument zéro et la variable d comme argument un."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/qacwDigestAtom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the second operand of gmeow:qacwBody, the atom for gmeow:qualityRecordFingerprint; gmeow:qacwFingerprintAtom is the sibling atom for the source fingerprint."
+msgstr "À utiliser comme second opérande de gmeow:qacwBody, l’atome de gmeow:qualityRecordFingerprint ; gmeow:qacwFingerprintAtom est l’atome frère pour l’empreinte des sources."
