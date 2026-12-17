@@ -85,6 +85,11 @@ pub(crate) fn read_tree(dir: &Path) -> Result<BTreeMap<String, Vec<u8>>, Diag> {
 fn seal_at_root(root: &Path, check: bool) -> Result<String, Diag> {
     use gmeow_pipeline::stages::distribution_catalog::DISTRIBUTIONS;
 
+    // The seal reads every distribution tree, so it holds the same host gate lock as sync.
+    // Without it, a second sync can rewrite a tree between two reads and the manifest
+    // would mix generations.
+    let _lock = crate::dev_sync::TaskLock::acquire(root, "docs-seal")?;
+
     let mut trees: BTreeMap<&str, BTreeMap<String, Vec<u8>>> = BTreeMap::new();
     for row in DISTRIBUTIONS {
         let dir = root.join(row.rel_path);

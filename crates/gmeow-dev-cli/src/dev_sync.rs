@@ -179,12 +179,12 @@ struct SyncManifest {
 /// A process-owned advisory lock. A top-level `cargo xtask check` passes its
 /// root/token to descendants, making nested `gmeow-dev sync` calls re-entrant
 /// while unrelated processes still fail fast with the recorded owner.
-struct TaskLock {
+pub(crate) struct TaskLock {
     file: Option<File>,
 }
 
 impl TaskLock {
-    fn acquire(root: &Path, purpose: &str) -> gmeow_errors::Result<Self> {
+    pub(crate) fn acquire(root: &Path, purpose: &str) -> gmeow_errors::Result<Self> {
         let canonical = root
             .canonicalize()
             .map_err(|e| gmeow_dev_support::error::sync(format!("resolve worktree root: {e}")))?;
