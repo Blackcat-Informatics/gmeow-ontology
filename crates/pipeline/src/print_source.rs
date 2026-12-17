@@ -4,9 +4,10 @@
 //! The one construction of the print documentation's Typst source.
 //!
 //! `gmeow-dev sync` writes `gmeow.typ` and `docs-measure` checks the compiled PDF
-//! against it. Both go through [`source_docs_model`] and [`render_print_source`], so
-//! the two sources are byte-identical by construction rather than by two parallel
-//! pipelines kept in step. The shipped print source carries no reasoning verdict:
+//! against it. Both render through [`render_print_source`], so the two sources are
+//! byte-identical by construction. They differ only in where the schema digest comes
+//! from: `gmeow-dev sync` reads the committed schema files ([`source_docs_model`]), and
+//! the measurement takes this run's products. The shipped print source carries no reasoning verdict:
 //! its consistency row reads "not evaluated", because the model is discovered from
 //! the repository and only the committed schema fragments are attached.
 

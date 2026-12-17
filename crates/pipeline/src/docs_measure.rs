@@ -476,7 +476,13 @@ fn print_tree(
         })?;
     check_generated_matches(root, BIB_PATH, bib)?;
 
-    let model = crate::print_source::source_docs_model(root)?;
+    // The schema digest comes from this run's product, as every other format's digest
+    // does; the committed `generated/schemas` files are not read here.
+    let mut model = gmeow_docs::DocsModel::discover(root)
+        .map_err(|e| err(format!("discover the documentation model: {e}")))?;
+    let schema_digest =
+        crate::stages::docs_render::schema_fragments_from_upstream(products, &model.terms)?;
+    model.attach_schema_fragments(schema_digest);
     let source = crate::print_source::render_print_source(root, &model)?;
     let typ = source.typ.into_bytes();
     let rendered = docs_print_source::input_key(&typ, &source.bib);
