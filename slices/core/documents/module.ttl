@@ -2292,3 +2292,77 @@ gmeow:feedReplyRoot
     skos:example "ex:reply gmeow:feedReplyRoot ex:opening ."@x-gmeow-english ;
     gmeow:useWhen "Use to record which posting opened the thread a feed posting belongs to."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid it to name the direct parent alone, which is gmeow:feedReplyTo, and avoid it when the thread root is not known as a resource."@x-gmeow-english .
+
+gmeow:HostedApplicationBinding
+    a logic:Class ;
+    logic:subClassOf gmeow:InformationObject ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documents> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "hosted application binding"@x-gmeow-english ;
+    skos:definition "A declaration that relates a selected release to a published tree, an entry point, a logical origin, a client identity and requested operations. It is a request, not a grant of authority."@x-gmeow-english ;
+    gmeow:useWhen "Use to declare how one release is to be hosted as an application or static website."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it as a grant of authority, which a trusted operator or owner decides separately, and avoid it for the release itself."@x-gmeow-english .
+
+gmeow:bindsRelease
+    a logic:ObjectProperty ;
+    logic:domain gmeow:HostedApplicationBinding ;
+    logic:range gmeow:Manifestation ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documents> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "binds release"@x-gmeow-english ;
+    skos:definition "Relates a hosted application binding to the published tree, a manifestation, of the release it binds."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the published tree that a hosted application binding serves."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a software project, which is not a published tree."@x-gmeow-english .
+
+gmeow:entryPoint
+    a logic:ObjectProperty ;
+    logic:domain gmeow:HostedApplicationBinding ;
+    logic:range gmeow:WebPage ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documents> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "entry point"@x-gmeow-english ;
+    skos:definition "The web page at which a hosted application binding starts."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the page that a hosted application opens at."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a page that is not where the binding starts."@x-gmeow-english .
+
+gmeow:logicalOrigin
+    a logic:DatatypeProperty ;
+    logic:domain gmeow:HostedApplicationBinding ;
+    logic:range xsd:anyURI ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documents> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "logical origin"@x-gmeow-english ;
+    skos:definition "The origin, as a URI, under which a hosted application binding is served."@x-gmeow-english ;
+    gmeow:useWhen "Use to record the origin that a hosted application is served from."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a network address that is not the origin the application is served under."@x-gmeow-english .
+
+gmeow:requestsCapability
+    a logic:ObjectProperty ;
+    logic:domain gmeow:HostedApplicationBinding ;
+    logic:range gmeow:CapabilityRequest ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documents> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "requests capability"@x-gmeow-english ;
+    skos:definition "Relates a hosted application binding to a capability it requests. The request does not grant the capability."@x-gmeow-english ;
+    gmeow:useWhen "Use to record each operation that a hosted application asks for."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it to record a granted capability, since a grant is a separate decision."@x-gmeow-english .
+
+gmeow:CapabilityRequest
+    a logic:Class ;
+    logic:subClassOf gmeow:InformationObject ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documents> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "capability request"@x-gmeow-english ;
+    skos:definition "A request for one capability by a hosted application, recorded for a separate authority to grant or refuse."@x-gmeow-english ;
+    gmeow:useWhen "Use to hold one requested capability as a stated object."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a granted capability, and avoid it as an instance of an operation."@x-gmeow-english .
+
+gmeow:BrowserApplication
+    a logic:Class ;
+    logic:subClassOf gmeow:Service ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documents> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "browser application"@x-gmeow-english ;
+    skos:definition "A service that is a web application run by a browser client."@x-gmeow-english ;
+    gmeow:useWhen "Use for a hosted application that a browser client runs."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a server-side service that a browser does not run."@x-gmeow-english .
