@@ -956,7 +956,7 @@ fn the_heavy_lane_is_wired_into_ci_and_the_aggregate() {
     assert_eq!(
         job_needs(quality_job),
         REQUIRED_QUALITY_JOBS,
-        "the aggregate quality gate must require both heavy scheduling branches"
+        "the aggregate quality gate must require exactly the contract's quality jobs"
     );
 }
 

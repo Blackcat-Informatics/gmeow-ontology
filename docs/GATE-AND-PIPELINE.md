@@ -167,8 +167,9 @@ that did not run or did not succeed.
   the verdict.
 - `fixture-prefix` remains disabled on the hosted lane and is not a `quality` need.
   Its output feeds the `fixture-complete` chain and the `heavy` and `rust-static` jobs
-  directly, so the Rust, heavy and consumer jobs that need it never run hosted. The `quality` verdict therefore stays red on
-  every run until that chain is hosted.
+  directly, so the Rust, heavy and consumer jobs that need it never run hosted. The
+  `quality` verdict therefore stays red on every run that selects it, which is every
+  run except the maintenance `workflow_dispatch` profiles, until that chain is hosted.
 - The hosted lane does not run `make check`. The host gate is the authority for the
   sync and verify stages, and a hosted green verdict is not evidence for them.
 
@@ -842,9 +843,9 @@ flag: to run one of these deliberately, invoke it by name.
 `crates/gmeow-dev-cli/tests/make_gate_contract.rs` asserts four things
 mechanically: the `Makefile`'s `HEAVY_TASKS` is exactly the contract's set; the
 `heavy` recipe hard-fails when `CI` is unset or false and actually runs every
-member; `ci.yml` invokes `make heavy` and no longer runs any of those targets
-directly; and the aggregate quality gate's `needs:` list includes the `heavy`
-job. Whether a hosted branch runs is a separate fact, stated in "Hosted CI jobs".
+member; `ci.yml` expands `HEAVY_TASKS` as matrix branches and invokes neither
+`make heavy` nor any member by name; and the aggregate quality gate's `needs:` list
+includes the `heavy` job. Whether a hosted branch runs is a separate fact, stated in "Hosted CI jobs".
 A scheduling decision that silently dropped a branch from the workflow would red
 this test.
 
