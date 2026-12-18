@@ -2101,7 +2101,7 @@ msgstr "该约束按精确值比较挂载点,不规范化路径,也不比较前�
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "The source record is governed by gmeow:HostedMountConflictConstraint."
-msgstr "The source record is governed by gmeow:HostedMountConflictConstraint."
+msgstr "来源记录受 gmeow:HostedMountConflictConstraint 约束。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "hosted binding pin constraint"
@@ -2124,12 +2124,12 @@ msgid "Attach a gmeow:TreePin with a gmeow:contentDigest to every binding by gme
 msgstr "通过 gmeow:hostedPin 为每个绑定附加带有 gmeow:contentDigest 的 gmeow:TreePin。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint applies to every resource that has a logical origin, so it covers static-only bindings as well."
-msgstr "该约束适用于每个具有逻辑源的资源,因此也涵盖纯静态绑定。"
+msgid "The constraint applies to every hosted application binding, whether or not it states a logical origin, so it covers static-only bindings as well."
+msgstr "该约束适用于每个托管应用绑定，无论其是否声明逻辑源，因此也涵盖纯静态绑定。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "The source record is governed by gmeow:HostedBindingPinConstraint."
-msgstr "The source record is governed by gmeow:HostedBindingPinConstraint."
+msgstr "来源记录受 gmeow:HostedBindingPinConstraint 约束。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "hosted entry point ambiguity constraint"
@@ -2157,4 +2157,24 @@ msgstr "该约束按页面资源的标识比较入口点。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "The source record is governed by gmeow:HostedEntryPointAmbiguityConstraint."
-msgstr "The source record is governed by gmeow:HostedEntryPointAmbiguityConstraint."
+msgstr "来源记录受 gmeow:HostedEntryPointAmbiguityConstraint 约束。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/ecHostedReleaseConforms|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "Two websites, two browser applications on one origin with distinct mounts and client identities, one native service, a static-only mirror and a chain of two rebindings each state a pin, and no two current bindings share an origin and mount."
+msgstr "两个网站、同一源上具有不同挂载点和客户端身份的两个浏览器应用、一个原生服务、一个纯静态镜像以及由两次重新绑定构成的链各自声明了固定标识，且没有两个当前绑定共享同一源和挂载点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/ecHostedMountConflict|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "Two bindings claim one origin and one mount and no later binding supersedes either, so two applications would answer one address."
+msgstr "两个绑定声明同一源和同一挂载点，且没有任何后续绑定取代其中之一，因此会有两个应用响应同一地址。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/ecHostedMissingPin|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "A binding names no pin, so the tree it serves is not identified."
+msgstr "某个绑定未指定固定标识，因此其提供的文件树未被标识。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/ecHostedBindingWithoutOrigin|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "A binding states neither a logical origin nor a pin. The pin requirement does not depend on an origin, so the binding is refused."
+msgstr "某个绑定既未声明逻辑源，也未声明固定标识。固定标识要求不依赖于源，因此该绑定被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/ecHostedAmbiguousEntryPoint|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "A binding names two different entry pages, so the page at which the application opens is ambiguous."
+msgstr "某个绑定指定了两个不同的入口页面，因此应用打开时所在的页面不明确。"

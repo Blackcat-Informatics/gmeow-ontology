@@ -15,21 +15,21 @@ ex:repo {
         ex:atUri "at://did:example:alice/app.example.feed.post/3kpost1" ;
         ex:cid "bafy-cid-old" ;
         ex:slotCid "bafy-cid-new" ;
-        ex:text "Released the parser." .
+        ex:text "Released the parser."@x-gmeow-english .
 
     ex:replyToOriginal a gmeow:FeedPosting ;
         ex:recordPath "app.example.feed.post/3kreply1" ;
         ex:replyRoot ex:postOriginal ;
         ex:replyParent ex:postOriginal ;
         ex:replyParentCid "bafy-cid-old" ;
-        ex:text "Thanks, testing it now." .
+        ex:text "Thanks, testing it now."@x-gmeow-english .
 
     ex:quotePost a gmeow:FeedPosting ;
         ex:recordPath "app.example.feed.post/3kquote1" ;
         gmeow:quotesContent ex:postOriginal ;
         ex:strongRef [ ex:atUri "at://did:example:alice/app.example.feed.post/3kpost1" ;
                        ex:cid "bafy-cid-old" ] ;
-        ex:text "Quoting the release." .
+        ex:text "Quoting the release."@x-gmeow-english .
 }
 
 # Labeler A's label on the ORIGINAL version, valid until the stated expiry.

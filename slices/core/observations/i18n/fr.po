@@ -1354,8 +1354,8 @@ msgid "Use when the identifier-to-handle direction matched and the handle-to-ide
 msgstr "À utiliser lorsque le sens identifiant vers nom d’utilisateur concorde et que le nom se résout vers un autre identifiant ou vers aucun."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckBackwardOnly|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid it when the handle could not be resolved at all; use the unreachable outcome."
-msgstr "À éviter lorsque le nom d’utilisateur n’a pas pu être résolu du tout ; utiliser le résultat injoignable."
+msgid "Avoid it when the handle lookup did not complete, as when it timed out or was refused; use the unreachable outcome."
+msgstr "À éviter lorsque la requête sur le nom d’utilisateur n’a pas abouti, par exemple parce qu’elle a expiré ou a été refusée ; utiliser le résultat injoignable."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckBackwardOnly|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Set it as the observationResult of a HandleResolution and retain the document that listed the handle."
@@ -1378,16 +1378,16 @@ msgid "This outcome carries no evidence about the binding and does not end an ea
 msgstr "Ce résultat n’apporte aucune preuve sur la liaison et ne met pas fin à un résultat réciproque antérieur."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when a lookup timed out, was refused or returned no usable document."
-msgstr "À utiliser lorsqu’une requête a expiré, a été refusée ou n’a renvoyé aucun document exploitable."
+msgid "Use when a lookup in either direction did not complete: it timed out, was refused or returned a response that could not be read."
+msgstr "À utiliser lorsqu’une requête dans l’un ou l’autre sens n’a pas abouti : elle a expiré, a été refusée ou a renvoyé une réponse illisible."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid it for a lookup that completed and found a different identifier or no listing."
 msgstr "À éviter pour une requête qui a abouti et trouvé un autre identifiant ou aucune mention."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Set it as the observationResult of a HandleResolution that has no resolved document."
-msgstr "Le placer comme observationResult d’une HandleResolution sans document résolu."
+msgid "Set it as the observationResult of a HandleResolution and point the record at each document fetched by a direction that completed; a direction that did not complete contributes no document."
+msgstr "Le placer comme observationResult d’une HandleResolution et rattacher l’enregistrement à chaque document récupéré par un sens qui a abouti ; un sens qui n’a pas abouti n’apporte aucun document."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HandleResolution|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Handle resolution"

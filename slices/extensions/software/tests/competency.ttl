@@ -13,7 +13,7 @@ tests:cqCurrentEntryPoint a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "queries/competency/hosted-current-entry-point.rq" ;
     gmeow:cqDataFile "examples/hosted-release.trig" ;
     gmeow:cqReasoning gmeow:reasoningNone ;
-    gmeow:cqRationale "Each site has one current entry point. The editor site answers with the page of the rebinding that supersedes the earlier binding, and the superseded binding's page does not appear." ;
+    gmeow:cqRationale "Each site has one current entry point. The editor site answers with the page of the last binding in its chain of rebindings, and no superseded binding's page appears."@x-gmeow-english ;
     gmeow:cqResultShape tests:cqCurrentEntryPointShape ;
     gmeow:cqExpectRow tests:rowDocs , tests:rowBlog , tests:rowEditor , tests:rowComposer .
 
@@ -33,7 +33,7 @@ tests:rowBlog a gmeow:ExpectedRow ;
 
 tests:rowEditor a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "site" ; gmeow:cellValueIri ex:editorSite ] ,
-        [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri ex:editorIndexOlder ] .
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri ex:editorIndex ] .
 
 tests:rowComposer a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "site" ; gmeow:cellValueIri ex:composerSite ] ,
@@ -43,7 +43,7 @@ tests:cqComposerRequests a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "queries/competency/hosted-composer-requests.rq" ;
     gmeow:cqDataFile "examples/hosted-release.trig" ;
     gmeow:cqReasoning gmeow:reasoningNone ;
-    gmeow:cqRationale "The composer application's requests are listed by operation and resource from the manifest, separately from the editor's requests and without any grant." ;
+    gmeow:cqRationale "The composer application's requests are listed by operation and resource from the manifest, separately from the editor's requests and without any grant."@x-gmeow-english ;
     gmeow:cqResultShape tests:cqComposerRequestsShape ;
     gmeow:cqExpectRow tests:rowRead , tests:rowAppend .
 
@@ -65,5 +65,5 @@ tests:cqNoGrantInManifest a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "queries/competency/hosted-manifest-grants.rq" ;
     gmeow:cqDataFile "examples/hosted-release.trig" ;
     gmeow:cqReasoning gmeow:reasoningNone ;
-    gmeow:cqRationale "The manifest states requests only. No binding or capability request holds a permission, so the manifest alone confers no effective grant." ;
+    gmeow:cqRationale "The manifest states requests only. No binding or capability request holds a permission, so the manifest alone confers no effective grant."@x-gmeow-english ;
     gmeow:cqExpectAsk false .

@@ -160,4 +160,19 @@
         gmeow:clientMetadataUrl "https://archive.example.org/editor/client-metadata.json"^^xsd:anyURI ;
         gmeow:supersedesBinding ex:editorBinding ;
         gmeow:requestsCapability ex:editorReadRequest , ex:editorWriteRequest .
+
+    # --- Restoring the editor's newer tree: a third binding at the same address.
+    #     The record keeps all three; only this one is current, because each
+    #     earlier binding is superseded by a later one.
+    ex:editorRestoreBinding a gmeow:HostedApplicationBinding ;
+        gmeow:selectedRelease ex:release ;
+        gmeow:bindsRelease ex:editorTree ;
+        gmeow:bindsApplication ex:editorApp ;
+        gmeow:hostedPin ex:editorPin ;
+        gmeow:entryPoint ex:editorIndex ;
+        gmeow:logicalOrigin "https://archive.example.org/"^^xsd:anyURI ;
+        gmeow:logicalMount "/editor/" ;
+        gmeow:clientMetadataUrl "https://archive.example.org/editor/client-metadata.json"^^xsd:anyURI ;
+        gmeow:supersedesBinding ex:editorRollbackBinding ;
+        gmeow:requestsCapability ex:editorReadRequest , ex:editorWriteRequest .
 }

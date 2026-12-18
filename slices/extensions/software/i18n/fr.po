@@ -2101,7 +2101,7 @@ msgstr "La contrainte compare les points de montage par valeur exacte. Elle ne n
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "The source record is governed by gmeow:HostedMountConflictConstraint."
-msgstr "The source record is governed by gmeow:HostedMountConflictConstraint."
+msgstr "Le relevé source est régi par gmeow:HostedMountConflictConstraint."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "hosted binding pin constraint"
@@ -2124,12 +2124,12 @@ msgid "Attach a gmeow:TreePin with a gmeow:contentDigest to every binding by gme
 msgstr "Rattacher à chaque liaison, par gmeow:hostedPin, une gmeow:TreePin dotée d'un gmeow:contentDigest."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint applies to every resource that has a logical origin, so it covers static-only bindings as well."
-msgstr "La contrainte s'applique à toute ressource ayant une origine logique, donc aussi aux liaisons purement statiques."
+msgid "The constraint applies to every hosted application binding, whether or not it states a logical origin, so it covers static-only bindings as well."
+msgstr "La contrainte s'applique à toute liaison d'application hébergée, qu'elle indique ou non une origine logique, donc aussi aux liaisons purement statiques."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "The source record is governed by gmeow:HostedBindingPinConstraint."
-msgstr "The source record is governed by gmeow:HostedBindingPinConstraint."
+msgstr "Le relevé source est régi par gmeow:HostedBindingPinConstraint."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "hosted entry point ambiguity constraint"
@@ -2157,4 +2157,24 @@ msgstr "La contrainte compare les points d'entrée par l'identité de la ressour
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "The source record is governed by gmeow:HostedEntryPointAmbiguityConstraint."
-msgstr "The source record is governed by gmeow:HostedEntryPointAmbiguityConstraint."
+msgstr "Le relevé source est régi par gmeow:HostedEntryPointAmbiguityConstraint."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/ecHostedReleaseConforms|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "Two websites, two browser applications on one origin with distinct mounts and client identities, one native service, a static-only mirror and a chain of two rebindings each state a pin, and no two current bindings share an origin and mount."
+msgstr "Deux sites web, deux applications de navigateur sur une même origine avec des points de montage et des identités client distincts, un service natif, un miroir purement statique et une chaîne de deux reliaisons déclarent chacun une épingle, et aucune paire de liaisons actuelles ne partage une origine et un point de montage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/ecHostedMountConflict|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "Two bindings claim one origin and one mount and no later binding supersedes either, so two applications would answer one address."
+msgstr "Deux liaisons revendiquent une même origine et un même point de montage, et aucune liaison ultérieure ne remplace l'une ou l'autre : deux applications répondraient donc à une même adresse."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/ecHostedMissingPin|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "A binding names no pin, so the tree it serves is not identified."
+msgstr "Une liaison ne nomme aucune épingle, de sorte que l'arbre qu'elle sert n'est pas identifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/ecHostedBindingWithoutOrigin|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "A binding states neither a logical origin nor a pin. The pin requirement does not depend on an origin, so the binding is refused."
+msgstr "Une liaison n'indique ni origine logique ni épingle. L'exigence d'épingle ne dépend pas d'une origine, de sorte que la liaison est refusée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/ecHostedAmbiguousEntryPoint|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "A binding names two different entry pages, so the page at which the application opens is ambiguous."
+msgstr "Une liaison nomme deux pages d'entrée différentes, de sorte que la page à laquelle l'application s'ouvre est ambiguë."

@@ -1683,7 +1683,7 @@ gmeow:handleCheckBackwardOnly
     skos:example "ex:check gmeow:observationResult gmeow:handleCheckBackwardOnly ."@x-gmeow-english ;
     skos:scopeNote "A one-sided resolution is not a confirmation: the account's claim to the handle is unconfirmed or contested, as when the handle was reassigned."@x-gmeow-english ;
     gmeow:useWhen "Use when the identifier-to-handle direction matched and the handle-to-identifier direction named another identifier or none."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid it when the handle could not be resolved at all; use the unreachable outcome."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it when the handle lookup did not complete, as when it timed out or was refused; use the unreachable outcome."@x-gmeow-english ;
     gmeow:howToUse "Set it as the observationResult of a HandleResolution and retain the document that listed the handle."@x-gmeow-english .
 
 gmeow:handleCheckUnreachable
@@ -1694,9 +1694,9 @@ gmeow:handleCheckUnreachable
     skos:definition "The resolver could not complete a direction of the check, so neither a match nor a mismatch was observed."@x-gmeow-english ;
     skos:example "ex:check gmeow:observationResult gmeow:handleCheckUnreachable ."@x-gmeow-english ;
     skos:scopeNote "This outcome carries no evidence about the binding and does not end an earlier reciprocal result."@x-gmeow-english ;
-    gmeow:useWhen "Use when a lookup timed out, was refused or returned no usable document."@x-gmeow-english ;
+    gmeow:useWhen "Use when a lookup in either direction did not complete: it timed out, was refused or returned a response that could not be read."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid it for a lookup that completed and found a different identifier or no listing."@x-gmeow-english ;
-    gmeow:howToUse "Set it as the observationResult of a HandleResolution that has no resolved document."@x-gmeow-english .
+    gmeow:howToUse "Set it as the observationResult of a HandleResolution and point the record at each document fetched by a direction that completed; a direction that did not complete contributes no document."@x-gmeow-english .
 
 gmeow:HandleResolution
     a logic:SubKind, logic:Class ;
