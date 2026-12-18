@@ -2767,11 +2767,12 @@ gmeow:stage-export-skos-surface
     a gmeow:PipelineStage ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "export: skos surface"@x-gmeow-english ;
-    skos:definition "Emit the generated SKOS concept-scheme surface (generated/skos/gmeow-skos.ttl): a projection of the lifted logic: NodeKind::Annotation axioms (rdfs:label/comment and skos:definition/prefLabel/altLabel/scopeNote on every GMEOW-authored term), grouped under one skos:ConceptScheme. This is the outbound face of logic: isSupersetOf SKOS/RDFS — the annotation surface is authored once atop RDF 1.2, lifted into the canonical IR, and projected back out here rather than authored as a second source. A source-reading leaf like gmeow:stage-export-glossary: it reads the authored slice modules directly (through the annotation lift), consuming no upstream product. The RDF `.ttl` rides as the canonical fold of the RDF-fanout named graph graph/fanout/skos/gmeow-skos.ttl (attached by gmeow:stage-snapshot, reconstructed byte-for-byte by the superset gate)."@x-gmeow-english ;
+    skos:definition "Emit the generated SKOS concept-scheme surface (generated/skos/gmeow-skos.ttl): a projection of the lifted logic: NodeKind::Annotation axioms (rdfs:label/comment and skos:definition/prefLabel/altLabel/scopeNote on every GMEOW-authored term), grouped under one skos:ConceptScheme. This is the outbound face of logic: isSupersetOf SKOS/RDFS — the annotation surface is authored once atop RDF 1.2, lifted into the canonical IR, and projected back out here rather than authored as a second source. A source-reading leaf like gmeow:stage-export-glossary: it reads the authored dataset that gmeow:stage-parse-sources publishes (through the annotation lift), and no other upstream product. The RDF `.ttl` rides as the canonical fold of the RDF-fanout named graph graph/fanout/skos/gmeow-skos.ttl (attached by gmeow:stage-snapshot, reconstructed byte-for-byte by the superset gate)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "skos_surface" ;
+    gmeow:dataflowConsumes gmeow:stage-parse-sources ;
     gmeow:producesFormat "skos" .
 
 gmeow:stage-export-metadata
