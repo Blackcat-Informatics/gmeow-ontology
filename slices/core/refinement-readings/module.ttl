@@ -708,7 +708,7 @@ gmeow:recurrenceMember
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/refinement-readings> ;
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "recurrence member"@x-gmeow-english ;
-    skos:definition "An exact source record counted in this recurrence reading. Each retained identity contributes once to the membership set; a count says nothing about motive."@x-gmeow-english ;
+    skos:definition "An exact source record counted in this recurrence reading. Each retained identity contributes once to the membership set; a count carries no information about motive."@x-gmeow-english ;
     gmeow:useWhen "Use for an explicitly scoped process reading with retained source evidence."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid inferring global absence, preference, diagnosis or source-subject endorsement from a process reading."@x-gmeow-english ;
     gmeow:howToUse "Retain the source, readingScope and versioned vantage; report supplied values without defaults and preserve earlier readings."@x-gmeow-english ;

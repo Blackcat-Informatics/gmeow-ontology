@@ -2400,3 +2400,19 @@ msgstr "GMEOW 本体的 narrative 切片（扩展层）：GMEOW 叙事模块。�
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/narrative|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The GMEOW Narrative Module — classes, properties, and individuals of the GMEOW super-vocabulary."
 msgstr "GMEOW 叙事模块——GMEOW 超级词汇表中的类、属性与个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Companion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Companion"
+msgstr "同伴角色"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Companion|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A character who shares a world with a principal character and appears with it in a scene. This is the class only, not any individual."
+msgstr "与主要角色共享同一世界、并在场景中与其同时出现的角色。这里仅指类，不指任何个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Companion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a character who accompanies a principal character in a scene within the same world."
+msgstr "用于在同一世界的场景中陪伴主要角色的角色。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Companion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a principal character, and avoid for an individual companion, which is an instance of this class and is not declared here."
+msgstr "不要用于主要角色，也不要用于具体的同伴个体；后者是该类的实例，不在此声明。"

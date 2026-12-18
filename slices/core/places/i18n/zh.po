@@ -1423,6 +1423,146 @@ msgctxt "https://blackcatinformatics.ca/gmeow/insideOf|https://blackcatinformati
 msgid "Use for a prop in a box or another direct interior placement in an actual or narrated scene."
 msgstr "用于实际或叙述场景中道具置于盒内等直接内部摆放关系。"
 
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "seen through"
+msgstr "透过…看到"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A qualitative visibility relation in which the subject is visible through an intervening aperture of the target, relative to the selected frame."
+msgstr "一种定性的可见关系：在所选框架中，主体透过目标中间的开口而可见。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:figure gmeow:seenThrough ex:window ."
+msgstr "ex:figure gmeow:seenThrough ex:window ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The target is the aperture, not an occluder. The relation asserts visibility only; it does not assert that the subject is inside, behind or in contact with the target."
+msgstr "目标是开口，而不是遮挡物。该关系只断言可见性；不断言主体位于目标之内、之后或与之接触。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not use it for an opaque occluder: it asserts visibility through an aperture, not occlusion. No term in this slice expresses being behind an opaque object."
+msgstr "不要将它用于不透明遮挡物：它断言的是经由开口的可见性，而非遮挡。本模块中没有任何术语表示位于不透明物体之后。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the spatial frame and attributing vantage with the visibility claim."
+msgstr "将空间框架和作出归属的视角与可见性陈述一并记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/seenThrough|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a figure visible through a window or doorway in a described scene."
+msgstr "用于所描述场景中透过窗户或门洞可见的人物或物件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hangs from"
+msgstr "悬挂于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A qualitative suspension relation in which the subject is held below a point of attachment on the target, relative to the selected frame."
+msgstr "一种定性的悬挂关系：在所选框架中，主体被挂在目标上某个附着点之下。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lamp gmeow:hangsFrom ex:ceiling ."
+msgstr "ex:lamp gmeow:hangsFrom ex:ceiling ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Directed and not transitive. It is not the support from below that onTopOf expresses, and it does not assert part-whole membership."
+msgstr "有向且不具传递性。它不表示 onTopOf 所表达的由下方承托，也不断言部分整体的隶属关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for an entity resting on top of another, which is onTopOf."
+msgstr "不要用它表示一个实体搁在另一实体之上，那种情况属于 onTopOf。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the frame and the attachment point under the same attributed vantage."
+msgstr "在同一归属视角下说明框架和附着点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hangsFrom|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a lamp, sign or garment suspended from a ceiling, hook or line."
+msgstr "用于从天花板、挂钩或细绳悬挂的灯、招牌或衣物。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nearTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "near to"
+msgstr "靠近"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nearTo|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Proximity between two entities in the selected spatial frame, without containment or support between them."
+msgstr "在所选空间框架内，两个实体之间的邻近关系，二者之间不存在包含或支撑。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nearTo|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:lamp gmeow:nearTo ex:sofa ."
+msgstr "ex:lamp gmeow:nearTo ex:sofa ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nearTo|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Symmetric within the frame. It asserts no distance, no contact and no shared boundary; a calibrated distance is not expressed by this relation."
+msgstr "在该框架内对称。不声明距离、接触或共同边界；此关系不表达经校准的距离。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nearTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for lateral placement (use gmeow:besideOf), for bordering Locations (use gmeow:adjacentTo) and for containment or support (use gmeow:insideOf or gmeow:onTopOf)."
+msgstr "不宜用于侧向摆放（请用 gmeow:besideOf）、相邻的 Location（请用 gmeow:adjacentTo）以及包含或支撑（请用 gmeow:insideOf 或 gmeow:onTopOf）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nearTo|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the spatial frame and attributing vantage with the claim."
+msgstr "随该断言保留空间框架和归属视角。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/nearTo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a scene states that two things are near each other without saying where one stands relative to the other."
+msgstr "用于场景仅说明两物彼此靠近、未说明一方相对另一方位置的情形。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/madeOf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "made of"
+msgstr "由……制成"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/madeOf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The subject is made of the target material."
+msgstr "主体由目标材料制成。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/madeOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:table gmeow:madeOf ex:oak ."
+msgstr "ex:table gmeow:madeOf ex:oak ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/madeOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Relates a physical thing to the material it is made of. The range is gmeow:Entity because the vocabulary declares no material class."
+msgstr "关联有形事物与其所用的材料。值域为 gmeow:Entity，因为词汇表未声明材料类。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/madeOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for concept decomposition (use gmeow:composedOf, whose domain is gmeow:Concept) and for parthood (use gmeow:partOf)."
+msgstr "不宜用于概念分解（请用 gmeow:composedOf，其定义域为 gmeow:Concept）以及部分与整体关系（请用 gmeow:partOf）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/madeOf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the attributed claim and the source of the material statement."
+msgstr "陈述归属的断言及材料陈述的来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/madeOf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a scene or description states what a thing is made of."
+msgstr "用于场景或描述说明某事物由何构成的情形。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placedIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "placed in"
+msgstr "置于"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placedIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The subject is located inside the target place."
+msgstr "主体位于目标地点之内。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placedIn|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:cat gmeow:placedIn ex:kitchen ."
+msgstr "ex:cat gmeow:placedIn ex:kitchen ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placedIn|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Relates a thing to a place it is in. Unlike gmeow:containedInLocation, which relates Locations to Locations and is transitive, placedIn is not transitive and does not assert parthood."
+msgstr "关联事物与其所在的地点。与 gmeow:containedInLocation 不同：后者关联 Location 与 Location 且具传递性；placedIn 不具传递性，也不声明部分整体关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placedIn|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for Location-to-Location containment (use gmeow:containedInLocation), for Place-to-Place containment (use gmeow:containedInPlace), for universal parthood (use gmeow:partOf) and for a time-scoped containment record (use gmeow:ContainmentTenure)."
+msgstr "不宜用于 Location 之间的包含（请用 gmeow:containedInLocation）、Place 之间的包含（请用 gmeow:containedInPlace）、普遍的部分整体关系（请用 gmeow:partOf）以及带时间范围的包含记录（请用 gmeow:ContainmentTenure）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placedIn|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Record the place and the attributing vantage with the placement claim."
+msgstr "记录放置断言时，同时记录地点和归属视角。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/placedIn|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a scene places a thing inside a named place without stating the relation between it and other things in that place."
+msgstr "用于场景将某事物置于某个命名地点之内、但未说明其与该地点中其他事物之间关系的情形。"
+
 msgctxt "https://blackcatinformatics.ca/gmeow/placeSupersededBy|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Links a predecessor place to the distinct place that replaced it. Retain the predecessor (Principle 10). The succession relation sets no display flag. Each reader's policy determines whether to show the predecessor at projection."
 msgstr "将前身地点与取代它的另一个地点相连。保留前身地点（原则 10）。承继关系本身不设置显示标志。是否显示前身地点，由投影时采用的每位读者的策略决定。"

@@ -6450,3 +6450,63 @@ gmeow:insideOf
     gmeow:avoidWhen "Avoid using it for containedInLocation between nested Locations, which has stronger topological and part-whole semantics."@x-gmeow-english ;
     gmeow:howToUse "Record the container and contained entity under the same attributed spatial frame."@x-gmeow-english ;
     gmeow:useWhen "Use for a prop in a box or another direct interior placement in an actual or narrated scene."@x-gmeow-english .
+
+gmeow:seenThrough
+    a logic:ObjectProperty ; logic:domain gmeow:Entity ; logic:range gmeow:Entity ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/places> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "seen through"@x-gmeow-english ;
+    skos:definition "A qualitative visibility relation in which the subject is visible through an intervening aperture of the target, relative to the selected frame."@x-gmeow-english ;
+    skos:example "ex:figure gmeow:seenThrough ex:window ."@x-gmeow-english ;
+    skos:scopeNote "The target is the aperture, not an occluder. The relation asserts visibility only; it does not assert that the subject is inside, behind or in contact with the target."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use it for an opaque occluder: it asserts visibility through an aperture, not occlusion. No term in this slice expresses being behind an opaque object."@x-gmeow-english ;
+    gmeow:howToUse "Record the spatial frame and attributing vantage with the visibility claim."@x-gmeow-english ;
+    gmeow:useWhen "Use for a figure visible through a window or doorway in a described scene."@x-gmeow-english .
+
+gmeow:hangsFrom
+    a logic:ObjectProperty ; logic:domain gmeow:Entity ; logic:range gmeow:Entity ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/places> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "hangs from"@x-gmeow-english ;
+    skos:definition "A qualitative suspension relation in which the subject is held below a point of attachment on the target, relative to the selected frame."@x-gmeow-english ;
+    skos:example "ex:lamp gmeow:hangsFrom ex:ceiling ."@x-gmeow-english ;
+    skos:scopeNote "Directed and not transitive. It is not the support from below that onTopOf expresses, and it does not assert part-whole membership."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it for an entity resting on top of another, which is onTopOf."@x-gmeow-english ;
+    gmeow:howToUse "State the frame and the attachment point under the same attributed vantage."@x-gmeow-english ;
+    gmeow:useWhen "Use for a lamp, sign or garment suspended from a ceiling, hook or line."@x-gmeow-english .
+
+gmeow:nearTo
+    a logic:ObjectProperty, logic:symmetricProperty ; logic:domain gmeow:Entity ; logic:range gmeow:Entity ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/places> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "near to"@x-gmeow-english ;
+    skos:definition "Proximity between two entities in the selected spatial frame, without containment or support between them."@x-gmeow-english ;
+    skos:example "ex:lamp gmeow:nearTo ex:sofa ."@x-gmeow-english ;
+    skos:scopeNote "Symmetric within the frame. It asserts no distance, no contact and no shared boundary; a calibrated distance is not expressed by this relation."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for lateral placement (use gmeow:besideOf), for bordering Locations (use gmeow:adjacentTo) and for containment or support (use gmeow:insideOf or gmeow:onTopOf)."@x-gmeow-english ;
+    gmeow:howToUse "Retain the spatial frame and attributing vantage with the claim."@x-gmeow-english ;
+    gmeow:useWhen "Use when a scene states that two things are near each other without saying where one stands relative to the other."@x-gmeow-english .
+
+gmeow:madeOf
+    a logic:ObjectProperty ; logic:domain gmeow:Entity ; logic:range gmeow:Entity ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/places> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "made of"@x-gmeow-english ;
+    skos:definition "The subject is made of the target material."@x-gmeow-english ;
+    skos:example "ex:table gmeow:madeOf ex:oak ."@x-gmeow-english ;
+    skos:scopeNote "Relates a physical thing to the material it is made of. The range is gmeow:Entity because the vocabulary declares no material class."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for concept decomposition (use gmeow:composedOf, whose domain is gmeow:Concept) and for parthood (use gmeow:partOf)."@x-gmeow-english ;
+    gmeow:howToUse "State the attributed claim and the source of the material statement."@x-gmeow-english ;
+    gmeow:useWhen "Use when a scene or description states what a thing is made of."@x-gmeow-english .
+
+gmeow:placedIn
+    a logic:ObjectProperty ; logic:domain gmeow:Entity ; logic:range gmeow:Place ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/places> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "placed in"@x-gmeow-english ;
+    skos:definition "The subject is located inside the target place."@x-gmeow-english ;
+    skos:example "ex:cat gmeow:placedIn ex:kitchen ."@x-gmeow-english ;
+    skos:scopeNote "Relates a thing to a place it is in. Unlike gmeow:containedInLocation, which relates Locations to Locations and is transitive, placedIn is not transitive and does not assert parthood."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for Location-to-Location containment (use gmeow:containedInLocation), for Place-to-Place containment (use gmeow:containedInPlace), for universal parthood (use gmeow:partOf) and for a time-scoped containment record (use gmeow:ContainmentTenure)."@x-gmeow-english ;
+    gmeow:howToUse "Record the place and the attributing vantage with the placement claim."@x-gmeow-english ;
+    gmeow:useWhen "Use when a scene places a thing inside a named place without stating the relation between it and other things in that place."@x-gmeow-english .

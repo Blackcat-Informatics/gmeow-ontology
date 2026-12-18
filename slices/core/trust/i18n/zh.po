@@ -560,3 +560,19 @@ msgstr "GMEOW 本体的 trust 切片（核心层）：GMEOW 信任模块。其�
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/trust|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The GMEOW Trust Module — classes, properties, and individuals of the GMEOW super-vocabulary."
 msgstr "GMEOW 信任模块——GMEOW 超级词汇表中的类、属性与个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyPurpose|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "key purpose"
+msgstr "密钥用途"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyPurpose|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The role a cryptographic key plays for its owner, such as repository signing, key encapsulation or recovery."
+msgstr "密码密钥对其所有者所承担的角色，例如仓库签名、密钥封装或恢复。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyPurpose|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state what a key is for when its format alone, given by gmeow:keyScheme, does not say."
+msgstr "当仅凭 gmeow:keyScheme 给出的格式无法说明密钥用途时，用于说明密钥的用途。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/keyPurpose|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to give the key's format, which is gmeow:keyScheme, and avoid it for a key's validity period."
+msgstr "不要用于说明密钥格式（格式使用 gmeow:keyScheme），也不要用于密钥的有效期。"
