@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Synthetic AT Protocol account repository with a reply, an edited post, a quote
+# that holds a strong reference, two labelers and a reader decision. Every record
+# and label is invented; no record here is an observed network record.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# The account's repository: the post at its slot is the EDITED version (cid-new).
+ex:repo {
+    ex:postOriginal a gmeow:FeedPosting ;
+        ex:recordPath "app.example.feed.post/3kpost1" ;
+        ex:atUri "at://did:example:alice/app.example.feed.post/3kpost1" ;
+        ex:cid "bafy-cid-old" ;
+        ex:slotCid "bafy-cid-new" ;
+        ex:text "Released the parser."@x-gmeow-english .
+
+    ex:replyToOriginal a gmeow:FeedPosting ;
+        ex:recordPath "app.example.feed.post/3kreply1" ;
+        ex:replyRoot ex:postOriginal ;
+        ex:replyParent ex:postOriginal ;
+        ex:replyParentCid "bafy-cid-old" ;
+        ex:text "Thanks, testing it now."@x-gmeow-english .
+
+    ex:quotePost a gmeow:FeedPosting ;
+        ex:recordPath "app.example.feed.post/3kquote1" ;
+        gmeow:quotesContent ex:postOriginal ;
+        ex:strongRef [ ex:atUri "at://did:example:alice/app.example.feed.post/3kpost1" ;
+                       ex:cid "bafy-cid-old" ] ;
+        ex:text "Quoting the release."@x-gmeow-english .
+}
+
+# Labeler A's label on the ORIGINAL version, valid until the stated expiry.
+ex:labelA-adult a ex:ModerationLabel ;
+    ex:labeler ex:labelerA ;
+    ex:labelsRecord ex:postOriginal ;
+    ex:labelsCid "bafy-cid-old" ;
+    ex:labelValue "adult" ;
+    ex:expires "2026-06-01T00:00:00Z"^^xsd:dateTime .
+
+# Labeler B's label, later retracted: the retraction is a separate claim.
+ex:labelB-spam a ex:ModerationLabel ;
+    ex:labeler ex:labelerB ;
+    ex:labelsRecord ex:postOriginal ;
+    ex:labelValue "spam" ;
+    ex:expires "2027-06-01T00:00:00Z"^^xsd:dateTime .
+
+ex:labelB-spam-retraction a ex:LabelRetraction ;
+    ex:labeler ex:labelerB ;
+    ex:retracts ex:labelB-spam ;
+    ex:asserted "2026-11-20T00:00:00Z"^^xsd:dateTime .
+
+# A label from labeler B on the quoting post, still in force.
+ex:labelB-quote a ex:ModerationLabel ;
+    ex:labeler ex:labelerB ;
+    ex:labelsRecord ex:quotePost ;
+    ex:labelValue "graphic-media" ;
+    ex:expires "2027-06-01T00:00:00Z"^^xsd:dateTime .
+
+# The reader's own decision, which is private policy evidence about one view.
+ex:viewDecision a gmeow:DisclosureDecision ;
+    gmeow:disclosureReader ex:readerBob ;
+    gmeow:observedFeature ex:postOriginal ;
+    gmeow:observationResult gmeow:disclosureVisibleRedaction .

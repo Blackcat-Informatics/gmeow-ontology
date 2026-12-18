@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Competency questions for hosted application bindings, run over the synthetic
+# release manifest in examples/hosted-release.trig in the asserted lane.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/software/hosting/> .
+@prefix tests: <https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/> .
+
+tests:cqCurrentEntryPoint a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "queries/competency/hosted-current-entry-point.rq" ;
+    gmeow:cqDataFile "examples/hosted-release.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:software:hosted-release> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "Each site has one current entry point. The editor site answers with the page of the last binding in its chain of rebindings, and no superseded binding's page appears."@x-gmeow-english ;
+    gmeow:cqResultShape tests:cqCurrentEntryPointShape ;
+    gmeow:cqExpectRow tests:rowDocs , tests:rowBlog , tests:rowEditor , tests:rowComposer .
+
+tests:cqCurrentEntryPointShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "site" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "entry" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+tests:rowDocs a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "site" ; gmeow:cellValueIri ex:docsSite ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri ex:docsHome ] .
+
+tests:rowBlog a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "site" ; gmeow:cellValueIri ex:blogSite ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri ex:blogHome ] .
+
+tests:rowEditor a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "site" ; gmeow:cellValueIri ex:editorSite ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri ex:editorIndex ] .
+
+tests:rowComposer a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "site" ; gmeow:cellValueIri ex:composerSite ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri ex:composerIndex ] .
+
+tests:cqComposerRequests a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "queries/competency/hosted-composer-requests.rq" ;
+    gmeow:cqDataFile "examples/hosted-release.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:software:hosted-release> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The composer application's requests are listed by operation and resource from the manifest, separately from the editor's requests and without any grant."@x-gmeow-english ;
+    gmeow:cqResultShape tests:cqComposerRequestsShape ;
+    gmeow:cqExpectRow tests:rowRead , tests:rowAppend .
+
+tests:cqComposerRequestsShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "operation" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "resource" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+tests:rowRead a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "operation" ; gmeow:cellValueIri ex:readFile ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "resource" ; gmeow:cellValueIri ex:archive ] .
+
+tests:rowAppend a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "operation" ; gmeow:cellValueIri ex:appendEntry ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "resource" ; gmeow:cellValueIri ex:archive ] .
+
+tests:cqNoGrantInManifest a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "queries/competency/hosted-manifest-grants.rq" ;
+    gmeow:cqDataFile "examples/hosted-release.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:software:hosted-release> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The manifest states requests only. No binding or capability request holds a permission, so the manifest alone confers no effective grant."@x-gmeow-english ;
+    gmeow:cqExpectAsk false .

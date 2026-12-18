@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Counter-example: a binding with two different entry pages.
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/software/hosting/counter/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ambiguous a gmeow:HostedApplicationBinding ;
+    gmeow:hostedPin ex:pin ;
+    gmeow:entryPoint ex:pageOne , ex:pageTwo ;
+    gmeow:logicalOrigin "https://docs.example.org/"^^xsd:anyURI ;
+    gmeow:logicalMount "/" .
+
+ex:pageOne a gmeow:WebPage .
+ex:pageTwo a gmeow:WebPage .
+ex:pin a gmeow:TreePin ; gmeow:contentDigest "1111111111111111111111111111111111111111111111111111111111111111"^^gmeow:sha256Digest .

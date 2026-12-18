@@ -18,8 +18,8 @@ msgid "accountService is functional"
 msgstr "accountService est fonctionnelle"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceFunctionality|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Asserts on the canonical carrier that gmeow:accountService is functional: an online account is held with exactly one service, so the account-to-service edge that places a handle on its network, forge, or federated instance carries a single value, and a moved account is modelled as a distinct OnlineAccount rather than a second service."
-msgstr "Affirme sur le porteur canonique que gmeow:accountService est fonctionnelle : un compte en ligne est détenu auprès d'exactement un service, de sorte que l'arête compte-vers-service qui situe un identifiant sur son réseau, sa forge ou son instance fédérée porte une valeur unique, et un compte déplacé est modélisé comme un OnlineAccount distinct plutôt que comme un second service."
+msgid "Asserts on the canonical carrier that gmeow:accountService is functional: an online account is held with exactly one service, so the account-to-service edge that places a handle on its network, forge, or federated instance carries a single value, and a host change that keeps the account's identifier keeps the same OnlineAccount, recorded as a time-scoped gmeow:accountServiceEndpoint statement rather than a second service."
+msgstr "Affirme sur le porteur canonique que gmeow:accountService est fonctionnelle : un compte en ligne est détenu auprès d'exactement un service, de sorte que l'arête compte-vers-service qui situe un identifiant sur son réseau, sa forge ou son instance fédérée porte une valeur unique, et un changement d'hôte qui conserve l'identifiant du compte garde le même OnlineAccount, enregistré comme une déclaration gmeow:accountServiceEndpoint limitée dans le temps plutôt que comme un second service."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceHomepageFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "accountServiceHomepage is functional"
@@ -486,8 +486,8 @@ msgid "Avoid for cryptographic or protocol identifiers (use gmeow:nostrPubkey, g
 msgstr "À éviter pour les identifiants cryptographiques ou de protocole (utiliser gmeow:nostrPubkey, gmeow:nip05 ou gmeow:activityPubActor) et pour le nom personnel du titulaire (utiliser la couche de noms de gmeow:Agent)."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountService|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid for the holder of the account (use gmeow:holdsAccount) and for the service's homepage IRI (use gmeow:accountServiceHomepage); since it is functional, never assert two services for one account — model a moved account as a distinct OnlineAccount."
-msgstr "À éviter pour le titulaire du compte (utiliser gmeow:holdsAccount) et pour l’IRI de la page d’accueil du service (utiliser gmeow:accountServiceHomepage) ; étant fonctionnelle, n’affirmer jamais deux services pour un même compte — modéliser un compte déplacé comme un OnlineAccount distinct."
+msgid "Avoid for the holder of the account (use gmeow:holdsAccount) and for the service's homepage IRI (use gmeow:accountServiceHomepage); since it is functional, never assert two services for one account ; a host change that keeps the account's identifier keeps the account and is recorded as a time-scoped gmeow:accountServiceEndpoint statement."
+msgstr "À éviter pour le titulaire du compte (utiliser gmeow:holdsAccount) et pour l’IRI de la page d’accueil du service (utiliser gmeow:accountServiceHomepage) ; étant fonctionnelle, n’affirmer jamais deux services pour un même compte ; un changement d’hôte qui conserve l’identifiant du compte garde le compte et s’enregistre comme une déclaration gmeow:accountServiceEndpoint limitée dans le temps."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceHomepage|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid when the service is already a gmeow:OnlineService (link with gmeow:accountService and carry the homepage there) and for the account's own profile URL; this is the service homepage, not the account page."
@@ -660,3 +660,43 @@ msgstr "À utiliser pour consigner l’identifiant stable d’un compte dont le 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid it for the handle itself, which is gmeow:accountName, and avoid it for a key or a service endpoint."
 msgstr "À éviter pour le nom d’utilisateur lui-même, qui est gmeow:accountName, et pour une clé ou un point de terminaison de service."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the DID on the OnlineAccount once and carry every changing attribute of the account as its own time-scoped statement: the handle with gmeow:accountName, the hosting endpoint with gmeow:accountServiceEndpoint, the signing key with gmeow:boundToKey and the controlling agent with gmeow:holdsAccount, each annotated with gmeow:validFrom and gmeow:validUntil."
+msgstr "Affirmer le DID une seule fois sur l’OnlineAccount et porter chaque attribut changeant du compte comme énoncé borné dans le temps : le nom d’utilisateur avec gmeow:accountName, le point de terminaison d’hébergement avec gmeow:accountServiceEndpoint, la clé de signature avec gmeow:boundToKey et l’agent qui contrôle avec gmeow:holdsAccount, chacun annoté par gmeow:validFrom et gmeow:validUntil."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The DID identifies the account across a handle change and a move to another hosting endpoint; a migration that keeps the DID keeps the account. A handle or display name shared by two accounts never makes them the same account, and a reassigned handle carries no past post, grant or external identity association from its earlier account to the later one. A verified signature made with a key bound to the account supports a statement about the signed bytes only; it does not show that any individual authored or endorsed the signed text."
+msgstr "Le DID identifie le compte malgré un changement de nom d’utilisateur et un déplacement vers un autre point d’hébergement ; une migration qui conserve le DID conserve le compte. Un nom d’utilisateur ou un nom affiché partagé par deux comptes ne fait jamais d’eux le même compte, et un nom réattribué ne transmet au compte suivant ni publication passée, ni autorisation, ni association d’identité externe du compte précédent. Une signature vérifiée faite avec une clé liée au compte étaye seulement un énoncé sur les octets signés ; elle ne montre pas qu’une personne a rédigé ou approuvé le texte signé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceAccount a gmeow:OnlineAccount ; gmeow:accountDid \"did:plc:examplealice0000000000\" ; gmeow:accountName \"alice.example.test\" {| gmeow:validFrom \"2026-01-01T00:00:00Z\"^^xsd:dateTime |} ."
+msgstr "ex:aliceAccount a gmeow:OnlineAccount ; gmeow:accountDid \"did:plc:examplealice0000000000\" ; gmeow:accountName \"alice.example.test\" {| gmeow:validFrom \"2026-01-01T00:00:00Z\"^^xsd:dateTime |} ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "account service endpoint"
+msgstr "point de terminaison du service du compte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The URL of the server that hosts an online account's data at a given time, such as the personal data server named in a DID document."
+msgstr "L’URL du serveur qui héberge les données d’un compte en ligne à un moment donné, par exemple le serveur de données personnel nommé dans un document DID."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceAccount gmeow:accountServiceEndpoint \"https://pds.example.test\"^^xsd:anyURI {| gmeow:validFrom \"2026-01-01T00:00:00Z\"^^xsd:dateTime ; gmeow:validUntil \"2026-06-01T00:00:00Z\"^^xsd:dateTime |} ."
+msgstr "ex:aliceAccount gmeow:accountServiceEndpoint \"https://pds.example.test\"^^xsd:anyURI {| gmeow:validFrom \"2026-01-01T00:00:00Z\"^^xsd:dateTime ; gmeow:validUntil \"2026-06-01T00:00:00Z\"^^xsd:dateTime |} ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Deliberately not functional: successive hosting endpoints of one account coexist, each scoped by gmeow:validFrom and gmeow:validUntil on its own statement, so a migration adds a statement and ends the earlier one without creating a second account. The network an account belongs to stays on the functional gmeow:accountService; a change of hosting endpoint is not a change of service."
+msgstr "Volontairement non fonctionnelle : les points d’hébergement successifs d’un même compte coexistent, chacun borné par gmeow:validFrom et gmeow:validUntil sur son propre énoncé ; une migration ajoute un énoncé et clôt le précédent sans créer de second compte. Le réseau auquel appartient le compte reste porté par la propriété fonctionnelle gmeow:accountService ; un changement de point d’hébergement n’est pas un changement de service."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record where an account was hosted over a period, so that the same account can be traced across a move between hosting servers."
+msgstr "À utiliser pour consigner où un compte était hébergé durant une période, afin de suivre un même compte à travers un déplacement entre serveurs d’hébergement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the service or network the account belongs to, which is gmeow:accountService, for the service's homepage, which is gmeow:accountServiceHomepage, and for a key or an identifier."
+msgstr "À éviter pour le service ou le réseau auquel appartient le compte (gmeow:accountService), pour la page d’accueil du service (gmeow:accountServiceHomepage) et pour une clé ou un identifiant."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:accountServiceEndpoint statement per hosting period on the OnlineAccount and annotate it with gmeow:validFrom and, once the account has moved, gmeow:validUntil; read the current endpoint as the statement whose period contains the instant of interest."
+msgstr "Affirmer un énoncé gmeow:accountServiceEndpoint par période d’hébergement sur l’OnlineAccount et l’annoter avec gmeow:validFrom puis, une fois le compte déplacé, gmeow:validUntil ; lire le point de terminaison courant comme l’énoncé dont la période contient l’instant considéré."
