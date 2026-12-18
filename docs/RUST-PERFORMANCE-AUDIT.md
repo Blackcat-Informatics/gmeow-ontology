@@ -118,8 +118,8 @@ inside the single nextest inventory/archive instead of compiling another test wo
 The breadth-dominated lanes
 (`wasm-parity`, `acceptance`, `bench-soak`, `conformance-heavy`, and
 `medium-consumer-surface`) moved
-to the CI-only `make heavy`, which still runs on
-every PR.
+to the CI-only `make heavy`, which the hosted
+workflow runs once its fixture-prefix dependency is hosted.
 
 The local `make check` entry point also owns update-mode synchronization. This
 removes the developer-visible regenerate-then-gate boundary without adding

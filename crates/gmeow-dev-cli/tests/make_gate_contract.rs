@@ -215,8 +215,8 @@ const REQUIRED_QUALITY_JOBS: &[&str] = &[
 ];
 
 /// The tasks lifted off `make check` onto the CI-only `make heavy` lane. Moving a
-/// task there is a SCHEDULING decision, so it must still run on every PR:
-/// `the_heavy_lane_still_runs_on_every_pr` proves ci.yml expands this exact set as
+/// task there is a SCHEDULING decision, so its hosted branch must stay wired in:
+/// `the_heavy_lane_is_wired_into_ci_and_the_aggregate` proves ci.yml expands this exact set as
 /// parallel branches and that the Makefile aggregate has the same membership.
 const HEAVY_TASKS: &[&str] = &[
     "wasm-parity",
@@ -857,9 +857,11 @@ fn corpus_producer_purity_is_a_pre_test_and_pre_commit_gate() {
 }
 
 /// Moving a task to `make heavy` is a SCHEDULING decision, never a coverage cut:
-/// the lane must still run on every PR, and it must refuse to run outside CI.
+/// the lane must stay wired into the hosted workflow and the aggregate, and it must
+/// refuse to run outside CI. Its hosted branches run only once their fixture-prefix
+/// dependency is hosted; this test checks wiring, not that they run.
 #[test]
-fn the_heavy_lane_still_runs_on_every_pr() {
+fn the_heavy_lane_is_wired_into_ci_and_the_aggregate() {
     let makefile = makefile();
     let declared = makefile
         .lines()
@@ -937,7 +939,7 @@ fn the_heavy_lane_still_runs_on_every_pr() {
             && medium_job.contains(
                 "make medium-consumer-surface NEXTEST_ARCHIVE_INPUT=dist/nextest/ci.tar.zst"
             ),
-        "the archive-dependent heavy task must run from the same authenticated archive on every PR"
+        "the archive-dependent heavy task must run from the same authenticated archive in the hosted workflow"
     );
     let medium_recipe = target_recipe(&makefile, "medium-consumer-surface");
     assert!(

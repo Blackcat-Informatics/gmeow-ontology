@@ -729,8 +729,8 @@ jobs:
 
   # Optimized corpus work shares no test-compilation dependency or build lock.
   fixture-prefix:
-    # Remains disabled on the hosted lane. Its output feeds the fixture-complete chain,
-    # so the Rust, heavy and consumer jobs that need that chain never run hosted, and
+    # Remains disabled on the hosted lane. Its output feeds the fixture-complete chain
+    # and the heavy and rust-static jobs directly, so those jobs never run hosted, and
     # the host make check remains the authority for them.
     if: ${{ false }}
     needs: [producer-build]

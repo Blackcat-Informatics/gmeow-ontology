@@ -166,8 +166,8 @@ that did not run or did not succeed.
   result, not a job failure, and a selected `generation` that does not run still fails
   the verdict.
 - `fixture-prefix` remains disabled on the hosted lane and is not a `quality` need.
-  Its output feeds the `fixture-complete` chain, so the Rust, heavy and consumer jobs
-  that need that chain never run hosted. The `quality` verdict therefore stays red on
+  Its output feeds the `fixture-complete` chain and the `heavy` and `rust-static` jobs
+  directly, so the Rust, heavy and consumer jobs that need it never run hosted. The `quality` verdict therefore stays red on
   every run until that chain is hosted.
 - The hosted lane does not run `make check`. The host gate is the authority for the
   sync and verify stages, and a hosted green verdict is not evidence for them.
@@ -837,15 +837,16 @@ while the exhaustive soundness contract remains required and read-only at test t
 happens to have exported `CI` cannot trip it by accident. There is no override
 flag: to run one of these deliberately, invoke it by name.
 
-**Moving a task must not remove it from PRs, and that is verified.**
-`the_heavy_lane_still_runs_on_every_pr` in
+**Moving a task must keep its hosted branch wired in, and that is verified.**
+`the_heavy_lane_is_wired_into_ci_and_the_aggregate` in
 `crates/gmeow-dev-cli/tests/make_gate_contract.rs` asserts four things
 mechanically: the `Makefile`'s `HEAVY_TASKS` is exactly the contract's set; the
 `heavy` recipe hard-fails when `CI` is unset or false and actually runs every
 member; `ci.yml` invokes `make heavy` and no longer runs any of those targets
 directly; and the aggregate quality gate's `needs:` list includes the `heavy`
-job. A scheduling decision that silently became a coverage cut would red this
-test.
+job. Whether a hosted branch runs is a separate fact, stated in "Hosted CI jobs".
+A scheduling decision that silently dropped a branch from the workflow would red
+this test.
 
 ### P7 — A test that reds on machine load is a broken test, not a flaky one
 
