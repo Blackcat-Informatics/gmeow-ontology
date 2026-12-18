@@ -63,4 +63,4 @@ ex:labelB-quote a ex:ModerationLabel ;
 ex:viewDecision a gmeow:DisclosureDecision ;
     gmeow:disclosureReader ex:readerBob ;
     gmeow:observedFeature ex:postOriginal ;
-    gmeow:observationResult gmeow:disclosureWithheld .
+    gmeow:observationResult gmeow:disclosureVisibleRedaction .

@@ -13,7 +13,7 @@
 # answer for the quote is the referenced CID, not the slot's CID.
 tests:cqQuoteReferencedCid a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "queries/competency/at-quote-referenced-cid.rq" ;
-    gmeow:cqDataFile "slices/core/accounts/examples/at-records.trig" ;
+    gmeow:cqDataFile "examples/at-records.trig" ;
     gmeow:cqReasoning gmeow:reasoningNone ;
     gmeow:cqRationale "A strong reference names particular content by URI and CID. The quote answers with the CID it referenced and the CID the slot holds now, read separately, so an edit does not move the quote to the newer version." ;
     gmeow:cqResultShape tests:cqQuoteReferencedCidShape ;
@@ -35,7 +35,7 @@ tests:rowQuoteReferencedCid a gmeow:ExpectedRow ;
 # are not in force, and each labeler's remaining label is answered separately.
 tests:cqLabelsInForce a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "queries/competency/at-labels-in-force.rq" ;
-    gmeow:cqDataFile "slices/core/accounts/examples/at-records.trig" ;
+    gmeow:cqDataFile "examples/at-records.trig" ;
     gmeow:cqReasoning gmeow:reasoningNone ;
     gmeow:cqRationale "A label is in force while its expiry is later than the instant asked about and no retraction names it. Retraction is a separate claim, so the label itself is not deleted." ;
     gmeow:cqResultShape tests:cqLabelsInForceShape ;
