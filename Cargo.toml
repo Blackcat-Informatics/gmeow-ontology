@@ -416,9 +416,7 @@ lto = "fat"
 codegen-units = 1
 incremental = false
 debug = false
-# Keep the symbol table so profilers resolve names in `dist/bin/gmeow-dev`; DWARF debug
-# info is stripped, per the no-debug-symbol policy in docs/RUST-OPTIMIZATION.md.
-strip = "debuginfo"
+strip = "symbols"
 debug-assertions = true
 overflow-checks = true
 
@@ -426,11 +424,6 @@ overflow-checks = true
 opt-level = 3
 debug-assertions = false
 overflow-checks = false
-
-# Only this package's codegen units change; its opt-level, LTO, debug and check settings
-# inherit from `profile.pipeline`.
-[profile.pipeline.package.gmeow-dev-cli]
-codegen-units = 16
 
 # === First-party release tuning ===
 # Our own crates carry the runtime hot paths (logic chase, SHACL evaluation,
