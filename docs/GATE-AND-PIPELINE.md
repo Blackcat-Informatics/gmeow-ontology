@@ -1111,7 +1111,7 @@ false claim (P11); one with no boundary record at all is worse.**
 
 1. **Does it belong on `check` at all?** Apply P6. Soak loop, breadth-set
    runtime, or SKIPs locally → `make heavy`, plus a `make_gate_contract.rs`
-   entry proving it still runs on every PR.
+   entry proving its hosted branch is wired into the heavy aggregate.
 2. **Name the read.** If it depends on `sync`, put it in `AFTER_SYNC` with a
    comment naming the **exact** `generated/` path and the function that reads it.
    If it reads only authored sources, it is `ROOT` and starts in wave 0. Verify

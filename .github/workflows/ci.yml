@@ -1907,9 +1907,10 @@ jobs:
   # Every task here was lifted OFF the local `make check` DAG because its runtime is
   # dominated by BREADTH (a whole external corpus, five release wasm builds, or the
   # 41-case browser/package sweep) or by a repeat-for-confidence loop, not by the change
-  # under test. Nothing was dropped:
-  # every HEAVY_TASKS member runs on every PR as an explicit parallel branch (the
-  # medium consumer branch is standalone because it also needs `rust-archive`).
+  # under test. Nothing was dropped: every HEAVY_TASKS member has an explicit parallel
+  # branch in this workflow (the medium consumer branch is standalone because it also
+  # needs `rust-archive`). Those branches run only once the fixture-prefix chain they
+  # depend on is hosted; until then they do not run on any hosted event.
   # `make heavy` remains the canonical aggregate and its CI-only refusal stays intact.
   #
   #   wasm-parity : wasm32 build + dep purity (`make wasm`) plus the four Node lanes
