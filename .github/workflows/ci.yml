@@ -2096,6 +2096,7 @@ jobs:
       - rust
       - rust-static
       - rust-static-source
+      - rust-prebuild
       - heavy
       - medium-consumer-surface
       - ontology-validate
@@ -2117,6 +2118,7 @@ jobs:
           RUST: ${{ needs.rust.result }}
           RUST_STATIC: ${{ needs.rust-static.result }}
           RUST_STATIC_SOURCE: ${{ needs.rust-static-source.result }}
+          RUST_PREBUILD: ${{ needs.rust-prebuild.result }}
           HEAVY: ${{ needs.heavy.result }}
           MEDIUM_CONSUMER_SURFACE: ${{ needs.medium-consumer-surface.result }}
           ONTOLOGY_VALIDATE: ${{ needs.ontology-validate.result }}
@@ -2126,7 +2128,7 @@ jobs:
         run: |
           printf '%s\n' \
             "results: producer=$PRODUCER lint=$LINT helpers=$HELPERS" \
-            "rust-archive=$RUST_ARCHIVE rust=$RUST rust-static=$RUST_STATIC rust-static-source=$RUST_STATIC_SOURCE" \
+            "rust-archive=$RUST_ARCHIVE rust=$RUST rust-static=$RUST_STATIC rust-static-source=$RUST_STATIC_SOURCE rust-prebuild=$RUST_PREBUILD" \
             "heavy=$HEAVY medium-consumer-surface=$MEDIUM_CONSUMER_SURFACE" \
             "ontology-validate=$ONTOLOGY_VALIDATE" \
             "ontology-generated=$ONTOLOGY_GENERATED" \
@@ -2139,6 +2141,7 @@ jobs:
             "$RUST" \
             "$RUST_STATIC" \
             "$RUST_STATIC_SOURCE" \
+            "$RUST_PREBUILD" \
             "$HEAVY" \
             "$MEDIUM_CONSUMER_SURFACE" \
             "$ONTOLOGY_VALIDATE" \
