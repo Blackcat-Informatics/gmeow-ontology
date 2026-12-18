@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Competency questions for AT Protocol records, replies, quotes and moderation
+# labels, run over examples/at-records.trig. Each question reads the asserted
+# lane and answers one question about one version of a record.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/> .
+@prefix tests: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/> .
+
+# A quote keeps the CID it referenced. The slot may hold a later version; the
+# answer for the quote is the referenced CID, not the slot's CID.
+tests:cqQuoteReferencedCid a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "queries/competency/at-quote-referenced-cid.rq" ;
+    gmeow:cqDataFile "slices/core/accounts/examples/at-records.trig" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A strong reference names particular content by URI and CID. The quote answers with the CID it referenced and the CID the slot holds now, read separately, so an edit does not move the quote to the newer version." ;
+    gmeow:cqResultShape tests:cqQuoteReferencedCidShape ;
+    gmeow:cqExpectRow tests:rowQuoteReferencedCid .
+
+tests:cqQuoteReferencedCidShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "quote" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "referencedCid" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "slotCid" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+tests:rowQuoteReferencedCid a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "quote" ; gmeow:cellValueIri ex:quotePost ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "referencedCid" ; gmeow:cellValueLiteral "bafy-cid-old" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "slotCid" ; gmeow:cellValueLiteral "bafy-cid-new" ] .
+
+# Labels in force at a fixed instant: an expired label and a retracted label
+# are not in force, and each labeler's remaining label is answered separately.
+tests:cqLabelsInForce a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "queries/competency/at-labels-in-force.rq" ;
+    gmeow:cqDataFile "slices/core/accounts/examples/at-records.trig" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A label is in force while its expiry is later than the instant asked about and no retraction names it. Retraction is a separate claim, so the label itself is not deleted." ;
+    gmeow:cqResultShape tests:cqLabelsInForceShape ;
+    gmeow:cqExpectRow tests:rowLabelsInForceQuote .
+
+tests:cqLabelsInForceShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "record" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "labeler" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "value" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+tests:rowLabelsInForceQuote a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "record" ; gmeow:cellValueIri ex:quotePost ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "labeler" ; gmeow:cellValueIri ex:labelerB ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "value" ; gmeow:cellValueLiteral "graphic-media" ] .
