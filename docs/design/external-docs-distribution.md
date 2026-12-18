@@ -237,12 +237,12 @@ which is a moving engine underneath a reasoned result.
 
 | Package | jsDelivr | unpkg |
 |---|---|---|
-| console element | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-console@0.2.0/element.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-console@0.2.0/element.mjs` |
-| Tier-1 validator | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-validate-wasm@0.2.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-validate-wasm@0.2.0/index.mjs` |
-| DL reasoner | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-reason-wasm@0.2.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-reason-wasm@0.2.0/index.mjs` |
-| GMN codec | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-gmn-wasm@0.2.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-gmn-wasm@0.2.0/index.mjs` |
-| MCP lean core | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-mcp-core-wasm@0.2.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-mcp-core-wasm@0.2.0/index.mjs` |
-| MCP reasoning segment | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-mcp-wasm@0.2.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-mcp-wasm@0.2.0/index.mjs` |
+| console element | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-console@0.4.0/element.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-console@0.4.0/element.mjs` |
+| Tier-1 validator | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-validate-wasm@0.4.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-validate-wasm@0.4.0/index.mjs` |
+| DL reasoner | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-reason-wasm@0.4.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-reason-wasm@0.4.0/index.mjs` |
+| GMN codec | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-gmn-wasm@0.4.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-gmn-wasm@0.4.0/index.mjs` |
+| MCP lean core | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-mcp-core-wasm@0.4.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-mcp-core-wasm@0.4.0/index.mjs` |
+| MCP reasoning segment | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-mcp-wasm@0.4.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-mcp-wasm@0.4.0/index.mjs` |
 
 This table is **drift-gated**: `cdn_documentation_names_exactly_the_published_packages`
 parses the names out of these URLs and requires them to be exactly the discovered package

@@ -418,7 +418,9 @@ lto = "fat"
 codegen-units = 1
 incremental = false
 debug = false
-strip = "symbols"
+# Keep the symbol table so profilers resolve names in `dist/bin/gmeow-dev`; DWARF debug
+# info is stripped, per the no-debug-symbol policy in docs/RUST-OPTIMIZATION.md.
+strip = "debuginfo"
 debug-assertions = true
 overflow-checks = true
 

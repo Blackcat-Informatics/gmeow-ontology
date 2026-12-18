@@ -47,11 +47,21 @@ fn version_prints_package_version() {
         .stdout(predicate::str::starts_with(env!("CARGO_PKG_VERSION")));
 }
 
+/// Protects the contract that `gmeow-dev i18n lint` reports each inconsistent catalog as its
+/// own finding and exits 1. A catalog directory needs an owning slice manifest (discovery
+/// refuses a catalog with no declared owner), so the fixture root authors a minimal one;
+/// without it the run stops at the missing manifest before it reads any catalog.
 #[test]
 fn i18n_lint_cli_preserves_distinct_source_findings_and_failure_exit() {
     let root = tempfile::tempdir().unwrap();
     let catalogs = root.path().join("slices/core/example/i18n");
     std::fs::create_dir_all(&catalogs).unwrap();
+    std::fs::write(
+        root.path().join("slices/core/example/manifest.ttl"),
+        "<https://blackcatinformatics.ca/gmeow/slices/example> \
+         a <https://blackcatinformatics.ca/gmeow/Slice> .\n",
+    )
+    .unwrap();
     for name in ["first.po", "second.po"] {
         std::fs::write(catalogs.join(name), "msgid \"\"\nmsgstr \"\"\n").unwrap();
     }
