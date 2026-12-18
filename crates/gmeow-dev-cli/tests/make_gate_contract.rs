@@ -196,6 +196,8 @@ const CI_JOB_COVERED: &[&str] = &[
 
 /// One complete required-job inventory shared by the independent CI contracts.
 const REQUIRED_QUALITY_JOBS: &[&str] = &[
+    "producer-build",
+    "generation",
     "producer",
     "lint",
     "helpers",
@@ -213,8 +215,8 @@ const REQUIRED_QUALITY_JOBS: &[&str] = &[
 ];
 
 /// The tasks lifted off `make check` onto the CI-only `make heavy` lane. Moving a
-/// task there is a SCHEDULING decision, so it must still run on every PR:
-/// `the_heavy_lane_still_runs_on_every_pr` proves ci.yml expands this exact set as
+/// task there is a SCHEDULING decision, so its hosted branch must stay wired in:
+/// `the_heavy_lane_is_wired_into_ci_and_the_aggregate` proves ci.yml expands this exact set as
 /// parallel branches and that the Makefile aggregate has the same membership.
 const HEAVY_TASKS: &[&str] = &[
     "wasm-parity",
@@ -855,9 +857,11 @@ fn corpus_producer_purity_is_a_pre_test_and_pre_commit_gate() {
 }
 
 /// Moving a task to `make heavy` is a SCHEDULING decision, never a coverage cut:
-/// the lane must still run on every PR, and it must refuse to run outside CI.
+/// the lane must stay wired into the hosted workflow and the aggregate, and it must
+/// refuse to run outside CI. Its hosted branches run only once their fixture-prefix
+/// dependency is hosted; this test checks wiring, not that they run.
 #[test]
-fn the_heavy_lane_still_runs_on_every_pr() {
+fn the_heavy_lane_is_wired_into_ci_and_the_aggregate() {
     let makefile = makefile();
     let declared = makefile
         .lines()
@@ -935,7 +939,7 @@ fn the_heavy_lane_still_runs_on_every_pr() {
             && medium_job.contains(
                 "make medium-consumer-surface NEXTEST_ARCHIVE_INPUT=dist/nextest/ci.tar.zst"
             ),
-        "the archive-dependent heavy task must run from the same authenticated archive on every PR"
+        "the archive-dependent heavy task must run from the same authenticated archive in the hosted workflow"
     );
     let medium_recipe = target_recipe(&makefile, "medium-consumer-surface");
     assert!(
@@ -952,7 +956,7 @@ fn the_heavy_lane_still_runs_on_every_pr() {
     assert_eq!(
         job_needs(quality_job),
         REQUIRED_QUALITY_JOBS,
-        "the aggregate quality gate must require both heavy scheduling branches"
+        "the aggregate quality gate must require exactly the contract's quality jobs"
     );
 }
 
@@ -1809,6 +1813,34 @@ fn ci_parallelizes_cold_generation_without_weakening_the_authority_gate() {
         job_needs(quality_job),
         REQUIRED_QUALITY_JOBS,
         "the aggregate quality gate must require the retained quality jobs"
+    );
+}
+
+/// The verdict selects `generation` with the same event rule as the job itself, and it
+/// names an unselected producer chain as not selected. A second copy of the rule could
+/// let the verdict disagree with the job it judges. Shell behaviour for each result is
+/// not covered here.
+#[test]
+fn verdict_selects_generation_with_the_same_event_rule_as_its_job() {
+    let source = ci_workflow();
+    let job_rule = source
+        .split_once("  generation:\n")
+        .and_then(|(_, tail)| tail.split_once("    if: ${{ "))
+        .and_then(|(_, tail)| tail.split_once(" }}\n"))
+        .map(|(rule, _)| rule)
+        .expect("the generation job carries its event rule");
+    let verdict_rule = source
+        .split_once("GENERATION_SELECTED: ${{ ")
+        .and_then(|(_, tail)| tail.split_once(" }}\n"))
+        .map(|(rule, _)| rule)
+        .expect("the verdict computes whether generation was selected");
+    assert_eq!(
+        verdict_rule, job_rule,
+        "the verdict must select generation with the job's own event rule"
+    );
+    assert!(
+        source.contains("producer chain not selected for this event"),
+        "an unselected producer chain must be named as not selected"
     );
 }
 

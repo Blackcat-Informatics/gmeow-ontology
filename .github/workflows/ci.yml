@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
       maint_medium_sweep:
@@ -399,11 +401,13 @@ jobs:
           retention-days: 7
 
   generation:
-    # Hosted lane does not materialize the carrier: the producer holds more than
-    # the 16 GB runner's memory at stage-snapshot and is killed. Materialization,
-    # two-generation determinism and every consumer of the generated tree run on
-    # the host through make check.
-    if: ${{ false }}
+    # Cold materialization runs on the hosted runner for pushes to main, the nightly
+    # schedule and pull requests labelled `generation`. A pull_request run reads the
+    # labels when it starts, and labelling alone starts no run, so the label applies
+    # from the next push. Its resource observations are uploaded as
+    # generation-resources-*. Every other run that selects quality leaves it unrun, and
+    # the quality verdict names the producer chain as not selected for the event.
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || contains(github.event.pull_request.labels.*.name, 'generation') }}
     name: generation (${{ matrix.generation }})
     needs: [producer-build]
     strategy:
@@ -725,10 +729,9 @@ jobs:
 
   # Optimized corpus work shares no test-compilation dependency or build lock.
   fixture-prefix:
-    # Hosted lane does not materialize the carrier: the producer holds more than
-    # the 16 GB runner's memory at stage-snapshot and is killed. Fixture-prefix production,
-    # two-generation determinism and every consumer of the generated tree run on
-    # the host through make check.
+    # Remains disabled on the hosted lane. Its output feeds the fixture-complete chain
+    # and the heavy and rust-static jobs directly, so those jobs never run hosted, and
+    # the host make check remains the authority for them.
     if: ${{ false }}
     needs: [producer-build]
     outputs:
@@ -1904,9 +1907,10 @@ jobs:
   # Every task here was lifted OFF the local `make check` DAG because its runtime is
   # dominated by BREADTH (a whole external corpus, five release wasm builds, or the
   # 41-case browser/package sweep) or by a repeat-for-confidence loop, not by the change
-  # under test. Nothing was dropped:
-  # every HEAVY_TASKS member runs on every PR as an explicit parallel branch (the
-  # medium consumer branch is standalone because it also needs `rust-archive`).
+  # under test. Nothing was dropped: every HEAVY_TASKS member has an explicit parallel
+  # branch in this workflow (the medium consumer branch is standalone because it also
+  # needs `rust-archive`). Those branches run only once the fixture-prefix chain they
+  # depend on is hosted; until then they do not run on any hosted event.
   # `make heavy` remains the canonical aggregate and its CI-only refusal stays intact.
   #
   #   wasm-parity : wasm32 build + dep purity (`make wasm`) plus the four Node lanes
@@ -2090,6 +2094,8 @@ jobs:
   quality:
     name: ${{ github.event_name == 'workflow_dispatch' && (inputs.maint_medium_sweep || inputs.maint_wasm_refresh != 'none') && 'maintenance profile (no quality qualification)' || 'quality' }}
     needs:
+      - producer-build
+      - generation
       - producer
       - lint
       - helpers
@@ -2112,6 +2118,9 @@ jobs:
     steps:
       - name: Require all quality jobs to have succeeded
         env:
+          PRODUCER_BUILD: ${{ needs.producer-build.result }}
+          GENERATION: ${{ needs.generation.result }}
+          GENERATION_SELECTED: ${{ github.event_name == 'push' || github.event_name == 'schedule' || contains(github.event.pull_request.labels.*.name, 'generation') }}
           PRODUCER: ${{ needs.producer.result }}
           LINT: ${{ needs.lint.result }}
           HELPERS: ${{ needs.helpers.result }}
@@ -2128,7 +2137,7 @@ jobs:
           ONTOLOGY_MISC: ${{ needs.ontology-misc.result }}
         run: |
           printf '%s\n' \
-            "results: producer=$PRODUCER lint=$LINT helpers=$HELPERS" \
+            "results: producer-build=$PRODUCER_BUILD generation=$GENERATION producer=$PRODUCER lint=$LINT helpers=$HELPERS" \
             "rust-archive=$RUST_ARCHIVE rust=$RUST rust-static=$RUST_STATIC rust-static-source=$RUST_STATIC_SOURCE rust-prebuild=$RUST_PREBUILD" \
             "heavy=$HEAVY medium-consumer-surface=$MEDIUM_CONSUMER_SURFACE" \
             "ontology-validate=$ONTOLOGY_VALIDATE" \
@@ -2137,6 +2146,8 @@ jobs:
           not_run=""
           failed=""
           for pair in \
+            "producer-build=$PRODUCER_BUILD" \
+            "generation=$GENERATION" \
             "producer=$PRODUCER" \
             "lint=$LINT" \
             "helpers=$HELPERS" \
@@ -2160,6 +2171,9 @@ jobs:
               *) failed="$failed $job($result)" ;;
             esac
           done
+          if [ "$GENERATION" = "skipped" ] && [ "$GENERATION_SELECTED" != "true" ]; then
+            echo "::error::producer chain not selected for this event: generation runs on pushes to main, the nightly schedule and pull requests labelled generation, and every producer-dependent job waits for it"
+          fi
           if [ -n "$failed" ]; then
             echo "::error::quality jobs did not succeed:$failed"
           fi
