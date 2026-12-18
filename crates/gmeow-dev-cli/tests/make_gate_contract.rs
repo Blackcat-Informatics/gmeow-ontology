@@ -1814,6 +1814,34 @@ fn ci_parallelizes_cold_generation_without_weakening_the_authority_gate() {
     );
 }
 
+/// The verdict decides whether `generation` was selected with the same event rule as the
+/// job itself. An unselected producer chain is named as not selected, not as a failure,
+/// and the verdict stays red; a selected `generation` that did not run is still a failure.
+/// A second copy of the rule could let the verdict disagree with the job it judges.
+#[test]
+fn verdict_selects_generation_with_the_same_event_rule_as_its_job() {
+    let source = ci_workflow();
+    let job_rule = source
+        .split_once("  generation:\n")
+        .and_then(|(_, tail)| tail.split_once("    if: ${{ "))
+        .and_then(|(_, tail)| tail.split_once(" }}\n"))
+        .map(|(rule, _)| rule)
+        .expect("the generation job carries its event rule");
+    let verdict_rule = source
+        .split_once("GENERATION_SELECTED: ${{ ")
+        .and_then(|(_, tail)| tail.split_once(" }}\n"))
+        .map(|(rule, _)| rule)
+        .expect("the verdict computes whether generation was selected");
+    assert_eq!(
+        verdict_rule, job_rule,
+        "the verdict must select generation with the job's own event rule"
+    );
+    assert!(
+        source.contains("producer chain not selected for this event"),
+        "an unselected producer chain must be named as not selected"
+    );
+}
+
 /// The `validate` target's help string must stay in lock-step with the
 /// declarative coverage registry `gmeow_validate::dsl_coverage::VALIDATE_PHASE_COVERAGE`:
 /// it must NAME every DSL surface the live gate actually runs

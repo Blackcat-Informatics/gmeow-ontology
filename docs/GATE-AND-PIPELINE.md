@@ -157,11 +157,18 @@ that did not run or did not succeed.
 - `producer-build` builds the authenticated producer on every run.
 - `generation` cold-materializes the generated product twice on a hosted runner. It
   runs on pushes to `main`, on the nightly schedule, and on pull requests labelled
-  `generation`. Its resource observations are uploaded as `generation-resources-*`
-  artifacts; peak resident memory and wall time are read from those.
-- Every other pull request leaves `generation` unrun, so its `quality` verdict is red
-  until the label is applied. That verdict is the intended result, not a job failure.
+  `generation`. A `pull_request` run reads the labels when it starts, and labelling
+  alone starts no run, so the label applies from the next push. Its resource
+  observations are uploaded as `generation-resources-*` artifacts; peak resident
+  memory and wall time are read from those.
+- Every other run leaves `generation` unrun. The `quality` verdict then names the
+  producer chain as not selected for the event and stays red. That is the intended
+  result, not a job failure, and a selected `generation` that does not run still fails
+  the verdict.
 - `fixture-prefix` remains disabled on the hosted lane and is not a `quality` need.
+  Its output feeds the `fixture-complete` chain, so the Rust, heavy and consumer jobs
+  that need that chain never run hosted. The `quality` verdict therefore stays red on
+  every run until that chain is hosted.
 - The hosted lane does not run `make check`. The host gate is the authority for the
   sync and verify stages, and a hosted green verdict is not evidence for them.
 

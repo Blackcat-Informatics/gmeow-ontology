@@ -402,10 +402,11 @@ jobs:
 
   generation:
     # Cold materialization runs on the hosted runner for pushes to main, the nightly
-    # schedule and pull requests labelled `generation`. Its resource observations are
-    # uploaded as generation-resources-*; a failure here fails the quality verdict,
-    # which names the job. Every other pull request leaves it unrun, so its quality
-    # verdict is red by design until the label is applied.
+    # schedule and pull requests labelled `generation`. A pull_request run reads the
+    # labels when it starts, and labelling alone starts no run, so the label applies
+    # from the next push. Its resource observations are uploaded as
+    # generation-resources-*. Every other run leaves it unrun, and the quality verdict
+    # names the producer chain as not selected for the event.
     if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || contains(github.event.pull_request.labels.*.name, 'generation') }}
     name: generation (${{ matrix.generation }})
     needs: [producer-build]
@@ -728,10 +729,9 @@ jobs:
 
   # Optimized corpus work shares no test-compilation dependency or build lock.
   fixture-prefix:
-    # Hosted lane does not materialize the carrier: the producer holds more than
-    # the 16 GB runner's memory at stage-snapshot and is killed. Fixture-prefix production,
-    # two-generation determinism and every consumer of the generated tree run on
-    # the host through make check.
+    # Remains disabled on the hosted lane. Its output feeds the fixture-complete chain,
+    # so the Rust, heavy and consumer jobs that need that chain never run hosted, and
+    # the host make check remains the authority for them.
     if: ${{ false }}
     needs: [producer-build]
     outputs:
@@ -2119,6 +2119,7 @@ jobs:
         env:
           PRODUCER_BUILD: ${{ needs.producer-build.result }}
           GENERATION: ${{ needs.generation.result }}
+          GENERATION_SELECTED: ${{ github.event_name == 'push' || github.event_name == 'schedule' || contains(github.event.pull_request.labels.*.name, 'generation') }}
           PRODUCER: ${{ needs.producer.result }}
           LINT: ${{ needs.lint.result }}
           HELPERS: ${{ needs.helpers.result }}
@@ -2169,6 +2170,9 @@ jobs:
               *) failed="$failed $job($result)" ;;
             esac
           done
+          if [ "$GENERATION" = "skipped" ] && [ "$GENERATION_SELECTED" != "true" ]; then
+            echo "::error::producer chain not selected for this event: generation runs on pushes to main, the nightly schedule and pull requests labelled generation, and every producer-dependent job waits for it"
+          fi
           if [ -n "$failed" ]; then
             echo "::error::quality jobs did not succeed:$failed"
           fi
