@@ -2080,8 +2080,8 @@ msgid "hosted mount conflict constraint"
 msgstr "contrainte de conflit de montage hébergé"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Two hosted application bindings that name the same logical origin and the same logical mount are the same binding or one supersedes the other. Otherwise two applications would answer one address."
-msgstr "Deux liaisons d'application hébergées qui nomment la même origine logique et le même point de montage logique sont la même liaison ou l'une remplace l'autre. Sinon deux applications répondraient à une même adresse."
+msgid "Two hosted application bindings that name the same logical origin and the same logical mount are the same binding or one of them is superseded by a later binding at that address. A current binding is one that no later binding supersedes, so a chain of rebindings leaves one current binding. Otherwise two applications would answer one address."
+msgstr "Deux liaisons d'application hébergées qui nomment la même origine logique et le même point de montage logique sont la même liaison ou l'une d'elles est remplacée par une liaison ultérieure à cette adresse. Une liaison courante est celle qu'aucune liaison ultérieure ne remplace, de sorte qu'une chaîne de nouvelles liaisons laisse une seule liaison courante. Sinon deux applications répondraient à une même adresse."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use to refuse a release manifest in which two current bindings claim one origin and mount."

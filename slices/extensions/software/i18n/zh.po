@@ -2080,8 +2080,8 @@ msgid "hosted mount conflict constraint"
 msgstr "托管挂载冲突约束"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Two hosted application bindings that name the same logical origin and the same logical mount are the same binding or one supersedes the other. Otherwise two applications would answer one address."
-msgstr "命名相同逻辑源和相同逻辑挂载点的两个托管应用绑定,要么是同一绑定,要么其中一个取代另一个。否则两个应用将响应同一地址。"
+msgid "Two hosted application bindings that name the same logical origin and the same logical mount are the same binding or one of them is superseded by a later binding at that address. A current binding is one that no later binding supersedes, so a chain of rebindings leaves one current binding. Otherwise two applications would answer one address."
+msgstr "命名相同逻辑源和相同逻辑挂载点的两个托管应用绑定,要么是同一绑定,要么其中一个被该地址上的更晚绑定取代。当前绑定是没有更晚绑定取代它的绑定,因此一连串重新绑定只留下一个当前绑定。否则两个应用将响应同一地址。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use to refuse a release manifest in which two current bindings claim one origin and mount."
