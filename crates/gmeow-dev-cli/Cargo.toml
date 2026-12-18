@@ -55,6 +55,8 @@ gmeow-gts-profile = { path = "../gts-profile" }
 # a path under `std::env::temp_dir()` is banned by `check_no_unmanaged_temp_dir` in
 # crates/validate/src/repo_static.rs.
 tempfile.workspace = true
+# Structured stage-boundary events on the `sync_stage` target.
+tracing.workspace = true
 # The docs MODEL, direct: `doc-lint` loads the model from the content-addressed
 # shared `.cache/gmeow-sync/actions/` store, whose model half + action key live in this crate
 # (`gmeow_docs_model::fixture`) so that every model consumer — `gmeow-slice-quality`

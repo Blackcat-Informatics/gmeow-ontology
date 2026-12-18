@@ -69,12 +69,14 @@
 
 use std::collections::BTreeSet;
 use std::path::Path;
+use std::time::Instant;
 
 use gmeow_validate::substrate::{PurrdfPackageIdentity, resolve_purrdf};
 use purrdf_lex::json::{
     self,
     record::{FromJson, Record, ToJson},
 };
+use rayon::prelude::*;
 
 #[path = "sweep/json.rs"]
 mod json_codec;
@@ -406,6 +408,21 @@ pub fn load(root: &Path) -> Result<MediumBaseline, gmeow_errors::Diag> {
         )));
     }
     Ok(baseline)
+}
+
+/// Run every check on the committed winner table that the source tree alone decides.
+///
+/// The table must be readable and well formed, carry the trainer/codec identity of the
+/// current PurRDF resolution, and record a dictionary that pays for itself on every row.
+/// None of these reads a built product, so `gmeow-dev sync` runs them before any stage
+/// builds; a stale table then fails in seconds instead of after the stages that precede
+/// `stage-medium-dictionaries`. That stage still runs the same checks, together with the
+/// bijection against the declared registry, which needs the built carrier.
+///
+/// # Errors
+/// Every error of [`load`] and of [`check_dictionaries_pay_for_themselves`].
+pub fn check_committed_table(root: &Path) -> Result<(), gmeow_errors::Diag> {
+    check_dictionaries_pay_for_themselves(&load(root)?)
 }
 
 /// Every declared dictionary the sweep is required to measure: ALL of them.
@@ -961,10 +978,10 @@ pub fn sweep_dictionary(
     // The baseline arm is dictionary-INDEPENDENT, so it is computed once rather than
     // once per cell: every cell is compared against the same declared no-dictionary
     // code over the same frames.
-    let mut baseline_bytes = 0u64;
-    for frame in frames {
-        baseline_bytes += encoded_len(codec, level, None, frame)?;
-    }
+    let baseline_bytes = frames
+        .par_iter()
+        .map(|frame| encoded_len(codec, level, None, frame))
+        .sum::<Result<u64, gmeow_errors::Diag>>()?;
 
     let targets = target_grid(declared_target_length);
     let mut grid: Vec<GridRow> = Vec::new();
@@ -982,10 +999,10 @@ pub fn sweep_dictionary(
             let Ok(dict) = super::train::build(strategy, &cell_corpus, target) else {
                 continue;
             };
-            let mut encoded = 0u64;
-            for frame in frames {
-                encoded += encoded_len(codec, level, Some(&dict), frame)?;
-            }
+            let encoded = frames
+                .par_iter()
+                .map(|frame| encoded_len(codec, level, Some(&dict), frame))
+                .sum::<Result<u64, gmeow_errors::Diag>>()?;
             let two_part = encoded + dict.len() as u64;
             grid.push(GridRow {
                 strategy: strategy_wire(strategy),
@@ -1166,10 +1183,10 @@ pub fn sweep_codecs(
     let mut rows: Vec<CodecRow> = Vec::new();
     for codec in SWEEP_CODECS {
         for level in SWEEP_LEVELS {
-            let mut bytes = 0u64;
-            for frame in frames {
-                bytes += encoded_len(codec, level, None, frame)?;
-            }
+            let bytes = frames
+                .par_iter()
+                .map(|frame| encoded_len(codec, level, None, frame))
+                .sum::<Result<u64, gmeow_errors::Diag>>()?;
             rows.push(CodecRow {
                 codec: codec.to_string(),
                 level,
@@ -1345,6 +1362,7 @@ pub fn sweep_spec() -> Result<crate::loader::PipelineSpec, gmeow_errors::Diag> {
 /// Any DAG failure, a corpus that resolves to nothing, a trainer or encoder refusal,
 /// or a dictionary whose grid has no buildable cell.
 pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_errors::Diag> {
+    let started = Instant::now();
     let engine_identity =
         resolve_purrdf(&root.join("Cargo.toml"), &root.join("Cargo.lock"))?.packages;
     let spec = sweep_spec()?;
@@ -1386,19 +1404,24 @@ pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_error
         );
     }
     let mut products = crate::scheduler::run_without(&graph, &bound, &mut ctx, &skip)?.products;
+    sweep_phase_end(started, "run-without");
 
     let carrier = crate::stages::carrier::snapshot_dataset(&products)?;
+    sweep_phase_end(started, "snapshot-dataset");
     let replay = replay_corpus(carrier.as_ref())?;
+    sweep_phase_end(started, "replay-corpus");
     let crate::stages::medium_dictionaries::ResolvedCorpora {
         registry,
         corpora,
         term_table,
     } = crate::stages::medium_dictionaries::resolved_corpora(root, &products)?;
+    sweep_phase_end(started, "resolve-corpora");
 
     // Frame collection borrows the other products and reads the snapshot via `carrier`.
     drop(products.remove("stage-snapshot"));
     let frames = crate::stages::carrier::snapshot_frames(root, &products, carrier.as_ref())?;
     drop(carrier);
+    sweep_phase_end(started, "snapshot-frames");
     let payload_frames = frames.payload_frames();
     let (codec, level) = super::measure::mandated_chain(&registry, &payload_frames)?;
     let by_dictionary = super::measure::frames_by_dictionary(&registry, &payload_frames)?;
@@ -1414,6 +1437,7 @@ pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_error
         .map(|rep| (*rep).to_string())
         .collect();
     let codec_sweep = sweep_codecs(&codec_corpus, &excluded, &codec, level)?;
+    sweep_phase_end(started, "codec-grid");
 
     let replay_dir = tempfile::tempdir().map_err(|err| {
         invalid_declaration(format!(
@@ -1448,6 +1472,7 @@ pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_error
             // CONSUMER writes into a runtime store out of the shipped header.
             None => sweep_dictionary_runtime_store(&inputs, &replay, replay_dir.path())?,
         };
+        sweep_phase_end(started, "dictionary");
         rows.push(row);
     }
     rows.sort_by(|a, b| a.id.cmp(&b.id));
@@ -1458,6 +1483,22 @@ pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_error
         codec_sweep,
         dictionaries: rows,
     })
+}
+
+/// Emits one `pipeline_phase` event with the elapsed milliseconds since the sweep began.
+///
+/// Each serial stage of [`run_sweep`] reports its own completion, so a run that stops
+/// names the last phase it finished and the time each one took.
+fn sweep_phase_end(started: Instant, phase: &'static str) {
+    let elapsed_ms = u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX);
+    tracing::info!(
+        target: "pipeline_phase",
+        stage = "medium-sweep",
+        phase,
+        event = "end",
+        elapsed_ms,
+        "medium sweep phase boundary"
+    );
 }
 
 #[path = "sweep.tests.rs"]

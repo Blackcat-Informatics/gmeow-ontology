@@ -99,13 +99,17 @@ BINARYEN_VER := version_130
 BINARYEN_NUM := $(patsubst version_%,%,$(BINARYEN_VER))
 # Official version_130 x86_64-linux release asset SHA-256.
 BINARYEN_LINUX_X64_SHA256 := 0a18362361ad05465118cd8eeb72edaeec89de6894bc283576ef4e07aa3babcc
+# User-local install of the pinned release, written by `make binaryen-pinned`. Nothing here is
+# system-wide, and the wasm rules put this directory first on PATH only inside their own recipes.
+BINARYEN_DIR := $(HOME)/.local/share/gmeow/binaryen/$(BINARYEN_VER)
+BINARYEN_BIN := $(BINARYEN_DIR)/bin
 
 # Refuse to optimize with an unpinned binaryen. `command -v` alone proved only that A
 # wasm-opt exists, which is how a version mismatch reached CI as an unknown-option error
 # instead of a version error.
 define REQUIRE_WASM_OPT
-@command -v wasm-opt >/dev/null 2>&1 || { echo "ERROR: wasm-opt (binaryen) not found — it is a REQUIRED wasm build dependency; install binaryen $(BINARYEN_VER)"; exit 1; }
-@have=$$(wasm-opt --version 2>/dev/null | sed -n 's/^wasm-opt version \([0-9][0-9]*\).*/\1/p'); \
+@PATH="$(BINARYEN_BIN):$$PATH" command -v wasm-opt >/dev/null 2>&1 || { echo "ERROR: wasm-opt (binaryen) not found — it is a REQUIRED wasm build dependency; run make binaryen-pinned to install $(BINARYEN_VER) into $(BINARYEN_DIR)"; exit 1; }
+@have=$$(PATH="$(BINARYEN_BIN):$$PATH" wasm-opt --version 2>/dev/null | sed -n 's/^wasm-opt version \([0-9][0-9]*\).*/\1/p'); \
 	[ -n "$$have" ] || { echo "ERROR: cannot read 'wasm-opt --version' — refusing to optimize with an unidentified binaryen"; exit 1; }; \
 	[ "$$have" = "$(BINARYEN_NUM)" ] || { echo "ERROR: wasm-opt is binaryen $$have but the pin is $(BINARYEN_NUM) ($(BINARYEN_VER)) — wasm-opt output is part of the shipped bytes, so a different binaryen vendors different artifacts; install the pinned release"; exit 1; }
 endef
@@ -129,7 +133,7 @@ PATH="$$HOME/.cargo/bin:$$PATH" wasm-bindgen \
 	$(CARGO_TARGET_DIR)/wasm32-unknown-unknown/release/gmeow_$(subst -,_,$(1))_wasm.wasm \
 	--out-dir crates/$(1)-wasm/js/pkg --target web
 @# wasm-opt -Oz is a REQUIRED build step (roughly halves the artifact).
-wasm-opt -Oz --enable-bulk-memory --enable-bulk-memory-opt $(2) \
+PATH="$(BINARYEN_BIN):$$PATH" wasm-opt -Oz --enable-bulk-memory --enable-bulk-memory-opt $(2) \
 	-o crates/$(1)-wasm/js/pkg/gmeow_$(subst -,_,$(1))_wasm_bg.wasm \
 	   crates/$(1)-wasm/js/pkg/gmeow_$(subst -,_,$(1))_wasm_bg.wasm
 @echo "OK: gmeow-$(1)-wasm npm package built (crates/$(1)-wasm/js/, pkg/ generated)"
@@ -220,6 +224,15 @@ HEAVY_TASKS := wasm-parity console-smoke acceptance bench-soak conformance-heavy
 RUST_READY_STAMP := $(CARGO_TARGET_DIR)/.gmeow-rust-ready.stamp
 RUST_INPUTS := Makefile Cargo.toml Cargo.lock .cargo/config.toml .config/nextest.toml rust-toolchain.toml $(shell find crates -type f \( -name Cargo.toml -o -name '*.rs' -o -name build.rs \) 2>/dev/null)
 TEST_FIXTURE_TOOL := $(abspath dist/bin/gmeow-dev)
+
+binaryen-pinned: ## Fetch the pinned binaryen release into BINARYEN_DIR, verify its SHA-256 and confirm the version.
+	@test -x "$(BINARYEN_BIN)/wasm-opt" || { \
+		mkdir -p "$(BINARYEN_DIR)" && \
+		curl -fsSL -o "$(BINARYEN_DIR)/binaryen.tar.gz" "https://github.com/WebAssembly/binaryen/releases/download/$(BINARYEN_VER)/binaryen-$(BINARYEN_VER)-x86_64-linux.tar.gz" && \
+		echo "$(BINARYEN_LINUX_X64_SHA256)  $(BINARYEN_DIR)/binaryen.tar.gz" | sha256sum -c - && \
+		tar -xzf "$(BINARYEN_DIR)/binaryen.tar.gz" -C "$(BINARYEN_DIR)" --strip-components=1; } || { echo "ERROR: could not install binaryen $(BINARYEN_VER) into $(BINARYEN_DIR)"; exit 1; }
+	@PATH="$(BINARYEN_BIN):$$PATH" wasm-opt --version | grep -q 'version $(BINARYEN_NUM)' || { echo "ERROR: $(BINARYEN_BIN)/wasm-opt does not report binaryen $(BINARYEN_NUM)"; exit 1; }
+	@echo "OK: binaryen $(BINARYEN_VER) at $(BINARYEN_BIN)/wasm-opt"
 
 print-binaryen-ver: ## Print the pinned binaryen release tag (CI provisions exactly this).
 	@echo "$(BINARYEN_VER)"
@@ -1009,7 +1022,10 @@ maint-refresh-wasm-witnesses: producer-verify verify-bundle-import-test-fixture 
 	cargo run -p gmeow-docs --example refresh-vendored-asset -- all
 	$(MAKE) verify-vendored-wasm-assets
 
-maint-refresh-wasm-assets: ## Prepare all browser assets, produce and gate once, then verify every Node parity lane against that bundle.
+maint-wasm-target-check: ## Type-check every browser engine crate for wasm32 before any wasm build starts.
+	$(WASM_CARGO) check --locked --target wasm32-unknown-unknown -p gmeow-query-wasm -p gmeow-validate-wasm -p gmeow-reason-wasm -p gmeow-gmn-wasm -p gmeow-mcp-wasm -p gmeow-mcp-core-wasm
+
+maint-refresh-wasm-assets: binaryen-pinned maint-wasm-target-check ## Prepare all browser assets, produce and gate once, then verify every Node parity lane against that bundle.
 	$(MAKE) maint-prepare-wasm-assets
 	$(MAKE) check
 	@set -eu; for engine in query validate reason gmn mcp mcp-core; do \

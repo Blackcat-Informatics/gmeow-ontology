@@ -7406,7 +7406,7 @@ math:persistenceDerivedCredence
 math:computationalTopologyTheory
     skos:scopeNote "Give another field’s result its own math:MathematicalTheory individual, and use this one only as the math:roleInTheory target of a persistence result. Do not cite it as the math:externalWarrant of a result, which takes an attested basis such as a published proof."@x-gmeow-english ;
     skos:example "math:bottleneckStabilityTheorem math:roleInTheory math:computationalTopologyTheory ."@x-gmeow-english ;
-    a logic:NamedIndividual ;
+    a logic:NamedIndividual , math:MathematicalTheory ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "computational topology (persistence theory)"@x-gmeow-english ;
     skos:definition "The named, versioned theory context under which math:bottleneckStabilityTheorem holds its theorem role: the theory of persistent homology and its stability results as developed in computational topology (Edelsbrunner–Harer, Computational Topology: An Introduction, and the stability line originating with Cohen-Steiner–Edelsbrunner–Harer 2007). A theorem's status is theory-relative (math:roleInTheory), so the stability bound is stated as a theorem IN this theory, never as an unconditional global truth bit."@x-gmeow-english .

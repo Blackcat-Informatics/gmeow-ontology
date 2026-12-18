@@ -5,7 +5,7 @@ name: Term or mapping proposal
 description: Propose a new GMEOW class/property, a refined definition, or an alignment to an external vocabulary or Wikidata.
 title: "[term] "
 labels:
-  - ontology
+  - terms
 body:
   - type: markdown
     attributes:
