@@ -2073,10 +2073,11 @@ jobs:
         if: ${{ matrix.task == 'wasm-parity' }}
         run: make console-test
 
-  # Aggregator gate. Branch protection requires the "quality" context; this job
-  # keeps that single required check stable while the work runs in parallel
-  # above. `if: always()` guarantees it reports a definite success/failure
-  # (never a merge-blocking "skipped") and fails if any parallel job did not.
+  # Aggregator gate. The "quality" context is the one summary verdict of a run.
+  # `if: always()` makes it report a definite success or failure. It succeeds
+  # only when every job it needs ran and succeeded: a skipped job is reported as
+  # not run and fails the verdict, so a run that did not execute generation,
+  # reasoning, validation or the Rust suite never reports success for them.
   #
   # The classic Java/Docker oracle lane has been REMOVED (Principle 18), and the live
   # in-process `purrdf::entail` differential cross-check that once replaced it has
@@ -2133,34 +2134,39 @@ jobs:
             "ontology-validate=$ONTOLOGY_VALIDATE" \
             "ontology-generated=$ONTOLOGY_GENERATED" \
             "ontology-reason=$ONTOLOGY_REASON ontology-misc=$ONTOLOGY_MISC"
-          for r in \
-            "$PRODUCER" \
-            "$LINT" \
-            "$HELPERS" \
-            "$RUST_ARCHIVE" \
-            "$RUST" \
-            "$RUST_STATIC" \
-            "$RUST_STATIC_SOURCE" \
-            "$RUST_PREBUILD" \
-            "$HEAVY" \
-            "$MEDIUM_CONSUMER_SURFACE" \
-            "$ONTOLOGY_VALIDATE" \
-            "$ONTOLOGY_GENERATED" \
-            "$ONTOLOGY_REASON" \
-            "$ONTOLOGY_MISC"
+          not_run=""
+          failed=""
+          for pair in \
+            "producer=$PRODUCER" \
+            "lint=$LINT" \
+            "helpers=$HELPERS" \
+            "rust-archive=$RUST_ARCHIVE" \
+            "rust=$RUST" \
+            "rust-static=$RUST_STATIC" \
+            "rust-static-source=$RUST_STATIC_SOURCE" \
+            "rust-prebuild=$RUST_PREBUILD" \
+            "heavy=$HEAVY" \
+            "medium-consumer-surface=$MEDIUM_CONSUMER_SURFACE" \
+            "ontology-validate=$ONTOLOGY_VALIDATE" \
+            "ontology-generated=$ONTOLOGY_GENERATED" \
+            "ontology-reason=$ONTOLOGY_REASON" \
+            "ontology-misc=$ONTOLOGY_MISC"
           do
-            if [ "$r" != "success" ] && [ "$r" != "skipped" ]; then
-              echo "::error::a quality job did not succeed ($r)"
-              exit 1
-            fi
+            job=${pair%%=*}
+            result=${pair#*=}
+            case "$result" in
+              success) ;;
+              skipped) not_run="$not_run $job" ;;
+              *) failed="$failed $job($result)" ;;
+            esac
           done
-          # lint and helpers run on the hosted lane and must really succeed; the
-          # carrier-dependent jobs are skipped there by design.
-          for r in "$LINT" "$HELPERS"; do
-            if [ "$r" != "success" ]; then
-              echo "::error::a hosted job did not succeed ($r)"
-              exit 1
-            fi
-          done
-          echo "hosted jobs succeeded; the producer, reasoning and every" \
-            "carrier consumer are skipped here and are proved by make check on the host"
+          if [ -n "$failed" ]; then
+            echo "::error::quality jobs did not succeed:$failed"
+          fi
+          if [ -n "$not_run" ]; then
+            echo "::error::quality jobs did not run, so this run is no evidence for them:$not_run"
+          fi
+          if [ -n "$failed$not_run" ]; then
+            exit 1
+          fi
+          echo "every quality job ran and succeeded"
