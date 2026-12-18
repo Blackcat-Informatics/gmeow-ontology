@@ -405,8 +405,8 @@ jobs:
     # schedule and pull requests labelled `generation`. A pull_request run reads the
     # labels when it starts, and labelling alone starts no run, so the label applies
     # from the next push. Its resource observations are uploaded as
-    # generation-resources-*. Every other run leaves it unrun, and the quality verdict
-    # names the producer chain as not selected for the event.
+    # generation-resources-*. Every other run that selects quality leaves it unrun, and
+    # the quality verdict names the producer chain as not selected for the event.
     if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || contains(github.event.pull_request.labels.*.name, 'generation') }}
     name: generation (${{ matrix.generation }})
     needs: [producer-build]

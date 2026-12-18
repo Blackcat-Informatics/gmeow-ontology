@@ -9,7 +9,8 @@ generations on pushes to `main`, on the nightly schedule and on pull requests la
 `generation`; neither generation restores an action cache. Each independent `generation`
 job has a 240-minute whole-job budget. The
 `fixture-prefix` job has a 180-minute budget because it owns the cold 30-action
-producer-independent prefix before it can publish reusable receipts.
+producer-independent prefix before it can publish reusable receipts. On the hosted
+lane that job is disabled (`if: ${{ false }}`), so the jobs that need its receipts do not run there.
 
 | Job | Required inputs | Responsibility |
 | --- | --- | --- |

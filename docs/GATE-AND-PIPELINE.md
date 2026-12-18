@@ -161,7 +161,7 @@ that did not run or did not succeed.
   alone starts no run, so the label applies from the next push. Its resource
   observations are uploaded as `generation-resources-*` artifacts; peak resident
   memory and wall time are read from those.
-- Every other run leaves `generation` unrun. The `quality` verdict then names the
+- Every other run that selects `quality` leaves `generation` unrun. The `quality` verdict then names the
   producer chain as not selected for the event and stays red. That is the intended
   result, not a job failure, and a selected `generation` that does not run still fails
   the verdict.
@@ -840,12 +840,13 @@ flag: to run one of these deliberately, invoke it by name.
 
 **Moving a task must keep its hosted branch wired in, and that is verified.**
 `the_heavy_lane_is_wired_into_ci_and_the_aggregate` in
-`crates/gmeow-dev-cli/tests/make_gate_contract.rs` asserts four things
-mechanically: the `Makefile`'s `HEAVY_TASKS` is exactly the contract's set; the
-`heavy` recipe hard-fails when `CI` is unset or false and actually runs every
-member; `ci.yml` expands `HEAVY_TASKS` as matrix branches and invokes neither
-`make heavy` nor any member by name; and the aggregate quality gate's `needs:` list
-includes the `heavy` job. Whether a hosted branch runs is a separate fact, stated in "Hosted CI jobs".
+`crates/gmeow-dev-cli/tests/make_gate_contract.rs` checks these things mechanically:
+the `Makefile`'s `HEAVY_TASKS` is exactly the contract's set; the `heavy` recipe
+hard-fails when `CI` is unset or false and actually runs every member; `ci.yml`
+expands the `CI_HEAVY_MATRIX_TASKS` members as matrix branches, invokes `make heavy`
+nowhere, and invokes none of those members by name; the standalone medium job names
+`medium-consumer-surface`; and the aggregate quality gate's `needs:` list includes the
+`heavy` job. Whether a hosted branch runs is a separate fact, stated in "Hosted CI jobs".
 A scheduling decision that silently dropped a branch from the workflow would red
 this test.
 
