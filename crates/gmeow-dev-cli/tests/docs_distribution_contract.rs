@@ -457,14 +457,13 @@ fn ac2_ac6_docs_destinations_stay_under_dist_or_ontology_docs_never_generated() 
     // reconciliation base is exactly the kind of proxy that reds for the wrong reason.
     let source = dev_project_source();
     let literal_bases = non_table_destination_bases(&source);
-    for (base, role) in [("ontology-docs", "the Pages upload root")] {
-        assert!(
-            literal_bases.contains(base),
-            "AC2/AC6 (boundary): sync_docs must reconcile {role} as the destination base \
-             `{base}`; parsed bases were {literal_bases:?}. If that base was renamed, \
-             retarget this reader — do not delete the assertion."
-        );
-    }
+    let base = "ontology-docs";
+    assert!(
+        literal_bases.contains(base),
+        "AC2/AC6 (boundary): sync_docs must reconcile the Pages upload root as the destination \
+         base `{base}`; parsed bases were {literal_bases:?}. If that base was renamed, \
+         retarget this reader — do not delete the assertion."
+    );
     // The boundary itself, over every literal base the production source actually declares
     // (including any added since this gate was written).
     for base in &literal_bases {
