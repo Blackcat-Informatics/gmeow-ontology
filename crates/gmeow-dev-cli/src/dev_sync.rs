@@ -382,6 +382,19 @@ pub fn sync(
     if verbose {
         reporter.stage_end("sync:source-paths", path_check_started.elapsed());
     }
+    // The committed dictionary winner table is checked against the source tree before
+    // anything builds: a table measured under another PurRDF resolution would otherwise
+    // fail only when `stage-medium-dictionaries` runs, after every stage before it.
+    let table_check_started = Instant::now();
+    if verbose {
+        reporter.stage_start("sync:committed-winner-table");
+    }
+    if let Err(e) = gmeow_pipeline::medium::sweep::check_committed_table(&root) {
+        return fail(format!("committed dictionary winner table: {e}"));
+    }
+    if verbose {
+        reporter.stage_end("sync:committed-winner-table", table_check_started.elapsed());
+    }
     let language = lang
         .map(str::to_owned)
         .or_else(|| std::env::var("GMEOW_LANG").ok())

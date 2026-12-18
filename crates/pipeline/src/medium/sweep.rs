@@ -408,6 +408,21 @@ pub fn load(root: &Path) -> Result<MediumBaseline, gmeow_errors::Diag> {
     Ok(baseline)
 }
 
+/// Run every check on the committed winner table that the source tree alone decides.
+///
+/// The table must be readable and well formed, carry the trainer/codec identity of the
+/// current PurRDF resolution, and record a dictionary that pays for itself on every row.
+/// None of these reads a built product, so `gmeow-dev sync` runs them before any stage
+/// builds; a stale table then fails in seconds instead of after the stages that precede
+/// `stage-medium-dictionaries`. That stage still runs the same checks, together with the
+/// bijection against the declared registry, which needs the built carrier.
+///
+/// # Errors
+/// Every error of [`load`] and of [`check_dictionaries_pay_for_themselves`].
+pub fn check_committed_table(root: &Path) -> Result<(), gmeow_errors::Diag> {
+    check_dictionaries_pay_for_themselves(&load(root)?)
+}
+
 /// Every declared dictionary the sweep is required to measure: ALL of them.
 ///
 /// There is no exemption. Every declared dictionary reaches its consumer as SHIPPED
