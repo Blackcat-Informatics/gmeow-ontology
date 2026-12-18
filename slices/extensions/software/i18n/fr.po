@@ -1766,3 +1766,395 @@ msgstr "La tranche « software » de l’ontologie GMEOW (niveau extension) : Mo
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/software|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The GMEOW Software Module — classes, properties, and individuals of the GMEOW super-vocabulary."
 msgstr "Module GMEOW Logiciel — classes, propriétés et individus du super-vocabulaire GMEOW."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TreePin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tree pin"
+msgstr "épingle d'arbre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TreePin|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The content-addressed identity of one published tree that a hosted application binding serves. It carries a gmeow:contentDigest of the tree root and, where the tree has a native identity such as a GTS asset root, a files root or a Git tree, that identity as a gmeow:versionFingerprint."
+msgstr "L'identité adressée par contenu d'un arbre publié que sert une liaison d'application hébergée. Elle porte un gmeow:contentDigest de la racine de l'arbre et, lorsque l'arbre possède une identité native (racine d'actifs GTS, racine de fichiers ou arbre Git), cette identité comme gmeow:versionFingerprint."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TreePin|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to fix exactly which bytes a hosted application binding serves, so that serving a different tree is a visible change of pin."
+msgstr "À utiliser pour fixer précisément les octets qu'une liaison d'application hébergée sert, de sorte que servir un autre arbre soit un changement visible d'épingle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TreePin|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the release event (gmeow:Release) and for the published tree as a rendering (gmeow:Manifestation); it names the identity of the tree, not the tree."
+msgstr "À éviter pour l'événement de publication (gmeow:Release) et pour l'arbre publié comme rendu (gmeow:Manifestation) ; elle nomme l'identité de l'arbre, non l'arbre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TreePin|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one pin per published tree, give it a gmeow:contentDigest and, where known, a gmeow:versionFingerprint, and attach it to the binding with gmeow:hostedPin."
+msgstr "Créer une épingle par arbre publié, lui donner un gmeow:contentDigest et, si connu, un gmeow:versionFingerprint, puis la rattacher à la liaison avec gmeow:hostedPin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TreePin|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A pin identifies a tree by digest and holds no credential, signing key or certificate."
+msgstr "Une épingle identifie un arbre par son condensat et ne contient ni identifiant secret, ni clé de signature, ni certificat."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TreePin|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pin a gmeow:TreePin ; gmeow:contentDigest \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"^^gmeow:sha256Digest ."
+msgstr "ex:pin a gmeow:TreePin ; gmeow:contentDigest \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"^^gmeow:sha256Digest ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NativeProtocolService|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "native protocol service"
+msgstr "service à protocole natif"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NativeProtocolService|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A service that speaks a native protocol to its clients and is not run by a browser. It is disjoint from a browser application, so a binding states which kind of application it hosts."
+msgstr "Un service qui parle un protocole natif à ses clients et qu'un navigateur n'exécute pas. Il est disjoint d'une application de navigateur, de sorte qu'une liaison indique le type d'application qu'elle héberge."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NativeProtocolService|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a hosted service that clients reach over a native protocol, such as a replication or synchronization endpoint."
+msgstr "À utiliser pour un service hébergé que les clients joignent par un protocole natif, tel qu'un point de réplication ou de synchronisation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NativeProtocolService|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a web application that a browser runs (use gmeow:BrowserApplication) and for the operation descriptor that lists its operations (use gmeow:OperationDescriptor)."
+msgstr "À éviter pour une application web qu'un navigateur exécute (utiliser gmeow:BrowserApplication) et pour le descripteur d'opérations qui liste ses opérations (utiliser gmeow:OperationDescriptor)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NativeProtocolService|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the service gmeow:NativeProtocolService and attach it to a hosted application binding with gmeow:bindsApplication."
+msgstr "Typer le service gmeow:NativeProtocolService et le rattacher à une liaison d'application hébergée avec gmeow:bindsApplication."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NativeProtocolService|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class names a kind of service. Whether any client may call it is a separate decision that this vocabulary does not record."
+msgstr "La classe nomme un type de service. Qu'un client puisse l'appeler relève d'une décision distincte que ce vocabulaire n'enregistre pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NativeProtocolService|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:sync a gmeow:NativeProtocolService ."
+msgstr "ex:sync a gmeow:NativeProtocolService ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationDescriptor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operation descriptor"
+msgstr "descripteur d'opération"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationDescriptor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A machine-readable description of one operation that a client can ask a host to perform. It is distinct from a browser asset and from the service that performs the operation."
+msgstr "Une description lisible par machine d'une opération qu'un client peut demander à un hôte d'exécuter. Elle se distingue d'un actif de navigateur et du service qui exécute l'opération."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationDescriptor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name an operation in a capability request so that the request is stated independently of any grant."
+msgstr "À utiliser pour nommer une opération dans une demande de capacité, afin que la demande soit énoncée indépendamment de toute autorisation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationDescriptor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a browser asset (a gmeow:WebPage or other gmeow:Manifestation), for a native service (gmeow:NativeProtocolService) and for a granted permission (gmeow:Permission)."
+msgstr "À éviter pour un actif de navigateur (gmeow:WebPage ou autre gmeow:Manifestation), pour un service natif (gmeow:NativeProtocolService) et pour une permission accordée (gmeow:Permission)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationDescriptor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one descriptor per operation, give it a label, and reference it from gmeow:requestedOperation on a gmeow:CapabilityRequest."
+msgstr "Créer un descripteur par opération, lui donner une étiquette et le référencer par gmeow:requestedOperation depuis une gmeow:CapabilityRequest."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationDescriptor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A descriptor says what an operation is. It does not say who may perform it, on what, or until when."
+msgstr "Un descripteur dit ce qu'est une opération. Il ne dit ni qui peut l'exécuter, ni sur quoi, ni jusqu'à quand."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationDescriptor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:readFile a gmeow:OperationDescriptor ; rdfs:label \"read file\"@x-gmeow-english ."
+msgstr "ex:readFile a gmeow:OperationDescriptor ; rdfs:label \"read file\"@x-gmeow-english ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedRelease|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "selected release"
+msgstr "version sélectionnée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedRelease|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a hosted application binding to the release it selects. Several bindings may select one release, each for an independent application or static website."
+msgstr "Relie une liaison d'application hébergée à la version qu'elle sélectionne. Plusieurs liaisons peuvent sélectionner une même version, chacune pour une application indépendante ou un site statique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedRelease|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state which release a binding hosts."
+msgstr "À utiliser pour indiquer quelle version une liaison héberge."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedRelease|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the published tree (use gmeow:bindsRelease) and for the project a release belongs to (use gmeow:releaseOf)."
+msgstr "À éviter pour l'arbre publié (utiliser gmeow:bindsRelease) et pour le projet auquel appartient une version (utiliser gmeow:releaseOf)."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedRelease|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:selectedRelease per binding; give two bindings the same release when one release serves two applications."
+msgstr "Affirmer un gmeow:selectedRelease par liaison ; donner la même version à deux liaisons lorsqu'une version sert deux applications."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedRelease|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Selecting a release is a declaration and confers no authority."
+msgstr "Sélectionner une version est une déclaration et ne confère aucune autorité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedRelease|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:binding gmeow:selectedRelease ex:release ."
+msgstr "ex:binding gmeow:selectedRelease ex:release ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostedPin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hosted pin"
+msgstr "épingle hébergée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostedPin|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a hosted application binding to the pin that identifies the exact tree it serves."
+msgstr "Relie une liaison d'application hébergée à l'épingle qui identifie l'arbre exact qu'elle sert."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostedPin|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the tree a binding serves by its content identity."
+msgstr "À utiliser pour épingler l'arbre qu'une liaison sert par son identité de contenu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostedPin|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to name the tree as a rendering (use gmeow:bindsRelease) or to record a grant."
+msgstr "À éviter pour nommer l'arbre comme rendu (utiliser gmeow:bindsRelease) ou pour enregistrer une autorisation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostedPin|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give every binding a pin; the missing-pin constraint reports a binding without one. A rebinding to another tree states a different pin on a new binding."
+msgstr "Donner une épingle à chaque liaison ; la contrainte d'épingle manquante signale une liaison qui n'en a pas. Un nouveau rattachement à un autre arbre énonce une épingle différente sur une nouvelle liaison."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostedPin|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The pin is content identity only. It holds no certificate, key or secret."
+msgstr "L'épingle n'est qu'une identité de contenu. Elle ne contient ni certificat, ni clé, ni secret."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostedPin|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:binding gmeow:hostedPin ex:pin ."
+msgstr "ex:binding gmeow:hostedPin ex:pin ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalMount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logical mount"
+msgstr "point de montage logique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalMount|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The absolute path prefix, beneath the logical origin, at which a hosted application binding is mounted. Two current bindings on one origin do not share a mount."
+msgstr "Le préfixe de chemin absolu, sous l'origine logique, auquel une liaison d'application hébergée est montée. Deux liaisons courantes sur une même origine ne partagent pas de point de montage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalMount|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state where beneath its origin a binding is served, so that several applications share one origin without colliding."
+msgstr "À utiliser pour indiquer où, sous son origine, une liaison est servie, afin que plusieurs applications partagent une origine sans collision."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalMount|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a filesystem path of the published tree and for a full URL; the origin is gmeow:logicalOrigin."
+msgstr "À éviter pour un chemin de système de fichiers de l'arbre publié et pour une URL complète ; l'origine est gmeow:logicalOrigin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalMount|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Write the mount as an absolute path ending in a slash, for example /editor/, or / for a binding that owns the whole origin."
+msgstr "Écrire le point de montage comme un chemin absolu terminé par une barre oblique, par exemple /editor/, ou / pour une liaison qui possède toute l'origine."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalMount|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The mount is a logical address in the host's namespace. It names no network address."
+msgstr "Le point de montage est une adresse logique dans l'espace de noms de l'hôte. Il ne nomme aucune adresse réseau."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalMount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:binding gmeow:logicalMount \"/editor/\" ."
+msgstr "ex:binding gmeow:logicalMount \"/editor/\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/clientMetadataUrl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "client metadata URL"
+msgstr "URL des métadonnées du client"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/clientMetadataUrl|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The explicit URL of the client metadata document that identifies the client a hosted application binding presents. Two applications that share a host have distinct client identities."
+msgstr "L'URL explicite du document de métadonnées du client qui identifie le client que présente une liaison d'application hébergée. Deux applications qui partagent un hôte ont des identités de client distinctes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/clientMetadataUrl|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to give a browser application its own client identity, so that approving one client never approves another."
+msgstr "À utiliser pour donner à une application de navigateur sa propre identité de client, afin que l'approbation d'un client n'approuve jamais un autre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/clientMetadataUrl|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for an authorization decision and for a credential; it locates a public description of the client."
+msgstr "À éviter pour une décision d'autorisation et pour un identifiant secret ; elle localise une description publique du client."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/clientMetadataUrl|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the URL of the application's own client metadata document; do not reuse one URL for two applications."
+msgstr "Affirmer l'URL du document de métadonnées propre à l'application ; ne pas réutiliser une même URL pour deux applications."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/clientMetadataUrl|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The URL identifies a client. Whether that client holds any authority is decided elsewhere."
+msgstr "L'URL identifie un client. La question de savoir si ce client détient une autorité se décide ailleurs."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/clientMetadataUrl|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:binding gmeow:clientMetadataUrl \"https://apps.example.org/editor/client-metadata.json\"^^xsd:anyURI ."
+msgstr "ex:binding gmeow:clientMetadataUrl \"https://apps.example.org/editor/client-metadata.json\"^^xsd:anyURI ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsApplication|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binds application"
+msgstr "lie l'application"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsApplication|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a hosted application binding to the application it hosts: a gmeow:BrowserApplication or a gmeow:NativeProtocolService. A binding with no application hosts a static website."
+msgstr "Relie une liaison d'application hébergée à l'application qu'elle héberge : une gmeow:BrowserApplication ou un gmeow:NativeProtocolService. Une liaison sans application héberge un site web statique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsApplication|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to say which application a binding runs, so that one release can host several independent applications."
+msgstr "À utiliser pour dire quelle application une liaison exécute, afin qu'une version puisse héberger plusieurs applications indépendantes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsApplication|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a static website, which is hosted by a binding with no application, and for the release."
+msgstr "À éviter pour un site statique, qui est hébergé par une liaison sans application, et pour la version."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsApplication|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert it once per binding, and omit it entirely for a static-only binding that requests no capability."
+msgstr "L'affirmer une fois par liaison, et l'omettre entièrement pour une liaison purement statique qui ne demande aucune capacité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsApplication|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Hosting an application is a declaration and confers no authority on it."
+msgstr "Héberger une application est une déclaration et ne lui confère aucune autorité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsApplication|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:editorBinding gmeow:bindsApplication ex:editorApp ."
+msgstr "ex:editorBinding gmeow:bindsApplication ex:editorApp ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedesBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "supersedes binding"
+msgstr "remplace la liaison"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedesBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a hosted application binding to an earlier binding that it replaces at the same address. The current binding at an address is the one that no other binding supersedes. The replaced binding stays on record."
+msgstr "Relie une liaison d'application hébergée à une liaison antérieure qu'elle remplace à la même adresse. La liaison courante à une adresse est celle qu'aucune autre liaison ne remplace. La liaison remplacée reste consignée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedesBinding|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to rebind an address to another tree, including an older one, without editing the earlier binding."
+msgstr "À utiliser pour rattacher une adresse à un autre arbre, y compris plus ancien, sans modifier la liaison précédente."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedesBinding|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to retire an authority decision; grants and revocations are separate records that a rebinding leaves untouched."
+msgstr "À éviter pour retirer une décision d'autorité ; les autorisations et révocations sont des enregistrements distincts qu'un nouveau rattachement laisse intacts."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedesBinding|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the new binding with its own pin and the same origin and mount, then link it to the binding it replaces."
+msgstr "Énoncer la nouvelle liaison avec sa propre épingle et les mêmes origine et point de montage, puis la lier à la liaison qu'elle remplace."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedesBinding|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Superseding changes which binding is current and changes nothing else on record."
+msgstr "Remplacer change la liaison courante et ne modifie rien d'autre dans l'enregistrement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedesBinding|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rollback gmeow:supersedesBinding ex:editorBinding ."
+msgstr "ex:rollback gmeow:supersedesBinding ex:editorBinding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "requested operation"
+msgstr "opération demandée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedOperation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a capability request to the operation it asks to perform. The operation is stated independently of the resource, the audience and any grant."
+msgstr "Relie une demande de capacité à l'opération qu'elle demande d'exécuter. L'opération est énoncée indépendamment de la ressource, de l'audience et de toute autorisation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedOperation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the operation of one capability request."
+msgstr "À utiliser pour nommer l'opération d'une demande de capacité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedOperation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to record a permitted action; a permission is a gmeow:Permission decided by an operator."
+msgstr "À éviter pour enregistrer une action permise ; une permission est une gmeow:Permission décidée par un opérateur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedOperation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each capability request one operation and one resource; use several requests for several operations."
+msgstr "Donner à chaque demande de capacité une opération et une ressource ; utiliser plusieurs demandes pour plusieurs opérations."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedOperation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property states an ask. It never states an effective grant."
+msgstr "La propriété énonce une demande. Elle n'énonce jamais une autorisation effective."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedOperation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:request gmeow:requestedOperation ex:readFile ."
+msgstr "ex:request gmeow:requestedOperation ex:readFile ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedResource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "requested resource"
+msgstr "ressource demandée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedResource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a capability request to the resource on which the operation is asked, such as an archive or a file root."
+msgstr "Relie une demande de capacité à la ressource sur laquelle l'opération est demandée, comme une archive ou une racine de fichiers."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedResource|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state what a request is about, separately from the operation and the audience."
+msgstr "À utiliser pour indiquer l'objet d'une demande, séparément de l'opération et de l'audience."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedResource|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the application that asks; that is the binding that carries the request."
+msgstr "À éviter pour l'application qui demande ; c'est la liaison qui porte la demande."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedResource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point it at the archive, file root or other resource named by the request."
+msgstr "La faire pointer vers l'archive, la racine de fichiers ou toute autre ressource nommée par la demande."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedResource|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Naming a resource in a request gives no access to it."
+msgstr "Nommer une ressource dans une demande n'en donne pas l'accès."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedResource|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:request gmeow:requestedResource ex:archive ."
+msgstr "ex:request gmeow:requestedResource ex:archive ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hosted mount conflict constraint"
+msgstr "contrainte de conflit de montage hébergé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Two hosted application bindings that name the same logical origin and the same logical mount are the same binding or one supersedes the other. Otherwise two applications would answer one address."
+msgstr "Deux liaisons d'application hébergées qui nomment la même origine logique et le même point de montage logique sont la même liaison ou l'une remplace l'autre. Sinon deux applications répondraient à une même adresse."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to refuse a release manifest in which two current bindings claim one origin and mount."
+msgstr "À utiliser pour refuser un manifeste de version dans lequel deux liaisons courantes revendiquent une même origine et un même point de montage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating it as a check of network reachability or of what a host actually serves; it reads only the declared bindings."
+msgstr "À éviter de la traiter comme une vérification d'accessibilité réseau ou de ce qu'un hôte sert réellement ; elle ne lit que les liaisons déclarées."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each application its own mount beneath a shared origin, or link a replacing binding to the replaced one with gmeow:supersedesBinding."
+msgstr "Donner à chaque application son propre point de montage sous une origine partagée, ou lier une liaison de remplacement à la liaison remplacée avec gmeow:supersedesBinding."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint compares mounts by exact value. It does not normalize paths or compare prefixes."
+msgstr "La contrainte compare les points de montage par valeur exacte. Elle ne normalise pas les chemins et ne compare pas les préfixes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "The source record is governed by gmeow:HostedMountConflictConstraint."
+msgstr "The source record is governed by gmeow:HostedMountConflictConstraint."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hosted binding pin constraint"
+msgstr "contrainte d'épingle de liaison hébergée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every hosted application binding names a pin that carries a content digest, so that the bytes it serves are identified. A binding without a pin, or with a pin that has no digest, is refused."
+msgstr "Chaque liaison d'application hébergée nomme une épingle qui porte un condensat de contenu, de sorte que les octets servis soient identifiés. Une liaison sans épingle, ou dont l'épingle n'a pas de condensat, est refusée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to refuse a binding that does not say which tree it serves."
+msgstr "À utiliser pour refuser une liaison qui n'indique pas quel arbre elle sert."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating it as a check that the digest matches the bytes on disk; it reads the declared pin only."
+msgstr "À éviter de la traiter comme une vérification que le condensat correspond aux octets sur disque ; elle ne lit que l'épingle déclarée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach a gmeow:TreePin with a gmeow:contentDigest to every binding by gmeow:hostedPin."
+msgstr "Rattacher à chaque liaison, par gmeow:hostedPin, une gmeow:TreePin dotée d'un gmeow:contentDigest."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to every resource that has a logical origin, so it covers static-only bindings as well."
+msgstr "La contrainte s'applique à toute ressource ayant une origine logique, donc aussi aux liaisons purement statiques."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "The source record is governed by gmeow:HostedBindingPinConstraint."
+msgstr "The source record is governed by gmeow:HostedBindingPinConstraint."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hosted entry point ambiguity constraint"
+msgstr "contrainte d'ambiguïté du point d'entrée hébergé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A hosted application binding names at most one entry point. Two different entry pages make the page at which the application opens ambiguous."
+msgstr "Une liaison d'application hébergée nomme au plus un point d'entrée. Deux pages d'entrée différentes rendent ambiguë la page à laquelle l'application s'ouvre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to refuse a binding whose opening page cannot be determined from the declaration."
+msgstr "À utiliser pour refuser une liaison dont la page d'ouverture ne peut être déterminée à partir de la déclaration."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a binding with no entry point, such as a native service; the constraint bounds the count above and requires none."
+msgstr "À éviter pour une liaison sans point d'entrée, comme un service natif ; la contrainte borne le nombre par le haut et n'en exige aucun."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name one gmeow:entryPoint per binding; to change the entry page, state a new binding that supersedes the old one."
+msgstr "Nommer un gmeow:entryPoint par liaison ; pour changer la page d'entrée, énoncer une nouvelle liaison qui remplace l'ancienne."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint compares entry points by identity of the page resource."
+msgstr "La contrainte compare les points d'entrée par l'identité de la ressource page."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "The source record is governed by gmeow:HostedEntryPointAmbiguityConstraint."
+msgstr "The source record is governed by gmeow:HostedEntryPointAmbiguityConstraint."

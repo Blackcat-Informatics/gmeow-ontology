@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Counter-example: two bindings claim one origin and one mount, and neither
+# supersedes the other.
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/software/hosting/counter/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+ex:first a gmeow:HostedApplicationBinding ;
+    gmeow:hostedPin ex:pinOne ;
+    gmeow:logicalOrigin "https://archive.example.org/"^^xsd:anyURI ;
+    gmeow:logicalMount "/app/" .
+
+ex:second a gmeow:HostedApplicationBinding ;
+    gmeow:hostedPin ex:pinTwo ;
+    gmeow:logicalOrigin "https://archive.example.org/"^^xsd:anyURI ;
+    gmeow:logicalMount "/app/" .
+
+ex:pinOne a gmeow:TreePin ; gmeow:contentDigest "1111111111111111111111111111111111111111111111111111111111111111"^^gmeow:sha256Digest .
+ex:pinTwo a gmeow:TreePin ; gmeow:contentDigest "2222222222222222222222222222222222222222222222222222222222222222"^^gmeow:sha256Digest .
