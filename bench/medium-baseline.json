@@ -258,7 +258,7 @@
     "mandated_codec": "zstd-rsyncable",
     "mandated_level": 12,
     "corpus_frame_count": 23,
-    "corpus_bytes": 4279269554,
+    "corpus_bytes": 4289470080,
     "excluded_reps": [
       "docs-book",
       "docs-print",
@@ -269,42 +269,42 @@
       {
         "codec": "zstd",
         "level": 3,
-        "bytes": 177430641
+        "bytes": 178400964
       },
       {
         "codec": "zstd",
         "level": 9,
-        "bytes": 154578706
+        "bytes": 155348015
       },
       {
         "codec": "zstd",
         "level": 12,
-        "bytes": 153410650
+        "bytes": 154171705
       },
       {
         "codec": "zstd",
         "level": 19,
-        "bytes": 130916725
+        "bytes": 131458703
       },
       {
         "codec": "zstd-rsyncable",
         "level": 3,
-        "bytes": 547920618
+        "bytes": 549432597
       },
       {
         "codec": "zstd-rsyncable",
         "level": 9,
-        "bytes": 509208473
+        "bytes": 510644706
       },
       {
         "codec": "zstd-rsyncable",
         "level": 12,
-        "bytes": 510820626
+        "bytes": 512219191
       },
       {
         "codec": "zstd-rsyncable",
         "level": 19,
-        "bytes": 479517384
+        "bytes": 480949489
       }
     ],
     "mandated_is_argmin": false
@@ -318,87 +318,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 262144,
       "declared_is_argmin": true,
-      "bytes_on_disk": 349838388,
-      "bytes_on_disk_baseline": 387228103,
+      "bytes_on_disk": 350268332,
+      "bytes_on_disk_baseline": 388021768,
       "dictionary_in_band_bytes": 262144,
-      "two_part_code_bytes": 350100532,
-      "dictionary_gain_fraction": "0.095880",
+      "two_part_code_bytes": 350530476,
+      "dictionary_gain_fraction": "0.096622",
       "corpus_sample_count": 1056,
       "held_out_sample_count": 18,
-      "corpus_digest": "blake3:e7093871170b440076340b50738df19d2c5a94c4364ebdeb9b0aefb80738189c",
+      "corpus_digest": "blake3:4aa56682438b2257ece381726cd2288a46a1d1ce59add5310a78ff8338d7d839",
       "evaluated_frame_count": 7,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 377842450
+          "two_part_code_bytes": 378037398
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 366348352
+          "two_part_code_bytes": 367432604
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 354132110
+          "two_part_code_bytes": 354125944
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 350100532
+          "two_part_code_bytes": 350530476
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 384351093
+          "two_part_code_bytes": 385143351
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 381826112
+          "two_part_code_bytes": 382580211
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 374995488
+          "two_part_code_bytes": 375809695
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 373753902
+          "two_part_code_bytes": 374544539
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 387736444
+          "two_part_code_bytes": 388510112
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 389047289
+          "two_part_code_bytes": 389848504
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 389822558
+          "two_part_code_bytes": 390617884
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 375615799
+          "two_part_code_bytes": 376474378
         }
       ]
     },
@@ -410,87 +410,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 262144,
       "declared_is_argmin": true,
-      "bytes_on_disk": 16164245,
-      "bytes_on_disk_baseline": 20096345,
+      "bytes_on_disk": 16389245,
+      "bytes_on_disk_baseline": 20376563,
       "dictionary_in_band_bytes": 262144,
-      "two_part_code_bytes": 16426389,
-      "dictionary_gain_fraction": "0.182618",
+      "two_part_code_bytes": 16651389,
+      "dictionary_gain_fraction": "0.182817",
       "corpus_sample_count": 267,
       "held_out_sample_count": 7,
-      "corpus_digest": "blake3:1726e7619aa17256157b422b659d299f4191d8141d34b1821490231121c7d87b",
+      "corpus_digest": "blake3:630cd371c53aead10b5379de46d654bfb3643a89dc2b9400e660a04a61f84212",
       "evaluated_frame_count": 3,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 19212440
+          "two_part_code_bytes": 19482982
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 18032363
+          "two_part_code_bytes": 18309272
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 16706013
+          "two_part_code_bytes": 16941242
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 16426389
+          "two_part_code_bytes": 16651389
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 20009450
+          "two_part_code_bytes": 20307802
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 19972792
+          "two_part_code_bytes": 20257220
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 19844734
+          "two_part_code_bytes": 20147721
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 19420678
+          "two_part_code_bytes": 19180691
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 20084317
+          "two_part_code_bytes": 20364406
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 20081134
+          "two_part_code_bytes": 20360810
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 20077748
+          "two_part_code_bytes": 20356923
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 20061336
+          "two_part_code_bytes": 20337280
         }
       ]
     },
@@ -502,87 +502,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 65536,
       "declared_is_argmin": true,
-      "bytes_on_disk": 6082738,
-      "bytes_on_disk_baseline": 7075971,
+      "bytes_on_disk": 6132802,
+      "bytes_on_disk_baseline": 7135590,
       "dictionary_in_band_bytes": 65536,
-      "two_part_code_bytes": 6148274,
-      "dictionary_gain_fraction": "0.131105",
+      "two_part_code_bytes": 6198338,
+      "dictionary_gain_fraction": "0.131349",
       "corpus_sample_count": 178,
       "held_out_sample_count": 1,
-      "corpus_digest": "blake3:ac0e5ffba4520f8f47937a52a4111de693c1418c16f02079efeb2d577eea3ed2",
+      "corpus_digest": "blake3:8f62769ab81e9202c20e5e1c376d8b7122a650fcb8e3cf3b22502ac896990ffc",
       "evaluated_frame_count": 6,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 6723743
+          "two_part_code_bytes": 6787195
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 6437041
+          "two_part_code_bytes": 6497978
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 6148274
+          "two_part_code_bytes": 6198338
         },
         {
           "strategy": "trained",
           "target_length": 262144,
-          "dictionary_bytes": 262140,
-          "two_part_code_bytes": 6181456
+          "dictionary_bytes": 262144,
+          "two_part_code_bytes": 6236127
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 6998157
+          "two_part_code_bytes": 7057255
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 6873665
+          "two_part_code_bytes": 6931450
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 6710056
+          "two_part_code_bytes": 6767107
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 6816428
+          "two_part_code_bytes": 6872969
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 7076357
+          "two_part_code_bytes": 7135782
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 7091825
+          "two_part_code_bytes": 7151194
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 7142595
+          "two_part_code_bytes": 7201745
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 7242368
+          "two_part_code_bytes": 7300606
         }
       ]
     },
@@ -594,87 +594,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 4096,
       "declared_is_argmin": true,
-      "bytes_on_disk": 392047,
-      "bytes_on_disk_baseline": 421772,
+      "bytes_on_disk": 394286,
+      "bytes_on_disk_baseline": 421734,
       "dictionary_in_band_bytes": 4096,
-      "two_part_code_bytes": 396143,
-      "dictionary_gain_fraction": "0.060765",
+      "two_part_code_bytes": 398382,
+      "dictionary_gain_fraction": "0.055371",
       "corpus_sample_count": 1,
       "held_out_sample_count": 0,
-      "corpus_digest": "blake3:aa323025c8c8681e23ef431d6bbfb2cd4e530cc0fc7b4617e989dad498b53f78",
+      "corpus_digest": "blake3:c98edf6c685e3cdffa447b8b290ab9724d9b991cf681285dd10062b52d708d71",
       "evaluated_frame_count": 512,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 396143
+          "two_part_code_bytes": 398382
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 404101
+          "two_part_code_bytes": 404113
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 446140
+          "two_part_code_bytes": 443377
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 643732
+          "two_part_code_bytes": 643692
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 407388
+          "two_part_code_bytes": 407452
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 419738
+          "two_part_code_bytes": 419755
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 468841
+          "two_part_code_bytes": 469002
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 664701
+          "two_part_code_bytes": 664833
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 434790
+          "two_part_code_bytes": 434838
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 448294
+          "two_part_code_bytes": 448203
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 499343
+          "two_part_code_bytes": 499171
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 676504
+          "two_part_code_bytes": 676573
         }
       ]
     },
@@ -686,87 +686,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 4096,
       "declared_is_argmin": true,
-      "bytes_on_disk": 392379,
-      "bytes_on_disk_baseline": 421661,
+      "bytes_on_disk": 394216,
+      "bytes_on_disk_baseline": 421823,
       "dictionary_in_band_bytes": 4096,
-      "two_part_code_bytes": 396475,
-      "dictionary_gain_fraction": "0.059730",
+      "two_part_code_bytes": 398312,
+      "dictionary_gain_fraction": "0.055737",
       "corpus_sample_count": 3,
       "held_out_sample_count": 0,
-      "corpus_digest": "blake3:33628ac379138b697240b5cb104b6fbf4e3320cd369389b9581afe69355708d2",
+      "corpus_digest": "blake3:35129b6fb5f2023577521072c862bfe1d7f63f6410167f0edcc2044bc27e195b",
       "evaluated_frame_count": 512,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 396475
+          "two_part_code_bytes": 398312
         },
         {
           "strategy": "trained",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 401438
+          "two_part_code_bytes": 399339
         },
         {
           "strategy": "trained",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 447402
+          "two_part_code_bytes": 444077
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 634550
+          "two_part_code_bytes": 637774
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 407358
+          "two_part_code_bytes": 407463
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 419634
+          "two_part_code_bytes": 419699
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 468816
+          "two_part_code_bytes": 468901
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 664765
+          "two_part_code_bytes": 664786
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 434814
+          "two_part_code_bytes": 434747
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 448384
+          "two_part_code_bytes": 448231
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 499373
+          "two_part_code_bytes": 499138
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 676588
+          "two_part_code_bytes": 676455
         }
       ]
     },
@@ -778,87 +778,87 @@
       "winning_strategy": "trained",
       "winning_target_length": 4096,
       "declared_is_argmin": true,
-      "bytes_on_disk": 93458929,
-      "bytes_on_disk_baseline": 96397993,
-      "dictionary_in_band_bytes": 4095,
-      "two_part_code_bytes": 93463024,
-      "dictionary_gain_fraction": "0.030446",
+      "bytes_on_disk": 93713191,
+      "bytes_on_disk_baseline": 96663056,
+      "dictionary_in_band_bytes": 4094,
+      "two_part_code_bytes": 93717285,
+      "dictionary_gain_fraction": "0.030475",
       "corpus_sample_count": 3,
       "held_out_sample_count": 0,
-      "corpus_digest": "blake3:5df375415d3aee5190095c2c855c3049c23b2ab35790ece12f21d098809b5067",
+      "corpus_digest": "blake3:116ff4f460444bc91b8570999b2e98200027900ac1d4a83fd7fb527b51daf3de",
       "evaluated_frame_count": 5,
       "grid": [
         {
           "strategy": "trained",
           "target_length": 4096,
-          "dictionary_bytes": 4095,
-          "two_part_code_bytes": 93463024
+          "dictionary_bytes": 4094,
+          "two_part_code_bytes": 93717285
         },
         {
           "strategy": "trained",
           "target_length": 16384,
-          "dictionary_bytes": 16383,
-          "two_part_code_bytes": 93772344
+          "dictionary_bytes": 16382,
+          "two_part_code_bytes": 94101857
         },
         {
           "strategy": "trained",
           "target_length": 65536,
-          "dictionary_bytes": 65535,
-          "two_part_code_bytes": 94117857
+          "dictionary_bytes": 65536,
+          "two_part_code_bytes": 94467597
         },
         {
           "strategy": "trained",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 94740040
+          "two_part_code_bytes": 94958191
         },
         {
           "strategy": "raw-content",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 94743818
+          "two_part_code_bytes": 95018248
         },
         {
           "strategy": "raw-content",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 94841639
+          "two_part_code_bytes": 95108758
         },
         {
           "strategy": "raw-content",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 95179322
+          "two_part_code_bytes": 95458809
         },
         {
           "strategy": "raw-content",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 96484909
+          "two_part_code_bytes": 96772297
         },
         {
           "strategy": "term-table",
           "target_length": 4096,
           "dictionary_bytes": 4096,
-          "two_part_code_bytes": 97130710
+          "two_part_code_bytes": 97402820
         },
         {
           "strategy": "term-table",
           "target_length": 16384,
           "dictionary_bytes": 16384,
-          "two_part_code_bytes": 98384563
+          "two_part_code_bytes": 98674185
         },
         {
           "strategy": "term-table",
           "target_length": 65536,
           "dictionary_bytes": 65536,
-          "two_part_code_bytes": 99008807
+          "two_part_code_bytes": 99295241
         },
         {
           "strategy": "term-table",
           "target_length": 262144,
           "dictionary_bytes": 262144,
-          "two_part_code_bytes": 98147168
+          "two_part_code_bytes": 98427415
         }
       ]
     }
