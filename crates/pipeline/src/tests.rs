@@ -1821,10 +1821,13 @@ impl Stage for FileReadingStage {
     fn run(&self, _input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
         self.runs.fetch_add(1, Ordering::SeqCst);
         let bytes = std::fs::read(&self.file)?;
-        Ok(StageOutput::new(StageProduct::new(
+        // A committed artifact makes the leaf an exit, not a dead product.
+        let artifacts =
+            std::collections::BTreeMap::from([("generated/file-leaf.txt".to_owned(), bytes)]);
+        Ok(StageOutput::new(StageProduct::from_artifacts(
             "file-leaf",
-            crate::cache::content_digest(&[&bytes]),
-        )))
+            artifacts,
+        )?))
     }
 }
 
@@ -3640,4 +3643,118 @@ fn releasing_carriers_changes_no_byte_the_run_produces() {
             "{id}: every committed artifact byte survives the release"
         );
     }
+}
+
+/// A declared dataset read that the consumer never makes fails the run, and the message
+/// names the consumer, the producer and the declaration to remove.
+#[test]
+fn a_declared_input_that_a_stage_ignores_fails_the_run() {
+    let mut s = diamond();
+    let a = s
+        .stages
+        .iter_mut()
+        .find(|stage| stage.id == "a")
+        .expect("the diamond contains stage a");
+    a.reads.insert(
+        "source".to_owned(),
+        std::iter::once(crate::reads::Read::Dataset).collect(),
+    );
+    let g = s.validate().unwrap();
+    let reg = registry_for(
+        &s,
+        vec![
+            fake("source", &[]),
+            fake("a", &["source"]),
+            fake("b", &["source"]),
+            fake("sink", &["a", "b"]),
+        ],
+    );
+    let bound = bind(&s, &g, &reg).unwrap();
+    let dir = tempfile::tempdir().unwrap();
+    let mut ctx = RunContext::open_uncached(dir.path(), 2);
+    let text = run(&g, &bound, &mut ctx)
+        .map(|result| result.products.len())
+        .expect_err("an ignored declared input fails the run")
+        .to_string();
+    assert!(
+        text.contains("a declares it reads the dataset of source and never did"),
+        "{text}"
+    );
+}
+
+/// A product that no stage declares an edge from, that holds no committed artifact and
+/// attaches no graph fails the run as a dead product; the terminal sink is an exit.
+#[test]
+fn a_product_nothing_reads_fails_as_a_dead_product() {
+    let s = PipelineSpec {
+        id: "pipeline-build".to_string(),
+        stages: vec![
+            spec("source", &[]),
+            spec("orphan", &["source"]),
+            spec("sink", &["source"]),
+        ],
+    };
+    let g = s.validate().unwrap();
+    let reg = registry_for(
+        &s,
+        vec![
+            fake("source", &[]),
+            fake("orphan", &["source"]),
+            fake("sink", &["source"]),
+        ],
+    );
+    let bound = bind(&s, &g, &reg).unwrap();
+    let dir = tempfile::tempdir().unwrap();
+    let mut ctx = RunContext::open_uncached(dir.path(), 2);
+    let text = run(&g, &bound, &mut ctx)
+        .map(|result| result.products.len())
+        .expect_err("a dead product fails the run")
+        .to_string();
+    assert!(text.contains("1 dead product(s)"), "{text}");
+    assert!(text.contains("orphan is a dead product"), "{text}");
+    assert!(!text.contains("sink is a dead product"), "{text}");
+}
+
+/// A validation gate holds no artifact and nothing reads it, yet it is an exit: the
+/// verdict is its output, so it is not reported as a dead product.
+struct GateStage;
+
+impl Stage for GateStage {
+    fn id(&self) -> &str {
+        "gate"
+    }
+    fn output_family(&self) -> crate::node::OutputFamily {
+        crate::node::OutputFamily::Generated
+    }
+    fn consumes(&self) -> &[String] {
+        &[]
+    }
+    fn verdict_gate(&self) -> bool {
+        true
+    }
+    fn impl_version(&self) -> &str {
+        "v1"
+    }
+    fn run(&self, _input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
+        Ok(StageOutput::new(StageProduct::new("gate", "ok")))
+    }
+}
+
+#[test]
+fn a_validation_gate_is_an_exit_not_a_dead_product() {
+    let s = PipelineSpec {
+        id: "pipeline-build".to_string(),
+        stages: vec![spec("gate", &[]), spec("sink", &[])],
+    };
+    let g = s.validate().unwrap();
+    let mut reg = StageRegistry::new();
+    reg.register(
+        "impl:gate".to_string(),
+        Arc::new(GateStage) as Arc<dyn Stage>,
+    );
+    reg.register("impl:sink".to_string(), fake("sink", &[]));
+    let bound = bind(&s, &g, &reg).unwrap();
+    let dir = tempfile::tempdir().unwrap();
+    let mut ctx = RunContext::open_uncached(dir.path(), 2);
+    run(&g, &bound, &mut ctx).expect("a gate with no reader is an exit");
 }

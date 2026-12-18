@@ -424,6 +424,16 @@ gmeow:expectsGeneratedOutput
     skos:example "gmeow:pipeline-build gmeow:expectsGeneratedOutput \"generated/catalog/constraint-catalog.nq\" ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
+gmeow:withholdsGeneratedOutput
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "withholds generated output"@x-gmeow-english ;
+    rdfs:domain gmeow:Pipeline ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] ;
+    skos:definition "One committed generated/queries/<profile>.put.rq path the pipeline DECLARES it does not produce, because the profile has no inverse (put) leg. A profile's put leg is emitted only when its binding is lawfully invertible (a mnemomorphic injective cell, or a co-authored ingest claim); every other profile is withheld by the emitter and is named here so that its absence is an explicit statement rather than a missing expectation. The superset gate HARD-fails if a withheld path is produced, if its forward generated/queries/<profile>.rq is not itself expected, or if a produced put leg is named neither by gmeow:expectsGeneratedOutput nor by this property. Multi-valued; the set is disjoint from gmeow:expectsGeneratedOutput."@x-gmeow-english ;
+    skos:example "gmeow:pipeline-build gmeow:withholdsGeneratedOutput \"generated/queries/sioc.put.rq\" ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
 # =========================================================================== #
 # StageCapability value vocabulary (individuals).                             #
 # =========================================================================== #
@@ -3717,22 +3727,17 @@ gmeow:pipeline-build gmeow:expectsGeneratedOutput
     "generated/projections/web-annotation.edoal.ttl",
     "generated/quality/gmeow.quality-assessment.nt",
     "generated/queries/activitystreams.rq",
-    "generated/queries/bibframe.put.rq",
     "generated/queries/bibframe.rq",
-    "generated/queries/bibo.put.rq",
     "generated/queries/bibo.rq",
     "generated/queries/bot.rq",
-    "generated/queries/cc.put.rq",
     "generated/queries/cc.rq",
     "generated/queries/codemeta.rq",
     "generated/queries/crmarchaeo.rq",
     "generated/queries/dcat.rq",
-    "generated/queries/dcterms.put.rq",
     "generated/queries/dcterms.rq",
     "generated/queries/doap.rq",
     "generated/queries/exif.rq",
     "generated/queries/foaf.rq",
-    "generated/queries/gedcom.put.rq",
     "generated/queries/gedcom.rq",
     "generated/queries/geosparql.rq",
     "generated/queries/ical.rq",
@@ -3751,12 +3756,9 @@ gmeow:pipeline-build gmeow:expectsGeneratedOutput
     "generated/queries/mo.rq",
     "generated/queries/oai_dc.rq",
     "generated/queries/observation-claim-view.rq",
-    "generated/queries/odrl.put.rq",
     "generated/queries/odrl.rq",
     "generated/queries/ontolex.rq",
-    "generated/queries/ontouml.put.rq",
     "generated/queries/ontouml.rq",
-    "generated/queries/org.put.rq",
     "generated/queries/org.rq",
     "generated/queries/owl-time.rq",
     "generated/queries/pon.rq",
@@ -3764,15 +3766,12 @@ gmeow:pipeline-build gmeow:expectsGeneratedOutput
     "generated/queries/qb.rq",
     "generated/queries/resume.rq",
     "generated/queries/schema-org-schedule.rq",
-    "generated/queries/schema-org.put.rq",
     "generated/queries/schema-org.rq",
     "generated/queries/sigstore.rq",
-    "generated/queries/sioc.put.rq",
     "generated/queries/sioc.rq",
     "generated/queries/skos.rq",
     "generated/queries/slsa.rq",
     "generated/queries/sosa.rq",
-    "generated/queries/spdx.put.rq",
     "generated/queries/spdx.rq",
     "generated/queries/standpoint-bbc.rq",
     "generated/queries/standpoint-crminf.rq",
@@ -3820,6 +3819,22 @@ gmeow:pipeline-build gmeow:expectsGeneratedOutput
     "generated/statements/gmeow.rdf12.ttl",
     "generated/transcode-loss-matrix.json",
     "generated/transcode-matrix.json" .
+
+# Withheld inverse legs (gmeow:withholdsGeneratedOutput): the profiles whose put leg the
+# emitter does not produce because the binding is not lawfully invertible. Each is an
+# explicit statement; the superset gate cross-checks it against the expected-output inventory.
+gmeow:pipeline-build gmeow:withholdsGeneratedOutput
+    "generated/queries/bibframe.put.rq",
+    "generated/queries/bibo.put.rq",
+    "generated/queries/cc.put.rq",
+    "generated/queries/dcterms.put.rq",
+    "generated/queries/gedcom.put.rq",
+    "generated/queries/odrl.put.rq",
+    "generated/queries/ontouml.put.rq",
+    "generated/queries/org.put.rq",
+    "generated/queries/schema-org.put.rq",
+    "generated/queries/sioc.put.rq",
+    "generated/queries/spdx.put.rq" .
 
 # =========================================================================== #
 # Runtime-DAG vocabulary — the GENERAL scheduled-enrichment DAG.               #

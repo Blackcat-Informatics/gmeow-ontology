@@ -38,6 +38,7 @@
 
 // Wasm-clean Tier-1 core: compiled on every target.
 pub mod codes;
+pub mod competency_paths;
 pub mod data_validate;
 pub mod error;
 pub mod findings;
