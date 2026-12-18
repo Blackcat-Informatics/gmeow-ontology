@@ -69,7 +69,7 @@ only and never enter artifacts, cache keys, or correctness decisions.
 
 `make heavy` carries the lanes whose cost is set by breadth or by repetition rather
 than by the change under test. It is CI-only by construction (it hard-fails without
-`CI=true` plus a CI-vendor marker) and runs on every PR, so moving a task there is a
+`CI=true` plus a CI-vendor marker) and is a scheduled branch of the hosted workflow, so moving a task there is a
 scheduling decision and never a coverage cut.
 
 Local `make check` owns update-mode synchronization, so a developer does not need

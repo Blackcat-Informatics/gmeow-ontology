@@ -1814,10 +1814,10 @@ fn ci_parallelizes_cold_generation_without_weakening_the_authority_gate() {
     );
 }
 
-/// The verdict decides whether `generation` was selected with the same event rule as the
-/// job itself. An unselected producer chain is named as not selected, not as a failure,
-/// and the verdict stays red; a selected `generation` that did not run is still a failure.
-/// A second copy of the rule could let the verdict disagree with the job it judges.
+/// The verdict selects `generation` with the same event rule as the job itself, and it
+/// names an unselected producer chain as not selected. A second copy of the rule could
+/// let the verdict disagree with the job it judges. Shell behaviour for each result is
+/// not covered here.
 #[test]
 fn verdict_selects_generation_with_the_same_event_rule_as_its_job() {
     let source = ci_workflow();

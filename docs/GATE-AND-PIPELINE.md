@@ -821,12 +821,14 @@ whole read surface, perturbs deployment trees, exercises offline installation, a
 packs and installs the real npm artifact. That is breadth by construction (criterion
 2), not a focused verdict about the current edit. The focused DOM-free `console-test`
 still runs on `make check` against the shipped wasm and synchronized bundle; the full
-browser sweep runs on every PR as its own parallel heavy-matrix branch.
+browser sweep is its own parallel heavy-matrix branch of the hosted workflow. That branch
+does not run hosted until the `fixture-prefix` chain is hosted (see "Hosted CI jobs").
 
 `conformance-heavy` owns the complete OWL-Full divergence and class-diagnostic
 inventories. The ordinary producer retains the complete positive five-case class
 proof frontier plus the two source-admission cases; the 147 negative breadth
-controls run on every PR in their own heavy matrix branch. A pipeline edit therefore
+controls run in their own heavy matrix branch of the hosted workflow, once the
+`fixture-prefix` chain is hosted. A pipeline edit therefore
 cannot turn the local synchronization critical path into a 152-case reasoner sweep,
 while the exhaustive soundness contract remains required and read-only at test time.
 
