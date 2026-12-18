@@ -843,8 +843,8 @@ flag: to run one of these deliberately, invoke it by name.
 `crates/gmeow-dev-cli/tests/make_gate_contract.rs` checks these things mechanically:
 the `Makefile`'s `HEAVY_TASKS` is exactly the contract's set; the `heavy` recipe
 hard-fails when `CI` is unset or false and actually runs every member; `ci.yml`
-expands the `CI_HEAVY_MATRIX_TASKS` members as matrix branches, invokes `make heavy`
-nowhere, and invokes none of those members by name; the standalone medium job names
+expands the `CI_HEAVY_MATRIX_TASKS` members as matrix branches, and no single-line
+`run: make` step invokes `make heavy` or any of those members; the standalone medium job names
 `medium-consumer-surface`; and the aggregate quality gate's `needs:` list includes the
 `heavy` job. Whether a hosted branch runs is a separate fact, stated in "Hosted CI jobs".
 A scheduling decision that silently dropped a branch from the workflow would red
