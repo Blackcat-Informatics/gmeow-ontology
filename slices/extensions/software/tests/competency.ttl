@@ -12,6 +12,7 @@
 tests:cqCurrentEntryPoint a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "queries/competency/hosted-current-entry-point.rq" ;
     gmeow:cqDataFile "examples/hosted-release.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:software:hosted-release> ;
     gmeow:cqReasoning gmeow:reasoningNone ;
     gmeow:cqRationale "Each site has one current entry point. The editor site answers with the page of the last binding in its chain of rebindings, and no superseded binding's page appears."@x-gmeow-english ;
     gmeow:cqResultShape tests:cqCurrentEntryPointShape ;
@@ -42,6 +43,7 @@ tests:rowComposer a gmeow:ExpectedRow ;
 tests:cqComposerRequests a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "queries/competency/hosted-composer-requests.rq" ;
     gmeow:cqDataFile "examples/hosted-release.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:software:hosted-release> ;
     gmeow:cqReasoning gmeow:reasoningNone ;
     gmeow:cqRationale "The composer application's requests are listed by operation and resource from the manifest, separately from the editor's requests and without any grant."@x-gmeow-english ;
     gmeow:cqResultShape tests:cqComposerRequestsShape ;
@@ -64,6 +66,7 @@ tests:rowAppend a gmeow:ExpectedRow ;
 tests:cqNoGrantInManifest a gmeow:CompetencyQuestion ;
     gmeow:cqQueryFile "queries/competency/hosted-manifest-grants.rq" ;
     gmeow:cqDataFile "examples/hosted-release.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:software:hosted-release> ;
     gmeow:cqReasoning gmeow:reasoningNone ;
     gmeow:cqRationale "The manifest states requests only. No binding or capability request holds a permission, so the manifest alone confers no effective grant."@x-gmeow-english ;
     gmeow:cqExpectAsk false .
