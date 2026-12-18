@@ -1171,7 +1171,7 @@ console-smoke: console ## HEAVY (CI-only lane, `make heavy`) drive the assembled
 	@#
 	@# Its runtime is set by breadth — 41 browser cases spanning the whole read surface,
 	@# offline installation, package installation, and perturbed deployment trees — so it
-	@# lives in `make heavy` and runs on every PR as its own CI matrix branch. It remains
+	@# lives in `make heavy` as its own CI matrix branch of the hosted workflow. It remains
 	@# directly runnable by name and HARD-FAILS when invoked without its dependencies; the
 	@# two commands that install them are named below, verbatim.
 	@command -v node >/dev/null 2>&1 || { \
