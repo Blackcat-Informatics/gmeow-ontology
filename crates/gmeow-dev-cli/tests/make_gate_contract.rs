@@ -112,7 +112,7 @@ fn helper_ownership_gate_is_independent_and_required_by_quality() {
     assert!(job_needs(quality).contains(&"helpers"));
     let verdict = workflow_step(quality, "Require all quality jobs to have succeeded");
     assert!(verdict.contains("HELPERS: ${{ needs.helpers.result }}"));
-    assert!(verdict.contains("\"$HELPERS\" \\"));
+    assert!(verdict.contains("\"helpers=$HELPERS\" \\"));
 }
 
 /// Extract a job's `needs` dependencies from either YAML's compact flow form or
@@ -203,6 +203,7 @@ const REQUIRED_QUALITY_JOBS: &[&str] = &[
     "rust",
     "rust-static",
     "rust-static-source",
+    "rust-prebuild",
     "heavy",
     "medium-consumer-surface",
     "ontology-validate",
