@@ -479,7 +479,7 @@ fn print_tree(
     // The schema digest comes from this run's product, as every other format's digest
     // does; the committed `generated/schemas` files are not read here.
     let mut model = gmeow_docs::DocsModel::discover(root)
-        .map_err(|e| err(format!("discover the documentation model: {e}")))?;
+        .map_err(|e| err("discover the documentation model").with_source(e))?;
     let schema_digest =
         crate::stages::docs_render::schema_fragments_from_upstream(products, &model.terms)?;
     model.attach_schema_fragments(schema_digest);
@@ -503,9 +503,7 @@ fn print_tree(
 /// Fail unless the generated file `rel` under `root` holds exactly `in_memory`.
 fn check_generated_matches(root: &Path, rel: &str, in_memory: &[u8]) -> Result<(), Diag> {
     let on_disk = std::fs::read(root.join(rel)).map_err(|e| {
-        err(format!(
-            "cannot read generated {rel} for the print source: {e}"
-        ))
+        err(format!("cannot read generated {rel} for the print source")).with_source(e)
     })?;
     if on_disk != in_memory {
         return Err(err(format!(

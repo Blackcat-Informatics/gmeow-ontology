@@ -22,6 +22,7 @@
 //! to it. Any unreadable input, compile diagnostic, stale or missing artifact or failed
 //! write exits non-zero with the diagnostic on standard error.
 
+use std::ffi::OsString;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -40,9 +41,11 @@ struct Invocation {
     pdf: PathBuf,
 }
 
-fn parse_args(args: impl Iterator<Item = String>) -> Option<Invocation> {
+/// Parse `[--check] <typ> <bib> <pdf>`. Paths are taken as OS strings, so a path that is
+/// not valid UTF-8 reaches the file system instead of panicking the argument reader.
+fn parse_args(args: impl Iterator<Item = OsString>) -> Option<Invocation> {
     let mut args = args.peekable();
-    let check = args.next_if(|arg| arg == "--check").is_some();
+    let check = args.next_if(|arg| arg.as_os_str() == "--check").is_some();
     let invocation = Invocation {
         check,
         typ: args.next()?.into(),
@@ -52,13 +55,19 @@ fn parse_args(args: impl Iterator<Item = String>) -> Option<Invocation> {
     args.next().is_none().then_some(invocation)
 }
 
-/// An I/O failure that names the file it concerns.
-fn io_error(path: &Path, action: &str, error: &std::io::Error) -> Diag {
-    std::io::Error::other(format!("cannot {action} {}: {error}", path.display())).into()
+/// An I/O failure that names the file it concerns and keeps the original error as its
+/// cause, with the native error kind.
+fn io_error(path: &Path, action: &str, error: std::io::Error) -> Diag {
+    let kind = error.kind();
+    Diag::from(std::io::Error::new(
+        kind,
+        format!("cannot {action} {}", path.display()),
+    ))
+    .with_source(error)
 }
 
 fn read(path: &Path) -> Result<Vec<u8>, Diag> {
-    std::fs::read(path).map_err(|e| io_error(path, "read", &e))
+    std::fs::read(path).map_err(|e| io_error(path, "read", e))
 }
 
 /// Distinguishes the staging files one process creates.
@@ -73,7 +82,7 @@ fn write_atomic(path: &Path, bytes: &[u8]) -> Result<(), Diag> {
         .parent()
         .filter(|parent| !parent.as_os_str().is_empty())
     {
-        std::fs::create_dir_all(parent).map_err(|e| io_error(parent, "create", &e))?;
+        std::fs::create_dir_all(parent).map_err(|e| io_error(parent, "create", e))?;
     }
     let mut staging = path.as_os_str().to_owned();
     staging.push(format!(
@@ -82,15 +91,25 @@ fn write_atomic(path: &Path, bytes: &[u8]) -> Result<(), Diag> {
         STAGING_SEQUENCE.fetch_add(1, Ordering::Relaxed)
     ));
     let staging = PathBuf::from(staging);
+    let published = write_staging(&staging, bytes)
+        .and_then(|()| std::fs::rename(&staging, path).map_err(|e| io_error(path, "replace", e)));
+    if published.is_err() {
+        // Remove the partial staging file so the sealed tree never holds it. The failure
+        // being returned is the write or rename error; a removal that also fails leaves
+        // the file behind and is not reported separately.
+        let _ = std::fs::remove_file(&staging);
+    }
+    published
+}
+
+fn write_staging(staging: &Path, bytes: &[u8]) -> Result<(), Diag> {
     let mut file = std::fs::OpenOptions::new()
         .write(true)
         .create_new(true)
-        .open(&staging)
-        .map_err(|e| io_error(&staging, "create", &e))?;
+        .open(staging)
+        .map_err(|e| io_error(staging, "create", e))?;
     file.write_all(bytes)
-        .map_err(|e| io_error(&staging, "write", &e))?;
-    drop(file);
-    std::fs::rename(&staging, path).map_err(|e| io_error(path, "replace", &e))
+        .map_err(|e| io_error(staging, "write", e))
 }
 
 fn stale(path: &Path, why: &str) -> Diag {
@@ -99,10 +118,11 @@ fn stale(path: &Path, why: &str) -> Diag {
 
 fn compile(typ: &[u8], bib: &[u8], typ_path: &Path) -> Result<Vec<u8>, Diag> {
     let typ = std::str::from_utf8(typ).map_err(|e| {
-        std::io::Error::other(format!(
-            "{} is not UTF-8 Typst source: {e}",
+        Diag::from(std::io::Error::other(format!(
+            "{} is not UTF-8 Typst source",
             typ_path.display()
-        ))
+        )))
+        .with_source(e)
     })?;
     docs_print::compile_pdf(typ, bib)
 }
@@ -111,7 +131,7 @@ fn compile(typ: &[u8], bib: &[u8], typ_path: &Path) -> Result<Vec<u8>, Diag> {
 /// Typst closure as resolved at build time and the export options compiled into it.
 fn compiler_digest() -> Result<String, Diag> {
     let exe = std::env::current_exe()
-        .map_err(|e| io_error(Path::new("current executable"), "locate", &e))?;
+        .map_err(|e| io_error(Path::new("current executable"), "locate", e))?;
     let mut hasher = purrdf_hash::blake3::Hasher::new();
     hasher.update(&read(&exe)?);
     Ok(format!(
@@ -126,7 +146,7 @@ fn recorded_pdf_matches(pdf: &Path, recorded: &str) -> Result<bool, Diag> {
     let bytes = match std::fs::read(pdf) {
         Ok(bytes) => bytes,
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(false),
-        Err(e) => return Err(io_error(pdf, "read", &e)),
+        Err(e) => return Err(io_error(pdf, "read", e)),
     };
     Ok(record_field(recorded, "pdf") == Some(pdf_digest(&bytes).as_str()))
 }
@@ -141,7 +161,7 @@ fn run(invocation: &Invocation) -> Result<(), Diag> {
     let recorded = match std::fs::read_to_string(record) {
         Ok(text) => text,
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => String::new(),
-        Err(e) => return Err(io_error(record, "read", &e)),
+        Err(e) => return Err(io_error(record, "read", e)),
     };
     let record_current = record_field(&recorded, "inputs") == Some(key.as_str())
         && record_field(&recorded, "compiler") == Some(compiler.as_str());
@@ -183,7 +203,7 @@ fn run(invocation: &Invocation) -> Result<(), Diag> {
 }
 
 fn main() -> ExitCode {
-    let Some(invocation) = parse_args(std::env::args().skip(1)) else {
+    let Some(invocation) = parse_args(std::env::args_os().skip(1)) else {
         eprintln!("usage: docs-print-pdf [--check] <gmeow.typ> <references.bib> <gmeow.pdf>");
         return ExitCode::from(2);
     };

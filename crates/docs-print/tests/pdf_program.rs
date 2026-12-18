@@ -32,17 +32,31 @@ fn pdf_freshness_follows_the_compile_inputs() {
     assert!(run(false), "compiling the PDF must succeed");
     assert!(run(true), "a fresh PDF must pass check mode");
 
-    // A current record skips compilation: a marker written over the PDF survives.
-    std::fs::write(path(pdf), b"marker").expect("overwrite pdf");
+    // A current record skips compilation: the PDF's bytes survive an update run.
+    let compiled = std::fs::read(path(pdf)).expect("read pdf");
     assert!(run(false), "an up-to-date run must succeed");
     assert_eq!(
         std::fs::read(path(pdf)).expect("read pdf"),
-        b"marker",
+        compiled,
         "a PDF whose record is current must not be recompiled"
     );
+
+    // The record names the PDF's digest, so replacing the PDF makes it stale: check mode
+    // fails and update recompiles it.
+    std::fs::write(path(pdf), b"marker").expect("overwrite pdf");
     assert!(
         !run(true),
-        "a PDF that differs from its source must fail check mode"
+        "a PDF that differs from its record must fail check mode"
+    );
+    assert!(
+        run(false),
+        "update must repair a PDF that differs from its record"
+    );
+    assert!(
+        std::fs::read(path(pdf))
+            .expect("read pdf")
+            .starts_with(b"%PDF"),
+        "a replaced PDF must be recompiled"
     );
 
     // An edited source invalidates the record.

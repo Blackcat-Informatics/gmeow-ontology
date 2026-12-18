@@ -23,6 +23,7 @@ use gmeow_dev_support::error;
 use gmeow_errors::Diag;
 
 use crate::dev_project::{content_address_distributions, price_sub_assets};
+use crate::dev_sync::TaskLock;
 
 /// The directory (relative to the project root) the manifest is reconciled under.
 /// It is its own base, never the shared `dist/gmeow-docs` parent, whose siblings
@@ -41,7 +42,11 @@ const TYPST_MEMBER: &str = "gmeow.typ";
 /// `gmeow-dev docs-seal [--check]`. With `check`, nothing is written: the manifest on
 /// disk must equal the one the finished trees produce.
 pub fn docs_seal(check: bool) -> i32 {
-    match seal_at_root(&project_root(), check) {
+    let root = project_root();
+    // The seal reads every distribution tree, so the entry point holds the host gate lock
+    // as sync does: a second sync must not rewrite a tree between two reads.
+    let sealed = TaskLock::acquire(&root, "docs-seal").and_then(|_lock| seal_at_root(&root, check));
+    match sealed {
         Ok(path) => {
             println!("{path}");
             0
@@ -60,12 +65,22 @@ pub(crate) fn read_tree(dir: &Path) -> Result<BTreeMap<String, Vec<u8>>, Diag> {
             if kind.is_dir() {
                 walk(base, &path, out)?;
             } else if kind.is_file() {
+                // A name that is not UTF-8 cannot be written exactly: two such names can
+                // collapse to one key, so the walk refuses them instead of lossily renaming.
                 let rel = path
                     .strip_prefix(base)
                     .expect("a walked path lies under its base")
                     .components()
-                    .map(|part| part.as_os_str().to_string_lossy().into_owned())
-                    .collect::<Vec<_>>()
+                    .map(|part| {
+                        part.as_os_str().to_str().map(str::to_owned).ok_or_else(|| {
+                            error::sync(format!(
+                                "{} has a path component that is not UTF-8; the manifest \
+                                 cannot name it exactly",
+                                path.display()
+                            ))
+                        })
+                    })
+                    .collect::<Result<Vec<_>, Diag>>()?
                     .join("/");
                 out.insert(rel, std::fs::read(&path)?);
             } else {
@@ -84,11 +99,6 @@ pub(crate) fn read_tree(dir: &Path) -> Result<BTreeMap<String, Vec<u8>>, Diag> {
 
 fn seal_at_root(root: &Path, check: bool) -> Result<String, Diag> {
     use gmeow_pipeline::stages::distribution_catalog::DISTRIBUTIONS;
-
-    // The seal reads every distribution tree, so it holds the same host gate lock as sync.
-    // Without it, a second sync can rewrite a tree between two reads and the manifest
-    // would mix generations.
-    let _lock = crate::dev_sync::TaskLock::acquire(root, "docs-seal")?;
 
     let mut trees: BTreeMap<&str, BTreeMap<String, Vec<u8>>> = BTreeMap::new();
     for row in DISTRIBUTIONS {
@@ -122,18 +132,20 @@ fn seal_at_root(root: &Path, check: bool) -> Result<String, Diag> {
     let bib_path = root.join(gmeow_pipeline::stages::references::BIB_PATH);
     let bib = std::fs::read(&bib_path).map_err(|e| {
         error::sync(format!(
-            "cannot read the bibliography {} ({e}); materialize it with `make check-sync \
+            "cannot read the bibliography {}; materialize it with `make check-sync \
              SYNC_MODE=update SYNC_OUTPUTS=docs`",
             bib_path.display()
         ))
+        .with_source(e)
     })?;
     let expected = docs_print_source::input_key(typ, &bib);
     let record_path = root.join(docs_print_source::PDF_COMPILE_RECORD_REL);
     let recorded = std::fs::read_to_string(&record_path).map_err(|e| {
         error::sync(format!(
-            "cannot read {} ({e}); compile the PDF with `docs-print-pdf`",
+            "cannot read {}; compile the PDF with `docs-print-pdf`",
             record_path.display()
         ))
+        .with_source(e)
     })?;
     let recorded_key = docs_print_source::record_field(&recorded, "inputs").unwrap_or_default();
     if recorded_key != expected {

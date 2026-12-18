@@ -11,6 +11,15 @@ use gmeow_dev_support::dev_common::{fail, project_root};
 use gmeow_dev_support::error;
 use gmeow_pipeline::docs_measure::CompiledPrint;
 
+use crate::dev_sync::TaskLock;
+
+/// Hold the host gate lock for a measurement. The print source is rendered from the bytes
+/// on disk after its inputs are checked, so a concurrent sync must not rewrite `generated/`
+/// between the check and the render.
+fn measurement_lock(root: &Path, purpose: &str) -> Result<TaskLock, gmeow_errors::Diag> {
+    TaskLock::acquire(root, purpose)
+}
+
 /// The compiled PDF the measurement takes as its print input, relative to the project
 /// root. The measurement refuses it unless its recorded input key equals the key of
 /// the Typst source and bibliography rendered from the measured run.
@@ -35,7 +44,7 @@ fn verify_compiled_print(root: &Path) -> Result<(), gmeow_errors::Diag> {
         ])
         .current_dir(root)
         .status()
-        .map_err(|e| error::sync(format!("cannot run the docs-print-pdf check ({e})")))?;
+        .map_err(|e| error::sync("cannot run the docs-print-pdf check").with_source(e))?;
     if status.success() {
         Ok(())
     } else {
@@ -52,17 +61,19 @@ fn read_compiled_print(root: &Path) -> Result<CompiledPrint, gmeow_errors::Diag>
         let path = root.join(rel);
         std::fs::read(&path).map_err(|e| {
             error::sync(format!(
-                "cannot read {} ({e}); run `make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs`",
+                "cannot read {}; run `make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs`",
                 path.display()
             ))
+            .with_source(e)
         })
     };
     let record =
         String::from_utf8(read(docs_print_source::PDF_COMPILE_RECORD_REL)?).map_err(|e| {
             error::sync(format!(
-                "{} is not UTF-8: {e}",
+                "{} is not UTF-8",
                 docs_print_source::PDF_COMPILE_RECORD_REL
             ))
+            .with_source(e)
         })?;
     let input_key = docs_print_source::record_field(&record, "inputs").ok_or_else(|| {
         error::sync(format!(
@@ -92,6 +103,10 @@ fn read_compiled_print(root: &Path) -> Result<CompiledPrint, gmeow_errors::Diag>
 /// `gmeow-dev docs-measure`.
 pub fn docs_measure() -> i32 {
     let root = project_root();
+    let _lock = match measurement_lock(&root, "docs-measure") {
+        Ok(lock) => lock,
+        Err(e) => return fail(format!("docs-measure failed: {e}")),
+    };
     let print = match read_compiled_print(&root) {
         Ok(print) => print,
         Err(e) => return fail(format!("docs-measure failed: {e}")),
@@ -133,6 +148,10 @@ pub fn docs_measure() -> i32 {
 /// Verify two independent documentation measurements on the admitted producer.
 pub fn docs_measure_verify() -> i32 {
     let root = project_root();
+    let _lock = match measurement_lock(&root, "docs-measure-verify") {
+        Ok(lock) => lock,
+        Err(e) => return fail(format!("documentation measurement determinism failed: {e}")),
+    };
     let print = match read_compiled_print(&root) {
         Ok(print) => print,
         Err(e) => return fail(format!("documentation measurement determinism failed: {e}")),
