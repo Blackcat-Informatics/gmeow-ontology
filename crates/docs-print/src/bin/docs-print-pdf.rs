@@ -58,12 +58,7 @@ fn parse_args(args: impl Iterator<Item = OsString>) -> Option<Invocation> {
 /// An I/O failure that names the file it concerns and keeps the original error as its
 /// cause, with the native error kind.
 fn io_error(path: &Path, action: &str, error: std::io::Error) -> Diag {
-    let kind = error.kind();
-    Diag::from(std::io::Error::new(
-        kind,
-        format!("cannot {action} {}", path.display()),
-    ))
-    .with_source(error)
+    Diag::from(error).with_context(format!("cannot {action} {}", path.display()))
 }
 
 fn read(path: &Path) -> Result<Vec<u8>, Diag> {
@@ -118,11 +113,7 @@ fn stale(path: &Path, why: &str) -> Diag {
 
 fn compile(typ: &[u8], bib: &[u8], typ_path: &Path) -> Result<Vec<u8>, Diag> {
     let typ = std::str::from_utf8(typ).map_err(|e| {
-        Diag::from(std::io::Error::other(format!(
-            "{} is not UTF-8 Typst source",
-            typ_path.display()
-        )))
-        .with_source(e)
+        Diag::from(e).with_context(format!("{} is not UTF-8 Typst source", typ_path.display()))
     })?;
     docs_print::compile_pdf(typ, bib)
 }
