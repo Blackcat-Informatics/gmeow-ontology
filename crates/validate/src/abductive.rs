@@ -209,10 +209,18 @@ struct Candidate {
 /// byte-sorted, all witness IRIs are content-addressed, and the returned vector is finally
 /// sorted by `(advisory.code, advisory.subject_iri)`. Same input twice ⇒ identical output.
 /// `reasoned` is only READ; the base graph is never mutated.
-#[must_use]
-pub fn abductive_advisories(reasoned: &RdfDataset) -> Vec<AbductiveSuggestion> {
+///
+/// # Errors
+///
+/// Returns a [`crate::error::SelfDescription`] diagnostic focused on the schema when a
+/// `logic:AbductiveSchema` lacks `logic:formalizes`, `logic:repairStrategy` or
+/// `logic:completenessFormula`: a schema the producer cannot read is a malformed record, not
+/// an absence of advice.
+pub fn abductive_advisories(
+    reasoned: &RdfDataset,
+) -> gmeow_errors::Result<Vec<AbductiveSuggestion>> {
     let mut suggestions = Vec::new();
-    for schema in discover_schemas(reasoned) {
+    for schema in discover_schemas(reasoned)? {
         match schema.strategy.as_str() {
             // The sortal/disjunctive strategy is gated PER SUBJECT across all its offered
             // disjuncts together (the non-discriminating-menu suppression), so it builds its
@@ -241,7 +249,7 @@ pub fn abductive_advisories(reasoned: &RdfDataset) -> Vec<AbductiveSuggestion> {
             .cmp(&b.advisory.code)
             .then_with(|| a.advisory.subject_iri.cmp(&b.advisory.subject_iri))
     });
-    suggestions
+    Ok(suggestions)
 }
 
 // ── Schema discovery (SPARQL) ────────────────────────────────────────────────────────
@@ -251,25 +259,22 @@ pub fn abductive_advisories(reasoned: &RdfDataset) -> Vec<AbductiveSuggestion> {
 /// `?schema a logic:AbductiveSchema ; logic:formalizes ?term ; logic:repairStrategy
 /// ?strategy ; logic:completenessFormula ?completeness` as a pattern scan (the
 /// `advisory.rs` precedent — no `Arc` round-trip). Byte-sorted by schema IRI.
-fn discover_schemas(reasoned: &RdfDataset) -> Vec<DiscoveredSchema> {
+///
+/// # Errors
+///
+/// A schema missing `logic:formalizes`, `logic:repairStrategy` or `logic:completenessFormula`
+/// fails with a diagnostic naming the schema and the absent predicate; no partial schema is
+/// guessed and none is skipped.
+fn discover_schemas(reasoned: &RdfDataset) -> gmeow_errors::Result<Vec<DiscoveredSchema>> {
     let mut schema_iris = subjects_of_type(reasoned, &format!("{LOGIC}AbductiveSchema"));
     schema_iris.sort();
     schema_iris.dedup();
 
     let mut schemas = Vec::new();
     for schema_iri in schema_iris {
-        let (Some(term), Some(strategy), Some(completeness)) = (
-            first_object(reasoned, &schema_iri, &format!("{LOGIC}formalizes")),
-            first_object(reasoned, &schema_iri, &format!("{LOGIC}repairStrategy")),
-            first_object(
-                reasoned,
-                &schema_iri,
-                &format!("{LOGIC}completenessFormula"),
-            ),
-        ) else {
-            // A schema missing any required edge is honest absence, never a partial guess.
-            continue;
-        };
+        let term = required_schema_object(reasoned, &schema_iri, "formalizes")?;
+        let strategy = required_schema_object(reasoned, &schema_iri, "repairStrategy")?;
+        let completeness = required_schema_object(reasoned, &schema_iri, "completenessFormula")?;
         // The completeness root is deliberately kept out of the top-level formula set; it
         // reconstructs off the reasoned RDF. A malformed / missing tree is honest absence.
         let Ok(formula) = reconstruct_formula(reasoned, &completeness) else {
@@ -285,7 +290,22 @@ fn discover_schemas(reasoned: &RdfDataset) -> Vec<DiscoveredSchema> {
             cons,
         });
     }
-    schemas
+    Ok(schemas)
+}
+
+/// The first IRI object of `schema logic:<predicate> ?o`, or a diagnostic focused on the
+/// schema when the producer-required predicate is absent.
+fn required_schema_object(
+    reasoned: &RdfDataset,
+    schema: &str,
+    predicate: &str,
+) -> gmeow_errors::Result<String> {
+    first_object(reasoned, schema, &format!("{LOGIC}{predicate}")).ok_or_else(|| {
+        Diag::of_kind(crate::error::SelfDescription::new(format!(
+            "abductive schema <{schema}> lacks logic:{predicate}, which the advice producer requires"
+        )))
+        .with_focus(schema)
+    })
 }
 
 // ── Completeness-formula deconstruction ──────────────────────────────────────────────

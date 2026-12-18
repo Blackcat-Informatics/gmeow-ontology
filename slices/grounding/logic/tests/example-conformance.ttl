@@ -618,3 +618,25 @@ ex:ecDeterminationDropsEssentialCommitment a gmeow:ExampleConformance ;
     gmeow:expectedSourceShape logic:DeterminationRetainsEssentialCommitmentConstraintProceduralConstraintShape ;
     gmeow:expectedSoleFinding true ;
     gmeow:conformanceRationale "A logic:isDeterminationOf individual lacking a logic:essentialCommitment of the individual it determines. A revision that drops an essential feature is not a determination, so the constraint rejects it."@x-gmeow-english .
+
+# --- Conforming: constructive repair advice and a registered schema ----------------
+ex:ecAbductiveSchemaWorkedAdvice a gmeow:ExampleConformance ;
+    gmeow:exampleFile "examples/abductive-schemas.ttl" ;
+    gmeow:expectedOutcome gmeow:conforms ;
+    gmeow:conformanceRationale "Five advisories each name a gap subject, the authored schema that produced the advice and the strategy that read the candidate off the subject, and a further commitment schema carries a strategy from the closed class, its governed term, its repaired discipline and a typed completeness formula. Advice about a subject confers no authority and the registered schema satisfies every required fact, so validation reports no finding." .
+
+# --- Violating: abductive schema without a completeness formula --------------------
+ex:ecAbductiveSchemaWithoutTarget a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/abductive-schema-without-target.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.MinCountConstraintComponent" ;
+    gmeow:expectedSourceShape logic:AbductiveSchema-shape ;
+    gmeow:conformanceRationale "A schema that names its governed term, its repaired discipline and a supported strategy but carries no completeness formula leaves the advice producer without a target to read. The formula is a closed-world required path on logic:AbductiveSchema, so validation must report the missing path. A second schema in the same record carries its formula and raises nothing." .
+
+# --- Violating: abductive schema without a governed term ---------------------------
+ex:ecAbductiveSchemaWithoutGovernedTerm a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/abductive-schema-without-governed-term.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape logic:AbductiveSchemaFormalizesConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A schema with a supported strategy and a typed completeness formula but no logic:formalizes link cannot be discovered by the advice producer. The guarded constraint on logic:AbductiveSchema must raise the projection of logic:AbductiveSchemaFormalizesConstraint." .

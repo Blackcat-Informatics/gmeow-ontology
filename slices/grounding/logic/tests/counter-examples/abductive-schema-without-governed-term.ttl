@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Counter-example for logic:AbductiveSchemaFormalizesConstraint: a schema that selects a repair
+# strategy and carries a typed completeness formula but names no term through logic:formalizes,
+# so the advice producer cannot discover it. The strategy and the formula satisfy their own
+# requirements, so validation MUST emit shacl.SPARQLConstraintComponent from the guarded
+# constraint. Bound by tests/example-conformance.ttl (ex:ecAbductiveSchemaWithoutGovernedTerm).
+# Lives under tests/ (NOT examples/) so the global make validate gate does not reject it.
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex:    <http://example.org/lgc/> .
+
+ex:schemaWithoutGovernedTerm a logic:AbductiveSchema ;
+    rdfs:label "chain schema that names no governed term (fixture)"@en ;
+    logic:repairStrategy logic:StrategyChainCompletion ;
+    logic:completenessFormula ex:itemExemplifies .
+
+ex:itemExemplifies a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+    logic:forall ex:itemExemplifiesImpl .
+ex:itemExemplifiesImpl a logic:Formula ;
+    logic:antecedent logic:wemiChainGuard ; logic:consequent logic:wemiChainCons .

@@ -32462,3 +32462,31 @@ msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le t
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/logic|https://blackcatinformatics.ca/gmeow/sliceConsumer"
 msgid "The reasoning layer and every projection consumer: the native `logic:` solver is the production reasoning authority, and OWL/Datalog/SHACL/Prolog/N3 reasoners consume generated views of it (Principle 17). Foundational by Principle 15: it serves every consumer by construction, and it anchors the co-foundational grounding kernel (slices/grounding/README.md) as the semantic target of the `lang:` denotation seam and the `math:` compilation seam."
 msgstr "La couche de raisonnement et tous les consommateurs des projections utilisent le solveur natif `logic:` comme autorité en production. Les raisonneurs OWL, Datalog, SHACL, Prolog et N3 en consomment les vues générées (principe 17). Cette tranche fondamentale dessert tous les consommateurs (principe 15). Dans le noyau commun (slices/grounding/README.md), elle fournit la cible sémantique de la dénotation de `lang:` et de la compilation de `math:`."
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "abductive schema names its governed term"
+msgstr "un schéma abductif nomme le terme qu’il régit"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Requires a logic:AbductiveSchema that selects a repair strategy to name the term it governs through logic:formalizes. The advice producer discovers a schema by that link, so a schema without it supplies no advice."
+msgstr "Exige qu’un logic:AbductiveSchema qui sélectionne une stratégie de réparation nomme le terme qu’il régit au moyen de logic:formalizes. Le producteur de conseils découvre un schéma par ce lien : un schéma qui en est dépourvu ne fournit aucun conseil."
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when admitting a schema record that selects a repair strategy for a modeling discipline."
+msgstr "Utiliser lors de l’admission d’un enregistrement de schéma qui sélectionne une stratégie de réparation pour une discipline de modélisation."
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not satisfy the requirement with a link to the discipline the schema repairs; that provenance belongs on logic:repairsDiscipline."
+msgstr "Ne pas satisfaire l’exigence par un lien vers la discipline que le schéma répare ; cette provenance relève de logic:repairsDiscipline."
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link the schema to the class or property whose completeness it advises through logic:formalizes, alongside its strategy and completeness formula."
+msgstr "Relier le schéma, au moyen de logic:formalizes, à la classe ou à la propriété dont il conseille la complétude, en plus de sa stratégie et de sa formule de complétude."
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint reads the schema record alone. It checks that the governed term is named and neither resolves that term nor judges the completeness formula."
+msgstr "La contrainte lit le seul enregistrement du schéma. Elle vérifie que le terme régi est nommé, sans le résoudre ni juger la formule de complétude."
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:schema logic:repairStrategy logic:StrategyChainCompletion ; logic:formalizes gmeow:Item ."
+msgstr "ex:schema logic:repairStrategy logic:StrategyChainCompletion ; logic:formalizes gmeow:Item ."

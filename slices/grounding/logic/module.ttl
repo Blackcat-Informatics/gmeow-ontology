@@ -5879,6 +5879,35 @@ logic:wemiChainGuard a logic:Formula ; logic:relation <http://www.w3.org/1999/02
 logic:wemiChainCons a logic:Formula ; logic:relation gmeow:exemplifies ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "manifestationValue" ] .
 
+# Required facts of a schema. The strategy and the completeness formula are closed-world
+# required paths; the strategy value class is the four supported individuals. The governed
+# term is required by the guarded constraint below, because logic:formalizes is an annotation
+# property and carries no restriction.
+
+[ a logic:ClosureEntry ; logic:onClass logic:AbductiveSchema ; logic:closureKey "https://blackcatinformatics.ca/logic/repairStrategy" ; logic:closureValue logic:ClosedWorldClosure ] .
+[ a logic:ClosureEntry ; logic:onClass logic:AbductiveSchema ; logic:closureKey "https://blackcatinformatics.ca/logic/completenessFormula" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+logic:AbductiveSchema logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty logic:repairStrategy ; logic:allValuesFrom [ logic:oneOf ( logic:StrategyRelatumCompletion logic:StrategyChainCompletion logic:StrategySortalSpecialization logic:StrategyFrameDeclaration ) ] ] ,
+    [ a logic:Restriction ; logic:onProperty logic:completenessFormula ; logic:allValuesFrom logic:Formula ] .
+
+logic:AbductiveSchemaFormalizesConstraint
+    a logic:GuardedImplicationConstraint ;
+    logic:formalizes logic:AbductiveSchema ;
+    logic:onClass logic:AbductiveSchema ;
+    logic:trigger logic:repairStrategy ;
+    logic:requires logic:formalizes ;
+    gmeow:graphBoxRole gmeow:boxCBox ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "abductive schema names its governed term"@x-gmeow-english ;
+    skos:definition "Requires a logic:AbductiveSchema that selects a repair strategy to name the term it governs through logic:formalizes. The advice producer discovers a schema by that link, so a schema without it supplies no advice."@x-gmeow-english ;
+    gmeow:useWhen "Use when admitting a schema record that selects a repair strategy for a modeling discipline."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not satisfy the requirement with a link to the discipline the schema repairs; that provenance belongs on logic:repairsDiscipline."@x-gmeow-english ;
+    gmeow:howToUse "Link the schema to the class or property whose completeness it advises through logic:formalizes, alongside its strategy and completeness formula."@x-gmeow-english ;
+    skos:scopeNote "The constraint reads the schema record alone. It checks that the governed term is named and neither resolves that term nor judges the completeness formula."@x-gmeow-english ;
+    skos:example "ex:schema logic:repairStrategy logic:StrategyChainCompletion ; logic:formalizes gmeow:Item ."@x-gmeow-english ;
+    logic:message "An abductive schema that selects a repair strategy must name the term it governs through logic:formalizes." .
+
 # ── Property-characteristic markers + the assertion vocabulary ────────────────────
 # The five property-characteristic sorts, minted standalone as the canonical logic:
 # carriers. logic:transitiveProperty, logic:asymmetricProperty and

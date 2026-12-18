@@ -1,0 +1,118 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Worked example — constructive repair advice (logic:AbductiveSchema). Five modeling gaps,
+# each recorded as a logic:Advisory about the subject that shows the gap and traced to the
+# schema that produced the advice and the strategy that read the candidate addition off the
+# subject. An advisory is evidence and never an edit: none of the subjects below gains a
+# statement from it. A sixth section registers a further discipline of an existing kind as
+# data, with its own completeness formula. The subjects are untyped positional individuals,
+# so the example describes advice already produced and leaves the gap subjects unmatched by
+# any schema guard.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/logic/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# ── §1 A commitment that lacks its beneficiary and goal ──────────────────────────
+# Relatum completion proposes each absent relation separately, so one advisory per missing
+# relatum, each warranted for its own conjunct only.
+
+ex:commitmentWithAgentOnly
+    rdfs:label "a commitment naming its committed agent and nothing else (example)"@x-gmeow-english .
+
+ex:adviceCommitmentBeneficiary
+    a logic:Advisory ;
+    rdfs:label "propose a beneficiary for the commitment (example)"@x-gmeow-english ;
+    logic:advisoryAbout ex:commitmentWithAgentOnly ;
+    dcterms:source logic:RelatorMediationAbductiveSchema ;
+    dcterms:references logic:StrategyRelatumCompletion .
+
+ex:adviceCommitmentGoal
+    a logic:Advisory ;
+    rdfs:label "propose an intention goal for the commitment (example)"@x-gmeow-english ;
+    logic:advisoryAbout ex:commitmentWithAgentOnly ;
+    dcterms:source logic:RelatorMediationAbductiveSchema ;
+    dcterms:references logic:StrategyRelatumCompletion .
+
+# ── §2 An expression with no declared reference frame ────────────────────────────
+
+ex:expressionWithoutFrame
+    rdfs:label "an expression whose language or notation is left implicit (example)"@x-gmeow-english .
+
+ex:adviceExpressionFrame
+    a logic:Advisory ;
+    rdfs:label "declare a reference frame for the expression (example)"@x-gmeow-english ;
+    logic:advisoryAbout ex:expressionWithoutFrame ;
+    dcterms:source logic:ReferenceFrameAbductiveSchema ;
+    dcterms:references logic:StrategyFrameDeclaration .
+
+# ── §3 A unit-bearing reading with no reference frame ────────────────────────────
+# The same strategy as §2, read from a different completeness formula.
+
+ex:readingWithUnitOnly
+    rdfs:label "a reading expressed in a unit without the frame it is read in (example)"@x-gmeow-english .
+
+ex:adviceReadingFrame
+    a logic:Advisory ;
+    rdfs:label "declare a reference frame for the unit-bearing reading (example)"@x-gmeow-english ;
+    logic:advisoryAbout ex:readingWithUnitOnly ;
+    dcterms:source logic:MeasurementFrameAbductiveSchema ;
+    dcterms:references logic:StrategyFrameDeclaration .
+
+# ── §4 A bare entity ─────────────────────────────────────────────────────────────
+# Sortal specialization offers alternatives only when the supplied types refute at least one
+# offered sortal, so this advisory exists only for a subject that discriminates.
+
+ex:entityWithoutSortal
+    rdfs:label "an entity typed only as an entity, with one top sortal already refuted (example)"@x-gmeow-english .
+
+ex:adviceEntitySortal
+    a logic:Advisory ;
+    rdfs:label "specialize the entity to a compatible top sortal (example)"@x-gmeow-english ;
+    logic:advisoryAbout ex:entityWithoutSortal ;
+    dcterms:source logic:BareEntitySortalAbductiveSchema ;
+    dcterms:references logic:StrategySortalSpecialization .
+
+# ── §5 An item with no manifestation ─────────────────────────────────────────────
+
+ex:itemWithoutManifestation
+    rdfs:label "an item that exemplifies no manifestation (example)"@x-gmeow-english .
+
+ex:adviceItemManifestation
+    a logic:Advisory ;
+    rdfs:label "link the item to a manifestation it exemplifies (example)"@x-gmeow-english ;
+    logic:advisoryAbout ex:itemWithoutManifestation ;
+    dcterms:source logic:WemiChainAbductiveSchema ;
+    dcterms:references logic:StrategyChainCompletion .
+
+# ── §6 The closed strategy class and a further discipline registered as data ─────
+# The four strategies are the whole value class of logic:repairStrategy. A further discipline
+# of an existing kind is a new schema that names one of them: here a commitment schema that
+# requires its agent and its goal but not a beneficiary, reusing the guard and the two
+# relatum atoms of the relator-mediation target.
+
+ex:supportedStrategies
+    a skos:Collection ;
+    rdfs:label "the supported repair strategies (example)"@x-gmeow-english ;
+    dcterms:type logic:AbductiveRepairStrategy ;
+    skos:member logic:StrategyRelatumCompletion , logic:StrategyChainCompletion ,
+        logic:StrategySortalSpecialization , logic:StrategyFrameDeclaration .
+
+ex:agentAndGoalSchema
+    a logic:AbductiveSchema ;
+    rdfs:label "agent-and-goal commitment schema (example)"@x-gmeow-english ;
+    logic:formalizes gmeow:Commitment ;
+    logic:repairsDiscipline logic:RelComp ;
+    logic:repairStrategy logic:StrategyRelatumCompletion ;
+    logic:completenessFormula ex:agentAndGoalComplete .
+
+ex:agentAndGoalComplete a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+    logic:forall ex:agentAndGoalCompleteImpl .
+ex:agentAndGoalCompleteImpl a logic:Formula ;
+    logic:antecedent logic:relatorMediationGuard ; logic:consequent ex:agentAndGoalCons .
+ex:agentAndGoalCons a logic:Formula ; logic:and logic:relatorHasAgent , logic:relatorHasGoal .

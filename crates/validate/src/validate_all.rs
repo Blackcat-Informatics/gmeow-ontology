@@ -998,7 +998,7 @@ impl ValidationRun {
         // asserted graph only — an HONEST asserted-only surface (no fabricated reasoning), the
         // exact contract the producer doc records. There is no authored-only surface masquerading
         // as reasoned: the pipeline path unions the real closure, this path passes the real bundle.
-        let abductive_suggestions = crate::abductive::abductive_advisories(&dataset);
+        let abductive_suggestions = crate::abductive::abductive_advisories(&dataset)?;
         for suggestion in abductive_suggestions {
             let warrant_ref =
                 advisory_ledger.attach(suggestion.warrant, StageId::new("validate.advisory"));
