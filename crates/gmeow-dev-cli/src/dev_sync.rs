@@ -282,6 +282,27 @@ impl Drop for TaskLock {
     }
 }
 
+/// Close one `sync:` stage: always emit the structured `sync_stage` event, and mirror it to
+/// the console reporter when verbose output is selected.
+fn sync_stage_end(
+    reporter: &dyn Reporter,
+    verbose: bool,
+    stage: &str,
+    elapsed: std::time::Duration,
+) {
+    tracing::info!(
+        target: "sync_stage",
+        stage,
+        event = "end",
+        elapsed_ms = elapsed.as_millis(),
+        rss_kib = resident_kib(),
+        "producer sync stage"
+    );
+    if verbose {
+        reporter.stage_end(stage, elapsed);
+    }
+}
+
 fn stream_report(reporter: &dyn Reporter, report: &RunReport, include_timings: bool) {
     use std::time::Duration;
     if include_timings {
@@ -379,9 +400,12 @@ pub fn sync(
         reporter.report(&path_report.normalized());
         return 1;
     }
-    if verbose {
-        reporter.stage_end("sync:source-paths", path_check_started.elapsed());
-    }
+    sync_stage_end(
+        &*reporter,
+        verbose,
+        "sync:source-paths",
+        path_check_started.elapsed(),
+    );
     let language = lang
         .map(str::to_owned)
         .or_else(|| std::env::var("GMEOW_LANG").ok())
@@ -394,9 +418,12 @@ pub fn sync(
         Ok(digest) => digest,
         Err(e) => return fail(format!("hash sync inputs: {e}")),
     };
-    if verbose {
-        reporter.stage_end("sync:hash-inputs", input_started.elapsed());
-    }
+    sync_stage_end(
+        &*reporter,
+        verbose,
+        "sync:hash-inputs",
+        input_started.elapsed(),
+    );
     let manifest_path = manifest_path(&root, output, profile, &language);
     let manifest_started = Instant::now();
     if verbose {
@@ -416,9 +443,12 @@ pub fn sync(
                 &input_digest,
             )
         });
-    if verbose {
-        reporter.stage_end("sync:validate-manifest", manifest_started.elapsed());
-    }
+    sync_stage_end(
+        &*reporter,
+        verbose,
+        "sync:validate-manifest",
+        manifest_started.elapsed(),
+    );
     let output_scope = match output {
         SyncOutput::All => RunOutputScope::All,
         SyncOutput::Generated | SyncOutput::Docs => RunOutputScope::Committed,
@@ -520,8 +550,8 @@ pub fn sync(
             reporter.stage_start("sync:docs");
         }
         let result = crate::dev_project::sync_docs(mode == SyncMode::Update, lang);
-        if verbose && result.is_ok() {
-            reporter.stage_end("sync:docs", docs_started.elapsed());
+        if result.is_ok() {
+            sync_stage_end(&*reporter, verbose, "sync:docs", docs_started.elapsed());
         }
         match result {
             Ok(report) => report,
@@ -553,9 +583,12 @@ pub fn sync(
         Ok(digest) => digest,
         Err(e) => return fail(format!("rehash synchronized inputs: {e}")),
     };
-    if verbose {
-        reporter.stage_end("sync:rehash-inputs", final_hash_started.elapsed());
-    }
+    sync_stage_end(
+        &*reporter,
+        verbose,
+        "sync:rehash-inputs",
+        final_hash_started.elapsed(),
+    );
     let managed_output_root = managed_output_root(&files);
     let manifest = SyncManifest {
         version: MANIFEST_VERSION,
@@ -580,9 +613,12 @@ pub fn sync(
     if let Err(e) = write_manifest(&manifest_path, &manifest) {
         return fail(format!("write sync manifest: {e}"));
     }
-    if verbose {
-        reporter.stage_end("sync:write-manifest", write_manifest_started.elapsed());
-    }
+    sync_stage_end(
+        &*reporter,
+        verbose,
+        "sync:write-manifest",
+        write_manifest_started.elapsed(),
+    );
 
     let total_produced = report.produced + docs_report.reconciliation.produced;
     let total_written = report.written + docs_report.reconciliation.written;
@@ -1208,3 +1244,15 @@ fn write_manifest(path: &Path, manifest: &SyncManifest) -> std::io::Result<()> {
 #[path = "dev_sync.tests.rs"]
 #[cfg(test)]
 mod tests;
+
+/// Resident set size of this process in KiB, read from `/proc/self/status`; 0 when unreadable.
+fn resident_kib() -> u64 {
+    std::fs::read_to_string("/proc/self/status")
+        .ok()
+        .and_then(|s| {
+            s.lines()
+                .find_map(|l| l.strip_prefix("VmRSS:"))
+                .and_then(|v| v.split_whitespace().next()?.parse().ok())
+        })
+        .unwrap_or(0)
+}

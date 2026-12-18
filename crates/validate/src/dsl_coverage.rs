@@ -32,20 +32,7 @@ use gmeow_errors::Diag;
 mod manifest;
 mod rationale;
 
-/// Repository-relative roots for external competency queries. The documentation
-/// fixture hashes these roots so a change to a declared query invalidates it.
-pub const COMPETENCY_QUERY_ROOTS: &[&str] = &["queries/", "slices/"];
-
-/// Whether a competency query names a repository-relative path under a
-/// documentation input root, with no parent-directory component.
-#[must_use]
-pub fn is_competency_query_path(path: &str) -> bool {
-    !path.starts_with(['/', '\\'])
-        && !path.split(['/', '\\']).any(|component| component == "..")
-        && COMPETENCY_QUERY_ROOTS
-            .iter()
-            .any(|root| path.starts_with(root))
-}
+pub use crate::competency_paths::{COMPETENCY_QUERY_ROOTS, is_competency_query_path};
 
 /// Where a validate phase actually executes on `make check`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

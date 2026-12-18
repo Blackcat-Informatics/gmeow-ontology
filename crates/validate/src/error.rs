@@ -32,6 +32,8 @@ define_diag_kind! {
     message = "{}", detail;
 }
 
+// Its only callers are the lint module, which is compiled for non-wasm targets alone.
+#[cfg(not(target_arch = "wasm32"))]
 impl Parse {
     /// Keep the parse detail and typed cause in the validation diagnostic.
     #[track_caller]
