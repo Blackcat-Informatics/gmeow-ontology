@@ -196,6 +196,8 @@ const CI_JOB_COVERED: &[&str] = &[
 
 /// One complete required-job inventory shared by the independent CI contracts.
 const REQUIRED_QUALITY_JOBS: &[&str] = &[
+    "producer-build",
+    "generation",
     "producer",
     "lint",
     "helpers",

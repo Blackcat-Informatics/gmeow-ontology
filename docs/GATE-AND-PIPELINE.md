@@ -148,6 +148,23 @@ catalog and authored inputs, and the selected model, language sites and book
 read-only. `make nextest-docs-fixtures` binds the same selector and runs the
 documentation goldens. The full test gate uses its combined selector.
 
+### Hosted CI jobs
+
+The hosted workflow is `.github/workflows/ci.yml`. Its `quality` job is the verdict:
+it succeeds only when every job it needs ran and succeeded, and it names each job
+that did not run or did not succeed.
+
+- `producer-build` builds the authenticated producer on every run.
+- `generation` cold-materializes the generated product twice on a hosted runner. It
+  runs on pushes to `main`, on the nightly schedule, and on pull requests labelled
+  `generation`. Its resource observations are uploaded as `generation-resources-*`
+  artifacts; peak resident memory and wall time are read from those.
+- Every other pull request leaves `generation` unrun, so its `quality` verdict is red
+  until the label is applied. That verdict is the intended result, not a job failure.
+- `fixture-prefix` remains disabled on the hosted lane and is not a `quality` need.
+- The hosted lane does not run `make check`. The host gate is the authority for the
+  sync and verify stages, and a hosted green verdict is not evidence for them.
+
 ### The build profile
 
 `SYNC_PROFILE` selects the producer's build profile and passes it as

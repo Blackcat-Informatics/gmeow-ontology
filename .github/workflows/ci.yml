@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
       maint_medium_sweep:
@@ -399,11 +401,12 @@ jobs:
           retention-days: 7
 
   generation:
-    # Hosted lane does not materialize the carrier: the producer holds more than
-    # the 16 GB runner's memory at stage-snapshot and is killed. Materialization,
-    # two-generation determinism and every consumer of the generated tree run on
-    # the host through make check.
-    if: ${{ false }}
+    # Cold materialization runs on the hosted runner for pushes to main, the nightly
+    # schedule and pull requests labelled `generation`. Its resource observations are
+    # uploaded as generation-resources-*; a failure here fails the quality verdict,
+    # which names the job. Every other pull request leaves it unrun, so its quality
+    # verdict is red by design until the label is applied.
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || contains(github.event.pull_request.labels.*.name, 'generation') }}
     name: generation (${{ matrix.generation }})
     needs: [producer-build]
     strategy:
@@ -2090,6 +2093,8 @@ jobs:
   quality:
     name: ${{ github.event_name == 'workflow_dispatch' && (inputs.maint_medium_sweep || inputs.maint_wasm_refresh != 'none') && 'maintenance profile (no quality qualification)' || 'quality' }}
     needs:
+      - producer-build
+      - generation
       - producer
       - lint
       - helpers
@@ -2112,6 +2117,8 @@ jobs:
     steps:
       - name: Require all quality jobs to have succeeded
         env:
+          PRODUCER_BUILD: ${{ needs.producer-build.result }}
+          GENERATION: ${{ needs.generation.result }}
           PRODUCER: ${{ needs.producer.result }}
           LINT: ${{ needs.lint.result }}
           HELPERS: ${{ needs.helpers.result }}
@@ -2128,7 +2135,7 @@ jobs:
           ONTOLOGY_MISC: ${{ needs.ontology-misc.result }}
         run: |
           printf '%s\n' \
-            "results: producer=$PRODUCER lint=$LINT helpers=$HELPERS" \
+            "results: producer-build=$PRODUCER_BUILD generation=$GENERATION producer=$PRODUCER lint=$LINT helpers=$HELPERS" \
             "rust-archive=$RUST_ARCHIVE rust=$RUST rust-static=$RUST_STATIC rust-static-source=$RUST_STATIC_SOURCE rust-prebuild=$RUST_PREBUILD" \
             "heavy=$HEAVY medium-consumer-surface=$MEDIUM_CONSUMER_SURFACE" \
             "ontology-validate=$ONTOLOGY_VALIDATE" \
@@ -2137,6 +2144,8 @@ jobs:
           not_run=""
           failed=""
           for pair in \
+            "producer-build=$PRODUCER_BUILD" \
+            "generation=$GENERATION" \
             "producer=$PRODUCER" \
             "lint=$LINT" \
             "helpers=$HELPERS" \
