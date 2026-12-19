@@ -1691,12 +1691,12 @@ gmeow:handleCheckUnreachable
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/observations> ;
     gmeow:graphBoxRole gmeow:boxABox ;
     rdfs:label "resolver unreachable"@x-gmeow-english ;
-    skos:definition "The resolver could not complete a direction of the check, so neither a match nor a mismatch was observed."@x-gmeow-english ;
+    skos:definition "The resolver could not complete a direction of the check, so neither a match nor a mismatch was observed for that direction."@x-gmeow-english ;
     skos:example "ex:check gmeow:observationResult gmeow:handleCheckUnreachable ."@x-gmeow-english ;
     skos:scopeNote "This outcome carries no evidence about the binding and does not end an earlier reciprocal result."@x-gmeow-english ;
     gmeow:useWhen "Use when a lookup timed out, was refused or returned no usable document."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid it for a lookup that completed and found a different identifier or no listing."@x-gmeow-english ;
-    gmeow:howToUse "Set it as the observationResult of a HandleResolution that has no resolved document."@x-gmeow-english .
+    gmeow:howToUse "Set it as the observationResult of a HandleResolution and retain the document of each direction that completed; omit a document only for a direction that did not."@x-gmeow-english .
 
 gmeow:HandleResolution
     a logic:SubKind, logic:Class ;

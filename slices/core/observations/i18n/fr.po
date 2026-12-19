@@ -1366,8 +1366,8 @@ msgid "resolver unreachable"
 msgstr "résolveur injoignable"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The resolver could not complete a direction of the check, so neither a match nor a mismatch was observed."
-msgstr "Le résolveur n’a pas pu mener à terme un sens de la vérification : ni concordance ni discordance n’a été observée."
+msgid "The resolver could not complete a direction of the check, so neither a match nor a mismatch was observed for that direction."
+msgstr "Le résolveur n’a pas pu mener à terme un sens de la vérification : ni concordance ni discordance n’a été observée pour ce sens."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:check gmeow:observationResult gmeow:handleCheckUnreachable ."
@@ -1386,8 +1386,8 @@ msgid "Avoid it for a lookup that completed and found a different identifier or 
 msgstr "À éviter pour une requête qui a abouti et trouvé un autre identifiant ou aucune mention."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Set it as the observationResult of a HandleResolution that has no resolved document."
-msgstr "Le placer comme observationResult d’une HandleResolution sans document résolu."
+msgid "Set it as the observationResult of a HandleResolution and retain the document of each direction that completed; omit a document only for a direction that did not."
+msgstr "Le placer comme observationResult d’une HandleResolution et conserver le document de chaque sens mené à terme ; n’omettre un document que pour un sens inachevé."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HandleResolution|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Handle resolution"

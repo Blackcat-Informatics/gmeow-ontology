@@ -1366,8 +1366,8 @@ msgid "resolver unreachable"
 msgstr "解析器不可达"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The resolver could not complete a direction of the check, so neither a match nor a mismatch was observed."
-msgstr "解析器无法完成核验的某个方向，因此既未观察到匹配也未观察到不匹配。"
+msgid "The resolver could not complete a direction of the check, so neither a match nor a mismatch was observed for that direction."
+msgstr "解析器无法完成核验的某个方向，因此该方向既未观察到匹配也未观察到不匹配。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:check gmeow:observationResult gmeow:handleCheckUnreachable ."
@@ -1386,8 +1386,8 @@ msgid "Avoid it for a lookup that completed and found a different identifier or 
 msgstr "当查询已完成并发现了另一个标识符或没有列出时不要使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Set it as the observationResult of a HandleResolution that has no resolved document."
-msgstr "将其作为 observationResult 置于没有被解析文档的 HandleResolution 上。"
+msgid "Set it as the observationResult of a HandleResolution and retain the document of each direction that completed; omit a document only for a direction that did not."
+msgstr "将其作为 observationResult 置于 HandleResolution 上，并保留每个已完成方向的文档；仅对未完成的方向省略文档。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HandleResolution|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Handle resolution"
