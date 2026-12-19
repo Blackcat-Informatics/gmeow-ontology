@@ -1261,34 +1261,16 @@ impl State {
         if !finished {
             for outcome in &mut self.ledger.outcomes {
                 if let NativeFamilyCompletion::Awaiting { reads } = &outcome.completion {
-                    outcome.completion = match terminal {
-                        crate::reason::refute::native::NativeClosureStatus::Blocked { .. } => {
-                            NativeFamilyCompletion::Blocked {
-                                reads: reads.clone(),
-                            }
-                        }
-                        _ => NativeFamilyCompletion::Exhausted,
-                    };
+                    outcome.completion = promoted(reads, terminal, rel.semantics)
+                        .unwrap_or(NativeFamilyCompletion::Exhausted);
                 }
             }
         }
         if let Some(classes) = &mut self.classes {
             if let NativeFamilyCompletion::Awaiting { reads } = &classes.completion {
-                classes.completion = match terminal {
-                    crate::reason::refute::native::NativeClosureStatus::Blocked { .. } => {
-                        NativeFamilyCompletion::Blocked {
-                            reads: reads.clone(),
-                        }
-                    }
-                    crate::reason::refute::native::NativeClosureStatus::Exhausted => {
-                        NativeFamilyCompletion::Exhausted
-                    }
-                    crate::reason::refute::native::NativeClosureStatus::Completed => {
-                        return Err(super::seminaive_err(
-                            "native class finalization still awaits writers",
-                        ));
-                    }
-                };
+                classes.completion = promoted(reads, terminal, rel.semantics).ok_or_else(|| {
+                    super::seminaive_err("native class finalization still awaits writers")
+                })?;
             }
             classes.validate(&self.ledger)?;
         }
@@ -1391,6 +1373,44 @@ impl State {
             input,
             ledger: &mut self.ledger,
         })
+    }
+}
+
+/// The final completion of an obligation still awaiting `awaited` when the closure stops.
+///
+/// A blocked closure names the reads its obstructed writers withheld. The obligation reports
+/// each withheld read that shares an envelope with one it awaits, so a wide read such as the
+/// whole world names the withheld dependency, not itself. An obligation whose awaited reads
+/// share no envelope with any withheld read keeps its own reads. An exhausted closure
+/// exhausts the obligation. A completed closure returns `None`: nothing may still await it.
+fn promoted(
+    awaited: &[NativeRead],
+    terminal: &crate::reason::refute::native::NativeClosureStatus,
+    semantics: crate::native_semantics::SemanticVocabulary,
+) -> Option<NativeFamilyCompletion> {
+    use crate::reason::refute::native::NativeClosureStatus;
+    match terminal {
+        NativeClosureStatus::Blocked { reads: withheld } => {
+            let blocking: Vec<_> = withheld
+                .iter()
+                .filter(|read| {
+                    awaited.iter().any(|wait| {
+                        wait.pattern.covers(&read.pattern, semantics)
+                            || read.pattern.covers(&wait.pattern, semantics)
+                    })
+                })
+                .cloned()
+                .collect();
+            Some(NativeFamilyCompletion::Blocked {
+                reads: if blocking.is_empty() {
+                    awaited.to_vec()
+                } else {
+                    blocking
+                },
+            })
+        }
+        NativeClosureStatus::Exhausted => Some(NativeFamilyCompletion::Exhausted),
+        NativeClosureStatus::Completed => None,
     }
 }
 
