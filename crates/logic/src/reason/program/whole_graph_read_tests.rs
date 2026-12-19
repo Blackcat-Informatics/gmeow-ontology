@@ -252,7 +252,8 @@ fn a_nominal_class_does_not_withhold_the_whole_graph_read() {
 /// The value space has no decision procedure for membership and no model of its values, so
 /// the premise that the literal is a member stays undecided. The cardinality definition that
 /// waits on the read therefore stays blocked, and the closure carries the obstruction for the
-/// unsupported value.
+/// unsupported value. The blocked definition reports the reads the obstructed writers
+/// withheld, not the whole-world read it awaits.
 #[test]
 fn an_uninterpreted_literal_datatype_withholds_the_whole_graph_read() {
     let mut quads = clash();
@@ -289,6 +290,22 @@ fn an_uninterpreted_literal_datatype_withholds_the_whole_graph_read() {
         "the withheld read must name the unsupported value: {:?}",
         obstructions(&result)
     );
+    // A blocked obligation names what the obstructed writers withheld, never its own wider
+    // read: a whole-world read appears only where the closure itself withheld it.
+    let NativeClosureStatus::Blocked { reads: withheld } = &result.native_status else {
+        panic!("the closure must be blocked: {:?}", result.native_status);
+    };
+    for outcome in
+        outcomes().filter(|outcome| outcome.family == NativeRefutationFamily::Cardinality)
+    {
+        if let NativeFamilyCompletion::Blocked { reads } = &outcome.completion {
+            assert!(
+                reads.iter().all(|read| withheld.contains(read)),
+                "{:?} reports {reads:?}, not the withheld reads {withheld:?}",
+                outcome.family
+            );
+        }
+    }
 }
 
 /// A maximum bound on a datatype property leaves an unrelated cardinality definition
