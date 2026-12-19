@@ -186,7 +186,7 @@ fn certificate(
     }];
     let flow = ValueFlow::new(&flows, &effects, SemanticVocabulary::Exact);
     let producers = [Arc::new(PreparedChaseRule::new(rule).unwrap())];
-    ConstructorClosedLists::certify(GrammarInput {
+    ConstructorClosedLists::certify(&mut GrammarInput {
         world: "urn:world",
         facts: &[],
         possible: &[],

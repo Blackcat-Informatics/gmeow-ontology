@@ -195,7 +195,7 @@ pub(crate) fn proof_by_rule(
     rule_iri: TermId,
     subproofs: &[NodeId],
 ) -> NodeId {
-    let op = dag.intern_leaf(TermValue::iri(canon::BY_RULE));
+    let op = dag.intern_leaf(&TermValue::iri(canon::BY_RULE));
     let rule_leaf = dag.intern_leaf_atom(rule_iri);
     let mut args = Vec::with_capacity(2 + subproofs.len());
     args.push(goal);
@@ -211,7 +211,7 @@ pub(crate) fn proof_by_rule(
 /// [`crate::provenance::mint_reifier`]/[`crate::provenance::mint_nary_reifier`]), carried so
 /// [`derivation_iri`] can project the proof to the exact source reifier a firing consumed.
 pub(crate) fn proof_assert(dag: &mut TermDag, goal: NodeId, reifier_iri: TermId) -> NodeId {
-    let op = dag.intern_leaf(TermValue::iri(canon::ASSERT));
+    let op = dag.intern_leaf(&TermValue::iri(canon::ASSERT));
     let reifier_leaf = dag.intern_leaf_atom(reifier_iri);
     dag.intern_app(op, vec![goal, reifier_leaf])
 }

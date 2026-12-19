@@ -234,7 +234,7 @@ fn head_satisfied(
         &rule.head,
         rel,
         sol,
-        join::Policy {
+        &join::Policy {
             max_matches: max_solutions,
             distinct: &rule.distinct,
             retain_sources: false,
@@ -395,7 +395,7 @@ pub(super) fn chase_round<'a>(
             &rule.body,
             store,
             &empty_solution(),
-            join::Policy {
+            &join::Policy {
                 max_matches: solution_cap,
                 distinct: &[],
                 retain_sources: true,
@@ -2635,7 +2635,7 @@ impl ChaseAdmission {
         }
         const MSA_OBSTRUCTION_PROBE_STEPS: u64 = 4096;
         if let Ok(NativeOutcome::Decided(result)) = crate::physical::seminaive::evaluate(
-            probe,
+            &probe,
             executable.as_ref(),
             Some(MSA_OBSTRUCTION_PROBE_STEPS),
         ) && msa_dependency_summary(&result.rows, DEP).1
@@ -2673,7 +2673,7 @@ impl ChaseAdmission {
             .saturating_mul(steps_per_fact)
             .max(min_steps);
         let facts = match crate::physical::seminaive::evaluate(
-            store,
+            &store,
             executable.as_ref(),
             Some(budget),
         ) {
@@ -4115,7 +4115,7 @@ fn rja_trigger_blocked(
                 &rule.body,
                 &rel,
                 &empty,
-                join::Policy {
+                &join::Policy {
                     max_matches: usize::MAX,
                     distinct: &[],
                     retain_sources: false,
@@ -4192,7 +4192,7 @@ fn rja_trigger_blocked(
         &head,
         &rel,
         &frozen_bindings,
-        join::Policy {
+        &join::Policy {
             max_matches: usize::MAX,
             distinct: &consumer.distinct,
             retain_sources: false,

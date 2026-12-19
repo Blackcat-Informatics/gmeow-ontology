@@ -1359,7 +1359,7 @@ fn lower_atom(
     atom: &QAtom,
     vars: &mut HashMap<String, (MetaId, NodeId)>,
 ) -> Result<NodeId, UnsupportedKind> {
-    let op = dag.intern_leaf(TermValue::iri(atom.pred.clone()));
+    let op = dag.intern_leaf(&TermValue::iri(atom.pred.clone()));
     let mut args = Vec::with_capacity(atom.args.len());
     for t in &atom.args {
         args.push(lower_term(dag, t, vars)?);
@@ -1381,12 +1381,12 @@ fn lower_term(
                 .strip_prefix('<')
                 .and_then(|s| s.strip_suffix('>'))
                 .unwrap_or(c);
-            Ok(dag.intern_leaf(TermValue::iri(iri.to_owned())))
+            Ok(dag.intern_leaf(&TermValue::iri(iri.to_owned())))
         }
         // A ground quoted-triple lowers to a single interned leaf carrying the
         // reconstructed `TermValue::Triple` (it is a value, not a compound function term).
-        QTerm::Triple { .. } => Ok(dag.intern_leaf(super::magic::qterm_to_value(term)?)),
-        QTerm::Num(n) => Ok(dag.intern_leaf(TermValue::typed_literal(
+        QTerm::Triple { .. } => Ok(dag.intern_leaf(&super::magic::qterm_to_value(term)?)),
+        QTerm::Num(n) => Ok(dag.intern_leaf(&TermValue::typed_literal(
             n.to_string(),
             crate::physical::XSD_INTEGER,
         ))),

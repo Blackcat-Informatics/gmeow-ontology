@@ -251,7 +251,10 @@ impl LossLedger {
     /// witnesses that share a `(code, focus)` merge and accumulate their distinct notes
     /// as observations. `antecedents` are the causing witnesses this loss is derived
     /// from — the content-addressed DAG edges `to_finding` projects as related locations.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+    )]
     fn intern(
         &mut self,
         producer: &str,
@@ -282,7 +285,7 @@ impl LossLedger {
             diag = diag.with_antecedents(antecedents.iter().copied());
         }
         self.ledger
-            .attach(diag, StageId::new(format!("loss.{producer}")))
+            .attach(&diag, StageId::new(format!("loss.{producer}")))
     }
 
     // ── Stage 1: transcode realized losses ──────────────────────────────────

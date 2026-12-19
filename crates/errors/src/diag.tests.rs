@@ -160,7 +160,7 @@ fn domain_diagnostic_preserves_the_original_cause_until_lowering() {
     let cause = diag.downcast_ref::<EvidenceFailure>().unwrap();
     assert_eq!(cause.source.kind(), io::ErrorKind::NotFound);
     let mut ledger = crate::DiagLedger::new();
-    ledger.attach(diag, StageId::new("test.domain-cause"));
+    ledger.attach(&diag, StageId::new("test.domain-cause"));
     let nodes = ledger.emit_sorted();
     assert_eq!(nodes[0].code, "test.domain-cause");
     assert!(
@@ -237,7 +237,7 @@ fn declared_failure_class_survives_the_recorded_diagnostic_and_finding() {
         source: io::Error::new(io::ErrorKind::NotFound, "receipt missing"),
     });
     assert!(diagnostic.downcast_ref::<EvidenceFailure>().is_some());
-    let recorded = crate::DiagLedger::new().record(diagnostic, StageId::new("test-admission"));
+    let recorded = crate::DiagLedger::new().record(&diagnostic, StageId::new("test-admission"));
     let bytes = serde_json::to_vec(&recorded).expect("record diagnostic");
     let restored: crate::RecordedDiag = serde_json::from_slice(&bytes).expect("restore diagnostic");
     assert_eq!(

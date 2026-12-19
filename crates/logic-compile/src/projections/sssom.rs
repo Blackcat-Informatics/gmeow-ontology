@@ -286,7 +286,7 @@ fn build_rows_and_ledger(
             "sssom",
             &key,
             residue,
-            crate::projections::gmeow_endpoint(&cell.subject, &cell.obj),
+            crate::projections::gmeow_endpoint(&cell.subject, &cell.obj).as_deref(),
         ));
 
         let justification = cell
@@ -738,7 +738,10 @@ fn extract_mapping_sets(view: &DslView, out: &mut BTreeMap<String, MappingSet>) 
 /// `purrdf::sssom::serialize_tsv` does not itself guard against this (it trusts
 /// its caller), so GMEOW keeps the check here, at construction time, rather than
 /// letting a corrupt cell reach the shared serializer.
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+)]
 fn checked_mapping(
     subject_id: String,
     subject_label: Option<String>,

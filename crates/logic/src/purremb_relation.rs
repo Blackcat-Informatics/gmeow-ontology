@@ -1960,7 +1960,10 @@ pub fn purremb_generation_iri(
 ///
 /// Returns [`RelationContractError`] if any identity is not an absolute IRI, the schema is
 /// empty, or the preservation claim is invalid.
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+)]
 pub fn purremb_descriptor(
     provider_iri: impl Into<String>,
     generation_iri: impl Into<String>,

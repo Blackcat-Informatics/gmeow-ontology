@@ -187,7 +187,7 @@ fn forward_and_demand_execution_refuse_a_failed_round_before_committing() {
         for fact in &facts {
             relation.insert(&fact.predicate, &fact.subject, &fact.object);
         }
-        let result = evaluate(relation, &exe, budget).unwrap();
+        let result = evaluate(&relation, &exe, budget).unwrap();
         let NativeOutcome::Unsupported(UnsupportedKind::Arithmetic(gaps)) = result else {
             panic!("a failed numeric round cannot publish an answer")
         };

@@ -46,7 +46,7 @@ fn native_source_preserves_explicit_domain_semantics_and_original_anchor() {
     );
     assert_eq!(diag.downcast_ref::<RdfDiagnostic>(), Some(&expected));
     let mut ledger = DiagLedger::new();
-    ledger.attach(diag, StageId::new("operation"));
+    ledger.attach(&diag, StageId::new("operation"));
     assert_ne!(ledger.verdict(), GateVerdict::Fatal);
     assert!(
         ledger.project_report("operation").findings[0]
@@ -75,7 +75,7 @@ fn native_subjects_remain_distinct_from_the_stage_location_through_replay() {
             Location::from_rdf(&location)
         );
         assert_eq!(diag.inner().source_ctx.focus.as_ref().unwrap().0, subject);
-        ledger.attach(diag, StageId::new("parse"));
+        ledger.attach(&diag, StageId::new("parse"));
     }
     assert_eq!(ledger.len(), 2);
     let nodes = ledger.emit_sorted();
@@ -139,7 +139,7 @@ fn native_presentation_remains_typed_until_cause_lowering() {
         presentation.detail().unwrap().parameters()[0].value(),
         &DiagnosticValue::Unsigned(u64::MAX)
     );
-    ledger.attach(diag, StageId::new("parse"));
+    ledger.attach(&diag, StageId::new("parse"));
     let nodes = ledger.emit_sorted();
     assert_eq!(nodes[0].frames.len(), 1);
     assert_eq!(nodes[0].frames[0].message, native.to_string());
@@ -216,7 +216,7 @@ fn standalone_projection_loss_retains_original_direction_and_coordinates() {
         "urn:constraint"
     );
     let mut ledger = DiagLedger::new();
-    ledger.attach(diag, StageId::new("stage-export-json-schema"));
+    ledger.attach(&diag, StageId::new("stage-export-json-schema"));
     assert_ne!(ledger.verdict(), GateVerdict::Fatal);
     let finding = &ledger.project_report("json-schema").findings[0];
     let detail = finding.detail.as_ref().unwrap();
@@ -272,10 +272,10 @@ fn loss_subjects_remain_distinct_witnesses() {
         diagnostic_with_dropped_lang_tag(),
         &losses,
         &mut ledger,
-        StageId::new("project"),
+        &StageId::new("project"),
     );
     assert_eq!(ledger.len(), 4);
-    ledger.attach(parent, StageId::new("project"));
+    ledger.attach(&parent, StageId::new("project"));
     let nodes = ledger.emit_sorted();
     let serialized = nodes
         .iter()
@@ -327,7 +327,7 @@ fn losses_become_non_gating_projection_loss_children() {
         diagnostic_with_dropped_lang_tag(),
         &losses_with_dropped_lang_tag(),
         &mut ledger,
-        StageId::new("ingest"),
+        &StageId::new("ingest"),
     );
     // One child witness was attached to the ledger.
     assert_eq!(ledger.len(), 1);
@@ -341,7 +341,7 @@ fn losses_become_non_gating_projection_loss_children() {
 
     // After attaching the parent, its node carries the child's fingerprint as a
     // content-addressed edge.
-    ledger.attach(parent, StageId::new("ingest"));
+    ledger.attach(&parent, StageId::new("ingest"));
     let parent_node = ledger
         .emit_sorted()
         .into_iter()
@@ -360,11 +360,11 @@ fn double_lowering_across_two_stages_is_idempotent() {
     let d = diagnostic_with_dropped_lang_tag();
     let losses = losses_with_dropped_lang_tag();
     let mut ledger = DiagLedger::new();
-    let p_a = Diag::from_rdf_with_losses(d.clone(), &losses, &mut ledger, StageId::new("stage-a"));
-    ledger.attach(p_a, StageId::new("stage-a"));
+    let p_a = Diag::from_rdf_with_losses(d.clone(), &losses, &mut ledger, &StageId::new("stage-a"));
+    ledger.attach(&p_a, StageId::new("stage-a"));
     let before = ledger.emit_sorted().len();
-    let p_b = Diag::from_rdf_with_losses(d, &losses, &mut ledger, StageId::new("stage-b"));
-    ledger.attach(p_b, StageId::new("stage-b"));
+    let p_b = Diag::from_rdf_with_losses(d, &losses, &mut ledger, &StageId::new("stage-b"));
+    ledger.attach(&p_b, StageId::new("stage-b"));
     let after = ledger.emit_sorted().len();
     // Identical content across stages hash-conses — no growth, no doubled frames.
     assert_eq!(before, after);

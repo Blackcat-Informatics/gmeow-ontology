@@ -86,7 +86,7 @@ fn attach_pipeline_finding(ledger: &mut DiagLedger, code: &str, focus: &str, mes
         message,
     )
     .with_focus(focus);
-    ledger.attach(diag, StageId::new(PIPELINE_STAGE_ID));
+    ledger.attach(&diag, StageId::new(PIPELINE_STAGE_ID));
 }
 
 /// The file-level result of reconciling one canonical abstract projection.

@@ -328,7 +328,7 @@ pub(super) fn merge_same_path_properties(
 /// other namespace (imported ontologies such as gUFO/FOAF, or anything external) is
 /// linked, not validated/injected, by our surface. There is exactly one copy of this
 /// set in the codebase; do not redeclare it elsewhere.
-pub const AUTHORING_NAMESPACES: [&str; 4] = [
+pub(super) const AUTHORING_NAMESPACES: [&str; 4] = [
     "https://blackcatinformatics.ca/gmeow/",
     "https://blackcatinformatics.ca/math/",
     "https://blackcatinformatics.ca/lang/",
@@ -1302,7 +1302,7 @@ pub fn derive_validation_shapes(
             let members = read_iri_list(store, &head);
             if !members.is_empty() {
                 let vals = members.into_iter().map(ShapeValue::Iri).collect();
-                entry_for(&mut acc, ShapeTarget::Class(class_iri.clone()))
+                entry_for(&mut acc, ShapeTarget::Class(class_iri))
                     .1
                     .push(ConstraintComponent::In(vals));
             }
@@ -1731,11 +1731,9 @@ pub fn derive_validation_shapes(
                     }),
             );
         }
-        let property = PropertyConstraintIr::new(p.clone(), None, None, None, vec![])?
+        let property = PropertyConstraintIr::new(p, None, None, None, vec![])?
             .with_reifier(Some(format!("{c}-shape")), true)?;
-        entry_for(&mut acc, ShapeTarget::Class(k.clone()))
-            .2
-            .push(property);
+        entry_for(&mut acc, ShapeTarget::Class(k)).2.push(property);
     }
 
     // ── FAMILY 6 — value-keyed general class inclusion (ValueKeyed(P,V) target) ────────────
@@ -2320,7 +2318,7 @@ pub(super) fn extract_path_shapes(
                             "logic:PathShape declares BOTH logic:pathStepPredicate and \
                      logic:pathWildcard true (a step is a named predicate XOR a \
                      wildcard); shape skipped",
-                            Some(subj.clone()),
+                            Some(subj),
                         ));
                         return Err(Vec::new());
                     }
@@ -2334,7 +2332,7 @@ pub(super) fn extract_path_shapes(
                             diagnostics.push(Diagnostic::warning(
                                 "MALFORMED_PATH_SHAPE",
                                 "logic:pathStepPredicate must be an IRI named node; shape skipped",
-                                Some(subj.clone()),
+                                Some(subj),
                             ));
                             return Err(Vec::new());
                         }
@@ -2346,7 +2344,7 @@ pub(super) fn extract_path_shapes(
                             "logic:PathShape declares neither logic:pathStepPredicate nor \
                      logic:pathWildcard true (a step needs a named predicate or a \
                      wildcard); shape skipped",
-                            Some(subj.clone()),
+                            Some(subj),
                         ));
                         return Err(Vec::new());
                     }
@@ -2363,7 +2361,7 @@ pub(super) fn extract_path_shapes(
                             "logic:pathMinDepth is not a positive integer ({:?}); shape skipped",
                             term_str(&t)
                         ),
-                        Some(subj.clone()),
+                        Some(subj),
                     ));
                             return Err(Vec::new());
                         }
@@ -2380,7 +2378,7 @@ pub(super) fn extract_path_shapes(
                             "logic:pathMaxDepth is not a positive integer ({:?}); shape skipped",
                             term_str(&t)
                         ),
-                        Some(subj.clone()),
+                        Some(subj),
                     ));
                             return Err(Vec::new());
                         }
@@ -2396,7 +2394,7 @@ pub(super) fn extract_path_shapes(
                             diagnostics.push(Diagnostic::warning(
                                 "MALFORMED_PATH_SHAPE",
                                 error.message().to_owned(),
-                                Some(subj.clone()),
+                                Some(subj),
                             ));
                             return Err(Vec::new());
                         }

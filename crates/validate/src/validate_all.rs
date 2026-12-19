@@ -268,7 +268,7 @@ fn intern_finding(
     for attribution in &finding.attributions {
         diag = diag.with_attribution(attribution.clone());
     }
-    ledger.attach(diag, stage);
+    ledger.attach(&diag, stage);
 }
 
 /// Intern a batch of SHACL findings (merged, per-example, or DSL) onto the run
@@ -979,7 +979,7 @@ impl ValidationRun {
         let mut advisory_claims = Vec::with_capacity(advisories.len());
         for advisory in &advisories {
             let projection = advisory.project();
-            advisory_ledger.attach(projection.diag, StageId::new("validate.advisory"));
+            advisory_ledger.attach(&projection.diag, StageId::new("validate.advisory"));
             advisory_claims.push(projection.claim);
             report.add_rule(advisory.rule());
         }
@@ -1001,10 +1001,10 @@ impl ValidationRun {
         let abductive_suggestions = crate::abductive::abductive_advisories(&dataset);
         for suggestion in abductive_suggestions {
             let warrant_ref =
-                advisory_ledger.attach(suggestion.warrant, StageId::new("validate.advisory"));
+                advisory_ledger.attach(&suggestion.warrant, StageId::new("validate.advisory"));
             let projection = suggestion.advisory.project();
             advisory_ledger.attach(
-                projection.diag.with_antecedents([warrant_ref]),
+                &projection.diag.with_antecedents([warrant_ref]),
                 StageId::new("validate.advisory"),
             );
             advisory_claims.push(projection.claim);
@@ -1235,7 +1235,7 @@ fn deep_semantic_findings_dataset(
         policy,
         // Injected, never sampled — the deep pass certificate stays deterministic.
         DETERMINISTIC_ISSUED_AT,
-        projection_loss_codes,
+        &projection_loss_codes,
         gmeow_logic::certificate::CanonProfileMarker {
             profile_id: gmeow_gts_profile::canon_profile::GMEOW_CANON_PROFILE_ID.to_owned(),
             profile_version: gmeow_gts_profile::canon_profile::GMEOW_CANON_PROFILE_VERSION,
@@ -1830,7 +1830,7 @@ fn check_sameas_ban_from_parsed(
     for (path, ds) in parsed {
         for (subject_text, obj) in store::sameas_violations(ds, namespace, allowlist) {
             result.attach(
-                source_phase_violation(
+                &source_phase_violation(
                     path,
                     Some(&subject_text),
                     &obj,
@@ -1895,7 +1895,7 @@ fn check_example_coverage(slices_dir: &str) -> gmeow_errors::Result<DiagLedger> 
         }
         if !has_example {
             result.attach(
-                source_phase_violation(
+                &source_phase_violation(
                     &manifest,
                     None,
                     "examples",

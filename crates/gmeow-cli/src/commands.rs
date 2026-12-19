@@ -105,7 +105,7 @@ fn render_term(term: &TermValue) -> String {
 /// Emit an Error-grade CLI diagnostic on the reporter's channel (human text on
 /// stderr, an NDJSON `finding` line for agents, dropped by a silent sink).
 pub(crate) fn emit_error(reporter: &dyn Reporter, code: &str, message: impl Into<String>) {
-    reporter.report(&report_diag(Diag::modeling_error(code, message), "gmeow"));
+    reporter.report(&report_diag(&Diag::modeling_error(code, message), "gmeow"));
 }
 
 /// Emit a Warning-grade CLI diagnostic on the reporter's channel — a report the run
@@ -125,7 +125,7 @@ pub(crate) fn emit_warning(reporter: &dyn Reporter, code: &str, message: impl In
         ),
         message,
     );
-    reporter.report(&report_diag(diag, "gmeow"));
+    reporter.report(&report_diag(&diag, "gmeow"));
 }
 
 /// Emit an Error-grade CLI diagnostic through `reporter` and yield the failure
@@ -746,7 +746,7 @@ fn append_ontology_findings(bytes: &[u8], report: &mut gmeow_errors::Report) -> 
         };
         if term.label.is_empty() {
             ledger.attach(
-                Diag::new(
+                &Diag::new(
                     register_code(gmeow_validate::codes::ONTOLOGY_MISSING_LABEL),
                     grade,
                     format!("term {} carries no rdfs:label", term.curie),
@@ -758,7 +758,7 @@ fn append_ontology_findings(bytes: &[u8], report: &mut gmeow_errors::Report) -> 
         }
         if term.definition.is_empty() {
             ledger.attach(
-                Diag::new(
+                &Diag::new(
                     register_code(gmeow_validate::codes::ONTOLOGY_MISSING_DEFINITION),
                     grade,
                     format!("term {} carries no skos:definition", term.curie),
@@ -2293,7 +2293,7 @@ pub fn explain(reporter: &dyn Reporter, target_iri: String, file: Option<PathBuf
             print!("{text}");
             0
         }
-        Err(diag) => gmeow_cli_core::emit_and_exit(reporter, diag, "gmeow"),
+        Err(diag) => gmeow_cli_core::emit_and_exit(reporter, &diag, "gmeow"),
     }
 }
 

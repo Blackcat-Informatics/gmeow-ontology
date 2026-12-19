@@ -1072,7 +1072,10 @@ pub(crate) fn emit_transaction_outcome(
 ///
 /// Propagates any STRUCTURAL fault from [`plan_path`] (a primitive schema with no effect, or a
 /// non-terminating program) as a hard error.
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+)]
 pub(crate) fn emit_program_outcome(
     facts: &WorldFacts,
     world: &str,
@@ -1227,7 +1230,10 @@ pub(crate) fn emit_program_outcome(
 /// # Errors
 ///
 /// Hard-fails if a step's action schema names no `logic:effect` node.
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+)]
 fn emit_committed_run(
     facts: &WorldFacts,
     world: &str,
@@ -1664,7 +1670,6 @@ fn root_declared_isolation_level(
 /// # Errors
 ///
 /// Propagates a malformed-declaration hard-fail from [`root_declared_isolation_level`].
-#[allow(clippy::too_many_arguments)]
 fn check_isolation_adequacy(
     facts: &WorldFacts,
     world: &str,
@@ -1916,7 +1921,10 @@ fn leg_lock_discipline(facts: &WorldFacts, steps: &[PlannedStep]) -> (bool, bool
 /// A declared protocol whose required events are ABSENT is a HARD ERROR (no-optionality): a
 /// two-phase-locking protocol with no lock events, or a timestamp-ordering protocol with a leg
 /// missing its `logic:transactionTimestamp`. Also propagates a [`leg_footprint`] fault.
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+)]
 fn verify_protocol_enforcement(
     facts: &WorldFacts,
     world: &str,
@@ -2055,7 +2063,10 @@ fn verify_protocol_enforcement(
 ///
 /// Propagates a structural fault from [`plan_path`] / [`emit_committed_run`] /
 /// [`derive_conflict_edges`] / [`crate::teleology::emit_serialization_anomaly`].
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+)]
 fn emit_concurrent_history(
     facts: &WorldFacts,
     world: &str,

@@ -320,7 +320,10 @@ impl<'a> Reader<'a> {
     pub fn read_i64(&mut self) -> gmeow_errors::Result<i64> {
         let raw = self.read_varint()?;
         // Not a lossy cast: protobuf `int64` IS the two's-complement bit pattern.
-        #[allow(clippy::cast_possible_wrap)]
+        #[expect(
+            clippy::cast_possible_wrap,
+            reason = "protobuf int64 is the two's-complement bit pattern of the varint"
+        )]
         let signed = raw as i64;
         Ok(signed)
     }

@@ -33,8 +33,8 @@ fn fail(error: impl std::fmt::Display) -> Diag {
 }
 
 /// Dispatch a producer operation, printing typed failures and returning its exit status.
-pub(super) fn command(args: Vec<String>) -> ExitCode {
-    let result = execute(&args);
+pub(super) fn command(args: &[String]) -> ExitCode {
+    let result = execute(args);
     match result {
         Ok(code) => code,
         Err(error) => {

@@ -23,7 +23,6 @@
 //! attribution or silently reinterpret absence as zero.
 
 use purrdf::TermValue;
-use purrdf::provenance::Attribution;
 
 /// Wrap a reasoning-oracle condition message as a typed diagnostic on the shared
 /// substrate, preserving the authored text verbatim.
@@ -65,11 +64,6 @@ pub(crate) struct TypedProvenance {
     /// asserted input). Oracles/evaluators that do not carry the annotation report
     /// `None`; absence is never fabricated as zero.
     pub proof_height: Option<crate::provenance::ProofHeight>,
-    /// Structured slice attributions (§9 / S5) — carried through unchanged.
-    /// Populated at the validation boundary when slice context is available;
-    /// no in-crate consumer reads it yet.
-    #[allow(dead_code)]
-    pub attributions: Vec<Attribution>,
 }
 
 /// The full result of a typed forward materialization: every derived row with
@@ -168,7 +162,6 @@ pub(crate) fn native_forward_eval_rules_with_frontier(
                     rule_name,
                     antecedents,
                     proof_height: Some(proof_height),
-                    attributions: Vec::new(),
                 },
             )
         })

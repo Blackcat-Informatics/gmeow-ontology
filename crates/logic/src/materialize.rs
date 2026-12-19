@@ -927,7 +927,7 @@ pub fn materialize_program_annotated<A, F>(
     input: &RdfDataset,
     limits: MaterializationLimits,
     declared_profile: Option<gmeow_logic_compile::ir::SemanticProfileId>,
-    annotation: AnnotationRequest<'_, A, F>,
+    annotation: &AnnotationRequest<'_, A, F>,
 ) -> gmeow_errors::Result<AnnotatedMaterialization<A::Element>>
 where
     A: TupleAnnotationAlgebra,
@@ -1086,7 +1086,7 @@ where
             }
             return finish_annotated_materialization(
                 physical_rows,
-                evaluations,
+                &evaluations,
                 preservation,
                 frontier,
                 chase_admission,
@@ -1115,7 +1115,7 @@ where
                 &world,
                 &edb,
                 executable.as_ref(),
-                crate::physical::AnnotationExecution::new(
+                &crate::physical::AnnotationExecution::new(
                     remaining,
                     &seeds,
                     &std::collections::BTreeSet::new(),
@@ -1159,7 +1159,7 @@ where
 
     let result = finish_annotated_materialization(
         physical_rows,
-        evaluations,
+        &evaluations,
         preservation,
         frontier,
         chase_admission,
@@ -1202,7 +1202,7 @@ fn materialize_joint_annotated<A, F>(
     prepared: &crate::program_analysis::PreparedProgram,
     store: &crate::store::WorldStore,
     limits: MaterializationLimits,
-    annotation: AnnotationRequest<'_, A, F>,
+    annotation: &AnnotationRequest<'_, A, F>,
 ) -> gmeow_errors::Result<AnnotatedMaterialization<A::Element>>
 where
     A: TupleAnnotationAlgebra,
@@ -1262,7 +1262,7 @@ where
     }
     let mut result = finish_annotated_materialization(
         materialized.result.rows,
-        evaluations,
+        &evaluations,
         prepared.preservation.clone(),
         frontier,
         Some(program.admission.clone()),
@@ -1292,7 +1292,7 @@ where
 
 fn finish_annotated_materialization<E: Clone>(
     mut rows: Vec<crate::rule_ir::DerivedRow>,
-    evaluations: std::collections::BTreeMap<String, MaterializedAnnotationWorld<E>>,
+    evaluations: &std::collections::BTreeMap<String, MaterializedAnnotationWorld<E>>,
     preservation: PreservationClaim,
     frontier: crate::query_ir::CompletionFrontier,
     chase_admission: Option<ChaseAdmission>,

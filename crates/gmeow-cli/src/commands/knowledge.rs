@@ -59,14 +59,14 @@ pub fn describe(
         }
         DescribeStatus::Unresolved => {
             reporter.report(&report_diag(
-                Diag::of_kind(crate::error::DescribeUnresolved { detail: text }),
+                &Diag::of_kind(crate::error::DescribeUnresolved { detail: text }),
                 "gmeow",
             ));
             status.exit_code()
         }
         DescribeStatus::Ambiguous => {
             reporter.report(&report_diag(
-                Diag::of_kind(crate::error::DescribeAmbiguous { detail: text }),
+                &Diag::of_kind(crate::error::DescribeAmbiguous { detail: text }),
                 "gmeow",
             ));
             status.exit_code()
@@ -76,7 +76,7 @@ pub fn describe(
         }
         DescribeStatus::LoadFailed => {
             reporter.report(&report_diag(
-                Diag::of_kind(crate::error::RdfPipelineFailed { detail: text }),
+                &Diag::of_kind(crate::error::RdfPipelineFailed { detail: text }),
                 "gmeow",
             ));
             status.exit_code()
@@ -663,7 +663,7 @@ fn load_hybrid_query_facts(reporter: &dyn Reporter, facts: &Path) -> Result<Worl
     let bytes = read_bytes(reporter, facts)?;
     let parsed = purrdf::parse_dataset(&bytes, media, None).map_err(|error| {
         reporter.report(&report_diag(
-            Diag::from(error)
+            &Diag::from(error)
                 .with_context("parse hybrid-query facts")
                 .with_focus(facts.display().to_string()),
             "gmeow",
@@ -672,7 +672,7 @@ fn load_hybrid_query_facts(reporter: &dyn Reporter, facts: &Path) -> Result<Worl
     })?;
     let dataset = place_world_dataset(parsed, HYBRID_QUERY_WORLD).map_err(|error| {
         reporter.report(&report_diag(
-            error
+            &error
                 .with_context("place hybrid-query facts in the selected world")
                 .with_focus(facts.display().to_string()),
             "gmeow",
@@ -681,14 +681,14 @@ fn load_hybrid_query_facts(reporter: &dyn Reporter, facts: &Path) -> Result<Worl
     })?;
     let store = WorldStore::new().map_err(|error| {
         reporter.report(&report_diag(
-            error.with_context("create hybrid-query world store"),
+            &error.with_context("create hybrid-query world store"),
             "gmeow",
         ));
         1
     })?;
     store.load_dataset(&dataset).map_err(|error| {
         reporter.report(&report_diag(
-            error
+            &error
                 .with_context("load hybrid-query facts")
                 .with_focus(facts.display().to_string()),
             "gmeow",
@@ -1509,7 +1509,7 @@ pub(super) fn parse_rdf_file(
     match load_reasoning_input(path, "rdf-input", prefix) {
         Ok(loaded) => Ok(loaded.dataset),
         Err(error) => {
-            reporter.report(&report_diag(error, "gmeow"));
+            reporter.report(&report_diag(&error, "gmeow"));
             Err(1)
         }
     }
@@ -1530,7 +1530,7 @@ pub(crate) fn logic_goals(reporter: &dyn Reporter, path: &Path, max_steps: Optio
             }
             Ok(rows) => rows,
             Err(error) => {
-                reporter.report(&report_diag(error, "gmeow"));
+                reporter.report(&report_diag(&error, "gmeow"));
                 return 1;
             }
         };
@@ -2858,7 +2858,7 @@ pub fn logic_evaluate(
     let artifact = match gmeow_logic::result_rdf::project_contextual_artifact(&assessment) {
         Ok(projection) => projection,
         Err(error) => {
-            reporter.report(&report_diag(error, "gmeow"));
+            reporter.report(&report_diag(&error, "gmeow"));
             return 1;
         }
     };
@@ -2867,7 +2867,7 @@ pub fn logic_evaluate(
         .and_then(|()| std::io::Write::flush(&mut output))
     {
         reporter.report(&report_diag(
-            Diag::from(error).with_context("write complete contextual GTS artifact"),
+            &Diag::from(error).with_context("write complete contextual GTS artifact"),
             "gmeow",
         ));
         return 1;

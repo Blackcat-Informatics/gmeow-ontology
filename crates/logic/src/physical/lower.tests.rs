@@ -263,12 +263,12 @@ fn a_multi_operand_binder_folds_to_its_operator_applied_in_slot_order() {
         .expect("a binder over two indexed operands lowers");
 
     // Hand-build the SAME term: bind(op, [sort], app(op, [a, b])).
-    let op = dag.intern_leaf(TermValue::iri(
+    let op = dag.intern_leaf(&TermValue::iri(
         "https://blackcatinformatics.ca/logic/dag/op/tilde",
     ));
-    let sort = dag.intern_leaf(TermValue::iri(canon::SORT_INDIVIDUAL));
-    let a = dag.intern_leaf(TermValue::iri("https://example.org/symA"));
-    let b = dag.intern_leaf(TermValue::iri("https://example.org/symB"));
+    let sort = dag.intern_leaf(&TermValue::iri(canon::SORT_INDIVIDUAL));
+    let a = dag.intern_leaf(&TermValue::iri("https://example.org/symA"));
+    let b = dag.intern_leaf(&TermValue::iri("https://example.org/symB"));
     let body = dag.intern_app(op, vec![a, b]);
     let expected = dag.intern_binder(op, vec![sort], body);
     assert_eq!(
@@ -491,9 +491,9 @@ fn term_app_lowers_matching_hand_built_intern_app() {
 
     // By hand, exactly mirroring `Formula::Atom`'s own lowering shape: a reified leaf
     // op applied to its lowered argument carriers.
-    let op = dag.intern_leaf(TermValue::iri("https://example.org/f"));
-    let a = dag.intern_leaf(TermValue::iri("https://example.org/a"));
-    let b = dag.intern_leaf(TermValue::iri("https://example.org/b"));
+    let op = dag.intern_leaf(&TermValue::iri("https://example.org/f"));
+    let a = dag.intern_leaf(&TermValue::iri("https://example.org/a"));
+    let b = dag.intern_leaf(&TermValue::iri("https://example.org/b"));
     let hand_built = dag.intern_app(op, vec![a, b]);
 
     // Hash-consing means a matching by-hand build interns to the SAME NodeId, not
@@ -623,7 +623,7 @@ fn g7_math_number_literal_preserves_typed_datatype() {
     );
 
     // It interns to the SAME node as a by-hand `typed_literal` build through the arena.
-    let hand_built = dag.intern_leaf(TermValue::typed_literal(
+    let hand_built = dag.intern_leaf(&TermValue::typed_literal(
         "42",
         "http://www.w3.org/2001/XMLSchema#integer",
     ));

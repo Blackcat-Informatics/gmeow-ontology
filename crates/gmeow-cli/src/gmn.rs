@@ -190,7 +190,7 @@ pub fn digest(
         Ok(digest) => digest,
         Err(error) => {
             reporter.report(&report_diag(
-                error.with_context("computing GMN content digest"),
+                &error.with_context("computing GMN content digest"),
                 "gmeow",
             ));
             return 1;
@@ -284,7 +284,7 @@ pub fn decode(
                 Ok(text) => text,
                 Err(error) => {
                     reporter.report(&report_diag(
-                        error.with_context("rendering decoded GMN as N-Quads"),
+                        &error.with_context("rendering decoded GMN as N-Quads"),
                         "gmeow",
                     ));
                     return 1;
@@ -298,7 +298,7 @@ pub fn decode(
                 Ok(dataset) => dataset,
                 Err(error) => {
                     reporter.report(&report_diag(
-                        error.with_context("constructing decoded GMN dataset"),
+                        &error.with_context("constructing decoded GMN dataset"),
                         "gmeow",
                     ));
                     return 1;
@@ -329,7 +329,7 @@ pub fn decode(
                     }
                     Err(error) => {
                         reporter.report(&report_diag(
-                            gmeow_errors::Diag::from(error)
+                            &gmeow_errors::Diag::from(error)
                                 .with_context("decode GMN Turtle output as UTF-8"),
                             "gmeow",
                         ));
@@ -338,7 +338,7 @@ pub fn decode(
                 },
                 Err(error) => {
                     reporter.report(&report_diag(
-                        gmeow_errors::Diag::from(error)
+                        &gmeow_errors::Diag::from(error)
                             .with_context("serialize decoded GMN model as Turtle"),
                         "gmeow",
                     ));

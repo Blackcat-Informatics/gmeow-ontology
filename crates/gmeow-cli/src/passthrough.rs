@@ -851,7 +851,7 @@ pub(crate) fn finance(reporter: &dyn Reporter, command: &FinanceCommands) -> i32
         );
         let evaluation = gmeow_logic::finance_evaluation::evaluate(
             &input,
-            gmeow_logic::finance_evaluation::FinanceOwner {
+            &gmeow_logic::finance_evaluation::FinanceOwner {
                 dataset: &owner,
                 shapes: &shapes,
                 identity: &identity,
@@ -869,7 +869,8 @@ pub(crate) fn finance(reporter: &dyn Reporter, command: &FinanceCommands) -> i32
         Ok(()) => 0,
         Err(diag) => gmeow_cli_core::emit_and_exit(
             reporter,
-            diag.with_context("gmeow finance evaluate")
+            &diag
+                .with_context("gmeow finance evaluate")
                 .with_location(gmeow_errors::Location {
                     path: Some(source.display().to_string()),
                     ..gmeow_errors::Location::default()
@@ -1000,11 +1001,12 @@ pub(crate) fn math(reporter: &dyn Reporter, command: &MathCommands) -> i32 {
         // exactly the structure an agent consuming `--console jsonl` branches on.
         Err(diag) => gmeow_cli_core::emit_and_exit(
             reporter,
-            diag.with_location(gmeow_errors::Location {
-                path: Some(source.display().to_string()),
-                ..gmeow_errors::Location::default()
-            })
-            .with_context(format!("gmeow math {leaf}")),
+            &diag
+                .with_location(gmeow_errors::Location {
+                    path: Some(source.display().to_string()),
+                    ..gmeow_errors::Location::default()
+                })
+                .with_context(format!("gmeow math {leaf}")),
             "gmeow",
         ),
     }
@@ -1167,6 +1169,6 @@ fn math_interchange(reporter: &dyn Reporter, command: &MathCommands) -> i32 {
     })();
     match result {
         Ok(()) => 0,
-        Err(diag) => gmeow_cli_core::emit_and_exit(reporter, diag, "gmeow"),
+        Err(diag) => gmeow_cli_core::emit_and_exit(reporter, &diag, "gmeow"),
     }
 }

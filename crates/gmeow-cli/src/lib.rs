@@ -1781,7 +1781,7 @@ pub fn report_stage_memory_log_failure(error: &gmeow_cli_core::StageMemoryLogErr
     let reporter = gmeow_cli_core::reporter_for(resolve_console(None));
     let diag =
         gmeow_errors::Diag::modeling_error("gmeow.stage-memory-log.failed", error.to_string());
-    gmeow_cli_core::emit_and_exit(reporter.as_ref(), diag, "gmeow")
+    gmeow_cli_core::emit_and_exit(reporter.as_ref(), &diag, "gmeow")
 }
 
 /// Parse the arguments, dispatch to the wired backend, and return the process

@@ -186,7 +186,7 @@ impl LintReport {
             message,
         )
         .with_focus(focus);
-        self.ledger.attach(diag, lint_stage());
+        self.ledger.attach(&diag, lint_stage());
     }
 
     /// Intern a policy warning finding (severity Warning, PolicyWarning, Perspectival
@@ -202,7 +202,7 @@ impl LintReport {
             message,
         )
         .with_focus(focus);
-        self.ledger.attach(diag, lint_stage());
+        self.ledger.attach(&diag, lint_stage());
     }
 
     /// The hash-consed ledger of this report's graded lint diagnostics, so the

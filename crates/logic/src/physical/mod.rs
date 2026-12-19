@@ -27,7 +27,7 @@ mod binding_pattern;
 // selected row, no hashing. `pub(crate)` (like `id`) so the sibling `rule_ir` module
 // reuses the SAME `DenseBitset` for its own row-index delta (one definition, greenfield).
 pub(crate) mod bitset;
-mod builtin_eval;
+pub(crate) mod builtin_eval;
 // The native bilinear-form distance authority, re-exported for external crates
 // (gmeow-affect's nearest-prototype classifier) so Q9 distances route
 // THROUGH the governed moded-builtin family, never a private exact-ℚ path.
@@ -111,15 +111,13 @@ pub(crate) mod resolve_fol;
 // semi-naive executor boundary and memoizes the content-addressed owned RA plan: strata,
 // flat slots, SIPS/index/kernel choices, and selective cyclic groups.
 mod numeric;
-mod plan;
+pub(crate) mod plan;
 mod seminaive;
 mod store;
 
 // The arity-generic binding-pattern adornment lattice: the shared demand/query-plan
 // adornment consumed by both the backward magic-sets keying (`magic`) and the forward
 // generic evaluator's index selection (`generic`).
-#[allow(unused_imports)]
-pub(crate) use binding_pattern::BindingPattern;
 pub(crate) use effects::StatementPattern;
 pub(crate) use magic::qterm_to_value;
 pub(crate) use store::metadata_identity;
@@ -128,27 +126,17 @@ pub(crate) use store::metadata_identity;
 // core the OWL 2 RL/RDF meta-rules need (variable property position). Consumed by
 // `crate::oracle::NativeForwardOracle` for the generic-triple encoding; the binary
 // EL/DL path stays on `seminaive`. `#[cfg(test)]`-gated coverage lives in the module.
-#[allow(unused_imports)]
-pub(crate) use generic::{GenericAtom, GenericRule, materialize_generic};
 
-#[allow(unused_imports)]
 pub(crate) use incremental::{
-    BudgetedIncrementalDelta, FragmentRefusal, IncrementalDelta, IncrementalDerivation,
-    IncrementalIdentity, IncrementalSession, SignedFact, UnsupportedFragmentReason,
-    classify_incremental_fragment,
+    BudgetedIncrementalDelta, FragmentRefusal, IncrementalDelta, IncrementalSession, SignedFact,
+    UnsupportedFragmentReason, classify_incremental_fragment,
 };
-#[allow(unused_imports)]
-pub(crate) use incremental_grounding::{
-    GroundProgramSnapshot, GroundRuleChange, GroundingUpdate, IncrementalGroundProgram,
-};
+pub(crate) use incremental_grounding::{GroundingUpdate, IncrementalGroundProgram};
 
 // Phase-A: these are the engine's public-to-crate surface, consumed by the
 // forward/backward evaluators landing on the next rung. Until then the re-export is
 // unused crate-wide, so allow it here rather than dropping the intended API.
-#[allow(unused_imports)]
-pub(crate) use store::{
-    Bound, RelationStore, SkolemRegistry, extract_edb, extract_edb_patterns, visit_edb_patterns,
-};
+pub(crate) use store::{Bound, RelationStore, SkolemRegistry, visit_edb_patterns};
 
 // The decomposable derivation of one chase-invented null (firing rule, existential
 // ordinal, frontier binding). Public so the pipeline can project it into the shipped
@@ -159,17 +147,13 @@ pub use store::{
 
 // The arrangement's native lending cursor + its sealed GAT trait: the zero-alloc row
 // scan consumed by the semi-naive join (`seminaive`) and the chase (`chase`).
-#[allow(unused_imports)]
-pub(crate) use cursor::{LendingIterator, RowCursor};
 
 // The forward native evaluator: the stratified semi-naive core, its
 // `RelationStore`-seeded backward entry, and the declared-gap outcome. `materialize_native`
 // + `NativeOutcome` are the primary forward path consumed by `materialize::materialize_routed`;
 // `evaluate`/`UnsupportedKind` are consumed by the backward `magic` leg.
-#[allow(unused_imports)]
 pub(crate) use seminaive::{
-    Budgeted, NativeOutcome, RuleParallelProbe, StepGovernor, UnsupportedKind, evaluate,
-    materialize_native, rule_parallel_probe,
+    NativeOutcome, StepGovernor, UnsupportedKind, evaluate, materialize_native, rule_parallel_probe,
 };
 
 pub(crate) use annotation::{
@@ -181,19 +165,13 @@ pub(crate) use annotation::{
 // intermediate `Stratified`/`Planned` are re-exported so a caller can name a stage if it
 // chooses, though the fluent `Parsed::uncached(..).stratify()?.plan().into_executable()` chain
 // never needs to.
-#[allow(unused_imports)]
-pub(crate) use plan::{
-    Executable, Parsed, PlanCache, Planned, Stratified, canonical_rule_hash, compile_cached,
-};
+pub(crate) use plan::{Executable, PlanCache, canonical_rule_hash, compile_cached};
 
 // The native restricted (standard) existential-rule chase: value invention for the
 // existential fragment, admitted by the `ChaseAdmission` termination certificate and
 // consumed by `materialize::materialize_routed`.
-#[allow(unused_imports)]
 pub(crate) use chase::{
-    ExistentialRule, SourceExistentialRule, WitnessPolicy, chase_materialize, chase_world,
-    route_chase, route_chase_with_registry, route_chase_with_registry_backstopped,
-    validate_head_shape,
+    ExistentialRule, SourceExistentialRule, WitnessPolicy, chase_world, validate_head_shape,
 };
 // The termination certificate is surfaced PUBLICLY (re-exported through the public
 // `materialize` module below) so callers can read the chase's weak-acyclicity certificate
@@ -217,11 +195,10 @@ pub(crate) use magic_generic::ExternalRelationEvaluationError;
 // computed-value surface, reused by dispatch and reference emitters so
 // byte-identity is by construction. `eval_builtin`/`BuiltinOutcome`/`BuiltinError`
 // are consumed by the forward/backward evaluators wired on the next rungs.
-#[allow(unused_imports)]
 pub(crate) use builtin_eval::{
-    BuiltinError, BuiltinGap, BuiltinGapKind, BuiltinOutcome, CellResolver, MATH_CELL_PREDICATES,
-    MathTriples, NoCellResolver, Value, XSD_INTEGER, emit_integer_surface, emit_surface,
-    eval as eval_builtin, load_gram_cells, load_vector_dense,
+    BuiltinGap, BuiltinGapKind, BuiltinOutcome, CellResolver, MATH_CELL_PREDICATES, MathTriples,
+    XSD_INTEGER, emit_integer_surface, emit_surface, eval as eval_builtin, load_gram_cells,
+    load_vector_dense,
 };
 
 // One indexed fixed point and governor for ordinary and existential producers.

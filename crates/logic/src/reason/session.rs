@@ -83,7 +83,7 @@ impl NativeReasoningSession {
 
     pub(crate) fn insert(
         &self,
-        graph: LogicalGraph,
+        graph: &LogicalGraph,
         fact: Fact,
         max_steps: Option<u64>,
     ) -> gmeow_errors::Result<IncrementalReasoningResult> {

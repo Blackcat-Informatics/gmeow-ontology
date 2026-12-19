@@ -242,7 +242,7 @@ struct Triple {
 }
 
 impl Triple {
-    fn from_values(quad: purrdf::QuadValues) -> Self {
+    fn from_values(quad: &purrdf::QuadValues) -> Self {
         let identity = |value: &TermValue| {
             value
                 .as_iri()
@@ -274,7 +274,7 @@ impl WorldFacts {
             store
                 .quads_for_pattern_in_world(world, None, None, None)
                 .into_iter()
-                .map(Triple::from_values)
+                .map(|quad| Triple::from_values(&quad))
                 .collect(),
         )
     }
@@ -301,7 +301,7 @@ impl WorldFacts {
         .chain(purrdf::DatasetView::annotation_quads(dataset).filter(|quad| quad.g == Some(graph)));
         Self::from_triples(
             rows.map(|quad| {
-                Triple::from_values(QuadValues {
+                Triple::from_values(&QuadValues {
                     s: dataset.term_value(quad.s),
                     p: dataset.term_value(quad.p),
                     o: dataset.term_value(quad.o),
@@ -1290,7 +1290,10 @@ pub(crate) fn apply_effect_over(
 /// (`source`, `deriv`, `rule_iri`) and the retiring `attribution` node differ, so the
 /// caller supplies them.  Keeping one emitter guarantees byte-identical supersession
 /// substrate across both families.
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+)]
 pub(crate) fn effect_quads(
     world: &str,
     support: &SuccessorSupport,
@@ -1488,12 +1491,12 @@ fn emit_observation_policy(
                         if let Some(next_schema) = &next {
                             out.push(TeleologyQuad {
                                 graph: world.to_owned(),
-                                subject: policy.clone(),
+                                subject: policy,
                                 predicate: logic(NEXT_ACTION_SCHEMA),
                                 object: n3(next_schema),
                                 rule_iri: TELEOLOGY_RULE_IRI.to_owned(),
-                                source_quad_ids: vec![bsource.clone()],
-                                derivation_id: bderiv.clone(),
+                                source_quad_ids: vec![bsource],
+                                derivation_id: bderiv,
                             });
                         }
                     }

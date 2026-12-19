@@ -306,7 +306,7 @@ fn observed<T>(result: gmeow_errors::Result<T>) -> Result<T, gmeow_errors::Recor
 
 fn record_failure(error: impl Into<gmeow_errors::Diag>) -> gmeow_errors::RecordedDiag {
     gmeow_errors::DiagLedger::new().record(
-        error.into(),
+        &error.into(),
         gmeow_errors::StageId::new("stage-compile-logic"),
     )
 }

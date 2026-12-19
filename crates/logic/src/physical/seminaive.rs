@@ -2541,7 +2541,7 @@ fn commit_round(
 /// caller (`magic::eval_with_base_fallback`) before an [`Executable`] exists; the only
 /// `Unsupported` this leg raises is [`UnsupportedKind::Arithmetic`] (a builtin gap).
 pub(crate) fn evaluate(
-    edb: RelationStore,
+    edb: &RelationStore,
     exe: &Executable,
     max_steps: Option<u64>,
 ) -> gmeow_errors::Result<NativeOutcome<Budgeted<Vec<Fact>>>> {

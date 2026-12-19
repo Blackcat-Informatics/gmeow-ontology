@@ -779,7 +779,7 @@ impl JointTemplate {
                 }
             }
             if let Some(proof) = super::source_grammar::ConstructorClosedLists::certify(
-                super::source_grammar::GrammarInput {
+                &mut super::source_grammar::GrammarInput {
                     world,
                     facts: local,
                     possible: &possible,

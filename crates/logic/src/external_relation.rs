@@ -197,7 +197,10 @@ pub struct RelationProviderDescriptor {
 
 impl RelationProviderDescriptor {
     /// Construct a fully validated provider descriptor.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+    )]
     pub fn new(
         provider_iri: impl Into<String>,
         artifact_generation: impl Into<String>,

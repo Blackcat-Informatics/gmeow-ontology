@@ -21,8 +21,8 @@ fn iri(s: &str) -> TermValue {
 /// atoms, sharing one metavariable `X` between head and body.
 fn build_rule(dag: &mut TermDag) -> (TermId, NodeId, Vec<NodeId>) {
     let (_x_meta, x) = dag.fresh_meta();
-    let p = dag.intern_leaf(iri(P));
-    let q = dag.intern_leaf(iri(Q));
+    let p = dag.intern_leaf(&iri(P));
+    let q = dag.intern_leaf(&iri(Q));
     let head = dag.intern_app(p, vec![x]);
     let body = dag.intern_app(q, vec![x]);
     let rule_tid = dag.intern_atom(&iri(RULE));
@@ -31,8 +31,8 @@ fn build_rule(dag: &mut TermDag) -> (TermId, NodeId, Vec<NodeId>) {
 
 /// Build the ground atom `rel(args…)` in `dag`.
 fn ground_atom(dag: &mut TermDag, rel: &str, args: &[&str]) -> NodeId {
-    let op = dag.intern_leaf(iri(rel));
-    let arg_nodes: Vec<NodeId> = args.iter().map(|a| dag.intern_leaf(iri(a))).collect();
+    let op = dag.intern_leaf(&iri(rel));
+    let arg_nodes: Vec<NodeId> = args.iter().map(|a| dag.intern_leaf(&iri(a))).collect();
     dag.intern_app(op, arg_nodes)
 }
 
@@ -281,7 +281,7 @@ fn reify_matches_mint_nary_reifier_and_guards_non_iri_triple_predicate() {
         "reify must reuse mint_nary_reifier on the resolved args"
     );
 
-    let op = dag.intern_leaf(iri(MUL));
+    let op = dag.intern_leaf(&iri(MUL));
 
     // An IRI-predicate RDF-star triple argument reifies: `term_n3` renders nested
     // triple terms recursively in RDF 1.2 non-asserting form (`<<( s p o )>>`), keeping
@@ -291,7 +291,7 @@ fn reify_matches_mint_nary_reifier_and_guards_non_iri_triple_predicate() {
         p: iri(P).into(),
         o: iri(B).into(),
     };
-    let ok_leaf = dag.intern_leaf(iri_pred_triple);
+    let ok_leaf = dag.intern_leaf(&iri_pred_triple);
     let with_ok_triple = dag.intern_app(op, vec![ok_leaf]);
     assert!(
         reify(&dag, with_ok_triple).is_ok(),
@@ -305,7 +305,7 @@ fn reify_matches_mint_nary_reifier_and_guards_non_iri_triple_predicate() {
         p: TermValue::typed_literal("not-an-iri".to_string(), crate::physical::XSD_INTEGER).into(),
         o: iri(B).into(),
     };
-    let bad_leaf = dag.intern_leaf(non_iri_pred_triple);
+    let bad_leaf = dag.intern_leaf(&non_iri_pred_triple);
     let with_bad_triple = dag.intern_app(op, vec![bad_leaf]);
     assert!(
         reify(&dag, with_bad_triple).is_err(),

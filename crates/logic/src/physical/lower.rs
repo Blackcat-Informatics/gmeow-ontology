@@ -204,7 +204,7 @@ pub(crate) fn lower_logic_term_with(
 /// byte-for-byte what `lower_term_in`'s `Term::Var` arm hard-coded before the policy seam
 /// existed.
 fn default_free_resolver(dag: &mut TermDag, name: &str) -> Result<NodeId> {
-    Ok(dag.intern_free(TermValue::simple_literal(name.to_owned())))
+    Ok(dag.intern_free(&TermValue::simple_literal(name.to_owned())))
 }
 
 fn lower_term_in(
@@ -214,8 +214,8 @@ fn lower_term_in(
     free: FreeResolver<'_>,
 ) -> Result<NodeId> {
     Ok(match term {
-        Term::Iri(s) => dag.intern_leaf(TermValue::iri(s.clone())),
-        Term::Literal(literal) => dag.intern_leaf(crate::rule_ir::literal_value(literal)),
+        Term::Iri(s) => dag.intern_leaf(&TermValue::iri(s.clone())),
+        Term::Literal(literal) => dag.intern_leaf(&crate::rule_ir::literal_value(literal)),
         Term::Var(name) => match resolve_debruijn(env, name) {
             Some((distance, slot)) => intern_bound_checked(dag, distance, slot)?,
             None => free(dag, name)?,
@@ -233,7 +233,7 @@ fn lower_term_in(
             // argument carriers) — the reified function-symbol IRI becomes the `App` node's
             // `op` child, and each argument is lowered recursively through this same
             // function, so a nested application (`cons(H, cons(1, nil))`) round-trips.
-            let op = dag.intern_leaf(TermValue::iri(symbol.clone()));
+            let op = dag.intern_leaf(&TermValue::iri(symbol.clone()));
             let mut arg_nodes = Vec::with_capacity(args.len());
             for a in args {
                 arg_nodes.push(lower_term_in(dag, a, env, free)?);
@@ -259,20 +259,20 @@ fn lower_formula_in(
             dag.intern_app(op, arg_nodes)
         }
         Formula::Not(b) => {
-            let op = dag.intern_leaf(TermValue::iri(canon::NOT));
+            let op = dag.intern_leaf(&TermValue::iri(canon::NOT));
             let child = lower_formula_in(dag, b, env, free)?;
             dag.intern_app(op, vec![child])
         }
         Formula::And(fs) => lower_commutative(dag, canon::AND, true, fs, env, free)?,
         Formula::Or(fs) => lower_commutative(dag, canon::OR, false, fs, env, free)?,
         Formula::Implies(a, b) => {
-            let op = dag.intern_leaf(TermValue::iri(canon::IMPLIES));
+            let op = dag.intern_leaf(&TermValue::iri(canon::IMPLIES));
             let la = lower_formula_in(dag, a, env, free)?;
             let lb = lower_formula_in(dag, b, env, free)?;
             dag.intern_app(op, vec![la, lb])
         }
         Formula::Iff(a, b) => {
-            let op = dag.intern_leaf(TermValue::iri(canon::IFF));
+            let op = dag.intern_leaf(&TermValue::iri(canon::IFF));
             let mut pair = [
                 lower_formula_in(dag, a, env, free)?,
                 lower_formula_in(dag, b, env, free)?,
@@ -318,7 +318,7 @@ fn lower_commutative(
     env: &mut Vec<Vec<String>>,
     free: FreeResolver<'_>,
 ) -> Result<NodeId> {
-    let op = dag.intern_leaf(TermValue::iri(op_iri));
+    let op = dag.intern_leaf(&TermValue::iri(op_iri));
     let mut operands: Vec<&Formula> = Vec::new();
     flatten_commutative(is_and, fs, &mut operands);
     let mut nodes = Vec::with_capacity(operands.len());
@@ -344,8 +344,8 @@ fn lower_logic_binder(
     env: &mut Vec<Vec<String>>,
     free: FreeResolver<'_>,
 ) -> Result<NodeId> {
-    let op = dag.intern_leaf(TermValue::iri(op_iri));
-    let sort = dag.intern_leaf(TermValue::iri(canon::SORT_INDIVIDUAL));
+    let op = dag.intern_leaf(&TermValue::iri(op_iri));
+    let sort = dag.intern_leaf(&TermValue::iri(canon::SORT_INDIVIDUAL));
     let sorts = vec![sort; vars.len()];
     env.push(vars.to_vec());
     let body_node = lower_formula_in(dag, body, env, free);
@@ -1068,14 +1068,14 @@ fn lower_math_node_dispatch(
                 Some(lang) => TermValue::lang_literal(lexical.to_owned(), lang),
                 None => TermValue::typed_literal(lexical.to_owned(), datatype.to_owned()),
             };
-            return Ok(dag.intern_leaf(tv));
+            return Ok(dag.intern_leaf(&tv));
         }
         let individual = graph.first_ref(node, M_LITERAL_VALUE).ok_or_else(|| {
             MathLoweringError::NumberLiteralMissingValue {
                 node: node.to_owned(),
             }
         })?;
-        Ok(dag.intern_leaf(TermValue::iri(individual)))
+        Ok(dag.intern_leaf(&TermValue::iri(individual)))
     } else {
         // Neither a blank node nor a named node carrying one of the four expression
         // types dispatched above. A leaf is accepted here ONLY when `node` is POSITIVELY
@@ -1134,14 +1134,14 @@ fn lower_math_node_dispatch(
             if math_types.iter().any(|t| t.as_str() == M_SYMBOL_REFERENCE) {
                 let symbols = graph.refs(node, M_HAS_MATHEMATICAL_SYMBOL);
                 return match symbols.as_slice() {
-                    [symbol] => Ok(dag.intern_leaf(TermValue::iri(symbol.clone()))),
+                    [symbol] => Ok(dag.intern_leaf(&TermValue::iri(symbol.clone()))),
                     _ => Err(MathLoweringError::UnrecognizedExpressionType {
                         node: node.to_owned(),
                         types: types.clone(),
                     }),
                 };
             }
-            Ok(dag.intern_leaf(TermValue::iri(node.to_owned())))
+            Ok(dag.intern_leaf(&TermValue::iri(node.to_owned())))
         } else {
             Err(MathLoweringError::UnrecognizedExpressionType {
                 node: node.to_owned(),
@@ -1236,7 +1236,7 @@ fn lower_math_application(
             });
         }
     };
-    let op = dag.intern_leaf(TermValue::iri(operator));
+    let op = dag.intern_leaf(&TermValue::iri(operator));
     let slot_exprs = collect_slots(graph, node)?;
     let mut args = Vec::with_capacity(slot_exprs.len());
     for expr in &slot_exprs {
@@ -1268,7 +1268,7 @@ fn lower_math_binding(
             });
         }
     };
-    let op = dag.intern_leaf(TermValue::iri(operator));
+    let op = dag.intern_leaf(&TermValue::iri(operator));
 
     let declarations = graph.refs(node, M_BOUND_VARIABLE);
     let declaration = match declarations.as_slice() {
@@ -1291,7 +1291,7 @@ fn lower_math_binding(
     let sort_iri = graph
         .first_ref(&declaration, M_DOMAIN)
         .unwrap_or_else(|| canon::SORT_INDIVIDUAL.to_owned());
-    let sort = dag.intern_leaf(TermValue::iri(sort_iri));
+    let sort = dag.intern_leaf(&TermValue::iri(sort_iri));
     // A binder binds ONE variable over its indexed operand sequence — the shape this slice
     // authors: `math:BindingExpression` "names its body through indexed math:argumentSlot
     // cells", and `math:ModelFormula` is "a binder over indexed math:ArgumentSlot operands"
@@ -1393,7 +1393,7 @@ fn lower_math_variable(
         );
     }
     if graph.has_type(&declaration, M_FREE_DECLARATION) {
-        return Ok(dag.intern_free(TermValue::iri(declaration)));
+        return Ok(dag.intern_free(&TermValue::iri(declaration)));
     }
     Err(MathLoweringError::UnscopedOccurrence {
         occurrence,
@@ -1461,7 +1461,7 @@ pub(crate) fn lower_lang_denotation(
                     "lang: denotation target IRI must be non-empty".to_owned(),
                 ));
             }
-            Ok(dag.intern_leaf(TermValue::iri(iri.clone())))
+            Ok(dag.intern_leaf(&TermValue::iri(iri.clone())))
         }
     }
 }

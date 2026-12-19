@@ -45,7 +45,7 @@ use super::store::{Batch, Bound, Relation};
 /// be re-implemented (or its `next` invariant weakened) from outside.
 mod sealed {
     /// The private supertrait; unreachable outside `physical::cursor`.
-    pub trait Sealed {}
+    pub(crate) trait Sealed {}
 
     impl Sealed for super::RowCursor<'_> {}
 }

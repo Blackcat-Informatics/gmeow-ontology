@@ -625,7 +625,7 @@ fn join_body(
         // The empty conjunction is relational identity: one empty substitution. This
         // lets unconditional, NAF-only, and constraint-only rules fire once; duplicate
         // heads are suppressed by the store on the following round.
-        vec![empty.clone()]
+        vec![empty]
     } else {
         // True semi-naive: union over delta position p of
         //   { a_p ∈ delta, a_{<p} ∈ full, a_{>p} ∈ store \ delta }.
@@ -940,7 +940,7 @@ pub(crate) fn least_model_of_reduct(
                         rule_iri: rule.rule_iri.clone(),
                         proof_height,
                         sum_src_depth: sum_sd,
-                        source_facts: sol.source_facts.clone(),
+                        source_facts: sol.source_facts,
                     }),
                 };
                 let hash = fact_key_hash(&key);

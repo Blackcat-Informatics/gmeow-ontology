@@ -561,7 +561,7 @@ impl RepeatForwardSession {
             for fact in edb {
                 relation.insert(&fact.predicate, &fact.subject, &fact.object);
             }
-            let budgeted = match crate::physical::evaluate(relation, executable.as_ref(), None)? {
+            let budgeted = match crate::physical::evaluate(&relation, executable.as_ref(), None)? {
                 crate::physical::NativeOutcome::Decided(budgeted) => budgeted,
                 crate::physical::NativeOutcome::Unsupported(kind) => {
                     return Err(cost_err(format!(
@@ -979,7 +979,7 @@ impl IncrementalGroundingCostSession {
         for fact in facts {
             self.edb.insert(fact.key(), fact);
         }
-        Ok(incremental_grounding_run(&self.inner, shot))
+        Ok(incremental_grounding_run(&self.inner, &shot))
     }
 
     /// Apply an unbounded retract-only EDB shot.
@@ -997,7 +997,7 @@ impl IncrementalGroundingCostSession {
         for fact in facts {
             self.edb.remove(&fact.key());
         }
-        Ok(incremental_grounding_run(&self.inner, shot))
+        Ok(incremental_grounding_run(&self.inner, &shot))
     }
 
     /// Rebuild the current EDB's ground program and WFS result from scratch.
@@ -1024,7 +1024,7 @@ impl IncrementalGroundingCostSession {
 
 fn incremental_grounding_run(
     session: &crate::wellfounded::IncrementalWellFoundedSession,
-    shot: crate::wellfounded::IncrementalWellFoundedShot,
+    shot: &crate::wellfounded::IncrementalWellFoundedShot,
 ) -> NativeIncrementalGroundingRun {
     NativeIncrementalGroundingRun {
         rows_fingerprint: derived_fact_rows_hash(&shot.rows),

@@ -81,7 +81,7 @@ impl I18nLintReport {
     }
 
     fn record(&mut self, diag: Diag) {
-        self.ledger.attach(diag, StageId::new("docs.i18n-lint"));
+        self.ledger.attach(&diag, StageId::new("docs.i18n-lint"));
     }
 
     #[track_caller]

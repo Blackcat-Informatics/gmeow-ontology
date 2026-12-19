@@ -438,11 +438,11 @@ fn row_table_keeps_one_resident_row_per_content_across_representations() {
     assert_eq!(table.footprint().rows, 2);
 
     // Held by the table, `first` and `second` only: not retirable while shared.
-    table.retire(Row::clone(&first));
+    table.retire(&Row::clone(&first));
     assert_eq!(table.resident, 2);
     drop(second);
     drop(other);
-    table.retire(first);
+    table.retire(&first);
     assert_eq!(table.resident, 1);
 }
 

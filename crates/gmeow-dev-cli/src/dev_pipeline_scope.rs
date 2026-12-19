@@ -179,7 +179,7 @@ pub(crate) fn run() -> i32 {
     });
     if let Err(error) = outcome {
         gmeow_dev_support::dev_common::emit_report(&gmeow_cli_core::report_diag(
-            error,
+            &error,
             "pipeline-scope-check",
         ));
         return 1;

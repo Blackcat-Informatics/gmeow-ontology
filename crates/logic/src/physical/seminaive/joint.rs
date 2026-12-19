@@ -960,7 +960,7 @@ impl JointProgram {
         // analysis exhaustion only after every required observation finishes.
         for runtime in runtimes.values_mut() {
             runtime.family.finish(
-                families::FinalEvidence {
+                &families::FinalEvidence {
                     store: &runtime.store,
                     rel: &runtime.rel,
                     rows: &runtime.rows,
@@ -1035,7 +1035,7 @@ impl JointProgram {
                     .expect("selected contextual state"),
                 &mut snapshots,
                 governor,
-                stop,
+                &stop,
             )?;
             drop(snapshots);
             for runtime in runtimes.values_mut() {
@@ -1549,7 +1549,7 @@ impl JointStratum {
             "reason phase boundary",
         );
         state.family.prepare_sources(
-            families::RoundEvidence {
+            &families::RoundEvidence {
                 snapshot,
                 rows: &state.rows,
                 registry,
@@ -1705,10 +1705,7 @@ impl JointStratum {
         // last gathered. Datalog-first needs the whole non-generating closure in place
         // before any trigger is checked.
         let mut chase_truncated = false;
-        for (minting, changed) in [
-            (false, state.changed.clone()),
-            (true, generative_changed.clone()),
-        ] {
+        for (minting, changed) in [(false, state.changed.clone()), (true, generative_changed)] {
             if minting && !generative {
                 continue;
             }
@@ -1768,7 +1765,7 @@ impl JointStratum {
         );
         state.family.round(
             &self.families,
-            families::RoundEvidence {
+            &families::RoundEvidence {
                 snapshot,
                 rows: &state.rows,
                 registry,

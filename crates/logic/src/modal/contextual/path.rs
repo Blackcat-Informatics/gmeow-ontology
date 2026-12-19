@@ -61,12 +61,12 @@ pub struct PathQuery<'a> {
 pub fn evaluate_path(
     dataset: &RdfDataset,
     selection: &PathSelection,
-    query: PathQuery<'_>,
+    query: &PathQuery<'_>,
     max_steps: Option<u64>,
     stop: Option<&dyn StopSignal>,
 ) -> gmeow_errors::Result<ContextualAssessment> {
     PreparedPath::admit(dataset, selection)?
-        .prepare(query)?
+        .prepare(&query)?
         .evaluate(max_steps, stop)
 }
 
@@ -106,7 +106,10 @@ impl<'a> PreparedPath<'a> {
     /// # Errors
     /// Rejects invalid request/formula/anchor IRIs, an anchor outside the
     /// admitted membership, and unsupported formula structure.
-    pub fn prepare(&self, query: PathQuery<'_>) -> gmeow_errors::Result<PreparedPathQuery<'_, 'a>> {
+    pub fn prepare(
+        &self,
+        query: &PathQuery<'_>,
+    ) -> gmeow_errors::Result<PreparedPathQuery<'_, 'a>> {
         self.prepare_interval(query, None)
     }
 
@@ -114,7 +117,7 @@ impl<'a> PreparedPath<'a> {
     /// Its proof retains the full admitted path and the selected end independently.
     pub(crate) fn prepare_interval(
         &self,
-        query: PathQuery<'_>,
+        query: &PathQuery<'_>,
         interval: Option<(&str, bool)>,
     ) -> gmeow_errors::Result<PreparedPathQuery<'_, 'a>> {
         for identity in [query.request, query.formula_identity, query.anchor] {

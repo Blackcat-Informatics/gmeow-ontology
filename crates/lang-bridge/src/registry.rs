@@ -1865,7 +1865,10 @@ fn grammar_ledger_row(
 /// **R1**), then return a drop-less [`ProjectionResult`] carrying only identity + judgment.
 /// The residue reads back through `loss.projection_drops_for(&row.target)` — the single
 /// source of truth the overclaim gate and the projection report both consume.
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+)]
 pub(crate) fn emit_ledger_row(
     loss: &mut LossLedger,
     target: String,

@@ -330,14 +330,14 @@ impl TermDag {
     }
 
     /// Intern an atomic leaf (an IRI/literal), returning its node id.
-    pub fn intern_leaf(&mut self, tv: TermValue) -> NodeId {
-        let atom = self.intern_atom(&tv);
+    pub fn intern_leaf(&mut self, tv: &TermValue) -> NodeId {
+        let atom = self.intern_atom(tv);
         self.intern_leaf_atom(atom)
     }
 
     /// Intern a named free-variable occurrence, returning its node id.
-    pub fn intern_free(&mut self, tv: TermValue) -> NodeId {
-        let atom = self.atoms.intern(&tv);
+    pub fn intern_free(&mut self, tv: &TermValue) -> NodeId {
+        let atom = self.atoms.intern(tv);
         self.intern(NodeData::Free(atom))
     }
 

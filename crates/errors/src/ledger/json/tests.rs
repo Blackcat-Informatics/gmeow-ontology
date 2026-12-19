@@ -37,13 +37,13 @@ fn json_recorded_diag_native_roundtrip_preserves_causal_fingerprints_and_replay(
     use crate::{Diag, DiagLedger};
     let mut ledger = DiagLedger::new();
     let cause = ledger.attach(
-        Diag::from(std::io::Error::other("premise 中"))
+        &Diag::from(std::io::Error::other("premise 中"))
             .with_focus("urn:recorded:premise")
             .with_derived_from_quads(["urn:premise".to_owned()]),
         StageId::new("premise"),
     );
     let recorded = ledger.record(
-        Diag::from(std::io::Error::other("rejection"))
+        &Diag::from(std::io::Error::other("rejection"))
             .with_focus("urn:recorded:rejection")
             .with_context("exact source")
             .with_antecedents([cause]),
@@ -273,11 +273,11 @@ fn json_diag_records_refuse_positional_struct_arrays_and_wrong_newtype_kinds() {
 fn json_diag_native_replay_preserves_causal_closure_and_original_identity() {
     let mut ledger = crate::DiagLedger::new();
     let cause = ledger.attach(
-        crate::Diag::from(std::io::Error::other("original read")).with_focus("urn:cause"),
+        &crate::Diag::from(std::io::Error::other("original read")).with_focus("urn:cause"),
         StageId::new("read"),
     );
     ledger.attach(
-        crate::Diag::from(std::io::Error::other("selected operation"))
+        &crate::Diag::from(std::io::Error::other("selected operation"))
             .with_focus("urn:result")
             .with_antecedents([cause]),
         StageId::new("operation"),

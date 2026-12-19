@@ -97,11 +97,11 @@ fn json_grounding_observation_recorded_failures_preserve_cause_identity_and_repl
     use gmeow_errors::{Diag, DiagLedger, StageId};
     let mut ledger = DiagLedger::new();
     let premise = ledger.attach(
-        Diag::from(std::io::Error::other("authored premise")).with_focus("urn:grounding:premise"),
+        &Diag::from(std::io::Error::other("authored premise")).with_focus("urn:grounding:premise"),
         StageId::new("read"),
     );
     let refusal = ledger.record(
-        Diag::from(std::io::Error::other("authored refusal"))
+        &Diag::from(std::io::Error::other("authored refusal"))
             .with_focus("urn:grounding:result")
             .with_antecedents([premise]),
         StageId::new("transpile"),

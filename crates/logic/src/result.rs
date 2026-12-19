@@ -1320,7 +1320,10 @@ impl ReasoningResult {
     /// `semantics_available == false` ⇒ `not-evaluated`. When `both`, the proof and
     /// counterproof themselves are the glut witnesses the [`Self::validate`]
     /// invariant requires.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+    )]
     pub fn from_query(
         payload: ResultPayload,
         proof: Option<DerivationRef>,

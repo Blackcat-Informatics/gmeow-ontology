@@ -76,7 +76,7 @@ pub fn finding_nodes(report: &Report, stage: &str) -> Vec<DiagNode> {
         if let Some(graph) = &finding.source_graph {
             parent = parent.with_graph(graph.clone());
         }
-        ledger.attach(parent, stage_id.clone());
+        ledger.attach(&parent, stage_id.clone());
     }
     let nodes: Vec<DiagNode> = ledger.emit_sorted().into_iter().cloned().collect();
     for node in &nodes {

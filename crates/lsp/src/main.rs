@@ -63,7 +63,7 @@ fn emit_error(reporter: &dyn Reporter, code: &str, message: impl Into<String>) {
         ),
         message,
     );
-    reporter.report(&report_diag(diag, NAME));
+    reporter.report(&report_diag(&diag, NAME));
 }
 
 fn main() {

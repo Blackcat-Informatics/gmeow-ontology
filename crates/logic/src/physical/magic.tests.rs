@@ -598,7 +598,7 @@ fn magic_bf_demand_does_not_evaluate_unrelated_starts() {
         let f = seed_to_fact(seed).unwrap();
         edb.insert(&f.predicate, &f.subject, &f.object);
     }
-    let facts = match evaluate(edb, &exe(&transformed.rules), None).unwrap() {
+    let facts = match evaluate(&edb, &exe(&transformed.rules), None).unwrap() {
         NativeOutcome::Decided(budgeted) => budgeted.rows,
         other => panic!("expected Decided, got {other:?}"),
     };
@@ -1196,7 +1196,7 @@ fn eval_with_base_fallback_fires_on_nonstratifiable_transform() {
     // `evaluate` short-circuits before touching it.
     let out = eval_with_base_fallback(
         "fallback-test",
-        RelationStore::new(),
+        &RelationStore::new(),
         transformed,
         base,
         None,
@@ -1256,7 +1256,7 @@ fn eval_with_base_fallback_passes_through_when_base_also_nonstratifiable() {
     // its `evaluate` short-circuits at stratification.
     let out = eval_with_base_fallback(
         "fallback-both-gap-test",
-        RelationStore::new(),
+        &RelationStore::new(),
         transformed,
         base,
         None,
@@ -1641,7 +1641,7 @@ fn answers_via(
         let f = seed_to_fact(seed).unwrap();
         edb.insert(&f.predicate, &f.subject, &f.object);
     }
-    let facts = match evaluate(edb, &exe(&transformed.rules), None).unwrap() {
+    let facts = match evaluate(&edb, &exe(&transformed.rules), None).unwrap() {
         NativeOutcome::Decided(b) => b.rows,
         other => panic!("expected Decided, got {other:?}"),
     };
@@ -1867,7 +1867,7 @@ fn magic_subsumptive_residual_no_leak() {
         let f = seed_to_fact(seed).unwrap();
         edb.insert(&f.predicate, &f.subject, &f.object);
     }
-    let facts = match evaluate(edb, &exe(&mp.rules), None).unwrap() {
+    let facts = match evaluate(&edb, &exe(&mp.rules), None).unwrap() {
         NativeOutcome::Decided(b) => b.rows,
         other => panic!("expected Decided, got {other:?}"),
     };

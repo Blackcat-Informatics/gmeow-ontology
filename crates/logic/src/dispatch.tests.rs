@@ -259,7 +259,7 @@ fn annotated_dispatch_combines_body_scores_and_alternative_derivations() {
         &program,
         HORN_PROFILE,
         &Budget::default(),
-        crate::annotation::AnnotationRequest::new(
+        &crate::annotation::AnnotationRequest::new(
             &FloatingScore,
             &crate::annotation::AnnotationContract::exact(),
             |fact: crate::annotation::AnnotationFactRef<'_>| {
@@ -339,7 +339,7 @@ fn annotated_dispatch_scopes_declared_law_deviation_to_query_class() {
         &program,
         HORN_PROFILE,
         &Budget::default(),
-        crate::annotation::AnnotationRequest::new(
+        &crate::annotation::AnnotationRequest::new(
             &crate::provenance::ZWeightSemiring,
             &contract,
             |_fact: crate::annotation::AnnotationFactRef<'_>| None,
@@ -363,7 +363,7 @@ fn annotated_dispatch_scopes_declared_law_deviation_to_query_class() {
         &program,
         HORN_PROFILE,
         &Budget::default(),
-        crate::annotation::AnnotationRequest::new(
+        &crate::annotation::AnnotationRequest::new(
             &PeakAlgebra {
                 _runtime_identity: "lillith-recall-peak-v1".to_owned(),
             },
@@ -409,7 +409,7 @@ fn annotated_dispatch_hard_fails_a_nonconvergent_recursive_algebra() {
         &program,
         HORN_PROFILE,
         &Budget::default(),
-        crate::annotation::AnnotationRequest::new(
+        &crate::annotation::AnnotationRequest::new(
             &crate::provenance::ZWeightSemiring,
             &contract,
             |_fact: crate::annotation::AnnotationFactRef<'_>| Some(1),

@@ -21,7 +21,7 @@ fn config() -> ProptestConfig {
 }
 
 fn iri(dag: &mut TermDag, s: &str) -> NodeId {
-    dag.intern_leaf(TermValue::iri(s))
+    dag.intern_leaf(&TermValue::iri(s))
 }
 
 /// A from-scratch (cache-independent) recomputation of a node's free-metavariable set,

@@ -26,7 +26,10 @@ pub(crate) fn collection_origins(
 
 /// Lower the constructor and cells with their exact physical owner evidence.
 /// A malformed list rejects its whole constructor without emitting partial cells.
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+)]
 pub(super) fn lift_list_statement(
     store: &RdfDataset,
     source_quad: purrdf::QuadIds,

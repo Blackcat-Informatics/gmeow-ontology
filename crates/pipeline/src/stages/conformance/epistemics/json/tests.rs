@@ -98,11 +98,11 @@ fn json_epistemics_recorded_refusal_preserves_causal_graph_and_replay() {
     use gmeow_errors::{Diag, DiagLedger, StageId};
     let mut ledger = DiagLedger::new();
     let premise = ledger.attach(
-        Diag::from(std::io::Error::other("probe input")).with_focus("urn:probe:input"),
+        &Diag::from(std::io::Error::other("probe input")).with_focus("urn:probe:input"),
         StageId::new("input"),
     );
     let refusal = ledger.record(
-        Diag::from(std::io::Error::other("closure refusal"))
+        &Diag::from(std::io::Error::other("closure refusal"))
             .with_focus("urn:probe:closure")
             .with_context("exact original closure")
             .with_antecedents([premise]),

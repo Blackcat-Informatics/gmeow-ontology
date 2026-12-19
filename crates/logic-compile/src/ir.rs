@@ -2179,7 +2179,10 @@ impl Correspondence {
     /// Construct a correspondence, validating identity, the optional-string
     /// determinism guards, and the unit-interval axes, and canonicalizing the law
     /// claims (sorted + deduped at construction).
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+    )]
     pub fn new(
         iri: impl Into<String>,
         relation: CorrespondenceRelation,

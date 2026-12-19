@@ -25,7 +25,7 @@ impl gmeow_cli_core::Reporter for CapturedReports {
 fn native_report(grade: Grade) -> RunReport {
     let mut ledger = DiagLedger::new();
     ledger.attach(
-        Diag::new(
+        &Diag::new(
             register_code("gmeow-dev.sync.drift"),
             grade,
             "synthetic producer finding",
@@ -163,7 +163,7 @@ fn late_ledger_findings_reach_both_cli_and_feedback_with_the_native_verdict() {
     assert_eq!(earlier.len(), 1);
     assert!(run.is_clean());
     run.ledger.attach(
-        Diag::new(
+        &Diag::new(
             register_code("pipeline.drift"),
             Grade::new(
                 Severity::Error,

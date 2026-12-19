@@ -206,7 +206,7 @@ fn diagnostics_report(
     let stage = StageId::new("stage-validate");
     for result in &report.results {
         ledger.attach(
-            gmeow_validate::findings::diag_from_shacl(result, failure_classes),
+            &gmeow_validate::findings::diag_from_shacl(result, failure_classes),
             stage.clone(),
         );
     }
@@ -692,7 +692,7 @@ impl ValidateStage {
         let mut advisory_claims = Vec::with_capacity(advisories.len());
         for advisory in &advisories {
             let projection = advisory.project();
-            advisory_ledger.attach(projection.diag, StageId::new("validate.advisory"));
+            advisory_ledger.attach(&projection.diag, StageId::new("validate.advisory"));
             advisory_claims.push(projection.claim);
             report.add_rule(advisory.rule());
         }
@@ -757,10 +757,10 @@ impl ValidateStage {
         drop(closure_dataset);
         for suggestion in abductive_suggestions {
             let warrant_ref =
-                advisory_ledger.attach(suggestion.warrant, StageId::new("validate.advisory"));
+                advisory_ledger.attach(&suggestion.warrant, StageId::new("validate.advisory"));
             let projection = suggestion.advisory.project();
             advisory_ledger.attach(
-                projection.diag.with_antecedents([warrant_ref]),
+                &projection.diag.with_antecedents([warrant_ref]),
                 StageId::new("validate.advisory"),
             );
             advisory_claims.push(projection.claim);

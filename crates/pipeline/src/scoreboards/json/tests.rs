@@ -172,7 +172,7 @@ fn json_claim_audit_query_focus_literal_retains_native_bytes_nulls_and_fingerpri
     );
     let mut expected = DiagLedger::new();
     expected.attach(
-        Diag::new(
+        &Diag::new(
             register_code("audit.stale-source"),
             Grade::new(
                 Severity::Warning,

@@ -666,7 +666,6 @@ pub(crate) fn materialize_generic_budgeted(
                     // The bounded min-height annotation currently belongs to the
                     // binary stratified semi-naive Record lane.
                     proof_height: None,
-                    attributions: Vec::new(),
                 },
             )
         })

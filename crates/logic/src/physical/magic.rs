@@ -1524,7 +1524,7 @@ enum FallbackOutcome {
 /// failure) from either the transformed or the base evaluation.
 fn eval_with_base_fallback(
     contract_hash: &str,
-    edb: RelationStore,
+    edb: &RelationStore,
     transformed_rules: Vec<EvalRule>,
     base_rules: Vec<EvalRule>,
     max_steps: Option<u64>,
@@ -1548,7 +1548,7 @@ fn eval_with_base_fallback(
                 UnsupportedKind::NonStratifiable,
             ));
         };
-        return match evaluate(base_edb()?, base_exe.as_ref(), max_steps)? {
+        return match evaluate(&base_edb()?, base_exe.as_ref(), max_steps)? {
             NativeOutcome::Decided(budgeted) => {
                 let frontier = budgeted.frontier();
                 Ok(FallbackOutcome::Decided {
@@ -1716,7 +1716,7 @@ fn evaluate_binary_under(
     let base_rules = rules;
     let outcome = eval_with_base_fallback(
         contract_hash,
-        edb,
+        &edb,
         transformed_rules.clone(),
         base_rules.clone(),
         budget.max_steps,
@@ -2124,7 +2124,7 @@ where
         world,
         &edb,
         executable.as_ref(),
-        super::annotation::AnnotationExecution::new(
+        &super::annotation::AnnotationExecution::new(
             budget.max_steps,
             &seed_annotations,
             &control_predicates,

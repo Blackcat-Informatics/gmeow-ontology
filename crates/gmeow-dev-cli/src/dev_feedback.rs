@@ -240,7 +240,7 @@ fn collect_feedback(
 fn append_surface_failure(report: &mut Report, label: &str, error: gmeow_errors::Diag) {
     let mut ledger = gmeow_errors::DiagLedger::new();
     ledger.attach(
-        error.with_context(format!("feedback surface {label} failed")),
+        &error.with_context(format!("feedback surface {label} failed")),
         gmeow_errors::StageId::new(label),
     );
     for finding in ledger.findings(label) {

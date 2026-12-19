@@ -337,8 +337,8 @@ struct RowTableFootprint {
 impl RowTable {
     /// Retire a replaced content only when the table and this displaced owner
     /// are its sole owners. Other keyed rows and cloned summaries keep it live.
-    fn retire(&mut self, displaced: Row) {
-        if Row::strong_count(&displaced) != 2 {
+    fn retire(&mut self, displaced: &Row) {
+        if Row::strong_count(displaced) != 2 {
             return;
         }
         let fold = displaced.content_fold();
@@ -347,7 +347,7 @@ impl RowTable {
         };
         let Some(index) = bucket
             .iter()
-            .position(|resident| resident.same_content(&displaced))
+            .position(|resident| resident.same_content(displaced))
         else {
             return;
         };
@@ -1813,7 +1813,7 @@ impl FlowSummary {
         };
         let shared = self.rows.intern_folded(grown.fold, grown.row);
         if let Some(displaced) = supports.insert(value, shared) {
-            self.rows.retire(displaced);
+            self.rows.retire(&displaced);
         }
         if grown.changed {
             self.index_condition(predicate, side, value, size);
@@ -2736,7 +2736,10 @@ impl ValueFlow {
     /// representative whose support was computed; exchanging the two values is an
     /// automorphism of every input of that join, so the member's exact support is
     /// the representative's with the pair transposed.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+    )]
     fn publish_head_support(
         &self,
         state: &mut FlowSummary,
@@ -2803,7 +2806,10 @@ impl ValueFlow {
     /// two members of one head share a value, so the conditions prepared for the
     /// members of a head are the same whether prepared before or between each
     /// other's installation.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+    )]
     fn prepare_head_support(
         &self,
         state: &FlowSummary,

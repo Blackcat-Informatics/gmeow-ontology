@@ -162,12 +162,12 @@ fn native_formula_observations_retain_both_causal_refusal_levels() {
     let mut observations = json::from_bytes(FORMULA_WIRE.as_bytes()).unwrap();
     let mut ledger = gmeow_errors::DiagLedger::new();
     let premise = ledger.attach(
-        gmeow_errors::Diag::from(std::io::Error::other("authored formula premise"))
+        &gmeow_errors::Diag::from(std::io::Error::other("authored formula premise"))
             .with_focus("urn:formula:premise"),
         gmeow_errors::StageId::new("formula-source"),
     );
     let refusal = ledger.record(
-        gmeow_errors::Diag::from(std::io::Error::other("authored lowering refusal"))
+        &gmeow_errors::Diag::from(std::io::Error::other("authored lowering refusal"))
             .with_focus("urn:formula:lowering")
             .with_antecedents([premise]),
         gmeow_errors::StageId::new("formula-observation"),

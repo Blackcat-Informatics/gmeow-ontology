@@ -140,12 +140,12 @@ fn json_logic_module_reconstruction_refusal_preserves_causal_graph_and_replay() 
     use gmeow_errors::{Diag, DiagLedger, StageId};
     let mut ledger = DiagLedger::new();
     let premise = ledger.attach(
-        Diag::from(std::io::Error::other("authored premise"))
+        &Diag::from(std::io::Error::other("authored premise"))
             .with_focus("urn:logic-module:premise"),
         StageId::new("input"),
     );
     let refusal = ledger.record(
-        Diag::from(std::io::Error::other("reconstruction refusal"))
+        &Diag::from(std::io::Error::other("reconstruction refusal"))
             .with_focus("urn:logic-module:reconstruct")
             .with_antecedents([premise]),
         StageId::new("reconstruct"),

@@ -16,7 +16,7 @@ use gmeow_term_arena::engine::TermDag;
 // ── Builders ────────────────────────────────────────────────────────────────────
 
 fn iri(dag: &mut TermDag, s: &str) -> NodeId {
-    dag.intern_leaf(TermValue::iri(s.to_owned()))
+    dag.intern_leaf(&TermValue::iri(s.to_owned()))
 }
 
 /// An `n`-ary atom / application `pred(args…)`.

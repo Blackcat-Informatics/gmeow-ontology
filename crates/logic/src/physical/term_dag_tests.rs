@@ -45,11 +45,11 @@ fn dag_alpha_equal_terms_intern_to_one_node_and_key() {
     // `∀_. p(bound{0,0})` built twice — via independently-constructed child nodes —
     // must intern to ONE NodeId with a byte-identical content key.
     let build = |dag: &mut TermDag| {
-        let p = dag.intern_leaf(iri("https://example.org/p"));
+        let p = dag.intern_leaf(&iri("https://example.org/p"));
         let bound = dag.intern_bound(0, 0);
         let body = dag.intern_app(p, vec![bound]);
-        let sort = dag.intern_leaf(iri("https://example.org/Sort"));
-        let forall = dag.intern_leaf(iri("https://example.org/forall"));
+        let sort = dag.intern_leaf(&iri("https://example.org/Sort"));
+        let forall = dag.intern_leaf(&iri("https://example.org/forall"));
         dag.intern_binder(forall, vec![sort], body)
     };
 
@@ -76,10 +76,10 @@ fn dag_alpha_equal_terms_intern_to_one_node_and_key() {
 #[test]
 fn dag_binder_differing_in_sort_is_distinct() {
     let mut dag = TermDag::new();
-    let forall = dag.intern_leaf(iri("https://example.org/forall"));
+    let forall = dag.intern_leaf(&iri("https://example.org/forall"));
     let body = dag.intern_bound(0, 0);
-    let sort_a = dag.intern_leaf(iri("https://example.org/A"));
-    let sort_b = dag.intern_leaf(iri("https://example.org/B"));
+    let sort_a = dag.intern_leaf(&iri("https://example.org/A"));
+    let sort_b = dag.intern_leaf(&iri("https://example.org/B"));
 
     let binder_a = dag.intern_binder(forall, vec![sort_a], body);
     let binder_b = dag.intern_binder(forall, vec![sort_b], body);
@@ -112,7 +112,7 @@ fn dag_metavars_are_identity_bearing_and_tracked() {
 
     // Free-metavar sets: a leaf is empty; a metavar is its singleton; an application
     // is the union of its children's sets.
-    let p = dag.intern_leaf(iri("https://example.org/p"));
+    let p = dag.intern_leaf(&iri("https://example.org/p"));
     assert!(dag.free_meta(p).is_empty());
     assert!(dag.free_meta(n0).contains(m0));
     assert!(!dag.free_meta(n0).contains(m1));
@@ -124,8 +124,8 @@ fn dag_metavars_are_identity_bearing_and_tracked() {
     assert_eq!(fm.iter().collect::<Vec<_>>(), vec![m0, m1]);
 
     // A metavariable stays free through binder scope (occurs-check contract).
-    let sort = dag.intern_leaf(iri("https://example.org/Sort"));
-    let forall = dag.intern_leaf(iri("https://example.org/forall"));
+    let sort = dag.intern_leaf(&iri("https://example.org/Sort"));
+    let forall = dag.intern_leaf(&iri("https://example.org/forall"));
     let binder = dag.intern_binder(forall, vec![sort], n0);
     assert!(
         dag.free_meta(binder).contains(m0),
@@ -149,8 +149,8 @@ enum Spec {
 
 fn build_spec(dag: &mut TermDag, spec: &Spec) -> NodeId {
     match spec {
-        Spec::Leaf(s) => dag.intern_leaf(TermValue::simple_literal(s.clone())),
-        Spec::Free(s) => dag.intern_free(TermValue::simple_literal(s.clone())),
+        Spec::Leaf(s) => dag.intern_leaf(&TermValue::simple_literal(s.clone())),
+        Spec::Free(s) => dag.intern_free(&TermValue::simple_literal(s.clone())),
         Spec::Bound(d, slot) => dag.intern_bound(*d, *slot),
         Spec::App(op, args) => {
             let op = build_spec(dag, op);
@@ -267,8 +267,8 @@ fn g3_contains_node_rejects_foreign_arena() {
     let mut dag_a = TermDag::new();
     let mut dag_b = TermDag::new();
 
-    let node_a = dag_a.intern_leaf(iri("https://example.org/a"));
-    let node_b = dag_b.intern_leaf(iri("https://example.org/a"));
+    let node_a = dag_a.intern_leaf(&iri("https://example.org/a"));
+    let node_b = dag_b.intern_leaf(&iri("https://example.org/a"));
     assert_eq!(
         node_a.index(),
         node_b.index(),

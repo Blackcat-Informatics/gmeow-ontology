@@ -151,7 +151,7 @@ impl Blutdruck {
         let sidecar = match carrier {
             Carrier::Embedded => {
                 let binding = self.binding(&view.bytes(), &complement);
-                view.embed(format!("# Blutdruck-SHA256 {binding}\n{complement}"))?;
+                view.embed(&format!("# Blutdruck-SHA256 {binding}\n{complement}"))?;
                 None
             }
             Carrier::Sidecar => {

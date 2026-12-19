@@ -1024,7 +1024,7 @@ fn axis_floor_advisory_report(
                     logical: Some(witness.to_owned()),
                     ..gmeow_errors::Location::default()
                 });
-                ledger.attach(diag, stage.clone())
+                ledger.attach(&diag, stage.clone())
             })
             .collect();
         // ANCHOR = the documented term the advisory concerns (the join key two
@@ -1070,7 +1070,7 @@ fn axis_floor_advisory_report(
                 .or_default()
                 .extend(advisory.source_annotations.iter().cloned());
         }
-        ledger.attach(diag, stage.clone());
+        ledger.attach(&diag, stage.clone());
     }
     let mut report = ledger.project_report("gmeow-dev");
     for finding in &mut report.findings {
@@ -1130,7 +1130,7 @@ fn emit_accepted_transfers(transfers: &[gmeow_slice_quality::gate::AcceptedTrans
                     logical: Some(term.clone()),
                     ..gmeow_errors::Location::default()
                 });
-                ledger.attach(diag, stage.clone())
+                ledger.attach(&diag, stage.clone())
             })
             .collect();
         let anchor = format!("{}#{}", t.to, t.vocab);
@@ -1152,7 +1152,7 @@ fn emit_accepted_transfers(transfers: &[gmeow_slice_quality::gate::AcceptedTrans
             ..gmeow_errors::Location::default()
         })
         .with_antecedents(antecedents);
-        ledger.attach(diag, stage.clone());
+        ledger.attach(&diag, stage.clone());
     }
     gmeow_dev_support::dev_common::emit_report(&ledger.project_report("gmeow-dev").normalized());
 }

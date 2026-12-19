@@ -286,7 +286,7 @@ pub(crate) fn build_coherence_outcome<
         axiom_hashes,
         policy,
         issued_at,
-        projection_loss_codes,
+        &projection_loss_codes,
         crate::medium::envelope::linked_canon_profile(),
     )
     .map_err(|e| {
