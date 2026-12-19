@@ -107,7 +107,7 @@ fn cli_and_feedback_preserve_the_native_verdict_and_every_finding() {
             crate::dev_sync::accept_pipeline_report(reporter.as_ref(), &run, false).is_ok(),
             expected
         );
-        let (mut report, accepted) = pipeline_feedback(run);
+        let (mut report, accepted) = pipeline_feedback(&run);
         assert_eq!(accepted, expected, "{grade:?}");
         assert_eq!(serde_json::to_vec(&report.findings).unwrap(), original);
         record_gate_verdict(&mut report, "gate_verdict", accepted);
@@ -137,14 +137,14 @@ fn drift_and_fatal_ledger_cannot_be_hidden_by_the_feedback_projection() {
     let mut detached: Vec<_> = fatal.findings().collect();
     detached.clear();
     assert_eq!(fatal.findings().count(), 1);
-    assert!(!pipeline_feedback(fatal).1);
+    assert!(!pipeline_feedback(&fatal).1);
     let mut drift = native_report(Grade::new(
         Severity::Info,
         FindingCategory::Transient,
         Standpoint::Advisory,
     ));
     drift.drifted.push("generated/synthetic.ttl".into());
-    let (report, accepted) = pipeline_feedback(drift);
+    let (report, accepted) = pipeline_feedback(&drift);
     assert!(!accepted);
     assert_eq!(report.findings.len(), 2);
     assert_eq!(report.findings[0].code, "generator.drift");
@@ -195,7 +195,7 @@ fn late_ledger_findings_reach_both_cli_and_feedback_with_the_native_verdict() {
                     && finding.severity == Severity::Info
             })
     );
-    let (report, accepted) = pipeline_feedback(run);
+    let (report, accepted) = pipeline_feedback(&run);
     assert!(!accepted);
     assert_eq!(report.findings.len(), 2);
     assert!(report.findings.iter().any(|finding| {
@@ -217,7 +217,7 @@ fn failed_selected_surface_retains_the_successful_pipeline_verdict() {
         Standpoint::Advisory,
     ));
     let (report, accepted) = collect_feedback(
-        Ok(pipeline_feedback(run)),
+        Ok(pipeline_feedback(&run)),
         [(
             "selected",
             Err(gmeow_dev_support::error::feedback(

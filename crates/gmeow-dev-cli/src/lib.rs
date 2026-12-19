@@ -1412,7 +1412,7 @@ pub fn run() -> i32 {
             diagnostics_category,
             timings: _,
         }) => dev_feedback::feedback(
-            diagnostics_console.and_then(parse_console),
+            diagnostics_console.as_deref().and_then(parse_console),
             diagnostics_artifacts.as_deref(),
             diagnostics_dir.as_deref(),
             diagnostics_stem.as_deref(),
@@ -1429,7 +1429,7 @@ pub fn run() -> i32 {
         }) => dev_feedback::external_tool(
             &command,
             &name,
-            diagnostics_console.and_then(parse_console),
+            diagnostics_console.as_deref().and_then(parse_console),
             diagnostics_artifacts.as_deref(),
             diagnostics_dir.as_deref(),
             diagnostics_stem.as_deref(),
@@ -1626,7 +1626,7 @@ pub fn run() -> i32 {
             all,
             format.as_deref(),
             min_tier.as_deref(),
-            diagnostics_console.and_then(parse_console),
+            diagnostics_console.as_deref().and_then(parse_console),
             diagnostics_artifacts.as_deref(),
             diagnostics_dir.as_deref(),
             diagnostics_stem.as_deref(),
@@ -1705,7 +1705,7 @@ pub fn run() -> i32 {
 }
 
 /// Parse a `--diagnostics-console` spelling into a [`ConsoleMode`].
-fn parse_console(value: String) -> Option<ConsoleMode> {
+fn parse_console(value: &str) -> Option<ConsoleMode> {
     match value.trim().to_ascii_lowercase().as_str() {
         "auto" => Some(ConsoleMode::Auto),
         "pretty" => Some(ConsoleMode::Pretty),

@@ -78,8 +78,7 @@ fn external_report(name: &str, argv: &[String], code: i32, stdout: &str, stderr:
 
 /// `gmeow-dev external-tool COMMAND… --name N` — run a foreign tool, wrap failure
 /// as a finding, MIRROR its exit code.
-#[allow(clippy::too_many_arguments)]
-pub fn external_tool(
+pub(crate) fn external_tool(
     command: &[String],
     name: &str,
     console: Option<ConsoleMode>,
@@ -152,7 +151,7 @@ pub fn external_tool(
 /// Every selected surface is mandatory. The native producer verdict and aggregate
 /// verdict are retained explicitly in the report metadata shipped in JSON/GTS;
 /// collected diagnostics remain intact and are never regraded by severity.
-pub fn feedback(
+pub(crate) fn feedback(
     console: Option<ConsoleMode>,
     artifacts: Option<&str>,
     directory: Option<&Path>,
@@ -291,11 +290,11 @@ fn generated_feedback(root: &Path) -> gmeow_errors::Result<(Report, bool)> {
         gmeow_pipeline::run::RunMode::Check,
         gmeow_pipeline::BuildProfile::Ordinary,
     )?;
-    Ok(pipeline_feedback(run))
+    Ok(pipeline_feedback(&run))
 }
 
 /// The lossy report carries every finding; acceptance stays with the native ledger.
-fn pipeline_feedback(run: gmeow_pipeline::run::RunReport) -> (Report, bool) {
+fn pipeline_feedback(run: &gmeow_pipeline::run::RunReport) -> (Report, bool) {
     let accepted = run.is_clean();
     let mut report = Report::new("feedback");
     record_gate_verdict(&mut report, "pipeline_gate_verdict", accepted);
@@ -529,7 +528,7 @@ fn merged_ontology_nt(root: &Path) -> gmeow_errors::Result<String> {
 
 /// `gmeow-dev slice-fix-deps [--apply] [--slices-dir DIR]` — render (or apply)
 /// the native ownership analyzer's manifest-dependency patches as a unified diff.
-pub fn slice_fix_deps(apply: bool, slices_dir: Option<&Path>) -> i32 {
+pub(crate) fn slice_fix_deps(apply: bool, slices_dir: Option<&Path>) -> i32 {
     let root = project_root();
     let slices = slices_dir
         .map(Path::to_path_buf)

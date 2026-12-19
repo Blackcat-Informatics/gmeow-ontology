@@ -10,7 +10,7 @@ use super::*;
 // ── describe ─────────────────────────────────────────────────────────────────
 
 /// `gmeow describe` — render one term card from a GTS snapshot.
-pub fn describe(
+pub(crate) fn describe(
     reporter: &dyn Reporter,
     term: &str,
     gts: Option<&Path>,
@@ -97,8 +97,8 @@ fn hot_store_medium() -> gmeow_errors::Result<gmeow_mcp::StoreMedium> {
 /// unless `--dry-run` — APPEND it to the append-only conjecture library. Delegates
 /// to the SHARED [`gmeow_mcp::run_conjecture_test`] core (the same path
 /// the MCP `conjecture_test` tool runs), so there is one implementation, not two.
-#[allow(clippy::too_many_arguments)]
-pub fn conjecture_test(
+#[expect(clippy::too_many_arguments)]
+pub(crate) fn conjecture_test(
     reporter: &dyn Reporter,
     artifact_path: &Path,
     formula: &Path,
@@ -286,8 +286,8 @@ fn persistence_status(dry_run: bool, committed: bool) -> &'static str {
 /// path the MCP `submit_candidate` tool runs), so there is one implementation, not two. A refuted
 /// or open candidate is not admitted (a non-zero exit), and `--dry-run` leaves the library
 /// unchanged. Every evaluated result writes its complete artifact to the selected output.
-#[allow(clippy::too_many_arguments)]
-pub fn candidate_submit(
+#[expect(clippy::too_many_arguments)]
+pub(crate) fn candidate_submit(
     reporter: &dyn Reporter,
     artifact_path: &Path,
     formula: &Path,
@@ -459,7 +459,7 @@ fn write_candidate_verdict(out: &gmeow_mcp::CandidateSubmitOutput) -> io::Result
 /// `gmeow candidate withdraw` — withdraw a persisted candidate (P10 supersession). Delegates to
 /// the SHARED [`gmeow_mcp::run_withdraw_candidate`] core the MCP tool runs. An unknown
 /// or already-withdrawn id is a hard error (a non-zero exit).
-pub fn candidate_withdraw(
+pub(crate) fn candidate_withdraw(
     reporter: &dyn Reporter,
     candidate_id: &str,
     reason: Option<&str>,
@@ -506,7 +506,7 @@ pub fn candidate_withdraw(
 
 /// `gmeow candidate list` — list admitted candidates with their disposition + provenance.
 /// Delegates to the SHARED [`gmeow_mcp::run_list_candidates`] core.
-pub fn candidate_list(
+pub(crate) fn candidate_list(
     reporter: &dyn Reporter,
     slice: Option<&str>,
     disposition: Option<&str>,
@@ -713,8 +713,8 @@ fn load_hybrid_query_facts(reporter: &dyn Reporter, facts: &Path) -> Result<Worl
 /// facts: `--candidates` is a plain line-oriented table, deliberately not RDF.
 /// A provider failure or declared incompleteness is printed to stderr and
 /// yields a non-zero exit — it never renders as an empty completed answer.
-#[allow(clippy::too_many_arguments)]
-pub fn hybrid_query(
+#[expect(clippy::too_many_arguments)]
+pub(crate) fn hybrid_query(
     reporter: &dyn Reporter,
     facts: &Path,
     program: &Path,
@@ -972,7 +972,7 @@ const PURREMB_DIAG_CODE: &str = "gmeow-cli.hybrid-query.purremb";
 /// dispatch. Each field is a mandatory part of the query contract (the mode is
 /// fully specified — no half-specified silent degradation); the binding validates
 /// each against the opened artifact and fails closed on any disagreement.
-pub struct PurrembHybridQuery<'a> {
+pub(crate) struct PurrembHybridQuery<'a> {
     /// RDF facts re-homed into the isolated query world.
     pub facts: &'a Path,
     /// Datalog query program referencing the provider relation.
@@ -1159,7 +1159,7 @@ fn purremb_unscored(_: AnnotationFactRef<'_>) -> Option<SpaceTaggedScore> {
 /// PURREMB identity. A verification, selection, profile, or provider failure —
 /// or a declared incompleteness — prints a diagnostic to stderr and returns a
 /// NON-ZERO exit; it never renders as an empty completed answer.
-pub fn hybrid_query_purremb(reporter: &dyn Reporter, args: &PurrembHybridQuery<'_>) -> i32 {
+pub(crate) fn hybrid_query_purremb(reporter: &dyn Reporter, args: &PurrembHybridQuery<'_>) -> i32 {
     let selection = match purremb_selection(args) {
         Ok(selection) => selection,
         Err(detail) => {
@@ -1582,7 +1582,7 @@ fn reasoning_engine(operation: ReasoningOperation) -> EngineIdentity {
     }
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn publish_reasoning_failure(
     reporter: &dyn Reporter,
     diagnostic_prefix: &str,
@@ -1620,7 +1620,7 @@ fn publish_reasoning_failure(
     .publish(format, gate)
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn dl_service_failure_report(
     reporter: &dyn Reporter,
     diagnostic_prefix: &str,
@@ -1662,11 +1662,7 @@ fn dl_service_failure_report(
             } else {
                 "no-model"
             };
-            emit_error(
-                reporter,
-                &format!("{diagnostic_prefix}.no-model"),
-                detail.clone(),
-            );
+            emit_error(reporter, &format!("{diagnostic_prefix}.no-model"), detail);
             NativeReasoningReport {
                 common: ReasoningReportCore {
                     schema_version: 1,
@@ -1730,7 +1726,7 @@ fn dl_service_failure_report(
     }
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn input_failure_report(
     reporter: &dyn Reporter,
     diagnostic_prefix: &str,
@@ -1775,7 +1771,7 @@ fn input_failure_report(
     )
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn dl_report_core<T>(
     operation: ReasoningOperation,
     fragment: &str,
@@ -1844,7 +1840,7 @@ fn dl_report_core<T>(
 /// `verdict entailed` / `verdict not-entailed` / `verdict gap` (plus `gap-shape` /
 /// `gap-detail` for a gap). Malformed input exits 4, execution failure exits 5,
 /// and reporter mode retains exit 0 for every well-formed operation result.
-pub fn entails(
+pub(crate) fn entails(
     reporter: &dyn Reporter,
     premise: &Path,
     conclusion: &Path,
@@ -2006,7 +2002,7 @@ pub fn entails(
 /// completeness, measured cost, and every construct boundary — none of it flattened
 /// away. Malformed input exits 4 and execution failure exits 5; an `unknown`
 /// verdict remains an honestly reported result in reporter mode.
-pub fn consistency(
+pub(crate) fn consistency(
     reporter: &dyn Reporter,
     ontology: &Path,
     step_cap: Option<u64>,
@@ -2137,7 +2133,7 @@ pub fn consistency(
 /// blocking the others (`violation <PROFILE>: <reason>`). A clean certification
 /// proves membership; a violation proves only that the cheap syntactic check failed.
 /// A malformed / unparsable input is a hard fail (exit 1).
-pub fn profile(reporter: &dyn Reporter, ontology: &Path) -> i32 {
+pub(crate) fn profile(reporter: &dyn Reporter, ontology: &Path) -> i32 {
     let dataset = match parse_rdf_file(reporter, "gmeow-cli.profile", ontology) {
         Ok(ds) => ds,
         Err(code) => return code,
@@ -2190,7 +2186,12 @@ fn certified_direct_rows(
 /// `owl-directness-unavailable` diagnostic. An ontology with no model has no
 /// meaningful hierarchy, so classification returns a typed negative result rather than
 /// emitting an empty answer.
-pub fn classify(reporter: &dyn Reporter, ontology: &Path, format: OutputFormat, gate: bool) -> i32 {
+pub(crate) fn classify(
+    reporter: &dyn Reporter,
+    ontology: &Path,
+    format: OutputFormat,
+    gate: bool,
+) -> i32 {
     const FRAGMENT: &str = "owl2-direct-semantics-dl-v1";
     let input = match load_reasoning_input(ontology, "ontology", "gmeow-cli.classify") {
         Ok(input) => input,
@@ -2299,7 +2300,12 @@ pub fn classify(reporter: &dyn Reporter, ontology: &Path, format: OutputFormat, 
 /// diagnostic. An ontology with no model has no meaningful
 /// realization, so it returns a typed negative result rather than emitting an empty
 /// answer.
-pub fn realize(reporter: &dyn Reporter, ontology: &Path, format: OutputFormat, gate: bool) -> i32 {
+pub(crate) fn realize(
+    reporter: &dyn Reporter,
+    ontology: &Path,
+    format: OutputFormat,
+    gate: bool,
+) -> i32 {
     const FRAGMENT: &str = "owl2-direct-semantics-dl-v1";
     let input = match load_reasoning_input(ontology, "ontology", "gmeow-cli.realize") {
         Ok(input) => input,
@@ -2397,7 +2403,12 @@ pub fn realize(reporter: &dyn Reporter, ontology: &Path, format: OutputFormat, g
 /// every triple kept conservatively rather than by exact locality
 /// (`conservative-keep S P`). An unknown `--method` or a malformed / unparsable input
 /// is a hard fail (never a silent fallback to a default notion).
-pub fn module(reporter: &dyn Reporter, ontology: &Path, seed: &[String], method: &str) -> i32 {
+pub(crate) fn module(
+    reporter: &dyn Reporter,
+    ontology: &Path,
+    seed: &[String],
+    method: &str,
+) -> i32 {
     let dataset = match parse_rdf_file(reporter, "gmeow-cli.module", ontology) {
         Ok(ds) => ds,
         Err(code) => return code,
@@ -2713,7 +2724,7 @@ fn render_fragments_json(surface: &DecidabilitySurface) -> Result<String, serde_
 /// deterministic (sorted by id). A graph source carrying NO decidability manifest is
 /// a hard fail (never a silent empty success): the manifest is materialized into the
 /// bundle by `make check`, so an empty read points the user at that.
-pub fn logic_fragments(
+pub(crate) fn logic_fragments(
     reporter: &dyn Reporter,
     bundle: Option<&Path>,
     format: OutputFormat,
@@ -2819,7 +2830,7 @@ fn parse_turtle_dataset(reporter: &dyn Reporter, path: &Path) -> Result<Arc<RdfD
 /// Assess a caller-supplied contextual query with the native finite modal kernel.
 /// The complete shared result and proof are emitted even for fragment refusal or
 /// budget exhaustion; either computation outcome returns a nonzero status.
-pub fn logic_evaluate(
+pub(crate) fn logic_evaluate(
     reporter: &dyn Reporter,
     input: &Path,
     request: &str,
@@ -2889,7 +2900,7 @@ pub fn logic_evaluate(
 /// `--program-file`, an unparsable file (or one carrying error-grade parse
 /// diagnostics), a file with zero `logic:ReasoningProgram` individuals, or a
 /// `--program-iri` naming no program in the file.
-pub fn logic_backward(
+pub(crate) fn logic_backward(
     reporter: &dyn Reporter,
     program_file: &Path,
     program_iri: Option<&str>,
@@ -3296,7 +3307,7 @@ fn render_fragment_disposition(disposition: &FragmentDisposition) -> String {
             format!("requires-full-rebuild {}", render_rebuild_reason(reason))
         }
         FragmentDisposition::Unsupported(kind) => {
-            format!("unsupported {}", render_unsupported_fragment(kind))
+            format!("unsupported {}", render_unsupported_fragment(*kind))
         }
         // `FragmentDisposition` is `#[non_exhaustive]`: a future tier still prints.
         _ => "unknown".to_owned(),
@@ -3319,7 +3330,7 @@ fn render_rebuild_reason(reason: &RebuildReason) -> &'static str {
 }
 
 /// A stable label for an unsupported-fragment kind.
-fn render_unsupported_fragment(kind: &UnsupportedFragment) -> &'static str {
+fn render_unsupported_fragment(kind: UnsupportedFragment) -> &'static str {
     match kind {
         UnsupportedFragment::NonStratifiable => "non-stratifiable",
         UnsupportedFragment::Cut => "cut",
@@ -3335,7 +3346,7 @@ fn render_unsupported_fragment(kind: &UnsupportedFragment) -> &'static str {
 }
 
 /// A stable label for an incomplete-operation cause.
-fn render_incomplete_cause(cause: &IncompleteCause) -> &'static str {
+fn render_incomplete_cause(cause: IncompleteCause) -> &'static str {
     match cause {
         IncompleteCause::StepBudget => "step-budget",
         IncompleteCause::Cancelled => "cancelled",
@@ -3403,13 +3414,13 @@ fn render_outcome(reporter: &dyn Reporter, outcome: &OperationOutcome) -> i32 {
         }
         OperationOutcome::UnsupportedFragment { kind } => {
             println!("outcome UnsupportedFragment");
-            println!("  kind {}", render_unsupported_fragment(kind));
+            println!("  kind {}", render_unsupported_fragment(*kind));
             0
         }
         OperationOutcome::Incomplete { status, cause } => {
             println!("outcome Incomplete");
             println!("  status {status}");
-            println!("  cause {}", render_incomplete_cause(cause));
+            println!("  cause {}", render_incomplete_cause(*cause));
             0
         }
         OperationOutcome::Invalid { fault } => {
@@ -3481,7 +3492,7 @@ fn render_facts_and_provenance(session: &ReasoningSession) {
 
 /// `gmeow logic session open` — open a session and print its seven-axis identity,
 /// genesis head, and fragment disposition.
-pub fn logic_session_open(
+pub(crate) fn logic_session_open(
     reporter: &dyn Reporter,
     edb: &Path,
     program: &Path,
@@ -3526,7 +3537,7 @@ pub fn logic_session_open(
 /// `gmeow logic session apply` — build a content-addressed delta anchored on the
 /// session's own data-generation and current head, apply it, and print the typed
 /// outcome plus the advanced head.
-pub fn logic_session_apply(
+pub(crate) fn logic_session_apply(
     reporter: &dyn Reporter,
     edb: &Path,
     program: &Path,
@@ -3587,7 +3598,7 @@ pub fn logic_session_apply(
 
 /// `gmeow logic session facts` — open (optionally applying a delta first) and READ
 /// BACK the maintained derived closure with proof provenance. The anti-DARK reader.
-pub fn logic_session_facts(
+pub(crate) fn logic_session_facts(
     reporter: &dyn Reporter,
     edb: &Path,
     program: &Path,
@@ -3679,7 +3690,7 @@ pub fn logic_session_facts(
 
 /// `gmeow logic session checkpoint` — open (optionally applying a delta first), mint
 /// a content-addressed checkpoint, and write it to disk as JSON.
-pub fn logic_session_checkpoint(
+pub(crate) fn logic_session_checkpoint(
     reporter: &dyn Reporter,
     edb: &Path,
     program: &Path,
@@ -3787,7 +3798,7 @@ fn session_load_checkpoint(reporter: &dyn Reporter, path: &Path) -> Result<Check
 /// `gmeow logic session restore` — load a checkpoint and restore by
 /// re-materialization, printing the typed outcome (including the identity-gated /
 /// tamper-detecting rejections).
-pub fn logic_session_restore(
+pub(crate) fn logic_session_restore(
     reporter: &dyn Reporter,
     input: &Path,
     edb: &Path,
@@ -3826,7 +3837,7 @@ pub fn logic_session_restore(
 /// durable journal head. With `--reapply`, re-submit an already-committed delta
 /// (anchored on the STALE genesis head) to demonstrate the structural double-apply
 /// refusal surviving a persist→restore boundary.
-pub fn logic_session_restart(
+pub(crate) fn logic_session_restart(
     reporter: &dyn Reporter,
     input: &Path,
     edb: &Path,
@@ -3903,7 +3914,7 @@ fn rdf_format_for_suffix(suffix: &str) -> Option<&'static str> {
 
 /// `gmeow validate` — RDF conformance against the bundle, or a JSON/YAML instance
 /// against a JSON Schema. The mode is chosen by file type.
-pub fn validate(
+pub(crate) fn validate(
     reporter: &dyn Reporter,
     instance: &Path,
     schema: Option<&Path>,
@@ -4079,7 +4090,7 @@ fn validate_instance(reporter: &dyn Reporter, instance: &Path, schema: Option<&P
 // ── build ────────────────────────────────────────────────────────────────────
 
 /// `gmeow build` — write derived serializations of a GTS snapshot.
-pub fn build(reporter: &dyn Reporter, out: &Path, gts: Option<&Path>) -> i32 {
+pub(crate) fn build(reporter: &dyn Reporter, out: &Path, gts: Option<&Path>) -> i32 {
     let bytes = match gts_bytes(reporter, gts) {
         Ok(b) => b,
         Err(code) => return code,

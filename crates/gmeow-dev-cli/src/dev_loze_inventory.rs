@@ -378,7 +378,7 @@ struct ModuleGraph<'a> {
 }
 
 impl ModuleGraph<'_> {
-    fn flag(&mut self, kind: ViolationKind, detail: String) {
+    fn flag(&mut self, kind: ViolationKind, detail: &str) {
         self.findings.push(Violation {
             kind,
             detail: format!("{}: {detail}", self.spec.key),
@@ -395,7 +395,7 @@ impl ModuleGraph<'_> {
                 if path.contains(label) {
                     self.flag(
                         ViolationKind::Unclassified,
-                        "anonymous expression refers back to itself".to_owned(),
+                        "anonymous expression refers back to itself",
                     );
                     return "[cycle]".to_owned();
                 }
@@ -471,7 +471,7 @@ impl ModuleGraph<'_> {
             .map(|member| self.render(member, path))
             .collect();
         if let Some(defect) = defect {
-            self.flag(ViolationKind::Unclassified, defect.to_owned());
+            self.flag(ViolationKind::Unclassified, defect);
         }
         if items.is_empty() {
             "()".to_owned()
@@ -634,7 +634,7 @@ fn derive_module(
         if quad.graph_name.is_some() {
             graph.flag(
                 ViolationKind::Unclassified,
-                format!(
+                &format!(
                     "statement about {:?} outside the default graph",
                     quad.subject
                 ),
@@ -661,20 +661,20 @@ fn derive_module(
         if forms.is_empty() {
             graph.flag(
                 ViolationKind::Unclassified,
-                format!("<{iri}> is described but declared neither a class nor a property"),
+                &format!("<{iri}> is described but declared neither a class nor a property"),
             );
             continue;
         }
         if let Some(other) = types.iter().find(|t| declaration_form(t).is_none()) {
             graph.flag(
                 ViolationKind::Unclassified,
-                format!("<{iri}> has the undeclared type <{other}>"),
+                &format!("<{iri}> has the undeclared type <{other}>"),
             );
         }
         if !iri.starts_with(&pin.namespace) {
             graph.flag(
                 ViolationKind::Unclassified,
-                format!("<{iri}> is declared outside {}", pin.namespace),
+                &format!("<{iri}> is declared outside {}", pin.namespace),
             );
         }
         let form = forms.into_iter().collect::<Vec<_>>().join("+");
@@ -683,7 +683,7 @@ fn derive_module(
     if ontologies != [spec.ontology_iri.clone()] {
         graph.flag(
             ViolationKind::OntologyIri,
-            format!(
+            &format!(
                 "ontology header {ontologies:?}, expected <{}>",
                 spec.ontology_iri
             ),
@@ -706,7 +706,7 @@ fn derive_module(
         let shape: Vec<String> = entries.iter().map(|(p, _)| format!("<{p}>")).collect();
         graph.flag(
             ViolationKind::UnownedAnonymous,
-            format!(
+            &format!(
                 "an anonymous node ({}) is owned by no named construct",
                 shape.join(" ")
             ),
@@ -788,14 +788,14 @@ fn derive_construct(
                 let Some(family) = axiom_family(p) else {
                     graph.flag(
                         ViolationKind::Unclassified,
-                        format!("<{iri}> carries the unrecognized predicate <{p}>"),
+                        &format!("<{iri}> carries the unrecognized predicate <{p}>"),
                     );
                     continue;
                 };
                 if matches!(object, Node::Literal { .. } | Node::Triple(_)) {
                     graph.flag(
                         ViolationKind::Unclassified,
-                        format!("<{iri}> {family} has a non-resource object"),
+                        &format!("<{iri}> {family} has a non-resource object"),
                     );
                     continue;
                 }
@@ -917,7 +917,7 @@ fn rule_references(text: &str) -> Result<BTreeSet<String>, Diag> {
 
 /// What `gmeow-dev loze-inventory` does.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Mode {
+pub(crate) enum Mode {
     /// Derive and compare with the committed inventory; write nothing.
     Check,
     /// Derive and publish the committed inventory.

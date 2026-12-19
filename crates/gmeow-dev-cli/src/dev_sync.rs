@@ -346,8 +346,8 @@ pub(crate) fn accept_pipeline_report(
 }
 
 /// `gmeow-dev sync`: update locally, check in CI, and produce all projections by default.
-#[allow(clippy::too_many_arguments)]
-pub fn sync(
+#[expect(clippy::too_many_arguments)]
+pub(crate) fn sync(
     requested_mode: Option<SyncMode>,
     output: SyncOutput,
     profile: SyncProfile,
