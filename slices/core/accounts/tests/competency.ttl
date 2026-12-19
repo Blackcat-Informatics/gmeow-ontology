@@ -1,0 +1,171 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Competency questions for time-scoped account identity, answered from
+# examples/atproto-identity.ttl. Each question gives the current and the historical
+# answer, and the rows that are absent are the counterexamples: a transferred
+# handle, a stale key, one-sided and unreachable resolutions.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix test:  <https://blackcatinformatics.ca/gmeow/examples/accounts/tests/> .
+
+
+test:cqHandleHolderBeforeTransfer a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?account WHERE { ?claim rdf:reifies <<( ?account gmeow:accountName \"alice.example.test\" )>> ; gmeow:validFrom ?from . OPTIONAL { ?claim gmeow:validUntil ?until } FILTER ( ?from <= \"2026-03-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-03-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
+    gmeow:cqRationale "On the day before the transfer the handle belongs to the original account." ;
+    gmeow:cqResultShape test:shapeHandleHolderBeforeTransfer ;
+    gmeow:cqExpectRow test:rowHandleHolderBeforeTransfer0 .
+test:shapeHandleHolderBeforeTransfer a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "account" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowHandleHolderBeforeTransfer0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctA> ] .
+
+
+test:cqHandleHolderAfterTransfer a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?account WHERE { ?claim rdf:reifies <<( ?account gmeow:accountName \"alice.example.test\" )>> ; gmeow:validFrom ?from . OPTIONAL { ?claim gmeow:validUntil ?until } FILTER ( ?from <= \"2026-05-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-05-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
+    gmeow:cqRationale "After the transfer the same handle belongs to the other account, and the original account is not returned." ;
+    gmeow:cqResultShape test:shapeHandleHolderAfterTransfer ;
+    gmeow:cqExpectRow test:rowHandleHolderAfterTransfer0 .
+test:shapeHandleHolderAfterTransfer a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "account" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowHandleHolderAfterTransfer0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctB> ] .
+
+
+test:cqEndpointBeforeMigration a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT (STR(?uri) AS ?endpoint) WHERE { ?claim rdf:reifies <<( ex:acctA gmeow:accountServiceEndpoint ?uri )>> ; gmeow:validFrom ?from . OPTIONAL { ?claim gmeow:validUntil ?until } FILTER ( ?from <= \"2026-02-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-02-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
+    gmeow:cqRationale "Before the migration the account is hosted at the first endpoint." ;
+    gmeow:cqResultShape test:shapeEndpointBeforeMigration ;
+    gmeow:cqExpectRow test:rowEndpointBeforeMigration0 .
+test:shapeEndpointBeforeMigration a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "endpoint" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:rowEndpointBeforeMigration0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "endpoint" ; gmeow:cellValueLiteral "https://pds-one.example.test" ] .
+
+
+test:cqEndpointAfterMigration a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT (STR(?uri) AS ?endpoint) WHERE { ?claim rdf:reifies <<( ex:acctA gmeow:accountServiceEndpoint ?uri )>> ; gmeow:validFrom ?from . OPTIONAL { ?claim gmeow:validUntil ?until } FILTER ( ?from <= \"2026-07-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-07-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
+    gmeow:cqRationale "After a DID-preserving migration the same account is hosted at the second endpoint; no second account appears." ;
+    gmeow:cqResultShape test:shapeEndpointAfterMigration ;
+    gmeow:cqExpectRow test:rowEndpointAfterMigration0 .
+test:shapeEndpointAfterMigration a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "endpoint" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:rowEndpointAfterMigration0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "endpoint" ; gmeow:cellValueLiteral "https://pds-two.example.test" ] .
+
+
+test:cqSameAccountAcrossMigration a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?did WHERE { ex:acctA gmeow:accountDid ?did }" ;
+    gmeow:cqRationale "The migrated account keeps one DID, so the hosting change adds an endpoint statement and not an account." ;
+    gmeow:cqResultShape test:shapeSameAccountAcrossMigration ;
+    gmeow:cqExpectRow test:rowSameAccountAcrossMigration0 .
+test:shapeSameAccountAcrossMigration a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "did" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:rowSameAccountAcrossMigration0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "did" ; gmeow:cellValueLiteral "did:plc:examplealpha000000000001" ] .
+
+
+test:cqSignerAtSigningTime a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?signed ?account WHERE { ?signed gmeow:hasSignature ?sig ; gmeow:dateCreated ?made . ?sig gmeow:signingKey ?key . ?binding rdf:reifies <<( ?account gmeow:boundToKey ?key )>> ; gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from <= ?made && ( !BOUND(?until) || ?made < ?until ) ) }" ;
+    gmeow:cqRationale "Each signed record is explained by the key binding that applied when it was made. The record signed after the rotation with the retired key has no row, and records made before and after the handle transfer keep their own accounts." ;
+    gmeow:cqResultShape test:shapeSignerAtSigningTime ;
+    gmeow:cqExpectRow test:rowSignerAtSigningTime0 , test:rowSignerAtSigningTime1 , test:rowSignerAtSigningTime2 , test:rowSignerAtSigningTime3 .
+test:shapeSignerAtSigningTime a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "signed" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "account" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowSignerAtSigningTime0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/postOld> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctA> ] .
+test:rowSignerAtSigningTime1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/repoOldState> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctA> ] .
+test:rowSignerAtSigningTime2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/repoNewState> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctA> ] .
+test:rowSignerAtSigningTime3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/postNew> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctB> ] .
+
+
+test:cqCurrentSigningKey a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?key WHERE { ?binding rdf:reifies <<( ex:acctA gmeow:boundToKey ?key )>> ; gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from <= \"2026-07-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-07-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
+    gmeow:cqRationale "After the rotation only the new key is currently bound; the retired key stays on record without being current." ;
+    gmeow:cqResultShape test:shapeCurrentSigningKey ;
+    gmeow:cqExpectRow test:rowCurrentSigningKey0 .
+test:shapeCurrentSigningKey a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "key" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowCurrentSigningKey0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "key" ; gmeow:cellValueIri <https://example.org/atproto-identity/keyA2> ] .
+
+
+test:cqHandleCheckOutcomes a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?check ?outcome WHERE { ?check a gmeow:HandleResolution ; gmeow:observationResult ?outcome }" ;
+    gmeow:cqRationale "Every check keeps its own explicit outcome: reciprocal, one-sided in either direction, and an unreachable resolver, none collapsed into a pass or fail flag." ;
+    gmeow:cqResultShape test:shapeHandleCheckOutcomes ;
+    gmeow:cqExpectRow test:rowHandleCheckOutcomes0 , test:rowHandleCheckOutcomes1 , test:rowHandleCheckOutcomes2 , test:rowHandleCheckOutcomes3 , test:rowHandleCheckOutcomes4 .
+test:shapeHandleCheckOutcomes a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "check" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "outcome" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowHandleCheckOutcomes0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "check" ; gmeow:cellValueIri <https://example.org/atproto-identity/checkA1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "outcome" ; gmeow:cellValueIri gmeow:handleCheckReciprocal ] .
+test:rowHandleCheckOutcomes1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "check" ; gmeow:cellValueIri <https://example.org/atproto-identity/checkA2> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "outcome" ; gmeow:cellValueIri gmeow:handleCheckBackwardOnly ] .
+test:rowHandleCheckOutcomes2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "check" ; gmeow:cellValueIri <https://example.org/atproto-identity/checkB1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "outcome" ; gmeow:cellValueIri gmeow:handleCheckForwardOnly ] .
+test:rowHandleCheckOutcomes3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "check" ; gmeow:cellValueIri <https://example.org/atproto-identity/checkB2> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "outcome" ; gmeow:cellValueIri gmeow:handleCheckReciprocal ] .
+test:rowHandleCheckOutcomes4 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "check" ; gmeow:cellValueIri <https://example.org/atproto-identity/checkB3> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "outcome" ; gmeow:cellValueIri gmeow:handleCheckUnreachable ] .
+
+
+test:cqResolutionEvidence a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?resolver ?version (STR(?observed) AS ?time) WHERE { ex:checkB2 gmeow:vantage ?resolver ; gmeow:observedAt ?observed ; gmeow:resolvedDocument ?doc . ?doc gmeow:versionLabel ?version }" ;
+    gmeow:cqRationale "A check retains its resolver, the revision of the document it read and its observation time." ;
+    gmeow:cqResultShape test:shapeResolutionEvidence ;
+    gmeow:cqExpectRow test:rowResolutionEvidence0 .
+test:shapeResolutionEvidence a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "resolver" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "version" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "time" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:rowResolutionEvidence0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "resolver" ; gmeow:cellValueIri <https://example.org/atproto-identity/resolver> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "version" ; gmeow:cellValueLiteral "2" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "time" ; gmeow:cellValueLiteral "2026-04-03T12:00:00Z" ] .
+
+
+test:cqUnreachableCheckWithNoCompletedDirection a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?check WHERE { ?check gmeow:observationResult gmeow:handleCheckUnreachable . FILTER NOT EXISTS { ?check gmeow:resolvedDocument ?doc } }" ;
+    gmeow:cqRationale "An unreachable check with no completed direction names no document, so it cannot be read as evidence for or against the binding." ;
+    gmeow:cqResultShape test:shapeUnreachableCheckWithNoCompletedDirection ;
+    gmeow:cqExpectRow test:rowUnreachableCheckWithNoCompletedDirection0 .
+test:shapeUnreachableCheckWithNoCompletedDirection a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "check" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowUnreachableCheckWithNoCompletedDirection0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "check" ; gmeow:cellValueIri <https://example.org/atproto-identity/checkB3> ] .

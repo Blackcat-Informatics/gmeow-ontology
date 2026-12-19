@@ -38,6 +38,7 @@ mod dev_producer;
 mod dev_project;
 mod dev_reason;
 mod dev_shapes;
+mod dev_slice_competency;
 mod dev_sync;
 mod dev_targets;
 mod dev_term_release_authority;
@@ -495,6 +496,14 @@ pub struct TemporalArgs {
 pub struct ExtractArgs {
     #[arg(long = "target")]
     target: String,
+}
+
+/// Arguments for [`Commands::SliceCompetency`].
+#[derive(Debug, clap::Args)]
+#[group(id = "SliceCompetency")]
+pub struct SliceCompetencyArgs {
+    /// The slice's `tests/competency.ttl`.
+    path: std::path::PathBuf,
 }
 
 /// Arguments for [`Commands::LintAlignment`].
@@ -972,6 +981,9 @@ pub enum Commands {
     /// Verify that production and fuzzing resolve the same PurRDF package identities.
     #[command(name = "fuzz-substrate-check")]
     FuzzSubstrateCheck,
+    /// Run every competency question of one slice's `tests/competency.ttl`, read-only.
+    #[command(name = "slice-competency")]
+    SliceCompetency(SliceCompetencyArgs),
     /// Re-vendor minimal target-axiom snapshots (network).
     #[command(name = "refresh-target-axioms")]
     RefreshTargetAxioms(RefreshTargetAxiomsArgs),
@@ -1480,6 +1492,9 @@ pub fn run() -> i32 {
             as_of.as_deref(),
         ),
         Commands::Extract(ExtractArgs { target }) => dev_gates::extract(&target),
+        Commands::SliceCompetency(SliceCompetencyArgs { path }) => {
+            dev_slice_competency::slice_competency(&path)
+        }
         Commands::LintAlignment(LintAlignmentArgs { network, strict }) => {
             dev_gates::lint_alignment(network, strict)
         }
