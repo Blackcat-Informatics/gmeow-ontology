@@ -162,7 +162,7 @@ fn warm_manifest_miss(reason: impl std::fmt::Display) -> Option<ReusedStageFixtu
     None
 }
 
-fn action_cache_error(error: gmeow_action_cache::ActionCacheError) -> gmeow_errors::Diag {
+fn action_cache_error(error: &gmeow_action_cache::ActionCacheError) -> gmeow_errors::Diag {
     fixture_manifest_error(format!("fixture action cache: {error}"))
 }
 
@@ -1304,7 +1304,7 @@ fn export_selected_source_artifacts(
         STORE_FORMAT_VERSION,
         StoreLimits::default(),
     )
-    .map_err(action_cache_error)?;
+    .map_err(|error| action_cache_error(&error))?;
     let mut selector = SourceArtifactSelector::default();
     for (stage, paths) in selections {
         let expected = receipts
@@ -1348,7 +1348,7 @@ fn export_selected_source_artifacts(
                 entity.decoded_bytes,
                 bytes,
             )
-            .map_err(action_cache_error)?;
+            .map_err(|error| action_cache_error(&error))?;
             if exported.insert(path.to_owned(), selected).is_some() {
                 return Err(fixture_manifest_error(format!(
                     "duplicate source artifact selection {stage}/{path}"
@@ -1383,8 +1383,8 @@ impl purrdf_lex::json::record::FromJson for FixtureSourceSelection {
 /// # Errors
 /// Rejects missing credentials, an incomplete selection, or corrupt parent/export bytes.
 pub fn wasm_codebook_fixture(root: &Path) -> gmeow_errors::Result<Vec<u8>> {
-    let selected: FixtureSourceSelection =
-        gmeow_action_cache::selection::load_manifest(root).map_err(action_cache_error)?;
+    let selected: FixtureSourceSelection = gmeow_action_cache::selection::load_manifest(root)
+        .map_err(|error| action_cache_error(&error))?;
     if selected.stages.stages.len() == WASM_CODEBOOK_STAGE_IDS.len() {
         validate_wasm_codebook_manifest(&selected.stages)?;
     } else {
@@ -1407,8 +1407,8 @@ pub fn wasm_codebook_fixture(root: &Path) -> gmeow_errors::Result<Vec<u8>> {
 /// Refuses missing selections, mixed parent identities, changed artifact commitments,
 /// or corrupt export actions. This operation never constructs or publishes a product.
 pub fn verify_source_artifacts(root: &Path) -> gmeow_errors::Result<BTreeMap<String, usize>> {
-    let selected: FixtureSourceSelection =
-        gmeow_action_cache::selection::load_manifest(root).map_err(action_cache_error)?;
+    let selected: FixtureSourceSelection = gmeow_action_cache::selection::load_manifest(root)
+        .map_err(|error| action_cache_error(&error))?;
     validate_stage_fixture_manifest(&selected.stages)?;
     let mut sizes = BTreeMap::new();
     for &(stage, path) in AUTHENTICATED_SOURCE_ARTIFACTS {
@@ -1438,7 +1438,7 @@ fn verify_selected_source_artifact(
         .ok_or_else(|| fixture_manifest_error(format!("missing source export {stage}/{path}")))?;
     verify_source_artifact_origin(receipt, path, artifact)?;
     gmeow_action_cache::selection::source_artifacts::load(root, stage, path)
-        .map_err(action_cache_error)
+        .map_err(|error| action_cache_error(&error))
 }
 
 /// Bind an exported artifact to the exact selected parent receipt and payload identity.

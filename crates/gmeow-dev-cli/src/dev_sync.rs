@@ -541,7 +541,7 @@ pub fn sync(
         run_mode,
         output_scope,
         profile.build_profile(),
-        progress,
+        progress.as_ref(),
     ) {
         Ok(report) => report,
         Err(e) => return fail(format!("sync pipeline failed: {e}")),

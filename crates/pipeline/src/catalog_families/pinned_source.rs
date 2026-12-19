@@ -143,7 +143,7 @@ impl Index {
         let values = self.all(subject, predicate);
         match values {
             [purrdf::RdfTerm::Iri(iri)] => Ok(iri.clone()),
-            _ => Err(registry_err(format!(
+            _ => Err(registry_err(&format!(
                 "{subject} needs exactly one IRI value for {predicate}, found {}",
                 values.len()
             ))),
@@ -160,7 +160,7 @@ impl Index {
             [purrdf::RdfTerm::Literal(literal)] => {
                 Ok((literal.lexical_form.clone(), literal.datatype.clone()))
             }
-            _ => Err(registry_err(format!(
+            _ => Err(registry_err(&format!(
                 "{subject} needs exactly one literal value for {predicate}, found {}",
                 values.len()
             ))),
@@ -199,7 +199,7 @@ pub fn pinned_sources_from_dataset(
         }
         let iri = index.one_iri(&family.iri, &source_p)?;
         if family.owners.len() != 1 {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{} binds the pinned source {iri} but names {} gmeow:catalogOwner values — every \
                  target of a pinned family needs one unambiguous owner",
                 family.name,
@@ -207,7 +207,7 @@ pub fn pinned_sources_from_dataset(
             )));
         }
         if let Some(previous) = bound_to.insert(iri.clone(), family.iri.clone()) {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{iri} is bound by both {previous} and {} — a pinned source has one family",
                 family.iri
             )));
@@ -226,7 +226,7 @@ pub fn pinned_sources_from_dataset(
         })
     {
         if !bound_to.contains_key(subject) {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{subject} is a gmeow:CatalogSource no gmeow:CatalogFamily binds with \
                  gmeow:catalogSource — an unbound pin admits nothing"
             )));
@@ -237,7 +237,7 @@ pub fn pinned_sources_from_dataset(
 
 fn read_source(index: &Index, iri: &str, family: &str) -> Result<PinnedSource, gmeow_errors::Diag> {
     if !index.typed(iri, &gmeow("CatalogSource")) || !index.typed(iri, &gmeow("CreativeWork")) {
-        return Err(registry_err(format!(
+        return Err(registry_err(&format!(
             "{iri} must be typed both gmeow:CatalogSource and gmeow:CreativeWork so it can be \
              cited"
         )));
@@ -247,7 +247,7 @@ fn read_source(index: &Index, iri: &str, family: &str) -> Result<PinnedSource, g
         .strip_prefix(REVISION_SCHEME)
         .filter(|revision| is_hex(revision, 40))
         .ok_or_else(|| {
-            registry_err(format!(
+            registry_err(&format!(
                 "{iri}: gmeow:versionFingerprint {fingerprint:?} must be {REVISION_SCHEME} \
                  followed by the 40 lowercase hexadecimal digits of the Git revision"
             ))
@@ -256,7 +256,7 @@ fn read_source(index: &Index, iri: &str, family: &str) -> Result<PinnedSource, g
     require_license(index, iri)?;
     let (attribution, _) = index.one_literal(iri, &gmeow("attributionText"))?;
     if attribution.trim().is_empty() {
-        return Err(registry_err(format!(
+        return Err(registry_err(&format!(
             "{iri}: gmeow:attributionText is blank — the CC BY 4.0 credit line is mandatory"
         )));
     }
@@ -265,12 +265,12 @@ fn read_source(index: &Index, iri: &str, family: &str) -> Result<PinnedSource, g
 
     let module_iris = index.iris(iri, &gmeow("sourceModule"));
     if module_iris.is_empty() {
-        return Err(registry_err(format!("{iri} lists no gmeow:sourceModule")));
+        return Err(registry_err(&format!("{iri} lists no gmeow:sourceModule")));
     }
     let mut modules = Vec::new();
     for module in &module_iris {
         if !index.typed(module, &gmeow("CatalogSourceModule")) {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{module} must be typed gmeow:CatalogSourceModule"
             )));
         }
@@ -281,7 +281,7 @@ fn read_source(index: &Index, iri: &str, family: &str) -> Result<PinnedSource, g
             ontology: index.one_iri(module, &gmeow("moduleOntology"))?,
             imports: index.iris(module, &gmeow("moduleImports")),
             named_constructs: count.parse().map_err(|_| {
-                registry_err(format!(
+                registry_err(&format!(
                     "{module}: gmeow:moduleNamedCount {count:?} is not a non-negative integer"
                 ))
             })?,
@@ -291,7 +291,7 @@ fn read_source(index: &Index, iri: &str, family: &str) -> Result<PinnedSource, g
     }
     let ontologies: BTreeSet<&str> = modules.iter().map(|m| m.ontology.as_str()).collect();
     if ontologies.len() != modules.len() {
-        return Err(registry_err(format!(
+        return Err(registry_err(&format!(
             "{iri}: two modules declare the same gmeow:moduleOntology — a module identity is \
              unique within its release"
         )));
@@ -302,7 +302,7 @@ fn read_source(index: &Index, iri: &str, family: &str) -> Result<PinnedSource, g
             .iter()
             .find(|import| !ontologies.contains(import.as_str()) || **import == module.ontology)
         {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{}: gmeow:moduleImports {outside} is not another module of the release",
                 module.ontology
             )));
@@ -330,7 +330,7 @@ fn require_license(index: &Index, subject: &str) -> Result<(), gmeow_errors::Dia
     if index.iris(subject, DCTERMS_LICENSE) == BTreeSet::from([LICENSE.to_owned()]) {
         Ok(())
     } else {
-        Err(registry_err(format!(
+        Err(registry_err(&format!(
             "{subject} must carry dcterms:license <{LICENSE}> and no other licence"
         )))
     }
@@ -339,7 +339,7 @@ fn require_license(index: &Index, subject: &str) -> Result<(), gmeow_errors::Dia
 fn sha256_binding(index: &Index, subject: &str) -> Result<String, gmeow_errors::Diag> {
     let (digest, datatype) = index.one_literal(subject, &gmeow("contentDigest"))?;
     if datatype.as_deref() != Some(gmeow("sha256Digest").as_str()) || !is_hex(&digest, 64) {
-        return Err(registry_err(format!(
+        return Err(registry_err(&format!(
             "{subject}: gmeow:contentDigest must be 64 lowercase hexadecimal digits typed \
              gmeow:sha256Digest"
         )));
@@ -357,9 +357,9 @@ pub fn load_pinned_sources(
 ) -> Result<Vec<PinnedSource>, gmeow_errors::Diag> {
     let path = root.join(super::CATALOG_FAMILIES_PATH);
     let bytes = std::fs::read(&path)
-        .map_err(|error| registry_err(format!("read {}: {error}", path.display())))?;
+        .map_err(|error| registry_err(&format!("read {}: {error}", path.display())))?;
     let dataset = purrdf::parse_dataset(&bytes, "text/turtle", None)
-        .map_err(|error| registry_err(format!("parse {}: {error}", path.display())))?;
+        .map_err(|error| registry_err(&format!("parse {}: {error}", path.display())))?;
     pinned_sources_from_dataset(&dataset, families)
 }
 
@@ -415,13 +415,13 @@ pub fn verify_release(
 ) -> Result<NamedConstructs, gmeow_errors::Diag> {
     let read = |relative: &str| {
         std::fs::read(root.join(relative))
-            .map_err(|error| registry_err(format!("read pinned file {relative}: {error}")))
+            .map_err(|error| registry_err(&format!("read pinned file {relative}: {error}")))
     };
     for module in &pin.modules {
         let bytes = read(&module.file)?;
         let actual = bytes_digest(&bytes);
         if actual != module.sha256 {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "wrong module identity: {} has SHA-256 {actual}, the pin for <{}> binds {}",
                 module.file, module.ontology, module.sha256
             )));
@@ -430,14 +430,14 @@ pub fn verify_release(
     }
     let rule = bytes_digest(&read(&pin.rule.file)?);
     if rule != pin.rule.sha256 {
-        return Err(registry_err(format!(
+        return Err(registry_err(&format!(
             "wrong rule identity: {} has SHA-256 {rule}, the pin binds {}",
             pin.rule.file, pin.rule.sha256
         )));
     }
     let inventory: InventoryFile =
         serde_json::from_slice(&read(&pin.inventory)?).map_err(|error| {
-            registry_err(format!(
+            registry_err(&format!(
                 "{} is not a construct inventory: {error}",
                 pin.inventory
             ))
@@ -447,7 +447,7 @@ pub fn verify_release(
 
 fn verify_header(bytes: &[u8], module: &PinnedModule) -> Result<(), gmeow_errors::Diag> {
     let dataset = purrdf::parse_dataset(bytes, "text/turtle", None)
-        .map_err(|error| registry_err(format!("parse {}: {error}", module.file)))?;
+        .map_err(|error| registry_err(&format!("parse {}: {error}", module.file)))?;
     let index = Index::new(&dataset);
     let ontologies: Vec<&String> = index
         .objects
@@ -461,7 +461,7 @@ fn verify_header(bytes: &[u8], module: &PinnedModule) -> Result<(), gmeow_errors
         .map(|((subject, _), _)| subject)
         .collect();
     if ontologies != [&module.ontology] {
-        return Err(registry_err(format!(
+        return Err(registry_err(&format!(
             "wrong module identity: {} declares ontologies {ontologies:?}, the pin binds exactly \
              <{}>",
             module.file, module.ontology
@@ -469,7 +469,7 @@ fn verify_header(bytes: &[u8], module: &PinnedModule) -> Result<(), gmeow_errors
     }
     let imports = index.iris(&module.ontology, OWL_IMPORTS);
     if imports != module.imports {
-        return Err(registry_err(format!(
+        return Err(registry_err(&format!(
             "wrong module identity: {} imports {imports:?}, the pin binds {:?}",
             module.file, module.imports
         )));
@@ -483,19 +483,19 @@ fn check_inventory(
     inventory: &InventoryFile,
 ) -> Result<NamedConstructs, gmeow_errors::Diag> {
     if inventory.schema != INVENTORY_SCHEMA {
-        return Err(registry_err(format!(
+        return Err(registry_err(&format!(
             "{} has schema {:?}, expected {INVENTORY_SCHEMA:?}",
             pin.inventory, inventory.schema
         )));
     }
     if inventory.source.commit != pin.revision {
-        return Err(registry_err(format!(
+        return Err(registry_err(&format!(
             "{} was derived from revision {}, the pin binds {}",
             pin.inventory, inventory.source.commit, pin.revision
         )));
     }
     if !pin.rule.file.ends_with(&inventory.rule.file) || inventory.rule.sha256 != pin.rule.sha256 {
-        return Err(registry_err(format!(
+        return Err(registry_err(&format!(
             "wrong rule identity: {} records {} with SHA-256 {}, the pin binds {} with {}",
             pin.inventory,
             inventory.rule.file,
@@ -510,7 +510,7 @@ fn check_inventory(
         .map(|module| (module.key.as_str(), module))
         .collect();
     if inventory.modules.len() != pin.modules.len() {
-        return Err(registry_err(format!(
+        return Err(registry_err(&format!(
             "wrong module identity: {} lists {} modules, the pin binds {}",
             pin.inventory,
             inventory.modules.len(),
@@ -523,7 +523,7 @@ fn check_inventory(
             .iter()
             .find(|m| m.ontology == recorded.ontology_iri)
         else {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "wrong module identity: {} records module <{}>, which the pin does not bind",
                 pin.inventory, recorded.ontology_iri
             )));
@@ -532,7 +532,7 @@ fn check_inventory(
             || module.sha256 != recorded.sha256
             || module.named_constructs != recorded.named_constructs
         {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "wrong module identity: {} records <{}> as {} with SHA-256 {} and {} constructs, \
                  the pin binds {} with {} and {}",
                 pin.inventory,
@@ -550,13 +550,13 @@ fn check_inventory(
     let mut per_module: BTreeMap<&str, usize> = BTreeMap::new();
     for row in inventory.rows.iter().filter(|row| row.target == "named") {
         let Some(module) = by_key.get(row.module.as_str()) else {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "wrong module identity: <{}> is attributed to unknown module {:?}",
                 row.owner, row.module
             )));
         };
         if row.module_sha256 != module.sha256 {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "wrong module identity: <{}> is attributed to module {:?} with SHA-256 {}, which \
                  is not the module's pinned {}",
                 row.owner, row.module, row.module_sha256, module.sha256
@@ -567,21 +567,21 @@ fn check_inventory(
             .iter()
             .any(|stem| row.owner.starts_with(stem.as_str()))
         {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "<{}> is declared by module <{}> outside the family namespace",
                 row.owner, module.ontology_iri
             )));
         }
         match named.insert(row.owner.clone(), module.ontology_iri.clone()) {
             Some(previous) if previous != module.ontology_iri => {
-                return Err(registry_err(format!(
+                return Err(registry_err(&format!(
                     "ambiguous owner: <{}> is declared by both module <{previous}> and module \
                      <{}>",
                     row.owner, module.ontology_iri
                 )));
             }
             Some(_) => {
-                return Err(registry_err(format!(
+                return Err(registry_err(&format!(
                     "<{}> is declared twice by module <{}> — a duplicated IRI hides a removed \
                      one behind an unchanged total",
                     row.owner, module.ontology_iri
@@ -594,7 +594,7 @@ fn check_inventory(
     for module in &inventory.modules {
         let count = per_module.get(module.key.as_str()).copied().unwrap_or(0);
         if count != module.named_constructs {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "module <{}> declares {count} distinct named constructs, the pin binds {} — an \
                  IRI was removed or added",
                 module.ontology_iri, module.named_constructs
@@ -611,9 +611,9 @@ fn check_inventory(
 pub fn require_citation(root: &Path, pin: &PinnedSource) -> Result<(), gmeow_errors::Diag> {
     let path = root.join(REFERENCES_PATH);
     let bytes = std::fs::read(&path)
-        .map_err(|error| registry_err(format!("read {}: {error}", path.display())))?;
+        .map_err(|error| registry_err(&format!("read {}: {error}", path.display())))?;
     let dataset = purrdf::parse_dataset(&bytes, "text/turtle", None)
-        .map_err(|error| registry_err(format!("parse {}: {error}", path.display())))?;
+        .map_err(|error| registry_err(&format!("parse {}: {error}", path.display())))?;
     let cited = gmeow("citedEntity");
     let act = gmeow("CitationAct");
     let index = Index::new(&dataset);
@@ -629,7 +629,7 @@ pub fn require_citation(root: &Path, pin: &PinnedSource) -> Result<(), gmeow_err
     {
         Ok(())
     } else {
-        Err(registry_err(format!(
+        Err(registry_err(&format!(
             "{} cites no gmeow:CitationAct for the pinned source {} — add the citation",
             REFERENCES_PATH, pin.iri
         )))
@@ -650,7 +650,7 @@ pub fn admit<'a, I>(
     root: &Path,
     registry: &CatalogRegistry,
     pins: &[PinnedSource],
-    grounding: I,
+    grounding: &I,
     evidence: &[NativeKernelEvidence],
 ) -> Result<Vec<SourceTrace>, gmeow_errors::Diag>
 where
@@ -663,7 +663,7 @@ where
             .iter()
             .find(|family| family.iri == pin.family)
             .ok_or_else(|| {
-                registry_err(format!(
+                registry_err(&format!(
                     "pin {} binds unregistered family {}",
                     pin.iri, pin.family
                 ))
@@ -676,7 +676,7 @@ where
                 continue;
             }
             let Some(module) = named.get(target) else {
-                return Err(registry_err(format!(
+                return Err(registry_err(&format!(
                     "unregistered IRI: {correspondence} targets <{target}>, which is no named \
                      construct of a registered module of {}",
                     pin.iri
@@ -686,14 +686,14 @@ where
                 .iter()
                 .find(|proof| proof.correspondence == correspondence && proof.family == family.iri)
             else {
-                return Err(registry_err(format!(
+                return Err(registry_err(&format!(
                     "{correspondence} targets <{target}> without native admission evidence — \
                      grounding onto {} is authored only in the slice that owns the family",
                     family.name
                 )));
             };
             if !family.owners.contains(&proof.artifact_owner) {
-                return Err(registry_err(format!(
+                return Err(registry_err(&format!(
                     "{correspondence} targets <{target}> from an artifact of {}, outside the \
                      owning slice of {}",
                     proof.artifact_owner, family.name

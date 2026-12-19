@@ -633,7 +633,7 @@ pub(crate) fn parse_diag(message: impl Into<String>) -> gmeow_errors::Diag {
 }
 
 /// An [`Io`] diagnostic for a filesystem failure reading a source artifact.
-pub(crate) fn io_diag(error: std::io::Error) -> gmeow_errors::Diag {
+pub(crate) fn io_diag(error: &std::io::Error) -> gmeow_errors::Diag {
     gmeow_errors::Diag::of_kind(Io {
         message: error.to_string(),
     })

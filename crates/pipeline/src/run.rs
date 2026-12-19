@@ -433,7 +433,7 @@ pub fn run_full_scoped_with_progress(
     mode: RunMode,
     output_scope: RunOutputScope,
     profile: BuildProfile,
-    progress: Option<Arc<dyn Reporter>>,
+    progress: Option<&Arc<dyn Reporter>>,
 ) -> Result<RunReport, gmeow_errors::Diag> {
     let ready_order = crate::scheduler::ReadyOrder::from_environment()?;
     let total_started = Instant::now();

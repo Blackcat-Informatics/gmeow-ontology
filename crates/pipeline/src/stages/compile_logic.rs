@@ -699,7 +699,6 @@ impl Stage for CompileLogicStage {
             ))
         })?;
         let (gated, _gate_outcomes) = correspondence
-            .clone()
             .with_derived_puts()
             .map_err(|e| stage_err(format!("derive correspondence put legs: {e}")))?;
         // Discharge executable lens laws engine-adjacent and gate on the resulting

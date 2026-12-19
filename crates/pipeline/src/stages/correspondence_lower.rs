@@ -433,8 +433,8 @@ fn collect_ttl_files(dir: &Path, out: &mut Vec<PathBuf>) -> gmeow_errors::Result
     if !dir.is_dir() {
         return Ok(());
     }
-    for entry in std::fs::read_dir(dir).map_err(crate::error::io_diag)? {
-        let path = entry.map_err(crate::error::io_diag)?.path();
+    for entry in std::fs::read_dir(dir).map_err(|error| crate::error::io_diag(&error))? {
+        let path = entry.map_err(|error| crate::error::io_diag(&error))?.path();
         if path.is_dir() {
             collect_ttl_files(&path, out)?;
         } else if path.extension().and_then(|e| e.to_str()) == Some("ttl") {
@@ -444,10 +444,10 @@ fn collect_ttl_files(dir: &Path, out: &mut Vec<PathBuf>) -> gmeow_errors::Result
     Ok(())
 }
 
-fn slice_artifacts(
-    catalog: Option<&SliceCatalog>,
-    role: ArtifactRole,
-) -> Vec<(PathBuf, &str, &[u8])> {
+fn slice_artifacts<'a>(
+    catalog: Option<&'a SliceCatalog>,
+    role: &ArtifactRole,
+) -> Vec<(PathBuf, &'a str, &'a [u8])> {
     let Some(catalog) = catalog else {
         return Vec::new();
     };
@@ -455,7 +455,7 @@ fn slice_artifacts(
     let mut artifacts = Vec::new();
     for record in catalog.records() {
         for artifact in &record.artifacts {
-            if artifact.role == role {
+            if artifact.role == *role {
                 artifacts.push((
                     record.slice_dir.join(&artifact.logical_path),
                     record.manifest.slice_iri.as_str(),
@@ -489,7 +489,7 @@ fn merge_dsl(
     collect_ttl_files(&root.join("dsl").join("mappings"), &mut files)?;
     files.sort();
     for path in &files {
-        let bytes = std::fs::read(path).map_err(crate::error::io_diag)?;
+        let bytes = std::fs::read(path).map_err(|error| crate::error::io_diag(&error))?;
         let ds = parse_turtle(&bytes, &path.display().to_string())?;
         let relative = path
             .strip_prefix(root)
@@ -506,7 +506,7 @@ fn merge_dsl(
         b.push_dataset(&ds)?;
         originals.push(original);
     }
-    for (path, owner, bytes) in slice_artifacts(catalog, ArtifactRole::Mapping) {
+    for (path, owner, bytes) in slice_artifacts(catalog, &ArtifactRole::Mapping) {
         let relative = path
             .strip_prefix(root)
             .map_err(|error| crate::error::parse_diag(error.to_string()))?;
@@ -546,7 +546,7 @@ fn merge_ontology(
     let mut ownership = crate::catalog_families::native_kernel::SourceOwnership::default();
     let onto = root.join("ontology").join("gmeow.ttl");
     if onto.is_file() {
-        let bytes = std::fs::read(&onto).map_err(crate::error::io_diag)?;
+        let bytes = std::fs::read(&onto).map_err(|error| crate::error::io_diag(&error))?;
         let ds = parse_turtle(&bytes, "ontology/gmeow.ttl")?;
         ownership.record_module(
             "https://blackcatinformatics.ca/gmeow",
@@ -556,7 +556,7 @@ fn merge_ontology(
         );
         b.push_dataset(&ds)?;
     }
-    for (path, owner, bytes) in slice_artifacts(catalog, ArtifactRole::Module) {
+    for (path, owner, bytes) in slice_artifacts(catalog, &ArtifactRole::Module) {
         let relative = path
             .strip_prefix(root)
             .map_err(|error| crate::error::parse_diag(error.to_string()))?;
@@ -565,7 +565,7 @@ fn merge_ontology(
         b.push_dataset(&ds)?;
     }
     let mut protocol = None;
-    for (path, owner, bytes) in slice_artifacts(catalog, ArtifactRole::Example) {
+    for (path, owner, bytes) in slice_artifacts(catalog, &ArtifactRole::Example) {
         if !crate::catalog_families::native_kernel::kernel_owner(owner) {
             continue;
         }
@@ -594,7 +594,7 @@ fn merge_ontology(
 /// the subject of `gmeow:versionFingerprint`; its `gmeow:datePublished` is the date).
 fn read_self_metadata(root: &Path) -> gmeow_errors::Result<(String, String)> {
     let bytes = std::fs::read(root.join("metadata").join("gmeow-self.ttl"))
-        .map_err(crate::error::io_diag)?;
+        .map_err(|error| crate::error::io_diag(&error))?;
     let ds = parse_turtle(&bytes, "metadata/gmeow-self.ttl")?;
     let vfp = ds
         .as_ref()

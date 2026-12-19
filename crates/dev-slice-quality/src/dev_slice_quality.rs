@@ -91,7 +91,7 @@ fn render(report: &SliceReport, format: Format) -> gmeow_errors::Result<String> 
 /// With `--all` this gates the whole sweep — it fails if ANY swept slice is below
 /// the required tier, naming every failing slice — which is more useful than a
 /// single-slice-only gate.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn slice_quality(
     path: Option<&Path>,
     all: bool,

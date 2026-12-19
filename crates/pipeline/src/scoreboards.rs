@@ -962,7 +962,7 @@ pub fn acceptance_diagnostics(results: &[FileAcceptance]) -> Report {
                 ),
                 aggregate_gate.summary.clone(),
             )
-            .with_focus(aggregate_gate.name.clone()),
+            .with_focus(aggregate_gate.name),
             stage.clone(),
         );
     }
@@ -1201,7 +1201,7 @@ fn shapes_turtle(root: &Path) -> gmeow_errors::Result<String> {
             message: format!("SHACL shapes not found: {}", base.display()),
         }));
     }
-    let mut files = vec![base.clone()];
+    let mut files = vec![base];
     let excluded = BTreeSet::from([
         "mapping-dsl-shapes.ttl",
         "statement-dsl-shapes.ttl",

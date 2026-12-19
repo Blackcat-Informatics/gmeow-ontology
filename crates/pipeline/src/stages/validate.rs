@@ -556,7 +556,7 @@ impl Stage for ValidateStage {
             constraint_shapes,
             &mut source_observations,
         )?;
-        self.validate_input(input, source_observations)
+        self.validate_input(&input, source_observations)
     }
 }
 
@@ -565,11 +565,11 @@ impl ValidateStage {
     /// mandatory in the stage entry; tiny kernel tests supply synthetic inputs.
     fn validate_input(
         &self,
-        input: StageInput<'_>,
+        input: &StageInput<'_>,
         mut artifacts: BTreeMap<String, Vec<u8>>,
     ) -> Result<StageOutput, gmeow_errors::Diag> {
         let mut timings = Vec::new();
-        let catalog = crate::stages::parse_sources::catalog(&input)?;
+        let catalog = crate::stages::parse_sources::catalog(input)?;
         let source_dataset = catalog.materialized();
         let fresh = crate::stages::shape_union_fresh::fresh_generated_shape_members(
             self.id(),

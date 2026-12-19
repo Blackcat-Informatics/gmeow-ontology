@@ -110,7 +110,7 @@ impl<'a> ReleaseSource<'a> {
 /// with the supplied Ed25519 key material. The returned emission retains its
 /// exact current native report and complete original receipt chain; the caller
 /// publishes both bytes and the outside-payload companion.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn fold_release_bundle(
     source: ReleaseSource<'_>,
     evidence: Vec<EvidenceInput>,
