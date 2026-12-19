@@ -131,21 +131,25 @@ fn seal_at_root(root: &Path, check: bool) -> Result<String, Diag> {
     })?;
     let bib_path = root.join(gmeow_pipeline::stages::references::BIB_PATH);
     let bib = std::fs::read(&bib_path).map_err(|e| {
-        error::sync(format!(
-            "cannot read the bibliography {}; materialize it with `make check-sync \
-             SYNC_MODE=update SYNC_OUTPUTS=docs`",
-            bib_path.display()
-        ))
-        .with_source(e)
+        error::sync_caused(
+            format!(
+                "cannot read the bibliography {}; materialize it with `make check-sync \
+                 SYNC_MODE=update SYNC_OUTPUTS=docs`",
+                bib_path.display()
+            ),
+            e,
+        )
     })?;
     let expected = docs_print_source::input_key(typ, &bib);
     let record_path = root.join(docs_print_source::PDF_COMPILE_RECORD_REL);
     let recorded = std::fs::read_to_string(&record_path).map_err(|e| {
-        error::sync(format!(
-            "cannot read {}; compile the PDF with `docs-print-pdf`",
-            record_path.display()
-        ))
-        .with_source(e)
+        error::sync_caused(
+            format!(
+                "cannot read {}; compile the PDF with `docs-print-pdf`",
+                record_path.display()
+            ),
+            e,
+        )
     })?;
     let recorded_key = docs_print_source::record_field(&recorded, "inputs").unwrap_or_default();
     if recorded_key != expected {

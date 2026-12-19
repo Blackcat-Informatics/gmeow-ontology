@@ -44,7 +44,7 @@ fn verify_compiled_print(root: &Path) -> Result<(), gmeow_errors::Diag> {
         ])
         .current_dir(root)
         .status()
-        .map_err(|e| error::sync("cannot run the docs-print-pdf check").with_source(e))?;
+        .map_err(|e| error::sync_caused("cannot run the docs-print-pdf check", e))?;
     if status.success() {
         Ok(())
     } else {
@@ -60,20 +60,21 @@ fn read_compiled_print(root: &Path) -> Result<CompiledPrint, gmeow_errors::Diag>
     let read = |rel: &str| {
         let path = root.join(rel);
         std::fs::read(&path).map_err(|e| {
-            error::sync(format!(
-                "cannot read {}; run `make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs`",
-                path.display()
-            ))
-            .with_source(e)
+            error::sync_caused(
+                format!(
+                    "cannot read {}; run `make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs`",
+                    path.display()
+                ),
+                e,
+            )
         })
     };
     let record =
         String::from_utf8(read(docs_print_source::PDF_COMPILE_RECORD_REL)?).map_err(|e| {
-            error::sync(format!(
-                "{} is not UTF-8",
-                docs_print_source::PDF_COMPILE_RECORD_REL
-            ))
-            .with_source(e)
+            error::sync_caused(
+                format!("{} is not UTF-8", docs_print_source::PDF_COMPILE_RECORD_REL),
+                e,
+            )
         })?;
     let input_key = docs_print_source::record_field(&record, "inputs").ok_or_else(|| {
         error::sync(format!(
