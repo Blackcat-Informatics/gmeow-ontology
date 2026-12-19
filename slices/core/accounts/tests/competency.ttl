@@ -158,14 +158,14 @@ test:rowResolutionEvidence0 a gmeow:ExpectedRow ;
         [ a gmeow:ExpectedCell ; gmeow:cellVar "time" ; gmeow:cellValueLiteral "2026-04-03T12:00:00Z" ] .
 
 
-test:cqUnreachableResolverHasNoDocument a gmeow:CompetencyQuestion ;
+test:cqUnreachableCheckWithNoCompletedDirection a gmeow:CompetencyQuestion ;
     gmeow:cqDataFile "examples/atproto-identity.ttl" ;
     gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?check WHERE { ?check gmeow:observationResult gmeow:handleCheckUnreachable . FILTER NOT EXISTS { ?check gmeow:resolvedDocument ?doc } }" ;
-    gmeow:cqRationale "An unreachable resolver names no document, so it cannot be read as evidence for or against the binding." ;
-    gmeow:cqResultShape test:shapeUnreachableResolverHasNoDocument ;
-    gmeow:cqExpectRow test:rowUnreachableResolverHasNoDocument0 .
-test:shapeUnreachableResolverHasNoDocument a logic:ResultShape ;
+    gmeow:cqRationale "An unreachable check with no completed direction names no document, so it cannot be read as evidence for or against the binding." ;
+    gmeow:cqResultShape test:shapeUnreachableCheckWithNoCompletedDirection ;
+    gmeow:cqExpectRow test:rowUnreachableCheckWithNoCompletedDirection0 .
+test:shapeUnreachableCheckWithNoCompletedDirection a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
     logic:declaresColumn [ logic:columnVariable "check" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
-test:rowUnreachableResolverHasNoDocument0 a gmeow:ExpectedRow ;
+test:rowUnreachableCheckWithNoCompletedDirection0 a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "check" ; gmeow:cellValueIri <https://example.org/atproto-identity/checkB3> ] .

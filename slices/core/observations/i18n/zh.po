@@ -1374,8 +1374,8 @@ msgid "ex:check gmeow:observationResult gmeow:handleCheckUnreachable ."
 msgstr "ex:check gmeow:observationResult gmeow:handleCheckUnreachable ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "This outcome carries no evidence about the binding and does not end an earlier reciprocal result."
-msgstr "该结果不提供关于绑定的任何证据，也不会终止先前的互相确认结果。"
+msgid "The outcome itself carries no evidence about the binding and does not end an earlier reciprocal result."
+msgstr "该结果本身不提供关于绑定的任何证据，也不会终止先前的互相确认结果。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use when a lookup timed out, was refused or returned no usable document."

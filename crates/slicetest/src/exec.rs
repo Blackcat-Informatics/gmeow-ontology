@@ -87,7 +87,8 @@ impl CompetencyResult {
 /// Run every competency question in one slice's `tests/competency.ttl` against the
 /// checkout at `root` and return how many questions were run. The run writes nothing and
 /// records no verdict or receipt. Each question is evaluated in the lane it declares,
-/// over `root`'s repository graph plus the question's own data and import files. Every
+/// over `root`'s repository graph plus the question's own data and import files (an
+/// external-corpus question uses only its own data and imports). Every
 /// failing question is aggregated into one error rather than counted.
 ///
 /// # Errors
