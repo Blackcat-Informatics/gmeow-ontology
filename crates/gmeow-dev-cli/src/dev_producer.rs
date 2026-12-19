@@ -120,6 +120,7 @@ pub(crate) fn requires_admission(command: &Commands) -> bool {
         | Commands::Logic(crate::LogicArgs {
             command: LogicCommands::Query { .. } | LogicCommands::PreparedCanon { .. },
         })
+        | Commands::SliceCompetency(_)
         | Commands::I18n(_) => false,
     }
 }
