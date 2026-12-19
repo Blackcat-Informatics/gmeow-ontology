@@ -9,18 +9,19 @@
 
 use std::path::Path;
 
-use gmeow_dev_support::dev_common::fail;
+use gmeow_dev_support::dev_common::{fail, project_root};
 
-/// Run every competency question in `path` and print how many passed. Exits non-zero,
-/// naming the failing questions, when any of them fails or the spec does not load.
+/// Run every competency question in `path`, a spec inside the selected checkout, and
+/// print how many passed. Exits non-zero, naming every failing question, when any of
+/// them fails or the spec does not load.
 pub fn slice_competency(path: &Path) -> i32 {
-    match gmeow_slicetest::exec::check_competency_file(path) {
+    match gmeow_slicetest::exec::check_competency_file(&project_root(), path) {
         Ok(count) => {
             println!("{}: {count} competency questions passed", path.display());
             0
         }
         Err(error) => fail(format!(
-            "competency questions failed for {}: {error}",
+            "competency questions failed for {}: {error:#}",
             path.display()
         )),
     }
