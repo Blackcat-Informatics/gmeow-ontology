@@ -32,14 +32,14 @@ fn invalid(message: impl Into<String>) -> Diag {
 
 fn read_source(root: &Path, relative: &str) -> Result<String> {
     std::fs::read_to_string(root.join(relative)).map_err(|error| {
-        gmeow_dev_support::error::source(format!("cannot read {relative}")).with_source(error)
+        gmeow_dev_support::error::source_caused(format!("cannot read {relative}"), error)
     })
 }
 
 fn query_rows(dataset: &Arc<RdfDataset>, query: &str) -> Result<BTreeSet<(String, String)>> {
     let engine = NativeSparqlEngine::new();
     let prepared = engine.prepare_query(query, None).map_err(|error| {
-        gmeow_dev_support::error::rdf("execute pipeline scope query").with_source(error)
+        gmeow_dev_support::error::rdf_caused("execute pipeline scope query", error)
     })?;
     fold_select_rows(
         &engine,
@@ -108,7 +108,7 @@ fn query_rows(dataset: &Arc<RdfDataset>, query: &str) -> Result<BTreeSet<(String
             invalid(format!("pipeline scope query is missing ?{name}"))
         }
         SelectFoldError::Open(error) => {
-            gmeow_dev_support::error::rdf("execute pipeline scope query").with_source(error)
+            gmeow_dev_support::error::rdf_caused("execute pipeline scope query", error)
         }
         other => invalid(format!("pipeline scope query failed: {other}")),
     })
@@ -117,7 +117,7 @@ fn query_rows(dataset: &Arc<RdfDataset>, query: &str) -> Result<BTreeSet<(String
 fn check(root: &Path) -> Result<Vec<(String, &'static str, String)>> {
     let source = read_source(root, MODULE)?;
     let dataset = parse_dataset(source.as_bytes(), "text/turtle", None).map_err(|error| {
-        gmeow_dev_support::error::rdf("parse pipeline description").with_source(error)
+        gmeow_dev_support::error::rdf_caused("parse pipeline description", error)
     })?;
     let spec = PipelineSpec::from_dataset(&dataset)?;
     if spec != full_spec() {
@@ -168,11 +168,11 @@ pub(crate) fn run() -> i32 {
     let outcome = check(&gmeow_dev_support::dev_common::project_root()).and_then(|rows| {
         let mut stdout = std::io::stdout().lock();
         writeln!(stdout, "profile\tscope\tstage").map_err(|error| {
-            gmeow_dev_support::error::encoding("write pipeline scope header").with_source(error)
+            gmeow_dev_support::error::encoding_caused("write pipeline scope header", error)
         })?;
         for (profile, scope, stage) in rows {
             writeln!(stdout, "{profile}\t{scope}\t{stage}").map_err(|error| {
-                gmeow_dev_support::error::encoding("write pipeline scope row").with_source(error)
+                gmeow_dev_support::error::encoding_caused("write pipeline scope row", error)
             })?;
         }
         Ok(())

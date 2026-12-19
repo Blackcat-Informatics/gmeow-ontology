@@ -4,11 +4,13 @@
 # CI fixture production and transfer
 
 Corpus production uses the authenticated O3/full-LTO producer. Test compilation
-starts independently and cannot produce corpus fixtures. CI preserves two cold
-generations on every pull request; neither generation restores an action cache.
-Each independent `generation` job has a 120-minute whole-job budget. The
+starts independently and cannot produce corpus fixtures. The hosted lane runs two cold
+generations on pushes to `main`, on the nightly schedule and on pull requests labelled
+`generation`; neither generation restores an action cache. Each independent `generation`
+job has a 240-minute whole-job budget. The
 `fixture-prefix` job has a 180-minute budget because it owns the cold 30-action
-producer-independent prefix before it can publish reusable receipts.
+producer-independent prefix before it can publish reusable receipts. On the hosted
+lane that job is disabled (`if: ${{ false }}`), so the jobs that need its receipts do not run there.
 
 | Job | Required inputs | Responsibility |
 | --- | --- | --- |

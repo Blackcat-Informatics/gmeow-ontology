@@ -16,7 +16,7 @@ rendered documentation/serialization projection permanently out of the carrier.
 | Re-embed docs in `gmeow.gts` | **FORBIDDEN** (user directive, 2026-07-19) — enforced as a permanent contract invariant, not a default |
 | Canonical schema | ONE distribution catalog authored as meta-level ontology content (`graph/distribution-catalog`), digest-free |
 | Per-release digests | A separate release-time DCAT **instance** manifest under `dist/` — never in the carrier |
-| Source-backed export | Preserved: `make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs` → `sync_docs` renders all nine distributions (four doc-render, four serialization, and the interactive-runtime console) |
+| Source-backed export | Preserved: `make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs` → `sync_docs` renders all nine distributions (four doc-render, four serialization, and the interactive-runtime console), then `make docs-finish` compiles `gmeow.pdf` from the rendered `gmeow.typ` and seals the manifest |
 | `zstd-rsyncable` level-12 | Preserved; positively asserted over the shipped bundle's real payload frames |
 | Size budget | **None reintroduced** — a byte-count ceiling is not a gate that matters; the forbidden-embed invariant is the gate |
 
@@ -157,7 +157,9 @@ have to be known before THIS bundle is serialized). The design splits accordingl
 - `crates/pipeline/src/stages/distribution_catalog.rs` + `graph/distribution-catalog` — the
   canonical schema, folded into `gmeow.gts`, digest-free.
 - `crates/pipeline/src/docs_distribution.rs` + extended `sync_docs` — full external render of
-  all nine distributions + the content-addressed DCAT release manifest. The nine are
+  all nine distributions (the `pdf` distribution carries `gmeow.typ`; `docs-print-pdf` adds
+  `gmeow.pdf`), followed by `gmeow-dev docs-seal` (`make docs-finish`), which writes the
+  content-addressed DCAT release manifest over the finished trees. The nine are
   declared ONCE, in `distribution_catalog::DISTRIBUTIONS`; `sync_docs` iterates that table
   for its destinations and release rows rather than restating them.
 - `gmeow-dev docs-package` + `make release-publish` wiring — the content-addressed release
@@ -235,12 +237,12 @@ which is a moving engine underneath a reasoned result.
 
 | Package | jsDelivr | unpkg |
 |---|---|---|
-| console element | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-console@0.2.0/element.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-console@0.2.0/element.mjs` |
-| Tier-1 validator | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-validate-wasm@0.2.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-validate-wasm@0.2.0/index.mjs` |
-| DL reasoner | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-reason-wasm@0.2.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-reason-wasm@0.2.0/index.mjs` |
-| GMN codec | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-gmn-wasm@0.2.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-gmn-wasm@0.2.0/index.mjs` |
-| MCP lean core | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-mcp-core-wasm@0.2.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-mcp-core-wasm@0.2.0/index.mjs` |
-| MCP reasoning segment | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-mcp-wasm@0.2.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-mcp-wasm@0.2.0/index.mjs` |
+| console element | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-console@0.4.0/element.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-console@0.4.0/element.mjs` |
+| Tier-1 validator | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-validate-wasm@0.4.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-validate-wasm@0.4.0/index.mjs` |
+| DL reasoner | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-reason-wasm@0.4.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-reason-wasm@0.4.0/index.mjs` |
+| GMN codec | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-gmn-wasm@0.4.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-gmn-wasm@0.4.0/index.mjs` |
+| MCP lean core | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-mcp-core-wasm@0.4.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-mcp-core-wasm@0.4.0/index.mjs` |
+| MCP reasoning segment | `https://cdn.jsdelivr.net/npm/@blackcatinformatics/gmeow-mcp-wasm@0.4.0/index.mjs` | `https://unpkg.com/@blackcatinformatics/gmeow-mcp-wasm@0.4.0/index.mjs` |
 
 This table is **drift-gated**: `cdn_documentation_names_exactly_the_published_packages`
 parses the names out of these URLs and requires them to be exactly the discovered package

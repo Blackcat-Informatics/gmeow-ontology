@@ -49,7 +49,7 @@ pub enum Format {
 
 /// Wrap a slice-quality-dev error message as a typed diagnostic on the substrate.
 fn sqe(detail: String) -> gmeow_errors::Diag {
-    gmeow_errors::Diag::of_kind(gmeow_dev_support::error::SourceReadFailed { detail })
+    gmeow_errors::Diag::of_kind(gmeow_dev_support::error::SourceReadFailed::new(detail))
 }
 
 impl Format {

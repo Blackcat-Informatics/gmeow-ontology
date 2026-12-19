@@ -290,6 +290,10 @@ pub fn project_decoded_bundle(
     // must have their authored members EXACTLY equal the derived members — so adding or
     // dropping a producing individual without its expected path HARD-fails.
     check_derivable_families(&expected, &reconstructed_paths, &header_dict_paths)?;
+    // Every inverse (put) leg is either expected or declared withheld, never both, never
+    // silently absent or silently extra.
+    let withheld = read_withheld_outputs(dataset)?;
+    check_inverse_legs(&files, &expected, &withheld)?;
 
     Ok(BundleProjection { files })
 }
@@ -813,6 +817,15 @@ fn check_header_dict_bijection(
 /// The predicate carrying one authored expected-output path on the pipeline individual.
 const EXPECTED_OUTPUT_PRED: &str = "https://blackcatinformatics.ca/gmeow/expectsGeneratedOutput";
 
+/// The predicate carrying one authored withheld inverse (put) leg on the pipeline individual.
+const WITHHELD_OUTPUT_PRED: &str = "https://blackcatinformatics.ca/gmeow/withholdsGeneratedOutput";
+
+/// The file suffix of an inverse (put) SPARQL leg under `generated/queries/`.
+const PUT_LEG_SUFFIX: &str = ".put.rq";
+
+/// The directory holding the generated SPARQL legs.
+const QUERIES_PREFIX: &str = "generated/queries/";
+
 /// Read the AUTHORED expected-output inventory from the bundle dataset: every
 /// `gmeow:expectsGeneratedOutput "generated/…"` literal, deduplicated and sorted. This is
 /// hand-written TTL in the pipeline slice (NOT carrier-emitted like the opaque fanout rows),
@@ -858,6 +871,91 @@ pub(crate) fn read_expected_outputs(
         ));
     }
     Ok(out)
+}
+
+/// Read the AUTHORED withheld-inverse-leg statements from the bundle dataset: every
+/// `gmeow:withholdsGeneratedOutput "generated/queries/<profile>.put.rq"` literal. A profile
+/// whose binding is not lawfully invertible has no put leg, and the emitter withholds it; the
+/// statement names that absence explicitly. A non-literal object, a path that is not a
+/// `generated/queries/*.put.rq` leg, a duplicate, or a path also expected is a HARD FAIL.
+pub(crate) fn read_withheld_outputs(
+    dataset: &RdfDataset,
+) -> Result<BTreeSet<String>, gmeow_errors::Diag> {
+    let mut out: BTreeSet<String> = BTreeSet::new();
+    for quad in dataset.owned_quads() {
+        if quad.predicate != WITHHELD_OUTPUT_PRED {
+            continue;
+        }
+        let purrdf::RdfTerm::Literal(lit) = &quad.object else {
+            return Err(expected_err(&format!(
+                "gmeow:withholdsGeneratedOutput on {:?} has a non-literal object (want a \"generated/queries/…put.rq\" path literal)",
+                quad.subject
+            )));
+        };
+        let path = &lit.lexical_form;
+        if !(path.starts_with(QUERIES_PREFIX) && path.ends_with(PUT_LEG_SUFFIX)) {
+            return Err(expected_err(&format!(
+                "gmeow:withholdsGeneratedOutput value {path:?} is not a generated/queries/*.put.rq inverse leg"
+            )));
+        }
+        if !out.insert(path.clone()) {
+            return Err(expected_err(&format!(
+                "gmeow:withholdsGeneratedOutput lists {path:?} more than once (the statement is a set)"
+            )));
+        }
+    }
+    Ok(out)
+}
+
+/// The inverse-leg cross-check. The authored `expected` inventory names every put leg the
+/// emitter must produce; `withheld` names every put leg it must NOT produce. Together they
+/// account for every inverse leg exactly once:
+///
+/// - a withheld path that is also expected is a contradiction and HARD-fails;
+/// - a withheld path that the bundle produces HARD-fails (the emitter reintroduced a leg
+///   that is recorded as absent);
+/// - a withheld path whose forward `<profile>.rq` is not expected HARD-fails (the statement
+///   must describe a real profile, not a stale name);
+/// - a produced `generated/queries/*.put.rq` that is neither expected nor withheld
+///   HARD-fails (an inverse leg that no statement accounts for).
+fn check_inverse_legs(
+    files: &BTreeMap<String, Bytes>,
+    expected: &BTreeSet<String>,
+    withheld: &BTreeSet<String>,
+) -> Result<(), gmeow_errors::Diag> {
+    if let Some(both) = withheld.iter().find(|p| expected.contains(p.as_str())) {
+        return Err(expected_err(&format!(
+            "{both} is both expected and withheld: an inverse leg is either produced or declared absent"
+        )));
+    }
+    for path in withheld {
+        if files.contains_key(path.as_str()) {
+            return Err(expected_err(&format!(
+                "{path} is declared withheld (no inverse leg) but the bundle produces it"
+            )));
+        }
+        let forward = format!(
+            "{}.rq",
+            path.strip_suffix(PUT_LEG_SUFFIX).unwrap_or(path.as_str())
+        );
+        if !expected.contains(&forward) {
+            return Err(expected_err(&format!(
+                "{path} is withheld but its forward query {forward} is not an expected output"
+            )));
+        }
+    }
+    for path in files.keys() {
+        if path.starts_with(QUERIES_PREFIX)
+            && path.ends_with(PUT_LEG_SUFFIX)
+            && !expected.contains(path.as_str())
+            && !withheld.contains(path.as_str())
+        {
+            return Err(expected_err(&format!(
+                "{path} is an inverse leg that is neither expected nor declared withheld"
+            )));
+        }
+    }
+    Ok(())
 }
 
 /// The independent-oracle completeness HARD-FAIL: every AUTHORED expected path must be

@@ -839,14 +839,24 @@ dependencies = [
 name = "docs-print"
 version = "0.4.0"
 dependencies = [
+ "docs-print-source",
  "gmeow-docs",
  "gmeow-errors",
  "insta",
  "purrdf",
  "purrdf-hash",
+ "tempfile",
  "typst",
  "typst-assets",
  "typst-pdf",
+]
+
+[[package]]
+name = "docs-print-source"
+version = "0.4.0"
+dependencies = [
+ "gmeow-docs",
+ "purrdf-hash",
 ]
 
 [[package]]
@@ -1385,7 +1395,7 @@ version = "0.4.0"
 dependencies = [
  "assert_cmd",
  "clap",
- "docs-print",
+ "docs-print-source",
  "gmeow-action-cache",
  "gmeow-bundle-import",
  "gmeow-cli-core",
@@ -1419,6 +1429,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "tempfile",
+ "tracing",
  "trycmd",
  "ureq",
 ]
@@ -1815,7 +1826,7 @@ dependencies = [
  "bincode",
  "bytes",
  "ciborium",
- "docs-print",
+ "docs-print-source",
  "gmeow-action-cache",
  "gmeow-affect",
  "gmeow-build-inputs",

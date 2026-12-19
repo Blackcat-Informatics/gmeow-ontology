@@ -696,6 +696,11 @@ fn embedded_font_digest_is_pinned() {
         embedded_font_digest(),
         "d3a5dca598dc43a03b81913cfe790d7efe69fc9883a40c4941d65c008d343e0e",
     );
+    assert_eq!(
+        embedded_font_digest(),
+        docs_print::EMBEDDED_FONT_DIGEST,
+        "docs_print_source::EMBEDDED_FONT_DIGEST keys the PDF record and must track the font set"
+    );
 }
 
 /// Naive substring search over bytes (no external dep).

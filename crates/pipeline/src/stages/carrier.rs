@@ -41,12 +41,6 @@ use crate::stages::archive_blobs::{
     REP_AXIOMS, REP_LANG_PROJECTIONS, REP_MAPPINGS, REP_QUERIES, REP_SCHEMAS, REP_SHAPES,
     REP_STATEMENTS, is_lang_projection_member, is_statements_member,
 };
-// The compiled logic/DL projection listing the print-PDF renderer inlines — the SAME
-// member list `axioms-archive` folds, so the two can never disagree about which
-// projections a consumer sees.
-#[cfg(test)]
-#[cfg(feature = "print")]
-use crate::stages::archive_blobs::AXIOM_FILES;
 
 use gmeow_ns::GMEOW_NS;
 use purrdf_lex::json::{
@@ -233,7 +227,6 @@ pub(crate) use crate::bundle_blobs::REP_DOCS_BOOK;
 /// blob (the `docs-print` archive). Re-exported from the reader-side definition in
 /// [`crate::bundle_blobs`] so the producer and reader share ONE constant.
 #[cfg(test)]
-#[cfg(feature = "print")]
 pub(crate) use crate::bundle_blobs::REP_DOCS_PRINT;
 /// The by-reference blob `representation` under which `stage-source-load` carries its
 /// authored subject→source-position [`SpanIndex`](crate::ingest::SpanIndex) (raw JSON)
