@@ -176,9 +176,9 @@ fn run_stage() -> StageId {
 }
 
 /// Fold a phase's original witnesses without reconstructing them from strings.
-fn intern_phase(ledger: &mut DiagLedger, phase: DiagLedger) -> bool {
+fn intern_phase(ledger: &mut DiagLedger, phase: &DiagLedger) -> bool {
     let fatal = phase.verdict() == GateVerdict::Fatal;
-    ledger.union(&phase);
+    ledger.union(phase);
     fatal
 }
 
@@ -273,8 +273,8 @@ fn intern_finding(
 
 /// Intern a batch of SHACL findings (merged, per-example, or DSL) onto the run
 /// ledger under the `validate.shacl` stage at the Binding gate standpoint.
-fn intern_shacl_findings(ledger: &mut DiagLedger, findings: Vec<Finding>) {
-    for finding in &findings {
+fn intern_shacl_findings(ledger: &mut DiagLedger, findings: &[Finding]) {
+    for finding in findings {
         intern_finding(
             ledger,
             StageId::new("validate.shacl"),
@@ -532,7 +532,7 @@ impl ValidationRun {
                     &options.sameas_allowlist,
                 )
             })?;
-            short_circuit |= intern_phase(&mut run_ledger, result);
+            short_circuit |= intern_phase(&mut run_ledger, &result);
         }
         // The merged dataset owns the retained graph. No later phase reads the
         // per-document datasets after the identity ban has inspected them.
@@ -719,7 +719,7 @@ impl ValidationRun {
             let coverage = timed(&mut timings, "example-coverage-live", options, None, || {
                 check_example_coverage(&slices_path_str)
             })?;
-            intern_phase(&mut run_ledger, coverage);
+            intern_phase(&mut run_ledger, &coverage);
         }
 
         // Phase 8: merged SHACL validation against the shared store.
@@ -809,14 +809,14 @@ impl ValidationRun {
                 example_work: None,
             });
         }
-        intern_shacl_findings(&mut run_ledger, result);
+        intern_shacl_findings(&mut run_ledger, &result);
 
         // Phase 9: example coverage check.
         if let Some(slices_dir) = &options.slices_dir {
             let result = timed(&mut timings, "example-coverage", options, None, || {
                 check_example_coverage(slices_dir)
             })?;
-            intern_phase(&mut run_ledger, result);
+            intern_phase(&mut run_ledger, &result);
 
             // Phase 10: per-example SHACL via per-example base ∪ example dataset.
             let start = Instant::now();
@@ -836,7 +836,7 @@ impl ValidationRun {
                     example_work: Some(work),
                 });
             }
-            intern_shacl_findings(&mut run_ledger, result);
+            intern_shacl_findings(&mut run_ledger, &result);
         }
 
         // Mapping / statement / test / manifest SHACL each builds its own merged
@@ -952,7 +952,7 @@ impl ValidationRun {
 
         for phase_res in [mapping_res, statement_res, test_res, manifest_res] {
             if let Some((result, timing)) = phase_res? {
-                intern_shacl_findings(&mut run_ledger, result);
+                intern_shacl_findings(&mut run_ledger, &result);
                 if options.timings {
                     timings.push(timing);
                 }

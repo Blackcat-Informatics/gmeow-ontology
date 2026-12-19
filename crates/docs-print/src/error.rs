@@ -26,7 +26,7 @@ define_diag_kind! {
 /// Build the hard-fail [`Diag`] from a set of Typst diagnostics produced at
 /// `stage`. Messages are joined in their emitted order for a deterministic
 /// rendering.
-pub fn from_typst(stage: &str, diags: &EcoVec<SourceDiagnostic>) -> Diag {
+pub(crate) fn from_typst(stage: &str, diags: &EcoVec<SourceDiagnostic>) -> Diag {
     let messages = if diags.is_empty() {
         "unknown Typst error (no diagnostics)".to_string()
     } else {

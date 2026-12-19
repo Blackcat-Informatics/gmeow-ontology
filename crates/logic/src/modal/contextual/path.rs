@@ -66,7 +66,7 @@ pub fn evaluate_path(
     stop: Option<&dyn StopSignal>,
 ) -> gmeow_errors::Result<ContextualAssessment> {
     PreparedPath::admit(dataset, selection)?
-        .prepare(&query)?
+        .prepare(query)?
         .evaluate(max_steps, stop)
 }
 

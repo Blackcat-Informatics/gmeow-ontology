@@ -39,7 +39,7 @@ use crate::render::escape_typ;
 /// * `base_level` offsets every heading: a guide/child rendered under a `= Slice:`
 ///   (level 1) chapter passes `base_level = 1`, so a source `#` H1 becomes a level-2
 ///   heading that sits under the slice in the outline.
-pub fn render_document(
+pub(crate) fn render_document(
     out: &mut String,
     source: &str,
     slice_iri: &str,

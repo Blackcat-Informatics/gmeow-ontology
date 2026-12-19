@@ -1176,7 +1176,10 @@ fn declaration_integrity(
 /// how much is witnessed but unpaid, which arrivals no declaration covers, how many
 /// destination constructs have no relocation-invariant identity at all, and the
 /// residue-conservation reason codes derived by the edge accounting.
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "each argument is an independent input of one pure construction; a parameter struct would only rename them"
+)]
 fn explain_shortfall(
     cmp: &CeilingComparison<'_>,
     network: &Transport,

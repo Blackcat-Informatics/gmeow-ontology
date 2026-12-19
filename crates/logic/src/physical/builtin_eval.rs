@@ -298,7 +298,7 @@ impl BuiltinError {
     /// (`reason.builtin-gap.{suffix}`). Total over every arm, so no fault is
     /// anonymous.
     #[must_use]
-    pub(crate) fn code_suffix(&self) -> &'static str {
+    pub(crate) fn code_suffix(self) -> &'static str {
         match self {
             BuiltinError::ZeroDivisor => "zero-divisor",
             BuiltinError::Overflow => "overflow",
@@ -313,7 +313,7 @@ impl BuiltinError {
     /// class each arm's doc comment names. Total, so every fault carries an
     /// ontology anchor (never a bare Rust side-channel).
     #[must_use]
-    pub(crate) fn math_class(&self) -> &'static str {
+    pub(crate) fn math_class(self) -> &'static str {
         match self {
             BuiltinError::ZeroDivisor => "https://blackcatinformatics.ca/math/ZeroDivisor",
             BuiltinError::Overflow => "https://blackcatinformatics.ca/math/Overflow",

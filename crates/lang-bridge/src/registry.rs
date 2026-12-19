@@ -383,7 +383,7 @@ impl LangProjectionTarget for EbnfTarget {
                     "ebnf",
                     &source.name,
                     PreservationKind::Exact,
-                    Vec::new(),
+                    &Vec::new(),
                 )],
                 loss,
                 leg_pair: Some(grammar_leg_pair()),
@@ -459,7 +459,7 @@ impl LangProjectionTarget for AbnfTarget {
                         "abnf",
                         &source.name,
                         PreservationKind::Exact,
-                        Vec::new(),
+                        &Vec::new(),
                     )],
                     loss,
                     leg_pair: Some(grammar_leg_pair()),
@@ -490,7 +490,7 @@ impl LangProjectionTarget for AbnfTarget {
                         "abnf",
                         &source.name,
                         PreservationKind::SoundUnder,
-                        unsupported.clone(),
+                        &unsupported.clone(),
                     )],
                     loss,
                     leg_pair: None,
@@ -640,7 +640,7 @@ fn gmn_glyph_grammar_emissions(
                 target,
                 &source.name,
                 PreservationKind::Exact,
-                Vec::new(),
+                &Vec::new(),
             )],
             loss,
             leg_pair: Some(grammar_leg_pair()),
@@ -670,7 +670,7 @@ fn gmn_glyph_grammar_emissions(
                 target,
                 &source.name,
                 PreservationKind::SoundUnder,
-                unsupported.clone(),
+                &unsupported.clone(),
             )],
             loss,
             leg_pair: None,
@@ -929,8 +929,8 @@ impl Gmn1Target {
                     false,
                     preservation,
                     "n/a".to_owned(),
-                    Vec::new(),
-                    unsupported.clone(),
+                    &Vec::new(),
+                    &unsupported.clone(),
                 )],
                 loss,
                 leg_pair: exact.then(gmn1_leg_pair),
@@ -969,8 +969,8 @@ const GMN1_PACK_GET_LEG: &str = "https://blackcatinformatics.ca/lang/gmn1PackPro
 /// The exact domain here is the set of terminal record statements. It contains
 /// reported measurements or digest values, never the corpus that produced them.
 /// Recover its named rows independently from the published bytes.
-fn checked_record(rows: Vec<String>) -> gmeow_errors::Result<Vec<u8>> {
-    let bytes = ntriples_sorted(rows.clone());
+fn checked_record(rows: &[String]) -> gmeow_errors::Result<Vec<u8>> {
+    let bytes = ntriples_sorted(rows.to_vec());
     let record = purrdf::parse_dataset(&bytes, "application/n-triples", None)
         .map_err(|error| gmeow_errors::Diag::from(error).with_context("read GMN record"))?;
     let decoded = std::str::from_utf8(&bytes)
@@ -1003,7 +1003,7 @@ fn gmn1_conformance_pack_emission(
     let digest = codebook_digest(codebook, dict);
     let root = pack_root(&digest, dict, grammar_bytes, ecosystem);
     let grammar_digest = grammar_leaf(grammar_bytes);
-    let nt = checked_record(pack_triples(&digest, &root, &grammar_digest, ecosystem))?;
+    let nt = checked_record(&pack_triples(&digest, &root, &grammar_digest, ecosystem))?;
 
     let mut loss = LossLedger::new();
     Ok(LangEmission {
@@ -1020,8 +1020,8 @@ fn gmn1_conformance_pack_emission(
             true,
             PreservationKind::Exact,
             "n/a".to_owned(),
-            Vec::new(),
-            Vec::new(),
+            &Vec::new(),
+            &Vec::new(),
         )],
         loss,
         leg_pair: Some(gmn1_pack_leg_pair()),
@@ -1187,7 +1187,7 @@ fn gmn1_token_metrics_emission(
         })
         .into_diag());
     }
-    let nt = checked_record(token_metrics_triples(metrics, dict))?;
+    let nt = checked_record(&token_metrics_triples(metrics, dict))?;
     let mut loss = LossLedger::new();
     Ok(Some(LangEmission {
         artifacts: vec![EmittedArtifact {
@@ -1203,8 +1203,8 @@ fn gmn1_token_metrics_emission(
             true,
             PreservationKind::Exact,
             "n/a".to_owned(),
-            Vec::new(),
-            Vec::new(),
+            &Vec::new(),
+            &Vec::new(),
         )],
         loss,
         leg_pair: Some(gmn1_metrics_leg_pair()),
@@ -1435,6 +1435,11 @@ fn gmn1_verbalizer_emission(
     } else {
         PreservationKind::SoundUnder
     };
+    let inverse_gaps: Vec<String> = if exact {
+        Vec::new()
+    } else {
+        vec!["NL→GMN inverse does not recover every operator form".to_owned()]
+    };
     Ok(Some(LangEmission {
         artifacts: vec![EmittedArtifact {
             path_suffix: format!("gmn1/v{major}/verbalizations.ttl"),
@@ -1449,12 +1454,8 @@ fn gmn1_verbalizer_emission(
             true,
             preservation,
             "n/a".to_owned(),
-            Vec::new(),
-            if exact {
-                Vec::new()
-            } else {
-                vec!["NL→GMN inverse does not recover every operator form".to_owned()]
-            },
+            &[],
+            &inverse_gaps,
         )],
         loss,
         leg_pair: exact.then(gmn1_verbalizer_leg_pair),
@@ -1846,7 +1847,7 @@ fn grammar_ledger_row(
     target: &str,
     name: &str,
     preservation: PreservationKind,
-    residue: Vec<String>,
+    residue: &[String],
 ) -> ProjectionResult {
     emit_ledger_row(
         loss,
@@ -1855,7 +1856,7 @@ fn grammar_ledger_row(
         false,
         preservation,
         "n/a".to_owned(),
-        Vec::new(),
+        &[],
         residue,
     )
 }
@@ -1876,10 +1877,10 @@ pub(crate) fn emit_ledger_row(
     is_rdf: bool,
     preservation: PreservationKind,
     complexity: String,
-    lossy_drops: Vec<String>,
-    actual_drops: Vec<String>,
+    lossy_drops: &[String],
+    actual_drops: &[String],
 ) -> ProjectionResult {
-    loss.record_projection_drops(&target, preservation, &lossy_drops, &actual_drops);
+    loss.record_projection_drops(&target, preservation, lossy_drops, actual_drops);
     ProjectionResult {
         target,
         content,

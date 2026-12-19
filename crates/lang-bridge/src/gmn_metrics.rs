@@ -135,7 +135,7 @@ fn estimate_tokens(text: &str) -> u64 {
 /// [`crate::gmn1_codec::CoverageReport::fraction`]): nothing to fail is trivially perfect.
 #[expect(
     clippy::cast_precision_loss,
-    reason = "the counts converted stay far below the 2^53 exact range of f64"
+    reason = "the ratio numerator as f64 / denominator as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
 )]
 fn ratio(numerator: u64, denominator: u64) -> f64 {
     if denominator == 0 {

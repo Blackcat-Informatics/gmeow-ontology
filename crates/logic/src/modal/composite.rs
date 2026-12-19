@@ -828,7 +828,7 @@ impl<F: Frame> Evaluator<'_, F> {
                     node,
                     context,
                     if every { Fold::And } else { Fold::Or },
-                    children,
+                    &children,
                     &[],
                 )
             }
@@ -836,16 +836,16 @@ impl<F: Frame> Evaluator<'_, F> {
                 let left = self.evaluate(*left, context)?;
                 let right = self.evaluate(*right, context)?;
                 let left = self.negate(node, context, left);
-                self.combine(node, context, Fold::Or, vec![left, right], &[])
+                self.combine(node, context, Fold::Or, &[left, right], &[])
             }
             Instruction::Iff(left, right) => {
                 let left = self.evaluate(*left, context)?;
                 let right = self.evaluate(*right, context)?;
                 let not_left = self.negate(node, context, left.clone());
                 let not_right = self.negate(node, context, right.clone());
-                let forward = self.combine(node, context, Fold::Or, vec![not_left, right], &[]);
-                let reverse = self.combine(node, context, Fold::Or, vec![not_right, left], &[]);
-                self.combine(node, context, Fold::And, vec![forward, reverse], &[])
+                let forward = self.combine(node, context, Fold::Or, &[not_left, right], &[]);
+                let reverse = self.combine(node, context, Fold::Or, &[not_right, left], &[]);
+                self.combine(node, context, Fold::And, &[forward, reverse], &[])
             }
             Instruction::Modal {
                 quantifier,
@@ -887,7 +887,7 @@ impl<F: Frame> Evaluator<'_, F> {
                         Quantifier::Every => Fold::Necessity { closed },
                         Quantifier::Some => Fold::Possibility { closed },
                     };
-                    self.combine(node, context, fold, children, &witnesses)
+                    self.combine(node, context, fold, &children, &witnesses)
                 }
             }
         };
@@ -914,7 +914,7 @@ impl<F: Frame> Evaluator<'_, F> {
         node: NodeId,
         context: &str,
         fold: Fold,
-        children: Vec<Evidence>,
+        children: &[Evidence],
         extra: &[String],
     ) -> Evidence {
         let select = |positive: bool, all: bool| {

@@ -295,7 +295,7 @@ fn handle_notification(
                 serde_json::from_value(notif.params)?;
             let uri_str = params.text_document.uri.as_str().to_owned();
             let text = params.text_document.text.clone();
-            open_docs.insert(uri_str.clone(), text.clone());
+            open_docs.insert(uri_str, text.clone());
             publish_diagnostics(connection, &params.text_document.uri, &text)?;
         }
         <DidChangeTextDocument as lsp_types::notification::Notification>::METHOD => {

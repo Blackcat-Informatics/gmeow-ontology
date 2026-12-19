@@ -142,7 +142,7 @@ fn assemble_packet_from_source(
         None => terms_all.clone(),
     };
     let (batch_index, covered_iris): (u32, Vec<String>) = match (inputs.axis, inputs.batch) {
-        (None, None) => (0, filtered.clone()),
+        (None, None) => (0, filtered),
         _ => {
             let b = inputs.batch.unwrap_or(0);
             let Some(range) = batch_range(b as usize, filtered.len()) else {

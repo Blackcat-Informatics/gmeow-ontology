@@ -4141,7 +4141,7 @@ impl CoverageReport {
         } else {
             #[expect(
                 clippy::cast_precision_loss,
-                reason = "the counts converted stay far below the 2^53 exact range of f64"
+                reason = "the ratio self.covered as f64 / self.total as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
             )]
             let f = self.covered as f64 / self.total as f64;
             f

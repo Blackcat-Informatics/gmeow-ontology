@@ -967,7 +967,7 @@ impl McpServer {
         };
         let id = parsed.get("id").cloned().unwrap_or(Value::Null);
         let Some(method) = parsed.get("method").and_then(Value::as_str) else {
-            return rpc_error(id, -32600, "missing method");
+            return rpc_error(&id, -32600, "missing method");
         };
         let params = parsed.get("params").cloned().unwrap_or_else(|| json!({}));
         let result = match method {
@@ -980,7 +980,7 @@ impl McpServer {
             "resources/list" => self.resources_result(),
             "tools/call" => {
                 let Some(name) = params.get("name").and_then(Value::as_str) else {
-                    return rpc_error(id, -32602, "tools/call requires params.name");
+                    return rpc_error(&id, -32602, "tools/call requires params.name");
                 };
                 let args = params
                     .get("arguments")
@@ -990,13 +990,13 @@ impl McpServer {
             }
             "resources/read" => {
                 let Some(uri) = params.get("uri").and_then(Value::as_str) else {
-                    return rpc_error(id, -32602, "resources/read requires params.uri");
+                    return rpc_error(&id, -32602, "resources/read requires params.uri");
                 };
                 self.read_resource_result(uri)
             }
             "shutdown" => json!({}),
             method if method.starts_with("notifications/") => return String::new(),
-            _ => return rpc_error(id, -32601, &format!("unknown method: {method}")),
+            _ => return rpc_error(&id, -32601, &format!("unknown method: {method}")),
         };
         json!({"jsonrpc": "2.0", "id": id, "result": result}).to_string()
     }
@@ -2352,7 +2352,7 @@ impl McpServer {
             let withdrawal_segment = build_nt_segment(&existing, &medium, &nt_body)?;
             // The audit continues the BODY, so it is authored against the bytes the body
             // leaves behind — not against the pre-commit library, which the body already moved past.
-            let mut body_image = existing.clone();
+            let mut body_image = existing;
             body_image.extend_from_slice(&withdrawal_segment);
             let call_id = format!(
                 "urn:gmeow:conjecture-call:{}",

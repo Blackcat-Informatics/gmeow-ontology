@@ -63,7 +63,7 @@ fn attach_guidance(report: &mut Report, bundle: &RdfDataset, subject: &RdfDatase
             claims.extend(index.term_guidance(
                 term,
                 GuidanceSource::RuleGoverningTerm,
-                Some(catalog_anchor_uri(&finding.code)),
+                Some(&catalog_anchor_uri(&finding.code)),
             ));
         }
         for term in &finding.documented_terms {

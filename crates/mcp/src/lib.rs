@@ -2751,7 +2751,7 @@ impl McpView {
         let terms = {
             let mut cache = self.cache.lock().expect("McpView term cache poisoned");
             Arc::clone(cache.entry(key).or_insert_with(|| {
-                let view = FoldView::with_requested(self.dataset.as_ref(), requested);
+                let view = FoldView::with_requested(self.dataset.as_ref(), &requested);
                 Arc::new(export::collect_terms(&view))
             }))
         };
@@ -3390,7 +3390,7 @@ fn tool_text(text: String, is_error: bool) -> Value {
     })
 }
 
-fn rpc_error(id: Value, code: i64, message: &str) -> String {
+fn rpc_error(id: &Value, code: i64, message: &str) -> String {
     json!({
         "jsonrpc": "2.0",
         "id": id,

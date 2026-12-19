@@ -155,8 +155,8 @@ impl Bridge for PlainTextBridge {
             false,
             PreservationKind::Exact,
             "n/a".to_owned(),
-            Vec::new(),
-            Vec::new(),
+            &Vec::new(),
+            &Vec::new(),
         )];
         Ok(Lifted {
             forms: Vec::new(),

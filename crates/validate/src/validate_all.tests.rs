@@ -1033,7 +1033,7 @@ fn source_phase_identity_excludes_wording_and_fold_uses_the_native_verdict() {
     assert_eq!(phase.len(), 1);
     assert_eq!(phase.messages(Severity::Error).count(), 2);
     let mut run = DiagLedger::new();
-    assert!(intern_phase(&mut run, phase));
+    assert!(intern_phase(&mut run, &phase));
     assert_eq!(run.len(), 1);
     let mut advisory = DiagLedger::new();
     advisory.attach(
@@ -1049,7 +1049,7 @@ fn source_phase_identity_excludes_wording_and_fold_uses_the_native_verdict() {
         run_stage(),
     );
     let mut collected = DiagLedger::new();
-    assert!(!intern_phase(&mut collected, advisory));
+    assert!(!intern_phase(&mut collected, &advisory));
     assert_eq!(
         collected.len(),
         1,
