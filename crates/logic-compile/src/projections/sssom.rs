@@ -740,7 +740,7 @@ fn extract_mapping_sets(view: &DslView, out: &mut BTreeMap<String, MappingSet>) 
 /// letting a corrupt cell reach the shared serializer.
 #[expect(
     clippy::too_many_arguments,
-    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+    reason = "the arguments are the SSSOM columns the mapping validator checks together (subject, predicate, object, their labels, justification, confidence, comment); the row type only exists after this check succeeds"
 )]
 fn checked_mapping(
     subject_id: String,

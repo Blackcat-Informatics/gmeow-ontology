@@ -4052,7 +4052,7 @@ fn push_turtle_predicate_lines(out: &mut String, lines: &[String]) {
 /// not a fabricated breakdown.
 #[expect(
     clippy::too_many_arguments,
-    reason = "each argument is an independent input of one pure Turtle rendering; a parameter struct would only rename them"
+    reason = "the eight values are the subject, types, label, dimension IRI and label, exponents, unit and quantity of one worked-instance Turtle block; they come from different model records, so no existing struct owns them"
 )]
 fn render_worked_instance_turtle(
     subject_iri: &str,

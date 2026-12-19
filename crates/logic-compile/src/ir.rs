@@ -2181,7 +2181,7 @@ impl Correspondence {
     /// claims (sorted + deduped at construction).
     #[expect(
         clippy::too_many_arguments,
-        reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+        reason = "the constructor validates the fields of one correspondence that its invariants relate (relation, morphism class and kind, legs, law claims, the four numeric annotations, preservation), and the IR type cannot exist without them"
     )]
     pub fn new(
         iri: impl Into<String>,

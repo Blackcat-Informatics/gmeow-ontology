@@ -1322,7 +1322,7 @@ impl ReasoningResult {
     /// invariant requires.
     #[expect(
         clippy::too_many_arguments,
-        reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+        reason = "a query result is its payload, proof, counterproof, evaluation and completeness status, preservation claim, semantics flag and provenance; each is produced by a different stage of query evaluation"
     )]
     pub fn from_query(
         payload: ResultPayload,

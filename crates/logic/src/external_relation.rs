@@ -199,7 +199,7 @@ impl RelationProviderDescriptor {
     /// Construct a fully validated provider descriptor.
     #[expect(
         clippy::too_many_arguments,
-        reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+        reason = "the contract is the provider, generation, model and relation IRIs with its argument schema, annotation dimension and algebra, preservation claim and ordering; a descriptor cannot be built without any of them"
     )]
     pub fn new(
         provider_iri: impl Into<String>,

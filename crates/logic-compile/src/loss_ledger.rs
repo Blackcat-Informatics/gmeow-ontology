@@ -253,7 +253,7 @@ impl LossLedger {
     /// from — the content-addressed DAG edges `to_finding` projects as related locations.
     #[expect(
         clippy::too_many_arguments,
-        reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+        reason = "interning a diagnostic keys it on producer, code, focus, tags, observed slot, note and antecedents; all seven are part of the interned identity"
     )]
     fn intern(
         &mut self,

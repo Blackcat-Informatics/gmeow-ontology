@@ -28,7 +28,7 @@ pub(crate) fn collection_origins(
 /// A malformed list rejects its whole constructor without emitting partial cells.
 #[expect(
     clippy::too_many_arguments,
-    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+    reason = "lifting one list statement needs the store, source quad, owner, predicate, constructor, head and skolem map plus the two output sinks the caller owns; the sinks are borrowed mutably and cannot live in a shared struct"
 )]
 pub(super) fn lift_list_statement(
     store: &RdfDataset,

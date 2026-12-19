@@ -1074,7 +1074,7 @@ pub(crate) fn emit_transaction_outcome(
 /// non-terminating program) as a hard error.
 #[expect(
     clippy::too_many_arguments,
-    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+    reason = "emitting a program outcome needs the world facts, world, root, program, execution mode, start state, situations and source, all read from different parts of the transaction run"
 )]
 pub(crate) fn emit_program_outcome(
     facts: &WorldFacts,
@@ -1232,7 +1232,7 @@ pub(crate) fn emit_program_outcome(
 /// Hard-fails if a step's action schema names no `logic:effect` node.
 #[expect(
     clippy::too_many_arguments,
-    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+    reason = "a committed run is emitted from the world facts, world, root, link subject, path IRI and steps, source and derivation; the path and step lists come from the planner, the rest from the run record"
 )]
 fn emit_committed_run(
     facts: &WorldFacts,
@@ -1923,7 +1923,7 @@ fn leg_lock_discipline(facts: &WorldFacts, steps: &[PlannedStep]) -> (bool, bool
 /// missing its `logic:transactionTimestamp`. Also propagates a [`leg_footprint`] fault.
 #[expect(
     clippy::too_many_arguments,
-    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+    reason = "protocol enforcement compares two transactions, each with its own identifier and planned steps, against the conflict edges in one history; the paired inputs and identifiers are all required"
 )]
 fn verify_protocol_enforcement(
     facts: &WorldFacts,
@@ -2065,7 +2065,7 @@ fn verify_protocol_enforcement(
 /// [`derive_conflict_edges`] / [`crate::teleology::emit_serialization_anomaly`].
 #[expect(
     clippy::too_many_arguments,
-    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+    reason = "a concurrent history is emitted from the facts, world, outcome, root, start, situations, both programs, source and derivation; the left and right programs are symmetric inputs"
 )]
 fn emit_concurrent_history(
     facts: &WorldFacts,

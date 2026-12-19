@@ -1962,7 +1962,7 @@ pub fn purremb_generation_iri(
 /// empty, or the preservation claim is invalid.
 #[expect(
     clippy::too_many_arguments,
-    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+    reason = "the descriptor takes the same provider, generation, model and relation identity and schema as the relation contract, minus the preservation claim, which PurrEmb fixes"
 )]
 pub fn purremb_descriptor(
     provider_iri: impl Into<String>,

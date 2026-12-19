@@ -2738,7 +2738,7 @@ impl ValueFlow {
     /// the representative's with the pair transposed.
     #[expect(
         clippy::too_many_arguments,
-        reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+        reason = "publishing head support mutates the flow state, the scratch buffers, the three domains and the changed-predicate set, which are disjoint borrows of the evaluator and cannot be bundled behind one reference"
     )]
     fn publish_head_support(
         &self,
@@ -2808,7 +2808,7 @@ impl ValueFlow {
     /// other's installation.
     #[expect(
         clippy::too_many_arguments,
-        reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+        reason = "preparing head support reads the flow state and writes the transpose scratch; slot, value, support, exchange and side flag select one head and cannot be bundled with the borrowed scratch"
     )]
     fn prepare_head_support(
         &self,

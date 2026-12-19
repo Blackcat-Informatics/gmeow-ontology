@@ -1292,7 +1292,7 @@ pub(crate) fn apply_effect_over(
 /// substrate across both families.
 #[expect(
     clippy::too_many_arguments,
-    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+    reason = "an effect's quads name the world, successor support, from and to states, attribution, source, derivation and rule IRIs; every one is emitted into the quads"
 )]
 pub(crate) fn effect_quads(
     world: &str,

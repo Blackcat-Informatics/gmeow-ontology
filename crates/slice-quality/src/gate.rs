@@ -1178,7 +1178,7 @@ fn declaration_integrity(
 /// residue-conservation reason codes derived by the edge accounting.
 #[expect(
     clippy::too_many_arguments,
-    reason = "each argument is an independent input of one pure construction; a parameter struct would only rename them"
+    reason = "explaining a shortfall reads the ceiling comparison, the transport network and flow, the vocabulary and destination, and the asked, residual and non-relocatable counts and arrival set that the solver computed separately"
 )]
 fn explain_shortfall(
     cmp: &CeilingComparison<'_>,

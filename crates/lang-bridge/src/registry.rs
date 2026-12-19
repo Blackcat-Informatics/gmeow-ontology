@@ -1868,7 +1868,7 @@ fn grammar_ledger_row(
 /// source of truth the overclaim gate and the projection report both consume.
 #[expect(
     clippy::too_many_arguments,
-    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+    reason = "a ledger row is the target, content, RDF flag, preservation, complexity and the lossy and actual drop lists of one projection result; the caller assembles each from different registry entries"
 )]
 pub(crate) fn emit_ledger_row(
     loss: &mut LossLedger,

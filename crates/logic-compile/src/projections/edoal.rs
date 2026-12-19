@@ -745,7 +745,7 @@ fn edoal_cells(
 
 #[expect(
     clippy::too_many_arguments,
-    reason = "the arguments are independent inputs of one pure construction; a parameter struct would only rename them"
+    reason = "an EDOAL cell is the N-Triples writer, the projection cell and binding, both entity IRIs, and the label, key and English text rendered into it; each comes from a different table in the projection"
 )]
 fn make_cell(
     nt: &mut Nt,
