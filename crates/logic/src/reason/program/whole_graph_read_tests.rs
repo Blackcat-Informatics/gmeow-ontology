@@ -290,8 +290,8 @@ fn an_uninterpreted_literal_datatype_withholds_the_whole_graph_read() {
         "the withheld read must name the unsupported value: {:?}",
         obstructions(&result)
     );
-    // A blocked obligation names what the obstructed writers withheld, never its own wider
-    // read: a whole-world read appears only where the closure itself withheld it.
+    // A blocked obligation names the dependency the obstructed writers withheld, not only its
+    // own wider whole-world read.
     let NativeClosureStatus::Blocked { reads: withheld } = &result.native_status else {
         panic!("the closure must be blocked: {:?}", result.native_status);
     };
@@ -300,8 +300,8 @@ fn an_uninterpreted_literal_datatype_withholds_the_whole_graph_read() {
     {
         if let NativeFamilyCompletion::Blocked { reads } = &outcome.completion {
             assert!(
-                reads.iter().all(|read| withheld.contains(read)),
-                "{:?} reports {reads:?}, not the withheld reads {withheld:?}",
+                reads.iter().any(|read| withheld.contains(read)),
+                "{:?} names no withheld read: it reports {reads:?}, withheld {withheld:?}",
                 outcome.family
             );
         }

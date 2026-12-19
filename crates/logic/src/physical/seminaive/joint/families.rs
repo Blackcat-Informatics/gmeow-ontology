@@ -1378,11 +1378,11 @@ impl State {
 
 /// The final completion of an obligation still awaiting `awaited` when the closure stops.
 ///
-/// A blocked closure names the reads its obstructed writers withheld. The obligation reports
-/// each withheld read that shares an envelope with one it awaits, so a wide read such as the
-/// whole world names the withheld dependency, not itself. An obligation whose awaited reads
-/// share no envelope with any withheld read keeps its own reads. An exhausted closure
-/// exhausts the obligation. A completed closure returns `None`: nothing may still await it.
+/// A blocked obligation keeps every read it awaits, so its unfinished envelopes stay visible.
+/// It also names each withheld read that shares an envelope with one it awaits, so a wide read
+/// such as the whole world is accompanied by the dependency the obstructed writers withheld.
+/// An exhausted closure exhausts the obligation. A completed closure returns `None`: nothing
+/// may still await it.
 fn promoted(
     awaited: &[NativeRead],
     terminal: &crate::reason::refute::native::NativeClosureStatus,
@@ -1391,23 +1391,21 @@ fn promoted(
     use crate::reason::refute::native::NativeClosureStatus;
     match terminal {
         NativeClosureStatus::Blocked { reads: withheld } => {
-            let blocking: Vec<_> = withheld
-                .iter()
-                .filter(|read| {
-                    awaited.iter().any(|wait| {
-                        wait.pattern.covers(&read.pattern, semantics)
-                            || read.pattern.covers(&wait.pattern, semantics)
+            let mut reads = awaited.to_vec();
+            reads.extend(
+                withheld
+                    .iter()
+                    .filter(|read| {
+                        awaited.iter().any(|wait| {
+                            wait.pattern.covers(&read.pattern, semantics)
+                                || read.pattern.covers(&wait.pattern, semantics)
+                        })
                     })
-                })
-                .cloned()
-                .collect();
-            Some(NativeFamilyCompletion::Blocked {
-                reads: if blocking.is_empty() {
-                    awaited.to_vec()
-                } else {
-                    blocking
-                },
-            })
+                    .cloned(),
+            );
+            reads.sort();
+            reads.dedup();
+            Some(NativeFamilyCompletion::Blocked { reads })
         }
         NativeClosureStatus::Exhausted => Some(NativeFamilyCompletion::Exhausted),
         NativeClosureStatus::Completed => None,
