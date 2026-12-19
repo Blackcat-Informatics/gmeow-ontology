@@ -2599,7 +2599,9 @@ lang:projectionTargetName
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     rdfs:label "projection target name"@x-gmeow-english ;
-    skos:definition "Names the external target a lang:ProjectionEmission lowers to — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47, and the like. Domain lang:ProjectionEmission, range xsd:string (stated in prose). The target is the addressee of the loss judgment: what preservation kind and unsupported constructs mean is fixed relative to it."@x-gmeow-english ;
+    logic:domain lang:ProjectionEmission ;
+    logic:range xsd:string ;
+    skos:definition "Names the external target a lang:ProjectionEmission lowers to — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47, and the like. The target is the addressee of the loss judgment: what preservation kind and unsupported constructs mean is fixed relative to it."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 lang:projectsSource

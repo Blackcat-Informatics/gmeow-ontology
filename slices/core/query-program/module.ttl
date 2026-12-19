@@ -4856,13 +4856,13 @@ gmeow:rerankWinningPassage
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ;
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "rerank winning passage"@x-gmeow-english ;
-    skos:definition "The source-supplied best-scoring passage text retained beside a candidate’s reported rerank score. It is an xsd:string literal and is present exactly on the scored outcome branch."@x-gmeow-english ;
+    skos:definition "The source-supplied best-scoring passage text retained beside a candidate’s reported rerank score. It is a string, language-tagged when the source states the passage language, and is present exactly on the scored outcome branch."@x-gmeow-english ;
     gmeow:useWhen "Use to preserve which supplied passage accompanied a candidate’s reported score."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid inventing a passage for an unscored candidate, declaring a language from plain text or treating retention as display authorization."@x-gmeow-english ;
     gmeow:howToUse "Copy the supplied passage into one xsd:string literal on the scored entry and retain its score separately through rerankScore."@x-gmeow-english ;
     skos:scopeNote "The carrier preserves text without re-running passage selection or proving that the provider evaluated every possible passage."@x-gmeow-english ;
     skos:example "A supplied winning passage: ex:entry gmeow:rerankWinningPassage \"A retained source passage.\" ."@x-gmeow-english ;
-    logic:domain gmeow:QueryRerankEntry ; logic:range xsd:string ; logic:subPropertyOf lang:literalValue .
+    logic:domain gmeow:QueryRerankEntry ; logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string rdf:langString rdf:dirLangString ) ] ; logic:subPropertyOf lang:literalValue .
 
 gmeow:rerankUnscoredDetail
     a logic:ObjectProperty ;
