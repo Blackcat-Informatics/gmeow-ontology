@@ -5597,8 +5597,8 @@ msgid "A recorded emission of a lang: structure to an external target — OntoLe
 msgstr "对某个 lang: 结构向外部目标作出的已记录发射——OntoLex-Lemon、CoNLL-U、EBNF、TEI、NIF、SemAF/AMR、BCP-47 及其同类——携带其逐次发射的诚实保持性判断。从规范 lang: 内核发出的每个投影，要么有损要么精确，但绝不静默：发射通过 lang:projectionTargetName 指明其降级所指向的目标，通过 lang:projectsSource 指明所投影的 lang: 结构，给出其 logic:preservationKind，并在丢弃任何内容时，通过 logic:unsupportedConstruct 指明其无法携带的构造。实例位于投影语料图中（该图中的 boxABox），使损失账本与所有其他 GMEOW 降级并列可查询，而不是藏在生成器代码里。"
 
 msgctxt "https://blackcatinformatics.ca/lang/projectionTargetName|skos:definition"
-msgid "Names the external target a lang:ProjectionEmission lowers to — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47, and the like. Domain lang:ProjectionEmission, range xsd:string (stated in prose). The target is the addressee of the loss judgment: what preservation kind and unsupported constructs mean is fixed relative to it."
-msgstr "指明 lang:ProjectionEmission 降级所指向的外部目标——OntoLex-Lemon、CoNLL-U、EBNF、TEI、NIF、SemAF/AMR、BCP-47 等。定义域为 lang:ProjectionEmission，值域为 xsd:string（以文字说明）。目标是损失判断的受述对象：保持性类型和不受支持的构造的含义，均相对于它来确定。"
+msgid "Names the external target a lang:ProjectionEmission lowers to — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47, and the like. The target is the addressee of the loss judgment: what preservation kind and unsupported constructs mean is fixed relative to it."
+msgstr "指明 lang:ProjectionEmission 降级所指向的外部目标——OntoLex-Lemon、CoNLL-U、EBNF、TEI、NIF、SemAF/AMR、BCP-47 等。目标是损失判断的受述对象：保持性类型和不受支持的构造的含义，均相对于它来确定。"
 
 msgctxt "https://blackcatinformatics.ca/lang/projectsSource|skos:definition"
 msgid "Relates a lang:ProjectionEmission to the source lang: structure it projects — a lang:Form, lang:ComposedForm, lang:Grammar, lang:Lexeme, or lang:Sense. Domain lang:ProjectionEmission, range a lang: structure (stated in prose). The emission's honesty is judged against what this source carries: an epistemic stratum on the source that the target cannot hold must be enumerated as dropped, and a per-reading emission must produce one emission per co-resident reading the source form holds."
