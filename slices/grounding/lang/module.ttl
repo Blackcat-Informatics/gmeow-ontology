@@ -12921,7 +12921,7 @@ lang:reportedDependencyLabel
     a logic:DatatypeProperty ;
     logic:subPropertyOf lang:literalValue ;
     logic:domain lang:TokenParseReport ;
-    logic:range xsd:string ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string rdf:langString rdf:dirLangString ) ] ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "reported dependency label"@x-gmeow-english ;

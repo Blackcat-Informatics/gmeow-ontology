@@ -787,7 +787,7 @@ gmeow:selectionText
     gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
     skos:example "Verbatim well-formed SELECT text with its PREFIX and BASE declarations. The consumer must admit the text as selection-only before execution; declaring this leaf does not parse it. Example declaration: gmeow:selectionText rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ."@x-gmeow-english ;
     logic:domain gmeow:SparqlSelectionLeaf ;
-    logic:range xsd:string .
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string rdf:langString rdf:dirLangString ) ] .
 
 gmeow:selectionLanguage
     a logic:ObjectProperty ;
