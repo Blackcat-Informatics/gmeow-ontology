@@ -377,6 +377,7 @@ define_diag_kind! {
 }
 
 define_diag_kind! {
+    native_cause;
     /// A hard defect raised while measuring the documentation-distribution
     /// designs (`docs_measure`): a renderer failure, a missing upstream
     /// pipeline product, or a GTS-framing failure while computing a

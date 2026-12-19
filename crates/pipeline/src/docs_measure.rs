@@ -69,9 +69,7 @@ use crate::node::StageProduct;
 use crate::stages::references::BIB_PATH;
 
 fn err(message: impl Into<String>) -> Diag {
-    Diag::of_kind(DocsMeasureError {
-        message: message.into(),
-    })
+    Diag::of_kind(DocsMeasureError::new(message.into()))
 }
 
 /// A fixed nominal allowance for the Design A release manifest (the DCAT catalog
@@ -478,8 +476,9 @@ fn print_tree(
 
     // The schema digest comes from this run's product, as every other format's digest
     // does; the committed `generated/schemas` files are not read here.
-    let mut model = gmeow_docs::DocsModel::discover(root)
-        .map_err(|e| err("discover the documentation model").with_source(e))?;
+    let mut model = gmeow_docs::DocsModel::discover(root).map_err(|e| {
+        DocsMeasureError::caused_by("discover the documentation model".to_owned(), e)
+    })?;
     let schema_digest =
         crate::stages::docs_render::schema_fragments_from_upstream(products, &model.terms)?;
     model.attach_schema_fragments(schema_digest);
@@ -503,7 +502,10 @@ fn print_tree(
 /// Fail unless the generated file `rel` under `root` holds exactly `in_memory`.
 fn check_generated_matches(root: &Path, rel: &str, in_memory: &[u8]) -> Result<(), Diag> {
     let on_disk = std::fs::read(root.join(rel)).map_err(|e| {
-        err(format!("cannot read generated {rel} for the print source")).with_source(e)
+        DocsMeasureError::caused_by(
+            format!("cannot read generated {rel} for the print source"),
+            e,
+        )
     })?;
     if on_disk != in_memory {
         return Err(err(format!(
