@@ -26,6 +26,7 @@ case "$1" in
     check-sync) exit "$FAIL_SYNC" ;;
     build) exit "$FAIL_BUILD" ;;
     sync) exit 0 ;;
+    docs-finish) exit 0 ;;
     *) echo "unexpected inert producer operation: $1" >&2; exit 2 ;;
 esac
 STUB
@@ -65,8 +66,8 @@ mapfile -t calls < "$scratch/calls"
 : > "$scratch/calls"
 run_probe 0 0
 mapfile -t calls < "$scratch/calls"
-[[ ${#calls[@]} == 3 && ${calls[0]} == 'check-sync '* && ${calls[1]} == build && ${calls[2]} == 'sync '* ]] || {
-    echo "docs prerequisites lost their generated/build/docs ordering" >&2
+[[ ${#calls[@]} == 4 && ${calls[0]} == 'check-sync '* && ${calls[1]} == build && ${calls[2]} == 'sync '* && ${calls[3]} == 'docs-finish '* ]] || {
+    echo "docs prerequisites lost their generated/build/docs/finish ordering" >&2
     exit 1
 }
 echo "check-sync prerequisites fail closed OK"

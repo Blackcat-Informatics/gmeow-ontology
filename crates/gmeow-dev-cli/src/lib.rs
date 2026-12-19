@@ -21,6 +21,7 @@ mod dev_build;
 mod dev_conformance;
 mod dev_docs_measure;
 mod dev_docs_package;
+mod dev_docs_seal;
 mod dev_feedback;
 mod dev_gates;
 mod dev_i18n;
@@ -231,6 +232,15 @@ pub struct FanoutArgs {
 pub struct ConsoleAssembleArgs {
     #[arg(long = "out", default_value = "dist/console-smoke")]
     out: PathBuf,
+}
+
+/// Arguments for [`Commands::DocsSeal`].
+#[derive(Debug, clap::Args)]
+#[group(id = "DocsSeal")]
+pub struct DocsSealArgs {
+    /// Verify the on-disk manifest against the finished trees instead of writing it.
+    #[arg(long = "check")]
+    check: bool,
 }
 
 /// Arguments for [`Commands::DocsPackage`].
@@ -888,10 +898,12 @@ pub enum Commands {
     /// Project the flat consumer tree back out of gmeow.gts.
     Fanout(FanoutArgs),
     /// Measure real, deterministic per-format documentation byte sizes and the
-    /// three external-distribution design totals.
+    /// three external-distribution design totals. The print format is the compiled
+    /// PDF under `dist/gmeow-docs/pdf`, refused unless compiled from the current inputs.
     #[command(name = "docs-measure")]
     DocsMeasure,
-    /// Verify two independent documentation productions and their size accounting.
+    /// Verify two independent in-memory documentation productions and their size
+    /// accounting; the print PDF is read from `dist/` and checked against the source.
     DocsMeasureVerify,
     /// Assemble the standalone `<gmeow-console>` tree (shell + shared engine assets)
     /// into a directory, off the same bundle-backed exec the site render uses.
@@ -902,6 +914,10 @@ pub enum Commands {
     /// alongside a `.blake3` sidecar for the DCAT release manifest.
     #[command(name = "docs-package")]
     DocsPackage(DocsPackageArgs),
+    /// Content-address the materialized `dist/gmeow-docs/` trees (including the
+    /// compiled `gmeow.pdf`) and write the DCAT release manifest over them.
+    #[command(name = "docs-seal")]
+    DocsSeal(DocsSealArgs),
     /// Fold evidence into a signed GTS output with its mandatory ingestion companion.
     #[command(name = "release-bundle")]
     ReleaseBundle(ReleaseBundleArgs),
@@ -1348,6 +1364,7 @@ pub fn run() -> i32 {
             dev_project::console_assemble(&out)
         }
         Commands::DocsPackage(DocsPackageArgs { out }) => dev_docs_package::docs_package(&out),
+        Commands::DocsSeal(DocsSealArgs { check }) => dev_docs_seal::docs_seal(check),
         Commands::ReleaseBundle(ReleaseBundleArgs {
             out,
             sign_key,

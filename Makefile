@@ -488,6 +488,16 @@ check-sync: ## The one pipeline producer: materialize (SYNC_MODE=update) or read
 		$(MAKE) build; \
 	fi
 	$(GMEOW_DEV) sync --mode $(SYNC_MODE) --outputs $(SYNC_OUTPUTS) --profile $(SYNC_PROFILE) $(if $(filter 1 true yes on,$(strip $(SYNC_VERBOSE))),--verbose,) $(if $(strip $(SYNC_TIMINGS_JSON)),--timings-json $(SYNC_TIMINGS_JSON),)
+	@# The docs scopes finish with the PDF compiler and the manifest seal, in the same mode:
+	@# update writes gmeow.pdf and the manifest, check fails on a stale or missing one.
+	@if [ "$(SYNC_OUTPUTS)" = "docs" ] || [ "$(SYNC_OUTPUTS)" = "all" ]; then \
+		$(MAKE) docs-finish SYNC_MODE=$(SYNC_MODE); \
+	fi
+
+.PHONY: docs-finish
+docs-finish: ## After a docs sync: compile gmeow.pdf from the synced gmeow.typ, then seal the docs release manifest (SYNC_MODE=check verifies both instead of writing).
+	cargo run --release --locked -p docs-print --bin docs-print-pdf -- $(if $(filter update,$(SYNC_MODE)),,--check) dist/gmeow-docs/pdf/gmeow.typ generated/references/references.bib dist/gmeow-docs/pdf/gmeow.pdf
+	$(GMEOW_DEV) docs-seal $(if $(filter update,$(SYNC_MODE)),,--check)
 
 .PHONY: check-sync-prerequisite-test
 check-sync-prerequisite-test: ## Verify docs prerequisite failure propagation using inert producer stubs.
@@ -986,11 +996,18 @@ query-wasm-pkg-test: query-wasm-pkg ## Build the query engine npm package and ru
 	cd crates/query-wasm/js && node --test tests/*.test.mjs
 	@echo "OK: gmeow-query-wasm Node native↔wasm parity witness lane passed"
 
-.PHONY: maint-prepare-wasm-assets maint-refresh-wasm-assets maint-refresh-validate-witness maint-refresh-wasm-witnesses verify-vendored-wasm-assets
+.PHONY: maint-prepare-wasm-assets maint-refresh-wasm-assets maint-refresh-validate-witness maint-refresh-wasm-witnesses verify-vendored-wasm-assets verify-lang-source-pin
+verify-lang-source-pin: ## Fail in seconds when the codebook source pin differs from the authored lang source digest.
+	@command -v b3sum >/dev/null || { echo "verify-lang-source-pin: b3sum is required on PATH" >&2; exit 1; }
+	@pin=$$(sed -n 's/^pub const SOURCE_BLAKE3: &str = "\([0-9a-f]\{64\}\)";$$/\1/p' crates/lang-bridge/src/gmn1_codec/native.rs); \
+	test -n "$$pin" || { echo "verify-lang-source-pin: SOURCE_BLAKE3 is not found in native.rs" >&2; exit 1; }; \
+	actual=$$(b3sum --no-names slices/grounding/lang/module.ttl); \
+	test "$$pin" = "$$actual" || { echo "verify-lang-source-pin: SOURCE_BLAKE3 ($$pin) differs from slices/grounding/lang/module.ttl ($$actual); update the pin in native.rs" >&2; exit 1; }
+
 maint-refresh-validate-witness: ## Refresh the native validation attestation from the existing bundle; review the diff, then run native and Node parity.
 	cargo run -p gmeow-validate --example refresh-witness-validation
 
-maint-prepare-wasm-assets: ## Prepare all six browser assets and stamps; verification remains mandatory through maint-refresh-wasm-assets.
+maint-prepare-wasm-assets: verify-lang-source-pin ## Prepare all six browser assets and stamps; verification remains mandatory through maint-refresh-wasm-assets.
 	@# Build inputs must exist before the optimized producer can reconcile their
 	@# substrate identities. Parity consumers run after that producer, never against
 	@# an obsolete bundle which the new substrate may correctly reject.
@@ -1161,7 +1178,7 @@ console-smoke: console ## HEAVY (CI-only lane, `make heavy`) drive the assembled
 	@#
 	@# Its runtime is set by breadth — 41 browser cases spanning the whole read surface,
 	@# offline installation, package installation, and perturbed deployment trees — so it
-	@# lives in `make heavy` and runs on every PR as its own CI matrix branch. It remains
+	@# lives in `make heavy` as its own CI matrix branch of the hosted workflow. It remains
 	@# directly runnable by name and HARD-FAILS when invoked without its dependencies; the
 	@# two commands that install them are named below, verbatim.
 	@command -v node >/dev/null 2>&1 || { \
@@ -1266,7 +1283,10 @@ maint-lang-corpus-sweeps: rust-build ## Round-trip a real UD treebank and OntoLe
 	cargo nextest run --run-ignored all -p gmeow-lang-bridge \
 	  -E 'test(maint_conllu_treebank_sweep) | test(maint_lexicon_extract_sweep)'
 
-maint-docs-measure-determinism: ## Verify two independent documentation productions and their size accounting with the admitted O3/full-LTO producer.
+maint-docs-measure-determinism: ## Verify two independent in-memory documentation productions and their size accounting (the print PDF is read from dist/ and checked against the source) with the admitted O3/full-LTO producer.
+	@# The measurement takes the PDF as recorded, so the PDF compiler verifies it first:
+	@# `docs-finish SYNC_MODE=check` runs docs-print-pdf --check (record compiler digest, input key, PDF digest; the compiler itself is not admitted).
+	$(MAKE) docs-finish SYNC_MODE=check
 	$(GMEOW_DEV) docs-measure-verify
 
 slicetest: rust-build verify-producer-bound-test-fixtures ## Run focused synthetic checks for the slice engine; declarative repository specs are already covered by the authenticated producer verdict.
