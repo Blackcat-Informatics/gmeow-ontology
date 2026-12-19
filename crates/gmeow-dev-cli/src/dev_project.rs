@@ -222,28 +222,22 @@ pub fn console_assemble(out: &Path) -> i32 {
 }
 
 /// Render every external documentation projection once for `gmeow-dev sync`.
-/// Update mode reconciles the trees to their canonical destinations; check mode
-/// performs the same complete render in memory and never touches the workspace.
+/// Update mode reconciles the trees to their canonical destinations. Check mode
+/// renders the same trees in memory, writes nothing, and fails unless every
+/// rendered file exists on disk with exactly the rendered bytes.
+///
+/// The `pdf` tree holds `gmeow.typ` only: `docs-print-pdf` compiles `gmeow.pdf`
+/// beside it and `docs-seal` writes the release manifest over the finished trees.
 pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32> {
     let root = project_root();
 
-    let mut model = match gmeow_docs::DocsModel::discover(&root) {
+    let model = match gmeow_pipeline::print_source::source_docs_model(&root) {
         Ok(model) => model,
         Err(e) => return Err(fail(format!("cannot build documentation model: {e}"))),
     };
-    // Attach the per-term JSON-Schema / OpenAPI fragment digest so the per-term
-    // Python (Pydantic) + Rust example tabs actually render on this — the sole —
-    // production docs surface (`make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs` fanout). The standalone render has no
-    // live pipeline product, so the digest is sourced off the committed
-    // `generated/schemas/*.json`, the projection of the same
-    // `stage-export-json-schema` emitter output the in-pipeline reader consumes.
-    // Hard-fails if the required committed schema source is missing (no silent
-    // None — no-optionality).
-    match gmeow_pipeline::stages::docs_render::schema_fragments_from_generated(&root, &model.terms)
-    {
-        Ok(digest) => model.attach_schema_fragments(digest),
-        Err(e) => return Err(fail(format!("cannot build schema-fragment digest: {e}"))),
-    }
+    // The model carries the per-term JSON-Schema / OpenAPI fragment digest read from the
+    // committed `generated/schemas/*.json` (see `print_source::source_docs_model`), so the
+    // per-term Python and Rust example tabs render; a missing schema source is a hard failure.
     let source_lang = pick_source_lang(lang, &model.translations)?;
 
     // The reasoned SPARQL playground is a SITE surface: build its `ExecutableDocsData`
@@ -342,23 +336,18 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
         ("yamlld", &yamlld),
     ]);
 
-    // Content-address every declared distribution and build the release-time DCAT
-    // manifest linking each to its distribution-catalog subject. Rendered in memory
-    // unconditionally (even in check mode) — no-optionality forbids a silent skip of the
-    // manifest.
-    let entries = content_address_distributions(&rendered).map_err(fail)?;
-    let sub_asset_entries = price_sub_assets(&rendered).map_err(fail)?;
-    let manifest_nt = gmeow_pipeline::docs_distribution::build_docs_distribution_manifest(
-        &entries,
-        &sub_asset_entries,
-        &gts_bytes,
-    )
-    .map_err(|e| fail(format!("cannot build the docs distribution manifest: {e}")))?;
-    let manifest = BTreeMap::from([("docs-manifest.ttl".to_string(), manifest_nt.into_bytes())]);
+    let declared = gmeow_pipeline::stages::distribution_catalog::declared_distribution_slugs();
+    if let Some(slug) = rendered.keys().find(|slug| !declared.contains(**slug)) {
+        return Err(fail(format!(
+            "sync_docs rendered a tree for {slug:?}, which the distribution catalog does not \
+             declare — add it to `gmeow_pipeline::stages::distribution_catalog::DISTRIBUTIONS`"
+        )));
+    }
 
     // The reconciliation destinations, DERIVED from the same catalog table: `ontology-docs`
     // (the Pages upload root, which is the site tree under a second base), then one base
-    // per declared distribution at its declared `rel_path`, then the manifest.
+    // per declared distribution at its declared `rel_path`. The release manifest is sealed
+    // by `gmeow-dev docs-seal` once the PDF exists, so it is not written here.
     let mut destinations: Vec<(&str, &BTreeMap<String, Vec<u8>>)> = vec![("ontology-docs", &site)];
     for row in gmeow_pipeline::stages::distribution_catalog::DISTRIBUTIONS {
         let tree = rendered.get(row.slug).copied().ok_or_else(|| {
@@ -370,23 +359,42 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
         })?;
         destinations.push((row.rel_path, tree));
     }
-    // The manifest gets its OWN subdir base — never the shared `dist/gmeow-docs`
-    // parent, which `reconcile_docs_projection_tree` would otherwise prune of
-    // every sibling format's files not present in THIS tree.
-    destinations.push(("dist/gmeow-docs/manifest", &manifest));
+
+    // The compiled `gmeow.pdf` belongs to `docs-print-pdf`, not to this render. An
+    // update run keeps it while the `gmeow.typ` it was compiled from is unchanged and
+    // removes it once that source changes, so a PDF is never left beside a newer
+    // source. `docs-seal` refuses a PDF whose recorded inputs are not those of the current source.
+    let pdf_rel = gmeow_pipeline::stages::distribution_catalog::distribution_row("pdf")
+        .map(|row| row.rel_path);
 
     let mut outputs = Vec::new();
     let mut reconciliation = DocsProjectionReport::default();
     for (base, tree) in destinations {
         outputs.extend(tree.keys().map(|rel| format!("{base}/{rel}")));
+        let dir = root.join(base);
         if update {
-            let report = reconcile_docs_projection_tree(&root.join(base), tree).map_err(fail)?;
-            println!("docs -> {}", root.join(base).display());
+            let mut kept;
+            let desired = match print_pdf_to_keep(pdf_rel == Some(base), &dir, tree) {
+                Some(pdf) => {
+                    kept = tree.clone();
+                    kept.insert(PRINT_PDF_MEMBER.to_string(), pdf);
+                    &kept
+                }
+                None => tree,
+            };
+            let report = reconcile_docs_projection_tree(&dir, desired).map_err(fail)?;
+            println!("docs -> {}", dir.display());
             reconciliation.produced += report.produced;
             reconciliation.written += report.written;
             reconciliation.unchanged += report.unchanged;
             reconciliation.removed += report.removed;
         } else {
+            let extra: &[&str] = if pdf_rel == Some(base) {
+                &[PRINT_PDF_MEMBER]
+            } else {
+                &[]
+            };
+            verify_tree_on_disk(&dir, tree, extra).map_err(fail)?;
             reconciliation.produced += tree.len();
         }
     }
@@ -398,8 +406,67 @@ pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32
     })
 }
 
+/// The compiled print document inside the `pdf` distribution.
+const PRINT_PDF_MEMBER: &str = "gmeow.pdf";
+
+/// The on-disk `gmeow.pdf` an update run keeps: present only for the `pdf` tree, and
+/// only while the `gmeow.typ` on disk is byte-identical to the one just rendered.
+fn print_pdf_to_keep(
+    is_pdf_tree: bool,
+    dir: &Path,
+    tree: &BTreeMap<String, Vec<u8>>,
+) -> Option<Vec<u8>> {
+    if !is_pdf_tree {
+        return None;
+    }
+    let rendered = tree.get("gmeow.typ")?;
+    let on_disk = std::fs::read(dir.join("gmeow.typ")).ok()?;
+    (on_disk == *rendered).then_some(())?;
+    std::fs::read(dir.join(PRINT_PDF_MEMBER)).ok()
+}
+
+/// Fail unless the files under `dir` are exactly the files of `tree`, byte for byte,
+/// plus any member named in `extra`. A missing, different or unexpected file means
+/// the tree on disk no longer matches what the current sources render.
+fn verify_tree_on_disk(
+    dir: &Path,
+    tree: &BTreeMap<String, Vec<u8>>,
+    extra: &[&str],
+) -> Result<(), gmeow_errors::Diag> {
+    let remedy = "run `make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs`";
+    let on_disk = crate::dev_docs_seal::read_tree(dir)
+        .map_err(|e| error::sync(format!("cannot read {} ({e}); {remedy}", dir.display())))?;
+    for (rel, bytes) in tree {
+        match on_disk.get(rel) {
+            Some(found) if found == bytes => {}
+            Some(_) => {
+                return Err(error::sync(format!(
+                    "{}/{rel} is stale against the rendered source; {remedy}",
+                    dir.display()
+                )));
+            }
+            None => {
+                return Err(error::sync(format!(
+                    "{}/{rel} is missing; {remedy}",
+                    dir.display()
+                )));
+            }
+        }
+    }
+    if let Some(unexpected) = on_disk
+        .keys()
+        .find(|rel| !tree.contains_key(*rel) && !extra.contains(&rel.as_str()))
+    {
+        return Err(error::sync(format!(
+            "{}/{unexpected} is no longer produced by the current sources; {remedy}",
+            dir.display()
+        )));
+    }
+    Ok(())
+}
+
 /// The rendered documentation trees `sync_docs` produced, keyed by distribution slug.
-type RenderedTrees<'a> = BTreeMap<&'a str, &'a BTreeMap<String, Vec<u8>>>;
+pub(crate) type RenderedTrees<'a> = BTreeMap<&'a str, &'a BTreeMap<String, Vec<u8>>>;
 
 /// Content-address every distribution the catalog DECLARES against the trees `sync_docs`
 /// rendered, producing the release-manifest rows.
@@ -611,31 +678,11 @@ fn render_source_print(
     root: &Path,
     model: &gmeow_docs::DocsModel,
 ) -> Result<BTreeMap<String, Vec<u8>>, gmeow_errors::Diag> {
-    const AXIOMS: [&str; 4] = [
-        "generated/owl/gmeow-dl.ttl",
-        "generated/owl/gmeow-el.ttl",
-        "generated/logic/gmeow.logic.rdf12.ttl",
-        "generated/datalog/gmeow.dl",
-    ];
-    let mut axioms = BTreeMap::new();
-    for rel in AXIOMS {
-        axioms.insert(rel.to_string(), std::fs::read(root.join(rel))?);
-    }
-    let bib = std::fs::read(root.join("generated/references/references.bib"))?;
-    // `DocFormat::ALL`, never a re-typed variant list: the PDF's loss appendix must cover
-    // EVERY rendered format, and a hand-written array silently omits any format added
-    // later — the appendix would then claim a complete cross-format loss table while
-    // missing a row, with nothing to catch it.
-    let losses = gmeow_docs::formats::DocFormat::ALL
-        .into_iter()
-        .map(gmeow_docs::formats::format_capabilities)
-        .collect::<Vec<_>>();
-    let typ = docs_print::render_typ(model, &axioms, &bib, &losses);
-    let pdf = docs_print::compile_pdf(&typ, &bib)?;
-    Ok(BTreeMap::from([
-        ("gmeow.pdf".to_string(), pdf),
-        ("gmeow.typ".to_string(), typ.into_bytes()),
-    ]))
+    let source = gmeow_pipeline::print_source::render_print_source(root, model)?;
+    Ok(BTreeMap::from([(
+        "gmeow.typ".to_string(),
+        source.typ.into_bytes(),
+    )]))
 }
 
 fn source_snippets(
@@ -1121,3 +1168,7 @@ fn namespace_for(prefix: &str) -> String {
 #[path = "dev_project.tests.rs"]
 #[cfg(test)]
 mod tests;
+
+#[path = "dev_project.verify_tests.rs"]
+#[cfg(test)]
+mod verify_tests;

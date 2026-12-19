@@ -34,6 +34,8 @@ members = [
     # Deterministic Typst-source renderer + in-memory byte-reproducible PDF
     # compiler for the print documentation projection.
     "crates/docs-print",
+    # The typst-free half of the print projection: the Typst-source renderer.
+    "crates/docs-print-source",
     # Foundation-corpus importer: narrative JSONL corpus → RDF graph +
     # budget report + six lossy projections.
     "crates/foundation-corpus",

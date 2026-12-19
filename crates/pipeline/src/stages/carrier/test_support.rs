@@ -90,65 +90,6 @@ pub(super) fn build_docs_book_archive(
     archive_blob(REP_DOCS_BOOK, &members)
 }
 
-/// Render the deterministic Typst source, compile the byte-reproducible print PDF, and pack
-/// both into the single `docs-print` archive blob — the producer half of the print
-/// documentation projection.
-///
-/// The renderer reads THIS run's compiled logic/DL axiom surface ([`AXIOM_FILES`], sourced
-/// from the `stage-compile-logic` product exactly as [`build_archive_blobs`]'s REP_AXIOMS
-/// fold does — never a stale disk read) as its axiom-listing input, and the bibliography
-/// database from the `stage-export-references` product. The loss appendix reads the shared
-/// per-format capability table. Both `gmeow.pdf` and `gmeow.typ` ride under English's internal
-/// tag (`x-gmeow-english/…`) so the member scheme matches the sibling docs archives.
-#[cfg(all(test, feature = "print"))]
-pub(super) fn build_docs_print_blob(
-    model: &gmeow_docs::model::DocsModel,
-    upstream: &BTreeMap<String, StageProduct>,
-) -> Result<(BlobRow, String), gmeow_errors::Diag> {
-    let bib = producer_artifact(
-        "stage-export-references",
-        crate::stages::references::BIB_PATH,
-        upstream,
-    )?;
-    // The axiom-listing input: THIS run's compiled logic/DL projections, keyed by their
-    // repo-relative path, pulled from the stage-compile-logic product (fail-closed on absence,
-    // mirroring `build_archive_blobs`' REP_AXIOMS guard — a partial listing would silently ship
-    // an incomplete PDF).
-    let axiom_artifacts = producer_artifacts("stage-compile-logic", upstream)?;
-    let mut axioms: BTreeMap<String, Vec<u8>> = BTreeMap::new();
-    for rel in AXIOM_FILES {
-        let bytes = axiom_artifacts.get(rel).ok_or_else(|| {
-            stage_err(&format!(
-                "missing axiom artifact {rel} in the stage-compile-logic product for the print PDF (fail-closed)"
-            ))
-        })?;
-        axioms.insert(rel.to_string(), bytes.clone());
-    }
-    let losses: Vec<gmeow_docs::formats::SurfaceCapabilities> = [
-        gmeow_docs::formats::DocFormat::Site,
-        gmeow_docs::formats::DocFormat::Mdbook,
-        gmeow_docs::formats::DocFormat::Pdf,
-        gmeow_docs::formats::DocFormat::Snippets,
-    ]
-    .into_iter()
-    .map(gmeow_docs::formats::format_capabilities)
-    .collect();
-
-    let typ = docs_print::render_typ(model, &axioms, bib, &losses);
-    let pdf = docs_print::compile_pdf(&typ, bib)?;
-    // The raw `gmeow.pdf` byte digest — BEFORE it is packed into the docs-print tar —
-    // so the docs-format grounding graph (F4) can attest the PDF itself, not just the
-    // archive that carries it. Computed here, the ONLY point the un-tarred bytes exist.
-    let pdf_digest = purrdf::gts::writer::digest_string(&pdf);
-
-    let prefix = model.translations.internal_tag(gmeow_docs::i18n::ENGLISH);
-    let members = vec![
-        (format!("{prefix}/gmeow.pdf"), pdf),
-        (format!("{prefix}/gmeow.typ"), typ.into_bytes()),
-    ];
-    Ok((archive_blob(REP_DOCS_PRINT, &members)?, pdf_digest))
-}
-
 /// One worked example's authored source — its slice IRI, logical path (extension drives
 /// the parse dispatch), and raw text. The reason-and-attribute core takes these instead of
 /// the whole discovered [`gmeow_docs::model::DocsModel`] so it is exercisable over a fixed

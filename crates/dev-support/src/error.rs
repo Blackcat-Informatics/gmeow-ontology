@@ -18,6 +18,7 @@ use std::fmt::Display;
 use gmeow_errors::{Code, Diag, FindingCategory, Grade, Severity, Standpoint, define_diag_kind};
 
 define_diag_kind! {
+    native_cause;
     /// A shared RDF-pipeline step (fold, parse, project, serialize) failed.
     pub struct RdfPipelineFailed { detail: String }
     code = "gmeow-dev-cli.rdf.pipeline-failed";
@@ -34,6 +35,7 @@ define_diag_kind! {
 }
 
 define_diag_kind! {
+    native_cause;
     /// Reading or parsing a user-supplied source (file / stdin / GTS) failed.
     pub struct SourceReadFailed { detail: String }
     code = "gmeow-dev-cli.source.read-failed";
@@ -42,6 +44,7 @@ define_diag_kind! {
 }
 
 define_diag_kind! {
+    native_cause;
     /// A projected byte stream was not valid UTF-8 for a text output.
     pub struct OutputEncodingFailed { detail: String }
     code = "gmeow-dev-cli.output.encoding-failed";
@@ -104,6 +107,7 @@ define_diag_kind! {
 }
 
 define_diag_kind! {
+    native_cause;
     /// Unified synchronization could not acquire its worktree boundary or
     /// reconcile one of its owned output trees.
     pub struct SyncFailed { detail: String }
@@ -115,6 +119,11 @@ define_diag_kind! {
 /// The single conversion seam: fold any `Display` error (a `String`, a foreign
 /// `Error`, or a `Diag`) into a typed developer-CLI [`Diag`]. One constructor per
 /// kind keeps each call site a terse `.map_err(error::rdf)?`.
+///
+/// A kind declared with `native_cause` also gets a `*_caused` constructor that
+/// keeps the typed native error beneath the kind. The kind is the diagnostic's
+/// source, so a cause is attached through the kind, never through
+/// [`Diag::with_source`], which refuses to replace the kind.
 macro_rules! ctor {
     ($name:ident, $kind:ident) => {
         pub fn $name(e: impl Display) -> Diag {
@@ -123,19 +132,32 @@ macro_rules! ctor {
             })
         }
     };
+    ($name:ident, $caused:ident, $kind:ident) => {
+        pub fn $name(e: impl Display) -> Diag {
+            Diag::of_kind($kind::new(e.to_string()))
+        }
+
+        /// Describe the failure and retain its typed native cause.
+        pub fn $caused(
+            e: impl Display,
+            cause: impl std::error::Error + Send + Sync + 'static,
+        ) -> Diag {
+            Diag::of_kind($kind::caused_by(e.to_string(), cause))
+        }
+    };
 }
 
-ctor!(rdf, RdfPipelineFailed);
+ctor!(rdf, rdf_caused, RdfPipelineFailed);
 ctor!(bundle, BundleReadFailed);
-ctor!(source, SourceReadFailed);
-ctor!(encoding, OutputEncodingFailed);
+ctor!(source, source_caused, SourceReadFailed);
+ctor!(encoding, encoding_caused, OutputEncodingFailed);
 ctor!(reasoning, ReasoningFailed);
 ctor!(logic, LogicQueryFailed);
 ctor!(feedback, FeedbackBundleFailed);
 ctor!(refresh, TargetRefreshFailed);
 ctor!(vendored_corpus, VendoredCorpusDescriptorInvalid);
 ctor!(clearance, ShapeClearanceUngrounded);
-ctor!(sync, SyncFailed);
+ctor!(sync, sync_caused, SyncFailed);
 
 /// The complete developer-CLI diagnostic-code catalog, in registration order.
 /// (Consumed by the collision test; the running CLI reaches its kinds directly.)
