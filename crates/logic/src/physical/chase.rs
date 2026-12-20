@@ -45,9 +45,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use gmeow_errors::{Finding, Severity};
 
-use crate::physical::seminaive::{
-    Budgeted, NativeOutcome, StepGovernor, StrataProgress, UnsupportedKind,
-};
+use crate::physical::seminaive::{Budgeted, NativeOutcome, StepGovernor, StrataProgress};
 use crate::physical::store::{
     RelationStore, SkolemRegistry, SkolemTerm, WitnessContract, WitnessScope, metadata_identity,
 };
@@ -744,92 +742,6 @@ fn chase_world_into(
     Ok(status)
 }
 
-/// Materialize an existential-rule program over a multi-world store: certify termination,
-/// then run the restricted chase world-by-world under ONE global step budget.
-///
-/// This is the forward entry `materialize::materialize_routed` calls for a value-inventing
-/// program, mirroring `materialize_native`'s shape (sorted worlds, a single shared
-/// governor, cross-world under-claiming frontier) so the router treats a chase result
-/// identically to the Datalog one.
-///
-/// - Certified (`WeaklyAcyclic`) ⇒ run the chase (a declared budget still applies).
-/// - Uncertified WITH a budget ⇒ budgeted-partial (incomplete-never-wrong).
-/// - Uncertified with NO budget ⇒ `Unsupported(NonTerminatingExistential)` — the router
-///   demotes it to the oracle rather than looping.
-///
-/// # Errors
-///
-/// Propagates grounding/​provenance failures and EDB extraction errors.
-pub(crate) fn chase_materialize(
-    store: &crate::store::WorldStore,
-    rules: &[ExistentialRule],
-    max_steps: Option<u64>,
-) -> gmeow_errors::Result<(ChaseAdmission, ChaseOutcome)> {
-    let admission = ChaseAdmission::certify(rules);
-    if !admits_or_budgeted(&admission, max_steps) {
-        // Surface the certificate alongside the refusal rather than discarding it: the
-        // caller reads its `Uncertified` violations off the returned admission (as a
-        // counted `reason::ledger` capability-gap via `ChaseAdmission::capability_gap_rows`
-        // and as a `gmeow:Finding` via `ChaseAdmission::to_finding`).
-        return Ok((
-            admission,
-            NativeOutcome::Unsupported(UnsupportedKind::NonTerminatingExistential),
-        ));
-    }
-
-    let mut worlds = store.worlds();
-    worlds.sort();
-
-    let mut governor = StepGovernor::new(max_steps);
-    // ONE registry spans the sorted worlds with explicit world-scoped addresses, so any
-    // invented witness stays explainable across the whole materialization.
-    let mut registry = SkolemRegistry::new();
-    let mut out: Vec<DerivedRow> = Vec::new();
-    let mut status = BudgetStatus::Ok;
-    for world in &worlds {
-        let edb_facts = crate::rule_ir::world_edb_facts(store, world)?;
-        // The budget governs DERIVED steps, not the input: once it is spent, later worlds
-        // run no derivations, but their ASSERTED (EDB) facts are already known and must
-        // still be echoed — dropping them would silently lose input, not just derivations.
-        if status == BudgetStatus::Exhausted {
-            out.extend(echo_asserted(world, &edb_facts)?);
-            continue;
-        }
-        let world_status = chase_world_into(
-            world,
-            &edb_facts,
-            rules,
-            &mut governor,
-            &mut registry,
-            &mut out,
-        )?;
-        if world_status == BudgetStatus::Exhausted {
-            status = BudgetStatus::Exhausted;
-        }
-    }
-
-    sort_rows(&mut out);
-    let progress = StrataProgress {
-        // The chase has no strata; a value-inventing round can always, in principle,
-        // extend any head predicate, so saturate none (under-claim, never over).
-        completed: usize::from(status == BudgetStatus::Ok),
-        total: 1,
-        saturated_preds: BTreeSet::new(),
-    };
-    Ok((
-        admission,
-        NativeOutcome::Decided(Budgeted {
-            rows: out,
-            status,
-            progress,
-            consumed_steps: governor.consumed,
-        }),
-    ))
-}
-
-/// The firing IRI stamped/// The firing IRI stamped on a chase-derived row.
-const CHASE_RULE_IRI: &str = "https://blackcatinformatics.ca/gmeow/logic/chase/exists";
-
 /// The empty seed solution.
 fn empty_solution() -> Solution {
     Solution {
@@ -1126,13 +1038,6 @@ fn eval_term_value(term: &EvalTerm, sol: &Solution) -> gmeow_errors::Result<purr
             Ok(value.clone())
         }
     }
-}
-
-/// The firing rule IRI recorded for provenance — a fixed chase IRI (the chase is one
-/// engine, not a per-rule reduct), kept separate from `CHASE_RULE_IRI` only so a future
-/// per-rule attribution can refine it without touching the derivation-id recipe.
-fn fact_rule_iri(_sources: &[String]) -> String {
-    CHASE_RULE_IRI.to_owned()
 }
 
 // ── ChaseAdmission: the termination certificate (constant-refined weak acyclicity) ──
@@ -1744,51 +1649,6 @@ struct RjaProgram<'a> {
 }
 
 impl ChaseAdmission {
-    /// Certify the combined ordinary, existential and native schema producers.
-    ///
-    /// Each statement atom `(s, p, o)` is encoded by ITS OWN predicate. A constant
-    /// predicate `P` keeps the binary relation `P(s, o)` and its class-refined
-    /// positions. A variable predicate is projected into three fixed relations,
-    /// `(s, p)`, `(s, o)` and `(p, o)`, so the predicate variable participates in the
-    /// SAME value-flow proof as subject/object variables. This is a conservative
-    /// analysis abstraction, never an execution rewrite: each concrete fact
-    /// `(s, P, o)` is represented in BOTH encodings, so each concrete Skolem firing
-    /// maps to a firing of the abstract rule with identical variables and witness
-    /// frontier. Pair joins may admit additional combinations, but cannot remove a
-    /// concrete firing. A finite abstract Skolem closure consequently bounds the
-    /// concrete closure.
-    ///
-    /// The two encodings meet only along real flows. Weak acyclicity joins their
-    /// positions directly ([`add_statement_links`]); the tuple rungs instead receive
-    /// Datalog bridge rules that restate each concrete fact in the other encoding
-    /// ([`statement_bridges`]). Choosing per atom matters: one variable-predicate
-    /// statement used to project the WHOLE program into pairs, where every typed
-    /// witness `?w instanceOf C` shares `subject-predicate[S|instanceOf]` with every
-    /// typed trigger and so lies on a spurious cycle.
-    ///
-    /// Each head remains one conjunction and no reifier or fresh variable is added.
-    /// Constants retain their typed identity. Abstract relation names cannot collide
-    /// with authored predicates: ALL input predicates become terms in the analysis.
-    /// The immutable joint plan retains the result, so no world data is projected.
-    pub(crate) fn certify_with_properties(
-        rules: &[ExistentialRule],
-        properties: &[crate::physical::PreparedPropertyRule],
-        semantics: crate::native_semantics::SemanticVocabulary,
-    ) -> Self {
-        if semantics == crate::native_semantics::SemanticVocabulary::Exact
-            && properties.is_empty()
-            && rules.iter().all(|rule| rule.numeric.is_empty())
-        {
-            return Self::certify(rules);
-        }
-        let analysis: Vec<_> = rules
-            .iter()
-            .map(StatementRule::from_binary)
-            .chain(properties.iter().map(StatementRule::from_property))
-            .collect();
-        Self::certify_statements(&analysis, semantics, Ladder::Complete)
-    }
-
     /// Certify a complete over-approximation of native producers. Source-bound
     /// specializations may use this only after proving every substituted relation
     /// immutable and enumerating all its bindings within the admitted input.
@@ -2820,202 +2680,6 @@ impl ChaseAdmission {
             .with_tool("chase"),
         }
     }
-
-    /// The **escalation-cost** rank — explicit, NOT a derived `Ord`, and NOT a
-    /// certificate-*strength* total order: it is the cheapest-first probing order
-    /// [`Self::certify`] escalates through (Uncertified < WA < JA < SWA < MSA by *cost*).
-    /// Certificate strength is only a PARTIAL order — JA and SWA are incomparable siblings
-    /// (neither certifies a superset of the other), so `rank` must not be used to decide
-    /// which of two certificates is stronger; the certificate-strength meet lives in
-    /// [`Self::meet_certified`] / [`Self::combine`].
-    fn rank(&self) -> u8 {
-        match self {
-            Self::Uncertified { .. } => 0,
-            Self::WeaklyAcyclic { .. } => 1,
-            Self::JointlyAcyclic { .. } => 2,
-            Self::SuperWeaklyAcyclic { .. } => 3,
-            Self::ModelSummarizingAcyclic { .. } => 4,
-            Self::RestrictedJointlyAcyclic { .. } => 5,
-        }
-    }
-
-    /// The human-readable proof evidence a certified certificate carries (`None` for
-    /// `Uncertified`, which carries violations instead).
-    fn evidence(&self) -> Option<&str> {
-        match self {
-            Self::WeaklyAcyclic { evidence }
-            | Self::JointlyAcyclic { evidence }
-            | Self::SuperWeaklyAcyclic { evidence }
-            | Self::RestrictedJointlyAcyclic { evidence }
-            | Self::ModelSummarizingAcyclic { evidence } => Some(evidence),
-            Self::Uncertified { .. } => None,
-        }
-    }
-
-    /// The greatest lower bound of two **certified** classes in the certificate-strength
-    /// poset with `WA ⊏ JA ⊏ RJA`, `WA ⊏ SWA ⊏ MSA` and `JA ⊏ MSA`. Incomparable pairs meet
-    /// to their glb: JA with SWA and RJA with SWA to `WeaklyAcyclic`, RJA with MSA to
-    /// `JointlyAcyclic` (the greatest class below both) — never a linearization to whichever
-    /// the escalation probed first. Every other pair is comparable and meets to the lower
-    /// (more conservative) class by escalation rank.
-    fn meet_certified(lhs: Self, rhs: Self) -> Self {
-        match (&lhs, &rhs) {
-            (Self::JointlyAcyclic { .. }, Self::SuperWeaklyAcyclic { .. })
-            | (Self::SuperWeaklyAcyclic { .. }, Self::JointlyAcyclic { .. })
-            | (Self::RestrictedJointlyAcyclic { .. }, Self::SuperWeaklyAcyclic { .. })
-            | (Self::SuperWeaklyAcyclic { .. }, Self::RestrictedJointlyAcyclic { .. }) => {
-                Self::WeaklyAcyclic {
-                    evidence: format!(
-                        "meet of incomparable certificates [{}] and [{}] → greatest lower bound \
-                     weakly-acyclic",
-                        lhs.evidence().unwrap_or_default(),
-                        rhs.evidence().unwrap_or_default()
-                    ),
-                }
-            }
-            (Self::RestrictedJointlyAcyclic { .. }, Self::ModelSummarizingAcyclic { .. })
-            | (Self::ModelSummarizingAcyclic { .. }, Self::RestrictedJointlyAcyclic { .. }) => {
-                Self::JointlyAcyclic {
-                    evidence: format!(
-                        "meet of incomparable certificates [{}] and [{}] → greatest lower bound \
-                     jointly-acyclic",
-                        lhs.evidence().unwrap_or_default(),
-                        rhs.evidence().unwrap_or_default()
-                    ),
-                }
-            }
-            _ if lhs.rank() <= rhs.rank() => lhs,
-            _ => rhs,
-        }
-    }
-
-    /// The certificate-strength lattice **meet** — NOT a recertification of the rule-set
-    /// union (chase termination is not compositional under union; a caller needing a union
-    /// certificate must recertify the combined rules). A program is admitted only when
-    /// every part is, so an `Uncertified` part forces the whole to `Uncertified` (keeping
-    /// EVERY violation, merged/sorted/deduped, so no termination-failure diagnostic is lost
-    /// to the meet); two certified parts meet to their greatest lower bound
-    /// ([`Self::meet_certified`]) — in particular the incomparable JA∥SWA pair meets to
-    /// `WeaklyAcyclic`, never to whichever sibling was probed first.
-    pub(crate) fn combine(self, other: Self) -> Self {
-        match (self, other) {
-            (
-                Self::Uncertified {
-                    violations: mut merged,
-                    bounds: mut merged_bounds,
-                },
-                Self::Uncertified {
-                    violations: rhs,
-                    bounds: rhs_bounds,
-                },
-            ) => {
-                merged.extend(rhs);
-                merged.sort();
-                merged.dedup();
-                merged_bounds.extend(rhs_bounds);
-                merged_bounds.sort();
-                merged_bounds.dedup();
-                Self::Uncertified {
-                    violations: merged,
-                    bounds: merged_bounds,
-                }
-            }
-            // Any Uncertified part forces the whole to Uncertified, keeping its violations.
-            (u @ Self::Uncertified { .. }, _) | (_, u @ Self::Uncertified { .. }) => u,
-            // Two certified classes: the greatest lower bound in the strength poset.
-            (lhs, rhs) => Self::meet_certified(lhs, rhs),
-        }
-    }
-}
-
-/// The certify→(chase | refuse/budget) DECISION, authored ONCE and shared by both forward
-/// entry points ([`route_chase`], single-world, and [`chase_materialize`], multi-world):
-/// the native chase may run iff the program is certified terminating OR a step budget
-/// bounds it (an uncertified program stays incomplete-never-wrong under the governor).
-/// A certified-negative, unbudgeted program is `Unsupported` rather than looped. Only
-/// this DECISION is unified; each entry point keeps its own chase scoping.
-fn admits_or_budgeted(admission: &ChaseAdmission, max_steps: Option<u64>) -> bool {
-    admission.admits_native() || max_steps.is_some()
-}
-
-/// Route an existential-rule program over ONE world: certify termination, then chase or
-/// refuse.  The single-world sibling of [`chase_materialize`]; both share the
-/// [`admits_or_budgeted`] decision, differing only in chase scope (one world here, a
-/// governed sweep of all worlds there).
-///
-/// The decision is a deterministic function of the certificate and the declared budget
-/// (never a runtime knob):
-/// - **Certified** (`WeaklyAcyclic`) ⇒ run the native chase.  A declared budget still
-///   applies (it just never trips on a terminating program).
-/// - **Uncertified** with a budget ⇒ run the chase **budgeted-partial** — the budget
-///   governor caps it, returning an incomplete-never-wrong prefix.
-/// - **Uncertified** with no budget ⇒ `Unsupported(NonTerminatingExistential)`, refusing
-///   the program rather than looping.
-///
-/// [`chase_materialize`] is the multi-world sibling used by the production forward
-/// path; this router exposes the same admission decision for one-world callers.
-///
-/// # Errors
-///
-/// Propagates grounding/​provenance failures from [`chase_world`].
-pub(crate) fn route_chase(
-    world: &str,
-    edb_facts: &[Fact],
-    rules: &[ExistentialRule],
-    max_steps: Option<u64>,
-) -> gmeow_errors::Result<(ChaseAdmission, ChaseOutcome)> {
-    let admission = ChaseAdmission::certify(rules);
-    let outcome = if admits_or_budgeted(&admission, max_steps) {
-        chase_world(world, edb_facts, rules, max_steps)?
-    } else {
-        NativeOutcome::Unsupported(UnsupportedKind::NonTerminatingExistential)
-    };
-    Ok((admission, outcome))
-}
-
-/// The production-DL sibling of [`route_chase`] that preserves one witness registry
-/// across alternating fixed-point rounds.
-pub(crate) fn route_chase_with_registry(
-    world: &str,
-    edb_facts: &[Fact],
-    rules: &[ExistentialRule],
-    max_steps: Option<u64>,
-    registry: &mut SkolemRegistry,
-) -> gmeow_errors::Result<(ChaseAdmission, ChaseOutcome)> {
-    let admission = ChaseAdmission::certify(rules);
-    let outcome = if admits_or_budgeted(&admission, max_steps) {
-        chase_world_with_registry(world, edb_facts, rules, max_steps, registry)?
-    } else {
-        NativeOutcome::Unsupported(UnsupportedKind::NonTerminatingExistential)
-    };
-    Ok((admission, outcome))
-}
-
-/// The production-DL router that keeps [`route_chase_with_registry`]'s admission
-/// decision but always caps a CERTIFIED program with a hard step **backstop**.
-///
-/// Weak/joint acyclicity certifies *termination*, not *tractable size*: a certified
-/// program can still materialize a super-polynomial (up to double-exponential) model,
-/// and running it unbudgeted exhausts memory rather than deciding. This sibling runs a
-/// certified program under `backstop_steps` so such a case returns
-/// [`BudgetStatus::Exhausted`] (incomplete-never-wrong) instead of OOMing. An
-/// uncertified program still refuses with `Unsupported` exactly as
-/// [`route_chase_with_registry`] does with no budget — the backstop is a memory
-/// ceiling on the terminating path, never a licence to run a non-terminating one.
-pub(crate) fn route_chase_with_registry_backstopped(
-    world: &str,
-    edb_facts: &[Fact],
-    rules: &[ExistentialRule],
-    backstop_steps: u64,
-    registry: &mut SkolemRegistry,
-) -> gmeow_errors::Result<(ChaseAdmission, ChaseOutcome)> {
-    let admission = ChaseAdmission::certify(rules);
-    let outcome = if admission.admits_native() {
-        chase_world_with_registry(world, edb_facts, rules, Some(backstop_steps), registry)?
-    } else {
-        NativeOutcome::Unsupported(UnsupportedKind::NonTerminatingExistential)
-    };
-    Ok((admission, outcome))
 }
 
 /// Join wildcard and constant refinements of the same `(predicate, slot)` along the
@@ -3236,20 +2900,6 @@ fn position_components(
 }
 
 // ── Joint-acyclicity support: null-flow `Move` sets over refined positions ──────────
-
-/// Every refined position occurring anywhere in `rules` (body or head).  The universe
-/// for conservative wildcard/const linkage in [`move_contains`].
-fn all_program_positions(rules: &[ExistentialRule]) -> BTreeSet<Position> {
-    let mut universe = BTreeSet::new();
-    for r in rules {
-        let vars: BTreeSet<String> = r.body_vars().into_iter().chain(r.head_vars()).collect();
-        for v in &vars {
-            universe.extend(refined_positions(&r.body, v));
-            universe.extend(refined_positions(&r.head, v));
-        }
-    }
-    universe
-}
 
 /// A frontier variable of an existential rule with its refined body positions.
 type Frontier = (String, Vec<Position>);

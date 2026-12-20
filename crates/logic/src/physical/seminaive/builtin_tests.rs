@@ -4,8 +4,21 @@
 //! Whole-solution publication and lineage through native post-join evaluation.
 
 use super::*;
-use crate::physical::builtin_eval::{NoCellResolver, Value};
+use crate::physical::builtin_eval::{CellResolver, Value};
 use crate::query_ir::{ArithOp, CmpOp, QTerm};
+use gmeow_math::Rational;
+
+/// A resolver that names no cells: scalar-only evaluation never reads a metric form.
+struct NoCellResolver;
+
+impl CellResolver for NoCellResolver {
+    fn gram(&self, _iri: &str) -> Option<Vec<(usize, usize, Rational)>> {
+        None
+    }
+    fn vector(&self, _iri: &str) -> Option<Vec<Rational>> {
+        None
+    }
+}
 
 fn variable(name: &str) -> QTerm {
     QTerm::Var(name.into())

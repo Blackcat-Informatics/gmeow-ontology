@@ -153,13 +153,6 @@ impl<'a> RowCursor<'a> {
             Bound::Both(bs, bo) => s == bs && o == bo,
         }
     }
-
-    /// Whether the cursor has at least one remaining row — the allocation-free
-    /// membership probe used by existential NAF (no `Vec` materialized just to ask
-    /// `!is_empty()`).
-    pub(crate) fn any_remaining(mut self) -> bool {
-        self.next().is_some()
-    }
 }
 
 impl LendingIterator for RowCursor<'_> {

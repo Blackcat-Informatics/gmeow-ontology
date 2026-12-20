@@ -96,7 +96,7 @@ fn recursive_insert_and_retract_match_clean_rebuild() {
         fact("edge", "b", "c"),
         fact("edge", "c", "d"),
     ];
-    let mut session = IncrementalSession::new("contract", edb.clone(), &rules).unwrap();
+    let mut session = IncrementalSession::new(edb.clone(), &rules).unwrap();
     assert_scratch_parity(&session, &edb, &rules);
 
     let inserted = fact("edge", "d", "e");
@@ -134,7 +134,7 @@ fn recursive_insert_and_retract_match_clean_rebuild() {
 fn loop_forks_share_cached_histories_until_the_branch_updates() {
     let rules = transitive_rules();
     let base = fact("edge", "a", "b");
-    let session = IncrementalSession::new("contract", [base], &rules).unwrap();
+    let session = IncrementalSession::new([base], &rules).unwrap();
     let mut branch = session.clone();
 
     assert!(Arc::ptr_eq(&session.rules, &branch.rules));
@@ -185,7 +185,7 @@ fn retracting_last_ground_removes_a_mutual_support_cycle() {
         ),
     ];
     let seed = fact("seed", "a", "b");
-    let mut session = IncrementalSession::new("contract", [seed.clone()], &rules).unwrap();
+    let mut session = IncrementalSession::new([seed.clone()], &rules).unwrap();
     assert!(closure_keys(&session.closure()).contains(&fact("p", "a", "b").key()));
 
     let delta = session
@@ -221,8 +221,7 @@ fn alternative_proof_survives_one_retraction() {
     ];
     let left = fact("left", "a", "b");
     let right = fact("right", "a", "b");
-    let mut session =
-        IncrementalSession::new("contract", [left.clone(), right.clone()], &rules).unwrap();
+    let mut session = IncrementalSession::new([left.clone(), right.clone()], &rules).unwrap();
     let delta = session
         .apply([SignedFact {
             fact: left,
@@ -262,7 +261,7 @@ fn newly_derived_fact_selects_a_witness_that_survives_signed_cancellation() {
     let right = fact("right", "a", "b");
     let gate = fact("gate", "a", "b");
     let answer = fact("answer", "a", "b");
-    let mut session = IncrementalSession::new("contract", [left.clone()], &rules).unwrap();
+    let mut session = IncrementalSession::new([left.clone()], &rules).unwrap();
 
     // The left rule contributes +answer when gate arrives and -answer when its
     // old support retracts; the right rule contributes the surviving +answer.
@@ -306,7 +305,7 @@ fn closure_reconstruct_selects_the_minimal_height_witness() {
         fact("edge", "b", "c"),
         fact("edge", "a", "c"),
     ];
-    let session = IncrementalSession::new("contract", edb, &rules).unwrap();
+    let session = IncrementalSession::new(edb, &rules).unwrap();
     let derivations = session.closure_derivations().unwrap();
 
     // path(a,b), path(b,c), path(a,c) — one canonical witness each.
@@ -336,7 +335,6 @@ fn reconstructed_height_rises_when_a_short_proof_is_retracted() {
     // path(a,c) starts with a height-1 direct proof; retracting edge(a,c) leaves only
     // the height-2 path via b, so the maintained proof height must RISE from 1 to 2.
     let mut session = IncrementalSession::new(
-        "contract",
         vec![
             fact("edge", "a", "b"),
             fact("edge", "b", "c"),
@@ -385,8 +383,7 @@ fn constants_repeated_variables_and_inequality_are_differential() {
     let rules = vec![guarded];
     let loop_row = fact("pair", "b", "b");
     let edge = fact("pair", "a", "b");
-    let mut session =
-        IncrementalSession::new("contract", [loop_row.clone(), edge.clone()], &rules).unwrap();
+    let mut session = IncrementalSession::new([loop_row.clone(), edge.clone()], &rules).unwrap();
     assert_scratch_parity(&session, &[loop_row.clone(), edge.clone()], &rules);
     assert!(closure_keys(&session.closure()).contains(&fact("out", "a", "fixed").key()));
 
@@ -404,7 +401,7 @@ fn constants_repeated_variables_and_inequality_are_differential() {
 fn signed_input_consolidates_and_invalid_membership_hard_fails() {
     let rules = transitive_rules();
     let edge = fact("edge", "a", "b");
-    let mut session = IncrementalSession::new("contract", [], &rules).unwrap();
+    let mut session = IncrementalSession::new([], &rules).unwrap();
     let noop = session
         .apply([
             SignedFact {
@@ -436,7 +433,7 @@ fn insert_budget_cuts_at_sorted_new_fact_commit_without_recharging_cache() {
         fact("edge", "b", "c"),
         fact("edge", "c", "d"),
     ];
-    let mut session = IncrementalSession::new("contract", edb.clone(), &rules).unwrap();
+    let mut session = IncrementalSession::new(edb.clone(), &rules).unwrap();
     let old = closure_keys(&session.closure());
     let inserted = fact("edge", "d", "e");
     let cut = session
@@ -480,7 +477,7 @@ fn insert_budget_cuts_at_sorted_new_fact_commit_without_recharging_cache() {
 fn governed_retraction_is_refused_instead_of_returning_stale_facts() {
     let rules = transitive_rules();
     let edge = fact("edge", "a", "b");
-    let mut session = IncrementalSession::new("contract", [edge.clone()], &rules).unwrap();
+    let mut session = IncrementalSession::new([edge.clone()], &rules).unwrap();
     let error = session
         .apply_insert_budgeted(
             [SignedFact {
@@ -502,7 +499,7 @@ fn uncovered_fragments_are_refused_at_construction() {
     );
     negated.body[0].negated = true;
     assert!(
-        IncrementalSession::new("contract", [], &[negated])
+        IncrementalSession::new([], &[negated])
             .unwrap_err()
             .message()
             .contains("negation-as-failure")
@@ -520,7 +517,7 @@ fn uncovered_fragments_are_refused_at_construction() {
         rhs: QTerm::Num(1),
     });
     assert!(
-        IncrementalSession::new("contract", [], &[arithmetic])
+        IncrementalSession::new([], &[arithmetic])
             .unwrap_err()
             .message()
             .contains("builtins")
@@ -531,7 +528,7 @@ fn uncovered_fragments_are_refused_at_construction() {
         atom("p", var("X"), var("Z")),
         vec![atom("q", var("X"), var("Y"))],
     );
-    let error = IncrementalSession::new("contract", [], &[head_unbound])
+    let error = IncrementalSession::new([], &[head_unbound])
         .expect_err("a head-only variable must be refused at construction");
     assert!(error.message().contains("head variable ?Z"), "{error}");
 
@@ -543,7 +540,7 @@ fn uncovered_fragments_are_refused_at_construction() {
     inequality_unbound
         .distinct_pairs
         .push(("?X".to_owned(), "?Z".to_owned()));
-    let error = IncrementalSession::new("contract", [], &[inequality_unbound])
+    let error = IncrementalSession::new([], &[inequality_unbound])
         .expect_err("an inequality-only variable must be refused at construction");
     assert!(
         error.message().contains("inequality variable ?Z"),
@@ -613,16 +610,6 @@ fn validate_fragment_subsumes_the_typed_classifier() {
     }
 }
 
-#[test]
-fn identity_pins_contract_rules_and_solver() {
-    let rules = transitive_rules();
-    let a = IncrementalSession::new("contract-a", [], &rules).unwrap();
-    let b = IncrementalSession::new("contract-b", [], &rules).unwrap();
-    assert_ne!(a.identity(), b.identity());
-    assert_eq!(a.identity().rule_hash, b.identity().rule_hash);
-    assert_eq!(a.identity().solver_version, INCREMENTAL_SOLVER_VERSION);
-}
-
 /// Exhaust every directed graph on three nodes, then apply every valid single-edge
 /// insert/retract.  This covers cycles, self-loops, redundant paths, and alternative
 /// proofs without relying on random seeds; every adjusted closure must equal a clean
@@ -643,7 +630,7 @@ fn exhaustive_three_node_transitive_updates_match_scratch() {
             .filter(|(bit, _)| mask & (1usize << bit) != 0)
             .map(|(_, edge)| edge.clone())
             .collect();
-        let base = IncrementalSession::new("contract", edb.clone(), &rules).unwrap();
+        let base = IncrementalSession::new(edb.clone(), &rules).unwrap();
         assert_scratch_parity(&base, &edb, &rules);
 
         for (bit, edge) in universe.iter().enumerate() {

@@ -4,22 +4,10 @@
 //! Native physical execution core.
 //!
 //! This module hosts the native engine's working representation — starting with
-//! the columnar [`RelationStore`] and the single oxigraph → columnar bridge
-//! [`extract_edb`].
-//!
-//! # Phase dead code
-//!
-//! Like [`crate::rule_ir`], the early rungs of this engine land before the
-//! forward/backward evaluators that consume them, so the not-yet-wired surface
-//! allows `dead_code` module-internally rather than scattering per-item attributes
-//! that would be unwound the next rung.
-#![allow(dead_code)]
+//! the columnar [`RelationStore`] and the pattern-driven world → columnar bridge
+//! [`store::extract_edb_patterns`].
 
-// The phase-scoped row/tuple bump arena: a genuinely resettable
-// per-round argument-tuple buffer, distinct from the persistent term arena
-// (`gmeow_term_arena`). Consumed by the semi-naive fixpoint (`seminaive`).
 mod annotation;
-mod arena;
 mod binding_pattern;
 // The dense `u64`-word delta bitset: row-id membership over the
 // phase-scoped value column. It is the delta probe of the semi-naive fixpoint
@@ -69,8 +57,7 @@ mod magic_generic;
 // (locally-nameless de-Bruijn) function-symbol / proof-object nodes — now lives in the
 // reasoner-free `gmeow-term-arena` crate (`gmeow_term_arena::engine::TermDag`) so a
 // front-end can intern terms without linking this runtime. It is still THE one term
-// representation, merely relocated; it remains distinct from the per-round
-// `arena::RowArena`. Its invariant suite stays here (`term_dag_tests`) because the
+// representation, merely relocated. Its invariant suite stays here (`term_dag_tests`) because the
 // DAG ↔ `logic:` IR congruence member needs the compiler IR and the `lower` module.
 #[cfg(test)]
 mod term_dag_tests;
@@ -93,16 +80,9 @@ pub(crate) mod lower;
 // `apply`/`shift` (locally-nameless de-Bruijn, so the shift IS the capture-avoidance).
 // Consumed by the proof-object / backward-FOL rungs to come.
 pub(crate) mod unify;
-// First-class CHECKABLE proof objects: a proof IS a shared-arena `TermDag` node
-// (`by_rule`/`assert` constructors), and `check` re-derives it bottom-up via `unify`/`apply`
-// (the de-Bruijn/Curry-Howard criterion), rejecting any proof that does not prove its stated
-// goal. `derivation_iri`/`reify` project a proof/term node to the SAME content-addressed
-// provenance IRI a `RuleApplication` mints. Consumed by the backward-FOL rung to come.
-pub(crate) mod proof;
 // The structured (full-FOL) backward resolver: SLG tabling over compound (function-symbol)
 // terms with three-valued SLG-WFS well-founded negation. It stands on the hash-consed
-// arena (`gmeow_term_arena`), `unify` (order-sorted occurs-checked unification), and `proof`
-// (checkable proof objects), and every answer it yields is proof-carrying. `dispatch::
+// arena (`gmeow_term_arena`) and `unify` (order-sorted occurs-checked unification). `dispatch::
 // dispatch_query`'s physical entry (`magic::resolve_native_under`) routes a program carrying
 // any `QTerm::Struct` argument here; flat programs stay on the byte-identical binary path.
 pub(crate) mod resolve_fol;
@@ -180,10 +160,7 @@ pub use chase::ChaseAdmission;
 pub(crate) use chase::DL_CHASE_STEP_BACKSTOP;
 
 // The backward native evaluator: magic-sets demand transformation +
-// `resolve_native`, the oracle-parity sibling of `reference_resolver::resolve`. The primary
-// backward path consumed by `dispatch::dispatch_query`.
-#[cfg(test)]
-pub(crate) use magic::resolve_native;
+// `resolve_native_under`, the primary backward path consumed by `dispatch::dispatch_query`.
 pub(crate) use magic::{IncrementalQuerySession, prepare_incremental_query, resolve_native_under};
 pub(crate) use magic::{
     resolve_native_annotated_under, resolve_native_annotated_with_relations_under,

@@ -8,6 +8,58 @@ use std::collections::BTreeSet;
 use proptest::prelude::*;
 use purrdf::TermValue;
 
+impl SortOrder {
+    /// Build the order from covering `(sub, super)` edges with its reflexive-transitive
+    /// closure.
+    pub(crate) fn from_subclass_edges(edges: &[(NodeId, NodeId)]) -> Self {
+        let mut universe: HashSet<NodeId> = HashSet::new();
+        let mut direct: HashMap<NodeId, Vec<NodeId>> = HashMap::new();
+        for &(sub, sup) in edges {
+            universe.insert(sub);
+            universe.insert(sup);
+            direct.entry(sub).or_default().push(sup);
+        }
+        // Reflexive-transitive upward closure per node (DFS over the covering edges).
+        let mut up: HashMap<NodeId, HashSet<NodeId>> = HashMap::new();
+        for &node in &universe {
+            let mut reach: HashSet<NodeId> = HashSet::new();
+            reach.insert(node);
+            let mut stack = vec![node];
+            while let Some(cur) = stack.pop() {
+                if let Some(sups) = direct.get(&cur) {
+                    for &sup in sups {
+                        if reach.insert(sup) {
+                            stack.push(sup);
+                        }
+                    }
+                }
+            }
+            up.insert(node, reach);
+        }
+        Self { up, universe }
+    }
+}
+
+impl SortContext {
+    /// Bundle a subsort order with the rigid-term sort tagging and the function rank map.
+    pub(crate) fn new(
+        order: SortOrder,
+        term_sorts: HashMap<NodeId, NodeId>,
+        op_result_sort: HashMap<NodeId, NodeId>,
+    ) -> Self {
+        Self {
+            order,
+            term_sorts,
+            op_result_sort,
+        }
+    }
+}
+
+/// Unify under a context that declares no sorts.
+fn unify(dag: &mut TermDag, a: NodeId, b: NodeId, s: &mut Subst) -> Unified {
+    unify_sorted(dag, a, b, s, &SortContext::default())
+}
+
 fn config() -> ProptestConfig {
     let cases = std::env::var("PROPTEST_CASES")
         .ok()
@@ -653,7 +705,6 @@ fn binder_over_distinct_sorts_clashes() {
 struct NumberTower {
     nat: NodeId,
     int: NodeId,
-    rat: NodeId,
     real: NodeId,
     complex: NodeId,
     order: SortOrder,
@@ -670,7 +721,6 @@ fn number_tower(dag: &mut TermDag) -> NumberTower {
     NumberTower {
         nat,
         int,
-        rat,
         real,
         complex,
         order,
@@ -804,42 +854,5 @@ fn sort_order_closure_and_meet() {
         o.meet(tower.real, tower.int),
         Some(tower.int),
         "meet is symmetric"
-    );
-}
-
-#[test]
-fn empty_sort_context_matches_the_unsorted_path() {
-    // An order-sorted unify with a sortless context (no declared metavar sorts, no term
-    // tags) must produce exactly the unsorted result — the backward-compatibility contract.
-    let mut dag = TermDag::new();
-    let f = iri(&mut dag, "https://example.org/f");
-    let a = iri(&mut dag, "https://example.org/a");
-    let f_of_a = dag.intern_app(f, vec![a]);
-    let ctx = SortContext::default();
-
-    // Sortless metavar X against f(a): binds identically on both paths.
-    let (_x, x_node) = dag.fresh_meta();
-    let mut s_plain = Subst::new();
-    let plain = unify(&mut dag, x_node, f_of_a, &mut s_plain);
-    let (_x2, x2_node) = dag.fresh_meta();
-    let mut s_sorted = Subst::new();
-    let sorted = unify_sorted(&mut dag, x2_node, f_of_a, &mut s_sorted, &ctx);
-    assert_eq!(
-        plain, sorted,
-        "empty context must match the unsorted verdict"
-    );
-    assert_eq!(sorted, Unified::Ok);
-    assert_eq!(s_plain.resolve(&dag, x_node), f_of_a);
-    assert_eq!(s_sorted.resolve(&dag, x2_node), f_of_a);
-
-    // A structural clash is likewise identical on both paths.
-    let g = iri(&mut dag, "https://example.org/g");
-    let g_of_a = dag.intern_app(g, vec![a]);
-    let mut s1 = Subst::new();
-    let mut s2 = Subst::new();
-    assert_eq!(
-        unify(&mut dag, f_of_a, g_of_a, &mut s1),
-        unify_sorted(&mut dag, f_of_a, g_of_a, &mut s2, &ctx),
-        "a rigid clash is unaffected by an empty sort context"
     );
 }

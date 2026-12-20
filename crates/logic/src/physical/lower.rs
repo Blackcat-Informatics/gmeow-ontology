@@ -1,46 +1,28 @@
 // SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! Three-consumer lowering into the shared hash-consed [`TermDag`].
+//! Lowering of the RDF-authored `math:` expression vocabulary into the shared hash-consed
+//! [`TermDag`].
 //!
-//! # One arena, three surfaces
+//! # One arena
 //!
-//! [`TermDag`](gmeow_term_arena::engine::TermDag) is the single structured-term arena.
-//! Three surfaces lower INTO it, and because the arena is content-addressed and
-//! locally-nameless, alpha-equivalent inputs authored in ANY of the three surfaces intern
-//! to the SAME [`NodeId`] and the SAME content key:
+//! [`TermDag`](gmeow_term_arena::engine::TermDag) is the single structured-term arena. The
+//! `math:` application/binding expression vocabulary (`math:ApplicationExpression`,
+//! `math:ArgumentSlot`, `math:slotIndex`, `math:BindingExpression`,
+//! `math:VariableDeclaration`, `math:VariableOccurrence`, ...) is materialized in
+//! `slices/grounding/math/module.ttl`. There is no typed `math:` AST in Rust: the expression
+//! tree *is* an RDF graph, so the lowering reads it out of a [`MathGraph`] (a parsed
+//! `purrdf` dataset): [`lower_math_expression`]. Because the arena is content-addressed and
+//! locally-nameless, alpha-equivalent expressions intern to the SAME [`NodeId`] and the
+//! SAME content key.
 //!
-//! - **`logic:`** — the Rust [`Formula`]/[`Term`] IR of
-//!   [`gmeow_logic_compile::ir`]. Lowered directly:
-//!   [`lower_logic_formula`] / [`lower_logic_term`].
-//! - **`math:`** — the RDF-authored application/binding expression vocabulary
-//!   (`math:ApplicationExpression`, `math:ArgumentSlot`, `math:slotIndex`,
-//!   `math:BindingExpression`, `math:VariableDeclaration`, `math:VariableOccurrence`, …)
-//!   materialized in `slices/grounding/math/module.ttl`. There is no typed `math:` AST in
-//!   Rust — the expression tree *is* an RDF graph — so the lowering reads it out of a
-//!   [`MathGraph`] (a parsed Turtle/`purrdf` dataset): [`lower_math_expression`].
-//! - **`lang:`** — a `lang:` [`Form`](gmeow_lang_form::Form) paired with its ONE-WAY
-//!   `lang:`→`logic:` denotation (`lang:denotationKind` / `lang:denotationTarget`, per
-//!   `slices/grounding/lang/design/LANG-MEANING.md`). A form's formal meaning bottoms out
-//!   in a `logic:` object, so lowering follows the denotation:
-//!   [`lower_lang_form`].
+//! # Locally-nameless discipline
 //!
-//! # The shared canonical vocabulary
-//!
-//! For alpha-equivalent inputs to collapse ACROSS surfaces, the operator/sort identities
-//! must be shared: `logic:` is the canonical reasoning language and `math:`/`lang:` ground
-//! INTO it, so the quantifier/connective operator IRIs and the individual-sort IRI in
-//! [`canon`] are the one identity every consumer emits. A `math:BindingExpression` whose
-//! `math:operator` is [`canon::FORALL`] and a `logic:` [`Formula::Forall`] therefore mint
-//! the SAME binder node.
-//!
-//! # Locally-nameless discipline (shared)
-//!
-//! Every consumer resolves a bound occurrence to a de-Bruijn [`Bound`](crate::physical)
-//! ref against a binder-frame environment (innermost frame last), so alpha-renaming is
-//! already quotiented away by the arena. Minting a `Bound` de-Bruijn distance / slot is
-//! overflow-checked ([`intern_bound_checked`]): a distance past `u32::MAX` or a slot past
-//! `u16::MAX` is a HARD FAIL, never a silent wrap (a wrap is a variable-capture bug).
+//! A bound occurrence resolves to a de-Bruijn `Bound` ref against a binder-frame
+//! environment (innermost frame last), so alpha-renaming is already quotiented away by the
+//! arena. Minting a `Bound` de-Bruijn distance / slot is overflow-checked
+//! ([`intern_bound_checked`]): a distance past `u32::MAX` or a slot past `u16::MAX` is a
+//! HARD FAIL, never a silent wrap (a wrap is a variable-capture bug).
 
 #[cfg(test)]
 mod test_support;
@@ -52,47 +34,17 @@ mod json;
 use std::collections::{BTreeMap, BTreeSet};
 
 use gmeow_errors::{Diag, Result};
-use gmeow_logic_compile::ir::{Formula, Term};
 use purrdf::TermValue;
 
 use crate::physical::id::NodeId;
 use gmeow_term_arena::engine::TermDag;
 
-/// The shared canonical operator / sort IRIs every consumer's lowering emits, so that
-/// alpha-equivalent inputs authored in `logic:`, `math:`, or `lang:` intern to one node.
-///
-/// `logic:` is the canonical reasoning layer; `math:` and `lang:` ground into it, so these
-/// IRIs are the single operator identity all three share (a `math:BindingExpression` whose
-/// `math:operator` is [`FORALL`](canon::FORALL) denotes the same binder a `logic:`
-/// `∀` does).
+/// The shared canonical sort IRI the `math:` lowering emits.
 pub(crate) mod canon {
-    /// The universal-quantifier binder operator.
-    pub(crate) const FORALL: &str = "https://blackcatinformatics.ca/logic/dag/op/forall";
-    /// The existential-quantifier binder operator.
-    pub(crate) const EXISTS: &str = "https://blackcatinformatics.ca/logic/dag/op/exists";
-    /// The strong-negation connective operator.
-    pub(crate) const NOT: &str = "https://blackcatinformatics.ca/logic/dag/op/not";
-    /// The conjunction connective operator (commutative + associative).
-    pub(crate) const AND: &str = "https://blackcatinformatics.ca/logic/dag/op/and";
-    /// The disjunction connective operator (commutative + associative).
-    pub(crate) const OR: &str = "https://blackcatinformatics.ca/logic/dag/op/or";
-    /// The material-implication connective operator (ordered).
-    pub(crate) const IMPLIES: &str = "https://blackcatinformatics.ca/logic/dag/op/implies";
-    /// The biconditional connective operator (commutative).
-    pub(crate) const IFF: &str = "https://blackcatinformatics.ca/logic/dag/op/iff";
     /// The untyped individual sort — the default sort of a bound variable that carries no
     /// declared type/domain.
     pub(crate) const SORT_INDIVIDUAL: &str =
         "https://blackcatinformatics.ca/logic/dag/sort/individual";
-    /// The proof constructor operator for a rule-application proof node
-    /// (`by_rule(goal, rule, subproofs…)`, [`crate::physical::proof`]). A proof is itself a
-    /// first-class DAG term, so its constructor is a shared `dag/op/` operator IRI — distinct
-    /// from the `logic:assert` rule sentinel ([`crate::provenance::ASSERT_RULE_IRI`]), which
-    /// tags an asserted fact's *derivation*, not a proof node's *shape*.
-    pub(crate) const BY_RULE: &str = "https://blackcatinformatics.ca/logic/dag/op/byRule";
-    /// The proof constructor operator for an assertion (EDB-membership) proof node
-    /// (`assert(goal, reifier)`, [`crate::physical::proof`]).
-    pub(crate) const ASSERT: &str = "https://blackcatinformatics.ca/logic/dag/op/assert";
 }
 
 /// A lowering diagnostic. Every consumer routes its hard failures through the
@@ -133,225 +85,6 @@ fn resolve_debruijn(env: &[Vec<String>], name: &str) -> Option<(usize, usize)> {
         }
     }
     None
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// logic: — the Rust `ir::Formula`/`Term` IR, lowered directly.
-// ─────────────────────────────────────────────────────────────────────────────
-
-/// The free-variable policy every `logic:` lowering entry point threads down to
-/// [`lower_term_in`]: invoked ONLY when [`resolve_debruijn`] finds no enclosing binder frame
-/// for a `Term::Var` occurrence — i.e. exactly the position that used to hard-code
-/// `dag.intern_free(..)`. The default policy ([`lower_logic_formula`]/[`lower_logic_term`])
-/// reproduces that RIGID `Free`-leaf behavior byte-for-byte; a caller that instead needs an
-/// implicitly-universally-quantified variable (a `logic:ReasoningProgram` clause/query has no
-/// explicit `Forall` wrapper, so every one of its variables is free from THIS lowering's point
-/// of view) supplies a policy that mints/reuses a [`crate::physical::id::MetaId`] metavariable
-/// via [`lower_logic_formula_with`]/[`lower_logic_term_with`] instead.
-type FreeResolver<'a> = &'a mut dyn FnMut(&mut TermDag, &str) -> Result<NodeId>;
-
-/// Lower a `logic:` [`Formula`] into `dag`, returning its node id, under the DEFAULT
-/// free-variable policy: an unbound `Term::Var` interns as a RIGID [`crate::physical`]
-/// `Free` leaf (never a metavariable).
-///
-/// Reproduces exactly the equivalences [`Formula::content_key`] decides:
-/// bound-variable alpha-renaming (locally-nameless de-Bruijn), commutative
-/// flatten+order-normalization of `And`/`Or`/`Iff`, and ordered `Implies`. A
-/// [`Term::SequenceMarker`] is a HARD FAIL (the arena has no variadic-binder node, so a
-/// sequence marker cannot be coerced to a single-term occurrence).
-pub(crate) fn lower_logic_formula(dag: &mut TermDag, f: &Formula) -> Result<NodeId> {
-    let mut free = default_free_resolver;
-    lower_logic_formula_with(dag, f, &mut free)
-}
-
-/// Lower a `logic:` [`Term`] into `dag` under no enclosing binder and the DEFAULT
-/// free-variable policy (a free variable interns as a RIGID `Free` leaf; an IRI/literal is a
-/// leaf). A [`Term::SequenceMarker`] is a HARD FAIL.
-pub(crate) fn lower_logic_term(dag: &mut TermDag, t: &Term) -> Result<NodeId> {
-    let mut free = default_free_resolver;
-    lower_logic_term_with(dag, t, &mut free)
-}
-
-/// Lower a `logic:` [`Formula`] into `dag` exactly as [`lower_logic_formula`] does, except
-/// that a `Term::Var` occurrence with NO enclosing binder frame resolves through the caller's
-/// own `free` policy instead of the hard-coded rigid-`Free`-leaf default — the single
-/// production seam a `logic:ReasoningProgram` compiler (whose clauses/queries carry no
-/// explicit `Forall` and whose variables must therefore mint/reuse a metavariable, not a
-/// rigid leaf) uses. The `Bound`/de-Bruijn path is untouched: only the free-variable fallback
-/// is policy-driven.
-pub(crate) fn lower_logic_formula_with(
-    dag: &mut TermDag,
-    f: &Formula,
-    free: FreeResolver<'_>,
-) -> Result<NodeId> {
-    let mut env: Vec<Vec<String>> = Vec::new();
-    lower_formula_in(dag, f, &mut env, free)
-}
-
-/// Lower a `logic:` [`Term`] into `dag` under no enclosing binder, exactly as
-/// [`lower_logic_term`] does except that a free `Term::Var` resolves through `free` (see
-/// [`lower_logic_formula_with`]).
-pub(crate) fn lower_logic_term_with(
-    dag: &mut TermDag,
-    t: &Term,
-    free: FreeResolver<'_>,
-) -> Result<NodeId> {
-    let env: Vec<Vec<String>> = Vec::new();
-    lower_term_in(dag, t, &env, free)
-}
-
-/// The default free-variable policy: an unbound `Term::Var` interns as a RIGID `Free` leaf —
-/// byte-for-byte what `lower_term_in`'s `Term::Var` arm hard-coded before the policy seam
-/// existed.
-fn default_free_resolver(dag: &mut TermDag, name: &str) -> Result<NodeId> {
-    Ok(dag.intern_free(&TermValue::simple_literal(name.to_owned())))
-}
-
-fn lower_term_in(
-    dag: &mut TermDag,
-    term: &Term,
-    env: &[Vec<String>],
-    free: FreeResolver<'_>,
-) -> Result<NodeId> {
-    Ok(match term {
-        Term::Iri(s) => dag.intern_leaf(&TermValue::iri(s.clone())),
-        Term::Literal(literal) => dag.intern_leaf(&crate::rule_ir::literal_value(literal)),
-        Term::Var(name) => match resolve_debruijn(env, name) {
-            Some((distance, slot)) => intern_bound_checked(dag, distance, slot)?,
-            None => free(dag, name)?,
-        },
-        Term::SequenceMarker(name) => {
-            return Err(ir_err(format!(
-                "sequence marker {name:?} binds a variable-length sequence, not a single term; \
-                 the fixed-arity term DAG has no variadic-binder node, so lowering it is a hard \
-                 fail rather than a silent single-term coercion"
-            )));
-        }
-        Term::App { symbol, args } => {
-            // A compound function-term application `f(t0, .., tn)`: mirror how
-            // `Formula::Atom` lowers its relation (a reified leaf op applied to its lowered
-            // argument carriers) — the reified function-symbol IRI becomes the `App` node's
-            // `op` child, and each argument is lowered recursively through this same
-            // function, so a nested application (`cons(H, cons(1, nil))`) round-trips.
-            let op = dag.intern_leaf(&TermValue::iri(symbol.clone()));
-            let mut arg_nodes = Vec::with_capacity(args.len());
-            for a in args {
-                arg_nodes.push(lower_term_in(dag, a, env, free)?);
-            }
-            dag.intern_app(op, arg_nodes)
-        }
-    })
-}
-
-fn lower_formula_in(
-    dag: &mut TermDag,
-    f: &Formula,
-    env: &mut Vec<Vec<String>>,
-    free: FreeResolver<'_>,
-) -> Result<NodeId> {
-    Ok(match f {
-        Formula::Atom { relation, args } => {
-            let op = lower_term_in(dag, relation, env, free)?;
-            let mut arg_nodes = Vec::with_capacity(args.len());
-            for a in args {
-                arg_nodes.push(lower_term_in(dag, a, env, free)?);
-            }
-            dag.intern_app(op, arg_nodes)
-        }
-        Formula::Not(b) => {
-            let op = dag.intern_leaf(&TermValue::iri(canon::NOT));
-            let child = lower_formula_in(dag, b, env, free)?;
-            dag.intern_app(op, vec![child])
-        }
-        Formula::And(fs) => lower_commutative(dag, canon::AND, true, fs, env, free)?,
-        Formula::Or(fs) => lower_commutative(dag, canon::OR, false, fs, env, free)?,
-        Formula::Implies(a, b) => {
-            let op = dag.intern_leaf(&TermValue::iri(canon::IMPLIES));
-            let la = lower_formula_in(dag, a, env, free)?;
-            let lb = lower_formula_in(dag, b, env, free)?;
-            dag.intern_app(op, vec![la, lb])
-        }
-        Formula::Iff(a, b) => {
-            let op = dag.intern_leaf(&TermValue::iri(canon::IFF));
-            let mut pair = [
-                lower_formula_in(dag, a, env, free)?,
-                lower_formula_in(dag, b, env, free)?,
-            ];
-            // Sort by CONTENT KEY, never NodeId: a `NodeId` is an interning-order artifact
-            // (arbitrary across two separate DAGs), while `dag.key(..)` is the same
-            // structural fingerprint `ir.rs` sorts the biconditional's operand keys by, so
-            // the same commutative formula built in two separate fresh DAGs interns to the
-            // same content key regardless of interning order.
-            pair.sort_by(|&x, &y| dag.key(x).cmp(dag.key(y)));
-            dag.intern_app(op, pair.to_vec())
-        }
-        Formula::Forall { vars, body } => {
-            lower_logic_binder(dag, canon::FORALL, vars, body, env, free)?
-        }
-        Formula::Exists { vars, body } => {
-            lower_logic_binder(dag, canon::EXISTS, vars, body, env, free)?
-        }
-    })
-}
-
-/// Flatten a commutative connective's same-tag operands, mirroring `ir.rs`'s
-/// `flatten_commutative`, so `And[And[a,b],c] ≡ And[a,b,c]`.
-fn flatten_commutative<'a>(is_and: bool, fs: &'a [Formula], out: &mut Vec<&'a Formula>) {
-    for f in fs {
-        match (is_and, f) {
-            (true, Formula::And(inner)) => flatten_commutative(is_and, inner, out),
-            (false, Formula::Or(inner)) => flatten_commutative(is_and, inner, out),
-            _ => out.push(f),
-        }
-    }
-}
-
-/// Lower a flattened, order-normalized commutative connective. Sorting the interned
-/// operands by CONTENT KEY (never `NodeId`, which is only meaningful within the DAG that
-/// minted it) canonicalizes operand order exactly as `ir.rs` sorts operand keys (duplicates
-/// preserved), while the DAG `App` stays strictly positional.
-fn lower_commutative(
-    dag: &mut TermDag,
-    op_iri: &str,
-    is_and: bool,
-    fs: &[Formula],
-    env: &mut Vec<Vec<String>>,
-    free: FreeResolver<'_>,
-) -> Result<NodeId> {
-    let op = dag.intern_leaf(&TermValue::iri(op_iri));
-    let mut operands: Vec<&Formula> = Vec::new();
-    flatten_commutative(is_and, fs, &mut operands);
-    let mut nodes = Vec::with_capacity(operands.len());
-    for f in operands {
-        nodes.push(lower_formula_in(dag, f, env, free)?);
-    }
-    // Sort by CONTENT KEY, never NodeId (see the `Iff` arm's comment above): a `NodeId` is
-    // interning-order-dependent and not comparable across two separate DAGs, while
-    // `dag.key(..)` is the structural fingerprint, so this matches `ir.rs`'s own operand-key
-    // sort and is deterministic regardless of which DAG / interning order built the operands.
-    nodes.sort_by(|&x, &y| dag.key(x).cmp(dag.key(y)));
-    Ok(dag.intern_app(op, nodes))
-}
-
-/// Lower a quantifier binder. Each bound variable becomes a slot with the untyped
-/// individual sort (so the binder's arity is captured), and the body is lowered one
-/// binder-depth deeper via a pushed frame — the bound names become de-Bruijn occurrences.
-fn lower_logic_binder(
-    dag: &mut TermDag,
-    op_iri: &str,
-    vars: &[String],
-    body: &Formula,
-    env: &mut Vec<Vec<String>>,
-    free: FreeResolver<'_>,
-) -> Result<NodeId> {
-    let op = dag.intern_leaf(&TermValue::iri(op_iri));
-    let sort = dag.intern_leaf(&TermValue::iri(canon::SORT_INDIVIDUAL));
-    let sorts = vec![sort; vars.len()];
-    env.push(vars.to_vec());
-    let body_node = lower_formula_in(dag, body, env, free);
-    env.pop();
-    let body_node = body_node?;
-    Ok(dag.intern_binder(op, sorts, body_node))
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -712,16 +445,6 @@ pub(crate) struct MathGraph {
 }
 
 impl MathGraph {
-    /// Build a [`MathGraph`] from a Turtle document of the `math:` expression
-    /// vocabulary. A parse failure is NOT a conformance failure of an authored
-    /// expression — there is no graph to check — so it stays a plain [`Diag`], never a
-    /// [`MathLoweringError`].
-    pub(crate) fn from_turtle(turtle: &[u8]) -> Result<Self> {
-        let dataset = purrdf::parse_dataset(turtle, "text/turtle", None)
-            .map_err(|err| ir_err(format!("cannot parse math expression Turtle: {err}")))?;
-        Ok(Self::from_dataset(&dataset))
-    }
-
     /// Build a [`MathGraph`] over an already-parsed dataset (e.g. the native reasoned
     /// graph) — the seam [`math_expression_structural_keys`] uses, since its caller
     /// already holds a parsed [`purrdf::RdfDataset`] and re-parsing would be a
@@ -1399,71 +1122,6 @@ fn lower_math_variable(
         occurrence,
         declaration,
     })
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// lang: — a form paired with its one-way lang:→logic: denotation.
-// ─────────────────────────────────────────────────────────────────────────────
-
-/// A `lang:` denotation target, typed by its `lang:denotationKind`.
-///
-/// Formal meaning bottoms out in a `logic:` object (`LANG-MEANING.md`, the one-way
-/// `lang:`→`logic:` bridge): a declarative sentence denotes a `logic:` formula, a referring
-/// expression a `logic:` term, and a common noun / entity reference a `logic:` type / IRI.
-/// The form's meaning IS its denotation target, so lowering a form is lowering its target.
-pub(crate) enum LangDenotation {
-    /// `lang:denotesLogicFormula` — the target is a `logic:` [`Formula`].
-    LogicFormula(Formula),
-    /// `lang:denotesLogicTerm` — the target is a `logic:` [`Term`].
-    LogicTerm(Term),
-    /// `lang:denotesEntity` — the target is a GMEOW individual, by IRI.
-    Entity(String),
-    /// `lang:denotesClass` — the target is a class, by IRI.
-    Class(String),
-}
-
-/// A `lang:` [`Form`](gmeow_lang_form::Form) carrying its `lang:`→`logic:` denotation — the
-/// meaning-record pair the `lang:` lowering consumes.
-pub(crate) struct LangDenotedForm {
-    /// The denoted form (never a surface form — meaning attaches above the byte level).
-    pub(crate) form: gmeow_lang_form::Form,
-    /// Its denotation target, typed by kind.
-    pub(crate) denotation: LangDenotation,
-}
-
-/// Lower a `lang:` denoted form into `dag`, returning its node id.
-///
-/// The bridge is ONE-WAY (`lang:` → `logic:`): a form's formal meaning is its denotation
-/// target, so the lowering dispatches on the denotation kind and reuses the `logic:`
-/// lowering for a formula/term target (an alpha-equivalent `logic:`, `math:`, or `lang:`
-/// input therefore all intern to one node). A form carrying a denotation must name a
-/// non-empty sign system; a denotation on an ill-formed form is a HARD FAIL.
-pub(crate) fn lower_lang_form(dag: &mut TermDag, denoted: &LangDenotedForm) -> Result<NodeId> {
-    if denoted.form.sign_system().trim().is_empty() {
-        return Err(ir_err(
-            "a lang: form carrying a denotation must name a non-empty sign system".to_owned(),
-        ));
-    }
-    lower_lang_denotation(dag, &denoted.denotation)
-}
-
-/// Lower a `lang:` denotation target into `dag`, dispatching on its kind.
-pub(crate) fn lower_lang_denotation(
-    dag: &mut TermDag,
-    denotation: &LangDenotation,
-) -> Result<NodeId> {
-    match denotation {
-        LangDenotation::LogicFormula(f) => lower_logic_formula(dag, f),
-        LangDenotation::LogicTerm(t) => lower_logic_term(dag, t),
-        LangDenotation::Entity(iri) | LangDenotation::Class(iri) => {
-            if iri.trim().is_empty() {
-                return Err(ir_err(
-                    "lang: denotation target IRI must be non-empty".to_owned(),
-                ));
-            }
-            Ok(dag.intern_leaf(&TermValue::iri(iri.clone())))
-        }
-    }
 }
 
 #[path = "lower.tests.rs"]

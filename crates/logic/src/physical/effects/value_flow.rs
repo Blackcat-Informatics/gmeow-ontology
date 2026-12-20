@@ -1258,33 +1258,6 @@ impl AdaptiveDomain {
             Self::Sparse { values, .. } => Box::new(values.iter().copied()),
         }
     }
-
-    /// The set's nonzero bitset words in index order, whichever representation
-    /// stores it: one word per 64 dense cells, never one step per member.
-    fn nonzero_words(&self) -> Box<dyn Iterator<Item = (usize, u64)> + '_> {
-        match self {
-            Self::Dense(domain) => Box::new(
-                domain
-                    .0
-                    .iter()
-                    .copied()
-                    .enumerate()
-                    .filter(|(_, word)| *word != 0),
-            ),
-            Self::Sparse { values, .. } => {
-                let mut values = values.iter().copied().peekable();
-                Box::new(std::iter::from_fn(move || {
-                    let first = values.next()?;
-                    let index = first / 64;
-                    let mut word = 1u64 << (first % 64);
-                    while let Some(value) = values.next_if(|value| value / 64 == index) {
-                        word |= 1 << (value % 64);
-                    }
-                    Some((index, word))
-                }))
-            }
-        }
-    }
 }
 
 impl RelationSummary {
@@ -1866,25 +1839,6 @@ pub(crate) struct InterningCut {
 }
 
 impl ValueFlow {
-    pub(crate) fn new(
-        rules: &[FlowRule],
-        effects: &[ProducerEffect],
-        semantics: SemanticVocabulary,
-    ) -> Self {
-        Self::with_observations(rules, effects, semantics, &[])
-    }
-
-    /// Retain exact protected source grammar cells in the same abstract domain;
-    /// these are observations, never fake rules or asserted facts.
-    pub(crate) fn with_observations(
-        rules: &[FlowRule],
-        effects: &[ProducerEffect],
-        semantics: SemanticVocabulary,
-        observed: &[StatementPattern],
-    ) -> Self {
-        Self::with_conditioned_observations(rules, effects, semantics, observed, observed)
-    }
-
     /// Register every comparison constant, while retaining tuple supports only
     /// for the exact protected grammar cells supplied by the caller.
     pub(crate) fn with_conditioned_observations(
@@ -3871,16 +3825,6 @@ impl ValueFlow {
             cardinality_inputs: self.cardinality_inputs.clone(),
             possible_writes: self.possible_writes.clone(),
         })
-    }
-
-    /// Complete abstract reachability bounds each body variable. A finite domain
-    /// excludes Other; variables that may carry future witnesses stay unbound in
-    /// the proof. Cartesian enumeration can add matches but cannot lose a firing.
-    pub(crate) fn finite_bindings<'a>(
-        &self,
-        facts: impl Iterator<Item = &'a Fact>,
-    ) -> Vec<Option<BTreeMap<String, Vec<&TermValue>>>> {
-        self.finite_bindings_with_patterns(facts, std::iter::empty())
     }
 
     /// Bound every producer after admitting typed external output envelopes.

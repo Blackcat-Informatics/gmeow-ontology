@@ -75,10 +75,11 @@ fn marker_aliases_apply_only_to_the_read_operator_role() {
     let write = StatementPattern::atom(&typing(INSTANCE, projected).head);
     assert!(read.reads_write(&write, SemanticVocabulary::GroundedLogicV1));
     assert!(!read.reads_write(&write, SemanticVocabulary::Exact));
-    let flow = value_flow::ValueFlow::with_observations(
+    let flow = value_flow::ValueFlow::with_conditioned_observations(
         &[],
         &[],
         SemanticVocabulary::GroundedLogicV1,
+        &[read.clone(), write.clone()],
         &[read.clone(), write.clone()],
     );
     let ranged_write = flow.ranged_pattern(write.clone());
@@ -256,7 +257,7 @@ fn ranged_grammar_observation_ignores_disjoint_dynamic_data_writer() {
         vec![StatementPattern::statement(&head)],
         vec![(StatementPattern::statement(&body), ReadDependency::Positive)],
     );
-    let flow = ValueFlow::with_observations(
+    let flow = ValueFlow::with_conditioned_observations(
         &[FlowRule {
             body: vec![body.clone()],
             heads: vec![head],
@@ -268,6 +269,7 @@ fn ranged_grammar_observation_ignores_disjoint_dynamic_data_writer() {
         }],
         std::slice::from_ref(&effect),
         SemanticVocabulary::Exact,
+        &[StatementPattern::relation(Some(grammar), None)],
         &[StatementPattern::relation(Some(grammar), None)],
     );
     let input = [crate::rule_ir::Fact {
@@ -359,7 +361,13 @@ fn a_source_bound_grammar_admits_clash_commitments_but_no_other_write() {
             .collect();
         let rules: Vec<_> = producers.iter().map(|(_, flow)| flow.clone()).collect();
         let bare: Vec<_> = producers.iter().map(|(effect, _)| effect.clone()).collect();
-        let flow = ValueFlow::new(&rules, &bare, SemanticVocabulary::Exact);
+        let flow = ValueFlow::with_conditioned_observations(
+            &rules,
+            &bare,
+            SemanticVocabulary::Exact,
+            &[],
+            &[],
+        );
         scoped_definition_writer(&flow, &effects, &definition, admits_clash, &|_| false)
             .map(|(writer, _)| writer.to_owned())
     };
@@ -393,7 +401,7 @@ fn a_finite_write_of_asserted_statements_changes_no_definition() {
         vec![StatementPattern::statement(&head)],
         vec![(StatementPattern::statement(&body), ReadDependency::Positive)],
     );
-    let flow = ValueFlow::new(
+    let flow = ValueFlow::with_conditioned_observations(
         &[FlowRule {
             body: vec![body.clone()],
             heads: vec![head],
@@ -405,6 +413,8 @@ fn a_finite_write_of_asserted_statements_changes_no_definition() {
         }],
         std::slice::from_ref(&effect),
         SemanticVocabulary::Exact,
+        &[],
+        &[],
     );
     let input = [crate::rule_ir::Fact {
         subject: TermValue::iri("urn:a"),

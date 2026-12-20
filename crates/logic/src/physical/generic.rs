@@ -516,32 +516,6 @@ fn ground_head(head: &GenericAtom, sol: &Binding) -> gmeow_errors::Result<Vec<Te
 
 // ── Materialization entry point ────────────────────────────────────────────────
 
-/// Materialize the least model of `rules` over the generic n-ary EDB `facts`,
-/// returning the same [`TypedChaseResult`] shape [`crate::oracle::NativeForwardOracle`]
-/// coerces back — each row is `TypedRow { predicate: relation_name, args: row }`
-/// (so `triple` rows stay arity-4 and `list_member` rows arity-3, exactly what
-/// [`crate::reason::rl::rl_closure`] expects).
-///
-/// The output includes BOTH the echoed EDB rows (`is_edb = true`, `rule_name =
-/// None`) and every derived row (`is_edb = false`, `rule_name = Some(rule_iri)`) —
-/// including asserted EDB rows, which `rl_closure` relies on (asserted ∪ derived). Each derived
-/// row carries its matched body rows as antecedents (the production provenance the
-/// materialize consumer mints reifiers from — full-arity, so a non-ternary premise
-/// hard-fails rather than fabricating a reifier); parity still compares FACTS, not
-/// provenance. Rows are sorted canonically by `(relation, row-surface)` for a
-/// byte-stable result.
-pub(crate) fn materialize_generic(
-    facts: &TypedFactSet,
-    rules: &[GenericRule],
-) -> gmeow_errors::Result<TypedChaseResult> {
-    // The forward (`NativeForwardOracle`) caller is UNBUDGETED: `None` step budget ⇒ the
-    // governor never trips ⇒ the returned status is always `Ok` and the fact set is
-    // byte-identical to the pre-budget engine.  This is the thin wrapper; the backward
-    // n-ary leg calls [`materialize_generic_budgeted`] directly to honor a `max_steps`.
-    let (result, _status) = materialize_generic_budgeted(facts, rules, None)?;
-    Ok(result)
-}
-
 /// Materialize the least model of `rules` over `facts` under an optional step budget,
 /// returning the [`TypedChaseResult`] plus the [`BudgetStatus`] at the point evaluation
 /// stopped.

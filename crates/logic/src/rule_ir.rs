@@ -34,14 +34,6 @@
 //! parse order, facts iterate in insertion order, and a head whose key already
 //! exists is dropped (first-wins).  Provenance for each derived fact is the FIRST
 //! firing's `(rule_iri, source_reifiers)`.
-//!
-//! # Internal execution surface
-//!
-//! Production materializers consume typed [`EvalRule`] values and emit
-//! [`DerivedRow`] values. A few lower-level constructors and comparison helpers
-//! remain intentionally available only to scratch-parity tests, so this module
-//! keeps a crate-internal `dead_code` allowance rather than exporting them.
-#![allow(dead_code)]
 
 mod json;
 

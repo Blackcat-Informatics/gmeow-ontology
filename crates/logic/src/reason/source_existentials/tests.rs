@@ -482,27 +482,6 @@ fn dl_source_execution_keeps_literal_results_and_one_governor_budget() {
 }
 
 #[test]
-fn source_governor_backstop_restores_caller_limit_on_error_and_refusal() {
-    let mut governor = StepGovernor::new(Some(5));
-    let error: Result<(), &str> = governor.with_backstop(1, |governor| {
-        governor.charge();
-        assert!(governor.spent());
-        Err("synthetic refusal")
-    });
-    assert!(error.is_err());
-    assert_eq!(governor.consumed, 1);
-    assert_eq!(governor.remaining(), Some(4));
-    let refusal = governor.with_backstop(0, |governor| {
-        assert!(governor.spent());
-        NativeOutcome::<()>::Unsupported(
-            crate::physical::UnsupportedKind::NonTerminatingExistential,
-        )
-    });
-    assert!(matches!(refusal, NativeOutcome::Unsupported(_)));
-    assert_eq!(governor.remaining(), Some(4));
-}
-
-#[test]
 fn annotation_owned_definitions_execute_once_with_original_source_evidence() {
     let rows = usual(Some(A));
     let mut builder = RdfDatasetBuilder::new();

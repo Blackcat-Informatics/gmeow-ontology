@@ -74,10 +74,12 @@ fn column_fixed_point_covers_every_concrete_positive_derivation() {
         ),
     ];
     let effects: Vec<_> = rules.iter().map(ProducerEffect::rule).collect();
-    let analysis = ValueFlow::new(
+    let analysis = ValueFlow::with_conditioned_observations(
         &rules.iter().map(flow).collect::<Vec<_>>(),
         &effects,
         SemanticVocabulary::Exact,
+        &[],
+        &[],
     );
     let candidates: Vec<_> = [
         ("urn:a", "urn:b"),
@@ -163,10 +165,12 @@ fn seeded_refinement_reuses_unseeded_fixed_point_without_changing_result() {
             object: TermValue::iri("urn:c"),
         },
     ];
-    let analysis = ValueFlow::new(
+    let analysis = ValueFlow::with_conditioned_observations(
         &[flow(&rule)],
         std::slice::from_ref(&effect),
         SemanticVocabulary::Exact,
+        &[],
+        &[],
     )
     .with_source_constants(facts.iter(), 128)
     .expect("the cap admits the facts");
@@ -220,10 +224,11 @@ fn domain_subject_seeds_keep_exact_class_support_across_wide_metadata() {
         })
         .collect();
     observed.extend(outputs.iter().cloned());
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &rules[index..=index],
         &effects[index..=index],
         SemanticVocabulary::GroundedLogicV1,
+        &observed,
         &observed,
     );
     let mut state = analysis.summarize(facts.iter());
@@ -291,10 +296,12 @@ fn complete_input_summary_is_order_independent_and_keeps_native_constant_facets(
         })
         .collect();
     let effects: Vec<_> = rules.iter().map(ProducerEffect::rule).collect();
-    let analysis = ValueFlow::new(
+    let analysis = ValueFlow::with_conditioned_observations(
         &rules.iter().map(flow).collect::<Vec<_>>(),
         &effects,
         SemanticVocabulary::Exact,
+        &[],
+        &[],
     );
     let facts: Vec<_> = values
         .iter()
@@ -487,10 +494,11 @@ fn parallel_head_refinement_matches_the_serial_recursive_fixed_point() {
         }
     }
     observations.push(StatementPattern::subject(TermValue::iri("urn:hub")));
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &[flow(&rule)],
         std::slice::from_ref(&effect),
         SemanticVocabulary::Exact,
+        &observations,
         &observations,
     );
     let input = analysis.summarize(facts.iter());
@@ -521,10 +529,11 @@ fn symmetric_nonrecursive_head_mirrors_exact_value_supports() {
         .into_iter()
         .map(|value| StatementPattern::subject(TermValue::iri(value)))
         .collect();
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &[flow(&rule)],
         std::slice::from_ref(&effect),
         SemanticVocabulary::Exact,
+        &observations,
         &observations,
     );
     assert!(analysis.has_symmetric_value_sides(&analysis.rules[0], &analysis.rules[0].heads[0]));
@@ -569,7 +578,13 @@ fn asymmetric_head_is_not_mirrored() {
         ],
     );
     let effect = ProducerEffect::rule(&rule);
-    let analysis = ValueFlow::new(&[flow(&rule)], &[effect], SemanticVocabulary::Exact);
+    let analysis = ValueFlow::with_conditioned_observations(
+        &[flow(&rule)],
+        &[effect],
+        SemanticVocabulary::Exact,
+        &[],
+        &[],
+    );
     assert!(!analysis.has_symmetric_value_sides(&analysis.rules[0], &analysis.rules[0].heads[0]));
 }
 
@@ -589,7 +604,13 @@ fn asymmetric_cardinality_guard_is_not_mirrored() {
         term: EvalTerm::var("?left"),
         count: 1,
     });
-    let analysis = ValueFlow::new(&[flow], &[effect], SemanticVocabulary::Exact);
+    let analysis = ValueFlow::with_conditioned_observations(
+        &[flow],
+        &[effect],
+        SemanticVocabulary::Exact,
+        &[],
+        &[],
+    );
 
     assert!(!analysis.has_symmetric_value_sides(&analysis.rules[0], &analysis.rules[0].heads[0]));
 }
@@ -625,7 +646,13 @@ fn dynamic_predicate_symmetric_head_is_mirrored() {
         vec![StatementPattern::relation(Some("urn:same"), None)],
         Vec::new(),
     );
-    let analysis = ValueFlow::new(&[rule], &[effect], SemanticVocabulary::Exact);
+    let analysis = ValueFlow::with_conditioned_observations(
+        &[rule],
+        &[effect],
+        SemanticVocabulary::Exact,
+        &[],
+        &[],
+    );
     assert!(analysis.has_symmetric_value_sides(&analysis.rules[0], &analysis.rules[0].heads[0]));
 }
 
@@ -708,10 +735,11 @@ fn cardinality_guard_narrows_source_rows_without_collapsing_lexical_forms() {
             object: TermValue::iri("urn:b"),
         },
     ];
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &[rule],
         std::slice::from_ref(&effect),
         SemanticVocabulary::Exact,
+        &observations,
         &observations,
     )
     .with_source_operators(facts.iter());
@@ -833,7 +861,13 @@ fn schema_flow() -> (Vec<FlowRule>, Vec<ProducerEffect>) {
 #[test]
 fn maximum_one_equality_uses_symmetric_value_refinement() {
     let (rules, effects) = schema_flow();
-    let analysis = ValueFlow::new(&rules, &effects, SemanticVocabulary::GroundedLogicV1);
+    let analysis = ValueFlow::with_conditioned_observations(
+        &rules,
+        &effects,
+        SemanticVocabulary::GroundedLogicV1,
+        &[],
+        &[],
+    );
     let maximum_rules: Vec<_> = analysis
         .rules
         .iter()
@@ -859,10 +893,11 @@ fn generated_source() -> BTreeMap<String, Vec<Fact>> {
 #[test]
 fn unrelated_subproperty_target_cannot_mutate_protected_source_grammar() {
     let (rule, effect) = subproperty_flow();
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &[rule],
         std::slice::from_ref(&effect),
         SemanticVocabulary::GroundedLogicV1,
+        &[StatementPattern::relation(Some(PROTECTED_BODY), None)],
         &[StatementPattern::relation(Some(PROTECTED_BODY), None)],
     );
     let facts = [
@@ -915,10 +950,11 @@ fn unreachable_subproperty_target_cannot_mutate_protected_source_grammar() {
             object: TermValue::iri("urn:object"),
         },
     ];
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &[rule],
         std::slice::from_ref(&effect),
         SemanticVocabulary::GroundedLogicV1,
+        &[StatementPattern::relation(Some(PROTECTED_BODY), None)],
         &[StatementPattern::relation(Some(PROTECTED_BODY), None)],
     )
     .with_source_operators(facts.iter());
@@ -960,10 +996,11 @@ fn predicate_identity_alone_does_not_request_tuple_conditioning() {
             object: TermValue::iri("urn:object"),
         },
     ];
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &[rule],
         std::slice::from_ref(&effect),
         SemanticVocabulary::GroundedLogicV1,
+        &[StatementPattern::relation(Some(PROTECTED_BODY), None)],
         &[StatementPattern::relation(Some(PROTECTED_BODY), None)],
     )
     .with_source_operators(facts.iter());
@@ -999,10 +1036,11 @@ fn large_operator_universe_keeps_unreachable_protected_target_excluded() {
         predicate: "urn:property:0".to_owned(),
         object: TermValue::iri("urn:object"),
     });
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &[rule],
         std::slice::from_ref(&effect),
         SemanticVocabulary::GroundedLogicV1,
+        &[StatementPattern::relation(Some(PROTECTED_BODY), None)],
         &[StatementPattern::relation(Some(PROTECTED_BODY), None)],
     )
     .with_source_operators(facts.iter());
@@ -1048,10 +1086,14 @@ fn dynamic_predicate_join_keeps_matching_rectangle_and_ignores_unrelated_relatio
         EvalTerm::named("urn:property:0"),
         EvalTerm::named("urn:object:0"),
     ]);
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &[rule],
         std::slice::from_ref(&effect),
         SemanticVocabulary::GroundedLogicV1,
+        &[
+            StatementPattern::relation(Some(PROTECTED_BODY), None),
+            output.clone(),
+        ],
         &[
             StatementPattern::relation(Some(PROTECTED_BODY), None),
             output.clone(),
@@ -1085,10 +1127,11 @@ fn reachable_subproperty_target_still_refuses_protected_source_grammar_mutation(
             object: TermValue::iri("urn:object"),
         },
     ];
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &[rule],
         std::slice::from_ref(&effect),
         SemanticVocabulary::GroundedLogicV1,
+        &[StatementPattern::relation(Some(PROTECTED_BODY), None)],
         &[StatementPattern::relation(Some(PROTECTED_BODY), None)],
     )
     .with_source_operators(facts.iter());
@@ -1142,10 +1185,11 @@ fn unrelated_transitive_marker_cannot_mutate_protected_source_grammar() {
             object: TermValue::iri("urn:tail"),
         },
     ];
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &rules,
         &effects,
         SemanticVocabulary::GroundedLogicV1,
+        &[StatementPattern::relation(Some(PROTECTED_BODY), None)],
         &[StatementPattern::relation(Some(PROTECTED_BODY), None)],
     )
     .with_source_operators(facts.iter());
@@ -1180,10 +1224,11 @@ fn contextual_result_envelopes_do_not_invent_protected_schema_predicates() {
             object: TermValue::iri("urn:object"),
         },
     ];
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &rules,
         &effects,
         SemanticVocabulary::GroundedLogicV1,
+        &[StatementPattern::relation(Some(PROTECTED_BODY), None)],
         &[StatementPattern::relation(Some(PROTECTED_BODY), None)],
     )
     .with_additional_observations(outputs.iter())
@@ -1267,10 +1312,11 @@ fn native_witness_head_retains_one_exact_rectangle() {
         StatementPattern::subject(TermValue::iri("urn:subject")),
         StatementPattern::subject(TermValue::iri("urn:excluded")),
     ]);
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &[rule],
         std::slice::from_ref(&effect),
         SemanticVocabulary::Exact,
+        &observations,
         &observations,
     );
     let facts = [Fact {
@@ -1548,10 +1594,11 @@ fn unmodeled_generated_outputs_are_not_assigned_native_witness_domains() {
         EvalTerm::named(GENERATED_FIRST),
         EvalTerm::var("?value"),
     ]);
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &[flow(&rule)],
         std::slice::from_ref(&effect),
         SemanticVocabulary::GroundedLogicV1,
+        std::slice::from_ref(&protected),
         std::slice::from_ref(&protected),
     );
     let facts = generated_source();
@@ -1603,19 +1650,20 @@ fn source_constant_enrichment_preserves_unbounded_native_generation_and_known_al
             object: TermValue::iri(PROTECTED_BODY),
         });
     }
-    let analysis = ValueFlow::new(&[flow], &[effect], SemanticVocabulary::GroundedLogicV1)
-        .with_source_constants(facts.values().flatten(), 128)
-        .expect("the cap admits the facts");
+    let analysis = ValueFlow::with_conditioned_observations(
+        &[flow],
+        &[effect],
+        SemanticVocabulary::GroundedLogicV1,
+        &[],
+        &[],
+    )
+    .with_source_constants(facts.values().flatten(), 128)
+    .expect("the cap admits the facts");
     let domain = analysis.universe.native_witness_domain();
     for value in actual_generated_values() {
         assert!(domain.contains(analysis.universe.value(&value)));
     }
     assert!(!domain.contains(analysis.universe.iri(PROTECTED_BODY)));
-    let bounds = analysis.finite_bindings(facts.values().flatten());
-    assert!(
-        !bounds[0].as_ref().unwrap().contains_key("?fresh"),
-        "the new range must not turn an unbounded witness family into finite constants"
-    );
 }
 
 /// A head support as plain sorted indices, whichever representation holds it.
@@ -1667,10 +1715,11 @@ fn value_classes_transpose_each_member_onto_its_exact_representative_support() {
         facts.push(fact(&node(index), "urn:left", hub));
         observations.push(StatementPattern::subject(TermValue::iri(node(index))));
     }
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &[flow(&rule)],
         std::slice::from_ref(&effect),
         SemanticVocabulary::Exact,
+        &observations,
         &observations,
     );
     let state = analysis.summarize(facts.iter());
@@ -1761,10 +1810,11 @@ fn value_classes_separate_values_named_only_by_a_one_sided_published_support() {
         });
         observations.push(StatementPattern::subject(TermValue::iri(node(index))));
     }
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &[flow(&rule)],
         std::slice::from_ref(&effect),
         SemanticVocabulary::Exact,
+        &observations,
         &observations,
     );
     let size = analysis.universe.size();
@@ -1952,10 +2002,11 @@ fn published_member_support_is_the_representative_support_transposed() {
     let observations: Vec<_> = (0..8)
         .map(|index| StatementPattern::subject(TermValue::iri(format!("urn:node:{index}"))))
         .collect();
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &[flow(&rule)],
         std::slice::from_ref(&effect),
         SemanticVocabulary::Exact,
+        &observations,
         &observations,
     );
     let size = analysis.universe.size();
@@ -2042,15 +2093,13 @@ fn support_content_identifies_equal_sets_across_representations() {
     assert_eq!(hash(&dense), hash(&sparse));
     assert!(SupportContent(&dense) != SupportContent(&other));
     assert!(SupportContent(&sparse) != SupportContent(&other));
-    let words: Vec<_> = sparse.nonzero_words().collect();
-    assert_eq!(words, dense.nonzero_words().collect::<Vec<_>>());
-    assert_eq!(words.len(), 4, "members share words 0, 1, 2 and 4");
 }
 
 #[test]
 fn footprint_counts_shared_and_equivalent_support_contents_once() {
     let size = 65_536;
-    let analysis = ValueFlow::new(&[], &[], SemanticVocabulary::Exact);
+    let analysis =
+        ValueFlow::with_conditioned_observations(&[], &[], SemanticVocabulary::Exact, &[], &[]);
     let mut summary = analysis.summarize(std::iter::empty());
     let shared = Row::new(AdaptiveDomain::Dense(Domain::all(size)));
     let mut relation = RelationSummary::empty(size);
@@ -2157,10 +2206,11 @@ fn class_partitioned_closure_equals_the_per_candidate_closure() {
                 facts.push(fact(class(index), "urn:sub", class(index + 1)));
             }
         }
-        let analysis = ValueFlow::with_observations(
+        let analysis = ValueFlow::with_conditioned_observations(
             &flows,
             &effects,
             SemanticVocabulary::Exact,
+            &observations,
             &observations,
         );
         let input = analysis.summarize(facts.iter());
@@ -2203,10 +2253,11 @@ fn interned_support_rows_share_equal_content_and_grow_without_aliasing() {
     let observations: Vec<_> = (0..6)
         .map(|index| StatementPattern::subject(TermValue::iri(format!("urn:node:{index}"))))
         .collect();
-    let analysis = ValueFlow::with_observations(
+    let analysis = ValueFlow::with_conditioned_observations(
         &[flow(&rule)],
         std::slice::from_ref(&effect),
         SemanticVocabulary::Exact,
+        &observations,
         &observations,
     );
     let size = analysis.universe.size();

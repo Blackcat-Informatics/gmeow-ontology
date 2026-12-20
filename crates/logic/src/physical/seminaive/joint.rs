@@ -273,12 +273,6 @@ impl JointProgram {
         self
     }
 
-    pub(crate) fn has_property_rules(&self) -> bool {
-        self.strata
-            .iter()
-            .any(|stratum| !stratum.properties.is_empty())
-    }
-
     /// Execute with one governor across sorted worlds; retain witness recipes and
     /// intersect the per-world completion frontiers. Unrun worlds retain their EDB.
     pub(crate) fn materialize(
@@ -299,34 +293,6 @@ impl JointProgram {
                     world.as_str(),
                     std::borrow::Cow::Owned(world_edb_facts(input, world)?),
                 ))
-            }),
-            max_steps,
-        )
-    }
-
-    /// Borrow native world partitions directly; no intermediate WorldStore or
-    /// re-interned typed-fact carrier is needed by the reasoning driver.
-    pub(crate) fn materialize_facts(
-        &self,
-        input: &std::collections::BTreeMap<String, Vec<Fact>>,
-        max_steps: Option<u64>,
-    ) -> gmeow_errors::Result<NativeOutcome<JointMaterialization>> {
-        if self.source_contract.is_some() {
-            return Err(seminaive_err(
-                "a source-bound program requires its authenticated JointInput",
-            ));
-        }
-        self.materialize_native_input(input, max_steps)
-    }
-
-    fn materialize_native_input(
-        &self,
-        input: &std::collections::BTreeMap<String, Vec<Fact>>,
-        max_steps: Option<u64>,
-    ) -> gmeow_errors::Result<NativeOutcome<JointMaterialization>> {
-        self.materialize_worlds(
-            input.iter().map(|(world, facts)| {
-                Ok((world.as_str(), std::borrow::Cow::Borrowed(facts.as_slice())))
             }),
             max_steps,
         )

@@ -4,7 +4,6 @@
 use super::*;
 use crate::provenance::ASSERT_RULE_IRI;
 use crate::rule_ir::{EvalAtom, EvalTerm};
-use crate::store::WorldStore;
 use purrdf::TermValue;
 
 const SM: &str = "https://example.org/profiles/stable-model/";
@@ -32,17 +31,6 @@ fn sm_rules() -> Vec<EvalRule> {
     ]
 }
 
-fn sm_store() -> WorldStore {
-    let store = WorldStore::new().unwrap();
-    store.insert_quad(
-        &format!("{SM}world-choice"),
-        &format!("{SM}x"),
-        &format!("{SM}candidate"),
-        &format!("{SM}x"),
-    );
-    store
-}
-
 fn sm_fact(name: &str) -> Fact {
     Fact {
         subject: TermValue::iri(format!("{SM}{name}")),
@@ -51,24 +39,10 @@ fn sm_fact(name: &str) -> Fact {
     }
 }
 
-fn row_key(row: &DerivedRow) -> (String, String, String, String, String) {
-    (
-        row.graph.clone(),
-        crate::provenance::term_display(&row.subject),
-        row.predicate.clone(),
-        crate::provenance::term_display(&row.object),
-        row.rule_iri.clone(),
-    )
-}
-
 #[test]
 fn exactly_two_stable_models() {
     let rules = sm_rules();
-    let store = sm_store();
-    let per_world = stable_models(&store, &rules).expect("stable_models");
-    assert_eq!(per_world.len(), 1, "one world");
-    let (world, models) = &per_world[0];
-    assert_eq!(world, &format!("{SM}world-choice"));
+    let models = stable_models_for_slice(&[sm_fact("x")], &rules).expect("stable models");
     assert_eq!(models.len(), 2, "exactly two stable models: {models:#?}");
 
     // Model 1 = {candidate, inSet}; Model 2 = {candidate, outSet} (canonical
@@ -105,8 +79,10 @@ fn exactly_two_stable_models() {
 #[test]
 fn cautious_emits_only_asserted_candidate() {
     let rules = sm_rules();
-    let store = sm_store();
-    let rows = cautious_materialize(&store, &rules).expect("cautious");
+    let world = format!("{SM}world-choice");
+    let session = IncrementalStableModelSession::new("contract", &world, [sm_fact("x")], &rules)
+        .expect("stable-model session");
+    let rows = session.rows();
 
     // Cautious intersection is empty → only the asserted candidate(x,x) quad.
     assert_eq!(rows.len(), 1, "exactly one (asserted) row: {rows:#?}");
@@ -126,63 +102,4 @@ fn cautious_emits_only_asserted_candidate() {
         !rows.iter().any(|r| r.rule_iri != ASSERT_RULE_IRI),
         "no derived rows in the cautious materialization"
     );
-}
-
-#[test]
-fn incremental_grounding_reruns_stable_solver_only_for_changed_slice() {
-    let world = format!("{SM}world-choice");
-    let rules = sm_rules();
-    let mut session =
-        IncrementalStableModelSession::new("contract", &world, [sm_fact("x")], &rules)
-            .expect("initial incremental stable-model session");
-    let direct = cautious_materialize(&sm_store(), &rules).expect("direct cautious solve");
-    assert_eq!(
-        session.rows().iter().map(row_key).collect::<Vec<_>>(),
-        direct.iter().map(row_key).collect::<Vec<_>>(),
-        "ground-program solve preserves direct cautious rows"
-    );
-
-    let initial_rows = session.rows.clone();
-    let cancelled = session
-        .apply([
-            SignedFact {
-                fact: sm_fact("y"),
-                weight: 1,
-            },
-            SignedFact {
-                fact: sm_fact("y"),
-                weight: -1,
-            },
-        ])
-        .expect("cancelled stable-model shot");
-    assert!(!cancelled.grounding.slice_changed);
-    assert!(!cancelled.solve.solver_reran());
-    assert!(Arc::ptr_eq(&initial_rows, &cancelled.rows));
-    assert!(Arc::ptr_eq(&cancelled.rows, &session.rows));
-
-    let changed = session
-        .apply([SignedFact {
-            fact: sm_fact("y"),
-            weight: 1,
-        }])
-        .expect("changed stable-model shot");
-    assert!(changed.grounding.slice_changed);
-    assert!(changed.solve.solver_reran());
-    assert!(!Arc::ptr_eq(&cancelled.rows, &changed.rows));
-    assert_eq!(
-        changed.solve.solver.as_str(),
-        "stable-model cautious enumeration"
-    );
-    assert_eq!(
-        changed
-            .rows
-            .iter()
-            .filter(|row| row.rule_iri == ASSERT_RULE_IRI)
-            .count(),
-        2,
-        "both candidates are asserted while the choice atoms remain non-cautious"
-    );
-    session
-        .check_grounding_scratch_parity()
-        .expect("changed stable-model grounding matches scratch");
 }
