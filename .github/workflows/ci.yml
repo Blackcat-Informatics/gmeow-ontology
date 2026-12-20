@@ -470,6 +470,11 @@ jobs:
           SYNC_TIMINGS_JSON: dist/sync/check-timings.json
         run: make check-sync GMEOW_DEV=./dist/bin/gmeow-dev SYNC_MODE=check
 
+      # Grades the reads the cold materialization recorded; it reads the run record
+      # and the sync manifest that run wrote, and runs no pipeline pass.
+      - name: Pipeline run grade
+        run: make pipeline-run-grade GMEOW_DEV=./dist/bin/gmeow-dev
+
       - name: GTS frame/profile gate
         run: make gts-frame-profile-gate GMEOW_DEV=./dist/bin/gmeow-dev
 
