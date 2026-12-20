@@ -163,6 +163,8 @@ pub fn reason_over_dataset(
     // Issue canonical labels directly over the native RDF 1.2 carrier. The
     // shared issuer determines Skolem identity without a text document and a
     // second parse/freeze; every statement-layer row remains in its own table.
+    // The canonical copy is built from `edb`, so the asserted dataset stays resident
+    // until that copy exists; it is released immediately after.
     let input_quads = edb.quad_count();
     let input_terms = edb.term_count();
     let canon = measure_stage_phase("stage-reason", "canonicalize-edb", || {
