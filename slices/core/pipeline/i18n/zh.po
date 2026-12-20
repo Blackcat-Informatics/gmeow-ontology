@@ -574,8 +574,8 @@ msgid "dataflow: compile-logic → export-pydantic"
 msgstr "数据流：compile-logic → export-pydantic"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-compile-logic|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-pydantic: export-pydantic reads the artifact 'generated/shapes/procedural-constraints.ttl', the artifact 'generated/shapes/validation-shapes.ttl' of the producer's product."
-msgstr "从 gmeow:stage-compile-logic 到 gmeow:stage-export-pydantic 的数据流边：export-pydantic 读取生产者产品中的产物“generated/shapes/procedural-constraints.ttl”、产物“generated/shapes/validation-shapes.ttl”。"
+msgid "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-pydantic carries the fresh OWL 2 DL projection and the procedural-constraints and validation-shapes artifacts for schema compilation."
+msgstr "从 gmeow:stage-compile-logic 到 gmeow:stage-export-pydantic 的数据流边携带最新的 OWL 2 DL 投影，以及用于模式编译的 procedural-constraints 与 validation-shapes 产物。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-constraint-catalog|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: constraint-catalog → export-pydantic"
@@ -638,8 +638,8 @@ msgid "dataflow: compile-logic → export-schemas"
 msgstr "数据流：compile-logic → export-schemas"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-schemas-compile-logic|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-schemas: export-schemas reads the artifact 'generated/shapes/procedural-constraints.ttl', the artifact 'generated/shapes/validation-shapes.ttl' of the producer's product."
-msgstr "从 gmeow:stage-compile-logic 到 gmeow:stage-export-schemas 的数据流边：export-schemas 读取生产者产品中的产物“generated/shapes/procedural-constraints.ttl”、产物“generated/shapes/validation-shapes.ttl”。"
+msgid "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-schemas carries the fresh OWL 2 DL projection and the procedural-constraints and validation-shapes artifacts for schema compilation."
+msgstr "从 gmeow:stage-compile-logic 到 gmeow:stage-export-schemas 的数据流边携带最新的 OWL 2 DL 投影，以及用于模式编译的 procedural-constraints 与 validation-shapes 产物。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-schemas-export-constraint-shapes|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: export-constraint-shapes → export-schemas"
@@ -2658,8 +2658,8 @@ msgid "The typed dataflow edge from gmeow:stage-compile-logic to gmeow:stage-val
 msgstr "从 gmeow:stage-compile-logic 到 gmeow:stage-validate 的有类型数据流边：验证器读取 compile-logic 产物中已投影的验证形状字节制品（全新的 generated/shapes 联合成员），以完整的逻辑、关系核心和对应关系载体图集为键——这些投影所依赖的程序级摘要。这种收窄使验证器的 graph/diagnostics 附加相对其输入仍是真正的差异，而验证依然涵盖元层级的对应关系程序。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-json-schema-compile-logic|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The typed dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-json-schema: the JSON Schema exporter reads the compile-logic product's projected validation-shape byte artifacts (the fresh generated/shapes union members), keyed by the complete logic, relational-core, and correspondence carrier graph set — the program-level digest those projections are functions of. The narrowing keeps the exporter's graph/diagnostics attachment a genuine delta over its inputs while source projections retain the complete compiled program identity."
-msgstr "从 gmeow:stage-compile-logic 到 gmeow:stage-export-json-schema 的有类型数据流边：JSON Schema 导出器读取 compile-logic 产物中已投影的验证形状字节制品（全新的 generated/shapes 联合成员），以完整的逻辑、关系核心和对应关系载体图集为键——这些投影所依赖的程序级摘要。这种收窄使导出器的 graph/diagnostics 附加相对其输入仍是真正的差异，而源投影保留完整的已编译程序标识。"
+msgid "The typed dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-json-schema carries the fresh OWL 2 DL projection and validation-shape artifacts for schema compilation. The edge also declares the logic, relational-core, and correspondence carrier graphs that determine the compiled program's identity."
+msgstr "从 gmeow:stage-compile-logic 到 gmeow:stage-export-json-schema 的类型化数据流边携带最新的 OWL 2 DL 投影和用于模式编译的验证形状产物。该边还声明了决定编译程序身份的逻辑、关系核心与对应关系载体图。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-validate-reason|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The typed dataflow edge from gmeow:stage-reason to gmeow:stage-validate: the validator reads the reason product's graph/reasoning named graph so the abductive (constructive-advice) wing sees the reasoned graph — entailed types and relata, not only asserted ones — by unioning the derived closure with the authored source graph. Narrowed to graph/reasoning, whose reified derived axioms are a faithful cache key for the folded closure and keep the validator's graph/diagnostics attachment a genuine delta."
