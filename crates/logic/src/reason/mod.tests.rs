@@ -2616,6 +2616,30 @@ fn native_run_is_atomic_when_any_modal_frame_is_malformed() {
     );
 }
 
+/// A malformed modal frame is refused in admission, before the step budget is applied,
+/// so an exhausted allowance cannot let the frame pass unrefused.
+#[test]
+fn exhausted_allowance_still_refuses_a_malformed_modal_frame() {
+    let edb = dataset(modal_fixture_quads(
+        "https://example.org/malformed-exhausted-modal",
+        false,
+    ));
+    let input = prepare_reasoning_input(&edb).unwrap();
+    let err = reason_all_budgeted(
+        input,
+        &crate::reason::SelectedDomains::new([]).unwrap(),
+        &Budget {
+            max_answers: None,
+            max_steps: Some(0),
+        },
+    )
+    .unwrap_err();
+    assert!(
+        err.message().contains(crate::modal::ATOM_PREDICATE),
+        "got: {err}"
+    );
+}
+
 #[test]
 fn reason_program_routes_modal_evaluation_through_the_native_closure() {
     // `reason_program` (the program-carrying path the slicetest competency-question
