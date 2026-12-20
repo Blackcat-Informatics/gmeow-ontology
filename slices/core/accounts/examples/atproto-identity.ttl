@@ -1,0 +1,163 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Worked example: an AT Protocol account over time, with synthetic identities.
+# The account is identified by its DID. Its handle, hosting endpoint, repository
+# signing key and controlling agents each change on their own timeline, so each
+# is a separate time-scoped claim: a reifier that carries gmeow:validFrom and
+# gmeow:validUntil. A resolver's reciprocal handle check is a gmeow:HandleResolution
+# observation that keeps the resolver, the fetched document revision, the
+# observation time and the outcome.
+#
+# Cases in this file:
+#   handle transfer           alice.example.test moves from ex:acctA to ex:acctB.
+#   DID-preserving migration  ex:acctA moves from ex:pdsOne to ex:pdsTwo; same DID, same account.
+#   rotation                  ex:acctA replaces ex:keyA1 with ex:keyA2.
+#   stale key (counterexample) ex:repoStaleState is signed with ex:keyA1 after its binding ended.
+#   one-sided resolution      ex:checkB1 and ex:checkA2 each confirm one direction only.
+#   unreachable resolver      ex:checkB3 observed nothing and says so.
+# A verified repository signature supports a statement about the signed bytes only. It
+# does not show that an individual authored or endorsed the signed text.
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://example.org/atproto-identity/> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# --- Agents. A controller is a separate agent from the account.
+ex:alice    a gmeow:Person .
+ex:bob      a gmeow:Person .
+ex:operator a gmeow:Organization .
+ex:resolver a gmeow:SoftwareAgent ; gmeow:versionLabel "resolver-1" .
+
+# --- The network and the two accounts, each identified by its DID.
+ex:network a gmeow:OnlineService ; gmeow:serviceStatus gmeow:serviceStatusLive .
+ex:acctA a gmeow:OnlineAccount ;
+    gmeow:accountDid "did:plc:examplealpha000000000001" ;
+    gmeow:accountService ex:network ;
+    gmeow:accountStatus gmeow:accountStatusActive .
+ex:acctB a gmeow:OnlineAccount ;
+    gmeow:accountDid "did:plc:examplebeta0000000000002" ;
+    gmeow:accountService ex:network ;
+    gmeow:accountStatus gmeow:accountStatusActive .
+
+# --- Handle transfer. The handle leaves ex:acctA and is later held by ex:acctB.
+ex:handleA1 a gmeow:InformationObject ;
+    rdf:reifies <<( ex:acctA gmeow:accountName "alice.example.test" )>> ;
+    gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:validUntil "2026-04-01T00:00:00Z"^^xsd:dateTime .
+ex:handleA2 a gmeow:InformationObject ;
+    rdf:reifies <<( ex:acctA gmeow:accountName "alice-old.example.test" )>> ;
+    gmeow:validFrom "2026-04-01T00:00:00Z"^^xsd:dateTime .
+ex:handleB1 a gmeow:InformationObject ;
+    rdf:reifies <<( ex:acctB gmeow:accountName "alice.example.test" )>> ;
+    gmeow:validFrom "2026-04-01T00:00:00Z"^^xsd:dateTime .
+
+# --- DID-preserving migration. One account, two hosting endpoints in sequence.
+ex:endpointA1 a gmeow:InformationObject ;
+    rdf:reifies <<( ex:acctA gmeow:accountServiceEndpoint "https://pds-one.example.test"^^xsd:anyURI )>> ;
+    gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:validUntil "2026-06-01T00:00:00Z"^^xsd:dateTime .
+ex:endpointA2 a gmeow:InformationObject ;
+    rdf:reifies <<( ex:acctA gmeow:accountServiceEndpoint "https://pds-two.example.test"^^xsd:anyURI )>> ;
+    gmeow:validFrom "2026-06-01T00:00:00Z"^^xsd:dateTime .
+
+# --- Control evidence. A custodian joins the original holder; neither is the account.
+ex:holdA1 a gmeow:InformationObject ;
+    rdf:reifies <<( ex:alice gmeow:holdsAccount ex:acctA )>> ;
+    gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime .
+ex:holdA2 a gmeow:InformationObject ;
+    rdf:reifies <<( ex:operator gmeow:holdsAccount ex:acctA )>> ;
+    gmeow:validFrom "2026-03-01T00:00:00Z"^^xsd:dateTime .
+ex:holdB1 a gmeow:InformationObject ;
+    rdf:reifies <<( ex:bob gmeow:holdsAccount ex:acctB )>> ;
+    gmeow:validFrom "2026-04-01T00:00:00Z"^^xsd:dateTime .
+
+# --- Rotation. The repository signing key is replaced; both keys stay on record.
+ex:keyA1 a gmeow:CryptographicKey ;
+    gmeow:keyPurpose "repository signing" ;
+    gmeow:fingerprint "synthetic-fingerprint-a1" .
+ex:keyA2 a gmeow:CryptographicKey ;
+    gmeow:keyPurpose "repository signing" ;
+    gmeow:fingerprint "synthetic-fingerprint-a2" .
+ex:bindA1 a gmeow:InformationObject ;
+    rdf:reifies <<( ex:acctA gmeow:boundToKey ex:keyA1 )>> ;
+    gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:validUntil "2026-05-01T00:00:00Z"^^xsd:dateTime .
+ex:bindA2 a gmeow:InformationObject ;
+    rdf:reifies <<( ex:acctA gmeow:boundToKey ex:keyA2 )>> ;
+    gmeow:validFrom "2026-05-01T00:00:00Z"^^xsd:dateTime .
+
+# --- Signed repository states. Each signature covers the bytes of its own state.
+ex:sigOld a gmeow:CryptographicSignature ; gmeow:signingKey ex:keyA1 .
+ex:repoOldState a gmeow:CreativeWork ;
+    gmeow:dateCreated "2026-03-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:hasSignature ex:sigOld .
+ex:sigNew a gmeow:CryptographicSignature ; gmeow:signingKey ex:keyA2 .
+ex:repoNewState a gmeow:CreativeWork ;
+    gmeow:dateCreated "2026-05-10T00:00:00Z"^^xsd:dateTime ;
+    gmeow:hasSignature ex:sigNew .
+# Counterexample: the signing key's binding ended on 2026-05-01, so this state is not
+# supported by any binding that applied when it was made.
+ex:sigStale a gmeow:CryptographicSignature ; gmeow:signingKey ex:keyA1 .
+ex:repoStaleState a gmeow:CreativeWork ;
+    gmeow:dateCreated "2026-06-10T00:00:00Z"^^xsd:dateTime ;
+    gmeow:hasSignature ex:sigStale .
+
+# --- Past records stay with the account whose key signed them, whatever the handle does later.
+# The old handle holder signed a record in February; the new holder, bound to its own key,
+# signed one in May. Reading today's handle alone would attribute both to ex:acctB.
+ex:sigPostOld a gmeow:CryptographicSignature ; gmeow:signingKey ex:keyA1 .
+ex:postOld a gmeow:CreativeWork ;
+    gmeow:dateCreated "2026-02-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:hasSignature ex:sigPostOld .
+ex:keyB1 a gmeow:CryptographicKey ;
+    gmeow:keyPurpose "repository signing" ;
+    gmeow:fingerprint "synthetic-fingerprint-b1" .
+ex:bindB1 a gmeow:InformationObject ;
+    rdf:reifies <<( ex:acctB gmeow:boundToKey ex:keyB1 )>> ;
+    gmeow:validFrom "2026-04-01T00:00:00Z"^^xsd:dateTime .
+ex:sigPostNew a gmeow:CryptographicSignature ; gmeow:signingKey ex:keyB1 .
+ex:postNew a gmeow:CreativeWork ;
+    gmeow:dateCreated "2026-05-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:hasSignature ex:sigPostNew .
+
+# --- Resolver observations. Documents carry their own revision and digest.
+ex:docA1 a gmeow:InformationObject ;
+    gmeow:versionLabel "1" ;
+    gmeow:contentDigest "1111111111111111111111111111111111111111111111111111111111111111"^^gmeow:sha256Digest .
+ex:docB1 a gmeow:InformationObject ;
+    gmeow:versionLabel "1" ;
+    gmeow:contentDigest "2222222222222222222222222222222222222222222222222222222222222222"^^gmeow:sha256Digest .
+ex:docB2 a gmeow:InformationObject ;
+    gmeow:versionLabel "2" ;
+    gmeow:contentDigest "3333333333333333333333333333333333333333333333333333333333333333"^^gmeow:sha256Digest .
+
+# Both directions agree.
+ex:checkA1 a gmeow:HandleResolution ;
+    gmeow:vantage ex:resolver ; gmeow:observedFeature ex:handleA1 ;
+    gmeow:observedAt "2026-02-01T12:00:00Z"^^xsd:dateTime ;
+    gmeow:resolvedDocument ex:docA1 ;
+    gmeow:observationResult gmeow:handleCheckReciprocal .
+# After the transfer the old document still lists the handle, but the handle resolves elsewhere.
+ex:checkA2 a gmeow:HandleResolution ;
+    gmeow:vantage ex:resolver ; gmeow:observedFeature ex:handleA1 ;
+    gmeow:observedAt "2026-04-15T12:00:00Z"^^xsd:dateTime ;
+    gmeow:resolvedDocument ex:docA1 ;
+    gmeow:observationResult gmeow:handleCheckBackwardOnly .
+# One-sided: the handle resolves to the new account, whose document does not list it yet.
+ex:checkB1 a gmeow:HandleResolution ;
+    gmeow:vantage ex:resolver ; gmeow:observedFeature ex:handleB1 ;
+    gmeow:observedAt "2026-04-02T12:00:00Z"^^xsd:dateTime ;
+    gmeow:resolvedDocument ex:docB1 ;
+    gmeow:observationResult gmeow:handleCheckForwardOnly .
+# The document now lists the handle: both directions agree.
+ex:checkB2 a gmeow:HandleResolution ;
+    gmeow:vantage ex:resolver ; gmeow:observedFeature ex:handleB1 ;
+    gmeow:observedAt "2026-04-03T12:00:00Z"^^xsd:dateTime ;
+    gmeow:resolvedDocument ex:docB2 ;
+    gmeow:observationResult gmeow:handleCheckReciprocal .
+# Unreachable resolver: no document was obtained, and no earlier result is withdrawn.
+ex:checkB3 a gmeow:HandleResolution ;
+    gmeow:vantage ex:resolver ; gmeow:observedFeature ex:handleB1 ;
+    gmeow:observedAt "2026-07-01T12:00:00Z"^^xsd:dateTime ;
+    gmeow:observationResult gmeow:handleCheckUnreachable .

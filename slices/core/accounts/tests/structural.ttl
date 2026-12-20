@@ -97,3 +97,28 @@ ASK {
     gmeow:paymentMethodCrypto       a gmeow:PaymentMethod .
 }""" ;
     gmeow:saRationale "The five mandatory PaymentMethod seed individuals (cash, cheque, credit card, bank transfer, cryptocurrency) MUST exist as open-vocabulary values." .
+
+# --- 7. Account identity and hosting endpoint signatures (MUST hold) ----------
+ex:saAccountIdentitySignatures a gmeow:StructuralAssertion ;
+    gmeow:saPolarity gmeow:must ;
+    gmeow:saScope gmeow:scopeModule ;
+    gmeow:saPattern """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ASK {
+    gmeow:accountDid (rdfs:domain|logic:domain) gmeow:OnlineAccount ; (rdfs:range|logic:range) xsd:string .
+    gmeow:accountServiceEndpoint (rdfs:domain|logic:domain) gmeow:OnlineAccount ; (rdfs:range|logic:range) xsd:anyURI .
+}""" ;
+    gmeow:saRationale "gmeow:accountDid (the identifier that survives a handle change) and gmeow:accountServiceEndpoint (the hosting endpoint of an account) MUST each carry their declared OnlineAccount domain and range."@x-gmeow-english .
+
+# --- 8. The hosting endpoint is NOT functional (MUST-NOT hold) ----------------
+ex:saAccountEndpointNotFunctional a gmeow:StructuralAssertion ;
+    gmeow:saPolarity gmeow:mustNot ;
+    gmeow:saScope gmeow:scopeModule ;
+    gmeow:saPattern """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+ASK {
+    ?rec logic:characterizes gmeow:accountServiceEndpoint ; logic:characteristicSort logic:functionalProperty .
+}""" ;
+    gmeow:saRationale "gmeow:accountServiceEndpoint MUST NOT be functional: successive hosting endpoints of one account coexist, each scoped by its own validity period, so a DID-preserving migration adds a statement and never a second account."@x-gmeow-english .
