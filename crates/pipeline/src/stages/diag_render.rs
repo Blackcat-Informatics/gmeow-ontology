@@ -287,19 +287,20 @@ pub fn render_diagnostics_artifacts(
     artifacts.insert(
         paths.json.to_owned(),
         text_artifact(
-            gmeow_errors::render::to_json(&report).map_err(|e| stage_err("JSON", e.to_string()))?,
+            gmeow_errors::render::to_json_normalized(&report)
+                .map_err(|e| stage_err("JSON", e.to_string()))?,
         ),
     );
     artifacts.insert(
         paths.sarif.to_owned(),
         text_artifact(
-            gmeow_errors::render::to_sarif(&report)
+            gmeow_errors::render::to_sarif_normalized(&report)
                 .map_err(|e| stage_err("SARIF", e.to_string()))?,
         ),
     );
     artifacts.insert(
         paths.html.to_owned(),
-        text_artifact(gmeow_errors::render::to_html(&report)),
+        text_artifact(gmeow_errors::render::to_html_normalized(&report)),
     );
     // The `.nq` diagnostics graph rides as an RDF-fanout named graph: emit the RDFC-1.0
     // canonical N-Quads (keeping the `graph/diagnostics` 4th-column label) so the
