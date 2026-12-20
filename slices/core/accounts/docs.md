@@ -97,6 +97,10 @@ reference (Principle 5): `OnlineAccount`/`holdsAccount`/`accountName` map to FOA
 `OnlineAccount`/`account`/`accountName`, with the decentralized-identity properties as
 GMEOW's canonical superset — FOAF-bound projections drop them as documented lossy drops
 (Principle 4).
+`accountServiceEndpoint` is a close match to DID Core's `serviceEndpoint`. `accountDid` and
+`accountName` have no mapping: DID Core uses the DID as the subject of a document and defines
+no property that carries it, and AT Protocol publishes the handle through lexicon records, not
+through a published RDF vocabulary.
 
 ## Dependencies
 

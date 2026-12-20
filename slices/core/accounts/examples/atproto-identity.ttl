@@ -121,6 +121,20 @@ ex:postNew a gmeow:CreativeWork ;
     gmeow:dateCreated "2026-05-01T00:00:00Z"^^xsd:dateTime ;
     gmeow:hasSignature ex:sigPostNew .
 
+# --- Grants and external identities stay with the account that earned them. The old
+# handle holder was granted a permission and bound to a WebID; the account that holds the
+# handle now has neither, and equal handles entail nothing between the two accounts.
+ex:grantA a gmeow:Permission ;
+    gmeow:ruleAssignee ex:acctA .
+ex:webIdA a gmeow:Identifier ;
+    gmeow:identifierScheme "WebID" ;
+    gmeow:identifierValue "https://alice.example.test/profile#me" .
+ex:acctA gmeow:hasIdentifier ex:webIdA .
+
+# --- Authorship is a separate claim. ex:postNew names its author; the other signed records
+# carry a verified signature and no authorship statement.
+ex:postNew gmeow:hasAuthor ex:bob .
+
 # --- Resolver observations. Documents carry their own revision and digest.
 ex:docA1 a gmeow:InformationObject ;
     gmeow:versionLabel "1" ;
