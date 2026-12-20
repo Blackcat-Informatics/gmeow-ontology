@@ -18,6 +18,7 @@ name = "gmeow-dev"
 path = "src/main.rs"
 
 [dependencies]
+gmeow-build-inputs = { path = "../build-inputs" }
 # The substrate's one lowercase-hex spelling for digests.
 purrdf-hash.workspace = true
 gmeow-action-cache = { path = "../action-cache" }
