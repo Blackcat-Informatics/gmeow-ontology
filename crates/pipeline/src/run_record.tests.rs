@@ -91,6 +91,8 @@ impl Stage for SeedStage {
 struct Seed {
     /// Whether the sink stage read the product of `mid` through its declared edge.
     sink_reads_mid: bool,
+    /// Whether `mid` ran and left a receipt in the run.
+    mid_ran: bool,
     /// Whether the `orphan` stage is a validation gate, an exit the pipeline graph does not state.
     orphan_is_gate: bool,
     /// Whether the receipt of `orphan` records its reads.
@@ -103,6 +105,7 @@ impl Default for Seed {
     fn default() -> Self {
         Self {
             sink_reads_mid: true,
+            mid_ran: true,
             orphan_is_gate: true,
             orphan_recorded: true,
             sink_declares: std::iter::once(Read::Dataset).collect(),
@@ -175,6 +178,9 @@ fn run_seed(seed: &Seed) -> Outcome {
     let mut rust_dead = Vec::new();
     let mut receipts = Vec::new();
     for (stage, accesses) in &edges {
+        if stage.id == mid.id && !seed.mid_ran {
+            continue;
+        }
         let product = StageProduct::new(stage.id.clone(), "ok");
         rust_unread.extend(mismatches(accesses));
         rust_dead.extend(dead_product(*stage, &product, &declared_readers).expect("lane lists"));
@@ -233,32 +239,36 @@ fn an_unstamped_record_has_no_identity() {
 }
 
 /// A declared edge its consumer never read fails the Rust check and
-/// `UnreadDataflowEdgeConstraint`, whose finding names the edge, with its message.
+/// `UnreadDataflowEdgeConstraint`, whose finding names the edge, with its message. The edge
+/// is unread whether or not its producer left a receipt in the run.
 #[test]
 fn an_unread_edge_fails_both_checks_and_the_finding_names_the_edge() {
-    let outcome = run_seed(&Seed {
-        sink_reads_mid: false,
-        ..Seed::default()
-    });
-    assert_eq!(outcome.rust_unread.len(), 1, "{:?}", outcome.rust_unread);
-    assert!(
-        outcome.rust_unread[0]
-            .contains("stage-seed-sink declares it reads the dataset of stage-seed-mid")
-    );
-    assert!(outcome.rust_dead.is_empty());
+    for mid_ran in [true, false] {
+        let outcome = run_seed(&Seed {
+            sink_reads_mid: false,
+            mid_ran,
+            ..Seed::default()
+        });
+        assert_eq!(outcome.rust_unread.len(), 1, "{:?}", outcome.rust_unread);
+        assert!(
+            outcome.rust_unread[0]
+                .contains("stage-seed-sink declares it reads the dataset of stage-seed-mid")
+        );
+        assert!(outcome.rust_dead.is_empty());
 
-    let findings = grade_seed(&outcome);
-    assert_eq!(findings.len(), 1, "{findings:?}");
-    assert_eq!(focus(&findings[0]), "seed-edge-sink-mid");
-    assert_eq!(
-        findings[0].constraint,
-        format!("{GMEOW}UnreadDataflowEdgeConstraint")
-    );
-    assert_eq!(
-        findings[0].failure_class,
-        format!("{GMEOW}UnreadDataflowEdge")
-    );
-    assert!(findings[0].message.contains("has no recorded read"));
+        let findings = grade_seed(&outcome);
+        assert_eq!(findings.len(), 1, "mid ran: {mid_ran}: {findings:?}");
+        assert_eq!(focus(&findings[0]), "seed-edge-sink-mid");
+        assert_eq!(
+            findings[0].constraint,
+            format!("{GMEOW}UnreadDataflowEdgeConstraint")
+        );
+        assert_eq!(
+            findings[0].failure_class,
+            format!("{GMEOW}UnreadDataflowEdge")
+        );
+        assert!(findings[0].message.contains("has no recorded read"));
+    }
 }
 
 /// A product that nothing reads and that leaves the pipeline by no exit fails the Rust
