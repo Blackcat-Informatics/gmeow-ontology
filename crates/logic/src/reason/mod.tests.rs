@@ -31,6 +31,8 @@ const W: &str = "http://gmeow.example/w";
 const SUBCLASS: &str = "http://www.w3.org/2000/01/rdf-schema#subClassOf";
 const TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
 const DISJOINT: &str = "http://www.w3.org/2002/07/owl#disjointWith";
+const OBJECT_PROPERTY: &str = "http://www.w3.org/2002/07/owl#ObjectProperty";
+const HAS_CHILD: &str = "urn:has-child";
 
 const A: &str = "http://gmeow.example/A";
 const B: &str = "http://gmeow.example/B";
@@ -1762,6 +1764,10 @@ fn reason_all_budgeted_cuts_the_chase_and_returns_a_strictly_smaller_partial_clo
     );
 }
 
+/// An allowance that is never reached changes nothing but the record of the request.
+/// The requested allowance is recorded in the budget receipt and in each native family
+/// ledger, whose analysis work it bounds; every other fact, proof and completion record
+/// matches the unbudgeted closure.
 #[test]
 fn reason_all_budgeted_with_ample_budget_is_byte_identical_to_unbudgeted() {
     let store = chain_dataset(8);
@@ -1789,6 +1795,22 @@ fn reason_all_budgeted_with_ample_budget_is_byte_identical_to_unbudgeted() {
     assert_eq!(ample.provenance.consumed_budget.allowance, Some(100_000));
     let mut same_allowance = ample.clone();
     same_allowance.provenance.consumed_budget.allowance = None;
+    let execution = std::sync::Arc::make_mut(
+        same_allowance
+            .provenance
+            .native_execution
+            .as_mut()
+            .expect("a native closure retains its execution evidence"),
+    );
+    assert!(!execution.families.is_empty());
+    for ledger in &mut execution.families {
+        assert_eq!(ledger.work.allowance, Some(100_000));
+        assert!(
+            !ledger.work.exhausted,
+            "an ample allowance never cuts analysis"
+        );
+        ledger.work.allowance = None;
+    }
     assert_eq!(
         same_allowance, full,
         "all native facts, proofs and completion evidence are identical; only the requested allowance differs"
@@ -1974,19 +1996,22 @@ fn dl_consequences_cannot_spend_past_the_ordinary_allowance() {
     assert!(!cut.inferred().iter().any(|row| row.predicate == DISJOINT));
 }
 
+/// A budget cut after an existential witness keeps that witness's chase certificate
+/// and derivation recipe. An unqualified existential invents an object witness only
+/// for a declared object property, so the fixture declares one. The witness publishes
+/// its link and its filler type as one atomic unit of two steps; the filler's
+/// superclass membership is the later step the allowance cuts.
 #[test]
 fn dl_existential_prefix_retains_its_admission_and_witness_recipe() {
     let store = dataset(vec![
-        quad(
-            A,
-            "http://www.w3.org/2002/07/owl#onProperty",
-            "urn:has-child",
-        ),
+        quad(A, "http://www.w3.org/2002/07/owl#onProperty", HAS_CHILD),
         quad(A, "http://www.w3.org/2002/07/owl#someValuesFrom", B),
+        quad(HAS_CHILD, TYPE, OBJECT_PROPERTY),
+        quad(B, SUBCLASS, C),
         quad(X, TYPE, A),
     ]);
     let ordinary = ordinary_rule_closure(&store, dl::structured_dl_rules()).unwrap();
-    let allowance = ordinary.consumed_steps + 1;
+    let allowance = ordinary.consumed_steps + 2;
     let cut = reason_all_budgeted(
         prepare_reasoning_input(&store).unwrap(),
         &SelectedDomains::new([]).unwrap(),
@@ -2004,7 +2029,7 @@ fn dl_existential_prefix_retains_its_admission_and_witness_recipe() {
     assert!(cut.inferred().iter().any(|row| {
         row.rule_name
             .as_deref()
-            .is_some_and(|name| name.contains("dl-existential"))
+            .is_some_and(|name| name.starts_with("dl:minimum-witness:"))
     }));
 }
 
@@ -2117,18 +2142,25 @@ fn modal_verdicts_consume_the_remaining_run_allowance() {
     }
 }
 
+/// A modal verdict reads completed worlds, so a cut that leaves a DL consequence
+/// pending publishes no modal row. The frame is well formed: frame grammar is
+/// admitted before execution under any allowance, so a malformed frame would be
+/// refused before the cut could be observed.
 #[test]
 fn exhausted_dl_does_not_evaluate_a_modal_frame_over_incomplete_input() {
-    let mut quads = modal_fixture_quads("https://example.org/partial-modal", false);
+    let mut quads = modal_fixture_quads("https://example.org/partial-modal", true);
     quads.push(quad(A, "http://www.w3.org/2002/07/owl#complementOf", B));
     let store = dataset(quads);
+    let full = reason_all(
+        crate::reason::prepare_reasoning_input(&store).unwrap(),
+        &crate::reason::SelectedDomains::new([]).unwrap(),
+    )
+    .expect("the complete closure evaluates the well-formed frame");
     assert!(
-        reason_all(
-            crate::reason::prepare_reasoning_input(&store).unwrap(),
-            &crate::reason::SelectedDomains::new([]).unwrap()
-        )
-        .is_err(),
-        "the deliberately malformed active frame is rejected when reached"
+        full.inferred()
+            .iter()
+            .any(|row| row.rule_name.as_deref() == Some(modal::MODAL_RULE_IRI)),
+        "the frame is active once its input is complete"
     );
     let ordinary = ordinary_rule_closure(&store, dl::structured_dl_rules()).unwrap();
     let cut = reason_all_budgeted(
@@ -2141,6 +2173,10 @@ fn exhausted_dl_does_not_evaluate_a_modal_frame_over_incomplete_input() {
     )
     .unwrap();
     assert_eq!(cut.evaluation, EvaluationStatus::BudgetExhausted);
+    assert!(
+        !cut.inferred().iter().any(|row| row.predicate == DISJOINT),
+        "the DL consequence is still pending at the cut"
+    );
     assert!(
         !cut.inferred()
             .iter()
@@ -2502,15 +2538,16 @@ fn incremental_ground_insert_recomputes_modal_verdicts_across_worlds() {
     );
 }
 
+/// An incremental insert that activates an existential charges its new witnesses to
+/// the insert's own allowance: a full run publishes them and a zero allowance withholds
+/// them. An unqualified existential invents an object witness only for a declared
+/// object property, so the fixture declares one.
 #[test]
 fn incremental_ground_insert_governs_new_dl_witnesses() {
     let base_quads = vec![
-        quad(
-            A,
-            "http://www.w3.org/2002/07/owl#onProperty",
-            "urn:has-child",
-        ),
+        quad(A, "http://www.w3.org/2002/07/owl#onProperty", HAS_CHILD),
         quad(A, "http://www.w3.org/2002/07/owl#someValuesFrom", B),
+        quad(HAS_CHILD, TYPE, OBJECT_PROPERTY),
     ];
     let base_edb = dataset(base_quads.clone());
     let fact = crate::rule_ir::Fact {
@@ -2539,7 +2576,7 @@ fn incremental_ground_insert_governs_new_dl_witnesses() {
         full.result
             .inferred()
             .iter()
-            .any(|row| row.predicate == "urn:has-child")
+            .any(|row| row.predicate == HAS_CHILD)
     );
     assert!(
         full.consumed_steps >= 2,
@@ -2553,7 +2590,7 @@ fn incremental_ground_insert_governs_new_dl_witnesses() {
         !cut.result
             .inferred()
             .iter()
-            .any(|row| row.predicate == "urn:has-child")
+            .any(|row| row.predicate == HAS_CHILD)
     );
 }
 

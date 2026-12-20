@@ -249,32 +249,6 @@ fn emit_advice_entries(out: &mut String, dataset: &Dataset) -> Result<(), gmeow_
     Ok(())
 }
 
-/// Load the root ontology + every slice module into one frozen dataset (NO imports),
-/// the source the term-enrichment resolves against. Mirrors
-/// `frame_shapes::load_authored_no_imports`.
-fn load_authored_no_imports(root: &Path) -> Result<Dataset, gmeow_errors::Diag> {
-    let mut acc = purrdf::slice::rdf_query::DatasetAccumulator::new();
-    let mut files = vec![root.join("ontology").join("gmeow.ttl")];
-    files.extend(module_files(root)?);
-    for path in files {
-        if !path.is_file() {
-            continue;
-        }
-        let bytes = std::fs::read(&path)?;
-        acc.add_turtle(&bytes, None, &path.display().to_string())
-            .map_err(|e| {
-                gmeow_errors::Diag::of_kind(crate::error::Parse {
-                    message: e.to_string(),
-                })
-            })?;
-    }
-    acc.freeze().map_err(|e| {
-        gmeow_errors::Diag::of_kind(crate::error::Parse {
-            message: e.to_string(),
-        })
-    })
-}
-
 /// The `logic:FindingCategory` individual IRI a seed's enforcement kind (and, for a
 /// deep-reason outcome, its code suffix) resolves to. Every arm names a declared
 /// `logic:FindingCategory` member.
@@ -516,9 +490,8 @@ fn build_catalog_nquads(dataset: &Dataset) -> Result<String, gmeow_errors::Diag>
 /// Render the committed constraint-catalog bytes: build the N-Quads, parse them, and
 /// re-serialize as RDFC-1.0 canonical N-Quads (the SAME fold the superset gate
 /// reconstructs from the carrier graph, so `file == fold` holds by construction).
-pub fn render_constraint_catalog(root: &Path) -> Result<Vec<u8>, gmeow_errors::Diag> {
-    let dataset = load_authored_no_imports(root)?;
-    let nq = build_catalog_nquads(&dataset)?;
+pub fn render_constraint_catalog(dataset: &Dataset) -> Result<Vec<u8>, gmeow_errors::Diag> {
+    let nq = build_catalog_nquads(dataset)?;
     let ds = purrdf::parse_dataset(nq.as_bytes(), "application/n-quads", None).map_err(|e| {
         gmeow_errors::Diag::of_kind(crate::error::Parse {
             message: format!("parse constraint-catalog N-Quads: {e}"),
@@ -539,12 +512,11 @@ pub struct ConstraintCatalogStage {
 }
 
 impl ConstraintCatalogStage {
-    /// Construct the stage. It consumes `stage-reason` so it runs after the reasoned
-    /// closure is available (and, transitively, over the composed ontology it reads
-    /// the governed terms from).
+    /// Construct the stage. It consumes `stage-parse-sources` and reads the governed
+    /// terms from the authored documents of that catalog.
     pub fn new() -> Self {
         Self {
-            consumes: vec!["stage-reason".to_string()],
+            consumes: vec![crate::stages::parse_sources::STAGE_ID.to_string()],
         }
     }
 }
@@ -577,7 +549,9 @@ impl Stage for ConstraintCatalogStage {
         Ok(files)
     }
     fn run(&self, input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
-        let bytes = render_constraint_catalog(input.root)?;
+        let bytes = render_constraint_catalog(
+            &crate::stages::parse_sources::authored_query_dataset(&input)?,
+        )?;
         let mut artifacts: BTreeMap<String, Vec<u8>> = BTreeMap::new();
         artifacts.insert(CONSTRAINT_CATALOG_RDF_PATH.to_string(), bytes);
         Ok(StageOutput::new(StageProduct::from_artifacts(
