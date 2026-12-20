@@ -138,7 +138,7 @@ pub(crate) fn selected_store(cq: &CompetencyQuestion, slice_dir: &Path) -> Resul
             rdfs_close(native_query::with_owl_rdfs_projection(&dataset)?)?,
             "rdfs-fixpoint",
         )),
-        ReasoningProfile::Native => native_close(dataset),
+        ReasoningProfile::Native => native_close(&dataset),
     }
 }
 
@@ -169,10 +169,10 @@ fn build_native_closed_store() -> Result<CompetencyStore> {
             detail: format!("loading the native-reasoning source files: {e}"),
         })
     })?;
-    native_close(store)
+    native_close(&store)
 }
 
-fn native_close(store: Arc<RdfDataset>) -> Result<CompetencyStore> {
+fn native_close(store: &Arc<RdfDataset>) -> Result<CompetencyStore> {
     // The compiler and reasoner consume the same world-preserving dataset.
     let (program, diagnostics) =
         gmeow_logic_compile::frontend::parse_logic_dataset(store.as_ref(), None)
@@ -194,7 +194,7 @@ fn native_close(store: Arc<RdfDataset>) -> Result<CompetencyStore> {
             ),
         }));
     }
-    let input = world_scoped(&store)?;
+    let input = world_scoped(store)?;
     let domains = input
         .source_contexts()
         .values()

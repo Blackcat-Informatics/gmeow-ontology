@@ -773,6 +773,14 @@ pub fn run_without(
     // Every stage whose recorded reads differ from its declared dataflow. The run goes
     // on, so one pass names them all, and then fails.
     let mut read_differences: Vec<(String, Vec<String>)> = Vec::new();
+    // Every product that nothing reads and that leaves the run through no exit lane.
+    let mut dead_products: Vec<String> = Vec::new();
+    // The producers some stage of the whole pipeline declares an edge from, whether or
+    // not that stage is selected by this run: a scoped run does not make a product dead.
+    let declared_readers: BTreeSet<&str> = bound
+        .iter()
+        .flat_map(|stage| stage.consumes().iter().map(String::as_str))
+        .collect();
     // Before any stage runs: every dependency edge of the selected graph declares what
     // it reads. An edge with no declared read would run the consumer after the producer
     // for no stated reason. Every such edge is reported together.
@@ -1229,6 +1237,12 @@ pub fn run_without(
                     }
                     recorded_edges.append(&mut run.edges);
                 }
+                if read_policy == crate::reads::ReadPolicy::Enforce
+                    && let Some(line) =
+                        crate::reads::dead_product(stage.as_ref(), &run.product, &declared_readers)?
+                {
+                    dead_products.push(line);
+                }
                 if stage_cache_enabled
                     && !reads_differ
                     && !run.cached
@@ -1292,6 +1306,15 @@ pub fn run_without(
                     level_timing.elapsed_ms = run.elapsed_ms;
                     level_timing.critical_stage = run.id.clone();
                 }
+                tracing::info!(
+                    target: "sync_stage",
+                    stage = %run.id,
+                    event = "end",
+                    elapsed_ms = run.elapsed_ms,
+                    cached = run.cached,
+                    rss_kib = ProcessMemory::sample().rss_kib.unwrap_or(0),
+                    "producer sync stage"
+                );
                 stage_timings.push(StageTiming {
                     level,
                     stage_id: run.id.clone(),
@@ -1331,7 +1354,7 @@ pub fn run_without(
                         stage = run.id.as_str(),
                         "{overrun}"
                     );
-                    run_ledger.attach(overrun, gmeow_errors::StageId::new(run.id.as_str()));
+                    run_ledger.attach(&overrun, gmeow_errors::StageId::new(run.id.as_str()));
                 }
                 if matches!(ready_order, ReadyOrder::Memory) {
                     dataset_bytes.insert(run.id.clone(), footprint.dataset_payload_bytes);
@@ -1477,6 +1500,23 @@ pub fn run_without(
             message: format!(
                 "{} stage(s) read differently from their declared dataflow ({total} difference(s)):\n  {listing}{failure}",
                 read_differences.len()
+            ),
+        }));
+    }
+    if !dead_products.is_empty() {
+        dead_products.sort();
+        let failure = scheduling_error
+            .as_ref()
+            .map(|error| format!("\n  the run also failed: {error}"))
+            .unwrap_or_default();
+        return Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
+            cause: None,
+            stage: "<scheduler>".to_string(),
+            message: format!(
+                "{} dead product(s): no stage reads them, they hold no committed artifact and \
+                 attach no graph, so remove the stage or give it a reader:\n  {}{failure}",
+                dead_products.len(),
+                dead_products.join("\n  ")
             ),
         }));
     }

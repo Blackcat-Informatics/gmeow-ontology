@@ -36,7 +36,7 @@ pages with their generated counterparts. Check navigation in both directions,
 seam links, page references, search and print targets.
 
 For generator changes inspect `crates/docs-model`, `crates/docs`,
-`crates/docs-print` and the relevant pipeline stage. Bind changed inputs
+`crates/docs-print-source`, `crates/docs-print` and the relevant pipeline stage. Bind changed inputs
 to the cache and preserve raw source digests. Exercise a synthetic document
 model when the behavior only needs Markdown and citation records.
 Keep standalone validation inputs with the validator when a test needs

@@ -2495,7 +2495,11 @@ fn incremental_ground_insert_recomputes_modal_verdicts_across_worlds() {
     }));
 
     let incremental = session
-        .insert(LogicalGraph::Named(TermValue::iri(&w2)), fact.clone(), None)
+        .insert(
+            &LogicalGraph::Named(TermValue::iri(&w2)),
+            fact.clone(),
+            None,
+        )
         .expect("incremental reasoning recomputes modal verdicts");
 
     let modal_axioms = |result: &ReasoningResult| {
@@ -2522,7 +2526,7 @@ fn incremental_ground_insert_recomputes_modal_verdicts_across_worlds() {
     }));
 
     let cut = session
-        .insert(LogicalGraph::Named(TermValue::iri(&w2)), fact, Some(0))
+        .insert(&LogicalGraph::Named(TermValue::iri(&w2)), fact, Some(0))
         .unwrap();
     assert_eq!(cut.status, BudgetStatus::Exhausted);
     assert_eq!(cut.consumed_steps, 0);
@@ -2560,7 +2564,7 @@ fn incremental_ground_insert_governs_new_dl_witnesses() {
     let run = |max_steps| {
         session
             .insert(
-                LogicalGraph::Named(TermValue::iri(W)),
+                &LogicalGraph::Named(TermValue::iri(W)),
                 fact.clone(),
                 max_steps,
             )

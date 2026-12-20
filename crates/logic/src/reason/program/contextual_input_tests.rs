@@ -32,7 +32,7 @@ fn contextual_preparation_is_shared_until_a_successful_source_edit() {
     };
     assert!(
         edited
-            .assert_fact(crate::physical::LogicalGraph::Default, conflict)
+            .assert_fact(&crate::physical::LogicalGraph::Default, conflict)
             .is_err()
     );
     assert_eq!(edited.ingress_contract(), input.ingress_contract());

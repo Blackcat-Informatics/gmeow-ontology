@@ -592,7 +592,7 @@ gmeow:recognizerLabel
     a logic:DatatypeProperty ;
     logic:subPropertyOf lang:literalValue ;
     logic:domain gmeow:EvidenceSpan ;
-    logic:range xsd:string ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string rdf:langString rdf:dirLangString ) ] ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/reference-navigation> ;
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "verbatim recognizer label"@x-gmeow-english ;

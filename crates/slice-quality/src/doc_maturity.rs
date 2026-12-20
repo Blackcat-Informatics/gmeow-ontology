@@ -80,13 +80,11 @@ impl DocMaturity {
     /// the only path any axis is allowed to read.
     fn axis_repo(ctx: &ScoreContext, slice_dir: &Path) -> AxisScore {
         let Some(root) = repo_root_of(slice_dir) else {
-            return unmeasurable(
-                "the slice directory carries no resolvable slices/ path prefix".to_owned(),
-            );
+            return unmeasurable("the slice directory carries no resolvable slices/ path prefix");
         };
         let facts = repo_facts(&root);
         match &*facts {
-            RepoFacts::Failed(err) => unmeasurable(format!(
+            RepoFacts::Failed(err) => unmeasurable(&format!(
                 "the documentation model could not be built ({err})"
             )),
             RepoFacts::Ready(by_slice) => match by_slice.get(&ctx.slice_iri) {
@@ -130,7 +128,7 @@ impl DocMaturity {
             // A temp-dir or write failure is a real inability to measure, surfaced with
             // the SAME advisory a failed model build carries — never a silent pass.
             Err(err) => {
-                return unmeasurable(format!(
+                return unmeasurable(&format!(
                     "the documentation model could not be built ({err})"
                 ));
             }
@@ -138,7 +136,7 @@ impl DocMaturity {
         let model = match DocsModel::from_slice_dir(staged.path()) {
             Ok(model) => model,
             Err(err) => {
-                return unmeasurable(format!(
+                return unmeasurable(&format!(
                     "the documentation model could not be built ({err})"
                 ));
             }
@@ -268,7 +266,7 @@ fn stage_slice_files(
 ///
 /// This is distinct from the genuinely vacuous case (a measurable slice that documents no
 /// terms), which keeps `1.0` — there the measurement succeeded and found nothing owed.
-fn unmeasurable(reason: String) -> AxisScore {
+fn unmeasurable(reason: &str) -> AxisScore {
     AxisScore {
         score: 0.0,
         findings: vec![advisory(

@@ -32,7 +32,7 @@ ex:pythagoreanStatement
     math:hasConclusion ex:pythagoreanConclusionExpr ;
     math:dependsOnAxiom ex:euclidPostulate5 .
 
-ex:euclideanGeometryV2 a math:MathematicalObject .
+ex:euclideanGeometryV2 a math:MathematicalTheory .
 ex:pythagoreanConclusionExpr a math:MathematicalObject .
 ex:euclidPostulate5 a math:Axiom .
 

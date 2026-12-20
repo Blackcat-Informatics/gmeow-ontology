@@ -8,7 +8,7 @@ file and adds nothing of its own. Order of authority: [CONSTITUTION.md](./CONSTI
 this file, then the rest of it. Cite Constitution principles by number (for example "Principle 4") in
 commit messages, pull requests and reviews.
 
-### Before you state a result
+## Before you state a result
 
 A statement about the repository is made from the command that proves it, run in the same turn.
 

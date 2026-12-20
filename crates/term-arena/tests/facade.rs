@@ -23,11 +23,11 @@ fn iri(s: &str) -> TermValue {
 /// `∀_:Sort. p(#0.0)` — built from independently-constructed child nodes each time, so
 /// nothing but hash-consing can make two builds agree.
 fn build_forall_p(arena: &mut TermArena) -> StructNode {
-    let p = arena.intern_leaf(iri("https://example.org/p"));
+    let p = arena.intern_leaf(&iri("https://example.org/p"));
     let bound = arena.intern_bound(0, 0);
     let body = arena.intern_app(p, &[bound]).expect("own nodes");
-    let sort = arena.intern_leaf(iri("https://example.org/Sort"));
-    let forall = arena.intern_leaf(iri("https://example.org/forall"));
+    let sort = arena.intern_leaf(&iri("https://example.org/Sort"));
+    let forall = arena.intern_leaf(&iri("https://example.org/forall"));
     arena
         .intern_binder(forall, &[sort], body)
         .expect("own nodes")
@@ -78,10 +78,10 @@ fn facade_alpha_equal_terms_share_one_node_and_one_key() {
 #[test]
 fn facade_binder_differing_in_sort_is_distinct() {
     let mut arena = TermArena::new();
-    let forall = arena.intern_leaf(iri("https://example.org/forall"));
+    let forall = arena.intern_leaf(&iri("https://example.org/forall"));
     let body = arena.intern_bound(0, 0);
-    let sort_a = arena.intern_leaf(iri("https://example.org/A"));
-    let sort_b = arena.intern_leaf(iri("https://example.org/B"));
+    let sort_a = arena.intern_leaf(&iri("https://example.org/A"));
+    let sort_b = arena.intern_leaf(&iri("https://example.org/B"));
 
     let binder_a = arena
         .intern_binder(forall, &[sort_a], body)
@@ -190,7 +190,7 @@ fn facade_two_lifts_in_one_process_report_independent_deltas() {
 
     intern_subexpression(&mut left);
     // `right` does strictly less work, and a different shape.
-    let r_leaf = right.intern_leaf(iri("https://example.org/q"));
+    let r_leaf = right.intern_leaf(&iri("https://example.org/q"));
     right.intern_app(r_leaf, &[]).expect("own nodes");
     intern_subexpression(&mut left);
 
@@ -213,7 +213,7 @@ fn facade_two_lifts_in_one_process_report_independent_deltas() {
     let one = scope_one.delta_to(&arena);
 
     let scope_two = arena.snapshot();
-    let extra = arena.intern_leaf(iri("https://example.org/z"));
+    let extra = arena.intern_leaf(&iri("https://example.org/z"));
     arena.intern_app(extra, &[]).expect("own nodes");
     let two = scope_two.delta_to(&arena);
 
@@ -240,8 +240,8 @@ fn facade_foreign_arena_node_is_rejected() {
     let mut home = TermArena::new();
     let mut away = TermArena::new();
 
-    let home_node = home.intern_leaf(iri("https://example.org/a"));
-    let away_node = away.intern_leaf(iri("https://example.org/a"));
+    let home_node = home.intern_leaf(&iri("https://example.org/a"));
+    let away_node = away.intern_leaf(&iri("https://example.org/a"));
 
     assert!(home.contains(home_node), "own node is a member");
     assert!(
@@ -322,8 +322,8 @@ fn facade_fresh_meta_is_identity_bearing() {
 #[test]
 fn facade_free_variable_is_distinct_from_a_same_named_leaf() {
     let mut arena = TermArena::new();
-    let free = arena.intern_free(TermValue::simple_literal("x"));
-    let leaf = arena.intern_leaf(TermValue::simple_literal("x"));
+    let free = arena.intern_free(&TermValue::simple_literal("x"));
+    let leaf = arena.intern_leaf(&TermValue::simple_literal("x"));
     assert_ne!(free, leaf);
     assert_ne!(
         arena.key(free).expect("own node"),

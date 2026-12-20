@@ -487,9 +487,9 @@ impl AtomicLensState {
     pub fn check_put_get(
         &self,
         identity: &str,
-        view: Arc<RdfDataset>,
+        view: &Arc<RdfDataset>,
     ) -> gmeow_errors::Result<DischargeOutcome> {
-        let updated = self.put_shared_scopes(Arc::clone(&view))?;
+        let updated = self.put_shared_scopes(Arc::clone(view))?;
         // Re-project the actual updated carrier. Reading the cached input view
         // here would turn the test into a tautology and conceal a faulty put.
         let source = updated
@@ -498,7 +498,7 @@ impl AtomicLensState {
             .map_err(gmeow_errors::Diag::from)?;
         let lens = &self.augmented.complement.lens;
         let actual = lens.project(&source)?;
-        compare_graphs(&case(identity), "get(put(v, s)) = v", &actual, &view)
+        compare_graphs(&case(identity), "get(put(v, s)) = v", &actual, view)
     }
 
     /// Execute PutPut on two independently supplied successive edits.

@@ -172,7 +172,7 @@ fn publish_schema(
     let mut ledger = gmeow_errors::DiagLedger::new();
     for loss in compiled.losses.entries() {
         ledger.attach(
-            gmeow_errors::Diag::from_rdf_loss(loss.clone()),
+            &gmeow_errors::Diag::from_rdf_loss(loss.clone()),
             gmeow_errors::StageId::new(stage),
         );
     }

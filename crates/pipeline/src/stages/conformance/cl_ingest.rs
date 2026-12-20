@@ -109,7 +109,7 @@ fn observe(clif: &[u8], edb: &[u8]) -> Result<Observation, gmeow_errors::Diag> {
         &dataset,
         limits,
         None,
-        AnnotationRequest::new(
+        &AnnotationRequest::new(
             &ZWeightSemiring,
             &AnnotationContract::exact(),
             |fact: AnnotationFactRef<'_>| {

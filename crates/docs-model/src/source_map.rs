@@ -245,7 +245,7 @@ impl SourceToPageMap {
                         title: doc.title.to_owned(),
                         source_path: doc.path.to_owned(),
                         raw_digest: doc.digest.to_owned(),
-                        page: page.clone(),
+                        page,
                     });
             }
         }

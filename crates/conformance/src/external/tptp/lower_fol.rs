@@ -118,7 +118,7 @@ impl From<gmeow_errors::Diag> for DecisionError {
     fn from(error: gmeow_errors::Diag) -> Self {
         Self::Failure {
             diagnostic: gmeow_errors::DiagLedger::new()
-                .record(error, gmeow_errors::StageId::new("tptp-native-execution")),
+                .record(&error, gmeow_errors::StageId::new("tptp-native-execution")),
         }
     }
 }

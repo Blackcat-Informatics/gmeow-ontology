@@ -14,7 +14,8 @@ fn intern_turtle(
     turtle: &[u8],
     root: &str,
 ) -> gmeow_errors::Result<(StructNode, ContentKey)> {
-    let graph = crate::physical::lower::MathGraph::from_turtle(turtle)?;
+    let dataset = purrdf::parse_dataset(turtle, "text/turtle", None)?;
+    let graph = crate::physical::lower::MathGraph::from_dataset(&dataset);
     Ok(intern_math_root(arena, &graph, root)?)
 }
 

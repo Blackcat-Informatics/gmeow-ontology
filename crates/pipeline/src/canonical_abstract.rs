@@ -11,9 +11,9 @@
 use std::path::Path;
 
 /// The sole authored abstract source.
-pub const CANONICAL_ABSTRACT_PATH: &str = "metadata/gmeow-abstract.txt";
+pub(crate) const CANONICAL_ABSTRACT_PATH: &str = "metadata/gmeow-abstract.txt";
 /// Every document whose abstract field is projected from the canonical source.
-pub const ABSTRACT_TARGET_PATHS: &[&str] = &[
+pub(crate) const ABSTRACT_TARGET_PATHS: &[&str] = &[
     "ontology/gmeow.ttl",
     "metadata/gmeow-self.ttl",
     "CITATION.cff",

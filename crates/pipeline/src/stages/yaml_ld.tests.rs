@@ -133,9 +133,6 @@ struct Term {
     direction: Option<String>,
     /// Datatype term id for literals (`None` = inferred xsd:string / rdf:langString).
     datatype: Option<usize>,
-    /// Unused arena column kept for fixture-shape parity; never read.
-    #[allow(dead_code)]
-    reifier: Option<usize>,
 }
 
 /// `(s, p, o, graph?)` base-quad row.
@@ -268,7 +265,6 @@ fn iri_term(value: &str) -> Term {
         datatype: None,
         lang: None,
         direction: None,
-        reifier: None,
     }
 }
 
@@ -279,7 +275,6 @@ fn bnode_term(label: &str) -> Term {
         datatype: None,
         lang: None,
         direction: None,
-        reifier: None,
     }
 }
 
@@ -290,11 +285,9 @@ fn literal_term(value: &str) -> Term {
         datatype: None,
         lang: None,
         direction: None,
-        reifier: None,
     }
 }
 
-#[allow(dead_code)]
 fn lang_term(value: &str, lang: &str) -> Term {
     Term {
         kind: TermKind::Literal,
@@ -302,11 +295,9 @@ fn lang_term(value: &str, lang: &str) -> Term {
         datatype: None,
         lang: Some(lang.to_string()),
         direction: None,
-        reifier: None,
     }
 }
 
-#[allow(dead_code)]
 fn dir_lang_term(value: &str, lang: &str, direction: &str) -> Term {
     Term {
         kind: TermKind::Literal,
@@ -314,7 +305,6 @@ fn dir_lang_term(value: &str, lang: &str, direction: &str) -> Term {
         datatype: None,
         lang: Some(lang.to_string()),
         direction: Some(direction.to_string()),
-        reifier: None,
     }
 }
 
@@ -1004,7 +994,6 @@ fn jsonld_star_downcast_preserves_typed_literal_annotation() {
         datatype: Some(5),
         lang: None,
         direction: None,
-        reifier: None,
     });
     graph.quads.push((0, 1, 2, None));
     graph.reifiers.push((3, (0, 1, 2), None));

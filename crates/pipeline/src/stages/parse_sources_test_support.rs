@@ -11,5 +11,5 @@ use super::*;
 pub(crate) fn synthetic_product(nquads: &str) -> StageProduct {
     let sources = ParsedAuthoredSources::synthetic(nquads);
     let catalog = Arc::new(SourceCatalog::from_sources(sources).unwrap());
-    source_catalog_product(catalog).unwrap()
+    source_catalog_product(&catalog).unwrap()
 }

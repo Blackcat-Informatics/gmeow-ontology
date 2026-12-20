@@ -402,7 +402,7 @@ fn run_conjecture_test_with_library(
         let existing = library.read_bytes()?;
         let verdict_segment =
             build_verdict_segment(&existing, medium, &out.verdict_nt, &out.artifact)?;
-        let mut body_image = existing.clone();
+        let mut body_image = existing;
         body_image.extend_from_slice(&verdict_segment);
         let call_id = format!(
             "urn:gmeow:conjecture-call:{}",
@@ -688,7 +688,7 @@ fn run_submit_candidate_with_library(
         // Read and author against the same live tail under this library's lock.
         let existing = library.read_bytes()?;
         let verdict_segment = build_verdict_segment(&existing, medium, &body, &out.artifact)?;
-        let mut body_image = existing.clone();
+        let mut body_image = existing;
         body_image.extend_from_slice(&verdict_segment);
         let call_id = format!(
             "urn:gmeow:candidate-call:{}",
@@ -780,7 +780,7 @@ pub fn run_withdraw_candidate(
         let withdrawal_segment = build_nt_segment(&existing, medium, &nt_body)?;
         // The audit continues the BODY, so it is authored against the bytes the body
         // leaves behind — not against the pre-commit library, which the body already moved past.
-        let mut body_image = existing.clone();
+        let mut body_image = existing;
         body_image.extend_from_slice(&withdrawal_segment);
         let call_id = format!(
             "urn:gmeow:candidate-call:{}",

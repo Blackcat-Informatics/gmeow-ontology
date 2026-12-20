@@ -513,7 +513,7 @@ fn cell_fact(index: usize) -> Fact {
 
 #[test]
 fn interning_cut_measures_the_cells_and_the_rows_interned() {
-    let flow = ValueFlow::new(&[], &[], SEMANTICS);
+    let flow = ValueFlow::with_conditioned_observations(&[], &[], SEMANTICS, &[], &[]);
     let own = flow.with_source_constants(std::iter::empty(), usize::MAX);
     assert!(own.is_ok());
     let facts: Vec<_> = (0..10).map(cell_fact).collect();

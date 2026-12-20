@@ -424,6 +424,16 @@ gmeow:expectsGeneratedOutput
     skos:example "gmeow:pipeline-build gmeow:expectsGeneratedOutput \"generated/catalog/constraint-catalog.nq\" ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
+gmeow:withholdsGeneratedOutput
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "withholds generated output"@x-gmeow-english ;
+    logic:domain gmeow:Pipeline ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] ;
+    skos:definition "One committed generated/queries/<profile>.put.rq path the pipeline DECLARES it does not produce, because the profile has no inverse (put) leg. A profile's put leg is emitted only when its binding is lawfully invertible (a mnemomorphic injective cell, or a co-authored ingest claim); every other profile is withheld by the emitter and is named here so that its absence is an explicit statement rather than a missing expectation. The superset gate HARD-fails if a withheld path is produced, if its forward generated/queries/<profile>.rq is not itself expected, or if a produced put leg is named neither by gmeow:expectsGeneratedOutput nor by this property. Multi-valued; the set is disjoint from gmeow:expectsGeneratedOutput."@x-gmeow-english ;
+    skos:example "gmeow:pipeline-build gmeow:withholdsGeneratedOutput \"generated/queries/sioc.put.rq\" ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
 # =========================================================================== #
 # StageCapability value vocabulary (individuals).                             #
 # =========================================================================== #
@@ -796,17 +806,6 @@ gmeow:pipeline-dataflow-conformance-parse-sources
     gmeow:buildFlowTo gmeow:stage-conformance ;
     gmeow:flowReadsHandle <https://blackcatinformatics.ca/gmeow/graph/source-catalog> ;
     gmeow:flowReadsLane gmeow:laneDataset .
-
-gmeow:pipeline-dataflow-constraint-catalog-reason
-    a gmeow:BuildDataFlow ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
-    rdfs:label "dataflow: reason → constraint-catalog"@x-gmeow-english ;
-    gmeow:flowReason gmeow:flowReasonAuthority ;
-    skos:definition "The dataflow edge from gmeow:stage-reason to gmeow:stage-constraint-catalog: constraint-catalog reads no lane of the producer's product; the edge orders the two stages and folds the producer's identity into the consumer's cache key."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox ;
-    gmeow:buildFlowFrom gmeow:stage-reason ;
-    gmeow:buildFlowTo gmeow:stage-constraint-catalog ;
-    gmeow:flowReadsLane gmeow:laneIdentity .
 
 gmeow:pipeline-dataflow-docs-render-compile-logic
     a gmeow:BuildDataFlow ;
@@ -1842,6 +1841,77 @@ gmeow:pipeline-dataflow-snapshot-verify-attestation
     gmeow:buildFlowTo gmeow:stage-snapshot ;
     gmeow:flowReadsLane gmeow:laneDataset .
 
+gmeow:pipeline-dataflow-constraint-catalog-parse-sources
+    a gmeow:BuildDataFlow ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "dataflow: parse-sources → constraint-catalog"@x-gmeow-english ;
+    gmeow:flowReason gmeow:flowReasonDataflow ;
+    skos:definition "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-constraint-catalog: constraint-catalog reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:buildFlowFrom gmeow:stage-parse-sources ;
+    gmeow:buildFlowTo gmeow:stage-constraint-catalog ;
+    gmeow:flowReadsHandle <https://blackcatinformatics.ca/gmeow/graph/source-catalog> ;
+    gmeow:flowReadsLane gmeow:laneDataset .
+
+gmeow:pipeline-dataflow-skos-surface-parse-sources
+    a gmeow:BuildDataFlow ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "dataflow: parse-sources → skos-surface"@x-gmeow-english ;
+    gmeow:flowReason gmeow:flowReasonDataflow ;
+    skos:definition "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-export-skos-surface: skos-surface reads the authored dataset of the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:buildFlowFrom gmeow:stage-parse-sources ;
+    gmeow:buildFlowTo gmeow:stage-export-skos-surface ;
+    gmeow:flowReadsHandle <https://blackcatinformatics.ca/gmeow/graph/source-catalog> ;
+    gmeow:flowReadsLane gmeow:laneDataset .
+
+gmeow:pipeline-dataflow-term-manifest-parse-sources
+    a gmeow:BuildDataFlow ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "dataflow: parse-sources → term-manifest"@x-gmeow-english ;
+    gmeow:flowReason gmeow:flowReasonDataflow ;
+    skos:definition "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-term-manifest: term-manifest reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:buildFlowFrom gmeow:stage-parse-sources ;
+    gmeow:buildFlowTo gmeow:stage-term-manifest ;
+    gmeow:flowReadsHandle <https://blackcatinformatics.ca/gmeow/graph/source-catalog> ;
+    gmeow:flowReadsLane gmeow:laneDataset .
+
+gmeow:pipeline-dataflow-export-frame-shapes-parse-sources
+    a gmeow:BuildDataFlow ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "dataflow: parse-sources → export-frame-shapes"@x-gmeow-english ;
+    gmeow:flowReason gmeow:flowReasonDataflow ;
+    skos:definition "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-export-frame-shapes: export-frame-shapes reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:buildFlowFrom gmeow:stage-parse-sources ;
+    gmeow:buildFlowTo gmeow:stage-export-frame-shapes ;
+    gmeow:flowReadsHandle <https://blackcatinformatics.ca/gmeow/graph/source-catalog> ;
+    gmeow:flowReadsLane gmeow:laneDataset .
+
+gmeow:pipeline-dataflow-export-constraint-shapes-parse-sources
+    a gmeow:BuildDataFlow ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "dataflow: parse-sources → export-constraint-shapes"@x-gmeow-english ;
+    gmeow:flowReason gmeow:flowReasonDataflow ;
+    skos:definition "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-export-constraint-shapes: export-constraint-shapes reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:buildFlowFrom gmeow:stage-parse-sources ;
+    gmeow:buildFlowTo gmeow:stage-export-constraint-shapes ;
+    gmeow:flowReadsHandle <https://blackcatinformatics.ca/gmeow/graph/source-catalog> ;
+    gmeow:flowReadsLane gmeow:laneDataset .
+
+gmeow:pipeline-dataflow-docs-render-constraint-catalog
+    a gmeow:BuildDataFlow ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "dataflow: constraint-catalog → docs-render"@x-gmeow-english ;
+    gmeow:flowReason gmeow:flowReasonDataflow ;
+    skos:definition "The dataflow edge from gmeow:stage-constraint-catalog to gmeow:stage-docs-render: docs-render reads the artifact 'generated/catalog/constraint-catalog.nq' of the producer's product."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    gmeow:buildFlowFrom gmeow:stage-constraint-catalog ;
+    gmeow:buildFlowTo gmeow:stage-docs-render ;
+    gmeow:flowReadsArtifact "generated/catalog/constraint-catalog.nq" .
+
 gmeow:pipeline-dataflow-source-load-parse-sources
     a gmeow:BuildDataFlow ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
@@ -1853,17 +1923,6 @@ gmeow:pipeline-dataflow-source-load-parse-sources
     gmeow:buildFlowTo gmeow:stage-source-load ;
     gmeow:flowReadsHandle <https://blackcatinformatics.ca/gmeow/graph/source-catalog> ;
     gmeow:flowReadsLane gmeow:laneDataset .
-
-gmeow:pipeline-dataflow-term-manifest-reason
-    a gmeow:BuildDataFlow ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
-    rdfs:label "dataflow: reason → term-manifest"@x-gmeow-english ;
-    gmeow:flowReason gmeow:flowReasonAuthority ;
-    skos:definition "The dataflow edge from gmeow:stage-reason to gmeow:stage-term-manifest: term-manifest reads no lane of the producer's product; the edge orders the two stages and folds the producer's identity into the consumer's cache key."@x-gmeow-english ;
-    gmeow:graphBoxRole gmeow:boxABox ;
-    gmeow:buildFlowFrom gmeow:stage-reason ;
-    gmeow:buildFlowTo gmeow:stage-term-manifest ;
-    gmeow:flowReadsLane gmeow:laneIdentity .
 
 gmeow:pipeline-dataflow-validate-export-constraint-shapes
     a gmeow:BuildDataFlow ;
@@ -2019,15 +2078,6 @@ gmeow:pipeline-build
     logic:planSuccessMode logic:StrongPlanSuccess ;
     logic:executedUnderContract logic:DagWorkflowContract ;
     logic:planFlowEdge
-        gmeow:pipeline-dataflow-compile-logic-parse-sources ,
-        gmeow:pipeline-dataflow-validate-parse-sources ,
-        gmeow:pipeline-dataflow-reason-compile-logic ,
-        gmeow:pipeline-dataflow-verify-compile-logic ,
-        gmeow:pipeline-dataflow-verify-reason ,
-        gmeow:pipeline-dataflow-validate-compile-logic ,
-        gmeow:pipeline-dataflow-json-schema-compile-logic ,
-        gmeow:pipeline-dataflow-validate-reason ,
-        gmeow:pipeline-dataflow-goal-directed-reason ,
         gmeow:pipeline-dataflow-archive-blobs-compile-logic ,
         gmeow:pipeline-dataflow-archive-blobs-export-constraint-shapes ,
         gmeow:pipeline-dataflow-archive-blobs-export-frame-shapes ,
@@ -2039,20 +2089,27 @@ gmeow:pipeline-build
         gmeow:pipeline-dataflow-archive-blobs-math-producers ,
         gmeow:pipeline-dataflow-archive-blobs-native-codebook ,
         gmeow:pipeline-dataflow-archive-blobs-statements ,
+        gmeow:pipeline-dataflow-compile-logic-parse-sources ,
         gmeow:pipeline-dataflow-conformance-parse-sources ,
-        gmeow:pipeline-dataflow-constraint-catalog-reason ,
+        gmeow:pipeline-dataflow-constraint-catalog-parse-sources ,
         gmeow:pipeline-dataflow-docs-render-compile-logic ,
+        gmeow:pipeline-dataflow-docs-render-constraint-catalog ,
         gmeow:pipeline-dataflow-docs-render-export-json-schema ,
         gmeow:pipeline-dataflow-docs-render-mappings ,
         gmeow:pipeline-dataflow-docs-render-reason ,
         gmeow:pipeline-dataflow-docs-render-term-manifest ,
         gmeow:pipeline-dataflow-docs-render-validate ,
         gmeow:pipeline-dataflow-export-agreement-conformance ,
+        gmeow:pipeline-dataflow-export-constraint-shapes-parse-sources ,
+        gmeow:pipeline-dataflow-export-export-export-json-schema ,
+        gmeow:pipeline-dataflow-export-export-snapshot ,
+        gmeow:pipeline-dataflow-export-frame-shapes-parse-sources ,
         gmeow:pipeline-dataflow-export-json-schema-export-constraint-shapes ,
         gmeow:pipeline-dataflow-export-json-schema-export-frame-shapes ,
         gmeow:pipeline-dataflow-export-json-schema-export-result-shapes ,
         gmeow:pipeline-dataflow-export-lpg-snapshot ,
         gmeow:pipeline-dataflow-export-metadata-snapshot ,
+        gmeow:pipeline-dataflow-export-okf-snapshot ,
         gmeow:pipeline-dataflow-export-pydantic-compile-logic ,
         gmeow:pipeline-dataflow-export-pydantic-constraint-catalog ,
         gmeow:pipeline-dataflow-export-pydantic-export-constraint-shapes ,
@@ -2069,6 +2126,7 @@ gmeow:pipeline-build
         gmeow:pipeline-dataflow-gmn-training-corpus-mappings ,
         gmeow:pipeline-dataflow-gmn-training-corpus-parse-sources ,
         gmeow:pipeline-dataflow-goal-directed-compile-logic ,
+        gmeow:pipeline-dataflow-goal-directed-reason ,
         gmeow:pipeline-dataflow-gts-sink-archive-blobs ,
         gmeow:pipeline-dataflow-gts-sink-compile-logic ,
         gmeow:pipeline-dataflow-gts-sink-conformance ,
@@ -2093,6 +2151,7 @@ gmeow:pipeline-build
         gmeow:pipeline-dataflow-gts-sink-source-load ,
         gmeow:pipeline-dataflow-gts-sink-validate ,
         gmeow:pipeline-dataflow-gts-sink-verify-attestation ,
+        gmeow:pipeline-dataflow-json-schema-compile-logic ,
         gmeow:pipeline-dataflow-mappings-compile-logic ,
         gmeow:pipeline-dataflow-mappings-export-constraint-shapes ,
         gmeow:pipeline-dataflow-mappings-parse-sources ,
@@ -2103,8 +2162,10 @@ gmeow:pipeline-build
         gmeow:pipeline-dataflow-medium-dictionaries-snapshot ,
         gmeow:pipeline-dataflow-medium-dictionaries-statements ,
         gmeow:pipeline-dataflow-native-codebook-parse-sources ,
+        gmeow:pipeline-dataflow-reason-compile-logic ,
         gmeow:pipeline-dataflow-reason-source-load ,
         gmeow:pipeline-dataflow-reason-statements ,
+        gmeow:pipeline-dataflow-skos-surface-parse-sources ,
         gmeow:pipeline-dataflow-slice-brief-compile-logic ,
         gmeow:pipeline-dataflow-slice-brief-export-constraint-shapes ,
         gmeow:pipeline-dataflow-slice-brief-export-frame-shapes ,
@@ -2131,17 +2192,19 @@ gmeow:pipeline-build
         gmeow:pipeline-dataflow-snapshot-validate ,
         gmeow:pipeline-dataflow-snapshot-verify-attestation ,
         gmeow:pipeline-dataflow-source-load-parse-sources ,
-        gmeow:pipeline-dataflow-term-manifest-reason ,
+        gmeow:pipeline-dataflow-term-manifest-parse-sources ,
+        gmeow:pipeline-dataflow-validate-compile-logic ,
         gmeow:pipeline-dataflow-validate-export-constraint-shapes ,
         gmeow:pipeline-dataflow-validate-export-frame-shapes ,
         gmeow:pipeline-dataflow-validate-export-result-shapes ,
+        gmeow:pipeline-dataflow-validate-parse-sources ,
+        gmeow:pipeline-dataflow-validate-reason ,
         gmeow:pipeline-dataflow-validate-source-load ,
         gmeow:pipeline-dataflow-verify-attestation-parse-sources ,
         gmeow:pipeline-dataflow-verify-attestation-source-load ,
         gmeow:pipeline-dataflow-verify-attestation-statements ,
-        gmeow:pipeline-dataflow-export-export-export-json-schema ,
-        gmeow:pipeline-dataflow-export-export-snapshot ,
-        gmeow:pipeline-dataflow-export-okf-snapshot ,
+        gmeow:pipeline-dataflow-verify-compile-logic ,
+        gmeow:pipeline-dataflow-verify-reason ,
         gmeow:pipeline-dataflow-export-yaml-ld-snapshot ;
     gmeow:hasStage
         gmeow:stage-parse-sources ,
@@ -2442,6 +2505,7 @@ gmeow:stage-docs-render
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "docs_render" ;
     gmeow:dataflowConsumes gmeow:stage-compile-logic ,
+        gmeow:stage-constraint-catalog ,
         gmeow:stage-export-json-schema ,
         gmeow:stage-mappings ,
         gmeow:stage-reason ,
@@ -2452,23 +2516,23 @@ gmeow:stage-constraint-catalog
     a gmeow:PipelineStage ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "constraint catalog"@x-gmeow-english ;
-    skos:definition "Generate the machine-readable constraint catalog: one gmeow:ValidationRule individual per finding code the validator can emit, carrying the code, its default grade, a logic:FindingCategory derived from the enforcement kind, and its stable catalog help URI, enriched for the frame-completeness and relator-mediation disciplines with the governed terms and formalizing axiom resolved from the reasoned graph. Consumes gmeow:stage-reason so the catalog is a projection of the axioms — the 'what GMEOW enforces' surface — rather than a hand-maintained list."@x-gmeow-english ;
+    skos:definition "Generate the machine-readable constraint catalog: one gmeow:ValidationRule individual per finding code the validator can emit, carrying the code, its default grade, a logic:FindingCategory derived from the enforcement kind, and its stable catalog help URI, enriched for the frame-completeness and relator-mediation disciplines with the governed terms and formalizing axiom resolved from the reasoned graph. Reads the governed terms from the authored documents of gmeow:stage-parse-sources so the catalog is a projection of the axioms — the 'what GMEOW enforces' surface — rather than a hand-maintained list."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "constraint_catalog" ;
-    gmeow:dataflowConsumes gmeow:stage-reason .
+    gmeow:dataflowConsumes gmeow:stage-parse-sources .
 
 gmeow:stage-term-manifest
     a gmeow:PipelineStage ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "term content manifest"@x-gmeow-english ;
-    skos:definition "Generate the machine-readable term content manifest: one gmeow:definitionDigest per documented term — the RDFC-1.0-canonical blake3 content-address of the term's defining triples (its concise bounded description with the per-term provenance predicates excluded) — plus its first-seen gmeow:addedInVersion and a reified gmeow:hasChangelogEntry for every release whose digest diverged from the tracked previous-release authority in metadata/releases/term-content-authority.json. Ordinary synchronization consumes but never advances that explicit release evidence, so clean, first, and warm fixed points carry identical computed history. Consumes gmeow:stage-reason so it runs after the reasoned closure, mirroring the constraint-catalog leaf; the computed changelog drives the per-term change detection surfaced in the docs."@x-gmeow-english ;
+    skos:definition "Generate the machine-readable term content manifest: one gmeow:definitionDigest per documented term — the RDFC-1.0-canonical blake3 content-address of the term's defining triples (its concise bounded description with the per-term provenance predicates excluded) — plus its first-seen gmeow:addedInVersion and a reified gmeow:hasChangelogEntry for every release whose digest diverged from the tracked previous-release authority in metadata/releases/term-content-authority.json. Ordinary synchronization consumes but never advances that explicit release evidence, so clean, first, and warm fixed points carry identical computed history. Reads the authored documents of gmeow:stage-parse-sources; the computed changelog drives the per-term change detection surfaced in the docs."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "term_manifest" ;
-    gmeow:dataflowConsumes gmeow:stage-reason .
+    gmeow:dataflowConsumes gmeow:stage-parse-sources .
 
 # ── Snapshot assembly (structured multi-named-graph dist bundle) ──
 
@@ -2629,6 +2693,7 @@ gmeow:stage-export-frame-shapes
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "frame_shapes" ;
+    gmeow:dataflowConsumes gmeow:stage-parse-sources ;
     gmeow:producesFormat "shacl" .
 
 gmeow:stage-export-constraint-shapes
@@ -2640,6 +2705,7 @@ gmeow:stage-export-constraint-shapes
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "constraint_shapes" ;
+    gmeow:dataflowConsumes gmeow:stage-parse-sources ;
     gmeow:producesFormat "shacl" .
 
 gmeow:stage-export-governance-floors
@@ -2711,11 +2777,12 @@ gmeow:stage-export-skos-surface
     a gmeow:PipelineStage ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "export: skos surface"@x-gmeow-english ;
-    skos:definition "Emit the generated SKOS concept-scheme surface (generated/skos/gmeow-skos.ttl): a projection of the lifted logic: NodeKind::Annotation axioms (rdfs:label/comment and skos:definition/prefLabel/altLabel/scopeNote on every GMEOW-authored term), grouped under one skos:ConceptScheme. This is the outbound face of logic: isSupersetOf SKOS/RDFS — the annotation surface is authored once atop RDF 1.2, lifted into the canonical IR, and projected back out here rather than authored as a second source. A source-reading leaf like gmeow:stage-export-glossary: it reads the authored slice modules directly (through the annotation lift), consuming no upstream product. The RDF `.ttl` rides as the canonical fold of the RDF-fanout named graph graph/fanout/skos/gmeow-skos.ttl (attached by gmeow:stage-snapshot, reconstructed byte-for-byte by the superset gate)."@x-gmeow-english ;
+    skos:definition "Emit the generated SKOS concept-scheme surface (generated/skos/gmeow-skos.ttl): a projection of the lifted logic: NodeKind::Annotation axioms (rdfs:label/comment and skos:definition/prefLabel/altLabel/scopeNote on every GMEOW-authored term), grouped under one skos:ConceptScheme. This is the outbound face of logic: isSupersetOf SKOS/RDFS — the annotation surface is authored once atop RDF 1.2, lifted into the canonical IR, and projected back out here rather than authored as a second source. A source-reading leaf like gmeow:stage-export-glossary: it reads the authored dataset that gmeow:stage-parse-sources publishes (through the annotation lift), and no other upstream product. The RDF `.ttl` rides as the canonical fold of the RDF-fanout named graph graph/fanout/skos/gmeow-skos.ttl (attached by gmeow:stage-snapshot, reconstructed byte-for-byte by the superset gate)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox ;
     logic:precondition gmeow:stageInputsAvailable ;
     logic:capability gmeow:stageExecutorCapability ;
     gmeow:stageImpl "skos_surface" ;
+    gmeow:dataflowConsumes gmeow:stage-parse-sources ;
     gmeow:producesFormat "skos" .
 
 gmeow:stage-export-metadata
@@ -3717,22 +3784,17 @@ gmeow:pipeline-build gmeow:expectsGeneratedOutput
     "generated/projections/web-annotation.edoal.ttl",
     "generated/quality/gmeow.quality-assessment.nt",
     "generated/queries/activitystreams.rq",
-    "generated/queries/bibframe.put.rq",
     "generated/queries/bibframe.rq",
-    "generated/queries/bibo.put.rq",
     "generated/queries/bibo.rq",
     "generated/queries/bot.rq",
-    "generated/queries/cc.put.rq",
     "generated/queries/cc.rq",
     "generated/queries/codemeta.rq",
     "generated/queries/crmarchaeo.rq",
     "generated/queries/dcat.rq",
-    "generated/queries/dcterms.put.rq",
     "generated/queries/dcterms.rq",
     "generated/queries/doap.rq",
     "generated/queries/exif.rq",
     "generated/queries/foaf.rq",
-    "generated/queries/gedcom.put.rq",
     "generated/queries/gedcom.rq",
     "generated/queries/geosparql.rq",
     "generated/queries/ical.rq",
@@ -3751,12 +3813,9 @@ gmeow:pipeline-build gmeow:expectsGeneratedOutput
     "generated/queries/mo.rq",
     "generated/queries/oai_dc.rq",
     "generated/queries/observation-claim-view.rq",
-    "generated/queries/odrl.put.rq",
     "generated/queries/odrl.rq",
     "generated/queries/ontolex.rq",
-    "generated/queries/ontouml.put.rq",
     "generated/queries/ontouml.rq",
-    "generated/queries/org.put.rq",
     "generated/queries/org.rq",
     "generated/queries/owl-time.rq",
     "generated/queries/pon.rq",
@@ -3764,15 +3823,12 @@ gmeow:pipeline-build gmeow:expectsGeneratedOutput
     "generated/queries/qb.rq",
     "generated/queries/resume.rq",
     "generated/queries/schema-org-schedule.rq",
-    "generated/queries/schema-org.put.rq",
     "generated/queries/schema-org.rq",
     "generated/queries/sigstore.rq",
-    "generated/queries/sioc.put.rq",
     "generated/queries/sioc.rq",
     "generated/queries/skos.rq",
     "generated/queries/slsa.rq",
     "generated/queries/sosa.rq",
-    "generated/queries/spdx.put.rq",
     "generated/queries/spdx.rq",
     "generated/queries/standpoint-bbc.rq",
     "generated/queries/standpoint-crminf.rq",
@@ -3820,6 +3876,22 @@ gmeow:pipeline-build gmeow:expectsGeneratedOutput
     "generated/statements/gmeow.rdf12.ttl",
     "generated/transcode-loss-matrix.json",
     "generated/transcode-matrix.json" .
+
+# Withheld inverse legs (gmeow:withholdsGeneratedOutput): the profiles whose put leg the
+# emitter does not produce because the binding is not lawfully invertible. Each is an
+# explicit statement; the superset gate cross-checks it against the expected-output inventory.
+gmeow:pipeline-build gmeow:withholdsGeneratedOutput
+    "generated/queries/bibframe.put.rq",
+    "generated/queries/bibo.put.rq",
+    "generated/queries/cc.put.rq",
+    "generated/queries/dcterms.put.rq",
+    "generated/queries/gedcom.put.rq",
+    "generated/queries/odrl.put.rq",
+    "generated/queries/ontouml.put.rq",
+    "generated/queries/org.put.rq",
+    "generated/queries/schema-org.put.rq",
+    "generated/queries/sioc.put.rq",
+    "generated/queries/spdx.put.rq" .
 
 # =========================================================================== #
 # Runtime-DAG vocabulary — the GENERAL scheduled-enrichment DAG.               #

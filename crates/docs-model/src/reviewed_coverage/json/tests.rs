@@ -60,13 +60,13 @@ fn json_reviewed_coverage_recorded_causal_identity_survives_outcome_roundtrip_an
     use gmeow_errors::{Diag, DiagLedger, StageId};
     let mut ledger = DiagLedger::new();
     let premise = ledger.attach(
-        Diag::from(std::io::Error::other("catalog premise"))
+        &Diag::from(std::io::Error::other("catalog premise"))
             .with_focus("urn:reviewed:premise")
             .with_derived_from_quads(["urn:reviewed:quad".to_owned()]),
         StageId::new("premise"),
     );
     let rejection = ledger.record(
-        Diag::from(std::io::Error::other("catalog refused"))
+        &Diag::from(std::io::Error::other("catalog refused"))
             .with_focus("urn:reviewed:catalog")
             .with_antecedents([premise]),
         StageId::new("reviewed"),

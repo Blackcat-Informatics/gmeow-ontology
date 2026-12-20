@@ -79,11 +79,11 @@ fn native_cl_outer_and_execution_refusals_retain_complete_causal_evidence() {
     use gmeow_errors::{Diag, DiagLedger, StageId};
     let mut ledger = DiagLedger::new();
     let premise = ledger.attach(
-        Diag::from(std::io::Error::other("authored premise")).with_focus("urn:premise"),
+        &Diag::from(std::io::Error::other("authored premise")).with_focus("urn:premise"),
         StageId::new("authored-input"),
     );
     let refusal = ledger.record(
-        Diag::from(std::io::Error::other("authored refusal"))
+        &Diag::from(std::io::Error::other("authored refusal"))
             .with_focus("urn:rejection")
             .with_antecedents([premise]),
         StageId::new("authored-observation"),

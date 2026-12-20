@@ -454,13 +454,19 @@ fn run(args: Args) -> PerfResult<i32> {
     let logical_cpus = std::thread::available_parallelism()
         .map(std::num::NonZeroUsize::get)
         .unwrap_or(1);
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "millisecond counts stay far below the 2^53 exact range of f64"
+    )]
     let aggregate_cpu_utilization_pct = if wall_ms == 0 {
         0.0
     } else {
         cpu_ms as f64 * 100.0 / wall_ms as f64
     };
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "millisecond counts stay far below the 2^53 exact range of f64"
+    )]
     let host_normalized_cpu_utilization_pct = aggregate_cpu_utilization_pct / logical_cpus as f64;
     let queue_ms = args
         .queued_unix_ms

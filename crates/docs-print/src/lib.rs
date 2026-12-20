@@ -11,9 +11,7 @@
 //! across runs — no `/CreationDate`, a fixed document identifier. The embedded
 //! font set is pinned by [`embedded_font_digest`].
 
-mod doc_render;
 mod error;
-mod render;
 mod world;
 
 use gmeow_errors::Diag;
@@ -21,8 +19,8 @@ use typst::foundations::Smart;
 use typst::layout::{Frame, FrameItem, PagedDocument};
 use typst_pdf::{PdfOptions, PdfStandards};
 
-pub use render::{FAIR_GATE, escape_typ, render_typ};
-pub use world::{BIB_PATH, MAIN_PATH, embedded_font_digest};
+pub use docs_print_source::{BIB_PATH, EMBEDDED_FONT_DIGEST, FAIR_GATE, escape_typ, render_typ};
+pub use world::{MAIN_PATH, embedded_font_digest};
 
 /// The fixed PDF document identifier. A constant (not a hash of the mutable
 /// title/author) so the identifier never drifts and the PDF stays byte-stable.

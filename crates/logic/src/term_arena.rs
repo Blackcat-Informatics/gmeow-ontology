@@ -22,13 +22,10 @@
 //!
 //! `math:` expressions have no typed Rust AST: the expression tree **is** an RDF graph, so
 //! lowering one means parsing Turtle and walking a `purrdf` dataset. That lowering
-//! (`crate::physical::lower`) additionally consumes `gmeow_logic_compile::ir` (for the
-//! `logic:` consumer it shares its binder-frame machinery with), `gmeow_lang_form` (for the
-//! `lang:` consumer), and `gmeow_errors` (for its typed diagnostics). Moving it into
-//! `gmeow-term-arena` would therefore drag the compiler IR, the form AST, and the
-//! diagnostics substrate into a crate whose entire purpose is to carry none of them — and
-//! splitting only the `math:` arm out of a three-consumer lowering would fork the shared
-//! de-Bruijn/binder-frame code into two copies.
+//! (`crate::physical::lower`) additionally consumes `gmeow_errors` (for its typed
+//! diagnostics) and the `purrdf` dataset reader. Moving it into `gmeow-term-arena` would
+//! therefore drag the diagnostics substrate and the RDF reader into a crate whose entire
+//! purpose is to carry neither.
 //!
 //! So the seam lives in the crate that ALREADY has the `purrdf` + `MathGraph` edge, and
 //! `gmeow-term-arena` stays minimal.

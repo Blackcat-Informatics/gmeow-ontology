@@ -1101,7 +1101,7 @@ fn order_binds(binds: Vec<Bind>) -> gmeow_errors::Result<Vec<Bind>> {
         deps.insert(var.clone(), d);
     }
     let mut placed: BTreeSet<String> = BTreeSet::new();
-    let mut remaining: BTreeSet<String> = own.clone();
+    let mut remaining: BTreeSet<String> = own;
     let mut ordered = Vec::new();
     while !remaining.is_empty() {
         let ready: Vec<String> = remaining

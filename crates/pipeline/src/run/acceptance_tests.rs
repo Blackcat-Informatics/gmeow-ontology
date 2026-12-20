@@ -63,7 +63,7 @@ fn receipt_metadata() -> Vec<StageReceipt> {
 fn ledger_for(grade: Grade) -> DiagLedger {
     let mut ledger = DiagLedger::new();
     ledger.attach(
-        Diag::new(register_code("pipeline.drift"), grade, "synthetic finding"),
+        &Diag::new(register_code("pipeline.drift"), grade, "synthetic finding"),
         StageId::new(PIPELINE_STAGE_ID),
     );
     ledger

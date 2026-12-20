@@ -180,7 +180,7 @@ fn record_failures(failures: Vec<(String, gmeow_errors::Diag)>) -> Vec<LawCaseFa
         .map(|(case, error)| LawCaseFailure {
             case,
             diagnostic: gmeow_errors::DiagLedger::new().record(
-                error,
+                &error,
                 gmeow_errors::StageId::new("correspondence-law-execution"),
             ),
         })

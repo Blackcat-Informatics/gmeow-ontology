@@ -21,12 +21,12 @@ fn validation_fixture_native_wire_preserves_complete_products_bytes_and_causal_o
     );
     let mut ledger = gmeow_errors::DiagLedger::new();
     let premise = ledger.attach(
-        gmeow_errors::Diag::from(std::io::Error::other("authored validation input refusal"))
+        &gmeow_errors::Diag::from(std::io::Error::other("authored validation input refusal"))
             .with_focus("urn:validation:input"),
         gmeow_errors::StageId::new("validation-input"),
     );
     let refusal = ledger.record(
-        gmeow_errors::Diag::from(std::io::Error::other("authored validation product refusal"))
+        &gmeow_errors::Diag::from(std::io::Error::other("authored validation product refusal"))
             .with_focus("urn:validation:product")
             .with_antecedents([premise]),
         gmeow_errors::StageId::new("validation-product"),

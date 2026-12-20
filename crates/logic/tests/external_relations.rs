@@ -618,7 +618,7 @@ fn bounded_provider_matches_equivalent_scratch_world_without_materializing_noise
         &program,
         PROFILE,
         &Budget::default(),
-        AnnotationRequest::new(&ZWeightSemiring, &contract, scratch_score),
+        &AnnotationRequest::new(&ZWeightSemiring, &contract, scratch_score),
     )
     .expect("scratch-world query");
 
@@ -741,7 +741,7 @@ fn incomplete_provider_is_typed_and_registration_does_not_escape_the_query() {
         &program,
         PROFILE,
         &Budget::default(),
-        AnnotationRequest::new(&ZWeightSemiring, &contract, unscored),
+        &AnnotationRequest::new(&ZWeightSemiring, &contract, unscored),
     )
     .expect("no ambient provider registry exists");
     assert!(ordinary.answers.is_empty());

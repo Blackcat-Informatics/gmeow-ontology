@@ -313,7 +313,7 @@ fn tool_doc_card_standard_is_byte_identical_to_compact_render() {
     // Independent expected: the SAME shared builder + renderer at Standard.
     let requested = server.startup_requested.clone();
     let modeled_defs = server.view.modeled_defs();
-    let expected = server.view.with_terms(requested, |terms| {
+    let expected = server.view.with_terms(&requested, |terms| {
         let (title, card) = export::doc_card_build(terms, term, &modeled_defs)
             .resolved()
             .expect("known term resolves");

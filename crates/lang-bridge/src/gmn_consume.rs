@@ -717,7 +717,7 @@ fn assemble_claim_quads<'a>(
         }
         // Pull in the (admissible) blank structure this claim introduces, transitively.
         while let Some(bn) = frontier.pop() {
-            if let Some(quads) = claims.get(&(true, bn.clone())) {
+            if let Some(quads) = claims.get(&(true, bn)) {
                 for q in quads {
                     bucket.push(*q);
                     if let RdfTerm::BlankNode(b) = &q.object

@@ -8,6 +8,25 @@ use crate::query_ir::parse_query_program;
 use crate::seam::{BudgetStatus, WorldFactSnapshot};
 use crate::store::WorldStore;
 
+/// The unscoped backward entry the tests drive: the contract-scoped resolver over a fresh
+/// structured-term arena (a parsed program is flat, so the arena goes unused).
+fn resolve_native(
+    foreign: &dyn crate::seam::WorldFactSource,
+    world: &str,
+    program: &crate::query_ir::QProgram,
+    budget: &Budget,
+) -> gmeow_errors::Result<crate::physical::NativeOutcome<crate::query_ir::AnswerSet>> {
+    let mut dag = gmeow_term_arena::engine::TermDag::new();
+    crate::physical::resolve_native_under(
+        "gmeow-backward-unscoped-v1",
+        foreign,
+        world,
+        program,
+        budget,
+        &mut dag,
+    )
+}
+
 const BASE: &str = "https://example.org/";
 const W: &str = "http://logic.test/world/dispatch";
 const HORN_PROFILE: &str = "https://blackcatinformatics.ca/logic/PositiveHornProfile";
@@ -259,7 +278,7 @@ fn annotated_dispatch_combines_body_scores_and_alternative_derivations() {
         &program,
         HORN_PROFILE,
         &Budget::default(),
-        crate::annotation::AnnotationRequest::new(
+        &crate::annotation::AnnotationRequest::new(
             &FloatingScore,
             &crate::annotation::AnnotationContract::exact(),
             |fact: crate::annotation::AnnotationFactRef<'_>| {
@@ -339,7 +358,7 @@ fn annotated_dispatch_scopes_declared_law_deviation_to_query_class() {
         &program,
         HORN_PROFILE,
         &Budget::default(),
-        crate::annotation::AnnotationRequest::new(
+        &crate::annotation::AnnotationRequest::new(
             &crate::provenance::ZWeightSemiring,
             &contract,
             |_fact: crate::annotation::AnnotationFactRef<'_>| None,
@@ -363,7 +382,7 @@ fn annotated_dispatch_scopes_declared_law_deviation_to_query_class() {
         &program,
         HORN_PROFILE,
         &Budget::default(),
-        crate::annotation::AnnotationRequest::new(
+        &crate::annotation::AnnotationRequest::new(
             &PeakAlgebra {
                 _runtime_identity: "lillith-recall-peak-v1".to_owned(),
             },
@@ -409,7 +428,7 @@ fn annotated_dispatch_hard_fails_a_nonconvergent_recursive_algebra() {
         &program,
         HORN_PROFILE,
         &Budget::default(),
-        crate::annotation::AnnotationRequest::new(
+        &crate::annotation::AnnotationRequest::new(
             &crate::provenance::ZWeightSemiring,
             &contract,
             |_fact: crate::annotation::AnnotationFactRef<'_>| Some(1),
@@ -541,8 +560,7 @@ fn binary_arithmetic_is_decided_by_native_not_demoted() {
     );
     let prog = parse_query_program(&src).unwrap();
     // Native decides it directly — not an Unsupported gap that would demote.
-    let outcome =
-        crate::physical::resolve_native(&foreign, world, &prog, &Budget::default()).unwrap();
+    let outcome = resolve_native(&foreign, world, &prog, &Budget::default()).unwrap();
     let crate::physical::NativeOutcome::Decided(answer) = outcome else {
         panic!("binary arithmetic must be decided natively, not demoted: {outcome:?}");
     };
@@ -722,7 +740,7 @@ fn dispatch_query_idb_resolved_by_native() {
     let budget = Budget::default();
 
     // The native core MUST decide this binary positive query directly.
-    let native = crate::physical::resolve_native(
+    let native = resolve_native(
         &WorldFactSnapshot::from_world(&store, W, HORN_PROFILE).unwrap(),
         &world_nn,
         &prog,
@@ -811,7 +829,7 @@ fn dispatch_query_parsed_nary_over_binary_edb_decides() {
 
     // Native admits the absolute-IRI binary EDB predicate into the generic source
     // plan and derives the arity-3 head without crossing to another evaluator.
-    let native = crate::physical::resolve_native(
+    let native = resolve_native(
         &WorldFactSnapshot::from_world(&store, W, HORN_PROFILE).unwrap(),
         &world_nn,
         &prog,

@@ -3,12 +3,15 @@
 
 //! Read-only access to the exact corpus products selected before the test runner starts.
 
-#![allow(dead_code, unused_imports)]
+#![allow(
+    dead_code,
+    reason = "Cargo compiles this shared module once per test binary, so a helper is reported dead in each binary that does not call it"
+)]
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, OnceLock};
 
-use purrdf::{DatasetView, RdfDataset, TermRef};
+use purrdf::{RdfDataset, TermRef};
 
 pub fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))

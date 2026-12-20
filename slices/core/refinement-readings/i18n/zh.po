@@ -1159,7 +1159,7 @@ msgid "recurrence member"
 msgstr "再现成员"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recurrenceMember|http://www.w3.org/2004/02/skos/core#definition"
-msgid "An exact source record counted in this recurrence reading. Each retained identity contributes once to the membership set; a count says nothing about motive."
+msgid "An exact source record counted in this recurrence reading. Each retained identity contributes once to the membership set; a count carries no information about motive."
 msgstr "此再现解读中计入的确切来源记录。每个保留身份在成员集合中贡献一次；计数不说明动机。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recurrenceMember|https://blackcatinformatics.ca/gmeow/useWhen"

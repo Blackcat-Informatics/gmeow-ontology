@@ -59,7 +59,7 @@ fn shared_view_read_failure_preserves_original_cause_in_every_constructor() {
                 _ => DlReasoner::with_proofs_and_stop(
                     &source,
                     purrdf::entail::reasoner::SchemaPreparationBudget::default(),
-                    Arc::new(CallerStop::default()),
+                    &(Arc::new(CallerStop::default()) as Arc<dyn purrdf::StopSignal>),
                 ),
             }
         })
@@ -163,7 +163,7 @@ fn recorded_cancellation_preserves_completed_proofs_and_later_stop_receipts() {
     let mut reasoner = DlReasoner::with_proofs_and_stop(
         &dataset,
         SchemaPreparationBudget::default(),
-        stop.clone(),
+        &(stop.clone() as Arc<dyn purrdf::StopSignal>),
     )
     .unwrap();
     reasoner.prepare(&Question::Consistency).unwrap();
@@ -205,7 +205,7 @@ fn recorded_preparation_cancellation_remains_a_typed_execution_diagnostic() {
     let error = DlReasoner::with_proofs_and_stop(
         &dataset,
         SchemaPreparationBudget::default(),
-        Arc::new(stop),
+        &(Arc::new(stop) as Arc<dyn purrdf::StopSignal>),
     )
     .unwrap_err();
     drop(dataset);
@@ -249,10 +249,13 @@ fn recorded_cancellation_retains_the_selected_preparation_budget() {
     )
     .unwrap()
     .consistency();
-    let adapted =
-        DlReasoner::with_proofs_and_stop(&dataset, budget, Arc::new(CallerStop::default()))
-            .unwrap()
-            .consistency();
+    let adapted = DlReasoner::with_proofs_and_stop(
+        &dataset,
+        budget,
+        &(Arc::new(CallerStop::default()) as Arc<dyn purrdf::StopSignal>),
+    )
+    .unwrap()
+    .consistency();
     assert_eq!(*adapted.answer(), Verdict::Unknown);
     assert_eq!(
         adapted.certificate().completeness(),
@@ -393,7 +396,7 @@ fn a_malformed_role_hierarchy_retains_native_evidence_after_the_input_is_dropped
             .is::<EntailError>()
     );
     let recorded = gmeow_errors::DiagLedger::new()
-        .record(error, gmeow_errors::StageId::new("native-dl-consumer"));
+        .record(&error, gmeow_errors::StageId::new("native-dl-consumer"));
     assert_eq!(recorded.root.code, "logic.dl-service");
     assert_eq!(
         recorded.root.failure_class.as_deref(),
@@ -428,7 +431,8 @@ fn a_class_role_refusal_keeps_its_source_in_recorded_and_unrecorded_services() {
             DlReasoner::with_proofs_and_stop(
                 &dataset,
                 purrdf::entail::reasoner::SchemaPreparationBudget::default(),
-                std::sync::Arc::new(CallerStop::default()),
+                &(std::sync::Arc::new(CallerStop::default())
+                    as std::sync::Arc<dyn purrdf::StopSignal>),
             )
         } else if recording {
             DlReasoner::with_proofs(&dataset)
@@ -449,7 +453,7 @@ fn a_class_role_refusal_keeps_its_source_in_recorded_and_unrecorded_services() {
         ));
         assert!(role.presentation().is_some());
         let recorded = gmeow_errors::DiagLedger::new()
-            .record(error, gmeow_errors::StageId::new("native-dl-consumer"));
+            .record(&error, gmeow_errors::StageId::new("native-dl-consumer"));
         assert_eq!(recorded.root.code, "logic.dl-service");
         assert!(
             recorded

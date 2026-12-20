@@ -1588,7 +1588,7 @@ msgstr "链复形上降一次的平方为零运算，其同调记录闭链模边
 
 msgctxt "https://blackcatinformatics.ca/math/CoboundaryOperator|rdfs:label"
 msgid "Coboundary Operator"
-msgstr "上边缘算子"
+msgstr "上边界算子"
 
 msgctxt "https://blackcatinformatics.ca/math/CoboundaryOperator|skos:definition"
 msgid "The degree-plus-one operation on a cochain complex, dual to a boundary operator, whose square is zero. It is not an arbitrary delta operator: the cochain grading and square-zero law are required. Its square-is-zero condition δ∘δ = 0 is authored in machine form as the first-order logic:Formula math:coboundarySquareZeroLaw (math:definingLaw), the transposed dual of the boundary law; it is the adjoint of the boundary operator (math:coboundaryAdjoint, math:boundaryCoboundaryAdjunctionLaw)."
@@ -1944,7 +1944,7 @@ msgstr "恰当分量"
 
 msgctxt "https://blackcatinformatics.ca/math/ExactComponent|skos:definition"
 msgid "The component of a Hodge decomposition lying in the image of the applicable boundary or coboundary operator."
-msgstr "位于适用边界或上边缘算子像中的 Hodge 分解分量。"
+msgstr "位于适用边界或上边界算子像中的 Hodge 分解分量。"
 
 msgctxt "https://blackcatinformatics.ca/math/CoexactComponent|rdfs:label"
 msgid "Coexact Component"
@@ -1952,7 +1952,7 @@ msgstr "余恰当分量"
 
 msgctxt "https://blackcatinformatics.ca/math/CoexactComponent|skos:definition"
 msgid "The component of a Hodge decomposition lying in the image of the adjoint boundary or coboundary operator."
-msgstr "位于边界或上边缘算子伴随之像中的 Hodge 分解分量。"
+msgstr "位于边界或上边界算子伴随之像中的 Hodge 分解分量。"
 
 msgctxt "https://blackcatinformatics.ca/math/DimensionalReduction|rdfs:label"
 msgid "Dimensional Reduction"
@@ -2196,11 +2196,11 @@ msgstr "指定承载 math:SheafSection 的 math:CellularSheaf，或为 math:Hodg
 
 msgctxt "https://blackcatinformatics.ca/math/hodgeBoundaryOperator|rdfs:label"
 msgid "Hodge boundary operator"
-msgstr "霍奇边缘算子"
+msgstr "霍奇边界算子"
 
 msgctxt "https://blackcatinformatics.ca/math/hodgeBoundaryOperator|skos:definition"
 msgid "Relates a Hodge decomposition to the boundary operator whose image is the exact component and whose adjoint's image is the coexact component. Domain math:HodgeDecomposition, range math:BoundaryOperator (stated in prose). The operator is constitutive of the decomposition — the exact/coexact split is defined relative to it; a decomposition whose boundary operator is omitted or wrongly typed is ill-formed (math:IncompleteHodgeDecomposition)."
-msgstr "将霍奇分解关联到其边缘算子，该算子的像是恰当分量、其伴随的像是余恰当分量。定义域 math:HodgeDecomposition，值域 math:BoundaryOperator（以散文陈述）。该算子是分解的构成要素——恰当/余恰当的分离相对于它而定义；边缘算子被省略或类型错误的分解是不良构成的（math:IncompleteHodgeDecomposition）。"
+msgstr "将霍奇分解关联到其边界算子，该算子的像是恰当分量、其伴随的像是余恰当分量。定义域 math:HodgeDecomposition，值域 math:BoundaryOperator（以散文陈述）。该算子是分解的构成要素——恰当/余恰当的分离相对于它而定义；边界算子被省略或类型错误的分解是不良构成的（math:IncompleteHodgeDecomposition）。"
 
 msgctxt "https://blackcatinformatics.ca/math/exactComponent|rdfs:label"
 msgid "exact component"
@@ -2208,7 +2208,7 @@ msgstr "恰当分量"
 
 msgctxt "https://blackcatinformatics.ca/math/exactComponent|skos:definition"
 msgid "Relates a Hodge decomposition to its exact component — the part lying in the image of the applicable boundary or coboundary operator. Domain math:HodgeDecomposition, range math:ExactComponent (stated in prose)."
-msgstr "将霍奇分解关联到其恰当分量——位于适用边缘算子或上边缘算子像中的部分。定义域 math:HodgeDecomposition，值域 math:ExactComponent（以散文陈述）。"
+msgstr "将霍奇分解关联到其恰当分量——位于适用边界算子或上边界算子像中的部分。定义域 math:HodgeDecomposition，值域 math:ExactComponent（以散文陈述）。"
 
 msgctxt "https://blackcatinformatics.ca/math/coexactComponent|rdfs:label"
 msgid "coexact component"
@@ -2216,7 +2216,7 @@ msgstr "余恰当分量"
 
 msgctxt "https://blackcatinformatics.ca/math/coexactComponent|skos:definition"
 msgid "Relates a Hodge decomposition to its coexact component — the part lying in the image of the adjoint boundary or coboundary operator. Domain math:HodgeDecomposition, range math:CoexactComponent (stated in prose)."
-msgstr "将霍奇分解关联到其余恰当分量——位于伴随边缘算子或上边缘算子像中的部分。定义域 math:HodgeDecomposition，值域 math:CoexactComponent（以散文陈述）。"
+msgstr "将霍奇分解关联到其余恰当分量——位于伴随边界算子或上边界算子像中的部分。定义域 math:HodgeDecomposition，值域 math:CoexactComponent（以散文陈述）。"
 
 msgctxt "https://blackcatinformatics.ca/math/harmonicComponent|rdfs:label"
 msgid "harmonic component"
@@ -2264,7 +2264,7 @@ msgstr "不完整霍奇分解"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteHodgeDecomposition|skos:definition"
 msgid "The failure raised when a Hodge decomposition lacks a required frame component — the signal it decomposes, its exact, coexact, or harmonic component, its boundary operator, its carrier sheaf, the exact residual witnessing reconstruction, or one of the three exact pairwise-orthogonality inner products. A Hodge decomposition is defined only relative to a complete, declared frame; a bare split whose boundary operator, reconstruction residual, or component orthogonality is implicit is ill-formed."
-msgstr "当霍奇分解缺少必需的框架组成部分时引发的失败——它所分解的信号、其恰当、余恰当或调和分量、其边缘算子、其载体层、见证重构的精确残差，或三个精确的成对正交性内积之一。霍奇分解仅相对于完整且已声明的框架才有定义；边缘算子、重构残差或分量正交性为隐式的裸分离是不良构成的。"
+msgstr "当霍奇分解缺少必需的框架组成部分时引发的失败——它所分解的信号、其恰当、余恰当或调和分量、其边界算子、其载体层、见证重构的精确残差，或三个精确的成对正交性内积之一。霍奇分解仅相对于完整且已声明的框架才有定义；边界算子、重构残差或分量正交性为隐式的裸分离是不良构成的。"
 
 msgctxt "https://blackcatinformatics.ca/math/MetricSpace|rdfs:label"
 msgid "Metric Space"
@@ -2287,8 +2287,8 @@ msgid "Cover Element"
 msgstr "覆盖元"
 
 msgctxt "https://blackcatinformatics.ca/math/CoverElement|skos:definition"
-msgid "A single element of a math:Cover: one of the overlapping sets (typically an open set or interval) whose family covers the space. A subclass of math:Set. Two cover elements that overlap induce an edge between the clusters found in their inverse images; a cover element carries the concrete extent (for a real filter, an interval with its endpoints and inclusions) that makes the cover deterministic rather than a free resolution choice."
-msgstr "math:Cover 的单个元素：其族覆盖空间的相互重叠集合之一（通常是一个开集或区间）。math:Set 的子类。两个重叠的覆盖元在它们的逆像中所发现的聚类之间诱导一条边；覆盖元携带具体的外延（对于实值滤波，是一个带端点与包含性的区间），这使覆盖成为确定的，而非自由的分辨率选择。"
+msgid "A single element of a math:Cover: one of the overlapping sets (typically an open set or interval) whose family covers the space. A subclass of math:Set. Two cover elements induce an edge between a pair of clusters, one from each inverse image, only when those clusters intersect; overlap of the cover elements alone does not suffice; a cover element carries the concrete extent (for a real filter, an interval with its endpoints and inclusions) that makes the cover deterministic rather than a free resolution choice."
+msgstr "math:Cover 的单个元素：其族覆盖空间的相互重叠集合之一（通常是一个开集或区间）。math:Set 的子类。两个覆盖元在各自逆像中各取一个聚类所成的一对聚类之间诱导一条边，且仅当这两个聚类相交时才如此；仅覆盖元重叠并不足够；覆盖元携带具体的外延（对于实值滤波，是一个带端点与包含性的区间），这使覆盖成为确定的，而非自由的分辨率选择。"
 
 msgctxt "https://blackcatinformatics.ca/math/ClusteringRule|rdfs:label"
 msgid "Clustering Rule"
@@ -2775,8 +2775,8 @@ msgid "Incomplete Clifford Algebra"
 msgstr "不完整 Clifford 代数"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordAlgebra|skos:definition"
-msgid "The failure raised when a Clifford algebra lacks its scalar field, signature, basis blades, grading, product/involution frame, or exact vector-space dimension."
-msgstr "Clifford 代数缺少标量域、惯性指数对、基刃、分次、乘积或对合框架、或精确向量空间维数时引发的失败。"
+msgid "The failure raised when a Clifford algebra lacks its scalar field, metric signature, basis, basis blades, grading, involution, vector-space dimension, or pseudoscalar square."
+msgstr "Clifford 代数缺少标量域、度量惯性指数对、基、基刃、分次、对合、向量空间维数，或伪标量的平方时引发的失败。"
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordExtension|rdfs:label"
 msgid "Incomplete Clifford Extension"
@@ -20136,7 +20136,7 @@ msgstr "拉普拉斯次数"
 
 msgctxt "https://blackcatinformatics.ca/math/upperBoundaryOperator|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "upper boundary operator"
-msgstr "上边界算子"
+msgstr "上边界运算子"
 
 msgctxt "https://blackcatinformatics.ca/math/lowerBoundaryOperator|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "lower boundary operator"
@@ -21040,7 +21040,7 @@ msgstr "当 math:GramMatrix 带有一个 math:MatrixEntry，却没有取值相�
 
 msgctxt "https://blackcatinformatics.ca/math/positiveDefinite|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Positive-definite: xᵀAx > 0 for every non-zero x. The definiteness under which a symmetric bilinear form is an inner product and induces a math:Norm; the object-layer counterpart of a Riemannian metric signature (n, 0)."
-msgstr "正定：对每个非零 x 都有 xᵀAx > 0。在此定性下，对称双线性型是内积并诱导出 math:Norm；是黎曼度量符号差 (n, 0) 在对象层的对应物。"
+msgstr "正定：对每个非零 x 都有 xᵀAx > 0。在此定性下，对称双线性型是内积并诱导出 math:Norm；是黎曼度量惯性指数对 (n, 0) 在对象层的对应物。"
 
 msgctxt "https://blackcatinformatics.ca/math/positiveSemidefinite|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Positive-semidefinite: xᵀAx ≥ 0 for every x, with equality possible for some non-zero x. A math:CovarianceOperator is positive-semidefinite; it induces a seminorm, not a norm."
@@ -21383,8 +21383,8 @@ msgid "The failure raised when a math:Embedding does not name its math:embedding
 msgstr "当 math:Embedding 未命名其 math:embeddingSource、math:targetSpace、math:embeddingFunction 或 math:embeddingModel 时所报告的失败。嵌入是由具名函数和具名模型，从具名源到具名潜空间的已声明映射；缺少其中任何一项，即属不良构造。"
 
 msgctxt "https://blackcatinformatics.ca/math/MalformedTensorComputationGraph|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The failure raised when a math:TensorComputationGraph declares no math:computationNode, or a node is not a well-formed math:ApplicationExpression over indexed math:ArgumentSlot operands. The graph reuses the expression AST wholesale, so a node with more than one operator or a malformed slot raises the inherited application/slot failures; a graph with no nodes is malformed here."
-msgstr "当 math:TensorComputationGraph 未声明任何 math:computationNode，或某个节点不是基于带指标 math:ArgumentSlot 操作数的良构 math:ApplicationExpression 时所报告的失败。该图整体复用表达式抽象语法树，因此具有多个算子或槽位畸形的节点会引发继承的应用／槽位失败；没有节点的图在此属于畸形。"
+msgid "The failure raised when a math:TensorComputationGraph declares no math:computationNode. The graph reuses the expression AST wholesale, so a node typed math:ApplicationExpression that applies more than one math:operator or carries a malformed math:ArgumentSlot raises the inherited application and slot failures rather than this one."
+msgstr "当 math:TensorComputationGraph 未声明任何 math:computationNode 时所报告的失败。该图整体复用表达式抽象语法树，因此类型为 math:ApplicationExpression、但施加多于一个 math:operator 或带有格式错误的 math:ArgumentSlot 的节点，会引发所继承的应用与槽位失败，而非本失败。"
 
 msgctxt "https://blackcatinformatics.ca/math/UnframedWeightTensor|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The failure raised when a math:WeightTensor does not name the math:ParameterSpace it lives in through math:inParameterSpace. Weights live in a declared parameter space over which optimization searches; a weight tensor without one is ill-formed."
@@ -22432,7 +22432,7 @@ msgstr "封闭世界完整性约束：math:GramMatrix 是对称的——位于�
 
 msgctxt "https://blackcatinformatics.ca/math/MetricSignatureDimensionConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a math:MetricSignature's math:signaturePositive p and math:signatureNegative q must sum to its manifold's math:manifoldDimension. A signature that miscounts the dimension is a silent-error class the charter forbids (math:DimensionMismatch)."
-msgstr "封闭世界完整性约束：math:MetricSignature 的 math:signaturePositive p 与 math:signatureNegative q 之和必须等于其流形的 math:manifoldDimension。误计维数的符号差是章程所禁止的静默错误类别（math:DimensionMismatch）。"
+msgstr "封闭世界完整性约束：math:MetricSignature 的 math:signaturePositive p 与 math:signatureNegative q 之和必须等于其流形的 math:manifoldDimension。误计维数的惯性指数对是章程所禁止的静默错误类别（math:DimensionMismatch）。"
 
 msgctxt "https://blackcatinformatics.ca/math/TangentSpaceDimensionConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a math:TangentSpace's math:spaceDimension equals its manifold's math:manifoldDimension. A tangent space of the wrong dimension is ill-formed (math:DimensionMismatch)."
@@ -22440,11 +22440,11 @@ msgstr "封闭世界完整性约束：math:TangentSpace 的 math:spaceDimension 
 
 msgctxt "https://blackcatinformatics.ca/math/LorentzianSignatureConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a math:lorentzianStructure manifold's math:MetricSignature has exactly one timelike direction — math:signaturePositive = 1 or math:signatureNegative = 1. A Lorentzian signature having neither is ill-formed (math:DimensionMismatch)."
-msgstr "封闭世界完整性约束：math:lorentzianStructure 流形的 math:MetricSignature 恰有一个类时方向——math:signaturePositive = 1 或 math:signatureNegative = 1。二者皆非的洛伦兹符号差属于不良构造（math:DimensionMismatch）。"
+msgstr "封闭世界完整性约束：math:lorentzianStructure 流形的 math:MetricSignature 恰有一个类时方向——math:signaturePositive = 1 或 math:signatureNegative = 1。二者皆非的洛伦兹惯性指数对属于不良构造（math:DimensionMismatch）。"
 
 msgctxt "https://blackcatinformatics.ca/math/RiemannianSignatureConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a math:riemannianStructure manifold's math:MetricSignature is positive-definite — math:signatureNegative = 0. A Riemannian signature with a non-zero negative count is ill-formed (math:DimensionMismatch)."
-msgstr "封闭世界完整性约束：math:riemannianStructure 流形的 math:MetricSignature 是正定的——math:signatureNegative = 0。负计数非零的黎曼符号差属于不良构造（math:DimensionMismatch）。"
+msgstr "封闭世界完整性约束：math:riemannianStructure 流形的 math:MetricSignature 是正定的——math:signatureNegative = 0。负计数非零的黎曼惯性指数对属于不良构造（math:DimensionMismatch）。"
 
 msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity constraint: a math:FormalVerificationResult is grounded by a gmeow:Observation that names it through gmeow:observationResult and carries a gmeow:vantage. A verification result stated as unconditional truth rather than a vantage-held verdict is ill-formed (math:UngroundedVerificationResult)."
@@ -25748,11 +25748,11 @@ msgstr "具有一个相空间、一个辛形式、一个能量函数和一个流
 
 msgctxt "https://blackcatinformatics.ca/math/Coboundary|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The frame requires a coboundary to name at least one coboundary operator it is the image under. It states presence and cardinality only."
-msgstr "该框架要求上边缘至少命名一个其为其像的上边缘算子。它只陈述存在性与基数。"
+msgstr "该框架要求上边缘至少命名一个其为其像的上边界算子。它只陈述存在性与基数。"
 
 msgctxt "https://blackcatinformatics.ca/math/Coboundary|http://www.w3.org/2004/02/skos/core#example"
 msgid "A coboundary that names the coboundary operator it is the image under satisfies the frame. A coboundary that names no operator isolates math:IncompleteCoboundary."
-msgstr "命名其所为其像的上边缘算子的上边缘满足该框架。未命名任何算子的上边缘会隔离 math:IncompleteCoboundary。"
+msgstr "命名其所为其像的上边界算子的上边缘满足该框架。未命名任何算子的上边缘会隔离 math:IncompleteCoboundary。"
 
 msgctxt "https://blackcatinformatics.ca/math/GlobalSection|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The frame requires exactly one carrier sheaf and at least one section region. A region that is a proper subcomplex belongs to the separate cross-node constraint math:MisscopedSectionConstraint, not to this frame."
@@ -26865,3 +26865,1747 @@ msgstr "该图即为模型的架构。该边指明图所描述其前向计算的
 msgctxt "https://blackcatinformatics.ca/math/architectureOf|http://www.w3.org/2004/02/skos/core#example"
 msgid "math:forward-graph-1 math:architectureOf math:model-1 ."
 msgstr "math:forward-graph-1 math:architectureOf math:model-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/arrowDirection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Prefer math:zigzagArrow to attach an arrow to its diagram; choose this property only to orient one such arrow. Do not set it on the diagram itself."
+msgstr "将箭头挂接到其图上时优先使用 math:zigzagArrow；本属性仅用于给这样的一条箭头定向。不要把它设置在图本身上。"
+
+msgctxt "https://blackcatinformatics.ca/math/arrowDirection|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:zigzag-map-1 math:arrowDirection math:backwardArrow ."
+msgstr "math:zigzag-map-1 math:arrowDirection math:backwardArrow ."
+
+msgctxt "https://blackcatinformatics.ca/math/assignedStalk|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Prefer math:stalkValue for the integer a section takes; choose this property only to say where that integer is recorded. Do not point it at a cell, since math:stalkOverCell is what ties a stalk to its cell."
+msgstr "截面所取的整数用 math:stalkValue 表示；本属性仅用于说明该整数记录在何处。不要让它指向胞腔，因为把茎与其胞腔联系起来的是 math:stalkOverCell。"
+
+msgctxt "https://blackcatinformatics.ca/math/assignedStalk|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:assignment-1 math:assignedStalk math:stalk-at-vertex-1 ."
+msgstr "math:assignment-1 math:assignedStalk math:stalk-at-vertex-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/baseAlgebra|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for the algebra that exists before the new generator is added, and math:extendedAlgebra for the algebra that results. Do not use it for the embedded summand of a module decomposition, which is math:moduleBaseSummand."
+msgstr "新生成元加入之前的代数用本属性，加入之后得到的代数用 math:extendedAlgebra。不要把它用于模分解中被嵌入的加项，那是 math:moduleBaseSummand 的用途。"
+
+msgctxt "https://blackcatinformatics.ca/math/baseAlgebra|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:clifford-extension-1 math:baseAlgebra math:clifford-algebra-2 ."
+msgstr "math:clifford-extension-1 math:baseAlgebra math:clifford-algebra-2 ."
+
+msgctxt "https://blackcatinformatics.ca/math/boundaryAtInfinity|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Prefer math:compactifiedSpace for the whole bounded result; choose this property only for the points added beyond the starting space. Do not use it for the ordinary topological boundary of a set."
+msgstr "整个所得有界空间应使用 math:compactifiedSpace；本属性仅用于在起始空间之外添加的那些点。不要把它用于集合的普通拓扑边界。"
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnInterval|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:hasBound for the magnitude ε itself and this property for the region where that bound applies. Do not use it to say where a function is defined; math:domain does that."
+msgstr "幅值 ε 本身用 math:hasBound，该界适用的区域用本属性。不要用它说明函数在何处有定义，那是 math:domain 的职责。"
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnIntervalRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:boundOnInterval to declare the bound, and this individual only inside a law that predicates the bound over an interval. Do not read an atom over an interval as evidence that a bound is declared; the declaration is math:boundOnInterval."
+msgstr "声明界值时选用 math:boundOnInterval；本个体仅用于在某个区间上陈述界值的法则之中。不要把区间上的原子式当作界值已被声明的证据，声明本身是 math:boundOnInterval。"
+
+msgctxt "https://blackcatinformatics.ca/math/boundOnIntervalRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:boundOnIntervalRel a logic:Type ."
+msgstr "math:boundOnIntervalRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/boundVector|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:boundVector for the vector that already holds the bound factors, math:unbindingKey for the cue that probes it, and math:recoveredOperand for the retrieved result. Do not place the cue or the result here."
+msgstr "已含绑定因子的向量用 math:boundVector，用于探查它的线索用 math:unbindingKey，取回的结果用 math:recoveredOperand。不要把线索或结果放在这里。"
+
+msgctxt "https://blackcatinformatics.ca/math/boundVector|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:unbinding-1 math:boundVector math:composite-vector-1 ."
+msgstr "math:unbinding-1 math:boundVector math:composite-vector-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/calibrationEvidence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:stabilityGuarantee for the theorem that limits how far the credence can move, and this property for the lifetimes the credence is computed from. Do not cite a theorem here, since the range is math:PersistenceLifetime."
+msgstr "限制可信度可变动幅度的定理用 math:stabilityGuarantee，据以计算可信度的持续寿命用本属性。不要在此引用定理，因为值域是 math:PersistenceLifetime。"
+
+msgctxt "https://blackcatinformatics.ca/math/calibrationEvidence|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:calibration-1 math:calibrationEvidence math:lifetime-1 ."
+msgstr "math:calibration-1 math:calibrationEvidence math:lifetime-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/cancellingPairRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:coCancellingPairRel for pairs of cofaces under the coboundary law, and this individual for pairs of faces under the boundary law. Do not cite it as evidence that boundaries compose to zero; the boundary law asserts that, and the relation only names the pairing."
+msgstr "对于上边缘律下的余面对，使用 math:coCancellingPairRel；对于边界律下的面对，使用本个体。不要把它当作边界平方为零的证据：该结论由法则陈述，本关系只为配对命名。"
+
+msgctxt "https://blackcatinformatics.ca/math/cancellingPairRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:cancellingPairRel a logic:Type ."
+msgstr "math:cancellingPairRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/capacityBound|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:lossBound for how far recovery may degrade, and this property for how many representations a capacity descriptor admits. Do not attach it to an operation; math:operationCapacity links an operation to the descriptor."
+msgstr "恢复允许退化的程度用 math:lossBound，容量描述符可容纳的表示个数用本属性。不要把它挂在运算上；math:operationCapacity 把运算与该描述符联系起来。"
+
+msgctxt "https://blackcatinformatics.ca/math/capacityBound|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:capacity-1 math:capacityBound math:rational-512-1 ."
+msgstr "math:capacity-1 math:capacityBound math:rational-512-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/cellDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:bladeGrade for the grade of a Clifford basis blade, and this property only for a cell of a complex. Do not use it for the dimension of a manifold or a vector space, which are math:manifoldDimension and math:spaceDimension."
+msgstr "Clifford 基刃的次数用 math:bladeGrade，本属性仅用于复形中的胞腔。不要用它表示流形或向量空间的维数，那分别是 math:manifoldDimension 与 math:spaceDimension。"
+
+msgctxt "https://blackcatinformatics.ca/math/cellDimension|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:edge-1 math:cellDimension math:natural-1 ."
+msgstr "math:edge-1 math:cellDimension math:natural-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/centeringPolicy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:scalingPolicy for variance standardization, and this property only for whether the feature means are subtracted first. Do not record a rescaling choice here."
+msgstr "方差标准化用 math:scalingPolicy，本属性仅用于说明是否先减去各特征的均值。不要在此记录缩放选择。"
+
+msgctxt "https://blackcatinformatics.ca/math/centeringPolicy|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:pca-run-1 math:centeringPolicy math:meanCentered ."
+msgstr "math:pca-run-1 math:centeringPolicy math:meanCentered ."
+
+msgctxt "https://blackcatinformatics.ca/math/chainDifferenceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:homologousRel for the equivalence of two cycles, and this individual only for the subtraction that feeds it. Do not use it to claim two cycles are equal in homology; that also needs the difference to satisfy math:isBoundaryRel."
+msgstr "两个闭链之间的等价用 math:homologousRel，本个体仅用于为其提供输入的减法。不要用它断言两个闭链在同调中相等；那还要求差满足 math:isBoundaryRel。"
+
+msgctxt "https://blackcatinformatics.ca/math/chainDifferenceRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:chainDifferenceRel a logic:Type ."
+msgstr "math:chainDifferenceRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/chartDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:targetCoordinateSpace for the coordinate side of a chart, and this property for the part of the manifold the chart spans. It may name the coordinate space ℝⁿ or ℂⁿ itself when the chart is the identity on that space."
+msgstr "坐标图的坐标一侧用 math:targetCoordinateSpace，该坐标图所跨越的流形部分用本属性。当坐标图为该空间上的恒等映射时，它可以指向坐标空间 ℝⁿ 或 ℂⁿ 本身。"
+
+msgctxt "https://blackcatinformatics.ca/math/chartDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:chart-1 math:chartDomain math:open-set-1 ."
+msgstr "math:chart-1 math:chartDomain math:open-set-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/cliffordInvolution|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Prefer math:hasGrading when the grade splitting itself is meant; choose this property for a map acting on the algebra, for example math:GradeInvolution. Do not use it for a product, which is math:CliffordProduct."
+msgstr "若所指是分次分解本身，请优先使用 math:hasGrading；本属性用于作用在代数上的映射，例如 math:GradeInvolution。不要把它用于乘积，乘积属于 math:CliffordProduct。"
+
+msgctxt "https://blackcatinformatics.ca/math/cliffordInvolution|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:clifford-algebra-1 math:cliffordInvolution math:reversion-1 ."
+msgstr "math:clifford-algebra-1 math:cliffordInvolution math:reversion-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/closedSetRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Prefer math:ClosedSet to classify a set in the graph, and use this individual only as a predicate within a law’s formula. Do not assert it between nodes as a property."
+msgstr "在图中对集合分类时优先使用 math:ClosedSet，本个体只用作某条定律公式中的谓词。不要把它当作属性断言在节点之间。"
+
+msgctxt "https://blackcatinformatics.ca/math/closedSetRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:closedSetRel a logic:Type ."
+msgstr "math:closedSetRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/clusteringRule|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:coverScheme for how the filter’s target is covered, and this property for how each preimage is split into clusters. Do not state the cut-off distance here; math:clusteringThreshold carries it on the rule."
+msgstr "滤波函数的目标空间如何被覆盖用 math:coverScheme，每个原像如何被划分为簇用本属性。不要在此给出截断距离；math:clusteringThreshold 把它挂在规则上。"
+
+msgctxt "https://blackcatinformatics.ca/math/clusteringRule|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:mapper-1 math:clusteringRule math:single-linkage-1 ."
+msgstr "math:mapper-1 math:clusteringRule math:single-linkage-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/clusteringThreshold|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:clusteringRule for the procedure itself, and this property for the distance at which that procedure stops merging. Do not attach it directly to a Mapper construction, since its domain is the rule."
+msgstr "聚类过程本身用 math:clusteringRule，该过程停止合并时的距离用本属性。不要把它直接挂在 Mapper 构造上，因为其定义域是该规则。"
+
+msgctxt "https://blackcatinformatics.ca/math/clusteringThreshold|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:clustering-rule-1 math:clusteringThreshold math:rational-1-2 ."
+msgstr "math:clustering-rule-1 math:clusteringThreshold math:rational-1-2 ."
+
+msgctxt "https://blackcatinformatics.ca/math/coarserNormalizationThan|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:normalizationStrength when saying which strength a declaration is held at, and this property when comparing two strengths. Do not link declarations or expressions with it, since both ends are strengths."
+msgstr "说明某声明所处的规范化强度时用 math:normalizationStrength，比较两个强度时用本属性。不要用它连接声明或表达式，因为它的两端都是强度。"
+
+msgctxt "https://blackcatinformatics.ca/math/coCancellingPairRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:cancellingPairRel for the pairing of intermediate cells under the boundary law, and this individual for the pairing of cofaces under the coboundary law. Do not use it for the sign test on one pair of paths, which is math:oppositeIncidenceProductRel."
+msgstr "边界律下中间胞腔的配对使用 math:cancellingPairRel；上边缘律下余面的配对使用本个体。不要把它用于一对路径的符号检验，那是 math:oppositeIncidenceProductRel 的职责。"
+
+msgctxt "https://blackcatinformatics.ca/math/coCancellingPairRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:coCancellingPairRel a logic:Type ."
+msgstr "math:coCancellingPairRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/coexactComponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:exactComponent for the part reached by the decomposition’s own operator, and this property for the part reached by its adjoint. Do not use it for the kernel part, which is math:harmonicComponent."
+msgstr "由分解自身算子到达的部分用 math:exactComponent，由其伴随算子到达的部分用本属性。不要用它表示核中的部分，那是 math:harmonicComponent。"
+
+msgctxt "https://blackcatinformatics.ca/math/coexactComponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 math:coexactComponent math:coexact-part-1 ."
+msgstr "math:hodge-decomposition-1 math:coexactComponent math:coexact-part-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/cofaceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:incidentToRel inside boundary atoms, and this individual where a coboundary atom reads cells from the lower one upward. Do not pass its arguments in math:incidentTo order: its first argument is the lower cell, the reverse of that relation."
+msgstr "在边界原子中使用 math:incidentToRel；当上边缘原子从低维胞腔向高维胞腔读取时使用本个体。不要按 math:incidentTo 的顺序传递其参数：其第一个参数是低维胞腔，与该关系相反。"
+
+msgctxt "https://blackcatinformatics.ca/math/cofaceRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:cofaceRel a logic:Type ."
+msgstr "math:cofaceRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/collinearRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:affineCombinationRel when one point must lie strictly between two others, and this individual when only lying on one line matters. Do not pass the six arguments as three x values followed by three y values; they alternate x and y for each point."
+msgstr "一点须严格位于另外两点之间时使用 math:affineCombinationRel；只关心是否位于同一直线上时使用本个体。不要把六个参数写成先三个横坐标、后三个纵坐标；它们按每点的横、纵坐标交替排列。"
+
+msgctxt "https://blackcatinformatics.ca/math/collinearRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:collinearRel a logic:Type ."
+msgstr "math:collinearRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/commutativeNormalization|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it over math:structuralNormalization when the order of operands is immaterial, and choose math:algebraicNormalization once distributivity or ring identities are needed. Do not use it for operators whose operand slots are ordered, such as a matrix product or a function application."
+msgstr "当操作数顺序无关紧要时，优先选用它而非 math:structuralNormalization；一旦需要分配律或环恒等式，改用 math:algebraicNormalization。不要用于操作数槽位有序的算子，例如矩阵乘积或函数应用。"
+
+msgctxt "https://blackcatinformatics.ca/math/commutativeNormalization|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:commutativeNormalization a math:NormalizationStrength ."
+msgstr "math:commutativeNormalization a math:NormalizationStrength ."
+
+msgctxt "https://blackcatinformatics.ca/math/compactifyingMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:originalSpace or math:compactifiedSpace to name an end of the construction, and this property for the arrow between them. Do not point it at either space."
+msgstr "构造的某一端用 math:originalSpace 或 math:compactifiedSpace 命名，二者之间的箭头用本属性。不要让它指向这两个空间中的任何一个。"
+
+msgctxt "https://blackcatinformatics.ca/math/compilesToLogicFormula|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:compilesToLogicTerm for an expression that stands for a value, and this property for one that stands for a claim. Do not use it on an expression that denotes an object, even when it contains a comparison."
+msgstr "表示取值的表达式用 math:compilesToLogicTerm，表示断言的表达式用本属性。不要把它用于指称对象的表达式，即使其中含有比较。"
+
+msgctxt "https://blackcatinformatics.ca/math/compilesToLogicFormula|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:expression-1 math:compilesToLogicFormula math:formula-1 ."
+msgstr "math:expression-1 math:compilesToLogicFormula math:formula-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/componentValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:atIndex for where a component sits, and this property for what it holds. Do not use it on a matrix cell; math:entryValue is the matching property for a math:MatrixEntry."
+msgstr "分量所处位置用 math:atIndex，分量所含的值用本属性。不要把它用在矩阵单元上；对 math:MatrixEntry 相应的属性是 math:entryValue。"
+
+msgctxt "https://blackcatinformatics.ca/math/componentValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:component-1 math:componentValue math:rational-3-4 ."
+msgstr "math:component-1 math:componentValue math:rational-3-4 ."
+
+msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Give another field’s result its own math:MathematicalTheory individual, and use this one only as the math:roleInTheory target of a persistence result. Do not cite it as the math:externalWarrant of a result, which takes an attested basis such as a published proof."
+msgstr "为其他领域的结果设立其自身的 math:MathematicalTheory 个体，本个体仅作为持续性结果的 math:roleInTheory 目标使用。不要将其引为结果的 math:externalWarrant，后者应取已认证的依据，例如已发表的证明。"
+
+msgctxt "https://blackcatinformatics.ca/math/computationalTopologyTheory|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:bottleneckStabilityTheorem math:roleInTheory math:computationalTopologyTheory ."
+msgstr "math:bottleneckStabilityTheorem math:roleInTheory math:computationalTopologyTheory ."
+
+msgctxt "https://blackcatinformatics.ca/math/computationNode|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:tensorOperation on a node to name the operator it applies, and this property on the graph to list its nodes. Do not use it for a weight tensor, which is a leaf of the graph rather than a node."
+msgstr "在节点上用 math:tensorOperation 指明其所应用的算子，在图上用本属性列出其节点。不要把它用于权重张量，权重张量是图的叶子而不是节点。"
+
+msgctxt "https://blackcatinformatics.ca/math/computationNode|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:tensor-graph-1 math:computationNode math:application-1 ."
+msgstr "math:tensor-graph-1 math:computationNode math:application-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/ConformalCompactification|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:Compactification for a closure that asserts no angle preservation, such as a one-point closure of a metric space. Do not read the conformal rescaling as a claim that the metric is flat; a rescaling can change curvature, but not always, so flatness needs its own statement."
+msgstr "对于不断言保角性的闭包（例如度量空间的单点闭包），使用 math:Compactification。不要把共形因子理解为度量是平坦的断言；重标度可能改变曲率，但并非总是如此，平坦性需要单独陈述。"
+
+msgctxt "https://blackcatinformatics.ca/math/conformalFactor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:metricTensor for the metric itself, and this property for the positive rescaling applied to it. Do not give the embedding here; math:compactifyingMap carries that."
+msgstr "度量本身用 math:metricTensor，施加于其上的正的重标度用本属性。不要在此给出嵌入；那由 math:compactifyingMap 承担。"
+
+msgctxt "https://blackcatinformatics.ca/math/conjectureUnderTest|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:hasCounterexample to record the witness that refutes the statement, and this property to link a conjecture to its testable logic: counterpart. Do not use it on a proven theorem or lemma, since its domain is math:Conjecture."
+msgstr "记录驳斥该陈述的见证用 math:hasCounterexample，把猜想连到其可检验的 logic: 对应物用本属性。不要把它用于已证明的定理或引理，因为其定义域是 math:Conjecture。"
+
+msgctxt "https://blackcatinformatics.ca/math/conjectureUnderTest|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:conjecture-1 math:conjectureUnderTest math:candidate-formula-1 ."
+msgstr "math:conjecture-1 math:conjectureUnderTest math:candidate-formula-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/connectednessLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Assert math:isConnected on a space to claim the property, and cite this law only for what that claim means. Do not use it for path-connectedness or any stronger notion."
+msgstr "要声明某空间具有连通性，请在其上断言 math:isConnected，本定律只用于说明该声明的含义。不要把它用于道路连通或任何更强的概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/connectednessLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:ConnectedSpace math:definingLaw math:connectednessLaw ."
+msgstr "math:ConnectedSpace math:definingLaw math:connectednessLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/Connection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:FlatConnection when the cochain recording the transport is closed, and use math:ParallelTransport for the result of carrying data along one path. Do not use it for a single transport result or for the holonomy around a loop; those are math:ParallelTransport and math:Holonomy."
+msgstr "当记录移动的上链为闭时选 math:FlatConnection，沿一条路径搬运数据的结果用 math:ParallelTransport。不要把它用于单个移动结果或绕回路的和乐；那分别是 math:ParallelTransport 与 math:Holonomy。"
+
+msgctxt "https://blackcatinformatics.ca/math/Connection|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:connection-1 a math:Connection ."
+msgstr "math:connection-1 a math:Connection ."
+
+msgctxt "https://blackcatinformatics.ca/math/connectionOfSheaf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Prefer it over math:connectionOn when the base is a sheaf over a cell complex whose restriction maps carry the transport, and use math:connectionOn for an atlas or bundle. Do not use it to attach a section to a sheaf; that is math:hasSection."
+msgstr "当基为胞腔复形上的层、且其限制映射承载移动时，优先于 math:connectionOn 选用它；对于图册或丛则用 math:connectionOn。不要用它把截面挂到层上；那是 math:hasSection。"
+
+msgctxt "https://blackcatinformatics.ca/math/connectionOfSheaf|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:connection-1 math:connectionOfSheaf math:cellular-sheaf-1 ."
+msgstr "math:connection-1 math:connectionOfSheaf math:cellular-sheaf-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/connectionOn|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:connectionOfSheaf when the restriction maps of a cellular sheaf are the connection; this property names any base, including such a sheaf, without saying so. Do not use it to name the transport itself; math:transportCochain records it."
+msgstr "当胞腔层的限制映射本身即为联络时选用 math:connectionOfSheaf；本属性可命名任何底对象，包括此类胞腔层，但不作此说明。不要用它来命名传输本身；传输由 math:transportCochain 记录。"
+
+msgctxt "https://blackcatinformatics.ca/math/connectionOn|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:connection-1 math:connectionOn math:cellular-sheaf-1 ."
+msgstr "math:connection-1 math:connectionOn math:cellular-sheaf-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/constant|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it over math:nonDecreasing only when the values agree everywhere on the domain, since a function that ever rises is not constant. Do not use it for a merely bounded function; that is math:boundedness."
+msgstr "仅当函数在整个定义域上取值处处相同时，才选它而非 math:nonDecreasing，因为曾经上升的函数不是常函数。不要把它用于仅仅有界的函数；那是 math:boundedness。"
+
+msgctxt "https://blackcatinformatics.ca/math/constant|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:function-1 math:hasMonotonicity math:constant ."
+msgstr "math:function-1 math:hasMonotonicity math:constant ."
+
+msgctxt "https://blackcatinformatics.ca/math/constraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:objectiveFunction for the loss being minimized, and this property for a restriction on the feasible points. Do not put the objective here, even when it is bounded."
+msgstr "被最小化的损失用 math:objectiveFunction，对可行点的限制用本属性。不要把目标放在这里，即使它有界。"
+
+msgctxt "https://blackcatinformatics.ca/math/constraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:optimization-1 math:constraint math:norm-bound-1 ."
+msgstr "math:optimization-1 math:constraint math:norm-bound-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/continuityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Assert math:isContinuous on a map to claim continuity, and cite this law only for what that claim means. Do not apply it to continuity at a single point, since it speaks of whole preimages."
+msgstr "要声明某映射连续，请在其上断言 math:isContinuous，本定律只用于说明该声明的含义。不要把它用于单点处的连续性，因为它讨论的是整体原像。"
+
+msgctxt "https://blackcatinformatics.ca/math/continuityLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:ContinuousMap math:definingLaw math:continuityLaw ."
+msgstr "math:ContinuousMap math:definingLaw math:continuityLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/convexity|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it over math:nonAffinity when the midpoint chord inequality is the claim, since non-affinity only says the graph is not a straight line. Do not use it for strict convexity or for concavity."
+msgstr "当所主张的是中点弦不等式时，选它而非 math:nonAffinity，因为非仿射性只说明图像不是直线。不要把它用于严格凸性或凹性。"
+
+msgctxt "https://blackcatinformatics.ca/math/convexity|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:function-1 math:hasAnalyticProperty math:convexity ."
+msgstr "math:function-1 math:hasAnalyticProperty math:convexity ."
+
+msgctxt "https://blackcatinformatics.ca/math/convexityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Tag a function with math:convexity and cite this formula only when its text is needed. Do not use it to establish strict convexity, since it states a non-strict inequality."
+msgstr "为函数标注凸性时使用 math:convexity，仅在需要公式文本时才引用本公式。不要用它确立严格凸性，因为它陈述的是非严格不等式。"
+
+msgctxt "https://blackcatinformatics.ca/math/convexityLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:convexity math:definingLaw math:convexityLaw ."
+msgstr "math:convexity math:definingLaw math:convexityLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/coordinateMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:transitionMap for the change of coordinates between two charts, and this property for the map belonging to one chart. Do not use it to relate two charts to each other."
+msgstr "两张坐标图之间的坐标变换用 math:transitionMap，单张坐标图自身所属的映射用本属性。不要用它把两张坐标图相互联系起来。"
+
+msgctxt "https://blackcatinformatics.ca/math/coordinateMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:chart-1 math:coordinateMap math:coordinate-map-1 ."
+msgstr "math:chart-1 math:coordinateMap math:coordinate-map-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/coverScheme|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:hasCoverElement to list one member set of a math:Cover, and this property to attach the whole cover to its Mapper construction. Do not hang a single cover element on a construction."
+msgstr "列出 math:Cover 的某个成员集合用 math:hasCoverElement，把整个覆盖挂到其 Mapper 构造上用本属性。不要把单个覆盖元直接挂在构造上。"
+
+msgctxt "https://blackcatinformatics.ca/math/coverScheme|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:mapper-1 math:coverScheme math:cover-1 ."
+msgstr "math:mapper-1 math:coverScheme math:cover-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/coversSpaceRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:supersetRel when one set contains another, and this relation when two sets together must fill the space. Do not use it for a cover by more than two sets, since it takes two sets and the space."
+msgstr "一个集合包含另一个集合时用 math:supersetRel，两个集合合起来须充满该空间时用本关系。不要把它用于由两个以上集合构成的覆盖，因为它接受两个集合和该空间。"
+
+msgctxt "https://blackcatinformatics.ca/math/coversSpaceRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:coversSpaceRel a logic:Type ."
+msgstr "math:coversSpaceRel a logic:Type ."
+
+msgctxt "https://blackcatinformatics.ca/math/credenceDerivationKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:calibrationEvidence for the lifetimes behind a calibrated number, and this property for which kind of signal it rests on. Do not use it to carry the credence itself."
+msgstr "校准所得数值背后的持续寿命用 math:calibrationEvidence，其所依据的信号种类用本属性。不要用它承载可信度本身。"
+
+msgctxt "https://blackcatinformatics.ca/math/credenceDerivationKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:calibration-1 math:credenceDerivationKind math:persistenceDerivedCredence ."
+msgstr "math:calibration-1 math:credenceDerivationKind math:persistenceDerivedCredence ."
+
+msgctxt "https://blackcatinformatics.ca/math/cycleOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:boundaryOf for a chain that bounds inside a complex, and this property for a chain closed there. Do not infer from a chain’s cycle status that it is a boundary, since a cycle need not bound."
+msgstr "对于在复形内作为边界的链使用 math:boundaryOf，对于在该处闭合的链使用本属性。不要由链的闭链身份推断它是边界，因为闭链不一定是边界。"
+
+msgctxt "https://blackcatinformatics.ca/math/cycleOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:cycle-1 math:cycleOf math:chain-complex-1 ."
+msgstr "math:cycle-1 math:cycleOf math:chain-complex-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:projectsConfidenceAsProbability to record that a conversion happens, and this property to name the mapping on which it depends. Do not point it at the produced math:ProbabilityValue, which is the output of the mapping and not the mapping."
+msgstr "记录发生了转换时使用 math:projectsConfidenceAsProbability，命名转换所依据的映射时使用本属性。不要将其指向所产生的 math:ProbabilityValue，它是映射的输出而非映射本身。"
+
+msgctxt "https://blackcatinformatics.ca/math/declaredConfidenceMapping|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."
+msgstr "math:projection-1 math:declaredConfidenceMapping math:mapping-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/decomposedObject|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:decomposesFlow for what a math:HodgeDecomposition splits, and this property for the Clifford algebra that a math:CliffordModuleDecomposition splits. Do not use it on a Hodge decomposition."
+msgstr "math:HodgeDecomposition 所分解的对象用 math:decomposesFlow，math:CliffordModuleDecomposition 所分解的 Clifford 代数用本属性。不要把它用在 Hodge 分解上。"
+
+msgctxt "https://blackcatinformatics.ca/math/decomposedObject|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:module-decomposition-1 math:decomposedObject math:clifford-algebra-1 ."
+msgstr "math:module-decomposition-1 math:decomposedObject math:clifford-algebra-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/decomposesFlow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:decomposedObject for the algebra split by a Clifford module decomposition, and this property for what the Hodge decomposition splits. Do not use it for a resulting part; math:exactComponent, math:coexactComponent and math:harmonicComponent name those."
+msgstr "Clifford 模分解所分解的代数用 math:decomposedObject，Hodge 分解所分解的对象用本属性。不要用它表示分解得到的某一部分；那些部分由 math:exactComponent、math:coexactComponent 与 math:harmonicComponent 命名。"
+
+msgctxt "https://blackcatinformatics.ca/math/decomposesFlow|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 math:decomposesFlow math:edge-flow-1 ."
+msgstr "math:hodge-decomposition-1 math:decomposesFlow math:edge-flow-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/definingExpression|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:pieceExpression for the expression of one piece of a piecewise function, and this property for the body of a function specified by one formula. Do not use it on a piecewise function as a whole."
+msgstr "分段函数某一分段的表达式用 math:pieceExpression，由单一公式确定的函数的函数体用本属性。不要把它用在整体的分段函数上。"
+
+msgctxt "https://blackcatinformatics.ca/math/definingLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:formalizes to point from a grounding term to the domain concept it formalizes, and this annotation to point from a concept to the formula or boundary record that backs it. Do not use it as a general cross-reference between terms."
+msgstr "从基础术语指向其所形式化的领域概念用 math:formalizes，从概念指向为其提供支撑的公式或边界记录用本注释。不要把它用作术语间的一般交叉引用。"
+
+msgctxt "https://blackcatinformatics.ca/math/definingLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:convexity math:definingLaw math:convexityLaw ."
+msgstr "math:convexity math:definingLaw math:convexityLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/definiteness|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:metricSignature for the signature (p, q) of a metric tensor, quadratic form or Clifford algebra, and this property for the sign kind of a matrix or of a form. Do not use it for the signature of a manifold’s metric."
+msgstr "度量张量、二次型或 Clifford 代数的惯性指数对 (p, q) 用 math:metricSignature，矩阵或型的符号类别用本属性。不要把它用于流形度量的惯性指数对。"
+
+msgctxt "https://blackcatinformatics.ca/math/definiteness|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:intensity-form-1 math:definiteness math:positiveDefinite ."
+msgstr "math:intensity-form-1 math:definiteness math:positiveDefinite ."
+
+msgctxt "https://blackcatinformatics.ca/math/DefinitenessKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it over math:MetricSignature for the sign class of one matrix or one form; math:MetricSignature records the (p, q) counts of a metric. Do not use it to count positive and negative directions."
+msgstr "对单个矩阵或单个型的符号类别，选它而非 math:MetricSignature；math:MetricSignature 记录度量的 (p, q) 计数。不要用它统计正方向与负方向的个数。"
+
+msgctxt "https://blackcatinformatics.ca/math/DefinitenessKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:gram-matrix-1 math:definiteness math:indefinite ."
+msgstr "math:gram-matrix-1 math:definiteness math:indefinite ."
+
+msgctxt "https://blackcatinformatics.ca/math/denominatorFrame|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:numeratorFrame for the frame of the dividend, and this property for the frame of the divisor. Do not put the dividend’s frame here, and do not store a numeric divisor."
+msgstr "被除数的参考系用 math:numeratorFrame，除数的参考系用本属性。不要把被除数的参考系放在这里，也不要在此存放数值除数。"
+
+msgctxt "https://blackcatinformatics.ca/math/denominatorFrame|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:unit-price-frame-1 math:denominatorFrame math:counted-unit-frame-1 ."
+msgstr "math:unit-price-frame-1 math:denominatorFrame math:counted-unit-frame-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotationKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:expressionType for the mathematical type of an expression node, and this property for the role it plays once lowered into reasoning. Do not use it to record how faithful the lowering is; math:logicLoweringPreservation does that."
+msgstr "表达式节点的数学类型用 math:expressionType，其降级进入推理后所起的作用用本属性。不要用它记录降级的忠实程度；那由 math:logicLoweringPreservation 负责。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotationKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:statement-1 math:denotationKind math:denotesProposition ."
+msgstr "math:statement-1 math:denotationKind math:denotesProposition ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesObject|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it over math:denotesProposition when the expression stands for a value and not a claim, and over math:denotesOperator when it is the value and not the function itself. Do not use it for an equation or an inequality."
+msgstr "当表达式表示取值而非断言时选它而非 math:denotesProposition，当它是取值而非函数本身时选它而非 math:denotesOperator。不要把它用于等式或不等式。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesObject|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:expression-1 math:denotationKind math:denotesObject ."
+msgstr "math:expression-1 math:denotationKind math:denotesObject ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesOperator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it over math:denotesObject when the expression names the mapping itself, not a value taken at a point. Do not use it for a proposition built by applying a relation to arguments, which takes math:denotesProposition."
+msgstr "当表达式指明映射本身、而非在某点取得的值时，优先选用它而非 math:denotesObject。不要用于将关系作用于参数所构成的命题，此类应使用 math:denotesProposition。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesOperator|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:expression-2 math:denotationKind math:denotesOperator ."
+msgstr "math:expression-2 math:denotationKind math:denotesOperator ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesProof|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it over math:denotesProposition when the expression is a derivation and not the statement it establishes. Do not use it to mark the claim that a proof supports."
+msgstr "当表达式是一个推导而非其所确立的陈述时，选它而非 math:denotesProposition。不要用它标记某个证明所支撑的断言。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesProof|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:proof-term-1 math:denotationKind math:denotesProof ."
+msgstr "math:proof-term-1 math:denotationKind math:denotesProof ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesProposition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Prefer math:denotesObject for an expression standing for a value, such as a limit or an integral. Do not tag a limit or an integral with this kind merely because an inequality appears inside it."
+msgstr "表示取值的表达式，例如极限或积分，应优先使用 math:denotesObject。不要仅仅因为极限或积分内部出现了不等式，就用这一类别标记它们。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesProposition|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:statement-1 math:denotationKind math:denotesProposition ."
+msgstr "math:statement-1 math:denotationKind math:denotesProposition ."
+
+msgctxt "https://blackcatinformatics.ca/math/denotesType|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it over math:denotesObject when the expression stands for a collection of values, such as a space of functions. Do not use it for a single element of such a space."
+msgstr "当表达式表示一组取值的集合，例如函数的空间时，选它而非 math:denotesObject。不要把它用于这种空间中的单个元素。"
+
+msgctxt "https://blackcatinformatics.ca/math/denotesType|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:function-space-1 math:denotationKind math:denotesType ."
+msgstr "math:function-space-1 math:denotationKind math:denotesType ."
+
+msgctxt "https://blackcatinformatics.ca/math/dependsOnAxiom|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:hasPremise for the statements a step draws its conclusion from, and this property for the axioms underneath. Do not list a lemma or theorem here; the range is math:Axiom."
+msgstr "一步推理据以得出结论的陈述用 math:hasPremise，其底层的公理用本属性。不要在此列出引理或定理；值域是 math:Axiom。"
+
+msgctxt "https://blackcatinformatics.ca/math/dependsOnAxiom|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:proof-1 math:dependsOnAxiom math:axiom-1 ."
+msgstr "math:proof-1 math:dependsOnAxiom math:axiom-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/diesAt|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:bornAt for the threshold where a feature appears, and this property for the threshold where it vanishes. Do not compute a persistence from the birth threshold and this property unless the death is finite, since an essential lifetime has none."
+msgstr "特征出现的阈值使用 math:bornAt，特征消失的阈值使用本属性。除非死亡阈值有限，否则不要由出生阈值与本属性计算持续性，因为本质寿命没有有限持续长度。"
+
+msgctxt "https://blackcatinformatics.ca/math/diesAt|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:lifetime-2 math:diesAt math:PositiveInfinity ."
+msgstr "math:lifetime-2 math:diesAt math:PositiveInfinity ."
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionalHomogeneityConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:HomogeneousOperandDimensionedConstraint for an operand whose dimension is missing, and this constraint for operands whose dimensions are present but differ. Do not use it for geometric dimensions; math:ChartDimensionMatchConstraint covers a chart."
+msgstr "缺少量纲的操作数用 math:HomogeneousOperandDimensionedConstraint，量纲齐备但彼此不同的操作数用本约束。不要把它用于几何维数；坐标图由 math:ChartDimensionMatchConstraint 负责。"
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionalHomogeneityConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:DimensionalHomogeneityConstraint logic:integrity math:dimensionalHomogeneityLaw ."
+msgstr "math:DimensionalHomogeneityConstraint logic:integrity math:dimensionalHomogeneityLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionalHomogeneityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:DimensionalHomogeneityConstraint to enforce the invariant on stored data, and cite this formula only to state what must hold. Do not use it for integrals; math:integralDimensionCompositionLaw covers those."
+msgstr "对存储的数据强制该不变式用 math:DimensionalHomogeneityConstraint，本公式只在需要陈述必须成立的内容时引用。不要把它用于积分；那由 math:integralDimensionCompositionLaw 负责。"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionalHomogeneityLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:dimensionalHomogeneityLowering rdfs:seeAlso math:dimensionalHomogeneityLaw ."
+msgstr "math:dimensionalHomogeneityLowering rdfs:seeAlso math:dimensionalHomogeneityLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionalHomogeneityLowering|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Cite math:DimensionalHomogeneityConstraint for the rule that fails an operand set, and this record only for the preservation judgment of the native gate. Do not use it for agreement of geometric dimensions, which math:DimensionMismatch reports."
+msgstr "使一组操作数不合格的规则引用 math:DimensionalHomogeneityConstraint，本记录只用于原生关卡的保持性判断。不要把它用于几何维数的一致性，那由 math:DimensionMismatch 报告。"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionalHomogeneityLowering|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:dimensionalHomogeneityLowering logic:preservationKind logic:ExactPreservation ."
+msgstr "math:dimensionalHomogeneityLowering logic:preservationKind logic:ExactPreservation ."
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionEqualityRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:commensurableWith to relate two measured values, and this individual to relate two dimensions inside a formula. Do not apply it to the values themselves."
+msgstr "关联两个被测的值用 math:commensurableWith，在公式内关联两个量纲用本个体。不要把它直接用于这些值本身。"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionEqualityRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:dimensionEqualityRel rdfs:seeAlso math:commensurableWith ."
+msgstr "math:dimensionEqualityRel rdfs:seeAlso math:commensurableWith ."
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionMismatch|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Raise math:DimensionalInhomogeneity when operands of an expression have unequal physical dimensions, and keep this class for a dimension fixed by a declared geometric structure. Do not use it for two quantities of equal dimension that differ only in their units."
+msgstr "当表达式的操作数具有不同的物理量纲时抛出 math:DimensionalInhomogeneity；本类仅用于由已声明结构确定的几何维数。不要用于量纲相同、只在单位上不同的两个量。"
+
+msgctxt "https://blackcatinformatics.ca/math/DimensionMismatch|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # chart on a 2-manifold"
+msgstr "math:chart-1 math:targetCoordinateSpace math:euclidean-space-3 . # 二维流形上的坐标图"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionProductRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it when a third dimension results from combining two others, and math:dimensionEqualityRel when two dimensions are only compared for sameness. Put the combined dimension in the last argument position, and never pass a measured value in any position."
+msgstr "当第三个量纲由另外两个量纲组合而得时用本关系；只是比较两个量纲是否相同时用 math:dimensionEqualityRel。组合得到的量纲放在最后一个参数位置，任何位置都不要传入测得的值。"
+
+msgctxt "https://blackcatinformatics.ca/math/dimensionProductRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:intCompCons logic:relation math:dimensionProductRel ."
+msgstr "math:intCompCons logic:relation math:dimensionProductRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/directSummand|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for one summand of a decomposition that is not a math:CliffordModuleDecomposition; for the two summands of a math:CliffordModuleDecomposition, use math:moduleBaseSummand and math:moduleExtensionSummand. Do not set it on the decomposed object; math:decomposedObject links the decomposition to that object."
+msgstr "对不是 math:CliffordModuleDecomposition 的分解中的一个加项用本属性；对于 math:CliffordModuleDecomposition 的两个加项，分别用 math:moduleBaseSummand 与 math:moduleExtensionSummand。不要把它设置在被分解的对象上；math:decomposedObject 将分解与该对象相连。"
+
+msgctxt "https://blackcatinformatics.ca/math/directSummand|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:direct-sum-1 math:directSummand math:summand-1 ."
+msgstr "math:direct-sum-1 math:directSummand math:summand-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/disjointRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it to say that two sets have nothing in common, and math:membershipRel to say that a single point lies in a set. Do not pass points as arguments; two points are compared through math:distinctPointsRel."
+msgstr "要说明两个集合没有任何公共成分时用本关系；要说明单个点属于某集合时用 math:membershipRel。不要把点作为参数传入；两个点的比较通过 math:distinctPointsRel 进行。"
+
+msgctxt "https://blackcatinformatics.ca/math/disjointRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:cnA5 logic:relation math:disjointRel ."
+msgstr "math:cnA5 logic:relation math:disjointRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/distinctPointsRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for the premise that two points differ, and math:disjointRel for the conclusion that their neighbourhoods share no element. Do not pass sets as arguments, since two sets that merely differ are not thereby disjoint."
+msgstr "两点不同这一前提用本关系；两者的邻域无公共元素这一结论用 math:disjointRel。不要把集合作为参数传入，因为两个集合仅仅不同并不意味着它们不相交。"
+
+msgctxt "https://blackcatinformatics.ca/math/distinctPointsRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:t0A3 logic:relation math:distinctPointsRel ."
+msgstr "math:t0A3 logic:relation math:distinctPointsRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/DistributionParameterRoleCardinality|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Raise it for the number of parameters that fill a role, and math:DistributionParameterConstraint for a parameter whose quantity breaks the rules of its role. Do not use it when a distribution names no parameterization at all; that failure is math:MissingDistributionParameterization."
+msgstr "参数个数与角色不符时引发本违例；参数的量违反其角色规则时引发 math:DistributionParameterConstraint。分布完全没有指明参数化时不要使用它；那种违例是 math:MissingDistributionParameterization。"
+
+msgctxt "https://blackcatinformatics.ca/math/DistributionParameterRoleCardinality|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:distribution-1 math:hasDistributionParameter math:parameter-1 , math:parameter-2 . # both parameters fill the same required role"
+msgstr "math:distribution-1 math:hasDistributionParameter math:parameter-1 , math:parameter-2 . # 两个参数填充同一个所要求的角色"
+
+msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:WrongE8WeylOrder to classify a reported failure, and this individual to name the rule that detects it. Do not cite it for a root system that declares no math:weylGroup or no math:groupOrder; it rejects only a declared order other than 696729600."
+msgstr "对已报告的违例分类用 math:WrongE8WeylOrder；要指称检测它的规则则用本个体。不要为未声明 math:weylGroup 或 math:groupOrder 的根系引用它；它只拒绝声明的阶不等于 696729600 的情形。"
+
+msgctxt "https://blackcatinformatics.ca/math/E8WeylOrderConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:E8WeylOrderConstraint logic:integrity math:e8Forall ."
+msgstr "math:E8WeylOrderConstraint logic:integrity math:e8Forall ."
+
+msgctxt "https://blackcatinformatics.ca/math/eigensolver|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose math:covarianceOperator for the operand an analysis decomposes, and this property for the method applied to that operand. Do not point it at a result such as a component of the analysis, which math:principalComponent records."
+msgstr "分析所分解的运算对象用 math:covarianceOperator；施加于该运算对象的方法用本属性。不要让它指向分析的某个分量等结果，那是 math:principalComponent 所记录的内容。"
+
+msgctxt "https://blackcatinformatics.ca/math/eigensolver|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:pca-analysis-1 math:eigensolver math:eigendecomposition-1 ."
+msgstr "math:pca-analysis-1 math:eigensolver math:eigendecomposition-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/Embedding|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for the map itself, and math:LatentSpace for the space that the map lands in. Do not type a learned model as an embedding; the model is linked through math:embeddingModel."
+msgstr "映射本身用本类；映射所到达的空间用 math:LatentSpace。不要把学得的模型标为嵌入；模型通过 math:embeddingModel 关联。"
+
+msgctxt "https://blackcatinformatics.ca/math/Embedding|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:embedding-1 a math:Embedding ."
+msgstr "math:embedding-1 a math:Embedding ."
+
+msgctxt "https://blackcatinformatics.ca/math/EmbeddingDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for a single axis, and math:LatentSpace for the whole space that the axes belong to. Do not use it for a physical dimension such as length, which is a math:Dimension."
+msgstr "单独一条轴用本类；这些轴所属的整个空间用 math:LatentSpace。不要把它用于长度这类物理量纲，那属于 math:Dimension。"
+
+msgctxt "https://blackcatinformatics.ca/math/EmbeddingDimension|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:embedding-axis-1 math:latentDimensionOf math:latent-space-1 ."
+msgstr "math:embedding-axis-1 math:latentDimensionOf math:latent-space-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for the function that realizes the embedding, and math:embeddingModel for the learned model behind it. Do not record the embedded object with it; that is math:embeddingSource."
+msgstr "实现该嵌入的函数用本属性；其背后学得的模型用 math:embeddingModel。不要用它记录被嵌入的对象；那是 math:embeddingSource 的用途。"
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingFunction|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:embedding-1 math:embeddingFunction math:embedding-map-1 ."
+msgstr "math:embedding-1 math:embeddingFunction math:embedding-map-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingModel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for the trained artefact behind an embedding, and math:embeddingFunction for the map taking each source element to its vector. Do not point it at a math:LatentSpace, which belongs on math:targetSpace."
+msgstr "嵌入背后经训练得到的模型用本属性，把每个源元素映为其向量的映射用 math:embeddingFunction。不要让它指向 math:LatentSpace，那应放在 math:targetSpace 上。"
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingModel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:embedding-1 math:embeddingModel math:learned-model-1 ."
+msgstr "math:embedding-1 math:embeddingModel math:learned-model-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingSource|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for the input an embedding starts from, and math:targetSpace for the space where the vectors end up. Do not record the target space here, even when the source is itself a math:LatentSpace, since the target space is the value of math:targetSpace."
+msgstr "嵌入的出发输入用本属性，向量最终所在的空间用 math:targetSpace。这里不要记录目标空间，即使源本身是 math:LatentSpace，因为目标空间是 math:targetSpace 的取值。"
+
+msgctxt "https://blackcatinformatics.ca/math/embeddingSource|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:embedding-1 math:embeddingSource math:knowledge-graph-1 ."
+msgstr "math:embedding-1 math:embeddingSource math:knowledge-graph-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/entryValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for the number stored at a position, and math:atRow with math:atColumn for the position itself. Do not put a row or column index here; an index is an xsd:nonNegativeInteger, not a math:RationalValue."
+msgstr "存放在某位置上的数用本属性，位置本身用 math:atRow 与 math:atColumn。不要在这里放行或列的下标；下标是 xsd:nonNegativeInteger，而不是 math:RationalValue。"
+
+msgctxt "https://blackcatinformatics.ca/math/entryValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:g00 math:entryValue math:rational-one ."
+msgstr "math:g00 math:entryValue math:rational-one ."
+
+msgctxt "https://blackcatinformatics.ca/math/equivariantMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it over math:representationMap when the map must commute with a group action named on it through math:equivariantUnder, and keep math:representationMap for the morphism that realizes the representation. Do not give it a symmetry as its value, since that value belongs on math:equivariantUnder."
+msgstr "当等变映射须与经 math:equivariantUnder 指明的群作用交换时，选用本属性而非 math:representationMap；实现该表示的态射仍用 math:representationMap。不要把对称作为它的取值，该取值应放在 math:equivariantUnder 上。"
+
+msgctxt "https://blackcatinformatics.ca/math/equivariantMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:representation-comparison-1 math:equivariantMap math:equivariant-map-1 ."
+msgstr "math:representation-comparison-1 math:equivariantMap math:equivariant-map-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/EquivariantMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it over math:Morphism only when the map names its group action through math:equivariantUnder, and keep math:Morphism for a map whose action is left unnamed. Do not type a math:GroupRepresentation as one; a representation is a homomorphism into a general linear group, while math:equivariantMap relates it to the map that commutes with its action."
+msgstr "只有当等变映射经 math:equivariantUnder 指明其群作用时，才选用本类而非 math:Morphism；作用未指明的映射仍用 math:Morphism。不要把 math:GroupRepresentation 归入此类；表示是指向一般线性群的同态，而 math:equivariantMap 把它关联到与其作用交换的映射。"
+
+msgctxt "https://blackcatinformatics.ca/math/EquivariantMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:equivariant-map-1 a math:EquivariantMap ."
+msgstr "math:equivariant-map-1 a math:EquivariantMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/equivariantUnder|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use it from the map to the symmetry, and math:equivariantMap from the representation or comparison record to the map. Do not write it from the symmetry to the map, since its subject is the map."
+msgstr "从等变映射指向对称时用本属性，从表示或比较记录指向映射时用 math:equivariantMap。不要把它从对称写向映射，因为它的主语是映射。"
+
+msgctxt "https://blackcatinformatics.ca/math/equivariantUnder|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:equivariant-map-1 math:equivariantUnder math:rotation-action-1 ."
+msgstr "math:equivariant-map-1 math:equivariantUnder math:rotation-action-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/exactCoexactInnerProduct|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for the pairing of the exact part with the coexact part, and math:exactHarmonicInnerProduct when the second part is the harmonic one. Do not point it at a component individual; its value is a math:RationalValue, not a math:ExactComponent."
+msgstr "恰当部分与余恰当部分配对时用本属性，第二部分为调和部分时用 math:exactHarmonicInnerProduct。不要让它指向某个分量个体；它的取值是 math:RationalValue，而不是 math:ExactComponent。"
+
+msgctxt "https://blackcatinformatics.ca/math/exactCoexactInnerProduct|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 math:exactCoexactInnerProduct math:rational-zero-1 ."
+msgstr "math:hodge-decomposition-1 math:exactCoexactInnerProduct math:rational-zero-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/exactComponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for the part that the operator itself produces, and math:coexactComponent for the part that its adjoint produces. Do not use it for the harmonic part, which is math:harmonicComponent."
+msgstr "算子自身所产生的部分用本属性，其伴随算子所产生的部分用 math:coexactComponent。不要把它用于调和部分，那是 math:harmonicComponent。"
+
+msgctxt "https://blackcatinformatics.ca/math/exactComponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 math:exactComponent math:exact-part-1 ."
+msgstr "math:hodge-decomposition-1 math:exactComponent math:exact-part-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/exactHarmonicInnerProduct|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it when the first part paired is the exact one, and math:coexactHarmonicInnerProduct when the first part is the coexact one. Do not use it for pairing exact with coexact, which is math:exactCoexactInnerProduct."
+msgstr "配对的第一部分为恰当部分时用本属性，第一部分为余恰当部分时用 math:coexactHarmonicInnerProduct。不要用它配对恰当与余恰当部分，那是 math:exactCoexactInnerProduct。"
+
+msgctxt "https://blackcatinformatics.ca/math/exactHarmonicInnerProduct|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 math:exactHarmonicInnerProduct math:rational-zero-1 ."
+msgstr "math:hodge-decomposition-1 math:exactHarmonicInnerProduct math:rational-zero-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/extendedAlgebra|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for the larger algebra, and math:baseAlgebra for the one being extended. Do not use it for the summand of a module decomposition, which is math:moduleExtensionSummand."
+msgstr "较大的代数用本属性，被扩展的代数用 math:baseAlgebra。不要把它用于模分解的加项，那是 math:moduleExtensionSummand。"
+
+msgctxt "https://blackcatinformatics.ca/math/extendedAlgebra|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 ."
+msgstr "math:clifford-extension-1 math:extendedAlgebra math:clifford-algebra-3 ."
+
+msgctxt "https://blackcatinformatics.ca/math/ExtendedRealValueConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it on a math:extendedRealValue edge, and math:MeasureTotalMassValueConstraint on a math:totalMass edge. Do not place a non-negative total mass on math:extendedRealValue; the mass belongs on math:totalMass, the edge that math:MeasureTotalMassValueConstraint checks."
+msgstr "用于 math:extendedRealValue 边时选用本约束，用于 math:totalMass 边时选用 math:MeasureTotalMassValueConstraint。不要把非负的全质量放在 math:extendedRealValue 上；全质量属于 math:totalMass，由 math:MeasureTotalMassValueConstraint 检查。"
+
+msgctxt "https://blackcatinformatics.ca/math/ExtendedRealValueConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:field math:extendedRealValue math:PositiveInfinity ."
+msgstr "exf:field math:extendedRealValue math:PositiveInfinity ."
+
+msgctxt "https://blackcatinformatics.ca/math/extensionGenerator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for the blade being added, and math:extendedAlgebra for the algebra that results from adding it. Do not give it an algebra; an algebra is the value of math:baseAlgebra or math:extendedAlgebra."
+msgstr "被添加的刃用本属性，添加后所得的代数用 math:extendedAlgebra。不要给它赋一个代数；代数是 math:baseAlgebra 或 math:extendedAlgebra 的取值。"
+
+msgctxt "https://blackcatinformatics.ca/math/extensionGenerator|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
+msgstr "math:clifford-extension-1 math:extensionGenerator math:basis-blade-e4 ."
+
+msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it over math:provesStatement when the basis is a citation with no in-graph math:Proof, since it attaches to the statement while math:provesStatement attaches to the math:Proof. Do not use it to name a theory, which belongs on math:roleInTheory."
+msgstr "当依据只是引文、图中没有 math:Proof 时，选用本属性而非 math:provesStatement，因为本属性挂在断言上，而 math:provesStatement 挂在 math:Proof 上。不要用它指明理论，那应放在 math:roleInTheory 上。"
+
+msgctxt "https://blackcatinformatics.ca/math/externalWarrant|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:bottleneckStabilityTheorem math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."
+msgstr "math:bottleneckStabilityTheorem math:externalWarrant math:cohenSteinerEdelsbrunnerHarer2007 ."
+
+msgctxt "https://blackcatinformatics.ca/math/FaithfulRepresentation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it over math:GroupRepresentation only when injectivity is shown by independent evidence, and keep math:GroupRepresentation while injectivity is unproven. Do not use it for a bare math:Homomorphism, since a representation targets linear maps."
+msgstr "仅当单射性由独立证据确立时，选用本类而非 math:GroupRepresentation；单射性未确立时仍用 math:GroupRepresentation。不要把它用于单纯的 math:Homomorphism，因为表示的目标是线性映射。"
+
+msgctxt "https://blackcatinformatics.ca/math/FaithfulRepresentation|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:representation-1 a math:FaithfulRepresentation ."
+msgstr "math:representation-1 a math:FaithfulRepresentation ."
+
+msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for a declaration whose strength is math:structuralNormalization, and math:UnattributedNormalizationConstraint for a coarser strength. Do not report this failure for a declaration whose rung is missing or off the ladder; that case is math:UndeclaredNormalizationStrength."
+msgstr "声明的强度为 math:structuralNormalization 时用本约束，强度更粗时用 math:UnattributedNormalizationConstraint。不要为强度缺失或超出阶梯的声明报告此失败；这类情形属于 math:UndeclaredNormalizationStrength。"
+
+msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaimConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:normalization-declaration-1 a math:NormalizationDeclaration ; math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey 'k1' . math:target-1 math:structuralKey 'k2' ."
+msgstr "示例：math:normalization-declaration-1 a math:NormalizationDeclaration ; math:normalizationStrength math:structuralNormalization ; math:normalizes math:source-1 ; math:normalizesTo math:target-1 . math:source-1 math:structuralKey 'k1' . math:target-1 math:structuralKey 'k2' ."
+
+msgctxt "https://blackcatinformatics.ca/math/filterFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for the function that sends the data to a range, and math:coverScheme for the family of sets covering that range. Do not give it a math:Cover; that is the value of math:coverScheme."
+msgstr "把数据送入某值域的函数用本属性，覆盖该值域的集合族用 math:coverScheme。不要给它赋 math:Cover；那是 math:coverScheme 的取值。"
+
+msgctxt "https://blackcatinformatics.ca/math/filterFunction|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:mapper-1 math:filterFunction math:height-function-1 ."
+msgstr "math:mapper-1 math:filterFunction math:height-function-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationAmbient|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for the whole object that every stage lies inside, and math:stageStructure for the space present at a single stage. Do not point it at a math:FiltrationStage, which is one cell of the family."
+msgstr "所有阶段都位于其中的整个对象用本属性，单个阶段上的空间用 math:stageStructure。不要让它指向 math:FiltrationStage，后者只是该族中的一个单元。"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationAmbient|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:filtration-1 math:filtrationAmbient math:point-cloud-1 ."
+msgstr "math:filtration-1 math:filtrationAmbient math:point-cloud-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationIndexKind|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it for a one-parameter filtration, whose single threshold has a kind, and math:filtrationIndexPoset for a math:MultiparameterFiltration. Do not give it a threshold value; a threshold is the value of math:filtrationThreshold."
+msgstr "单参数滤过（其唯一阈值有类别）用本属性，math:MultiparameterFiltration 用 math:filtrationIndexPoset。不要给它赋阈值；阈值是 math:filtrationThreshold 的取值。"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationIndexKind|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:filtration-1 math:filtrationIndexKind math:distance-dimension-1 ."
+msgstr "math:filtration-1 math:filtrationIndexKind math:distance-dimension-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationIndexPoset|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it over math:filtrationIndexKind when stages are located by math:multiIndex vectors instead of one real threshold. Do not give it a math:Dimension; that is the value of math:filtrationIndexKind."
+msgstr "当各阶段由 math:multiIndex 向量而非单个实数阈值来定位时，选用本属性而非 math:filtrationIndexKind。不要给它赋 math:Dimension；那是 math:filtrationIndexKind 的取值。"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationIndexPoset|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:multiparameter-filtration-1 math:filtrationIndexPoset math:scale-density-grid-1 ."
+msgstr "math:multiparameter-filtration-1 math:filtrationIndexPoset math:scale-density-grid-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use math:FiltrationStageCarrierConstraint to demand that each stage name its carrier, and this law to compare two carriers once named. Do not apply it to a math:MultiparameterFiltration, whose stages carry math:multiIndex tuples rather than thresholds."
+msgstr "要求每个阶段指明其承载集时用 math:FiltrationStageCarrierConstraint，承载集指明之后比较两个承载集时用本定律。不要把它用于 math:MultiparameterFiltration，其阶段带的是 math:multiIndex 元组而不是阈值。"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationMonotonicityLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 , math:stage-2 . math:stage-1 math:filtrationThreshold math:threshold-1 . math:stage-2 math:filtrationThreshold math:threshold-2 ."
+msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 , math:stage-2 . math:stage-1 math:filtrationThreshold math:threshold-1 . math:stage-2 math:filtrationThreshold math:threshold-2 ."
+
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStage|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this class over math:Filtration when a statement concerns one step of the family, and keep math:Filtration for the family itself. Do not type the stage’s math:TopologicalSpace or its threshold quantity with this class; the stage is a separate node that links to both."
+msgstr "当陈述涉及族中的某一步时选用本类而非 math:Filtration，整个族则保留给 math:Filtration。不要用本类标注该阶段的 math:TopologicalSpace 或其阈值量；阶段是另一个节点，分别链接到这两者。"
+
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this constraint over math:StageIndexPresenceConstraint when the missing item is the carrier rather than the index. Do not cite it for carriers that fail to nest as the threshold grows; that ordering is math:filtrationMonotonicityLaw, and this constraint asks only that each carrier exist."
+msgstr "当缺失的是载体而非指标时，选用本约束而非 math:StageIndexPresenceConstraint。不要用它指责阈值增大时载体不相互嵌套的情形；该次序属于 math:filtrationMonotonicityLaw，而本约束只要求每个载体存在。"
+
+msgctxt "https://blackcatinformatics.ca/math/FiltrationStageCarrierConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:stageStructure math:complex-1 . math:complex-1 math:topologicalCarrier math:points-1 ."
+msgstr "math:filtration-1 math:hasFiltrationStage math:stage-1 . math:stage-1 math:stageStructure math:complex-1 . math:complex-1 math:topologicalCarrier math:points-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationThreshold|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this edge over math:multiIndex when a stage has a single index value rather than a tuple. Do not use it for the birth or death value of a feature; those go on a math:PersistenceLifetime through math:bornAt and math:diesAt."
+msgstr "当阶段只有单个指标值而非元组时，选用本边而非 math:multiIndex。不要用它表示某个特征的出生值或死亡值；这些值通过 math:bornAt 与 math:diesAt 记在 math:PersistenceLifetime 上。"
+
+msgctxt "https://blackcatinformatics.ca/math/filtrationThreshold|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:stage-1 math:filtrationThreshold math:threshold-1 ."
+msgstr "math:stage-1 math:filtrationThreshold math:threshold-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/FlagshipScenarioFailureClassConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this constraint over math:UnwiredFlagshipScenario when citing the rule; cite math:UnwiredFlagshipScenario for the finding that the rule reports. Do not cite it for a scenario that lacks its worked example or competency question, because its formula reads only the scenario type, the named failure class and that class’s superclass chain."
+msgstr "引用规则本身时选用本约束而非 math:UnwiredFlagshipScenario；引用该规则所报告的发现时则用 math:UnwiredFlagshipScenario。不要用它指责缺少示例或能力问题的场景，因为其公式只读取场景类型、所指明的失败类以及该类的上位类链。"
+
+msgctxt "https://blackcatinformatics.ca/math/FlagshipScenarioFailureClassConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:flagship-scenario-1 a gmeow:FlagshipScenario ; gmeow:enforcesFailureClass math:DimensionMismatch ."
+msgstr "gmeow:flagship-scenario-1 a gmeow:FlagshipScenario ; gmeow:enforcesFailureClass math:DimensionMismatch ."
+
+msgctxt "https://blackcatinformatics.ca/math/Flow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Keep this class for a flow whose generator has no math:HamiltonianSystem frame, and choose math:HamiltonianFlow for the flow that such a system names through math:generatesFlow. Do not type the generating field with this class; that object is a math:VectorField."
+msgstr "生成元没有 math:HamiltonianSystem 框架的流保留用本类；这类系统通过 math:generatesFlow 所指明的流则选用 math:HamiltonianFlow。不要用本类标注生成该流的场；该对象是 math:VectorField。"
+
+msgctxt "https://blackcatinformatics.ca/math/Flow|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:flow-1 a math:Flow ."
+msgstr "math:flow-1 a math:Flow ."
+
+msgctxt "https://blackcatinformatics.ca/math/forceDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this individual over math:massDimension when the quantity is a force rather than a mass, as in weight against mass. Do not assign it to an energy or work quantity, whose dimension carries length squared and needs its own derived dimension."
+msgstr "当量是力而非质量时（如重量与质量之别），选用本个体而非 math:massDimension。不要把它赋予能量或功的量，其量纲含长度平方，需要自己的导出量纲。"
+
+msgctxt "https://blackcatinformatics.ca/math/forceDimension|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:newton-force-1 math:hasDimension math:forceDimension ."
+msgstr "math:newton-force-1 math:hasDimension math:forceDimension ."
+
+msgctxt "https://blackcatinformatics.ca/math/forceLengthExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this cell over math:lengthDimension when a statement needs the power that force gives to length; math:lengthDimension is only the base the cell raises and carries no power. Do not link this cell from a dimension other than math:forceDimension, such as velocity L·T⁻¹, even where the length power is also 1; that dimension mints its own cell."
+msgstr "当陈述需要力赋予长度的幂次时，选用本单元而非 math:lengthDimension；math:lengthDimension 只是该单元所取幂的底，本身不带幂次。不要从 math:forceDimension 以外的量纲链接本单元，例如速度 L·T⁻¹，即使其长度幂次同样为 1；该量纲应另建自己的单元。"
+
+msgctxt "https://blackcatinformatics.ca/math/forceLengthExponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:forceDimension math:baseDimensionExponent math:forceLengthExponent ."
+msgstr "math:forceDimension math:baseDimensionExponent math:forceLengthExponent ."
+
+msgctxt "https://blackcatinformatics.ca/math/forceMassExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this cell over math:massDimension when a statement needs the power that force gives to mass; math:massDimension is only the base the cell raises and carries no power. Do not link this cell from a dimension other than math:forceDimension, such as energy, even where the mass power is also 1; that dimension mints its own cell."
+msgstr "当陈述需要力赋予质量的幂次时，选用本单元而非 math:massDimension；math:massDimension 只是该单元所取幂的底，本身不带幂次。不要从 math:forceDimension 以外的量纲链接本单元，例如能量，即使其质量幂次同样为 1；该量纲应另建自己的单元。"
+
+msgctxt "https://blackcatinformatics.ca/math/forceMassExponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:forceDimension math:baseDimensionExponent math:forceMassExponent ."
+msgstr "math:forceDimension math:baseDimensionExponent math:forceMassExponent ."
+
+msgctxt "https://blackcatinformatics.ca/math/forceTimeExponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this cell over math:timeDimension when a statement needs the power that force gives to time; math:timeDimension is only the base the cell raises and carries no power. Do not link this cell from a dimension other than math:forceDimension, such as energy, even where the time power is also −2; that dimension mints its own cell."
+msgstr "当陈述需要力赋予时间的幂次时，选用本单元而非 math:timeDimension；math:timeDimension 只是该单元所取幂的底，本身不带幂次。不要从 math:forceDimension 以外的量纲链接本单元，例如能量，即使其时间幂次同样为 −2；该量纲应另建自己的单元。"
+
+msgctxt "https://blackcatinformatics.ca/math/forceTimeExponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:forceDimension math:baseDimensionExponent math:forceTimeExponent ."
+msgstr "math:forceDimension math:baseDimensionExponent math:forceTimeExponent ."
+
+msgctxt "https://blackcatinformatics.ca/math/formalArgument|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this edge over math:functionParameter for the variable the function is evaluated over, and put a value fixed once per curve on math:functionParameter. Do not name a variable that a binder inside the body declares, such as an integration variable, because the function is not evaluated over it."
+msgstr "对函数在其上求值的变量选用本边而非 math:functionParameter；每条曲线固定一次的值则放在 math:functionParameter 上。不要指明由体内绑定子声明的变量，例如积分变量，因为函数并不在其上求值。"
+
+msgctxt "https://blackcatinformatics.ca/math/formalizes|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this annotation over math:definingLaw when the object lives in a domain slice, such as gmeow:gradeOrdinal; choose math:definingLaw when the object is a law formula or a boundary record. Do not use it as the back-reference from a logic:Constraint to the class it checks; that edge is logic:formalizes."
+msgstr "当宾语位于领域切片中（如 gmeow:gradeOrdinal）时，选用本注释而非 math:definingLaw；宾语为定律公式或边界记录时选用 math:definingLaw。不要把它用作 logic:Constraint 指回其所检验之类的反向引用；该边是 logic:formalizes。"
+
+msgctxt "https://blackcatinformatics.ca/math/formalizes|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:integers math:formalizes gmeow:gradeOrdinal ."
+msgstr "math:integers math:formalizes gmeow:gradeOrdinal ."
+
+msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this constraint over math:FormalVerificationResultGroundingConstraint when the grounding observation must also record its vantage; that sibling asks only that some observation name the result. Do not put the vantage on the result, because the vantage belongs on the observation that records it."
+msgstr "当依据观察还必须记录其立场时，选用本约束而非 math:FormalVerificationResultGroundingConstraint；后者只要求某个观察指明该结果。不要把立场放在结果上，因为立场属于记录该立场的观察。"
+
+msgctxt "https://blackcatinformatics.ca/math/FormalVerificationResultVantageGroundingConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."
+msgstr "gmeow:observation-1 gmeow:observationResult math:verification-result-1 ; gmeow:vantage gmeow:vantage-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this individual over math:backwardArrow when the step adds cells, so the smaller space includes into the larger, as when a simplex joins K₂ to give K₃; a step that deletes a cell takes math:backwardArrow, although the index still rises. A diagram in which every math:zigzagArrow carries this individual raises math:DegenerateZigzagDiagram and is better stated as a math:Filtration; do not use it as a +1 math:incidenceSign, because a boundary incidence takes an integer sign, not an arrow direction."
+msgstr "当该步添加胞腔、使较小的空间包含于较大的空间时（如向 K₂ 加入一个单形得到 K₃），选用本个体而非 math:backwardArrow；删除胞腔的一步即使指标仍在增大，也取 math:backwardArrow。若图中每个 math:zigzagArrow 都带有本个体，则会引发 math:DegenerateZigzagDiagram，更适合表述为 math:Filtration；不要把它用作 +1 的 math:incidenceSign，因为边界关联取整数符号，而非箭头方向。"
+
+msgctxt "https://blackcatinformatics.ca/math/forwardArrow|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."
+msgstr "math:zigzag-map-1 math:arrowDirection math:forwardArrow ."
+
+msgctxt "https://blackcatinformatics.ca/math/functionParameter|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this edge over math:formalArgument for each free symbol of the math:definingExpression other than the one math:formalArgument names, such as p in A·x⁻ᵖ; a math:ClosedFormFunction admits only one math:formalArgument. Do not name the math:formalArgument declaration here as well; the function keeps its argument and each parameter as separate declarations."
+msgstr "对 math:definingExpression 中除 math:formalArgument 所指明者之外的每个自由符号（如 A·x⁻ᵖ 中的 p），选用本边而非 math:formalArgument；math:ClosedFormFunction 只允许一个 math:formalArgument。不要在此同时指明 math:formalArgument 声明；该函数把自变量与每个参数保持为各自独立的声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/FunctionPiece|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this class over math:PiecewiseFunction for each case of the split, even when the split has only one case; the math:PiecewiseFunction keeps the whole function’s math:domain and math:codomain and needs at least one math:hasPiece. Do not give a piece a math:domain; that property frames a function’s input set, and the piece’s interval goes on math:pieceDomain."
+msgstr "对划分中的每个情形选用本类而非 math:PiecewiseFunction，即使划分只有一个情形；math:PiecewiseFunction 保留整个函数的 math:domain 与 math:codomain，并至少需要一个 math:hasPiece。不要给分段设置 math:domain；该属性界定函数的输入集，分段的区间应放在 math:pieceDomain 上。"
+
+msgctxt "https://blackcatinformatics.ca/math/functionValueRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this relation over math:hasAnalyticPropertyRel when a law quantifies over single outputs, as math:strictMonotonicityLaw does with u and v; math:hasAnalyticPropertyRel only guards on a declared property. Do not swap the point and the value: both are reals, so no type check catches it, and the point is the second argument."
+msgstr "当定律对单个输出量化时（如 math:strictMonotonicityLaw 对 u 与 v 所做），选用本关系而非 math:hasAnalyticPropertyRel；后者只以已声明的性质作前提。不要交换点与取值：两者都是实数，类型检查无法发现，且点是第二个参数。"
+
+msgctxt "https://blackcatinformatics.ca/math/functionValueRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:analytic-law-1 logic:relation math:functionValueRel ."
+msgstr "math:analytic-law-1 logic:relation math:functionValueRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/generatesFlow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this edge over math:hamiltonianFunction when the object is the flow; a math:HamiltonianSystem carries both, and its frame requires a value of each. Do not use it to link a system to its generating function, which is the object of math:hamiltonianFunction."
+msgstr "当宾语是流时，选用本边而非 math:hamiltonianFunction；math:HamiltonianSystem 两者都带有，其框架要求各有一个值。不要用它把系统连到其生成函数；生成函数是 math:hamiltonianFunction 的宾语。"
+
+msgctxt "https://blackcatinformatics.ca/math/generatesFlow|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:vector-field-1 math:generatesFlow math:flow-1 ."
+msgstr "math:vector-field-1 math:generatesFlow math:flow-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/GramMatrixSymmetryConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this constraint over math:GramPositiveDefiniteConstraint when the question is whether entries mirror each other, not whether the form is definite. Do not write mirrored values in different unreduced forms, such as 1/4 against 2/8, because the check matches the numerator and denominator literally."
+msgstr "当问题是各元素是否互为镜像而非该形式是否定性时，选用本约束而非 math:GramPositiveDefiniteConstraint。不要把对称的值写成不同的未约分形式，例如 1/4 与 2/8，因为检查按字面比较分子与分母。"
+
+msgctxt "https://blackcatinformatics.ca/math/GramMatrixSymmetryConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01, math:g10 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter . math:g10 math:atRow 1 ; math:atColumn 0 ; math:entryValue math:rational-quarter ."
+msgstr "math:intensity-gram-1 a math:GramMatrix ; math:hasEntry math:g01, math:g10 . math:g01 math:atRow 0 ; math:atColumn 1 ; math:entryValue math:rational-quarter . math:g10 math:atRow 1 ; math:atColumn 0 ; math:entryValue math:rational-quarter ."
+
+msgctxt "https://blackcatinformatics.ca/math/GramPositiveDefiniteConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this constraint over math:GramMatrixSymmetryConstraint when the question is the declared definiteness of the form, not whether entries mirror. Do not record the form’s positive definiteness only as a math:metricSignature of (n, 0); the guard reads the form’s math:definiteness, so such a form escapes the check."
+msgstr "当问题是该形式所声明的定性而非元素是否互为镜像时，选用本约束而非 math:GramMatrixSymmetryConstraint。不要仅用 (n, 0) 的 math:metricSignature 记录该形式的正定性；守卫读取形式的 math:definiteness，因此这样的形式会逃过检查。"
+
+msgctxt "https://blackcatinformatics.ca/math/GramPositiveDefiniteConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:intensity-form-1 math:definiteness math:positiveDefinite . math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."
+msgstr "math:intensity-form-1 math:definiteness math:positiveDefinite . math:intensity-gram-1 math:representsForm math:intensity-form-1 ; math:definiteness math:positiveDefinite ."
+
+msgctxt "https://blackcatinformatics.ca/math/greaterOrEqualRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this relation over math:greaterThanRel when equal values still satisfy the law, as in math:monotoneNonIncreaseLaw, where a constant stretch must pass. Do not use it for that law’s premise about the points; math:lessThanRel orders the points, and this relation compares the two function values."
+msgstr "当相等的值仍满足定律时（如 math:monotoneNonIncreaseLaw，常值段必须通过），选用本关系而非 math:greaterThanRel。不要用它表达该定律关于各点的前提；math:lessThanRel 为各点排序，本关系比较的是两个函数值。"
+
+msgctxt "https://blackcatinformatics.ca/math/greaterOrEqualRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:non-increasing-law-1 logic:relation math:greaterOrEqualRel ."
+msgstr "math:non-increasing-law-1 logic:relation math:greaterOrEqualRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/greaterThanRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this relation over math:greaterOrEqualRel when a tie must break the law, as in math:strictMonotonicityLaw, where equal values at x < y violate strict decrease. Do not use it to order the points x and y of that law; math:lessThanRel orders them, and this relation compares the values."
+msgstr "当相等必须违反定律时（如 math:strictMonotonicityLaw，x < y 处取值相等即违反严格递减），选用本关系而非 math:greaterOrEqualRel。不要用它为该定律的点 x 与 y 排序；math:lessThanRel 为它们排序，本关系比较的是取值。"
+
+msgctxt "https://blackcatinformatics.ca/math/greaterThanRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:strictly-decreasing-atom-1 logic:relation math:greaterThanRel ."
+msgstr "math:strictly-decreasing-atom-1 logic:relation math:greaterThanRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/HamiltonianFlow|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this class over math:Flow for the flow that a math:HamiltonianSystem names through math:generatesFlow; the system’s frame requires its generated flow to be of this class. Do not type the Hamiltonian function with this class, because it is a scalar field, and the flow it produces is the member of this class."
+msgstr "对 math:HamiltonianSystem 通过 math:generatesFlow 所指明的流，选用本类而非 math:Flow；该系统的框架要求其所生成的流属于本类。不要用本类标注哈密顿函数：它是标量场，其所产生的流才属于本类。"
+
+msgctxt "https://blackcatinformatics.ca/math/HamiltonianFlow|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:pendulum-flow-1 a math:HamiltonianFlow ."
+msgstr "math:pendulum-flow-1 a math:HamiltonianFlow ."
+
+msgctxt "https://blackcatinformatics.ca/math/hamiltonianFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this edge over math:generatesFlow when the object is the system’s energy function rather than its flow; the math:HamiltonianSystem frame requires a value of each, and this value must be a math:HamiltonianFunction. Do not point it at the system’s math:SymplecticForm; that form goes on math:symplecticForm."
+msgstr "当宾语是系统的能量函数而非其流时，选用本边而非 math:generatesFlow；math:HamiltonianSystem 框架要求各有一个值，且本边的值必须是 math:HamiltonianFunction。不要把它指向系统的 math:SymplecticForm；该形式应放在 math:symplecticForm 上。"
+
+msgctxt "https://blackcatinformatics.ca/math/hamiltonianFunction|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:pendulum-system-1 math:hamiltonianFunction math:pendulum-energy-1 ."
+msgstr "math:pendulum-system-1 math:hamiltonianFunction math:pendulum-energy-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/HamiltonianFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this class over math:ScalarField for the function a math:HamiltonianSystem names through math:hamiltonianFunction, which that system’s frame requires to be of this class; keep math:ScalarField for a potential or density with no such system. Do not type a Hamiltonian flow with this class, because the flow is a math:HamiltonianFlow."
+msgstr "对 math:HamiltonianSystem 通过 math:hamiltonianFunction 所指明的函数，选用本类而非 math:ScalarField，该系统的框架要求它属于本类；无此类系统的势或密度则保留用 math:ScalarField。不要用本类标注哈密顿流：该流是 math:HamiltonianFlow。"
+
+msgctxt "https://blackcatinformatics.ca/math/HamiltonianFunction|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:pendulum-energy-1 a math:HamiltonianFunction ."
+msgstr "math:pendulum-energy-1 a math:HamiltonianFunction ."
+
+msgctxt "https://blackcatinformatics.ca/math/harmonicComponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this edge over math:exactComponent for the summand left when the values of math:exactComponent and math:coexactComponent are subtracted from the signal, such as a unit flow around an unfilled triangle; the math:HodgeDecomposition frame requires exactly one value. Do not point it at a math:HodgeLaplacian; that operator is a math:Operation, and the frame requires the value to be a math:HarmonicComponent."
+msgstr "对从信号中减去 math:exactComponent 与 math:coexactComponent 的值后剩下的加项（如绕未填充三角形一周的单位流），选用本边而非 math:exactComponent；math:HodgeDecomposition 框架恰好要求一个值。不要将其指向 math:HodgeLaplacian；该算子是 math:Operation，框架要求其值为 math:HarmonicComponent。"
+
+msgctxt "https://blackcatinformatics.ca/math/harmonicComponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 math:harmonicComponent math:harmonic-part-1 ."
+msgstr "math:hodge-decomposition-1 math:harmonicComponent math:harmonic-part-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hartley|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this unit over math:bit when the measure’s math:informationBase is math:logBaseTen. Do not give it as the math:informationBase of a measure; the base is a math:LogarithmBase individual, and this individual is the unit."
+msgstr "当度量的 math:informationBase 为 math:logBaseTen 时，选用本单位而非 math:bit。不要把它作为度量的 math:informationBase；底是 math:LogarithmBase 个体，而本个体是单位。"
+
+msgctxt "https://blackcatinformatics.ca/math/hartley|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:decimal-entropy-1 math:informationUnit math:hartley ."
+msgstr "math:decimal-entropy-1 math:informationUnit math:hartley ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasAnalyticProperty|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use this property to declare a qualitative property of a function as data, and math:hasAnalyticPropertyRel to guard a law on that declaration. Do not give a numeric bound as its object, because a magnitude bound is a literal carried by math:hasBound."
+msgstr "用本属性以数据形式声明函数的定性性质，用 math:hasAnalyticPropertyRel 以该声明为前提约束定律。不要把数值界作为其宾语，因为幅值界是由 math:hasBound 承载的字面量。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasAnalyticPropertyRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this relation over math:hasAnalyticProperty only as the relation of a law atom, as in math:convexityLaw; a data triple stating that a function is convex uses math:hasAnalyticProperty. Do not use it to guard on a monotonicity kind such as math:strictlyDecreasing; that guard is math:hasMonotonicityRel."
+msgstr "仅当作为定律原子的关系时（如 math:convexityLaw），选用本关系而非 math:hasAnalyticProperty；陈述函数为凸的数据三元组使用 math:hasAnalyticProperty。不要用它对 math:strictlyDecreasing 之类的单调性种类设置守卫；该守卫是 math:hasMonotonicityRel。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasAnalyticPropertyRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:convexity-atom-1 logic:relation math:hasAnalyticPropertyRel ."
+msgstr "math:convexity-atom-1 logic:relation math:hasAnalyticPropertyRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasAnticommutationWitness|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this property over math:hasBasisBlade when the object is a checked record for a pair of generators; a blade such as e₁e₂ named through math:hasBasisBlade is a basis element, not evidence that e₁e₂ = −e₂e₁. Do not point it at that blade; the object is a math:CliffordAnticommutationWitness that names the pair through math:leftGenerator and math:rightGenerator."
+msgstr "当宾语是针对一对生成元的已检验记录时，选用本属性而非 math:hasBasisBlade；经由 math:hasBasisBlade 指明的 e₁e₂ 之类的基刃是基元素，并不证明 e₁e₂ = −e₂e₁。不要把它指向该基刃；宾语是 math:CliffordAnticommutationWitness，它通过 math:leftGenerator 与 math:rightGenerator 指明这一对。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasAnticommutationWitness|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:clifford-algebra-1 math:hasAnticommutationWitness math:witness-e1-e2 ."
+msgstr "math:clifford-algebra-1 math:hasAnticommutationWitness math:witness-e1-e2 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasBound|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this property over math:boundOnInterval when stating the magnitude of the bound, and use math:boundOnInterval for the region where it holds. Do not give an endpoint of the interval as the bound; the endpoints belong to the math:Interval named by math:boundOnInterval, and this value bounds |f|."
+msgstr "陈述界的幅值时选用本属性而非 math:boundOnInterval，该界成立的区域则用 math:boundOnInterval。不要把区间的端点作为界；端点属于由 math:boundOnInterval 指明的 math:Interval，而本值是 |f| 的界。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasBoundRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the boundedness law, which predicates that a function declares a magnitude bound. No data is asserted through the relation itself; the bound is declared with the has-bound property."
+msgstr "该关系在有界性定律中用作公式关系，该定律断言某函数声明了量值上的界。关系本身不断言任何数据；界通过具有界属性来声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasBoundRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:boundedness-atom-1 logic:relation math:hasBoundRel ."
+msgstr "math:boundedness-atom-1 logic:relation math:hasBoundRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasCell|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property lists a cell of a cell complex, so each cell is named explicitly instead of being left implicit in a mesh or partition. Repeat it once for every cell the complex is assembled from."
+msgstr "该属性列出胞腔复形的一个胞腔，使每个胞腔被显式命名，而不是隐含在网格或剖分之中。复形所由构成的每个胞腔都应各重复一次。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasCell|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:mesh-complex-1 math:hasCell math:triangle-cell-1 ."
+msgstr "math:mesh-complex-1 math:hasCell math:triangle-cell-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasChart|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches a chart to a manifold or to an atlas. A chart may cover the whole manifold, so an atlas may hold a single chart; an atlas lists the charts whose coverage together makes up the whole."
+msgstr "该属性将坐标图附加到流形或图册上。一个坐标图可以覆盖整个流形，因此图册可以只含一个坐标图；图册列出的坐标图，其覆盖范围合起来构成整体。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasChart|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:sphere-atlas-1 math:hasChart math:north-chart-1 ."
+msgstr "math:sphere-atlas-1 math:hasChart math:north-chart-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasComponent|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches one indexed component to a vector. The vector is the family of its components, so give each component its index and value rather than listing bare numbers."
+msgstr "该属性为向量附加一个带索引的分量。向量就是其分量之族，因此应给每个分量指定其索引与取值，而不是列出光秃秃的数字。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasComponent|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:velocity-vector-1 math:hasComponent math:velocity-x-1 ."
+msgstr "math:velocity-vector-1 math:hasComponent math:velocity-x-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasConclusion|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the conclusion that a statement or a proof step draws. It is the companion of the premise property, and the conclusion of one step may serve as a premise of a later step."
+msgstr "该属性指明陈述或证明步骤所得出的结论。它是前提属性的对偶，一个步骤的结论可以充当后一步骤的前提。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasConclusion|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:proof-step-2 math:hasConclusion math:lemma-statement-1 ."
+msgstr "math:proof-step-2 math:hasConclusion math:lemma-statement-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasCounterexample|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches a counterexample to the statement it refutes. A refuted conjecture carries its refutation through this edge, and the edge may point at the same witness node that the logic projection exposes."
+msgstr "该属性将反例附加到它所反驳的陈述上。被反驳的猜想经这条边承载其反驳，这条边可以指向逻辑投影所暴露的同一个见证节点。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasCounterexample|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:conjecture-1 math:hasCounterexample math:counterexample-1 ."
+msgstr "math:conjecture-1 math:hasCounterexample math:counterexample-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasCoverElement|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property lists one member of a cover, a single overlapping set of the covering family. Enumerate every member, because the cover is deterministic only when its family is listed explicitly."
+msgstr "该属性列出覆盖的一个成员，即覆盖族中单个相互重叠的集合。应枚举每个成员，因为只有显式列出其族，覆盖才是确定的。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasCoverElement|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:window-cover-1 math:hasCoverElement math:window-element-1 ."
+msgstr "math:window-cover-1 math:hasCoverElement math:window-element-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasDimensionRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the dimensional laws, which predicate that an object carries a given dimension. No data is asserted through the relation itself; a dimension is attached with the has-dimension property."
+msgstr "该关系在量纲定律中用作公式关系，这些定律断言某对象具有给定量纲。关系本身不断言任何数据；量纲通过具有量纲属性来附加。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasDimensionRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:dimension-atom-1 logic:relation math:hasDimensionRel ."
+msgstr "math:dimension-atom-1 logic:relation math:hasDimensionRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasEntry|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches one indexed entry to a matrix. Each entry names its row, column and value, and the matrix is the family of its entries, so a symmetry check compares an entry with its transpose entry."
+msgstr "该属性为矩阵附加一个带指标的元素。每个元素指明其行、列与取值，矩阵就是其元素族，因此对称性检验是把一个元素与其转置元素相比较。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasEntry|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:gram-matrix-1 math:hasEntry math:gram-entry-00 ."
+msgstr "math:gram-matrix-1 math:hasEntry math:gram-entry-00 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasFiltrationStage|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property lists one stage of a filtration, a pair of a threshold and a substructure. Declare at least one stage, because a filtration with no stage is ill-formed."
+msgstr "该属性列出滤过的一个阶段，即由阈值与子结构构成的一对。至少应声明一个阶段，因为没有任何阶段的滤过是不良构造。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasFiltrationStage|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:rips-filtration-1 math:hasFiltrationStage math:rips-stage-1 ."
+msgstr "math:rips-filtration-1 math:hasFiltrationStage math:rips-stage-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasGlobalSection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names a section that glues over the entire base complex of a cellular sheaf. It refines the general section property, so use it only for a global section and use the general property for local ones."
+msgstr "该属性指明在胞腔层的整个基复形上粘合的截面。它细化一般的截面属性，因此仅用于整体截面，局部截面则使用一般属性。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasGlobalSection|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:opinion-sheaf-1 math:hasGlobalSection math:consensus-section-1 ."
+msgstr "math:opinion-sheaf-1 math:hasGlobalSection math:consensus-section-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasLaplacian|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches to a complex, a sheaf or a graded space the Laplacian operator defined on it. Name the operator itself here, not a matrix or a spectrum computed from it."
+msgstr "该属性为复形、层或分次空间附加其上定义的拉普拉斯算子。此处应指明算子本身，而不是由它计算出的矩阵或谱。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasLaplacian|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:cell-complex-1 math:hasLaplacian math:hodge-laplacian-1 ."
+msgstr "math:cell-complex-1 math:hasLaplacian math:hodge-laplacian-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasMonotonicityRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the monotonicity laws, which predicate that a function declares a monotonicity kind. The kind is supplied as a constant, and no data is asserted through the relation itself."
+msgstr "该关系在单调性定律中用作公式关系，这些定律断言某函数声明了一种单调性种类。该种类以常量提供，关系本身不断言任何数据。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasMonotonicityRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:monotonicity-atom-1 logic:relation math:hasMonotonicityRel ."
+msgstr "math:monotonicity-atom-1 logic:relation math:hasMonotonicityRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasPremise|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names a premise that a statement or a proof step draws on. It is the companion of the conclusion property, and one step can list several premises before it reaches a conclusion."
+msgstr "该属性指明陈述或证明步骤所依据的前提。它是结论属性的对偶，一个步骤在得出结论之前可以列出多个前提。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasPremise|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:proof-step-3 math:hasPremise math:lemma-statement-1 ."
+msgstr "math:proof-step-3 math:hasPremise math:lemma-statement-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasQuadraticForm|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches the quadratic form that governs the metric relation of a quadratic space or a Clifford algebra. Name the form here, because the algebra’s generator relations are defined relative to it."
+msgstr "该属性附加支配二次空间或 Clifford 代数的度量关系的二次形式。此处应指明该形式，因为代数的生成元关系是相对于它定义的。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasQuadraticForm|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:clifford-algebra-1 math:hasQuadraticForm math:signature-form-1 ."
+msgstr "math:clifford-algebra-1 math:hasQuadraticForm math:signature-form-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasSection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches to a sheaf a compatible section, which may be local or global. Use the narrower global-section property when the section glues over the whole base, and this one for any other section."
+msgstr "该属性为层附加一个兼容截面，可以是局部的或整体的。当截面在整个基上粘合时使用更窄的整体截面属性，其他截面则使用本属性。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasSection|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:opinion-sheaf-1 math:hasSection math:local-section-1 ."
+msgstr "math:opinion-sheaf-1 math:hasSection math:local-section-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasStalk|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches to a sheaf one of its local stalk objects. A stalk sits over one point or cell, so list one stalk for each place where the sheaf has local data."
+msgstr "该属性为层附加其局部茎对象之一。茎位于某一点或某一胞腔之上，因此应为层带有局部数据的每个位置各列出一个茎。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasStalk|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:opinion-sheaf-1 math:hasStalk math:node-stalk-1 ."
+msgstr "math:opinion-sheaf-1 math:hasStalk math:node-stalk-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/hausdorffLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The formula states the Hausdorff separation axiom: any two distinct points have disjoint open neighbourhoods. A space references it through its structure preservation, so the claim is backed by this law rather than asserted as a flag."
+msgstr "该公式陈述豪斯多夫分离公理：任意两个不同点都有不相交的开邻域。空间通过其结构保持来引用它，因此该主张由此定律所依据，而不是作为标记断言的。"
+
+msgctxt "https://blackcatinformatics.ca/math/hausdorffLaw|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hausdorff-space-1 math:preservesStructure math:hausdorffLaw ."
+msgstr "math:hausdorff-space-1 math:preservesStructure math:hausdorffLaw ."
+
+msgctxt "https://blackcatinformatics.ca/math/hasMonotonicity|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property declares the monotonic behaviour of a function or function piece over its ordered domain. The named kind carries the law that fixes its meaning, so a bare flag with no defining law is not enough."
+msgstr "该属性声明函数或函数分段在其有序定义域上的单调行为。所指明的种类带有确定其含义的定律，因此没有定义律的单纯标记并不足够。"
+
+msgctxt "https://blackcatinformatics.ca/math/hasPiece|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches one piece to a piecewise function, one for each case of the split. A piecewise function needs at least one piece, and its pieces should together cover the declared domain."
+msgstr "该属性为分段函数附加一个分段，拆分的每种情形各对应一个。分段函数至少需要一个分段，其各分段合起来应覆盖所声明的定义域。"
+
+msgctxt "https://blackcatinformatics.ca/math/hausdorffSeparation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual is the Hausdorff separation axiom, the separation a space must satisfy so that limits are unique. A space declares it through the separation-axiom property, and its defining law is the formula that says so."
+msgstr "该个体是豪斯多夫分离公理，即空间为使极限唯一而必须满足的分离性。空间通过分离公理属性声明它，其定义律即表述该公理的公式。"
+
+msgctxt "https://blackcatinformatics.ca/math/hausdorffSeparation|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hausdorff-space-1 math:separationAxiom math:hausdorffSeparation ."
+msgstr "math:hausdorff-space-1 math:separationAxiom math:hausdorffSeparation ."
+
+msgctxt "https://blackcatinformatics.ca/math/hodgeBoundaryOperator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property gives the boundary operator of a Hodge decomposition. The exact/coexact split is defined relative to this operator, so a decomposition that omits it or types it wrongly is ill-formed."
+msgstr "该属性给出 Hodge 分解的边界算子。恰当与余恰当的分离相对于该算子而定义，因此省略该算子或其类型有误的分解是不良构造的。"
+
+msgctxt "https://blackcatinformatics.ca/math/hodgeBoundaryOperator|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 math:hodgeBoundaryOperator math:boundary-operator-1 ."
+msgstr "math:hodge-decomposition-1 math:hodgeBoundaryOperator math:boundary-operator-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/HodgeDecomposition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is an orthogonal decomposition of a chain, cochain or flow into exact, coexact and harmonic components. The harmonic part is uniquely determined, so this class is not an arbitrary direct sum of subspaces."
+msgstr "该类是链、上链或流在恰当、余恰当与调和分量上的正交分解。调和部分被唯一确定，因此该类并非子空间的任意直和。"
+
+msgctxt "https://blackcatinformatics.ca/math/HodgeDecomposition|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:hodge-decomposition-1 a math:HodgeDecomposition ."
+msgstr "math:hodge-decomposition-1 a math:HodgeDecomposition ."
+
+msgctxt "https://blackcatinformatics.ca/math/HodgeLaplacian|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is the degree-wise operator formed from a boundary or coboundary and its adjoint. Its kernel is the harmonic component of the decomposition, so the Laplacian is the source of that component."
+msgstr "该类是由边缘或上边缘及其伴随按次数构成的算子。其核即分解的调和分量，因此拉普拉斯算子是该分量的来源。"
+
+msgctxt "https://blackcatinformatics.ca/math/HodgeLaplacian|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:degree-one-laplacian-1 a math:HodgeLaplacian ."
+msgstr "math:degree-one-laplacian-1 a math:HodgeLaplacian ."
+
+msgctxt "https://blackcatinformatics.ca/math/Holonomy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is the parallel transport around a closed loop, the composite transport that returns to its starting fibre. Its deviation from the identity is the curvature witness, so use it for a loop that returns to its start, not for an open path."
+msgstr "该类是沿闭合回路的平行移动，即回到其出发纤维的复合移动。它与恒等变换的偏差即曲率见证，因此仅用于回到起点的回路，而非开路径。"
+
+msgctxt "https://blackcatinformatics.ca/math/Holonomy|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:loop-holonomy-1 a math:Holonomy ."
+msgstr "math:loop-holonomy-1 a math:Holonomy ."
+
+msgctxt "https://blackcatinformatics.ca/math/holonomyCurvatureBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The record is the loss-ledger boundary that backs the curvature of a connection. The path-ordered curvature is second-order, because certifying flatness quantifies over all loops, so the ledger keeps it as a boundary rather than as a first-order formula."
+msgstr "该记录是损失台账中支撑联络曲率的边界记录。路径排序曲率属于二阶，因为证明平坦性要对所有回路作量化，因此台账将其保留为边界，而非一阶公式。"
+
+msgctxt "https://blackcatinformatics.ca/math/holonomyLoop|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the closed loop that a holonomy runs around. Every holonomy names exactly one loop, and a holonomy with no loop measures nothing and is ill-formed."
+msgstr "该属性指明和乐所绕行的闭合回路。每个和乐恰好指明一个回路，而未指明回路的和乐不度量任何东西，属于不良构造。"
+
+msgctxt "https://blackcatinformatics.ca/math/holonomyLoop|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:loop-holonomy-1 math:holonomyLoop math:loop-1 ."
+msgstr "math:loop-holonomy-1 math:holonomyLoop math:loop-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/holonomyOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the connection whose parallel transport a holonomy composes around its loop. Every holonomy names exactly one connection, because a holonomy without a connection has no transport rule to compose."
+msgstr "该属性指明和乐沿其回路所复合的平行移动所属的联络。每个和乐恰好指明一个联络，因为没有联络的和乐不存在可复合的移动规则。"
+
+msgctxt "https://blackcatinformatics.ca/math/holonomyOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:loop-holonomy-1 math:holonomyOf math:connection-1 ."
+msgstr "math:loop-holonomy-1 math:holonomyOf math:connection-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/HomogeneousOperandDimensionedConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires every homogeneous operand of a dimensional expression to carry a dimension itself. The operand need not be a quantity, so the quantity-scoped dimension restriction does not cover it; this constraint closes that gap."
+msgstr "该约束要求量纲表达式的每个同量纲操作数自身都带有量纲。操作数不必是量，因此限于量的量纲限制并不涵盖它；本约束填补了这一缺口。"
+
+msgctxt "https://blackcatinformatics.ca/math/homogeneousOperandDimensionedLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The formula states that every homogeneous operand of any dimensional expression carries at least one dimension. The constraint that enforces it refers to this law, so the check is backed by the formula rather than by a flag."
+msgstr "该公式陈述任一量纲表达式的每个同量纲操作数至少带有一个量纲。执行它的约束引用此定律，因此该检验依据公式而非标记。"
+
+msgctxt "https://blackcatinformatics.ca/math/homogeneousOperandRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the homogeneity law, which predicates over the homogeneous operands of a dimensional expression. No data is asserted through the relation itself; operands are declared with the homogeneous-operand property."
+msgstr "该关系在同量纲定律中用作公式关系，该定律针对量纲表达式的同量纲操作数作断言。关系本身不断言任何数据；操作数通过同量纲操作数属性来声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/homogeneousOperandRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:homogeneity-atom-1 logic:relation math:homogeneousOperandRel ."
+msgstr "math:homogeneity-atom-1 logic:relation math:homogeneousOperandRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/homologousRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is the equivalence stated by the homology-quotient law: two cycles are homologous when their difference is a boundary. It is used as a formula relation, and no property is asserted through it."
+msgstr "该关系是同调商定律所陈述的等价关系：两个闭链之差为边界时二者同调。它用作公式关系，不经由它断言任何属性。"
+
+msgctxt "https://blackcatinformatics.ca/math/homologousRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:homology-atom-1 logic:relation math:homologousRel ."
+msgstr "math:homology-atom-1 logic:relation math:homologousRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/homologyBoundaries|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names a boundary that is quotiented out of a homology group, a generator of the boundary group that is identified with zero. Pair it with the cycle property, because the two together define the quotient."
+msgstr "该属性指明从同调群中商去的边界，即被等同于零的边界群的一个生成元。应与闭链属性配对，因为二者共同定义该商。"
+
+msgctxt "https://blackcatinformatics.ca/math/homologyBoundaries|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:homology-group-1 math:homologyBoundaries math:boundary-1 ."
+msgstr "math:homology-group-1 math:homologyBoundaries math:boundary-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/homologyCycles|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names a cycle that represents a class of a homology group. The cycles form the numerator of the quotient, so pair it with the boundary property to define the group."
+msgstr "该属性指明表示同调群中某一类的闭链。闭链构成该商的分子，因此应与边界属性配对以定义该群。"
+
+msgctxt "https://blackcatinformatics.ca/math/homologyCycles|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:homology-group-1 math:homologyCycles math:cycle-1 ."
+msgstr "math:homology-group-1 math:homologyCycles math:cycle-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/homologyQuotientBoundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The record is the loss-ledger boundary that backs building the homology quotient as a group. The equivalence of homologous cycles is first-order, but forming the cosets and proving the operation well-defined quantifies over the subgroup, so the ledger keeps it as a boundary."
+msgstr "该记录是损失台账中支撑将同调商构造为群的边界记录。同调闭链的等价关系属于一阶，但形成陪集并证明运算良定要对子群作量化，因此台账将其保留为边界。"
+
+msgctxt "https://blackcatinformatics.ca/math/homologyQuotientLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The formula is the defining law of the homology quotient. Two cycles represent the same class exactly when their difference is a boundary, so the quotient is stated as a first-order equivalence and not as a constructed group."
+msgstr "该公式是同调商的定义律。两个闭链当且仅当其之差为边界时代表同一类，因此该商以一阶等价关系陈述，而非作为已构造的群。"
+
+msgctxt "https://blackcatinformatics.ca/math/imageSourceValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the exact integer input of a restriction image. The gluing check selects the image whose input is the value the section assigns to the source stalk, so it must be given as an integer."
+msgstr "该属性指明限制像的精确整数输入。粘合检验选取其输入为截面赋予源茎之值的像，因此必须以整数给出。"
+
+msgctxt "https://blackcatinformatics.ca/math/imageSourceValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:restriction-image-1 math:imageSourceValue 3 ."
+msgstr "math:restriction-image-1 math:imageSourceValue 3 ."
+
+msgctxt "https://blackcatinformatics.ca/math/imageTargetValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the exact integer output of a restriction image. The gluing check compares it with the integer that the same section assigns to the target stalk, so it must be given as an integer."
+msgstr "该属性指明限制像的精确整数输出。粘合检验将其与同一截面赋予目标茎的整数相比较，因此必须以整数给出。"
+
+msgctxt "https://blackcatinformatics.ca/math/imageTargetValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:restriction-image-1 math:imageTargetValue 5 ."
+msgstr "math:restriction-image-1 math:imageTargetValue 5 ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceCoface|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the higher-dimensional cell on whose boundary the incidence sits. An incidence with no coface is ill-formed, so every incidence must name a coface and a face."
+msgstr "该属性指明其边界上包含该关联的更高维胞腔。没有上面的关联属于不良构造，因此每个关联都须指明一个上面和一个面。"
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceCoface|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:incidence-1 math:incidenceCoface math:triangle-cell-1 ."
+msgstr "math:incidence-1 math:incidenceCoface math:triangle-cell-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceFace|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the codimension-one cell that the boundary of the coface passes through. An incidence with no face is ill-formed, so pair each incidence with a coface and a face."
+msgstr "该属性指明上面的边界所经过的余维为一的胞腔。没有面的关联属于不良构造，因此每个关联应与一个上面和一个面配对。"
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceFace|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:incidence-1 math:incidenceFace math:edge-cell-1 ."
+msgstr "math:incidence-1 math:incidenceFace math:edge-cell-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceSign|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property gives the orientation sign that the boundary operator attaches to a face, +1 or −1. The value is an exact integer and never a decimal, and no other value is well-formed."
+msgstr "该属性给出边界算子赋予某面的定向符号，即 +1 或 −1。其值为精确整数而非小数，且其他任何值都不是良构的。"
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceSign|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:incidence-1 math:incidenceSign 1 ."
+msgstr "math:incidence-1 math:incidenceSign 1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceSignRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the adjunction law, which binds an incidence’s ±1 sign. No data is asserted through the relation itself; the sign is declared with the incidence-sign property."
+msgstr "该关系在伴随律中用作公式关系，该定律约束一个关联的 ±1 符号。关系本身不断言任何数据；符号通过关联符号属性来声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/incidenceSignRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:adjunction-atom-1 logic:relation math:incidenceSignRel ."
+msgstr "math:adjunction-atom-1 logic:relation math:incidenceSignRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidentTo|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a cell to a codimension-one face of it, the lower-dimensional cell attached along its boundary. It is the unsigned face relation that the boundary operator runs over, so the boundary-square-zero law depends on it."
+msgstr "该属性将胞腔关联到其余维为一的一个面，即沿其边界相接的低维胞腔。它是边界算子所作用的无符号面关系，边界平方为零的定律依赖于它。"
+
+msgctxt "https://blackcatinformatics.ca/math/incidentTo|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:triangle-cell-1 math:incidentTo math:edge-cell-1 ."
+msgstr "math:triangle-cell-1 math:incidentTo math:edge-cell-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/incidentToRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the boundary-square-zero law, which says that the two intermediate faces of a codimension-two diamond cancel, so the boundary composition vanishes. Witness facts for a concrete complex may be written as direct triples over it."
+msgstr "该关系在边界平方为零定律中用作公式关系，该定律断言余维为二的菱形的两个中间面相互抵消，从而边界复合为零。具体复形的见证事实可写为该关系上的直接三元组。"
+
+msgctxt "https://blackcatinformatics.ca/math/incidentToRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:square-zero-atom-1 logic:relation math:incidentToRel ."
+msgstr "math:square-zero-atom-1 logic:relation math:incidentToRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCell|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a cell lacks its cell dimension. The dimension is constitutive, because an undimensioned cell cannot sit in the graded boundary chain of a cell complex."
+msgstr "当胞腔缺少其胞腔维数时引发该失效类。维数是构成性的，因为无维数的胞腔不能处于胞腔复形的分次边界链之中。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCellularSheaf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a cellular sheaf lacks its base complex, its stalks or its restriction maps. Each of these three parts is required before the sheaf is complete."
+msgstr "当胞腔层缺少其基复形、茎或限制映射时引发该失效类。在层完整之前，这三部分缺一不可。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordAlgebra|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a Clifford algebra lacks one of its frame parts: scalar field, metric signature, basis, basis blades, grading, involution, vector-space dimension, or pseudoscalar square."
+msgstr "当 Clifford 代数缺少其框架组成部分之一时引发该失效类：标量域、度规惯性指数对、基、基刃、分次、对合，或向量空间维数，或伪标量的平方。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCliffordExtension|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a Clifford extension lacks its base algebra, its extended algebra or its additional generator. The extension is defined by these three parts together."
+msgstr "当 Clifford 扩展缺少其基代数、扩张代数或附加生成元时引发该失效类。该扩展由这三部分共同定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCoboundary|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a coboundary names no coboundary operator it is the image of. Without that operator the coboundary is not grounded, and such a coboundary is ill-formed."
+msgstr "当上边界未指明其所属的上边界算子时引发该失效类。缺少该算子，上边界即未奠基，这样的上边界属于不良构造。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCochainComplex|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a cochain complex names no coboundary operator. The complex is defined by its coboundary operator, so a complex without one says nothing about its differential."
+msgstr "当上链复形未指明任何上边界算子时引发该失效类。该复形由其上边界算子定义，因此缺少它的复形对其微分毫无说明。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteCombinatorialLaplacian|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this class rather than math:IncompleteHodgeDecomposition when the failing record is a single degree-k math:CombinatorialLaplacian. Typing a math:SheafLaplacian with this class is a misuse, because the sheaf operator takes its maps from the restriction maps of a math:CellularSheaf."
+msgstr "当失败记录是单个 k 阶 math:CombinatorialLaplacian 时，选用此类而非 math:IncompleteHodgeDecomposition。将 math:SheafLaplacian 标注为此类是误用，因为层算子通过 math:CellularSheaf 的限制映射取得其映射。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteConnection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this class rather than math:IncompleteHolonomy when the missing part is the base that the connection acts on, not a loop around that base. Recording a single carried result as a math:Connection is a misuse, because math:ParallelTransport holds that result."
+msgstr "当缺失的部分是联络作用的底空间、而非绕该底空间的回路时，选用此类而非 math:IncompleteHolonomy。将单个传输结果记为 math:Connection 是误用，因为该结果由 math:ParallelTransport 承载。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteDimensionalityReductionAnalysis|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this class rather than math:IntrinsicDimension when the record is an analysis that maps data to a lower-dimensional output but lacks a required input, target dimension or output embedding; a complete analysis is not an instance of this class. Typing a coordinate-count estimate with this class is a misuse, because math:IntrinsicDimension records only the count and has no output embedding."
+msgstr "当记录是将数据映射到低维输出但缺少必需输入、目标维数或输出嵌入的分析时，选用此类而非 math:IntrinsicDimension；完整的分析不属于此类。用此类标注坐标数估计是误用，因为 math:IntrinsicDimension 只记录该数值，没有输出嵌入。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteGlobalSection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this class rather than math:MisscopedSection when the section has no declared region at all. Typing a math:LocalSection with this class is a misuse, because math:IncompleteSheafSection covers local sections."
+msgstr "当截面完全没有声明区域时，选用此类而非 math:MisscopedSection。用此类标注 math:LocalSection 是误用，因为 math:IncompleteSheafSection 涵盖局部截面。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteHamiltonianSystem|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this class rather than math:HamiltonianFlow when the flow is present and the defect lies in the system’s own frame. Typing a potential or density that is not the system’s generating function as a math:HamiltonianFunction is a misuse, because math:ScalarField is the class for those."
+msgstr "当流已存在且缺陷位于系统自身的框架中时，选用此类而非 math:HamiltonianFlow。将不是系统生成函数的势或密度标注为 math:HamiltonianFunction 是误用，因为这类对象应归入 math:ScalarField。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteHodgeDecomposition|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this class rather than math:IncompleteCombinatorialLaplacian when the defect is a missing component of a split, not a missing frame of one operator. Typing a math:HodgeLaplacian with this class is a misuse, because the Laplacian is the source of the harmonic component and does not split a signal itself."
+msgstr "当缺陷是分解中缺少某个分量、而非单个算子缺少框架时，选用此类而非 math:IncompleteCombinatorialLaplacian。将 math:HodgeLaplacian 标注为此类是误用，因为拉普拉斯算子是调和分量的来源，本身并不分解信号。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteHolonomy|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this class rather than math:IncompleteConnection when the connection is declared and only its loop is absent. Typing a single carried result as a math:Holonomy is a misuse, because math:ParallelTransport is the class for that result."
+msgstr "当联络已声明而仅缺少回路时，选用此类而非 math:IncompleteConnection。将单个携带的传输结果标注为 math:Holonomy 是误用，因为该结果由 math:ParallelTransport 表示。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteInformationMeasure|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this class rather than math:Entropy when the record is missing a component its class requires, such as the distribution of an entropy. Naming a math:InformationUnit in place of a math:LogarithmBase is a misuse, because the unit only labels a reported magnitude and fixes no computation."
+msgstr "当记录缺少其类别所要求的组成部分（如熵的分布）时，选用此类而非 math:Entropy。用 math:InformationUnit 代替 math:LogarithmBase 是误用，因为单位只标注所报告的量，并不决定计算。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteLieStructure|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this class rather than math:LieAlgebra when the defect is the root anchor of a Lie group or Weyl group, not the bracket. Storing a math:CartanMatrix on a math:LieAlgebra rather than on its math:RootSystem is a misuse, because math:RootSystem declares that matrix."
+msgstr "当缺陷在于李群或 Weyl 群的根系锚点、而非括号运算时，选用此类而非 math:LieAlgebra。将 math:CartanMatrix 存放在 math:LieAlgebra 上而非其 math:RootSystem 上是误用，因为根系声明该矩阵。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteMapperConstruction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this class rather than math:NerveComplex when the nerve exists but the cover-and-cluster pipeline that produced its vertices is incomplete. Typing a math:CechComplex as this failure is a misuse, because a cluster nerve whose vertices come from a Mapper run is a math:NerveComplex."
+msgstr "当神经复形已存在、但产生其顶点的覆盖与聚类流程不完整时，选用此类而非 math:NerveComplex。将 math:CechComplex 标注为此失败是误用，因为顶点来自 Mapper 运行的簇的神经复形属于 math:NerveComplex。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteMultiparameterFiltration|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a multiparameter filtration lacks its index poset or any of its filtration stages. The filtration is defined only relative to a declared poset and at least one stage."
+msgstr "当多参数滤过缺少其指标偏序集或其任一滤过阶段时引发该失效类。滤过仅相对于所声明的偏序集与至少一个阶段而定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteParallelTransport|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a parallel transport does not name both its transport connection and the path it runs along. Transport is a rule applied along a path, so one that names only one of the two applies nothing or goes nowhere."
+msgstr "当平行移动未同时指明其移动联络与其所沿的路径时引发该失效类。移动是沿路径施行的规则，只指明二者之一的移动要么不施行任何操作，要么无所去往。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompletePCAAnalysis|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a principal component analysis does not declare its inputs, its policies or its outputs. The declared set includes the analysis input, the centering and scaling policies, the covariance operator, the eigensolver, the principal components with their scores and loadings, the explained-variance ratio and the residual subspace."
+msgstr "当主成分分析未声明其输入、策略或输出时引发该失效类。所声明的集合包括分析输入、中心化与缩放策略、协方差算子、特征求解器、带有得分与载荷的主成分、解释方差比率与残差子空间。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompletePersistenceModule|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a persistence module lacks its index or any of its structure maps. A persistence module is a functor over an index poset, so a module that names no index says nothing about what it indexes."
+msgstr "当持续性模缺少其指标或其任一结构映射时引发该失效类。持续性模是指标偏序集上的函子，因此未指明指标的模并不说明它所索引的对象。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompletePersistenceMorphism|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a persistence morphism does not name both its source and its target module. A map between persistence modules is defined only by the two modules it relates."
+msgstr "当持续性态射未同时指明其源与目标模时引发该失效类。持续性模之间的映射只由其所联系的两个模来定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompletePersistentHomologyAnalysis|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a persistent-homology analysis omits its input or fails its selected frame. Each analysis type requires its own frame: a scalar analysis a filtration and a persistence diagram, a multiparameter analysis a multiparameter filtration and a persistence module, and a zigzag analysis a zigzag diagram and a barcode."
+msgstr "当持久同调分析遗漏其输入或未满足其所选框架时引发该失效类。每种分析类型都要求其自身的框架：标量分析需要滤过与持久图，多参数分析需要多参数滤过与持续性模，之字形分析需要之字形图与条形码。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteProbabilitySpace|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a probability space does not name all three components of the Kolmogorov triple: its sample space, its event sigma-algebra and its probability measure. Each component may be symbolic, but each must be named."
+msgstr "当概率空间未指明柯尔莫哥洛夫三元组的全部三个组成部分时引发该失效类：其样本空间、其事件 σ-代数与其概率测度。每个组成部分可以是符号性的，但都必须被指明。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteRatioFrame|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a ratio quantity lacks its unique quotient reference frame, or a quotient reference frame lacks a unique, correctly typed numerator or denominator frame. It marks missing or conflicting structure, not a failed numerical division."
+msgstr "当比值量缺少其唯一的商参考系，或商参考系缺少唯一且类型正确的分子参考系或分母参考系时引发该失效类。它标示缺失或相互冲突的结构，而非数值除法的失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteRestrictionImage|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a restriction image lacks its source value or its target value. A map-application record that names no input or no output says nothing about the restriction map’s transport and cannot ground a gluing check."
+msgstr "当限制像缺少其源值或目标值时引发该失效类。不指明输入或输出的映射应用记录并未说明限制映射的传输，也无法作为粘合检验的依据。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteSheafSection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a local section does not declare the stalk and restriction semantics it is a section of. A section needs its carrier sheaf and its section region, and the carrier sheaf needs its stalks and restriction maps."
+msgstr "当局部截面未声明其作为截面所依据的茎与限制语义时引发该失效类。截面需要其载体层与截面区域，而载体层需要其茎与限制映射。"
+
+msgctxt "https://blackcatinformatics.ca/math/IncompleteVectorSymbolicOperation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The failure class is raised when a vector-symbolic operation lacks a required frame component, such as the vector space it composes in, the basis that fixes its coordinates, or its operand vectors."
+msgstr "当向量符号运算缺少必需的框架组成部分时引发该失效类，例如其所合成于的向量空间、固定其坐标的基，或其操作数向量。"
+
+msgctxt "https://blackcatinformatics.ca/math/indefinite|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual names the indefinite case of definiteness: a quadratic form takes both positive and negative values. A Lorentzian metric is indefinite, and an indefinite form does not induce a norm."
+msgstr "该个体指明定性中的不定情形：二次形式同时取正值与负值。洛伦兹度量是不定的，而不定形式不诱导范数。"
+
+msgctxt "https://blackcatinformatics.ca/math/indefinite|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:metric-form-1 math:definiteness math:indefinite ."
+msgstr "math:metric-form-1 math:definiteness math:indefinite ."
+
+msgctxt "https://blackcatinformatics.ca/math/inducedByForm|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the symmetric bilinear form that induces a norm. The form must be positive-definite for the norm to be well-defined, so a form that is not positive-definite gives no norm."
+msgstr "该属性指明诱导范数的对称双线性形式。该形式必须为正定，范数才有良好定义，因此非正定的形式不给出范数。"
+
+msgctxt "https://blackcatinformatics.ca/math/inducedByForm|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:norm-1 math:inducedByForm math:intensity-form-1 ."
+msgstr "math:norm-1 math:inducedByForm math:intensity-form-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/inducedByNorm|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the norm that induces the metric of a distance. The distance is the norm of a difference, so the norm-induced metric is the distance function of the length structure."
+msgstr "该属性指明诱导距离度量的范数。距离即差之范数，因此由范数诱导的度量就是长度结构的距离函数。"
+
+msgctxt "https://blackcatinformatics.ca/math/inducedByNorm|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:distance-1 math:inducedByNorm math:norm-1 ."
+msgstr "math:distance-1 math:inducedByNorm math:norm-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/informationBase|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the logarithm base used to compute a logarithmic information measure. A measure whose class requires a base must declare it explicitly."
+msgstr "该属性指明计算对数信息测度所用的对数底。类别要求底的测度必须显式声明其底。"
+
+msgctxt "https://blackcatinformatics.ca/math/informationBase|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:entropy-measure-1 math:informationBase math:logBaseTwo ."
+msgstr "math:entropy-measure-1 math:informationBase math:logBaseTwo ."
+
+msgctxt "https://blackcatinformatics.ca/math/informationUnit|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the information unit that gives the magnitude of a logarithmic information measure. The unit should correspond to the base used in the calculation."
+msgstr "该属性指明给出对数信息测度量值的信息单位。该单位应与计算中所用的底相对应。"
+
+msgctxt "https://blackcatinformatics.ca/math/informationUnit|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:entropy-measure-1 math:informationUnit math:bit ."
+msgstr "math:entropy-measure-1 math:informationUnit math:bit ."
+
+msgctxt "https://blackcatinformatics.ca/math/ingestCorrespondence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property attaches an ingest run to the single correspondence node it carries, which is the point where the law of the lift is attached. Facts that are laws rather than facets live on that node."
+msgstr "该属性将一次摄入运行附加到其所携带的唯一对应节点上，即提升的定律附着之处。属于定律而非侧面的事实都存于该节点。"
+
+msgctxt "https://blackcatinformatics.ca/math/ingestCorrespondence|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:ingest-run-1 math:ingestCorrespondence math:correspondence-1 ."
+msgstr "math:ingest-run-1 math:ingestCorrespondence math:correspondence-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/IngestRun|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is an executed bridge run of the up-projection leg of a correspondence, which lifts an external artifact into the grounding layers. It is a subclass of activity, so one run is an occurrence and not the correspondence itself."
+msgstr "该类是对应关系上行投影段的一次已执行桥接运行，它把外部制品提升到奠基层。它是活动的子类，因此一次运行是一个出现，而非对应关系本身。"
+
+msgctxt "https://blackcatinformatics.ca/math/IngestRun|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:ingest-run-1 a math:IngestRun ."
+msgstr "math:ingest-run-1 a math:IngestRun ."
+
+msgctxt "https://blackcatinformatics.ca/math/IngestSourceHeldConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires the parse-source witness of every ingest run to hold its source, either verbatim through the retained source or by reference through the source digest. A witness that carries neither retains nothing."
+msgstr "该约束要求每次摄入运行的解析源见证保有其源，或逐字经由所保留的源，或经由源摘要引用。既无其一也无其二的见证不保留任何东西。"
+
+msgctxt "https://blackcatinformatics.ca/math/inIntervalRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the boundedness law, which scopes the bound to an interval and respects its endpoint inclusions. No data is asserted through the relation itself; the interval is declared as an interval individual."
+msgstr "该关系在有界性定律中用作公式关系，该定律将界限定于一个区间并遵循其端点的包含方式。关系本身不断言任何数据；区间以区间个体的形式声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/inIntervalRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:boundedness-atom-2 logic:relation math:inIntervalRel ."
+msgstr "math:boundedness-atom-2 logic:relation math:inIntervalRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/integralDimensionCompositionLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The formula is the dimensional-composition invariant of an integral. The declared result dimension of a dimensional integral is composed from the integrand dimension and the measure dimension, so the law is checked against both."
+msgstr "该公式是积分的量纲复合不变量。带量纲积分所声明的结果量纲由被积函数的量纲与测度的量纲复合而成，因此该定律对二者都进行检验。"
+
+msgctxt "https://blackcatinformatics.ca/math/IntegrandDimensionedConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to an integral that declares a result dimension. Its integrand must itself carry a dimension, so a dimensional integral with an undimensioned integrand is rejected."
+msgstr "该约束适用于声明了结果量纲的积分。其被积函数自身必须标明量纲，因此未标明量纲的被积函数会被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/integrandDimensionedLaw|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The formula states that the integrand of any integral with a declared result dimension carries at least one dimension. An integral with no declared result dimension is not constrained by it."
+msgstr "该公式陈述任一声明了结果量纲的积分，其被积函数至少带有一个量纲。未声明结果量纲的积分不受此约束。"
+
+msgctxt "https://blackcatinformatics.ca/math/integrandRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the integral-composition law, which predicates over the integrand of an integral. No data is asserted through the relation itself; the integrand is declared with the integrand property."
+msgstr "该关系在积分复合定律中用作公式关系，该定律针对积分的被积函数作断言。关系本身不断言任何数据；被积函数通过被积函数属性来声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/integrandRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:integral-atom-1 logic:relation math:integrandRel ."
+msgstr "math:integral-atom-1 logic:relation math:integrandRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalKindConflationConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint forbids a confidence interval from also being typed as a credible interval. Frequentist coverage and Bayesian posterior mass are different result kinds, so they are kept disjoint."
+msgstr "该约束禁止置信区间同时被标注为可信区间。频率学派的覆盖率与贝叶斯后验质量是不同的结果类别，因此须保持互不相交。"
+
+msgctxt "https://blackcatinformatics.ca/math/IntrinsicDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each individual of this class is the estimated minimum number of coordinates needed to describe a dataset or manifold. The estimate should be stated at a declared scale and under a declared estimator."
+msgstr "该类的每个个体是描述数据集或流形所需坐标的估计最小数目。该估计应在所声明的尺度与所声明的估计量之下陈述。"
+
+msgctxt "https://blackcatinformatics.ca/math/isBoundaryRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is the membership test used in the homology-quotient law: a chain is a boundary when it lies in the boundary group. It is used as a formula relation, and membership in the image of the boundary operator is derived rather than stored."
+msgstr "该关系是同调商定律所用的隶属检验：当一条链位于边界群中时即为边界。它用作公式关系，属于边界算子之像的隶属性是推导得出的，而非存储的。"
+
+msgctxt "https://blackcatinformatics.ca/math/isBoundaryRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:homology-atom-2 logic:relation math:isBoundaryRel ."
+msgstr "math:homology-atom-2 logic:relation math:isBoundaryRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/isConnectedRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the connectedness law, which predicates that a space is connected. No data is asserted through the relation itself; connectedness is declared with the connected property."
+msgstr "该关系在连通性定律中用作公式关系，该定律断言某空间是连通的。关系本身不断言任何数据；连通性通过连通属性来声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/isConnectedRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:space-atom-1 logic:relation math:isConnectedRel ."
+msgstr "math:space-atom-1 logic:relation math:isConnectedRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/isContinuousRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the continuity law, which predicates that a function is continuous. No data is asserted through the relation itself; continuity is declared with the continuous property."
+msgstr "该关系在连续性定律中用作公式关系，该定律断言某函数是连续的。关系本身不断言任何数据；连续性通过连续属性来声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/isContinuousRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:continuity-atom-1 logic:relation math:isContinuousRel ."
+msgstr "math:continuity-atom-1 logic:relation math:isContinuousRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/IsomapReduction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class names an Isomap analysis, a dimensionality reduction that approximates geodesic distances on a neighborhood graph before embedding them in a lower-dimensional space."
+msgstr "该类指一次 Isomap 分析，即先在邻域图上近似测地距离，再将其嵌入低维空间的降维方法。"
+
+msgctxt "https://blackcatinformatics.ca/math/KnowledgeGraphEmbedding|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is an embedding that maps the nodes and relations of a graph into a latent space, so that graph structure becomes latent geometry. It is a subclass of embedding whose source is a graph."
+msgstr "该类是将图的节点与关系映射到潜在空间的嵌入，使图结构成为潜在几何。它是嵌入的子类，其源为图。"
+
+msgctxt "https://blackcatinformatics.ca/math/KnowledgeGraphEmbedding|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:kg-embedding-1 a math:KnowledgeGraphEmbedding ."
+msgstr "math:kg-embedding-1 a math:KnowledgeGraphEmbedding ."
+
+msgctxt "https://blackcatinformatics.ca/math/laplacianDegree|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the degree of a combinatorial Laplacian, which is the grade of the cochains it acts on. In degree k, the kernel of the Laplacian has dimension equal to the k-th Betti number of the complex."
+msgstr "该属性指明组合拉普拉斯算子的次数，即其所作用上链的次数。在 k 次上，该拉普拉斯算子的核维数等于复形的第 k 个 Betti 数。"
+
+msgctxt "https://blackcatinformatics.ca/math/laplacianDegree|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:combinatorial-laplacian-1 math:laplacianDegree math:natural-number-1 ."
+msgstr "math:combinatorial-laplacian-1 math:laplacianDegree math:natural-number-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/latentDimensionOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the latent space that an embedding dimension is an axis of. What a dimension means is a separate vantage-held interpretation claim, not a property of the dimension, so the property records membership only."
+msgstr "该属性指明嵌入维数所属的潜空间，该维数是其坐标轴。维数的含义是另一条由视角持有的解释主张，而非维数自身的属性，因此该属性只记录隶属关系。"
+
+msgctxt "https://blackcatinformatics.ca/math/latentDimensionOf|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:latent-axis-1 math:latentDimensionOf math:latent-space-1 ."
+msgstr "math:latent-axis-1 math:latentDimensionOf math:latent-space-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/LatentSpace|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each member of this class is the target vector space that an embedding maps into, and its coordinates are learned rather than given. Its dimensions are embedding dimensions."
+msgstr "该类的每个成员是嵌入所映入的目标向量空间，其坐标是学得的而非给定的。其维数即嵌入维数。"
+
+msgctxt "https://blackcatinformatics.ca/math/LatentSpace|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:latent-space-1 a math:LatentSpace ."
+msgstr "math:latent-space-1 a math:LatentSpace ."
+
+msgctxt "https://blackcatinformatics.ca/math/LearnedModel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each member of this class is a parameterized map fitted by solving an optimization problem. It is the trained artifact behind an embedding or a classifier, and an embedding names the model that produces it."
+msgstr "该类的每个成员是通过求解优化问题拟合得到的参数化映射。它是嵌入或分类器背后经训练的制品，而嵌入须指明产生它的模型。"
+
+msgctxt "https://blackcatinformatics.ca/math/LearnedModel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:embedding-model-1 a math:LearnedModel ."
+msgstr "math:embedding-model-1 a math:LearnedModel ."
+
+msgctxt "https://blackcatinformatics.ca/math/leftGenerator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property names the generator that occurs on the left in the forward product of an anticommutation witness. The witness records one anticommutation law between two distinct generators."
+msgstr "该属性指明反交换见证正向乘积中位于左侧的生成元。该见证记录两个不同生成元之间的一条反交换律。"
+
+msgctxt "https://blackcatinformatics.ca/math/leftGenerator|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:witness-e1-e2 math:leftGenerator math:generator-e1 ."
+msgstr "math:witness-e1-e2 math:leftGenerator math:generator-e1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/Lemma|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is a convenience projection of a mathematical statement whose role is lemma. It is a flat type for consumers that want one, and the statement role remains the canonical record of the role."
+msgstr "该类是数学陈述的便捷投影，其角色为引理。它是供需要的消费者所用的扁平类型；陈述角色仍是该角色的规范记录。"
+
+msgctxt "https://blackcatinformatics.ca/math/Lemma|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:lemma-statement-1 math:statementRole math:roleLemma ; math:roleInTheory math:theory-1 ."
+msgstr "math:lemma-statement-1 math:statementRole math:roleLemma ; math:roleInTheory math:theory-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/lessOrEqualRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the non-decreasing and convexity laws, which compare two real numbers in the non-strict order. No data is asserted through the relation itself."
+msgstr "该关系在非递减律与凸性律中用作公式关系，这些定律在非严格序中比较两个实数。关系本身不断言任何数据。"
+
+msgctxt "https://blackcatinformatics.ca/math/lessOrEqualRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:non-decreasing-atom-1 logic:relation math:lessOrEqualRel ."
+msgstr "math:non-decreasing-atom-1 logic:relation math:lessOrEqualRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/lessThanRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The relation is used as a formula relation in the monotonicity laws, which compare two real numbers, domain points or function values in the strict order. No data is asserted through the relation itself."
+msgstr "该关系在单调性定律中用作公式关系，这些定律在严格序中比较两个实数、定义域上的点或函数值。关系本身不断言任何数据。"
+
+msgctxt "https://blackcatinformatics.ca/math/lessThanRel|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:strictly-increasing-atom-1 logic:relation math:lessThanRel ."
+msgstr "math:strictly-increasing-atom-1 logic:relation math:lessThanRel ."
+
+msgctxt "https://blackcatinformatics.ca/math/LimitResultOutcomeValueConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires a limit result’s value to agree with its outcome. A finite convergence takes a finite numeric value, divergence to positive infinity takes the positive infinity pole, divergence to negative infinity takes the negative infinity pole, and divergence without a limit carries no value."
+msgstr "该约束要求极限结果的值与其结局相一致：有限收敛取有限数值，发散至正无穷取正无穷极点，发散至负无穷取负无穷极点，无极限的发散则不带值。"
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseE|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual is the natural-logarithm convention, which measures information in nats. It is the canonical base in analytic and statistical settings, where derivatives of the log-likelihood are simplest."
+msgstr "该个体是自然对数约定，以奈特度量信息。它是分析与统计语境中的规范底，在该语境中对数似然的导数最为简单。"
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseE|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:entropy-measure-2 math:informationBase math:logBaseE ."
+msgstr "math:entropy-measure-2 math:informationBase math:logBaseE ."
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseTen|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual is the base-10 logarithm convention, which measures information in hartleys. It is the historical base of Hartley’s measure, in which one choice among ten equally likely digits carries one hartley."
+msgstr "该个体是以 10 为底的对数约定，以哈特莱度量信息。它是哈特莱度量的历史底，其中十个等可能数字之间的一次选择承载一个哈特莱。"
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseTen|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:entropy-measure-3 math:informationBase math:logBaseTen ."
+msgstr "math:entropy-measure-3 math:informationBase math:logBaseTen ."
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseTwo|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual is the base-2 logarithm convention, which measures information in bits. It is the canonical base of Shannon entropy in digital contexts, where one choice between two equally likely outcomes carries one bit."
+msgstr "该个体是以 2 为底的对数约定，以比特度量信息。它是数字语境中香农熵的规范底，其中两种等可能结局之间的一次选择承载一个比特。"
+
+msgctxt "https://blackcatinformatics.ca/math/logBaseTwo|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:entropy-measure-1 math:informationBase math:logBaseTwo ."
+msgstr "math:entropy-measure-1 math:informationBase math:logBaseTwo ."
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDeclaredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint checks each lowering of a mathematical expression into a logic formula. The subject must be a mathematical expression and not a mathematical statement, its denotation kind must be a proposition, the target must be a logic formula, and the expression’s preservation judgment must be a logic preservation kind. The domain restrictions on the lowering property require the denotation kind and the judgment to be present."
+msgstr "该约束检查数学表达式到逻辑公式的每次降阶。主语必须是数学表达式而非数学陈述，其指称类别必须为命题，目标必须为逻辑公式，且该表达式的保留性判定必须为逻辑保持类型。降阶属性上的定义域限制要求指称类别与判断均存在。"
+
+msgctxt "https://blackcatinformatics.ca/math/logicLoweringPreservation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a mathematical expression to the preservation polarity of its lowering into logic, reusing the shared loss-ledger vocabulary of logic preservation kinds. It records how faithfully the lowering keeps the expression’s meaning."
+msgstr "该属性将数学表达式与其降级为逻辑后的保留极性相关联，复用共享损失账本中的逻辑保持类型词汇。它记录该降级保持表达式含义的忠实程度。"
+
+msgctxt "https://blackcatinformatics.ca/math/logicLoweringPreservation|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:expression-1 math:logicLoweringPreservation logic:ExactPreservation ."
+msgstr "math:expression-1 math:logicLoweringPreservation logic:ExactPreservation ."
+
+msgctxt "https://blackcatinformatics.ca/math/LorentzianSignatureConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint checks that the metric signature of a Lorentzian manifold has exactly one timelike direction, so that either the positive or the negative count equals one. It applies only when both counts are declared, and a signature with neither count equal to one is flagged as ill-formed."
+msgstr "该约束检查洛伦兹流形的度量惯性指数对恰有一个类时方向，即正向计数或负向计数等于一。仅当两个计数均已声明时才适用；两个计数都不为一的度量惯性指数对被标记为不良构造。"
+
+msgctxt "https://blackcatinformatics.ca/math/lossBound|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a recovery-loss contract to the exact rational value of its loss bound. The bound is zero exactly when an exact algebra makes the operation invertible, and it is a stated positive rational otherwise."
+msgstr "该属性将恢复损失契约与其损失界的精确有理数值相关联。当精确代数使该运算可逆时界恰为零，否则为所陈述的正有理数。"
+
+msgctxt "https://blackcatinformatics.ca/math/LossFunction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is the set of scalar-valued functions that an optimization problem minimizes, measuring the discrepancy between prediction and target. An optimization problem names its loss function through the objective function property."
+msgstr "该类是优化问题所极小化的标量值函数的集合，度量预测与目标之间的差异。优化问题通过目标函数属性指明其损失函数。"
+
+msgctxt "https://blackcatinformatics.ca/math/LossFunction|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:optimization-1 math:objectiveFunction math:loss-function-1 ."
+msgstr "math:optimization-1 math:objectiveFunction math:loss-function-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/lowerBoundaryOperator|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates a degree-k combinatorial Laplacian to the degree-k boundary operator, whose adjoint composed with the operator forms the down term of the Laplacian. The up and down terms together make up the Laplacian."
+msgstr "该属性将 k 次组合拉普拉斯算子与 k 次边界算子相关联，该算子的伴随与该算子的复合构成拉普拉斯算子的下项。上项与下项共同构成该拉普拉斯算子。"
+
+msgctxt "https://blackcatinformatics.ca/math/lowerBoundaryOperator|http://www.w3.org/2004/02/skos/core#example"
+msgid "math:combinatorial-laplacian-1 math:lowerBoundaryOperator math:boundary-operator-1 ."
+msgstr "math:combinatorial-laplacian-1 math:lowerBoundaryOperator math:boundary-operator-1 ."
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedArgumentSlot|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is the failure raised when an argument slot does not carry exactly one non-negative integer index and exactly one expression. Operand order is carried by unique indexed slots, so a slot with a missing, repeated or invalid part is ill-formed."
+msgstr "该类是当参数槽未恰好携带一个非负整数索引和一个表达式时所引发的失败。操作数顺序由唯一的带索引参数槽承载，因此缺少、重复或无效任一部分的参数槽格式错误。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedBindingExpression|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is the failure raised when a binding expression does not name the variable declaration it binds or does not name its body. A binder binds a variable over a body, so a binder missing either part is ill-formed."
+msgstr "该类是当绑定表达式未指明其所绑定的变量声明或其主体时所引发的失败。约束符在一个主体上绑定一个变量，因此缺少任一部分的约束符格式错误。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedStalkAssignment|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is the failure raised when an assignment does not name a single stalk with an exact integer, or when a section gives different integers for the same stalk."
+msgstr "该类是当赋值未恰好指明一个茎及一个精确整数，或截面为同一茎给出不同整数时所引发的失败。"
+
+msgctxt "https://blackcatinformatics.ca/math/MalformedTensorComputationGraph|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class is the failure raised when a tensor computation graph declares no computation node. A malformed node is reported by the application-expression and argument-slot failures it inherits, not by this class."
+msgstr "该类是当张量计算图未声明任何计算节点时所引发的失败。格式错误的节点由其继承的应用表达式与参数槽位失败报告，而非由该类报告。"
+
+msgctxt "https://blackcatinformatics.ca/math/manifoldDimension|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property gives the dimension of a manifold, the number n such that the manifold is locally like n-dimensional real space. A manifold with no declared dimension is ill-formed."
+msgstr "该属性给出流形的维数，即使该流形局部类似于 n 维实空间的数 n。未声明维数的流形格式错误。"
+
+msgctxt "https://blackcatinformatics.ca/math/MatrixEntry|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each member of this class is an indexed cell of a matrix, pairing a zero-based row and column with an exact rational value. A matrix names its entries through the has-entry property."
+msgstr "该类的每个成员是矩阵的一个带索引单元，将从零开始编号的行与列配对于一个精确有理数值。矩阵通过“具有条目”属性指明其元素。"
+
+msgctxt "https://blackcatinformatics.ca/math/matrixProduct|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual is the matrix-product operator, the non-commutative multiplication of two matrices or tensors along a shared axis. It is applied within an application expression that has two indexed argument slots."
+msgstr "该个体是矩阵乘积算子，即两个矩阵或张量沿共享轴的不可交换乘法。它应用于具有两个带索引实参槽的应用表达式中。"
+
+msgctxt "https://blackcatinformatics.ca/math/meanCentered|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The individual is the mean-centered policy, under which each feature’s mean is subtracted before decomposition, so that the covariance operator refers to the centroid."
+msgstr "该个体是均值中心化策略，即在分解前减去每个特征的均值，因此协方差算子针对的是质心。"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureDefinitionExpression|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each member of this class is an expression that defines a measure rather than tabulating it, such as a density, a Radon–Nikodym derivative, or an integral that gives the measure of a set. It is an expression tree, not a display string."
+msgstr "该类的每个成员是定义测度而非列表化测度的表达式，例如密度、拉东–尼科迪姆导数，或给出某集合测度的积分。它是表达式树，而非显示字符串。"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultNonNegativeConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires every result of a measure evaluation to be a finite non-negative numeric literal or the positive-infinity pole. Negative numbers, non-numeric literals, NaN, floating infinities and other non-literal values are rejected."
+msgstr "该约束要求测度求值的每个结果都是有限非负数值字面量或正无穷极点。负数、非数值字面量、NaN、浮点无穷以及其他非字面量值均被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassValueConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires the total mass of a measure to be a non-negative numeric literal or the positive-infinity individual. Any other value is ill-formed."
+msgstr "该约束要求测度的总质量为非负数值字面量或正无穷个体。任何其他值均格式错误。"
+
+msgctxt "https://blackcatinformatics.ca/math/measureValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property relates an information measure to an exact magnitude on the scale its frame fixes, carried as an exact rational. The entropy of a two-outcome uniform distribution in base two has magnitude one bit."
+msgstr "该属性将信息测度与其框架所确定刻度上的精确量值相关联，该量值以精确有理数表示。以二为底的两个结果均匀分布的熵，其量值为一比特。"
+
+msgctxt "https://blackcatinformatics.ca/math/realEqualRel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this relation over math:lessOrEqualRel when a formula needs equality of two values rather than an order bound. Do not use it to assert that two named resources are identical."
+msgstr "当公式需要两个取值相等而非序界时，应选用本关系而非 math:lessOrEqualRel。不可用它断言两个具名资源相同。"
+
+msgctxt "https://blackcatinformatics.ca/math/ReconstructionMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose this class over math:Morphism when the map is meant to recover an object from a lower-dimensional or embedded one. Do not use it for a one-way projection that is never meant to be inverted."
+msgstr "当映射旨在从低维或嵌入对象恢复对象时，应选用本类而非 math:Morphism。对于从不打算逆向的单向投影，不应使用本类。"
+
+msgctxt "https://blackcatinformatics.ca/math/reconstructionOf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Apply this property to the reconstructed object, not to the approximation error. Use math:ReconstructionMap to name the map that produces the object. Do not use it to record that a recovery succeeded."
+msgstr "应将本属性用于重构对象，而非近似误差。若要命名产生该对象的映射，应使用 math:ReconstructionMap。不可用它记录恢复已成功。"
+
+msgctxt "https://blackcatinformatics.ca/math/reconstructionResidual|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Choose it over math:ProjectionResidual, which is the component a subspace projection leaves behind, when the exact norm of the decomposition’s reconstruction error is what is recorded. Do not record a non-zero value as a tolerance-level approximation of a valid decomposition."
+msgstr "当要记录的是分解重构误差的精确范数时，应选用本属性而非 math:ProjectionResidual（即子空间投影留下的分量）。不可将非零值记为有效 Hodge 分解的容差级近似。"
+
+msgctxt "https://blackcatinformatics.ca/math/recoveredOperand|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use the unbinding operation as the subject and its recovered vector as the object; its inputs are math:boundVector and math:unbindingKey. Do not use it on a math:VectorBinding or a math:VectorBundling, whose inputs are math:vsaOperand."
+msgstr "以解绑操作为主语，以其恢复的向量为宾语；其输入为 math:boundVector 与 math:unbindingKey。不可用于 math:VectorBinding 或 math:VectorBundling，二者的输入为 math:vsaOperand。"
+
+msgctxt "https://blackcatinformatics.ca/math/recoversHomology|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Do not use it when the restriction maps are not identities, even if every stalk is the same field. Choose it over math:BettiNumber only when the homology correspondence itself is recorded, not just the shared dimension."
+msgstr "当限制映射不是恒等映射时不可使用本属性，即使每个茎都是同一个域。仅当需要记录同调对应本身而非仅共享维数时，才应选用本属性而非 math:BettiNumber。"
+
+msgctxt "https://blackcatinformatics.ca/math/recoveryLossContract|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Attach this property to the operation rather than to one retrieved vector; each math:VectorUnbinding carries its own contract, separate from the contract of the binding it reverses. Choose math:operationCapacity for the number of superposable representations, which this property does not record."
+msgstr "应将本属性附于运算本身，而非某个单独检索的向量；每个 math:VectorUnbinding 承载其自身的契约，与其所逆转的绑定之契约相互独立。运算可叠加的表示数目由 math:operationCapacity 表示，本属性不记录该数目。"
+
+msgctxt "https://blackcatinformatics.ca/math/RecoveryLossContract|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use this class for the contract object that a vector-symbolic operation reaches through math:recoveryLossContract, not for the operation itself. Choose it over math:VectorSymbolicCapacity when the bound concerns recovery fidelity rather than how many representations can be superposed."
+msgstr "本类用于向量符号运算通过 math:recoveryLossContract 所达到的契约对象，而非运算本身。当损失界涉及恢复保真度而非可叠加的表示数目时，应选用本类而非 math:VectorSymbolicCapacity。"
+
+msgctxt "https://blackcatinformatics.ca/math/ReductionPath|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use this class when the intermediate stages of a reduction must be kept, since a single math:DimensionalReduction individual does not record them. Do not use it for a one-step reduction."
+msgstr "当须保留降维的中间阶段时使用本类，因为单个 math:DimensionalReduction 个体并不记录这些阶段。不可用于一步完成的降维。"
+
+msgctxt "https://blackcatinformatics.ca/math/referenceDistribution|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Use this property for the reference distribution that the scored distribution is compared with; the scored distribution goes on math:overDistribution. Do not use it on math:Entropy, math:Surprisal or math:MutualInformation, which take no second distribution."
+msgstr "本属性用于被比较的参考分布；被评分的分布应置于 math:overDistribution。不可用于 math:Entropy、math:Surprisal 或 math:MutualInformation，它们不接受第二个分布。"

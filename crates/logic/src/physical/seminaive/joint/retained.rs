@@ -39,10 +39,6 @@ pub(super) struct Reuse {
 }
 
 impl RetainedJoint {
-    pub(crate) fn reused_rows(&self) -> usize {
-        self.reused
-    }
-
     pub(super) fn admit(
         &self,
         template: [u8; 32],

@@ -754,7 +754,7 @@ fn verify(
             None
         };
         let (model, identity) = gmeow_docs_model::fixture::load_with_identity(root);
-        let mut languages = model.available_languages.clone();
+        let mut languages = model.available_languages;
         languages.push(ENGLISH.to_string());
         languages.sort();
         languages.dedup();

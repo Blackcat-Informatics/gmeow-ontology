@@ -175,7 +175,10 @@ impl DiagnosticsConfig {
     /// supplied. An explicit `--diagnostics-category` (or env category) scopes
     /// the default directory to `dist/diagnostics/<category>/`; otherwise the
     /// flat `dist/` convention is preserved.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "each argument is one independent diagnostics setting resolved from a distinct source"
+    )]
     pub fn resolve(
         console: Option<&str>,
         artifacts: Option<&str>,
@@ -518,7 +521,7 @@ fn fail(message: impl AsRef<str>) -> i32 {
         std::env::var("GMEOW_CONSOLE").ok().as_deref(),
         std::io::stderr().is_terminal(),
     );
-    emit_and_exit(reporter_for(mode).as_ref(), diag, "gmeow")
+    emit_and_exit(reporter_for(mode).as_ref(), &diag, "gmeow")
 }
 
 /// How a CLI run surfaces its diagnostics, progress, and closing summary.
@@ -618,7 +621,7 @@ impl NdjsonReporter {
 
     /// Write one complete event under the stdout lock.
     /// A required sink failure is terminal because `Reporter` cannot return it.
-    fn emit(&self, event: &NdjsonEvent<'_>) {
+    fn emit(event: &NdjsonEvent<'_>) {
         let mut out = std::io::stdout().lock();
         event.write_to(&mut out).unwrap_or_else(|error| {
             panic!("writing required NDJSON diagnostic event to stdout: {error}")
@@ -629,7 +632,7 @@ impl NdjsonReporter {
 impl Reporter for NdjsonReporter {
     fn report(&self, report: &Report) {
         for finding in &report.normalized().findings {
-            self.emit(&NdjsonEvent::Finding {
+            Self::emit(&NdjsonEvent::Finding {
                 tool: &report.tool,
                 finding,
             });
@@ -637,18 +640,18 @@ impl Reporter for NdjsonReporter {
     }
 
     fn stage_start(&self, stage: &str) {
-        self.emit(&NdjsonEvent::StageStart { stage });
+        Self::emit(&NdjsonEvent::StageStart { stage });
     }
 
     fn stage_end(&self, stage: &str, elapsed: Duration) {
-        self.emit(&NdjsonEvent::StageEnd {
+        Self::emit(&NdjsonEvent::StageEnd {
             stage,
             elapsed_ms: elapsed.as_millis(),
         });
     }
 
     fn summary(&self, report: &Report) {
-        self.emit(&NdjsonEvent::Summary {
+        Self::emit(&NdjsonEvent::Summary {
             tool: &report.tool,
             ok: report.ok(),
             errors: report.error_count(),
@@ -694,7 +697,7 @@ pub fn reporter_for(mode: ConsoleMode) -> Box<dyn Reporter> {
 /// stage, and returns the projected, normalized report. The single diagnostic
 /// keeps its grade, so [`Report::ok`] / [`exit_code`] read the same gate a
 /// carrier-borne finding would.
-pub fn report_diag(diag: Diag, tool: &str) -> Report {
+pub fn report_diag(diag: &Diag, tool: &str) -> Report {
     let mut ledger = DiagLedger::new();
     ledger.attach(diag, StageId::new(tool));
     ledger.project_report(tool).normalized()
@@ -703,7 +706,7 @@ pub fn report_diag(diag: Diag, tool: &str) -> Report {
 /// Emit one pre-carrier [`Diag`] through `reporter` and return the process exit
 /// code it maps to — the one-call CLI/config-error path built on
 /// [`report_diag`] and [`exit_code`].
-pub fn emit_and_exit(reporter: &dyn Reporter, diag: Diag, tool: &str) -> i32 {
+pub fn emit_and_exit(reporter: &dyn Reporter, diag: &Diag, tool: &str) -> i32 {
     let report = report_diag(diag, tool);
     reporter.report(&report);
     exit_code(&report)
@@ -724,7 +727,7 @@ pub fn emit_and_exit(reporter: &dyn Reporter, diag: Diag, tool: &str) -> i32 {
 /// related chatter and let the message carry the specifics.
 pub fn note(reporter: &dyn Reporter, tool: &str, code: &str, message: impl Into<String>) {
     let diag = Diag::note(gmeow_errors::code::register_code(code), message);
-    reporter.report(&report_diag(diag, tool));
+    reporter.report(&report_diag(&diag, tool));
 }
 
 /// Route a NON-GATING **info** witness — the lowest-severity chatter — through
@@ -733,7 +736,7 @@ pub fn note(reporter: &dyn Reporter, tool: &str, code: &str, message: impl Into<
 /// Note. Never gates.
 pub fn info(reporter: &dyn Reporter, tool: &str, code: &str, message: impl Into<String>) {
     let diag = Diag::info(gmeow_errors::code::register_code(code), message);
-    reporter.report(&report_diag(diag, tool));
+    reporter.report(&report_diag(&diag, tool));
 }
 
 /// The process exit code a report maps to: `0` when the report is clean

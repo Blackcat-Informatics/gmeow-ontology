@@ -450,7 +450,7 @@ fn family_name(families: &[CatalogFamily], target: &str) -> Option<String> {
 
 /// Whether to check the committed trace or publish it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Mode {
+pub(crate) enum Mode {
     /// Fail when the committed trace is not the derivation.
     Check,
     /// Publish the derived trace.

@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
       maint_medium_sweep:
@@ -299,7 +301,7 @@ jobs:
 
       - name: Install the matching browser binding generator
         if: ${{ inputs.maint_wasm_refresh == 'images' }}
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347
         with:
           tool: wasm-bindgen-cli@0.2.130
 
@@ -399,7 +401,13 @@ jobs:
           retention-days: 7
 
   generation:
-    if: ${{ github.event_name != 'workflow_dispatch' || (!inputs.maint_medium_sweep && inputs.maint_wasm_refresh == 'none') }}
+    # Cold materialization runs on the hosted runner for pushes to main, the nightly
+    # schedule and pull requests labelled `generation`. A pull_request run reads the
+    # labels when it starts, and labelling alone starts no run, so the label applies
+    # from the next push. Its resource observations are uploaded as
+    # generation-resources-*. Every other run that selects quality leaves it unrun, and
+    # the quality verdict names the producer chain as not selected for the event.
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || contains(github.event.pull_request.labels.*.name, 'generation') }}
     name: generation (${{ matrix.generation }})
     needs: [producer-build]
     strategy:
@@ -677,7 +685,7 @@ jobs:
           cache-targets: false
 
       - name: Install cargo-nextest (pinned build inventory semantics)
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2
         with:
           tool: cargo-nextest@0.9.137
 
@@ -687,7 +695,7 @@ jobs:
       # before the build rather than letting an absent tool masquerade as a Rust
       # compilation failure.
       - name: Install ripgrep
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2
         with:
           tool: ripgrep
 
@@ -721,7 +729,10 @@ jobs:
 
   # Optimized corpus work shares no test-compilation dependency or build lock.
   fixture-prefix:
-    if: ${{ github.event_name != 'workflow_dispatch' || (!inputs.maint_medium_sweep && inputs.maint_wasm_refresh == 'none') }}
+    # Remains disabled on the hosted lane. Its output feeds the fixture-complete chain
+    # and the heavy and rust-static jobs directly, so those jobs never run hosted, and
+    # the host make check remains the authority for them.
+    if: ${{ false }}
     needs: [producer-build]
     outputs:
       selector_sha256: ${{ steps.selector.outputs.sha256 }}
@@ -1026,7 +1037,7 @@ jobs:
       # so a miss always recomputes the complete requested build rather than failing
       # on an absent Cargo subcommand.
       - name: Install cargo-nextest (pinned archive format and partition semantics)
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2
         with:
           tool: cargo-nextest@0.9.137
 
@@ -1034,7 +1045,7 @@ jobs:
       # corpus-purity prerequisite requires the same explicit scanner tool as the
       # primary prebuild job.
       - name: Install ripgrep
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2
         with:
           tool: ripgrep
 
@@ -1252,7 +1263,7 @@ jobs:
           path: .cache/gmeow-bundle-import
 
       - name: Install cargo-nextest (pinned archive format and partition semantics)
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2
         with:
           tool: cargo-nextest@0.9.137
 
@@ -1342,7 +1353,7 @@ jobs:
           retention-days: 3
 
       - name: Publish test results
-        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3.2.0
+        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
         if: always()
         with:
           name: Rust Tests (shard ${{ matrix.shard }}/3)
@@ -1399,7 +1410,7 @@ jobs:
           path: .cache/gmeow-bundle-import
 
       - name: Install cargo-nextest (pinned archive format and profile semantics)
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2
         with:
           tool: cargo-nextest@0.9.137
 
@@ -1464,7 +1475,7 @@ jobs:
           retention-days: 3
 
       - name: Publish test results
-        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a # v3.2.0
+        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525 # v3.3.1
         if: always()
         with:
           name: Rust Tests (medium consumer surface)
@@ -1896,9 +1907,10 @@ jobs:
   # Every task here was lifted OFF the local `make check` DAG because its runtime is
   # dominated by BREADTH (a whole external corpus, five release wasm builds, or the
   # 41-case browser/package sweep) or by a repeat-for-confidence loop, not by the change
-  # under test. Nothing was dropped:
-  # every HEAVY_TASKS member runs on every PR as an explicit parallel branch (the
-  # medium consumer branch is standalone because it also needs `rust-archive`).
+  # under test. Nothing was dropped: every HEAVY_TASKS member has an explicit parallel
+  # branch in this workflow (the medium consumer branch is standalone because it also
+  # needs `rust-archive`). Those branches run only once the fixture-prefix chain they
+  # depend on is hosted; until then they do not run on any hosted event.
   # `make heavy` remains the canonical aggregate and its CI-only refusal stays intact.
   #
   #   wasm-parity : wasm32 build + dep purity (`make wasm`) plus the four Node lanes
@@ -1956,7 +1968,7 @@ jobs:
       # target invokes cargo-nextest. Provision the runner dependency explicitly;
       # the Rust matrix installs it in a different job and jobs share no tools.
       - name: Install cargo-nextest
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2
         with:
           tool: cargo-nextest
 
@@ -2000,7 +2012,7 @@ jobs:
       # for byte, or it refuses to generate the JS bindings.
       - name: Install wasm-bindgen-cli (pinned to the crate version)
         if: ${{ matrix.task == 'wasm-parity' }}
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2
         with:
           tool: wasm-bindgen-cli@0.2.130
 
@@ -2065,10 +2077,11 @@ jobs:
         if: ${{ matrix.task == 'wasm-parity' }}
         run: make console-test
 
-  # Aggregator gate. Branch protection requires the "quality" context; this job
-  # keeps that single required check stable while the work runs in parallel
-  # above. `if: always()` guarantees it reports a definite success/failure
-  # (never a merge-blocking "skipped") and fails if any parallel job did not.
+  # Aggregator gate. The "quality" context is the one summary verdict of a run.
+  # `if: always()` makes it report a definite success or failure. It succeeds
+  # only when every job it needs ran and succeeded: a skipped job is reported as
+  # not run and fails the verdict, so a run that did not execute generation,
+  # reasoning, validation or the Rust suite never reports success for them.
   #
   # The classic Java/Docker oracle lane has been REMOVED (Principle 18), and the live
   # in-process `purrdf::entail` differential cross-check that once replaced it has
@@ -2081,6 +2094,8 @@ jobs:
   quality:
     name: ${{ github.event_name == 'workflow_dispatch' && (inputs.maint_medium_sweep || inputs.maint_wasm_refresh != 'none') && 'maintenance profile (no quality qualification)' || 'quality' }}
     needs:
+      - producer-build
+      - generation
       - producer
       - lint
       - helpers
@@ -2088,6 +2103,7 @@ jobs:
       - rust
       - rust-static
       - rust-static-source
+      - rust-prebuild
       - heavy
       - medium-consumer-surface
       - ontology-validate
@@ -2099,11 +2115,12 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
-      id-token: write
-      attestations: write
     steps:
       - name: Require all quality jobs to have succeeded
         env:
+          PRODUCER_BUILD: ${{ needs.producer-build.result }}
+          GENERATION: ${{ needs.generation.result }}
+          GENERATION_SELECTED: ${{ github.event_name == 'push' || github.event_name == 'schedule' || contains(github.event.pull_request.labels.*.name, 'generation') }}
           PRODUCER: ${{ needs.producer.result }}
           LINT: ${{ needs.lint.result }}
           HELPERS: ${{ needs.helpers.result }}
@@ -2111,6 +2128,7 @@ jobs:
           RUST: ${{ needs.rust.result }}
           RUST_STATIC: ${{ needs.rust-static.result }}
           RUST_STATIC_SOURCE: ${{ needs.rust-static-source.result }}
+          RUST_PREBUILD: ${{ needs.rust-prebuild.result }}
           HEAVY: ${{ needs.heavy.result }}
           MEDIUM_CONSUMER_SURFACE: ${{ needs.medium-consumer-surface.result }}
           ONTOLOGY_VALIDATE: ${{ needs.ontology-validate.result }}
@@ -2119,63 +2137,50 @@ jobs:
           ONTOLOGY_MISC: ${{ needs.ontology-misc.result }}
         run: |
           printf '%s\n' \
-            "results: producer=$PRODUCER lint=$LINT helpers=$HELPERS" \
-            "rust-archive=$RUST_ARCHIVE rust=$RUST rust-static=$RUST_STATIC rust-static-source=$RUST_STATIC_SOURCE" \
+            "results: producer-build=$PRODUCER_BUILD generation=$GENERATION producer=$PRODUCER lint=$LINT helpers=$HELPERS" \
+            "rust-archive=$RUST_ARCHIVE rust=$RUST rust-static=$RUST_STATIC rust-static-source=$RUST_STATIC_SOURCE rust-prebuild=$RUST_PREBUILD" \
             "heavy=$HEAVY medium-consumer-surface=$MEDIUM_CONSUMER_SURFACE" \
             "ontology-validate=$ONTOLOGY_VALIDATE" \
             "ontology-generated=$ONTOLOGY_GENERATED" \
             "ontology-reason=$ONTOLOGY_REASON ontology-misc=$ONTOLOGY_MISC"
-          for r in \
-            "$PRODUCER" \
-            "$LINT" \
-            "$HELPERS" \
-            "$RUST_ARCHIVE" \
-            "$RUST" \
-            "$RUST_STATIC" \
-            "$RUST_STATIC_SOURCE" \
-            "$HEAVY" \
-            "$MEDIUM_CONSUMER_SURFACE" \
-            "$ONTOLOGY_VALIDATE" \
-            "$ONTOLOGY_GENERATED" \
-            "$ONTOLOGY_REASON" \
-            "$ONTOLOGY_MISC"
+          not_run=""
+          failed=""
+          for pair in \
+            "producer-build=$PRODUCER_BUILD" \
+            "generation=$GENERATION" \
+            "producer=$PRODUCER" \
+            "lint=$LINT" \
+            "helpers=$HELPERS" \
+            "rust-archive=$RUST_ARCHIVE" \
+            "rust=$RUST" \
+            "rust-static=$RUST_STATIC" \
+            "rust-static-source=$RUST_STATIC_SOURCE" \
+            "rust-prebuild=$RUST_PREBUILD" \
+            "heavy=$HEAVY" \
+            "medium-consumer-surface=$MEDIUM_CONSUMER_SURFACE" \
+            "ontology-validate=$ONTOLOGY_VALIDATE" \
+            "ontology-generated=$ONTOLOGY_GENERATED" \
+            "ontology-reason=$ONTOLOGY_REASON" \
+            "ontology-misc=$ONTOLOGY_MISC"
           do
-            if [ "$r" != "success" ]; then
-              echo "::error::a quality job did not succeed ($r)"
-              exit 1
-            fi
+            job=${pair%%=*}
+            result=${pair#*=}
+            case "$result" in
+              success) ;;
+              skipped) not_run="$not_run $job" ;;
+              *) failed="$failed $job($result)" ;;
+            esac
           done
-          echo "all required quality jobs succeeded" \
-            "(single producer artifact; native reasoning +" \
-            "reasoned-graph verify run in the reason lane)"
-
-      - name: Check out the proven source revision
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Install Rust for receipt generation
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # nightly
-        with:
-          toolchain: nightly-2026-09-05
-
-      - name: Emit exact successful-check receipt
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        run: cargo xtask receipt create --out dist/check-receipt.txt
-
-      - name: Upload successful-check receipt
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: gmeow-check-receipt-${{ github.sha }}
-          path: dist/check-receipt.txt
-          if-no-files-found: error
-
-      - name: Attest successful-check receipt provenance
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        # actions/attest-build-provenance v3.1.0
-        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
-        with:
-          subject-path: dist/check-receipt.txt
+          if [ "$GENERATION" = "skipped" ] && [ "$GENERATION_SELECTED" != "true" ]; then
+            echo "::error::producer chain not selected for this event: generation runs on pushes to main, the nightly schedule and pull requests labelled generation, and every producer-dependent job waits for it"
+          fi
+          if [ -n "$failed" ]; then
+            echo "::error::quality jobs did not succeed:$failed"
+          fi
+          if [ -n "$not_run" ]; then
+            echo "::error::quality jobs did not run, so this run is no evidence for them:$not_run"
+          fi
+          if [ -n "$failed$not_run" ]; then
+            exit 1
+          fi
+          echo "every quality job ran and succeeded"

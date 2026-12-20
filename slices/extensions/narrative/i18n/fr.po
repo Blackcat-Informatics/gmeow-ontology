@@ -2400,3 +2400,19 @@ msgstr "La tranche « narrative » de l’ontologie GMEOW (niveau extension) : M
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/narrative|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The GMEOW Narrative Module — classes, properties, and individuals of the GMEOW super-vocabulary."
 msgstr "Module GMEOW Récit — classes, propriétés et individus du super-vocabulaire GMEOW."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Companion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Companion"
+msgstr "Compagnon"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Companion|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A character who shares a world with a principal character and appears with it in a scene. This is the class only, not any individual."
+msgstr "Un personnage qui partage un monde avec un personnage principal et apparaît avec lui dans une scène. Il s’agit de la classe seule, non d’un individu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Companion|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a character who accompanies a principal character in a scene within the same world."
+msgstr "À utiliser pour un personnage qui accompagne un personnage principal dans une scène du même monde."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Companion|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid for a principal character, and avoid for an individual companion, which is an instance of this class and is not declared here."
+msgstr "À éviter pour un personnage principal, et pour un compagnon individuel, qui est une instance de cette classe et n’est pas déclaré ici."

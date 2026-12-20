@@ -419,10 +419,10 @@ pub fn lower_svo(sentence: &Form) -> Result<Lowering, LoweringError> {
     let y = Term::var("y").map_err(|e| LoweringError::unmodeled(e.message()))?;
 
     let verb_atom = predicate_atom(&verb_lemma, vec![x.clone(), y.clone()])?;
-    let object_restrictor = predicate_atom(&object_noun, vec![y.clone()])?;
+    let object_restrictor = predicate_atom(&object_noun, vec![y])?;
     let scope = quantify(object_quant, "y", object_restrictor, verb_atom);
 
-    let subject_restrictor = predicate_atom(&subject_noun, vec![x.clone()])?;
+    let subject_restrictor = predicate_atom(&subject_noun, vec![x])?;
     let formula = quantify(subject_quant, "x", subject_restrictor, scope);
 
     let stage_binding = LoweringStage {

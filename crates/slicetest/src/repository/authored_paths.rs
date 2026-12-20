@@ -65,7 +65,7 @@ fn check_file(root: &Path, slice: &Path, source: &Path, ledger: &mut DiagLedger)
     {
         Ok(dataset) => dataset,
         Err(error) => {
-            ledger.attach(error, StageId::new(TOOL));
+            ledger.attach(&error, StageId::new(TOOL));
             return;
         }
     };
@@ -104,7 +104,7 @@ fn check_file(root: &Path, slice: &Path, source: &Path, ledger: &mut DiagLedger)
                         Some(label),
                     ))
                     .with_source(PreservedDiagnostic(error));
-                ledger.attach(finding, StageId::new(TOOL));
+                ledger.attach(&finding, StageId::new(TOOL));
             }
         }
     }

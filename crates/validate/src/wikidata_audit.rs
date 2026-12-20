@@ -145,7 +145,7 @@ pub fn audit_file(path: &Path) -> Vec<AuditFinding> {
         if pred == SCHEMA_SAMEAS && (obj.starts_with(WD_NS) || obj.starts_with(WD_HTTPS)) {
             findings.push(AuditFinding {
                 file: file.clone(),
-                subject: subject.clone(),
+                subject,
                 predicate: pred.to_owned(),
                 object: obj.to_owned(),
                 severity: "warning".to_owned(),

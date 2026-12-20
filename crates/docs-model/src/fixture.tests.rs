@@ -588,7 +588,7 @@ fn present_but_corrupt_model_receipt_reaches_decode_and_is_refused() {
         "{error}"
     );
     assert!(matches!(
-        prepare_model(&root, context, || panic!("a corrupt receipt must refuse before discovery")),
+        prepare_model(&root, &context, || panic!("a corrupt receipt must refuse before discovery")),
         Err(DocsError::FixtureCache(cause)) if cause.to_string().contains("action cache JSON:")
     ));
     assert_eq!(

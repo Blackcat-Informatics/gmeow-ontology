@@ -18,28 +18,18 @@
 //! 3. **Canonical order.**  Each model's atoms are sorted by key; the model list is
 //!    sorted by its sorted key vector.
 //!
-//! [`cautious_materialize`] emits the asserted EDB plus the *cautious* (skeptical)
+//! [`IncrementalStableModelSession`] emits the asserted EDB plus the *cautious* (skeptical)
 //! consequences — the intersection of all stable models minus the EDB.  For the
 //! Phase-A corpus case (`inSet`/`outSet` even-loop choice) the two stable models
 //! `{candidate, inSet}` and `{candidate, outSet}` intersect to EMPTY (modulo EDB),
 //! so only the asserted `candidate(x,x)` quad is emitted.
-//!
-//! [`IncrementalStableModelSession`] is the production multi-shot boundary used by
-//! the production materialization router. The low-level model
-//! enumerator and scratch materializer remain crate-internal comparators for parity
-//! tests, hence the crate-internal `dead_code` allowance.
-#![allow(dead_code)]
 
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
+use crate::physical::IncrementalGroundProgram;
 use crate::rule_ir::{
     DerivedRow, EvalRule, Fact, FactKey, FactStore, echo_asserted, least_model_of_reduct,
-    world_edb_facts,
-};
-use crate::{
-    physical::{GroundingUpdate, IncrementalGroundProgram, SignedFact},
-    reason::perf_ledger::{NonmonotoneSolveRun, NonmonotoneSolver, nonmonotone_solve_run},
 };
 
 /// Wrap a reasoning-driver condition message as a typed diagnostic on the shared
@@ -55,19 +45,10 @@ pub(crate) struct StableModel {
     pub(crate) atoms: Vec<Fact>,
 }
 
-/// One multi-shot cautious-stable-model update.
-#[derive(Debug, Clone)]
-pub(crate) struct IncrementalStableModelShot {
-    pub(crate) grounding: GroundingUpdate,
-    pub(crate) solve: NonmonotoneSolveRun,
-    pub(crate) rows: Arc<[DerivedRow]>,
-}
-
-/// Stateful cautious stable-model facade over an incrementally maintained ground
-/// program.  Solving itself remains the existing from-scratch enumeration.
+/// Cautious stable-model facade over a ground program.  Solving is the from-scratch
+/// enumeration.
 #[derive(Debug, Clone)]
 pub(crate) struct IncrementalStableModelSession {
-    world: String,
     ground: IncrementalGroundProgram,
     rows: Arc<[DerivedRow]>,
 }
@@ -88,11 +69,7 @@ impl IncrementalStableModelSession {
             &snapshot.edb,
             &snapshot.rules,
         )?);
-        Ok(Self {
-            world,
-            ground,
-            rows,
-        })
+        Ok(Self { ground, rows })
     }
 
     /// Current cached cautious rows.
@@ -104,79 +81,6 @@ impl IncrementalStableModelSession {
     pub(crate) fn active_ground_rule_count(&self) -> usize {
         self.ground.active_ground_rule_count()
     }
-
-    /// Falsifiable maintenance oracle for tests / deterministic benchmark lanes.
-    pub(crate) fn check_grounding_scratch_parity(&self) -> gmeow_errors::Result<()> {
-        self.ground.check_scratch_parity()
-    }
-
-    /// Apply one signed EDB shot, reusing the cached answer only when the complete
-    /// asserted-EDB + active-ground-rule slice is unchanged.
-    pub(crate) fn apply(
-        &mut self,
-        changes: impl IntoIterator<Item = SignedFact>,
-    ) -> gmeow_errors::Result<IncrementalStableModelShot> {
-        let mut next_ground = self.ground.clone();
-        let grounding = next_ground.apply(changes)?;
-        let solve = nonmonotone_solve_run(
-            NonmonotoneSolver::StableModel,
-            grounding.slice_changed,
-            grounding.edb_changes.len(),
-            grounding.rule_changes.len(),
-        );
-        let next_rows = if solve.solver_reran() {
-            let snapshot = next_ground.snapshot();
-            Arc::from(cautious_ground_slice(
-                &self.world,
-                &snapshot.edb,
-                &snapshot.rules,
-            )?)
-        } else {
-            self.rows.clone()
-        };
-        self.ground = next_ground;
-        self.rows = next_rows.clone();
-        Ok(IncrementalStableModelShot {
-            grounding,
-            solve,
-            rows: next_rows,
-        })
-    }
-}
-
-/// Enumerate the stable models of `rules` over every world in `store`.
-///
-/// Returns `(world_iri, models)` per world, worlds in sorted order, each world's
-/// models in canonical order.
-///
-/// # Errors
-///
-/// Returns `Err` for an invalid input IRI, an unbound head/guard variable, or a
-/// provenance-recipe failure surfaced by the reduct engine.
-pub(crate) fn stable_models(
-    store: &crate::store::WorldStore,
-    rules: &[EvalRule],
-) -> gmeow_errors::Result<Vec<(String, Vec<StableModel>)>> {
-    crate::rule_ir::admit_reduct_rules(rules)?;
-    let mut worlds = store.worlds();
-    worlds.sort();
-
-    let mut out: Vec<(String, Vec<StableModel>)> = Vec::with_capacity(worlds.len());
-    for world in &worlds {
-        let models = stable_models_in_world(store, world, rules)?;
-        out.push((world.clone(), models));
-    }
-    Ok(out)
-}
-
-/// Enumerate the stable models for a single world.
-fn stable_models_in_world(
-    store: &crate::store::WorldStore,
-    world: &str,
-    rules: &[EvalRule],
-) -> gmeow_errors::Result<Vec<StableModel>> {
-    let edb_facts = world_edb_facts(store, world)?;
-    stable_models_for_slice(&edb_facts, rules)
 }
 
 /// Deliberately from-scratch stable-model enumeration over one complete solver
@@ -249,35 +153,6 @@ fn stable_models_for_slice(
 /// The canonical sort key of a model: the sorted vector of its atom keys.
 fn model_key_vec(m: &StableModel) -> Vec<FactKey> {
     m.atoms.iter().map(Fact::key).collect()
-}
-
-/// Materialize the *cautious* (skeptical) consequences of `rules`.
-///
-/// Emits the asserted-EDB rows plus the cautious derived rows — the intersection of
-/// all stable models' atoms minus the EDB.  When the cautious set is empty (the
-/// Phase-A corpus case) only the asserted rows are returned.
-///
-/// # Errors
-///
-/// Returns `Err` for the same conditions as [`stable_models`], or — when the
-/// cautious set is non-empty — if a cautious atom's first-model derivation rests on
-/// a non-cautious positive antecedent (a hard error in v1; no corpus case hits it).
-pub(crate) fn cautious_materialize(
-    store: &crate::store::WorldStore,
-    rules: &[EvalRule],
-) -> gmeow_errors::Result<Vec<DerivedRow>> {
-    crate::rule_ir::admit_reduct_rules(rules)?;
-    let mut worlds = store.worlds();
-    worlds.sort();
-
-    let mut out: Vec<DerivedRow> = Vec::new();
-    for world in &worlds {
-        let edb_facts = world_edb_facts(store, world)?;
-        out.extend(cautious_ground_slice(world, &edb_facts, rules)?);
-    }
-
-    crate::rule_ir::sort_rows(&mut out);
-    Ok(out)
 }
 
 /// Cautious materialization over one complete solver slice.

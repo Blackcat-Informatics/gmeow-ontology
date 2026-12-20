@@ -236,7 +236,7 @@ where
                 )),
             })
             .collect();
-        verdicts.extend(evaluate_frame(&frame, worlds)?);
+        verdicts.extend(evaluate_frame(&frame, &worlds)?);
     }
     Ok(verdicts)
 }
@@ -389,7 +389,7 @@ where
 /// explicit bounded evaluation of a caller-supplied completed frame.
 fn evaluate_frame(
     frame: &ModalFrame,
-    worlds: Vec<ModalWorldEvidence>,
+    worlds: &[ModalWorldEvidence],
 ) -> gmeow_errors::Result<Vec<ModalVerdict>> {
     let mut verdicts = Vec::new();
     let missing = worlds.iter().find(|world| !world.atom_present);
@@ -408,7 +408,7 @@ fn evaluate_frame(
         frame,
         predicate,
         frame.body.clone(),
-        worlds.clone(),
+        worlds.to_vec(),
     )?);
     if frame.op == ModalOp::Box
         && let Some(witness) = missing
@@ -417,7 +417,7 @@ fn evaluate_frame(
             frame,
             MODAL_COUNTEREXAMPLE_WORLD,
             witness.world.clone(),
-            worlds.clone(),
+            worlds.to_vec(),
         )?);
     }
     Ok(verdicts)

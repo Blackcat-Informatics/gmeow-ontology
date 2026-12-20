@@ -27,7 +27,7 @@ clap = { workspace = true, features = ["derive"] }
 gmeow-ns = { path = "../ns" }
 gmeow-errors = { path = "../errors" }
 # The repo-maintenance engines the dev toolchain drives (default features, no python).
-gmeow-pipeline = { path = "../pipeline", features = ["print"] }
+gmeow-pipeline = { path = "../pipeline" }
 # The conformance runner and its golden writer, for `conformance-bless`.
 gmeow-conformance = { path = "../conformance" }
 # The DEVELOPER MCP surface `gmeow-dev mcp` serves: the consumer engine (pulled in
@@ -48,6 +48,8 @@ gmeow-validate = { path = "../validate" }
 # so no test executable can discover sources or rebuild the merged ontology corpus.
 gmeow-slicetest = { path = "../slicetest" }
 gmeow-docs = { path = "../docs" }
+# The Typst-source renderer only; the PDF is compiled by the separate `docs-print-pdf` program.
+docs-print-source = { path = "../docs-print-source" }
 # The ONE mandated GMEOW GTS authorship door: the feedback bundle is authored GMEOW GTS,
 # so it goes through the profile rather than purrdf's raw writer.
 gmeow-gts-profile = { path = "../gts-profile" }
@@ -55,13 +57,14 @@ gmeow-gts-profile = { path = "../gts-profile" }
 # a path under `std::env::temp_dir()` is banned by `check_no_unmanaged_temp_dir` in
 # crates/validate/src/repo_static.rs.
 tempfile.workspace = true
+# Structured stage-boundary events on the `sync_stage` target.
+tracing.workspace = true
 # The docs MODEL, direct: `doc-lint` loads the model from the content-addressed
 # shared `.cache/gmeow-sync/actions/` store, whose model half + action key live in this crate
 # (`gmeow_docs_model::fixture`) so that every model consumer — `gmeow-slice-quality`
 # included — can reach the cache without an edge to the renderer. The renderer-side
 # site loader still comes from `gmeow-docs` above.
 gmeow-docs-model = { path = "../docs-model" }
-docs-print = { path = "../docs-print" }
 gmeow-dev-support = { path = "../dev-support" }
 # The `slice-quality*` command bodies; the clap surface and dispatch stay here.
 gmeow-dev-slice-quality = { path = "../dev-slice-quality" }

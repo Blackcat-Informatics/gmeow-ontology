@@ -80,7 +80,7 @@ impl I18nLintReport {
         self.ledger.verdict() == GateVerdict::Collected
     }
 
-    fn record(&mut self, diag: Diag) {
+    fn record(&mut self, diag: &Diag) {
         self.ledger.attach(diag, StageId::new("docs.i18n-lint"));
     }
 
@@ -101,7 +101,7 @@ impl I18nLintReport {
                 Standpoint::Binding,
             )
         };
-        self.record(at_source(
+        self.record(&at_source(
             Diag::new(
                 CatalogInconsistent::register(),
                 Grade::new(severity, category, standpoint),
@@ -903,7 +903,7 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
     let authored = match authored_literal_rows(root) {
         Ok(rows) => rows,
         Err(error) => {
-            report.record(error);
+            report.record(&error);
             return report;
         }
     };
@@ -911,14 +911,14 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
     let current = match current_english_values(root, &authored) {
         Ok(values) => values,
         Err(error) => {
-            report.record(error);
+            report.record(&error);
             return report;
         }
     };
     let fixtures = match fixture_source_values(root) {
         Ok(values) => values,
         Err(error) => {
-            report.record(error);
+            report.record(&error);
             return report;
         }
     };
@@ -930,7 +930,7 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
     let paths = match collect_po_paths(root) {
         Ok(paths) => paths,
         Err(error) => {
-            report.record(error);
+            report.record(&error);
             return report;
         }
     };
@@ -943,7 +943,7 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
         let text = match fs::read_to_string(&path) {
             Ok(text) => text,
             Err(err) => {
-                report.record(source_io_error(&path, "read PO file", err));
+                report.record(&source_io_error(&path, "read PO file", err));
                 continue;
             }
         };
@@ -960,7 +960,7 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
                 continue;
             }
             Err(err) => {
-                report.record(at_source(
+                report.record(&at_source(
                     err.with_context(format!("{rel}: PO parse error")),
                     &path,
                 ));
@@ -980,7 +980,7 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
         let entries = match parse_po(&text, true) {
             Ok(entries) => entries,
             Err(err) => {
-                report.record(at_source(
+                report.record(&at_source(
                     err.with_context(format!("{rel}: PO parse error")),
                     &path,
                 ));
