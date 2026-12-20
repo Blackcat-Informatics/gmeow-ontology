@@ -1849,7 +1849,7 @@ msgstr "Un descripteur dit ce qu'est une op√©ration. Il ne dit ni qui peut l'ex√
 
 msgctxt "https://blackcatinformatics.ca/gmeow/OperationDescriptor|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:readFile a gmeow:OperationDescriptor ; rdfs:label \"read file\"@x-gmeow-english ."
-msgstr "ex:readFile a gmeow:OperationDescriptor ; rdfs:label \"read file\"@x-gmeow-english ."
+msgstr "ex:readFile a gmeow:OperationDescriptor ; rdfs:label \"lire un fichier\"@fr ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/selectedRelease|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "selected release"
