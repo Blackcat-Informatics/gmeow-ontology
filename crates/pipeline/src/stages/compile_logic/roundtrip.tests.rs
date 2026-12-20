@@ -95,11 +95,11 @@ fn native_common_logic_wire_preserves_order_open_names_and_causal_outcomes() {
     use gmeow_errors::{Diag, DiagLedger, StageId};
     let mut ledger = DiagLedger::new();
     let premise = ledger.attach(
-        Diag::from(std::io::Error::other("authored premise")).with_focus("urn:premise"),
+        &Diag::from(std::io::Error::other("authored premise")).with_focus("urn:premise"),
         StageId::new("roundtrip-input"),
     );
     let refusal = ledger.record(
-        Diag::from(std::io::Error::other("authored refusal"))
+        &Diag::from(std::io::Error::other("authored refusal"))
             .with_focus("urn:projection")
             .with_antecedents([premise]),
         StageId::new("roundtrip-observation"),

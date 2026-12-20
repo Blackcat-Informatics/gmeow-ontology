@@ -25,7 +25,10 @@
 // Each bench target includes its own copy of this module via `#[path]`, and no
 // single bench exercises every helper (the instruction-count bench never unions a
 // fixture), so per-bench "unused" is expected — mirror the conformance_support pattern.
-#![allow(dead_code)]
+#![allow(
+    dead_code,
+    reason = "Cargo compiles this shared module once per test binary, so a helper is reported dead in each binary that does not call it"
+)]
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};

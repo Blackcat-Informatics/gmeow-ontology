@@ -18,7 +18,10 @@
 //! conventions compare as the same term — a pure rendering normalization, never a
 //! semantic one.
 
-#![allow(dead_code)]
+#![allow(
+    dead_code,
+    reason = "Cargo compiles this shared module once per test binary, so a helper is reported dead in each binary that does not call it"
+)]
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;

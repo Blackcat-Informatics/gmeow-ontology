@@ -136,7 +136,7 @@ fn definition(dataset: &RdfDataset, local: &str) -> gmeow_errors::Result<Definit
         text,
         values: values.map_err(|message| {
             gmeow_errors::DiagLedger::new().record(
-                super::stage_err(&message),
+                &super::stage_err(&message),
                 gmeow_errors::StageId::new("stage-conformance"),
             )
         }),

@@ -57,12 +57,12 @@ fn native_projection_wire_preserves_terminals_and_both_causal_outcomes() {
     );
     let mut ledger = gmeow_errors::DiagLedger::new();
     let cause = ledger.attach(
-        gmeow_errors::Diag::from(std::io::Error::other("authored source refusal"))
+        &gmeow_errors::Diag::from(std::io::Error::other("authored source refusal"))
             .with_focus("urn:projection:source"),
         gmeow_errors::StageId::new("projection-input"),
     );
     let refusal = ledger.record(
-        gmeow_errors::Diag::from(std::io::Error::other("authored projection refusal"))
+        &gmeow_errors::Diag::from(std::io::Error::other("authored projection refusal"))
             .with_focus("urn:projection:output")
             .with_antecedents([cause]),
         gmeow_errors::StageId::new("projection-output"),

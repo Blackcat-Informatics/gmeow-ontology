@@ -236,6 +236,33 @@ fn admitted_graph(graph: &Option<RdfTerm>) -> bool {
 pub fn without_recovery_case_envelopes(
     dataset: &RdfDataset,
 ) -> Result<Arc<RdfDataset>, gmeow_errors::Diag> {
+    prune_recovery_case_envelopes(
+        dataset,
+        dataset.owned_quads().collect(),
+        dataset.owned_reifiers().collect(),
+    )
+}
+
+/// Applies [`exclude_grounding_correspondences`] and then
+/// [`without_recovery_case_envelopes`] in one pass, without materializing the intermediate
+/// dataset. The result equals that composition: ownership is computed over the quads that
+/// survive the correspondence exclusion, and every reifier and annotation survives it.
+pub fn without_correspondences_and_recovery_case_envelopes(
+    dataset: &RdfDataset,
+) -> Result<Arc<RdfDataset>, gmeow_errors::Diag> {
+    let correspondence_subjects = grounding_correspondence_subjects(dataset);
+    let quads: Vec<RdfQuad> = dataset
+        .owned_quads()
+        .filter(|quad| !is_correspondence_quad(quad, &correspondence_subjects))
+        .collect();
+    prune_recovery_case_envelopes(dataset, quads, dataset.owned_reifiers().collect())
+}
+
+fn prune_recovery_case_envelopes(
+    dataset: &RdfDataset,
+    quads: Vec<RdfQuad>,
+    reifiers: Vec<purrdf::RdfReifier>,
+) -> Result<Arc<RdfDataset>, gmeow_errors::Diag> {
     const RECOVERY_CASE: &str = "https://blackcatinformatics.ca/logic/recoveryCase";
     const OWNERSHIP_LINKS: [&str; 11] = [
         "https://blackcatinformatics.ca/logic/recoveryTransform",
@@ -255,8 +282,6 @@ pub fn without_recovery_case_envelopes(
         matches!(term, RdfTerm::Iri(_) | RdfTerm::BlankNode(_))
     }
 
-    let quads: Vec<RdfQuad> = dataset.owned_quads().collect();
-    let reifiers: Vec<purrdf::RdfReifier> = dataset.owned_reifiers().collect();
     let mut owned: HashSet<(Option<RdfTerm>, RdfTerm)> = quads
         .iter()
         .filter(|quad| quad.predicate == RECOVERY_CASE)

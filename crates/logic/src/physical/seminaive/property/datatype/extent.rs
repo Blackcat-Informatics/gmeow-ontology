@@ -204,6 +204,81 @@ pub(super) fn named(iri: &str) -> ValueSpaceBounds {
     }
 }
 
+/// The PurRDF range a compiled node denotes, when PurRDF states it exactly. `None` withholds
+/// the answer: an operand outside the admitted fragment, an empty intersection or union, or an
+/// enumeration, which PurRDF does not receive here.
+fn data_range(nodes: &[Node], index: usize) -> Option<range::DataRange> {
+    Some(match &nodes[index] {
+        Node::Named(iri) => range::DataRange::Datatype(XsdDatatype::from_iri(iri)?),
+        Node::Restriction { .. } => {
+            let mut index = index;
+            let mut facets = Vec::new();
+            while let Node::Restriction {
+                base,
+                facets: current,
+            } = &nodes[index]
+            {
+                facets.extend(current);
+                index = *base;
+            }
+            let Node::Named(iri) = &nodes[index] else {
+                return None;
+            };
+            let base = XsdDatatype::from_iri(iri)?;
+            let facets = facets
+                .into_iter()
+                .map(purrdf_facet)
+                .collect::<Option<Vec<_>>>()?;
+            range::DataRange::Restriction { base, facets }
+        }
+        Node::Complement(inner) => range::DataRange::Not(Box::new(data_range(nodes, *inner)?)),
+        Node::Intersection(members) if !members.is_empty() => range::DataRange::And(
+            members
+                .iter()
+                .map(|member| data_range(nodes, *member))
+                .collect::<Option<Vec<_>>>()?,
+        ),
+        Node::Union(members) if !members.is_empty() => range::DataRange::Or(
+            members
+                .iter()
+                .map(|member| data_range(nodes, *member))
+                .collect::<Option<Vec<_>>>()?,
+        ),
+        Node::Intersection(_) | Node::Union(_) | Node::Enumeration { .. } => return None,
+    })
+}
+
+/// Whether the conjunction of several compiled ranges admits `count` members, decided by PurRDF
+/// on the exact conjunction. `None` when an operand has no exact PurRDF range or PurRDF cannot
+/// decide the conjunction. Each operand is a node list and its root.
+pub(super) fn conjunction_admits<'a>(
+    plans: impl IntoIterator<Item = (&'a [Node], usize)>,
+    count: u128,
+) -> Option<bool> {
+    let ranges = plans
+        .into_iter()
+        .map(|(nodes, root)| data_range(nodes, root))
+        .collect::<Option<Vec<_>>>()?;
+    let conjunction = range::DataRange::And(ranges);
+    let bounds = match range::cardinality(&conjunction) {
+        range::Cardinality::Exactly(count) => ValueSpaceBounds::exactly(u128::from(count)),
+        range::Cardinality::Unbounded => ValueSpaceBounds::INFINITE,
+        range::Cardinality::AtLeast(count) => ValueSpaceBounds {
+            lower: u128::from(count),
+            upper: None,
+        },
+        range::Cardinality::Undecided => match range::satisfiability(&conjunction) {
+            range::Satisfiability::Empty => ValueSpaceBounds::exactly(0),
+            range::Satisfiability::Inhabited => ValueSpaceBounds {
+                lower: 1,
+                upper: None,
+            },
+            range::Satisfiability::Undecided => ValueSpaceBounds::UNKNOWN,
+        },
+    };
+    bounds.admits(count)
+}
+
 fn enumeration(members: &[std::sync::Arc<LiteralValue>]) -> ValueSpaceBounds {
     let mut unique: Vec<&LiteralValue> = Vec::new();
     let mut unknown = false;

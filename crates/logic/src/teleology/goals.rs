@@ -193,7 +193,7 @@ fn opposes(info: Info) -> bool {
     matches!(info, Info::Opposed | Info::Both)
 }
 
-fn combine(inputs: impl Iterator<Item = Info> + Clone, conjunction: bool) -> Info {
+fn combine(mut inputs: impl Iterator<Item = Info> + Clone, conjunction: bool) -> Info {
     let proof = if conjunction {
         inputs.clone().all(supports)
     } else {
@@ -204,9 +204,7 @@ fn combine(inputs: impl Iterator<Item = Info> + Clone, conjunction: bool) -> Inf
     } else {
         inputs.clone().all(opposes)
     };
-    let complete = inputs
-        .clone()
-        .all(|info| !matches!(info, Info::Undetermined | Info::NotEvaluated));
+    let complete = inputs.all(|info| !matches!(info, Info::Undetermined | Info::NotEvaluated));
     Info::classify(proof, counterproof, complete, true)
 }
 
@@ -308,7 +306,7 @@ impl Evaluation<'_, '_, '_> {
             digest(&(&request.source_digest, &node.identity))
         );
         let query = self.path.prepare_interval(
-            PathQuery {
+            &PathQuery {
                 request: &request.request,
                 formula_identity: &identity,
                 anchor,

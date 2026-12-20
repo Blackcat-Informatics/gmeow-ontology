@@ -659,16 +659,6 @@ impl SkolemRegistry {
             heads: heads.iter().cloned().collect(),
         })
     }
-    pub(crate) fn is_invented(&self, term: &TermValue) -> bool {
-        term.as_iri()
-            .is_some_and(|iri| self.recipes.contains_key(iri))
-    }
-    pub(crate) fn len(&self) -> usize {
-        self.recipes.len()
-    }
-    pub(crate) fn is_empty(&self) -> bool {
-        self.recipes.is_empty()
-    }
     pub(crate) fn witnesses(&self) -> impl Iterator<Item = &str> {
         self.heads.keys().map(String::as_str)
     }

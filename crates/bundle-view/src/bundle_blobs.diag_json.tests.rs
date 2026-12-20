@@ -24,7 +24,7 @@ fn json_diag_bundle_vector_empty_is_distinct_from_stage_contribution_tuple() {
 fn json_diag_bundle_vector_preserves_native_node_provenance_for_ledger_replay() {
     let mut ledger = gmeow_errors::DiagLedger::new();
     ledger.attach(
-        gmeow_errors::Diag::from(std::io::Error::other("authored read"))
+        &gmeow_errors::Diag::from(std::io::Error::other("authored read"))
             .with_focus("urn:authored:bundle-focus"),
         gmeow_errors::StageId::new("source"),
     );

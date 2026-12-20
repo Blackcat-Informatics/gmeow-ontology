@@ -180,7 +180,7 @@ impl Diag {
         diagnostic: RdfDiagnostic,
         losses: &LossLedger,
         ledger: &mut DiagLedger,
-        stage: StageId,
+        stage: &StageId,
     ) -> Diag {
         // Losses become ProjectionLoss child witnesses, attached first so the
         // parent's antecedent handles are already resident.
@@ -191,7 +191,7 @@ impl Diag {
         );
         for loss in losses.entries() {
             let child = Diag::from_rdf_loss(loss.clone());
-            let witness = ledger.attach(child, stage.clone());
+            let witness = ledger.attach(&child, stage.clone());
             if seen.insert(witness) {
                 antecedents.push(witness);
             }

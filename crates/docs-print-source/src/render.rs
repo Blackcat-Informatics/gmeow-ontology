@@ -758,6 +758,6 @@ fn bibliography(out: &mut String, bib: &[u8]) {
     out.push_str("= Bibliography\n\n");
     out.push_str(&format!(
         "#bibliography(\"{}\", full: true, title: none)\n",
-        crate::world::BIB_PATH
+        crate::BIB_PATH
     ));
 }

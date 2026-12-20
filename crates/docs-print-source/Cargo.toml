@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[package]
+name = "docs-print-source"
+description = "Deterministic Typst-source renderer for the GMEOW print documentation projection (no Typst engine)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["documentation", "ontology", "typst", "gmeow"]
+
+[lib]
+crate-type = ["rlib"]
+path = "src/lib.rs"
+
+[dependencies]
+gmeow-docs = { path = "../docs" }
+purrdf-hash.workspace = true

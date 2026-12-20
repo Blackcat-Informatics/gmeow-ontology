@@ -69,8 +69,11 @@ only and never enter artifacts, cache keys, or correctness decisions.
 
 `make heavy` carries the lanes whose cost is set by breadth or by repetition rather
 than by the change under test. It is CI-only by construction (it hard-fails without
-`CI=true` plus a CI-vendor marker) and runs on every PR, so moving a task there is a
-scheduling decision and never a coverage cut.
+`CI=true` plus a CI-vendor marker). Its hosted branches need the `fixture-prefix` chain,
+which is disabled on the hosted lane (see "Hosted CI jobs" in GATE-AND-PIPELINE.md), so
+until that chain is hosted no hosted run executes them. Moving a task there is a
+scheduling decision only once its hosted branch runs; until then it removes the task
+from every hosted run.
 
 Local `make check` owns update-mode synchronization, so a developer does not need
 to materialize generated outputs separately first. The whole-run manifest makes a

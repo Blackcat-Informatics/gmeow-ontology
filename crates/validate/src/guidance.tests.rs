@@ -182,7 +182,7 @@ fn guidance_index_matches_the_ground_truth_scans() {
         let actual = index.term_guidance(
             term,
             GuidanceSource::RuleGoverningTerm,
-            Some("https://example.test/catalog#anchor".to_owned()),
+            Some(&"https://example.test/catalog#anchor".to_owned()),
         );
         assert_eq!(actual, expected, "term_guidance mismatch for {term}");
     }

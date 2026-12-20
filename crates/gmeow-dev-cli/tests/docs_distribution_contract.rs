@@ -58,6 +58,10 @@ fn dev_project_source() -> String {
     read("crates/gmeow-dev-cli/src/dev_project.rs")
 }
 
+fn dev_docs_seal_source() -> String {
+    read("crates/gmeow-dev-cli/src/dev_docs_seal.rs")
+}
+
 fn distribution_catalog_source() -> String {
     read("crates/pipeline/src/stages/distribution_catalog.rs")
 }
@@ -341,10 +345,15 @@ fn ac2_ac6_canonical_slugs_bijection_between_producers() {
          `gmeow_pipeline::stages::distribution_catalog::DISTRIBUTIONS`, never a local array \
          literal that restates the slug/path pairs"
     );
+    // The DCAT release manifest is not a sync destination: `docs-seal` writes it once the
+    // PDF exists, and it is the only writer of that path.
     assert!(
-        dev_project.contains("dist/gmeow-docs/manifest"),
-        "AC2/AC6: dev_project.rs `sync_docs` must reconcile a `dist/gmeow-docs/manifest` \
-         destination for the DCAT release manifest, separate from the declared distributions"
+        !dev_project.contains("dist/gmeow-docs/manifest"),
+        "AC2/AC6: dev_project.rs must not reconcile the release manifest; docs-seal owns it"
+    );
+    assert!(
+        dev_docs_seal_source().contains("dist/gmeow-docs/manifest"),
+        "AC2/AC6: dev_docs_seal.rs must write the `dist/gmeow-docs/manifest` DCAT release manifest"
     );
 }
 
@@ -436,8 +445,8 @@ fn ac2_ac6_docs_destinations_stay_under_dist_or_ontology_docs_never_generated() 
             row.rel_path
         );
     }
-    // The destination bases that are NOT table rows — the Pages upload root and the
-    // manifest subdir — are PARSED OUT of `sync_docs`'s own `destinations` seed/push forms
+    // The destination bases that are NOT table rows — the Pages upload root — are PARSED
+    // OUT of `sync_docs`'s own `destinations` seed/push forms
     // and then checked. The check used to run against the test's own search literal
     // (`assert!(!base.contains("generated/"))`), which is a tautology over a constant this
     // file wrote: it could only ever pass, and it would have gone on passing while
@@ -450,20 +459,13 @@ fn ac2_ac6_docs_destinations_stay_under_dist_or_ontology_docs_never_generated() 
     // reconciliation base is exactly the kind of proxy that reds for the wrong reason.
     let source = dev_project_source();
     let literal_bases = non_table_destination_bases(&source);
-    for (base, role) in [
-        ("ontology-docs", "the Pages upload root"),
-        (
-            "dist/gmeow-docs/manifest",
-            "the DCAT release-manifest subdir",
-        ),
-    ] {
-        assert!(
-            literal_bases.contains(base),
-            "AC2/AC6 (boundary): sync_docs must reconcile {role} as the destination base \
-             `{base}`; parsed bases were {literal_bases:?}. If that base was renamed, \
-             retarget this reader — do not delete the assertion."
-        );
-    }
+    let base = "ontology-docs";
+    assert!(
+        literal_bases.contains(base),
+        "AC2/AC6 (boundary): sync_docs must reconcile the Pages upload root as the destination \
+         base `{base}`; parsed bases were {literal_bases:?}. If that base was renamed, \
+         retarget this reader — do not delete the assertion."
+    );
     // The boundary itself, over every literal base the production source actually declares
     // (including any added since this gate was written).
     for base in &literal_bases {
@@ -911,23 +913,4 @@ fn docs_package_rejects_a_test_executable_before_writing_assets() {
             "admission precedes {name}"
         );
     }
-}
-
-// ── Determinism — PDF cross-environment ─────────────────────────────────────────────
-
-#[test]
-fn determinism_embedded_font_digest_is_stable_and_nonempty() {
-    let d1 = docs_print::embedded_font_digest();
-    let d2 = docs_print::embedded_font_digest();
-    assert!(
-        !d1.is_empty(),
-        "PDF cross-environment determinism (AC4 sibling guarantee): \
-         docs_print::embedded_font_digest() must be non-empty — it pins the exact embedded font \
-         set a compiled PDF draws from"
-    );
-    assert_eq!(
-        d1, d2,
-        "PDF cross-environment determinism: docs_print::embedded_font_digest() must be stable \
-         across calls — a byte-reproducible PDF requires a byte-stable embedded font set"
-    );
 }

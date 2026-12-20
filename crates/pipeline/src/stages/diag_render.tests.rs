@@ -334,7 +334,7 @@ fn forward_fold_preserves_distinct_focus_and_secondary_coordinates() {
     let mut original = DiagLedger::new();
     for focus in ["urn:subject:a", "urn:subject:b"] {
         original.attach(
-            Diag::new(
+            &Diag::new(
                 register_code("test.focus.forward"),
                 Grade::for_external_severity(Severity::Error),
                 "same observation",

@@ -18,10 +18,10 @@ use typst::syntax::{FileId, Source, VirtualPath};
 use typst::text::{Font, FontBook};
 use typst::utils::LazyHash;
 
+use crate::BIB_PATH;
+
 /// The virtual path of the main Typst source in the world.
 pub const MAIN_PATH: &str = "main.typ";
-/// The virtual path of the bibliography database in the world.
-pub const BIB_PATH: &str = "references.bib";
 
 /// The embedded font set, parsed once. Both the world and the digest reader read
 /// this, so a compiled document and its `embedded_font_digest()` are always over
@@ -74,7 +74,7 @@ pub fn embedded_font_digest() -> String {
 }
 
 /// The in-memory world exposed to `typst::compile`.
-pub struct PrintWorld {
+pub(crate) struct PrintWorld {
     library: LazyHash<Library>,
     main_id: FileId,
     main: Source,
@@ -84,7 +84,7 @@ pub struct PrintWorld {
 
 impl PrintWorld {
     /// Build a world over the generated `typ` source and the `bib` bytes.
-    pub fn new(typ: &str, bib: &[u8]) -> Self {
+    pub(crate) fn new(typ: &str, bib: &[u8]) -> Self {
         let main_id = FileId::new(None, VirtualPath::new(MAIN_PATH));
         let bib_id = FileId::new(None, VirtualPath::new(BIB_PATH));
         Self {

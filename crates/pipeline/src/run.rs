@@ -86,7 +86,7 @@ fn attach_pipeline_finding(ledger: &mut DiagLedger, code: &str, focus: &str, mes
         message,
     )
     .with_focus(focus);
-    ledger.attach(diag, StageId::new(PIPELINE_STAGE_ID));
+    ledger.attach(&diag, StageId::new(PIPELINE_STAGE_ID));
 }
 
 /// The file-level result of reconciling one canonical abstract projection.
@@ -270,6 +270,34 @@ impl RunReport {
         self.ledger.verdict() == GateVerdict::Collected && self.drifted.is_empty()
     }
 
+    /// Publish the recorded reads of a successful run as RDF for the gate to grade.
+    /// An unclean run refuses reuse and records nothing, so a record never outlives its
+    /// run's verdict.
+    fn record_run_record(
+        &mut self,
+        root: &Path,
+        scope: RunOutputScope,
+        combined_digest: &str,
+    ) -> gmeow_errors::Result<()> {
+        if !self.is_clean() {
+            return Ok(());
+        }
+        let started = Instant::now();
+        crate::run_record::write_run_record(
+            root,
+            scope,
+            &self.stage_receipts,
+            &self.stage_receipt_root,
+            combined_digest,
+        )?;
+        self.timings.push(TimingRecord {
+            phase: "pipeline-run-record".to_string(),
+            elapsed_ms: started.elapsed().as_millis(),
+            metadata: Some(format!("receipt-root={}", self.stage_receipt_root)),
+        });
+        Ok(())
+    }
+
     /// Record only the exact receipts of a successful materializing run.
     /// This candidate cannot replace the fixture producer's finalized runner selector.
     fn record_fixture_candidate(&mut self, root: &Path) -> gmeow_errors::Result<()> {
@@ -433,7 +461,7 @@ pub fn run_full_scoped_with_progress(
     mode: RunMode,
     output_scope: RunOutputScope,
     profile: BuildProfile,
-    progress: Option<Arc<dyn Reporter>>,
+    progress: Option<&Arc<dyn Reporter>>,
 ) -> Result<RunReport, gmeow_errors::Diag> {
     let ready_order = crate::scheduler::ReadyOrder::from_environment()?;
     let total_started = Instant::now();
@@ -599,6 +627,7 @@ pub fn run_full_scoped_with_progress(
         });
     }
     let stage_receipt_root = result.receipt_root.clone();
+    let combined_digest = result.combined_digest.clone();
     let stage_timings = result.stage_timings.clone();
     let stage_phase_timings = result.stage_phase_timings.clone();
     let stage_memory = result.memory.clone();
@@ -1015,6 +1044,7 @@ pub fn run_full_scoped_with_progress(
     // Reuse this run's exact receipts without walking nonpersistent dependencies.
     // The same typed verdict governs CLI completion and manifest publication.
     report.record_fixture_candidate(root)?;
+    report.record_run_record(root, output_scope, &combined_digest)?;
     report.timings.push(TimingRecord {
         phase: "pipeline-total".to_string(),
         elapsed_ms: total_started.elapsed().as_millis(),

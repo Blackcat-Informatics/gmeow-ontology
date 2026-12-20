@@ -342,7 +342,7 @@ fn compile_mappings_with_sources(
             root,
             &registry,
             &pins,
-            targets,
+            &targets,
             &aligned.native_kernel_evidence,
         )?;
         for pin in &pins {
@@ -551,7 +551,7 @@ fn compile_mappings_with_sources(
     for (filename, rq) in standpoint {
         artifacts.insert(
             format!("{QUERIES_DIR}/{filename}"),
-            normalize_mapping_source_banner(rq).into_bytes(),
+            normalize_mapping_source_banner(&rq).into_bytes(),
         );
     }
 
@@ -560,7 +560,7 @@ fn compile_mappings_with_sources(
     // surface from the canonical ClaimToken layer (no DSL input).
     artifacts.insert(
         format!("{QUERIES_DIR}/{CLAIM_VIEW_FILE}"),
-        normalize_mapping_source_banner(emit_claim_view(&vocab)).into_bytes(),
+        normalize_mapping_source_banner(&emit_claim_view(&vocab)).into_bytes(),
     );
 
     // Required statistics are emitted from the same source admission as the
@@ -621,7 +621,7 @@ fn compile_mappings_with_sources(
     })
 }
 
-fn normalize_mapping_source_banner(query: String) -> String {
+fn normalize_mapping_source_banner(query: &str) -> String {
     query.replace(
         LEGACY_MAPPING_SOURCE_BANNER,
         CANONICAL_MAPPING_SOURCE_BANNER,

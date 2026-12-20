@@ -128,10 +128,10 @@ fn four_laws_use_independent_edit_and_initial_state_domains() {
     for outcome in [
         state.check_get_put("nonempty-acquisition").unwrap(),
         state
-            .check_put_get("first-edit", Arc::clone(&first))
+            .check_put_get("first-edit", &Arc::clone(&first))
             .unwrap(),
         state
-            .check_put_get("second-edit", Arc::clone(&second))
+            .check_put_get("second-edit", &Arc::clone(&second))
             .unwrap(),
         state
             .check_put_put("successive-edits", first, second)
@@ -200,7 +200,7 @@ fn deleting_focus_keeps_complement_without_retaining_edit_history() {
     assert_eq!(deleted.carrier.annotation_quads().count(), 2);
     assert_eq!(
         state
-            .check_put_get("deletion", edit(SUBJECT, VIEW, None))
+            .check_put_get("deletion", &edit(SUBJECT, VIEW, None))
             .unwrap()
             .verdict,
         DischargeVerdict::ObligationDischarged
@@ -313,7 +313,7 @@ fn edited_quoted_value_keeps_its_scoped_quality_identity_in_the_complement() {
     );
     assert_eq!(
         state
-            .check_put_get("scoped-quoted-edit", edited)
+            .check_put_get("scoped-quoted-edit", &edited)
             .unwrap()
             .verdict,
         DischargeVerdict::ObligationDischarged
@@ -352,7 +352,7 @@ fn inverse_focus_updates_source_direction_and_preserves_residual() {
     );
     assert_eq!(
         state
-            .check_put_get("inverse-independent-edit", view)
+            .check_put_get("inverse-independent-edit", &view)
             .unwrap()
             .verdict,
         DischargeVerdict::ObligationDischarged

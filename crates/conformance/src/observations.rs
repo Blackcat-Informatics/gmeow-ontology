@@ -135,7 +135,7 @@ pub fn numeric_oracle(bytes: &[u8]) -> gmeow_errors::Result<NumericOutcome> {
     )
     .map_err(|error| {
         gmeow_errors::DiagLedger::new()
-            .record(error, gmeow_errors::StageId::new("native-numeric-oracle"))
+            .record(&error, gmeow_errors::StageId::new("native-numeric-oracle"))
     }))
 }
 

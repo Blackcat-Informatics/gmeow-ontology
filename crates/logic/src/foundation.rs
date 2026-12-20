@@ -212,7 +212,10 @@ impl AntiRigidityPolicy {
     /// Returns `Err` for any string outside the closed enum.
     // Named `from_str` deliberately (the PyO3 seam + the spec call it by this
     // name); the fallible `String`-error signature does not match `std::str::FromStr`.
-    #[allow(clippy::should_implement_trait)]
+    #[expect(
+        clippy::should_implement_trait,
+        reason = "the method has the shape of the std trait but a different, fallible contract"
+    )]
     pub fn from_str(value: &str) -> gmeow_errors::Result<Self> {
         match value {
             "witness-obligation" => Ok(Self::WitnessObligation),

@@ -196,7 +196,7 @@ impl Composition {
         document.into_bytes()
     }
 
-    pub(super) fn embed(&mut self, payload: String) -> Result<()> {
+    pub(super) fn embed(&mut self, payload: &str) -> Result<()> {
         let audit = self
             .rm
             .get_mut("feeder_audit")
@@ -212,7 +212,7 @@ impl Composition {
             Value::object([
                 ("_type", "DV_PARSABLE"),
                 ("formalism", "text/turtle"),
-                ("value", payload.as_str()),
+                ("value", payload),
             ]),
         );
         Ok(())

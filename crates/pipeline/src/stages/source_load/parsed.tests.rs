@@ -41,7 +41,6 @@ fn shared_inputs_keep_document_occurrences_and_import_roles() {
     };
     // These paths do not exist. Every consumer must use the admitted native
     // inputs, with no source reread, parse or corpus-producer invocation.
-    assert_eq!(sources.merged_dataset().unwrap().quads().count(), 5);
     let authored = sources.authored_dataset().unwrap();
     let imports = sources.imports_dataset().unwrap();
     assert_eq!(authored.quads().count(), 3);

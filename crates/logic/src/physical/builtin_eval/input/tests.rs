@@ -5,10 +5,22 @@
 
 use super::*;
 use crate::physical::builtin_eval::{
-    BuiltinError, BuiltinOutcome, CellResolver, NoCellResolver, emit_term, eval, eval_native,
+    BuiltinError, BuiltinOutcome, CellResolver, emit_term, eval, eval_native,
 };
 use crate::query_ir::{ArithOp, CmpOp, QBuiltin};
 use gmeow_math::{Rational, dimension::DimVector};
+
+/// A resolver that names no cells: scalar-only evaluation never reads a metric form.
+struct NoCellResolver;
+
+impl CellResolver for NoCellResolver {
+    fn gram(&self, _iri: &str) -> Option<Vec<(usize, usize, Rational)>> {
+        None
+    }
+    fn vector(&self, _iri: &str) -> Option<Vec<Rational>> {
+        None
+    }
+}
 
 fn variable(name: &str) -> QTerm {
     QTerm::Var(name.to_owned())

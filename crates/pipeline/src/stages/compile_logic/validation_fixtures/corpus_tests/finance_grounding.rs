@@ -70,7 +70,7 @@ fn finance_grounding_actual_owned_recipes_derive_interest_and_return() {
     ] {
         let evaluated = evaluate(
             &source,
-            FinanceOwner {
+            &FinanceOwner {
                 dataset: &dataset,
                 shapes: &shapes,
                 identity: &identity,
@@ -201,7 +201,7 @@ fn finance_grounding_actual_owner_refuses_bad_admission_and_computation() {
         assert!(
             evaluate(
                 &source,
-                FinanceOwner {
+                &FinanceOwner {
                     dataset: &dataset,
                     shapes: &shapes,
                     identity: &identity
@@ -237,7 +237,7 @@ fn finance_grounding_actual_owner_refuses_bad_admission_and_computation() {
         let source = purrdf::parse_dataset(input.as_bytes(), "text/turtle", None).unwrap();
         let error = evaluate(
             &source,
-            FinanceOwner {
+            &FinanceOwner {
                 dataset: &dataset,
                 shapes: &shapes,
                 identity: &identity,
@@ -309,7 +309,7 @@ fn finance_grounding_actual_holding_count_preserves_asset_and_frame() {
         let source = purrdf::parse_dataset(input.as_bytes(), "text/turtle", None).unwrap();
         let result = evaluate(
             &source,
-            FinanceOwner {
+            &FinanceOwner {
                 dataset: &dataset,
                 shapes: &shapes,
                 identity: &identity,

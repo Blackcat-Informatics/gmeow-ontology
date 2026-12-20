@@ -28,7 +28,7 @@ fn named_graph_identity_survives_merge_replay_and_every_projection() {
             )
             .with_focus("urn:focus")
             .with_graph(purrdf_core::BaseIri::parse(graph).unwrap());
-            ledger.attach(diag, StageId::new("test"));
+            ledger.attach(&diag, StageId::new("test"));
         }
         assert_eq!(ledger.len(), 2);
         let report = ledger.project_report("test").normalized();
@@ -157,7 +157,7 @@ fn graph_replay_refuses_relative_or_malformed_identity_without_normalizing() {
 fn graph_identity_cannot_be_replaced_in_a_pinned_node() {
     let mut ledger = DiagLedger::new();
     ledger.attach(
-        diag_at(
+        &diag_at(
             "test.graph.pin",
             "same.ttl",
             Grade::new(
@@ -178,7 +178,7 @@ fn graph_identity_cannot_be_replaced_in_a_pinned_node() {
 fn projection_normalization_preserves_the_primary_source_location() {
     let mut ledger = DiagLedger::new();
     ledger.attach(
-        diag_at(
+        &diag_at(
             "test.project.primary",
             "z-source.ttl",
             Grade::new(
@@ -238,7 +238,7 @@ fn merged_observations_have_one_canonical_order_on_every_projection_and_replay()
             );
             diag.inner_mut().message = message.into();
             ledger.attach(
-                diag.with_observed(crate::Slot::new(value)),
+                &diag.with_observed(crate::Slot::new(value)),
                 StageId::new("test"),
             );
         }
@@ -282,7 +282,7 @@ fn projected_finding_carries_the_grade_standpoint() {
     // would have nothing to read on a real projected finding.
     let mut ledger = DiagLedger::new();
     ledger.attach(
-        diag_at(
+        &diag_at(
             "test.project.standpoint",
             "s.ttl",
             Grade::new(
@@ -313,7 +313,7 @@ fn projection_retains_focus_and_a_distinct_logical_source_anchor() {
         .with_focus("urn:source:term");
         diag.inner_mut().source_ctx.location.logical = logical.map(str::to_owned);
         let mut ledger = DiagLedger::new();
-        ledger.attach(diag, StageId::new("test.project.focus"));
+        ledger.attach(&diag, StageId::new("test.project.focus"));
         let report = ledger.project_report("validate");
         let finding = &report.findings[0];
         assert_eq!(
@@ -365,7 +365,7 @@ fn projected_finding_carries_labels_as_related_locations() {
         },
         text: "path".to_owned(),
     });
-    ledger.attach(diag, StageId::new("s"));
+    ledger.attach(&diag, StageId::new("s"));
     let finding = &ledger.findings("validate")[0];
     assert!(
         finding
@@ -400,7 +400,7 @@ fn projected_finding_carries_antecedents_as_related_locations() {
             Standpoint::Perspectival,
         ),
     );
-    let cause_ref = ledger.attach(cause, StageId::new("s"));
+    let cause_ref = ledger.attach(&cause, StageId::new("s"));
     let effect = diag_at(
         "test.project.effect",
         "effect.ttl",
@@ -411,7 +411,7 @@ fn projected_finding_carries_antecedents_as_related_locations() {
         ),
     )
     .with_antecedents([cause_ref]);
-    ledger.attach(effect, StageId::new("s"));
+    ledger.attach(&effect, StageId::new("s"));
 
     let cause_iri = {
         // The cause node's stable finding IRI, recomputed from its identity.
@@ -459,7 +459,7 @@ fn advice_standpoint_and_help_uri_survive_the_projection() {
         text: "prefer a rigid sortal".to_owned(),
         help_uri: Some("https://ex/help#sortal".to_owned()),
     });
-    ledger.attach(diag, StageId::new("s"));
+    ledger.attach(&diag, StageId::new("s"));
     let finding = &ledger.findings("validate")[0];
     // Flat text twin preserved (existing renderers).
     assert_eq!(
@@ -505,7 +505,7 @@ fn remediation_projects_onto_the_finding() {
             replacement: "gmeow:mediates ex:r .".to_owned(),
         }),
     );
-    ledger.attach(diag, StageId::new("s"));
+    ledger.attach(&diag, StageId::new("s"));
     let finding = &ledger.findings("validate")[0];
     assert_eq!(finding.remediation.len(), 1);
     assert_eq!(
@@ -532,7 +532,7 @@ fn projected_subject_and_antecedent_object_iris_close() {
             Standpoint::Perspectival,
         ),
     );
-    let cause_ref = ledger.attach(cause, StageId::new("s"));
+    let cause_ref = ledger.attach(&cause, StageId::new("s"));
     let effect = diag_at(
         "test.project.close.effect",
         "effect.ttl",
@@ -543,7 +543,7 @@ fn projected_subject_and_antecedent_object_iris_close() {
         ),
     )
     .with_antecedents([cause_ref]);
-    ledger.attach(effect, StageId::new("s"));
+    ledger.attach(&effect, StageId::new("s"));
 
     let findings = ledger.findings("validate");
     let cause_finding = findings

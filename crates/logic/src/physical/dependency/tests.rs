@@ -29,8 +29,6 @@ fn positive_recursion_and_completed_reads_have_distinct_boundaries() {
     };
     let forward = plan(false);
     let reverse = plan(true);
-    assert_eq!(forward.component("urn:a"), forward.component("urn:b"));
-    assert_ne!(forward.component("urn:c"), forward.component("urn:d"));
     for (predicate, stratum) in [
         ("urn:a", 0),
         ("urn:b", 0),
@@ -41,7 +39,6 @@ fn positive_recursion_and_completed_reads_have_distinct_boundaries() {
     ] {
         assert_eq!(forward.stratum(predicate), Some(stratum));
         assert_eq!(reverse.stratum(predicate), Some(stratum));
-        assert_eq!(forward.component(predicate), reverse.component(predicate));
     }
     assert_eq!(forward.stratum("urn:unregistered"), None);
 }

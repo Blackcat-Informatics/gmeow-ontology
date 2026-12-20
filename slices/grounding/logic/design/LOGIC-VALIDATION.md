@@ -347,21 +347,22 @@ both selectors and polarity. Regex syntax and execution are unchanged.
 
 ## Positive existential integrity joins
 
-Only a law whose integrity carries `termSameComponent` selects this native
-joined-support profile. Its consequent may require a positive existential
-conjunction whose only free variable is the law's focus. The conjunction reads
+A law whose consequent requires a positive existential conjunction selects this
+native joined-support profile. The conjunction is correlated with the enclosing
+law through one or two of its free variables, each bound outside the
+existential by a positive stored relation of the law. The conjunction reads
 existing binary source relations and may test already-bound operands with
 `termSameComponent`. It neither creates a domain witness nor binds an output
 through a component accessor. An existential ending in one atom retains the
-existing lowering. Nonidentity laws retain their prior native lowering residue
-and their existing SPARQL-supported source fragment; they are not subjected to
-this profile's extra projection admission.
+existing lowering. Only a law whose integrity carries `termSameComponent` is
+subjected to this profile's extra projection admission; other laws keep their
+existing SPARQL-supported source fragment.
 
-The joined profile requires the focus to be bound by a positive stored relation
-inside the witness pattern. Every variable operand of a component comparison
-must also have a positive stored binding there. The only permitted correlation
-with the enclosing law is the focus itself. Wider correlation is refused with
-`existential-support-requires-focus-only-correlation`. Existential binder names
+The joined profile requires every correlate to be bound by a positive stored
+relation inside the witness pattern as well. Every variable operand of a
+component comparison must also have a positive stored binding there. A third
+correlate is refused with
+`existential-support-requires-at-most-two-correlates`. Existential binder names
 must be fresh throughout the selected law: every existential, including an
 enclosing guard, is checked against all source names outside its own subtree,
 including enclosing and sibling binders and variable occurrences. Reused or
@@ -377,7 +378,8 @@ marker or other unsupported intrinsic therefore cannot become a stored binary
 join. These refusals are explicit lowering residue, never weaker success.
 
 The native lowering creates a private positive support rule for the admitted
-join. Its head records satisfaction for the original focus and source law;
+join. Its head records satisfaction for the correlate and source law, or for
+the ordered pair of correlates when there are two;
 it does not mint an RDF witness. The final violation rule probes absence of
 that satisfaction row using the existing stratified negation machinery. The
 private predicate identity is derived from the framed source law IRI, formula

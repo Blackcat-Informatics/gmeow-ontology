@@ -61,13 +61,56 @@ impl ScratchRepo {
             "commit-generated-test@example.invalid",
         ]);
         repo.git(&["config", "user.name", "commit-generated-test"]);
-        repo.git(&["config", "commit.gpgsign", "false"]);
+        // Stage's signature guard verifies every commit, and it has no opt-out, so the
+        // scratch repository signs with a throwaway key that exists only in its root.
+        let key = repo.dir.join("signing-key");
+        let keygen = Command::new("ssh-keygen")
+            .args([
+                "-q",
+                "-t",
+                "ed25519",
+                "-N",
+                "",
+                "-C",
+                "commit-generated-test",
+                "-f",
+            ])
+            .arg(&key)
+            .env_remove("SSH_AUTH_SOCK")
+            .output()
+            .expect("ssh-keygen is part of this repository's toolchain");
+        assert!(
+            keygen.status.success(),
+            "ssh-keygen failed: {}",
+            String::from_utf8_lossy(&keygen.stderr)
+        );
+        let public = fs::read_to_string(repo.dir.join("signing-key.pub"))
+            .expect("ssh-keygen wrote the public key");
+        let allowed = repo.dir.join("allowed-signers");
+        fs::write(
+            &allowed,
+            format!("commit-generated-test@example.invalid {public}"),
+        )
+        .expect("write the allowed-signers file");
+        repo.git(&["config", "gpg.format", "ssh"]);
+        repo.git(&[
+            "config",
+            "user.signingkey",
+            key.to_str().expect("utf-8 temp path"),
+        ]);
+        repo.git(&[
+            "config",
+            "gpg.ssh.allowedSignersFile",
+            allowed.to_str().expect("utf-8 temp path"),
+        ]);
+        repo.git(&["config", "commit.gpgsign", "true"]);
         repo
     }
 
     fn git(&self, args: &[&str]) -> Output {
         let out = Command::new("git")
             .args(args)
+            .env_remove("SSH_AUTH_SOCK")
             .current_dir(&self.dir)
             .output()
             .expect("git is part of this repository's toolchain");
@@ -146,7 +189,7 @@ impl ScratchRepo {
 fn run_script(dir: &Path, vars: &[(&str, &str)]) -> Output {
     let mut cmd = Command::new(script_path());
     cmd.current_dir(dir);
-    for key in ["GMEOW_DEV", "MESSAGE"] {
+    for key in ["GMEOW_DEV", "MESSAGE", "SSH_AUTH_SOCK"] {
         cmd.env_remove(key);
     }
     for (key, value) in vars {

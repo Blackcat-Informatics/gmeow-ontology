@@ -115,11 +115,11 @@ pub fn import_selected(
     let replay = GtsSelectedImportReplay::new(
         &mut frames,
         [
-            open().map_err(scratch_failure)?,
-            open().map_err(scratch_failure)?,
-            open().map_err(scratch_failure)?,
+            open().map_err(|error| scratch_failure(&error))?,
+            open().map_err(|error| scratch_failure(&error))?,
+            open().map_err(|error| scratch_failure(&error))?,
         ],
-        open().map_err(scratch_failure)?,
+        open().map_err(|error| scratch_failure(&error))?,
     );
     purrdf::import_gts_events_with_blobs_and_replay(
         bytes,
@@ -137,7 +137,7 @@ pub fn import_selected(
     })
 }
 
-fn scratch_failure(error: io::Error) -> RdfDiagnostic {
+fn scratch_failure(error: &io::Error) -> RdfDiagnostic {
     RdfDiagnostic::error(
         "gmeow-gts-profile-scratch-open",
         format!("the host could not open replay scratch: {error}"),

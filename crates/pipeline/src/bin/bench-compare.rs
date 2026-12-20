@@ -55,7 +55,7 @@ fn main() -> ExitCode {
             }
             Err(error) => {
                 reporter.report(&report_diag(
-                    error.with_context("bench-compare --emit-baseline"),
+                    &error.with_context("bench-compare --emit-baseline"),
                     TOOL,
                 ));
                 ExitCode::FAILURE
@@ -66,7 +66,7 @@ fn main() -> ExitCode {
             Ok(baseline) => baseline,
             Err(error) => {
                 reporter.report(&report_diag(
-                    gmeow_errors::Diag::from(error).with_context(format!(
+                    &gmeow_errors::Diag::from(error).with_context(format!(
                         "read required timing baseline {}",
                         bench::BASELINE_PATH,
                     )),
@@ -82,7 +82,7 @@ fn main() -> ExitCode {
             }
             Err(error) => {
                 reporter.report(&report_diag(
-                    error.with_context("bench-compare timing comparison"),
+                    &error.with_context("bench-compare timing comparison"),
                     TOOL,
                 ));
                 ExitCode::FAILURE

@@ -855,12 +855,12 @@ fn builtin_resource_handlers(segments: SegmentSet) -> Vec<(&'static str, Resourc
         core_resource!(
             segments,
             "gmeow://ontology/llms.txt",
-            |s: &McpServer, requested: &[String]| { Ok(s.view.llms_txt_text(requested.to_vec())) }
+            |s: &McpServer, requested: &[String]| { Ok(s.view.llms_txt_text(requested)) }
         ),
         core_resource!(
             segments,
             "gmeow://ontology/llms-full.txt",
-            |s: &McpServer, requested: &[String]| { s.view.llms_full_text(requested.to_vec()) }
+            |s: &McpServer, requested: &[String]| { s.view.llms_full_text(requested) }
         ),
         core_resource!(
             segments,
@@ -872,7 +872,7 @@ fn builtin_resource_handlers(segments: SegmentSet) -> Vec<(&'static str, Resourc
         core_resource!(
             segments,
             "gmeow://ontology/okf-index",
-            |s: &McpServer, requested: &[String]| { Ok(s.view.okf_index_json(requested.to_vec())) }
+            |s: &McpServer, requested: &[String]| { Ok(s.view.okf_index_json(requested)) }
         ),
         // The SAME `McpView::action_policy` the transaction executor reads and the
         // `action_policy` tool returns — one projection, three readers, no restatement.
@@ -901,7 +901,7 @@ impl McpServer {
 
     pub fn call_tool_result(&self, name: &str, args: &Value) -> Value {
         if let Some(err) = args.get("__parse_error").and_then(Value::as_str) {
-            return tool_text(json!({"ok": false, "error": err}).to_string(), true);
+            return tool_text(&json!({"ok": false, "error": err}).to_string(), true);
         }
         // TOTAL dispatch: the assembled surface is the ONLY router. A name it does
         // not carry raises `mcp.unknown-tool` naming that name — there is no
@@ -909,7 +909,7 @@ impl McpServer {
         // the same fact for builtin and host-registered tools alike.
         let result = self.surface.dispatch_tool(self, name, args);
         match result {
-            Ok(text) => tool_text(text, false),
+            Ok(text) => tool_text(&text, false),
             // A DEFERRAL is not a failure and must not read like one. It keeps
             // `isError: true` (the call produced no answer, so a client that only checks
             // that flag is still correct) but the payload carries the STRUCTURED routing
@@ -919,7 +919,7 @@ impl McpServer {
             // the full engine's bytes are unchanged.
             Err(err) => match err.downcast_ref::<crate::error::SegmentNotLoaded>() {
                 Some(deferred) => tool_text(
-                    json!({
+                    &json!({
                         "ok": false,
                         "error": err.to_string(),
                         "code": crate::error::SegmentNotLoaded::CODE,
@@ -934,7 +934,7 @@ impl McpServer {
                     true,
                 ),
                 None => tool_text(
-                    json!({"ok": false, "error": err.to_string()}).to_string(),
+                    &json!({"ok": false, "error": err.to_string()}).to_string(),
                     true,
                 ),
             },
@@ -967,7 +967,7 @@ impl McpServer {
         };
         let id = parsed.get("id").cloned().unwrap_or(Value::Null);
         let Some(method) = parsed.get("method").and_then(Value::as_str) else {
-            return rpc_error(id, -32600, "missing method");
+            return rpc_error(&id, -32600, "missing method");
         };
         let params = parsed.get("params").cloned().unwrap_or_else(|| json!({}));
         let result = match method {
@@ -980,7 +980,7 @@ impl McpServer {
             "resources/list" => self.resources_result(),
             "tools/call" => {
                 let Some(name) = params.get("name").and_then(Value::as_str) else {
-                    return rpc_error(id, -32602, "tools/call requires params.name");
+                    return rpc_error(&id, -32602, "tools/call requires params.name");
                 };
                 let args = params
                     .get("arguments")
@@ -990,13 +990,13 @@ impl McpServer {
             }
             "resources/read" => {
                 let Some(uri) = params.get("uri").and_then(Value::as_str) else {
-                    return rpc_error(id, -32602, "resources/read requires params.uri");
+                    return rpc_error(&id, -32602, "resources/read requires params.uri");
                 };
                 self.read_resource_result(uri)
             }
             "shutdown" => json!({}),
             method if method.starts_with("notifications/") => return String::new(),
-            _ => return rpc_error(id, -32601, &format!("unknown method: {method}")),
+            _ => return rpc_error(&id, -32601, &format!("unknown method: {method}")),
         };
         json!({"jsonrpc": "2.0", "id": id, "result": result}).to_string()
     }
@@ -1035,19 +1035,19 @@ impl McpServer {
     fn tool_lookup_term(&self, args: &Value) -> gmeow_errors::Result<String> {
         let term = required_str(args, "term")?;
         let requested = self.requested_from_args(args)?;
-        Ok(self.view.lookup_term_json(term, requested))
+        Ok(self.view.lookup_term_json(term, &requested))
     }
 
     #[cfg(feature = "core")]
     fn tool_llms_txt(&self, args: &Value) -> gmeow_errors::Result<String> {
         let requested = self.requested_from_args(args)?;
-        Ok(self.view.llms_txt_text(requested))
+        Ok(self.view.llms_txt_text(&requested))
     }
 
     #[cfg(feature = "core")]
     fn tool_llms_full(&self, args: &Value) -> gmeow_errors::Result<String> {
         let requested = self.requested_from_args(args)?;
-        self.view.llms_full_text(requested)
+        self.view.llms_full_text(&requested)
     }
 
     #[cfg(feature = "core")]
@@ -1056,13 +1056,13 @@ impl McpServer {
         let detail = parse_card_detail(optional_str(args, "detail"))?;
         let format = CardFormat::parse(optional_str(args, "format"))?;
         let requested = self.requested_from_args(args)?;
-        self.view.doc_card(term, detail, format, requested)
+        self.view.doc_card(term, detail, format, &requested)
     }
 
     #[cfg(feature = "core")]
     fn tool_okf_index(&self, args: &Value) -> gmeow_errors::Result<String> {
         let requested = self.requested_from_args(args)?;
-        Ok(self.view.okf_index_json(requested))
+        Ok(self.view.okf_index_json(&requested))
     }
 
     /// `counter_examples`: the conformance fixtures documenting a term, split into
@@ -1126,7 +1126,7 @@ impl McpServer {
     #[cfg(feature = "core")]
     fn resolve_term_or_err(&self, term: &str, args: &Value) -> gmeow_errors::Result<String> {
         let requested = self.requested_from_args(args)?;
-        match self.view.resolve_term_iri(term, requested) {
+        match self.view.resolve_term_iri(term, &requested) {
             ConsumerResolution::Resolved(iri) => Ok(iri),
             ConsumerResolution::Ambiguous { candidates } => {
                 Err(ambiguous_term_err(term, &candidates))
@@ -2352,7 +2352,7 @@ impl McpServer {
             let withdrawal_segment = build_nt_segment(&existing, &medium, &nt_body)?;
             // The audit continues the BODY, so it is authored against the bytes the body
             // leaves behind — not against the pre-commit library, which the body already moved past.
-            let mut body_image = existing.clone();
+            let mut body_image = existing;
             body_image.extend_from_slice(&withdrawal_segment);
             let call_id = format!(
                 "urn:gmeow:conjecture-call:{}",

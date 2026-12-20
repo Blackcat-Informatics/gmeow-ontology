@@ -25,12 +25,12 @@ fn native_correspondence_outcome_preserves_null_and_complete_refusals() {
     assert_eq!(to_vec(&success), br#"{"Ok":null}"#);
     let mut ledger = gmeow_errors::DiagLedger::new();
     let premise = ledger.attach(
-        gmeow_errors::Diag::from(std::io::Error::other("authored inverse premise"))
+        &gmeow_errors::Diag::from(std::io::Error::other("authored inverse premise"))
             .with_focus("urn:correspondence:premise"),
         gmeow_errors::StageId::new("correspondence-input"),
     );
     let refusal = ledger.record(
-        gmeow_errors::Diag::from(std::io::Error::other("inverse differs"))
+        &gmeow_errors::Diag::from(std::io::Error::other("inverse differs"))
             .with_focus("urn:correspondence:inverse")
             .with_antecedents([premise]),
         gmeow_errors::StageId::new("correspondence-inverse"),

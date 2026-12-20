@@ -601,8 +601,8 @@ impl Bridge for ConlluBridge {
             false,
             PreservationKind::Exact,
             "n/a".to_owned(),
-            Vec::new(),
-            Vec::new(),
+            &Vec::new(),
+            &Vec::new(),
         )];
 
         Ok(Lifted {
@@ -824,8 +824,8 @@ fn emit_composed_form(
             false,
             kind,
             "n/a".to_owned(),
-            Vec::new(),
-            residue.notes.clone(),
+            &Vec::new(),
+            &residue.notes.clone(),
         )],
         loss,
         leg_pair,

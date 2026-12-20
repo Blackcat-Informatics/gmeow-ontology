@@ -21,6 +21,7 @@ mod dev_build;
 mod dev_conformance;
 mod dev_docs_measure;
 mod dev_docs_package;
+mod dev_docs_seal;
 mod dev_feedback;
 mod dev_gates;
 mod dev_i18n;
@@ -32,6 +33,7 @@ mod dev_medium_sweep;
 mod dev_moded_builtins;
 mod dev_native_receipt_vectors;
 mod dev_pipeline_reads;
+mod dev_pipeline_run_grade;
 mod dev_pipeline_scope;
 mod dev_producer;
 mod dev_project;
@@ -232,6 +234,15 @@ pub struct ConsoleAssembleArgs {
     out: PathBuf,
 }
 
+/// Arguments for [`Commands::DocsSeal`].
+#[derive(Debug, clap::Args)]
+#[group(id = "DocsSeal")]
+pub struct DocsSealArgs {
+    /// Verify the on-disk manifest against the finished trees instead of writing it.
+    #[arg(long = "check")]
+    check: bool,
+}
+
 /// Arguments for [`Commands::DocsPackage`].
 #[derive(Debug, clap::Args)]
 #[group(id = "DocsPackage")]
@@ -299,6 +310,10 @@ pub struct MediumSweepArgs {
     /// Scheduler width for the measured pipeline run. Defaults to every CPU.
     #[arg(short = 'j', long = "jobs")]
     jobs: Option<usize>,
+    /// How many dictionary-grid cells train and measure at once. Each holds a copy
+    /// of its training corpus, so this bounds the grid's memory.
+    #[arg(long = "grid-width", default_value_t = gmeow_pipeline::medium::sweep::SweepConfig::DEFAULT_GRID_WIDTH)]
+    grid_width: std::num::NonZeroUsize,
 }
 
 /// Arguments for [`Commands::PipelineReads`].
@@ -311,6 +326,18 @@ pub struct PipelineReadsArgs {
     /// Scheduler width for the recorded pipeline run. Defaults to every CPU.
     #[arg(short = 'j', long = "jobs")]
     jobs: Option<usize>,
+}
+
+/// Arguments for [`Commands::PipelineRunGrade`].
+#[derive(Debug, clap::Args)]
+#[group(id = "PipelineRunGrade")]
+pub struct PipelineRunGradeArgs {
+    /// The projection set of the synchronization whose run record is graded.
+    #[arg(long = "outputs", value_enum, default_value_t = SyncOutput::Generated)]
+    outputs: SyncOutput,
+    /// The build profile of the synchronization whose run record is graded.
+    #[arg(long = "profile", value_enum, default_value_t = SyncProfile::Ordinary)]
+    profile: SyncProfile,
 }
 
 /// Arguments for [`Commands::MediumSeed`].
@@ -879,10 +906,12 @@ pub enum Commands {
     /// Project the flat consumer tree back out of gmeow.gts.
     Fanout(FanoutArgs),
     /// Measure real, deterministic per-format documentation byte sizes and the
-    /// three external-distribution design totals.
+    /// three external-distribution design totals. The print format is the compiled
+    /// PDF under `dist/gmeow-docs/pdf`, refused unless compiled from the current inputs.
     #[command(name = "docs-measure")]
     DocsMeasure,
-    /// Verify two independent documentation productions and their size accounting.
+    /// Verify two independent in-memory documentation productions and their size
+    /// accounting; the print PDF is read from `dist/` and checked against the source.
     DocsMeasureVerify,
     /// Assemble the standalone `<gmeow-console>` tree (shell + shared engine assets)
     /// into a directory, off the same bundle-backed exec the site render uses.
@@ -893,6 +922,10 @@ pub enum Commands {
     /// alongside a `.blake3` sidecar for the DCAT release manifest.
     #[command(name = "docs-package")]
     DocsPackage(DocsPackageArgs),
+    /// Content-address the materialized `dist/gmeow-docs/` trees (including the
+    /// compiled `gmeow.pdf`) and write the DCAT release manifest over them.
+    #[command(name = "docs-seal")]
+    DocsSeal(DocsSealArgs),
     /// Fold evidence into a signed GTS output with its mandatory ingestion companion.
     #[command(name = "release-bundle")]
     ReleaseBundle(ReleaseBundleArgs),
@@ -910,6 +943,12 @@ pub enum Commands {
     /// `--out`.
     #[command(name = "pipeline-reads")]
     PipelineReads(PipelineReadsArgs),
+    /// Grade the reads the last pipeline run recorded against the pipeline slice's
+    /// recorded-read constraints. Reads the published run record, the synchronization
+    /// manifest and the authored description; it never runs the pipeline, and it refuses a
+    /// record that is absent, stale or incomplete.
+    #[command(name = "pipeline-run-grade")]
+    PipelineRunGrade(PipelineRunGradeArgs),
     /// Compare the authored output-scope query with every executable build profile.
     PipelineScopeCheck,
     /// Write a declaration-only bootstrap table with zero measured evidence.
@@ -1336,6 +1375,7 @@ pub fn run() -> i32 {
             dev_project::console_assemble(&out)
         }
         Commands::DocsPackage(DocsPackageArgs { out }) => dev_docs_package::docs_package(&out),
+        Commands::DocsSeal(DocsSealArgs { check }) => dev_docs_seal::docs_seal(check),
         Commands::ReleaseBundle(ReleaseBundleArgs {
             out,
             sign_key,
@@ -1361,10 +1401,17 @@ pub fn run() -> i32 {
         Commands::MediumGate(MediumGateArgs { gts, registry }) => {
             dev_validate::medium_gate(&gts, &registry)
         }
-        Commands::MediumSweep(MediumSweepArgs { out, jobs }) => dev_medium_sweep::run(&out, jobs),
+        Commands::MediumSweep(MediumSweepArgs {
+            out,
+            jobs,
+            grid_width,
+        }) => dev_medium_sweep::run(&out, jobs, grid_width),
         Commands::MediumSeed(MediumSeedArgs { out }) => dev_medium_sweep::seed(&out),
         Commands::PipelineReads(PipelineReadsArgs { out, jobs }) => {
             dev_pipeline_reads::run(&out, jobs)
+        }
+        Commands::PipelineRunGrade(PipelineRunGradeArgs { outputs, profile }) => {
+            dev_pipeline_run_grade::run(outputs, profile)
         }
         Commands::PipelineScopeCheck => dev_pipeline_scope::run(),
         Commands::TermReleaseAuthority(TermReleaseAuthorityArgs { bootstrap }) => {
@@ -1395,7 +1442,7 @@ pub fn run() -> i32 {
             diagnostics_category,
             timings: _,
         }) => dev_feedback::feedback(
-            diagnostics_console.and_then(parse_console),
+            diagnostics_console.as_deref().and_then(parse_console),
             diagnostics_artifacts.as_deref(),
             diagnostics_dir.as_deref(),
             diagnostics_stem.as_deref(),
@@ -1412,7 +1459,7 @@ pub fn run() -> i32 {
         }) => dev_feedback::external_tool(
             &command,
             &name,
-            diagnostics_console.and_then(parse_console),
+            diagnostics_console.as_deref().and_then(parse_console),
             diagnostics_artifacts.as_deref(),
             diagnostics_dir.as_deref(),
             diagnostics_stem.as_deref(),
@@ -1609,7 +1656,7 @@ pub fn run() -> i32 {
             all,
             format.as_deref(),
             min_tier.as_deref(),
-            diagnostics_console.and_then(parse_console),
+            diagnostics_console.as_deref().and_then(parse_console),
             diagnostics_artifacts.as_deref(),
             diagnostics_dir.as_deref(),
             diagnostics_stem.as_deref(),
@@ -1688,7 +1735,7 @@ pub fn run() -> i32 {
 }
 
 /// Parse a `--diagnostics-console` spelling into a [`ConsoleMode`].
-fn parse_console(value: String) -> Option<ConsoleMode> {
+fn parse_console(value: &str) -> Option<ConsoleMode> {
     match value.trim().to_ascii_lowercase().as_str() {
         "auto" => Some(ConsoleMode::Auto),
         "pretty" => Some(ConsoleMode::Pretty),

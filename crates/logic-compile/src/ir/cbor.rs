@@ -19,7 +19,7 @@ impl CorrespondenceRelation {
     ///
     /// # Errors
     /// Returns the sink's original failure.
-    pub(crate) fn write_cbor<W: Write + ?Sized>(&self, out: &mut W) -> io::Result<()> {
+    pub(crate) fn write_cbor<W: Write + ?Sized>(self, out: &mut W) -> io::Result<()> {
         head::write_text(
             out,
             match self {
@@ -39,7 +39,7 @@ impl MorphismClass {
     ///
     /// # Errors
     /// Returns the sink's original failure.
-    pub(crate) fn write_cbor<W: Write + ?Sized>(&self, out: &mut W) -> io::Result<()> {
+    pub(crate) fn write_cbor<W: Write + ?Sized>(self, out: &mut W) -> io::Result<()> {
         head::write_text(
             out,
             match self {
@@ -60,7 +60,7 @@ impl MorphismKind {
     ///
     /// # Errors
     /// Returns the sink's original failure.
-    pub(crate) fn write_cbor<W: Write + ?Sized>(&self, out: &mut W) -> io::Result<()> {
+    pub(crate) fn write_cbor<W: Write + ?Sized>(self, out: &mut W) -> io::Result<()> {
         head::write_text(
             out,
             match self {
@@ -76,7 +76,7 @@ impl Determinacy {
     ///
     /// # Errors
     /// Returns the sink's original failure.
-    pub(crate) fn write_cbor<W: Write + ?Sized>(&self, out: &mut W) -> io::Result<()> {
+    pub(crate) fn write_cbor<W: Write + ?Sized>(self, out: &mut W) -> io::Result<()> {
         head::write_text(
             out,
             match self {
@@ -92,7 +92,7 @@ impl CorrespondenceLaw {
     ///
     /// # Errors
     /// Returns the sink's original failure.
-    pub(crate) fn write_cbor<W: Write + ?Sized>(&self, out: &mut W) -> io::Result<()> {
+    pub(crate) fn write_cbor<W: Write + ?Sized>(self, out: &mut W) -> io::Result<()> {
         head::write_text(
             out,
             match self {
@@ -110,7 +110,7 @@ impl DischargeVerdict {
     ///
     /// # Errors
     /// Returns the sink's original failure.
-    pub(crate) fn write_cbor<W: Write + ?Sized>(&self, out: &mut W) -> io::Result<()> {
+    pub(crate) fn write_cbor<W: Write + ?Sized>(self, out: &mut W) -> io::Result<()> {
         head::write_text(
             out,
             match self {
@@ -127,7 +127,7 @@ impl DischargeCondition {
     ///
     /// # Errors
     /// Returns the sink's original failure.
-    pub(crate) fn write_cbor<W: Write + ?Sized>(&self, out: &mut W) -> io::Result<()> {
+    pub(crate) fn write_cbor<W: Write + ?Sized>(self, out: &mut W) -> io::Result<()> {
         head::write_text(
             out,
             match self {
@@ -167,7 +167,7 @@ impl LawClaimIr {
     ///
     /// # Errors
     /// Returns the sink's original failure without reporting partial success.
-    pub(crate) fn write_cbor<W: Write + ?Sized>(&self, out: &mut W) -> io::Result<()> {
+    pub(crate) fn write_cbor<W: Write + ?Sized>(self, out: &mut W) -> io::Result<()> {
         head::write_head(out, head::MAP, 3)?;
         head::write_text(out, "law")?;
         self.law.write_cbor(out)?;

@@ -561,7 +561,7 @@ impl RepeatForwardSession {
             for fact in edb {
                 relation.insert(&fact.predicate, &fact.subject, &fact.object);
             }
-            let budgeted = match crate::physical::evaluate(relation, executable.as_ref(), None)? {
+            let budgeted = match crate::physical::evaluate(&relation, executable.as_ref(), None)? {
                 crate::physical::NativeOutcome::Decided(budgeted) => budgeted,
                 crate::physical::NativeOutcome::Unsupported(kind) => {
                     return Err(cost_err(format!(
@@ -979,7 +979,7 @@ impl IncrementalGroundingCostSession {
         for fact in facts {
             self.edb.insert(fact.key(), fact);
         }
-        Ok(incremental_grounding_run(&self.inner, shot))
+        Ok(incremental_grounding_run(&self.inner, &shot))
     }
 
     /// Apply an unbounded retract-only EDB shot.
@@ -997,7 +997,7 @@ impl IncrementalGroundingCostSession {
         for fact in facts {
             self.edb.remove(&fact.key());
         }
-        Ok(incremental_grounding_run(&self.inner, shot))
+        Ok(incremental_grounding_run(&self.inner, &shot))
     }
 
     /// Rebuild the current EDB's ground program and WFS result from scratch.
@@ -1024,13 +1024,13 @@ impl IncrementalGroundingCostSession {
 
 fn incremental_grounding_run(
     session: &crate::wellfounded::IncrementalWellFoundedSession,
-    shot: crate::wellfounded::IncrementalWellFoundedShot,
+    shot: &crate::wellfounded::IncrementalWellFoundedShot,
 ) -> NativeIncrementalGroundingRun {
     NativeIncrementalGroundingRun {
         rows_fingerprint: derived_fact_rows_hash(&shot.rows),
         row_count: shot.rows.len() as u64,
         edb_changes: shot.grounding.edb_changes.len(),
-        ground_rule_changes: shot.grounding.rule_changes.len(),
+        ground_rule_changes: shot.grounding.rule_changes,
         universe_changes: shot.grounding.universe_changes,
         joined_rows: shot.grounding.joined_rows,
         universe_joined_rows: shot.grounding.universe_joined_rows,
@@ -1054,9 +1054,7 @@ impl IncrementalForwardSession {
     /// a different, non-exact algebra the maintainer does not compute. Per no-optionality,
     /// silently substituting exact proof-height for a declared-approximate algebra is
     /// forbidden, so such a contract is REFUSED here (the façade routes it to a full
-    /// rebuild) rather than served with a mismatched annotation. The bound contract's
-    /// canonical key is folded into the physical session identity so a cached session under
-    /// a different annotation framing can never be reused across contracts.
+    /// rebuild) rather than served with a mismatched annotation.
     ///
     /// # Errors
     ///
@@ -1071,7 +1069,7 @@ impl IncrementalForwardSession {
     ) -> gmeow_errors::Result<Self> {
         let (world, facts) = Self::prepare_input(edb, annotation)?;
         let eval_rules = crate::lower::lower_eval_rules(program)?;
-        Self::prepare_facts(world, facts, &eval_rules, annotation)
+        Self::prepare_facts(world, facts, &eval_rules)
     }
 
     /// Borrow the exact native rules already admitted by a selected preparation.
@@ -1081,7 +1079,7 @@ impl IncrementalForwardSession {
         annotation: &crate::annotation::AnnotationContract,
     ) -> gmeow_errors::Result<Self> {
         let (world, facts) = Self::prepare_input(edb, annotation)?;
-        Self::prepare_facts(world, facts, eval_rules, annotation)
+        Self::prepare_facts(world, facts, eval_rules)
     }
 
     fn prepare_input(
@@ -1103,16 +1101,10 @@ impl IncrementalForwardSession {
         world: String,
         facts: Vec<crate::rule_ir::Fact>,
         eval_rules: &[crate::rule_ir::EvalRule],
-        annotation: &crate::annotation::AnnotationContract,
     ) -> gmeow_errors::Result<Self> {
         let strata = crate::certify::predicate_strata(eval_rules);
         let edb_keys = facts.iter().map(crate::rule_ir::Fact::key).collect();
-        let contract_hash = format!(
-            "gmeow-native-incremental-forward-v1:{}\0annotation={}",
-            purrdf_hash::hex::encode(purrdf_hash::blake3::hash(world.as_bytes()).as_bytes()),
-            annotation.canonical_key()
-        );
-        let inner = crate::physical::IncrementalSession::new(contract_hash, facts, eval_rules)?;
+        let inner = crate::physical::IncrementalSession::new(facts, eval_rules)?;
         Ok(Self {
             world,
             inner,

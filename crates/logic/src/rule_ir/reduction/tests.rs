@@ -295,7 +295,7 @@ fn annotations_use_complete_group_support_and_incremental_circuits_do_not_erase_
         &input,
         MaterializationLimits::default(),
         Some(SemanticProfileId::StratifiedNaf),
-        AnnotationRequest::new(
+        &AnnotationRequest::new(
             &crate::provenance::ZWeightSemiring,
             &contract,
             |_: crate::annotation::AnnotationFactRef<'_>| Some(2),
@@ -560,7 +560,7 @@ fn reduction_and_existential_heads_share_completion_and_explicit_annotation_clas
         &input,
         MaterializationLimits::default(),
         Some(SemanticProfileId::StratifiedNaf),
-        AnnotationRequest::new(
+        &AnnotationRequest::new(
             &crate::provenance::ZWeightSemiring,
             &contract,
             |_: crate::annotation::AnnotationFactRef<'_>| Some(2),

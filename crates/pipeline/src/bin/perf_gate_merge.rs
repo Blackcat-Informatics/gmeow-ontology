@@ -127,7 +127,7 @@ const TOOL: &str = "perf-gate-merge";
 /// caller's return value — the substrate replacement for a bare error stderr
 /// write at a site that already carries its own exit path.
 fn emit_error(reporter: &dyn Reporter, code: &str, message: impl Into<String>) {
-    reporter.report(&report_diag(Diag::modeling_error(code, message), TOOL));
+    reporter.report(&report_diag(&Diag::modeling_error(code, message), TOOL));
 }
 
 fn main() {

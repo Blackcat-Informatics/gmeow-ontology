@@ -251,7 +251,7 @@ fn reconcile(claims: &[Claim]) -> Vec<(String, &'static str, String)> {
     }
     let mut out = Vec::new();
     for ((comp, dim), values) in groups {
-        let mut distinct: Vec<String> = values.clone();
+        let mut distinct: Vec<String> = values;
         distinct.sort();
         distinct.dedup();
         // Present sites agree ⇒ one reconciled value. Disagreement leaves NO

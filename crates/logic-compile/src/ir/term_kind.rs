@@ -5,6 +5,17 @@
 
 mod json;
 
+/// The namespace of the Skolem IRIs the engine mints for blank nodes. The engine interns a
+/// blank node as an IRI under it, so a value in this namespace is a blank node's Skolem, not
+/// an authored IRI. Authored input in the namespace is refused at reasoning ingest.
+pub const SKOLEM_NAMESPACE: &str = "https://blackcatinformatics.ca/gmeow/skolem/";
+
+/// Whether `value` is a Skolem IRI standing for a blank node.
+#[must_use]
+pub fn is_skolem_iri(value: &purrdf::TermValue) -> bool {
+    matches!(value, purrdf::TermValue::Iri(iri) if iri.starts_with(SKOLEM_NAMESPACE))
+}
+
 /// The closed set of borrowed RDF components available to bound identity tests.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub enum TermComponent {
@@ -148,7 +159,8 @@ impl TermKindPredicate {
     #[must_use]
     pub fn holds(self, value: &purrdf::TermValue) -> bool {
         match self {
-            Self::Iri => value.is_iri(),
+            // A Skolem IRI is a blank node once interned, so it is not an IRI here.
+            Self::Iri => value.is_iri() && !is_skolem_iri(value),
             Self::Literal => value.is_literal(),
             Self::BlankOrIri => value.is_blank() || value.is_iri(),
             Self::FiniteNumeric => super::FiniteNumericLiteral::try_from(value.clone()).is_ok(),

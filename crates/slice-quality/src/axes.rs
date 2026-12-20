@@ -142,7 +142,10 @@ fn grounding_axis(ctx: &ScoreContext) -> AxisScore {
             ));
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio grounded as f64 / classes.len() as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = grounded as f64 / classes.len() as f64;
     AxisScore { score, findings }
 }
@@ -289,7 +292,10 @@ fn information_axis(ctx: &ScoreContext) -> AxisScore {
             ));
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio total_present as f64 / total_expected as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = if total_expected == 0 {
         0.0
     } else {
@@ -356,7 +362,10 @@ fn prose_axis(ctx: &ScoreContext) -> AxisScore {
             }
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio passed as f64 / checks as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = if checks == 0 {
         0.0
     } else {
@@ -418,7 +427,10 @@ fn provenance_honesty(ctx: &ScoreContext) -> AxisScore {
             }
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio clean as f64 / total as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = if total == 0 {
         1.0
     } else {
@@ -738,7 +750,10 @@ fn linkage_axis(ctx: &ScoreContext) -> AxisScore {
         .into_values()
         .map(|detail| advisory("slice-quality.linkage.uncalculated-correspondence", detail))
         .collect();
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio calculus.len() as f64 / denom as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = calculus.len() as f64 / denom as f64;
     AxisScore { score, findings }
 }
@@ -819,7 +834,10 @@ fn projection_axis(ctx: &ScoreContext) -> AxisScore {
             ));
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio present as f64 / expected as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = if expected == 0 {
         1.0
     } else {
@@ -883,7 +901,10 @@ fn shape_migration_axis(ctx: &ScoreContext) -> AxisScore {
             ));
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio grounded as f64 / constructs.len() as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = grounded as f64 / constructs.len() as f64;
     AxisScore { score, findings }
 }
@@ -1064,7 +1085,10 @@ fn testing_axis(ctx: &ScoreContext) -> AxisScore {
             ));
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio reached as f64 / scoreable.len() as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = reached as f64 / scoreable.len() as f64;
     AxisScore { score, findings }
 }
@@ -1105,7 +1129,10 @@ fn documentation_axis(ctx: &ScoreContext) -> AxisScore {
             "the slice ships no docs.md.".to_owned(),
         )),
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio passed as f64 / checks as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = if checks == 0 {
         0.0
     } else {
@@ -1273,7 +1300,7 @@ fn translation_axis(ctx: &ScoreContext) -> AxisScore {
                         "slice-quality.translation.read-error",
                         format!("{tag} catalog i18n/{stem}.po failed to read: {e}"),
                     )
-                    .with_position(catalog_position.clone()),
+                    .with_position(catalog_position),
                 );
                 lang_cov.push(0.0);
                 continue;
@@ -1321,7 +1348,7 @@ fn translation_axis(ctx: &ScoreContext) -> AxisScore {
                                 "slice-quality.translation.parse-error",
                                 format!("{tag} catalog i18n/{stem}.po failed to parse: {e}"),
                             )
-                            .with_position(catalog_position.clone()),
+                            .with_position(catalog_position),
                         );
                         lang_cov.push(0.0);
                         continue;
@@ -1335,7 +1362,7 @@ fn translation_axis(ctx: &ScoreContext) -> AxisScore {
                                 "slice-quality.translation.parse-error",
                                 format!("{tag} catalog i18n/{stem}.po failed to parse: {e}"),
                             )
-                            .with_position(catalog_position.clone()),
+                            .with_position(catalog_position),
                         );
                         lang_cov.push(0.0);
                         continue;
@@ -1391,7 +1418,10 @@ fn translation_axis(ctx: &ScoreContext) -> AxisScore {
             .iter()
             .filter(|pair| covered.contains(*pair))
             .count();
-        #[allow(clippy::cast_precision_loss)]
+        #[expect(
+            clippy::cast_precision_loss,
+            reason = "the ratio hits as f64 / expected as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+        )]
         let cov = hits as f64 / expected as f64;
         if cov < 1.0 {
             let seeded_note = if seeded > 0 {
@@ -1459,13 +1489,16 @@ fn translation_axis(ctx: &ScoreContext) -> AxisScore {
                             uncovered.len() - UNCOVERED_LITERAL_CAP
                         ),
                     )
-                    .with_position(catalog_position.clone()),
+                    .with_position(catalog_position),
                 );
             }
         }
         lang_cov.push(cov);
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio lang_cov.iter().sum::<f64>() / lang_cov.len() as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = lang_cov.iter().sum::<f64>() / lang_cov.len() as f64;
     AxisScore { score, findings }
 }
@@ -1556,7 +1589,10 @@ fn flagship_counterexample_depth_axis(ctx: &ScoreContext) -> AxisScore {
             ));
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio reasoner_backed as f64 / scenarios.len() as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = reasoner_backed as f64 / scenarios.len() as f64;
     AxisScore { score, findings }
 }
@@ -2039,8 +2075,11 @@ fn gmn_glyph_optimality_axis(ctx: &ScoreContext) -> AxisScore {
         }
     }
 
-    #[allow(clippy::cast_precision_loss)]
     let denominator = relevant.len() + missing_executable_targets.len();
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio complete as f64 / denominator as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = complete as f64 / denominator as f64;
     AxisScore { score, findings }
 }
@@ -2288,7 +2327,10 @@ fn advice_coverage_axis(ctx: &ScoreContext) -> AxisScore {
             ));
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio covered as f64 / total as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = covered as f64 / total as f64;
     AxisScore { score, findings }
 }
@@ -2571,7 +2613,10 @@ fn harvest_coverage_axis(ctx: &ScoreContext) -> AxisScore {
             ));
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio covered as f64 / total as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = covered as f64 / total as f64;
     AxisScore { score, findings }
 }

@@ -27,7 +27,7 @@ use crate::reason::refute::RefutationPremise;
 use crate::rule_ir::Fact;
 use purrdf::TermValue;
 
-pub use evidence::{
+pub(crate) use evidence::{
     NativeContextualAnalysisStop, NativeContextualReceipt, NativeContextualUpstreamStop,
 };
 
@@ -487,7 +487,7 @@ impl NativeContextualProgram {
         state: &mut NativeContextualExecution,
         worlds: &mut BTreeMap<&str, NativeWorldSnapshot<'_>>,
         governor: &StepGovernor,
-        stop: NativeContextualUpstreamStop,
+        stop: &NativeContextualUpstreamStop,
     ) -> gmeow_errors::Result<NativeContextualBatch> {
         use crate::result::{
             Assumption, BudgetLimit, BudgetUsage, CompletenessStatus, EvaluationStatus,
@@ -508,7 +508,7 @@ impl NativeContextualProgram {
             }
             let frame = request.frame.unvisited();
             let allowance = governor.remaining();
-            let mut provenance = Self::provenance(request, &frame, allowance, Some(&stop))?;
+            let mut provenance = Self::provenance(request, &frame, allowance, Some(stop))?;
             let inference = matches!(&stop, NativeContextualUpstreamStop::InferenceExhausted);
             let blocked = matches!(&stop, NativeContextualUpstreamStop::Blocked { .. });
             provenance.consumed_budget = BudgetUsage {

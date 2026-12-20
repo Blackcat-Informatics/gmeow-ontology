@@ -62,7 +62,7 @@ struct Pair {
 }
 
 fn main() {
-    let result = parse_args().and_then(run);
+    let result = parse_args().and_then(|args| run(&args));
     match result {
         Ok(true) => {}
         Ok(false) => std::process::exit(1),
@@ -214,7 +214,7 @@ fn parse_named_pointer(raw: &str, option: &str) -> PerfResult<(String, String)> 
     Ok((name.to_string(), pointer.to_string()))
 }
 
-fn run(args: Args) -> PerfResult<bool> {
+fn run(args: &Args) -> PerfResult<bool> {
     let mut slots: BTreeMap<(String, String, String, u64), BTreeMap<String, Sample>> =
         BTreeMap::new();
     for path in &args.samples {

@@ -62,7 +62,7 @@ fn native_transaction_reuses_supported_proofs_and_charges_only_new_heads() {
     .unwrap();
     let mut changed = session.input();
     changed
-        .assert_fact(LogicalGraph::Default, candidate.clone())
+        .assert_fact(&LogicalGraph::Default, candidate.clone())
         .unwrap();
     let scratch = crate::reason::reason_all(changed.clone(), &domains).unwrap();
     let mut retained = session.retained.clone();
@@ -99,7 +99,7 @@ fn native_transaction_reuses_supported_proofs_and_charges_only_new_heads() {
     );
     assert!(!session.input().facts[crate::reason::rl::DEFAULT_WORLD].contains(&candidate));
     let cut = session
-        .insert(LogicalGraph::Default, candidate, Some(0))
+        .insert(&LogicalGraph::Default, candidate, Some(0))
         .unwrap();
     assert_eq!(cut.consumed_steps, 0);
     assert_eq!(cut.status, crate::seam::BudgetStatus::Exhausted);
@@ -157,7 +157,7 @@ fn repeated_assertion_receipt_uses_the_selected_transaction_allowance() {
     let session = NativeReasoningSession::new(base, &domains, vec![]).unwrap();
     assert!(session.base().provenance.consumed_budget.consumed > 0);
     let transaction = session
-        .insert(LogicalGraph::Default, candidate, Some(0))
+        .insert(&LogicalGraph::Default, candidate, Some(0))
         .unwrap();
     assert_eq!(transaction.consumed_steps, 0);
     assert_eq!(transaction.result.provenance.consumed_budget.consumed, 0);
@@ -196,11 +196,11 @@ fn native_transactions_select_the_current_shortest_proof_after_source_promotion_
     for candidate in candidates {
         let mut changed = session.input();
         changed
-            .assert_fact(LogicalGraph::Default, candidate.clone())
+            .assert_fact(&LogicalGraph::Default, candidate.clone())
             .unwrap();
         let fresh = crate::reason::reason_all(changed, &domains).unwrap();
         let retained = session
-            .insert(LogicalGraph::Default, candidate.clone(), None)
+            .insert(&LogicalGraph::Default, candidate.clone(), None)
             .unwrap()
             .result;
         assert_eq!(facts(&retained), facts(&fresh));

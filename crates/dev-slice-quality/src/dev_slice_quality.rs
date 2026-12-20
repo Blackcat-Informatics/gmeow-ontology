@@ -49,7 +49,7 @@ pub enum Format {
 
 /// Wrap a slice-quality-dev error message as a typed diagnostic on the substrate.
 fn sqe(detail: String) -> gmeow_errors::Diag {
-    gmeow_errors::Diag::of_kind(gmeow_dev_support::error::SourceReadFailed { detail })
+    gmeow_errors::Diag::of_kind(gmeow_dev_support::error::SourceReadFailed::new(detail))
 }
 
 impl Format {
@@ -91,7 +91,7 @@ fn render(report: &SliceReport, format: Format) -> gmeow_errors::Result<String> 
 /// With `--all` this gates the whole sweep — it fails if ANY swept slice is below
 /// the required tier, naming every failing slice — which is more useful than a
 /// single-slice-only gate.
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 pub fn slice_quality(
     path: Option<&Path>,
     all: bool,
@@ -1024,7 +1024,7 @@ fn axis_floor_advisory_report(
                     logical: Some(witness.to_owned()),
                     ..gmeow_errors::Location::default()
                 });
-                ledger.attach(diag, stage.clone())
+                ledger.attach(&diag, stage.clone())
             })
             .collect();
         // ANCHOR = the documented term the advisory concerns (the join key two
@@ -1070,7 +1070,7 @@ fn axis_floor_advisory_report(
                 .or_default()
                 .extend(advisory.source_annotations.iter().cloned());
         }
-        ledger.attach(diag, stage.clone());
+        ledger.attach(&diag, stage.clone());
     }
     let mut report = ledger.project_report("gmeow-dev");
     for finding in &mut report.findings {
@@ -1130,7 +1130,7 @@ fn emit_accepted_transfers(transfers: &[gmeow_slice_quality::gate::AcceptedTrans
                     logical: Some(term.clone()),
                     ..gmeow_errors::Location::default()
                 });
-                ledger.attach(diag, stage.clone())
+                ledger.attach(&diag, stage.clone())
             })
             .collect();
         let anchor = format!("{}#{}", t.to, t.vocab);
@@ -1152,7 +1152,7 @@ fn emit_accepted_transfers(transfers: &[gmeow_slice_quality::gate::AcceptedTrans
             ..gmeow_errors::Location::default()
         })
         .with_antecedents(antecedents);
-        ledger.attach(diag, stage.clone());
+        ledger.attach(&diag, stage.clone());
     }
     gmeow_dev_support::dev_common::emit_report(&ledger.project_report("gmeow-dev").normalized());
 }

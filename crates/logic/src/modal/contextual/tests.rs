@@ -232,7 +232,7 @@ fn incremental_attribution_replaces_contextual_results_outside_the_changed_world
         .expect("attributed input reasons");
     let incremental = session
         .insert(
-            crate::physical::LogicalGraph::Named(purrdf::TermValue::iri("urn:example:w")),
+            &crate::physical::LogicalGraph::Named(purrdf::TermValue::iri("urn:example:w")),
             candidate,
             None,
         )
@@ -1003,7 +1003,7 @@ fn unsupported_queries_export_the_shared_source_anchored_diagnostic_ledger() {
     assert!(native.is::<crate::error::ContextualFragment>());
     assert_eq!(native.inner().failure_class, finding.failure_class);
     let mut ledger = DiagLedger::new();
-    ledger.attach(native, StageId("native-contextual-refusal".into()));
+    ledger.attach(&native, StageId("native-contextual-refusal".into()));
     let native_finding = ledger.emit_sorted()[0].to_finding("gmeow-logic.contextual");
     assert_eq!(native_finding.category, finding.category);
     assert!(native_finding.message.contains("urn:example:request"));

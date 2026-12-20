@@ -348,7 +348,7 @@ fn a_structured_argument_in_a_fact_is_refused_not_dropped() {
     );
     let mut prog = parse_query_program(&src).unwrap();
     let mut dag = gmeow_term_arena::engine::TermDag::new();
-    let node = dag.intern_leaf(purrdf::TermValue::iri("https://example.org/prob/opaque"));
+    let node = dag.intern_leaf(&purrdf::TermValue::iri("https://example.org/prob/opaque"));
     prog.rules.push(QRule {
         head: QAtom {
             pred: format!("{BASE}p"),
