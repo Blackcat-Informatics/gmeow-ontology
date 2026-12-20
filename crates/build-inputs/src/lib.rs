@@ -252,3 +252,10 @@ pub(crate) fn relative(workspace: &Path, path: &Path) -> Result<String> {
         .map(str::to_owned)
         .ok_or_else(|| fail("input path is not UTF-8"))
 }
+
+/// Whether `text` is a lowercase-or-uppercase hexadecimal digest of 64 digits, the length of
+/// a SHA-256 content address. Callers validate receipt roots and digests read from disk.
+#[must_use]
+pub fn is_hex_digest(text: &str) -> bool {
+    text.len() == 64 && text.bytes().all(|byte| byte.is_ascii_hexdigit())
+}

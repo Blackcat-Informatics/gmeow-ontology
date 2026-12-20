@@ -960,7 +960,7 @@ pub(crate) fn witnessed_receipt_root(
             "is stale: the authored inputs changed since it was written".to_owned(),
         ));
     }
-    if !is_sha256(&manifest.stage_receipt_root) {
+    if !gmeow_build_inputs::is_hex_digest(&manifest.stage_receipt_root) {
         return Err(fail("carries no stage receipt root".to_owned()));
     }
     Ok(manifest.stage_receipt_root)
@@ -1068,7 +1068,7 @@ fn manifest_is_current(
         || (mode == SyncMode::Update && !manifest.materialized)
         || (matches!(output, SyncOutput::All | SyncOutput::Docs) && !manifest.docs_rendered)
         || manifest.managed_output_root != managed_output_root(&manifest.files)
-        || !is_sha256(&manifest.stage_receipt_root)
+        || !gmeow_build_inputs::is_hex_digest(&manifest.stage_receipt_root)
     {
         return false;
     }
@@ -1122,10 +1122,6 @@ fn managed_output_root(files: &[FileWitness]) -> String {
         hasher.update(b"\x1e");
     }
     purrdf_hash::hex::encode(&hasher.finalize())
-}
-
-fn is_sha256(value: &str) -> bool {
-    value.len() == 64 && value.bytes().all(|byte| byte.is_ascii_hexdigit())
 }
 
 /// The two documentation files `docs-finish` writes after a docs sync: the compiled PDF

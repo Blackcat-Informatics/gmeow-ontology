@@ -29,6 +29,7 @@ use std::path::Path;
 
 use crate::cache::StageReceipt;
 use crate::reads::Read;
+use gmeow_build_inputs::is_hex_digest;
 
 /// The IRI base of the pipeline vocabulary.
 const GMEOW_PREFIX: &str = "gmeow";
@@ -47,12 +48,6 @@ fn invalid(message: impl Into<String>) -> gmeow_errors::Diag {
     gmeow_errors::Diag::of_kind(crate::error::InvalidDeclaration {
         message: message.into(),
     })
-}
-
-/// Whether `text` is a hexadecimal digest of 64 digits.
-#[must_use]
-pub fn is_hex_digest(text: &str) -> bool {
-    text.len() == 64 && text.bytes().all(|byte| byte.is_ascii_hexdigit())
 }
 
 /// The prefixed name of the run minted from its receipt root.
