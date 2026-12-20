@@ -375,6 +375,19 @@ fn prepare_reasoning_input_under(
             return Err(reason_err("reasoning predicate must be an IRI".to_owned()));
         };
         let source_subject = crate::reason::dataset::native(edb, quad.s);
+        // The engine Skolemizes blank nodes into the reserved namespace, so an authored IRI
+        // there would be indistinguishable from a blank node: refuse it before any write.
+        let source_object_term = crate::reason::dataset::native(edb, quad.o);
+        for authored in [&source_subject, &source_object_term] {
+            if let TermValue::Iri(iri) = authored
+                && gmeow_logic_compile::ir::is_skolem_iri(authored)
+            {
+                return Err(reason_err(format!(
+                    "authored IRI <{iri}> lies in the reserved Skolem namespace <{}>; that namespace names blank nodes and may not be authored",
+                    gmeow_logic_compile::ir::SKOLEM_NAMESPACE
+                )));
+            }
+        }
         let subject = crate::facts::skolemize(&source_subject);
         // Preserve selected source owners until class/source admission can issue
         // its precise typed boundary. The executable input checks row subjects
