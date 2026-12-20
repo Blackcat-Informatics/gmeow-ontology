@@ -3508,3 +3508,95 @@ msgstr "Un chemin generated/queries/<profil>.put.rq, engagé dans le dépôt, qu
 msgctxt "https://blackcatinformatics.ca/gmeow/withholdsGeneratedOutput|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:pipeline-build gmeow:withholdsGeneratedOutput \"generated/queries/sioc.put.rq\" ."
 msgstr "gmeow:pipeline-build gmeow:withholdsGeneratedOutput \"generated/queries/sioc.put.rq\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsProduct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receipt reads product"
+msgstr "le reçu lit le produit"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsProduct|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates the gmeow:StageReceipt of a consuming stage to the gmeow:StageReceipt of a producer stage of the SAME run whose product the consuming stage's body read. Multi-valued. The lanes it read are RDF 1.2 annotations on the triple, spelled with the predicates a gmeow:BuildDataFlow edge declares reads with (gmeow:flowReadsLane, gmeow:flowReadsHandle, gmeow:flowReadsBlobRep, gmeow:flowReadsArtifact); an edge that declares gmeow:laneIdentity only is recorded as read through that lane. A declared edge whose data lanes the stage never read has no such triple, so its absence on a receipt that records its reads is the observation that the edge was never read."
+msgstr "Relie le gmeow:StageReceipt d’une étape consommatrice au gmeow:StageReceipt d’une étape productrice de la MÊME exécution dont le corps de l’étape consommatrice a lu le produit. Multivalué. Les voies lues sont des annotations RDF 1.2 sur le triplet, écrites avec les prédicats par lesquels une arête gmeow:BuildDataFlow déclare ses lectures (gmeow:flowReadsLane, gmeow:flowReadsHandle, gmeow:flowReadsBlobRep, gmeow:flowReadsArtifact) ; une arête qui ne déclare que gmeow:laneIdentity est consignée comme lue par cette voie. Une arête déclarée dont l’étape n’a lu aucune voie de données n’a pas ce triplet : son absence sur un reçu qui consigne ses lectures est l’observation que l’arête n’a jamais été lue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsProduct|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-1-stage-reason gmeow:receiptReadsProduct gmeow:run-1-stage-compile-logic {| gmeow:flowReadsLane gmeow:laneDataset |} ."
+msgstr "gmeow:run-1-stage-reason gmeow:receiptReadsProduct gmeow:run-1-stage-compile-logic {| gmeow:flowReadsLane gmeow:laneDataset |} ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsRecorded|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receipt reads recorded"
+msgstr "lectures du reçu consignées"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsRecorded|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether the receipt records what its stage read of its producers. True when the stage body ran, or was served from a cache entry written after reads were recorded. False when the receipt carries no recorded reads, which is different from a stage that read nothing: no law grades the reads of a receipt for which this is false. Exactly one per receipt."
+msgstr "Indique si le reçu consigne ce que son étape a lu de ses producteurs. Vrai lorsque le corps de l’étape s’est exécuté ou a été servi par une entrée de cache écrite après la consignation des lectures. Faux lorsque le reçu ne porte aucune lecture consignée, ce qui diffère d’une étape qui n’a rien lu : aucune loi ne juge les lectures d’un reçu pour lequel la valeur est fausse. Exactement une par reçu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsRecorded|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-1-stage-reason gmeow:receiptReadsRecorded true ."
+msgstr "gmeow:run-1-stage-reason gmeow:receiptReadsRecorded true ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptHoldsExit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receipt holds exit"
+msgstr "le reçu détient une sortie"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptHoldsExit|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether the stage's product leaves the pipeline by a route the pipeline description does not state: it holds a committed byte artifact, or its stage is a validation gate whose verdict is its output. The exits the description does state are a named graph the stage attaches (gmeow:attachesGraph) and the sink capability (gmeow:sinkCapability). Stated only on a receipt for which gmeow:receiptReadsRecorded is true."
+msgstr "Indique si le produit de l’étape quitte le pipeline par une voie que la description du pipeline n’énonce pas : il détient un artefact d’octets validé, ou son étape est une barrière de validation dont le verdict est la sortie. Les sorties que la description énonce sont un graphe nommé que l’étape attache (gmeow:attachesGraph) et la capacité d’évier (gmeow:sinkCapability). Énoncé seulement sur un reçu pour lequel gmeow:receiptReadsRecorded est vrai."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptHoldsExit|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-1-stage-export-glossary gmeow:receiptHoldsExit true ."
+msgstr "gmeow:run-1-stage-export-glossary gmeow:receiptHoldsExit true ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runReceiptRoot|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "run receipt root"
+msgstr "racine des reçus de l’exécution"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runReceiptRoot|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The content root over the run's stage receipts in topological order: the identity of the run, from which the run individual is minted. A reader proves a recorded run current by comparing it with the receipt root the synchronization manifest of the same run records. A stable identifier string, not localizable prose; exactly one per run."
+msgstr "La racine de contenu des reçus d’étape de l’exécution dans l’ordre topologique : l’identité de l’exécution, dont l’individu d’exécution est forgé. Un lecteur prouve qu’une exécution consignée est à jour en la comparant à la racine de reçus que consigne le manifeste de synchronisation de la même exécution. Une chaîne identifiante stable, non une prose localisable ; exactement une par exécution."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runReceiptRoot|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-1 gmeow:runReceiptRoot \"9f2c…\" ."
+msgstr "gmeow:run-1 gmeow:runReceiptRoot \"9f2c…\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runCombinedDigest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "run combined digest"
+msgstr "condensat combiné de l’exécution"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runCombinedDigest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The order-independent digest folding every stage product of the run: the determinism witness of what the run produced, stamped beside gmeow:runReceiptRoot. A stable identifier string, not localizable prose; exactly one per run."
+msgstr "Le condensat indépendant de l’ordre qui agrège chaque produit d’étape de l’exécution : le témoin de déterminisme de ce que l’exécution a produit, apposé à côté de gmeow:runReceiptRoot. Une chaîne identifiante stable, non une prose localisable ; exactement une par exécution."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runCombinedDigest|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-1 gmeow:runCombinedDigest \"41ab…\" ."
+msgstr "gmeow:run-1 gmeow:runCombinedDigest \"41ab…\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnreadDataflowEdge|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unread dataflow edge"
+msgstr "arête de flux de données non lue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnreadDataflowEdge|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure of a recorded run in which a dataflow edge of the build pipeline names a producer whose product the consuming stage's body never read. The edge orders two stages and folds a product into a cache key for nothing."
+msgstr "L’échec d’une exécution consignée dans laquelle une arête de flux de données du pipeline de construction nomme un producteur dont le corps de l’étape consommatrice n’a jamais lu le produit. L’arête ordonne deux étapes et intègre un produit dans une clé de cache pour rien."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeadStageProduct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dead stage product"
+msgstr "produit d’étape mort"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeadStageProduct|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure of a recorded run in which a stage of the build pipeline built a product that no stage reads and that leaves the pipeline by no exit: no declared consumer, no attached graph, no sink capability, no committed artifact and no verdict."
+msgstr "L’échec d’une exécution consignée dans laquelle une étape du pipeline de construction a bâti un produit que nulle étape ne lit et qui quitte le pipeline par aucune sortie : ni consommateur déclaré, ni graphe attaché, ni capacité d’évier, ni artefact validé, ni verdict."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnreadDataflowEdgeConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unread dataflow edge constraint"
+msgstr "contrainte d’arête de flux de données non lue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnreadDataflowEdgeConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity law over a recorded run: for every dataflow edge of gmeow:pipeline-build from a producer to a consumer, when a run holds a receipt of the consumer that records its reads, the run holds a receipt of the producer that the consumer's receipt reads. The focus is the edge, so a finding names the unread edge."
+msgstr "Une loi d’intégrité en monde clos sur une exécution consignée : pour toute arête de flux de données de gmeow:pipeline-build d’un producteur vers un consommateur, lorsqu’une exécution détient un reçu du consommateur qui consigne ses lectures, l’exécution détient un reçu du producteur que le reçu du consommateur lit. Le focus est l’arête, de sorte qu’un constat nomme l’arête non lue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeadStageProductConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dead stage product constraint"
+msgstr "contrainte de produit d’étape mort"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeadStageProductConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity law over a recorded run: the receipt of a stage of gmeow:pipeline-build that records its reads must have a reader or an exit. A reader is a receipt of the run that reads it or a stage that gmeow:dataflowConsumes it; an exit is a graph the stage gmeow:attachesGraph, the gmeow:sinkCapability, or a committed artifact or verdict the receipt records with gmeow:receiptHoldsExit. The focus is the receipt, so a finding names the receipt of the dead product."
+msgstr "Une loi d’intégrité en monde clos sur une exécution consignée : le reçu d’une étape de gmeow:pipeline-build qui consigne ses lectures doit avoir un lecteur ou une sortie. Un lecteur est un reçu de l’exécution qui le lit ou une étape qui le consomme par gmeow:dataflowConsumes ; une sortie est un graphe que l’étape attache par gmeow:attachesGraph, la gmeow:sinkCapability, ou un artefact validé ou un verdict que le reçu consigne par gmeow:receiptHoldsExit. Le focus est le reçu, de sorte qu’un constat nomme le reçu du produit mort."

@@ -43,6 +43,7 @@ pub(crate) fn requires_admission(command: &Commands) -> bool {
         | Commands::NativeReceiptVectors
         | Commands::MediumSweep(_)
         | Commands::PipelineReads(_)
+        | Commands::PipelineRunGrade(_)
         | Commands::PipelineScopeCheck
         | Commands::MediumSeed(_)
         | Commands::TermReleaseAuthority(_)
