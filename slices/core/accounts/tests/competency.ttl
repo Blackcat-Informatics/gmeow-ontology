@@ -225,7 +225,7 @@ tests:rowLabelsInForceQuote a gmeow:ExpectedRow ;
 test:cqUnreachableCheckWithNoCompletedDirection a gmeow:CompetencyQuestion ;
     gmeow:cqDataFile "examples/atproto-identity.ttl" ;
     gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?check WHERE { ?check gmeow:observationResult gmeow:handleCheckUnreachable . FILTER NOT EXISTS { ?check gmeow:resolvedDocument ?doc } }" ;
-    gmeow:cqRationale "An unreachable check with no completed direction names no document, so it cannot be read as evidence for or against the binding." ;
+    gmeow:cqRationale "An unreachable check with no completed direction names no document, so it cannot be read as evidence for or against the binding."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeUnreachableCheckWithNoCompletedDirection ;
     gmeow:cqExpectRow test:rowUnreachableCheckWithNoCompletedDirection0 .
 
