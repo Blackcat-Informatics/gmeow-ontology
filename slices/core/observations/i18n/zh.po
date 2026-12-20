@@ -1354,8 +1354,8 @@ msgid "Use when the identifier-to-handle direction matched and the handle-to-ide
 msgstr "当标识符到句柄的方向匹配，而句柄解析到另一个标识符或无结果时使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckBackwardOnly|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid it when the handle could not be resolved at all; use the unreachable outcome."
-msgstr "当句柄完全无法解析时不要使用；请使用不可达结果。"
+msgid "Avoid it when the handle lookup did not complete, as when it timed out or was refused; use the unreachable outcome."
+msgstr "当句柄查询未完成（例如超时或被拒绝）时不要使用；请使用不可达结果。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckBackwardOnly|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Set it as the observationResult of a HandleResolution and retain the document that listed the handle."
@@ -1366,28 +1366,28 @@ msgid "resolver unreachable"
 msgstr "解析器不可达"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The resolver could not complete a direction of the check, so neither a match nor a mismatch was observed for that direction."
-msgstr "解析器无法完成核验的某个方向，因此该方向既未观察到匹配也未观察到不匹配。"
+msgid "The resolver could not complete a direction of the check, so neither a match nor a mismatch was observed."
+msgstr "解析器无法完成核验的某个方向，因此既未观察到匹配也未观察到不匹配。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:check gmeow:observationResult gmeow:handleCheckUnreachable ."
 msgstr "ex:check gmeow:observationResult gmeow:handleCheckUnreachable ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The outcome itself carries no evidence about the binding and does not end an earlier reciprocal result."
-msgstr "该结果本身不提供关于绑定的任何证据，也不会终止先前的互相确认结果。"
+msgid "This outcome carries no evidence about the binding and does not end an earlier reciprocal result."
+msgstr "该结果不提供关于绑定的任何证据，也不会终止先前的互相确认结果。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when a lookup timed out, was refused or returned no usable document."
-msgstr "当查询超时、被拒绝或未返回可用文档时使用。"
+msgid "Use when a lookup in either direction did not complete: it timed out, was refused or returned a response that could not be read."
+msgstr "当任一方向的查询未完成时使用：查询超时、被拒绝，或返回了无法读取的响应。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid it for a lookup that completed and found a different identifier or no listing."
 msgstr "当查询已完成并发现了另一个标识符或没有列出时不要使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Set it as the observationResult of a HandleResolution and retain the document of each direction that completed; omit a document only for a direction that did not."
-msgstr "将其作为 observationResult 置于 HandleResolution 上，并保留每个已完成方向的文档；仅对未完成的方向省略文档。"
+msgid "Set it as the observationResult of a HandleResolution and point the record at each document fetched by a direction that completed; a direction that did not complete contributes no document."
+msgstr "将其作为 HandleResolution 的 observationResult，并将该记录指向每个已完成方向所获取的文档；未完成的方向不提供文档。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/HandleResolution|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Handle resolution"

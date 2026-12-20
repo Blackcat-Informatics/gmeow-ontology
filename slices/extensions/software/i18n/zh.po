@@ -1766,3 +1766,415 @@ msgstr "GMEOW 本体的 software 切片（扩展层）：GMEOW 软件模块。�
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/software|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The GMEOW Software Module — classes, properties, and individuals of the GMEOW super-vocabulary."
 msgstr "GMEOW 软件模块——GMEOW 超级词汇表中的类、属性与个体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TreePin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tree pin"
+msgstr "树固定标识"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TreePin|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The content-addressed identity of one published tree that a hosted application binding serves. It carries a gmeow:contentDigest of the tree root and, where the tree has a native identity such as a GTS asset root, a files root or a Git tree, that identity as a gmeow:versionFingerprint."
+msgstr "一个托管应用绑定所提供的已发布目录树的内容寻址标识。它携带目录树根的 gmeow:contentDigest;若该树具有原生标识(如 GTS 资产根、文件根或 Git 树),则以 gmeow:versionFingerprint 携带该标识。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TreePin|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to fix exactly which bytes a hosted application binding serves, so that serving a different tree is a visible change of pin."
+msgstr "用于精确固定托管应用绑定所提供的字节,使提供不同的目录树成为可见的固定标识变更。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TreePin|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the release event (gmeow:Release) and for the published tree as a rendering (gmeow:Manifestation); it names the identity of the tree, not the tree."
+msgstr "避免用于发布事件(gmeow:Release)以及作为呈现的已发布目录树(gmeow:Manifestation);它命名目录树的标识,而非目录树本身。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TreePin|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one pin per published tree, give it a gmeow:contentDigest and, where known, a gmeow:versionFingerprint, and attach it to the binding with gmeow:hostedPin."
+msgstr "为每个已发布目录树创建一个固定标识,赋予 gmeow:contentDigest,已知时再赋予 gmeow:versionFingerprint,并用 gmeow:hostedPin 将其附于绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TreePin|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A pin identifies a tree by digest and holds no credential, signing key or certificate."
+msgstr "固定标识以摘要识别目录树,不含任何凭据、签名密钥或证书。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TreePin|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:pin a gmeow:TreePin ; gmeow:contentDigest \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"^^gmeow:sha256Digest ."
+msgstr "ex:pin a gmeow:TreePin ; gmeow:contentDigest \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"^^gmeow:sha256Digest ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NativeProtocolService|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "native protocol service"
+msgstr "原生协议服务"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NativeProtocolService|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A service that speaks a native protocol to its clients and is not run by a browser. It is disjoint from a browser application, so a binding states which kind of application it hosts."
+msgstr "以原生协议与其客户端通信、且不由浏览器运行的服务。它与浏览器应用互不相交,因此绑定须说明所托管的应用类型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NativeProtocolService|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a hosted service that clients reach over a native protocol, such as a replication or synchronization endpoint."
+msgstr "用于客户端通过原生协议访问的托管服务,例如复制或同步端点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NativeProtocolService|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a web application that a browser runs (use gmeow:BrowserApplication) and for the operation descriptor that lists its operations (use gmeow:OperationDescriptor)."
+msgstr "避免用于由浏览器运行的 Web 应用(使用 gmeow:BrowserApplication),也避免用于列出其操作的操作描述符(使用 gmeow:OperationDescriptor)。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NativeProtocolService|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the service gmeow:NativeProtocolService and attach it to a hosted application binding with gmeow:bindsApplication."
+msgstr "将服务类型标为 gmeow:NativeProtocolService,并用 gmeow:bindsApplication 将其附于托管应用绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NativeProtocolService|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The class names a kind of service. Whether any client may call it is a separate decision that this vocabulary does not record."
+msgstr "该类命名一种服务。客户端是否可调用它属于另行决定,本词汇不予记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NativeProtocolService|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:sync a gmeow:NativeProtocolService ."
+msgstr "ex:sync a gmeow:NativeProtocolService ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationDescriptor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "operation descriptor"
+msgstr "操作描述符"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationDescriptor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A machine-readable description of one operation that a client can ask a host to perform. It is distinct from a browser asset and from the service that performs the operation."
+msgstr "对客户端可请求主机执行的某一操作的机器可读描述。它不同于浏览器资产,也不同于执行该操作的服务。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationDescriptor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name an operation in a capability request so that the request is stated independently of any grant."
+msgstr "用于在能力请求中命名一项操作,使请求独立于任何授权而陈述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationDescriptor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a browser asset (a gmeow:WebPage or other gmeow:Manifestation), for a native service (gmeow:NativeProtocolService) and for a granted permission (gmeow:Permission)."
+msgstr "避免用于浏览器资产(gmeow:WebPage 或其他 gmeow:Manifestation)、原生服务(gmeow:NativeProtocolService)以及已授予的许可(gmeow:Permission)。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationDescriptor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Mint one descriptor per operation, give it a label, and reference it from gmeow:requestedOperation on a gmeow:CapabilityRequest."
+msgstr "为每项操作创建一个描述符,赋予标签,并在 gmeow:CapabilityRequest 上通过 gmeow:requestedOperation 引用它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationDescriptor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A descriptor says what an operation is. It does not say who may perform it, on what, or until when."
+msgstr "描述符说明操作是什么,不说明谁可执行、作用于何物或有效期至何时。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OperationDescriptor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:readFile a gmeow:OperationDescriptor ; rdfs:label \"read file\"@x-gmeow-english ."
+msgstr "ex:readFile a gmeow:OperationDescriptor ; rdfs:label \"read file\"@x-gmeow-english ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedRelease|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "selected release"
+msgstr "所选发布版本"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedRelease|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a hosted application binding to the release it selects. Several bindings may select one release, each for an independent application or static website."
+msgstr "将托管应用绑定关联到其所选的发布版本。多个绑定可选取同一发布版本,各自对应一个独立应用或静态网站。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedRelease|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state which release a binding hosts."
+msgstr "用于说明某绑定所托管的发布版本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedRelease|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the published tree (use gmeow:bindsRelease) and for the project a release belongs to (use gmeow:releaseOf)."
+msgstr "避免用于已发布目录树(使用 gmeow:bindsRelease)以及发布版本所属项目(使用 gmeow:releaseOf)。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedRelease|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:selectedRelease per binding; give two bindings the same release when one release serves two applications."
+msgstr "每个绑定声明一个 gmeow:selectedRelease;当一个发布版本服务两个应用时,让两个绑定指向同一发布版本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedRelease|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Selecting a release is a declaration and confers no authority."
+msgstr "选取发布版本只是声明,不授予任何权限。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedRelease|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:binding gmeow:selectedRelease ex:release ."
+msgstr "ex:binding gmeow:selectedRelease ex:release ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostedPin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hosted pin"
+msgstr "托管固定标识"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostedPin|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a hosted application binding to the pin that identifies the exact tree it serves."
+msgstr "将托管应用绑定关联到标识其所提供确切目录树的固定标识。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostedPin|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to pin the tree a binding serves by its content identity."
+msgstr "用于以内容标识固定绑定所提供的目录树。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostedPin|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to name the tree as a rendering (use gmeow:bindsRelease) or to record a grant."
+msgstr "避免用于以呈现形式命名目录树(使用 gmeow:bindsRelease)或记录授权。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostedPin|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give every binding a pin; the missing-pin constraint reports a binding without one. A rebinding to another tree states a different pin on a new binding."
+msgstr "为每个绑定提供固定标识;缺失固定标识约束会报告没有固定标识的绑定。重新绑定到另一目录树时,在新绑定上声明不同的固定标识。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostedPin|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The pin is content identity only. It holds no certificate, key or secret."
+msgstr "固定标识仅为内容标识,不含证书、密钥或机密。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hostedPin|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:binding gmeow:hostedPin ex:pin ."
+msgstr "ex:binding gmeow:hostedPin ex:pin ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalMount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logical mount"
+msgstr "逻辑挂载点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalMount|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The absolute path prefix, beneath the logical origin, at which a hosted application binding is mounted. Two current bindings on one origin do not share a mount."
+msgstr "托管应用绑定在逻辑源之下挂载的绝对路径前缀。同一逻辑源上的两个当前绑定不共用挂载点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalMount|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state where beneath its origin a binding is served, so that several applications share one origin without colliding."
+msgstr "用于说明绑定在其源之下的提供位置,使多个应用共用一个源而不冲突。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalMount|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a filesystem path of the published tree and for a full URL; the origin is gmeow:logicalOrigin."
+msgstr "避免用于已发布目录树的文件系统路径和完整 URL;源由 gmeow:logicalOrigin 表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalMount|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Write the mount as an absolute path ending in a slash, for example /editor/, or / for a binding that owns the whole origin."
+msgstr "将挂载点写为以斜杠结尾的绝对路径,例如 /editor/;独占整个源的绑定写作 /。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalMount|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The mount is a logical address in the host's namespace. It names no network address."
+msgstr "挂载点是主机命名空间中的逻辑地址,不指明任何网络地址。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalMount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:binding gmeow:logicalMount \"/editor/\" ."
+msgstr "ex:binding gmeow:logicalMount \"/editor/\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/clientMetadataUrl|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "client metadata URL"
+msgstr "客户端元数据 URL"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/clientMetadataUrl|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The explicit URL of the client metadata document that identifies the client a hosted application binding presents. Two applications that share a host have distinct client identities."
+msgstr "标识托管应用绑定所呈现客户端的客户端元数据文档的显式 URL。共用一个主机的两个应用具有不同的客户端标识。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/clientMetadataUrl|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to give a browser application its own client identity, so that approving one client never approves another."
+msgstr "用于为浏览器应用赋予其自身的客户端标识,使批准一个客户端绝不意味着批准另一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/clientMetadataUrl|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for an authorization decision and for a credential; it locates a public description of the client."
+msgstr "避免用于授权决定和凭据;它只定位客户端的公开描述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/clientMetadataUrl|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the URL of the application's own client metadata document; do not reuse one URL for two applications."
+msgstr "声明应用自身客户端元数据文档的 URL;不要让两个应用共用同一 URL。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/clientMetadataUrl|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The URL identifies a client. Whether that client holds any authority is decided elsewhere."
+msgstr "该 URL 标识一个客户端。该客户端是否拥有权限在别处决定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/clientMetadataUrl|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:binding gmeow:clientMetadataUrl \"https://apps.example.org/editor/client-metadata.json\"^^xsd:anyURI ."
+msgstr "ex:binding gmeow:clientMetadataUrl \"https://apps.example.org/editor/client-metadata.json\"^^xsd:anyURI ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsApplication|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binds application"
+msgstr "绑定应用"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsApplication|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a hosted application binding to the application it hosts: a gmeow:BrowserApplication or a gmeow:NativeProtocolService. A binding with no application hosts a static website."
+msgstr "将托管应用绑定关联到其所托管的应用:gmeow:BrowserApplication 或 gmeow:NativeProtocolService。没有应用的绑定托管静态网站。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsApplication|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to say which application a binding runs, so that one release can host several independent applications."
+msgstr "用于说明绑定运行哪个应用,使一个发布版本可托管多个相互独立的应用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsApplication|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a static website, which is hosted by a binding with no application, and for the release."
+msgstr "避免用于静态网站(其由没有应用的绑定托管)以及发布版本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsApplication|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert it once per binding, and omit it entirely for a static-only binding that requests no capability."
+msgstr "每个绑定声明一次;对不请求任何能力的纯静态绑定则完全省略。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsApplication|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Hosting an application is a declaration and confers no authority on it."
+msgstr "托管应用只是声明,不授予该应用任何权限。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsApplication|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:editorBinding gmeow:bindsApplication ex:editorApp ."
+msgstr "ex:editorBinding gmeow:bindsApplication ex:editorApp ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedesBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "supersedes binding"
+msgstr "取代绑定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedesBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a hosted application binding to an earlier binding that it replaces at the same address. The current binding at an address is the one that no other binding supersedes. The replaced binding stays on record."
+msgstr "将托管应用绑定关联到其在同一地址所取代的较早绑定。某地址上的当前绑定是没有其他绑定取代的那个。被取代的绑定仍保留在记录中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedesBinding|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to rebind an address to another tree, including an older one, without editing the earlier binding."
+msgstr "用于将某地址重新绑定到另一目录树(包括较旧的目录树),而无需修改早先的绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedesBinding|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to retire an authority decision; grants and revocations are separate records that a rebinding leaves untouched."
+msgstr "避免用于撤销授权决定;授权与撤销是单独记录,重新绑定不会触及它们。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedesBinding|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State the new binding with its own pin and the same origin and mount, then link it to the binding it replaces."
+msgstr "以自己的固定标识及相同的源与挂载点声明新绑定,再将其链接到所取代的绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedesBinding|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Superseding changes which binding is current and changes nothing else on record."
+msgstr "取代只改变哪个绑定为当前绑定,不改变记录中的任何其他内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/supersedesBinding|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:rollback gmeow:supersedesBinding ex:editorBinding ."
+msgstr "ex:rollback gmeow:supersedesBinding ex:editorBinding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "requested operation"
+msgstr "所请求的操作"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedOperation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a capability request to the operation it asks to perform. The operation is stated independently of the resource, the audience and any grant."
+msgstr "将能力请求关联到其请求执行的操作。该操作的陈述独立于资源、受众和任何授权。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedOperation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the operation of one capability request."
+msgstr "用于命名某一能力请求的操作。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedOperation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to record a permitted action; a permission is a gmeow:Permission decided by an operator."
+msgstr "避免用于记录获准的操作;许可是由运营者决定的 gmeow:Permission。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedOperation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each capability request one operation and one resource; use several requests for several operations."
+msgstr "为每个能力请求指定一个操作和一个资源;多个操作使用多个请求。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedOperation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property states an ask. It never states an effective grant."
+msgstr "该属性陈述请求,绝不陈述有效授权。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedOperation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:request gmeow:requestedOperation ex:readFile ."
+msgstr "ex:request gmeow:requestedOperation ex:readFile ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedResource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "requested resource"
+msgstr "所请求的资源"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedResource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a capability request to the resource on which the operation is asked, such as an archive or a file root."
+msgstr "将能力请求关联到所请求操作作用的资源,例如归档或文件根。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedResource|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state what a request is about, separately from the operation and the audience."
+msgstr "用于说明请求所涉及的对象,与操作和受众分开陈述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedResource|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the application that asks; that is the binding that carries the request."
+msgstr "避免用于提出请求的应用;那是承载该请求的绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedResource|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point it at the archive, file root or other resource named by the request."
+msgstr "将其指向请求所指明的归档、文件根或其他资源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedResource|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Naming a resource in a request gives no access to it."
+msgstr "在请求中指明资源并不赋予对其的访问权。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestedResource|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:request gmeow:requestedResource ex:archive ."
+msgstr "ex:request gmeow:requestedResource ex:archive ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hosted mount conflict constraint"
+msgstr "托管挂载冲突约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Two hosted application bindings that name the same logical origin and the same logical mount are the same binding or one of them is superseded by a later binding at that address. A current binding is one that no later binding supersedes, so a chain of rebindings leaves one current binding. Otherwise two applications would answer one address."
+msgstr "命名相同逻辑源和相同逻辑挂载点的两个托管应用绑定,要么是同一绑定,要么其中一个被该地址上的更晚绑定取代。当前绑定是没有更晚绑定取代它的绑定,因此一连串重新绑定只留下一个当前绑定。否则两个应用将响应同一地址。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to refuse a release manifest in which two current bindings claim one origin and mount."
+msgstr "用于拒绝两个当前绑定声明同一源与挂载点的发布清单。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating it as a check of network reachability or of what a host actually serves; it reads only the declared bindings."
+msgstr "避免将其视为网络可达性或主机实际提供内容的检查;它只读取已声明的绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each application its own mount beneath a shared origin, or link a replacing binding to the replaced one with gmeow:supersedesBinding."
+msgstr "为每个应用在共享源之下分配各自的挂载点,或用 gmeow:supersedesBinding 将替代绑定链接到被替代绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint compares mounts by exact value. It does not normalize paths or compare prefixes."
+msgstr "该约束按精确值比较挂载点,不规范化路径,也不比较前缀。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedMountConflictConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "The source record is governed by gmeow:HostedMountConflictConstraint."
+msgstr "来源记录受 gmeow:HostedMountConflictConstraint 约束。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hosted binding pin constraint"
+msgstr "托管绑定固定标识约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every hosted application binding names a pin that carries a content digest, so that the bytes it serves are identified. A binding without a pin, or with a pin that has no digest, is refused."
+msgstr "每个托管应用绑定都命名一个携带内容摘要的固定标识,使其所提供的字节得以标识。没有固定标识或固定标识无摘要的绑定将被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to refuse a binding that does not say which tree it serves."
+msgstr "用于拒绝未说明其所提供目录树的绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating it as a check that the digest matches the bytes on disk; it reads the declared pin only."
+msgstr "避免将其视为摘要与磁盘字节是否一致的检查;它只读取已声明的固定标识。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Attach a gmeow:TreePin with a gmeow:contentDigest to every binding by gmeow:hostedPin."
+msgstr "通过 gmeow:hostedPin 为每个绑定附加带有 gmeow:contentDigest 的 gmeow:TreePin。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint applies to every hosted application binding, whether or not it states a logical origin, so it covers static-only bindings as well."
+msgstr "该约束适用于每个托管应用绑定，无论其是否声明逻辑源，因此也涵盖纯静态绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedBindingPinConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "The source record is governed by gmeow:HostedBindingPinConstraint."
+msgstr "来源记录受 gmeow:HostedBindingPinConstraint 约束。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hosted entry point ambiguity constraint"
+msgstr "托管入口点歧义约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A hosted application binding names at most one entry point. Two different entry pages make the page at which the application opens ambiguous."
+msgstr "一个托管应用绑定至多命名一个入口点。两个不同的入口页面会使应用的打开页面产生歧义。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to refuse a binding whose opening page cannot be determined from the declaration."
+msgstr "用于拒绝无法从声明确定其打开页面的绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a binding with no entry point, such as a native service; the constraint bounds the count above and requires none."
+msgstr "避免用于没有入口点的绑定(如原生服务);该约束仅限制数量上限,不要求必须有入口点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name one gmeow:entryPoint per binding; to change the entry page, state a new binding that supersedes the old one."
+msgstr "每个绑定命名一个 gmeow:entryPoint;要更换入口页面,声明一个取代旧绑定的新绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint compares entry points by identity of the page resource."
+msgstr "该约束按页面资源的标识比较入口点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedEntryPointAmbiguityConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "The source record is governed by gmeow:HostedEntryPointAmbiguityConstraint."
+msgstr "来源记录受 gmeow:HostedEntryPointAmbiguityConstraint 约束。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/ecHostedReleaseConforms|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "Two websites, two browser applications on one origin with distinct mounts and client identities, one native service, a static-only mirror and a chain of two rebindings each state a pin, and no two current bindings share an origin and mount."
+msgstr "两个网站、同一源上具有不同挂载点和客户端身份的两个浏览器应用、一个原生服务、一个纯静态镜像以及由两次重新绑定构成的链各自声明了固定标识，且没有两个当前绑定共享同一源和挂载点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/ecHostedMountConflict|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "Two bindings claim one origin and one mount and no later binding supersedes either, so two applications would answer one address."
+msgstr "两个绑定声明同一源和同一挂载点，且没有任何后续绑定取代其中之一，因此会有两个应用响应同一地址。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/ecHostedMissingPin|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "A binding names no pin, so the tree it serves is not identified."
+msgstr "某个绑定未指定固定标识，因此其提供的文件树未被标识。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/ecHostedBindingWithoutOrigin|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "A binding states neither a logical origin nor a pin. The pin requirement does not depend on an origin, so the binding is refused."
+msgstr "某个绑定既未声明逻辑源，也未声明固定标识。固定标识要求不依赖于源，因此该绑定被拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/ecHostedAmbiguousEntryPoint|https://blackcatinformatics.ca/gmeow/conformanceRationale"
+msgid "A binding names two different entry pages, so the page at which the application opens is ambiguous."
+msgstr "某个绑定指定了两个不同的入口页面，因此应用打开时所在的页面不明确。"

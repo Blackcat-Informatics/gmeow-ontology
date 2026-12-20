@@ -18,8 +18,8 @@ msgid "accountService is functional"
 msgstr "accountService est fonctionnelle"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceFunctionality|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Asserts on the canonical carrier that gmeow:accountService is functional: an online account is held with exactly one service, so the account-to-service edge that places a handle on its network, forge, or federated instance carries a single value, and a moved account is modelled as a distinct OnlineAccount rather than a second service."
-msgstr "Affirme sur le porteur canonique que gmeow:accountService est fonctionnelle : un compte en ligne est détenu auprès d'exactement un service, de sorte que l'arête compte-vers-service qui situe un identifiant sur son réseau, sa forge ou son instance fédérée porte une valeur unique, et un compte déplacé est modélisé comme un OnlineAccount distinct plutôt que comme un second service."
+msgid "Asserts on the canonical carrier that gmeow:accountService is functional: an online account is held with exactly one service, so the account-to-service edge that places a handle on its network, forge, or federated instance carries a single value, and a host change that keeps the account's identifier keeps the same OnlineAccount, recorded as a time-scoped gmeow:accountServiceEndpoint statement rather than a second service."
+msgstr "Affirme sur le porteur canonique que gmeow:accountService est fonctionnelle : un compte en ligne est détenu auprès d'exactement un service, de sorte que l'arête compte-vers-service qui situe un identifiant sur son réseau, sa forge ou son instance fédérée porte une valeur unique, et un changement d'hôte qui conserve l'identifiant du compte garde le même OnlineAccount, enregistré comme une déclaration gmeow:accountServiceEndpoint limitée dans le temps plutôt que comme un second service."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceHomepageFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "accountServiceHomepage is functional"
@@ -486,8 +486,8 @@ msgid "Avoid for cryptographic or protocol identifiers (use gmeow:nostrPubkey, g
 msgstr "À éviter pour les identifiants cryptographiques ou de protocole (utiliser gmeow:nostrPubkey, gmeow:nip05 ou gmeow:activityPubActor) et pour le nom personnel du titulaire (utiliser la couche de noms de gmeow:Agent)."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountService|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid for the holder of the account (use gmeow:holdsAccount) and for the service's homepage IRI (use gmeow:accountServiceHomepage); since it is functional, never assert two services for one account — model a moved account as a distinct OnlineAccount."
-msgstr "À éviter pour le titulaire du compte (utiliser gmeow:holdsAccount) et pour l’IRI de la page d’accueil du service (utiliser gmeow:accountServiceHomepage) ; étant fonctionnelle, n’affirmer jamais deux services pour un même compte — modéliser un compte déplacé comme un OnlineAccount distinct."
+msgid "Avoid for the holder of the account (use gmeow:holdsAccount) and for the service's homepage IRI (use gmeow:accountServiceHomepage); since it is functional, never assert two services for one account ; a host change that keeps the account's identifier keeps the account and is recorded as a time-scoped gmeow:accountServiceEndpoint statement."
+msgstr "À éviter pour le titulaire du compte (utiliser gmeow:holdsAccount) et pour l’IRI de la page d’accueil du service (utiliser gmeow:accountServiceHomepage) ; étant fonctionnelle, n’affirmer jamais deux services pour un même compte ; un changement d’hôte qui conserve l’identifiant du compte garde le compte et s’enregistre comme une déclaration gmeow:accountServiceEndpoint limitée dans le temps."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceHomepage|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid when the service is already a gmeow:OnlineService (link with gmeow:accountService and carry the homepage there) and for the account's own profile URL; this is the service homepage, not the account page."

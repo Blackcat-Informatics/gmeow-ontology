@@ -1,0 +1,11 @@
+# Competency question: which page is each site's current entry point?
+# A binding that another binding supersedes is not current, so a rebinding to an
+# older tree changes the answer without editing the earlier binding.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+
+SELECT DISTINCT ?site ?entry WHERE {
+    ?binding a gmeow:HostedApplicationBinding ;
+        gmeow:entryPoint ?entry .
+    ?entry gmeow:pageOfSite ?site .
+    FILTER NOT EXISTS { ?newer gmeow:supersedesBinding ?binding }
+}
