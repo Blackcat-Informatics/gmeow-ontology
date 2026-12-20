@@ -627,7 +627,7 @@ pub fn dispatch_query_annotated<A, F>(
     program: &QProgram,
     profile: &str,
     budget: &Budget,
-    annotation: AnnotationRequest<'_, A, F>,
+    annotation: &AnnotationRequest<'_, A, F>,
 ) -> gmeow_errors::Result<AnnotatedAnswerSet<A::Element>>
 where
     A: TupleAnnotationAlgebra,
@@ -648,7 +648,7 @@ where
         world,
         program,
         budget,
-        &annotation,
+        annotation,
     )? {
         crate::physical::NativeOutcome::Decided(answer) => Ok(answer),
         crate::physical::NativeOutcome::Unsupported(kind) => {
@@ -711,8 +711,8 @@ where
     ] {
         if let Err(diagnostic) = gate {
             let receipt = execution.failure_receipt(
-                source.clone(),
-                engine_descriptor_hash.clone(),
+                source,
+                engine_descriptor_hash,
                 "query-gate",
                 diagnostic.to_string(),
             );
@@ -795,7 +795,7 @@ pub fn dispatch_query_annotated_view<V, A, F>(
     program: &QProgram,
     profile: &str,
     budget: &Budget,
-    annotation: AnnotationRequest<'_, A, F>,
+    annotation: &AnnotationRequest<'_, A, F>,
 ) -> gmeow_errors::Result<CompleteAnnotatedViewQuery<A::Element, ResidentViewEvidence>>
 where
     V: DatasetView,
@@ -838,7 +838,7 @@ pub fn dispatch_query_annotated_fallible_view<V, A, F>(
     program: &QProgram,
     profile: &str,
     budget: &Budget,
-    annotation: AnnotationRequest<'_, A, F>,
+    annotation: &AnnotationRequest<'_, A, F>,
 ) -> FallibleAnnotatedViewQueryResult<A::Element, V::Error, V::Evidence>
 where
     V: FallibleDatasetView,

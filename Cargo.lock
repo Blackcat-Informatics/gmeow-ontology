@@ -1636,7 +1636,6 @@ dependencies = [
  "gmeow-cost-measure",
  "gmeow-errors",
  "gmeow-gts-profile",
- "gmeow-lang-form",
  "gmeow-logic-compile",
  "gmeow-math",
  "gmeow-ns",

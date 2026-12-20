@@ -22,6 +22,7 @@ pub(crate) use session::NativeReasoningSession;
 pub mod dl;
 pub mod el;
 pub(crate) mod enactment;
+pub use enactment::{ConstraintFinding, grade_constraints};
 mod leave_one_out;
 pub mod ledger;
 pub mod math_gate;
@@ -750,7 +751,7 @@ pub fn reason_prepared_theory_within(
     admit_selected_source_rules(
         inventory,
         ingress.resolved_selection(),
-        SelectedRuleProfile::Procedural,
+        &SelectedRuleProfile::Procedural,
     )?;
     let closure = program::execute(&selected.prepared, input, domains, budget.max_steps)?;
     Ok(result_from_closure(&selected.prepared, closure, budget.max_steps)?.0)
@@ -767,7 +768,7 @@ enum SelectedRuleProfile {
 fn admit_selected_source_rules(
     inventory: &gmeow_logic_compile::source_inventory::SourceInventory<'_>,
     selection: &gmeow_logic_compile::source_inventory::ResolvedTheorySelection,
-    profile: SelectedRuleProfile,
+    profile: &SelectedRuleProfile,
 ) -> gmeow_errors::Result<()> {
     use gmeow_logic_compile::frontend::{OwnerDisposition, OwnerFamily};
     use gmeow_logic_compile::source_inventory::{SourceObligationOrigin, TheoryUnitSelection};

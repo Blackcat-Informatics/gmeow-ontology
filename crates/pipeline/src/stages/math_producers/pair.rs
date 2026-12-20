@@ -156,7 +156,7 @@ pub(super) fn check(dataset: &RdfDataset) -> Result<()> {
                 "project",
                 "putGet",
                 "PutGet",
-                state.check_put_get(PAIR, Arc::clone(&first))?,
+                state.check_put_get(PAIR, &Arc::clone(&first))?,
             ),
             (
                 "project",

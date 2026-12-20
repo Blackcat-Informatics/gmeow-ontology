@@ -23,7 +23,7 @@ pub(super) struct AdmittedDefaultGraph<'a> {
 impl<'a> AdmittedDefaultGraph<'a> {
     pub(super) fn new(dataset: &'a RdfDataset, side: &str) -> Result<Self, EntailmentGap> {
         if let Some(graph) = dataset.named_graphs().next() {
-            return Err(coverage_gap(format!(
+            return Err(coverage_gap(&format!(
                 "{side} declares named context {:?}; the selected operation has no named-context \
                  selection or cross-context bridge, so it cannot erase this graph identity",
                 dataset.to_owned_term(graph),
@@ -46,7 +46,7 @@ impl<'a> AdmittedDefaultGraph<'a> {
                 _ => false,
             };
             if selects_context {
-                return Err(coverage_gap(format!(
+                return Err(coverage_gap(&format!(
                     "{side} {carrier} has an unexecuted context coordinate: {:?} <{predicate}> {:?} \
                      in the default graph; its owner and scope cannot become unconditional",
                     dataset.to_owned_term(quad.s),
@@ -71,7 +71,7 @@ pub(super) fn assertions(dataset: &RdfDataset) -> impl Iterator<Item = QuadIds> 
         .chain(dataset.annotation_quads())
 }
 
-fn coverage_gap(detail: String) -> EntailmentGap {
+fn coverage_gap(detail: &str) -> EntailmentGap {
     EntailmentGap {
         shape: GapShape::NativeCoverage,
         detail: format!("{PROFILE}: {detail}"),

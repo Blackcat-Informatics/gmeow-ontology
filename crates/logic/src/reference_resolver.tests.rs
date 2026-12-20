@@ -402,7 +402,7 @@ fn dimension_composition_resolves_in_body_order() {
 /// irrelevant; only the term's variant matters for this guard.
 fn struct_term() -> QTerm {
     let mut dag = gmeow_term_arena::engine::TermDag::new();
-    let node = dag.intern_leaf(TermValue::iri("https://example.org/opaque"));
+    let node = dag.intern_leaf(&TermValue::iri("https://example.org/opaque"));
     QTerm::Struct(crate::query_ir::StructNode::wrap(node, dag.arena()))
 }
 

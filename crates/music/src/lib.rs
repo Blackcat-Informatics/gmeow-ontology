@@ -1035,13 +1035,12 @@ pub fn piece_from_gts_bytes(bytes: &[u8]) -> gmeow_errors::Result<Piece> {
         };
         let segment_of = gm("segmentOf");
         let tone_event = gm("ToneEvent");
-        let mut event_iris =
-            subjects_with_object(&index, &segment_of, &Object::Iri(voice_iri.clone()))
-                .unwrap_or_default()
-                .iter()
-                .filter(|subject| has_type(&index, subject, &tone_event))
-                .cloned()
-                .collect::<BTreeSet<_>>();
+        let mut event_iris = subjects_with_object(&index, &segment_of, &Object::Iri(voice_iri))
+            .unwrap_or_default()
+            .iter()
+            .filter(|subject| has_type(&index, subject, &tone_event))
+            .cloned()
+            .collect::<BTreeSet<_>>();
         for event_iri in std::mem::take(&mut event_iris) {
             let Some(span_iri) = first_iri(&index, &event_iri, &gm("segmentSpan")) else {
                 continue;

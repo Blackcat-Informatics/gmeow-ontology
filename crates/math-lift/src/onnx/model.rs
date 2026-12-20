@@ -734,7 +734,10 @@ fn read_repeated_i64(
         while !packed.is_exhausted() {
             let raw = packed.read_raw_varint()?;
             // Two's complement, exactly as the scalar path.
-            #[allow(clippy::cast_possible_wrap)]
+            #[expect(
+                clippy::cast_possible_wrap,
+                reason = "protobuf int64 is the two's-complement bit pattern of the varint"
+            )]
             let signed = raw as i64;
             out.push(signed);
         }

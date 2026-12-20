@@ -400,11 +400,11 @@ fn ground_candidate_incremental_closure_matches_scratch_with_real_premises() {
         NativeReasoningSession::new(input, &domains, vec![(SCN.to_owned(), fact.clone())]).unwrap();
     let mut with_candidate = session.input();
     with_candidate
-        .assert_fact(LogicalGraph::Named(TermValue::iri(SCN)), fact.clone())
+        .assert_fact(&LogicalGraph::Named(TermValue::iri(SCN)), fact.clone())
         .unwrap();
     let scratch = crate::reason::reason_all(with_candidate, &domains).unwrap();
     let incremental = session
-        .insert(LogicalGraph::Named(TermValue::iri(SCN)), fact, None)
+        .insert(&LogicalGraph::Named(TermValue::iri(SCN)), fact, None)
         .unwrap();
 
     assert_eq!(incremental.status, crate::seam::BudgetStatus::Ok);
@@ -465,7 +465,7 @@ fn asserting_an_already_derived_candidate_promotes_it_to_edb_provenance() {
     }));
 
     let adjusted = session
-        .insert(LogicalGraph::Named(TermValue::iri(SCN)), fact, None)
+        .insert(&LogicalGraph::Named(TermValue::iri(SCN)), fact, None)
         .unwrap();
 
     let candidate = adjusted

@@ -716,10 +716,8 @@ impl Bridge for OntoLexBridge {
             true,
             PreservationKind::SoundUnder,
             "n/a".to_owned(),
-            vec![
-                "sense glosses (skos:definition) are not representable in the form AST".to_owned(),
-            ],
-            actual_drops,
+            &["sense glosses (skos:definition) are not representable in the form AST".to_owned()],
+            &actual_drops,
         )];
 
         Ok(Lifted {
@@ -1024,8 +1022,8 @@ fn emit_lexicon(source: &NamedSource) -> Result<Option<LangEmission>, IngestDiag
             true,
             PreservationKind::SoundUnder,
             "n/a".to_owned(),
-            Vec::new(),
-            residue.clone(),
+            &Vec::new(),
+            &residue.clone(),
         )],
         loss,
         leg_pair: None,

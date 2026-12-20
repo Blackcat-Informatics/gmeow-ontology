@@ -943,7 +943,7 @@ fn read_core(
 
 /// What `gmeow-dev bfo-inventory` does.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Mode {
+pub(crate) enum Mode {
     /// Derive and compare with the committed inventory; write nothing.
     Check,
     /// Derive and publish the committed inventory.

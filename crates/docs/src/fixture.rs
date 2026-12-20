@@ -284,7 +284,7 @@ fn load_or_build_cached_site_in_store(
             let bytes = json::record::to_vec(&cached);
             let receipt = store.publish(
                 &context,
-                cached.digest.clone(),
+                cached.digest,
                 render_payload(artifact, language, model),
                 &bytes,
             )?;

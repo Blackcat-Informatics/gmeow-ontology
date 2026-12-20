@@ -17,15 +17,15 @@ fn dag_leaf_free_and_parent_identity_survive_a_presentation_alias() {
         crate::display::term_display(&langless)
     );
     let mut dag = TermDag::new();
-    let a = dag.intern_leaf(plain.clone());
-    let b = dag.intern_leaf(langless.clone());
-    let fa = dag.intern_free(plain.clone());
-    let fb = dag.intern_free(langless);
+    let a = dag.intern_leaf(&plain.clone());
+    let b = dag.intern_leaf(&langless.clone());
+    let fa = dag.intern_free(&plain.clone());
+    let fb = dag.intern_free(&langless);
     assert_ne!(a, b);
     assert_ne!(fa, fb);
     assert_ne!(a, fa);
     assert_ne!(dag.key(a), dag.key(b));
-    assert_eq!(a, dag.intern_leaf(plain));
+    assert_eq!(a, dag.intern_leaf(&plain));
     let pa = dag.intern_app(a, vec![a]);
     let pb = dag.intern_app(a, vec![b]);
     assert_ne!(pa, pb);

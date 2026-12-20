@@ -635,7 +635,7 @@ fn has_self(
         } else {
             let properties = model.facts(OWL_ON_PROPERTY, Bound::Subject(owner));
             if properties.len() != 1 || properties[0].object.as_iri().is_none() {
-                let mut support = properties.clone();
+                let mut support = properties;
                 support.push(field.clone());
                 output.obstruct(
                     NativeObstructionKind::SourceShape,

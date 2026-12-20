@@ -6,6 +6,25 @@ use crate::query_ir::QGoal;
 use crate::seam::WorldFactSnapshot;
 use crate::store::WorldStore;
 
+/// The unscoped backward entry the tests drive: the contract-scoped resolver over a fresh
+/// structured-term arena (a parsed program is flat, so the arena goes unused).
+fn resolve_native(
+    foreign: &dyn crate::seam::WorldFactSource,
+    world: &str,
+    program: &crate::query_ir::QProgram,
+    budget: &crate::query_ir::Budget,
+) -> gmeow_errors::Result<super::super::NativeOutcome<crate::query_ir::AnswerSet>> {
+    let mut dag = gmeow_term_arena::engine::TermDag::new();
+    super::super::magic::resolve_native_under(
+        "gmeow-backward-unscoped-v1",
+        foreign,
+        world,
+        program,
+        budget,
+        &mut dag,
+    )
+}
+
 const W: &str = "http://logic.test/world/magic-generic";
 const PROFILE: &str = "https://blackcatinformatics.ca/logic/PositiveHornProfile";
 const P1: &str = "http://ex/p1";
@@ -111,9 +130,7 @@ fn generic_subproperty_propagation_decides_nary_goal() {
     // The dispatch signal: the goal atom is arity 4, so resolve_native routes here.
     assert_eq!(prog.goal.atoms[0].args.len(), 4, "arity != 2 ⇒ n-ary path");
 
-    let answer = decided(
-        super::super::magic::resolve_native(&foreign, &world, &prog, &Budget::default()).unwrap(),
-    );
+    let answer = decided(resolve_native(&foreign, &world, &prog, &Budget::default()).unwrap());
     assert_eq!(answer.status, BudgetStatus::Ok);
     assert_eq!(
         answer.bindings.len(),
@@ -133,9 +150,7 @@ fn generic_goal_with_no_matching_edge_decides_empty() {
     let (store, world) = make_world(&[("http://ex/x", "http://ex/other", "http://ex/y")]);
     let foreign = WorldFactSnapshot::from_world(&store, W, PROFILE).unwrap();
     let prog = subprop_program();
-    let answer = decided(
-        super::super::magic::resolve_native(&foreign, &world, &prog, &Budget::default()).unwrap(),
-    );
+    let answer = decided(resolve_native(&foreign, &world, &prog, &Budget::default()).unwrap());
     assert!(answer.bindings.is_empty(), "no <p1> edge ⇒ no answers");
 }
 
@@ -186,9 +201,7 @@ fn generic_backward_max_steps_exhausts_with_sound_prefix() {
     let prog = transitive_program();
 
     // Unbudgeted: the full demand-restricted closure, complete (`Ok`).
-    let full = decided(
-        super::super::magic::resolve_native(&foreign, &world, &prog, &Budget::default()).unwrap(),
-    );
+    let full = decided(resolve_native(&foreign, &world, &prog, &Budget::default()).unwrap());
     assert_eq!(full.status, BudgetStatus::Ok, "unbudgeted ⇒ Ok complete");
     // 3 EDB edges echoed + 3 derived transitive edges = 6 goal answers.
     assert_eq!(full.bindings.len(), 6, "full closure: {full:?}");
@@ -203,8 +216,7 @@ fn generic_backward_max_steps_exhausts_with_sound_prefix() {
         max_steps: Some(1),
         ..Default::default()
     };
-    let cut =
-        decided(super::super::magic::resolve_native(&foreign, &world, &prog, &budget).unwrap());
+    let cut = decided(resolve_native(&foreign, &world, &prog, &budget).unwrap());
     assert_eq!(
         cut.status,
         BudgetStatus::Exhausted,

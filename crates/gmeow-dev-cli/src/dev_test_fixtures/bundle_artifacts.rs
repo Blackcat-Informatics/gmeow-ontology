@@ -232,7 +232,7 @@ impl<'a> Sources<'a> {
                 let observation =
                     coherence::observe_disjoint_clash(self.dataset()?).map_err(|error| {
                         gmeow_errors::DiagLedger::new()
-                            .record(error, gmeow_errors::StageId::new("coherence.disjoint"))
+                            .record(&error, gmeow_errors::StageId::new("coherence.disjoint"))
                     });
                 Ok(
                     purrdf_lex::json::write_compact(&gmeow_errors::json::recorded_result_to_json(
@@ -244,7 +244,7 @@ impl<'a> Sources<'a> {
             coherence::RELCOMP_ARTIFACT => {
                 let observation = coherence::observe_relcomp(self.dataset()?).map_err(|error| {
                     gmeow_errors::DiagLedger::new()
-                        .record(error, gmeow_errors::StageId::new("coherence.relcomp"))
+                        .record(&error, gmeow_errors::StageId::new("coherence.relcomp"))
                 });
                 Ok(
                     purrdf_lex::json::write_compact(&gmeow_errors::json::recorded_result_to_json(
@@ -257,7 +257,7 @@ impl<'a> Sources<'a> {
                 let observation =
                     coherence::observe_characteristics(self.dataset()?).map_err(|error| {
                         gmeow_errors::DiagLedger::new().record(
-                            error,
+                            &error,
                             gmeow_errors::StageId::new("coherence.characteristic"),
                         )
                     });

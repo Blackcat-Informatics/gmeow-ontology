@@ -346,8 +346,8 @@ pub(crate) fn accept_pipeline_report(
 }
 
 /// `gmeow-dev sync`: update locally, check in CI, and produce all projections by default.
-#[allow(clippy::too_many_arguments)]
-pub fn sync(
+#[expect(clippy::too_many_arguments)]
+pub(crate) fn sync(
     requested_mode: Option<SyncMode>,
     output: SyncOutput,
     profile: SyncProfile,
@@ -541,7 +541,7 @@ pub fn sync(
         run_mode,
         output_scope,
         profile.build_profile(),
-        progress,
+        progress.as_ref(),
     ) {
         Ok(report) => report,
         Err(e) => return fail(format!("sync pipeline failed: {e}")),
@@ -922,6 +922,48 @@ fn manifest_path(root: &Path, output: SyncOutput, profile: SyncProfile, language
         output.as_str(),
         profile.as_str()
     ))
+}
+
+/// The receipt root of the run the synchronization manifest of this selection witnesses,
+/// proven current: the manifest must be of this build, and its input digest must equal the
+/// digest of the authored inputs on disk now. Reads the manifest and the authored inputs;
+/// it never runs the pipeline.
+///
+/// # Errors
+/// An absent, unreadable, unstamped or stale manifest.
+pub(crate) fn witnessed_receipt_root(
+    root: &Path,
+    output: SyncOutput,
+    profile: SyncProfile,
+    language: &str,
+) -> gmeow_errors::Result<String> {
+    let path = manifest_path(root, output, profile, language);
+    let fail = |detail: String| {
+        gmeow_dev_support::error::sync(format!(
+            "synchronization manifest {}: {detail}; run `make check-sync SYNC_MODE=update` first",
+            path.display()
+        ))
+    };
+    let bytes = std::fs::read(&path).map_err(|e| fail(format!("cannot be read ({e})")))?;
+    let manifest: SyncManifest =
+        serde_json::from_slice(&bytes).map_err(|e| fail(format!("does not parse ({e})")))?;
+    if manifest.version != MANIFEST_VERSION
+        || manifest.build_fingerprint != BUILD_FINGERPRINT
+        || manifest.build_identity != BuildIdentity::current()
+    {
+        return Err(fail("was written by another build".to_owned()));
+    }
+    let input_digest = sync_input_digest(root, output)
+        .map_err(|e| fail(format!("authored inputs cannot be hashed ({e})")))?;
+    if manifest.input_digest != input_digest {
+        return Err(fail(
+            "is stale: the authored inputs changed since it was written".to_owned(),
+        ));
+    }
+    if !is_sha256(&manifest.stage_receipt_root) {
+        return Err(fail("carries no stage receipt root".to_owned()));
+    }
+    Ok(manifest.stage_receipt_root)
 }
 
 fn pipeline_output_selected(output: SyncOutput, path: &str) -> bool {

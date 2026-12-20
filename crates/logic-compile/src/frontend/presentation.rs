@@ -24,7 +24,7 @@ mod tests;
 const MAX_SOURCE_WORK: usize = 1_048_576;
 const MAX_SOURCE_MERGES: usize = 4096;
 
-fn family(kind: &SourceUnitKind) -> Option<OwnerFamily> {
+fn family(kind: SourceUnitKind) -> Option<OwnerFamily> {
     Some(match kind {
         SourceUnitKind::FinitePresentation => OwnerFamily::FinitePresentation,
         SourceUnitKind::PresentationContext => OwnerFamily::PresentationContext,
@@ -37,7 +37,7 @@ fn family(kind: &SourceUnitKind) -> Option<OwnerFamily> {
     })
 }
 
-pub(super) fn owns_kind(kind: &SourceUnitKind) -> bool {
+pub(super) fn owns_kind(kind: SourceUnitKind) -> bool {
     family(kind).is_some()
         || matches!(
             kind,
@@ -73,7 +73,7 @@ pub(super) fn extract(
         .flat_map(|unit| {
             unit.declared_kinds
                 .union(&unit.required_kinds)
-                .filter_map(|kind| family(kind).map(|family| (unit.node, family)))
+                .filter_map(|kind| family(*kind).map(|family| (unit.node, family)))
         })
         .collect();
     if roots.is_empty() {

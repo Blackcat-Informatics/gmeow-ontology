@@ -517,3 +517,27 @@ fn exact_rational_bounds_keep_big_integers_and_both_denominator_signs() {
         }
     }
 }
+
+/// An authored IRI in the reserved Skolem namespace is refused at reasoning ingest, and the
+/// refusal names the IRI. The namespace is the engine's blank-node encoding, so admitting it
+/// would let a node-kind law read an authored IRI as a blank node.
+#[test]
+fn an_authored_skolem_namespace_iri_is_refused_at_ingest() {
+    let edb = purrdf::parse_dataset(
+        format!(
+            "{PREFIXES} ex:bad a ex:Record ; ex:metadata <https://blackcatinformatics.ca/gmeow/skolem/authored> ."
+        )
+        .as_bytes(),
+        "text/turtle",
+        None,
+    )
+    .expect("independent input parses");
+    let message = match crate::reason::prepare_reasoning_input(&edb) {
+        Ok(_) => panic!("an authored Skolem-namespace IRI must be refused at ingest"),
+        Err(error) => error.to_string(),
+    };
+    assert!(
+        message.contains("https://blackcatinformatics.ca/gmeow/skolem/authored"),
+        "{message}"
+    );
+}

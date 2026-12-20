@@ -33,7 +33,7 @@ pub(crate) fn walk(
     atoms: &[EvalAtom],
     rel: &RelationStore,
     seed: &Solution,
-    policy: Policy<'_>,
+    policy: &Policy<'_>,
     mut visit: impl FnMut(Solution) -> gmeow_errors::Result<bool>,
 ) -> gmeow_errors::Result<Outcome> {
     if policy.max_matches == 0 {

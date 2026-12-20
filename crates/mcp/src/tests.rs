@@ -2316,7 +2316,7 @@ gmeow_test_batch_macros::batch_mcp_items! {
         // unknown-term `pipeline.mcp` — greppable as `pipeline.mcp.ambiguous-term`.
         let requested = server.startup_requested.clone();
         let ConsumerResolution::Ambiguous { candidates } =
-            server.view.resolve_term_iri("Conjecture", requested)
+            server.view.resolve_term_iri("Conjecture", &requested)
         else {
             panic!("`Conjecture` must resolve ambiguously across logic:/math:");
         };

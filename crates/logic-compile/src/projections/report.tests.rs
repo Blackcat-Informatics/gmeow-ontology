@@ -355,7 +355,7 @@ fn correspondence_identity_is_not_loss_and_cannot_discharge_preservation_gates()
         "canonical-rdf12",
         source,
         Vec::new(),
-        Some(source.into()),
+        Some(source),
     );
     assert!(row.target.contains(source));
     assert_eq!(row.target.rsplit(':').next().unwrap().len(), 64);
@@ -378,7 +378,7 @@ fn correspondence_identity_is_not_loss_and_cannot_discharge_preservation_gates()
         "canonical-rdf12",
         source,
         vec!["actual source value omitted".into()],
-        Some(source.into()),
+        Some(source),
     );
     assert_eq!(
         loss.term_source_drops(&changed.target),

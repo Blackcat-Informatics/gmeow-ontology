@@ -294,7 +294,7 @@ fn order_binds_is_topological_with_alpha_tiebreak() {
             refs: BTreeSet::new(),
         },
     ];
-    assert_eq!(order_binds(binds).unwrap(), vec!["a", "b", "c"]);
+    assert_eq!(order_binds(&binds).unwrap(), vec!["a", "b", "c"]);
 }
 
 #[test]
@@ -310,7 +310,7 @@ fn order_binds_rejects_cycle() {
             refs: BTreeSet::from(["a".to_owned()]),
         },
     ];
-    let err = order_binds(binds).expect_err("a BIND cycle must be rejected");
+    let err = order_binds(&binds).expect_err("a BIND cycle must be rejected");
     assert!(
         err.message().contains("cyclic BIND/mint dependency"),
         "{err}"

@@ -68,35 +68,6 @@ impl BindingPattern {
         Self { bound, arity }
     }
 
-    /// Build an all-free pattern of the given `arity`, then set the given bound
-    /// positions.
-    ///
-    /// # Panics
-    ///
-    /// Panics if `arity` exceeds [`Self::MAX_ARITY`] or a bound position is `>= arity`.
-    pub(crate) fn from_bound_positions<I: IntoIterator<Item = usize>>(
-        arity: usize,
-        positions: I,
-    ) -> Self {
-        assert!(
-            arity <= Self::MAX_ARITY,
-            "BindingPattern arity {arity} exceeds the {} the u64 bitset carries",
-            Self::MAX_ARITY
-        );
-        let mut bound: u64 = 0;
-        for p in positions {
-            assert!(
-                p < arity,
-                "bound position {p} out of range for arity {arity}"
-            );
-            bound |= 1u64 << p;
-        }
-        Self {
-            bound,
-            arity: arity as u16,
-        }
-    }
-
     /// The atom's arity (number of argument positions).
     pub(crate) fn arity(&self) -> usize {
         self.arity as usize
@@ -124,39 +95,6 @@ impl BindingPattern {
     /// more-specific `other`.
     pub(crate) fn subsumes(&self, other: &BindingPattern) -> bool {
         self.arity == other.arity && (self.bound & !other.bound) == 0
-    }
-
-    /// Greatest lower bound: the most-general common subsumer = the **intersection**
-    /// of the two bound sets.
-    ///
-    /// # Panics
-    ///
-    /// Panics on an arity mismatch (all patterns for one predicate share its arity).
-    pub(crate) fn meet(&self, other: &BindingPattern) -> BindingPattern {
-        assert_eq!(
-            self.arity, other.arity,
-            "meet requires equal arity (one predicate, one arity)"
-        );
-        BindingPattern {
-            bound: self.bound & other.bound,
-            arity: self.arity,
-        }
-    }
-
-    /// Least upper bound: the **union** of the two bound sets.
-    ///
-    /// # Panics
-    ///
-    /// Panics on an arity mismatch (all patterns for one predicate share its arity).
-    pub(crate) fn join(&self, other: &BindingPattern) -> BindingPattern {
-        assert_eq!(
-            self.arity, other.arity,
-            "join requires equal arity (one predicate, one arity)"
-        );
-        BindingPattern {
-            bound: self.bound | other.bound,
-            arity: self.arity,
-        }
     }
 
     /// The deterministic per-position code string: one char per position, `'b'`

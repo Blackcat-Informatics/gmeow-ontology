@@ -443,8 +443,8 @@ fn semantic_class_owner(predicate: &str, subject: String) -> String {
     subject
 }
 
-fn semantic_value(predicate: &str, term: TermValue) -> TermValue {
-    let term = crate::facts::skolemize(&term).into_owned();
+fn semantic_value(predicate: &str, term: &TermValue) -> TermValue {
+    let term = crate::facts::skolemize(term).into_owned();
     if let TermValue::Iri(iri) = &term {
         let semantics = crate::native_semantics::SemanticVocabulary::GroundedLogicV1;
         if semantics.alternate_marker(predicate, iri).is_some()
@@ -700,7 +700,7 @@ impl WorldData {
         boundaries.into_iter().collect()
     }
 
-    fn support_term(&self, subject: &str, predicate: &str, object: TermValue) -> Support {
+    fn support_term(&self, subject: &str, predicate: &str, object: &TermValue) -> Support {
         self.source_premises
             .get(&(
                 subject.to_owned(),
@@ -711,10 +711,10 @@ impl WorldData {
             .unwrap_or_default()
     }
     fn support(&self, subject: &str, predicate: &str, object: &str) -> Support {
-        self.support_term(subject, predicate, TermValue::iri(object))
+        self.support_term(subject, predicate, &TermValue::iri(object))
     }
     fn note(&mut self, subject: &str, predicate: &str, quad: &purrdf::RdfQuad, support: &Support) {
-        let value = semantic_value(predicate, crate::reason::dataset::value(&quad.object));
+        let value = semantic_value(predicate, &crate::reason::dataset::value(&quad.object));
         if (EXPRESSION_DEFINITION_PREDICATES.contains(&predicate)
             || matches!(predicate, OWL_MEMBERS | OWL_DISTINCT_MEMBERS))
             && !matches!(&value, TermValue::Iri(_))
@@ -856,14 +856,14 @@ impl Scan {
         };
         for row in rows {
             let (quad, support) = row?;
-            scan.ingest(quad, support);
+            scan.ingest(&quad, &support);
         }
         scan.prepare_schema();
         Ok(scan)
     }
 
     /// Append one committed statement with its real native origin and source leaves.
-    fn ingest(&mut self, quad: purrdf::RdfQuad, support: Support) {
+    fn ingest(&mut self, quad: &purrdf::RdfQuad, support: &Support) {
         let world = world_key(&quad.graph_name);
         let graph = quad.graph_name.as_ref().map(crate::reason::dataset::value);
         let source =
@@ -897,7 +897,7 @@ impl Scan {
                 let owner = crate::reason::dataset::value(&quad.subject);
                 let owner_key = gmeow_term_arena::engine::native_term_key(&owner);
                 let w = world_entry(&mut self.worlds, world, self.joint);
-                w.note(&owner_key, &predicate, &quad, &support);
+                w.note(&owner_key, &predicate, quad, support);
                 if predicate != RDF_TYPE {
                     w.unsupported_expression_owners
                         .insert((owner_key, predicate.clone()), owner);
@@ -928,13 +928,13 @@ impl Scan {
                     | RDF_REST
             )
         {
-            w.note(&subject, &predicate, &quad, &support);
+            w.note(&subject, &predicate, quad, support);
         }
 
         match predicate.as_str() {
             RDF_TYPE => {
                 if let Some(object) = resource_key(&quad.object) {
-                    let object = semantic_value(&predicate, TermValue::iri(object))
+                    let object = semantic_value(&predicate, &TermValue::iri(object))
                         .as_iri()
                         .expect("resource marker")
                         .to_owned();
@@ -1005,14 +1005,14 @@ impl Scan {
             }
             RDF_FIRST => {
                 self.firsts
-                    .entry(world.clone())
+                    .entry(world)
                     .or_default()
                     .insert(subject.clone(), quad.object.clone());
             }
             RDF_REST => {
                 if let Some(object) = resource_key(&quad.object) {
                     self.rests
-                        .entry(world.clone())
+                        .entry(world)
                         .or_default()
                         .entry(subject.clone())
                         .or_default()
@@ -1222,7 +1222,7 @@ impl Scan {
                 state.make(ind);
             }
             for (a, b) in &w.same_as {
-                state.union(a, b, w.support(a, OWL_SAME_AS, b));
+                state.union(a, b, &w.support(a, OWL_SAME_AS, b));
             }
 
             for individual in &all_individuals {
@@ -1249,7 +1249,7 @@ impl Scan {
                     if let Err(proof) = state.add(
                         individual,
                         obligation.clone(),
-                        existence.merge(definition),
+                        &existence.merge(definition),
                         budget,
                     ) {
                         return WorldOutcome::Inconsistent(proof);
@@ -1262,13 +1262,14 @@ impl Scan {
                 for class in classes {
                     let (concept, definition) = resolver.resolve_supported(class);
                     let support = w.support(ind, RDF_TYPE, class).merge(&definition);
-                    if let Err(proof) = state.add(ind, concept, support, budget) {
+                    if let Err(proof) = state.add(ind, concept, &support, budget) {
                         return WorldOutcome::Inconsistent(proof);
                     }
                 }
             }
             for (member, definition, support) in &ctx.enumerated {
-                if let Err(proof) = state.add(member, definition.clone(), support.clone(), budget) {
+                if let Err(proof) = state.add(member, definition.clone(), &support.clone(), budget)
+                {
                     return WorldOutcome::Inconsistent(proof);
                 }
             }
@@ -1643,7 +1644,7 @@ impl Ctx {
             nominals.push((owner.clone(), support.clone()));
             let (definition, proof) = resolver.resolve_supported(owner);
             let entry = subsumers.entry(owner.clone()).or_default();
-            entry.push((Concept::Nominals(members.clone()), support.clone()));
+            entry.push((Concept::Nominals(members.clone()), support));
             entry.push((definition.clone(), proof.clone()));
             for member in members {
                 enumerated.push((member, definition.clone(), proof.clone()));
@@ -1714,7 +1715,7 @@ impl Ctx {
         );
         for (obligation, proof) in obligations {
             support.extend(&proof);
-            if let Err(closing) = state.add(FRESH_ELEMENT, obligation, proof, budget) {
+            if let Err(closing) = state.add(FRESH_ELEMENT, obligation, &proof, budget) {
                 return Some(support.merge(&Support::of_proof(&closing)));
             }
         }
@@ -1824,7 +1825,7 @@ impl Resolver<'_> {
             return (vec![Concept::Blocked], Support::default());
         }
         expansion.spent += 1;
-        let marker = semantic_value(RDF_TYPE, TermValue::iri(node));
+        let marker = semantic_value(RDF_TYPE, &TermValue::iri(node));
         if intrinsic && marker.as_iri() == Some(OWL_THING) {
             return (vec![Concept::Top], Support::default());
         }
@@ -2158,7 +2159,7 @@ impl State {
         support
     }
 
-    fn union(&mut self, left: &str, right: &str, support: Support) -> bool {
+    fn union(&mut self, left: &str, right: &str, support: &Support) -> bool {
         let a = self.find(left);
         let b = self.find(right);
         if a == b {
@@ -2224,7 +2225,7 @@ impl State {
         &mut self,
         individual: &str,
         concept: Concept,
-        support: Support,
+        support: &Support,
         budget: &mut u64,
     ) -> Result<bool, RefutationProof> {
         *budget = budget.saturating_sub(1);
@@ -2239,7 +2240,7 @@ impl State {
             Concept::And(concepts) => {
                 let mut changed = false;
                 for concept in concepts {
-                    changed |= self.add(&root, concept, support.clone(), budget)?;
+                    changed |= self.add(&root, concept, &support.clone(), budget)?;
                 }
                 Ok(changed)
             }
@@ -2431,7 +2432,7 @@ fn saturate(
                                 match state.add(
                                     &root,
                                     sub.clone(),
-                                    support.merge(definition),
+                                    &support.merge(definition),
                                     budget,
                                 ) {
                                     Ok(changed) => local_changed |= changed,
@@ -2442,7 +2443,7 @@ fn saturate(
                     }
                     Concept::And(concepts) => {
                         for concept in concepts {
-                            match state.add(&root, concept.clone(), support.clone(), budget) {
+                            match state.add(&root, concept.clone(), &support.clone(), budget) {
                                 Ok(changed) => local_changed |= changed,
                                 Err(proof) => return Saturation::Closed(proof),
                             }
@@ -2460,7 +2461,8 @@ fn saturate(
                                 support.clone(),
                             ));
                         }
-                        if members.len() == 1 && state.union(&root_of, &members[0], support.clone())
+                        if members.len() == 1
+                            && state.union(&root_of, &members[0], &support.clone())
                         {
                             merged = true;
                             break;
@@ -2483,7 +2485,7 @@ fn saturate(
                             ));
                         }
                         if live.len() == 1 {
-                            match state.add(&root, live[0].clone(), proof, budget) {
+                            match state.add(&root, live[0].clone(), &proof, budget) {
                                 Ok(changed) => local_changed |= changed,
                                 Err(proof) => return Saturation::Closed(proof),
                             }
@@ -2596,7 +2598,7 @@ fn search(
                 let assumption = action.assumption();
                 let result = match action {
                     Action::Add(root, concept, support) => {
-                        match state.add(&root, concept, support, budget) {
+                        match state.add(&root, concept, &support, budget) {
                             Err(proof) => SearchResult::Unsat(proof),
                             // A non-progressing recursive source choice cannot certify either result.
                             Ok(false) => SearchResult::Bound(if *budget == 0 {
@@ -2608,7 +2610,7 @@ fn search(
                         }
                     }
                     Action::Merge(root, member, support) => {
-                        state.union(&root, &member, support);
+                        state.union(&root, &member, &support);
                         search(state, ctx, budget, depth + 1, progress)
                     }
                 };

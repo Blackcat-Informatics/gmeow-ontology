@@ -42,8 +42,7 @@ struct Answer {
 
 /// `gmeow-dev logic query WORLD QUERY_FILE …` — resolve a backward goal over a
 /// materialized world, routing through the native dispatcher.
-#[allow(clippy::too_many_arguments)]
-pub fn query(
+pub(crate) fn query(
     world: &Path,
     query_file: &Path,
     profile: &str,
@@ -257,7 +256,7 @@ fn render_query(
 }
 
 /// The ten `logic compile --mode` back-ends, in the Python `_LOGIC_MODES` order.
-pub const LOGIC_MODES: &[&str] = &[
+pub(crate) const LOGIC_MODES: &[&str] = &[
     "owl-dl",
     "owl-el",
     "datalog",
@@ -271,7 +270,7 @@ pub const LOGIC_MODES: &[&str] = &[
 ];
 
 /// Validate a selected projection before admitting a corpus-producing command.
-pub fn parse_mode(mode: &str) -> gmeow_errors::Result<String> {
+pub(crate) fn parse_mode(mode: &str) -> gmeow_errors::Result<String> {
     if LOGIC_MODES.contains(&mode) {
         Ok(mode.to_owned())
     } else {
@@ -283,7 +282,7 @@ pub fn parse_mode(mode: &str) -> gmeow_errors::Result<String> {
 }
 
 /// Adapt the typed diagnostic to Clap's external parsing-error boundary.
-pub fn mode_parser() -> impl TypedValueParser<Value = String> {
+pub(crate) fn mode_parser() -> impl TypedValueParser<Value = String> {
     StringValueParser::new().try_map(|mode| {
         parse_mode(&mode).map_err(|diagnostic| {
             clap::Error::raw(clap::error::ErrorKind::InvalidValue, diagnostic.to_string())
@@ -293,7 +292,7 @@ pub fn mode_parser() -> impl TypedValueParser<Value = String> {
 
 /// `gmeow-dev logic compile [--check] [--mode M]` — emit or drift-check the
 /// generated logic artifacts.
-pub fn compile(check: bool, mode: Option<&str>) -> i32 {
+pub(crate) fn compile(check: bool, mode: Option<&str>) -> i32 {
     if let Some(mode) = mode
         && let Err(error) = parse_mode(mode)
     {
@@ -354,7 +353,7 @@ fn mode_path(mode: &str) -> &'static str {
 }
 
 /// Inspect the producer's portable native lowering without admitting it for proof.
-pub fn prepared_canon(path: &Path) -> i32 {
+pub(crate) fn prepared_canon(path: &Path) -> i32 {
     use std::io::Read as _;
 
     use gmeow_gts_profile::archive::{

@@ -9,7 +9,7 @@
 //! classifier (never hard-coded here), so a license change flips the policy.
 
 /// `(key, display name, license id)` for every curated alignment target.
-pub const ALIGNMENT_TARGETS: &[(&str, &str, &str)] = &[
+pub(crate) const ALIGNMENT_TARGETS: &[(&str, &str, &str)] = &[
     ("gufo", "gUFO", "MIT"),
     ("ontouml", "OntoUML", "CC-BY-SA-4.0"),
     ("umbel", "UMBEL", "CC-BY-3.0"),
@@ -80,7 +80,7 @@ pub const ALIGNMENT_TARGETS: &[(&str, &str, &str)] = &[
 ];
 
 /// The `(name, license)` for a target key, if curated.
-pub fn target(key: &str) -> Option<(&'static str, &'static str)> {
+pub(crate) fn target(key: &str) -> Option<(&'static str, &'static str)> {
     ALIGNMENT_TARGETS
         .iter()
         .find(|(k, _, _)| *k == key)

@@ -370,6 +370,20 @@ itself. Keep the separation when adding stages: a stage that can fail the build
 on *content* (as opposed to failing because it could not produce its output) has
 taken the gate's job.
 
+**The recorded reads are graded in `logic:`.** The pipeline records what every stage body
+read of every producer's product on the stage's receipt, outside the action key, and
+publishes the run's receipts as RDF 1.2
+(`.cache/gmeow-sync/pipeline-run-record-<scope>-v1.ttl`, written by the clean run that makes
+the synchronization manifest). `gmeow-dev pipeline-run-grade` (`make pipeline-run-grade`, a
+`make check` task after `sync`) grades that record with
+`gmeow:UnreadDataflowEdgeConstraint` and `gmeow:DeadStageProductConstraint`, authored as
+`logic:Constraint`s in `slices/core/pipeline/module.ttl` and run by the native engine over the
+authored pipeline description and the record. It reads files and runs no pipeline pass. A
+receipt whose reads were never recorded (a cache entry written before reads were recorded) is
+stated as not recorded and is not graded. The Rust lane-level check in `crates/pipeline/src/reads.rs`
+remains the enforcing check of every run; the two agree on every edge-level case, and the
+seeded cases in `crates/pipeline/src/run_record.tests.rs` hold them to it.
+
 ### P4 — Do not recompute what the producer already recorded — but prove freshness first
 
 **The rule.** A whole-corpus computation runs once per gate. A gate that needs

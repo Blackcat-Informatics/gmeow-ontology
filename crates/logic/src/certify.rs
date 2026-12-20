@@ -524,19 +524,8 @@ fn is_stratified(graph: &DepGraph) -> bool {
 
 /// Whether the typed program is stratifiable (no negation-as-failure cycle).
 ///
-/// Thin wrapper over the existing dependency-graph analysis, exposed so the later
-/// `py.rs` materialize routing phase can dispatch stratifiable
-/// programs to the stratified chase and non-stratifiable ones to the native
-/// well-founded / stable-model evaluators.  Additive; reuses
-/// [`eval_rule_views`], [`DepGraph`], and [`is_stratified`] verbatim.
-///
-/// # Errors
-///
-/// The input is already typed and therefore requires no text-rule parse step.
-// Phase-A scaffolding for the `py.rs` materialize router that dispatches on
-// stratifiability (stratified chase vs well-founded / stable-model evaluators) is
-// Phase B; this helper is landed now so the routing change is additive.
-#[allow(dead_code)]
+/// Thin wrapper over the dependency-graph analysis; the fragment admission check
+/// uses it to refuse programs the stratified chase cannot evaluate.
 pub(crate) fn is_stratifiable(rules: &[crate::rule_ir::EvalRule]) -> bool {
     if rules.iter().any(|rule| rule.reduction.is_some()) {
         return crate::physical::stratify(rules).is_some();

@@ -68,11 +68,11 @@ fn json_conformance_positive_all_error_branches_retain_causal_identity() {
     use gmeow_errors::{Diag, DiagLedger, StageId};
     let mut ledger = DiagLedger::new();
     let cause = ledger.attach(
-        Diag::from(std::io::Error::other("authored premise")).with_focus("urn:vector:premise"),
+        &Diag::from(std::io::Error::other("authored premise")).with_focus("urn:vector:premise"),
         StageId::new("input"),
     );
     let failure = ledger.record(
-        Diag::from(std::io::Error::other("codec refused"))
+        &Diag::from(std::io::Error::other("codec refused"))
             .with_focus("urn:vector:codec")
             .with_antecedents([cause]),
         StageId::new("codec"),

@@ -290,7 +290,7 @@ impl MetaProgram {
             compiled.program(),
             compiled.diagnostics(),
             compiled.owner_lowerings(),
-            meta_nodes,
+            &meta_nodes,
         )
     }
 
@@ -315,7 +315,7 @@ impl MetaProgram {
             theory.program(),
             theory.diagnostics(),
             theory.owner_lowerings(),
-            meta_rule_nodes(theory.source().dataset()),
+            &meta_rule_nodes(theory.source().dataset()),
         )
     }
 
@@ -324,7 +324,7 @@ impl MetaProgram {
         program: &LogicProgram,
         diags: &[Diagnostic],
         owners: &[OwnerLowering],
-        meta_nodes: BTreeSet<SourceNode>,
+        meta_nodes: &BTreeSet<SourceNode>,
     ) -> gmeow_errors::Result<Option<Self>> {
         if meta_nodes.is_empty() {
             return Ok(None);

@@ -351,6 +351,29 @@ fn stage_error(message: String) -> gmeow_errors::Diag {
     })
 }
 
+/// The authored root ontology and slice modules, without imports, as one frozen
+/// query dataset taken from the upstream catalog's original parses.
+///
+/// # Errors
+/// A missing catalog product or a failed union.
+pub(crate) fn authored_query_dataset(
+    input: &StageInput<'_>,
+) -> gmeow_errors::Result<purrdf::slice::rdf_query::Dataset> {
+    authored_query_dataset_of(catalog(input)?)
+}
+
+/// The authored root ontology and slice modules of `catalog`, without imports, as one
+/// frozen query dataset.
+///
+/// # Errors
+/// A failed union or an allocation that cannot be unwrapped.
+pub(crate) fn authored_query_dataset_of(
+    catalog: &SourceCatalog,
+) -> gmeow_errors::Result<purrdf::slice::rdf_query::Dataset> {
+    purrdf::slice::rdf_query::Dataset::from_frozen(catalog.sources().authored_dataset()?)
+        .map_err(|error| stage_error(format!("authored query dataset: {error}")))
+}
+
 /// Borrow an upstream catalog through its mandatory typed product binding.
 pub(crate) fn catalog<'a>(input: &StageInput<'a>) -> gmeow_errors::Result<&'a SourceCatalog> {
     let product = input
@@ -397,7 +420,7 @@ impl Stage for ParseSourcesStage {
     fn run(&self, input: StageInput<'_>) -> gmeow_errors::Result<StageOutput> {
         let started = Instant::now();
         let catalog = Arc::new(SourceCatalog::load(input.root)?);
-        let product = source_catalog_product(catalog.clone())?;
+        let product = source_catalog_product(&catalog)?;
         Ok(StageOutput {
             product,
             diags: Vec::new(),
@@ -416,7 +439,7 @@ impl Stage for ParseSourcesStage {
 }
 
 /// Bind the native catalog to the same receipt used by cache keys and consumers.
-fn source_catalog_product(catalog: Arc<SourceCatalog>) -> gmeow_errors::Result<StageProduct> {
+fn source_catalog_product(catalog: &Arc<SourceCatalog>) -> gmeow_errors::Result<StageProduct> {
     let mut builder = purrdf::RdfDatasetBuilder::new();
     let subject = purrdf::RdfTerm::iri(format!("urn:gmeow:source-catalog:{}", catalog.identity()));
     let graph = purrdf::RdfTerm::iri(GRAPH_SOURCE_CATALOG);

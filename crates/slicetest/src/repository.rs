@@ -167,7 +167,7 @@ pub fn produce_repository_verdict(
         .get::<SliceSpecVerdict>(&context)
         .map_err(|error| fail(format!("load slice-spec verdict: {error}")))?
     {
-        return outcome_from_entry(entry, false, context.inputs.len());
+        return outcome_from_entry(&entry, false, context.inputs.len());
     }
 
     let verdict = execute_repository_specs(
@@ -209,11 +209,11 @@ pub fn verify_cached(
                 "authenticated slice-spec verdict is absent; a test-facing verifier may not execute the repository sweep",
             )
         })?;
-    outcome_from_entry(entry, false, context.inputs.len())
+    outcome_from_entry(&entry, false, context.inputs.len())
 }
 
 fn outcome_from_entry(
-    entry: VerifiedEntry<SliceSpecVerdict>,
+    entry: &VerifiedEntry<SliceSpecVerdict>,
     built: bool,
     expected_inputs: usize,
 ) -> Result<SliceSpecOutcome> {
@@ -953,13 +953,13 @@ fn load_task_identity(
                 task.path.display()
             ))
         })?;
-    task_identity_from_entry(repo_root, task, entry)
+    task_identity_from_entry(repo_root, task, &entry)
 }
 
 fn task_identity_from_entry(
     repo_root: &Path,
     task: &SpecTask,
-    entry: VerifiedEntry<SpecTaskVerdict>,
+    entry: &VerifiedEntry<SpecTaskVerdict>,
 ) -> Result<SliceSpecTaskIdentity> {
     let decoded: SpecTaskVerdict = purrdf_lex::json::record::from_slice(&entry.bytes)
         .map_err(|error| fail(format!("decode slice-spec task verdict: {error}")))?;
@@ -1262,7 +1262,7 @@ pub fn execute_worker(
             .map_err(|error| fail(format!("load worker task receipt: {error}")))?
         {
             Some(entry) => {
-                let identity = task_identity_from_entry(repo_root, task, entry)?;
+                let identity = task_identity_from_entry(repo_root, task, &entry)?;
                 println!(
                     "slice-spec task: mode=receipt-hit kind={} path={} action={} receipt={}",
                     identity.kind, identity.path, identity.action_key, identity.receipt_digest

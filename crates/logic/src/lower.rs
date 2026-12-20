@@ -8,7 +8,6 @@
 //! derives the evaluable rules **straight from the canonical source AST**, so the
 //! canonical IR is the single definitional source and the runtime forms are mere
 //! views of it.
-#![allow(dead_code)]
 
 use purrdf::TermValue;
 

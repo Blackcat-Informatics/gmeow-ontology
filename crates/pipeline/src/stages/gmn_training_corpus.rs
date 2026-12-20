@@ -578,8 +578,8 @@ struct CorpusWriter {
 }
 
 impl CorpusWriter {
-    fn push(&mut self, quad: RdfQuad) -> gmeow_errors::Result<()> {
-        self.builder.push_owned_quad(&quad)?;
+    fn push(&mut self, quad: &RdfQuad) -> gmeow_errors::Result<()> {
+        self.builder.push_owned_quad(quad)?;
         self.emitted_quads += 1;
         Ok(())
     }
@@ -683,25 +683,25 @@ fn emit_kept(
     schema_version: &str,
 ) -> gmeow_errors::Result<()> {
     let subject = format!("{EX}example-{index}");
-    writer.push(iri_quad(
+    writer.push(&iri_quad(
         &subject,
         RDF_TYPE,
         &format!("{GMEOW}GmnTrainingExample"),
     ))?;
     // task / input / target — the paired training example.
-    writer.push(str_quad(
+    writer.push(&str_quad(
         &subject,
         &format!("{GMEOW}gmnTrainingTask"),
         "verbalize",
         None,
     ))?;
-    writer.push(str_quad(
+    writer.push(&str_quad(
         &subject,
         &format!("{GMEOW}gmnTrainingInput"),
         &cert.input,
         None,
     ))?;
-    writer.push(str_quad(
+    writer.push(&str_quad(
         &subject,
         &format!("{GMEOW}gmnTrainingTarget"),
         &cert.target,
@@ -715,7 +715,7 @@ fn emit_kept(
         "gmnVerdictProofObligation",
         "gmnVerdictRingClean",
     ] {
-        writer.push(str_quad(
+        writer.push(&str_quad(
             &subject,
             &format!("{GMEOW}{verdict}"),
             "true",
@@ -723,13 +723,13 @@ fn emit_kept(
         ))?;
     }
     // The discharged proof obligation (the Curry–Howard checked derivation).
-    writer.push(iri_quad(
+    writer.push(&iri_quad(
         &subject,
         &format!("{GMEOW}gmnTrainingProofDerivation"),
         &cert.derivation_iri,
     ))?;
     // Version provenance: exactly one gmnSchemaVersion per kept pair.
-    writer.push(str_quad(
+    writer.push(&str_quad(
         &subject,
         gmeow_lang_bridge::PRED_GMN_SCHEMA_VERSION,
         schema_version,
@@ -745,18 +745,18 @@ fn emit_rejected(
     reason: &Rejection,
 ) -> gmeow_errors::Result<()> {
     let subject = format!("{EX}rejected-{index}");
-    writer.push(iri_quad(
+    writer.push(&iri_quad(
         &subject,
         RDF_TYPE,
         &format!("{GMEOW}GmnRejectedCandidate"),
     ))?;
-    writer.push(str_quad(
+    writer.push(&str_quad(
         &subject,
         &format!("{GMEOW}gmnRejectionStage"),
         reason.stage.as_str(),
         None,
     ))?;
-    writer.push(iri_quad(
+    writer.push(&iri_quad(
         &subject,
         &format!("{GMEOW}gmnRejectionReason"),
         &reason.failure_class,

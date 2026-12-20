@@ -75,7 +75,7 @@ pub fn attach_remediations(report: &mut Report) {
         if let Some(graph) = &finding.source_graph {
             diag = diag.with_graph(graph.clone());
         }
-        ledger.attach(diag, stage.clone());
+        ledger.attach(&diag, stage.clone());
 
         // The fingerprint the ledger interned this witness under — the annotate key.
         let source_ctx = SourceContext {

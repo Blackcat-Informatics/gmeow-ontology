@@ -268,7 +268,7 @@ impl SerializationDist {
         SerializationDist::Pydantic,
     ];
 
-    fn slug(&self) -> &'static str {
+    fn slug(self) -> &'static str {
         match self {
             SerializationDist::Okf => "okf",
             SerializationDist::Jsonld => "jsonld",
@@ -277,7 +277,7 @@ impl SerializationDist {
         }
     }
 
-    fn media_type(&self) -> &'static str {
+    fn media_type(self) -> &'static str {
         match self {
             SerializationDist::Okf => "application/json",
             SerializationDist::Jsonld => "application/ld+json",
@@ -286,7 +286,7 @@ impl SerializationDist {
         }
     }
 
-    fn consumer(&self) -> &'static str {
+    fn consumer(self) -> &'static str {
         match self {
             SerializationDist::Okf => "consumerKnowledgeFederation",
             SerializationDist::Jsonld => "consumerLinkedDataTooling",
@@ -341,7 +341,7 @@ impl SiteSubAsset {
     }
 
     /// The wasm engines are `application/wasm`; the conjecture demo library is Turtle.
-    fn media_type(&self) -> &'static str {
+    fn media_type(self) -> &'static str {
         match self {
             SiteSubAsset::ConjectureDemo => "text/turtle",
             _ => "application/wasm",

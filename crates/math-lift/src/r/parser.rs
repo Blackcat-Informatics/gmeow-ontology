@@ -1656,7 +1656,11 @@ fn expand_terms(
                             && value.fract() == 0.0
                             && *value <= f64::from(u32::MAX) =>
                     {
-                        #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+                        #[expect(
+                            clippy::cast_possible_truncation,
+                            clippy::cast_sign_loss,
+                            reason = "the guard above bounds the value to 0..=u32::MAX"
+                        )]
                         let order = *value as u32;
                         order
                     }

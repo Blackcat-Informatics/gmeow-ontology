@@ -48,7 +48,7 @@ pub(crate) mod facts;
 pub mod foundation;
 /// The goal-directed (backward) demonstrator façade — the single thin `pub` surface over
 /// the proof-carrying full-FOL backward engine (`crate::physical::resolve_fol` +
-/// `crate::physical::proof::check`), evaluating shipped structured demonstrators into
+/// PurRDF's `check_fol_proof`), evaluating shipped structured demonstrators into
 /// proof-checked answers the pipeline folds into `graph/goal-directed` of `gmeow.gts`.
 pub mod goal_directed;
 mod observation_json;

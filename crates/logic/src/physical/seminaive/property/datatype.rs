@@ -177,6 +177,21 @@ impl DatatypePlan {
             .admits(count)
     }
 
+    /// Whether the conjunction of `plans` admits `count` members, decided by PurRDF on the exact
+    /// conjunction rather than on each plan. `None` withholds the answer when an operand has no
+    /// exact PurRDF range or PurRDF cannot decide the conjunction.
+    pub(crate) fn admits_conjunction<'a>(
+        plans: impl IntoIterator<Item = &'a Self>,
+        count: u128,
+    ) -> Option<bool> {
+        extent::conjunction_admits(
+            plans
+                .into_iter()
+                .map(|plan| (plan.nodes.as_slice(), plan.root)),
+            count,
+        )
+    }
+
     /// One topological evaluation visits shared expression nodes once per value.
     /// Complement negates a datatype membership, never absence of an RDF fact.
     pub(crate) fn contains(&self, source: &TermValue, values: &mut NativeValues) -> Option<bool> {

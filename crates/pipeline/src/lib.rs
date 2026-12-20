@@ -79,6 +79,7 @@ pub mod put_executor;
 pub mod reads;
 pub mod registry;
 pub mod run;
+pub mod run_record;
 pub mod scheduler;
 pub mod scoreboards;
 pub mod stages;

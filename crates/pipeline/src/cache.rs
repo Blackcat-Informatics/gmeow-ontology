@@ -404,6 +404,30 @@ pub struct ReceiptEntity {
     pub decoded_bytes: u64,
 }
 
+/// What one stage read of each producer's product when its product was made, and whether
+/// that product leaves the pipeline by a route the authored pipeline graph cannot state.
+///
+/// A receipt carries this outside the action key: a stage served from the cache re-serves
+/// the reads recorded when it ran. A receipt without it is a receipt whose reads were never
+/// recorded, which is different from a stage that read nothing.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ReceiptReads {
+    /// One row per producer edge the stage read through, sorted by producer. An edge the
+    /// stage declared data lanes for and never read has no row.
+    pub edges: Vec<ReceiptEdgeReads>,
+    /// Whether the product holds a committed byte artifact or its stage is a validation
+    /// gate: the exits the authored pipeline graph does not declare.
+    pub holds_exit: bool,
+}
+
+/// The lanes one stage read of one producer's product, in the record spelling of
+/// [`crate::reads::Read::record`], sorted.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ReceiptEdgeReads {
+    pub producer: String,
+    pub lanes: Vec<String>,
+}
+
 /// Immutable deterministic receipt for one stage action. Observations such as
 /// hit/miss, elapsed time, RSS, and transfer bytes deliberately live elsewhere.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -424,6 +448,10 @@ pub struct StageReceipt {
     pub blob_representations: Vec<ReceiptEntity>,
     pub logical_artifacts: Vec<ReceiptEntity>,
     pub typed_handles: Vec<ReceiptEntity>,
+    /// The reads recorded when the product was made; absent when none were recorded. Absent
+    /// is omitted from the serialized receipt, so a receipt written without it keeps its bytes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reads: Option<ReceiptReads>,
 }
 
 impl StageReceipt {
@@ -431,6 +459,12 @@ impl StageReceipt {
     pub fn digest(&self) -> String {
         let bytes = serde_json::to_vec(self).expect("StageReceipt JSON serialization");
         content_digest(&[b"gmeow:stage-receipt:v2", &bytes])
+    }
+
+    /// This receipt carrying `reads`.
+    fn with_reads(mut self, reads: Option<ReceiptReads>) -> Self {
+        self.reads = reads;
+        self
     }
 
     fn from_product(
@@ -584,6 +618,7 @@ impl StageReceipt {
             blob_representations,
             logical_artifacts,
             typed_handles,
+            reads: None,
         })
     }
 }
@@ -1306,15 +1341,15 @@ impl CachedBundle {
         fn exact_lane(
             stage: &str,
             lane: &str,
-            actual: BTreeSet<String>,
+            actual: &BTreeSet<String>,
             selected: &[String],
         ) -> Result<(), gmeow_errors::Diag> {
             let selected: BTreeSet<String> = selected.iter().cloned().collect();
-            if actual == selected {
+            if *actual == selected {
                 return Ok(());
             }
             let unselected: Vec<String> = actual.difference(&selected).cloned().collect();
-            let absent: Vec<String> = selected.difference(&actual).cloned().collect();
+            let absent: Vec<String> = selected.difference(actual).cloned().collect();
             Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
                 cause: None,
                 stage: stage.to_string(),
@@ -1329,10 +1364,10 @@ impl CachedBundle {
         fn exact_commitment(
             stage: &str,
             lane: &str,
-            actual: Option<ReceiptEntity>,
+            actual: Option<&ReceiptEntity>,
             selected: &Option<ReceiptEntity>,
         ) -> Result<(), gmeow_errors::Diag> {
-            if actual == *selected {
+            if actual == selected.as_ref() {
                 return Ok(());
             }
             Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
@@ -1361,24 +1396,29 @@ impl CachedBundle {
                 })),
             })
             .collect::<Result<BTreeSet<_>, _>>()?;
-        exact_lane(&product.stage_id, "named graphs", graphs, &selection.graphs)?;
+        exact_lane(
+            &product.stage_id,
+            "named graphs",
+            &graphs,
+            &selection.graphs,
+        )?;
 
         exact_commitment(
             &product.stage_id,
             "default graph",
-            default_graph_commitment(product)?,
+            default_graph_commitment(product)?.as_ref(),
             &selection.default_graph,
         )?;
         exact_commitment(
             &product.stage_id,
             "provenance",
-            provenance_commitment(product)?,
+            provenance_commitment(product)?.as_ref(),
             &selection.provenance,
         )?;
         exact_commitment(
             &product.stage_id,
             "content store",
-            content_store_commitment(product)?,
+            content_store_commitment(product)?.as_ref(),
             &selection.content_store,
         )?;
 
@@ -1397,7 +1437,7 @@ impl CachedBundle {
         exact_lane(
             &product.stage_id,
             "blob representations",
-            blob_representations,
+            &blob_representations,
             &selection.blob_representations,
         )?;
 
@@ -1425,14 +1465,18 @@ impl CachedBundle {
         exact_lane(
             &product.stage_id,
             "logical artifacts",
-            artifacts,
+            &artifacts,
             &selection.logical_artifacts,
         )?;
 
         exact_lane(
             &product.stage_id,
             "typed handles",
-            bundle.handles().keys().cloned().collect(),
+            &bundle
+                .handles()
+                .keys()
+                .cloned()
+                .collect::<BTreeSet<String>>(),
             &selection.handles,
         )
     }
@@ -2088,9 +2132,7 @@ impl PipelineCache {
         }))
     }
 
-    /// Store a stage product under its typed action context and publish its immutable
-    /// receipt. Same-key writers must produce the same receipt; otherwise the action
-    /// is nondeterministic and publication hard-fails.
+    /// [`Self::put_recorded`] for a product whose reads were not recorded.
     pub fn put(
         &self,
         context: &StageKeyContext,
@@ -2098,6 +2140,29 @@ impl PipelineCache {
         cache_disposition: &str,
         selection: &ReceiptOutputSelection,
         product: &StageProduct,
+    ) -> Result<StageReceipt, gmeow_errors::Diag> {
+        self.put_recorded(
+            context,
+            stability,
+            cache_disposition,
+            selection,
+            product,
+            None,
+        )
+    }
+
+    /// Store a stage product under its typed action context and publish its immutable
+    /// receipt, carrying the reads recorded when the product was made. Same-key writers
+    /// must produce the same receipt; otherwise the action is nondeterministic and
+    /// publication hard-fails.
+    pub fn put_recorded(
+        &self,
+        context: &StageKeyContext,
+        stability: &str,
+        cache_disposition: &str,
+        selection: &ReceiptOutputSelection,
+        product: &StageProduct,
+        reads: Option<&ReceiptReads>,
     ) -> Result<StageReceipt, gmeow_errors::Diag> {
         let manifest = CachedBundle::from_product(product, selection)?;
         let serialized_bytes = bincode::serialized_size(&manifest).map_err(|e| {
@@ -2150,6 +2215,7 @@ impl PipelineCache {
                         Some(blob.digest.clone()),
                         blob.bytes,
                     )
+                    .map(|receipt| receipt.with_reads(reads.cloned()))
                     .map_err(PipelineActionError::from)
                 },
             )
@@ -2164,13 +2230,33 @@ impl PipelineCache {
         Ok(common.payload)
     }
 
-    /// Build a deterministic non-persisted receipt for a recomputed aggregate.
+    /// [`Self::receipt_only_recorded`] for a product whose reads were not recorded.
     pub fn receipt_only(
         context: &StageKeyContext,
         stability: &str,
         cache_disposition: &str,
         selection: &ReceiptOutputSelection,
         product: &StageProduct,
+    ) -> Result<StageReceipt, gmeow_errors::Diag> {
+        Self::receipt_only_recorded(
+            context,
+            stability,
+            cache_disposition,
+            selection,
+            product,
+            None,
+        )
+    }
+
+    /// Build a deterministic non-persisted receipt for a recomputed aggregate, carrying
+    /// the reads recorded when the product was made.
+    pub fn receipt_only_recorded(
+        context: &StageKeyContext,
+        stability: &str,
+        cache_disposition: &str,
+        selection: &ReceiptOutputSelection,
+        product: &StageProduct,
+        reads: Option<&ReceiptReads>,
     ) -> Result<StageReceipt, gmeow_errors::Diag> {
         StageReceipt::from_product(
             context.clone(),
@@ -2181,6 +2267,7 @@ impl PipelineCache {
             None,
             0,
         )
+        .map(|receipt| receipt.with_reads(reads.cloned()))
     }
 
     /// Rebuild the deterministic receipt projection from a hydrated product and
@@ -2201,7 +2288,8 @@ impl PipelineCache {
             &hit.product,
             hit.receipt.product_blob_digest.clone(),
             hit.receipt.product_blob_bytes,
-        )?;
+        )?
+        .with_reads(hit.receipt.reads.clone());
         if expected != hit.receipt {
             return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
                 cause: None,

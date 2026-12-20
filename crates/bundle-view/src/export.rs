@@ -144,7 +144,7 @@ impl<'a> FoldView<'a> {
     /// The English-only default view — `requested == ["en"]`. Every existing
     /// export-leaf caller keeps this exact behavior.
     pub fn new(dataset: &'a RdfDataset) -> Self {
-        Self::with_requested(dataset, vec!["en".to_string()])
+        Self::with_requested(dataset, &["en".to_string()])
     }
 
     /// A selector-aware view over the in-memory carrier dataset (GTS is exit-only):
@@ -152,7 +152,7 @@ impl<'a> FoldView<'a> {
     /// before the English / first-tagged / untagged fallback chain. Mirrors
     /// `language_tags.select_literal` / `filter_literals`. The term ids are the
     /// dataset's frozen [`TermId`] ordinals.
-    pub fn with_requested(dataset: &'a RdfDataset, requested: Vec<String>) -> Self {
+    pub fn with_requested(dataset: &'a RdfDataset, requested: &[String]) -> Self {
         let mut iri_index: BTreeMap<&'a str, usize> = BTreeMap::new();
         for tid in 0..dataset.term_count() {
             // This ordinal already exists in the immutable, admitted term table;
@@ -197,7 +197,7 @@ impl<'a> FoldView<'a> {
                 None => DEFAULT_SCOPE.to_string(),
                 Some(gid) => self.iri_or_empty(gid.index()),
             };
-            for key in [scope.clone(), ALL_SCOPE.to_string()] {
+            for key in [scope, ALL_SCOPE.to_string()] {
                 spo.entry(key.clone())
                     .or_default()
                     .entry(s)
@@ -2785,7 +2785,7 @@ pub fn render_all_with_languages(
     } else {
         languages.to_vec()
     };
-    let view = FoldView::with_requested(dataset, requested.clone());
+    let view = FoldView::with_requested(dataset, &requested);
     let (title, version) = fold_meta(&view)?;
     let terms = collect_terms(&view);
 

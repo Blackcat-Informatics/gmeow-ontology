@@ -88,7 +88,7 @@ fn assess(
     evaluate_path(
         dataset,
         selected,
-        PathQuery {
+        &PathQuery {
             request: "urn:request",
             formula_identity: "urn:goal",
             anchor: "urn:state:0",
@@ -192,7 +192,7 @@ fn prepared_path_shares_evidence_across_goals_and_keeps_each_execution_independe
     ] {
         let formula = formula(operator);
         let query = path
-            .prepare(PathQuery {
+            .prepare(&PathQuery {
                 request: "urn:request",
                 formula_identity: "urn:goal",
                 anchor: "urn:state:0",
@@ -243,7 +243,7 @@ fn prepared_path_never_reuses_another_observations_evidence() {
     ] {
         let path = PreparedPath::admit(dataset, &selected).unwrap();
         let query = path
-            .prepare(PathQuery {
+            .prepare(&PathQuery {
                 request: "urn:request",
                 formula_identity: "urn:goal",
                 anchor: "urn:state:0",
@@ -281,7 +281,7 @@ fn explicit_atomic_and_temporal_anchors_keep_the_full_observation_and_provenance
     ] {
         let formula = atomic_at(anchor);
         let prepared = path
-            .prepare(PathQuery {
+            .prepare(&PathQuery {
                 request: "urn:atomic-request",
                 formula_identity: "urn:atomic-goal",
                 anchor,
@@ -337,7 +337,7 @@ fn explicit_atomic_and_temporal_anchors_keep_the_full_observation_and_provenance
     ] {
         let formula = formula_at("next", anchor);
         let prepared = path
-            .prepare(PathQuery {
+            .prepare(&PathQuery {
                 request: "urn:temporal-request",
                 formula_identity: "urn:temporal-goal",
                 anchor,
@@ -364,7 +364,7 @@ fn preparation_rejects_foreign_and_malformed_anchors_before_execution() {
     let path = PreparedPath::admit(&dataset, &selected).unwrap();
     let formula = atomic_at("urn:state:0");
     for anchor in ["urn:state:2", "urn:foreign", "relative", ""] {
-        let refused = path.prepare(PathQuery {
+        let refused = path.prepare(&PathQuery {
             request: "urn:request",
             formula_identity: "urn:goal",
             anchor,
@@ -394,7 +394,7 @@ fn prepared_identity_binds_selectors_anchor_and_observation_separately_from_run_
         ("urn:request", "urn:goal", "urn:state:1"),
     ] {
         let prepared = path
-            .prepare(PathQuery {
+            .prepare(&PathQuery {
                 request,
                 formula_identity,
                 anchor,
@@ -422,7 +422,7 @@ fn prepared_identity_binds_selectors_anchor_and_observation_separately_from_run_
     }
     let alternate_formula = Formula::Not(Box::new(formula.clone()));
     let alternate = path
-        .prepare(PathQuery {
+        .prepare(&PathQuery {
             request: "urn:request",
             formula_identity: "urn:goal",
             anchor: "urn:state:0",
@@ -457,7 +457,7 @@ fn prepared_identity_binds_selectors_anchor_and_observation_separately_from_run_
     ] {
         let changed_path = PreparedPath::admit(&dataset, &changed).unwrap();
         let prepared = changed_path
-            .prepare(PathQuery {
+            .prepare(&PathQuery {
                 request: "urn:request",
                 formula_identity: "urn:goal",
                 anchor: "urn:state:0",

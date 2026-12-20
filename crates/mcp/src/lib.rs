@@ -1530,7 +1530,7 @@ impl McpView {
     /// Resolve a CURIE / local name / IRI / unambiguous prefix to its public
     /// metadata record (JSON envelope with `"ok"`), or a not-found envelope.
     #[cfg(feature = "core")]
-    fn lookup_term_json(&self, term: &str, requested: Vec<String>) -> String {
+    fn lookup_term_json(&self, term: &str, requested: &[String]) -> String {
         self.with_terms(requested, |terms| export::lookup_envelope(terms, term))
     }
 
@@ -1543,7 +1543,7 @@ impl McpView {
     /// allocate ONE owned `String` here because the resolved IRI has to outlive the
     /// cached `terms` slice that `with_terms` only lends for the closure's duration.
     #[cfg(feature = "core")]
-    fn resolve_term_iri(&self, term: &str, requested: Vec<String>) -> ConsumerResolution<String> {
+    fn resolve_term_iri(&self, term: &str, requested: &[String]) -> ConsumerResolution<String> {
         self.with_terms(requested, |terms| {
             match export::resolve_term_iri(terms, term) {
                 ConsumerResolution::Resolved(iri) => ConsumerResolution::Resolved(iri.to_owned()),
@@ -1661,7 +1661,7 @@ impl McpView {
     /// The standard llmstxt.org vocabulary index (`llms.txt`) for `requested`,
     /// with bullets linking into the published docs site.
     #[cfg(feature = "core")]
-    fn llms_txt_text(&self, requested: Vec<String>) -> String {
+    fn llms_txt_text(&self, requested: &[String]) -> String {
         let title = self.title.clone();
         let version = self.version.clone();
         let doc_urls = self.doc_urls();
@@ -1674,7 +1674,7 @@ impl McpView {
     /// GMN-1 teachability primer. A carrier that fails to yield the primer's GMN-1 codebook is a
     /// HARD FAIL (no-optionality), never a silently primer-less complete form.
     #[cfg(feature = "core")]
-    fn llms_full_text(&self, requested: Vec<String>) -> gmeow_errors::Result<String> {
+    fn llms_full_text(&self, requested: &[String]) -> gmeow_errors::Result<String> {
         let title = self.title.clone();
         let version = self.version.clone();
         let modeled_defs = self.modeled_defs();
@@ -1715,7 +1715,7 @@ impl McpView {
         term: &str,
         detail: gmeow_docs_model::card::CardDetail,
         format: CardFormat,
-        requested: Vec<String>,
+        requested: &[String],
     ) -> gmeow_errors::Result<String> {
         use gmeow_docs_model::card::CardDetail;
         let modeled_defs = self.modeled_defs();
@@ -1840,7 +1840,7 @@ impl McpView {
 
     /// The OKF manifest JSON envelope for `requested`.
     #[cfg(feature = "core")]
-    fn okf_index_json(&self, requested: Vec<String>) -> String {
+    fn okf_index_json(&self, requested: &[String]) -> String {
         self.with_terms(requested, export::okf_index_envelope)
     }
 
@@ -2746,7 +2746,7 @@ impl McpView {
     /// Run `f` over the terms collected for `requested`, collecting (and caching)
     /// on first use per requested-tag list.
     #[cfg(feature = "core")]
-    fn with_terms<R>(&self, requested: Vec<String>, f: impl FnOnce(&[Term]) -> R) -> R {
+    fn with_terms<R>(&self, requested: &[String], f: impl FnOnce(&[Term]) -> R) -> R {
         let key = requested.join(",");
         let terms = {
             let mut cache = self.cache.lock().expect("McpView term cache poisoned");
@@ -3383,14 +3383,14 @@ pub fn resource(uri: &str, name: &str, description: &str, mime: &str) -> Value {
     })
 }
 
-fn tool_text(text: String, is_error: bool) -> Value {
+fn tool_text(text: &str, is_error: bool) -> Value {
     json!({
         "content": [{"type": "text", "text": text}],
         "isError": is_error,
     })
 }
 
-fn rpc_error(id: Value, code: i64, message: &str) -> String {
+fn rpc_error(id: &Value, code: i64, message: &str) -> String {
     json!({
         "jsonrpc": "2.0",
         "id": id,

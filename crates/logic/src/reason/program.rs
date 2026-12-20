@@ -118,10 +118,10 @@ impl PreparedReasoningInput {
     /// source columns remain separate from derived rows; no RDF carrier is rebuilt.
     pub(crate) fn assert_fact(
         &mut self,
-        graph: crate::physical::LogicalGraph,
+        graph: &crate::physical::LogicalGraph,
         fact: Fact,
     ) -> gmeow_errors::Result<bool> {
-        self.assert_facts(&graph, [fact])
+        self.assert_facts(graph, [fact])
     }
 
     /// Apply a set of native assertions to one explicitly named source context as
@@ -375,6 +375,19 @@ fn prepare_reasoning_input_under(
             return Err(reason_err("reasoning predicate must be an IRI".to_owned()));
         };
         let source_subject = crate::reason::dataset::native(edb, quad.s);
+        // The engine Skolemizes blank nodes into the reserved namespace, so an authored IRI
+        // there would be indistinguishable from a blank node: refuse it before any write.
+        let source_object_term = crate::reason::dataset::native(edb, quad.o);
+        for authored in [&source_subject, &source_object_term] {
+            if let TermValue::Iri(iri) = authored
+                && gmeow_logic_compile::ir::is_skolem_iri(authored)
+            {
+                return Err(reason_err(format!(
+                    "authored IRI <{iri}> lies in the reserved Skolem namespace <{}>; that namespace names blank nodes and may not be authored",
+                    gmeow_logic_compile::ir::SKOLEM_NAMESPACE
+                )));
+            }
+        }
         let subject = crate::facts::skolemize(&source_subject);
         // Preserve selected source owners until class/source admission can issue
         // its precise typed boundary. The executable input checks row subjects
@@ -981,7 +994,7 @@ pub(super) fn class_diagnostic(
     let binding = admitted.bind_native(&input.occurrences, &input.graphs, None, None)?;
     if binding.source_refused {
         return Ok(ClassDiagnosticRun::SourceRefused {
-            admission: binding.class_admission.clone(),
+            admission: binding.class_admission,
         });
     }
     let input_contract = binding.input_contract;

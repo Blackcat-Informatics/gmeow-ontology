@@ -394,7 +394,7 @@ pub(super) struct AxiomEmission {
 }
 
 impl AxiomEmission {
-    pub fn new(axiom: LogicAxiom, source: AxiomSource) -> Self {
+    pub(super) fn new(axiom: LogicAxiom, source: AxiomSource) -> Self {
         Self {
             axiom,
             sources: vec![source],

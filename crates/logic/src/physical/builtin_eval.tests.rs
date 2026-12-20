@@ -3,6 +3,18 @@
 
 use super::*;
 
+/// A resolver that names no cells: scalar-only evaluation never reads a metric form.
+struct NoCellResolver;
+
+impl CellResolver for NoCellResolver {
+    fn gram(&self, _iri: &str) -> Option<Vec<(usize, usize, Rational)>> {
+        None
+    }
+    fn vector(&self, _iri: &str) -> Option<Vec<Rational>> {
+        None
+    }
+}
+
 /// Scalar-only test shim: the arithmetic/comparison unit tests never exercise a
 /// metric-form builtin, so they route through the zero-capability resolver. This
 /// two-argument `eval` shadows [`super::eval`] inside the test module only, so the
@@ -1200,7 +1212,7 @@ fn bilinear_sqdist_one_by_one_form_is_exact() {
 }
 
 /// An absent Gram / vector (no cells) is a typed [`BuiltinError::MetricForm`], not a
-/// gap or a wrong answer — with [`NoCellResolver`] every operand is absent.
+/// gap or a wrong answer — with a resolver that names no cells every operand is absent.
 #[test]
 fn bilinear_sqdist_absent_form_is_metric_form_error() {
     let b = bilinear(

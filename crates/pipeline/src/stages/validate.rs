@@ -206,7 +206,7 @@ fn diagnostics_report(
     let stage = StageId::new("stage-validate");
     for result in &report.results {
         ledger.attach(
-            gmeow_validate::findings::diag_from_shacl(result, failure_classes),
+            &gmeow_validate::findings::diag_from_shacl(result, failure_classes),
             stage.clone(),
         );
     }
@@ -556,7 +556,7 @@ impl Stage for ValidateStage {
             constraint_shapes,
             &mut source_observations,
         )?;
-        self.validate_input(input, source_observations)
+        self.validate_input(&input, source_observations)
     }
 }
 
@@ -565,11 +565,11 @@ impl ValidateStage {
     /// mandatory in the stage entry; tiny kernel tests supply synthetic inputs.
     fn validate_input(
         &self,
-        input: StageInput<'_>,
+        input: &StageInput<'_>,
         mut artifacts: BTreeMap<String, Vec<u8>>,
     ) -> Result<StageOutput, gmeow_errors::Diag> {
         let mut timings = Vec::new();
-        let catalog = crate::stages::parse_sources::catalog(&input)?;
+        let catalog = crate::stages::parse_sources::catalog(input)?;
         let source_dataset = catalog.materialized();
         let fresh = crate::stages::shape_union_fresh::fresh_generated_shape_members(
             self.id(),
@@ -692,7 +692,7 @@ impl ValidateStage {
         let mut advisory_claims = Vec::with_capacity(advisories.len());
         for advisory in &advisories {
             let projection = advisory.project();
-            advisory_ledger.attach(projection.diag, StageId::new("validate.advisory"));
+            advisory_ledger.attach(&projection.diag, StageId::new("validate.advisory"));
             advisory_claims.push(projection.claim);
             report.add_rule(advisory.rule());
         }
@@ -757,10 +757,10 @@ impl ValidateStage {
         drop(closure_dataset);
         for suggestion in abductive_suggestions {
             let warrant_ref =
-                advisory_ledger.attach(suggestion.warrant, StageId::new("validate.advisory"));
+                advisory_ledger.attach(&suggestion.warrant, StageId::new("validate.advisory"));
             let projection = suggestion.advisory.project();
             advisory_ledger.attach(
-                projection.diag.with_antecedents([warrant_ref]),
+                &projection.diag.with_antecedents([warrant_ref]),
                 StageId::new("validate.advisory"),
             );
             advisory_claims.push(projection.claim);

@@ -33,16 +33,6 @@ fn id_option_is_pointer_width() {
         std::mem::size_of::<Option<RowId>>(),
         std::mem::size_of::<RowId>()
     );
-    assert_eq!(
-        std::mem::size_of::<Option<RuleId>>(),
-        std::mem::size_of::<RuleId>()
-    );
-    // A TermRef is exactly its wrapped TermId — the row-tuple argument handle adds
-    // no width over the atomic handle it carries.
-    assert_eq!(
-        std::mem::size_of::<TermRef>(),
-        std::mem::size_of::<TermId>()
-    );
 }
 
 /// `Ord` is by raw index (mint order) — earlier-minted sorts first.

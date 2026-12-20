@@ -130,7 +130,7 @@ pub(crate) fn builtin_gap_ledger(gaps: &[BuiltinGap]) -> DiagLedger {
     let mut ledger = DiagLedger::new();
     let stage = StageId::new(BUILTIN_GAP_STAGE);
     for gap in gaps {
-        ledger.attach(builtin_gap_diag(gap), stage.clone());
+        ledger.attach(&builtin_gap_diag(gap), stage.clone());
     }
     ledger
 }

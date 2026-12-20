@@ -322,7 +322,8 @@ fn engine_imports(source: &str) -> BTreeMap<String, String> {
 }
 
 /// The set of names a crate exports to JavaScript: every `pub fn` carrying a
-/// `#[wasm_bindgen]` attribute. This is the GENERATOR of `pkg/<module>.d.ts`, so asserting
+/// `#[wasm_bindgen]` attribute, plus `install_scratch` where the crate invokes the
+/// `export_install_scratch!` macro that expands to it. This is the GENERATOR of `pkg/<module>.d.ts`, so asserting
 /// against it is asserting against the wasm-bindgen export set without needing the wasm
 /// build; the per-package Node lane asserts the generated `.d.ts` itself.
 fn wasm_bindgen_exports(lib_rs: &str) -> BTreeSet<String> {
@@ -346,6 +347,12 @@ fn wasm_bindgen_exports(lib_rs: &str) -> BTreeSet<String> {
             names.insert(name);
         }
         armed = false;
+    }
+    if lib_rs.lines().any(|line| {
+        line.trim_start()
+            .starts_with("::gmeow_browser_host::export_install_scratch!")
+    }) {
+        names.insert("install_scratch".to_string());
     }
     names
 }

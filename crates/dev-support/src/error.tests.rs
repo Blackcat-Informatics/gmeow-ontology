@@ -2,8 +2,40 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 use super::*;
-use gmeow_errors::intern_code;
+use gmeow_errors::{Code, intern_code};
 use std::collections::HashSet;
+
+/// The complete developer-CLI diagnostic-code catalog, in registration order.
+const GMEOW_DEV_CLI_DIAG_CODES: &[&str] = &[
+    RdfPipelineFailed::CODE,
+    BundleReadFailed::CODE,
+    SourceReadFailed::CODE,
+    OutputEncodingFailed::CODE,
+    ReasoningFailed::CODE,
+    LogicQueryFailed::CODE,
+    FeedbackBundleFailed::CODE,
+    TargetRefreshFailed::CODE,
+    VendoredCorpusDescriptorInvalid::CODE,
+    ShapeClearanceUngrounded::CODE,
+    SyncFailed::CODE,
+];
+
+/// Eagerly intern every developer-CLI diagnostic code (idempotent).
+fn register_all() -> Vec<Code> {
+    vec![
+        RdfPipelineFailed::register(),
+        BundleReadFailed::register(),
+        SourceReadFailed::register(),
+        OutputEncodingFailed::register(),
+        ReasoningFailed::register(),
+        LogicQueryFailed::register(),
+        FeedbackBundleFailed::register(),
+        TargetRefreshFailed::register(),
+        VendoredCorpusDescriptorInvalid::register(),
+        ShapeClearanceUngrounded::register(),
+        SyncFailed::register(),
+    ]
+}
 
 #[test]
 fn every_gmeow_dev_cli_code_interns_with_no_collision() {

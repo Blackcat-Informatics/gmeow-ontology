@@ -18,13 +18,13 @@ use gmeow_dev_support::error;
 /// Aggregate render and filesystem-reconciliation outcome for the complete
 /// external documentation fanout selected by `gmeow-dev sync`.
 #[derive(Debug, Default)]
-pub struct DocsSyncReport {
+pub(crate) struct DocsSyncReport {
     pub output_paths: Vec<String>,
     pub reconciliation: DocsProjectionReport,
 }
 
 /// `gmeow-dev describe TERM [--gts --lang]` — render one term card.
-pub fn describe(term: &str, gts: Option<&Path>, lang: Option<&str>) -> i32 {
+pub(crate) fn describe(term: &str, gts: Option<&Path>, lang: Option<&str>) -> i32 {
     let root = project_root();
     let bytes = match gts {
         Some(path) => match std::fs::read(path) {
@@ -176,7 +176,7 @@ pub(crate) fn console_out_is_refused(root: &Path, out: &Path) -> Option<&'static
 /// tree serves this build and not the union of every build that ever ran there. The
 /// pruning never leaves `--out`, and the refused bases above are rejected before any of it
 /// runs.
-pub fn console_assemble(out: &Path) -> i32 {
+pub(crate) fn console_assemble(out: &Path) -> i32 {
     let root = project_root();
     if let Some(base) = console_out_is_refused(&root, out) {
         return fail_code(
@@ -228,7 +228,7 @@ pub fn console_assemble(out: &Path) -> i32 {
 ///
 /// The `pdf` tree holds `gmeow.typ` only: `docs-print-pdf` compiles `gmeow.pdf`
 /// beside it and `docs-seal` writes the release manifest over the finished trees.
-pub fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32> {
+pub(crate) fn sync_docs(update: bool, lang: Option<&str>) -> Result<DocsSyncReport, i32> {
     let root = project_root();
 
     let model = match gmeow_pipeline::print_source::source_docs_model(&root) {
@@ -735,8 +735,7 @@ this projection simply flattens them for offline agent use.
 ";
 
 /// `gmeow-dev temporal QUERY [--data --focus --window-* --valid-at --as-of]`.
-#[allow(clippy::too_many_arguments)]
-pub fn temporal(
+pub(crate) fn temporal(
     query: &str,
     data: Option<&Path>,
     focus: Option<&str>,
@@ -830,7 +829,7 @@ pub fn temporal(
 }
 
 /// `gmeow-dev import-foundation JSONL --out --nq`.
-pub fn import_foundation(jsonl: &Path, out_dir: &Path, nq: Option<&Path>) -> i32 {
+pub(crate) fn import_foundation(jsonl: &Path, out_dir: &Path, nq: Option<&Path>) -> i32 {
     match gmeow_foundation_corpus::run_import(jsonl, out_dir, nq) {
         Ok((_dataset, budget)) => {
             println!("{}", budget.as_text());
@@ -842,7 +841,7 @@ pub fn import_foundation(jsonl: &Path, out_dir: &Path, nq: Option<&Path>) -> i32
 }
 
 /// `gmeow-dev crossref` — generate CrossRef DOI deposit XML from self-description.
-pub fn crossref() -> i32 {
+pub(crate) fn crossref() -> i32 {
     let root = project_root();
     let bytes = match snapshot_bytes(&root) {
         Ok(b) => b,
@@ -891,7 +890,7 @@ pub fn crossref() -> i32 {
 }
 
 /// `gmeow-dev compliance-report [--from-passing-check]`.
-pub fn compliance_report(from_passing_check: bool) -> i32 {
+pub(crate) fn compliance_report(from_passing_check: bool) -> i32 {
     let root = project_root();
     let manifest = root.join("governance").join("constitution.ttl");
     let constitution = root.join("CONSTITUTION.md");
@@ -927,7 +926,7 @@ pub fn compliance_report(from_passing_check: bool) -> i32 {
 
 /// `gmeow-dev up-projection-audit [--report --gaps]` — the correspondence-gate
 /// verdict ledger over the vendored real-world corpus.
-pub fn up_projection_audit(report_path: Option<&Path>, show_gaps: bool) -> i32 {
+pub(crate) fn up_projection_audit(report_path: Option<&Path>, show_gaps: bool) -> i32 {
     let root = project_root();
     let snapshot = match snapshot_bytes(&root) {
         Ok(b) => b,
@@ -1062,7 +1061,7 @@ const STRUCTURAL_PREDICATES: &[&str] = &[
 
 /// `gmeow-dev refresh-target-axioms [--target]` — re-vendor minimal target-axiom
 /// snapshots into `imports/targets/`. Network; IMPORT_OK targets only.
-pub fn refresh_target_axioms(target: &str) -> i32 {
+pub(crate) fn refresh_target_axioms(target: &str) -> i32 {
     let root = project_root();
     let out_dir = root.join("imports").join("targets");
     if let Err(e) = std::fs::create_dir_all(&out_dir) {

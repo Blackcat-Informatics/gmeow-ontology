@@ -15,7 +15,7 @@
 
 use std::fmt::Display;
 
-use gmeow_errors::{Code, Diag, FindingCategory, Grade, Severity, Standpoint, define_diag_kind};
+use gmeow_errors::{Diag, FindingCategory, Grade, Severity, Standpoint, define_diag_kind};
 
 define_diag_kind! {
     native_cause;
@@ -158,42 +158,6 @@ ctor!(refresh, TargetRefreshFailed);
 ctor!(vendored_corpus, VendoredCorpusDescriptorInvalid);
 ctor!(clearance, ShapeClearanceUngrounded);
 ctor!(sync, sync_caused, SyncFailed);
-
-/// The complete developer-CLI diagnostic-code catalog, in registration order.
-/// (Consumed by the collision test; the running CLI reaches its kinds directly.)
-#[allow(dead_code)]
-pub const GMEOW_DEV_CLI_DIAG_CODES: &[&str] = &[
-    RdfPipelineFailed::CODE,
-    BundleReadFailed::CODE,
-    SourceReadFailed::CODE,
-    OutputEncodingFailed::CODE,
-    ReasoningFailed::CODE,
-    LogicQueryFailed::CODE,
-    FeedbackBundleFailed::CODE,
-    TargetRefreshFailed::CODE,
-    VendoredCorpusDescriptorInvalid::CODE,
-    ShapeClearanceUngrounded::CODE,
-    SyncFailed::CODE,
-];
-
-/// Eagerly intern every developer-CLI diagnostic code (idempotent). Reachable for
-/// startup seeding and exercised by the collision test.
-#[allow(dead_code)]
-pub fn register_all() -> Vec<Code> {
-    vec![
-        RdfPipelineFailed::register(),
-        BundleReadFailed::register(),
-        SourceReadFailed::register(),
-        OutputEncodingFailed::register(),
-        ReasoningFailed::register(),
-        LogicQueryFailed::register(),
-        FeedbackBundleFailed::register(),
-        TargetRefreshFailed::register(),
-        VendoredCorpusDescriptorInvalid::register(),
-        ShapeClearanceUngrounded::register(),
-        SyncFailed::register(),
-    ]
-}
 
 #[path = "error.tests.rs"]
 #[cfg(test)]

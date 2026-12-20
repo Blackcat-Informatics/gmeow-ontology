@@ -1366,7 +1366,7 @@ fn resolve_query(
 /// Whether a quad is an asserted (EDB) input fact rather than a derived one.
 /// (Currently unused by the comparison path; retained for parity with the Python
 /// derived/input split and potential future verdicts.)
-#[allow(dead_code)]
+#[expect(dead_code)]
 fn is_asserted(quad: &RunnerQuad) -> bool {
     quad.rule_iri == ASSERT_RULE_IRI
 }

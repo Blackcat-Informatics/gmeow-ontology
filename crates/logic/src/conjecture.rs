@@ -329,7 +329,7 @@ pub fn conjecture_test(
     let (with_phi, semantics_available, inline_budget) = match ground {
         Some((subject, predicate, object)) => {
             let adjusted = session.insert(
-                LogicalGraph::Named(TermValue::iri(scenario_world)),
+                &LogicalGraph::Named(TermValue::iri(scenario_world)),
                 Fact {
                     subject: TermValue::iri(subject),
                     predicate,
@@ -514,7 +514,7 @@ fn prepare_scenario_input(
     let graph = LogicalGraph::Named(TermValue::iri(scenario_world));
     for (subject, predicate, object) in assume_context {
         input.assert_fact(
-            graph.clone(),
+            &graph.clone(),
             Fact {
                 subject: TermValue::iri(subject),
                 predicate: predicate.clone(),
@@ -551,7 +551,6 @@ fn scenario_domains(
 ///
 /// Returns `Err` when the candidate has the trivially-Horn binary shape but is NOT ground
 /// (a variable / sequence-marker subject or object), which cannot be asserted as a fact.
-#[allow(clippy::type_complexity)]
 fn as_ground_fact(candidate: &Formula) -> gmeow_errors::Result<Option<(String, String, RdfTerm)>> {
     let Formula::Atom { relation, args } = candidate else {
         return Ok(None);

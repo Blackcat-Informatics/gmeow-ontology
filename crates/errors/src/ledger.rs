@@ -346,10 +346,10 @@ impl DiagLedger {
     /// Attach a live diagnostic, stamping the producing stage (pin-on-attach). The
     /// diagnostic is lowered here — exactly once. Returns the handle to the interned
     /// node (the existing one on a fingerprint collision).
-    pub fn attach(&mut self, diag: Diag, stage: StageId) -> DiagRef {
+    pub fn attach(&mut self, diag: &Diag, stage: StageId) -> DiagRef {
         // Resolve in-process antecedent handles to content-addressed fingerprints.
         let arena = &self.arena;
-        let node = lower(&diag, stage, |r: DiagRef| arena[r.index()].fingerprint);
+        let node = lower(diag, stage, |r: DiagRef| arena[r.index()].fingerprint);
         self.insert(node)
     }
 
@@ -357,7 +357,7 @@ impl DiagLedger {
     /// its complete causal subgraph. Antecedent handles must belong to this ledger,
     /// exactly as for [`attach`](Self::attach). Unrelated observations are excluded.
     /// The resulting data is not a live error or an execution certificate.
-    pub fn record(&mut self, diag: Diag, stage: StageId) -> RecordedDiag {
+    pub fn record(&mut self, diag: &Diag, stage: StageId) -> RecordedDiag {
         let root = self.attach(diag, stage);
         let root = self.arena[root.index()].clone();
         let mut pending = root.antecedents.to_vec();

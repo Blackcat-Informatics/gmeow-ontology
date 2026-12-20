@@ -224,7 +224,7 @@ pub fn attach_gmn_failure(
         }
     };
     let diag = diag.with_focus(focus.to_owned());
-    ledger.attach(diag, gmeow_errors::StageId::new(stage_id.to_owned()));
+    ledger.attach(&diag, gmeow_errors::StageId::new(stage_id.to_owned()));
 }
 
 #[path = "error.tests.rs"]

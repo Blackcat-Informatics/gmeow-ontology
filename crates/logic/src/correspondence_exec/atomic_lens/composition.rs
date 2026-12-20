@@ -313,9 +313,9 @@ impl AtomicCompositionState {
     pub fn check_put_get(
         &self,
         identity: &str,
-        view: Arc<RdfDataset>,
+        view: &Arc<RdfDataset>,
     ) -> gmeow_errors::Result<DischargeOutcome> {
-        let updated = self.put_shared_scopes(Arc::clone(&view))?;
+        let updated = self.put_shared_scopes(Arc::clone(view))?;
         let source = updated
             .carrier()
             .materialize()
@@ -325,7 +325,7 @@ impl AtomicCompositionState {
             &case(identity),
             "composed get(put(v, s)) = v",
             actual.dataset(),
-            &view,
+            view,
         )
     }
 
