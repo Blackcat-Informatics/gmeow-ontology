@@ -1849,7 +1849,7 @@ msgstr "描述符说明操作是什么,不说明谁可执行、作用于何物�
 
 msgctxt "https://blackcatinformatics.ca/gmeow/OperationDescriptor|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:readFile a gmeow:OperationDescriptor ; rdfs:label \"read file\"@x-gmeow-english ."
-msgstr "ex:readFile a gmeow:OperationDescriptor ; rdfs:label \"read file\"@x-gmeow-english ."
+msgstr "ex:readFile a gmeow:OperationDescriptor ; rdfs:label \"读取文件\"@zh ."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/selectedRelease|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "selected release"
