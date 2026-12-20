@@ -12,7 +12,10 @@
 //! All symbols are `pub` so the registered case modules in `conformance_cases/`
 //! can use them through the consolidated runner.
 
-#![allow(dead_code)]
+#![allow(
+    dead_code,
+    reason = "Cargo compiles this shared module once per test binary, so a helper is reported dead in each binary that does not call it"
+)]
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -32,16 +35,6 @@ use purrdf::{
     TermValue, canonical_flat_nquads, flat_dataset_from_quads, flat_rdf_quads_from_dataset,
     parse_dataset, serialize_dataset,
 };
-
-// ── Grounding-correspondence vocabulary ──────────────────────────────────────
-
-pub const GROUNDING_CORRESPONDENCE: &str =
-    "https://blackcatinformatics.ca/logic/GroundingCorrespondence";
-pub const CONFIDENCE: &str = "https://blackcatinformatics.ca/gmeow/confidence";
-pub const SSSOM_FILE: &str = "https://blackcatinformatics.ca/gmeow/sssomFile";
-pub const MORPHISM_CLASS: &str = "https://blackcatinformatics.ca/logic/morphismClass";
-pub const MORPHISM_KIND: &str = "https://blackcatinformatics.ca/logic/morphismKind";
-pub const PRESERVATION_KIND: &str = "https://blackcatinformatics.ca/logic/preservationKind";
 
 pub fn exactly_one(values: BTreeSet<String>, cell: &str, field: &str) -> String {
     assert_eq!(
@@ -1781,19 +1774,9 @@ pub fn lit(s: &str) -> TermValue {
     TermValue::simple_literal(s)
 }
 
-/// A typed literal term with an explicit datatype IRI.
-pub fn typed_lit(lexical: &str, datatype: &str) -> TermValue {
-    TermValue::typed_literal(lexical, datatype)
-}
-
 /// An `xsd:integer` literal term.
 pub fn int_lit(n: i64) -> TermValue {
     TermValue::typed_literal(n.to_string(), XSD_INTEGER)
-}
-
-/// A language-tagged literal term (`rdf:langString`).
-pub fn lang_lit(lexical: &str, language: &str) -> TermValue {
-    TermValue::lang_literal(lexical, language)
 }
 
 // ── SPARQL feature coverage ────────────────────────────────────────────────────
