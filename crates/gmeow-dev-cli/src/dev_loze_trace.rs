@@ -113,6 +113,18 @@ pub(crate) enum Relation {
     Related,
 }
 
+impl Relation {
+    /// The SKOS mapping predicate's local name, as an authored alignment cell spells it.
+    const fn match_name(self) -> &'static str {
+        match self {
+            Self::Exact => "exactMatch",
+            Self::Narrow => "narrowMatch",
+            Self::Broad => "broadMatch",
+            Self::Related => "relatedMatch",
+        }
+    }
+}
+
 /// One composed correspondence.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub(crate) struct Composed {
@@ -321,11 +333,11 @@ pub(crate) fn findings(
         let key = (
             row.loze_target.clone(),
             row.external_target.clone(),
-            format!("{:?}", row.relation),
+            row.relation.match_name(),
         );
         let authored = shipped
             .iter()
-            .any(|(l, e, r)| *l == key.0 && *e == key.1 && r.eq_ignore_ascii_case(&key.2));
+            .any(|(l, e, r)| *l == key.0 && *e == key.1 && r == key.2);
         if !authored {
             out.push(Finding {
                 kind: FindingKind::Unshipped,

@@ -553,6 +553,7 @@ fn aggregate_gate_has_one_owner_for_each_expensive_equivalence_class() {
         "console-test",
         "console",
         "lint-alignment",
+        "pipeline-run-grade",
         "doc-lint",
         "slice-quality-gate",
         "compliance-report",
@@ -702,7 +703,8 @@ fn fixture_production_and_test_consumption_are_structurally_separate() {
         .expect("read authenticated producer launcher");
     assert!(
         makefile.contains("GMEOW_DEV ?= cargo xtask producer run --")
-            && controller.contains("let staged = root.join(\"dist/bin/gmeow-dev\");")
+            && controller.contains("Self::Strip => root.join(\"dist/bin/gmeow-dev\"),")
+            && controller.contains("let staged = symbols.staged(&root);")
             && controller.contains("verify(&root, &staged, &receipt_path, recipe)?;")
             && controller.contains("Command::new(&staged)"),
         "the default producer launcher must verify and execute the same staged binary used by fixture consumers"
