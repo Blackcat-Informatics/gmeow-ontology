@@ -126,7 +126,7 @@ fn diagnostic_contributions_survive_persistent_cache_and_warm_replay() {
         let mut ledger = gmeow_errors::DiagLedger::new();
         for subject in &subjects {
             ledger.attach(
-                gmeow_errors::Diag::from_rdf_loss(purrdf::LossEntry {
+                &gmeow_errors::Diag::from_rdf_loss(purrdf::LossEntry {
                     code: "schema.unrepresentable".into(),
                     from: "shacl".into(),
                     to: "json-schema".into(),

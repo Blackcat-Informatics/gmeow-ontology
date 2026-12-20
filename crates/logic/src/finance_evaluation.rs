@@ -578,7 +578,7 @@ fn bind_unit_price_inputs(
     if numerator != currency {
         return Err(gmeow_errors::Diag::of_kind(
             crate::error::UnitPriceCurrencyMismatch {
-                price: price.clone(),
+                price,
                 quoted: numerator,
                 requested: currency.into(),
             },
@@ -725,7 +725,7 @@ fn admit<D: purrdf::DatasetView<ReadError = Infallible>>(
 /// recipe mismatch, non-exact arithmetic, zero divisors and incomplete proof.
 pub fn evaluate<D: purrdf::DatasetView<ReadError = Infallible>>(
     source: &RdfDataset,
-    owner: FinanceOwner<'_, D>,
+    owner: &FinanceOwner<'_, D>,
     request: &str,
 ) -> gmeow_errors::Result<Evaluation> {
     let Admission {
@@ -735,7 +735,7 @@ pub fn evaluate<D: purrdf::DatasetView<ReadError = Infallible>>(
         expression,
         inputs,
         canonical,
-    } = admit(source, &owner, request)?;
+    } = admit(source, owner, request)?;
     let effective = records.dataset(false)?;
     let execution_context = EvaluationContext {
         identity: format!(

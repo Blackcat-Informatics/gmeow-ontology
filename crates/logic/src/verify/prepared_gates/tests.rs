@@ -526,8 +526,8 @@ fn native_prepared_laws_admission_preserves_raw_fields_and_refuses_invalid_wire(
 #[test]
 fn native_prepared_laws_refuse_arena_terms_before_publication() {
     let mut arena = TermArena::new();
-    let symbol = arena.intern_leaf(TermValue::Iri("urn:test:function".to_owned()));
-    let argument = arena.intern_leaf(TermValue::Iri("urn:test:argument".to_owned()));
+    let symbol = arena.intern_leaf(&TermValue::Iri("urn:test:function".to_owned()));
+    let argument = arena.intern_leaf(&TermValue::Iri("urn:test:argument".to_owned()));
     let handle = arena
         .intern_app(symbol, &[argument])
         .expect("authored compound uses nodes from one arena");

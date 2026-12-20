@@ -51,7 +51,7 @@ pub fn parse_clif_str(
     // ── RDF / predication channel (the round-trip authority) ────────────────────
     // Reconstruct the WHOLE program from the predications after the sentinel, by lifting
     // them through the canonical RDF frontend (reuse, not reinvention).
-    let (program, meta_diags) = parse_meta_block(&meta_src, source_iri.clone())?;
+    let (program, meta_diags) = parse_meta_block(&meta_src, source_iri)?;
     diagnostics.extend(meta_diags);
 
     // ── FOL channel (human-readable view) — VALIDATE ONLY ───────────────────────

@@ -63,28 +63,28 @@ fn iri(term: &Term) -> Result<&str> {
 struct Graph(Vec<QuadValues>);
 
 impl Graph {
-    fn object(&self, subject: &Term, predicate: Term) -> Result<&Term> {
+    fn object(&self, subject: &Term, predicate: &Term) -> Result<&Term> {
         one(
             self.0
                 .iter()
-                .filter(|row| &row.s == subject && row.p == predicate)
+                .filter(|row| &row.s == subject && row.p == *predicate)
                 .map(|row| &row.o),
-            &predicate,
+            predicate,
         )
     }
 
-    fn subject(&self, predicate: Term, object: &Term) -> Result<&Term> {
+    fn subject(&self, predicate: &Term, object: &Term) -> Result<&Term> {
         one(
             self.0
                 .iter()
-                .filter(|row| row.p == predicate && &row.o == object)
+                .filter(|row| row.p == *predicate && &row.o == object)
                 .map(|row| &row.s),
-            &predicate,
+            predicate,
         )
     }
 
-    fn require(&self, subject: &Term, predicate: Term, object: Term) -> Result<()> {
-        if *self.object(subject, predicate.clone())? != object {
+    fn require(&self, subject: &Term, predicate: &Term, object: &Term) -> Result<()> {
+        if *self.object(subject, predicate)? != *object {
             return Err(invalid(format!(
                 "incorrect value for {predicate:?} on {subject:?}"
             )));
@@ -92,11 +92,11 @@ impl Graph {
         Ok(())
     }
 
-    fn typed(&self, subject: &Term, class: Term) -> Result<()> {
+    fn typed(&self, subject: &Term, class: &Term) -> Result<()> {
         if !self
             .0
             .iter()
-            .any(|row| &row.s == subject && row.p.as_iri() == Some(TYPE) && row.o == class)
+            .any(|row| &row.s == subject && row.p.as_iri() == Some(TYPE) && row.o == *class)
         {
             return Err(invalid(format!("missing {class:?} type on {subject:?}")));
         }
@@ -104,7 +104,7 @@ impl Graph {
     }
 
     fn pressure_dimension(&self, dimension: &Term) -> Result<()> {
-        self.typed(dimension, math("DerivedDimension"))?;
+        self.typed(dimension, &math("DerivedDimension"))?;
         let predicate = math("baseDimensionExponent");
         let mut expected = std::collections::BTreeMap::from([
             (math("massDimension"), "1"),
@@ -117,20 +117,20 @@ impl Graph {
             .filter(|row| &row.s == dimension && row.p == predicate)
         {
             let component = &row.o;
-            self.typed(component, math("DimensionExponent"))?;
-            let base = self.object(component, math("exponentOfDimension"))?;
+            self.typed(component, &math("DimensionExponent"))?;
+            let base = self.object(component, &math("exponentOfDimension"))?;
             let power = expected
                 .remove(base)
                 .ok_or_else(|| invalid("unexpected or duplicate pressure dimension component"))?;
             self.require(
                 component,
-                math("exponentNumerator"),
-                Term::typed_literal(power, INTEGER),
+                &math("exponentNumerator"),
+                &Term::typed_literal(power, INTEGER),
             )?;
             self.require(
                 component,
-                math("exponentDenominator"),
-                Term::typed_literal("1", INTEGER),
+                &math("exponentDenominator"),
+                &Term::typed_literal("1", INTEGER),
             )?;
         }
         if !expected.is_empty() {
@@ -142,72 +142,72 @@ impl Graph {
     }
 
     fn quantity(&self, role: Role, view: &Composition, standpoint: &Term) -> Result<Term> {
-        let observation = self.subject(Term::iri(RM_PATH), &Term::simple_literal(role.path()))?;
+        let observation = self.subject(&Term::iri(RM_PATH), &Term::simple_literal(role.path()))?;
         iri(observation)?;
-        self.typed(observation, gm("Observation"))?;
+        self.typed(observation, &gm("Observation"))?;
         self.require(
             observation,
-            Term::iri(RM_PATH),
-            Term::simple_literal(role.path()),
+            &Term::iri(RM_PATH),
+            &Term::simple_literal(role.path()),
         )?;
         self.require(
             observation,
-            gm("observedAt"),
-            Term::typed_literal(&view.time, DATETIME),
+            &gm("observedAt"),
+            &Term::typed_literal(&view.time, DATETIME),
         )?;
-        let authority = iri(self.object(observation, gm("authorityLink"))?)?;
-        let attribution = iri(self.object(observation, gm("wasAttributedTo"))?)?;
+        let authority = iri(self.object(observation, &gm("authorityLink"))?)?;
+        let attribution = iri(self.object(observation, &gm("wasAttributedTo"))?)?;
         view.require_lineage(authority, attribution)?;
 
-        let quality = self.object(observation, gm("observationOf"))?;
+        let quality = self.object(observation, &gm("observationOf"))?;
         iri(quality)?;
-        self.typed(quality, gm("Quality"))?;
+        self.typed(quality, &gm("Quality"))?;
         self.require(
             quality,
-            gm("bearer"),
-            Term::iri("urn:openehr:subject:PARTY_SELF"),
+            &gm("bearer"),
+            &Term::iri("urn:openehr:subject:PARTY_SELF"),
         )?;
-        self.require(quality, logic("genericQuality"), gm("pressure"))?;
+        self.require(quality, &logic("genericQuality"), &gm("pressure"))?;
         let role_iri = Term::iri(format!("urn:openehr:pressure-role:{}", role.node()));
-        self.require(quality, logic("qualityRole"), role_iri.clone())?;
-        self.typed(&role_iri, logic("Role"))?;
-        let denotation = self.subject(lang("denotationTarget"), &role_iri)?;
-        self.typed(denotation, lang("Denotation"))?;
-        self.require(denotation, lang("denotationKind"), lang("denotesEntity"))?;
+        self.require(quality, &logic("qualityRole"), &role_iri)?;
+        self.typed(&role_iri, &logic("Role"))?;
+        let denotation = self.subject(&lang("denotationTarget"), &role_iri)?;
+        self.typed(denotation, &lang("Denotation"))?;
+        self.require(denotation, &lang("denotationKind"), &lang("denotesEntity"))?;
         self.require(
             denotation,
-            lang("denotationContext"),
-            Term::iri("urn:openehr:template:Blutdruck"),
+            &lang("denotationContext"),
+            &Term::iri("urn:openehr:template:Blutdruck"),
         )?;
-        let form = self.object(denotation, lang("denotedForm"))?;
-        self.typed(form, lang("Form"))?;
+        let form = self.object(denotation, &lang("denotedForm"))?;
+        self.typed(form, &lang("Form"))?;
         self.require(
             form,
-            Term::iri(LABEL),
-            Term::lang_literal(role.label(), "de"),
+            &Term::iri(LABEL),
+            &Term::lang_literal(role.label(), "de"),
         )?;
 
-        let quantity = self.object(observation, gm("observationResult"))?;
+        let quantity = self.object(observation, &gm("observationResult"))?;
         iri(quantity)?;
-        self.typed(quantity, math("Quantity"))?;
+        self.typed(quantity, &math("Quantity"))?;
         // Editing the result of one observation must never edit another standpoint.
-        self.subject(gm("observationResult"), quantity)?;
-        self.require(quantity, gm("unit"), Term::iri(UNIT))?;
-        let frame = self.object(quantity, gm("hasReferenceFrame"))?;
+        self.subject(&gm("observationResult"), quantity)?;
+        self.require(quantity, &gm("unit"), &Term::iri(UNIT))?;
+        let frame = self.object(quantity, &gm("hasReferenceFrame"))?;
         iri(frame)?;
-        self.typed(frame, gm("ReferenceFrame"))?;
-        let independent = self.object(quantity, gm("trueQuantity"))?;
-        self.typed(independent, gm("Magnitude"))?;
-        self.require(independent, gm("dimension"), gm("pressure"))?;
-        self.pressure_dimension(self.object(quantity, math("hasDimension"))?)?;
+        self.typed(frame, &gm("ReferenceFrame"))?;
+        let independent = self.object(quantity, &gm("trueQuantity"))?;
+        self.typed(independent, &gm("Magnitude"))?;
+        self.require(independent, &gm("dimension"), &gm("pressure"))?;
+        self.pressure_dimension(self.object(quantity, &math("hasDimension"))?)?;
 
-        let vantage = self.object(observation, gm("vantage"))?;
+        let vantage = self.object(observation, &gm("vantage"))?;
         if vantage != standpoint {
             return Err(invalid(
                 "observation standpoint differs from correspondence",
             ));
         }
-        self.typed(vantage, gm("Standpoint"))?;
+        self.typed(vantage, &gm("Standpoint"))?;
         let result = gm("observationResult");
         let claim = one(
             self.0.iter().filter_map(|row| {
@@ -223,7 +223,7 @@ impl Graph {
             &Term::iri(REIFIES),
         )?;
         iri(claim)?;
-        self.require(claim, gm("accordingTo"), vantage.clone())?;
+        self.require(claim, &gm("accordingTo"), &vantage.clone())?;
         Ok(quantity.clone())
     }
 }
@@ -253,7 +253,7 @@ impl Source {
     pub(super) fn parse(turtle: &[u8], view: &Composition) -> Result<Self> {
         let data = purrdf::parse_dataset(turtle, "text/turtle", None)?;
         let graph = Graph(QuadValues::surface_of(&data));
-        graph.typed(&Term::iri(CELL), logic("Correspondence"))?;
+        graph.typed(&Term::iri(CELL), &logic("Correspondence"))?;
         let cell = read_source_correspondence(
             &mut FormulaReader::new(data.as_ref()),
             &Subject::Iri(CELL.into()),
@@ -285,7 +285,7 @@ impl Source {
         let cell = &program.correspondences[0];
         let resolve = |leg: Option<&str>| -> Result<LegPath> {
             let iri = leg.ok_or_else(|| invalid("both magnitude legs are mandatory"))?;
-            graph.typed(&Term::iri(iri), logic("TransactionProgram"))?;
+            graph.typed(&Term::iri(iri), &logic("TransactionProgram"))?;
             program
                 .resolve_leg(iri)
                 .map(LegPath::normalize)
@@ -325,7 +325,7 @@ impl Source {
         let mut complement = MutableDataset::new(self.data);
         for (role, quantity) in ROLES.into_iter().zip(self.quantities) {
             let predicate = self.get.clone();
-            let object = self.graph.object(&quantity, predicate.clone())?;
+            let object = self.graph.object(&quantity, &predicate)?;
             let Term::Literal {
                 lexical_form,
                 datatype,

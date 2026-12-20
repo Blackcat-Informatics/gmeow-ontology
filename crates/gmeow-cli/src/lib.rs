@@ -127,7 +127,6 @@ pub struct Cli {
 /// It runs once on the main thread, which has ample stack, and is not reachable
 /// from a recursive or worker path; the lint targets exactly that recursion
 /// hazard.
-#[allow(clippy::large_unopt_stack_frames)]
 #[derive(Debug, Subcommand)]
 pub enum Commands {
     /// Trace a claim's readings, arguments, measurements and evidence in each graph.
@@ -1781,7 +1780,7 @@ pub fn report_stage_memory_log_failure(error: &gmeow_cli_core::StageMemoryLogErr
     let reporter = gmeow_cli_core::reporter_for(resolve_console(None));
     let diag =
         gmeow_errors::Diag::modeling_error("gmeow.stage-memory-log.failed", error.to_string());
-    gmeow_cli_core::emit_and_exit(reporter.as_ref(), diag, "gmeow")
+    gmeow_cli_core::emit_and_exit(reporter.as_ref(), &diag, "gmeow")
 }
 
 /// Parse the arguments, dispatch to the wired backend, and return the process
@@ -1897,7 +1896,9 @@ fn run_core(
             base.as_deref(),
         ),
         CoreCommands::Crossref { out, gts } => commands::crossref(reporter, &out, gts.as_deref()),
-        CoreCommands::Explain { target_iri, file } => commands::explain(reporter, target_iri, file),
+        CoreCommands::Explain { target_iri, file } => {
+            commands::explain(reporter, &target_iri, file.as_deref())
+        }
         CoreCommands::Mcp => commands::mcp(reporter),
     }
 }
@@ -2316,7 +2317,7 @@ fn run_engine(reporter: &dyn gmeow_cli_core::Reporter, command: EngineCommands) 
                 lang_module.as_deref(),
             ),
         },
-        EngineCommands::HybridQuery(inputs) => dispatch_hybrid_query(reporter, *inputs),
+        EngineCommands::HybridQuery(inputs) => dispatch_hybrid_query(reporter, &inputs),
     }
 }
 
@@ -2444,7 +2445,7 @@ const HYBRID_QUERY_MODE_DIAG: &str = "gmeow-cli.hybrid-query.mode";
 /// the other mode.
 fn dispatch_hybrid_query(
     reporter: &dyn gmeow_cli_core::Reporter,
-    inputs: HybridQueryInputs,
+    inputs: &HybridQueryInputs,
 ) -> i32 {
     match (inputs.candidates.as_ref(), inputs.purremb.as_ref()) {
         (Some(_), Some(_)) => commands::fail_code(

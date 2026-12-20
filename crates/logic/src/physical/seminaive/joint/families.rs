@@ -881,7 +881,7 @@ impl State {
     }
     pub(super) fn prepare_sources(
         &mut self,
-        source: RoundEvidence<'_>,
+        source: &RoundEvidence<'_>,
         values: &mut crate::physical::SchemaValues,
         lists: &mut crate::physical::LogicalListCache,
     ) -> gmeow_errors::Result<()> {
@@ -960,7 +960,7 @@ impl State {
     pub(super) fn round(
         &mut self,
         producers: &[Producer],
-        source: RoundEvidence<'_>,
+        source: &RoundEvidence<'_>,
         values: &mut crate::physical::SchemaValues,
         lists: &mut crate::physical::LogicalListCache,
         round: &mut RoundCandidateBuffer,
@@ -1046,7 +1046,7 @@ impl State {
             &mut self.proof_index,
             &mut self.indexed_proofs,
         );
-        candidates(&families, &self.ledger, &self.proof_index, snapshot, round)?;
+        candidates(&families, &self.ledger, &self.proof_index, *snapshot, round)?;
         trace_boundary(
             "publish-native-family-candidates",
             "end",
@@ -1090,7 +1090,7 @@ impl State {
                 &outcome.local_conclusions(),
                 &self.ledger,
                 &self.proof_index,
-                snapshot,
+                *snapshot,
                 round,
             )?;
             self.classes = Some(outcome);
@@ -1193,7 +1193,7 @@ impl State {
 
     pub(super) fn finish(
         &mut self,
-        source: FinalEvidence<'_>,
+        source: &FinalEvidence<'_>,
         values: &mut crate::physical::SchemaValues,
         lists: &mut crate::physical::LogicalListCache,
     ) -> gmeow_errors::Result<()> {

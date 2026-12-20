@@ -9,6 +9,52 @@ use crate::query_ir::{QBuiltin, QTerm};
 use crate::seam::BudgetStatus;
 use purrdf::TermValue;
 
+impl JointTemplate {
+    /// A template over rules without source-bound definitions, scheduled relationally.
+    pub(crate) fn new(
+        rules: &[EvalRule],
+        producers: &[ExistentialRule],
+        properties: &[PreparedPropertyRule],
+        semantics: SemanticVocabulary,
+    ) -> gmeow_errors::Result<Self> {
+        Self::build(
+            rules,
+            producers,
+            properties,
+            semantics,
+            SourceTemplates {
+                rules: &[],
+                definitions: None,
+            },
+            &crate::physical::SelectedDomains::new([])?,
+            super::super::JointOperation::Relational,
+        )
+    }
+}
+
+impl JointProgram {
+    /// Execute a relational source-bound schedule over its authenticated input.
+    pub(crate) fn materialize_input(
+        &self,
+        input: &JointInput<'_>,
+        max_steps: Option<u64>,
+    ) -> gmeow_errors::Result<NativeOutcome<JointMaterialization>> {
+        if self.source_contract != Some(input.identity)
+            || self.operation != super::super::JointOperation::Relational
+        {
+            return Err(seminaive_err(
+                "joint schedule does not admit this native input summary",
+            ));
+        }
+        self.materialize_worlds(
+            input.facts.iter().map(|(world, facts)| {
+                Ok((world.as_str(), std::borrow::Cow::Borrowed(facts.as_slice())))
+            }),
+            max_steps,
+        )
+    }
+}
+
 const TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
 const FIRST: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#first";
 const REST: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest";

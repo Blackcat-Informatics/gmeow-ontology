@@ -15,7 +15,10 @@ static ALLOCATOR: gmeow_pipeline::allocator_observation::ProducerAllocator =
 /// Run-time jemalloc configuration: purge freed pages from a background thread, decaying
 /// dirty pages within one second and unused-but-mapped pages at once.
 #[cfg(all(target_os = "linux", target_env = "gnu"))]
-#[allow(non_upper_case_globals)]
+#[expect(
+    non_upper_case_globals,
+    reason = "jemalloc looks up the exported symbol `_rjem_malloc_conf` by this exact lowercase name"
+)]
 #[unsafe(export_name = "_rjem_malloc_conf")]
 static malloc_conf: Option<&'static u8> =
     Some(&b"background_thread:true,dirty_decay_ms:1000,muzzy_decay_ms:0\0"[0]);

@@ -179,7 +179,7 @@ fn report_diag_of_an_error_grade_gates() {
         ),
         "config could not be resolved",
     );
-    let report = report_diag(diag, "gmeow");
+    let report = report_diag(&diag, "gmeow");
     assert!(!report.ok());
     assert_eq!(report.error_count(), 1);
     assert_eq!(exit_code(&report), 1);
@@ -190,12 +190,12 @@ fn report_diag_of_transient_chatter_is_clean() {
     // A Note/Info Transient chatter Diag lowers to an ok report and exits 0 —
     // chatter never gates.
     let code = gmeow_errors::code::register_code("test.cli-core.pre-carrier.note");
-    let report = report_diag(Diag::note(code, "just narrating progress"), "gmeow");
+    let report = report_diag(&Diag::note(code, "just narrating progress"), "gmeow");
     assert!(report.ok());
     assert_eq!(exit_code(&report), 0);
 
     let info_code = gmeow_errors::code::register_code("test.cli-core.pre-carrier.info");
-    let info_report = report_diag(Diag::info(info_code, "low-severity witness"), "gmeow");
+    let info_report = report_diag(&Diag::info(info_code, "low-severity witness"), "gmeow");
     assert!(info_report.ok());
     assert_eq!(exit_code(&info_report), 0);
 }

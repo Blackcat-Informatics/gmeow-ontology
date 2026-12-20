@@ -139,11 +139,7 @@ pub fn render_skos_surface_from_axioms(
                 RdfTerm::literal(axiom.obj.as_literal().expect("literal annotation").clone()),
             ))?;
         }
-        builder.push_owned_quad(&RdfQuad::new(
-            subject_term.clone(),
-            SKOS_IN_SCHEME,
-            scheme.clone(),
-        ))?;
+        builder.push_owned_quad(&RdfQuad::new(subject_term, SKOS_IN_SCHEME, scheme.clone()))?;
     }
 
     let dataset = builder

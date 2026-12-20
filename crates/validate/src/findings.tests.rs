@@ -111,7 +111,7 @@ fn routed_shacl_finding_carries_finding_iri_and_nontrivial_anchor() {
     // an `sh:Violation` is a Binding DataShapeViolation (the gate-fatal up-set leg).
     let mut ledger = DiagLedger::new();
     ledger.attach(
-        diag_from_shacl(
+        &diag_from_shacl(
             &min_count_result("https://ex/a"),
             &FailureClassIndex::empty(),
         ),
@@ -171,14 +171,14 @@ fn routed_shacl_findings_at_distinct_foci_get_distinct_anchors() {
     // and their code-blind anchor IRIs differ (the join key is per-focus).
     let mut ledger = DiagLedger::new();
     ledger.attach(
-        diag_from_shacl(
+        &diag_from_shacl(
             &min_count_result("https://ex/a"),
             &FailureClassIndex::empty(),
         ),
         StageId::new("stage-validate"),
     );
     ledger.attach(
-        diag_from_shacl(
+        &diag_from_shacl(
             &min_count_result("https://ex/b"),
             &FailureClassIndex::empty(),
         ),
@@ -221,7 +221,7 @@ fn routed_constraint_sources_paths_and_values_are_not_message_identities() {
                 .is_some_and(|logical| logical.starts_with("shape "))
         }));
         ledger.attach(
-            diag_from_shacl(&result, &FailureClassIndex::empty()),
+            &diag_from_shacl(&result, &FailureClassIndex::empty()),
             StageId::new("validate.shacl"),
         );
     }
@@ -286,7 +286,7 @@ fn the_failure_class_survives_the_ledger_projection() {
     let classes = FailureClassIndex::from_shapes_dataset(&shapes_with_failure_class());
     let mut ledger = DiagLedger::new();
     ledger.attach(
-        diag_from_shacl(&min_count_result("https://ex/a"), &classes),
+        &diag_from_shacl(&min_count_result("https://ex/a"), &classes),
         StageId::new("stage-validate"),
     );
     let findings = ledger.findings("shacl");
@@ -305,12 +305,12 @@ fn the_failure_class_is_payload_not_identity() {
     let classes = FailureClassIndex::from_shapes_dataset(&shapes_with_failure_class());
     let mut with_class = DiagLedger::new();
     with_class.attach(
-        diag_from_shacl(&min_count_result("https://ex/a"), &classes),
+        &diag_from_shacl(&min_count_result("https://ex/a"), &classes),
         StageId::new("stage-validate"),
     );
     let mut without_class = DiagLedger::new();
     without_class.attach(
-        diag_from_shacl(
+        &diag_from_shacl(
             &min_count_result("https://ex/a"),
             &FailureClassIndex::empty(),
         ),

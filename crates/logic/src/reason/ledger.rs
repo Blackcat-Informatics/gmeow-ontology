@@ -368,7 +368,7 @@ pub fn divergence_diag_ledger(ledger: &DivergenceLedger) -> DiagLedger {
         .join(FOCUS_SEP);
         let diag =
             Diag::new(code, divergence_grade(&row.kind), row.detail.clone()).with_focus(focus);
-        diag_ledger.attach(diag, stage.clone());
+        diag_ledger.attach(&diag, stage.clone());
     }
     diag_ledger
 }

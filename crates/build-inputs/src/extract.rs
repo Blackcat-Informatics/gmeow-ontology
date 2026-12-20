@@ -21,14 +21,14 @@ use syn::{
 
 /// An exact source replacement; application checks the original byte commitment.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Replacement {
+pub(crate) struct Replacement {
     pub path: String,
     pub before_sha256: Option<String>,
     pub contents: String,
 }
 /// Byte-preservation evidence for one moved module, including every function body.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Preservation {
+pub(crate) struct Preservation {
     pub source: String,
     pub destination: String,
     pub module: String,
@@ -40,7 +40,7 @@ pub struct Preservation {
 }
 /// A plan is an artifact for review. Unsupported forms block its application.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct ExtractionPlan {
+pub(crate) struct ExtractionPlan {
     pub sources: Vec<String>,
     pub replacements: Vec<Replacement>,
     pub preservation: Vec<Preservation>,
@@ -49,7 +49,7 @@ pub struct ExtractionPlan {
 
 /// Plan changes only in the explicitly supplied production file inventory. The
 /// controller owns that selection; this utility does not infer Cargo targets.
-pub fn plan(workspace: &Path, sources: &[String]) -> Result<ExtractionPlan> {
+pub(crate) fn plan(workspace: &Path, sources: &[String]) -> Result<ExtractionPlan> {
     let mut plan = ExtractionPlan {
         sources: sources.to_vec(),
         ..ExtractionPlan::default()
@@ -103,7 +103,7 @@ pub fn plan(workspace: &Path, sources: &[String]) -> Result<ExtractionPlan> {
 
 /// Apply exactly a reviewed plan. Any changed input, existing destination,
 /// unsupported form or failed body commitment refuses the entire preflight.
-pub fn apply(workspace: &Path, reviewed: &ExtractionPlan) -> Result<()> {
+pub(crate) fn apply(workspace: &Path, reviewed: &ExtractionPlan) -> Result<()> {
     let current = plan(workspace, &reviewed.sources)?;
     if current != *reviewed {
         return Err(fail(
@@ -447,7 +447,7 @@ fn tokens_contain_ident(tokens: proc_macro2::TokenStream, expected: &str) -> boo
 
 /// One exact-file observation after a formatter-only pass.
 #[derive(Clone, Debug)]
-pub struct FormattedPreservation {
+pub(crate) struct FormattedPreservation {
     pub path: String,
     pub planned_sha256: String,
     pub formatted_sha256: String,
@@ -460,7 +460,7 @@ pub struct FormattedPreservation {
 /// legitimate trailing-comma and layout rules. Compare entire canonical files;
 /// no custom token stripping or assertion normalization participates. Source
 /// identity still hashes whole original bytes. This is migration evidence only.
-pub fn verify_format(
+pub(crate) fn verify_format(
     workspace: &Path,
     reviewed: &ExtractionPlan,
 ) -> Result<Vec<FormattedPreservation>> {

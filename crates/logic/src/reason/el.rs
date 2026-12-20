@@ -18,13 +18,6 @@
 
 use purrdf::RdfDataset;
 
-/// Wrap a reasoning-driver condition message as a typed diagnostic on the shared
-/// substrate, preserving the authored text verbatim.
-#[allow(dead_code)]
-fn reason_err(detail: String) -> gmeow_errors::Diag {
-    gmeow_errors::Diag::of_kind(crate::error::Reason { detail })
-}
-
 pub(crate) fn structured_el_rules() -> Vec<crate::rule_ir::EvalRule> {
     use crate::rule_ir::{EvalAtom, EvalRule, EvalTerm};
 

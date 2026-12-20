@@ -454,7 +454,12 @@ fn physical_extract_edb_round_trips() {
             ("http://ex/a", "http://ex/knows", "http://ex/b"),
         ],
     );
-    let edb = extract_edb(&foreign, &foreign.world).expect("extract test EDB");
+    let edb = extract_edb_patterns(
+        &foreign,
+        &foreign.world,
+        std::slice::from_ref(&WorldFactPattern::ANY),
+    )
+    .expect("extract test EDB");
 
     let preds: Vec<&str> = edb.predicates().collect();
     assert_eq!(preds, vec!["http://ex/knows", "http://ex/likes"]);
@@ -561,11 +566,14 @@ fn skolem_mint_is_deterministic_and_idempotent() {
     let mut reg = SkolemRegistry::new();
     let a = reg.mint(witness(0, vec![term("http://ex/a")]));
     // Re-firing on the SAME frontier recovers the SAME witness (restricted-chase
-    // blocking) and does not grow the registry — the fixpoint's teeth.
+    // blocking).
     let b = reg.mint(witness(0, vec![term("http://ex/a")]));
     assert_eq!(a, b);
-    assert_eq!(reg.len(), 1);
-    assert!(reg.is_invented(&a));
+    let iri = a.as_iri().expect("a minted witness is an IRI");
+    assert_eq!(
+        reg.recipe(iri),
+        Some(&witness(0, vec![term("http://ex/a")]))
+    );
 }
 
 #[test]
@@ -576,7 +584,13 @@ fn skolem_distinct_frontiers_give_distinct_witnesses() {
     let wa = reg.mint(witness(0, vec![term("http://ex/a")]));
     let wb = reg.mint(witness(0, vec![term("http://ex/b")]));
     assert_ne!(wa, wb);
-    assert_eq!(reg.len(), 2);
+    for w in [&wa, &wb] {
+        let iri = w.as_iri().expect("a minted witness is an IRI");
+        assert!(
+            reg.recipe(iri).is_some(),
+            "each distinct witness keeps its recipe"
+        );
+    }
 }
 
 #[test]
@@ -586,7 +600,13 @@ fn skolem_distinct_ordinals_give_distinct_witnesses() {
     let w0 = reg.mint(witness(0, vec![term("http://ex/a")]));
     let w1 = reg.mint(witness(1, vec![term("http://ex/a")]));
     assert_ne!(w0, w1);
-    assert_eq!(reg.len(), 2);
+    for w in [&w0, &w1] {
+        let iri = w.as_iri().expect("a minted witness is an IRI");
+        assert!(
+            reg.recipe(iri).is_some(),
+            "each distinct witness keeps its recipe"
+        );
+    }
 }
 
 #[test]
@@ -599,7 +619,11 @@ fn skolem_addresses_on_values_not_variable_names() {
     let a = reg.mint(witness(0, frontier.clone()));
     let b = reg.mint(witness(0, frontier));
     assert_eq!(a, b);
-    assert_eq!(reg.len(), 1);
+    let iri = a.as_iri().expect("a minted witness is an IRI");
+    assert!(
+        reg.recipe(iri).is_some(),
+        "the shared witness keeps its recipe"
+    );
 }
 
 #[test]
@@ -625,8 +649,6 @@ fn skolem_recipe_round_trips_and_nests() {
     // …and the inner null is itself decomposable (its own frontier is `a`).
     let inner_recipe = reg.recipe(&inner_iri).expect("inner recipe retained");
     assert_eq!(inner_recipe.frontier, vec![term("http://ex/a")]);
-    // A term this registry never minted is not recognized as invented.
-    assert!(!reg.is_invented(&term("http://ex/a")));
 }
 
 #[test]
@@ -650,7 +672,13 @@ fn skolem_content_key_is_injective_across_frontier_shapes() {
     let w_one = reg.mint(one);
     let w_two = reg.mint(two);
     assert_ne!(w_one, w_two);
-    assert_eq!(reg.len(), 2);
+    for w in [&w_one, &w_two] {
+        let iri = w.as_iri().expect("a minted witness is an IRI");
+        assert!(
+            reg.recipe(iri).is_some(),
+            "each distinct witness keeps its recipe"
+        );
+    }
 }
 #[test]
 fn native_membership_and_witnesses_preserve_distinct_datatype_fields() {

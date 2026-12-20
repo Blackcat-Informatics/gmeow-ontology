@@ -132,11 +132,11 @@ fn native_diagnostic_observation_cache_retains_causal_refusals_without_recomputa
     use gmeow_errors::{Diag, DiagLedger, StageId};
     let mut ledger = DiagLedger::new();
     let premise = ledger.attach(
-        Diag::from(std::io::Error::other("authored premise")).with_focus("urn:diagnostic:premise"),
+        &Diag::from(std::io::Error::other("authored premise")).with_focus("urn:diagnostic:premise"),
         StageId::new("input"),
     );
     let refusal = ledger.record(
-        Diag::from(std::io::Error::other("authored refusal"))
+        &Diag::from(std::io::Error::other("authored refusal"))
             .with_focus("urn:diagnostic:refusal")
             .with_antecedents([premise]),
         StageId::new("derive"),

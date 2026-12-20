@@ -62,7 +62,7 @@ fn json_conformance_vectors_literal_complete_map_set_and_option_order() {
 #[test]
 fn json_conformance_vectors_outer_errors_keep_the_complete_recorded_refusal() {
     let failure = gmeow_errors::DiagLedger::new().record(
-        gmeow_errors::Diag::from(std::io::Error::other("vector operational failure"))
+        &gmeow_errors::Diag::from(std::io::Error::other("vector operational failure"))
             .with_focus("urn:outer-vector"),
         gmeow_errors::StageId::new("vector"),
     );

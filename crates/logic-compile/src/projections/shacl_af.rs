@@ -200,7 +200,6 @@ const SHACL_AF_GRAPH_IRI: &str =
 /// two cannot drift. Carries the full four-annotation A-Box contract (`rdfs:label` /
 /// `skos:definition` / `rdfs:isDefinedBy` / `gmeow:graphBoxRole`) every minted gmeow-namespaced
 /// individual owes (`crates/errors/src/abox.rs`).
-#[allow(clippy::too_many_arguments)]
 fn emit_rule_shape(
     local: &str,
     label: &str,

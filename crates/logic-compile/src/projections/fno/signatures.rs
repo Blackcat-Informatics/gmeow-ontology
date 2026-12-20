@@ -271,7 +271,7 @@ fn literal(view: &DslView<'_>, subject: &str, predicate: &str) -> gmeow_errors::
 }
 
 impl Signatures {
-    pub fn admit(
+    pub(super) fn admit(
         view: &DslView<'_>,
         target_typing: CallableTargetTyping<'_>,
     ) -> gmeow_errors::Result<Self> {
@@ -401,7 +401,7 @@ impl Signatures {
 
     /// The FnO model carries one label and one definition per subject. Replace them with
     /// the complete source annotation set before the common annotation/retag pass.
-    pub fn restore_annotations(&self, quads: &mut Vec<RdfQuad>) {
+    pub(super) fn restore_annotations(&self, quads: &mut Vec<RdfQuad>) {
         quads.retain(|quad| {
             !matches!(&quad.subject, RdfTerm::Iri(iri)
             if self.subjects.contains(iri) && METADATA.contains(&quad.predicate.as_str()))
@@ -464,7 +464,7 @@ pub(super) struct Declarations {
 }
 
 impl Declarations {
-    pub fn admit(view: &DslView<'_>) -> gmeow_errors::Result<Self> {
+    pub(super) fn admit(view: &DslView<'_>) -> gmeow_errors::Result<Self> {
         let interfaces: BTreeSet<_> = view.subjects_of_type(SIGNATURE).into_iter().collect();
         let mut subjects = BTreeSet::new();
         for subject in view.subjects_of_type(CALLABLE) {

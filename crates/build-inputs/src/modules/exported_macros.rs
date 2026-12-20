@@ -42,33 +42,33 @@ impl Exports {
         id
     }
 
-    pub fn begin_scan(&mut self, unit: &UnitSelection) -> Option<OwnerId> {
+    pub(super) fn begin_scan(&mut self, unit: &UnitSelection) -> Option<OwnerId> {
         let id = self.intern(unit);
         self.scanned.insert(id).then_some(id)
     }
 
-    pub fn is_scanned(&self, id: OwnerId) -> bool {
+    pub(super) fn is_scanned(&self, id: OwnerId) -> bool {
         self.scanned.contains(&id)
     }
 
-    pub fn unit(&self, id: OwnerId) -> &UnitSelection {
+    pub(super) fn unit(&self, id: OwnerId) -> &UnitSelection {
         &self.units[id.0]
     }
 
-    pub fn definition(&mut self, owner: OwnerId, name: String) {
+    pub(super) fn definition(&mut self, owner: OwnerId, name: String) {
         *self.definitions.entry((owner, name)).or_default() += 1;
     }
 
-    pub fn reexport(&mut self, owner: OwnerId, mut module: Vec<String>, name: String) {
+    pub(super) fn reexport(&mut self, owner: OwnerId, mut module: Vec<String>, name: String) {
         module.push(name);
         *self.reexports.entry((owner, module)).or_default() += 1;
     }
 
-    pub fn shadow(&mut self, owner: OwnerId, binding: String) {
+    pub(super) fn shadow(&mut self, owner: OwnerId, binding: String) {
         self.shadows.insert((owner, binding));
     }
 
-    pub fn defer(&mut self, owner: OwnerId, path: &syn::Path) -> bool {
+    pub(super) fn defer(&mut self, owner: OwnerId, path: &syn::Path) -> bool {
         if path.segments.len() < 2 || path.segments.iter().any(|part| !part.arguments.is_empty()) {
             return false;
         }
@@ -91,7 +91,7 @@ impl Exports {
 
     /// Return the next owner to traverse, not an accepted capability. `finish`
     /// checks every invocation only after all recursively needed sources pass.
-    pub fn next_owner(
+    pub(super) fn next_owner(
         &mut self,
         workspace: &Path,
         selected: Option<&[UnitSelection]>,
@@ -129,7 +129,7 @@ impl Exports {
         Ok(Some(id))
     }
 
-    pub fn finish(&self) -> Result<()> {
+    pub(super) fn finish(&self) -> Result<()> {
         for invocation in &self.pending {
             let binding = (invocation.owner, invocation.path[0].clone());
             let key = *self

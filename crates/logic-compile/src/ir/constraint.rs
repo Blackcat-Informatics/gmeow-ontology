@@ -102,7 +102,7 @@ impl AggregateComparator {
     }
 
     /// The byte-stable content-key token (the ASCII SPARQL operator).
-    fn as_key(&self) -> &'static str {
+    fn as_key(self) -> &'static str {
         self.as_sparql()
     }
 }
@@ -397,7 +397,6 @@ pub struct AggregateBalance {
 
 impl AggregateBalance {
     /// Construct, validating every predicate / partition value is a non-empty IRI.
-    #[allow(clippy::too_many_arguments)]
     pub fn new(
         posting_predicate: impl Into<String>,
         partition_predicate: impl Into<String>,

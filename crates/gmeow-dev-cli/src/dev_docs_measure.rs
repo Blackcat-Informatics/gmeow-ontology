@@ -102,7 +102,7 @@ fn read_compiled_print(root: &Path) -> Result<CompiledPrint, gmeow_errors::Diag>
 }
 
 /// `gmeow-dev docs-measure`.
-pub fn docs_measure() -> i32 {
+pub(crate) fn docs_measure() -> i32 {
     let root = project_root();
     let _lock = match measurement_lock(&root, "docs-measure") {
         Ok(lock) => lock,
@@ -147,7 +147,7 @@ pub fn docs_measure() -> i32 {
 }
 
 /// Verify two independent documentation measurements on the admitted producer.
-pub fn docs_measure_verify() -> i32 {
+pub(crate) fn docs_measure_verify() -> i32 {
     let root = project_root();
     let _lock = match measurement_lock(&root, "docs-measure-verify") {
         Ok(lock) => lock,

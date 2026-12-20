@@ -268,7 +268,7 @@ pub enum ConstraintProvenance {
 
 impl ConstraintProvenance {
     /// A stable content-key tag.
-    fn as_str(&self) -> &'static str {
+    fn as_str(self) -> &'static str {
         match self {
             ConstraintProvenance::OwlRestriction => "owl",
             ConstraintProvenance::OptNative => "opt",

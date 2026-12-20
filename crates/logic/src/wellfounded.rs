@@ -31,10 +31,7 @@
 //! `source_quad_ids = [reifier(move(p1,p2))]`.
 //!
 //! [`IncrementalWellFoundedSession`] is the production multi-shot boundary used by
-//! the production materialization router. The low-level scratch
-//! entry points remain crate-internal comparators for parity tests and benchmarks,
-//! hence the crate-internal `dead_code` allowance.
-#![allow(dead_code)]
+//! the materialization router.
 
 use std::sync::Arc;
 
@@ -150,7 +147,7 @@ impl IncrementalWellFoundedSession {
             NonmonotoneSolver::WellFounded,
             grounding.slice_changed,
             grounding.edb_changes.len(),
-            grounding.rule_changes.len(),
+            grounding.rule_changes,
         );
         let next_rows = if solve.solver_reran() {
             let snapshot = next_ground.snapshot();

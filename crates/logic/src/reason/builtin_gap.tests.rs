@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 use super::*;
+use crate::physical::builtin_eval::{BuiltinError, Value};
+use crate::physical::plan::Parsed;
 use crate::physical::{
-    BuiltinError, Executable, NativeOutcome, Parsed, RelationStore, UnsupportedKind, Value,
-    emit_surface, evaluate,
+    Executable, NativeOutcome, RelationStore, UnsupportedKind, emit_surface, evaluate,
 };
 use crate::query_ir::{ArithOp, CmpOp, QBuiltin, QTerm};
 use crate::rule_ir::{EvalAtom, EvalRule, EvalTerm, Fact};
@@ -96,7 +97,7 @@ fn seeded_edb() -> RelationStore {
 /// gaps (the `Vec<BuiltinGap>` threaded through the whole spine).
 fn gaps_for(builtin: QBuiltin) -> Vec<BuiltinGap> {
     let rule = rule_with(builtin);
-    match evaluate(seeded_edb(), &exe(&[rule]), None).expect("evaluate") {
+    match evaluate(&seeded_edb(), &exe(&[rule]), None).expect("evaluate") {
         NativeOutcome::Unsupported(UnsupportedKind::Arithmetic(gaps)) => gaps,
         other => panic!("expected an Arithmetic gap, got {other:?}"),
     }
@@ -247,7 +248,7 @@ fn successful_division_produces_no_gap_finding() {
         reduction: None,
         constraint_tag: None,
     };
-    let facts: Vec<Fact> = match evaluate(seeded_edb(), &exe(&[rule]), None).expect("evaluate") {
+    let facts: Vec<Fact> = match evaluate(&seeded_edb(), &exe(&[rule]), None).expect("evaluate") {
         NativeOutcome::Decided(budgeted) => budgeted.rows,
         other => panic!("expected Decided, got {other:?}"),
     };

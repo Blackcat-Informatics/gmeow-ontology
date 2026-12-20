@@ -30,7 +30,7 @@ impl JsonEvidence {
     ///
     /// # Errors
     /// Refuses malformed, over-depth or noncanonical JSON without normalizing it.
-    pub(crate) fn from_canonical_json(lexical: String) -> Result<Self, DecodeError> {
+    pub(crate) fn from_canonical_json(lexical: &str) -> Result<Self, DecodeError> {
         let value = json::read_slice(lexical.as_bytes(), Limits::with_depth(METADATA_JSON_DEPTH))?;
         let admitted = Self::from_json(&value)?;
         if admitted.0 != lexical {
@@ -133,7 +133,7 @@ impl<'de> Deserialize<'de> for JsonEvidence {
                 "JSON evidence requires native JSON admission",
             ));
         }
-        Self::from_canonical_json(String::deserialize(deserializer)?)
+        Self::from_canonical_json(&String::deserialize(deserializer)?)
             .map_err(serde::de::Error::custom)
     }
 }

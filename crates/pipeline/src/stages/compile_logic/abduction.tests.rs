@@ -26,12 +26,12 @@ fn native_abduction_wire_retains_formulas_sets_and_causal_reconstruction() {
     );
     let mut ledger = gmeow_errors::DiagLedger::new();
     let cause = ledger.attach(
-        gmeow_errors::Diag::from(std::io::Error::other("missing premise"))
+        &gmeow_errors::Diag::from(std::io::Error::other("missing premise"))
             .with_focus("urn:abduction:premise"),
         gmeow_errors::StageId::new("abduction-source"),
     );
     let refusal = ledger.record(
-        gmeow_errors::Diag::from(std::io::Error::other("reconstruction refused"))
+        &gmeow_errors::Diag::from(std::io::Error::other("reconstruction refused"))
             .with_focus("urn:abduction:reconstruction")
             .with_antecedents([cause]),
         gmeow_errors::StageId::new("abduction-observation"),

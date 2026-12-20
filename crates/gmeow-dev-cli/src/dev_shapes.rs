@@ -977,7 +977,7 @@ impl OracleCtx {
                             v.reason
                         ))
                     } else {
-                        Verdict::EquivResidue(v.unsupported.clone())
+                        Verdict::EquivResidue(v.unsupported)
                     };
                 }
                 if grounded && !v.residue_bearing {
@@ -1000,7 +1000,7 @@ impl OracleCtx {
                     // cross-check verifies the RESIDUE constructs only against the record.
                     Verdict::EquivGroundedResidueSemantic
                 } else if grounded {
-                    Verdict::EquivResidue(v.unsupported.clone())
+                    Verdict::EquivResidue(v.unsupported)
                 } else {
                     Verdict::NotEquiv(v.reason)
                 }
@@ -1032,7 +1032,7 @@ fn scan_scope(root: &Path, path: Option<&Path>) -> PathBuf {
 }
 
 /// `gmeow-dev shape-equivalence [--path <dir>]` — the wired command body.
-pub fn shape_equivalence(path: Option<&Path>) -> i32 {
+pub(crate) fn shape_equivalence(path: Option<&Path>) -> i32 {
     let root = project_root();
     let ctx = match OracleCtx::load(&root, "shape-equivalence") {
         Ok(c) => c,
@@ -1114,7 +1114,7 @@ pub fn shape_equivalence(path: Option<&Path>) -> i32 {
 ///
 /// Exits non-zero when any proposal fails to certify (a lift that does not re-derive its own shape
 /// would be an unsound migration suggestion) or a shape cannot be read.
-pub fn shape_lift(path: Option<&Path>) -> i32 {
+pub(crate) fn shape_lift(path: Option<&Path>) -> i32 {
     let root = project_root();
     let scan_root = match path {
         Some(p) if p.is_absolute() => p.to_path_buf(),
@@ -2494,7 +2494,7 @@ fn splice_out_spans(text: &mut String, mut spans: Vec<(usize, usize)>) {
 ///
 /// After an `--apply` run the caller regenerates (`make check`) and prunes the now-equivalent
 /// blocks (`shape-migrate --prune`); equivalence is proven by the oracle, never trusted.
-pub fn shape_migrate(path: Option<&Path>, apply: bool) -> i32 {
+pub(crate) fn shape_migrate(path: Option<&Path>, apply: bool) -> i32 {
     let root = project_root();
     let class_owner = class_owner_modules(&root);
     // A max-1 is credited only for properties ALREADY declared owl:FunctionalProperty (the existing
@@ -2683,7 +2683,7 @@ pub fn shape_migrate(path: Option<&Path>, apply: bool) -> i32 {
 /// `shapes.ttl` block whose verdict is `EQUIV` or `EQUIV-GROUNDED-RESIDUE` (proven-redundant
 /// projections). `--apply` rewrites the files; the default lists what would be deleted. A block is
 /// removed only when the projector reproduces it — equivalence-before-deletion, enforced by the tool.
-pub fn shape_prune(path: Option<&Path>, apply: bool) -> i32 {
+pub(crate) fn shape_prune(path: Option<&Path>, apply: bool) -> i32 {
     let root = project_root();
     let ctx = match OracleCtx::load(&root, "shape-migrate") {
         Ok(c) => c,

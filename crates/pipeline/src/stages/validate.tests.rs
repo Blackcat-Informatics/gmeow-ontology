@@ -391,7 +391,7 @@ ex:RequiredShape a sh:NodeShape ;
     };
 
     let output = ValidateStage::new()
-        .validate_input(input, BTreeMap::new())
+        .validate_input(&input, BTreeMap::new())
         .expect("validate stage run");
     let json_bytes = output
         .product
@@ -515,7 +515,7 @@ fn run_full_stage_with_reason(base_nq: &str, shapes: &str, reason_nq: &[u8]) -> 
         upstream: &upstream,
     };
     ValidateStage::new()
-        .validate_input(input, BTreeMap::new())
+        .validate_input(&input, BTreeMap::new())
         .expect("validate stage run")
 }
 
@@ -847,7 +847,7 @@ fn stage_validate_hard_fails_without_the_reasoned_upstream() {
         );
     }
     let err = match ValidateStage::new().validate_input(
-        StageInput {
+        &StageInput {
             root: repo.path(),
             upstream: &upstream,
         },

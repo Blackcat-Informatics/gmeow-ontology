@@ -74,7 +74,7 @@ pub fn embedded_font_digest() -> String {
 }
 
 /// The in-memory world exposed to `typst::compile`.
-pub struct PrintWorld {
+pub(crate) struct PrintWorld {
     library: LazyHash<Library>,
     main_id: FileId,
     main: Source,
@@ -84,7 +84,7 @@ pub struct PrintWorld {
 
 impl PrintWorld {
     /// Build a world over the generated `typ` source and the `bib` bytes.
-    pub fn new(typ: &str, bib: &[u8]) -> Self {
+    pub(crate) fn new(typ: &str, bib: &[u8]) -> Self {
         let main_id = FileId::new(None, VirtualPath::new(MAIN_PATH));
         let bib_id = FileId::new(None, VirtualPath::new(BIB_PATH));
         Self {

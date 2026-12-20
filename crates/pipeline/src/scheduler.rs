@@ -1354,7 +1354,7 @@ pub fn run_without(
                         stage = run.id.as_str(),
                         "{overrun}"
                     );
-                    run_ledger.attach(overrun, gmeow_errors::StageId::new(run.id.as_str()));
+                    run_ledger.attach(&overrun, gmeow_errors::StageId::new(run.id.as_str()));
                 }
                 if matches!(ready_order, ReadyOrder::Memory) {
                     dataset_bytes.insert(run.id.clone(), footprint.dataset_payload_bytes);

@@ -8,6 +8,13 @@ use crate::native_semantics::SemanticVocabulary;
 use crate::physical::store::{RelationStore, SkolemTerm, WitnessContract};
 use crate::provenance::{ProofHeight, mint_derivation_id};
 
+impl RetainedJoint {
+    /// The number of base rows the last captured execution reused.
+    pub(crate) fn reused_rows(&self) -> usize {
+        self.reused
+    }
+}
+
 const WORLD: &str = "urn:retained:world";
 const OTHER: &str = "urn:retained:other";
 

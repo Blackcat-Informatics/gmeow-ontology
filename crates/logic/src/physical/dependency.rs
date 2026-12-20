@@ -52,7 +52,6 @@ pub(crate) struct SignedDependencies {
 
 #[derive(Debug, Clone, Copy)]
 struct PredicatePlan {
-    component: usize,
     stratum: usize,
 }
 
@@ -63,11 +62,6 @@ pub(crate) struct DependencyPlan {
 }
 
 impl DependencyPlan {
-    /// Exact positive-recursion component for an admitted predicate.
-    pub(crate) fn component(&self, predicate: &str) -> Option<usize> {
-        self.predicates.get(predicate).map(|plan| plan.component)
-    }
-
     /// A completed dependency always has a strictly smaller stratum than its head.
     pub(crate) fn stratum(&self, predicate: &str) -> Option<usize> {
         self.predicates.get(predicate).map(|plan| plan.stratum)
@@ -210,7 +204,6 @@ impl SignedDependencies {
                     (
                         name,
                         PredicatePlan {
-                            component,
                             stratum: strata[component],
                         },
                     )

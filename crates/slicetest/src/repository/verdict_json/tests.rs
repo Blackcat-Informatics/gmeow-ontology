@@ -205,11 +205,11 @@ fn json_spec_actual_aggregate_replay_validates_payload_schema_census_and_digest(
             observation: "sample observation".into(),
         })
         .collect();
-    let accepted = outcome_from_entry(aggregate_entry(complete.clone()), false, 7).unwrap();
+    let accepted = outcome_from_entry(&aggregate_entry(complete.clone()), false, 7).unwrap();
     assert_eq!(accepted.verdict, complete);
     complete.flagship_receipts[0].producer = complete.flagship_receipts[1].producer.clone();
     assert!(
-        outcome_from_entry(aggregate_entry(complete), false, 7)
+        outcome_from_entry(&aggregate_entry(complete), false, 7)
             .unwrap_err()
             .to_string()
             .contains("flagship evidence")
@@ -221,7 +221,7 @@ fn json_spec_actual_aggregate_replay_validates_payload_schema_census_and_digest(
     let mut invalid = aggregate_entry(verdict());
     invalid.receipt.payload.input_files += 1;
     assert!(
-        outcome_from_entry(invalid, false, 7)
+        outcome_from_entry(&invalid, false, 7)
             .unwrap_err()
             .to_string()
             .contains("payload differs")
@@ -229,13 +229,13 @@ fn json_spec_actual_aggregate_replay_validates_payload_schema_census_and_digest(
     let mut invalid = verdict();
     invalid.schema_version += 1;
     assert!(
-        outcome_from_entry(aggregate_entry(invalid), false, 7)
+        outcome_from_entry(&aggregate_entry(invalid), false, 7)
             .unwrap_err()
             .to_string()
             .contains("schema")
     );
     assert!(
-        outcome_from_entry(aggregate_entry(verdict()), false, 8)
+        outcome_from_entry(&aggregate_entry(verdict()), false, 8)
             .unwrap_err()
             .to_string()
             .contains("input census")
@@ -243,7 +243,7 @@ fn json_spec_actual_aggregate_replay_validates_payload_schema_census_and_digest(
     let mut invalid = aggregate_entry(verdict());
     invalid.receipt.product_digest = "wrong".into();
     assert!(
-        outcome_from_entry(invalid, false, 7)
+        outcome_from_entry(&invalid, false, 7)
             .unwrap_err()
             .to_string()
             .contains("product digest")
@@ -251,7 +251,7 @@ fn json_spec_actual_aggregate_replay_validates_payload_schema_census_and_digest(
     let mut invalid = aggregate_entry(verdict());
     invalid.bytes = b"{".to_vec();
     assert!(
-        outcome_from_entry(invalid, false, 7)
+        outcome_from_entry(&invalid, false, 7)
             .unwrap_err()
             .to_string()
             .contains("decode slice-spec verdict product")
@@ -264,7 +264,7 @@ fn json_spec_actual_aggregate_replay_refuses_vacuity_count_and_duplicate_tasks()
     invalid.competency_files = 0;
     invalid.task_receipts.clear();
     assert!(
-        outcome_from_entry(aggregate_entry(invalid), false, 7)
+        outcome_from_entry(&aggregate_entry(invalid), false, 7)
             .unwrap_err()
             .to_string()
             .contains("covers no")
@@ -272,7 +272,7 @@ fn json_spec_actual_aggregate_replay_refuses_vacuity_count_and_duplicate_tasks()
     let mut invalid = verdict();
     invalid.structural_files = 1;
     assert!(
-        outcome_from_entry(aggregate_entry(invalid), false, 7)
+        outcome_from_entry(&aggregate_entry(invalid), false, 7)
             .unwrap_err()
             .to_string()
             .contains("task receipts for 2")
@@ -281,7 +281,7 @@ fn json_spec_actual_aggregate_replay_refuses_vacuity_count_and_duplicate_tasks()
     invalid.competency_files = 2;
     invalid.task_receipts.push(invalid.task_receipts[0].clone());
     assert!(
-        outcome_from_entry(aggregate_entry(invalid), false, 7)
+        outcome_from_entry(&aggregate_entry(invalid), false, 7)
             .unwrap_err()
             .to_string()
             .contains("duplicate task receipt identities")
@@ -295,7 +295,7 @@ fn json_spec_actual_aggregate_replay_refuses_both_census_overflows() {
         invalid.competency_files = competency;
         invalid.structural_files = structural;
         invalid.conformance_files = conformance;
-        let error = outcome_from_entry(aggregate_entry(invalid), false, 7).unwrap_err();
+        let error = outcome_from_entry(&aggregate_entry(invalid), false, 7).unwrap_err();
         assert!(
             error
                 .to_string()
@@ -316,7 +316,7 @@ fn json_spec_actual_task_replay_preserves_identity_and_refuses_conflicts() {
     let valid_entry = entry(payload(), TASK.as_bytes().to_vec());
     let action_key = valid_entry.receipt.action_key.as_str().to_owned();
     let receipt_digest = valid_entry.receipt.digest();
-    let actual = task_identity_from_entry(root, &task, valid_entry).unwrap();
+    let actual = task_identity_from_entry(root, &task, &valid_entry).unwrap();
     assert_eq!(
         actual,
         SliceSpecTaskIdentity {
@@ -336,7 +336,7 @@ fn json_spec_actual_task_replay_preserves_identity_and_refuses_conflicts() {
         }
         let bytes = to_vec(&changed);
         assert!(
-            task_identity_from_entry(root, &task, entry(changed, bytes))
+            task_identity_from_entry(root, &task, &entry(changed, bytes))
                 .unwrap_err()
                 .to_string()
                 .contains("identity mismatch")
@@ -345,7 +345,7 @@ fn json_spec_actual_task_replay_preserves_identity_and_refuses_conflicts() {
     let mut changed = entry(payload(), TASK.as_bytes().to_vec());
     changed.receipt.payload.path.push('x');
     assert!(
-        task_identity_from_entry(root, &task, changed)
+        task_identity_from_entry(root, &task, &changed)
             .unwrap_err()
             .to_string()
             .contains("identity mismatch")
@@ -353,7 +353,7 @@ fn json_spec_actual_task_replay_preserves_identity_and_refuses_conflicts() {
     let mut changed = entry(payload(), TASK.as_bytes().to_vec());
     changed.receipt.product_digest = "wrong".into();
     assert!(
-        task_identity_from_entry(root, &task, changed)
+        task_identity_from_entry(root, &task, &changed)
             .unwrap_err()
             .to_string()
             .contains("product digest mismatch")
@@ -363,13 +363,13 @@ fn json_spec_actual_task_replay_preserves_identity_and_refuses_conflicts() {
         path: Path::new("/elsewhere/tiny.ttl").into(),
     };
     assert!(
-        task_identity_from_entry(root, &escaped, entry(payload(), TASK.as_bytes().to_vec()))
+        task_identity_from_entry(root, &escaped, &entry(payload(), TASK.as_bytes().to_vec()))
             .unwrap_err()
             .to_string()
             .contains("escaped repository root")
     );
     assert!(
-        task_identity_from_entry(root, &task, entry(payload(), b"{".to_vec()))
+        task_identity_from_entry(root, &task, &entry(payload(), b"{".to_vec()))
             .unwrap_err()
             .to_string()
             .contains("decode slice-spec task verdict")

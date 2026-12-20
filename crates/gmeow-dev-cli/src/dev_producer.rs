@@ -176,7 +176,7 @@ pub(crate) fn admit() -> gmeow_errors::Result<()> {
         digest: contract.to_owned(),
         toolchain: Some(receipt.recipe.rustc.clone()),
         target: None,
-        profile: Some(receipt.recipe.profile.clone()),
+        profile: Some(receipt.recipe.profile),
         features: Vec::new(),
     };
     if let Some(previous) = ADMITTED_IDENTITY.get() {

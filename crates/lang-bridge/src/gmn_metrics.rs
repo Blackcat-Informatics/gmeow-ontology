@@ -133,7 +133,10 @@ fn estimate_tokens(text: &str) -> u64 {
 
 /// A bounded `[0,1]` ratio with the vacuous-denominator convention (`0/0 == 1.0`, matching
 /// [`crate::gmn1_codec::CoverageReport::fraction`]): nothing to fail is trivially perfect.
-#[allow(clippy::cast_precision_loss)]
+#[expect(
+    clippy::cast_precision_loss,
+    reason = "the ratio numerator as f64 / denominator as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+)]
 fn ratio(numerator: u64, denominator: u64) -> f64 {
     if denominator == 0 {
         1.0

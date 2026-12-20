@@ -935,7 +935,7 @@ fn term_academic_surface(
 struct DocSyntaxTab {
     /// Stable slug id for the tab (part of the tab identity a future interactive
     /// renderer keys on; the static markdown render uses `label`/`lang`/`body`).
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     id: String,
     /// The human tab label (a format proper noun, e.g. `Turtle`, or a localized
     /// UI-chrome string for the schema panels).

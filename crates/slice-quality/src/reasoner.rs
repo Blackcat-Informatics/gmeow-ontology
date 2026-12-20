@@ -249,7 +249,10 @@ pub fn reasoner_axis(ctx: &ScoreContext) -> AxisScore {
         };
     }
 
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio (load_bearing + clash.clashing) as f64 / (cap + clash.population) as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = (load_bearing + clash.clashing) as f64 / (cap + clash.population) as f64;
     AxisScore {
         score: score.clamp(0.0, 1.0),

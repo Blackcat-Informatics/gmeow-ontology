@@ -10,7 +10,7 @@ mod trace;
 #[cfg(test)]
 use knowledge::collect_subclass_edges;
 pub(crate) use knowledge::logic_goals;
-pub use knowledge::{
+pub(crate) use knowledge::{
     PurrembHybridQuery, build, candidate_list, candidate_submit, candidate_withdraw, classify,
     conjecture_test, consistency, describe, entails, hybrid_query, hybrid_query_purremb,
     logic_backward, logic_evaluate, logic_fragments, logic_session_apply, logic_session_checkpoint,
@@ -44,7 +44,7 @@ use reasoning_report::{
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fmt::Write as _;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::sync::Arc;
 
 use purrdf::ir::InMemoryPageProvider;
@@ -105,7 +105,7 @@ fn render_term(term: &TermValue) -> String {
 /// Emit an Error-grade CLI diagnostic on the reporter's channel (human text on
 /// stderr, an NDJSON `finding` line for agents, dropped by a silent sink).
 pub(crate) fn emit_error(reporter: &dyn Reporter, code: &str, message: impl Into<String>) {
-    reporter.report(&report_diag(Diag::modeling_error(code, message), "gmeow"));
+    reporter.report(&report_diag(&Diag::modeling_error(code, message), "gmeow"));
 }
 
 /// Emit a Warning-grade CLI diagnostic on the reporter's channel — a report the run
@@ -125,7 +125,7 @@ pub(crate) fn emit_warning(reporter: &dyn Reporter, code: &str, message: impl In
         ),
         message,
     );
-    reporter.report(&report_diag(diag, "gmeow"));
+    reporter.report(&report_diag(&diag, "gmeow"));
 }
 
 /// Emit an Error-grade CLI diagnostic through `reporter` and yield the failure
@@ -249,7 +249,7 @@ fn resolve_selector(
 /// The bundle and codebook digests are computed here from the bytes this binary
 /// embeds, never stamped at build time, so the report cannot disagree with them.
 /// Every other field is stamped by `build.rs`.
-pub fn version(verbose: bool, format: crate::OutputFormat) -> i32 {
+pub(crate) fn version(verbose: bool, format: crate::OutputFormat) -> i32 {
     if !verbose {
         println!("{}", env!("CARGO_PKG_VERSION"));
         return 0;
@@ -322,7 +322,7 @@ fn sha256_hex(bytes: &[u8]) -> String {
 }
 
 /// `gmeow info` — print a count summary of a GTS snapshot.
-pub fn info(reporter: &dyn Reporter, file: Option<&Path>) -> i32 {
+pub(crate) fn info(reporter: &dyn Reporter, file: Option<&Path>) -> i32 {
     let bytes = match gts_bytes(reporter, file) {
         Ok(b) => b,
         Err(code) => return code,
@@ -359,7 +359,7 @@ pub fn info(reporter: &dyn Reporter, file: Option<&Path>) -> i32 {
 /// segment header. Nothing here consults a repository, a network, or a second artifact:
 /// a bundle that could not answer this from its own bytes would not be self-sufficient
 /// (Principle 13).
-pub fn medium_list(reporter: &dyn Reporter, file: Option<&Path>) -> i32 {
+pub(crate) fn medium_list(reporter: &dyn Reporter, file: Option<&Path>) -> i32 {
     let bytes = match gts_bytes(reporter, file) {
         Ok(bytes) => bytes,
         Err(code) => return code,
@@ -424,7 +424,11 @@ pub fn medium_list(reporter: &dyn Reporter, file: Option<&Path>) -> i32 {
 /// will not decode — or one that decodes to bytes other than the ones it claims — passes
 /// an ordinary fold in silence. Every breach exits non-zero under its NAMED medium
 /// failure class, and none of them ever authorizes a dictionary-less retry.
-pub fn medium_verify(reporter: &dyn Reporter, file: Option<&Path>, registry: Option<&Path>) -> i32 {
+pub(crate) fn medium_verify(
+    reporter: &dyn Reporter,
+    file: Option<&Path>,
+    registry: Option<&Path>,
+) -> i32 {
     let bytes = match gts_bytes(reporter, file) {
         Ok(bytes) => bytes,
         Err(code) => return code,
@@ -469,7 +473,11 @@ pub fn medium_verify(reporter: &dyn Reporter, file: Option<&Path>, registry: Opt
 }
 
 /// `gmeow medium explain <dict-id> [FILE]` — what one dictionary is and what it bought.
-pub fn medium_explain(reporter: &dyn Reporter, dictionary: &str, file: Option<&Path>) -> i32 {
+pub(crate) fn medium_explain(
+    reporter: &dyn Reporter,
+    dictionary: &str,
+    file: Option<&Path>,
+) -> i32 {
     let bytes = match gts_bytes(reporter, file) {
         Ok(bytes) => bytes,
         Err(code) => return code,
@@ -562,7 +570,7 @@ fn medium_fail(reporter: &dyn Reporter, diag: &Diag) -> i32 {
 /// --deep`: only under `deep` does verify additionally run the Tier-2 native
 /// semantic pass and emit real `validate.deep.*` reasoned-quad verdicts (the
 /// witnesses the explain-skeleton derivation attaches to).
-pub fn verify(
+pub(crate) fn verify(
     reporter: &dyn Reporter,
     file: Option<&Path>,
     trusted_key: Option<&Path>,
@@ -746,7 +754,7 @@ fn append_ontology_findings(bytes: &[u8], report: &mut gmeow_errors::Report) -> 
         };
         if term.label.is_empty() {
             ledger.attach(
-                Diag::new(
+                &Diag::new(
                     register_code(gmeow_validate::codes::ONTOLOGY_MISSING_LABEL),
                     grade,
                     format!("term {} carries no rdfs:label", term.curie),
@@ -758,7 +766,7 @@ fn append_ontology_findings(bytes: &[u8], report: &mut gmeow_errors::Report) -> 
         }
         if term.definition.is_empty() {
             ledger.attach(
-                Diag::new(
+                &Diag::new(
                     register_code(gmeow_validate::codes::ONTOLOGY_MISSING_DEFINITION),
                     grade,
                     format!("term {} carries no skos:definition", term.curie),
@@ -776,7 +784,7 @@ fn append_ontology_findings(bytes: &[u8], report: &mut gmeow_errors::Report) -> 
 }
 
 /// `gmeow verify-release-bundle` — native COSE + attestation-walk verification.
-pub fn verify_release_bundle(
+pub(crate) fn verify_release_bundle(
     reporter: &dyn Reporter,
     bundle: &Path,
     public_key: Option<&Path>,
@@ -876,7 +884,7 @@ pub fn verify_release_bundle(
 /// agree. Reads the reconciliation A-Box (gmeow:SubstrateComponent / gmeow:PinClaim
 /// / gmeow:ReconciledPin / gmeow:embeds) the carrier folds into graph/provenance.
 /// Generic over the reconciliation kernel: `--component` / `--dimension` filter.
-pub fn substrate(
+pub(crate) fn substrate(
     reporter: &dyn Reporter,
     gts: Option<&Path>,
     component_filter: Option<&str>,
@@ -1150,7 +1158,7 @@ fn nt_to_turtle(nt: &str) -> gmeow_errors::Result<Vec<u8>> {
 
 /// `gmeow project` — a per-profile CONSTRUCT over a data file, or a view filter
 /// over a `.gts` / the bundle.
-pub fn project(
+pub(crate) fn project(
     reporter: &dyn Reporter,
     source: Option<&Path>,
     profile: &str,
@@ -1418,7 +1426,7 @@ fn quads_to_nt(quads: &[purrdf::RdfQuad]) -> gmeow_errors::Result<String> {
 
 /// `gmeow transpile` — consumer RDF → pure GMEOW → MAXIMAL multi-vocab, or an OKF
 /// bundle directory routed through the OKF lift lane.
-pub fn transpile(
+pub(crate) fn transpile(
     reporter: &dyn Reporter,
     source: &Path,
     out: Option<&Path>,
@@ -1690,7 +1698,12 @@ fn write_transpile_outputs(
 // ── export ───────────────────────────────────────────────────────────────────
 
 /// `gmeow export` — write every flat consumer view from a GTS snapshot.
-pub fn export(reporter: &dyn Reporter, out: &Path, gts: Option<&Path>, lang: Option<&str>) -> i32 {
+pub(crate) fn export(
+    reporter: &dyn Reporter,
+    out: &Path,
+    gts: Option<&Path>,
+    lang: Option<&str>,
+) -> i32 {
     let bytes = match gts_bytes(reporter, gts) {
         Ok(b) => b,
         Err(code) => return code,
@@ -1714,7 +1727,7 @@ pub fn export(reporter: &dyn Reporter, out: &Path, gts: Option<&Path>, lang: Opt
 
 /// `gmeow convert` — transcode any RDF-1.2 syntax/projection to any other,
 /// recording loss.
-pub fn convert(
+pub(crate) fn convert(
     reporter: &dyn Reporter,
     source: &str,
     from: &str,
@@ -1843,7 +1856,7 @@ pub fn convert(
 // ── crossref ─────────────────────────────────────────────────────────────────
 
 /// `gmeow crossref` — generate CrossRef DOI deposit XML from self-description.
-pub fn crossref(reporter: &dyn Reporter, out: &Path, gts: Option<&Path>) -> i32 {
+pub(crate) fn crossref(reporter: &dyn Reporter, out: &Path, gts: Option<&Path>) -> i32 {
     let bytes = match gts_bytes(reporter, gts) {
         Ok(b) => b,
         Err(code) => return code,
@@ -1955,7 +1968,7 @@ pub fn crossref(reporter: &dyn Reporter, out: &Path, gts: Option<&Path>) -> i32 
 /// dev tools are not merely hidden here — they are not compiled in. Blocks on the
 /// stdio JSON-RPC loop until EOF, then exits `0`; a construction or I/O error maps
 /// to a nonzero exit.
-pub fn mcp(reporter: &dyn Reporter) -> i32 {
+pub(crate) fn mcp(reporter: &dyn Reporter) -> i32 {
     use gmeow_mcp::McpServer;
     // The medium registry rides an extension because the MCP engine is a leaf that does not
     // link the build executor; this binary DOES, so the shipped consumer surface is unchanged.
@@ -2253,8 +2266,8 @@ fn render_explanation(
 /// IRI (a finding) or anchor IRI (a cluster) in a snapshot's `graph/diagnostics`,
 /// and print its provenance DAG plus the substrate algebra. An unknown target is a
 /// hard fail routed through the console error rail.
-pub fn explain(reporter: &dyn Reporter, target_iri: String, file: Option<PathBuf>) -> i32 {
-    let bytes = match gts_bytes(reporter, file.as_deref()) {
+pub(crate) fn explain(reporter: &dyn Reporter, target_iri: &str, file: Option<&Path>) -> i32 {
+    let bytes = match gts_bytes(reporter, file) {
         Ok(b) => b,
         Err(code) => return code,
     };
@@ -2288,12 +2301,12 @@ pub fn explain(reporter: &dyn Reporter, target_iri: String, file: Option<PathBuf
             );
         }
     };
-    match render_explanation(&index, &witnesses, &target_iri) {
+    match render_explanation(&index, &witnesses, target_iri) {
         Ok(text) => {
             print!("{text}");
             0
         }
-        Err(diag) => gmeow_cli_core::emit_and_exit(reporter, diag, "gmeow"),
+        Err(diag) => gmeow_cli_core::emit_and_exit(reporter, &diag, "gmeow"),
     }
 }
 
@@ -2303,7 +2316,12 @@ pub fn explain(reporter: &dyn Reporter, target_iri: String, file: Option<PathBuf
 /// `gmeow.gts` bundle's rubric (no repo checkout, no generator inputs, no
 /// network): the wheel-shippable consumer runtime entry point for
 /// [`gmeow_slice_quality::score_external_slice_bytes`].
-pub fn slice_quality(reporter: &dyn Reporter, dir: &Path, format: &str, profile: &str) -> i32 {
+pub(crate) fn slice_quality(
+    reporter: &dyn Reporter,
+    dir: &Path,
+    format: &str,
+    profile: &str,
+) -> i32 {
     let report = match gmeow_slice_quality::score_external_slice_bytes_with_profile(
         BUNDLE_GTS, dir, profile,
     ) {
@@ -2357,7 +2375,7 @@ pub fn slice_quality(reporter: &dyn Reporter, dir: &Path, format: &str, profile:
 /// (unscorable dir, unknown `--min-tier`, unreadable declared claim, or unknown
 /// `--format`). Advisories are always emitted (graded `Error`/`Warning` relative
 /// to the bar) but never gate — see [`gmeow_slice_quality::lint_report`].
-pub fn slice_lint(
+pub(crate) fn slice_lint(
     reporter: &dyn Reporter,
     dir: &Path,
     min_tier: Option<&str>,
@@ -2451,7 +2469,7 @@ pub fn slice_lint(
 /// bundle path runs the SAME [`gmeow_mcp::extract_authoring_packets`] core the
 /// MCP `slice_brief` tool serves. A `--batch` out of range is a typed hard failure
 /// through [`fail`] (a non-zero exit) on both paths, never a panic or an empty packet.
-pub fn slice_brief(
+pub(crate) fn slice_brief(
     reporter: &dyn Reporter,
     dir: Option<&Path>,
     from_bundle: Option<&str>,
@@ -2644,7 +2662,7 @@ fn slice_brief_live(
 /// the embedded `gmeow.gts` bundle, dogfooding Principle 17 from the shippable
 /// deliverable. This is the COMMITMENTS view: the resident individuals, not the live
 /// measured residue (which needs authored input; see [`slice_projection_debt`]).
-pub fn slice_projection_ceilings(reporter: &dyn Reporter, format: &str) -> i32 {
+pub(crate) fn slice_projection_ceilings(reporter: &dyn Reporter, format: &str) -> i32 {
     let floors = match gmeow_slice_quality::ceilings_from_gts(BUNDLE_GTS) {
         Ok(f) => f,
         Err(e) => {
@@ -2708,7 +2726,7 @@ pub fn slice_projection_ceilings(reporter: &dyn Reporter, format: &str) -> i32 {
 }
 
 /// Measure explicitly supplied authored sources against the embedded governance.
-pub fn slice_projection_debt(reporter: &dyn Reporter, dir: &Path, format: &str) -> i32 {
+pub(crate) fn slice_projection_debt(reporter: &dyn Reporter, dir: &Path, format: &str) -> i32 {
     let result = gmeow_slice_quality::ceilings_from_gts(BUNDLE_GTS)
         .and_then(|governance| {
             let grounding =
@@ -2740,7 +2758,7 @@ pub fn slice_projection_debt(reporter: &dyn Reporter, dir: &Path, format: &str) 
 /// `gmeow.gts` bundle (AC2), dogfooding the distribution-catalog ontology content
 /// rather than re-deriving a static table. Prints a deterministic table (slug |
 /// family | consumers | media-type | dropped-capabilities) to stdout.
-pub fn docs_matrix(reporter: &dyn Reporter) -> i32 {
+pub(crate) fn docs_matrix(reporter: &dyn Reporter) -> i32 {
     let rows = match gmeow_pipeline::docs_distribution::read_distribution_matrix(BUNDLE_GTS) {
         Ok(rows) => rows,
         Err(e) => {
@@ -2780,7 +2798,7 @@ pub fn docs_matrix(reporter: &dyn Reporter) -> i32 {
 /// (`<dir>/manifest/docs-manifest.ttl`). Exit `0` iff every verdict is `ok`; a
 /// single digest mismatch — or a hard read/parse failure — is a failure, with the
 /// mismatches reported as diagnostics on stderr.
-pub fn docs_verify(reporter: &dyn Reporter, dir: &Path, format: Option<&str>) -> i32 {
+pub(crate) fn docs_verify(reporter: &dyn Reporter, dir: &Path, format: Option<&str>) -> i32 {
     let verdicts = match gmeow_pipeline::docs_distribution::verify_docs_distribution(dir, format) {
         Ok(v) => v,
         Err(e) => {
@@ -2871,7 +2889,7 @@ mod explain_tests {
         // A real finding explains with exit 0 through the i32 surface.
         let reporter = reporter_for(ConsoleMode::Text);
         assert_eq!(
-            explain(reporter.as_ref(), real_iri, None),
+            explain(reporter.as_ref(), &real_iri, None),
             0,
             "a real finding explains successfully"
         );
@@ -2883,7 +2901,7 @@ mod explain_tests {
             "an unknown target is a hard fail"
         );
         assert_ne!(
-            explain(reporter.as_ref(), "not-a-real-iri".to_owned(), None),
+            explain(reporter.as_ref(), "not-a-real-iri", None),
             0,
             "an unknown target exits non-zero"
         );
@@ -3006,7 +3024,7 @@ mod explain_tests {
         // The shipped invented null explains with exit 0 through the i32 command surface.
         let reporter = reporter_for(ConsoleMode::Text);
         assert_eq!(
-            explain(reporter.as_ref(), iri, None),
+            explain(reporter.as_ref(), &iri, None),
             0,
             "a shipped chase-invented null explains successfully"
         );
@@ -3532,7 +3550,7 @@ const PROPOSAL_FIELDS: [&str; 7] = [
 ];
 
 /// `gmeow logic frontier` — print the derived frontier, or explain one action.
-pub fn logic_frontier(
+pub(crate) fn logic_frontier(
     reporter: &dyn Reporter,
     input: &Path,
     why_not: Option<&str>,
@@ -3919,7 +3937,7 @@ const SAGA_ATTEMPT_EDGES: [&str; 6] = [
 ];
 
 /// `gmeow logic saga` — the external-effect boundary status.
-pub fn logic_saga(reporter: &dyn Reporter, input: &Path, format: OutputFormat) -> i32 {
+pub(crate) fn logic_saga(reporter: &dyn Reporter, input: &Path, format: OutputFormat) -> i32 {
     const CODE: &str = "gmeow-cli.logic-saga";
     let rows = match logic_derive(reporter, input, CODE) {
         Ok(r) => r,
@@ -4297,7 +4315,7 @@ fn refine_witness_json(witness: &gmeow_logic::ProofWitness) -> serde_json::Value
 /// Every line printed below is a row of the reasoner's closure: the roster, the
 /// transitive expansion and each typed rejection are conclusions the authored `logic:`
 /// rules drew, each carrying the rule that drew it. Nothing here searches.
-pub fn logic_refine(
+pub(crate) fn logic_refine(
     reporter: &dyn Reporter,
     input: &Path,
     task: &str,
@@ -4678,7 +4696,7 @@ fn derived_contestations(rows: &[FactRow], action: &str) -> Vec<(String, String,
 }
 
 /// `gmeow logic explain` — R3.5's five elements for one action.
-pub fn logic_explain(
+pub(crate) fn logic_explain(
     reporter: &dyn Reporter,
     input: &Path,
     action: &str,

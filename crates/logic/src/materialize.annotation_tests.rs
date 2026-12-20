@@ -75,7 +75,7 @@ fn annotated_nonmonotone_profiles_fold_selected_lineage_without_a_second_solve()
             input.as_ref(),
             MaterializationLimits::default(),
             Some(profile),
-            AnnotationRequest::new(
+            &AnnotationRequest::new(
                 &ZWeightSemiring,
                 &contract,
                 |fact: AnnotationFactRef<'_>| (fact.predicate == EDGE).then_some(2),
@@ -127,7 +127,7 @@ fn annotated_existential_head_carries_body_product_onto_every_invented_tuple_row
         dataset().as_ref(),
         MaterializationLimits::default(),
         Some(SemanticProfileId::PositiveHorn),
-        AnnotationRequest::new(
+        &AnnotationRequest::new(
             &ZWeightSemiring,
             &contract,
             |fact: AnnotationFactRef<'_>| (fact.predicate == EDGE).then_some(3),
@@ -233,7 +233,7 @@ fn public_materializers_share_joint_feedback_and_budgeted_lineage() {
         input.as_ref(),
         MaterializationLimits::default(),
         None,
-        AnnotationRequest::new(
+        &AnnotationRequest::new(
             &ZWeightSemiring,
             &contract,
             |fact: AnnotationFactRef<'_>| (fact.predicate == EDGE).then_some(3),
@@ -275,7 +275,7 @@ fn public_materializers_share_joint_feedback_and_budgeted_lineage() {
         input.as_ref(),
         limits,
         None,
-        AnnotationRequest::new(&ZWeightSemiring, &contract, |_: AnnotationFactRef<'_>| {
+        &AnnotationRequest::new(&ZWeightSemiring, &contract, |_: AnnotationFactRef<'_>| {
             Some(1)
         }),
     )

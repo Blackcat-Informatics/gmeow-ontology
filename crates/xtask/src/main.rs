@@ -518,10 +518,10 @@ fn main() -> ExitCode {
     let mut args = std::env::args().skip(1);
     let command = args.next().unwrap_or_else(|| "help".to_string());
     match command.as_str() {
-        "producer" => producer::command(args.collect()),
+        "producer" => producer::command(&args.collect::<Vec<_>>()),
         // Builds, stages and verifies the consumer `gmeow`; its producer step runs
         // through the same producer runner, which takes the host gate lock itself.
-        "cli" => cli::command(args.collect()),
+        "cli" => cli::command(&args.collect::<Vec<_>>()),
         "check" => {
             let mut jobs = std::thread::available_parallelism().map_or(1, std::num::NonZero::get);
             let mut explain = false;

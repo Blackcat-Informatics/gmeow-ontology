@@ -39,7 +39,7 @@ pub(super) fn graph_catalog(worlds: &[LogicalGraph]) -> BTreeSet<Option<TermValu
 }
 
 impl ClosurePublication {
-    pub fn publish(result: &ReasoningResult) -> gmeow_errors::Result<Self> {
+    pub(super) fn publish(result: &ReasoningResult) -> gmeow_errors::Result<Self> {
         let original = crate::reason::native_closure_to_dataset(result)?;
         let worlds = result
             .native_execution()?

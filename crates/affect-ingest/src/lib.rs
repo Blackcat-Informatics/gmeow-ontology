@@ -597,9 +597,6 @@ fn implied_decision(sem: ScoreSemantics) -> Option<LabelSetDecision> {
 /// `skos:closeMatch` — the routing target for a supported affective claim.
 #[derive(Clone, Debug, PartialEq)]
 struct EmotionMatch {
-    /// The canonical `gmeow:emotion*` IRI.
-    #[allow(dead_code)]
-    iri: String,
     /// Its `rdfs:label` word (e.g. `joy`) — sourced from the CANONICAL term, so
     /// the claim never smuggles the raw external label string.
     word: String,
@@ -776,7 +773,7 @@ impl IngestConfig {
                 let word = first_literal(index, &object, RDFS_LABEL)
                     .unwrap_or_else(|| local_name(&object).to_owned());
                 self.emotion_close_match
-                    .insert(subject, EmotionMatch { iri: object, word });
+                    .insert(subject, EmotionMatch { word });
             }
         }
         Ok(())
@@ -835,7 +832,7 @@ impl IngestConfig {
             if registered.contains(subject) && has_type(index, &object, &emotion_type) {
                 let word = first_literal(index, &object, RDFS_LABEL)
                     .unwrap_or_else(|| local_name(&object).to_owned());
-                emotion_close_match.insert(subject.to_owned(), EmotionMatch { iri: object, word });
+                emotion_close_match.insert(subject.to_owned(), EmotionMatch { word });
             }
         };
         // A direct `<label> skos:closeMatch <emotion>` triple — the asserted base of a

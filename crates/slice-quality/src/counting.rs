@@ -936,7 +936,10 @@ pub fn relocation_reasons(
 /// `grounded / authored` semantics, `1.0` when there is nothing authored. This is the
 /// quantity the advisory `shape_migration_axis` measures.
 #[must_use]
-#[allow(clippy::cast_precision_loss)]
+#[expect(
+    clippy::cast_precision_loss,
+    reason = "the ratio grounded as f64 / constructs.len() as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+)]
 pub fn grounded_fraction(ds: &AdmittedProjectionSurface<'_>, vocab: &ProjectionVocabulary) -> f64 {
     let constructs = enumerate_at(ds, vocab, CountMode::Historical, OwnerBoundary::Neutral);
     if constructs.is_empty() {

@@ -525,7 +525,7 @@ impl NativeModalProgram {
                 }
                 reached.insert(endpoint);
             }
-            let observations = reached
+            let observations: Vec<ModalWorldEvidence> = reached
                 .into_iter()
                 .map(|world| {
                     let input = worlds[world].input();
@@ -539,7 +539,7 @@ impl NativeModalProgram {
                     }
                 })
                 .collect();
-            for verdict in evaluate_frame(frame, observations)? {
+            for verdict in evaluate_frame(frame, &observations)? {
                 let mut supports = Vec::new();
                 for (world, statement) in expected_premises(&verdict.evaluation) {
                     let snapshot = worlds
