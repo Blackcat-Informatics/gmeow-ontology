@@ -729,7 +729,7 @@ fn incremental_base_session(
         base_store.insert_quad(BASE, subject, predicate, object);
     }
     let foreign = WorldFactSnapshot::from_world(&base_store, BASE, profile)?;
-    match crate::physical::prepare_incremental_query(&foreign, BASE, program, &key, budget)? {
+    match crate::physical::prepare_incremental_query(&foreign, BASE, program, budget)? {
         Some(session) => {
             cache.incremental_sessions.insert(key, session.clone());
             Ok(Some(session))

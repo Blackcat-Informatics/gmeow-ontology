@@ -160,6 +160,11 @@ Before requesting review, make sure you:
 - [ ] ran `make reason` after any ontology change (native EL/DL profile)
 - [ ] ran `make mappings` and `make wikidata` after any `mapping-dsl/` change
 - [ ] ran `make rust-test`
+- [ ] for a change to `crates/logic/src/physical/seminaive/joint/input/admission.rs` or its
+      `MAX_BINDINGS` bound, ran the `#[ignore]`d test
+      `immutable_selector_rows_past_the_analysis_bound_name_the_undecided_certificate` by hand:
+      `cargo nextest run --profile ci --manifest-path crates/logic/Cargo.toml -p gmeow-logic --run-ignored all -E 'test(immutable_selector_rows_past_the_analysis_bound_name_the_undecided_certificate)'`
+      and stated the result in the pull request body
 - [ ] ran `make check` for the full repository gate — it materializes
       `generated/` itself (through its single producer, `check-sync`) and then
       gates, so it is the ONLY command needed after a canonical-source change;

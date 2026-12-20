@@ -87,7 +87,7 @@ fn malformed_governance_query_retains_the_original_native_cause() {
         .unwrap()
         .to_string();
     let mut ledger = gmeow_errors::DiagLedger::new();
-    ledger.attach(error, gmeow_errors::StageId::new("verify.obligations"));
+    ledger.attach(&error, gmeow_errors::StageId::new("verify.obligations"));
     assert_eq!(ledger.verdict(), gmeow_errors::GateVerdict::Fatal);
     let report = ledger.project_report("verify");
     assert_eq!(

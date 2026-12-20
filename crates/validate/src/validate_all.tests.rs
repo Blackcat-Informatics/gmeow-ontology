@@ -834,7 +834,7 @@ fn deep_pass_forbidden_glut_fails_and_release_refuses() {
         ),
         policy,
         "2026-06-28T00:00:00Z",
-        projection_loss_codes,
+        &projection_loss_codes,
         canon_profile_fixture(),
     )
     .expect("outcome build");
@@ -1021,7 +1021,7 @@ fn source_phase_identity_excludes_wording_and_fold_uses_the_native_verdict() {
     let mut phase = DiagLedger::new();
     for message in ["banned identity", "the same identity is forbidden"] {
         phase.attach(
-            source_phase_violation(
+            &source_phase_violation(
                 path,
                 Some("urn:subject"),
                 "urn:external",
@@ -1033,11 +1033,11 @@ fn source_phase_identity_excludes_wording_and_fold_uses_the_native_verdict() {
     assert_eq!(phase.len(), 1);
     assert_eq!(phase.messages(Severity::Error).count(), 2);
     let mut run = DiagLedger::new();
-    assert!(intern_phase(&mut run, phase));
+    assert!(intern_phase(&mut run, &phase));
     assert_eq!(run.len(), 1);
     let mut advisory = DiagLedger::new();
     advisory.attach(
-        Diag::new(
+        &Diag::new(
             register_code("validate.error"),
             Grade::new(
                 Severity::Error,
@@ -1049,7 +1049,7 @@ fn source_phase_identity_excludes_wording_and_fold_uses_the_native_verdict() {
         run_stage(),
     );
     let mut collected = DiagLedger::new();
-    assert!(!intern_phase(&mut collected, advisory));
+    assert!(!intern_phase(&mut collected, &advisory));
     assert_eq!(
         collected.len(),
         1,

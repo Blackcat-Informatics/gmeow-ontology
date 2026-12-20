@@ -298,9 +298,9 @@ pub(crate) fn evaluate_annotations<A: TupleAnnotationAlgebra>(
     world: &str,
     edb: &[Fact],
     exe: &Executable,
-    execution: AnnotationExecution<'_, A>,
+    execution: &AnnotationExecution<'_, A>,
 ) -> gmeow_errors::Result<AnnotationEvaluation<A::Element>> {
-    let AnnotationExecution {
+    let &AnnotationExecution {
         max_steps,
         seed_annotations,
         control_predicates,

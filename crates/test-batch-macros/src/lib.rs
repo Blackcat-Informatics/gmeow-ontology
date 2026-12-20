@@ -16,7 +16,7 @@ pub fn batch_test(_args: TokenStream, item: TokenStream) -> TokenStream {
         return error.into_compile_error().into();
     }
     let name = &input.sig.ident;
-    let registration = registration(name, quote!(1usize));
+    let registration = registration(name, &quote!(1usize));
 
     quote! {
         #input
@@ -71,7 +71,7 @@ pub fn batch_cases(_args: TokenStream, item: TokenStream) -> TokenStream {
             .into();
     }
     let logical_cases = cases.len();
-    let registration = registration(&name, quote!(#logical_cases));
+    let registration = registration(&name, &quote!(#logical_cases));
     let labels = cases.iter().map(|(label, _)| label);
     let expressions = cases.iter().map(|(_, expression)| expression);
 
@@ -327,7 +327,7 @@ fn validate_zero_argument_contract(input: &ItemFn) -> syn::Result<()> {
 
 fn registration(
     name: &syn::Ident,
-    logical_cases: proc_macro2::TokenStream,
+    logical_cases: &proc_macro2::TokenStream,
 ) -> proc_macro2::TokenStream {
     quote! {
         inventory::submit! {

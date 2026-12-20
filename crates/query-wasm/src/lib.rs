@@ -125,6 +125,10 @@ impl Dataset {
     /// A parse error, an evaluation error, or a `SERVICE` / `LOAD` clause
     /// (unresolvable in-browser) throws — never a silent empty result.
     #[wasm_bindgen(js_name = query)]
+    #[expect(
+        clippy::needless_pass_by_value,
+        reason = "wasm-bindgen exports take Option<String>; Option<&str> is not an exported parameter type"
+    )]
     pub fn query(&self, sparql: &str, base: Option<String>) -> Result<String, JsError> {
         let result = NativeSparqlEngine::new()
             .query(

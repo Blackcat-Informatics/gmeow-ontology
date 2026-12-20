@@ -41,7 +41,7 @@ fn main() {
     // any emitted env var) never depends on the build's current working
     // directory.
     let absolute = if raw.is_absolute() {
-        raw.clone()
+        raw
     } else {
         std::env::current_dir()
             .expect("current working directory")

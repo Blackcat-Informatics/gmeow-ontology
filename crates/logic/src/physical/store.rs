@@ -47,10 +47,10 @@
 //!   semantics lives.
 //! - Any "all predicates" iteration is sorted (BTreeSet), never raw map order.
 //!
-//! # The single oxigraph → columnar bridge
+//! # The world → columnar bridge
 //!
-//! [`extract_edb`] is the SOLE place the forward and backward engine paths cross from
-//! the oxigraph blackboard ([`crate::seam::WorldFactSource`]) into the columnar form.
+//! [`extract_edb_patterns`] is the place the engine paths cross from the world blackboard
+//! ([`crate::seam::WorldFactSource`]) into the columnar form.
 
 mod semantic;
 
@@ -60,7 +60,7 @@ use std::sync::OnceLock;
 
 use purrdf::TermValue;
 
-use crate::facts::{PredId, PredInterner, TermId, TermInterner};
+use crate::facts::{PredInterner, TermId, TermInterner};
 use crate::physical::cursor::{
     LendingIterator, RowCursor, VALUE_OBJECT, VALUE_SUBJECT, ValueCursor,
 };
@@ -625,12 +625,6 @@ impl RelationStore {
         &self.interner
     }
 
-    /// The interned [`PredId`] for `predicate`, if any relation of this store carries
-    /// it; never inserts.  `None` ⇒ no relation ⇒ any selection on it is empty.
-    pub(crate) fn pred_id(&self, predicate: &str) -> Option<PredId> {
-        self.predicates.lookup(predicate)
-    }
-
     /// Probe exact native identity without insertion or display allocation.
     pub(crate) fn term_id(&self, value: &TermValue) -> Option<TermId> {
         self.interner.lookup(value)
@@ -742,20 +736,6 @@ impl RelationStore {
         facts.sort_by_key(Fact::key);
         facts
     }
-}
-
-/// Extract the EDB of `world` from the blackboard into columnar form.
-///
-/// This is the SINGLE oxigraph → columnar bridge used by both the forward and
-/// backward native engine paths.  It scans every quad in `world` via
-/// [`WorldFactSource::in_world`] and inserts each `(subject, predicate, object)` as a
-/// binary tuple.  Insertion order follows `in_world`'s iteration order; dedup and
-/// index maintenance are handled by [`RelationStore::insert`].
-pub(crate) fn extract_edb(
-    foreign: &dyn WorldFactSource,
-    world: &str,
-) -> gmeow_errors::Result<RelationStore> {
-    extract_edb_patterns(foreign, world, std::slice::from_ref(&WorldFactPattern::ANY))
 }
 
 /// Extract only the source patterns the compiled query can actually consume.

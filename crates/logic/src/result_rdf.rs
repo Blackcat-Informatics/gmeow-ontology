@@ -2977,11 +2977,7 @@ fn conjecture_projection_sink(
     match answer.lifecycle {
         ConjectureLifecycleState::Corroborated => {
             let node = Node::iri(promotion_candidate_iri(input));
-            sink.push(
-                subject.clone(),
-                logic("conjecturePromotionCandidate"),
-                node.clone(),
-            );
+            sink.push(subject, logic("conjecturePromotionCandidate"), node.clone());
             emit_promotion_candidate_body(&mut sink, &node, input);
         }
         ConjectureLifecycleState::RefutedInStandpoint => {
@@ -2995,7 +2991,7 @@ fn conjecture_projection_sink(
             })?;
             let node = Node::iri(obligation_candidate_iri(input));
             sink.push(
-                subject.clone(),
+                subject,
                 logic("antiConjectureObligationCandidate"),
                 node.clone(),
             );

@@ -336,11 +336,11 @@ impl Lift<'_> {
     }
 
     fn atom(&mut self, text: &str) -> StructNode {
-        self.arena.intern_leaf(TermValue::simple_literal(text))
+        self.arena.intern_leaf(&TermValue::simple_literal(text))
     }
 
     fn free_atom(&mut self, text: &str) -> StructNode {
-        self.arena.intern_free(TermValue::simple_literal(text))
+        self.arena.intern_free(&TermValue::simple_literal(text))
     }
 
     fn app(&mut self, operator: &str, args: &[StructNode]) -> StructNode {
@@ -672,7 +672,7 @@ impl Lift<'_> {
                  from the calling environment; WHICH frame and columns those are is not stated \
                  by the script and does not cross"
             ));
-            return self.finish_fit(function, estimator, args, formula, dataset);
+            return self.finish_fit(function, estimator, args, &formula, &dataset);
         };
         let Some(dataset) = self.dataset_reference(data)? else {
             return Err(unliftable(format!(
@@ -683,7 +683,7 @@ impl Lift<'_> {
             )));
         };
 
-        self.finish_fit(function, estimator, args, formula, dataset)
+        self.finish_fit(function, estimator, args, &formula, &dataset)
     }
 
     /// Emit the `math:FittedModel` itself, once its formula and its data are both resolved.
@@ -695,10 +695,10 @@ impl Lift<'_> {
         function: &str,
         estimator: Option<Estimator>,
         args: &[Arg],
-        formula: Formula,
-        dataset: String,
+        formula: &Formula,
+        dataset: &str,
     ) -> gmeow_errors::Result<Binding> {
-        let formula_node = self.emit_formula(&formula)?;
+        let formula_node = self.emit_formula(formula)?;
         let (formula_iri, formula_key) = self.formula_iri(formula_node);
 
         let fit_key = format!("fit|{function}|{formula_key}|{dataset}");
@@ -707,10 +707,10 @@ impl Lift<'_> {
             self.sink.typed(&fit_iri, &math("FittedModel"))?;
             self.sink
                 .iri(&fit_iri, &math("modelFormula"), &formula_iri)?;
-            self.sink.iri(&fit_iri, &math("fittedToData"), &dataset)?;
+            self.sink.iri(&fit_iri, &math("fittedToData"), dataset)?;
             self.label(
                 &fit_iri,
-                &format!("{function}({})", render_formula(&formula)),
+                &format!("{function}({})", render_formula(formula)),
             )?;
             self.statistical += 1;
         }
@@ -728,7 +728,7 @@ impl Lift<'_> {
         Ok(Binding::Fit(FitInfo {
             iri: fit_iri,
             key: fit_key,
-            coefficients: coefficient_names(&formula),
+            coefficients: coefficient_names(formula),
             estimator,
             function: function.to_owned(),
         }))
@@ -1077,9 +1077,9 @@ impl Lift<'_> {
     }
 
     fn emit_number(&mut self, text: &str, integer: bool) -> gmeow_errors::Result<ExprRef> {
-        let node = self
-            .arena
-            .intern_leaf(TermValue::simple_literal(format!("r:num:{text}:{integer}")));
+        let node = self.arena.intern_leaf(&TermValue::simple_literal(format!(
+            "r:num:{text}:{integer}"
+        )));
         let key = self.key_of(node).into_string();
         let (iri, fresh) = self.mint("expr", &key)?;
         if fresh {

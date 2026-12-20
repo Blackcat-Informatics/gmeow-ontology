@@ -263,7 +263,7 @@ fn validate_bundle_fixture_selector(selector: &BundleFixtureSelector) -> gmeow_e
 }
 
 fn load_bundle_fixture_selector() -> gmeow_errors::Result<BundleFixtureSelector> {
-    let root = std::env::current_dir().map_err(io_diag)?;
+    let root = std::env::current_dir().map_err(|error| io_diag(&error))?;
     let envelope: TestFixtureSelectorEnvelope = gmeow_action_cache::selection::load_manifest(&root)
         .map_err(|error| diag(format!("bundle import: {error}")))?;
     validate_bundle_fixture_selector(&envelope.bundle_import)?;
@@ -615,19 +615,19 @@ fn import_graph_preserving_with(
     read: ImportRead,
     import: impl FnOnce(&[u8]) -> gmeow_errors::Result<Arc<RdfDataset>>,
 ) -> gmeow_errors::Result<ImportAdmission> {
-    fs::create_dir_all(cache_root).map_err(io_diag)?;
+    fs::create_dir_all(cache_root).map_err(|error| io_diag(&error))?;
     ensure_real_directory(cache_root, "cache root")?;
     let root_lock = open_lock(&cache_root.join("store.lock"))?;
     // Admit or initialize this directory while holding the root exclusively. The
     // quota collector may recursively remove obsolete namespaces, so an accidentally
     // broad or unrelated cache root must be rejected before any entry is considered
     // evictable.
-    root_lock.lock().map_err(io_diag)?;
+    root_lock.lock().map_err(|error| io_diag(&error))?;
     initialize_store_root(cache_root)?;
-    root_lock.unlock().map_err(io_diag)?;
-    root_lock.lock_shared().map_err(io_diag)?;
+    root_lock.unlock().map_err(|error| io_diag(&error))?;
+    root_lock.lock_shared().map_err(|error| io_diag(&error))?;
     let outcome = import_graph_preserving_under_root(cache_root, gts_bytes, read, import)?;
-    root_lock.unlock().map_err(io_diag)?;
+    root_lock.unlock().map_err(|error| io_diag(&error))?;
     // Enforce the bound after hits as well as publications. An outer CI transfer may
     // restore obsolete namespaces alongside a valid current entry; a warm hit cannot
     // make those bytes exempt from the store contract.
@@ -755,9 +755,9 @@ fn inspect_graph_preserving_cached(
     let root_lock = open_existing_lock(&cache_root.join("store.lock"))?;
     let store_lock = open_existing_lock(&namespace.join("locks/store.lock"))?;
     let action_lock = open_existing_lock(&namespace.join(format!("locks/{action_key}.lock")))?;
-    root_lock.lock_shared().map_err(io_diag)?;
-    store_lock.lock_shared().map_err(io_diag)?;
-    action_lock.lock_shared().map_err(io_diag)?;
+    root_lock.lock_shared().map_err(|error| io_diag(&error))?;
+    store_lock.lock_shared().map_err(|error| io_diag(&error))?;
+    action_lock.lock_shared().map_err(|error| io_diag(&error))?;
     let inspected = inspect_import(
         &namespace,
         &action_key,
@@ -765,9 +765,9 @@ fn inspect_graph_preserving_cached(
         &source_digest,
         gts_bytes.len(),
     );
-    action_lock.unlock().map_err(io_diag)?;
-    store_lock.unlock().map_err(io_diag)?;
-    root_lock.unlock().map_err(io_diag)?;
+    action_lock.unlock().map_err(|error| io_diag(&error))?;
+    store_lock.unlock().map_err(|error| io_diag(&error))?;
+    root_lock.unlock().map_err(|error| io_diag(&error))?;
     inspected
 }
 
@@ -860,9 +860,9 @@ fn load_graph_preserving_for_build(
     let root_lock = open_existing_lock(&cache_root.join("store.lock"))?;
     let store_lock = open_existing_lock(&namespace.join("locks/store.lock"))?;
     let action_lock = open_existing_lock(&namespace.join(format!("locks/{action_key}.lock")))?;
-    root_lock.lock_shared().map_err(io_diag)?;
-    store_lock.lock_shared().map_err(io_diag)?;
-    action_lock.lock_shared().map_err(io_diag)?;
+    root_lock.lock_shared().map_err(|error| io_diag(&error))?;
+    store_lock.lock_shared().map_err(|error| io_diag(&error))?;
+    action_lock.lock_shared().map_err(|error| io_diag(&error))?;
     let loaded = load(
         &namespace,
         &action_key,
@@ -870,9 +870,9 @@ fn load_graph_preserving_for_build(
         &source_digest,
         gts_bytes.len(),
     );
-    action_lock.unlock().map_err(io_diag)?;
-    store_lock.unlock().map_err(io_diag)?;
-    root_lock.unlock().map_err(io_diag)?;
+    action_lock.unlock().map_err(|error| io_diag(&error))?;
+    store_lock.unlock().map_err(|error| io_diag(&error))?;
+    root_lock.unlock().map_err(|error| io_diag(&error))?;
     let outcome = loaded?.ok_or_else(|| {
         diag("authenticated bundle-import corpus fixture is absent; tests may not rebuild it")
     })?;
@@ -888,9 +888,9 @@ fn load_graph_preserving_for_build(
 }
 
 fn initialize_store_root(cache_root: &Path) -> gmeow_errors::Result<()> {
-    for entry in fs::read_dir(cache_root).map_err(io_diag)? {
-        let entry = entry.map_err(io_diag)?;
-        let file_type = entry.file_type().map_err(io_diag)?;
+    for entry in fs::read_dir(cache_root).map_err(|error| io_diag(&error))? {
+        let entry = entry.map_err(|error| io_diag(&error))?;
+        let file_type = entry.file_type().map_err(|error| io_diag(&error))?;
         let filename = entry.file_name().to_string_lossy().into_owned();
         if filename == "store.lock" {
             if !file_type.is_file() || file_type.is_symlink() {
@@ -947,22 +947,22 @@ fn import_graph_preserving_under_root(
     ]);
     let build_root = cache_root.join(import_namespace(BUILD_FINGERPRINT));
     let namespace = build_root.join(format!("v{SCHEMA_VERSION}"));
-    fs::create_dir_all(&build_root).map_err(io_diag)?;
+    fs::create_dir_all(&build_root).map_err(|error| io_diag(&error))?;
     ensure_real_directory(&build_root, "build namespace")?;
     validate_build_root(&build_root)?;
-    fs::create_dir_all(&namespace).map_err(io_diag)?;
+    fs::create_dir_all(&namespace).map_err(|error| io_diag(&error))?;
     ensure_real_directory(&namespace, "schema namespace")?;
     for directory in ["receipts", "blobs", "locks"] {
         let directory = namespace.join(directory);
-        fs::create_dir_all(&directory).map_err(io_diag)?;
+        fs::create_dir_all(&directory).map_err(|error| io_diag(&error))?;
         ensure_real_directory(&directory, "cache lane")?;
     }
     validate_schema_root(&namespace)?;
     let store_lock = open_lock(&namespace.join("locks/store.lock"))?;
     let action_lock = open_lock(&namespace.join(format!("locks/{action_key}.lock")))?;
 
-    store_lock.lock_shared().map_err(io_diag)?;
-    action_lock.lock_shared().map_err(io_diag)?;
+    store_lock.lock_shared().map_err(|error| io_diag(&error))?;
+    action_lock.lock_shared().map_err(|error| io_diag(&error))?;
     if let Some(outcome) = read_import(
         &namespace,
         &action_key,
@@ -971,17 +971,17 @@ fn import_graph_preserving_under_root(
         gts_bytes.len(),
         read,
     )? {
-        action_lock.unlock().map_err(io_diag)?;
-        store_lock.unlock().map_err(io_diag)?;
+        action_lock.unlock().map_err(|error| io_diag(&error))?;
+        store_lock.unlock().map_err(|error| io_diag(&error))?;
         return Ok(outcome);
     }
-    action_lock.unlock().map_err(io_diag)?;
-    store_lock.unlock().map_err(io_diag)?;
+    action_lock.unlock().map_err(|error| io_diag(&error))?;
+    store_lock.unlock().map_err(|error| io_diag(&error))?;
 
     // Blocking election. The store stays shared so GC cannot remove anything while
     // this builder/rechecker is active; unrelated action keys can still proceed.
-    store_lock.lock_shared().map_err(io_diag)?;
-    action_lock.lock().map_err(io_diag)?;
+    store_lock.lock_shared().map_err(|error| io_diag(&error))?;
+    action_lock.lock().map_err(|error| io_diag(&error))?;
     if let Some(outcome) = read_import(
         &namespace,
         &action_key,
@@ -990,8 +990,8 @@ fn import_graph_preserving_under_root(
         gts_bytes.len(),
         read,
     )? {
-        action_lock.unlock().map_err(io_diag)?;
-        store_lock.unlock().map_err(io_diag)?;
+        action_lock.unlock().map_err(|error| io_diag(&error))?;
+        store_lock.unlock().map_err(|error| io_diag(&error))?;
         return Ok(outcome);
     }
 
@@ -1034,8 +1034,8 @@ fn import_graph_preserving_under_root(
         &namespace.join(format!("receipts/{action_key}.json")),
         &receipt_bytes,
     )?;
-    action_lock.unlock().map_err(io_diag)?;
-    store_lock.unlock().map_err(io_diag)?;
+    action_lock.unlock().map_err(|error| io_diag(&error))?;
+    store_lock.unlock().map_err(|error| io_diag(&error))?;
 
     prune_namespace(&namespace, &action_key)?;
     Ok(ImportAdmission {
@@ -1113,7 +1113,7 @@ fn inspect_import(
         let mut hash = Sha256::new();
         let mut bytes = 0_u64;
         loop {
-            let count = reader.read(&mut buffer).map_err(io_diag)?;
+            let count = reader.read(&mut buffer).map_err(|error| io_diag(&error))?;
             if count == 0 {
                 break;
             }
@@ -1251,9 +1251,9 @@ fn publish_identical(path: &Path, bytes: &[u8]) -> gmeow_errors::Result<()> {
         .create_new(true)
         .write(true)
         .open(&temporary)
-        .map_err(io_diag)?;
-    file.write_all(bytes).map_err(io_diag)?;
-    file.sync_all().map_err(io_diag)?;
+        .map_err(|error| io_diag(&error))?;
+    file.write_all(bytes).map_err(|error| io_diag(&error))?;
+    file.sync_all().map_err(|error| io_diag(&error))?;
     drop(file);
 
     // `rename(2)` replaces an existing destination on Unix. Different action keys
@@ -1262,21 +1262,21 @@ fn publish_identical(path: &Path, bytes: &[u8]) -> gmeow_errors::Result<()> {
     // succeeds; it never overwrites bytes published by the winner.
     match fs::hard_link(&temporary, path) {
         Ok(()) => {
-            fs::remove_file(&temporary).map_err(io_diag)?;
+            fs::remove_file(&temporary).map_err(|error| io_diag(&error))?;
             if let Some(parent) = path.parent() {
                 File::open(parent)
                     .and_then(|directory| directory.sync_all())
-                    .map_err(io_diag)?;
+                    .map_err(|error| io_diag(&error))?;
             }
             Ok(())
         }
         Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
-            fs::remove_file(&temporary).map_err(io_diag)?;
+            fs::remove_file(&temporary).map_err(|error| io_diag(&error))?;
             verify_publication_bytes(path, bytes, "concurrent existing publication")
         }
         Err(error) => {
             let _ = fs::remove_file(&temporary);
-            Err(io_diag(error))
+            Err(io_diag(&error))
         }
     }
 }
@@ -1297,12 +1297,16 @@ fn verify_publication_bytes(path: &Path, bytes: &[u8], lane: &str) -> gmeow_erro
     let mut buffer = [0_u8; 64 * 1024];
     for expected in bytes.chunks(buffer.len()) {
         let observed = &mut buffer[..expected.len()];
-        file.read_exact(observed).map_err(io_diag)?;
+        file.read_exact(observed).map_err(|error| io_diag(&error))?;
         if observed != expected {
             return Err(mismatch());
         }
     }
-    if file.read(&mut buffer[..1]).map_err(io_diag)? != 0 {
+    if file
+        .read(&mut buffer[..1])
+        .map_err(|error| io_diag(&error))?
+        != 0
+    {
         return Err(mismatch());
     }
     Ok(())
@@ -1323,12 +1327,12 @@ fn open_existing_lock(path: &Path) -> gmeow_errors::Result<File> {
 
 fn prune_namespace(namespace: &Path, protected_action: &str) -> gmeow_errors::Result<()> {
     let store = open_lock(&namespace.join("locks/store.lock"))?;
-    store.lock().map_err(io_diag)?;
+    store.lock().map_err(|error| io_diag(&error))?;
     let mut receipts: Vec<(PathBuf, std::time::SystemTime, ReceiptEnvelope)> = Vec::new();
-    for entry in fs::read_dir(namespace.join("receipts")).map_err(io_diag)? {
-        let entry = entry.map_err(io_diag)?;
+    for entry in fs::read_dir(namespace.join("receipts")).map_err(|error| io_diag(&error))? {
+        let entry = entry.map_err(|error| io_diag(&error))?;
         let path = entry.path();
-        let file_type = entry.file_type().map_err(io_diag)?;
+        let file_type = entry.file_type().map_err(|error| io_diag(&error))?;
         let filename = entry.file_name().to_string_lossy().into_owned();
         if !file_type.is_file() || file_type.is_symlink() {
             return Err(diag(format!(
@@ -1400,13 +1404,13 @@ fn prune_namespace(namespace: &Path, protected_action: &str) -> gmeow_errors::Re
             kept_actions.insert(envelope.receipt.action_key);
             kept_blobs.insert(envelope.receipt.pack_digest);
         } else {
-            fs::remove_file(path).map_err(io_diag)?;
+            fs::remove_file(path).map_err(|error| io_diag(&error))?;
         }
     }
-    for entry in fs::read_dir(namespace.join("blobs")).map_err(io_diag)? {
-        let entry = entry.map_err(io_diag)?;
+    for entry in fs::read_dir(namespace.join("blobs")).map_err(|error| io_diag(&error))? {
+        let entry = entry.map_err(|error| io_diag(&error))?;
         let path = entry.path();
-        let file_type = entry.file_type().map_err(io_diag)?;
+        let file_type = entry.file_type().map_err(|error| io_diag(&error))?;
         let filename = entry.file_name().to_string_lossy().into_owned();
         if !file_type.is_file() || file_type.is_symlink() {
             return Err(diag(format!(
@@ -1424,15 +1428,15 @@ fn prune_namespace(namespace: &Path, protected_action: &str) -> gmeow_errors::Re
             )));
         }
         if !kept_blobs.contains(&filename) {
-            fs::remove_file(path).map_err(io_diag)?;
+            fs::remove_file(path).map_err(|error| io_diag(&error))?;
         }
     }
     remove_crash_leftovers(&namespace.join("receipts"))?;
     remove_crash_leftovers(&namespace.join("blobs"))?;
-    for entry in fs::read_dir(namespace.join("locks")).map_err(io_diag)? {
-        let entry = entry.map_err(io_diag)?;
+    for entry in fs::read_dir(namespace.join("locks")).map_err(|error| io_diag(&error))? {
+        let entry = entry.map_err(|error| io_diag(&error))?;
         let path = entry.path();
-        let file_type = entry.file_type().map_err(io_diag)?;
+        let file_type = entry.file_type().map_err(|error| io_diag(&error))?;
         let filename = entry.file_name().to_string_lossy().into_owned();
         if !file_type.is_file() || file_type.is_symlink() {
             return Err(diag(format!(
@@ -1456,16 +1460,16 @@ fn prune_namespace(namespace: &Path, protected_action: &str) -> gmeow_errors::Re
             )));
         }
         if !kept_actions.contains(action) {
-            fs::remove_file(path).map_err(io_diag)?;
+            fs::remove_file(path).map_err(|error| io_diag(&error))?;
         }
     }
-    store.unlock().map_err(io_diag)
+    store.unlock().map_err(|error| io_diag(&error))
 }
 
 fn remove_crash_leftovers(directory: &Path) -> gmeow_errors::Result<()> {
-    for entry in fs::read_dir(directory).map_err(io_diag)? {
-        let entry = entry.map_err(io_diag)?;
-        let file_type = entry.file_type().map_err(io_diag)?;
+    for entry in fs::read_dir(directory).map_err(|error| io_diag(&error))? {
+        let entry = entry.map_err(|error| io_diag(&error))?;
+        let file_type = entry.file_type().map_err(|error| io_diag(&error))?;
         if !file_type.is_file() || file_type.is_symlink() {
             return Err(diag(format!(
                 "bundle import: crash cleanup refuses non-regular entry {}",
@@ -1473,7 +1477,7 @@ fn remove_crash_leftovers(directory: &Path) -> gmeow_errors::Result<()> {
             )));
         }
         if entry.file_name().to_string_lossy().ends_with(".tmp") {
-            fs::remove_file(entry.path()).map_err(io_diag)?;
+            fs::remove_file(entry.path()).map_err(|error| io_diag(&error))?;
         }
     }
     Ok(())
@@ -1498,12 +1502,12 @@ fn prune_store_with_limits(
     max_store_bytes: u64,
 ) -> gmeow_errors::Result<()> {
     let root_lock = open_lock(&cache_root.join("store.lock"))?;
-    root_lock.lock().map_err(io_diag)?;
+    root_lock.lock().map_err(|error| io_diag(&error))?;
     let mut namespaces = Vec::new();
     let mut sentinel_seen = false;
-    for entry in fs::read_dir(cache_root).map_err(io_diag)? {
-        let entry = entry.map_err(io_diag)?;
-        let file_type = entry.file_type().map_err(io_diag)?;
+    for entry in fs::read_dir(cache_root).map_err(|error| io_diag(&error))? {
+        let entry = entry.map_err(|error| io_diag(&error))?;
+        let file_type = entry.file_type().map_err(|error| io_diag(&error))?;
         if file_type.is_file() && entry.file_name() == "store.lock" {
             continue;
         }
@@ -1578,21 +1582,21 @@ fn prune_store_with_limits(
     }
     for (path, _, _) in namespaces {
         if !retained.contains(&path) {
-            fs::remove_dir_all(path).map_err(io_diag)?;
+            fs::remove_dir_all(path).map_err(|error| io_diag(&error))?;
         }
     }
     File::open(cache_root)
         .and_then(|directory| directory.sync_all())
-        .map_err(io_diag)?;
-    root_lock.unlock().map_err(io_diag)
+        .map_err(|error| io_diag(&error))?;
+    root_lock.unlock().map_err(|error| io_diag(&error))
 }
 
 fn directory_census(path: &Path) -> gmeow_errors::Result<(u64, std::time::SystemTime)> {
     let mut bytes = 0_u64;
     let mut modified = std::time::SystemTime::UNIX_EPOCH;
-    for entry in fs::read_dir(path).map_err(io_diag)? {
-        let entry = entry.map_err(io_diag)?;
-        let file_type = entry.file_type().map_err(io_diag)?;
+    for entry in fs::read_dir(path).map_err(|error| io_diag(&error))? {
+        let entry = entry.map_err(|error| io_diag(&error))?;
+        let file_type = entry.file_type().map_err(|error| io_diag(&error))?;
         if file_type.is_symlink() {
             return Err(diag(format!(
                 "bundle import: store census refuses symlink {}",
@@ -1606,7 +1610,7 @@ fn directory_census(path: &Path) -> gmeow_errors::Result<(u64, std::time::System
                 .ok_or_else(|| diag("bundle import: store byte census overflowed its u64 bound"))?;
             modified = modified.max(child_modified);
         } else if file_type.is_file() {
-            let metadata = entry.metadata().map_err(io_diag)?;
+            let metadata = entry.metadata().map_err(|error| io_diag(&error))?;
             bytes = bytes
                 .checked_add(metadata.len())
                 .ok_or_else(|| diag("bundle import: store byte census overflowed its u64 bound"))?;
@@ -1626,7 +1630,7 @@ fn directory_census(path: &Path) -> gmeow_errors::Result<(u64, std::time::System
 }
 
 fn ensure_real_directory(path: &Path, lane: &str) -> gmeow_errors::Result<()> {
-    let metadata = fs::symlink_metadata(path).map_err(io_diag)?;
+    let metadata = fs::symlink_metadata(path).map_err(|error| io_diag(&error))?;
     if !metadata.file_type().is_dir() || metadata.file_type().is_symlink() {
         return Err(diag(format!(
             "bundle import: {lane} is not a real directory: {}",
@@ -1637,9 +1641,9 @@ fn ensure_real_directory(path: &Path, lane: &str) -> gmeow_errors::Result<()> {
 }
 
 fn validate_build_root(build_root: &Path) -> gmeow_errors::Result<()> {
-    for entry in fs::read_dir(build_root).map_err(io_diag)? {
-        let entry = entry.map_err(io_diag)?;
-        let file_type = entry.file_type().map_err(io_diag)?;
+    for entry in fs::read_dir(build_root).map_err(|error| io_diag(&error))? {
+        let entry = entry.map_err(|error| io_diag(&error))?;
+        let file_type = entry.file_type().map_err(|error| io_diag(&error))?;
         let name = entry.file_name();
         let name = name.to_string_lossy();
         let known_schema = name.strip_prefix('v').is_some_and(|version| {
@@ -1657,9 +1661,9 @@ fn validate_build_root(build_root: &Path) -> gmeow_errors::Result<()> {
 }
 
 fn validate_schema_root(namespace: &Path) -> gmeow_errors::Result<()> {
-    for entry in fs::read_dir(namespace).map_err(io_diag)? {
-        let entry = entry.map_err(io_diag)?;
-        let file_type = entry.file_type().map_err(io_diag)?;
+    for entry in fs::read_dir(namespace).map_err(|error| io_diag(&error))? {
+        let entry = entry.map_err(|error| io_diag(&error))?;
+        let file_type = entry.file_type().map_err(|error| io_diag(&error))?;
         let name = entry.file_name();
         let name = name.to_string_lossy();
         if matches!(name.as_ref(), "receipts" | "blobs" | "locks")
@@ -1686,7 +1690,7 @@ fn open_lock(path: &Path) -> gmeow_errors::Result<File> {
         }
         Ok(_) => {}
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-        Err(error) => return Err(io_diag(error)),
+        Err(error) => return Err(io_diag(&error)),
     }
     let file = OpenOptions::new()
         .create(true)
@@ -1694,8 +1698,8 @@ fn open_lock(path: &Path) -> gmeow_errors::Result<File> {
         .read(true)
         .write(true)
         .open(path)
-        .map_err(io_diag)?;
-    if !file.metadata().map_err(io_diag)?.is_file() {
+        .map_err(|error| io_diag(&error))?;
+    if !file.metadata().map_err(|error| io_diag(&error))?.is_file() {
         return Err(diag(format!(
             "bundle import: opened lock path is not a regular file: {}",
             path.display()
@@ -1721,8 +1725,8 @@ fn open_bounded(path: &Path, max_bytes: u64, lane: &str) -> gmeow_errors::Result
             path.display()
         )));
     }
-    let file = File::open(path).map_err(io_diag)?;
-    if !file.metadata().map_err(io_diag)?.is_file() {
+    let file = File::open(path).map_err(|error| io_diag(&error))?;
+    if !file.metadata().map_err(|error| io_diag(&error))?.is_file() {
         return Err(diag(format!(
             "bundle import: {lane} opened a non-regular file"
         )));
@@ -1735,7 +1739,7 @@ fn read_bounded(path: &Path, max_bytes: u64, lane: &str) -> gmeow_errors::Result
     let mut bytes = Vec::with_capacity(length);
     file.take(max_bytes.saturating_add(1))
         .read_to_end(&mut bytes)
-        .map_err(io_diag)?;
+        .map_err(|error| io_diag(&error))?;
     if u64::try_from(bytes.len()).unwrap_or(u64::MAX) > max_bytes {
         return Err(diag(format!(
             "bundle import: {lane} {} grew beyond the {max_bytes}-byte bound while being read",
@@ -1768,7 +1772,7 @@ fn digest(fields: &[&[u8]]) -> String {
     purrdf_hash::hex::encode(&hash.finalize())
 }
 
-fn io_diag(error: std::io::Error) -> gmeow_errors::Diag {
+fn io_diag(error: &std::io::Error) -> gmeow_errors::Diag {
     diag(format!("bundle import I/O: {error}"))
 }
 

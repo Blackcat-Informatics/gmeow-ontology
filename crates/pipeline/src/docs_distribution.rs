@@ -317,7 +317,7 @@ fn release_instance_ntriples(
     ));
     // Each top-level distribution member IS its distribution-catalog subject.
     for entry in entries {
-        emit_member(&mut lines, dist_iri(&entry.slug), entry)?;
+        emit_member(&mut lines, &dist_iri(&entry.slug), entry)?;
     }
     // Each shared sub-asset (the vendored interactive engines, the browser bundle, the
     // demo library) is a corpus member keyed by its sub_asset subject, so its per-release
@@ -327,7 +327,7 @@ fn release_instance_ntriples(
     // by both `site` and `console` contributes one digest and two `gmeow:sourceLocation`
     // values — an honest "one component, two locations", not two components.
     for entry in sub_asset_entries {
-        emit_member(&mut lines, sub_asset_iri(&entry.slug), entry)?;
+        emit_member(&mut lines, &sub_asset_iri(&entry.slug), entry)?;
     }
     lines.sort();
     lines.dedup();
@@ -340,16 +340,16 @@ fn release_instance_ntriples(
 /// content digest, media type) onto `member`.
 fn emit_member(
     lines: &mut Vec<String>,
-    member: String,
+    member: &str,
     entry: &DistributionEntry,
 ) -> Result<(), Diag> {
     lines.push(triple(
         RELEASE_CORPUS_IRI,
         &iri(GMEOW_NS, "corpusMember"),
-        &member,
+        member,
     ));
     lines.push(triple_lit(
-        &member,
+        member,
         &iri(GMEOW_NS, "sourceLocation"),
         &entry.rel_path,
     ));
@@ -358,7 +358,7 @@ fn emit_member(
         RdfTerm::literal(blake3_blob_literal(&entry.blake3)?)
     ));
     lines.push(triple_lit(
-        &member,
+        member,
         &iri(GMEOW_NS, "artifactMediaType"),
         &entry.media_type,
     ));

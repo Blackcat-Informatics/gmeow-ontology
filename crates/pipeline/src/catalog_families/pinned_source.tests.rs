@@ -144,7 +144,7 @@ impl Release {
             self.dir.path(),
             &registry,
             &pins?,
-            rows.iter().copied(),
+            &rows.iter().copied(),
             evidence,
         )
     }

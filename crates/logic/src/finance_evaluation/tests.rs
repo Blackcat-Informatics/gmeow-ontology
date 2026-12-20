@@ -205,7 +205,7 @@ fn run(source: &str, owner_text: &str, identity: &str) -> gmeow_errors::Result<E
     let owner = purrdf::parse_dataset(owner_text.as_bytes(), "text/turtle", None).unwrap();
     evaluate(
         &source,
-        FinanceOwner {
+        &FinanceOwner {
             dataset: &owner,
             shapes: &shapes(),
             identity,

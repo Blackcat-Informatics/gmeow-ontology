@@ -3496,3 +3496,15 @@ msgstr "La tranche « pipeline » de l’ontologie GMEOW (niveau cœur) : Module
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/pipeline|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The GMEOW Pipeline Module — the dogfooded build DAG: gmeow:Pipeline / gmeow:PipelineStage individuals describing the DAG-driven single-pass executor (crates/pipeline), read back by the loader so the build is a first-class ontological citizen. One gmeow:stage-gts-sink is the narrow-waist serialization exit."
 msgstr "Module GMEOW Pipeline — le graphe de construction autoconsommé : des individus gmeow:Pipeline et gmeow:PipelineStage décrivent l’exécuteur à passage unique piloté par le DAG (crates/pipeline), relus par le chargeur afin que la construction soit un citoyen ontologique de premier rang. Un seul gmeow:stage-gts-sink constitue la sortie de sérialisation à taille minimale."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withholdsGeneratedOutput|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "withholds generated output"
+msgstr "exclut une sortie engendrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withholdsGeneratedOutput|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One committed generated/queries/<profile>.put.rq path the pipeline DECLARES it does not produce, because the profile has no inverse (put) leg. A profile's put leg is emitted only when its binding is lawfully invertible (a mnemomorphic injective cell, or a co-authored ingest claim); every other profile is withheld by the emitter and is named here so that its absence is an explicit statement rather than a missing expectation. The superset gate HARD-fails if a withheld path is produced, if its forward generated/queries/<profile>.rq is not itself expected, or if a produced put leg is named neither by gmeow:expectsGeneratedOutput nor by this property. Multi-valued; the set is disjoint from gmeow:expectsGeneratedOutput."
+msgstr "Un chemin generated/queries/<profil>.put.rq, engagé dans le dépôt, que le pipeline DÉCLARE ne pas produire, car le profil n'a pas de jambe inverse (put). La jambe put d'un profil n'est émise que lorsque sa liaison est légitimement inversible (une cellule injective mnémomorphe ou une affirmation d'ingestion co-rédigée) ; tout autre profil est exclu par l'émetteur et nommé ici afin que son absence soit une affirmation explicite plutôt qu'une attente manquante. La porte d'ensemble ÉCHOUE si un chemin exclu est produit, si son chemin direct generated/queries/<profil>.rq n'est pas lui-même attendu, ou si une jambe put produite n'est nommée ni par gmeow:expectsGeneratedOutput ni par cette propriété. Multivaluée ; l'ensemble est disjoint de gmeow:expectsGeneratedOutput."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withholdsGeneratedOutput|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:pipeline-build gmeow:withholdsGeneratedOutput \"generated/queries/sioc.put.rq\" ."
+msgstr "gmeow:pipeline-build gmeow:withholdsGeneratedOutput \"generated/queries/sioc.put.rq\" ."

@@ -273,12 +273,6 @@ impl JointProgram {
         self
     }
 
-    pub(crate) fn has_property_rules(&self) -> bool {
-        self.strata
-            .iter()
-            .any(|stratum| !stratum.properties.is_empty())
-    }
-
     /// Execute with one governor across sorted worlds; retain witness recipes and
     /// intersect the per-world completion frontiers. Unrun worlds retain their EDB.
     pub(crate) fn materialize(
@@ -299,34 +293,6 @@ impl JointProgram {
                     world.as_str(),
                     std::borrow::Cow::Owned(world_edb_facts(input, world)?),
                 ))
-            }),
-            max_steps,
-        )
-    }
-
-    /// Borrow native world partitions directly; no intermediate WorldStore or
-    /// re-interned typed-fact carrier is needed by the reasoning driver.
-    pub(crate) fn materialize_facts(
-        &self,
-        input: &std::collections::BTreeMap<String, Vec<Fact>>,
-        max_steps: Option<u64>,
-    ) -> gmeow_errors::Result<NativeOutcome<JointMaterialization>> {
-        if self.source_contract.is_some() {
-            return Err(seminaive_err(
-                "a source-bound program requires its authenticated JointInput",
-            ));
-        }
-        self.materialize_native_input(input, max_steps)
-    }
-
-    fn materialize_native_input(
-        &self,
-        input: &std::collections::BTreeMap<String, Vec<Fact>>,
-        max_steps: Option<u64>,
-    ) -> gmeow_errors::Result<NativeOutcome<JointMaterialization>> {
-        self.materialize_worlds(
-            input.iter().map(|(world, facts)| {
-                Ok((world.as_str(), std::borrow::Cow::Borrowed(facts.as_slice())))
             }),
             max_steps,
         )
@@ -960,7 +926,7 @@ impl JointProgram {
         // analysis exhaustion only after every required observation finishes.
         for runtime in runtimes.values_mut() {
             runtime.family.finish(
-                families::FinalEvidence {
+                &families::FinalEvidence {
                     store: &runtime.store,
                     rel: &runtime.rel,
                     rows: &runtime.rows,
@@ -1035,7 +1001,7 @@ impl JointProgram {
                     .expect("selected contextual state"),
                 &mut snapshots,
                 governor,
-                stop,
+                &stop,
             )?;
             drop(snapshots);
             for runtime in runtimes.values_mut() {
@@ -1549,7 +1515,7 @@ impl JointStratum {
             "reason phase boundary",
         );
         state.family.prepare_sources(
-            families::RoundEvidence {
+            &families::RoundEvidence {
                 snapshot,
                 rows: &state.rows,
                 registry,
@@ -1705,10 +1671,7 @@ impl JointStratum {
         // last gathered. Datalog-first needs the whole non-generating closure in place
         // before any trigger is checked.
         let mut chase_truncated = false;
-        for (minting, changed) in [
-            (false, state.changed.clone()),
-            (true, generative_changed.clone()),
-        ] {
+        for (minting, changed) in [(false, state.changed.clone()), (true, generative_changed)] {
             if minting && !generative {
                 continue;
             }
@@ -1768,7 +1731,7 @@ impl JointStratum {
         );
         state.family.round(
             &self.families,
-            families::RoundEvidence {
+            &families::RoundEvidence {
                 snapshot,
                 rows: &state.rows,
                 registry,

@@ -426,11 +426,7 @@ impl Records {
                     Term::Literal(value) => RdfTerm::literal(value.clone()),
                     _ => unreachable!("record terms are atomic"),
                 };
-                builder.push_owned_quad(&RdfQuad::new(
-                    RdfTerm::iri(subject),
-                    predicate,
-                    object.clone(),
-                ))?;
+                builder.push_owned_quad(&RdfQuad::new(RdfTerm::iri(subject), predicate, object))?;
             }
         }
         let dataset = builder.freeze()?;

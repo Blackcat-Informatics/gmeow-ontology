@@ -254,9 +254,9 @@ fn validate_inputs(inputs: &CellInputs) -> gmeow_errors::Result<()> {
 pub fn execute_cell(
     program: &CorrespondenceProgram,
     iri: &str,
-    inputs: CellInputs,
+    inputs: &CellInputs,
 ) -> gmeow_errors::Result<CellExecution> {
-    validate_inputs(&inputs)?;
+    validate_inputs(inputs)?;
     let cell = unique_correspondence(program, iri)?;
     let (_, get) = required_get(program, cell)?;
     let put = put_body(program, cell)?;
@@ -345,7 +345,7 @@ fn execute_atomic(
     scope: &Scope<'_>,
     get: &LegPath,
     put: Option<&LegPath>,
-    inputs: CellInputs,
+    inputs: &CellInputs,
 ) -> gmeow_errors::Result<CellExecution> {
     let cell = scope.cell;
     let focus = atomic_path(get).ok_or_else(|| {
@@ -394,7 +394,7 @@ fn execute_atomic(
         Arc::clone(acquired.dataset())
     };
     let complement = checked_complement(inputs.complement.as_ref(), acquired.residual()?)?;
-    let mut report = report(scope, &inputs, acquisition, &view, &complement)?;
+    let mut report = report(scope, inputs, acquisition, &view, &complement)?;
     if bridge || pass || put.is_none() {
         if inputs.prior.is_some() || inputs.first_edit.is_some() || inputs.complement.is_some() {
             return Err(exec_error(
@@ -535,7 +535,7 @@ fn execute_formula(
     scope: &Scope<'_>,
     get: &LegPath,
     put: Option<&LegPath>,
-    inputs: CellInputs,
+    inputs: &CellInputs,
 ) -> gmeow_errors::Result<CellExecution> {
     let [case] = scope.cell.recovery_cases.as_slice() else {
         return Err(exec_error(
@@ -562,7 +562,7 @@ fn execute_formula(
     let complement = empty()?;
     let mut report = report(
         scope,
-        &inputs,
+        inputs,
         Acquisition::RecoveryFormula,
         &observation.view,
         &complement,
@@ -577,7 +577,7 @@ fn execute_formula(
         observation.outcome,
     ));
     let updated = match fixed {
-        Some(fixed) => fixed.execute_edits(scope, &inputs, &mut report)?,
+        Some(fixed) => fixed.execute_edits(scope, inputs, &mut report)?,
         None => None,
     };
     Ok(CellExecution {
@@ -821,7 +821,7 @@ fn synthetic(
         )?),
         complement: None,
     };
-    Ok(execute_atomic(scope, get, Some(put), inputs)?.report.laws)
+    Ok(execute_atomic(scope, get, Some(put), &inputs)?.report.laws)
 }
 
 fn formula_receipts(

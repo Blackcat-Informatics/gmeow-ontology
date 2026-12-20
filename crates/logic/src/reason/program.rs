@@ -118,10 +118,10 @@ impl PreparedReasoningInput {
     /// source columns remain separate from derived rows; no RDF carrier is rebuilt.
     pub(crate) fn assert_fact(
         &mut self,
-        graph: crate::physical::LogicalGraph,
+        graph: &crate::physical::LogicalGraph,
         fact: Fact,
     ) -> gmeow_errors::Result<bool> {
-        self.assert_facts(&graph, [fact])
+        self.assert_facts(graph, [fact])
     }
 
     /// Apply a set of native assertions to one explicitly named source context as
@@ -981,7 +981,7 @@ pub(super) fn class_diagnostic(
     let binding = admitted.bind_native(&input.occurrences, &input.graphs, None, None)?;
     if binding.source_refused {
         return Ok(ClassDiagnosticRun::SourceRefused {
-            admission: binding.class_admission.clone(),
+            admission: binding.class_admission,
         });
     }
     let input_contract = binding.input_contract;

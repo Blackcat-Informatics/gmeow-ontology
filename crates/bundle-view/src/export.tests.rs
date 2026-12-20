@@ -68,7 +68,7 @@ fn selector_threads_requested_language() {
     let graph = authenticated_fold();
 
     let label_of = |requested: Vec<String>, curie_q: &str| -> Term {
-        let view = FoldView::with_requested(&graph, requested);
+        let view = FoldView::with_requested(&graph, &requested);
         collect_terms(&view)
             .into_iter()
             .find(|t| t.curie == curie_q)
@@ -190,7 +190,7 @@ fn lookup_envelope_matches_consumer_contract() {
     // Per-language record: `fr` selects the French label, and the envelope is
     // ASCII-escaped (`json.dumps` default) — `é` is emitted as `é`.
     let graph = authenticated_fold();
-    let fr_terms = collect_terms(&FoldView::with_requested(&graph, vec!["fr".to_string()]));
+    let fr_terms = collect_terms(&FoldView::with_requested(&graph, &["fr".to_string()]));
     let fr_raw = lookup_envelope(&fr_terms, "gmeow:EntityExistence");
     assert!(
         fr_raw.contains("\\u00e9"),
@@ -253,7 +253,7 @@ fn consumer_llms_txt_uses_standard_format() {
     // `fr` request threads the French selector: the corpus has almost no French
     // text, so the observable effect is the `[fallback: en]` markers added when
     // a term's requested-language text resolves via the English fallback.
-    let fr_terms = collect_terms(&FoldView::with_requested(&graph, vec!["fr".to_string()]));
+    let fr_terms = collect_terms(&FoldView::with_requested(&graph, &["fr".to_string()]));
     let fr_txt = consumer_llms_txt(&fr_terms, title, version, &doc_urls);
     assert_ne!(fr_txt, txt, "fr index did not thread the French selection");
     assert!(

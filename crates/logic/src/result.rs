@@ -1320,7 +1320,10 @@ impl ReasoningResult {
     /// `semantics_available == false` ⇒ `not-evaluated`. When `both`, the proof and
     /// counterproof themselves are the glut witnesses the [`Self::validate`]
     /// invariant requires.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "a query result is its payload, proof, counterproof, evaluation and completeness status, preservation claim, semantics flag and provenance; each is produced by a different stage of query evaluation"
+    )]
     pub fn from_query(
         payload: ResultPayload,
         proof: Option<DerivationRef>,

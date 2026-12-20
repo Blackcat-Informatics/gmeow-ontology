@@ -198,7 +198,7 @@ fn emit_or_seed_generic(
     if body.is_empty() {
         let args: gmeow_errors::Result<Vec<TermValue>> =
             head.args.iter().map(ground_eval_term).collect();
-        seeds.push((head.relation.clone(), args?));
+        seeds.push((head.relation, args?));
     } else {
         out.push(generic_rule(head, body, rule_iri));
     }
@@ -1334,7 +1334,6 @@ where
             rule_name: None,
             antecedents: Vec::new(),
             proof_height: None,
-            attributions: Vec::new(),
         };
         let Some(binding) = project_generic(&[(typed, provenance)], goal)
             .into_iter()

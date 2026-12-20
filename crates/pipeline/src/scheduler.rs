@@ -1306,6 +1306,15 @@ pub fn run_without(
                     level_timing.elapsed_ms = run.elapsed_ms;
                     level_timing.critical_stage = run.id.clone();
                 }
+                tracing::info!(
+                    target: "sync_stage",
+                    stage = %run.id,
+                    event = "end",
+                    elapsed_ms = run.elapsed_ms,
+                    cached = run.cached,
+                    rss_kib = ProcessMemory::sample().rss_kib.unwrap_or(0),
+                    "producer sync stage"
+                );
                 stage_timings.push(StageTiming {
                     level,
                     stage_id: run.id.clone(),
@@ -1345,7 +1354,7 @@ pub fn run_without(
                         stage = run.id.as_str(),
                         "{overrun}"
                     );
-                    run_ledger.attach(overrun, gmeow_errors::StageId::new(run.id.as_str()));
+                    run_ledger.attach(&overrun, gmeow_errors::StageId::new(run.id.as_str()));
                 }
                 if matches!(ready_order, ReadyOrder::Memory) {
                     dataset_bytes.insert(run.id.clone(), footprint.dataset_payload_bytes);

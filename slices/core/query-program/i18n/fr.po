@@ -3573,8 +3573,8 @@ msgid "rerank winning passage"
 msgstr "passage gagnant du reclassement"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/rerankWinningPassage|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The source-supplied best-scoring passage text retained beside a candidate’s reported rerank score. It is an xsd:string literal and is present exactly on the scored outcome branch."
-msgstr "Le texte du passage au meilleur score fourni par la source, conservé aux côtés du score de reclassement rapporté d’un candidat. C’est un littéral xsd:string présent exactement sur la branche de résultat avec score."
+msgid "The source-supplied best-scoring passage text retained beside a candidate’s reported rerank score. It is a string, language-tagged when the source states the passage language, and is present exactly on the scored outcome branch."
+msgstr "Le texte du passage au meilleur score fourni par la source, conservé aux côtés du score de reclassement rapporté d’un candidat. C’est une chaîne, étiquetée par langue lorsque la source indique la langue du passage, présente exactement sur la branche de résultat avec score."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/rerankWinningPassage|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use to preserve which supplied passage accompanied a candidate’s reported score."

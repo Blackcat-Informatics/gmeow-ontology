@@ -129,10 +129,10 @@ impl Stage for YamlLdStage {
         // v2: adds deterministic YAML-LD-star output and the preservation ledger.
         "yaml_ld.jsonld_star.v2-yaml-ld"
     }
-    fn run(&self, _input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
+    fn run(&self, input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
         // THIS run's carrier dataset, read directly off the snapshot product's bundle
         // — no re-parse of the gmeow.gts bytes (GTS is exit-only).
-        let dataset = crate::stages::carrier::snapshot_dataset(_input.upstream)?;
+        let dataset = crate::stages::carrier::snapshot_dataset(input.upstream)?;
         let json = serialize_graph(dataset.as_ref())?;
         let yaml = serialize_graph_yaml(dataset.as_ref(), None)?;
         let preservation = preservation_ledger();

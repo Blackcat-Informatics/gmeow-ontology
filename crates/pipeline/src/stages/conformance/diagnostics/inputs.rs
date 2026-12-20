@@ -105,7 +105,7 @@ pub(super) fn root_report() -> Report {
         &effect_b,
         "shacl.NodeKindConstraintComponent",
         FindingCategory::DataShapeViolation,
-        vec![root.clone()],
+        vec![root],
     ));
 
     report
@@ -125,7 +125,7 @@ pub(super) fn glut_report() -> Report {
     )
     .with_tool("shacl")
     .with_category(FindingCategory::DataShapeViolation);
-    supported_finding.finding_iri = Some(supported.clone());
+    supported_finding.finding_iri = Some(supported);
     supported_finding.anchor_iri = Some(anchor.clone());
     supported_finding.anchor_non_trivial = true;
 
@@ -136,8 +136,8 @@ pub(super) fn glut_report() -> Report {
     )
     .with_tool("shacl")
     .with_category(FindingCategory::PermittedEpistemicConflict);
-    opposed_finding.finding_iri = Some(opposed.clone());
-    opposed_finding.anchor_iri = Some(anchor.clone());
+    opposed_finding.finding_iri = Some(opposed);
+    opposed_finding.anchor_iri = Some(anchor);
     opposed_finding.anchor_non_trivial = true;
 
     let mut report = Report::new("shacl");

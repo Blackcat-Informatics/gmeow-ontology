@@ -98,16 +98,6 @@ impl DenseBitset {
         let (word, mask) = Self::locate(row);
         self.words.get(word).is_some_and(|w| w & mask != 0)
     }
-
-    /// The number of rows currently in the set (popcount over the backing words).
-    pub(crate) fn len(&self) -> usize {
-        self.words.iter().map(|w| w.count_ones() as usize).sum()
-    }
-
-    /// Whether the set is empty.
-    pub(crate) fn is_empty(&self) -> bool {
-        self.words.iter().all(|w| *w == 0)
-    }
 }
 
 #[path = "bitset.tests.rs"]

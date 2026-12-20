@@ -68,13 +68,16 @@
 //! committed grid. Above the margin, or off the grid, is a hard failure on every build.
 
 use std::collections::BTreeSet;
+use std::num::NonZeroUsize;
 use std::path::Path;
+use std::time::Instant;
 
 use gmeow_validate::substrate::{PurrdfPackageIdentity, resolve_purrdf};
 use purrdf_lex::json::{
     self,
     record::{FromJson, Record, ToJson},
 };
+use rayon::prelude::*;
 
 #[path = "sweep/json.rs"]
 mod json_codec;
@@ -406,6 +409,21 @@ pub fn load(root: &Path) -> Result<MediumBaseline, gmeow_errors::Diag> {
         )));
     }
     Ok(baseline)
+}
+
+/// Run every check on the committed winner table that the source tree alone decides.
+///
+/// The table must be readable and well formed, carry the trainer/codec identity of the
+/// current PurRDF resolution, and record a dictionary that pays for itself on every row.
+/// None of these reads a built product, so `gmeow-dev sync` runs them before any stage
+/// builds; a stale table then fails in seconds instead of after the stages that precede
+/// `stage-medium-dictionaries`. That stage still runs the same checks, together with the
+/// bijection against the declared registry, which needs the built carrier.
+///
+/// # Errors
+/// Every error of [`load`] and of [`check_dictionaries_pay_for_themselves`].
+pub fn check_committed_table(root: &Path) -> Result<(), gmeow_errors::Diag> {
+    check_dictionaries_pay_for_themselves(&load(root)?)
 }
 
 /// Every declared dictionary the sweep is required to measure: ALL of them.
@@ -932,6 +950,85 @@ pub struct DictionarySweepInputs<'a> {
     pub corpus_digest: &'a str,
 }
 
+/// The samples a cell's strategy trains over: the term table for `term-table`, the
+/// dictionary's declared corpus for every other strategy.
+fn cell_corpus<'a>(
+    strategy: DictionaryStrategy,
+    corpus: &[&'a [u8]],
+    term_table: &'a [u8],
+) -> Vec<&'a [u8]> {
+    match strategy {
+        DictionaryStrategy::TermTable => vec![term_table],
+        _ => corpus.to_vec(),
+    }
+}
+
+/// Prices every `(strategy, target)` cell of one dictionary's grid concurrently and
+/// returns the readings in grid order: [`SWEEP_STRATEGIES`] outermost, `targets`
+/// innermost.
+///
+/// `price` trains the cell's dictionary and measures it. It returns `None` for a cell
+/// the trainer refuses (a target too small to hold the finalized header, a corpus too
+/// thin for FastCOVER); such a cell is absent from the grid rather than priced as an
+/// infinite code, because the grid is evidence and an invented number is worse than a
+/// missing row. Beside its reading, `price` returns the instant training finished, and
+/// each cell logs its training and measurement time from that split.
+///
+/// Concurrency comes from the calling rayon pool, so [`run_sweep`]'s grid pool bounds
+/// it. The readings keep grid order whatever order the cells finish in, so the
+/// caller's argmin and its tie-breaks are those of a serial scan.
+///
+/// # Errors
+/// The first error in grid order that any cell returned.
+fn price_cells<T, F>(
+    id: &str,
+    targets: &[usize],
+    price: F,
+) -> Result<Vec<(DictionaryStrategy, usize, T)>, gmeow_errors::Diag>
+where
+    T: Send,
+    F: Fn(DictionaryStrategy, usize) -> Result<Option<(T, Instant)>, gmeow_errors::Diag> + Sync,
+{
+    let cells: Vec<(DictionaryStrategy, usize)> = SWEEP_STRATEGIES
+        .into_iter()
+        .flat_map(|strategy| targets.iter().map(move |&target| (strategy, target)))
+        .collect();
+    let readings: Vec<Result<Option<T>, gmeow_errors::Diag>> = cells
+        .par_iter()
+        .map(|&(strategy, target)| {
+            let started = Instant::now();
+            let Some((reading, trained)) = price(strategy, target)? else {
+                return Ok(None);
+            };
+            let train_ms = millis(trained.saturating_duration_since(started));
+            let measure_ms = millis(trained.elapsed());
+            tracing::info!(
+                target: "pipeline_phase",
+                stage = "medium-sweep",
+                dictionary = id,
+                strategy = %strategy,
+                target_length = target,
+                train_ms,
+                measure_ms,
+                "medium sweep grid cell"
+            );
+            Ok(Some(reading))
+        })
+        .collect();
+    let mut priced = Vec::with_capacity(cells.len());
+    for ((strategy, target), reading) in cells.into_iter().zip(readings) {
+        if let Some(reading) = reading? {
+            priced.push((strategy, target, reading));
+        }
+    }
+    Ok(priced)
+}
+
+/// Whole milliseconds in `elapsed`, saturating at `u64::MAX`.
+fn millis(elapsed: std::time::Duration) -> u64 {
+    u64::try_from(elapsed.as_millis()).unwrap_or(u64::MAX)
+}
+
 /// One dictionary's whole grid, and the argmin it selects.
 ///
 /// `corpus` is the dictionary's DECLARED training corpus, already resolved; `frames`
@@ -961,51 +1058,45 @@ pub fn sweep_dictionary(
     // The baseline arm is dictionary-INDEPENDENT, so it is computed once rather than
     // once per cell: every cell is compared against the same declared no-dictionary
     // code over the same frames.
-    let mut baseline_bytes = 0u64;
-    for frame in frames {
-        baseline_bytes += encoded_len(codec, level, None, frame)?;
-    }
+    let baseline_bytes = frames
+        .par_iter()
+        .map(|frame| encoded_len(codec, level, None, frame))
+        .sum::<Result<u64, gmeow_errors::Diag>>()?;
 
     let targets = target_grid(declared_target_length);
+    let cells = price_cells(id, &targets, |strategy, target| {
+        let cell_corpus = cell_corpus(strategy, corpus, term_table);
+        let Ok(dict) = super::train::build(strategy, &cell_corpus, target) else {
+            return Ok(None);
+        };
+        let trained = Instant::now();
+        let encoded = frames
+            .par_iter()
+            .map(|frame| encoded_len(codec, level, Some(&dict), frame))
+            .sum::<Result<u64, gmeow_errors::Diag>>()?;
+        Ok(Some(((dict.len() as u64, encoded), trained)))
+    })?;
     let mut grid: Vec<GridRow> = Vec::new();
     let mut best: Option<(DictionaryStrategy, usize, u64, u64, u64)> = None;
-    for strategy in SWEEP_STRATEGIES {
-        let cell_corpus: Vec<&[u8]> = match strategy {
-            DictionaryStrategy::TermTable => vec![term_table],
-            _ => corpus.to_vec(),
+    for (strategy, target, (dict_len, encoded)) in cells {
+        let two_part = encoded + dict_len;
+        grid.push(GridRow {
+            strategy: strategy_wire(strategy),
+            target_length: target as u64,
+            dictionary_bytes: dict_len,
+            two_part_code_bytes: two_part,
+        });
+        // Ties break toward the SMALLER dictionary, then the earlier strategy:
+        // two cells with the same code are not equally good, because the smaller
+        // one raises the same reader contract for fewer in-band bytes.
+        let better = match &best {
+            None => true,
+            Some((_, _, best_code, best_dict, _)) => {
+                two_part < *best_code || (two_part == *best_code && dict_len < *best_dict)
+            }
         };
-        for target in targets.iter().copied() {
-            // A cell the trainer refuses (a target too small to hold the finalized
-            // header, a corpus too thin for FastCOVER) is RECORDED as absent from the
-            // grid rather than treated as an infinite code: the grid is evidence, and
-            // an invented number would be worse than a missing row.
-            let Ok(dict) = super::train::build(strategy, &cell_corpus, target) else {
-                continue;
-            };
-            let mut encoded = 0u64;
-            for frame in frames {
-                encoded += encoded_len(codec, level, Some(&dict), frame)?;
-            }
-            let two_part = encoded + dict.len() as u64;
-            grid.push(GridRow {
-                strategy: strategy_wire(strategy),
-                target_length: target as u64,
-                dictionary_bytes: dict.len() as u64,
-                two_part_code_bytes: two_part,
-            });
-            // Ties break toward the SMALLER dictionary, then the earlier strategy:
-            // two cells with the same code are not equally good, because the smaller
-            // one raises the same reader contract for fewer in-band bytes.
-            let better = match &best {
-                None => true,
-                Some((_, _, best_code, best_dict, _)) => {
-                    two_part < *best_code
-                        || (two_part == *best_code && (dict.len() as u64) < *best_dict)
-                }
-            };
-            if better {
-                best = Some((strategy, target, two_part, dict.len() as u64, encoded));
-            }
+        if better {
+            best = Some((strategy, target, two_part, dict_len, encoded));
         }
     }
 
@@ -1076,54 +1167,52 @@ pub fn sweep_dictionary_runtime_store(
         corpus_digest,
     } = *inputs;
     let targets = target_grid(declared_target_length);
+    let cells = price_cells(id, &targets, |strategy, target| {
+        let cell_corpus = cell_corpus(strategy, corpus, term_table);
+        let Ok(dict) = super::train::build(strategy, &cell_corpus, target) else {
+            return Ok(None);
+        };
+        let trained = Instant::now();
+        // Keyed by the DICTIONARY as well as the cell: one replay root is shared by
+        // every measurable dictionary, and a store file is APPEND-ONLY. A directory
+        // named by `(strategy, target)` alone would make dictionary N+1 reopen
+        // dictionary N's `primed-memory.gts`, whose header pins N, and the writer
+        // would refuse a frame naming N+1. Every cell is a fresh store, which is
+        // also what lets cells replay concurrently.
+        let cell_dir = dir.join(format!("{id}-{strategy}-{target}"));
+        std::fs::create_dir_all(&cell_dir).map_err(|err| {
+            invalid_declaration(format!(
+                "cannot open the population-B replay directory {}: {err}",
+                cell_dir.display()
+            ))
+        })?;
+        let (primed, baseline) = replay_runtime_store(&cell_dir, id, &dict, replay)?;
+        let effect = super::measure::population_b(
+            id,
+            &primed,
+            &baseline,
+            corpus_sample_count,
+            replay.len() as u64,
+        )?;
+        Ok(Some(((dict.len() as u64, effect), trained)))
+    })?;
     let mut grid: Vec<GridRow> = Vec::new();
     let mut best: Option<(DictionaryStrategy, usize, DictionaryEffect)> = None;
-    for strategy in SWEEP_STRATEGIES {
-        let cell_corpus: Vec<&[u8]> = match strategy {
-            DictionaryStrategy::TermTable => vec![term_table],
-            _ => corpus.to_vec(),
-        };
-        for target in targets.iter().copied() {
-            let Ok(dict) = super::train::build(strategy, &cell_corpus, target) else {
-                continue;
-            };
-            // Keyed by the DICTIONARY as well as the cell: one replay root is shared by
-            // every measurable dictionary, and a store file is APPEND-ONLY. Naming the
-            // directory by `(strategy, target)` alone made dictionary N+1 reopen
-            // dictionary N's `primed-memory.gts`, whose header pins N — so the writer
-            // refused a frame naming N+1 as a dictionary the pack does not pin. Both arms
-            // must be a fresh store per dictionary, or the measurement is of a corpus that
-            // accumulated every prior dictionary's records rather than the one it declares.
-            let cell_dir = dir.join(format!("{id}-{strategy}-{target}"));
-            std::fs::create_dir_all(&cell_dir).map_err(|err| {
-                invalid_declaration(format!(
-                    "cannot open the population-B replay directory {}: {err}",
-                    cell_dir.display()
-                ))
-            })?;
-            let (primed, baseline) = replay_runtime_store(&cell_dir, id, &dict, replay)?;
-            let effect = super::measure::population_b(
-                id,
-                &primed,
-                &baseline,
-                corpus_sample_count,
-                replay.len() as u64,
-            )?;
-            grid.push(GridRow {
-                strategy: strategy_wire(strategy),
-                target_length: target as u64,
-                dictionary_bytes: dict.len() as u64,
-                two_part_code_bytes: effect.two_part_code_bytes(),
-            });
-            let better = match &best {
-                None => true,
-                Some((_, _, incumbent)) => {
-                    effect.two_part_code_bytes() < incumbent.two_part_code_bytes()
-                }
-            };
-            if better {
-                best = Some((strategy, target, effect));
+    for (strategy, target, (dict_len, effect)) in cells {
+        grid.push(GridRow {
+            strategy: strategy_wire(strategy),
+            target_length: target as u64,
+            dictionary_bytes: dict_len,
+            two_part_code_bytes: effect.two_part_code_bytes(),
+        });
+        let better = match &best {
+            None => true,
+            Some((_, _, incumbent)) => {
+                effect.two_part_code_bytes() < incumbent.two_part_code_bytes()
             }
+        };
+        if better {
+            best = Some((strategy, target, effect));
         }
     }
     let (strategy, target, effect) = best.ok_or_else(|| {
@@ -1166,10 +1255,10 @@ pub fn sweep_codecs(
     let mut rows: Vec<CodecRow> = Vec::new();
     for codec in SWEEP_CODECS {
         for level in SWEEP_LEVELS {
-            let mut bytes = 0u64;
-            for frame in frames {
-                bytes += encoded_len(codec, level, None, frame)?;
-            }
+            let bytes = frames
+                .par_iter()
+                .map(|frame| encoded_len(codec, level, None, frame))
+                .sum::<Result<u64, gmeow_errors::Diag>>()?;
             rows.push(CodecRow {
                 codec: codec.to_string(),
                 level,
@@ -1333,9 +1422,26 @@ pub fn sweep_spec() -> Result<crate::loader::PipelineSpec, gmeow_errors::Diag> {
     )
 }
 
+/// How [`run_sweep`] spends the host.
+#[derive(Debug, Clone, Copy)]
+pub struct SweepConfig {
+    /// Scheduler width for the measured pipeline run.
+    pub jobs: usize,
+    /// How many dictionary-grid cells train and measure at once. Each running cell
+    /// holds its own concatenated copy of its training corpus and the trainer's
+    /// tables, so this width bounds the grid's memory, not its use of cores.
+    pub grid_width: NonZeroUsize,
+}
+
+impl SweepConfig {
+    /// The grid width a sweep uses unless it is given another.
+    pub const DEFAULT_GRID_WIDTH: NonZeroUsize = NonZeroUsize::new(8).expect("8 is non-zero");
+}
+
 /// Run the whole sweep over a repository: the committed-scope DAG once ([`sweep_spec`]),
 /// then the `(strategy × target length)` grid per measurable dictionary plus the global
-/// codec × level grid. `jobs` is the scheduler width.
+/// codec × level grid. The DAG runs `config.jobs` wide; the dictionary grids run on one
+/// pool `config.grid_width` wide.
 ///
 /// This is the body of `make maint-medium-sweep`. It is deliberately in the library
 /// rather than the binary so the grid logic is unit-testable and so the binary stays a
@@ -1343,8 +1449,10 @@ pub fn sweep_spec() -> Result<crate::loader::PipelineSpec, gmeow_errors::Diag> {
 ///
 /// # Errors
 /// Any DAG failure, a corpus that resolves to nothing, a trainer or encoder refusal,
-/// or a dictionary whose grid has no buildable cell.
-pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_errors::Diag> {
+/// a dictionary whose grid has no buildable cell, or a grid pool that cannot start.
+pub fn run_sweep(root: &Path, config: SweepConfig) -> Result<MediumBaseline, gmeow_errors::Diag> {
+    let jobs = config.jobs;
+    let started = Instant::now();
     let engine_identity =
         resolve_purrdf(&root.join("Cargo.toml"), &root.join("Cargo.lock"))?.packages;
     let spec = sweep_spec()?;
@@ -1386,20 +1494,43 @@ pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_error
         );
     }
     let mut products = crate::scheduler::run_without(&graph, &bound, &mut ctx, &skip)?.products;
+    sweep_phase_end(started, "run-without");
 
     let carrier = crate::stages::carrier::snapshot_dataset(&products)?;
+    sweep_phase_end(started, "snapshot-dataset");
     let replay = replay_corpus(carrier.as_ref())?;
+    sweep_phase_end(started, "replay-corpus");
     let crate::stages::medium_dictionaries::ResolvedCorpora {
         registry,
         corpora,
         term_table,
     } = crate::stages::medium_dictionaries::resolved_corpora(root, &products)?;
+    sweep_phase_end(started, "resolve-corpora");
 
     // Frame collection borrows the other products and reads the snapshot via `carrier`.
     drop(products.remove("stage-snapshot"));
     let frames = crate::stages::carrier::snapshot_frames(root, &products, carrier.as_ref())?;
     drop(carrier);
-    let payload_frames = frames.payload_frames();
+    // The frames borrow their bytes from the run's products. Every later phase reads
+    // only the payload frames, so own those and release the products: the codec and
+    // dictionary grids then run without the whole DAG's output resident.
+    let owned_frames: Vec<gmeow_gts_profile::GmeowGtsBlob<'static>> = frames
+        .payload_frames()
+        .into_iter()
+        .map(|blob| gmeow_gts_profile::GmeowGtsBlob {
+            data: std::borrow::Cow::Owned(blob.data.to_vec()),
+            media_type: blob.media_type.clone(),
+            rep: blob.rep.clone(),
+        })
+        .collect();
+    drop(frames);
+    drop(products);
+    crate::memory_record::keep(crate::scheduler::reclaim_allocator_slack(
+        "medium-sweep",
+        Some("release-products"),
+    ));
+    sweep_phase_end(started, "snapshot-frames");
+    let payload_frames: Vec<&gmeow_gts_profile::GmeowGtsBlob<'_>> = owned_frames.iter().collect();
     let (codec, level) = super::measure::mandated_chain(&registry, &payload_frames)?;
     let by_dictionary = super::measure::frames_by_dictionary(&registry, &payload_frames)?;
 
@@ -1414,6 +1545,7 @@ pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_error
         .map(|rep| (*rep).to_string())
         .collect();
     let codec_sweep = sweep_codecs(&codec_corpus, &excluded, &codec, level)?;
+    sweep_phase_end(started, "codec-grid");
 
     let replay_dir = tempfile::tempdir().map_err(|err| {
         invalid_declaration(format!(
@@ -1421,35 +1553,66 @@ pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_error
         ))
     })?;
 
-    let mut rows: Vec<DictionaryBaseline> = Vec::new();
-    for id in measurable_ids(&registry) {
-        let def = registry.dictionary_by_id(&id)?;
-        let resolved = corpora.get(&id).ok_or_else(|| {
-            undeclared_dictionary(format!("dictionary {id:?} resolved to no training corpus"))
+    // Every dictionary and every cell of its grid is independent, so the grid runs on
+    // one pool whose width is the sweep's configured grid width: the bound on how
+    // many cells train and measure at once, each holding its own copy of its corpus.
+    let grid_pool = rayon::ThreadPoolBuilder::new()
+        .num_threads(config.grid_width.get())
+        .thread_name(|index| format!("medium-grid-{index}"))
+        .build()
+        .map_err(|err| {
+            invalid_declaration(format!(
+                "cannot start the {}-wide dictionary grid pool: {err}",
+                config.grid_width
+            ))
         })?;
-        let corpus: Vec<&[u8]> = resolved.training.iter().map(AsRef::as_ref).collect();
-        let inputs = DictionarySweepInputs {
-            id: &id,
-            declared_strategy: def.strategy,
-            declared_target_length: def.target_length,
-            corpus: &corpus,
-            term_table: &term_table,
-            corpus_sample_count: resolved.training.len() as u64,
-            held_out_sample_count: resolved.held_out_count,
-            corpus_digest: &resolved.digest,
-        };
-        let row = match by_dictionary.get(&id) {
-            // Population A: the dictionary primes emitted blob frames.
-            Some(primed) => {
-                let population: Vec<&[u8]> = primed.iter().map(|row| row.data.as_ref()).collect();
-                sweep_dictionary(&inputs, &population, &codec, level)?
-            }
-            // Population B: no bundle rep names it, so its frames are the ones a
-            // CONSUMER writes into a runtime store out of the shipped header.
-            None => sweep_dictionary_runtime_store(&inputs, &replay, replay_dir.path())?,
-        };
-        rows.push(row);
-    }
+    let ids: Vec<String> = measurable_ids(&registry).into_iter().collect();
+    let swept: Vec<Result<DictionaryBaseline, gmeow_errors::Diag>> = grid_pool.install(|| {
+        ids.par_iter()
+            .map(|id| {
+                let def = registry.dictionary_by_id(id)?;
+                let resolved = corpora.get(id).ok_or_else(|| {
+                    undeclared_dictionary(format!(
+                        "dictionary {id:?} resolved to no training corpus"
+                    ))
+                })?;
+                let corpus: Vec<&[u8]> = resolved.training.iter().map(AsRef::as_ref).collect();
+                let inputs = DictionarySweepInputs {
+                    id,
+                    declared_strategy: def.strategy,
+                    declared_target_length: def.target_length,
+                    corpus: &corpus,
+                    term_table: &term_table,
+                    corpus_sample_count: resolved.training.len() as u64,
+                    held_out_sample_count: resolved.held_out_count,
+                    corpus_digest: &resolved.digest,
+                };
+                let row = match by_dictionary.get(id) {
+                    // Population A: the dictionary primes emitted blob frames.
+                    Some(primed) => {
+                        let population: Vec<&[u8]> =
+                            primed.iter().map(|row| row.data.as_ref()).collect();
+                        sweep_dictionary(&inputs, &population, &codec, level)?
+                    }
+                    // Population B: no bundle rep names it, so its frames are the ones a
+                    // CONSUMER writes into a runtime store out of the shipped header.
+                    None => sweep_dictionary_runtime_store(&inputs, &replay, replay_dir.path())?,
+                };
+                tracing::info!(
+                    target: "pipeline_phase",
+                    stage = "medium-sweep",
+                    phase = "dictionary",
+                    dictionary = id.as_str(),
+                    event = "end",
+                    elapsed_ms = millis(started.elapsed()),
+                    "medium sweep phase boundary"
+                );
+                Ok(row)
+            })
+            .collect()
+    });
+    let mut rows = swept.into_iter().collect::<Result<Vec<_>, _>>()?;
+    sweep_phase_end(started, "dictionary-grid");
     rows.sort_by(|a, b| a.id.cmp(&b.id));
 
     Ok(MediumBaseline {
@@ -1458,6 +1621,22 @@ pub fn run_sweep(root: &Path, jobs: usize) -> Result<MediumBaseline, gmeow_error
         codec_sweep,
         dictionaries: rows,
     })
+}
+
+/// Emits one `pipeline_phase` event with the elapsed milliseconds since the sweep began.
+///
+/// Each serial stage of [`run_sweep`] reports its own completion, so a run that stops
+/// names the last phase it finished and the time each one took.
+fn sweep_phase_end(started: Instant, phase: &'static str) {
+    let elapsed_ms = millis(started.elapsed());
+    tracing::info!(
+        target: "pipeline_phase",
+        stage = "medium-sweep",
+        phase,
+        event = "end",
+        elapsed_ms,
+        "medium sweep phase boundary"
+    );
 }
 
 #[path = "sweep.tests.rs"]

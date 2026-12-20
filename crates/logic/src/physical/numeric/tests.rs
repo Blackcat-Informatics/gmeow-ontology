@@ -374,7 +374,7 @@ fn public_scalar_materialization_keeps_certification_and_annotation() {
         &input,
         MaterializationLimits::default(),
         Some(SemanticProfileId::PositiveHorn),
-        AnnotationRequest::new(
+        &AnnotationRequest::new(
             &ZWeightSemiring,
             &AnnotationContract::exact(),
             |fact: AnnotationFactRef<'_>| (fact.predicate == "urn:weight").then_some(3),

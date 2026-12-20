@@ -18,7 +18,7 @@ fn json_diag_contribution_empty_literal_binds_stage_and_has_no_trailing_newline(
 fn json_diag_contribution_preserves_real_node_identity_and_replay() {
     let mut ledger = gmeow_errors::DiagLedger::new();
     ledger.attach(
-        gmeow_errors::Diag::from(std::io::Error::other("native cause"))
+        &gmeow_errors::Diag::from(std::io::Error::other("native cause"))
             .with_focus("urn:authored:focus"),
         gmeow_errors::StageId::new("source"),
     );

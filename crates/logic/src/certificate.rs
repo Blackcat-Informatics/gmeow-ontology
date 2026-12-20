@@ -178,7 +178,7 @@ impl CoherenceOutcome {
         axiom_hashes: impl IntoIterator<Item = impl Into<String>>,
         contradiction_policy: ContradictionPolicy,
         issued_at: impl Into<String>,
-        projection_loss_codes: BTreeSet<String>,
+        projection_loss_codes: &BTreeSet<String>,
         canon_profile: CanonProfileMarker,
     ) -> gmeow_errors::Result<Self> {
         // Partition the witnesses purely on the policy: a glut is permitted iff the
@@ -774,7 +774,7 @@ pub fn per_graph_axiom_hashes<D: purrdf::DatasetView<ReadError = std::convert::I
 ) -> Vec<String> {
     use std::fmt::Write as _;
 
-    fn render_into<Id>(out: &mut String, term: TermRef<'_, Id>) {
+    fn render_into<Id>(out: &mut String, term: &TermRef<'_, Id>) {
         match term {
             TermRef::Iri(iri) => write!(out, "<{iri}>"),
             TermRef::Blank { label, scope } => write!(out, "_:{}", scope.qualify_label(label)),
@@ -804,7 +804,7 @@ pub fn per_graph_axiom_hashes<D: purrdf::DatasetView<ReadError = std::convert::I
                 TermRef::Iri(iri) => iri.to_owned(),
                 other => {
                     let mut key = String::new();
-                    render_into(&mut key, other);
+                    render_into(&mut key, &other);
                     key
                 }
             },
@@ -823,7 +823,7 @@ pub fn per_graph_axiom_hashes<D: purrdf::DatasetView<ReadError = std::convert::I
                 let start = text.len();
                 render_into(
                     &mut text,
-                    dataset
+                    &dataset
                         .resolve(q.s)
                         .unwrap_or_else(|never| match never {})
                         .term(),
@@ -831,7 +831,7 @@ pub fn per_graph_axiom_hashes<D: purrdf::DatasetView<ReadError = std::convert::I
                 text.push(' ');
                 render_into(
                     &mut text,
-                    dataset
+                    &dataset
                         .resolve(q.p)
                         .unwrap_or_else(|never| match never {})
                         .term(),
@@ -839,7 +839,7 @@ pub fn per_graph_axiom_hashes<D: purrdf::DatasetView<ReadError = std::convert::I
                 text.push(' ');
                 render_into(
                     &mut text,
-                    dataset
+                    &dataset
                         .resolve(q.o)
                         .unwrap_or_else(|never| match never {})
                         .term(),

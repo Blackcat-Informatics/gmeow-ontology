@@ -261,7 +261,7 @@ impl ClaimAuditReport {
                 }
             }
             self.ledger
-                .attach(diag, StageId::new("scoreboard.audit.query"));
+                .attach(&diag, StageId::new("scoreboard.audit.query"));
         }
         variables.iter().cloned().zip(values).collect()
     }
@@ -953,7 +953,7 @@ pub fn acceptance_diagnostics(results: &[FileAcceptance]) -> Report {
     let aggregate_gate = aggregate_recall_gate(results, ACCEPTANCE_MIN_RECALL_PCT);
     if !aggregate_gate.passed {
         ledger.attach(
-            Diag::new(
+            &Diag::new(
                 register_code(&format!("acceptance.{}", aggregate_gate.name)),
                 Grade::new(
                     Severity::Error,
@@ -962,7 +962,7 @@ pub fn acceptance_diagnostics(results: &[FileAcceptance]) -> Report {
                 ),
                 aggregate_gate.summary.clone(),
             )
-            .with_focus(aggregate_gate.name.clone()),
+            .with_focus(aggregate_gate.name),
             stage.clone(),
         );
     }
@@ -1004,7 +1004,7 @@ pub fn acceptance_diagnostics(results: &[FileAcceptance]) -> Report {
                 // so `to_finding` folds it into the projected finding's detail.
                 diag = diag.with_context(gate.detail.join("\n"));
             }
-            ledger.attach(diag, stage.clone());
+            ledger.attach(&diag, stage.clone());
         }
     }
     ledger.project_report("acceptance")
@@ -1135,7 +1135,7 @@ fn validate_claim_shapes(
     let mut ledger = DiagLedger::new();
     for reifier in &validation.nested {
         ledger.attach(
-            Diag::new(
+            &Diag::new(
                 register_code(gmeow_validate::codes::VALIDATE_NESTED_TRIPLE_TERM_NOT_LOWERED),
                 Grade::new(
                     Severity::Warning,
@@ -1154,7 +1154,7 @@ fn validate_claim_shapes(
     // Conformance is not permission to discard collected non-fatal observations.
     for result in report.results {
         ledger.attach(
-            gmeow_validate::findings::diag_from_shacl(&result, classes),
+            &gmeow_validate::findings::diag_from_shacl(&result, classes),
             StageId::new("scoreboard.audit.shacl"),
         );
     }
@@ -1201,7 +1201,7 @@ fn shapes_turtle(root: &Path) -> gmeow_errors::Result<String> {
             message: format!("SHACL shapes not found: {}", base.display()),
         }));
     }
-    let mut files = vec![base.clone()];
+    let mut files = vec![base];
     let excluded = BTreeSet::from([
         "mapping-dsl-shapes.ttl",
         "statement-dsl-shapes.ttl",

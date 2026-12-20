@@ -153,7 +153,7 @@ fn typed(fields: &mut Fields, subject: &str, class: &str) -> gmeow_errors::Resul
 
 fn relation_program(
     base: &str,
-    standpoint: Option<String>,
+    standpoint: Option<&str>,
 ) -> gmeow_errors::Result<CorrespondenceProgram> {
     let membership = LegPath::Step(logic("protocolMessage"));
     let participant = LegPath::Seq(vec![
@@ -188,7 +188,7 @@ fn relation_program(
                 None,
                 None,
                 None,
-                standpoint.clone(),
+                standpoint.map(str::to_owned),
                 Some(PreservationKind::SoundUnder),
             )?
             .with_endpoints(logic(from), logic(to))?,
@@ -457,7 +457,7 @@ fn project_with_laws(
             &format!("unconsumed <{subject}> <{predicate}>"),
         );
     }
-    let program = relation_program(&base, standpoint.clone())?;
+    let program = relation_program(&base, standpoint.as_deref())?;
     let bounds = composition_evidence(&program).map_err(|error| exec_error(error.to_string()))?;
     let physical = PreparedCompositionProgram::prepare(&program, CompositionPlanLimits::default())?;
     let executed = physical.execute(&program.compositions[0].iri, dataset)?;

@@ -3496,3 +3496,15 @@ msgstr "GMEOW 本体的 pipeline 切片（核心层）：GMEOW 构建流水线�
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/pipeline|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The GMEOW Pipeline Module — the dogfooded build DAG: gmeow:Pipeline / gmeow:PipelineStage individuals describing the DAG-driven single-pass executor (crates/pipeline), read back by the loader so the build is a first-class ontological citizen. One gmeow:stage-gts-sink is the narrow-waist serialization exit."
 msgstr "GMEOW 流水线模块——自我消费的构建有向无环图：gmeow:Pipeline 与 gmeow:PipelineStage 个体描述由 DAG 驱动的单遍执行器（crates/pipeline），由加载器读回，使构建成为一等本体公民。唯一的 gmeow:stage-gts-sink 是窄腰序列化出口。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withholdsGeneratedOutput|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "withholds generated output"
+msgstr "保留生成输出"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withholdsGeneratedOutput|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One committed generated/queries/<profile>.put.rq path the pipeline DECLARES it does not produce, because the profile has no inverse (put) leg. A profile's put leg is emitted only when its binding is lawfully invertible (a mnemomorphic injective cell, or a co-authored ingest claim); every other profile is withheld by the emitter and is named here so that its absence is an explicit statement rather than a missing expectation. The superset gate HARD-fails if a withheld path is produced, if its forward generated/queries/<profile>.rq is not itself expected, or if a produced put leg is named neither by gmeow:expectsGeneratedOutput nor by this property. Multi-valued; the set is disjoint from gmeow:expectsGeneratedOutput."
+msgstr "流水线声明不生成的、已提交的 generated/queries/<profile>.put.rq 路径，因为该配置文件没有逆向（put）分支。仅当其绑定可合法逆转（一个单射的 mnemomorphic 单元，或一条共同撰写的摄取声明）时，配置文件的 put 分支才会生成；其他每个配置文件都由发射器保留，并在此注明，使其缺失成为明确的陈述，而非遗漏的期望。若被保留路径被生成、其前向 generated/queries/<profile>.rq 未被列为期望，或某个已生成的 put 分支既未被 gmeow:expectsGeneratedOutput 也未被本属性命名，超集门禁将硬性失败。可多值；该集合与 gmeow:expectsGeneratedOutput 不相交。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withholdsGeneratedOutput|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:pipeline-build gmeow:withholdsGeneratedOutput \"generated/queries/sioc.put.rq\" ."
+msgstr "gmeow:pipeline-build gmeow:withholdsGeneratedOutput \"generated/queries/sioc.put.rq\" ."

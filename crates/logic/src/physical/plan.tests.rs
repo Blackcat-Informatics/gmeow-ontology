@@ -130,9 +130,9 @@ fn rule_with_builtin_operand(term: QTerm) -> EvalRule {
 #[test]
 fn canonical_rule_hash_hard_fails_on_a_struct_builtin_operand_rather_than_hashing_arena_index() {
     let mut dag_a = TermDag::new();
-    let leaf_a = dag_a.intern_leaf(purrdf::TermValue::iri("https://example.org/a"));
+    let leaf_a = dag_a.intern_leaf(&purrdf::TermValue::iri("https://example.org/a"));
     let mut dag_b = TermDag::new();
-    let leaf_b = dag_b.intern_leaf(purrdf::TermValue::iri("https://example.org/b"));
+    let leaf_b = dag_b.intern_leaf(&purrdf::TermValue::iri("https://example.org/b"));
     assert_eq!(
         leaf_a.index(),
         leaf_b.index(),

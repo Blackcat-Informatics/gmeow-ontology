@@ -171,7 +171,7 @@ fn model_from_ttl(reporter: &dyn Reporter, input: &Path) -> Result<Gmn0Model, i3
 /// `gmeow gmn digest <input.ttl>` — print BOTH the codebook Merkle root
 /// (`codebook_digest`, a `blake3:…` value) and the input's content digest
 /// (`content_digest`, `blake3:…` over its RDFC-1.0 canonical N-Quads).
-pub fn digest(
+pub(crate) fn digest(
     reporter: &dyn Reporter,
     input: &Path,
     lang_module: Option<&Path>,
@@ -190,7 +190,7 @@ pub fn digest(
         Ok(digest) => digest,
         Err(error) => {
             reporter.report(&report_diag(
-                error.with_context("computing GMN content digest"),
+                &error.with_context("computing GMN content digest"),
                 "gmeow",
             ));
             return 1;
@@ -216,7 +216,7 @@ pub fn digest(
 /// `gmeow gmn encode <input.ttl>` — parse → `Gmn0Model` → `gmn1_write` against the
 /// codebook dictionary → print the GMN-1 document text to stdout. An uncovered /
 /// out-of-domain construct HARD-FAILS with the typed `Gmn1Error` (exit 1).
-pub fn encode(reporter: &dyn Reporter, input: &Path, lang_module: Option<&Path>) -> i32 {
+pub(crate) fn encode(reporter: &dyn Reporter, input: &Path, lang_module: Option<&Path>) -> i32 {
     let (_codebook, dict) = match load_codebook_and_dict(reporter, lang_module) {
         Ok(pair) => pair,
         Err(code) => return code,
@@ -247,7 +247,7 @@ pub fn encode(reporter: &dyn Reporter, input: &Path, lang_module: Option<&Path>)
 /// out-of-band reference table): a document that names an unresolvable
 /// `r_<hash>` by-reference token HARD-FAILS as `lang:GmnUncoveredTerm` — never a
 /// silent drop.
-pub fn decode(
+pub(crate) fn decode(
     reporter: &dyn Reporter,
     input: &Path,
     lang_module: Option<&Path>,
@@ -284,7 +284,7 @@ pub fn decode(
                 Ok(text) => text,
                 Err(error) => {
                     reporter.report(&report_diag(
-                        error.with_context("rendering decoded GMN as N-Quads"),
+                        &error.with_context("rendering decoded GMN as N-Quads"),
                         "gmeow",
                     ));
                     return 1;
@@ -298,7 +298,7 @@ pub fn decode(
                 Ok(dataset) => dataset,
                 Err(error) => {
                     reporter.report(&report_diag(
-                        error.with_context("constructing decoded GMN dataset"),
+                        &error.with_context("constructing decoded GMN dataset"),
                         "gmeow",
                     ));
                     return 1;
@@ -329,7 +329,7 @@ pub fn decode(
                     }
                     Err(error) => {
                         reporter.report(&report_diag(
-                            gmeow_errors::Diag::from(error)
+                            &gmeow_errors::Diag::from(error)
                                 .with_context("decode GMN Turtle output as UTF-8"),
                             "gmeow",
                         ));
@@ -338,7 +338,7 @@ pub fn decode(
                 },
                 Err(error) => {
                     reporter.report(&report_diag(
-                        gmeow_errors::Diag::from(error)
+                        &gmeow_errors::Diag::from(error)
                             .with_context("serialize decoded GMN model as Turtle"),
                         "gmeow",
                     ));
@@ -376,7 +376,7 @@ fn resolve_ring_arg(ring: &str) -> String {
 /// admitted claim referencing out-of-ring content, or entangled shared structure — the
 /// serializer refuses to emit a projection that would leak the boundary. An unresolvable target
 /// ring hard-fails `lang:GmnRingLatticeMalformed`.
-pub fn project(
+pub(crate) fn project(
     reporter: &dyn Reporter,
     input: &Path,
     ring: &str,
@@ -474,7 +474,7 @@ pub fn project(
 /// must be COMPLETE: its `vector-manifest.ttl` and `negative-codec/expected.ttl` are mandatory, and
 /// the discovered positive set must equal the manifest inventory exactly, so a truncated corpus
 /// cannot pass.
-pub fn verify(
+pub(crate) fn verify(
     reporter: &dyn Reporter,
     vectors: Option<&Path>,
     lang_module: Option<&Path>,
@@ -750,7 +750,7 @@ pub fn verify(
 ///
 /// A missing/unreadable input, a document with no `@gmn{v: …}` header, an out-of-window source
 /// major, an unloadable dictionary, or a malformed migration leg are each a HARD FAIL (exit 1).
-pub fn migrate(
+pub(crate) fn migrate(
     reporter: &dyn Reporter,
     input: &Path,
     correspondence: &str,

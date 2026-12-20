@@ -480,7 +480,7 @@ fn resolve_term_records(
                 (prior_term.first_seen.clone(), changed)
             }
             None => (
-                authored_added.clone().unwrap_or_else(|| release.clone()),
+                authored_added.unwrap_or_else(|| release.clone()),
                 Vec::new(),
             ),
         };

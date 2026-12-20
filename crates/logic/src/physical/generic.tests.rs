@@ -222,7 +222,9 @@ impl Edb {
     /// Run the inline exercise corpus over this EDB, returning the derived triples.
     fn close(&self) -> TypedChaseResult {
         let rules = rl_exercise_rules();
-        materialize_generic(&self.facts, &rules).expect("generic materialize")
+        materialize_generic_budgeted(&self.facts, &rules, None)
+            .expect("generic materialize")
+            .0
     }
 }
 

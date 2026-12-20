@@ -376,7 +376,7 @@ pub(crate) fn correspondence_cell(
             .map_err(failure)?;
             (report, view, None, None, None)
         } else {
-            let result = execute_cell(owner, correspondence, inputs).map_err(failure)?;
+            let result = execute_cell(owner, correspondence, &inputs).map_err(failure)?;
             (
                 result.report,
                 result.view,

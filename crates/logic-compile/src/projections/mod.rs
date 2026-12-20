@@ -538,7 +538,7 @@ pub(crate) fn correspondence_result(
     dialect: &str,
     key: &str,
     residue: Vec<String>,
-    source_term: Option<String>,
+    source_term: Option<&str>,
 ) -> ProjectionResult {
     use sha2::{Digest, Sha256};
 
@@ -562,7 +562,7 @@ pub(crate) fn correspondence_result(
     // drops whole-program — never fabricated onto a term.
     let attributed: Vec<(String, Option<String>)> = residue
         .into_iter()
-        .map(|note| (note, source_term.clone()))
+        .map(|note| (note, source_term.map(str::to_owned)))
         .collect();
     ledger.record_projection_drops_attributed(&target, kind, &structural, &attributed);
     ProjectionResult {

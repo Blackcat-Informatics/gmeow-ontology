@@ -420,7 +420,7 @@ impl Stage for ParseSourcesStage {
     fn run(&self, input: StageInput<'_>) -> gmeow_errors::Result<StageOutput> {
         let started = Instant::now();
         let catalog = Arc::new(SourceCatalog::load(input.root)?);
-        let product = source_catalog_product(catalog.clone())?;
+        let product = source_catalog_product(&catalog)?;
         Ok(StageOutput {
             product,
             diags: Vec::new(),
@@ -439,7 +439,7 @@ impl Stage for ParseSourcesStage {
 }
 
 /// Bind the native catalog to the same receipt used by cache keys and consumers.
-fn source_catalog_product(catalog: Arc<SourceCatalog>) -> gmeow_errors::Result<StageProduct> {
+fn source_catalog_product(catalog: &Arc<SourceCatalog>) -> gmeow_errors::Result<StageProduct> {
     let mut builder = purrdf::RdfDatasetBuilder::new();
     let subject = purrdf::RdfTerm::iri(format!("urn:gmeow:source-catalog:{}", catalog.identity()));
     let graph = purrdf::RdfTerm::iri(GRAPH_SOURCE_CATALOG);

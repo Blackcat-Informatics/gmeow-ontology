@@ -68,7 +68,6 @@ gmeow-term-arena = { path = "../term-arena" }
 # `lang:`→`logic:` denotation, so a form's meaning lowers into the SAME hash-consed
 # arena the `logic:` and `math:` consumers intern into. No layering cycle: lang-form
 # depends on neither logic nor logic-compile.
-gmeow-lang-form = { path = "../lang-form" }
 # Derive Serialize/Deserialize for the durable session-checkpoint wire types
 # (Checkpoint / SessionIdentity / WorldSourceIdentity). Deserialize reconstructs a
 # possibly-tampered checkpoint from within the defining crate WITHOUT recomputing

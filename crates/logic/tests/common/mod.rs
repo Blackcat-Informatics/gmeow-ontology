@@ -9,8 +9,6 @@
 //! explicit producer. The two frozen corpora partition the original W3C-full set;
 //! source paths identify receipts but never trigger parsing or reasoning here.
 
-#![allow(dead_code)] // not every binary uses every helper
-
 use std::path::{Path, PathBuf};
 
 use std::collections::BTreeMap;

@@ -50,7 +50,7 @@ pub fn dev_reporter() -> Box<dyn Reporter> {
 /// site that already carries its own return value.
 pub fn emit_error(code: &str, message: impl Into<String>) {
     dev_reporter().report(&report_diag(
-        Diag::modeling_error(code, message),
+        &Diag::modeling_error(code, message),
         "gmeow-dev",
     ));
 }

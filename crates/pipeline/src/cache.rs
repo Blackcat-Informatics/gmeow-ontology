@@ -1306,15 +1306,15 @@ impl CachedBundle {
         fn exact_lane(
             stage: &str,
             lane: &str,
-            actual: BTreeSet<String>,
+            actual: &BTreeSet<String>,
             selected: &[String],
         ) -> Result<(), gmeow_errors::Diag> {
             let selected: BTreeSet<String> = selected.iter().cloned().collect();
-            if actual == selected {
+            if *actual == selected {
                 return Ok(());
             }
             let unselected: Vec<String> = actual.difference(&selected).cloned().collect();
-            let absent: Vec<String> = selected.difference(&actual).cloned().collect();
+            let absent: Vec<String> = selected.difference(actual).cloned().collect();
             Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
                 cause: None,
                 stage: stage.to_string(),
@@ -1329,10 +1329,10 @@ impl CachedBundle {
         fn exact_commitment(
             stage: &str,
             lane: &str,
-            actual: Option<ReceiptEntity>,
+            actual: Option<&ReceiptEntity>,
             selected: &Option<ReceiptEntity>,
         ) -> Result<(), gmeow_errors::Diag> {
-            if actual == *selected {
+            if actual == selected.as_ref() {
                 return Ok(());
             }
             Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
@@ -1361,24 +1361,29 @@ impl CachedBundle {
                 })),
             })
             .collect::<Result<BTreeSet<_>, _>>()?;
-        exact_lane(&product.stage_id, "named graphs", graphs, &selection.graphs)?;
+        exact_lane(
+            &product.stage_id,
+            "named graphs",
+            &graphs,
+            &selection.graphs,
+        )?;
 
         exact_commitment(
             &product.stage_id,
             "default graph",
-            default_graph_commitment(product)?,
+            default_graph_commitment(product)?.as_ref(),
             &selection.default_graph,
         )?;
         exact_commitment(
             &product.stage_id,
             "provenance",
-            provenance_commitment(product)?,
+            provenance_commitment(product)?.as_ref(),
             &selection.provenance,
         )?;
         exact_commitment(
             &product.stage_id,
             "content store",
-            content_store_commitment(product)?,
+            content_store_commitment(product)?.as_ref(),
             &selection.content_store,
         )?;
 
@@ -1397,7 +1402,7 @@ impl CachedBundle {
         exact_lane(
             &product.stage_id,
             "blob representations",
-            blob_representations,
+            &blob_representations,
             &selection.blob_representations,
         )?;
 
@@ -1425,14 +1430,18 @@ impl CachedBundle {
         exact_lane(
             &product.stage_id,
             "logical artifacts",
-            artifacts,
+            &artifacts,
             &selection.logical_artifacts,
         )?;
 
         exact_lane(
             &product.stage_id,
             "typed handles",
-            bundle.handles().keys().cloned().collect(),
+            &bundle
+                .handles()
+                .keys()
+                .cloned()
+                .collect::<BTreeSet<String>>(),
             &selection.handles,
         )
     }

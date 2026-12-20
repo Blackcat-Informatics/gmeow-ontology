@@ -12,7 +12,7 @@
 
 #[allow(
     dead_code,
-    reason = "the shared PURREMB fixture support module also exposes builders used only by other test binaries"
+    reason = "Cargo compiles this shared module once per test binary, so a helper is reported dead in each binary that does not call it"
 )]
 #[path = "purremb_support/mod.rs"]
 mod support;

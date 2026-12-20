@@ -10,9 +10,8 @@
 //! carry *function-symbol* (compound) terms — `append`/`member` over `cons`/`nil`,
 //! Peano `add`/`nat`, a `win/move` game — which the flat binary magic path
 //! ([`crate::physical::magic`]) cannot express. It is the integration keystone of the
-//! full-FOL resolution tower: it stands on the hash-consed [`TermDag`], the occurs-checked order-sorted
-//! [`unify_sorted`] unifier, and the checkable [`crate::physical::proof`] objects, and every
-//! answer it yields is proof-carrying and validated by [`check`].
+//! full-FOL resolution tower: it stands on the hash-consed [`TermDag`] and the
+//! occurs-checked order-sorted [`unify_sorted`] unifier.
 //!
 //! # Tabling over compound terms (SLG)
 //!
@@ -51,19 +50,11 @@
 //! **deterministic content-key order** (never hash-iteration order), so two runs under the
 //! same [`Budget`] return the byte-identical sound partial set.
 //!
-//! # Proof-carrying answers
-//!
-//! Every produced answer carries a [`crate::physical::proof`] node — [`proof_assert`] for a
-//! unit-clause (EDB) instance, [`proof_by_rule`] for a rule firing — built against the
-//! program's [`RuleCtx`], so [`check`] re-derives (and thereby VALIDATES) it. A wrong answer
-//! cannot carry a checkable proof.
-
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use purrdf::TermValue;
 
 use crate::physical::id::{MetaId, NodeId, TermId};
-use crate::physical::proof::{GroundClause, RuleCtx, proof_assert, proof_by_rule};
 use crate::physical::seminaive::{NativeOutcome, UnsupportedKind};
 use crate::physical::unify::{SortContext, Subst, Unified, apply, unify_sorted};
 use crate::query_ir::{AnswerSet, Binding, Budget, CompletionFrontier, QAtom, QProgram, QTerm};
@@ -86,15 +77,14 @@ pub(crate) enum FolLit {
 ///
 /// The `head` and body atoms are `App` nodes in the shared [`TermDag`], with the clause's
 /// variables interned as [`NodeData::Meta`] nodes (shared across head and body). `rule_iri`
-/// is the content-addressed rule identity a [`proof_by_rule`] node cites and [`check`]
-/// re-derives against.
+/// is the content-addressed rule identity that keys a ground rule instance.
 #[derive(Debug, Clone)]
 pub(crate) struct FolClause {
     /// The head atom.
     pub(crate) head: NodeId,
     /// The body literals (empty ⇒ a fact / unit clause).
     pub(crate) body: Vec<FolLit>,
-    /// The content-addressed rule-IRI handle (for proof carrying / checking).
+    /// The content-addressed rule-IRI handle (part of a ground rule instance's identity).
     pub(crate) rule_iri: TermId,
 }
 
@@ -113,69 +103,20 @@ pub(crate) struct FolProgram {
     pub(crate) meta_sorts: HashMap<MetaId, NodeId>,
 }
 
-/// The three-valued verdict of a ground atom under the well-founded model.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum Truth {
-    /// In the well-founded true set `W`.
-    True,
-    /// Outside `Γ(W)` — well-founded false.
-    False,
-    /// In `Γ(W) ∖ W` — well-founded undefined (a negative loop).
-    Undefined,
-}
-
-/// One projected answer: the goal variable bindings, the ground answer atom, and the
-/// checkable proof node.
-#[derive(Debug, Clone)]
-pub(crate) struct FolBinding {
-    /// The goal variable → resolved sub-term surface map.
-    pub(crate) bindings: Binding,
-    /// The ground answer atom node.
-    pub(crate) atom: NodeId,
-    /// The checkable proof node ([`check`] re-derives it).
-    pub(crate) proof: NodeId,
-}
-
 /// The decided outcome of a structured resolution.
 #[derive(Debug)]
 pub(crate) struct FolOutcome {
-    /// The projected goal answers (deterministically ordered), each proof-carrying.
-    pub(crate) answers: Vec<FolBinding>,
+    /// The projected goal answers (deterministically ordered).
+    pub(crate) answers: Vec<Binding>,
     /// Whether resolution completed within budget.
     pub(crate) status: BudgetStatus,
-    /// The rule/EDB context [`check`] re-derives an answer proof against.
-    pub(crate) rule_ctx: RuleCtx,
-    /// The well-founded true set (content keys) — for [`Self::truth_of`].
-    true_set: BTreeSet<String>,
-    /// The not-false set `Γ(W)` (content keys) — true ∪ undefined.
-    not_false: BTreeSet<String>,
-}
-
-impl FolOutcome {
-    /// The three-valued well-founded verdict of the ground atom `node`.
-    ///
-    /// An atom the grounding never reached is well-founded [`Truth::False`] (no rule founds
-    /// it) — exactly the well-founded model's treatment of an atom with no support.
-    pub(crate) fn truth_of(&self, dag: &TermDag, node: NodeId) -> Truth {
-        let key = dag.key(node);
-        if self.true_set.contains(key) {
-            Truth::True
-        } else if self.not_false.contains(key) {
-            Truth::Undefined
-        } else {
-            Truth::False
-        }
-    }
 }
 
 /// The control outcome of the resolver: a decided model or a typed unsupported gap.
 #[derive(Debug)]
 pub(crate) enum FolControl {
-    /// The resolver decided the goal. Boxed: [`FolOutcome`] now carries the well-founded
-    /// true/not-false sets alongside the rule context, so it is comfortably larger than the
-    /// typed-gap variant — boxing keeps `FolControl` itself pointer-sized rather than sized
-    /// to its largest payload.
-    Decided(Box<FolOutcome>),
+    /// The resolver decided the goal.
+    Decided(FolOutcome),
     /// A typed gap (e.g. a floundering NAF goal). Surfaced by dispatch as a hard failure,
     /// never a fabricated answer.
     Unsupported(UnsupportedKind),
@@ -192,10 +133,6 @@ struct GroundRule {
     pos: Vec<NodeId>,
     /// Ground negative body atoms.
     neg: Vec<NodeId>,
-    /// The clause rule-IRI (proof identity).
-    rule_iri: TermId,
-    /// Whether this came from a unit clause (empty body) — proved by `assert`, not `by_rule`.
-    unit: bool,
 }
 
 // ── The engine ────────────────────────────────────────────────────────────────────
@@ -203,8 +140,8 @@ struct GroundRule {
 /// The tabled grounding + WFS engine state (the [`TermDag`] is threaded separately so the
 /// mutable-arena borrow never conflicts with the immutable state reads).
 struct Engine {
-    /// Answer tables: canonical call key → (answer content key → (answer atom, proof)).
-    tables: HashMap<String, BTreeMap<String, (NodeId, NodeId)>>,
+    /// Answer tables: canonical call key → (answer content key → answer atom).
+    tables: HashMap<String, BTreeMap<String, NodeId>>,
     /// The demanded calls: canonical key → a representative call node.
     calls: BTreeMap<String, NodeId>,
     /// Discovered ground rules, deduped by content key.
@@ -229,8 +166,6 @@ struct Deriv {
     rule_idx: usize,
     /// The answer atom (an instance of the call).
     answer_atom: NodeId,
-    /// The proof of the answer.
-    answer_proof: NodeId,
     /// The ground rule this firing witnesses.
     ground_rule: GroundRule,
     /// The ground-rule content key (dedup identity).
@@ -282,8 +217,8 @@ impl Engine {
     }
 
     /// The stored answers whose atom unifies with the (partially instantiated) call `a`,
-    /// as `(answer_atom, answer_proof)` pairs, in deterministic content-key order.
-    fn answers_for(&self, dag: &TermDag, a: NodeId) -> Vec<(NodeId, NodeId)> {
+    /// in deterministic content-key order.
+    fn answers_for(&self, dag: &TermDag, a: NodeId) -> Vec<NodeId> {
         let key = canon(dag, a, &self.meta_sorts);
         match self.tables.get(&key) {
             Some(table) => table.values().copied().collect(),
@@ -492,11 +427,10 @@ fn rename_clause(dag: &mut TermDag, engine: &mut Engine, clause: &FolClause) -> 
 
 // ── Body solving (SLD over the current tables) ──────────────────────────────────────
 
-/// One partial body solution: the accumulated substitution, the positive premises' proofs
-/// (in body order), and the ground negative atoms discovered.
+/// One partial body solution: the accumulated substitution and the ground negative atoms
+/// discovered.
 struct BodySolution {
     subst: Subst,
-    premises: Vec<NodeId>,
     negs: Vec<NodeId>,
 }
 
@@ -583,14 +517,11 @@ fn solve_body(
             let a = apply(dag, &state.subst, atom);
             engine.register_call(dag, a);
             let candidates = engine.answers_for(dag, a);
-            for (ans_atom, ans_proof) in candidates {
+            for ans_atom in candidates {
                 let mut s2 = state.subst.clone();
                 if unify_sorted(dag, a, ans_atom, &mut s2, ctx) == Unified::Ok {
-                    let mut premises = state.premises.clone();
-                    premises.push(ans_proof);
                     let next = BodySolution {
                         subst: s2,
-                        premises,
                         negs: state.negs.clone(),
                     };
                     solve_body(dag, engine, ctx, body, rest, next, out);
@@ -610,7 +541,6 @@ fn solve_body(
             negs.push(a);
             let next = BodySolution {
                 subst: state.subst.clone(),
-                premises: state.premises.clone(),
                 negs,
             };
             solve_body(dag, engine, ctx, body, rest, next, out);
@@ -619,18 +549,6 @@ fn solve_body(
 }
 
 // ── Grounding fixpoint (phase 1) ────────────────────────────────────────────────────
-
-/// Compute the content-addressed reifier IRI handle for an asserted ground atom.
-///
-/// [`crate::physical::proof::check`] independently RECOMPUTES and validates this exact
-/// value from the goal (G2: a caller-supplied reifier that does not match is rejected as
-/// forged provenance), so this delegates to the single-sourced
-/// [`crate::physical::proof::structured_reifier`] recipe rather than folding a second,
-/// forkable copy of the same hash here.
-fn reifier_of(dag: &mut TermDag, atom: NodeId) -> TermId {
-    let iri = super::proof::structured_reifier(dag, atom);
-    dag.intern_atom(&TermValue::iri(iri))
-}
 
 /// The ground-rule dedup key: head + sorted positive + sorted negative + rule identity.
 fn ground_rule_key(
@@ -676,7 +594,6 @@ fn expand_round(
             let mut solutions: Vec<BodySolution> = Vec::new();
             let seed = BodySolution {
                 subst: s,
-                premises: Vec::new(),
                 negs: Vec::new(),
             };
             // A full mask over the body's literal indices. `n >= 64` is already unreachable
@@ -713,7 +630,6 @@ fn expand_round(
                 if !is_ground(dag, answer_atom) {
                     continue;
                 }
-                let unit = renamed.body.is_empty();
                 let pos: Vec<NodeId> = renamed
                     .body
                     .iter()
@@ -735,25 +651,15 @@ fn expand_round(
                     continue;
                 }
 
-                // Build the answer proof.
-                let proof = if unit {
-                    let reifier = reifier_of(dag, head_g);
-                    proof_assert(dag, head_g, reifier)
-                } else {
-                    proof_by_rule(dag, head_g, renamed.rule_iri, &sol.premises)
-                };
                 let ground_rule = GroundRule {
                     head: head_g,
                     pos,
                     neg,
-                    rule_iri: renamed.rule_iri,
-                    unit,
                 };
                 new.push(Deriv {
                     call_key: call_key.clone(),
                     rule_idx,
                     answer_atom,
-                    answer_proof: proof,
                     ground_rule,
                     rule_key,
                     answer_key,
@@ -798,7 +704,7 @@ fn ground(
             progressed = true;
 
             if new_answer {
-                table.insert(d.answer_key.clone(), (d.answer_atom, d.answer_proof));
+                table.insert(d.answer_key.clone(), d.answer_atom);
             }
             if new_rule {
                 engine.record_atom(dag, d.ground_rule.head);
@@ -894,7 +800,7 @@ fn positive_least_model(dag: &TermDag, engine: &Engine) -> BTreeSet<String> {
     model
 }
 
-/// The well-founded true set `W = lfp(Γ²)` and the not-false set `Γ(W)`.
+/// The well-founded true set `W = lfp(Γ²)`.
 ///
 /// # Soundness under a budget cut (incomplete grounding)
 ///
@@ -904,15 +810,11 @@ fn positive_least_model(dag: &TermDag, engine: &Engine) -> BTreeSet<String> {
 /// alternating fixpoint over that partial program can therefore fabricate a definite `True` (the
 /// `p :- not q.` + `q.` hazard). So on a cut we DEMOTE: `W` is the least model of the
 /// negation-free subprogram (every member independently positively founded, a sound subset of
-/// the true model), and the not-false set is `W` plus every reached atom — so no reached atom is
-/// reported definitely False and no negation-bearing ground rule can found a definite answer.
+/// the true model), so no negation-bearing ground rule can found a definite answer.
 /// Answers stay "incomplete, never wrong"; the [`BudgetStatus::Exhausted`] status discloses it.
-fn well_founded(dag: &TermDag, engine: &Engine) -> (BTreeSet<String>, BTreeSet<String>) {
+fn well_founded(dag: &TermDag, engine: &Engine) -> BTreeSet<String> {
     if engine.exhausted {
-        let w = positive_least_model(dag, engine);
-        let mut not_false = w.clone();
-        not_false.extend(engine.atoms.keys().cloned());
-        return (w, not_false);
+        return positive_least_model(dag, engine);
     }
     let mut w: BTreeSet<String> = BTreeSet::new();
     loop {
@@ -922,143 +824,24 @@ fn well_founded(dag: &TermDag, engine: &Engine) -> (BTreeSet<String>, BTreeSet<S
         }
         w = next;
     }
-    let not_false = gamma(dag, engine, &w);
-    (w, not_false)
-}
-
-// ── Proof-carrying least model over Γ(W) (phase 3) ──────────────────────────────────
-
-/// Recompute the TRUE atoms' proofs by a least-model derivation restricted to the
-/// well-founded true set `W`, building the [`RuleCtx`] the proofs check against in lockstep:
-/// derive an atom only when it is in `W`, its negatives are all false (∉ `W`), and its
-/// positive premises are already proven — so every premise proof is itself a proof of a TRUE
-/// atom (a founded well-founded justification). Deterministic.
-///
-/// # Ground-instance proof identity
-///
-/// A [`proof_by_rule`] node is checked ([`check`]) by re-deriving its head from its premises'
-/// unifier. A *general* program rule whose head carries a variable NOT bound by any positive
-/// body atom — e.g. `member(X, cons(H, T)) :- member(X, T)`, where `H` is pinned by the CALL,
-/// not the body — cannot be re-derived from premises alone. So each firing registers a
-/// content-addressed GROUND-instance rule `(ground_head, ground_pos)`: [`check`] then unifies
-/// the ground body atoms with the (identical) ground premises and re-derives the exact ground
-/// head. This keeps every answer proof-carrying and independently checkable regardless of a
-/// clause's mode/range shape; the firing IRI folds the program rule IRI with the ground
-/// instance so distinct instances of one clause never collide.
-fn build_proofs(
-    dag: &mut TermDag,
-    engine: &Engine,
-    w: &BTreeSet<String>,
-    not_false: &BTreeSet<String>,
-) -> (HashMap<String, NodeId>, RuleCtx) {
-    let mut proven: HashMap<String, NodeId> = HashMap::new();
-    // The atoms that are NOT well-founded-false (Γ(W) = true ∪ undefined), as the arena node
-    // set [`check`] tests a `by_rule` proof's negative premises against: a negative premise is
-    // valid ONLY if its atom is absent here (genuinely FALSE, not merely non-true).
-    let mut ctx = RuleCtx {
-        not_false: not_false
-            .iter()
-            .filter_map(|k| engine.atoms.get(k).copied())
-            .collect(),
-        ..RuleCtx::default()
-    };
-    loop {
-        let mut added = false;
-        // Snapshot rules deterministically (sorted map already gives a stable order).
-        for rule in engine.ground_rules.values() {
-            let head_key = dag.key(rule.head).to_owned();
-            if proven.contains_key(&head_key) {
-                continue;
-            }
-            if !w.contains(&head_key) {
-                continue;
-            }
-            // A founded justification requires every negative premise to be well-founded-FALSE
-            // (∉ Γ(W)). An Undefined negative (in Γ(W)∖W) is NOT a valid `not` — rejecting it
-            // here keeps every built proof soundly founded, and [`check`] re-verifies it.
-            if !rule.neg.iter().all(|n| !not_false.contains(dag.key(*n))) {
-                continue;
-            }
-            let mut premise_proofs = Vec::with_capacity(rule.pos.len());
-            let mut ready = true;
-            for p in &rule.pos {
-                match proven.get(dag.key(*p)) {
-                    Some(pf) => premise_proofs.push(*pf),
-                    None => {
-                        ready = false;
-                        break;
-                    }
-                }
-            }
-            if !ready {
-                continue;
-            }
-            let proof = if rule.unit {
-                let reifier = reifier_of(dag, rule.head);
-                ctx.asserted.insert(rule.head);
-                proof_assert(dag, rule.head, reifier)
-            } else {
-                let firing_iri = firing_rule_iri(dag, rule);
-                ctx.rules.insert(
-                    firing_iri,
-                    GroundClause {
-                        head: rule.head,
-                        pos: rule.pos.clone(),
-                        neg: rule.neg.clone(),
-                    },
-                );
-                proof_by_rule(dag, rule.head, firing_iri, &premise_proofs)
-            };
-            proven.insert(head_key, proof);
-            added = true;
-        }
-        if !added {
-            break;
-        }
-    }
-    (proven, ctx)
-}
-
-/// The content-addressed IRI handle of a GROUND rule instance, folding the program rule IRI
-/// with the ground head + positive body so distinct instances of one clause never share a
-/// [`RuleCtx`] key.
-fn firing_rule_iri(dag: &mut TermDag, rule: &GroundRule) -> TermId {
-    let mut hasher = purrdf_hash::blake3::Hasher::new();
-    // Seed from the rule IRI's STABLE lexical surface, never its `TermId` index (a per-DAG
-    // mint-order handle that leaks arena history): identical ground firings must fold to the
-    // SAME firing IRI across independent DAG interning histories. Length-framed so the IRI's
-    // boundary with the head key is unambiguous.
-    let rule_iri_str = dag.atom_display(rule.rule_iri);
-    hasher.update(&(rule_iri_str.len() as u64).to_le_bytes());
-    hasher.update(rule_iri_str.as_bytes());
-    hasher.update(dag.key(rule.head).as_bytes());
-    for p in &rule.pos {
-        hasher.update(b"|");
-        hasher.update(dag.key(*p).as_bytes());
-    }
-    let iri = format!(
-        "https://blackcatinformatics.ca/logic/dag/firing/{}",
-        purrdf_hash::hex::encode(hasher.finalize().as_bytes())
-    );
-    dag.intern_atom(&TermValue::iri(iri))
+    w
 }
 
 // ── Projection (phase 4) ────────────────────────────────────────────────────────────
 
-/// Project the goal's TRUE instances into proof-carrying bindings, deterministically ordered.
+/// Project the goal's TRUE instances into bindings, deterministically ordered.
 fn project(
     dag: &mut TermDag,
     engine: &Engine,
     ctx: &SortContext,
     program: &FolProgram,
     w: &BTreeSet<String>,
-    proofs: &HashMap<String, NodeId>,
-) -> gmeow_errors::Result<Vec<FolBinding>> {
+) -> Vec<Binding> {
     // Candidate true atoms in deterministic content-key order. Each row carries a CONTENT
     // identity key (built from the arena content address of every goal-variable binding) used
     // for dedup and tie-order — never the rendered binding surface, which comma-joins compound
     // terms and is therefore non-injective over comma-bearing content (see [`render`] § G11).
-    let mut rows: Vec<(String, FolBinding)> = Vec::new();
+    let mut rows: Vec<(String, Binding)> = Vec::new();
     let mut seen: BTreeSet<String> = BTreeSet::new();
     let true_atoms: Vec<(String, NodeId)> = engine
         .atoms
@@ -1066,7 +849,7 @@ fn project(
         .filter(|(k, _)| w.contains(*k))
         .map(|(k, n)| (k.clone(), *n))
         .collect();
-    for (atom_key, atom) in true_atoms {
+    for (_, atom) in true_atoms {
         // Match the goal against the true atom.
         let mut s = engine.fresh_subst();
         if unify_sorted(dag, program.goal, atom, &mut s, ctx) != Unified::Ok {
@@ -1097,36 +880,21 @@ fn project(
             identity.push(';');
             binding.insert(name.clone(), rendered);
         }
-        let proof = proofs.get(&atom_key).copied().ok_or_else(|| {
-            gmeow_errors::Diag::of_kind(crate::error::Physical {
-                detail: format!(
-                    "a well-founded-TRUE goal answer {atom_key} has no founded proof — the \
-                     proof-carrying least model must cover every TRUE atom"
-                ),
-            })
-        })?;
         // Deterministic dedup by the CONTENT identity — two answers whose surfaces collide
         // under comma-joining but whose content differs BOTH survive (completeness).
         if seen.insert(identity.clone()) {
-            rows.push((
-                identity,
-                FolBinding {
-                    bindings: binding,
-                    atom,
-                    proof,
-                },
-            ));
+            rows.push((identity, binding));
         }
     }
     // Sort rows by their binding surface for a stable, deterministic answer order, breaking a
     // rendered-surface tie (a comma-join collision) by the content identity so colliding
     // answers still order deterministically and byte-stably.
     rows.sort_by(|a, b| {
-        let ka: Vec<(&String, &String)> = a.1.bindings.iter().collect();
-        let kb: Vec<(&String, &String)> = b.1.bindings.iter().collect();
+        let ka: Vec<(&String, &String)> = a.1.iter().collect();
+        let kb: Vec<(&String, &String)> = b.1.iter().collect();
         ka.cmp(&kb).then_with(|| a.0.cmp(&b.0))
     });
-    Ok(rows.into_iter().map(|(_, b)| b).collect())
+    rows.into_iter().map(|(_, b)| b).collect()
 }
 
 // ── The core entry ──────────────────────────────────────────────────────────────────
@@ -1136,22 +904,21 @@ fn project(
 ///
 /// # Errors
 ///
-/// Returns `Err` only for an internal invariant breach (e.g. a TRUE atom without a founded
-/// proof). A floundering NAF goal is the typed [`FolControl::Unsupported`] outcome, never an
+/// A floundering NAF goal is the typed [`FolControl::Unsupported`] outcome, never an
 /// error and never a fabricated answer.
 pub(crate) fn resolve_fol(
     dag: &mut TermDag,
     program: &FolProgram,
     ctx: &SortContext,
     budget: &Budget,
-) -> gmeow_errors::Result<FolControl> {
+) -> FolControl {
     // Upfront guard: `solve_body` represents the not-yet-selected body literals as a `u64`
     // bitmask (one bit per literal). Renaming ([`rename_clause`]) only renames variables — it
     // never adds or removes body literals — so checking authored arity here, BEFORE any
     // grounding, guarantees every mask built later (in `expand_round`/`solve_body`) fits. A
     // body wider than 64 literals is an explicit typed refusal, never a silent truncation.
     if program.clauses.iter().any(|c| c.body.len() > 64) {
-        return Ok(FolControl::Unsupported(UnsupportedKind::ClauseBodyTooWide));
+        return FolControl::Unsupported(UnsupportedKind::ClauseBodyTooWide);
     }
 
     let mut engine = Engine::new(program.meta_sorts.clone());
@@ -1160,25 +927,18 @@ pub(crate) fn resolve_fol(
 
     ground(dag, &mut engine, ctx, program, budget);
     if engine.floundered {
-        return Ok(FolControl::Unsupported(UnsupportedKind::Floundering));
+        return FolControl::Unsupported(UnsupportedKind::Floundering);
     }
 
-    let (w, not_false) = well_founded(dag, &engine);
-    let (proofs, rule_ctx) = build_proofs(dag, &engine, &w, &not_false);
-    let answers = project(dag, &engine, ctx, program, &w, &proofs)?;
+    let w = well_founded(dag, &engine);
+    let answers = project(dag, &engine, ctx, program, &w);
 
     let status = if engine.exhausted {
         BudgetStatus::Exhausted
     } else {
         BudgetStatus::Ok
     };
-    Ok(FolControl::Decided(Box::new(FolOutcome {
-        answers,
-        status,
-        rule_ctx,
-        true_set: w,
-        not_false,
-    })))
+    FolControl::Decided(FolOutcome { answers, status })
 }
 
 // ── Dispatch-facing entry (QProgram → structured resolution → AnswerSet) ─────────────
@@ -1231,12 +991,11 @@ pub(crate) fn resolve_native_fol(
         meta_sorts: fol.meta_sorts,
     };
     let ctx = SortContext::default();
-    match resolve_fol(dag, &full, &ctx, budget)? {
+    match resolve_fol(dag, &full, &ctx, budget) {
         FolControl::Unsupported(kind) => Ok(NativeOutcome::Unsupported(kind)),
         FolControl::Decided(outcome) => {
-            let bindings: Vec<Binding> = outcome.answers.into_iter().map(|a| a.bindings).collect();
             let mut answer = AnswerSet {
-                bindings,
+                bindings: outcome.answers,
                 status: outcome.status,
                 preservation: crate::result::PreservationClaim::exact(),
                 frontier: CompletionFrontier::empty(),
@@ -1359,7 +1118,7 @@ fn lower_atom(
     atom: &QAtom,
     vars: &mut HashMap<String, (MetaId, NodeId)>,
 ) -> Result<NodeId, UnsupportedKind> {
-    let op = dag.intern_leaf(TermValue::iri(atom.pred.clone()));
+    let op = dag.intern_leaf(&TermValue::iri(atom.pred.clone()));
     let mut args = Vec::with_capacity(atom.args.len());
     for t in &atom.args {
         args.push(lower_term(dag, t, vars)?);
@@ -1381,12 +1140,12 @@ fn lower_term(
                 .strip_prefix('<')
                 .and_then(|s| s.strip_suffix('>'))
                 .unwrap_or(c);
-            Ok(dag.intern_leaf(TermValue::iri(iri.to_owned())))
+            Ok(dag.intern_leaf(&TermValue::iri(iri.to_owned())))
         }
         // A ground quoted-triple lowers to a single interned leaf carrying the
         // reconstructed `TermValue::Triple` (it is a value, not a compound function term).
-        QTerm::Triple { .. } => Ok(dag.intern_leaf(super::magic::qterm_to_value(term)?)),
-        QTerm::Num(n) => Ok(dag.intern_leaf(TermValue::typed_literal(
+        QTerm::Triple { .. } => Ok(dag.intern_leaf(&super::magic::qterm_to_value(term)?)),
+        QTerm::Num(n) => Ok(dag.intern_leaf(&TermValue::typed_literal(
             n.to_string(),
             crate::physical::XSD_INTEGER,
         ))),

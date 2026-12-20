@@ -11,6 +11,10 @@ use crate::diag::{Advice, Guidance, Remediation};
 
 /// Serde skip-helper: `true` for `false` so a defaulted `bool` flag stays out of
 /// the wire form (keeps existing JSON/SARIF goldens byte-unchanged).
+#[expect(
+    clippy::trivially_copy_pass_by_ref,
+    reason = "serde's skip_serializing_if calls the predicate with a reference to the field"
+)]
 fn is_false(value: &bool) -> bool {
     !*value
 }

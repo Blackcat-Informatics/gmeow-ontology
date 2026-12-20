@@ -2599,7 +2599,9 @@ lang:projectionTargetName
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     rdfs:label "projection target name"@x-gmeow-english ;
-    skos:definition "Names the external target a lang:ProjectionEmission lowers to — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47, and the like. Domain lang:ProjectionEmission, range xsd:string (stated in prose). The target is the addressee of the loss judgment: what preservation kind and unsupported constructs mean is fixed relative to it."@x-gmeow-english ;
+    logic:domain lang:ProjectionEmission ;
+    logic:range xsd:string ;
+    skos:definition "Names the external target a lang:ProjectionEmission lowers to — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47, and the like. The target is the addressee of the loss judgment: what preservation kind and unsupported constructs mean is fixed relative to it."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 lang:projectsSource
@@ -3006,7 +3008,7 @@ gmeow:gmnCodebookDigest
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     rdfs:label "gmn codebook digest"@x-gmeow-english ;
-    rdfs:range rdfs:Literal ;
+    logic:range rdfs:Literal ;
     skos:definition "The content-addressed identity of a gmeow:GmnCodebook: an algorithm-tagged digest literal (e.g. \"blake3:…\") that is a Merkle root over the codebook's per-part digest leaves — its gmeow:gmnSchemaVersion, gmeow:gmnDictionaryVersion, and gmeow:gmnGlyphTableVersion coordinates, its script graphemes, its ten-role sigil table, its dictionary alias bijection, its glyph table, and its declared rate. It is the digest an encoding declares to pin exactly which codebook it decodes against — hashing the codebook's parts rather than any one serialization, so two codebooks with the same parts share one identity regardless of how they were written down. Not functional: a codebook may carry digests under several algorithms."@x-gmeow-english ;
     skos:example "ex:env gmeow:gmnCodebookDigest \"blake3:af1349b9f5f9a1a6a0404dea36dcc949\" ."@x-gmeow-english ;
     gmeow:addedInVersion "0.1.0" ;
@@ -3020,7 +3022,7 @@ gmeow:gmnGrammarDigest
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     rdfs:label "gmn grammar digest"@x-gmeow-english ;
-    rdfs:range rdfs:Literal ;
+    logic:range rdfs:Literal ;
     skos:definition "The content-addressed leaf of the GMN grammar a gmeow:GmnConformancePack roots over: the lowercase-hex blake3 digest of the authored grammar template's bytes, unprefixed because it is a Merkle LEAF folded into gmeow:gmnPackRoot rather than a standalone algorithm-tagged declaration. Pinning the grammar by its digest lets a consumer recompute the pack root from the bundle alone — the shipped conformance surface never needs the authored grammar file from a source checkout — while the grammar bytes themselves remain authored slice content, hashed rather than copied. Not functional: a grammar may carry leaves under several algorithms."@x-gmeow-english ;
     skos:example "gmeow:gmnGrammar gmeow:gmnGrammarDigest \"af1349b9f5f9a1a6a0404dea36dcc949af1349b9f5f9a1a6a0404dea36dcc949\" ."@x-gmeow-english ;
     gmeow:addedInVersion "0.1.0" ;
@@ -3034,7 +3036,7 @@ gmeow:gmnPackRoot
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     rdfs:label "gmn pack root"@x-gmeow-english ;
-    rdfs:range rdfs:Literal ;
+    logic:range rdfs:Literal ;
     skos:definition "The content-addressed root of a gmeow:GmnConformancePack: an algorithm-tagged digest literal (e.g. \"blake3:…\") that is a Merkle root over the pack's part digests — the referenced codebook's digest, the grammar leaf, and the executable sigil table. This root IS the GMN-1 version identity: a pack is self-certifying exactly because its root recomputes from the parts it names, so a consumer that trusts the root has, by construction, pinned every part the pack bundles. The frozen conformance-vector corpus is pinned transitively through the codebook leaf — its vector manifest declares the same codebook digest — rather than folded as a separate leaf. Not functional: a pack may carry roots under several algorithms."@x-gmeow-english ;
     skos:example "ex:pack gmeow:gmnPackRoot \"blake3:af1349b9f5f9a1a6a0404dea36dcc949\" ."@x-gmeow-english ;
     gmeow:addedInVersion "0.1.0" ;
@@ -3048,7 +3050,7 @@ gmeow:gmnRepairId
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     rdfs:label "gmn repair id"@x-gmeow-english ;
-    rdfs:range rdfs:Literal ;
+    logic:range rdfs:Literal ;
     skos:definition "The stable identifier of the prior record a GMN repair record addresses — the target record id an @err, @patch, or @retract names. A repair record is a new standpoint-held claim ABOUT an identified earlier record, never an in-place edit of it, so it must name its target by a stable id rather than by position; gmeow:gmnRepairId carries that id so the repaired record and its repairs stay joinable without mutating either."@x-gmeow-english ;
     skos:example "ex:patch gmeow:gmnRepairId \"r-0007\" ."@x-gmeow-english ;
     gmeow:addedInVersion "0.1.0" ;
@@ -3611,10 +3613,10 @@ gmeow:GmnDictionaryEntry
 
 gmeow:gmnDictionaryEntry
     a logic:ObjectProperty ;
-    rdfs:domain gmeow:GmnDictionary ;
+    logic:domain gmeow:GmnDictionary ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     rdfs:label "gmn dictionary entry"@x-gmeow-english ;
-    rdfs:range gmeow:GmnDictionaryEntry ;
+    logic:range gmeow:GmnDictionaryEntry ;
     skos:definition "Relates a gmeow:GmnDictionary to one of its term↔alias bindings. Domain gmeow:GmnDictionary, range gmeow:GmnDictionaryEntry. Non-functional: a dictionary holds zero or more entries."@x-gmeow-english ;
     gmeow:addedInVersion "0.1.0" ;
     gmeow:avoidWhen "Avoid pointing it at an entry owned by a different dictionary version — an entry belongs to exactly the one alias table it was minted for."@x-gmeow-english ;
@@ -12921,7 +12923,7 @@ lang:reportedDependencyLabel
     a logic:DatatypeProperty ;
     logic:subPropertyOf lang:literalValue ;
     logic:domain lang:TokenParseReport ;
-    logic:range xsd:string ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string rdf:langString rdf:dirLangString ) ] ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "reported dependency label"@x-gmeow-english ;

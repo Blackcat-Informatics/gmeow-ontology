@@ -147,14 +147,15 @@ impl ExecutableReceipt {
         let value = json::read_slice(&bytes, json::Limits::DEFAULT)
             .map_err(|error| ActionCacheError::message(format!("action cache JSON: {error}")))?;
         let (receipt_schema, recipe_schema) =
-            wire::schemas(&value).map_err(crate::receipt_json::decode_error)?;
+            wire::schemas(&value).map_err(|error| crate::receipt_json::decode_error(&error))?;
         if receipt_schema != 2 || recipe_schema != 2 {
             return Ok(ReceiptDocument::Unsupported {
                 receipt_schema,
                 recipe_schema,
             });
         }
-        let receipt = Self::from_json(&value).map_err(crate::receipt_json::decode_error)?;
+        let receipt =
+            Self::from_json(&value).map_err(|error| crate::receipt_json::decode_error(&error))?;
         Ok(ReceiptDocument::Current(Box::new(receipt)))
     }
 
