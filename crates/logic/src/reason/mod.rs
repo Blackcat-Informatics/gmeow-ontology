@@ -22,6 +22,7 @@ pub(crate) use session::NativeReasoningSession;
 pub mod dl;
 pub mod el;
 pub(crate) mod enactment;
+pub use enactment::{ConstraintFinding, grade_constraints};
 mod leave_one_out;
 pub mod ledger;
 pub mod math_gate;

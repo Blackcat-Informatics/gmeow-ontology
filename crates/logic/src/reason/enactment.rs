@@ -483,6 +483,52 @@ pub(crate) fn enactment_gate_markers_with_laws(
     Ok(markers)
 }
 
+/// One finding of [`grade_constraints`]: the record an authored law condemned and the law.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+pub struct ConstraintFinding {
+    /// The IRI of the focus record the law condemned.
+    pub focus: String,
+    /// The IRI of the authored `logic:Constraint` that condemned it.
+    pub constraint: String,
+    /// The authored `gmeow:enforcesFailureClass` of that constraint.
+    pub failure_class: String,
+}
+
+/// Grade `dataset` against authored `logic:Constraint`s through the native engine.
+///
+/// The constraints are lowered to violation rules and run over `dataset` as the one asserted
+/// world. Every constraint must lower: a constraint outside the lowerable fragment is a
+/// failure naming it and the reason, never a law that quietly grades nothing. Findings are
+/// sorted and deduplicated.
+///
+/// # Errors
+///
+/// Returns `Err` when a constraint does not lower, or when the reasoning pass refuses the
+/// compiled laws or does not complete.
+pub fn grade_constraints(
+    constraints: Vec<gmeow_logic_compile::ir::ConstraintIr>,
+    dataset: &RdfDataset,
+) -> gmeow_errors::Result<Vec<ConstraintFinding>> {
+    let program = gmeow_logic_compile::ir::LogicProgram::new(vec![], vec![], vec![], None)
+        .with_constraints(constraints);
+    let laws = crate::relational_core::lower_violation_rules(&program)?;
+    if let Some(gap) = laws.residue.first() {
+        return Err(enactment_gate_err(format!(
+            "constraint <{}> does not lower to a violation rule: {}",
+            gap.constraint_iri,
+            gap.gap.as_str()
+        )));
+    }
+    Ok(enactment_gate_markers_with_laws(dataset, &[], &laws)?
+        .into_iter()
+        .map(|violation| ConstraintFinding {
+            focus: violation.subject,
+            constraint: violation.law,
+            failure_class: violation.failure_class,
+        })
+        .collect())
+}
+
 #[cfg(test)]
 #[path = "enactment_routing_tests.rs"]
 mod routing_tests;

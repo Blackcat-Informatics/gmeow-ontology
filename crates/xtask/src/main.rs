@@ -118,6 +118,7 @@ const FINAL_DEPS: &[&str] = &[
     "console-test",
     "console",
     "lint-alignment",
+    "pipeline-run-grade",
     "doc-lint",
     "slice-quality-gate",
 ];
@@ -279,6 +280,16 @@ const CHECK_DAG: &[Task] = &[
     Task {
         name: "lint-alignment",
         target: "lint-alignment",
+        dependencies: AFTER_SYNC,
+    },
+    // Reads `.cache/gmeow-sync/pipeline-run-record-committed-v1.ttl`, the record the
+    // `sync` node's pipeline run publishes from its stage receipts, and the manifest
+    // `.cache/gmeow-sync/manifests/generated-ordinary-default.json` that run writes; it
+    // refuses a record whose receipt root that manifest does not witness. It runs no
+    // pipeline pass of its own.
+    Task {
+        name: "pipeline-run-grade",
+        target: "pipeline-run-grade",
         dependencies: AFTER_SYNC,
     },
     // The documentation model and the rendered English site come from the

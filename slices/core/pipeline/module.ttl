@@ -4398,6 +4398,278 @@ gmeow:receiptOfExecution
     gmeow:howToUse "Assert exactly one gmeow:receiptOfExecution per receipt naming the execution it records, alongside gmeow:receiptOfStage and gmeow:receiptDigest."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
+# ── Recorded reads: what each stage receipt of a run read of its producers ─── #
+
+gmeow:receiptReadsProduct
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "receipt reads product"@x-gmeow-english ;
+    logic:domain gmeow:StageReceipt ;
+    logic:range gmeow:StageReceipt ;
+    skos:definition "Relates the gmeow:StageReceipt of a consuming stage to the gmeow:StageReceipt of a producer stage of the SAME run whose product the consuming stage's body read. Multi-valued. The lanes it read are RDF 1.2 annotations on the triple, spelled with the predicates a gmeow:BuildDataFlow edge declares reads with (gmeow:flowReadsLane, gmeow:flowReadsHandle, gmeow:flowReadsBlobRep, gmeow:flowReadsArtifact); an edge that declares gmeow:laneIdentity only is recorded as read through that lane. A declared edge whose data lanes the stage never read has no such triple, so its absence on a receipt that records its reads is the observation that the edge was never read."@x-gmeow-english ;
+    skos:example "gmeow:run-1-stage-reason gmeow:receiptReadsProduct gmeow:run-1-stage-compile-logic {| gmeow:flowReadsLane gmeow:laneDataset |} ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:receiptReadsRecorded
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "receipt reads recorded"@x-gmeow-english ;
+    logic:domain gmeow:StageReceipt ;
+    logic:range xsd:boolean ;
+    skos:definition "Whether the receipt records what its stage read of its producers. True when the stage body ran, or was served from a cache entry written after reads were recorded. False when the receipt carries no recorded reads, which is different from a stage that read nothing: no law grades the reads of a receipt for which this is false. Exactly one per receipt."@x-gmeow-english ;
+    skos:example "gmeow:run-1-stage-reason gmeow:receiptReadsRecorded true ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:receiptHoldsExit
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "receipt holds exit"@x-gmeow-english ;
+    logic:domain gmeow:StageReceipt ;
+    logic:range xsd:boolean ;
+    skos:definition "Whether the stage's product leaves the pipeline by a route the pipeline description does not state: it holds a committed byte artifact, or its stage is a validation gate whose verdict is its output. The exits the description does state are a named graph the stage attaches (gmeow:attachesGraph) and the sink capability (gmeow:sinkCapability). Stated only on a receipt for which gmeow:receiptReadsRecorded is true."@x-gmeow-english ;
+    skos:example "gmeow:run-1-stage-export-glossary gmeow:receiptHoldsExit true ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:runReceiptRoot
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "run receipt root"@x-gmeow-english ;
+    logic:domain gmeow:PipelineRun ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] ;
+    skos:definition "The content root over the run's stage receipts in topological order: the identity of the run, from which the run individual is minted. A reader proves a recorded run current by comparing it with the receipt root the synchronization manifest of the same run records. A stable identifier string, not localizable prose; exactly one per run."@x-gmeow-english ;
+    skos:example "gmeow:run-1 gmeow:runReceiptRoot \"9f2c…\" ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:runCombinedDigest
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "run combined digest"@x-gmeow-english ;
+    logic:domain gmeow:PipelineRun ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] ;
+    skos:definition "The order-independent digest folding every stage product of the run: the determinism witness of what the run produced, stamped beside gmeow:runReceiptRoot. A stable identifier string, not localizable prose; exactly one per run."@x-gmeow-english ;
+    skos:example "gmeow:run-1 gmeow:runCombinedDigest \"41ab…\" ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+# ── Recorded-read laws: the gate grades what the pipeline recorded ─────────── #
+#
+# Two logic:Constraints grade a recorded run against gmeow:pipeline-build. They are scoped
+# to the receipts of a run, so a graph with no recorded run has nothing for them to condemn.
+# Neither condemns a stage whose receipt does not record its reads. The first grades each
+# edge, so its finding names the edge; the second grades each receipt, so its finding names
+# the receipt whose product nothing reads.
+
+gmeow:UnreadDataflowEdge
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "unread dataflow edge"@x-gmeow-english ;
+    skos:definition "The failure of a recorded run in which a dataflow edge of the build pipeline names a producer whose product the consuming stage's body never read. The edge orders two stages and folds a product into a cache key for nothing."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:DeadStageProduct
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "dead stage product"@x-gmeow-english ;
+    skos:definition "The failure of a recorded run in which a stage of the build pipeline built a product that no stage reads and that leaves the pipeline by no exit: no declared consumer, no attached graph, no sink capability, no committed artifact and no verdict."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:UnreadDataflowEdgeConstraint
+    a logic:Constraint ;
+    rdfs:label "Unread dataflow edge constraint"@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    skos:definition "A closed-world integrity law over a recorded run: for every dataflow edge of gmeow:pipeline-build from a producer to a consumer, when a run holds a receipt of the consumer that records its reads, the run holds a receipt of the producer that the consumer's receipt reads. The focus is the edge, so a finding names the unread edge."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:receiptReadsProduct ;
+    gmeow:enforcesFailureClass gmeow:UnreadDataflowEdge ;
+    logic:message "A dataflow edge of gmeow:pipeline-build has no recorded read: its consuming stage ran, its receipt records its reads, and it read nothing of the producer's product. Read the product through the edge, or remove the edge." ;
+    logic:integrity
+        [
+            a logic:Formula ;
+            logic:quantifiedVariable
+                [ logic:termIndex 0 ; logic:termVariable "edge" ] ,
+                [ logic:termIndex 1 ; logic:termVariable "from" ] ,
+                [ logic:termIndex 2 ; logic:termVariable "to" ] ,
+                [ logic:termIndex 3 ; logic:termVariable "consumerReceipt" ] ,
+                [ logic:termIndex 4 ; logic:termVariable "run" ] ,
+                [ logic:termIndex 5 ; logic:termVariable "producerReceipt" ] ;
+            logic:forall
+                [
+                    a logic:Formula ;
+                    logic:antecedent
+                        [
+                            a logic:Formula ;
+                            logic:and
+                                [
+                                    a logic:Formula ;
+                                    logic:relation logic:planFlowEdge ;
+                                    logic:argument
+                                        [ logic:termIndex 0 ; logic:termIri gmeow:pipeline-build ] ,
+                                        [ logic:termIndex 1 ; logic:termVariable "edge" ]
+                                ] ,
+                                [
+                                    a logic:Formula ;
+                                    logic:relation gmeow:buildFlowFrom ;
+                                    logic:argument
+                                        [ logic:termIndex 0 ; logic:termVariable "edge" ] ,
+                                        [ logic:termIndex 1 ; logic:termVariable "from" ]
+                                ] ,
+                                [
+                                    a logic:Formula ;
+                                    logic:relation gmeow:buildFlowTo ;
+                                    logic:argument
+                                        [ logic:termIndex 0 ; logic:termVariable "edge" ] ,
+                                        [ logic:termIndex 1 ; logic:termVariable "to" ]
+                                ] ,
+                                [
+                                    a logic:Formula ;
+                                    logic:relation gmeow:receiptOfStage ;
+                                    logic:argument
+                                        [ logic:termIndex 0 ; logic:termVariable "consumerReceipt" ] ,
+                                        [ logic:termIndex 1 ; logic:termVariable "to" ]
+                                ] ,
+                                [
+                                    a logic:Formula ;
+                                    logic:relation gmeow:receiptReadsRecorded ;
+                                    logic:argument
+                                        [ logic:termIndex 0 ; logic:termVariable "consumerReceipt" ] ,
+                                        [ logic:termIndex 1 ; logic:termLiteral "true" ; logic:termLiteralDatatype xsd:boolean ]
+                                ] ,
+                                [
+                                    a logic:Formula ;
+                                    logic:relation gmeow:hasStageReceipt ;
+                                    logic:argument
+                                        [ logic:termIndex 0 ; logic:termVariable "run" ] ,
+                                        [ logic:termIndex 1 ; logic:termVariable "consumerReceipt" ]
+                                ] ,
+                                [
+                                    a logic:Formula ;
+                                    logic:relation gmeow:hasStageReceipt ;
+                                    logic:argument
+                                        [ logic:termIndex 0 ; logic:termVariable "run" ] ,
+                                        [ logic:termIndex 1 ; logic:termVariable "producerReceipt" ]
+                                ] ,
+                                [
+                                    a logic:Formula ;
+                                    logic:relation gmeow:receiptOfStage ;
+                                    logic:argument
+                                        [ logic:termIndex 0 ; logic:termVariable "producerReceipt" ] ,
+                                        [ logic:termIndex 1 ; logic:termVariable "from" ]
+                                ]
+                        ] ;
+                    logic:consequent
+                        [
+                            a logic:Formula ;
+                            logic:relation gmeow:receiptReadsProduct ;
+                            logic:argument
+                                [ logic:termIndex 0 ; logic:termVariable "consumerReceipt" ] ,
+                                [ logic:termIndex 1 ; logic:termVariable "producerReceipt" ]
+                        ]
+                ]
+        ] .
+
+gmeow:DeadStageProductConstraint
+    a logic:Constraint ;
+    rdfs:label "Dead stage product constraint"@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    skos:definition "A closed-world integrity law over a recorded run: the receipt of a stage of gmeow:pipeline-build that records its reads must have a reader or an exit. A reader is a receipt of the run that reads it or a stage that gmeow:dataflowConsumes it; an exit is a graph the stage gmeow:attachesGraph, the gmeow:sinkCapability, or a committed artifact or verdict the receipt records with gmeow:receiptHoldsExit. The focus is the receipt, so a finding names the receipt of the dead product."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:receiptHoldsExit ;
+    gmeow:enforcesFailureClass gmeow:DeadStageProduct ;
+    logic:message "The product of a stage of gmeow:pipeline-build is dead: no receipt of the run reads it, no stage consumes it, and it attaches no graph, holds no sink capability, no committed artifact and no verdict. Read it, give it an exit, or remove the stage." ;
+    logic:integrity
+        [
+            a logic:Formula ;
+            logic:quantifiedVariable
+                [ logic:termIndex 0 ; logic:termVariable "receipt" ] ,
+                [ logic:termIndex 1 ; logic:termVariable "stage" ] ;
+            logic:forall
+                [
+                    a logic:Formula ;
+                    logic:antecedent
+                        [
+                            a logic:Formula ;
+                            logic:and
+                                [
+                                    a logic:Formula ;
+                                    logic:relation gmeow:receiptOfStage ;
+                                    logic:argument
+                                        [ logic:termIndex 0 ; logic:termVariable "receipt" ] ,
+                                        [ logic:termIndex 1 ; logic:termVariable "stage" ]
+                                ] ,
+                                [
+                                    a logic:Formula ;
+                                    logic:relation gmeow:receiptReadsRecorded ;
+                                    logic:argument
+                                        [ logic:termIndex 0 ; logic:termVariable "receipt" ] ,
+                                        [ logic:termIndex 1 ; logic:termLiteral "true" ; logic:termLiteralDatatype xsd:boolean ]
+                                ] ,
+                                [
+                                    a logic:Formula ;
+                                    logic:relation gmeow:hasStage ;
+                                    logic:argument
+                                        [ logic:termIndex 0 ; logic:termIri gmeow:pipeline-build ] ,
+                                        [ logic:termIndex 1 ; logic:termVariable "stage" ]
+                                ]
+                        ] ;
+                    logic:consequent
+                        [
+                            a logic:Formula ;
+                            logic:or
+                                [
+                                    a logic:Formula ;
+                                    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "reader" ] ;
+                                    logic:exists
+                                        [
+                                            a logic:Formula ;
+                                            logic:relation gmeow:receiptReadsProduct ;
+                                            logic:argument
+                                                [ logic:termIndex 0 ; logic:termVariable "reader" ] ,
+                                                [ logic:termIndex 1 ; logic:termVariable "receipt" ]
+                                        ]
+                                ] ,
+                                [
+                                    a logic:Formula ;
+                                    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "consumer" ] ;
+                                    logic:exists
+                                        [
+                                            a logic:Formula ;
+                                            logic:relation gmeow:dataflowConsumes ;
+                                            logic:argument
+                                                [ logic:termIndex 0 ; logic:termVariable "consumer" ] ,
+                                                [ logic:termIndex 1 ; logic:termVariable "stage" ]
+                                        ]
+                                ] ,
+                                [
+                                    a logic:Formula ;
+                                    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "graph" ] ;
+                                    logic:exists
+                                        [
+                                            a logic:Formula ;
+                                            logic:relation gmeow:attachesGraph ;
+                                            logic:argument
+                                                [ logic:termIndex 0 ; logic:termVariable "stage" ] ,
+                                                [ logic:termIndex 1 ; logic:termVariable "graph" ]
+                                        ]
+                                ] ,
+                                [
+                                    a logic:Formula ;
+                                    logic:relation gmeow:hasCapability ;
+                                    logic:argument
+                                        [ logic:termIndex 0 ; logic:termVariable "stage" ] ,
+                                        [ logic:termIndex 1 ; logic:termIri gmeow:sinkCapability ]
+                                ] ,
+                                [
+                                    a logic:Formula ;
+                                    logic:relation gmeow:receiptHoldsExit ;
+                                    logic:argument
+                                        [ logic:termIndex 0 ; logic:termVariable "receipt" ] ,
+                                        [ logic:termIndex 1 ; logic:termLiteral "true" ; logic:termLiteralDatatype xsd:boolean ]
+                                ]
+                        ]
+                ]
+        ] .
+
 # =========================================================================== #
 # (6) Runtime-DAG admission constraint — the declared law the graph satisfies. #
 #                                                                             #

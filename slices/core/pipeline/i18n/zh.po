@@ -3508,3 +3508,95 @@ msgstr "流水线声明不生成的、已提交的 generated/queries/<profile>.p
 msgctxt "https://blackcatinformatics.ca/gmeow/withholdsGeneratedOutput|http://www.w3.org/2004/02/skos/core#example"
 msgid "gmeow:pipeline-build gmeow:withholdsGeneratedOutput \"generated/queries/sioc.put.rq\" ."
 msgstr "gmeow:pipeline-build gmeow:withholdsGeneratedOutput \"generated/queries/sioc.put.rq\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsProduct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receipt reads product"
+msgstr "回执读取产物"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsProduct|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates the gmeow:StageReceipt of a consuming stage to the gmeow:StageReceipt of a producer stage of the SAME run whose product the consuming stage's body read. Multi-valued. The lanes it read are RDF 1.2 annotations on the triple, spelled with the predicates a gmeow:BuildDataFlow edge declares reads with (gmeow:flowReadsLane, gmeow:flowReadsHandle, gmeow:flowReadsBlobRep, gmeow:flowReadsArtifact); an edge that declares gmeow:laneIdentity only is recorded as read through that lane. A declared edge whose data lanes the stage never read has no such triple, so its absence on a receipt that records its reads is the observation that the edge was never read."
+msgstr "将消费阶段的 gmeow:StageReceipt 关联到同一次运行中某个生产阶段的 gmeow:StageReceipt，该消费阶段的主体读取了后者的产物。多值。所读取的通道以 RDF 1.2 注释的形式附在该三元组上，使用 gmeow:BuildDataFlow 边声明读取时所用的谓词（gmeow:flowReadsLane、gmeow:flowReadsHandle、gmeow:flowReadsBlobRep、gmeow:flowReadsArtifact）；仅声明 gmeow:laneIdentity 的边记录为通过该通道读取。若某条已声明的边，其阶段从未读取任何数据通道，则没有此三元组：在记录了读取的回执上它的缺失，就是该边从未被读取的观察结果。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsProduct|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-1-stage-reason gmeow:receiptReadsProduct gmeow:run-1-stage-compile-logic {| gmeow:flowReadsLane gmeow:laneDataset |} ."
+msgstr "gmeow:run-1-stage-reason gmeow:receiptReadsProduct gmeow:run-1-stage-compile-logic {| gmeow:flowReadsLane gmeow:laneDataset |} ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsRecorded|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receipt reads recorded"
+msgstr "回执已记录读取"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsRecorded|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether the receipt records what its stage read of its producers. True when the stage body ran, or was served from a cache entry written after reads were recorded. False when the receipt carries no recorded reads, which is different from a stage that read nothing: no law grades the reads of a receipt for which this is false. Exactly one per receipt."
+msgstr "回执是否记录了其阶段对生产者所读取的内容。当阶段主体已运行，或由读取记录之后写入的缓存条目提供时为真。回执不含已记录的读取时为假，这不同于一个什么都没读的阶段：对于此值为假的回执，没有任何法则对其读取作出评判。每个回执恰有一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsRecorded|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-1-stage-reason gmeow:receiptReadsRecorded true ."
+msgstr "gmeow:run-1-stage-reason gmeow:receiptReadsRecorded true ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptHoldsExit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receipt holds exit"
+msgstr "回执持有出口"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptHoldsExit|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether the stage's product leaves the pipeline by a route the pipeline description does not state: it holds a committed byte artifact, or its stage is a validation gate whose verdict is its output. The exits the description does state are a named graph the stage attaches (gmeow:attachesGraph) and the sink capability (gmeow:sinkCapability). Stated only on a receipt for which gmeow:receiptReadsRecorded is true."
+msgstr "阶段的产物是否经由流水线描述未陈述的途径离开流水线：它持有已提交的字节制品，或其阶段是以裁决为输出的验证关卡。描述所陈述的出口是阶段附加的命名图（gmeow:attachesGraph）和汇点能力（gmeow:sinkCapability）。仅在 gmeow:receiptReadsRecorded 为真的回执上陈述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptHoldsExit|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-1-stage-export-glossary gmeow:receiptHoldsExit true ."
+msgstr "gmeow:run-1-stage-export-glossary gmeow:receiptHoldsExit true ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runReceiptRoot|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "run receipt root"
+msgstr "运行回执根"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runReceiptRoot|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The content root over the run's stage receipts in topological order: the identity of the run, from which the run individual is minted. A reader proves a recorded run current by comparing it with the receipt root the synchronization manifest of the same run records. A stable identifier string, not localizable prose; exactly one per run."
+msgstr "按拓扑顺序覆盖该次运行各阶段回执的内容根：运行的身份，运行个体由此铸造。读取方将其与同一次运行的同步清单所记录的回执根相比较，以证明所记录的运行是当前的。稳定的标识符字符串，而非可本地化的散文；每次运行恰有一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runReceiptRoot|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-1 gmeow:runReceiptRoot \"9f2c…\" ."
+msgstr "gmeow:run-1 gmeow:runReceiptRoot \"9f2c…\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runCombinedDigest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "run combined digest"
+msgstr "运行组合摘要"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runCombinedDigest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The order-independent digest folding every stage product of the run: the determinism witness of what the run produced, stamped beside gmeow:runReceiptRoot. A stable identifier string, not localizable prose; exactly one per run."
+msgstr "汇总该次运行每个阶段产物的、与顺序无关的摘要：该次运行所产出内容的确定性见证，与 gmeow:runReceiptRoot 一并标注。稳定的标识符字符串，而非可本地化的散文；每次运行恰有一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runCombinedDigest|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-1 gmeow:runCombinedDigest \"41ab…\" ."
+msgstr "gmeow:run-1 gmeow:runCombinedDigest \"41ab…\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnreadDataflowEdge|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unread dataflow edge"
+msgstr "未读数据流边"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnreadDataflowEdge|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure of a recorded run in which a dataflow edge of the build pipeline names a producer whose product the consuming stage's body never read. The edge orders two stages and folds a product into a cache key for nothing."
+msgstr "已记录运行的失败：构建流水线的某条数据流边指名了一个生产者，而消费阶段的主体从未读取其产物。该边徒然排定两个阶段的次序，并把一个产物折入缓存键。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeadStageProduct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dead stage product"
+msgstr "死阶段产物"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeadStageProduct|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure of a recorded run in which a stage of the build pipeline built a product that no stage reads and that leaves the pipeline by no exit: no declared consumer, no attached graph, no sink capability, no committed artifact and no verdict."
+msgstr "已记录运行的失败：构建流水线的某个阶段构建了一个无人读取、且不经任何出口离开流水线的产物：没有已声明的消费者、没有附加的图、没有汇点能力、没有已提交的制品，也没有裁决。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnreadDataflowEdgeConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unread dataflow edge constraint"
+msgstr "未读数据流边约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnreadDataflowEdgeConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity law over a recorded run: for every dataflow edge of gmeow:pipeline-build from a producer to a consumer, when a run holds a receipt of the consumer that records its reads, the run holds a receipt of the producer that the consumer's receipt reads. The focus is the edge, so a finding names the unread edge."
+msgstr "针对已记录运行的封闭世界完整性法则：对于 gmeow:pipeline-build 中从生产者到消费者的每条数据流边，当某次运行持有记录了其读取的消费者回执时，该运行须持有该消费者回执所读取的生产者回执。焦点是该边，因此发现项会指名未被读取的边。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeadStageProductConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dead stage product constraint"
+msgstr "死阶段产物约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeadStageProductConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity law over a recorded run: the receipt of a stage of gmeow:pipeline-build that records its reads must have a reader or an exit. A reader is a receipt of the run that reads it or a stage that gmeow:dataflowConsumes it; an exit is a graph the stage gmeow:attachesGraph, the gmeow:sinkCapability, or a committed artifact or verdict the receipt records with gmeow:receiptHoldsExit. The focus is the receipt, so a finding names the receipt of the dead product."
+msgstr "针对已记录运行的封闭世界完整性法则：gmeow:pipeline-build 中记录了其读取的阶段回执必须有读取方或出口。读取方是该运行中读取它的回执，或通过 gmeow:dataflowConsumes 消费它的阶段；出口是阶段通过 gmeow:attachesGraph 附加的图、gmeow:sinkCapability，或回执通过 gmeow:receiptHoldsExit 记录的已提交制品或裁决。焦点是回执，因此发现项会指名死产物的回执。"

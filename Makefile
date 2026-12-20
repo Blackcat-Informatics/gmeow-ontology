@@ -374,6 +374,10 @@ producer-verify: ## Authenticate the staged producer against the current build r
 pipeline-scope-check: ## Compare the authored pipeline scope query with both executable build profiles without running stage bodies.
 	$(GMEOW_DEV) pipeline-scope-check
 
+.PHONY: pipeline-run-grade
+pipeline-run-grade: ## Grade the reads the last pipeline run recorded against the pipeline slice's recorded-read constraints; reads the run record and never runs the pipeline.
+	$(GMEOW_DEV) pipeline-run-grade --outputs $(SYNC_OUTPUTS) --profile $(SYNC_PROFILE)
+
 producer-recipe: ## Print the resolved producer recipe digest for exact binary-cache admission.
 	@cargo xtask producer recipe
 
