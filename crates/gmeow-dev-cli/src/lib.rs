@@ -309,6 +309,10 @@ pub struct MediumSweepArgs {
     /// Scheduler width for the measured pipeline run. Defaults to every CPU.
     #[arg(short = 'j', long = "jobs")]
     jobs: Option<usize>,
+    /// How many dictionary-grid cells train and measure at once. Each holds a copy
+    /// of its training corpus, so this bounds the grid's memory.
+    #[arg(long = "grid-width", default_value_t = gmeow_pipeline::medium::sweep::SweepConfig::DEFAULT_GRID_WIDTH)]
+    grid_width: std::num::NonZeroUsize,
 }
 
 /// Arguments for [`Commands::PipelineReads`].
@@ -1378,7 +1382,11 @@ pub fn run() -> i32 {
         Commands::MediumGate(MediumGateArgs { gts, registry }) => {
             dev_validate::medium_gate(&gts, &registry)
         }
-        Commands::MediumSweep(MediumSweepArgs { out, jobs }) => dev_medium_sweep::run(&out, jobs),
+        Commands::MediumSweep(MediumSweepArgs {
+            out,
+            jobs,
+            grid_width,
+        }) => dev_medium_sweep::run(&out, jobs, grid_width),
         Commands::MediumSeed(MediumSeedArgs { out }) => dev_medium_sweep::seed(&out),
         Commands::PipelineReads(PipelineReadsArgs { out, jobs }) => {
             dev_pipeline_reads::run(&out, jobs)
