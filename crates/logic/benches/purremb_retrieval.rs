@@ -14,7 +14,7 @@
 
 #[allow(
     dead_code,
-    reason = "the shared PURREMB fixture support module also exposes builders the timing harness does not use"
+    reason = "Cargo compiles this shared module once per test binary, so a helper is reported dead in each binary that does not call it"
 )]
 #[path = "../tests/purremb_support/mod.rs"]
 mod support;

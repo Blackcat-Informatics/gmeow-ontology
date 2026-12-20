@@ -12,7 +12,10 @@
 //! without the producer fails closed on the first missing receipt; no test may build the
 //! model, site, book, or any other corpus artifact.
 
-#![allow(dead_code)] // not every binary uses every helper
+#![allow(
+    dead_code,
+    reason = "Cargo compiles this shared module once per test binary, so a helper is reported dead in each binary that does not call it"
+)]
 
 use std::path::PathBuf;
 

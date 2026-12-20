@@ -1069,30 +1069,26 @@ macro_rules! impl_diag_kind {
         $(failure_class = $failure_class:literal;)?
     ) => {
         impl $name {
-            /// This kind's registered code string. (Not every caller reads it;
-            /// generated API items carry `allow(dead_code)`.)
-            #[allow(dead_code)]
+            /// This kind's registered code string. `register` reads it to intern the code.
             pub const CODE: &'static str = $code;
 
             /// The ontology failure-class IRI this kind produces, or `None` when
             /// the kind declares no `failure_class` clause. Materialized as a
             /// CONSTANT (not merely a trait method) so a static census can read it
-            /// off the source without instantiating the kind.
-            #[allow(dead_code)]
-            pub const FAILURE_CLASS: ::core::option::Option<&'static str> = {
-                #[allow(unused_mut, unused_assignments)]
-                let mut declared: ::core::option::Option<&'static str> =
-                    ::core::option::Option::None;
-                $( declared = ::core::option::Option::Some($failure_class); )?
-                declared
-            };
+            /// off the source without instantiating the kind. The one-element-or-none
+            /// array selects the declared value by index, so the expansion needs no
+            /// mutable binding.
+            pub const FAILURE_CLASS: ::core::option::Option<&'static str> = [
+                $( ::core::option::Option::Some($failure_class), )?
+                ::core::option::Option::None,
+            ][0];
 
             /// The registered [`Code`](crate::code::Code) handle for this kind,
             /// interned once on first use (idempotent). Call eagerly at startup
             /// to seed the registry before any `intern`.
             pub fn register() -> $crate::code::Code {
                 static CODE: ::std::sync::LazyLock<$crate::code::Code> =
-                    ::std::sync::LazyLock::new(|| $crate::code::register_code($code));
+                    ::std::sync::LazyLock::new(|| $crate::code::register_code(<$name>::CODE));
                 *CODE
             }
         }
