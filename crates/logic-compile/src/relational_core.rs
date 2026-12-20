@@ -791,7 +791,7 @@ pub struct RcViolationRule {
     pub supports: Vec<RcExistentialSupport>,
 }
 
-/// A focus-correlated positive join proving that an existential obligation holds.
+/// A correlated positive join proving that an existential obligation holds.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RcExistentialSupport {
     /// Stable compiler-private predicate, scoped to source law and formula position.
@@ -800,8 +800,10 @@ pub struct RcExistentialSupport {
     pub body: Vec<RcAtom>,
     /// Bound component identity conditions on those joined values.
     pub term_identities: Vec<RcTermIdentityTest>,
-    /// The original law's focus variable, bound by the positive support body.
+    /// The first correlate: a variable of the enclosing law, bound by the support body.
     pub subject: RcTerm,
+    /// The second correlate when there are two; otherwise the source law's IRI.
+    pub object: RcTerm,
 }
 
 /// A required intrinsic predicate over a bound native value or typed constant.
@@ -938,7 +940,7 @@ impl RcViolationGap {
             Self::UnsafeEqualityVariable => "unsafe-equality-variable",
             Self::UnsafeUniversalVariable => "unsafe-universal-variable",
             Self::UnsupportedExistentialCorrelation => {
-                "existential-support-requires-focus-only-correlation"
+                "existential-support-requires-at-most-two-correlates"
             }
             Self::UnsafeExistentialBinder => "existential-support-requires-fresh-binder-names",
         }
@@ -1066,16 +1068,15 @@ fn contains_positive_existential_join(formula: &Formula) -> bool {
     }
 }
 
-/// Admit only positive existential conjunctions correlated through the focus alone.
+/// Admit a positive existential conjunction correlated with the enclosing law through
+/// one or two variables the law binds outside it. One correlate keys the support row by
+/// that variable and the source law; two key it by the ordered pair of variables.
 fn lower_existential_join(
     formula: &Formula,
     constraint: &ConstraintIr,
-    focus: &RcTerm,
     position: [usize; 3],
 ) -> Result<Option<RcExistentialSupport>, RcViolationGap> {
-    if !contains_component_identity(&constraint.integrity)
-        || !matches!(formula, Formula::Exists { .. })
-    {
+    if !matches!(formula, Formula::Exists { .. }) {
         return Ok(None);
     }
     let mut inner = formula;
@@ -1088,14 +1089,20 @@ fn lower_existential_join(
     positive_existential_pattern(formula)?;
     let mut free = BTreeSet::new();
     pattern_free_variables(formula, &BTreeSet::new(), &mut free)?;
-    let RcTerm::Var(focus_name) = focus else {
-        return Err(RcViolationGap::UnsafeFocusVariable);
+    let correlates: Vec<RcTerm> = free
+        .iter()
+        .map(|name| RcTerm::Var(format!("?{name}")))
+        .collect();
+    let (subject, object) = match correlates.as_slice() {
+        [only] => (only.clone(), RcTerm::Iri(constraint.iri.clone())),
+        [first, second] => (first.clone(), second.clone()),
+        _ => return Err(RcViolationGap::UnsupportedExistentialCorrelation),
     };
-    if free != BTreeSet::from([focus_name.trim_start_matches('?').to_owned()]) {
-        return Err(RcViolationGap::UnsupportedExistentialCorrelation);
-    }
     let (mut body, term_identities) = GuardLowering::new(&constraint.integrity).lower(formula)?;
-    if !positive_binding(&body, focus) {
+    if correlates
+        .iter()
+        .any(|correlate| !positive_binding(&body, correlate))
+    {
         return Err(RcViolationGap::UnsafeFocusVariable);
     }
     for test in &term_identities {
@@ -1119,7 +1126,8 @@ fn lower_existential_join(
         predicate: format!("{CONSTRAINT_SUPPORT_NAMESPACE}{}", sha256_hex(&key)),
         body,
         term_identities,
-        subject: focus.clone(),
+        subject,
+        object,
     }))
 }
 
@@ -1195,9 +1203,7 @@ fn lower_violation_bodies(
     let Formula::Implies(antecedent, consequent) = body.as_ref() else {
         return Err(RcViolationGap::NotUniversalImplication);
     };
-    if contains_component_identity(&constraint.integrity)
-        && contains_positive_existential_join(consequent)
-    {
+    if contains_positive_existential_join(consequent) {
         admit_joined_profile_binders(&constraint.integrity, &constraint.integrity)?;
     }
     if let Formula::Atom {
@@ -1265,13 +1271,12 @@ fn lower_violation_bodies(
                 if let Some(support) = lower_existential_join(
                     conjunct,
                     constraint,
-                    &subject,
                     [consequent_index, branch_index, literal_index],
                 )? {
                     body.push(RcAtom {
-                        subject: subject.clone(),
+                        subject: support.subject.clone(),
                         predicate: support.predicate.clone(),
-                        object: RcTerm::Iri(constraint.iri.clone()),
+                        object: support.object.clone(),
                         negated: true,
                     });
                     supports.push(support);
@@ -1326,6 +1331,13 @@ fn lower_violation_bodies(
             });
             if !positive_binding(&body, &subject) {
                 return Err(RcViolationGap::UnsafeFocusVariable);
+            }
+            for support in &supports {
+                for correlate in [&support.subject, &support.object] {
+                    if matches!(correlate, RcTerm::Var(_)) && !positive_binding(&body, correlate) {
+                        return Err(RcViolationGap::UnsupportedExistentialCorrelation);
+                    }
+                }
             }
             for variable in &universals {
                 if !positive_binding(&body, &RcTerm::Var(format!("?{variable}"))) {

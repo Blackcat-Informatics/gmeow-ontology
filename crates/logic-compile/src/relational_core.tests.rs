@@ -1051,3 +1051,53 @@ fn formula_derived_rules_round_trip_through_the_graph() {
         "formula-derived rules round-trip value-identically"
     );
 }
+
+/// A joined existential obligation keys its support row by at most two correlates of the
+/// enclosing law; a third correlate is refused rather than dropped from the key.
+#[test]
+fn an_existential_join_with_three_correlates_is_refused() {
+    let atom = |relation: &str, left: &str, right: &str| {
+        Formula::atom(
+            Term::iri(format!("urn:{relation}")).unwrap(),
+            vec![Term::var(left).unwrap(), Term::var(right).unwrap()],
+        )
+        .unwrap()
+    };
+    let law = |correlates: &[&str]| {
+        let mut vars = vec!["this".to_owned()];
+        vars.extend(correlates.iter().map(|name| (*name).to_owned()));
+        let guard = Formula::And(
+            correlates
+                .iter()
+                .map(|name| atom("bound", "this", name))
+                .collect(),
+        );
+        let witness = Formula::Exists {
+            vars: vec!["witness".into()],
+            body: Box::new(Formula::And(
+                correlates
+                    .iter()
+                    .map(|name| atom("reaches", name, "witness"))
+                    .collect(),
+            )),
+        };
+        integrity_constraint(Formula::Forall {
+            vars,
+            body: Box::new(Formula::Implies(Box::new(guard), Box::new(witness))),
+        })
+    };
+    let (rules, residue) = lower_violation_constraints_to_rc(&law(&["a", "b"]), &BTreeSet::new());
+    assert!(residue.is_empty(), "{residue:?}");
+    let support = &rules[0].supports[0];
+    assert_eq!(
+        (&support.subject, &support.object),
+        (&RcTerm::Var("?a".into()), &RcTerm::Var("?b".into()))
+    );
+    let (rules, residue) =
+        lower_violation_constraints_to_rc(&law(&["a", "b", "c"]), &BTreeSet::new());
+    assert!(rules.is_empty());
+    assert_eq!(
+        residue[0].gap,
+        RcViolationGap::UnsupportedExistentialCorrelation
+    );
+}

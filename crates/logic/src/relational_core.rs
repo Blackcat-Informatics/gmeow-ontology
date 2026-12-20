@@ -428,7 +428,7 @@ pub(crate) fn lower_violation_rules(
                 head: EvalAtom {
                     subject: rc_term_to_eval(&support.subject, false)?,
                     predicate: support.predicate.clone(),
-                    object: EvalTerm::ConstNamed(rc.constraint_iri.clone()),
+                    object: rc_term_to_eval(&support.object, true)?,
                     negated: false,
                 },
                 body: support

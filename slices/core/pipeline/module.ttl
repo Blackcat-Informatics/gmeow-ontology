@@ -4477,7 +4477,7 @@ gmeow:UnreadDataflowEdgeConstraint
     rdfs:label "Unread dataflow edge constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     gmeow:graphBoxRole gmeow:boxTBox ;
-    skos:definition "A closed-world integrity law over a recorded run: for every dataflow edge of gmeow:pipeline-build from a producer to a consumer, when a run holds a receipt of the consumer that records its reads, the run holds a receipt of the producer that the consumer's receipt reads. The focus is the edge, so a finding names the unread edge."@x-gmeow-english ;
+    skos:definition "A closed-world integrity law over a recorded run: for every dataflow edge of gmeow:pipeline-build from a producer to a consumer, when a run holds a receipt of the consumer that records its reads, that receipt reads a receipt of the producer. A producer that has no receipt in the run leaves the edge unread. The focus is the edge, so a finding names the unread edge."@x-gmeow-english ;
     logic:severity "Violation" ;
     logic:formalizes gmeow:receiptReadsProduct ;
     gmeow:enforcesFailureClass gmeow:UnreadDataflowEdge ;
@@ -4490,8 +4490,7 @@ gmeow:UnreadDataflowEdgeConstraint
                 [ logic:termIndex 1 ; logic:termVariable "from" ] ,
                 [ logic:termIndex 2 ; logic:termVariable "to" ] ,
                 [ logic:termIndex 3 ; logic:termVariable "consumerReceipt" ] ,
-                [ logic:termIndex 4 ; logic:termVariable "run" ] ,
-                [ logic:termIndex 5 ; logic:termVariable "producerReceipt" ] ;
+                [ logic:termIndex 4 ; logic:termVariable "run" ] ;
             logic:forall
                 [
                     a logic:Formula ;
@@ -4540,29 +4539,32 @@ gmeow:UnreadDataflowEdgeConstraint
                                     logic:argument
                                         [ logic:termIndex 0 ; logic:termVariable "run" ] ,
                                         [ logic:termIndex 1 ; logic:termVariable "consumerReceipt" ]
-                                ] ,
-                                [
-                                    a logic:Formula ;
-                                    logic:relation gmeow:hasStageReceipt ;
-                                    logic:argument
-                                        [ logic:termIndex 0 ; logic:termVariable "run" ] ,
-                                        [ logic:termIndex 1 ; logic:termVariable "producerReceipt" ]
-                                ] ,
-                                [
-                                    a logic:Formula ;
-                                    logic:relation gmeow:receiptOfStage ;
-                                    logic:argument
-                                        [ logic:termIndex 0 ; logic:termVariable "producerReceipt" ] ,
-                                        [ logic:termIndex 1 ; logic:termVariable "from" ]
                                 ]
                         ] ;
                     logic:consequent
                         [
                             a logic:Formula ;
-                            logic:relation gmeow:receiptReadsProduct ;
-                            logic:argument
-                                [ logic:termIndex 0 ; logic:termVariable "consumerReceipt" ] ,
-                                [ logic:termIndex 1 ; logic:termVariable "producerReceipt" ]
+                            logic:quantifiedVariable
+                                [ logic:termIndex 0 ; logic:termVariable "producerReceipt" ] ;
+                            logic:exists
+                                [
+                                    a logic:Formula ;
+                                    logic:and
+                                        [
+                                            a logic:Formula ;
+                                            logic:relation gmeow:receiptReadsProduct ;
+                                            logic:argument
+                                                [ logic:termIndex 0 ; logic:termVariable "consumerReceipt" ] ,
+                                                [ logic:termIndex 1 ; logic:termVariable "producerReceipt" ]
+                                        ] ,
+                                        [
+                                            a logic:Formula ;
+                                            logic:relation gmeow:receiptOfStage ;
+                                            logic:argument
+                                                [ logic:termIndex 0 ; logic:termVariable "producerReceipt" ] ,
+                                                [ logic:termIndex 1 ; logic:termVariable "from" ]
+                                        ]
+                                ]
                         ]
                 ]
         ] .

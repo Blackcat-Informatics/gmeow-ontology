@@ -3590,8 +3590,8 @@ msgid "Unread dataflow edge constraint"
 msgstr "未读数据流边约束"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/UnreadDataflowEdgeConstraint|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A closed-world integrity law over a recorded run: for every dataflow edge of gmeow:pipeline-build from a producer to a consumer, when a run holds a receipt of the consumer that records its reads, the run holds a receipt of the producer that the consumer's receipt reads. The focus is the edge, so a finding names the unread edge."
-msgstr "针对已记录运行的封闭世界完整性法则：对于 gmeow:pipeline-build 中从生产者到消费者的每条数据流边，当某次运行持有记录了其读取的消费者回执时，该运行须持有该消费者回执所读取的生产者回执。焦点是该边，因此发现项会指名未被读取的边。"
+msgid "A closed-world integrity law over a recorded run: for every dataflow edge of gmeow:pipeline-build from a producer to a consumer, when a run holds a receipt of the consumer that records its reads, that receipt reads a receipt of the producer. A producer that has no receipt in the run leaves the edge unread. The focus is the edge, so a finding names the unread edge."
+msgstr "针对已记录运行的封闭世界完整性法则：对于 gmeow:pipeline-build 中从生产者到消费者的每条数据流边，当某次运行持有记录了其读取的消费者回执时，该回执须读取生产者的某个回执。生产者在该运行中没有回执时，该边即为未读。焦点是该边，因此发现项会指名未被读取的边。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/DeadStageProductConstraint|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Dead stage product constraint"
