@@ -33,7 +33,7 @@ use purrdf::{DatasetView, GraphMatch, RdfDataset, TermRef};
 use regex::Regex;
 
 use crate::counting;
-use crate::graph::{self, all_iris, all_lits, g, id, instances_of, one_lit};
+use crate::graph::{self, all_iris, all_lits, g, instances_of, one_lit};
 use crate::score::{
     AdvisoryProvenance, AxisScore, FileText, ScoreContext, ScoringEnv, advisory, advisory_about,
 };
@@ -99,7 +99,7 @@ const LOGIC_SLICE_IRI: &str = "https://blackcatinformatics.ca/gmeow/slices/logic
 /// no stereotype is a bare domain term — the anti-pattern grounding measures.
 fn grounding_axis(ctx: &ScoreContext) -> AxisScore {
     let ds = ctx.graph;
-    let Some(type_p) = id(ds, graph::RDF_TYPE) else {
+    let Some(type_p) = ds.term_id_by_iri(graph::RDF_TYPE) else {
         return AxisScore::clean(0.0);
     };
     // A class is typed in the canonical `logic:Class`; its generated OWL view uses
@@ -107,14 +107,15 @@ fn grounding_axis(ctx: &ScoreContext) -> AxisScore {
     // (which would silently score a vacuous 1.0).
     let class_markers: Vec<purrdf::TermId> = [gmeow_ns::LOGIC_CLASS, gmeow_ns::OWL_CLASS]
         .into_iter()
-        .filter_map(|c| id(ds, c))
+        .filter_map(|c| ds.term_id_by_iri(c))
         .collect();
 
     let classes: Vec<&String> = ctx
         .terms
         .iter()
         .filter(|iri| {
-            id(ds, iri).is_some_and(|s| class_markers.iter().any(|&c| graph::has(ds, s, type_p, c)))
+            ds.term_id_by_iri(iri)
+                .is_some_and(|s| class_markers.iter().any(|&c| graph::has(ds, s, type_p, c)))
         })
         .collect();
     if classes.is_empty() {
@@ -124,7 +125,7 @@ fn grounding_axis(ctx: &ScoreContext) -> AxisScore {
     let mut grounded = 0usize;
     let mut findings = Vec::new();
     for class in &classes {
-        let sid = id(ds, class).unwrap();
+        let sid = ds.term_id_by_iri(class).unwrap();
         let is_logic_foundation = ctx.slice_iri == LOGIC_SLICE_IRI && class.starts_with(LOGIC_NS);
         let has_stereotype = is_logic_foundation
             || ds
@@ -141,7 +142,10 @@ fn grounding_axis(ctx: &ScoreContext) -> AxisScore {
             ));
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio grounded as f64 / classes.len() as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = grounded as f64 / classes.len() as f64;
     AxisScore { score, findings }
 }
@@ -183,10 +187,12 @@ const COAT_INDIVIDUAL: &[(&str, &str)] = &[
 
 fn is_tbox_term(ctx: &ScoreContext, iri: &str) -> bool {
     let ds = ctx.graph;
-    let Some(type_p) = id(ds, graph::RDF_TYPE) else {
+    let Some(type_p) = ds.term_id_by_iri(graph::RDF_TYPE) else {
         return false;
     };
-    let Some(sid) = id(ds, iri) else { return false };
+    let Some(sid) = ds.term_id_by_iri(iri) else {
+        return false;
+    };
     ds.quads_for_pattern(Some(sid), Some(type_p), None, GraphMatch::Any)
         .any(|q| match ds.resolve(q.o) {
             TermRef::Iri(t) => {
@@ -239,7 +245,9 @@ fn information_axis(ctx: &ScoreContext) -> AxisScore {
     let mut findings = Vec::new();
 
     for iri in &ctx.terms {
-        let Some(sid) = id(ds, iri) else { continue };
+        let Some(sid) = ds.term_id_by_iri(iri) else {
+            continue;
+        };
         let tbox = is_tbox_term(ctx, iri);
         let mut required: Vec<(&str, String)> = if tbox {
             let mut v: Vec<(&str, String)> = COAT_TBOX
@@ -265,8 +273,9 @@ fn information_axis(ctx: &ScoreContext) -> AxisScore {
         let mut missing = Vec::new();
         for (label, pred_iri) in &required {
             total_expected += 1;
-            let present =
-                id(ds, pred_iri).is_some_and(|p| coat_field_is_substantive(ds, sid, label, p));
+            let present = ds
+                .term_id_by_iri(pred_iri)
+                .is_some_and(|p| coat_field_is_substantive(ds, sid, label, p));
             if present {
                 total_present += 1;
             } else {
@@ -283,7 +292,10 @@ fn information_axis(ctx: &ScoreContext) -> AxisScore {
             ));
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio total_present as f64 / total_expected as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = if total_expected == 0 {
         0.0
     } else {
@@ -308,15 +320,17 @@ use gmeow_docs_model::prose::{is_worked_triple, states_boundary, word_at_boundar
 /// Average prose-quality across the slice's terms with a definition.
 fn prose_axis(ctx: &ScoreContext) -> AxisScore {
     let ds = ctx.graph;
-    let def_p = id(ds, "http://www.w3.org/2004/02/skos/core#definition");
-    let ex_p = id(ds, "http://www.w3.org/2004/02/skos/core#example");
+    let def_p = ds.term_id_by_iri("http://www.w3.org/2004/02/skos/core#definition");
+    let ex_p = ds.term_id_by_iri("http://www.w3.org/2004/02/skos/core#example");
 
     let mut checks = 0usize;
     let mut passed = 0usize;
     let mut findings = Vec::new();
 
     for iri in &ctx.terms {
-        let Some(sid) = id(ds, iri) else { continue };
+        let Some(sid) = ds.term_id_by_iri(iri) else {
+            continue;
+        };
         // Boundary-stating definitions and worked examples are a TBox-term bar
         // (SLICE_GUIDE §6.2/§6.6); A-Box value-vocabulary individuals (tiers,
         // dimensions, thresholds) carry their lighter coat, not the boundary rule.
@@ -348,7 +362,10 @@ fn prose_axis(ctx: &ScoreContext) -> AxisScore {
             }
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio passed as f64 / checks as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = if checks == 0 {
         0.0
     } else {
@@ -373,11 +390,11 @@ static TEST_ARTIFACT: LazyLock<Regex> = LazyLock::new(|| {
 fn rationale_predicates(ctx: &ScoreContext) -> Vec<purrdf::TermId> {
     ["saRationale", "cqRationale"]
         .iter()
-        .filter_map(|local| id(ctx.graph, &g(local)))
-        .chain(id(
-            ctx.graph,
-            "http://www.w3.org/2000/01/rdf-schema#comment",
-        ))
+        .filter_map(|local| ctx.graph.term_id_by_iri(&g(local)))
+        .chain(
+            ctx.graph
+                .term_id_by_iri("http://www.w3.org/2000/01/rdf-schema#comment"),
+        )
         .collect()
 }
 
@@ -410,7 +427,10 @@ fn provenance_honesty(ctx: &ScoreContext) -> AxisScore {
             }
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio clean as f64 / total as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = if total == 0 {
         1.0
     } else {
@@ -448,7 +468,9 @@ fn external_alignment_surface(ctx: &ScoreContext) -> std::collections::BTreeSet<
     let terms: std::collections::BTreeSet<&str> = ctx.terms.iter().map(String::as_str).collect();
     let mut external = std::collections::BTreeSet::new();
     for iri in &ctx.terms {
-        let Some(sid) = id(ds, iri) else { continue };
+        let Some(sid) = ds.term_id_by_iri(iri) else {
+            continue;
+        };
         for q in ds.quads_for_pattern(Some(sid), None, None, GraphMatch::Any) {
             for t in [ds.resolve(q.p), ds.resolve(q.o)] {
                 if let TermRef::Iri(t_iri) = t
@@ -511,11 +533,13 @@ fn correspondence_surface(ctx: &ScoreContext) -> Option<std::sync::Arc<RdfDatase
 /// bindings the mappings stage promotes to a discharged `logic:SectionLaw` (the numerator
 /// condition `discharged_section_cells_from_triples` credits, read at the authoring surface).
 fn binding_is_mnemomorphic(ds: &RdfDataset, binding: purrdf::TermId) -> bool {
-    let relation_eq = id(ds, &g("relation"))
+    let relation_eq = ds
+        .term_id_by_iri(&g("relation"))
         .into_iter()
         .flat_map(|p| graph::all_lits(ds, binding, p))
         .any(|l| l == "=");
-    let mnemomorphic = id(ds, &g("mnemomorphic"))
+    let mnemomorphic = ds
+        .term_id_by_iri(&g("mnemomorphic"))
         .into_iter()
         .flat_map(|p| graph::all_lits(ds, binding, p))
         .any(|l| l == "true");
@@ -527,7 +551,7 @@ fn binding_is_mnemomorphic(ds: &RdfDataset, binding: purrdf::TermId) -> bool {
 /// discharged `logic:SectionLaw`. Lossy `<=` projection cells are NOT identity-strength and
 /// never enter the population. Sorted (cell IRI order).
 fn mnemomorphic_projection_cells(ds: &RdfDataset) -> BTreeSet<String> {
-    let has_binding = id(ds, &g("hasBinding"));
+    let has_binding = ds.term_id_by_iri(&g("hasBinding"));
     let marked_grounding: BTreeSet<String> =
         instances_of(ds, &format!("{LOGIC_NS}GroundingCorrespondence"))
             .into_iter()
@@ -540,7 +564,9 @@ fn mnemomorphic_projection_cells(ds: &RdfDataset) -> BTreeSet<String> {
         if marked_grounding.contains(&cell) && !valid_grounding.contains(&cell) {
             continue;
         }
-        let Some(sid) = id(ds, &cell) else { continue };
+        let Some(sid) = ds.term_id_by_iri(&cell) else {
+            continue;
+        };
         let routed = has_binding.is_some_and(|hb| {
             ds.quads_for_pattern(Some(sid), Some(hb), None, GraphMatch::Any)
                 .any(|q| binding_is_mnemomorphic(ds, q.o))
@@ -724,7 +750,10 @@ fn linkage_axis(ctx: &ScoreContext) -> AxisScore {
         .into_values()
         .map(|detail| advisory("slice-quality.linkage.uncalculated-correspondence", detail))
         .collect();
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio calculus.len() as f64 / denom as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = calculus.len() as f64 / denom as f64;
     AxisScore { score, findings }
 }
@@ -773,11 +802,15 @@ fn projection_axis(ctx: &ScoreContext) -> AxisScore {
     // `logic:disjointWith`); recognize both those and their `owl:` views so a
     // re-authored constraint-bearing slice still earns its projectable-source bar.
     let restriction_typed = |marker: &str| {
-        id(ds, marker).is_some_and(|c| {
-            id(ds, graph::RDF_TYPE).is_some_and(|t| graph::has_any_object(ds, t, c))
+        ds.term_id_by_iri(marker).is_some_and(|c| {
+            ds.term_id_by_iri(graph::RDF_TYPE)
+                .is_some_and(|t| graph::has_any_object(ds, t, c))
         })
     };
-    let disjoint_used = |pred: &str| id(ds, pred).is_some_and(|p| graph::predicate_used(ds, p));
+    let disjoint_used = |pred: &str| {
+        ds.term_id_by_iri(pred)
+            .is_some_and(|p| graph::predicate_used(ds, p))
+    };
     let has_constraints = restriction_typed(gmeow_ns::LOGIC_RESTRICTION)
         || restriction_typed(gmeow_ns::OWL_RESTRICTION)
         || disjoint_used("https://blackcatinformatics.ca/logic/disjointWith")
@@ -801,7 +834,10 @@ fn projection_axis(ctx: &ScoreContext) -> AxisScore {
             ));
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio present as f64 / expected as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = if expected == 0 {
         1.0
     } else {
@@ -865,7 +901,10 @@ fn shape_migration_axis(ctx: &ScoreContext) -> AxisScore {
             ));
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio grounded as f64 / constructs.len() as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = grounded as f64 / constructs.len() as f64;
     AxisScore { score, findings }
 }
@@ -993,12 +1032,13 @@ const TESTING_EXCLUDED_CARRIER_TYPE: &str =
 fn is_testing_excluded_carrier(ctx: &ScoreContext, iri: &str) -> bool {
     let ds = ctx.graph;
     let (Some(type_p), Some(carrier_id)) = (
-        id(ds, graph::RDF_TYPE),
-        id(ds, TESTING_EXCLUDED_CARRIER_TYPE),
+        ds.term_id_by_iri(graph::RDF_TYPE),
+        ds.term_id_by_iri(TESTING_EXCLUDED_CARRIER_TYPE),
     ) else {
         return false;
     };
-    id(ds, iri).is_some_and(|sid| graph::has(ds, sid, type_p, carrier_id))
+    ds.term_id_by_iri(iri)
+        .is_some_and(|sid| graph::has(ds, sid, type_p, carrier_id))
 }
 
 /// Testing: fraction of the slice's terms named by at least one test cell / query.
@@ -1045,7 +1085,10 @@ fn testing_axis(ctx: &ScoreContext) -> AxisScore {
             ));
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio reached as f64 / scoreable.len() as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = reached as f64 / scoreable.len() as f64;
     AxisScore { score, findings }
 }
@@ -1086,7 +1129,10 @@ fn documentation_axis(ctx: &ScoreContext) -> AxisScore {
             "the slice ships no docs.md.".to_owned(),
         )),
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio passed as f64 / checks as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = if checks == 0 {
         0.0
     } else {
@@ -1150,9 +1196,13 @@ fn translation_axis(ctx: &ScoreContext) -> AxisScore {
     let mut literals: Vec<(String, String)> = Vec::new();
     let mut notation_excluded: Vec<(String, String)> = Vec::new();
     for iri in &ctx.terms {
-        let Some(sid) = id(ds, iri) else { continue };
+        let Some(sid) = ds.term_id_by_iri(iri) else {
+            continue;
+        };
         for pred in LOCALIZABLE_PREDICATES {
-            let Some(p) = id(ds, pred) else { continue };
+            let Some(p) = ds.term_id_by_iri(pred) else {
+                continue;
+            };
             let values = graph::all_lits(ds, sid, p);
             if values.is_empty() {
                 continue;
@@ -1250,7 +1300,7 @@ fn translation_axis(ctx: &ScoreContext) -> AxisScore {
                         "slice-quality.translation.read-error",
                         format!("{tag} catalog i18n/{stem}.po failed to read: {e}"),
                     )
-                    .with_position(catalog_position.clone()),
+                    .with_position(catalog_position),
                 );
                 lang_cov.push(0.0);
                 continue;
@@ -1298,7 +1348,7 @@ fn translation_axis(ctx: &ScoreContext) -> AxisScore {
                                 "slice-quality.translation.parse-error",
                                 format!("{tag} catalog i18n/{stem}.po failed to parse: {e}"),
                             )
-                            .with_position(catalog_position.clone()),
+                            .with_position(catalog_position),
                         );
                         lang_cov.push(0.0);
                         continue;
@@ -1312,7 +1362,7 @@ fn translation_axis(ctx: &ScoreContext) -> AxisScore {
                                 "slice-quality.translation.parse-error",
                                 format!("{tag} catalog i18n/{stem}.po failed to parse: {e}"),
                             )
-                            .with_position(catalog_position.clone()),
+                            .with_position(catalog_position),
                         );
                         lang_cov.push(0.0);
                         continue;
@@ -1368,7 +1418,10 @@ fn translation_axis(ctx: &ScoreContext) -> AxisScore {
             .iter()
             .filter(|pair| covered.contains(*pair))
             .count();
-        #[allow(clippy::cast_precision_loss)]
+        #[expect(
+            clippy::cast_precision_loss,
+            reason = "the ratio hits as f64 / expected as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+        )]
         let cov = hits as f64 / expected as f64;
         if cov < 1.0 {
             let seeded_note = if seeded > 0 {
@@ -1436,13 +1489,16 @@ fn translation_axis(ctx: &ScoreContext) -> AxisScore {
                             uncovered.len() - UNCOVERED_LITERAL_CAP
                         ),
                     )
-                    .with_position(catalog_position.clone()),
+                    .with_position(catalog_position),
                 );
             }
         }
         lang_cov.push(cov);
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio lang_cov.iter().sum::<f64>() / lang_cov.len() as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = lang_cov.iter().sum::<f64>() / lang_cov.len() as f64;
     AxisScore { score, findings }
 }
@@ -1460,15 +1516,9 @@ const REASONER_DRIVEN_DISCHARGE: &str = "reasonerDrivenDischarge";
 /// reasoning-runtime) rather than discharged by a structural/SHACL well-formedness
 /// proxy.
 ///
-/// The signal is read from the honest `gmeow:counterExampleDischarge` marker each
-/// scenario carries (authored in `examples/flagship-acceptance.ttl`):
-/// `gmeow:reasonerDrivenDischarge` counts toward the numerator;
-/// `gmeow:structuralDischarge` — and any scenario with no marker — does not. The
-/// measure is an intrinsically bounded fraction (`1.0` = definitionally maximal:
-/// every flagship counter-example reasoner-driven), so there is nothing to
-/// calibrate; the structural proxy is the floor and the reasoner-driven
-/// counter-example is the depth target (see `LOGIC-CONFORMANCE.md`, Tests as
-/// ontology data; Principle 17/18).
+/// A reasoner marker requests a bounded execution over the exact submitted
+/// counterexample. A missing operand, failed operation or wrong failure class
+/// earns no credit.
 ///
 /// Only the slice's OWN acceptance manifest is measured: `gmeow:`-namespaced
 /// `gmeow:FlagshipScenario` individuals (the manifest lives under
@@ -1477,8 +1527,8 @@ const REASONER_DRIVEN_DISCHARGE: &str = "reasonerDrivenDischarge";
 /// so they are excluded. A slice with no flagship scenarios scores vacuously `1.0`.
 fn flagship_counterexample_depth_axis(ctx: &ScoreContext) -> AxisScore {
     let ds = ctx.graph;
-    let discharge_p = id(ds, &g(COUNTEREXAMPLE_DISCHARGE));
-    let reasoner_driven = id(ds, &g(REASONER_DRIVEN_DISCHARGE));
+    let discharge_p = ds.term_id_by_iri(&g(COUNTEREXAMPLE_DISCHARGE));
+    let reasoner_driven = ds.term_id_by_iri(&g(REASONER_DRIVEN_DISCHARGE));
 
     let scenarios: Vec<String> = instances_of(ds, &g("FlagshipScenario"))
         .into_iter()
@@ -1493,7 +1543,7 @@ fn flagship_counterexample_depth_axis(ctx: &ScoreContext) -> AxisScore {
     let mut reasoner_backed = 0usize;
     let mut findings = Vec::new();
     for scenario in &scenarios {
-        let Some(sid) = id(ds, scenario) else {
+        let Some(sid) = ds.term_id_by_iri(scenario) else {
             continue;
         };
         let is_reasoner_driven = matches!(
@@ -1501,17 +1551,48 @@ fn flagship_counterexample_depth_axis(ctx: &ScoreContext) -> AxisScore {
             (Some(p), Some(rd)) if graph::has(ds, sid, p, rd)
         );
         if is_reasoner_driven {
-            reasoner_backed += 1;
+            let observe = || {
+                let literal = |name: &str| {
+                    let values = ds
+                        .term_id_by_iri(&g(name))
+                        .map(|p| all_lits(ds, sid, p))
+                        .unwrap_or_default();
+                    match values.as_slice() {
+                        [value] => Ok(value.clone()),
+                        _ => Err(format!("expected one {name}")),
+                    }
+                };
+                let producer = literal("demonstratedByProducer")?;
+                let path = literal("guardedByCounterExample")?;
+                let failures = ds
+                    .term_id_by_iri(&g("enforcesFailureClass"))
+                    .map(|p| all_iris(ds, sid, p))
+                    .unwrap_or_default();
+                let [failure] = failures.as_slice() else {
+                    return Err("expected one failure class".to_owned());
+                };
+                let source = ctx.bytes(&path).ok_or_else(|| format!("missing {path}"))?;
+                gmeow_logic::flagship::discharge(scenario, &producer, failure, source)
+                    .map_err(|err| err.to_string())
+            };
+            match observe() {
+                Ok(_) => reasoner_backed += 1,
+                Err(reason) => findings.push(advisory(
+                    "slice-quality.flagship.counterexample-unverified",
+                    format!("Native counterexample for {scenario} lacks matching execution evidence. {reason}"),
+                )),
+            }
         } else {
             findings.push(advisory(
                 "slice-quality.flagship.counterexample-structural-only",
-                format!(
-                    "flagship scenario {scenario} discharges its guarding counter-example with a structural/SHACL well-formedness proxy, not a reasoner-driven counter-example — raise it so the native solver observes the missing entailment at reasoning-runtime, marking it gmeow:reasonerDrivenDischarge (LOGIC-CONFORMANCE.md, Tests as ontology data; Principle 17/18)."
-                ),
+                format!("The counterexample for {scenario} has structural evidence only."),
             ));
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio reasoner_backed as f64 / scenarios.len() as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = reasoner_backed as f64 / scenarios.len() as f64;
     AxisScore { score, findings }
 }
@@ -1719,7 +1800,7 @@ fn gmn_glyph_optimality_axis(ctx: &ScoreContext) -> AxisScore {
         ScoringEnv::Bundle(_) | ScoringEnv::External => ctx.graph,
     };
     let candidates = instances_of(ds, &g("GmnSymbolCandidate"));
-    let target_p = id(ds, &g("gmnCandidateTarget"));
+    let target_p = ds.term_id_by_iri(&g("gmnCandidateTarget"));
 
     // A candidate belongs to the scored slice when its target is one of that slice's
     // owned terms. The candidate records themselves live in the lang-owned gmeow: plane,
@@ -1727,7 +1808,7 @@ fn gmn_glyph_optimality_axis(ctx: &ScoreContext) -> AxisScore {
     let mut relevant = Vec::new();
     let is_lang_authority = ctx.slice_iri == "https://blackcatinformatics.ca/gmeow/slices/lang";
     for candidate in candidates {
-        let Some(cid) = id(ds, &candidate) else {
+        let Some(cid) = ds.term_id_by_iri(&candidate) else {
             continue;
         };
         let targets = target_p.map_or_else(Vec::new, |p| all_iris(ds, cid, p));
@@ -1741,16 +1822,16 @@ fn gmn_glyph_optimality_axis(ctx: &ScoreContext) -> AxisScore {
         }
     }
 
-    let disposition_p = id(ds, &g("gmnSymbolDisposition"));
-    let basis_p = id(ds, &g("gmnDispositionBasis"));
-    let glyph_p = id(ds, &g("gmnCandidateGlyph"));
-    let fallback_p = id(ds, &g("gmnAsciiFallback"));
-    let spoken_p = id(ds, &g("gmnSpokenLabel"));
-    let rationale_p = id(ds, &g("gmnDispositionRationale"));
-    let denotation_p = id(ds, &g("gmnCandidateDenotation"));
-    let cites_p = id(ds, &g("cites"));
-    let den_target_p = id(ds, "https://blackcatinformatics.ca/lang/denotationTarget");
-    let den_grapheme_p = id(ds, &g("gmnDenotationGrapheme"));
+    let disposition_p = ds.term_id_by_iri(&g("gmnSymbolDisposition"));
+    let basis_p = ds.term_id_by_iri(&g("gmnDispositionBasis"));
+    let glyph_p = ds.term_id_by_iri(&g("gmnCandidateGlyph"));
+    let fallback_p = ds.term_id_by_iri(&g("gmnAsciiFallback"));
+    let spoken_p = ds.term_id_by_iri(&g("gmnSpokenLabel"));
+    let rationale_p = ds.term_id_by_iri(&g("gmnDispositionRationale"));
+    let denotation_p = ds.term_id_by_iri(&g("gmnCandidateDenotation"));
+    let cites_p = ds.term_id_by_iri(&g("cites"));
+    let den_target_p = ds.term_id_by_iri("https://blackcatinformatics.ca/lang/denotationTarget");
+    let den_grapheme_p = ds.term_id_by_iri(&g("gmnDenotationGrapheme"));
 
     let adopted = g("gmnDispositionAdoptedGlyph");
     let named = g("gmnDispositionNamedKey");
@@ -1774,8 +1855,8 @@ fn gmn_glyph_optimality_axis(ctx: &ScoreContext) -> AxisScore {
     let intended_executable_targets: BTreeSet<String> = match (
         den_target_p,
         den_grapheme_p,
-        id(ds, "https://blackcatinformatics.ca/lang/hasGrapheme"),
-        id(ds, &g("gmnScript")),
+        ds.term_id_by_iri("https://blackcatinformatics.ca/lang/hasGrapheme"),
+        ds.term_id_by_iri(&g("gmnScript")),
     ) {
         (Some(target_p), Some(grapheme_p), Some(has_grapheme_p), Some(script)) => {
             let repertoire: BTreeSet<_> = ds
@@ -1814,7 +1895,9 @@ fn gmn_glyph_optimality_axis(ctx: &ScoreContext) -> AxisScore {
     }
 
     for (candidate, targets) in &relevant {
-        let cid = id(ds, candidate).expect("candidate came from the same graph");
+        let cid = ds
+            .term_id_by_iri(candidate)
+            .expect("candidate came from the same graph");
         let mut defects = Vec::<String>::new();
         if targets.len() != 1 {
             defects.push(format!(
@@ -1889,7 +1972,7 @@ fn gmn_glyph_optimality_axis(ctx: &ScoreContext) -> AxisScore {
                     "adopted/named sign must point at exactly one denotation, found {}",
                     denotations.len()
                 ));
-            } else if let Some(did) = id(ds, &denotations[0]) {
+            } else if let Some(did) = ds.term_id_by_iri(&denotations[0]) {
                 let den_targets = den_target_p.map_or_else(Vec::new, |p| all_iris(ds, did, p));
                 if den_targets.len() != 1 || den_targets[0] != target {
                     defects.push(
@@ -1992,8 +2075,11 @@ fn gmn_glyph_optimality_axis(ctx: &ScoreContext) -> AxisScore {
         }
     }
 
-    #[allow(clippy::cast_precision_loss)]
     let denominator = relevant.len() + missing_executable_targets.len();
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio complete as f64 / denominator as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = complete as f64 / denominator as f64;
     AxisScore { score, findings }
 }
@@ -2056,11 +2142,14 @@ const LOGIC_MODULE_REL: &str = "slices/grounding/logic/module.ttl";
 /// authored constraint exists to fire a Note against a matching individual.
 fn advisory_constraint_terms(ds: &RdfDataset) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
-    let (Some(sev_p), Some(form_p)) = (id(ds, LOGIC_SEVERITY), id(ds, LOGIC_FORMALIZES)) else {
+    let (Some(sev_p), Some(form_p)) = (
+        ds.term_id_by_iri(LOGIC_SEVERITY),
+        ds.term_id_by_iri(LOGIC_FORMALIZES),
+    ) else {
         return out;
     };
     for c_iri in instances_of(ds, LOGIC_CONSTRAINT) {
-        let Some(c) = id(ds, &c_iri) else {
+        let Some(c) = ds.term_id_by_iri(&c_iri) else {
             continue;
         };
         // Advisory constraints are the Info-severity ones (the soft tier).
@@ -2081,11 +2170,11 @@ fn advisory_constraint_terms(ds: &RdfDataset) -> BTreeSet<String> {
 /// term also carries an `avoidWhen` anti-pattern constraint.
 fn advice_guidance_terms(ds: &RdfDataset) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
-    let Some(form_p) = id(ds, LOGIC_FORMALIZES) else {
+    let Some(form_p) = ds.term_id_by_iri(LOGIC_FORMALIZES) else {
         return out;
     };
     for g_iri in instances_of(ds, LOGIC_ADVICE_GUIDANCE) {
-        let Some(g) = id(ds, &g_iri) else {
+        let Some(g) = ds.term_id_by_iri(&g_iri) else {
             continue;
         };
         for term in graph::all_iris(ds, g, form_p) {
@@ -2124,11 +2213,11 @@ fn slice_advice_prose(ctx: &ScoreContext) -> BTreeMap<(String, String), String> 
     let ds = ctx.graph;
     let mut out = BTreeMap::new();
     for prop in [ADVICE_AVOID_WHEN, ADVICE_USE_WHEN] {
-        let Some(prop_id) = id(ds, prop) else {
+        let Some(prop_id) = ds.term_id_by_iri(prop) else {
             continue;
         };
         for term in &ctx.terms {
-            let Some(term_id) = id(ds, term) else {
+            let Some(term_id) = ds.term_id_by_iri(term) else {
                 continue;
             };
             if let Some(lexical) = source_lang_literal(ds, term_id, prop_id) {
@@ -2238,7 +2327,10 @@ fn advice_coverage_axis(ctx: &ScoreContext) -> AxisScore {
             ));
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio covered as f64 / total as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = covered as f64 / total as f64;
     AxisScore { score, findings }
 }
@@ -2287,15 +2379,15 @@ const LOGIC_PROSE_FIELD_DEFINITION: &str =
 fn deliberate_definition_non_assertions(ds: &RdfDataset) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
     let (Some(flag_p), Some(field_p), Some(life_p), Some(form_p)) = (
-        id(ds, LOGIC_CANDIDATE_DELIBERATE_NON_ASSERTION),
-        id(ds, LOGIC_CANDIDATE_SOURCE_FIELD),
-        id(ds, LOGIC_CANDIDATE_LIFECYCLE),
-        id(ds, LOGIC_CANDIDATE_FORMALIZES),
+        ds.term_id_by_iri(LOGIC_CANDIDATE_DELIBERATE_NON_ASSERTION),
+        ds.term_id_by_iri(LOGIC_CANDIDATE_SOURCE_FIELD),
+        ds.term_id_by_iri(LOGIC_CANDIDATE_LIFECYCLE),
+        ds.term_id_by_iri(LOGIC_CANDIDATE_FORMALIZES),
     ) else {
         return out;
     };
     for c_iri in instances_of(ds, LOGIC_FORMALIZATION_CANDIDATE) {
-        let Some(c) = id(ds, &c_iri) else {
+        let Some(c) = ds.term_id_by_iri(&c_iri) else {
             continue;
         };
         if !graph::all_lits(ds, c, flag_p).iter().any(|v| v == "true") {
@@ -2330,12 +2422,14 @@ fn deliberate_definition_non_assertions(ds: &RdfDataset) -> BTreeSet<String> {
 /// two axes measure disjoint harvests and must be independently reachable.
 fn semantic_realization_terms(ds: &RdfDataset) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
-    let Some(form_p) = id(ds, LOGIC_FORMALIZES) else {
+    let Some(form_p) = ds.term_id_by_iri(LOGIC_FORMALIZES) else {
         return out;
     };
-    if let Some(sev_p) = id(ds, LOGIC_SEVERITY) {
+    if let Some(sev_p) = ds.term_id_by_iri(LOGIC_SEVERITY) {
         for c_iri in instances_of(ds, LOGIC_CONSTRAINT) {
-            let Some(c) = id(ds, &c_iri) else { continue };
+            let Some(c) = ds.term_id_by_iri(&c_iri) else {
+                continue;
+            };
             let severities = graph::all_lits(ds, c, sev_p);
             // A constraint with NO severity is not assumed enforcing: an unstated
             // severity is an unstated commitment, and crediting it would count a stub.
@@ -2351,7 +2445,9 @@ fn semantic_realization_terms(ds: &RdfDataset) -> BTreeSet<String> {
         }
     }
     for f_iri in instances_of(ds, LOGIC_FORMULA) {
-        let Some(f) = id(ds, &f_iri) else { continue };
+        let Some(f) = ds.term_id_by_iri(&f_iri) else {
+            continue;
+        };
         for term in graph::all_iris(ds, f, form_p) {
             out.insert(term);
         }
@@ -2365,11 +2461,11 @@ fn semantic_realization_terms(ds: &RdfDataset) -> BTreeSet<String> {
 fn slice_definition_prose(ctx: &ScoreContext) -> BTreeMap<String, String> {
     let ds = ctx.graph;
     let mut out = BTreeMap::new();
-    let Some(prop_id) = id(ds, SKOS_DEFINITION) else {
+    let Some(prop_id) = ds.term_id_by_iri(SKOS_DEFINITION) else {
         return out;
     };
     for term in &ctx.terms {
-        let Some(term_id) = id(ds, term) else {
+        let Some(term_id) = ds.term_id_by_iri(term) else {
             continue;
         };
         if let Some(lexical) = source_lang_literal(ds, term_id, prop_id) {
@@ -2517,7 +2613,10 @@ fn harvest_coverage_axis(ctx: &ScoreContext) -> AxisScore {
             ));
         }
     }
-    #[allow(clippy::cast_precision_loss)]
+    #[expect(
+        clippy::cast_precision_loss,
+        reason = "the ratio covered as f64 / total as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+    )]
     let score = covered as f64 / total as f64;
     AxisScore { score, findings }
 }

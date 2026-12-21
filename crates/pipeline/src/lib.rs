@@ -20,7 +20,7 @@
 //! * [`scheduler`] — completion-driven execution + per-resource serialization (P2).
 //! * [`provenance`] — per-stage `OriginKind` / `UnitId` stamping (P2).
 //! * [`stages`] — the concrete production stages (P3–P5).
-//! * `docs_measure` (feature `print`) — measured, deterministic per-format documentation
+//! * `docs_measure` — measured, deterministic per-format documentation
 //!   byte sizes and the three external-distribution design totals.
 //! * [`medium`] — the MEDIUM axis: the typed registry read off the carrier, the
 //!   corpus selectors, dictionary training, envelope seal/open, and the
@@ -37,6 +37,7 @@
 #![feature(once_cell_try)]
 
 pub mod allocator_observation;
+
 pub mod branch_base;
 pub mod bundle;
 // The bundle READ side lives in the leaf crate `gmeow-bundle-view` so a consumer
@@ -47,13 +48,13 @@ pub mod bundle;
 pub use gmeow_bundle_view::bundle_blobs;
 pub use gmeow_bundle_view::diagnostics_reader;
 pub mod cache;
+mod canon_control;
 mod canonical_abstract;
 pub mod catalog_families;
 pub mod cli_ops;
 pub mod correspondence_law;
 pub mod docs_distribution;
 pub mod docs_loss_lattice;
-#[cfg(feature = "print")]
 pub mod docs_measure;
 pub mod error;
 pub mod fanout;
@@ -69,6 +70,7 @@ pub mod mapping_purity;
 pub mod medium;
 pub mod memory_record;
 pub mod node;
+pub mod print_source;
 pub mod projection_execution;
 pub mod projection_profiles;
 pub mod projections;
@@ -77,6 +79,7 @@ pub mod put_executor;
 pub mod reads;
 pub mod registry;
 pub mod run;
+pub mod run_record;
 pub mod scheduler;
 pub mod scoreboards;
 pub mod stages;

@@ -18,7 +18,7 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use gmeow_cli_core::{ConsoleMode, Reporter, report_diag};
-use gmeow_errors::{Diag, FindingCategory, Grade, Severity, Standpoint};
+use gmeow_errors::Diag;
 use purrdf_lex::json::{self, Object, Value};
 
 const FILES: [(&str, &str); 3] = [
@@ -123,26 +123,11 @@ fn merged_json(commands: Vec<Command>) -> String {
 /// The emitting tool name every diagnostic here is stamped with.
 const TOOL: &str = "perf-gate-merge";
 
-/// An Error-grade pre-carrier diagnostic carrying a per-site stable code — the
-/// graded witness a handled failure lowers to (never a bare string). The `code`
-/// is interned once (idempotently); the message carries the specifics.
-fn error_diag(code: &str, message: impl Into<String>) -> Diag {
-    Diag::new(
-        gmeow_errors::code::register_code(code),
-        Grade::new(
-            Severity::Error,
-            FindingCategory::ModelingDisciplineViolation,
-            Standpoint::Binding,
-        ),
-        message,
-    )
-}
-
 /// Surface an Error-grade diagnostic on the console sink WITHOUT altering the
 /// caller's return value — the substrate replacement for a bare error stderr
 /// write at a site that already carries its own exit path.
 fn emit_error(reporter: &dyn Reporter, code: &str, message: impl Into<String>) {
-    reporter.report(&report_diag(error_diag(code, message), TOOL));
+    reporter.report(&report_diag(&Diag::modeling_error(code, message), TOOL));
 }
 
 fn main() {

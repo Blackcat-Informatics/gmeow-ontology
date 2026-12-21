@@ -16,7 +16,7 @@ pub const PROFILE: &str = "archived-production-shapes:flagship-deduplicated-v1";
 
 /// Every required wiring link except the producer. This is deliberately the
 /// original control, including the language-owned failure-class reference.
-const UNWIRED_SCENARIO: &str = r#"
+pub(crate) const UNWIRED_SCENARIO: &str = r#"
 @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
 @prefix lang:  <https://blackcatinformatics.ca/lang/> .
 @prefix cq:    <https://blackcatinformatics.ca/gmeow/examples/lang/tests/> .
@@ -63,7 +63,10 @@ pub fn observe(prepared: &PreparedProductionShapes) -> gmeow_errors::Result<Obse
     let view = gmeow_logic_compile::statement_lowering::validation_view(&data)?;
     let mut report = prepared
         .shapes
-        .bind_dataset(view.dataset())
+        .bind_shared_dataset(
+            view.lowered_shared()
+                .unwrap_or_else(|| std::sync::Arc::clone(&data)),
+        )
         .map_err(fail)?
         .validate()
         .map_err(fail)?;

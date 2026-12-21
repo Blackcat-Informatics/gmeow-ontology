@@ -184,9 +184,15 @@ fn certificate(
         list_reads: Vec::new(),
         selected_reads: Vec::new(),
     }];
-    let flow = ValueFlow::new(&flows, &effects, SemanticVocabulary::Exact);
+    let flow = ValueFlow::with_conditioned_observations(
+        &flows,
+        &effects,
+        SemanticVocabulary::Exact,
+        &[],
+        &[],
+    );
     let producers = [Arc::new(PreparedChaseRule::new(rule).unwrap())];
-    ConstructorClosedLists::certify(GrammarInput {
+    ConstructorClosedLists::certify(&mut GrammarInput {
         world: "urn:world",
         facts: &[],
         possible: &[],

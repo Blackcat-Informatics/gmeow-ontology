@@ -6,6 +6,30 @@ msgstr ""
 "Language: fr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgctxt "https://blackcatinformatics.ca/gmeow/cqExternalCorpus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "external competency corpus"
+msgstr "corpus externe de compétence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cqExternalCorpus|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The IRI identifying a self-contained competency corpus. The selected files preserve the default graph and all explicit named worlds. No repository module enters implicitly."
+msgstr "L’IRI qui identifie un corpus de compétence autonome. Les fichiers sélectionnés conservent le graphe par défaut et tous les mondes nommés explicites. Aucun module du dépôt ne s’ajoute implicitement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cqImportFile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "competency import file"
+msgstr "fichier importé pour la question de compétence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/cqImportFile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A required Turtle input for an external competency corpus. Resolve each path relative to the owning slice and admit all selected inputs before computing the closure."
+msgstr "Une source Turtle requise pour un corpus de compétence externe. Résoudre chaque chemin à partir de la tranche propriétaire et charger toutes les sources sélectionnées avant de calculer la clôture."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/testDslCqExternalCorpusFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "single external corpus"
+msgstr "corpus externe unique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/testDslCqExternalCorpusFunctionality|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A competency question names at most one external corpus."
+msgstr "Une question de compétence désigne au plus un corpus externe."
+
 msgctxt "https://blackcatinformatics.ca/gmeow/cqRationale|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "competency rationale"
 msgstr "justification de la question de compétence"

@@ -2106,3 +2106,171 @@ msgstr "Facultatif et non fonctionnel : l’omission signifie non renseigné ; l
 msgctxt "https://blackcatinformatics.ca/gmeow/contentLanguageCode|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:report a gmeow:InformationObject ; gmeow:contentLanguageCode \"FR-ca-x-Desk\"^^xsd:token ."
 msgstr "ex:report a gmeow:InformationObject ; gmeow:contentLanguageCode \"FR-ca-x-Desk\"^^xsd:token ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documents|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "documents"
+msgstr "documents"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documents|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Documents Module"
+msgstr "Module GMEOW Documents"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documents|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The documents slice of the GMEOW ontology (core tier): GMEOW Documents Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « documents » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Documents. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/documents|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Documents Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Documents — classes, propriétés et individus du super-vocabulaire GMEOW."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyTo|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "feed reply to"
+msgstr "réponse de publication à"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyTo|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a feed posting to the feed posting it directly replies to. Both ends are feed postings; a reply to a message that is not a feed posting uses gmeow:inReplyTo."
+msgstr "Relie une publication de flux à la publication de flux à laquelle elle répond directement. Les deux extrémités sont des publications de flux ; une réponse à un message qui n’est pas une publication de flux utilise gmeow:inReplyTo."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyTo|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:reply gmeow:feedReplyTo ex:post ."
+msgstr "ex:reply gmeow:feedReplyTo ex:post ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyTo|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a feed posting answers another feed posting and the answered posting is known as a resource."
+msgstr "À utiliser lorsqu’une publication de flux répond à une autre publication de flux et que la publication à laquelle elle répond est connue comme ressource."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyTo|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a reply to a message that is not a feed posting, and avoid it to name the thread root, which is gmeow:feedReplyRoot."
+msgstr "À éviter pour une réponse à un message qui n’est pas une publication de flux, et pour désigner la racine du fil, qui est gmeow:feedReplyRoot."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyRoot|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "feed reply root"
+msgstr "racine de réponse de publication"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyRoot|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a feed posting to the root feed posting of the thread it belongs to. The root may be the direct parent named by gmeow:feedReplyTo."
+msgstr "Relie une publication de flux à la publication de flux racine du fil auquel elle appartient. La racine peut être le parent direct désigné par gmeow:feedReplyTo."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyRoot|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:reply gmeow:feedReplyRoot ex:opening ."
+msgstr "ex:reply gmeow:feedReplyRoot ex:opening ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyRoot|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record which posting opened the thread a feed posting belongs to."
+msgstr "À utiliser pour consigner la publication qui a ouvert le fil auquel appartient une publication de flux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/feedReplyRoot|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to name the direct parent alone, which is gmeow:feedReplyTo, and avoid it when the thread root is not known as a resource."
+msgstr "À éviter pour désigner seulement le parent direct, qui est gmeow:feedReplyTo, et lorsque la racine du fil n’est pas connue comme ressource."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedApplicationBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "hosted application binding"
+msgstr "liaison d’application hébergée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedApplicationBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A declaration that relates a selected release to a published tree, an entry point, a logical origin and requested operations. It is a request, not a grant of authority."
+msgstr "Une déclaration qui relie une version choisie à un arbre publié, un point d’entrée, une origine logique et des opérations demandées. C’est une demande, non une attribution d’autorité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedApplicationBinding|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to declare how one release is to be hosted as an application or static website."
+msgstr "À utiliser pour déclarer comment une version doit être hébergée comme application ou site web statique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedApplicationBinding|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it as a grant of authority, which a trusted operator or owner decides separately, and avoid it for the release itself."
+msgstr "À éviter comme attribution d’autorité, que décide séparément un opérateur ou un propriétaire de confiance, et pour la version elle-même."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsRelease|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binds release"
+msgstr "lie la version"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsRelease|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a hosted application binding to the published tree, a manifestation, of the release it binds."
+msgstr "Relie une liaison d’application hébergée à l’arbre publié, une manifestation, de la version qu’elle lie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsRelease|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the published tree that a hosted application binding serves."
+msgstr "À utiliser pour désigner l’arbre publié que sert une liaison d’application hébergée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsRelease|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a software project, which is not a published tree."
+msgstr "À éviter pour un projet logiciel, qui n’est pas un arbre publié."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryPoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "entry point"
+msgstr "point d’entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryPoint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The web page at which a hosted application binding starts."
+msgstr "La page web à partir de laquelle une liaison d’application hébergée démarre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryPoint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the page that a hosted application opens at."
+msgstr "À utiliser pour désigner la page à laquelle s’ouvre une application hébergée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryPoint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a page that is not where the binding starts."
+msgstr "À éviter pour une page où la liaison ne démarre pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalOrigin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logical origin"
+msgstr "origine logique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalOrigin|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The origin, as a URI, under which a hosted application binding is served."
+msgstr "L’origine, sous forme d’URI, sous laquelle une liaison d’application hébergée est servie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalOrigin|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record the origin that a hosted application is served from."
+msgstr "À utiliser pour consigner l’origine à partir de laquelle une application hébergée est servie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/logicalOrigin|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a network address that is not the origin the application is served under."
+msgstr "À éviter pour une adresse réseau qui n’est pas l’origine sous laquelle l’application est servie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestsCapability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "requests capability"
+msgstr "demande une capacité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestsCapability|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a hosted application binding to a capability it requests. The request does not grant the capability."
+msgstr "Relie une liaison d’application hébergée à une capacité qu’elle demande. La demande n’accorde pas la capacité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestsCapability|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record each operation that a hosted application asks for."
+msgstr "À utiliser pour consigner chaque opération qu’une application hébergée demande."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requestsCapability|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to record a granted capability, since a grant is a separate decision."
+msgstr "À éviter pour consigner une capacité accordée, car l’octroi est une décision distincte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CapabilityRequest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "capability request"
+msgstr "demande de capacité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CapabilityRequest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A request for one capability by a hosted application, recorded for a separate authority to grant or refuse."
+msgstr "Une demande d’une capacité par une application hébergée, consignée pour qu’une autorité distincte l’accorde ou la refuse."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CapabilityRequest|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to hold one requested capability as a stated object."
+msgstr "À utiliser pour tenir une capacité demandée comme objet énoncé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CapabilityRequest|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a granted capability, and avoid it as an instance of an operation."
+msgstr "À éviter pour une capacité accordée, et comme instance d’une opération."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BrowserApplication|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "browser application"
+msgstr "application de navigateur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BrowserApplication|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A service that is a web application run by a browser client."
+msgstr "Un service qui est une application web exécutée par un client navigateur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BrowserApplication|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for a hosted application that a browser client runs."
+msgstr "À utiliser pour une application hébergée qu’un client navigateur exécute."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/BrowserApplication|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a server-side service that a browser does not run."
+msgstr "À éviter pour un service côté serveur qu’un navigateur n’exécute pas."

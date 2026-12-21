@@ -4,10 +4,10 @@
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/coverage/> .
 
-# Every information measure names a complete, declared frame: its distribution(s),
-# logarithm base, and information unit (and, for the parametric and outcome-scoped
-# measures, the likelihood model + score parameter, or the outcome). All seven
-# measures conform against the derived frame shapes.
+# Each of the six measures supplies the frame required by its class.
+# Entropy and mutual information declare a base and a unit. Divergence, cross
+# entropy and surprisal declare a base. Fisher information names its sampling
+# distribution and score parameter.
 
 # --- Entropy with an EXACT reference calculation --------------------------- #
 # H(X) for X uniform over two equiprobable outcomes, in bits (base 2):

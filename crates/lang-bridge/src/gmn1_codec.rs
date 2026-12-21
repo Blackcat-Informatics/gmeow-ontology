@@ -224,6 +224,17 @@ impl Gmn0Model {
         Ok(builder.freeze()?)
     }
 
+    /// The digest of the RDFC-1.0 canonical line sequence: equal exactly when
+    /// [`canonical_nquads`](Self::canonical_nquads) is equal, with no document built.
+    fn canonical_digest(&self) -> gmeow_errors::Result<impl Eq> {
+        let dataset = self.to_dataset()?;
+        Ok(purrdf::rdfc12::try_canonical_blake3_view(
+            &*dataset,
+            purrdf::rdfc12::CanonHash::Sha256,
+            &mut purrdf::CanonicalizationControl::new(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
+        )?)
+    }
+
     /// The RDFC-1.0 canonical N-Quads form — the single canonical-comparison primitive
     /// this codec's round-trip gate (and the GTS/N-Quads byte-teeth gates) share.
     ///
@@ -247,7 +258,7 @@ impl Gmn0Model {
 /// # Errors
 /// Returns a native construction failure; an operational error is never inequality.
 pub fn gmn0_canonically_equal(a: &Gmn0Model, b: &Gmn0Model) -> gmeow_errors::Result<bool> {
-    Ok(a.canonical_nquads()? == b.canonical_nquads()?)
+    Ok(a.canonical_digest()? == b.canonical_digest()?)
 }
 
 /// A deterministic, total sort key over an [`RdfQuad`] (string-keyed; blank labels sort
@@ -677,7 +688,7 @@ impl GmnGlyphRegistry {
 
             let term_key = (sigil.clone(), target.clone(), signature.clone());
             let glyph_key = (sigil.clone(), glyph.clone(), signature.clone());
-            let fallback_key = (sigil.clone(), fallback.clone(), signature.clone());
+            let fallback_key = (sigil.clone(), fallback.clone(), signature);
             let skeleton_key = (sigil.clone(), skeleton(&glyph).collect::<String>());
             if let Some(prior) = skeleton_to_glyph.insert(skeleton_key, glyph.clone())
                 && prior != glyph
@@ -1860,7 +1871,7 @@ impl Gmn1Error {
 
     /// The full `lang:` failure-class IRI this failure resolves to. This match is EXHAUSTIVE
     /// with no wildcard arm — the compile-time totality witness (mirroring
-    /// [`Gmn1ConstructCategory::all_covered_by_match`]): a new [`Gmn1Error`] variant added
+    /// the exhaustive-match witness in the codec tests): a new [`Gmn1Error`] variant added
     /// without an IRI mapping HERE fails to compile, so the typed algebra can never grow an
     /// untyped residual.
     #[must_use]
@@ -1989,7 +2000,7 @@ impl Gmn1ConstructCategory {
     /// The **default-graph grounding-slice** construct categories the corpus-completeness
     /// audit ([`ConstructCoverageTally::unexercised_categories`]) requires the real slices
     /// to exercise at least once. A category MISSING from this list is blind to that audit,
-    /// so [`Self::all_covered_by_match`] is a compile-time witness that every in-domain
+    /// so the codec tests hold a compile-time witness that every in-domain
     /// variant has a match arm and this list stays complete over them.
     ///
     /// [`Self::TripleTerm`] is DELIBERATELY excluded: RDF 1.2 triple terms are encoded
@@ -2009,28 +2020,6 @@ impl Gmn1ConstructCategory {
         Self::LiteralDecimal,
         Self::LiteralByReference,
     ];
-
-    // Never called; exists so an exhaustive match over `Self` fails to compile the moment a
-    // new variant is added without a matching arm HERE. Every in-domain arm is also a member
-    // of `ALL`; the out-of-domain `TripleTerm` arm is matched here (so this stays exhaustive)
-    // but intentionally omitted from `ALL` (see its doc).
-    #[allow(dead_code)]
-    fn all_covered_by_match(self) {
-        match self {
-            Self::IriGlyph
-            | Self::IriDictAlias
-            | Self::IriPrefixMangled
-            | Self::IriPrefixMangledSlashEscaped
-            | Self::IriBareNamespaceRoot
-            | Self::IriExternalByReference
-            | Self::BlankNode
-            | Self::LiteralIdentifier
-            | Self::LiteralInteger
-            | Self::LiteralDecimal
-            | Self::LiteralByReference
-            | Self::TripleTerm => {}
-        }
-    }
 }
 
 // ── Term ⇄ token codec (shared by every record field position) ─────────────────────
@@ -3509,7 +3498,7 @@ pub fn resolve_effective(model: &Gmn0Model) -> Result<Gmn0Model, Gmn1RepairError
                 _ => None,
             });
         let Some(kind) = repair_kind else {
-            base.insert(id.clone(), BaseRecord { subject, quads });
+            base.insert(id, BaseRecord { subject, quads });
             continue;
         };
 
@@ -4150,7 +4139,10 @@ impl CoverageReport {
         if self.total == 0 {
             1.0
         } else {
-            #[allow(clippy::cast_precision_loss)]
+            #[expect(
+                clippy::cast_precision_loss,
+                reason = "the ratio self.covered as f64 / self.total as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+            )]
             let f = self.covered as f64 / self.total as f64;
             f
         }

@@ -37,6 +37,7 @@ use std::path::Path;
 
 mod json;
 pub(crate) mod native_kernel;
+pub mod pinned_source;
 
 pub use native_kernel::NativeKernelEvidence;
 
@@ -64,7 +65,7 @@ pub struct CatalogFamily {
 }
 
 /// Build the registry-load hard failure.
-fn registry_err(message: String) -> gmeow_errors::Diag {
+fn registry_err(message: &str) -> gmeow_errors::Diag {
     gmeow_errors::Diag::of_kind(crate::error::StageFailed {
         cause: None,
         stage: "stage-mappings".to_string(),
@@ -107,9 +108,9 @@ pub const REGISTRY_CHANNEL: &str = "pipeline/catalog-family-observations.json";
 pub fn load_catalog_registry(root: &Path) -> Result<CatalogRegistry, gmeow_errors::Diag> {
     let path = root.join(CATALOG_FAMILIES_PATH);
     let bytes = std::fs::read(&path)
-        .map_err(|error| registry_err(format!("read {}: {error}", path.display())))?;
+        .map_err(|error| registry_err(&format!("read {}: {error}", path.display())))?;
     let dataset = purrdf::parse_dataset(&bytes, "text/turtle", None)
-        .map_err(|error| registry_err(format!("parse {}: {error}", path.display())))?;
+        .map_err(|error| registry_err(&format!("parse {}: {error}", path.display())))?;
     Ok(CatalogRegistry {
         families: catalog_families_from_dataset(&dataset)?,
         exemptions: residue_exemptions_from_dataset(&dataset)?,
@@ -185,12 +186,12 @@ pub fn catalog_families_from_dataset(
             }
             p if p == name_p => {
                 let purrdf::RdfTerm::Literal(lit) = &quad.object else {
-                    return Err(registry_err(format!(
+                    return Err(registry_err(&format!(
                         "{subject}: gmeow:catalogFamilyName must be a literal"
                     )));
                 };
                 if let Some(previous) = names.insert(subject.clone(), lit.lexical_form.clone()) {
-                    return Err(registry_err(format!(
+                    return Err(registry_err(&format!(
                         "{subject}: two gmeow:catalogFamilyName values ({previous:?} and {:?}) — \
                          a family has exactly one report key",
                         lit.lexical_form
@@ -199,7 +200,7 @@ pub fn catalog_families_from_dataset(
             }
             p if p == namespace_p => {
                 let purrdf::RdfTerm::Literal(lit) = &quad.object else {
-                    return Err(registry_err(format!(
+                    return Err(registry_err(&format!(
                         "{subject}: gmeow:catalogNamespace must be a literal IRI stem"
                     )));
                 };
@@ -210,7 +211,7 @@ pub fn catalog_families_from_dataset(
             }
             p if p == owner_p => {
                 let purrdf::RdfTerm::Iri(owner) = &quad.object else {
-                    return Err(registry_err(format!(
+                    return Err(registry_err(&format!(
                         "{subject}: gmeow:catalogOwner must be a grounding-slice IRI"
                     )));
                 };
@@ -221,7 +222,7 @@ pub fn catalog_families_from_dataset(
             }
             p if p == minimum_p => {
                 let purrdf::RdfTerm::Literal(lit) = &quad.object else {
-                    return Err(registry_err(format!(
+                    return Err(registry_err(&format!(
                         "{subject}: gmeow:catalogTargetMinimum must be an integer literal"
                     )));
                 };
@@ -237,8 +238,7 @@ pub fn catalog_families_from_dataset(
     if subjects.is_empty() {
         return Err(registry_err(
             "no gmeow:CatalogFamily individuals — the closed target-catalog set is empty, so \
-             every grounding target would be unregistered"
-                .to_string(),
+             every grounding target would be unregistered",
         ));
     }
 
@@ -248,9 +248,9 @@ pub fn catalog_families_from_dataset(
         let name = names
             .get(iri)
             .cloned()
-            .ok_or_else(|| registry_err(format!("{iri} has no gmeow:catalogFamilyName")))?;
+            .ok_or_else(|| registry_err(&format!("{iri} has no gmeow:catalogFamilyName")))?;
         if !seen_names.insert(name.clone()) {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "duplicate gmeow:catalogFamilyName {name:?} ({iri}) — two families with the \
                  same key collapse in the name-keyed count map and hide one catalog's loss"
             )));
@@ -262,7 +262,7 @@ pub fn catalog_families_from_dataset(
             .into_iter()
             .collect();
         if stems.is_empty() {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{iri} ({name}) has no gmeow:catalogNamespace — it could never recognize a target"
             )));
         }
@@ -273,22 +273,22 @@ pub fn catalog_families_from_dataset(
             .into_iter()
             .collect();
         if owner_iris.is_empty() {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{iri} ({name}) has no gmeow:catalogOwner — it names no authoring boundary"
             )));
         }
         let raw = minimums.get(iri).ok_or_else(|| {
-            registry_err(format!("{iri} ({name}) has no gmeow:catalogTargetMinimum"))
+            registry_err(&format!("{iri} ({name}) has no gmeow:catalogTargetMinimum"))
         })?;
         if raw.len() != 1 {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{iri} ({name}) has {} gmeow:catalogTargetMinimum values — the ratchet floor is \
                  single-valued",
                 raw.len()
             )));
         }
         let minimum: usize = raw[0].parse().map_err(|_| {
-            registry_err(format!(
+            registry_err(&format!(
                 "{iri} ({name}): gmeow:catalogTargetMinimum {:?} is not a non-negative integer",
                 raw[0]
             ))
@@ -315,7 +315,7 @@ pub fn catalog_families_from_dataset(
             for a in &outer.namespaces {
                 for b in &inner.namespaces {
                     if b.starts_with(a.as_str()) {
-                        return Err(registry_err(format!(
+                        return Err(registry_err(&format!(
                             "gmeow:catalogNamespace {a:?} ({}) is a prefix of {b:?} ({}) — every \
                              target under the longer stem would match both families",
                             outer.name, inner.name
@@ -345,6 +345,26 @@ pub fn families_for_target<'a>(
         .collect()
 }
 
+/// Resolve the unique catalog family used by both the inventory and its floor.
+pub(crate) fn family_for_target<'a>(
+    families: &'a [CatalogFamily],
+    correspondence: &str,
+    target: &str,
+    context: &str,
+) -> gmeow_errors::Result<&'a CatalogFamily> {
+    let matches = families_for_target(families, target);
+    let [family] = matches.as_slice() else {
+        let named: Vec<&str> = matches.iter().map(|f| f.name.as_str()).collect();
+        return Err(registry_err(&format!(
+            "{context}: {correspondence} targets {target}, which belongs to {} registered \
+             catalog families ({named:?}) — every grounding target must belong to exactly \
+             one; register the catalog as a gmeow:CatalogFamily before bridging onto it",
+            matches.len()
+        )));
+    };
+    Ok(family)
+}
+
 /// Classify `targets` against `families`, HARD-failing on any target that belongs to
 /// no registered family or to more than one, and on any family whose measured count
 /// falls below its `gmeow:catalogTargetMinimum`.
@@ -365,18 +385,9 @@ where
     let mut measured: BTreeMap<String, usize> =
         families.iter().map(|f| (f.name.clone(), 0)).collect();
     for (correspondence, target) in targets {
-        let matches = families_for_target(families, target);
-        if matches.len() != 1 {
-            let named: Vec<&str> = matches.iter().map(|f| f.name.as_str()).collect();
-            return Err(registry_err(format!(
-                "{context}: {correspondence} targets {target}, which belongs to {} registered \
-                 catalog families ({named:?}) — every grounding target must belong to exactly \
-                 one; register the catalog as a gmeow:CatalogFamily before bridging onto it",
-                matches.len()
-            )));
-        }
+        let family = family_for_target(families, correspondence, target, context)?;
         *measured
-            .get_mut(matches[0].name.as_str())
+            .get_mut(family.name.as_str())
             .expect("measured map is seeded from the same family list") += 1;
     }
     let mut below: Vec<String> = Vec::new();
@@ -390,7 +401,7 @@ where
         }
     }
     if !below.is_empty() {
-        return Err(registry_err(format!(
+        return Err(registry_err(&format!(
             "{context}: {} catalog family target-count ratchet(s) breached: {}",
             below.len(),
             below.join("; ")
@@ -450,7 +461,7 @@ pub fn residue_exemptions_from_dataset(
             }
             p if p == family_p => {
                 let purrdf::RdfTerm::Iri(family) = &quad.object else {
-                    return Err(registry_err(format!(
+                    return Err(registry_err(&format!(
                         "{subject}: gmeow:exemptCatalogFamily must be a gmeow:CatalogFamily IRI"
                     )));
                 };
@@ -461,7 +472,7 @@ pub fn residue_exemptions_from_dataset(
             }
             p if p == rationale_p => {
                 let purrdf::RdfTerm::Literal(lit) = &quad.object else {
-                    return Err(registry_err(format!(
+                    return Err(registry_err(&format!(
                         "{subject}: gmeow:exemptRationale must be a literal"
                     )));
                 };
@@ -472,7 +483,7 @@ pub fn residue_exemptions_from_dataset(
             }
             p if p == ceiling_p => {
                 let purrdf::RdfTerm::Literal(lit) = &quad.object else {
-                    return Err(registry_err(format!(
+                    return Err(registry_err(&format!(
                         "{subject}: gmeow:exemptRowCeiling must be an integer literal"
                     )));
                 };
@@ -489,7 +500,7 @@ pub fn residue_exemptions_from_dataset(
         let values = map.get(iri).cloned().unwrap_or_default();
         match values.len() {
             1 => Ok(values.into_iter().next().expect("length checked")),
-            n => Err(registry_err(format!(
+            n => Err(registry_err(&format!(
                 "{iri} has {n} {property} values — an exemption binds exactly one"
             ))),
         }
@@ -501,12 +512,12 @@ pub fn residue_exemptions_from_dataset(
         let rationale = single(&rationale_of, iri, "gmeow:exemptRationale")?;
         let raw = single(&ceiling_of, iri, "gmeow:exemptRowCeiling")?;
         let row_ceiling: usize = raw.parse().map_err(|_| {
-            registry_err(format!(
+            registry_err(&format!(
                 "{iri}: gmeow:exemptRowCeiling {raw:?} is not a non-negative integer"
             ))
         })?;
         if rationale.trim().is_empty() {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{iri}: gmeow:exemptRationale is blank — an exemption whose reason is not \
                  written down cannot be re-examined, which is how a carve-out becomes permanent"
             )));
@@ -551,14 +562,14 @@ pub fn check_residue_exemptions(
     let mut seen: BTreeSet<&str> = BTreeSet::new();
     for exemption in exemptions {
         if !seen.insert(exemption.family_iri.as_str()) {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{context}: two gmeow:ResidueRatchetExemption rows cover {} — each would carry \
                  half the carve-out's size and hide growth between them",
                 exemption.family_iri
             )));
         }
         let Some(family) = families.iter().find(|f| f.iri == exemption.family_iri) else {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{context}: {} exempts {}, which is not a registered gmeow:CatalogFamily — a \
                  dead exemption row exempts nothing",
                 exemption.iri, exemption.family_iri
@@ -571,7 +582,7 @@ pub fn check_residue_exemptions(
                 .iter()
                 .any(|ns| stem.starts_with(ns.as_str()) || ns.starts_with(stem.as_str()))
         }) {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{context}: {} exempts {} ({}) from the residue ratchet, but {stem} IS a guarded \
                  gmeow:ProjectionVocabulary surface — a family is guarded or exempt, never both. \
                  Remove the exemption now that the vocabulary has an owner",
@@ -580,7 +591,7 @@ pub fn check_residue_exemptions(
         }
         let count = measured.get(&family.name).copied().unwrap_or(0);
         if count > exemption.row_ceiling {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{context}: the residue-ratchet carve-out GREW — {} ({}) now carries {count} \
                  shipped grounding correspondence(s), above its gmeow:exemptRowCeiling {}. Rows \
                  riding an exemption sit under no residue count, no ceiling and no monotonicity \

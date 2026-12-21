@@ -860,3 +860,19 @@ msgstr "不要创建默认盐或替代盐，不要将盐缺失视为零，也不
 msgctxt "https://blackcatinformatics.ca/gmeow/leafSalt|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Preserve the supplied bytes and selected disclosure context with the corresponding kind and identifier. This property generates no randomness, validates no salt length and authorizes no retention of earlier openings."
 msgstr "连同对应种类及标识符保留所提供字节与所选披露上下文。此属性不生成随机数，不验证盐长度，也不授权保留先前开示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/attestation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "attestation"
+msgstr "证明"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/attestation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Attestation Module"
+msgstr "GMEOW 证明模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/attestation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The attestation slice of the GMEOW ontology (core tier): GMEOW Attestation Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 attestation 切片（核心层）：GMEOW 证明模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/attestation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Attestation Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 证明模块——GMEOW 超级词汇表中的类、属性与个体。"

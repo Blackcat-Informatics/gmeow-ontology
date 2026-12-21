@@ -3,7 +3,7 @@
 
 use super::*;
 use gmeow_logic_compile::ir::{
-    CorrespondenceRelation, MorphismKind, PreservationKind, TransactionProgramIr,
+    Correspondence, CorrespondenceRelation, MorphismKind, PreservationKind, TransactionProgramIr,
 };
 
 fn native_test_triple(subject: &str, predicate: &str, object: TermPattern) -> SparqlTriplePattern {
@@ -484,7 +484,7 @@ fn every_unavailable_law_case_survives_the_diagnostic_boundary() {
     let error = discharge_section_law(RECOVERY_GET, RECOVERY_PUT, &[second, first])
         .expect_err("unavailable cases never manufacture semantic verdicts");
     let recorded = gmeow_errors::DiagLedger::new()
-        .record(error, gmeow_errors::StageId::new("law-test-consumer"));
+        .record(&error, gmeow_errors::StageId::new("law-test-consumer"));
     let observed = recorded.root.observations[0].observed.as_ref().unwrap();
     assert_eq!(
         observed.datatype.as_deref(),
@@ -719,6 +719,220 @@ fn recovery_correspondence(case: RecoveryCaseIr) -> Correspondence {
     .expect("case")
 }
 
+/// An authored fixed-value isomorphism admits independent edits only within
+/// its default-graph focus and preserves the rest of the prior.
+#[test]
+fn fixed_value_formula_passes_round_trip_with_an_independent_edit() {
+    use gmeow_logic_compile::projections::correspondence_gates::{assert_gates, evaluate_gates};
+
+    let predicate = "urn:kind";
+    let old = "urn:old";
+    let new = "urn:new";
+    let subject = Term::var("subject").expect("subject variable");
+    let side = |object| {
+        atom(
+            predicate,
+            subject.clone(),
+            Term::iri(object).expect("fixed IRI"),
+        )
+    };
+    let case = RecoveryCaseIr::new(
+        "urn:recovery",
+        Formula::Forall {
+            vars: vec!["subject".into()],
+            body: Box::new(Formula::Implies(Box::new(side(old)), Box::new(side(new)))),
+        },
+    )
+    .expect("fixed-value recovery");
+    let mut cell = recovery_correspondence(case);
+    cell.relation = CorrespondenceRelation::Equiv;
+    cell.morphism_class = MorphismClass::Isomorphism;
+    cell.put_leg = None;
+    let name = cell.iri.clone();
+    let (program, _) = CorrespondenceProgram::new(vec![cell], PreservationKind::SoundUnder)
+        .with_leg_programs(vec![TransactionProgramIr {
+            iri: "https://example.org/get".into(),
+            body: step(predicate),
+        }])
+        .with_derived_puts()
+        .expect("derive the production put candidate");
+    let exec = program_execution(&program).expect("execute producer law domains");
+    assert_gates(&evaluate_gates(&program, &[], &exec.verdicts))
+        .expect("the producer accepts the independently checked isomorphism");
+
+    let carrier = |rows: &[(&str, &str, bool)], named: bool| {
+        let mut builder = purrdf::RdfDatasetBuilder::new();
+        let p = builder.intern_iri(predicate).expect("predicate");
+        let g = builder.intern_iri("urn:graph").expect("graph name");
+        if named {
+            builder.declare_named_graph(g).expect("named graph");
+        }
+        for &(subject, object, in_named) in rows {
+            let s = builder.intern_iri(subject).expect("subject");
+            let o = builder.intern_iri(object).expect("object");
+            builder
+                .push_quad(s, p, o, in_named.then_some(g))
+                .expect("quad");
+        }
+        builder.freeze().expect("valid carrier")
+    };
+    let inputs = |edit| CellInputs {
+        source: carrier(&[("urn:source", old, false)], false),
+        prior: Some(carrier(
+            &[
+                ("urn:prior", old, false),
+                ("urn:prior", "urn:unselected", false),
+                ("urn:prior", old, true),
+            ],
+            true,
+        )),
+        first_edit: Some(carrier(&[edit], true)),
+        second_edit: None,
+        complement: None,
+    };
+    let execution = execute_cell(&program, &name, &inputs(("urn:edit", new, false)))
+        .expect("an independently edited view");
+    let put_get = execution
+        .report
+        .laws
+        .iter()
+        .find(|receipt| receipt.law == CorrespondenceLaw::PutGet)
+        .expect("stateful edit receipt");
+    assert_ne!(
+        put_get.carriers["prior-complement"], put_get.carriers["complement"],
+        "the edit residual covers assertions outside the formula recovery domain"
+    );
+    let updated = execution.updated.expect("updated prior");
+    assert_eq!(
+        CarrierAtoms::read(&updated),
+        CarrierAtoms::read(&carrier(
+            &[
+                ("urn:edit", old, false),
+                ("urn:prior", "urn:unselected", false),
+                ("urn:prior", old, true),
+            ],
+            true,
+        ))
+    );
+    for edit in [("urn:edit", old, false), ("urn:edit", new, true)] {
+        assert!(execute_cell(&program, &name, &inputs(edit)).is_err());
+    }
+    let inserted = execute_cell(
+        &program,
+        &name,
+        &CellInputs {
+            prior: Some(carrier(&[], true)),
+            ..inputs(("urn:edit", new, false))
+        },
+    )
+    .expect("an explicit prior may have no assertions")
+    .updated
+    .expect("edit inserts the selected source assertion");
+    assert_eq!(
+        CarrierAtoms::read(&inserted),
+        CarrierAtoms::read(&carrier(&[("urn:edit", old, false)], true))
+    );
+}
+
+/// Losing an unselected coordinate refutes recovery even when all three update
+/// laws hold. The augmented view must carry the exact acquired coordinate.
+#[test]
+fn cell_separates_prior_state_from_recovery_and_rejects_a_wrong_witness() {
+    let mut cell = recovery_correspondence(recovery_case(true));
+    cell.recovery_cases.clear();
+    cell.morphism_class = MorphismClass::WellBehavedLens;
+    cell.mnemomorphic = false;
+    let cell = cell
+        .with_endpoints("urn:x", "urn:view")
+        .expect("complete projection endpoints");
+    let name = cell.iri.clone();
+    let get = step("urn:x");
+    let mut program = CorrespondenceProgram::new(vec![cell], PreservationKind::SoundUnder)
+        .with_leg_programs(vec![
+            TransactionProgramIr {
+                iri: "https://example.org/get".into(),
+                body: get.clone(),
+            },
+            TransactionProgramIr {
+                iri: "https://example.org/put".into(),
+                body: get.invert(),
+            },
+        ]);
+    let graph = |rows: &[(&str, &str)]| {
+        SeedGraph::from_iri_atoms(
+            "pair",
+            rows.iter()
+                .map(|&(predicate, object)| ("urn:pair".into(), predicate.into(), object.into()))
+                .collect(),
+        )
+        .dataset()
+        .expect("named coordinates are valid RDF")
+    };
+    let inputs = || CellInputs {
+        source: graph(&[("urn:x", "urn:one"), ("urn:y", "urn:two")]),
+        prior: Some(graph(&[("urn:x", "urn:one"), ("urn:y", "urn:three")])),
+        first_edit: Some(graph(&[("urn:view", "urn:four")])),
+        second_edit: Some(graph(&[("urn:view", "urn:five")])),
+        complement: None,
+    };
+    let plain = execute_cell(&program, &name, &inputs()).expect("well-behaved projection");
+    assert_eq!(plain.report.laws.len(), 4);
+    for receipt in &plain.report.laws {
+        assert_eq!(
+            receipt.outcome.verdict,
+            if receipt.law == CorrespondenceLaw::SectionLaw {
+                DischargeVerdict::ObligationViolated
+            } else {
+                DischargeVerdict::ObligationDischarged
+            }
+        );
+    }
+    let updated = plain.updated.expect("successive edits apply to the prior");
+    assert_eq!(
+        CarrierAtoms::read(&updated),
+        CarrierAtoms::read(&graph(&[("urn:x", "urn:five"), ("urn:y", "urn:three")]))
+    );
+    program.correspondences[0].morphism_class = MorphismClass::SectionRetraction;
+    program.correspondences[0].mnemomorphic = true;
+    let augmented = execute_cell(&program, &name, &inputs()).expect("paired witness");
+    assert!(
+        augmented
+            .report
+            .laws
+            .iter()
+            .all(|receipt| receipt.outcome.verdict == DischargeVerdict::ObligationDischarged)
+    );
+    for wrong in [graph(&[]), graph(&[("urn:y", "urn:three")])] {
+        assert!(
+            execute_cell(
+                &program,
+                &name,
+                &CellInputs {
+                    complement: Some(wrong),
+                    ..inputs()
+                }
+            )
+            .is_err()
+        );
+    }
+    let absent = || CellInputs {
+        source: graph(&[("urn:y", "urn:three")]),
+        prior: None,
+        first_edit: None,
+        second_edit: None,
+        complement: None,
+    };
+    program.correspondences[0].mnemomorphic = false;
+    program.correspondences[0].morphism_class = MorphismClass::Prism;
+    let prism = execute_cell(&program, &name, &absent()).expect("unmatched prism");
+    assert_eq!(prism.report.acquisition, Acquisition::PrismPassThrough);
+    assert_eq!(prism.view.rdf_row_count(), 1);
+    program.correspondences[0].morphism_class = MorphismClass::AffineCorrespondence;
+    let affine = execute_cell(&program, &name, &absent()).expect("empty affine focus");
+    assert_eq!(affine.report.acquisition, Acquisition::AffineComponent);
+    assert_eq!(affine.view.rdf_row_count(), 0);
+}
+
 #[test]
 fn atomic_inverse_recovers_the_real_source_predicate() {
     let get = step("https://example.org/source");
@@ -824,8 +1038,23 @@ fn shared_recovery_legs_do_not_reuse_another_cases_success_or_bindings() {
     let correspondence = recovery_correspondence(good.clone())
         .with_recovery_cases(vec![lossy.clone(), good])
         .unwrap();
+    let program = CorrespondenceProgram::new(vec![correspondence], PreservationKind::SoundUnder)
+        .with_leg_programs(vec![
+            TransactionProgramIr {
+                iri: "https://example.org/get".into(),
+                body: get,
+            },
+            TransactionProgramIr {
+                iri: "https://example.org/put".into(),
+                body: put,
+            },
+        ]);
+    let execution = program_execution(&program).expect("execute both cases through the program");
     assert_eq!(
-        discharge_recovery_cases(&correspondence, &get, &put).unwrap(),
+        execution.receipts["https://example.org/correspondence"]
+            .last()
+            .expect("refuting receipt")
+            .outcome,
         legs.discharge(&lossy).unwrap(),
         "one successful case cannot hide a later loss"
     );

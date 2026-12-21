@@ -4,6 +4,7 @@
 //! One canonicalization boundary retaining the actual source-term correspondence.
 
 use std::collections::{BTreeSet, HashMap};
+use std::sync::Arc;
 
 use gmeow_errors::Diag;
 use purrdf::{CanonicalRelabeling, RdfDataset, TermId, TermRef, canonical_relabel_with_mapping};
@@ -21,9 +22,15 @@ use crate::source_inventory::SourceIdentity;
 #[derive(Debug)]
 pub struct PreparedLogicSource {
     identity: SourceIdentity,
-    canonical: CanonicalRelabeling,
+    canonical: PreparedDataset,
     source_graph: super::StructuralSourceGraph,
     origins: Vec<super::SourceDocumentOccurrences>,
+}
+
+#[derive(Debug)]
+enum PreparedDataset {
+    Relabeled(Box<CanonicalRelabeling>),
+    Restored(Arc<RdfDataset>),
 }
 
 impl PreparedLogicSource {
@@ -40,16 +47,50 @@ impl PreparedLogicSource {
         let source_graph = super::StructuralSourceGraph::new(canonical.dataset());
         Ok(Self {
             identity: SourceIdentity::new(),
-            canonical,
+            canonical: PreparedDataset::Relabeled(Box::new(canonical)),
             source_graph,
             origins: Vec::new(),
+        })
+    }
+
+    pub(super) fn from_restored(
+        dataset: Arc<RdfDataset>,
+        origins: Vec<super::SourceDocumentOccurrences>,
+    ) -> Result<Self, Diag> {
+        super::require_nonempty_source(&dataset)?;
+        let source_graph = super::StructuralSourceGraph::new(&dataset);
+        let mut paths = BTreeSet::new();
+        for origin in &origins {
+            let document = &origin.document;
+            if document.path.is_empty()
+                || document.content_digest.is_empty()
+                || document.role.is_empty()
+                || !paths.insert(&document.path)
+                || origin
+                    .bindings
+                    .iter()
+                    .any(|binding| source_graph.unit(binding.canonical).is_none())
+            {
+                return Err(Diag::of_kind(crate::error::Frontend::new(
+                    "invalid restored source document evidence".into(),
+                )));
+            }
+        }
+        Ok(Self {
+            identity: SourceIdentity::new(),
+            canonical: PreparedDataset::Restored(dataset),
+            source_graph,
+            origins,
         })
     }
 
     /// Borrow the single canonical dataset used by the compiler and shared analyses.
     #[must_use]
     pub fn dataset(&self) -> &RdfDataset {
-        self.canonical.dataset()
+        match &self.canonical {
+            PreparedDataset::Relabeled(canonical) => canonical.dataset(),
+            PreparedDataset::Restored(dataset) => dataset,
+        }
     }
 
     #[must_use]
@@ -88,6 +129,11 @@ impl PreparedLogicSource {
         original: &RdfDataset,
         mut selection_term: impl FnMut(TermId) -> Result<TermId, Diag>,
     ) -> Result<(), Diag> {
+        if matches!(&self.canonical, PreparedDataset::Restored(_)) {
+            return Err(Diag::of_kind(crate::error::Frontend::new(
+                "cannot attach an original document to a restored source selection".into(),
+            )));
+        }
         if document.path.is_empty()
             || document.content_digest.is_empty()
             || document.role.is_empty()
@@ -179,7 +225,8 @@ impl PreparedLogicSource {
                     original: super::SourceNode {
                         term,
                         graph: original_graph,
-                    },
+                    }
+                    .into(),
                     canonical,
                     position,
                 });
@@ -208,11 +255,11 @@ impl PreparedLogicSource {
         drop(map_term);
 
         for binding in &bindings {
-            if binding.original.term.index() >= original.term_count()
+            if binding.original.term >= original.term_count()
                 || binding
                     .original
                     .graph
-                    .is_some_and(|graph| graph.index() >= original.term_count())
+                    .is_some_and(|graph| graph >= original.term_count())
                 || self.source_graph.unit(binding.canonical).is_none()
             {
                 return Err(Diag::of_kind(crate::error::Frontend::new(format!(
@@ -262,10 +309,14 @@ impl PreparedLogicSource {
     ///
     /// Unused dictionary entries have no output term. A same-index handle from a
     /// different selection is not meaningful here; callers retain selection identity
-    /// alongside every source reference and never persist these runtime IDs.
+    /// alongside every source reference and never persist these runtime IDs. A
+    /// restored canonical dataset has no invocation-local input mapping.
     #[must_use]
     pub fn source_term(&self, original: TermId) -> Option<TermId> {
-        self.canonical.map_term(original)
+        match &self.canonical {
+            PreparedDataset::Relabeled(canonical) => canonical.map_term(original),
+            PreparedDataset::Restored(_) => None,
+        }
     }
 
     /// Run the standard extractors over the prepared dataset, without another

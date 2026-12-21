@@ -26,7 +26,9 @@
 //! is disambiguated by an incrementing `-N` suffix (the GitHub convention), so the
 //! eventual heading-demotion graft has stable, unique anchors.
 
-use std::collections::{BTreeMap, HashSet};
+use pulldown_cmark::{Event, Parser, Tag};
+use std::borrow::Cow;
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use crate::model::{DocsError, DocsModel, normalize_logical_path};
 
@@ -68,16 +70,13 @@ pub enum DocLinkResolution {
     /// `http:`/`mailto:`, a protocol-relative `//…`, a site-absolute `/…`, or an
     /// empty destination): the caller keeps the URL exactly as authored.
     External,
-    /// The target resolves to a page IN the corpus (a within-slice document and,
+    /// The target resolves to a page IN the corpus (a slice or shared document and,
     /// when a fragment was given, a known heading anchor). The caller links to that
     /// generated page/anchor.
     Corpus(TargetLocation),
-    /// The target is a relative reference that leaves this slice's document corpus —
-    /// another slice, a repo `docs/` file, or a non-markdown asset. The caller
-    /// absolutizes it to the published site (a declared cross-link loss), never a
-    /// live in-corpus link.
-    OffCorpus,
-    /// A relative within-slice markdown/anchor reference that resolves to NO document
+    /// The target is an existing repository file or directory outside the published set.
+    Repository(String),
+    /// A relative repository markdown/anchor reference that resolves to NO document
     /// or heading — a genuine dangling internal link. The caller HARD-FAILS (a broken
     /// link in authored slice markdown is fixed at the source, never rendered).
     Dangling {
@@ -151,6 +150,10 @@ pub struct SourceToPageMap {
     /// print inliner minting a collision-free Typst label) can recover the injective
     /// identity without a scan.
     page_node_slug: BTreeMap<String, String>,
+    sources: BTreeMap<String, (String, String)>,
+    roots: BTreeMap<String, String>,
+    notes: BTreeMap<String, String>,
+    linked_files: BTreeSet<String>,
 }
 
 impl SourceToPageMap {
@@ -171,70 +174,79 @@ impl SourceToPageMap {
         // Minted documentation-node slugs, kept injective across the whole model.
         let mut used_node_slugs: HashSet<String> = HashSet::new();
 
-        // `model.slices` is IRI-sorted and each slice's `documents` is path-sorted,
-        // so this walk is deterministic.
-        for slice in &model.slices {
-            for doc in &slice.documents {
-                let page = page_path(&doc.slice_slug, &doc.source_path);
+        let mut sources = BTreeMap::new();
+        for doc in model.sources() {
+            let page = doc.page;
+            // Page-path collision (3c): two DISTINCT documents onto one page.
+            if let Some((owner_iri, owner_path)) = page_owner.get(&page) {
+                return Err(DocsError::MarkdownPageCollision {
+                    page,
+                    first: format!("{owner_iri} :: {owner_path}"),
+                    second: format!("{} :: {}", doc.subject, doc.path),
+                });
+            }
+            page_owner.insert(page.clone(), (doc.subject.to_owned(), doc.path.to_owned()));
+            if sources
+                .insert(
+                    doc.repo_path.clone(),
+                    (doc.subject.to_owned(), doc.path.to_owned()),
+                )
+                .is_some()
+            {
+                return Err(DocsError::MarkdownPathCollision {
+                    slice_iri: doc.subject.to_owned(),
+                    source_path: doc.repo_path,
+                });
+            }
 
-                // Page-path collision (3c): two DISTINCT documents onto one page.
-                if let Some((owner_iri, owner_path)) = page_owner.get(&page) {
-                    return Err(DocsError::MarkdownPageCollision {
+            // Page-scoped heading anchors.
+            let headings = if let Some(notes) = model.publications.notes.get(&page) {
+                heading_anchors(&format!("{}{notes}", doc.text))
+            } else {
+                heading_anchors(doc.text)
+            };
+            let slugs: HashSet<String> = headings.iter().map(|h| h.slug.clone()).collect();
+            pages.insert(page.clone(), PageAnchors { headings, slugs });
+
+            // Injective documentation-node slug. `page` is already unique (the
+            // collision check above), so its slug is unique save for the lossy
+            // fold in `slugify`; a residual clash appends an incrementing suffix,
+            // exactly the term-slug disambiguation discipline — never a silent
+            // conflation.
+            let base = slugify(&page);
+            let mut node_slug = base.clone();
+            let mut n = 2;
+            while used_node_slugs.contains(&node_slug) {
+                node_slug = format!("{base}-{n}");
+                n += 1;
+            }
+            used_node_slugs.insert(node_slug.clone());
+            page_node_slug.insert(page.clone(), node_slug.clone());
+
+            let is_slice_page = doc.path == SLICE_PAGE_SOURCE;
+            by_source.insert(
+                (doc.subject.to_owned(), doc.path.to_owned()),
+                DocEntry {
+                    page: page.clone(),
+                    node_slug,
+                    is_slice_page,
+                },
+            );
+
+            // A child document is every non-slice-page markdown (gets its own
+            // child page). The top-level `docs.md` IS the slice page, so it is
+            // not itself a child.
+            if doc.slice && !is_slice_page {
+                children
+                    .entry(doc.subject.to_owned())
+                    .or_default()
+                    .push(DocumentEntry {
+                        slice_iri: doc.subject.to_owned(),
+                        title: doc.title.to_owned(),
+                        source_path: doc.path.to_owned(),
+                        raw_digest: doc.digest.to_owned(),
                         page,
-                        first: format!("{owner_iri} :: {owner_path}"),
-                        second: format!("{} :: {}", doc.slice_iri, doc.source_path),
                     });
-                }
-                page_owner.insert(
-                    page.clone(),
-                    (doc.slice_iri.clone(), doc.source_path.clone()),
-                );
-
-                // Page-scoped heading anchors.
-                let headings = heading_anchors(&doc.source_text);
-                let slugs: HashSet<String> = headings.iter().map(|h| h.slug.clone()).collect();
-                pages.insert(page.clone(), PageAnchors { headings, slugs });
-
-                // Injective documentation-node slug. `page` is already unique (the
-                // collision check above), so its slug is unique save for the lossy
-                // fold in `slugify`; a residual clash appends an incrementing suffix,
-                // exactly the term-slug disambiguation discipline — never a silent
-                // conflation.
-                let base = slugify(&page);
-                let mut node_slug = base.clone();
-                let mut n = 2;
-                while used_node_slugs.contains(&node_slug) {
-                    node_slug = format!("{base}-{n}");
-                    n += 1;
-                }
-                used_node_slugs.insert(node_slug.clone());
-                page_node_slug.insert(page.clone(), node_slug.clone());
-
-                let is_slice_page = doc.source_path == SLICE_PAGE_SOURCE;
-                by_source.insert(
-                    (doc.slice_iri.clone(), doc.source_path.clone()),
-                    DocEntry {
-                        page: page.clone(),
-                        node_slug,
-                        is_slice_page,
-                    },
-                );
-
-                // A child document is every non-slice-page markdown (gets its own
-                // child page). The top-level `docs.md` IS the slice page, so it is
-                // not itself a child.
-                if !is_slice_page {
-                    children
-                        .entry(doc.slice_iri.clone())
-                        .or_default()
-                        .push(DocumentEntry {
-                            slice_iri: doc.slice_iri.clone(),
-                            title: doc.title.clone(),
-                            source_path: doc.source_path.clone(),
-                            raw_digest: doc.raw_digest.clone(),
-                            page: page.clone(),
-                        });
-                }
             }
         }
 
@@ -249,6 +261,10 @@ impl SourceToPageMap {
             pages,
             children,
             page_node_slug,
+            sources,
+            roots: model.publications.roots.clone(),
+            notes: model.publications.notes.clone(),
+            linked_files: model.publications.linked_files.clone(),
         })
     }
 
@@ -318,43 +334,53 @@ impl SourceToPageMap {
             };
         }
 
-        let target_path = join_relative(from_path, path_part);
-        self.resolve(from_slice, &target_path, fragment)
+        if let Some(path) = self.repository_path(from_slice, from_path, path_part) {
+            if let Some((owner, local)) = self.sources.get(&path) {
+                return self.resolve(owner, local, fragment);
+            }
+        } else if !self.roots.contains_key(from_slice) && !escapes_slice_root(from_path, path_part)
+        {
+            return self.resolve(from_slice, &join_relative(from_path, path_part), fragment);
+        }
+        LinkResolution::Dangling {
+            target: link.to_owned(),
+            anchor: fragment.map(str::to_owned),
+        }
     }
 
-    /// Classify an authored markdown link `[text](target)` as written INSIDE the
-    /// document `(from_slice, from_path)` into a [`DocLinkResolution`] — the single
-    /// decision the site and print renderers both consume. Mirrors the resolver's
-    /// path handling: an explicit scheme / site-absolute / empty destination is
-    /// [`External`](DocLinkResolution::External); a relative non-markdown asset or a
-    /// reference that climbs above the slice root is
-    /// [`OffCorpus`](DocLinkResolution::OffCorpus); a within-slice markdown/anchor
-    /// reference resolves through [`resolve_link`](Self::resolve_link) to
-    /// [`Corpus`](DocLinkResolution::Corpus) or (when nothing matches)
-    /// [`Dangling`](DocLinkResolution::Dangling).
+    fn repository_path(&self, owner: &str, path: &str, target: &str) -> Option<String> {
+        let source = match self.roots.get(owner) {
+            Some(dir) => format!("{dir}/{path}"),
+            None if self.sources.contains_key(path) => path.to_owned(),
+            None => return None,
+        };
+        (!escapes_slice_root(&source, target)).then(|| join_relative(&source, target))
+    }
+
+    /// Resolve relative links using repository coordinates, including cross-slice fragments.
     pub fn classify_doc_link(
         &self,
         from_slice: &str,
         from_path: &str,
         target: &str,
     ) -> DocLinkResolution {
-        if target.is_empty() {
+        let (path, fragment) = split_fragment(target);
+        if target.is_empty() || is_external_link(path) {
             return DocLinkResolution::External;
         }
-        let (path_part, _fragment) = split_fragment(target);
-        // A non-fragment path is classified before resolution; a pure `#fragment`
-        // (empty path) is a same-document anchor and falls straight to the resolver.
-        if !path_part.is_empty() {
-            if is_external_link(path_part) {
-                return DocLinkResolution::External;
-            }
-            // Only relative markdown→markdown references can name a corpus document.
-            if !path_part.ends_with(".md") {
-                return DocLinkResolution::OffCorpus;
-            }
-            // A `..`-climb above the slice root leaves this slice-scoped corpus.
-            if escapes_slice_root(from_path, path_part) {
-                return DocLinkResolution::OffCorpus;
+        if !path.is_empty() {
+            if let Some(full) = self.repository_path(from_slice, from_path, path) {
+                if !self.sources.contains_key(&full)
+                    && (!path.ends_with(".md") || self.linked_files.contains(&full))
+                {
+                    let kind = if path.ends_with('/') { "tree" } else { "blob" };
+                    let suffix = fragment.map_or_else(String::new, |a| format!("#{a}"));
+                    return DocLinkResolution::Repository(format!(
+                        "https://github.com/Blackcat-Informatics/gmeow-ontology/{kind}/main/{full}{suffix}"
+                    ));
+                }
+            } else if self.roots.is_empty() && !path.ends_with(".md") {
+                return DocLinkResolution::Repository(target.to_owned());
             }
         }
         match self.resolve_link(from_slice, from_path, target) {
@@ -363,6 +389,78 @@ impl SourceToPageMap {
                 DocLinkResolution::Dangling { target, anchor }
             }
         }
+    }
+
+    pub(crate) fn validate_sources(
+        &self,
+        model: &DocsModel,
+        root: &std::path::Path,
+    ) -> Result<BTreeSet<String>, DocsError> {
+        let mut files = BTreeSet::new();
+        for doc in model.sources() {
+            let body = self.body(&doc.page, doc.text);
+            for event in Parser::new_ext(&body, pulldown_cmark::Options::ENABLE_TABLES) {
+                let Event::Start(Tag::Link { dest_url, .. } | Tag::Image { dest_url, .. }) = event
+                else {
+                    continue;
+                };
+                let (path, anchor) = split_fragment(&dest_url);
+                if is_external_link(path) || dest_url.is_empty() {
+                    continue;
+                }
+                let invalid = || {
+                    DocsError::Publication(format!("{}: unresolved link {dest_url}", doc.repo_path))
+                };
+                if !path.is_empty() {
+                    let full = self
+                        .repository_path(doc.subject, doc.path, path)
+                        .ok_or_else(invalid)?;
+                    if !self.sources.contains_key(&full) {
+                        let file = root.join(&full);
+                        if !file.exists()
+                            || (full.ends_with(".md")
+                                && (full.starts_with("slices/")
+                                    || full.starts_with("docs/POSITIONS/")))
+                        {
+                            return Err(invalid());
+                        }
+                        if full.ends_with(".md")
+                            && let Some(slug) = anchor
+                        {
+                            let text = std::fs::read_to_string(&file)
+                                .map_err(|e| DocsError::Publication(format!("{full}: {e}")))?;
+                            if !heading_anchors(&text).iter().any(|h| h.slug == slug) {
+                                return Err(invalid());
+                            }
+                        }
+                        files.insert(full);
+                        continue;
+                    }
+                }
+                if let LinkResolution::Dangling { .. } =
+                    self.resolve_link(doc.subject, doc.path, &dest_url)
+                {
+                    return Err(invalid());
+                }
+            }
+        }
+        Ok(files)
+    }
+
+    /// Render annotations separately from the exact source bytes used for provenance.
+    #[must_use]
+    pub fn body<'a>(&self, page: &str, source: &'a str) -> Cow<'a, str> {
+        match self.notes.get(page) {
+            Some(notes) => Cow::Owned(crate::publications::clean_body(source, notes)),
+            None => Cow::Borrowed(source),
+        }
+    }
+
+    /// Look up a published repository source, including shared project pages.
+    #[must_use]
+    pub fn repository_page(&self, path: &str) -> Option<&str> {
+        let (owner, local) = self.sources.get(path)?;
+        self.page_of(owner, local)
     }
 
     /// A slice's child documents (every non-slice-page markdown), sorted by logical
@@ -455,6 +553,21 @@ fn split_fragment(link: &str) -> (&str, Option<&str>) {
     }
 }
 
+/// Resolve file dependencies using the same boundary as link validation.
+pub(crate) fn repository_targets<'a>(
+    source: &'a str,
+    body: &'a str,
+) -> impl Iterator<Item = String> + 'a {
+    Parser::new_ext(body, pulldown_cmark::Options::ENABLE_TABLES).filter_map(move |event| {
+        let Event::Start(Tag::Link { dest_url, .. } | Tag::Image { dest_url, .. }) = event else {
+            return None;
+        };
+        let (path, _) = split_fragment(&dest_url);
+        (!path.is_empty() && !is_external_link(path) && !escapes_slice_root(source, path))
+            .then(|| join_relative(source, path))
+    })
+}
+
 /// True when a link carries an explicit URI scheme or is site-absolute — i.e. it is
 /// NOT a relative source-document reference.
 fn is_external_link(path: &str) -> bool {
@@ -520,40 +633,26 @@ fn join_relative(from_path: &str, link: &str) -> String {
     segments.join("/")
 }
 
-/// The page-scoped GitHub-style slug of a heading (or a requested fragment):
-/// lowercase, drop characters that are not alphanumeric / space / `-`, then map
-/// spaces to `-` and collapse `-` runs. Empty input → `section`.
+/// GitHub retains underscores and each individual space separator. Formatting
+/// and link destinations have no effect on the visible heading text.
 fn heading_slug(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    let mut prev_dash = false;
-    for ch in text.chars() {
-        if ch.is_alphanumeric() {
-            for lc in ch.to_lowercase() {
-                out.push(lc);
-            }
-            prev_dash = false;
-        } else if (ch == ' ' || ch == '-' || ch == '\t' || ch == '_')
-            && !prev_dash
-            && !out.is_empty()
-        {
-            out.push('-');
-            prev_dash = true;
+    let mut visible = String::new();
+    for event in Parser::new(text) {
+        if let Event::Text(s) | Event::Code(s) = event {
+            visible.push_str(&s);
         }
-        // All other punctuation is dropped (GitHub convention).
     }
-    let trimmed = out.trim_matches('-');
-    if trimmed.is_empty() {
-        "section".to_string()
-    } else {
-        trimmed.to_string()
-    }
+    static STRIP: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new(r"[^\p{Letter}\p{Number}\p{Mark}_ -]")
+            .expect("constant GitHub heading character classes")
+    });
+    STRIP
+        .replace_all(&visible.to_lowercase(), "")
+        .replace(' ', "-")
 }
 
-/// Normalize a requested link fragment to a heading slug for membership testing —
-/// the same fold headings are slugged with, so `#Overview` matches heading
-/// `## Overview`.
 fn fragment_slug(fragment: &str) -> String {
-    heading_slug(fragment)
+    fragment.to_lowercase()
 }
 
 /// A filesystem-safe slug over an arbitrary string, lowercased and reduced to
@@ -583,9 +682,9 @@ fn slugify(name: &str) -> String {
 /// slug with duplicate-heading disambiguation (`overview`, `overview-1`, …), the
 /// GitHub convention. Fenced code blocks (```` ``` ````/`~~~`) are skipped so a `#`
 /// comment inside a code sample is never mistaken for a heading.
-fn heading_anchors(source: &str) -> Vec<HeadingAnchor> {
+pub(crate) fn heading_anchors(source: &str) -> Vec<HeadingAnchor> {
     let mut out: Vec<HeadingAnchor> = Vec::new();
-    let mut seen: BTreeMap<String, usize> = BTreeMap::new();
+    let mut seen = BTreeSet::new();
     let mut in_fence = false;
     let mut fence_marker = "";
     for line in source.lines() {
@@ -610,13 +709,12 @@ fn heading_anchors(source: &str) -> Vec<HeadingAnchor> {
             continue;
         };
         let base = heading_slug(&text);
-        let count = seen.entry(base.clone()).or_insert(0);
-        let slug = if *count == 0 {
-            base.clone()
-        } else {
-            format!("{base}-{count}")
-        };
-        *count += 1;
+        let mut slug = base.clone();
+        let mut n = 0;
+        while !seen.insert(slug.clone()) {
+            n += 1;
+            slug = format!("{base}-{n}");
+        }
         out.push(HeadingAnchor { level, text, slug });
     }
     out

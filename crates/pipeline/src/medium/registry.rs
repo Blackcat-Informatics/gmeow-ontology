@@ -50,7 +50,7 @@ mod json;
 use purrdf::gts_compose::{
     DictSelection as WireDictSelection, FrameSlot, MediumPlan as WireMediumPlan,
 };
-use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef, TermValue};
+use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef};
 
 use super::corpus::CorpusSelector;
 use super::{GMEOW, SNAPSHOT_WIRE_REP, invalid_declaration, undeclared_dictionary, unknown_schema};
@@ -162,8 +162,9 @@ pub struct CorpusDef {
     pub selectors: Vec<CorpusSelector>,
     /// `gmeow:corpusExcludesPath` values, sorted: logical paths removed from what the
     /// path-prefix selectors admit. Each lies inside one of [`Self::selectors`]'
-    /// path-prefix families, and resolving the corpus fails when the path names nothing in
-    /// it, so it always names material the corpus would otherwise contain.
+    /// path-prefix families, and resolving the corpus fails when the path names nothing the
+    /// corpus admits (an empty file or a symlink admits nothing), so it always names
+    /// material the corpus would otherwise contain.
     pub exclusions: Vec<String>,
 }
 
@@ -823,7 +824,7 @@ impl MediumRegistry {
             .map(|schema| (schema.iri.clone(), schema.rep.clone()))
             .collect();
         for (schema_iri, rep) in schemas {
-            let Some(subject) = iri_id(ds, &schema_iri) else {
+            let Some(subject) = ds.term_id_by_iri(&schema_iri) else {
                 continue;
             };
             let declared_media: Vec<String> = iri_objects(ds, subject, &gm("payloadSchemaMedium"))
@@ -917,13 +918,10 @@ pub(crate) fn gm(local: &str) -> String {
     format!("{GMEOW}{local}")
 }
 
-fn iri_id(ds: &RdfDataset, iri: &str) -> Option<TermId> {
-    ds.term_id_by_value(&TermValue::iri(iri))
-}
-
 /// Every subject asserted to be of `class`, in canonical term-id order.
 fn subjects_of_type(ds: &RdfDataset, class: &str) -> Vec<TermId> {
-    let (Some(type_id), Some(class_id)) = (iri_id(ds, RDF_TYPE), iri_id(ds, class)) else {
+    let (Some(type_id), Some(class_id)) = (ds.term_id_by_iri(RDF_TYPE), ds.term_id_by_iri(class))
+    else {
         return Vec::new();
     };
     // `BTreeSet` both deduplicates (a subject may be typed in several graphs) and
@@ -938,7 +936,7 @@ fn subjects_of_type(ds: &RdfDataset, class: &str) -> Vec<TermId> {
 
 /// The objects of `subject predicate ?o`.
 pub(crate) fn objects(ds: &RdfDataset, subject: TermId, predicate: &str) -> Vec<TermId> {
-    let Some(p) = iri_id(ds, predicate) else {
+    let Some(p) = ds.term_id_by_iri(predicate) else {
         return Vec::new();
     };
     ds.quads_for_pattern(Some(subject), Some(p), None, GraphMatch::Any)

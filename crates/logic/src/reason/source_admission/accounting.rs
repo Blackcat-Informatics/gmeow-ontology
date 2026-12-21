@@ -30,6 +30,9 @@ enum Positions {
     Equality,
     /// Two individuals related by explicit difference.
     Individuals,
+    /// An ordinary relation between individuals that the engine gives no law of its own;
+    /// every law it carries is a separately accounted declaration.
+    Relation,
     /// An annotation with no logical law.
     Annotation,
 }
@@ -148,6 +151,26 @@ const ACCOUNTED_PREDICATES: &[(&str, Positions, &str)] = &[
         "http://www.w3.org/2002/07/owl#differentFrom",
         Positions::Individuals,
         "denial checked by dl:same-different-clash; without equality named terms stay distinct",
+    ),
+    (
+        "https://blackcatinformatics.ca/logic/isDeterminationOf",
+        Positions::Relation,
+        "ordinary relation without a law of its own; any transitivity, inverse or property-chain law is a separately accounted declaration",
+    ),
+    (
+        "https://blackcatinformatics.ca/logic/hasDetermination",
+        Positions::Relation,
+        "ordinary relation without a law of its own; any transitivity, inverse or property-chain law is a separately accounted declaration",
+    ),
+    (
+        "https://blackcatinformatics.ca/logic/isConcretizationOf",
+        Positions::Relation,
+        "ordinary relation without a law of its own; any transitivity, inverse or property-chain law is a separately accounted declaration",
+    ),
+    (
+        "https://blackcatinformatics.ca/logic/hasConcretization",
+        Positions::Relation,
+        "ordinary relation without a law of its own; any transitivity, inverse or property-chain law is a separately accounted declaration",
     ),
     (
         "http://www.w3.org/2000/01/rdf-schema#label",
@@ -374,8 +397,34 @@ fn class_accounted(term: UnitTerm<'_>, universal_ok: bool, empty_ok: bool) -> bo
     }
 }
 
+/// Whether an IRI is a relation with no engine law of its own: an ordinary term outside
+/// the interpreted namespaces, or an interpreted-namespace term listed as a plain relation.
+pub(super) fn relation_accounted(iri: &str) -> bool {
+    !interpreted(iri)
+        || ACCOUNTED_PREDICATES
+            .iter()
+            .any(|(listed, positions, _)| *listed == iri && *positions == Positions::Relation)
+}
+
 fn property_accounted(term: UnitTerm<'_>) -> bool {
-    matches!(term, UnitTerm::Iri(iri) if !interpreted(iri))
+    matches!(term, UnitTerm::Iri(iri) if relation_accounted(iri))
+}
+
+/// Why a well-formed property chain is not accounted, or `None` when the completed native
+/// closure satisfies it. The engine closes the chain by `dl:property-chain`, so every
+/// property it composes and implies must be a plain relation: a chain through a property
+/// that carries its own engine law has no account here.
+pub(super) fn account_property_chain(
+    chain: &gmeow_logic_compile::source_inventory::PropertyChain,
+) -> Option<String> {
+    std::iter::once(&chain.property)
+        .chain(&chain.members)
+        .find(|iri| !relation_accounted(iri))
+        .map(|iri| {
+            format!(
+                "property chain uses {iri}, which is not a plain relation on the accounting list"
+            )
+        })
 }
 
 /// An atom's sign after classical negation normalization. A negative occurrence
@@ -449,7 +498,7 @@ pub(super) fn account_predication(
             (subject, object),
             (UnitTerm::Iri(left), UnitTerm::Iri(right)) if left == right
         ),
-        Positions::Individuals | Positions::Annotation => true,
+        Positions::Individuals | Positions::Relation | Positions::Annotation => true,
     };
     (!accounted)
         .then(|| format!("{predicate} is accounted only for the positions on its list entry"))

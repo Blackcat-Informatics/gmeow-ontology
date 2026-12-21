@@ -1,13 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# The gmeow:doc* projection vocabulary — the TBox for the self-hosting
-# documentation projection (crates/docs/src/rdf.rs::to_gmeow_rdf). That emitter
-# dogfoods the doc model into the gmeow:graph/documentation named graph as
-# generated A-Box instance data; this module owns the classes, predicates, and
-# value individuals it materializes, so every projected term carries a
-# declaration (the orphan-zero contract enforced by
-# crates/docs/tests/vocabulary_ownership.rs).
+# The documentation model (crates/docs-model/src/rdf.rs) projects records
+# into the named graph <https://blackcatinformatics.ca/gmeow/graph/documentation>.
+# This module declares the record classes, predicates and evidence kinds.
+# See crates/docs/tests/vocabulary_ownership.rs for vocabulary coverage.
 #
 # The projected instances are generated A-Box (gmeow:boxABox individuals in a
 # downstream named graph); the vocabulary HERE is TBox. The per-instance
@@ -42,7 +39,7 @@ gmeow:DocumentedTerm
     gmeow:avoidWhen "Avoid conflating it with the documented term itself (they are distinct IRIs — the record documents the term) and avoid authoring it by hand: it is a generated projection of the doc model, regenerated from the slice sources."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     gmeow:howToUse "Let the docs projection mint one per documented term; read it to query the documentation surface as RDF — follow gmeow:documents to the term and gmeow:docOwnerSlice to its slice, and join gmeow:DocEvidence nodes for its proof-carrying panels."@x-gmeow-english ;
-    gmeow:useWhen "Use to name the RDF record standing for a term's documentation page, so the documentation surface is itself SPARQL-queryable RDF folded into gmeow.gts beside the ontology it describes (Principle 4)."@x-gmeow-english .
+    gmeow:useWhen "Use this record to query a term’s documentation page and its evidence in the documentation graph."@x-gmeow-english .
 
 gmeow:DocumentedSlice
     a logic:Kind ,
@@ -98,13 +95,13 @@ gmeow:DocumentedDocument
     rdfs:label "Documented Document"@x-gmeow-english ;
     rdfs:subClassOf gmeow:InformationObject ;
     logic:formalizes logic:documentedDocumentSubsumption ;
-    skos:definition "The documentation-projection record for one canonical slice-Markdown source (the slice's docs.md, or any recursively-discovered text/markdown file such as a design/*.md). It gmeow:documents the owning slice IRI and carries the source's gmeow:docSourcePath, gmeow:docTitle, gmeow:docRawDigest, and the gmeow:docUrl of the page the single source-to-page authority resolved it to. Distinct from the slice itself and from the gmeow:DocumentedSlice manifest record: this record stands for one rendered prose document, minted per discovered Markdown source by the docs projection."@x-gmeow-english ;
-    skos:example "ex:entryDocZooArchitecture a gmeow:DocumentedDocument ; gmeow:documents ex:sliceZoo ; gmeow:docSourcePath \"design/ARCHITECTURE.md\" ; gmeow:docTitle \"Architecture\" ; gmeow:docUrl \"slices/zoo/documents/design/architecture/\" ."@x-gmeow-english ;
-    skos:scopeNote "Scoped to canonical slice Markdown sources under a slice directory (docs.md and design/*.md). It does NOT stand for a term's per-term documentation page (that is gmeow:DocumentedTerm), nor for a repo-level document outside any slice, nor for a rendered non-Markdown artifact."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid using it in place of the gmeow:DocumentedSlice record (that stands for the slice's manifest page, not a prose document), and avoid hand-authoring it: it is a regenerated projection of the slice's Markdown sources."@x-gmeow-english ;
+    skos:definition "The generated record for one published Markdown source. It associates the owning slice or shared work with the source path, title, raw byte digest and rendered page."@x-gmeow-english ;
+    skos:example "ex:guide a gmeow:DocumentedDocument ; gmeow:documents <https://blackcatinformatics.ca/gmeow/repo/slices/grounding/README.md> ; gmeow:docSourcePath \"slices/grounding/README.md\" ; gmeow:docTitle \"Grounding in GMEOW\"@x-gmeow-english ; gmeow:docUrl \"grounding/\" ."@x-gmeow-english ;
+    skos:scopeNote "Includes Markdown files discovered in a slice and the shared publications at slices/grounding/README.md, docs/POSITIONS/*.md and docs/four-boxes.md."@x-gmeow-english ;
+    gmeow:avoidWhen "Use gmeow:DocumentedSlice for the slice manifest and gmeow:DocumentedTerm for a vocabulary term. A slice and its docs.md have distinct records even when they share a page."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
-    gmeow:howToUse "Let the docs projection mint one per discovered slice Markdown source; follow gmeow:documents to the owning slice and gmeow:docUrl to the resolved rendered page."@x-gmeow-english ;
-    gmeow:useWhen "Use to name the RDF record for one rendered slice document when querying which Markdown sources are documented and where their pages live."@x-gmeow-english .
+    gmeow:howToUse "Identify a source by the pair gmeow:documents and gmeow:docSourcePath. Follow gmeow:docUrl to the page and compare gmeow:docRawDigest with the SHA-256 digest of the file."@x-gmeow-english ;
+    gmeow:useWhen "Use this record to find which Markdown source supplies a page or which pages belong to a slice."@x-gmeow-english .
 
 # ── Subsumption grounding (the logic: axiom the class taxonomy projects from) ───
 # gmeow:DocumentedDocument's rdfs:subClassOf gmeow:InformationObject taxonomy edge
@@ -119,7 +116,7 @@ gmeow:DocumentedDocument
 logic:documentedDocumentSubsumption a logic:Formula ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documentation> ;
     rdfs:label "DocumentedDocument ⊑ InformationObject"@x-gmeow-english ;
-    skos:definition "The subsumption axiom the gmeow:DocumentedDocument rdfs:subClassOf gmeow:InformationObject taxonomy edge projects from: ∀x. DocumentedDocument(x) → InformationObject(x) — every documented-document record is an information object (the RDF twin of one rendered slice-Markdown source)."@x-gmeow-english ;
+    skos:definition "The axiom ∀x. DocumentedDocument(x) → InformationObject(x) classifies every record of a published Markdown source as an information object."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
     logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "x" ] ;
     logic:forall logic:documentedDocumentImpl .
@@ -201,13 +198,10 @@ gmeow:docEvidenceKindProvenance
     gmeow:graphBoxRole gmeow:boxABox .
 
 # ── Projection predicates that point AT other resources ──────────────────────
-# gmeow:documents / gmeow:docOwnerSlice point at TBox terms and slice/ontology
-# nodes; gmeow:docGroundedBy carries BOTH IRI truthmakers (competency, stage,
-# fixture IRIs) and code literals (finding codes, loss-target ids). All three are
-# OWL AnnotationProperty (the gmeow:accordingTo pattern, Principle 3) so the
-# generated OWL stays in OWL 2 DL despite pointing at classes/properties (which a
-# logical object property would pun as individuals) or mixing IRI and literal
-# objects (which no single OWL ObjectProperty / OWL DatatypeProperty could hold).
+# gmeow:documents can point to terms, slices or shared works. Only
+# gmeow:docOwnerSlice identifies the slice that owns a documented term.
+# gmeow:docGroundedBy admits both IRIs and literal codes. The OWL view uses
+# annotations for these links to preserve their targets (Principle 3).
 
 gmeow:documents
     a logic:AnnotationProperty ;
@@ -215,12 +209,12 @@ gmeow:documents
     gmeow:addedInVersion "0.1.0" ;
     gmeow:termStability gmeow:stabilityExperimental ;
     rdfs:label "documents"@x-gmeow-english ;
-    skos:definition "Links a documentation-projection record (gmeow:DocumentedTerm / gmeow:DocumentedSlice / gmeow:DocumentedConcern / gmeow:DocumentedMappingSet / gmeow:DocEvidence) to the real subject IRI it documents — the term, slice, concern, or mapping set. An OWL AnnotationProperty (Principle 3) because its object is frequently a TBox class or property, which a logical object property would pun as an individual; the annotation form keeps the generated OWL in OWL 2 DL."@x-gmeow-english ;
+    skos:definition "Links a documentation record to the IRI of a subject it describes. The annotation can point directly to a class or property without treating it as an individual in the OWL view."@x-gmeow-english ;
     skos:example "ex:entryCat gmeow:documents gmeow:Cat ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid pointing it at the documentation record itself (it points AT the documented subject, not back at the record) and avoid using it as a logical object property — its object is often a class or property, so it stays an annotation."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox ;
-    gmeow:howToUse "Set exactly one gmeow:documents on each documentation record, pointing at the real IRI the record is about; walk it to move from the documentation surface back to the documented vocabulary."@x-gmeow-english ;
-    gmeow:useWhen "Use to name the subject a documentation record is about — the bridge from the documentation graph back to the term, slice, concern, or mapping set it describes."@x-gmeow-english .
+    gmeow:howToUse "Each gmeow:DocumentedDocument points to one subject. For slice Markdown, follow the slice IRI. For a shared publication, follow the gmeow:CreativeWork IRI https://blackcatinformatics.ca/gmeow/repo/{path} with the repository-relative source path."@x-gmeow-english ;
+    gmeow:useWhen "Use this link to find documentation for a term, slice, concern, mapping set or shared work."@x-gmeow-english .
 
 gmeow:docOwnerSlice
     a logic:AnnotationProperty ;
@@ -363,7 +357,7 @@ gmeow:docJudgment
     gmeow:addedInVersion "0.1.0" ;
     gmeow:termStability gmeow:stabilityExperimental ;
     rdfs:label "doc judgment"@x-gmeow-english ;
-    rdfs:range xsd:string ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string rdf:langString rdf:dirLangString ) ] ;
     skos:definition "The optional preservation / confidence judgment a gmeow:DocEvidence node carries when its kind has one — e.g. the distinct projection-loss preservation kinds (\"SoundUnderApproximation, ValidationOnly\") on a loss node. Absent when the kind carries no judgment; never a placeholder."@x-gmeow-english ;
     skos:example "ex:evCatLoss gmeow:docJudgment \"SoundUnderApproximation\" ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid inventing a judgment for a kind that has none (leave it absent) and avoid overloading it with the claim text — it is the preservation/confidence verdict, not the summary."@x-gmeow-english ;
@@ -1192,12 +1186,12 @@ gmeow:docSourcePath
     gmeow:termStability gmeow:stabilityExperimental ;
     rdfs:label "doc source path"@x-gmeow-english ;
     logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] ;
-    skos:definition "The normalized logical source path of a gmeow:DocumentedDocument, relative within its owning slice (forward-slash separators, no leading './' or '/', e.g. \"design/ARCHITECTURE.md\"). The stable sort key and provenance handle back to the authored Markdown source the rendered page projects."@x-gmeow-english ;
+    skos:definition "The normalized path to a published Markdown file, relative to its slice directory for a slice source or to the repository root for a shared work."@x-gmeow-english ;
     skos:example "ex:entryDocZooArchitecture gmeow:docSourcePath \"design/ARCHITECTURE.md\" ."@x-gmeow-english ;
-    skos:scopeNote "Always slice-relative and normalized (forward slashes, no leading './' or '/', no '..'); it is a logical source path into the slice, never an absolute filesystem path nor a rendered site URL (that is gmeow:docUrl)."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid carrying an absolute or slice-external path here — the value is always slice-relative and normalized; a non-UTF-8 or colliding source hard-fails at discovery rather than emitting a malformed path."@x-gmeow-english ;
+    skos:scopeNote "Use forward slashes, preserve case and omit leading ./ or / and parent directory segments. For the shared grounding guide the path is slices/grounding/README.md."@x-gmeow-english ;
+    gmeow:avoidWhen "Exclude absolute filesystem paths. Use gmeow:docUrl for the site path of the rendered page."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox ;
-    gmeow:howToUse "Let the docs projection carry each document's normalized slice-relative source path; follow it back to the authored Markdown, and use it as the deterministic ordering key over a slice's documents."@x-gmeow-english ;
+    gmeow:howToUse "Read gmeow:documents before resolving the path. Several slices can each have a source named docs.md."@x-gmeow-english ;
     gmeow:useWhen "Use to carry and query the authored source path a rendered documentation page projects."@x-gmeow-english .
 
 gmeow:docTitle
@@ -1208,12 +1202,12 @@ gmeow:docTitle
     gmeow:termStability gmeow:stabilityExperimental ;
     rdfs:label "doc title"@x-gmeow-english ;
     logic:range rdfs:Literal ;
-    skos:definition "The title of a gmeow:DocumentedDocument — the first ATX H1 of the Markdown source when present, else a humanized fallback from the filename stem (\"design/ARCHITECTURE.md\" → \"Architecture\"). The label shown for the document in its owning slice's child-document index and in the search corpus."@x-gmeow-english ;
+    skos:definition "The display title of a slice or shared Markdown document. The first nonempty ATX level-one heading supplies the title. Otherwise the projection forms a title from the filename stem."@x-gmeow-english ;
     skos:example "ex:entryDocZooArchitecture gmeow:docTitle \"Architecture\" ."@x-gmeow-english ;
-    skos:scopeNote "The document's own display title (its first H1 or a humanized filename), NOT the owning slice's title and NOT the record's structural rdfs:label (which is the generated documentation-entry annotation)."@x-gmeow-english ;
+    skos:scopeNote "The title belongs to the source document. The slice and the documentation record have their own labels."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid emitting it empty — a source with no H1 falls back to the humanized filename, never a vacuous title."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox ;
-    gmeow:howToUse "Let the docs projection carry each document's H1-or-humanized title; render it as the child-document link text and index it in the docs search corpus."@x-gmeow-english ;
+    gmeow:howToUse "Use the title as link text for the document and gmeow:docUrl as the destination."@x-gmeow-english ;
     gmeow:useWhen "Use to carry and query the human title of a rendered documentation page."@x-gmeow-english .
 
 gmeow:docRawDigest
@@ -1376,7 +1370,7 @@ gmeow:DocumentedTermOwnerIriConstraint
 <https://blackcatinformatics.ca/gmeow/slices/documentation>
     a logic:Ontology ;
     dcterms:isPartOf <https://blackcatinformatics.ca/gmeow> ;
-    rdfs:comment "The TBox for the self-hosting documentation projection: the gmeow:doc* vocabulary that crates/docs projects into the gmeow:graph/documentation named graph as generated A-Box, so the documentation surface is itself SPARQL-queryable RDF folded into gmeow.gts beside the ontology it describes (Principle 4). The record classes (gmeow:DocumentedTerm / gmeow:DocumentedSlice / gmeow:DocumentedConcern / gmeow:DocumentedMappingSet) reify per-artifact documentation pages; the uniform gmeow:DocEvidence node reifies one grounded 'claim with its grounds' unit per (term, gmeow:DocEvidenceKind), so a new evidence source enters as a new kind rather than a new predicate family. The per-instance provenance predicates the projection reuses (gmeow:addedInVersion, gmeow:definitionDigest, gmeow:hasChangelogEntry, gmeow:entryVersion, gmeow:entryNote, gmeow:ChangelogEntry) stay owned by slices/core/versions."@x-gmeow-english ;
+    rdfs:comment "This slice defines the vocabulary of the documentation graph. Generated records describe terms, slices, concerns, mapping sets and published Markdown from slices and shared works. Each gmeow:DocEvidence links a claim to its grounds. The versions slice owns the version and changelog terms."@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/documentation> ;
     rdfs:label "GMEOW Documentation Module"@x-gmeow-english ;
     skos:definition "The GMEOW Documentation Module — classes, properties, and individuals of the GMEOW super-vocabulary."@x-gmeow-english ;

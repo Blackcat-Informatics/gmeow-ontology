@@ -88,7 +88,7 @@ pub fn observe_shipped(dataset: &RdfDataset) -> gmeow_errors::Result<ShippedObse
         graph_digest: purrdf::try_graph_digest_view(
             dataset,
             GRAPH,
-            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(Diag::from)?
         .to_hex(),
@@ -109,7 +109,7 @@ pub(super) fn record(
             let source_digest = catalog.document_digest(NORMS_SOURCE)?.to_owned();
             close(norms, &source_digest, claims)
         })()
-        .map_err(|error| DiagLedger::new().record(error, StageId::new("validate.norm-claims"))),
+        .map_err(|error| DiagLedger::new().record(&error, StageId::new("validate.norm-claims"))),
     };
     artifacts.insert(
         CHANNEL.to_owned(),

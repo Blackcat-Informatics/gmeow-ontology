@@ -73,7 +73,7 @@ read those before authoring. Summary:
 
 | Cell | Class | Use when | Key fields |
 |---|---|---|---|
-| Competency | `gmeow:CompetencyQuestion` | a query must answer a certain way | `cqQuery` \| `cqQueryFile`; `cqExpectAsk` (ASK) or `cqExpectRow`+`cqExactRows` (SELECT); `cqRationale`; optional `cqReasoning gmeow:reasoningRdfs`; optional `cqDataFile` (ABox overlay, asserted lane only) |
+| Competency | `gmeow:CompetencyQuestion` | a query must answer a certain way | `cqQuery` \| `cqQueryFile`; `cqExpectAsk` (ASK) or `cqExpectRow`+`cqExactRows` (SELECT); `cqRationale`; optional `cqReasoning`, `cqDataFile`, `cqExternalCorpus` and `cqImportFile` |
 | Structural | `gmeow:StructuralAssertion` | a MUST / MUST-NOT invariant over the module graph | `saPolarity` (`must`/`mustNot`); `saPattern` (ASK); `saScope` (`scopeModule` / `scopeModuleAndExamples`); `saRationale` |
 | Example conformance | `gmeow:ExampleConformance` | a specific example must conform / counter-example must violate | `exampleFile` (slice-relative); `expectedOutcome` (`conforms`/`violates`); `expectedViolationCode` (e.g. `shacl.MinCountConstraintComponent`) |
 
@@ -83,9 +83,9 @@ Discipline that keeps cells honest:
   constraint-component code (`shacl.<Component>`, from
   `gmeow_validate::findings::finding_from_shacl`); isolate one violation per
   counter-example so `(fixture, code)` still pins it exactly.
-- **Reasoning lane.** Cells run over the asserted merged TBox by default;
-  `cqReasoning gmeow:reasoningRdfs` opts a competency cell into RDFS closure.
-  `cqDataFile` overlays an ABox for one cell, asserted lane only.
+- **Reasoning lane.** Select the [inputs and reasoning profile](TESTING.md#the-lanes)
+  for each competency cell. The data overlay participates in the selected closure.
+  A named external corpus uses its data and explicit imports alone.
 - **Scope is closed.** `saScope` is exactly `scopeModule` or
   `scopeModuleAndExamples` — do not mint new scopes.
 

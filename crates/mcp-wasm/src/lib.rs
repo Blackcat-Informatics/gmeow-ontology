@@ -244,3 +244,5 @@ mod tests {
         );
     }
 }
+
+::gmeow_browser_host::export_install_scratch!();

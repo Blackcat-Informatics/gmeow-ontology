@@ -1,23 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! Peerage-aware projection of an [`OwnershipReport`]'s undeclared-dependency
-//! diagnostics: an undeclared cross-slice edge between two mutually declared
-//! `gmeow:sliceCoFoundationalWith` grounding peers (`lang:`/`math:`/`logic:`) is
-//! not automatically an ownership violation — Principle 19's peerage grant
-//! deliberately lets the three grounding slices reference each other — but that
-//! grant is not a blank cheque either: docs/GROUNDING.md's "seam registry" is the
-//! CLOSED set of sanctioned cross-grounding reference channels, and every peered
-//! crossing must land on one of them. (The registry's SIZE is governance data
-//! this engine never hard-codes — it reads whatever the manifests authorize; the
-//! deliberate-change gate on that size is
-//! `crates/pipeline/src/stages/carrier.rs`.)
-//!
-//! [`classify`] joins each undeclared *semantic* [`OwnershipDiagnostic`] to its
-//! computed [`DependencyEdge`] (evidence + reconciliation) and to the seam
-//! registry + peerage relation read straight off the grounding manifests, and
-//! [`peerage_aware_ownership_findings`] projects the result into the same
-//! `Finding` surface [`crate::slice_ownership::ownership_findings`] uses:
+//! Check every semantic edge between mutually declared grounding peers against
+//! the direction, carrying terms and roles in the manifest registry. The same
+//! check applies to declared and undeclared dependencies. Undeclared edges
+//! outside the peer group retain their ordinary ownership findings.
 //!
 //! * **Covered** — both grounding peers, mutually declared, and every
 //!   referenced term on the edge is carried by a seam whose direction matches
@@ -64,7 +51,7 @@
 //! # R6: grounding doctrine (a grounding slice never consumes a grounding concept downward)
 //!
 //! [`peerage_aware_ownership_findings`] ALSO folds in
-//! [`grounding_doctrine_findings`]: `docs/GROUNDING.md`'s **tier rule** — "a
+//! [`grounding_doctrine_findings`]: `slices/grounding/README.md`'s **tier rule** — "a
 //! grounding slice never depends on a non-grounding slice **for a grounding
 //! concept**" — is invisible to [`is_forbidden_edge`], because all three
 //! grounding slices are `gmeow:tierCore`, so `logic → cognition` reads as an
@@ -186,7 +173,7 @@ const GMEOW_SEAM_OWNING_DOC: &str = "https://blackcatinformatics.ca/gmeow/seamOw
 pub(crate) const GMEOW_CO_FOUNDATIONAL_WITH: &str =
     "https://blackcatinformatics.ca/gmeow/sliceCoFoundationalWith";
 /// `gmeow:GroundingDomain` — one of the three external-grounding subject-matter
-/// domains of `docs/GROUNDING.md`'s "External grounding ownership" table.
+/// domains of `slices/grounding/README.md`'s "External grounding ownership" table.
 const GMEOW_GROUNDING_DOMAIN: &str = "https://blackcatinformatics.ca/gmeow/GroundingDomain";
 /// `gmeow:groundingDomainOwner` — the grounding slice a domain's concepts belong to.
 const GMEOW_GROUNDING_DOMAIN_OWNER: &str =
@@ -571,6 +558,14 @@ type TermPredicates = BTreeMap<String, BTreeSet<String>>;
 /// re-parses an artifact per crossing.
 #[derive(Debug, Default)]
 struct ReferencePredicateIndex {
+    /// Modules using the digest IRI as a datatype operand in a component comparison.
+    digest_comparisons: BTreeSet<(SliceIri, String)>,
+    /// Mappings where every occurrence of the quantity class belongs to the SUMO source.
+    quantity_sources: BTreeSet<(SliceIri, String)>,
+    /// Modules where only objective signatures name the quantity class.
+    quantity_ranges: BTreeSet<(SliceIri, String)>,
+    /// Using a term as subject or predicate is independent of any annotation about it.
+    direct_uses: BTreeMap<(SliceIri, String), BTreeSet<String>>,
     /// `(slice IRI, artifact logical path)` -> term IRI -> the set of
     /// predicates that reference it as an object anywhere in that artifact.
     by_artifact: BTreeMap<(SliceIri, String), TermPredicates>,
@@ -584,7 +579,13 @@ impl ReferencePredicateIndex {
     fn absorb_artifact(&mut self, slice: &SliceIri, logical_path: &str, ds: &Dataset) {
         self.non_coupling.absorb(ds);
         let mut term_predicates: TermPredicates = BTreeMap::new();
-        ds.for_each_quad(|_s, p, o, _g| {
+        let key = (slice.clone(), logical_path.to_owned());
+        let direct = self.direct_uses.entry(key.clone()).or_default();
+        ds.for_each_quad(|s, p, o, _g| {
+            direct.insert(p.to_owned());
+            if let Subject::Named(iri) = s {
+                direct.insert(iri);
+            }
             if let Object::Named(iri) = o {
                 term_predicates
                     .entry(iri)
@@ -592,8 +593,70 @@ impl ReferencePredicateIndex {
                     .insert(p.to_string());
             }
         });
+        if digest_comparison_only(ds.inner()) {
+            self.digest_comparisons.insert(key.clone());
+        }
+        if quantity_range_only(ds.inner()) {
+            self.quantity_ranges.insert(key.clone());
+        }
+        if quantity_source_only(ds.inner()) {
+            self.quantity_sources.insert(key);
+        }
         self.by_artifact
             .insert((slice.clone(), logical_path.to_string()), term_predicates);
+    }
+
+    fn permits_role(&self, seam: &SeamRecord, evidence: &purrdf::slice::EdgeEvidence) -> bool {
+        let artifact = &evidence.from_artifact;
+        let key = (artifact.slice.clone(), artifact.logical_path.clone());
+        let term = evidence.referenced_term.as_str();
+        match seam.iri.as_str() {
+            "https://blackcatinformatics.ca/gmeow/seam/mathematical-readings" => {
+                artifact.role == ArtifactRole::CompetencyQuery
+            }
+            "https://blackcatinformatics.ca/gmeow/seam/quantity-boundary" => {
+                (artifact.role == ArtifactRole::Mapping && self.quantity_sources.contains(&key))
+                    || (artifact.role == ArtifactRole::Module
+                        && self.quantity_ranges.contains(&key))
+            }
+            "https://blackcatinformatics.ca/gmeow/seam/gmn-logical-plane-verification" => {
+                artifact.role == ArtifactRole::VerifyQuery
+                    || (artifact.role == ArtifactRole::Module
+                        && matches!(
+                            term,
+                            "https://blackcatinformatics.ca/gmeow/gmnGlyphInScope"
+                                | "https://blackcatinformatics.ca/gmeow/gmnGlyphNamedKeyRuled"
+                        )
+                        && self
+                            .by_artifact
+                            .get(&key)
+                            .is_some_and(|refs| !refs.contains_key(term)))
+            }
+            "https://blackcatinformatics.ca/gmeow/seam/digest-datatypes" => {
+                artifact.role == ArtifactRole::Module
+                    && self
+                        .by_artifact
+                        .get(&key)
+                        .and_then(|refs| refs.get(term))
+                        .is_some_and(|predicates| {
+                            predicates.iter().all(|p| {
+                                matches!(
+                                    p.as_str(),
+                                    "https://blackcatinformatics.ca/logic/range"
+                                        | "https://blackcatinformatics.ca/logic/allValuesFrom"
+                                        | "http://www.w3.org/1999/02/22-rdf-syntax-ns#first"
+                                ) || (p == "https://blackcatinformatics.ca/logic/termIri"
+                                    && term == "https://blackcatinformatics.ca/gmeow/sha256Digest"
+                                    && self.digest_comparisons.contains(&key))
+                            })
+                        })
+                    && !self
+                        .direct_uses
+                        .get(&key)
+                        .is_some_and(|terms| terms.contains(term))
+            }
+            _ => true,
+        }
     }
 
     /// Whether `term`, as referenced from `from_slice`'s `logical_path`
@@ -608,6 +671,13 @@ impl ReferencePredicateIndex {
     /// `queries/**/*.rq` `Query` edge) or `term` was never seen as an object at
     /// all in that artifact.
     fn is_pure_non_coupling(&self, from_slice: &str, logical_path: &str, term: &str) -> bool {
+        if self
+            .direct_uses
+            .get(&(from_slice.to_owned(), logical_path.to_owned()))
+            .is_some_and(|terms| terms.contains(term))
+        {
+            return false;
+        }
         let Some(term_predicates) = self
             .by_artifact
             .get(&(from_slice.to_string(), logical_path.to_string()))
@@ -621,10 +691,143 @@ impl ReferencePredicateIndex {
     }
 }
 
+/// A datatype comparison may name the digest in slot 2 of termSameComponent
+/// when slot 1 selects the datatype component of the input term.
+fn digest_comparison_only(ds: &purrdf::RdfDataset) -> bool {
+    use purrdf::{DatasetView, GraphMatch, TermRef};
+    let Some(digest) = ds.term_id_by_iri("https://blackcatinformatics.ca/gmeow/sha256Digest")
+    else {
+        return false;
+    };
+    let [
+        Some(iri),
+        Some(index),
+        Some(argument),
+        Some(relation),
+        Some(comparison),
+        Some(datatype),
+    ] = [
+        "termIri",
+        "termIndex",
+        "argument",
+        "relation",
+        "termSameComponent",
+        "componentDatatype",
+    ]
+    .map(|name| ds.term_id_by_iri(&format!("https://blackcatinformatics.ca/logic/{name}")))
+    else {
+        return false;
+    };
+    let graph = GraphMatch::Default;
+    let slot = |subject, position| {
+        let mut matches = ds.quads_for_pattern(Some(subject), Some(index), None, graph);
+        matches.next().is_some_and(|row| matches!(ds.resolve(row.o), TermRef::Literal { lexical, .. } if lexical == position))
+            && matches.next().is_none()
+    };
+    for operand in ds.quads_for_pattern(None, Some(iri), Some(digest), GraphMatch::Any) {
+        if operand.g.is_some() || !slot(operand.s, "2") {
+            return false;
+        }
+        let mut parents = ds
+            .quads_for_pattern(None, Some(argument), Some(operand.s), graph)
+            .peekable();
+        if parents.peek().is_none()
+            || !parents.all(|parent| {
+                ds.quads_for_pattern(Some(parent.s), Some(relation), Some(comparison), graph)
+                    .next()
+                    .is_some()
+                    && ds
+                        .quads_for_pattern(Some(parent.s), Some(argument), None, graph)
+                        .any(|child| {
+                            slot(child.o, "1")
+                                && ds
+                                    .quads_for_pattern(
+                                        Some(child.o),
+                                        Some(iri),
+                                        Some(datatype),
+                                        graph,
+                                    )
+                                    .next()
+                                    .is_some()
+                        })
+            })
+        {
+            return false;
+        }
+    }
+    true
+}
+
+/// Only the two typed objective roles may use the quantity class in a signature.
+fn quantity_range_only(ds: &purrdf::RdfDataset) -> bool {
+    let (Some(quantity), Some(range)) = (
+        ds.term_id_by_iri("https://blackcatinformatics.ca/math/Quantity"),
+        ds.term_id_by_iri("https://blackcatinformatics.ca/logic/range"),
+    ) else {
+        return false;
+    };
+    let roles = ["objectiveQuantity", "attainmentThreshold"]
+        .map(|local| ds.term_id_by_iri(&format!("https://blackcatinformatics.ca/logic/{local}")));
+    let mut used = false;
+    for q in ds.quads() {
+        if [q.s, q.p, q.o].contains(&quantity) {
+            if q.p != range || q.o != quantity || !roles.contains(&Some(q.s)) {
+                return false;
+            }
+            used = true;
+        }
+    }
+    used && !ds.annotations().any(|(s,p,o)| [s,p,o].contains(&quantity))
+        && !ds.reifiers().any(|(r, t)| r == quantity ||
+            matches!(ds.resolve(t), purrdf::TermRef::Triple {s,p,o} if [s,p,o].contains(&quantity)))
+}
+
+/// Check the asserted bridge and its native statement evidence together.
+fn quantity_source_only(ds: &purrdf::RdfDataset) -> bool {
+    use purrdf::TermRef;
+    let (Some(quantity), Some(broad), Some(sumo), Some(endpoint)) = (
+        ds.term_id_by_iri("https://blackcatinformatics.ca/math/Quantity"),
+        ds.term_id_by_iri("http://www.w3.org/2004/02/skos/core#broadMatch"),
+        ds.term_id_by_iri("https://www.ontologyportal.org/SUMO.owl#Quantity"),
+        ds.term_id_by_iri("https://blackcatinformatics.ca/logic/sourceEndpoint"),
+    ) else {
+        return false;
+    };
+    let is_bridge = |s, p, o| s == quantity && p == broad && o == sumo;
+    let mut asserted = false;
+    for q in ds.quads() {
+        if is_bridge(q.s, q.p, q.o) {
+            asserted = true;
+        } else if [q.s, q.p, q.o].contains(&quantity) {
+            return false;
+        }
+    }
+    let mut sources = BTreeSet::new();
+    for (r, t) in ds.reifiers() {
+        if let TermRef::Triple { s, p, o } = ds.resolve(t) {
+            if is_bridge(s, p, o) {
+                sources.insert(r);
+            } else if [s, p, o].contains(&quantity) {
+                return false;
+            }
+        }
+    }
+    let mut bound = false;
+    for (r, p, o) in ds.annotations() {
+        if o == quantity {
+            if p != endpoint || !sources.contains(&r) {
+                return false;
+            }
+            bound = true;
+        }
+    }
+    asserted && bound
+}
+
 // ── Grounding concepts: the authored subject-matter judgment ─────────────────
 
 /// One `gmeow:GroundingDomain` individual: one of the three external-grounding
-/// subject-matter domains of `docs/GROUNDING.md`'s "External grounding
+/// subject-matter domains of `slices/grounding/README.md`'s "External grounding
 /// ownership" table, read off the grounding manifest that declares it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct GroundingDomainRecord {
@@ -641,7 +844,7 @@ struct GroundingDomainRecord {
 /// Which terms the corpus DECLARES to be grounding concepts, and in which
 /// grounding domain.
 ///
-/// `docs/GROUNDING.md`'s tier rule is qualified — "a grounding slice never
+/// `slices/grounding/README.md`'s tier rule is qualified — "a grounding slice never
 /// depends on a non-grounding slice **for a grounding concept**" — and whether
 /// a term's subject matter is linguistic, mathematical or logical is a
 /// judgment about MEANING that no graph shape can decide. It is therefore
@@ -667,35 +870,57 @@ struct GroundingConceptIndex {
 impl GroundingConceptIndex {
     /// Absorb every `<term> gmeow:groundingConceptDomain <domain>` marker in one
     /// already-parsed artifact graph.
-    fn absorb_markers(&mut self, ds: &Dataset) {
+    fn absorb_markers(&mut self, ds: &Dataset, path: &Path) -> Result<()> {
+        let mut conflict = None;
         ds.for_each_quad(|s, p, o, _g| {
             if p != GMEOW_GROUNDING_CONCEPT_DOMAIN {
                 return;
             }
             let (Subject::Named(term), Object::Named(domain)) = (s, o) else {
+                conflict = Some("groundingConceptDomain requires named endpoints".to_owned());
                 return;
             };
-            self.term_domain.insert(term, domain);
+            if let Some(previous) = self.term_domain.get(&term) {
+                if previous != &domain {
+                    conflict = Some(format!(
+                        "conflicting grounding domains for <{term}>: <{previous}> and <{domain}>"
+                    ));
+                }
+            } else {
+                self.term_domain.insert(term, domain);
+            }
         });
+        conflict.map_or(Ok(()), |msg| Err(parse_err(path, &msg)))
     }
 
     /// Absorb every `gmeow:GroundingDomain` individual declared in one manifest
-    /// graph. A domain with no `gmeow:groundingDomainOwner` is skipped rather
-    /// than guessed at: the owner is what makes the reconciliation direction
-    /// nameable, and the R6 finding below states it.
+    /// graph. Each domain has exactly one named grounding owner.
     fn absorb_domains(&mut self, ds: &Dataset, path: &Path) -> Result<()> {
         for iri in ds
             .subjects_of_type(GMEOW_GROUNDING_DOMAIN)
             .map_err(|e| parse_err(path, &e.to_string()))?
         {
-            let Some(owner) = ds
-                .object_iris(&iri, GMEOW_GROUNDING_DOMAIN_OWNER)
-                .map_err(|e| parse_err(path, &e.to_string()))?
-                .into_iter()
-                .min()
-            else {
-                continue;
+            let owners = ds
+                .objects(&iri, GMEOW_GROUNDING_DOMAIN_OWNER)
+                .map_err(|e| parse_err(path, &e.to_string()))?;
+            let [Object::Named(owner)] = owners.as_slice() else {
+                return Err(parse_err(
+                    path,
+                    &format!("grounding domain <{iri}> requires exactly one named owner"),
+                ));
             };
+            if let Some(existing) = self.domains.get(&iri)
+                && &existing.owner != owner
+            {
+                return Err(parse_err(
+                    path,
+                    &format!(
+                        "grounding domain <{iri}> has conflicting owners <{}> and <{owner}>",
+                        existing.owner
+                    ),
+                ));
+            }
+            let owner = owner.clone();
             let label = ds
                 .objects(&iri, RDFS_LABEL_TERM)
                 .map_err(|e| parse_err(path, &e.to_string()))?
@@ -716,10 +941,6 @@ impl GroundingConceptIndex {
     /// `term` carries no marker (ordinary domain vocabulary — the case the
     /// unqualified reading of the tier rule got wrong).
     ///
-    /// A marker naming a domain no grounding manifest declares resolves to
-    /// `None`: an undeclared domain has no owner, so there is no reconciliation
-    /// direction to state. That combination is itself caught, as an
-    /// `authoring.undeclared-term` finding on the dangling domain IRI.
     fn domain_of(&self, term: &str) -> Option<&GroundingDomainRecord> {
         self.domains.get(self.term_domain.get(term)?)
     }
@@ -760,10 +981,28 @@ impl CorpusIndex {
                     &artifact.logical_path,
                     &ds,
                 );
-                grounding_concepts.absorb_markers(&ds);
+                grounding_concepts.absorb_markers(&ds, Path::new(&artifact.logical_path))?;
             }
             let manifest = manifest_dataset(record)?;
             grounding_concepts.absorb_domains(&manifest, &record.manifest_path())?;
+        }
+        let owners = grounding_slice_iris(catalog)?;
+        for domain in grounding_concepts.domains.values() {
+            if !owners.contains(&domain.owner) {
+                return Err(Diag::of_kind(crate::error::Catalog {
+                    detail: format!(
+                        "owner <{}> of <{}> is not a grounding slice",
+                        domain.owner, domain.iri
+                    ),
+                }));
+            }
+        }
+        for (term, domain) in &grounding_concepts.term_domain {
+            if !grounding_concepts.domains.contains_key(domain) {
+                return Err(Diag::of_kind(crate::error::Catalog {
+                    detail: format!("term <{term}> names undeclared grounding domain <{domain}>"),
+                }));
+            }
         }
         Ok(Self {
             reference_predicates,
@@ -882,11 +1121,18 @@ pub struct PeerageClassification {
 /// contract violation between the diagnostics and edges the analyzer itself
 /// produced — a HARD FAIL (`Err`), never a silently skipped diagnostic.
 pub fn classify(report: &OwnershipReport, catalog: &SliceCatalog) -> Result<PeerageClassification> {
+    classify_indexed(report, catalog, &CorpusIndex::build(catalog)?)
+}
+
+fn classify_indexed(
+    report: &OwnershipReport,
+    catalog: &SliceCatalog,
+    corpus: &CorpusIndex,
+) -> Result<PeerageClassification> {
     let grounding = grounding_slice_iris(catalog)?;
     let peers = peerage_pairs(catalog)?;
     let seams = seam_registry(catalog)?;
     let all_slice_iris = slice_iris(catalog);
-    let corpus = CorpusIndex::build(catalog)?;
     let reference_predicates = &corpus.reference_predicates;
 
     let mut verdicts = Vec::new();
@@ -905,7 +1151,7 @@ pub fn classify(report: &OwnershipReport, catalog: &SliceCatalog) -> Result<Peer
             continue;
         }
 
-        let edge: &DependencyEdge = report
+        report
             .edges
             .iter()
             .find(|e| {
@@ -925,6 +1171,21 @@ pub fn classify(report: &OwnershipReport, catalog: &SliceCatalog) -> Result<Peer
                     ),
                 })
             })?;
+    }
+
+    for edge in &report.edges {
+        let DependencyEdge {
+            from_slice,
+            to_slice,
+            edge_kind,
+            ..
+        } = edge;
+        let both_grounding = grounding.contains(from_slice) && grounding.contains(to_slice);
+        if !edge_kind.is_semantic()
+            || (!both_grounding && edge.reconciliation != ReconciliationStatus::Undeclared)
+        {
+            continue;
+        }
 
         // A crossing's evidence is filtered to GENUINE cross-slice term usage
         // before anything else: neither Class A (the raw IRI of some other
@@ -955,25 +1216,30 @@ pub fn classify(report: &OwnershipReport, catalog: &SliceCatalog) -> Result<Peer
         let genuine_term_list: Vec<NamedNode> =
             genuine_terms.iter().map(|t| (*t).clone()).collect();
 
-        let both_grounding = grounding.contains(from_slice) && grounding.contains(to_slice);
         let mutually_peered = peers.contains(&(from_slice.clone(), to_slice.clone()))
             && peers.contains(&(to_slice.clone(), from_slice.clone()));
 
-        let coverage = if both_grounding && mutually_peered {
+        let coverage = if both_grounding {
             let covering_seams: Vec<&SeamRecord> = seams
                 .iter()
                 .filter(|s| {
-                    s.directions
-                        .iter()
-                        .any(|(f, t)| f == from_slice && t == to_slice)
+                    mutually_peered
+                        && s.directions
+                            .iter()
+                            .any(|(f, t)| f == from_slice && t == to_slice)
                 })
                 .collect();
 
             let mut offending_terms = Vec::new();
             for term in genuine_terms {
-                let covering_seam = covering_seams
-                    .iter()
-                    .find(|seam| seam.carrying_term_iris.contains(term.as_str()));
+                let covering_seam = covering_seams.iter().find(|seam| {
+                    seam.carrying_term_iris.contains(term.as_str())
+                        && edge
+                            .evidence
+                            .iter()
+                            .filter(|e| &e.referenced_term == term)
+                            .all(|e| reference_predicates.permits_role(seam, e))
+                });
                 match covering_seam {
                     Some(seam) => crossings.push(CrossingCoverage {
                         from_slice: from_slice.clone(),
@@ -1029,7 +1295,7 @@ struct CrossingWitness {
     /// crossing, sorted by IRI. Empty for a declaration-only crossing.
     ///
     /// Carried because [`grounding_doctrine_findings`] judges the tier rule
-    /// PER TERM — `docs/GROUNDING.md` forbids a grounding slice depending on a
+    /// PER TERM — `slices/grounding/README.md` forbids a grounding slice depending on a
     /// non-grounding slice *for a grounding concept*, not in general — so the
     /// slice pair alone is not enough to decide the verdict.
     terms: BTreeSet<NamedNode>,
@@ -1218,7 +1484,7 @@ fn forbidden_tier_findings(
 /// term owned by a non-grounding slice AND that term is an authored GROUNDING
 /// CONCEPT (`gmeow:groundingConceptDomain`).
 ///
-/// This encodes `docs/GROUNDING.md`'s **tier rule** verbatim — "a grounding
+/// This encodes `slices/grounding/README.md`'s **tier rule** verbatim — "a grounding
 /// slice never depends on a non-grounding slice **for a grounding concept**.
 /// Where a grounding concept is found split across a grounding and a
 /// non-grounding slice, the reconciliation direction is fixed: the grounding
@@ -1278,7 +1544,7 @@ fn grounding_doctrine_findings(
                     "{from} is a gmeow:GroundingSlice but depends on the non-grounding slice \
                      {to} [{witness}] for the grounding concept {term} — that term is authored \
                      gmeow:groundingConceptDomain <{domain_iri}> ({domain_label}), whose \
-                     gmeow:groundingDomainOwner is {owner}. docs/GROUNDING.md's tier rule fixes \
+                     gmeow:groundingDomainOwner is {owner}. slices/grounding/README.md's tier rule fixes \
                      the reconciliation direction: {owner} must own {term} (re-point its \
                      rdfs:isDefinedBy and move its block there) and {to} must consume it. The \
                      IRI does not change; ownership is by rdfs:isDefinedBy, never by namespace.",
@@ -1319,7 +1585,8 @@ pub fn peerage_aware_ownership_findings(
     report: &OwnershipReport,
     catalog: &SliceCatalog,
 ) -> Result<Vec<Finding>> {
-    let classification = classify(report, catalog)?;
+    let corpus = CorpusIndex::build(catalog)?;
+    let classification = classify_indexed(report, catalog, &corpus)?;
 
     let mut findings: Vec<Finding> = crate::slice_ownership::ownership_findings(report)
         .into_iter()
@@ -1327,7 +1594,6 @@ pub fn peerage_aware_ownership_findings(
         .collect();
 
     let all_slice_iris = slice_iris(catalog);
-    let corpus = CorpusIndex::build(catalog)?;
     let crossings = crossing_table(
         report,
         catalog,

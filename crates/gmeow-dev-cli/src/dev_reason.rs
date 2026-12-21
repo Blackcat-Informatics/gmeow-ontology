@@ -18,10 +18,10 @@ use gmeow_logic::reason::{native_contract_hash, reason_all};
 use gmeow_logic::result::ReasoningResult;
 use gmeow_logic::verify::{PreparedReasonedGates, PreparedVerification};
 
-use crate::dev_common::{
+use gmeow_dev_support::dev_common::{
     elapsed_ms, emit_report, fail, note, project_root, snapshot_bytes, write_timings_json,
 };
-use crate::error;
+use gmeow_dev_support::error;
 
 const TELEMETRY_SCHEMA_VERSION: u32 = 1;
 
@@ -115,7 +115,7 @@ fn check_shipped_reasoning_contract(result: &ReasoningResult) -> gmeow_errors::R
 /// `gmeow-dev reason [--mode --fresh --merge …]` — native EL/DL reasoning. By
 /// default the shipped `graph/reasoning` verdict is reused (contract-hash-checked);
 /// `--fresh` recomputes the closure with the native engine.
-pub fn reason(mode: &str, fresh: bool, timings_json: Option<&Path>) -> i32 {
+pub(crate) fn reason(mode: &str, fresh: bool, timings_json: Option<&Path>) -> i32 {
     if mode != "native" {
         return fail(format!(
             "unknown reasoning mode: {mode:?} (only the native Docker-free reasoner exists)"
@@ -178,7 +178,7 @@ pub fn reason(mode: &str, fresh: bool, timings_json: Option<&Path>) -> i32 {
                     purrdf_lex::json::Value::from(
                         purrdf_lex::json::Object::new()
                             .with("gts_imports", 1)
-                            .with("gts_import", import_work.clone())
+                            .with("gts_import", import_work)
                             .with("closure_constructions", usize::from(fresh))
                             .with("edb_quads", edb_quads)
                             .with("inferred_axioms", result.inferred().len())
@@ -270,7 +270,7 @@ pub fn reason(mode: &str, fresh: bool, timings_json: Option<&Path>) -> i32 {
 /// default the queries run against the shipped closure + verdict already folded
 /// into the snapshot (contract-hash-checked, no second chase); `--fresh`
 /// recomputes the closure with the native engine first.
-pub fn verify(mode: &str, fresh: bool, timings_json: Option<&Path>) -> i32 {
+pub(crate) fn verify(mode: &str, fresh: bool, timings_json: Option<&Path>) -> i32 {
     if mode != "native" {
         return fail(format!(
             "unknown verify mode: {mode:?} (only the native Docker-free verifier exists)"
@@ -476,7 +476,7 @@ where
 /// one pass. The shipped path validates the verdict and retains its native
 /// receipt in one artifact admission. The fresh path computes one complete
 /// native closure and verifies that value.
-pub fn reason_verify(fresh: bool, timings_json: Option<&Path>) -> i32 {
+pub(crate) fn reason_verify(fresh: bool, timings_json: Option<&Path>) -> i32 {
     let root = project_root();
     let started = Instant::now();
     let snapshot_started = Instant::now();
@@ -588,6 +588,15 @@ pub fn reason_verify(fresh: bool, timings_json: Option<&Path>) -> i32 {
             return fail(format!("verify attestation freshness failed: {error}"));
         }
     };
+    // The moded-builtin family (exact-rational arithmetic, SI-dimension vectors and
+    // `bilinearSqDist`) runs on this gate against the answers the math slice froze.
+    match crate::dev_moded_builtins::run(&root) {
+        Ok(cases) => note(
+            "gmeow-dev.reason-verify.moded-builtins",
+            format!("moded-builtin gold: {cases} case(s) reproduced"),
+        ),
+        Err(drift) => return fail(format!("moded-builtin gold drifted:\n  {drift}")),
+    }
     let elapsed = elapsed_ms(started);
     if let Some(path) = timings_json {
         let payload = purrdf_lex::json::Value::from(
@@ -784,7 +793,7 @@ pub fn reason_verify(fresh: bool, timings_json: Option<&Path>) -> i32 {
 }
 
 /// `gmeow-dev explain` — explain unsatisfiable classes / inconsistency.
-pub fn explain() -> i32 {
+pub(crate) fn explain() -> i32 {
     let root = project_root();
     let dataset = match snapshot_dataset(&root) {
         Ok(d) => d,
@@ -835,7 +844,7 @@ const VALID_PROFILES: &[&str] = &[
 ];
 
 /// `gmeow-dev certify INPUT --profile P` — statically certify a `.logic` program.
-pub fn certify(input_path: &Path, profile: Option<&str>) -> i32 {
+pub(crate) fn certify(input_path: &Path, profile: Option<&str>) -> i32 {
     if !input_path.is_file() {
         return fail(format!(
             "certify: input not found: {}",

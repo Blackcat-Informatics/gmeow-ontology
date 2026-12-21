@@ -11,11 +11,19 @@
 #   * a math:PersistenceMorphism, a map of persistence modules naming both endpoints;
 #   * a math:ZigzagDiagram declaring a REAL math:backwardArrow, hence genuinely
 #     bidirectional and not collapsed to forward-only persistence.
-# The shipped math:MultiparameterPersistence and math:ZigzagPersistence are ACTIVITIES
-# (gmeow:Activity); the nodes below are the mathematical OBJECTS they compute over.
+# The two activities name their input object and the result they produce.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix exmp: <https://blackcatinformatics.ca/gmeow/examples/math/multiparameter-persistence/> .
+
+exmp:multiparameterAnalysis a math:MultiparameterPersistence ;
+    math:analysisInput exmp:bifiltration ;
+    math:analysisOutput exmp:module .
+
+exmp:zigzagAnalysis a math:ZigzagPersistence ;
+    math:analysisInput exmp:zigzag ;
+    math:analysisOutput exmp:barcode .
+exmp:barcode a math:PersistenceBarcode .
 
 # --- The multi-indexed filtration object (not the single-parameter math:Filtration) --- #
 exmp:bifiltration a math:MultiparameterFiltration ;
@@ -36,9 +44,8 @@ exmp:five a math:RationalValue ; math:numerator 5 ; math:denominator 1 ; math:is
 exmp:module a math:PersistenceModule ;
     rdfs:label "H1 persistence module"@x-gmeow-english ;
     rdfs:seeAlso math:MultiparameterPersistence ;
-    math:moduleIndex exmp:indexPoset ;
+    math:moduleIndex exmp:grid ;
     math:structureMap exmp:transition .
-exmp:indexPoset a math:MathematicalObject ; rdfs:label "index poset (source category)"@x-gmeow-english .
 exmp:transition a math:MathematicalObject ; rdfs:label "structure map P(s ≤ t)"@x-gmeow-english .
 
 # --- A map of persistence modules --- #
@@ -48,7 +55,7 @@ exmp:morphism a math:PersistenceMorphism ;
     math:morphismTarget exmp:targetModule .
 exmp:targetModule a math:PersistenceModule ;
     rdfs:label "target persistence module"@x-gmeow-english ;
-    math:moduleIndex exmp:indexPoset ;
+    math:moduleIndex exmp:grid ;
     math:structureMap exmp:targetTransition .
 exmp:targetTransition a math:MathematicalObject ; rdfs:label "target structure map"@x-gmeow-english .
 

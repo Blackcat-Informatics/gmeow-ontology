@@ -3,6 +3,8 @@
 
 # GMEOW Logic — Typed Compositional Meta-Semantics
 
+[Grounding](../../README.md) · [Logic](../docs.md) · [Mathematical projections](../../math/design/MATHEMATICS-PROJECTIONS.md) · [Language projections](../../lang/design/LANG-PROJECTIONS.md)
+
 > The organizing move of the reasoning layer: apply GMEOW's own projection doctrine
 > *inside* the reasoning framework. This document records the thesis and catalogs the
 > orthogonal canonical axes against the simplified surfaces generated from them. It is
@@ -25,10 +27,10 @@ surface from it (Principle 17 / Principle 4). The same discipline the ontology a
 to OWL/SHACL/Datalog as lossy projections of `logic:`, applied to profiles, claims,
 worlds, results, goals, cognition, and parthood.
 
-The unifying invariant: **canonical axes are authored directly; the simplified/legacy
-surfaces are generated and regenerate losslessly; and any combination the engine has
-no defined semantics for surfaces as an explicit `unsupported`/disclosure — never a
-silent approximation to a nearby semantics.**
+Generate each convenience view from its declared axes. Reproducibility
+requires that the same source and settings yield the same view. Recovering
+the source from that view requires an additional [recovery law](LOGIC-CORRESPONDENCE.md#independent-law-domains-and-evidence).
+Reject a requested combination whose semantics are undefined.
 
 ## The orthogonal axes ↔ generated surfaces
 
@@ -51,54 +53,27 @@ from it, and the design-set document that specifies it.
 | reified multidimensional `CognitiveAssessment` (eight dimensions) | the four-rung `isAwareOf … hasMastered` ladder; `hasSkill→knowsAbout` as defeasible evidence | [`LOGIC-COGNITION.md`](LOGIC-COGNITION.md) |
 | semantics-aware validator — eight-way finding taxonomy incl. *permitted* epistemic conflict; scoped, signed coherence certificate | "self-consistent under its own axioms" as a single bit | [`LOGIC-CONFORMANCE.md`](LOGIC-CONFORMANCE.md) |
 
-## The outward face: every prior formalism placed on one lattice
+## The outward face of the design
 
-The axes table above turns the projection doctrine *inward* (reasoning features →
-simplified surfaces). Its outward twin places **every prior formalism** on a single
-lattice under `logic:`. The relations are deliberately **four distinct verbs**, not one
-"projects-to": conflating them is what hides where the loss — and the second-source-of-
-truth risk — actually lives.
+The same distinction applies to external views. The following classification
+records four relationships with different evidence requirements.
 
-| Relation | Members | What it means | Mechanism |
-|---|---|---|---|
-| **`isBuiltAtop`** | RDF 1.2 | the substrate `logic:` is *expressed in* — **never** projected; deriving it is a category error (`logic:` needs the graph model to exist) | the RDF 1.2 term/graph model itself |
-| **`isSupersetOf`** | OWL, RDFS, gUFO, UFO, SKOS | ontology-**definition** formalisms `logic:` subsumes as fragments: authored surface constructs are *lifted into* the canonical IR and *projected back out*; the crisp fragment round-trips at `ExactPreservation` | the adapter lift (`crates/logic-compile/src/adapter.rs`) + the OWL-DL / OWL-EL / gUFO projections |
-| **`downProjectsLossilyTo`** | SHACL, ShEx | closed-world **validation** surfaces *derived* from the same axioms under the closed-world reading — never a lifted fragment; `ValidationOnly`, sharpening to `SoundUnderApproximation`, with the residue ledgered | the validation-shape node kind → SHACL/ShEx lowerings ([`LOGIC-VALIDATION.md`](LOGIC-VALIDATION.md)) |
-| **`derivesWith(mappings)`** | SSSOM, EDOAL, FnO | **alignment** surfaces that need a *second input* beyond the axioms — the correspondence layer (relation + legs + axes; FnO also needs transform bodies) | `logic:Correspondence` → the SSSOM/EDOAL/FnO lowerings ([`LOGIC-CORRESPONDENCE.md`](LOGIC-CORRESPONDENCE.md)) |
+| Relationship | Example | Required evidence |
+|---|---|---|
+| `isBuiltAtop` | [RDF 1.2 Concepts draft](https://www.w3.org/TR/rdf12-concepts/)<!-- cite:logic-meta-semantics-rdf --> | The [source representation](LOGIC-SEMANTICS.md#rdf-12-triple-terms-precisely) satisfies the selected graph model. |
+| `isSupersetOf` | A selected OWL or RDFS fragment, or a named family of gUFO terms | State which expressions are admitted. Check [term coverage](LOGIC-BRIDGES.md#the-gufo-floor-is-measured-over-every-vendored-term) separately from semantic preservation. |
+| `downProjectsLossilyTo` | SHACL or ShEx | Specify the [validation graph and constraints](LOGIC-VALIDATION.md) and disclose what the target leaves unchecked. |
+| `derivesWith(mappings)` | SSSOM, EDOAL or FnO | Name the [mapping or callable signature](LOGIC-CORRESPONDENCE.md#one-mapping-and-its-views) needed in addition to the axioms. |
 
-Three properties of this lattice are load-bearing and stated, not implied:
-
-- **The substrate floor is not projectable.** `isBuiltAtop` is the one edge with no
-  inverse. Everything else canonicalizes into `logic:` and projects back; RDF 1.2 does
-  not, because it is the ground the canon stands on.
-- **`isSupersetOf` is heterogeneous — content vs. expressivity.** UFO/gUFO are
-  foundational *content* the canon subsumes (`logic: ⊇ UFO`, and gUFO is UFO's OWL
-  realization); OWL/RDFS/SKOS are vocabulary *expressivity* it subsumes. Both are genuine
-  supersets, for different reasons.
-- **Most of the superset relation is `ExactPreservation` — the win is single-source
-  coherence, not new power.** For the crisp fragment the lifted form and the surface form
-  are the same triples (the adapter maps `subClassOf → subClassOf`); authoring in the
-  canon buys no expressivity there, only that *one* authored construct projects
-  consistently to every surface at once under one loss ledger. The loss becomes real —
-  and the projection honestly lossy — **only** where `logic:` carries the contextual /
-  defeasible / modal / standpoint-indexed content OWL/RDFS/SKOS cannot hold.
-
-The shared foundation the lattice exposes: **completing the adapter's lift of the
-authored semantic surface into the IR** feeds all three lower relations at once — the
-restriction/cardinality lift the SHACL/ShEx down-projection needs, the SKOS lift that
-closes the `isSupersetOf` gap and feeds `skos:*Match` into the alignment derivation, and
-one generalized purity gate over the whole semantic-vocabulary surface. Author once atop
-RDF 1.2; lift the definitional surface; derive the validation and alignment surfaces;
-gate and ledger every edge.
+A single `subClassOf` edge can survive a conversion unchanged. A standpoint
+restricting that edge can still be lost. Check the whole claim and its scope
+before reporting `ExactPreservation`. A [bridge view](LOGIC-BRIDGES.md)
+also needs an account of changed commitments.
 
 ## The doctrine made enforceable
 
-Each axis above is authored canonically with its surface generated, not substituted.
-The doctrine has a CI-checkable edge precisely where its risk lives — the
-`ReasoningContract` compatibility matrix: a new facet value cannot quietly acquire an
-undefined combination, because an exhaustive oracle sweep checks the whole facet
-cross-product against an independent statement of the forbidden combinations, a
-completeness guard forces coverage to track the rule table, and the verdict is a hard
-`unsupported`, never a silent approximation (see
-[`LOGIC-CONTRACT.md` § Feature-model completeness & coverage](LOGIC-CONTRACT.md)). That
-is the meta-semantics thesis made enforceable rather than merely asserted.
+Each axis has a declared domain and interaction rules. The
+[compatibility checks](LOGIC-CONTRACT.md#feature-model-completeness--coverage)
+range over the facets that participate in those rules. Exhaustive agreement
+on that product does not cover an unmodeled facet or prove every evaluator's
+behavior.

@@ -61,7 +61,7 @@ fn original_empty_endpoint_has_its_own_native_graph_and_no_domain_selection() {
     );
     let verdicts = evaluate_frame(
         &program.frames[0],
-        vec![ModalWorldEvidence {
+        &[ModalWorldEvidence {
             world: "urn:empty".into(),
             atom_present: false,
         }],
@@ -108,7 +108,7 @@ fn modal_support_preserves_foreign_world_and_exact_statement_identity() {
     let program = NativeModalProgram::prepare(&selected()).unwrap();
     let verdict = evaluate_frame(
         &program.frames[0],
-        vec![ModalWorldEvidence {
+        &[ModalWorldEvidence {
             world: "urn:empty".into(),
             atom_present: true,
         }],

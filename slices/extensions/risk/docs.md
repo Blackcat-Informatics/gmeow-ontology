@@ -143,7 +143,11 @@ Bayesian analyses retain `math:PriorDistribution`, `math:LikelihoodFunction` and
 `math:PosteriorDistribution` with explicit `math:hasPrior` and `math:hasLikelihood`
 links. A prior is a distribution over parameters before data; a posterior is
 the updated distribution, rather than another name for a confidence number.
-Other risk probability models do not acquire a Bayesian interpretation.
+A risk probability that is derived from a posterior through `gmeow:wasDerivedFrom` must have
+that posterior name a typed `math:PriorDistribution` through `math:hasPrior` and a typed
+`math:LikelihoodFunction` through `math:hasLikelihood`; `gmeow:BayesianRiskResultProvenanceConstraint`
+reasons this obligation. A bare probability number or a prior without its likelihood never
+stands in for the update. Other risk probability models do not acquire a Bayesian interpretation.
 See [bayesian-risk.ttl](examples/bayesian-risk.ttl) for a recorded predictive result
 with prior, likelihood, data and posterior provenance.
 See [modeled-risk.ttl](examples/modeled-risk.ttl) for separate categorical,

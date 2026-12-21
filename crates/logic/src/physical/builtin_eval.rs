@@ -20,14 +20,15 @@
 //! Values flow through an exact-numeric **value tower** ([`Value`]): dimensionless
 //! machine integers ([`Value::Int`]) and exact rationals ([`Value::Rat`]), the SI
 //! dimension vector ([`Value::Dim`]) and dimensioned rationals ([`Value::Quantity`]).
-//! Integer evaluation is over checked `i64`: truncating integer division `//`
+//! Integer evaluation is over unbounded [`Integer`]s (`purrdf::xsd::exact`): `+ - *`
+//! never overflow, and truncating integer division `//`
 //! ([`ArithOp::Div`]) rounds toward zero (ISO `//`, matching the captured SLD
 //! semantics), and `=:=` is numeric value equality, never structural unification.
 //! Exact rational division `/` ([`ArithOp::ExactDiv`]) and any operand that resolves
 //! to a [`Value::Rat`] route to the shared exact-ℚ core (`gmeow_math::Rational`'s
 //! `checked_add`/`checked_sub`/`checked_mul`/`checked_div`) and commit a
 //! [`Value::Rat`]; two integers under `+ - * //`
-//! stay on the unchanged i64 fast path and commit a [`Value::Int`]. Dimensioned
+//! stay on the exact integer path and commit a [`Value::Int`]. Dimensioned
 //! operands ([`Value::Dim`] / [`Value::Quantity`]) evaluate the free-ℚ-module
 //! dimension algebra ([`compute_is_value`] / [`compute_compare`]): dimension
 //! composition (`Mul`) and quotient (`Div`/`ExactDiv`) add / subtract the ℚ⁷
@@ -45,16 +46,13 @@
 use crate::query_ir::{ArithOp, CmpOp, QBuiltin, QTerm};
 use gmeow_math::dimension::{BASE_DIMENSION_COUNT, DimVector, base_dimension_index};
 use gmeow_math::{InnerProductSpace, Rational, bounded_index};
+use purrdf::xsd::exact::Integer;
 use std::borrow::Cow;
 
 mod input;
 use input::{
     Binding, resolve_iri_operand, resolve_native_term, resolve_operand, resolve_term_kind,
 };
-
-/// Namespace root of the `math:` measure-and-form vocabulary — the owner of the
-/// Gram/vector cell predicates the bilinear builtin reads (never re-authored here).
-const MATH: &str = "https://blackcatinformatics.ca/math/";
 
 /// The `math:` cell predicates walked to load a `math:GramMatrix` and its
 /// `math:RationalValue` entries: `hasEntry` → (`atRow`, `atColumn`, `entryValue`) →
@@ -186,18 +184,19 @@ const XSD_DIMENSION_TRANSPORT: &str = "urn:gmeow:transport:dimension";
 /// dimension exponents (`num/den;n0/d0,…,n6/d6`).
 const XSD_QUANTITY_TRANSPORT: &str = "urn:gmeow:transport:quantity";
 
-/// Render an `i64` as the canonical typed-integer literal surface
-/// `"N"^^<…#integer>` — the single shared helper every producer of a computed
-/// numeric value calls, so byte-identity is by construction rather than asserted.
-pub(crate) fn emit_integer_surface(n: i64) -> String {
-    format!("\"{n}\"^^<{XSD_INTEGER}>")
+/// Render an integer of any magnitude as the canonical typed-integer literal
+/// surface `"N"^^<…#integer>` — the single shared helper every producer of a
+/// computed numeric value calls, so byte-identity is by construction rather than
+/// asserted.
+pub(crate) fn emit_integer_surface(n: impl Into<Integer>) -> String {
+    format!("\"{}\"^^<{XSD_INTEGER}>", n.into())
 }
 
-/// Parse a bound surface back to an `i64`, accepting both the canonical
+/// Parse a bound surface back to an [`Integer`], accepting both the canonical
 /// typed-integer literal `"N"^^<…#integer>` and a bare integer token `N`.
 /// Returns `None` for any non-numeric surface (a domain value that is not an
 /// integer).
-fn parse_integer_surface(surface: &str) -> Option<i64> {
+fn parse_integer_surface(surface: &str) -> Option<Integer> {
     if let Some(rest) = surface.strip_prefix('"') {
         // `"N"^^<datatype>` — take the lexical form up to the closing quote and
         // require the integer datatype tag.
@@ -206,11 +205,11 @@ fn parse_integer_surface(surface: &str) -> Option<i64> {
         // and compare the datatype IRI directly (no raw indexing, so no
         // out-of-bounds path).
         if tag.strip_prefix("^^<").and_then(|t| t.strip_suffix('>')) == Some(XSD_INTEGER) {
-            return lex.parse::<i64>().ok();
+            return lex.parse::<Integer>().ok();
         }
         return None;
     }
-    surface.parse::<i64>().ok()
+    surface.parse::<Integer>().ok()
 }
 
 /// The exact-numeric value tower carried between native engines.
@@ -229,8 +228,8 @@ fn parse_integer_surface(surface: &str) -> Option<i64> {
 /// pointer. `Box` derives `Eq`/`Hash` through its contents, so equality stays exact.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub(crate) enum Value {
-    /// A dimensionless machine integer (the integer fast path).
-    Int(i64),
+    /// A dimensionless integer of unbounded magnitude.
+    Int(Integer),
     /// A dimensionless exact rational.
     Rat(Rational),
     /// An SI dimension vector: the shared ℚ⁷ exponent vector.
@@ -257,13 +256,10 @@ pub(crate) enum BuiltinError {
     /// Integer division / remainder by zero, or division by the zero rational
     /// (the oracle raises `zero_divisor`). Anchors `math:ZeroDivisor`.
     ZeroDivisor,
-    /// A computation overflowed the machine integer (the oracle uses a bignum),
-    /// including an unrepresentable `i64::MIN` magnitude / sign-flip during
-    /// rational normalization. Anchors `math:Overflow`.
+    /// An exact-rational computation overflowed its `i128` components, including an
+    /// integer operand outside the rational range promoted into ℚ. Integer-only
+    /// `+ - * //` never overflow. Anchors `math:Overflow`.
     Overflow,
-    /// A rational was constructed with a zero denominator. Anchors
-    /// `math:ZeroDenominator`.
-    ZeroDenominator,
     /// Two quantities of incompatible SI dimension were combined additively, or two
     /// incommensurable quantities were compared. Anchors `math:DimensionalInhomogeneity`.
     DimensionMismatch,
@@ -281,17 +277,24 @@ pub(crate) enum BuiltinError {
     MetricForm,
 }
 
+impl Value {
+    /// A dimensionless integer value from any machine integer.
+    #[must_use]
+    pub(crate) fn int(n: impl Into<Integer>) -> Self {
+        Value::Int(n.into())
+    }
+}
+
 impl BuiltinError {
     /// The stable kebab code suffix identifying this domain-fault kind — the single
     /// source of the kind→identity mapping the ledger keys on
     /// (`reason.builtin-gap.{suffix}`). Total over every arm, so no fault is
     /// anonymous.
     #[must_use]
-    pub(crate) fn code_suffix(&self) -> &'static str {
+    pub(crate) fn code_suffix(self) -> &'static str {
         match self {
             BuiltinError::ZeroDivisor => "zero-divisor",
             BuiltinError::Overflow => "overflow",
-            BuiltinError::ZeroDenominator => "zero-denominator",
             BuiltinError::DimensionMismatch => "dimension-mismatch",
             BuiltinError::MalformedDimension => "malformed-dimension",
             BuiltinError::MetricForm => "metric-form",
@@ -302,11 +305,10 @@ impl BuiltinError {
     /// class each arm's doc comment names. Total, so every fault carries an
     /// ontology anchor (never a bare Rust side-channel).
     #[must_use]
-    pub(crate) fn math_class(&self) -> &'static str {
+    pub(crate) fn math_class(self) -> &'static str {
         match self {
             BuiltinError::ZeroDivisor => "https://blackcatinformatics.ca/math/ZeroDivisor",
             BuiltinError::Overflow => "https://blackcatinformatics.ca/math/Overflow",
-            BuiltinError::ZeroDenominator => "https://blackcatinformatics.ca/math/ZeroDenominator",
             BuiltinError::DimensionMismatch => {
                 "https://blackcatinformatics.ca/math/DimensionalInhomogeneity"
             }
@@ -513,7 +515,7 @@ pub(crate) enum BuiltinOutcome {
     /// An operand needed for evaluation is still unbound — a declared mode gap
     /// (the caller declines rather than guessing).
     Unbound,
-    /// A domain / precision error (÷0 or i64 overflow) — a declared gap.
+    /// A domain / precision error (÷0 or exact-rational overflow) — a declared gap.
     Error(BuiltinError),
 }
 
@@ -642,7 +644,7 @@ fn parse_value_surface(surface: &str) -> Option<Value> {
 /// Decode a literal value using its existing components, without RDF rendering.
 fn parse_typed_value(lex: &str, datatype: &str) -> Option<Value> {
     match datatype {
-        XSD_INTEGER => lex.parse::<i64>().ok().map(Value::Int),
+        XSD_INTEGER => lex.parse::<Integer>().ok().map(Value::Int),
         XSD_RATIONAL_TRANSPORT => parse_rational_lex(lex).map(Value::Rat),
         XSD_DIMENSION_TRANSPORT => parse_dimension_lex(lex)
             .ok()
@@ -652,26 +654,28 @@ fn parse_typed_value(lex: &str, datatype: &str) -> Option<Value> {
     }
 }
 
-/// Apply an integer-fast-path operator with checked `i64` semantics.
+/// Apply an integer operator with unbounded exact semantics.
 ///
 /// Returns `Some` for the ℤ-shared operators (`+ - *` and truncating `//`), and
 /// `None` for [`ArithOp::ExactDiv`] (`/`), which is ℚ-only and never computed on the
-/// i64 path — the caller routes a `None` op (like any rational operand) to the
-/// exact-ℚ kernel. Truncating `//` rounds toward zero (Rust `i64` division, ISO
-/// Prolog `//`); division by zero and any overflow are declared errors, never a
-/// wrong answer.
-fn apply_arith_int(lhs: i64, op: ArithOp, rhs: i64) -> Option<Result<i64, BuiltinError>> {
+/// integer path — the caller routes a `None` op (like any rational operand) to the
+/// exact-ℚ kernel. `+ - *` cannot overflow. Truncating `//` rounds toward zero (ISO
+/// Prolog `//`); division by zero is a declared error, never a wrong answer.
+fn apply_arith_int(
+    lhs: &Integer,
+    op: ArithOp,
+    rhs: &Integer,
+) -> Option<Result<Integer, BuiltinError>> {
     match op {
-        ArithOp::Add => Some(lhs.checked_add(rhs).ok_or(BuiltinError::Overflow)),
-        ArithOp::Sub => Some(lhs.checked_sub(rhs).ok_or(BuiltinError::Overflow)),
-        ArithOp::Mul => Some(lhs.checked_mul(rhs).ok_or(BuiltinError::Overflow)),
-        ArithOp::Div => Some(if rhs == 0 {
-            Err(BuiltinError::ZeroDivisor)
-        } else {
-            // `checked_div` also guards the i64::MIN / -1 overflow.
-            lhs.checked_div(rhs).ok_or(BuiltinError::Overflow)
-        }),
-        // `/` is exact rational division: not an i64-fast-path operator.
+        ArithOp::Add => Some(Ok(lhs + rhs)),
+        ArithOp::Sub => Some(Ok(lhs - rhs)),
+        ArithOp::Mul => Some(Ok(lhs * rhs)),
+        ArithOp::Div => Some(
+            lhs.div_rem(rhs)
+                .map(|(quotient, _)| quotient)
+                .map_err(|_| BuiltinError::ZeroDivisor),
+        ),
+        // `/` is exact rational division: not an integer-path operator.
         ArithOp::ExactDiv => None,
     }
 }
@@ -683,12 +687,15 @@ fn apply_arith_int(lhs: i64, op: ArithOp, rhs: i64) -> Option<Result<i64, Builti
 /// one (`None` — [`Value::Dim`] / [`Value::Quantity`]). A `None` on the scalar-ℚ
 /// path is a declared gap; on the dimension path it is the promotion boundary (a
 /// scalar mixed with a [`Value::Quantity`] promotes to a `[0;7]`-dimensioned
-/// quantity). The inner `Result` carries the `i64::MIN`-magnitude overflow that an
-/// integer promotion can raise during rational normalization
-/// ([`BuiltinError::Overflow`]), never a panic.
+/// quantity). The inner `Result` carries the overflow of an integer outside the
+/// `i128` rational range ([`BuiltinError::Overflow`]), never a panic.
 fn scalar_rational(value: &Value) -> Option<Result<Rational, BuiltinError>> {
     match value {
-        Value::Int(n) => Some(Rational::from_i128(i128::from(*n)).map_err(overflow)),
+        Value::Int(n) => Some(
+            n.to_i128()
+                .map_err(|_| BuiltinError::Overflow)
+                .and_then(|n| Rational::from_i128(n).map_err(overflow)),
+        ),
         Value::Rat(r) => Some(Ok(*r)),
         Value::Dim(_) | Value::Quantity(_, _) => None,
     }
@@ -769,8 +776,8 @@ fn apply_compare_q(lhs: &Rational, op: CmpOp, rhs: &Rational) -> Result<bool, Bu
     })
 }
 
-/// Apply a comparison operator as numeric value comparison over `i64`.
-fn apply_compare(lhs: i64, op: CmpOp, rhs: i64) -> bool {
+/// Apply a comparison operator as numeric value comparison over exact integers.
+fn apply_compare(lhs: &Integer, op: CmpOp, rhs: &Integer) -> bool {
     match op {
         CmpOp::Gt => lhs > rhs,
         CmpOp::Lt => lhs < rhs,
@@ -893,13 +900,13 @@ fn quantity_arith(
 /// an operation the algebra does not define is an explicit [`Computed::Gap`].
 ///
 /// Scalar pairs keep the unchanged fast/exact behaviour (two integers under `+ - * //`
-/// on the i64 fast path, exact `/` or any rational routing to the ℚ kernel). A scalar
+/// on the exact integer path, exact `/` or any rational routing to the ℚ kernel). A scalar
 /// mixed with a [`Value::Quantity`] promotes to a dimensionless quantity. A
 /// [`Value::Dim`] combined with anything other than another [`Value::Dim`] is a gap
 /// (composition is between two dimensions or two quantities only).
 fn compute_is_value(lv: &Value, rv: &Value, op: ArithOp) -> Computed {
     match (lv, rv) {
-        (Value::Int(l), Value::Int(r)) => match apply_arith_int(*l, op, *r) {
+        (Value::Int(l), Value::Int(r)) => match apply_arith_int(l, op, r) {
             Some(Ok(v)) => Computed::Value(Value::Int(v)),
             Some(Err(e)) => Computed::Error(e),
             // `/` (exact) on two integers is ℚ-only: route to the exact kernel.
@@ -978,14 +985,14 @@ fn scalar_compare(lv: &Value, rv: &Value, op: CmpOp) -> CompareResult {
 
 /// Compare two tower values, type-directed and EXHAUSTIVE over operand kinds.
 ///
-/// Two integers take the i64 fast path; a scalar pair promotes to a common ℚ.
+/// Two integers compare exactly; a scalar pair promotes to a common ℚ.
 /// Commensurability (`=:=` over two dimensions) is exact ℚ⁷ vector equality; any
 /// ORDERING over bare dimensions is undefined (a gap). Two quantities (or a quantity
 /// and a promoted dimensionless scalar) must be commensurable to compare magnitudes.
 /// A dimension compared with a scalar or a quantity is a gap.
 fn compute_compare(lv: &Value, rv: &Value, op: CmpOp) -> CompareResult {
     match (lv, rv) {
-        (Value::Int(l), Value::Int(r)) => CompareResult::Filter(apply_compare(*l, op, *r)),
+        (Value::Int(l), Value::Int(r)) => CompareResult::Filter(apply_compare(l, op, r)),
         (Value::Int(_) | Value::Rat(_), Value::Int(_) | Value::Rat(_)) => {
             scalar_compare(lv, rv, op)
         }
@@ -1067,20 +1074,6 @@ pub(crate) trait CellResolver {
     /// substrate (the declarative reference oracle, the in-memory bilinear-distance
     /// test doubles) never evaluates them, so it never needs to override this.
     fn dimension(&self, _iri: &str) -> Option<DimVector> {
-        None
-    }
-}
-
-/// The zero-capability resolver: names no cells. Scalar-only (`Is`/`Compare`) callers
-/// and unit tests that never exercise a metric-form builtin pass this, so `eval`'s
-/// resolver parameter is always present (never an `Option` a caller must special-case).
-pub(crate) struct NoCellResolver;
-
-impl CellResolver for NoCellResolver {
-    fn gram(&self, _iri: &str) -> Option<Vec<(usize, usize, Rational)>> {
-        None
-    }
-    fn vector(&self, _iri: &str) -> Option<Vec<Rational>> {
         None
     }
 }
@@ -1275,7 +1268,7 @@ fn compute_bilinear_sqdist(
 ///
 /// `resolver` supplies the exact-rational `math:` Gram/vector cells a metric-form
 /// builtin ([`QBuiltin::BilinearSqDist`]) reads; scalar builtins (`Is`/`Compare`)
-/// ignore it (pass [`NoCellResolver`]).
+/// ignore it (any resolver, including one that names no cells, serves them).
 pub(crate) fn eval<'a>(
     builtin: &QBuiltin,
     lookup: &impl Fn(&str) -> Option<Cow<'a, str>>,
@@ -1401,7 +1394,7 @@ fn eval_inputs<'a>(
                 _ => return BuiltinOutcome::Unbound,
             };
             // Type-directed dispatch over the whole tower: two integers under a
-            // ℤ-shared operator take the i64 fast path and commit `Value::Int`; exact
+            // ℤ-shared operator take the exact integer path and commit `Value::Int`; exact
             // `/` or any rational operand routes to the exact-ℚ kernel and commits
             // `Value::Rat`; dimensioned operands evaluate the dimension algebra and
             // commit `Value::Dim` / `Value::Quantity`. An operation the algebra does
@@ -1419,7 +1412,7 @@ fn eval_inputs<'a>(
                 // Either operand unbound or non-numeric → gap.
                 _ => return BuiltinOutcome::Unbound,
             };
-            // Two integers compare on the i64 fast path; a rational operand promotes
+            // Two integers compare exactly; a rational operand promotes
             // both to a common ℚ; dimensioned operands compare via the dimension
             // algebra (commensurability for `=:=` over dimensions, magnitude compare
             // over commensurable quantities). An undefined comparison is a gap.

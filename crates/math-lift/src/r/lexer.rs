@@ -481,7 +481,10 @@ impl Lexer {
             if integer {
                 self.bump();
             }
-            #[allow(clippy::cast_precision_loss)]
+            #[expect(
+                clippy::cast_precision_loss,
+                reason = "R numeric literals are doubles; integer text beyond 2^53 rounds as R itself does"
+            )]
             let value = value as f64;
             return Ok(Tok::Number {
                 value,

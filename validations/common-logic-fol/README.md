@@ -92,7 +92,7 @@ semantics, which is exactly the cross-check surface needed: a divergence here wo
 the CLIF export or the `clif2tptp` translation encodes something semantically different from
 what native computed. The end-state (SOTA) this lane is a stepping stone toward is a **native CL
 reasoner operating directly over the full-FOL IR** (`gmeow_logic_compile::ir::Formula`), closing
-even this translation-layer gap; see `docs/APPLIED_CATEGORY_THEORY/` for the current status of
+even this translation-layer gap; see `slices/grounding/logic/design/correspondence/` for the current status of
 that native-engine direction. Check A is a satisfiability sanity check (a Horn/rule program being
 satisfiable is the unsurprising, expected case); **Check B is the load-bearing empirical
 confirmation** — it is the one place this lane can actually falsify a native ⊇ oracle claim.

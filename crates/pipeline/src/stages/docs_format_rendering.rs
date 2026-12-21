@@ -55,6 +55,7 @@
 //! lives); the RDF graph — which additionally content-addresses the packed blobs —
 //! lands in the carrier assembly (where the blobs are built).
 
+use gmeow_docs_catalog::identity::triple_lit;
 use sha2::{Digest, Sha256};
 
 use gmeow_docs::formats::{Capability, DocFormat, format_capabilities};
@@ -519,10 +520,6 @@ fn iri(ns: &str, local: &str) -> String {
 
 fn triple(subject: &str, predicate: &str, object: &str) -> String {
     format!("<{subject}> <{predicate}> <{object}> .")
-}
-
-fn triple_lit(subject: &str, predicate: &str, literal: &str) -> String {
-    format!("<{subject}> <{predicate}> {} .", nt_literal(literal))
 }
 
 fn triple_typed(subject: &str, predicate: &str, literal: &str, datatype: &str) -> String {

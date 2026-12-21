@@ -1292,7 +1292,7 @@ gmeow:CharacterArcTypeConstraint
 # the condition, and the OWL grounding view projects OWL FunctionalProperty (and friends)
 # from it. Authored here rather than in the logic slice because the fact asserted is a
 # fact about this slice's own term, and a grounding slice never depends on a non-grounding
-# slice (docs/GROUNDING.md, the tier rule): the logic: assertion vocabulary is CONSUMED
+# slice (slices/grounding/README.md, the tier rule): the logic: assertion vocabulary is CONSUMED
 # here (gmeow:sliceDependsOn logic), never owned.
 #   logic:PropertyCharacteristicAssertion — logic:characterizes names the property, logic:characteristicSort its characteristic.
 
@@ -2920,3 +2920,13 @@ gmeow:DivisionNarrativeReportedContentConstraint
             ]
         ]
     ] .
+
+gmeow:Companion
+    a logic:Class ;
+    logic:subClassOf gmeow:Character ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/narrative> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Companion"@x-gmeow-english ;
+    skos:definition "A character who shares a world with a principal character and appears with it in a scene. This is the class only, not any individual."@x-gmeow-english ;
+    gmeow:useWhen "Use for a character who accompanies a principal character in a scene within the same world."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for a principal character, and avoid for an individual companion, which is an instance of this class and is not declared here."@x-gmeow-english .

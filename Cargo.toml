@@ -34,6 +34,8 @@ members = [
     # Deterministic Typst-source renderer + in-memory byte-reproducible PDF
     # compiler for the print documentation projection.
     "crates/docs-print",
+    # The typst-free half of the print projection: the Typst-source renderer.
+    "crates/docs-print-source",
     # Foundation-corpus importer: narrative JSONL corpus → RDF graph +
     # budget report + six lossy projections.
     "crates/foundation-corpus",
@@ -67,6 +69,12 @@ members = [
     "crates/gmeow-cli",
     # The repo-maintenance `gmeow-dev` command surface (needs the working tree).
     "crates/gmeow-dev-cli",
+    # The leaf helpers every `gmeow-dev` command module shares (console convention,
+    # repo-root resolution, diagnostic kinds, the diagnostics-artifact writer), split out
+    # so the dev command surface compiles as smaller units.
+    "crates/dev-support",
+    # The `gmeow-dev slice-quality*` command bodies, split out of the dev command surface.
+    "crates/dev-slice-quality",
     # The lang: form AST, content keys, and interning (FORMS): a pure rlib peer of
     # logic-compile with no reasoning-runtime deps, keying forms by structural content.
     "crates/lang-form",
@@ -87,6 +95,11 @@ members = [
     # native DL engine. Reasoner-free and wasm-clean; gmeow-logic and
     # gmeow-logic-compile depend on it.
     "crates/term-arena",
+    # Row-at-a-time SELECT consumption through the native cursor; depends only on purrdf, so
+    # the wasm-clean surfaces and the reasoner share it.
+    "crates/select-rows",
+    # Owned TOML value tree over the PurRDF TOML parser, for manifests and policy files.
+    "crates/toml-value",
     # The executable math: ingestion front-ends: R scripts, ONNX graphs, and TSTP proof
     # derivations parsed into math: structures. It sits BESIDE crates/math rather than
     # inside it because the in-bundle producers are pinned pure and no-disk-read, so a
@@ -219,19 +232,23 @@ clap = "4"
 # major bump edits every requirement here and in fuzz/Cargo.toml first. Every
 # declared `purrdf*` requirement must agree and admit nothing below major 3
 # (`gmeow_validate::substrate::PURRDF_MAJOR_FLOOR`).
-purrdf = { version = "=5" }
+purrdf = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
 # Diagnostics and gate orchestration use the RDF kernel without parser/query/shape engines.
-purrdf-core = { version = "=5" }
+purrdf-core = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
 # The substrate's one JSON/YAML/CBOR/XML home; the facade does not re-export it.
-purrdf-lex = { version = "=5" }
+purrdf-lex = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
 # The substrate JSON Schema engine; meta-schemas are embedded by the validator.
-purrdf-jsonschema = { version = "=5" }
+purrdf-jsonschema = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
 # The substrate's one Ed25519 implementation (GTS signing and verification keys).
-purrdf-ed25519 = { version = "=5" }
+purrdf-ed25519 = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
 # The substrate's one BLAKE3/hex home.
-purrdf-hash = { version = "=5" }
+purrdf-hash = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
+# Allocation-free IRI verdicts (`absolute_verdict`) for callers that only validate.
+purrdf-iri = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
+# The substrate TOML 1.1 parser behind the workspace's one owned TOML value tree.
+purrdf-toml = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
 # Native compression bounds for the selected GTS opaque-transport profiles.
-purrdf-zstd = { version = "=5" }
+purrdf-zstd = { version = "=5", git = "https://github.com/Blackcat-Informatics/purrdf", rev = "3e34a5c0893600f0ce405c0480cb55ba08ea6874" }
 
 # Harness-scoped allocation accounting. Keeping the path here makes the workspace
 # the single dependency authority while individual crates retain dev-only scope.
@@ -249,7 +266,6 @@ gmeow-cost-measure = { path = "crates/cost-measure" }
 # are read and written with it, so every reader and writer must share one codec.
 ciborium = "0.2"
 # Developer command configuration, network maintenance and CLI contract harnesses.
-toml = "0.8"
 ureq = "3"
 assert_cmd = "2"
 trycmd = "0.15"
@@ -257,10 +273,17 @@ predicates = "3"
 # Snapshot goldens. The version is fixed here; a crate that asserts JSON snapshots
 # adds `features = ["json"]` at its own site, since not every consumer needs it.
 insta = { version = "1.48" }
-# Native Unix resource accounting and GNU allocator operations. Performance sampling
-# reads child resource usage; the pipeline reclaims unused pages at explicit phase
-# handoffs and supports selected all-arena allocator observations.
+# Native Unix resource accounting. Performance sampling reads child resource usage.
 libc = "0.2"
+# The producer's fragmentation-resistant allocator and its introspection API. The
+# producer binary installs `Jemalloc` as its global allocator; the pipeline reads its
+# live and resident totals and purges its free pages at explicit phase handoffs.
+# The binary enables run-time background purging through its malloc configuration, and
+# `stats` compiles the counters the memory records and observations read.
+tikv-jemallocator = { version = "0.7", features = ["stats"] }
+tikv-jemalloc-ctl = { version = "0.7", features = ["stats", "use_std"] }
+# The raw `mallctl` entry point, for controls that take neither input nor output.
+tikv-jemalloc-sys = "0.7"
 # Pure-Rust template engine for the static site: no build scripts, deterministic
 # rendering.
 minijinja = "2"
@@ -272,6 +295,8 @@ pretty_assertions = "1"
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
 # Regular expressions for the text-shaped lints and renderers.
 regex = "1"
+# The lang slice fixes the syntax and Unicode tables for linearRegex.
+regex-syntax = "=0.8.11"
 # Rust source parsing for the build-input closure, the test-batch macros and the
 # dev-only helper census.
 syn = { version = "2", features = ["full", "visit", "extra-traits"] }
@@ -393,7 +418,9 @@ lto = "fat"
 codegen-units = 1
 incremental = false
 debug = false
-strip = "symbols"
+# Keep the symbol table so profilers resolve names in `dist/bin/gmeow-dev`; DWARF debug
+# info is stripped, per the no-debug-symbol policy in docs/RUST-OPTIMIZATION.md.
+strip = "debuginfo"
 debug-assertions = true
 overflow-checks = true
 

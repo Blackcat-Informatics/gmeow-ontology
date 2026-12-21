@@ -73,6 +73,7 @@ pub(crate) mod native_scene;
 mod operator_rules;
 mod operator_scenes;
 pub mod production_shapes;
+mod regex_observations;
 pub(crate) mod registry_surface;
 pub(crate) mod reviewed_translations;
 mod source_admission;
@@ -762,7 +763,7 @@ fn dir_name(dir: &Path) -> Result<String, gmeow_errors::Diag> {
 /// operational errors or treated as execution certificates.
 fn record_failure(error: impl Into<gmeow_errors::Diag>) -> gmeow_errors::RecordedDiag {
     gmeow_errors::DiagLedger::new().record(
-        error.into(),
+        &error.into(),
         gmeow_errors::StageId::new("stage-conformance"),
     )
 }
@@ -882,7 +883,7 @@ impl Stage for ConformanceStage {
         crate::stages::attach::blob_reps(self.id())
     }
     fn impl_version(&self) -> &str {
-        "conformance.v17-independent-math-recording"
+        "conformance.v18-regex-observations"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<PathBuf>, gmeow_errors::Diag> {
         let mut files = external_case_input_files(root)?;

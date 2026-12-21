@@ -54,8 +54,9 @@ use gmeow_errors::model::{Finding, Location, RelatedLabel, Severity};
 
 use crate::error::Parse;
 use crate::graph_iris::GRAPH_DIAGNOSTICS;
-use crate::native_query::{Solutions, select, term_iri, term_str};
+use crate::native_query::{select_each, term_iri, term_str};
 use gmeow_ns::{GMEOW_NS, LOGIC_NS};
+use gmeow_select_rows::SelectColumns;
 
 use purrdf::TermValue;
 
@@ -92,25 +93,25 @@ fn parse_error(message: impl Into<String>) -> Diag {
 }
 
 /// The value in row column `var`, if bound.
-fn cell<'a>(sol: &Solutions, row: &'a [Option<TermValue>], var: &str) -> Option<&'a TermValue> {
-    sol.col(var)
+fn cell<'a>(sol: &SelectColumns, row: &'a [Option<TermValue>], var: &str) -> Option<&'a TermValue> {
+    sol.position(var)
         .and_then(|i| row.get(i))
         .and_then(Option::as_ref)
 }
 
-fn cell_iri(sol: &Solutions, row: &[Option<TermValue>], var: &str) -> Option<String> {
+fn cell_iri(sol: &SelectColumns, row: &[Option<TermValue>], var: &str) -> Option<String> {
     term_iri(cell(sol, row, var))
 }
 
-fn cell_str(sol: &Solutions, row: &[Option<TermValue>], var: &str) -> Option<String> {
+fn cell_str(sol: &SelectColumns, row: &[Option<TermValue>], var: &str) -> Option<String> {
     term_str(cell(sol, row, var))
 }
 
-fn cell_u64(sol: &Solutions, row: &[Option<TermValue>], var: &str) -> Option<u64> {
+fn cell_u64(sol: &SelectColumns, row: &[Option<TermValue>], var: &str) -> Option<u64> {
     cell_str(sol, row, var).and_then(|s| s.parse::<u64>().ok())
 }
 
-fn cell_u32(sol: &Solutions, row: &[Option<TermValue>], var: &str) -> Option<u32> {
+fn cell_u32(sol: &SelectColumns, row: &[Option<TermValue>], var: &str) -> Option<u32> {
     cell_str(sol, row, var).and_then(|s| s.parse::<u32>().ok())
 }
 
@@ -118,7 +119,7 @@ fn cell_u32(sol: &Solutions, row: &[Option<TermValue>], var: &str) -> Option<u32
 /// (`?path/?line/?col/?term/?quad/?reifier/?frame/?segment`). The `logical` field
 /// is not projected into `graph/diagnostics` (it survives only into SARIF logical
 /// locations), so it is always `None` here — an acknowledged projection loss.
-fn location_from_row(sol: &Solutions, row: &[Option<TermValue>]) -> Location {
+fn location_from_row(sol: &SelectColumns, row: &[Option<TermValue>]) -> Location {
     let mut loc = Location::new(
         cell_str(sol, row, "path"),
         cell_u64(sol, row, "line"),
@@ -170,7 +171,7 @@ pub fn read_findings(dataset: &Arc<RdfDataset>) -> Result<FindingIndex, Diag> {
 
     // Q1 — one row per finding subject: the required grade coordinates + optional
     // tool/category/standpoint/anchor. severity/code/message are always emitted.
-    let core = select(
+    select_each(
         &diag,
         &format!(
             "SELECT ?s ?sev ?code ?msg ?tool ?cat ?sp ?anchor WHERE {{\n\
@@ -184,55 +185,61 @@ pub fn read_findings(dataset: &Arc<RdfDataset>) -> Result<FindingIndex, Diag> {
              \x20 OPTIONAL {{ ?s <{GMEOW_NS}findingAnchor> ?anchor }}\n\
              }}"
         ),
-    )?;
-    for row in &core.rows {
-        let subject = cell_iri(&core, row, "s")
-            .ok_or_else(|| parse_error("finding subject is not an IRI"))?;
-        let sev_iri = cell_iri(&core, row, "sev")
-            .ok_or_else(|| parse_error(format!("finding `{subject}` has no severity IRI")))?;
-        let severity = sev_iri
-            .strip_prefix(GMEOW_NS)
-            .and_then(Severity::from_individual_local)
-            .ok_or_else(|| parse_error(format!("unknown severity individual `{sev_iri}`")))?;
-        let code = cell_str(&core, row, "code")
-            .ok_or_else(|| parse_error(format!("finding `{subject}` has no code")))?;
-        let message = cell_str(&core, row, "msg")
-            .ok_or_else(|| parse_error(format!("finding `{subject}` has no message")))?;
+        &[],
+        |core, row| {
+            let subject = cell_iri(core, row, "s")
+                .ok_or_else(|| parse_error("finding subject is not an IRI"))?;
+            let sev_iri = cell_iri(core, row, "sev")
+                .ok_or_else(|| parse_error(format!("finding `{subject}` has no severity IRI")))?;
+            let severity = sev_iri
+                .strip_prefix(GMEOW_NS)
+                .and_then(Severity::from_individual_local)
+                .ok_or_else(|| parse_error(format!("unknown severity individual `{sev_iri}`")))?;
+            let code = cell_str(core, row, "code")
+                .ok_or_else(|| parse_error(format!("finding `{subject}` has no code")))?;
+            let message = cell_str(core, row, "msg")
+                .ok_or_else(|| parse_error(format!("finding `{subject}` has no message")))?;
 
-        let mut finding = Finding::new(severity, code, message);
-        finding.finding_iri = Some(subject.clone());
-        finding.tool = cell_str(&core, row, "tool");
-        if let Some(cat_iri) = cell_iri(&core, row, "cat") {
-            finding.category = Some(
-                cat_iri
-                    .strip_prefix(LOGIC_NS)
-                    .and_then(FindingCategory::from_iri_local)
-                    .ok_or_else(|| parse_error(format!("unknown finding category `{cat_iri}`")))?,
-            );
-        }
-        if let Some(sp_iri) = cell_iri(&core, row, "sp") {
-            finding.standpoint = Some(
-                sp_iri
-                    .strip_prefix(GMEOW_NS)
-                    .and_then(Standpoint::from_iri_local)
-                    .ok_or_else(|| parse_error(format!("unknown standpoint `{sp_iri}`")))?,
-            );
-        }
-        finding.anchor_iri = cell_iri(&core, row, "anchor");
-        findings.insert(subject, finding);
-    }
+            let mut finding = Finding::new(severity, code, message);
+            finding.finding_iri = Some(subject.clone());
+            finding.tool = cell_str(core, row, "tool");
+            if let Some(cat_iri) = cell_iri(core, row, "cat") {
+                finding.category = Some(
+                    cat_iri
+                        .strip_prefix(LOGIC_NS)
+                        .and_then(FindingCategory::from_iri_local)
+                        .ok_or_else(|| {
+                            parse_error(format!("unknown finding category `{cat_iri}`"))
+                        })?,
+                );
+            }
+            if let Some(sp_iri) = cell_iri(core, row, "sp") {
+                finding.standpoint = Some(
+                    sp_iri
+                        .strip_prefix(GMEOW_NS)
+                        .and_then(Standpoint::from_iri_local)
+                        .ok_or_else(|| parse_error(format!("unknown standpoint `{sp_iri}`")))?,
+                );
+            }
+            finding.anchor_iri = cell_iri(core, row, "anchor");
+            findings.insert(subject, finding);
+            Ok(())
+        },
+    )?;
 
     // Q2 — the non-trivial anchor set (the guard the cross-node-glut join reads).
     let mut non_trivial: BTreeSet<String> = BTreeSet::new();
-    let anchors = select(
+    select_each(
         &diag,
         &format!("SELECT ?a WHERE {{ ?a a <{GMEOW_NS}NonTrivialAnchor> }}"),
+        &[],
+        |anchors, row| {
+            if let Some(a) = cell_iri(anchors, row, "a") {
+                non_trivial.insert(a);
+            }
+            Ok(())
+        },
     )?;
-    for row in &anchors.rows {
-        if let Some(a) = cell_iri(&anchors, row, "a") {
-            non_trivial.insert(a);
-        }
-    }
     for finding in findings.values_mut() {
         if let Some(anchor) = &finding.anchor_iri {
             finding.anchor_non_trivial = non_trivial.contains(anchor);
@@ -240,17 +247,19 @@ pub fn read_findings(dataset: &Arc<RdfDataset>) -> Result<FindingIndex, Diag> {
     }
 
     // Q3 — the provenance-DAG antecedent edges.
-    let ants = select(
+    select_each(
         &diag,
         &format!("SELECT ?s ?ant WHERE {{ ?s <{GMEOW_NS}findingAntecedent> ?ant }}"),
+        &[],
+        |ants, row| {
+            if let (Some(s), Some(ant)) = (cell_iri(ants, row, "s"), cell_iri(ants, row, "ant"))
+                && let Some(finding) = findings.get_mut(&s)
+            {
+                finding.antecedents.push(ant);
+            }
+            Ok(())
+        },
     )?;
-    for row in &ants.rows {
-        if let (Some(s), Some(ant)) = (cell_iri(&ants, row, "s"), cell_iri(&ants, row, "ant"))
-            && let Some(finding) = findings.get_mut(&s)
-        {
-            finding.antecedents.push(ant);
-        }
-    }
 
     // Q3b — the SEPARATE reasoned-quad-reifier provenance edges
     // (`gmeow:findingDerivedFromQuad`): the null-minting head-quad reifiers a
@@ -258,33 +267,37 @@ pub fn read_findings(dataset: &Arc<RdfDataset>) -> Result<FindingIndex, Diag> {
     // `gmeow:findingAntecedent` finding-DAG edges (Q3) — this edge points at a
     // reasoned quad's reifier, not at another finding — and rehydrated
     // sorted+deduped so the index is byte-deterministic.
-    let derived = select(
+    select_each(
         &diag,
         &format!("SELECT ?s ?q WHERE {{ ?s <{GMEOW_NS}findingDerivedFromQuad> ?q }}"),
+        &[],
+        |derived, row| {
+            if let (Some(s), Some(q)) = (cell_iri(derived, row, "s"), cell_iri(derived, row, "q"))
+                && let Some(finding) = findings.get_mut(&s)
+            {
+                finding.derived_from_quads.push(q);
+            }
+            Ok(())
+        },
     )?;
-    for row in &derived.rows {
-        if let (Some(s), Some(q)) = (cell_iri(&derived, row, "s"), cell_iri(&derived, row, "q"))
-            && let Some(finding) = findings.get_mut(&s)
-        {
-            finding.derived_from_quads.push(q);
-        }
-    }
 
     // Q4 — advisory suggestion strings.
-    let sugs = select(
+    select_each(
         &diag,
         &format!("SELECT ?s ?sug WHERE {{ ?s <{GMEOW_NS}findingSuggestion> ?sug }}"),
+        &[],
+        |sugs, row| {
+            if let (Some(s), Some(sug)) = (cell_iri(sugs, row, "s"), cell_str(sugs, row, "sug"))
+                && let Some(finding) = findings.get_mut(&s)
+            {
+                finding.suggestions.push(sug);
+            }
+            Ok(())
+        },
     )?;
-    for row in &sugs.rows {
-        if let (Some(s), Some(sug)) = (cell_iri(&sugs, row, "s"), cell_str(&sugs, row, "sug"))
-            && let Some(finding) = findings.get_mut(&s)
-        {
-            finding.suggestions.push(sug);
-        }
-    }
 
     // Q5 — the primary finding-location GTS/source coordinates.
-    let locs = select(
+    select_each(
         &diag,
         &format!(
             "SELECT ?s ?loc ?path ?line ?col ?term ?quad ?reifier ?frame ?segment WHERE {{\n\
@@ -293,17 +306,19 @@ pub fn read_findings(dataset: &Arc<RdfDataset>) -> Result<FindingIndex, Diag> {
              }}",
             optionals = location_optionals("?loc")
         ),
+        &[],
+        |locs, row| {
+            if let Some(s) = cell_iri(locs, row, "s")
+                && let Some(finding) = findings.get_mut(&s)
+            {
+                finding.add_location(location_from_row(locs, row));
+            }
+            Ok(())
+        },
     )?;
-    for row in &locs.rows {
-        if let Some(s) = cell_iri(&locs, row, "s")
-            && let Some(finding) = findings.get_mut(&s)
-        {
-            finding.add_location(location_from_row(&locs, row));
-        }
-    }
 
     // Q6 — the text-bearing secondary labels (message + location).
-    let labels = select(
+    select_each(
         &diag,
         &format!(
             "SELECT ?s ?lab ?msg ?path ?line ?col ?term ?quad ?reifier ?frame ?segment WHERE {{\n\
@@ -313,18 +328,20 @@ pub fn read_findings(dataset: &Arc<RdfDataset>) -> Result<FindingIndex, Diag> {
              }}",
             optionals = location_optionals("?lab")
         ),
+        &[],
+        |labels, row| {
+            if let (Some(s), Some(message)) =
+                (cell_iri(labels, row, "s"), cell_str(labels, row, "msg"))
+                && let Some(finding) = findings.get_mut(&s)
+            {
+                finding.add_related_label(RelatedLabel {
+                    location: location_from_row(labels, row),
+                    message,
+                });
+            }
+            Ok(())
+        },
     )?;
-    for row in &labels.rows {
-        if let (Some(s), Some(message)) =
-            (cell_iri(&labels, row, "s"), cell_str(&labels, row, "msg"))
-            && let Some(finding) = findings.get_mut(&s)
-        {
-            finding.add_related_label(RelatedLabel {
-                location: location_from_row(&labels, row),
-                message,
-            });
-        }
-    }
 
     // Normalize each finding so the rehydrated index is byte-deterministic and
     // matches `Report::normalized()` (the shape the emitter projected from).
@@ -427,7 +444,7 @@ pub fn read_invented_witnesses(dataset: &Arc<RdfDataset>) -> Result<WitnessIndex
     let mut witnesses: BTreeMap<String, WitnessRecord> = BTreeMap::new();
 
     // W1 — the invented nulls and their existential ordinal.
-    let cores = select(
+    select_each(
         &diag,
         &format!(
             "SELECT ?n ?ord WHERE {{\n\
@@ -435,25 +452,27 @@ pub fn read_invented_witnesses(dataset: &Arc<RdfDataset>) -> Result<WitnessIndex
              \x20 ?n <{GMEOW_NS}existentialOrdinal> ?ord .\n\
              }}"
         ),
+        &[],
+        |cores, row| {
+            if let Some(n) = cell_iri(cores, row, "n") {
+                let ordinal = cell_u64(cores, row, "ord").unwrap_or(0);
+                witnesses.insert(
+                    n.clone(),
+                    WitnessRecord {
+                        witness: n,
+                        ordinal,
+                        ..Default::default()
+                    },
+                );
+            }
+            Ok(())
+        },
     )?;
-    for row in &cores.rows {
-        if let Some(n) = cell_iri(&cores, row, "n") {
-            let ordinal = cell_u64(&cores, row, "ord").unwrap_or(0);
-            witnesses.insert(
-                n.clone(),
-                WitnessRecord {
-                    witness: n,
-                    ordinal,
-                    ..Default::default()
-                },
-            );
-        }
-    }
 
     // W2 — the minting head-quad reifier for each null: its subject (the frontier
     // binding), predicate, and firing rule. Joined on the reifier's rdf:object being
     // an already-known invented null, so non-witness reifiers (if any) are ignored.
-    let heads = select(
+    select_each(
         &diag,
         &format!(
             "SELECT ?s ?p ?n ?rule WHERE {{\n\
@@ -463,22 +482,24 @@ pub fn read_invented_witnesses(dataset: &Arc<RdfDataset>) -> Result<WitnessIndex
              \x20 ?r <{GMEOW_NS}viaRule> ?rule .\n\
              }}"
         ),
-    )?;
-    for row in &heads.rows {
-        if let (Some(s), Some(p), Some(n), Some(rule)) = (
-            cell_iri(&heads, row, "s"),
-            cell_iri(&heads, row, "p"),
-            cell_iri(&heads, row, "n"),
-            cell_iri(&heads, row, "rule"),
-        ) && let Some(record) = witnesses.get_mut(&n)
-        {
-            record.predicate = p;
-            record.rule_iri = rule;
-            if !record.frontier.contains(&s) {
-                record.frontier.push(s);
+        &[],
+        |heads, row| {
+            if let (Some(s), Some(p), Some(n), Some(rule)) = (
+                cell_iri(heads, row, "s"),
+                cell_iri(heads, row, "p"),
+                cell_iri(heads, row, "n"),
+                cell_iri(heads, row, "rule"),
+            ) && let Some(record) = witnesses.get_mut(&n)
+            {
+                record.predicate = p;
+                record.rule_iri = rule;
+                if !record.frontier.contains(&s) {
+                    record.frontier.push(s);
+                }
             }
-        }
-    }
+            Ok(())
+        },
+    )?;
     for record in witnesses.values_mut() {
         record.frontier.sort();
         record.frontier.dedup();

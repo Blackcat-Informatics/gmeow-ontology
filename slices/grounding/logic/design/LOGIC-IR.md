@@ -3,6 +3,8 @@
 
 # GMEOW Logic — The Typed Intermediate Representation
 
+[Grounding](../../README.md) · [Logic](../docs.md) · [Mathematical expressions](../../math/design/MATHEMATICS-EXPRESSIONS.md) · [GMN notation](../../lang/design/LANG-GMN.md)
+
 > The compiler's intermediate representation. The IR is
 > the single typed structure every `logic:` source compiles into and every projection compiles
 > out of. Member of the GMEOW Logic design set ([`LOGIC.md`](LOGIC.md)); the surface profiles that
@@ -19,7 +21,9 @@ the Common Logic dialects, the canonical RDF 1.2 serialization — is a projecti
 every external dialect ingested is parsed *into* the same IR. There is exactly one IR; the surface
 a request targets is a facet of the reasoning contract, not a different internal form.
 
-**Predicates and types are reified as ordinary objects** (a HiLog-style reflection). When the
+**Predicates and types are reified as ordinary objects.**
+The [HiLog paper](https://www3.cs.stonybrook.edu/~kifer/TechReports/hilog.pdf)<!-- cite:logic-ir-hl -->
+gives a precedent for higher-order syntax interpreted in first-order terms. When the
 foundation needs to quantify over a predicate or a type, it quantifies over the *object* that
 reifies that predicate or type, not over a genuine predicate variable. The object level therefore
 stays first-order — quantifiers range over individuals in the domain of discourse, some of which
@@ -208,12 +212,10 @@ downstream of a lowering discloses which formulas the target did not evaluate (s
 judgments is the loss ledger that accompanies the generated artifacts (see
 [`LOGIC-CONFORMANCE.md`](LOGIC-CONFORMANCE.md)).
 
-The soundness of the full-FOL core — that a decided verdict is the *right* verdict, not merely a
-self-consistent one — is established independently of any self-authored golden by the external
-FOL soundness oracle: TPTP problems parsed into this IR, negation-reduced, decided over the
-EL/DL-expressible fragment, and compared against their community-decided SZS ground truth, with the
-first-order-beyond-DL remainder disclosed as capability-gap ledger rows (see
-[`LOGIC-CONFORMANCE.md` § the external FOL soundness oracle](LOGIC-CONFORMANCE.md)).
+The [conformance corpus](LOGIC-CONFORMANCE.md) compares selected TPTP
+cases with their recorded SZS statuses after refutation and lowering.
+Agreement supports the particular admitted cases. Capability gaps and
+unexercised constructs remain outside that evidence.
 
 ### Class coverings and partitions
 
@@ -221,19 +223,24 @@ A **class covering** — "every `Whole` is one of `S₁ … Sₙ`" — is not a 
 axiom vocabulary. It is an ordinary object-level `logic:Formula`: the disjunction
 `∀x. Whole(x) → (S₁(x) ∨ … ∨ Sₙ(x))`. Because a disjunction genuinely exceeds the Horn+NAF fragment
 it is carried as a `logic:Formula` (never promoted from, nor duplicated as, a binary axiom), so a
-covering has exactly one canonical identity. Disjointness among the members stays the separate,
-trivially-binary `owl:disjointWith` axiom, kept out of the formula.
+covering has exactly one canonical identity. Disjointness among members uses a
+separate `logic:disjointWith` axiom, kept out of the formula.
 
-Lowering follows the preservation judgments above:
+The [OWL 2 Direct Semantics, §§2.2.3 and 2.3.1](https://www.w3.org/TR/owl2-direct-semantics/)<!-- cite:logic-ir-owlsem -->
+distinguishes inclusion in a union from a disjoint union axiom. Apply the
+following preservation checks.
 
 - **canonical RDF 1.2** carries the covering formula *exact*;
-- **OWL 2 DL** recognizes the covering shape and lowers it faithfully — `owl:disjointUnionOf` when
-  every member pair is asserted disjoint (a partition), otherwise `rdfs:subClassOf` an `owl:unionOf`
-  class (an exhaustive cover that leaves a deliberate overlap intact). The union list and union
-  class are minted, content-derived IRIs (never blank nodes), so the serialization is byte-stable
-  across regeneration;
-- **OWL 2 EL, the gUFO bridge, Datalog, and N3** cannot express a disjunction, so the covering is
-  carried-and-flagged as `unsupported` residue (tagged `Disjunctive`), never silently dropped.
+- **OWL 2 DL** can represent the stated implication with
+  `rdfs:subClassOf` and `owl:unionOf`. A partition expressed as
+  `owl:disjointUnionOf` also requires the reverse inclusion and pairwise
+  disjointness. Disjointness alone does not supply that reverse inclusion.
+  For example, take `Whole = {a}`, `S₁ = {a}` and `S₂ = {b}`. The cover
+  and disjointness hold, but `b` lies outside `Whole`. Check member
+  subsumption before claiming exact partition preservation.
+- **OWL 2 EL, gUFO, Datalog and N3 projections** in this design record the
+  disjunctive cover as `unsupported` residue tagged `Disjunctive`. This is a
+  boundary of the selected projections.
 
 A covering states only exhaustiveness; it does not re-encode any membership discipline the
 foundation already enforces (for example the sort partition's mutual exclusivity, which the
@@ -292,21 +299,20 @@ original owner and cell identities.
 
 ## IR commitments — legalization, load-bearing annotations, the relational core
 
-Three commitments shape the IR so that lowering and execution have a sound target. They are cheap to
-honour from the start and expensive to retrofit; the correspondence calculus
-([`LOGIC-CORRESPONDENCE.md`](LOGIC-CORRESPONDENCE.md)) and the native engine
-([`LOGIC-RUNTIME.md`](LOGIC-RUNTIME.md)) both depend on them. The architecture is MLIR's — dialects,
-per-node verifiers, progressive lowering; **not** LLVM IR's substrate (an imperative SSA IR cannot
-represent open-world entailment, paraconsistency, or modal scope). Patterns and tooling cross over;
-the substrate does not.
+Both [correspondence](LOGIC-CORRESPONDENCE.md) and [execution](LOGIC-RUNTIME.md)
+depend on the following distinctions. Two compiler references provide useful
+comparisons. [MLIR dialect conversion](https://mlir.llvm.org/docs/DialectConversion/)<!-- cite:logic-ir-mlir -->
+permits some unknown operations to remain in partial conversion, but an
+explicitly illegal operation must be converted for success.
+[LLVM operand bundles](https://llvm.org/docs/LangRef.html)<!-- cite:logic-ir-llvm -->
+illustrate extra call-site operands with semantic effects. The following
+preservation and reporting rules belong to GMEOW.
 
-- **Lowering is legalization (`logic:ConversionTarget`).** A lowering to a target is a legalization
-  against a declared legal IR or dialect — statically, or *dynamically legal* iff a construct falls
-  in the target's certified fragment. A conversion target is distinct from `logic:ProjectionTarget`,
-  the reasoning-contract facet that merely requests one or more answer renderings. **Partial
-  conversion** leaves an illegal construct in place, flagged: this *is* the "unsupported carried and
-  flagged, never dropped" rule above. Every lowering is therefore a total function into `⟨ legal
-  output ⊕ flagged residue ⟩`, and the loss ledger is the residue set.
+- **Lowering is legalization (`logic:ConversionTarget`).** State which
+  constructs are legal and which depend on a certified fragment.
+  `logic:ProjectionTarget` requests a presentation. It does not change
+  the legality test. Retain unsupported input as flagged residue in the
+  loss ledger, outside the legal target output.
 - **Every annotation is typed load-bearing or droppable (`logic:loadBearing`).** A display hint /
   `scopeNote` is **droppable** — correctness must never depend on it, and dropping it only pessimizes.
   An in-band complement or a quantitative axis is **load-bearing** — the inverse leg needs it for

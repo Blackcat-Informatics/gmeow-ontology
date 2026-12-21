@@ -700,6 +700,260 @@ logic:GoalEvaluation
     skos:definition "The reified, vantage-indexed record of whether a goal is met: one logic:GoalEvaluation per (goal, situation or world it is judged against, evaluator holding the judgment, time of judgment, criterion applied), identified by that tuple of subjects and attributed through gmeow:accordingTo. Its outcome is factored into independent axes rather than one collapsed label — logic:satisfactionStatus, logic:feasibilityStatus, logic:lifecycleStatus, logic:goalEvaluationStatus, and the logic:satisfactionDegree quantity — each varying independently. The binary gmeow:satisfiedBy edge is the conclusive projection of this record: an edge is generated from each evaluation whose satisfaction status is logic:Satisfied and whose goal-evaluation status is logic:GoalEvaluationCompleted, and a directly authored gmeow:satisfiedBy edge deterministically expands into a default such evaluation under the asserting vantage, so the flat and reified records never disagree. Two evaluators who disagree are two coexisting evaluations, each retained rather than reconciled (Principle 9)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
+logic:GoalEvaluationRequest a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "goal evaluation request"@x-gmeow-english ;
+    skos:definition "Selects a goal, evaluator, criterion, world, standpoint, path and anchor for a single judgment."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:evaluationPath a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "evaluation path"@x-gmeow-english ;
+    skos:definition "Selects the finite state path that supplies the evidence for a goal request."@x-gmeow-english ;
+    logic:domain rdfs:Resource ;
+    logic:range logic:Path ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:evaluationAnchor a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "evaluation anchor"@x-gmeow-english ;
+    skos:definition "Selects the state at which the judgment begins within the admitted path."@x-gmeow-english ;
+    logic:domain rdfs:Resource ;
+    logic:range gmeow:State ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:pathMember a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "path member"@x-gmeow-english ;
+    skos:definition "Includes a state in the selected path. Temporal succession orders the members."@x-gmeow-english ;
+    logic:domain logic:Path ;
+    logic:range gmeow:State ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:pathFinalized a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "path finalized"@x-gmeow-english ;
+    skos:definition "States whether the path admits any further states. True closes its last position."@x-gmeow-english ;
+    logic:domain logic:Path ;
+    logic:range xsd:boolean ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:evidenceClosed a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "evidence inventory closed"@x-gmeow-english ;
+    skos:definition "Records whether the selected evidence inventory is complete. Missing claims supply no opposition."@x-gmeow-english ;
+    logic:domain logic:Path ;
+    logic:range xsd:boolean ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:observationThrough a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "observation coverage through"@x-gmeow-english ;
+    skos:definition "Gives the last instant covered by observation in the path’s declared time frame."@x-gmeow-english ;
+    logic:domain logic:Path ;
+    logic:range xsd:dateTimeStamp ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:stateTime a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "state time"@x-gmeow-english ;
+    skos:definition "Locates the observed state in its declared time frame."@x-gmeow-english ;
+    logic:domain gmeow:State ;
+    logic:range xsd:dateTimeStamp ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:windowStart a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "window start"@x-gmeow-english ;
+    skos:definition "Gives the lower temporal bound of a deadline window."@x-gmeow-english ;
+    logic:range xsd:dateTimeStamp ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:windowEnd a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "window end"@x-gmeow-english ;
+    skos:definition "Gives the upper temporal bound of a deadline window."@x-gmeow-english ;
+    logic:range xsd:dateTimeStamp ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:startInclusive a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "inclusive start"@x-gmeow-english ;
+    skos:definition "States whether an observation at the lower bound belongs to the window."@x-gmeow-english ;
+    logic:range xsd:boolean ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:endInclusive a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "inclusive end"@x-gmeow-english ;
+    skos:definition "States whether an observation at the upper bound belongs to the window."@x-gmeow-english ;
+    logic:range xsd:boolean ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:objectiveQuantity a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "objective quantity"@x-gmeow-english ;
+    skos:definition "Identifies the measured quantity to optimize. The magnitude alone establishes neither goal satisfaction nor optimality."@x-gmeow-english ;
+    logic:domain rdfs:Resource ;
+    logic:range math:Quantity ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:goalInformation a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "goal evidence state"@x-gmeow-english ;
+    skos:definition "Records support and opposition for the evaluated goal independently of applicability."@x-gmeow-english ;
+    logic:domain logic:GoalEvaluation ;
+    logic:range logic:InformationState ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:goalApplicability a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "goal applicability"@x-gmeow-english ;
+    skos:definition "Records evidence for and against applying the goal at the requested anchor."@x-gmeow-english ;
+    logic:domain logic:GoalEvaluation ;
+    logic:range logic:InformationState ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:goalEvidence a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "goal evidence"@x-gmeow-english ;
+    skos:definition "Links an evaluation to a premise reifier that actually contributed to its assessment."@x-gmeow-english ;
+    logic:domain logic:GoalEvaluation ;
+    logic:range rdfs:Resource ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:goalRequest a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "goal request"@x-gmeow-english ;
+    skos:definition "Identifies a goal request selected by a deontic context, the request answered by an evaluation, or the context that selects an aggregate judgment."@x-gmeow-english ;
+    logic:range rdfs:Resource ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:ObjectiveDirection a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "objective direction kind"@x-gmeow-english ;
+    skos:definition "Specifies which way a quantity must move to attain a threshold."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:Maximize a logic:NamedIndividual , logic:ObjectiveDirection ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "maximize"@x-gmeow-english ;
+    skos:definition "An objective meets its threshold at or above the specified magnitude."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
+logic:Minimize a logic:NamedIndividual , logic:ObjectiveDirection ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "minimize"@x-gmeow-english ;
+    skos:definition "An objective meets its threshold at or below the specified magnitude."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
+logic:attainmentThreshold a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "attainment threshold"@x-gmeow-english ;
+    skos:definition "Gives the criterion’s comparison quantity in the same dimension, unit and reference frame as the objective."@x-gmeow-english ;
+    logic:range math:Quantity ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:goalExecutionStatus a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "goal execution status"@x-gmeow-english ;
+    skos:definition "Records whether execution completed, exhausted its budget or encountered an unsupported operation."@x-gmeow-english ;
+    logic:domain logic:GoalEvaluation ;
+    logic:range logic:EvaluationStatus ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:goalTemporalPending a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "temporal judgment pending"@x-gmeow-english ;
+    skos:definition "States whether a future observation can still settle the temporal judgment."@x-gmeow-english ;
+    logic:domain logic:GoalEvaluation ;
+    logic:range xsd:boolean ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:GoalSatisfactionEvidenceConstraint a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "goal satisfaction evidence"@x-gmeow-english ;
+    skos:definition "Requires a single satisfaction status for a determinate, applicable conclusion. Other requested assessments retain their evidence without projecting a status."@x-gmeow-english ;
+    logic:formalizes logic:GoalEvaluation ;
+    logic:severity "Violation" ;
+    logic:message "A goal evaluation requires a satisfaction status exactly when the judgment is determinate and applicable." ;
+    logic:integrity logic:goalStatusForall ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:goalStatusForall a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+    logic:forall logic:goalStatusImplies .
+logic:goalStatusImplies a logic:Formula ;
+    logic:antecedent logic:goalStatusEvaluation ; logic:consequent logic:goalStatusAlternatives .
+logic:goalStatusEvaluation a logic:Formula ; logic:relation rdf:type ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termIri logic:GoalEvaluation ] .
+logic:goalStatusAlternatives a logic:Formula ; logic:or logic:goalStatusAuthored , logic:goalStatusRequested .
+logic:goalStatusAuthored a logic:Formula ; logic:and logic:goalStatusHasScalar , logic:goalStatusNoRequest .
+logic:goalStatusNoRequest a logic:Formula ; logic:not logic:goalStatusHasRequest .
+logic:goalStatusRequested a logic:Formula ; logic:and logic:goalStatusHasRequest ,
+    logic:goalStatusHasInfo , logic:goalStatusHasApplicability , logic:goalStatusHasExecution ,
+    logic:goalStatusHasPending , logic:goalStatusProjection .
+logic:goalStatusProjection a logic:Formula ; logic:or logic:goalStatusConclusive , logic:goalStatusWithheld .
+logic:goalStatusConclusive a logic:Formula ; logic:and logic:goalStatusDeterminate , logic:goalStatusHasScalar .
+logic:goalStatusWithheld a logic:Formula ; logic:and logic:goalStatusIndeterminate , logic:goalStatusNoScalar .
+logic:goalStatusIndeterminate a logic:Formula ; logic:not logic:goalStatusDeterminate .
+logic:goalStatusNoScalar a logic:Formula ; logic:not logic:goalStatusHasScalar .
+logic:goalStatusDeterminate a logic:Formula ; logic:and logic:goalStatusComplete , logic:goalStatusExecuted ,
+    logic:goalStatusApplicable , logic:goalStatusDecided .
+logic:goalStatusExecuted a logic:Formula ; logic:relation logic:goalExecutionStatus ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termIri logic:EvaluationCompleted ] .
+logic:goalStatusDecided a logic:Formula ; logic:or logic:goalStatusSupport , logic:goalStatusOpposition .
+logic:goalStatusComplete a logic:Formula ; logic:relation logic:goalEvaluationStatus ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termIri logic:GoalEvaluationCompleted ] .
+logic:goalStatusApplicable a logic:Formula ; logic:relation logic:goalApplicability ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termIri logic:InfoSupported ] .
+logic:goalStatusSupport a logic:Formula ; logic:relation logic:goalInformation ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termIri logic:InfoSupported ] .
+logic:goalStatusOpposition a logic:Formula ; logic:relation logic:goalInformation ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termIri logic:InfoOpposed ] .
+logic:goalStatusHasScalar a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "scalar" ] ;
+    logic:exists logic:goalStatusScalar .
+logic:goalStatusScalar a logic:Formula ; logic:relation logic:satisfactionStatus ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termVariable "scalar" ] .
+logic:goalStatusHasRequest a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "request" ] ;
+    logic:exists logic:goalStatusRequest .
+logic:goalStatusRequest a logic:Formula ; logic:relation logic:goalRequest ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termVariable "request" ] .
+logic:goalStatusHasInfo a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "info" ] ;
+    logic:exists logic:goalStatusInfo .
+logic:goalStatusInfo a logic:Formula ; logic:relation logic:goalInformation ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termVariable "info" ] .
+logic:goalStatusHasApplicability a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "applicability" ] ;
+    logic:exists logic:goalStatusApplicability .
+logic:goalStatusApplicability a logic:Formula ; logic:relation logic:goalApplicability ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termVariable "applicability" ] .
+logic:goalStatusHasExecution a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "execution" ] ;
+    logic:exists logic:goalStatusExecution .
+logic:goalStatusExecution a logic:Formula ; logic:relation logic:goalExecutionStatus ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termVariable "execution" ] .
+logic:goalStatusHasPending a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "pending" ] ;
+    logic:exists logic:goalStatusPending .
+logic:goalStatusPending a logic:Formula ; logic:relation logic:goalTemporalPending ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] ,
+        [ logic:termIndex 1 ; logic:termVariable "pending" ] .
+
 logic:GoalEvaluationStatus
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
@@ -2656,13 +2910,14 @@ logic:objectiveValue
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "objective value"@x-gmeow-english ;
-    skos:definition "The measured quantity an optimization goal extremizes, carried on a logic:GoalEvaluation. Domain logic:GoalEvaluation (stated in prose). The range is intentionally left open (no rdfs:range), matching the module's quantitative axes; its direction and unit/frame are carried by logic:objectiveDirection. NEVER folded into a truth value and never into an uncertainty measure — DISTINCT from logic:confidence, logic:probability, logic:weight, logic:evidenceStrength, from logic:satisfactionDegree, and from logic:utility. A probability over outcomes is never the objective value being optimized."@x-gmeow-english .
+    skos:definition "The observed magnitude of the objective quantity on an optimization evaluation. The magnitude alone establishes neither satisfaction nor optimality. It is independent of confidence, utility and satisfaction degree."@x-gmeow-english .
 
 logic:objectiveDirection
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "objective direction"@x-gmeow-english ;
-    skos:definition "Relates an optimization-goal logic:GoalEvaluation to the direction and unit/frame against which its logic:objectiveValue is read — whether the measure is to be maximized or minimized, and in what units the value is stated. Domain logic:GoalEvaluation (stated in prose); the range is left open so the direction/unit-frame may be carried as a structured value. The companion of logic:objectiveValue: a value without its direction and frame is uninterpretable."@x-gmeow-english ;
+    logic:range logic:ObjectiveDirection ;
+    skos:definition "Identifies whether an optimization expression or its evaluation seeks to maximize or minimize the objective quantity. The quantity supplies its dimension, unit and reference frame."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:utility
@@ -2780,6 +3035,17 @@ logic:argumentation
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "argumentation"@x-gmeow-english ;
     skos:definition "Relates a logic:ReasoningContract to the logic:ArgumentationSemantics it selects — how conflicts among defeasible arguments are resolved. Single-valued on the contract. Domain logic:ReasoningContract, range logic:ArgumentationSemantics (stated in prose, matching the module's domain/range convention)."@x-gmeow-english .
+
+logic:aspectProperPartOf
+    a logic:ObjectProperty ,
+        logic:transitiveProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "aspect proper part of"@x-gmeow-english ;
+    logic:domain logic:Aspect ;
+    logic:range logic:Aspect ;
+    logic:subPropertyOf logic:properPartOf ;
+    skos:definition "Strict parthood among aspects: relates an aspect to an aspect it is a proper part of, as a composite quality or mode is composed of finer ones. The aspect specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive: a proper part of an aspect that is a proper part of a further aspect is a proper part of that further aspect. Domain and range logic:Aspect."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:assessmentProperty
     a logic:ObjectProperty ;
@@ -2914,12 +3180,31 @@ logic:complexityClass
     rdfs:label "complexity class"@x-gmeow-english ;
     skos:definition "The complexity / decidability class a projection or profile certifies — EL → PTIME, DL → decidable/N2EXPTIME, Datalog → terminating/PTIME-data — recorded alongside the preservation polarity in the loss ledger. Decidability is a projection guarantee bought by projecting down, not a canonical-layer promise: the canonical layer is maximally expressive and only semi-decidable."@x-gmeow-english .
 
+logic:componentOf
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "component of"@x-gmeow-english ;
+    logic:domain logic:Object ;
+    logic:range logic:FunctionalComplex ;
+    logic:subPropertyOf logic:objectProperPartOf ;
+    skos:definition "Functional parthood: relates an object to the logic:FunctionalComplex it is a component of, as the engine is a component of the car. A specialization of logic:objectProperPartOf. Not transitive in the general case: a component of a component is not thereby a component of the whole, so the property carries no transitive characteristic, and a narrower property may add transitivity where its domain warrants it. Domain logic:Object, range logic:FunctionalComplex."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
 logic:confidence
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "confidence"@x-gmeow-english ;
     logic:formalizes gmeow:confidence ;
     skos:definition "Epistemic confidence assigned to a statement by a source or process — how sure the asserter is. Normatively distinct from logic:probability: a confidence score is NOT a probability and MUST NOT be interpreted as one unless an explicit mapping to logic:probability is declared. Also distinct from logic:weight (a solver ranking) and logic:evidenceStrength (evidential warrant)."@x-gmeow-english .
+
+logic:constitutes
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "constitutes"@x-gmeow-english ;
+    logic:domain logic:ConcreteIndividual ;
+    logic:range logic:ConcreteIndividual ;
+    skos:definition "Constitution between concrete individuals: relates a constituent individual to the individual it constitutes, as the clay constitutes the statue or the body constitutes the person. Constitution is not parthood: the relation carries no parthood subsumption, so a constituent is not thereby a proper part of what it constitutes, and it is neither transitive, asymmetric nor irreflexive of its own accord. Domain and range logic:ConcreteIndividual. The occurrent-level constitution of an event by a process is logic:occurrentConstituent."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:constraintOverride
     a logic:ObjectProperty ;
@@ -3057,6 +3342,17 @@ logic:equalityPolicy
     rdfs:label "equality policy"@x-gmeow-english ;
     skos:definition "Relates a logic:ReasoningContract to the logic:EqualityPolicy it selects — when two terms denote one entity. Single-valued on the contract. Domain logic:ReasoningContract, range logic:EqualityPolicy (stated in prose, matching the module's convention)."@x-gmeow-english .
 
+logic:eventProperPartOf
+    a logic:ObjectProperty ,
+        logic:transitiveProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "event proper part of"@x-gmeow-english ;
+    logic:domain logic:Event ;
+    logic:range logic:Event ;
+    logic:subPropertyOf logic:properPartOf ;
+    skos:definition "Strict parthood among events: relates an event to an event it is a proper part of, as a penalty kick is a proper part of a match and the match a proper part of a tournament. The event specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive. Domain and range logic:Event. Distinct from logic:temporalPartOf and logic:causalPartOf, which relate occurrents by temporal nesting and causal contribution."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
 logic:evidenceStrength
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
@@ -3165,6 +3461,180 @@ logic:instanceOf
     skos:definition "HiLog deep instantiation: relates an individual or a type to a (possibly higher-order) type it instantiates, across any number of meta-levels. The first-class multi-level primitive that replaces OWL punning (criticism 5): types are reified as first-order individuals so 'an instance of a type that is itself an instance of a metatype' is ordinary first-order quantification rather than a punning trick. The general relation of which logic:suppliesIdentity is the identity-supplying specialization."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
+logic:categorizes
+    a logic:ObjectProperty ;
+    logic:domain logic:Type ;
+    logic:range logic:Type ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "categorizes"@x-gmeow-english ;
+    skos:definition "Relates a higher-order logic:Type to a logic:Type whose instances it may classify: an instance of the categorizing type classifies some instances of the categorized type through logic:instanceOf, and an instance of the categorized type may be classified by none, one or several of them. The general form of type categorization, and the counterpart of gufo:categorizes. The native domain is logic:Type; gUFO also excludes the types of individuals from the domain, a restriction the native property does not assert."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:partitions
+    a logic:ObjectProperty ;
+    logic:domain logic:Type ;
+    logic:range logic:Type ;
+    logic:subPropertyOf logic:categorizes ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "partitions"@x-gmeow-english ;
+    skos:definition "Relates a higher-order logic:Type to a logic:Type whose instances it partitions: the specific form of logic:categorizes in which each instance of the partitioned type is classified by exactly one instance of the partitioning type. The counterpart of gufo:partitions. The classification itself is logic:instanceOf; the property asserts the subsumption under logic:categorizes and the signature, and the exactly-one reading is the intended use that logic:instanceOf statements make true or false, as it is in gUFO, which asserts no cardinality axiom for it."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:isDerivedFrom
+    a logic:ObjectProperty ;
+    logic:domain [ a logic:Class ; logic:unionOf ( logic:ComparativeRelationshipType logic:MaterialRelationshipType ) ] ;
+    logic:range logic:EndurantType ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "is derived from"@x-gmeow-english ;
+    skos:definition "Relates a comparative or material relationship type to the logic:EndurantType from which its relation can be derived: marriedWith from Marriage, or heavierThan from Weight. The derivation source of a material relationship type is an extrinsic aspect and that of a comparative relationship type is an intrinsic aspect, a refinement the native property does not assert. The counterpart of gufo:isDerivedFrom."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasQualityValue
+    a logic:DatatypeProperty ;
+    logic:domain logic:ConcreteIndividual ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has quality value"@x-gmeow-english ;
+    skos:definition "Relates a logic:ConcreteIndividual to a literal that determines a value of its quality: the datatype-valued form of quality value association, used when the value is not reified. The counterpart of gufo:hasQualityValue; the reified form is logic:hasReifiedQualityValue."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasReifiedQualityValue
+    a logic:ObjectProperty ;
+    logic:domain logic:ConcreteIndividual ;
+    logic:range logic:QualityValue ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has reified quality value"@x-gmeow-english ;
+    skos:definition "Relates a logic:ConcreteIndividual to the logic:QualityValue that reflects the perception or conception of one of its qualities in a certain value space: the reified form of quality value association, used when the value is itself an individual in the A-box. The counterpart of gufo:hasReifiedQualityValue; the literal form is logic:hasQualityValue."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasAssociatedQualityValueType
+    a logic:ObjectProperty ;
+    logic:domain logic:EndurantType ;
+    logic:range logic:AbstractIndividualType ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has associated quality value type"@x-gmeow-english ;
+    skos:definition "Relates a logic:EndurantType, typically a quality type, to the logic:AbstractIndividualType of the quality values associated with it: a Color quality type to a ColorValueInRGB value type. The counterpart of gufo:hasAssociatedQualityValueType."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasValueComponent
+    a logic:DatatypeProperty ;
+    logic:domain logic:QualityValue ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has value component"@x-gmeow-english ;
+    skos:definition "Relates a logic:QualityValue defined in a multidimensional quality structure to a literal that is one of its components: the hue, saturation or brightness of a color. Sub-properties name the particular dimensions. The counterpart of gufo:hasValueComponent."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasBeginPoint
+    a logic:ObjectProperty ;
+    logic:domain logic:ConcreteIndividual ;
+    logic:range logic:AbstractIndividual ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has begin point"@x-gmeow-english ;
+    skos:definition "Relates a logic:ConcreteIndividual to the instant at which it begins: the time point at which an endurant comes into existence or an event starts, as a reified instant. The counterpart of gufo:hasBeginPoint. The native range is logic:AbstractIndividual, which an instant class specializes; the gUFO range is the OWL-Time instant, a narrowing the native signature does not assert."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasEndPoint
+    a logic:ObjectProperty ;
+    logic:domain logic:ConcreteIndividual ;
+    logic:range logic:AbstractIndividual ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has end point"@x-gmeow-english ;
+    skos:definition "Relates a logic:ConcreteIndividual to the instant at which it ends: the time point at which an endurant ceases to exist or an event stops, as a reified instant. The counterpart of gufo:hasEndPoint. The native range is logic:AbstractIndividual, which an instant class specializes; the gUFO range is the OWL-Time instant, a narrowing the native signature does not assert."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasBeginPointInXSDDate
+    a logic:DatatypeProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:ConcreteIndividual ;
+    logic:range xsd:date ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has begin point in XSD date"@x-gmeow-english ;
+    skos:definition "Relates a logic:ConcreteIndividual to the date on which it begins, as an xsd:date literal: the literal form of logic:hasBeginPoint, used when the begin point is not reified. Functional: an individual has at most one begin date. The counterpart of gufo:hasBeginPointInXSDDate."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasBeginPointInXSDDateTimeStamp
+    a logic:DatatypeProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:ConcreteIndividual ;
+    logic:range xsd:dateTimeStamp ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has begin point in XSD date-time stamp"@x-gmeow-english ;
+    skos:definition "Relates a logic:ConcreteIndividual to the date and time at which it begins, as an xsd:dateTimeStamp literal: the literal form of logic:hasBeginPoint with a time zone, used when the begin point is not reified. Functional: an individual has at most one begin timestamp. The counterpart of gufo:hasBeginPointInXSDDateTimeStamp."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasEndPointInXSDDate
+    a logic:DatatypeProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:ConcreteIndividual ;
+    logic:range xsd:date ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has end point in XSD date"@x-gmeow-english ;
+    skos:definition "Relates a logic:ConcreteIndividual to the date on which it ends, as an xsd:date literal: the literal form of logic:hasEndPoint, used when the end point is not reified. Functional: an individual has at most one end date. The counterpart of gufo:hasEndPointInXSDDate."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasEndPointInXSDDateTimeStamp
+    a logic:DatatypeProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:ConcreteIndividual ;
+    logic:range xsd:dateTimeStamp ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has end point in XSD date-time stamp"@x-gmeow-english ;
+    skos:definition "Relates a logic:ConcreteIndividual to the date and time at which it ends, as an xsd:dateTimeStamp literal: the literal form of logic:hasEndPoint with a time zone, used when the end point is not reified. Functional: an individual has at most one end timestamp. The counterpart of gufo:hasEndPointInXSDDateTimeStamp."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:broughtAbout
+    a logic:ObjectProperty ;
+    logic:domain logic:Event ;
+    logic:range logic:Situation ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "brought about"@x-gmeow-english ;
+    skos:definition "Relates a logic:Event to a logic:Situation it brings about: the situation that holds as a consequence of the event occurring. The counterpart of gufo:broughtAbout; the situation-to-event direction is logic:contributedToTrigger."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:contributedToTrigger
+    a logic:ObjectProperty ;
+    logic:domain logic:Situation ;
+    logic:range logic:Event ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "contributed to trigger"@x-gmeow-english ;
+    skos:definition "Relates a logic:Situation to a logic:Event it helped trigger: the situation is among the circumstances that gave rise to the event. The counterpart of gufo:contributedToTrigger; the event-to-situation direction is logic:broughtAbout."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:manifestedIn
+    a logic:ObjectProperty ;
+    logic:domain logic:Aspect ;
+    logic:range logic:Event ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "manifested in"@x-gmeow-english ;
+    skos:definition "Relates a logic:Aspect to the logic:Event in which it manifests: a disposition manifests in the event that realizes it. The counterpart of gufo:manifestedIn."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:participatedIn
+    a logic:ObjectProperty ;
+    logic:domain logic:Object ;
+    logic:range logic:Event ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "participated in"@x-gmeow-english ;
+    skos:definition "Relates a logic:Object to a logic:Event it takes part in. The counterpart of gufo:participatedIn; the reified involvement is a logic:Participation."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:wasCreatedIn
+    a logic:ObjectProperty ;
+    logic:domain logic:Endurant ;
+    logic:range logic:Event ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "was created in"@x-gmeow-english ;
+    skos:definition "Relates a logic:Endurant to the logic:Event in which it came into existence. The counterpart of gufo:wasCreatedIn."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:wasTerminatedIn
+    a logic:ObjectProperty ;
+    logic:domain logic:Endurant ;
+    logic:range logic:Event ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "was terminated in"@x-gmeow-english ;
+    skos:definition "Relates a logic:Endurant to the logic:Event in which it ceased to exist. The counterpart of gufo:wasTerminatedIn."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
 logic:notInstanceOf
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
@@ -3254,16 +3724,19 @@ logic:measuredValue
     gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:mediates
-    a logic:ObjectProperty ;
+    a logic:ObjectProperty ,
+        logic:asymmetricProperty ,
+        logic:irreflexiveProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "mediates"@x-gmeow-english ;
-    skos:definition "Relates a Relator to a mediation role — the relationship between an objectified relation and each of its relata, on which the Relator existentially depends. A Relator must mediate at least two distinct entities (the relator-mediation discipline, RelComp), reached either through two distinct roles or through a single non-functional role; the material relation the Relator grounds holds in virtue of these mediation links."@x-gmeow-english .
+    skos:definition "Relates a Relator to a mediation role — the relationship between an objectified relation and each of its relata, on which the Relator existentially depends. A Relator must mediate at least two distinct entities (the relator-mediation discipline, RelComp), reached either through two distinct roles or through a single non-functional role; the material relation the Relator grounds holds in virtue of these mediation links. Asymmetric and irreflexive: a relator mediates a relatum and the relatum never mediates the relator back, and nothing mediates itself."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:memberOf
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "member of"@x-gmeow-english ;
-    skos:definition "The member-collection relation: relates a member to a logic:Collection it belongs to, where the members are the relevant units of the whole. Distinct from logic:partOf and logic:properPartOf: collection membership is not mereological parthood — a team member is a member of, not a proper part of, the team, and membership does not inherit parthood's transitivity through the collection."@x-gmeow-english ;
+    skos:definition "The member-collection relation: relates a member to a logic:Collection it belongs to, where the members are the relevant units of the whole. Distinct from logic:partOf and logic:properPartOf: collection membership is not mereological parthood — a team member is a member of, not a proper part of, the team, and membership does not inherit parthood's transitivity through the collection. It is therefore not a logic:subPropertyOf of logic:properPartOf or of logic:objectProperPartOf, and it carries no characteristic of the parthood order: a member of a member of a collection is not thereby a member of that collection. The parthood relation among collections is logic:subCollectionOf, kept apart from membership."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:modelSemantics
@@ -3291,6 +3764,17 @@ logic:negationOperator
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "negation operator"@x-gmeow-english ;
     skos:definition "Relates a logic:ReasoningContract to a logic:NegationOperator its programs may use. Set-valued on the contract: a program may legitimately use explicit (strong) negation and negation-as-failure together, so this records the permitted operator set, not a single chosen operator. Domain logic:ReasoningContract, range logic:NegationOperator (stated in prose, matching the module's convention)."@x-gmeow-english .
+
+logic:objectProperPartOf
+    a logic:ObjectProperty ,
+        logic:transitiveProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "object proper part of"@x-gmeow-english ;
+    logic:domain logic:Object ;
+    logic:range logic:Object ;
+    logic:subPropertyOf logic:properPartOf ;
+    skos:definition "Strict parthood among objects: relates an object to an object it is a proper part of. The object specialization of logic:properPartOf, so it inherits that strict partial order, and it is itself transitive. The parthood relations of functional complexes, collections and quantities (logic:componentOf, logic:subCollectionOf, logic:subQuantityOf) specialize it. Collection membership (logic:memberOf) is not one of its specializations. Domain and range logic:Object."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:occurrentBoundary
     a logic:ObjectProperty ;
@@ -3487,6 +3971,141 @@ logic:qualityRole
     skos:definition "Relates a logic:Quality to the anti-rigid logic:Role its generic quality plays in a bearer-context — height being length playing a role in a human-body context, systolic pressure being pressure playing a role in the arterial-blood-pressure context. The frame-relative leg of the generic-quality/quality-role ladder (Principle 11 stated in role terms), paired with logic:genericQuality: the role contextualizes the frame-independent generic quality, and reuses the existing anti-rigid logic:Role machinery rather than minting a parallel one. A quality bearing a logic:qualityRole with no logic:genericQuality is the logic:QualityRoleWithoutGeneric violation. Domain logic:Quality, range logic:Role (stated in prose, matching the module's convention)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
+logic:standsIn
+    a logic:ObjectProperty ;
+    logic:range logic:Situation ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "stands in"@x-gmeow-english ;
+    skos:definition "Relates an individual to a logic:Situation in which it stands: the situation records a state of affairs the individual takes part in at a time. The counterpart of gufo:standsIn and the root of the qualified standing relations, each of which narrows the situation to a logic:Fluent that carries one kind of temporary state of affairs. It states no domain, so any individual may stand in a situation; a logic:Fluent reached through a qualified standing relation is thereby also a logic:Situation."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:standsInQualifiedAttribution
+    a logic:ObjectProperty ;
+    logic:domain logic:Endurant ;
+    logic:range logic:Fluent ;
+    logic:subPropertyOf logic:standsIn ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "stands in qualified attribution"@x-gmeow-english ;
+    skos:definition "Relates a logic:Endurant to the logic:Fluent that records its attributed quality value and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that a quality value may differ from situation to situation. The counterpart of gufo:standsInQualifiedAttribution; the temporary-situation class gUFO uses (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent, which is read together with logic:concernsQualityType and logic:concernsReifiedQualityValue or logic:concernsQualityValue."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:standsInQualifiedConstitution
+    a logic:ObjectProperty ;
+    logic:domain logic:Endurant ;
+    logic:range logic:Fluent ;
+    logic:subPropertyOf logic:standsIn ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "stands in qualified constitution"@x-gmeow-english ;
+    skos:definition "Relates a logic:Endurant to the logic:Fluent that records its temporary constitution and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that what an endurant constitutes may differ from situation to situation. The counterpart of gufo:standsInQualifiedConstitution; the temporary-situation class gUFO uses (gufo:TemporaryConstitutionSituation) is replaced by logic:Fluent, which is read together with logic:concernsConstitutedEndurant."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:standsInQualifiedInstantiation
+    a logic:ObjectProperty ;
+    logic:domain logic:Endurant ;
+    logic:range logic:Fluent ;
+    logic:subPropertyOf logic:standsIn ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "stands in qualified instantiation"@x-gmeow-english ;
+    skos:definition "Relates a logic:Endurant to the logic:Fluent that records its temporary instantiation of a non-rigid type and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the non-rigid type an endurant instantiates may differ from situation to situation. The counterpart of gufo:standsInQualifiedInstantiation; the temporary-situation class gUFO uses (gufo:TemporaryInstantiationSituation) is replaced by logic:Fluent, which is read together with logic:concernsNonRigidType."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:standsInQualifiedParthood
+    a logic:ObjectProperty ;
+    logic:domain logic:Endurant ;
+    logic:range logic:Fluent ;
+    logic:subPropertyOf logic:standsIn ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "stands in qualified parthood"@x-gmeow-english ;
+    skos:definition "Relates a logic:Endurant to the logic:Fluent that records its temporary parthood and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the whole of which an endurant is a part may differ from situation to situation. The counterpart of gufo:standsInQualifiedParthood; the temporary-situation class gUFO uses (gufo:TemporaryParthoodSituation) is replaced by logic:Fluent, which is read together with logic:concernsTemporaryWhole."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:standsInQualifiedRelationship
+    a logic:ObjectProperty ;
+    logic:domain logic:Endurant ;
+    logic:range logic:Fluent ;
+    logic:subPropertyOf logic:standsIn ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "stands in qualified relationship"@x-gmeow-english ;
+    skos:definition "Relates a logic:Endurant to the logic:Fluent that records its temporary relationship and in which it stands: a sub-property of logic:standsIn that narrows the situation to one kind of temporary state of affairs, so that the related endurant and the type of relationship may differ from situation to situation. The counterpart of gufo:standsInQualifiedRelationship; the temporary-situation class gUFO uses (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent, which is read together with logic:concernsRelatedEndurant and logic:concernsRelationshipType."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:concernsConstitutedEndurant
+    a logic:ObjectProperty ;
+    logic:domain logic:Fluent ;
+    logic:range logic:Endurant ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "concerns constituted endurant"@x-gmeow-english ;
+    skos:definition "Relates a logic:Fluent that records a temporary state of affairs to the constituted logic:Endurant. The counterpart of gufo:concernsConstitutedEndurant; the temporary-situation class gUFO uses as its domain (gufo:TemporaryConstitutionSituation) is replaced by logic:Fluent."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:concernsNonRigidType
+    a logic:ObjectProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:Fluent ;
+    logic:range logic:NonRigidType ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "concerns non-rigid type"@x-gmeow-english ;
+    skos:definition "Relates a logic:Fluent that records a temporary state of affairs to the logic:NonRigidType that the endurant standing in the fluent instantiates. The counterpart of gufo:concernsNonRigidType; the temporary-situation class gUFO uses as its domain (gufo:TemporaryInstantiationSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:concernsQualityType
+    a logic:ObjectProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:Fluent ;
+    logic:range logic:EndurantType ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "concerns quality type"@x-gmeow-english ;
+    skos:definition "Relates a logic:Fluent that records a temporary state of affairs to the quality type (a logic:EndurantType whose instances are qualities) whose value is attributed. The counterpart of gufo:concernsQualityType; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:concernsQualityValue
+    a logic:DatatypeProperty ;
+    logic:domain logic:Fluent ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "concerns quality value"@x-gmeow-english ;
+    skos:definition "Relates a logic:Fluent that records a temporary state of affairs to a literal quality value attributed to the individual standing in the fluent. The counterpart of gufo:concernsQualityValue; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. Use logic:concernsReifiedQualityValue instead when quality values are reified."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:concernsReifiedQualityValue
+    a logic:ObjectProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:Fluent ;
+    logic:range logic:QualityValue ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "concerns reified quality value"@x-gmeow-english ;
+    skos:definition "Relates a logic:Fluent that records a temporary state of affairs to the logic:QualityValue, the reified quality value, associated with the endurant standing in the fluent. The counterpart of gufo:concernsReifiedQualityValue; the temporary-situation class gUFO uses as its domain (gufo:QualityValueAttributionSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:concernsRelatedEndurant
+    a logic:ObjectProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:Fluent ;
+    logic:range logic:Endurant ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "concerns related endurant"@x-gmeow-english ;
+    skos:definition "Relates a logic:Fluent that records a temporary state of affairs to the related logic:Endurant. The counterpart of gufo:concernsRelatedEndurant; the temporary-situation class gUFO uses as its domain (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:concernsRelationshipType
+    a logic:ObjectProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:Fluent ;
+    logic:range logic:RelationshipType ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "concerns relationship type"@x-gmeow-english ;
+    skos:definition "Relates a logic:Fluent that records a temporary state of affairs to the logic:RelationshipType that applies in the fluent. The counterpart of gufo:concernsRelationshipType; the temporary-situation class gUFO uses as its domain (gufo:TemporaryRelationshipSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:concernsTemporaryWhole
+    a logic:ObjectProperty ,
+        logic:functionalProperty ;
+    logic:domain logic:Fluent ;
+    logic:range logic:Endurant ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "concerns temporary whole"@x-gmeow-english ;
+    skos:definition "Relates a logic:Fluent that records a temporary state of affairs to the whole, a logic:Endurant, of which the endurant standing in the fluent is a part. The counterpart of gufo:concernsTemporaryWhole; the temporary-situation class gUFO uses as its domain (gufo:TemporaryParthoodSituation) is replaced by logic:Fluent. It is functional: a fluent of this kind names at most one such value."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
 logic:reductionBasis
     a logic:ObjectProperty ;
     rdfs:domain logic:ReductionTheory ;
@@ -3533,6 +4152,38 @@ logic:selfAssertiveBasis
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "self-assertive basis"@x-gmeow-english ;
     skos:definition "Relates a logic:HolonicAgencyProfile to a property-value that evidences the self-assertive (autonomy) tendency: the profile holds that a holon bearing this value (logic:bearsProperty) asserts itself as a whole — Koestler's self-assertive face. The carrier that makes autonomy profile-relative, the co-equal twin of logic:integrativeBasis (neither privileged, Principle 9). Without a borne self-assertive value a holon's autonomy face is not evidenced, contributing — together with the integrative face — to the logic:AgencyVerdict (logic:AutonomyDeficient or logic:HolonIntegral). The autonomy analogue of logic:reductionBasis and logic:activationBasis (design/LOGIC-FOUNDATION.md, the typed-and-contextual-mereology-and-holons section)."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:situationProperPartOf
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "situation proper part of"@x-gmeow-english ;
+    logic:domain logic:Situation ;
+    logic:range logic:Situation ;
+    logic:subPropertyOf logic:properPartOf ;
+    skos:definition "Strict parthood among situations: relates a situation to a situation it is a proper part of. The situation specialization of logic:properPartOf, so it inherits that strict partial order. It carries no transitive characteristic of its own: transitivity holds through logic:properPartOf, so a chain of situation parts entails the proper-part relation of the whole but not this narrower one. Domain and range logic:Situation."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:subCollectionOf
+    a logic:ObjectProperty ,
+        logic:transitiveProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "sub-collection of"@x-gmeow-english ;
+    logic:domain logic:Collection ;
+    logic:range logic:Collection ;
+    logic:subPropertyOf logic:objectProperPartOf ;
+    skos:definition "Parthood among collections: relates a collection to a collection it is a sub-collection of, whose members include every member of the sub-collection. A specialization of logic:objectProperPartOf, so it inherits the strict partial order, and it is itself transitive. Kept apart from logic:memberOf, which relates a member to a collection and is not parthood. The carry-over of members to the super-collection is a reading of the relation and is not stated as a further axiom. Domain and range logic:Collection."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:subQuantityOf
+    a logic:ObjectProperty ,
+        logic:transitiveProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "sub-quantity of"@x-gmeow-english ;
+    logic:domain logic:Quantity ;
+    logic:range logic:Quantity ;
+    logic:subPropertyOf logic:objectProperPartOf ;
+    skos:definition "Parthood among quantities: relates a quantity to a quantity it is a part of, as a cup of wine is a sub-quantity of the bottle it was poured from. A specialization of logic:objectProperPartOf, so it inherits the strict partial order, and it is itself transitive. Domain and range logic:Quantity."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:suppliesIdentity
@@ -3850,10 +4501,10 @@ logic:resultPreservation
     skos:definition "Relates a logic:ReasoningResult to each logic:PreservationKind polarity that co-holds for it — MULTI-valued, because the preservation field is a SET of polarities, not a single choice (logic:ValidationOnly is excluded; it names a lowering's purpose, not an answer-preservation polarity). Domain logic:ReasoningResult, range logic:PreservationKind (stated in prose)."@x-gmeow-english .
 
 logic:unsupportedConstruct
-    a logic:DatatypeProperty ;
+    a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "unsupported construct"@x-gmeow-english ;
-    skos:definition "Names a construct the lowering could not carry at all, carried on a logic:ReasoningResult's preservation field or on logic:PresentationEvidence — MULTI-valued. A query whose constructs intersect this set is loss-affected (a derived diagnostic, never a stored field). Domain logic:ReasoningResult or logic:PresentationEvidence (stated in prose)."@x-gmeow-english .
+    skos:definition "Identifies a construct or occurrence omitted by a lowering using its full IRI. A result, projection, certificate or presentation may name several losses. The same local name in a different namespace identifies a different construct. Human explanations and diagnostic codes are separate."@x-gmeow-english .
 
 logic:projectionLoss
     a logic:DatatypeProperty ;
@@ -5003,7 +5654,7 @@ logic:AbductiveSchema
     gmeow:avoidWhen "Avoid treating a repair suggestion as an asserted fact, an authorization to edit, or a constraint that rejects the live graph."@x-gmeow-english ;
     gmeow:howToUse "Name the governed term, select a supported repair strategy, and attach the schema-owned completeness formula; inspect each returned addition and its warrant before applying it."@x-gmeow-english ;
     skos:scopeNote "The schema supplies advisory candidate structure. Its completeness formula is a target read by the advice producer, not a free-standing axiom, and producing advice does not mutate the supplied graph. Candidate subjects must carry gmeow:graphBoxRole gmeow:boxABox."@x-gmeow-english ;
-    skos:example "A schema for an incomplete commitment names logic:StrategyRelatumCompletion and a formula describing its required relata; the resulting missing-party suggestion remains advice until deliberately applied."@x-gmeow-english ;
+    skos:example "The record logic:RelatorMediationAbductiveSchema links logic:StrategyRelatumCompletion through logic:repairStrategy and logic:relatorMediationComplete through logic:completenessFormula. The formula names gmeow:committedAgent, gmeow:commitmentBeneficiary, and gmeow:intentionGoal. For an eligible commitment, the advice producer considers each missing relation separately."@x-gmeow-english ;
     rdfs:label "abductive repair schema"@x-gmeow-english ;
     skos:definition "A constructive-advice carrier marking a modeling discipline as repairable through candidate additions. It logic:formalizes the governed term, selects a supported logic:repairStrategy, may identify the repaired discipline through logic:repairsDiscipline, and carries a schema-owned logic:completenessFormula. The advice producer reads that formula to identify gaps and proposed additions without mutating the input graph or running a reasoner per candidate. For the supported conjunctive cases it warrants each missing relation separately by fresh-witness construction; for the supported sortal case it filters candidate types using the supplied type and disjointness information. A suggestion remains advisory and does not assert completion of every obligation."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -5063,13 +5714,14 @@ logic:StrategyFrameDeclaration
     gmeow:avoidWhen "Avoid assuming that a fresh proposed frame witness establishes a language, notation, calibration, or coordinate system."@x-gmeow-english ;
     gmeow:howToUse "Take the required frame predicate from the schema formula and review the frame's intended interpretation before replacing a proposal with an asserted declaration."@x-gmeow-english ;
     skos:scopeNote "The strategy is shared by distinct frame disciplines; the completeness formula determines which frame predicate is missing. A frame proposal is not evidence that the value has already been interpreted in that frame."@x-gmeow-english ;
-    skos:example "An expression may need gmeow:hasReferenceFrame, while a value with logic:unit may need logic:referenceFrame; using one strategy does not make these relations interchangeable."@x-gmeow-english ;
+    skos:example "The schema logic:ReferenceFrameAbductiveSchema uses this strategy with logic:referenceFrameComplete to identify a missing gmeow:hasReferenceFrame link for an expression. The schema logic:MeasurementFrameAbductiveSchema uses it with logic:measurementFrameComplete to identify a missing logic:referenceFrame link for a subject with logic:unit. Each proposal follows its own formula."@x-gmeow-english ;
     rdfs:label "frame declaration"@x-gmeow-english ;
     skos:definition "The repair strategy for a subject that requires a reference frame it lacks: the candidate addition is a declared gmeow:hasReferenceFrame value — 'declare a reference frame F' — for a gmeow:Expression whose realizing language or notation is left implicit (the required-frame discipline, Principle 11)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
 
 logic:repairsDiscipline
     a logic:ObjectProperty ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     gmeow:useWhen "Use to record which modeling discipline a constructive repair schema addresses."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid following this provenance link as a substitute for the schema's completeness formula or assuming the linked discipline has an integrity formula."@x-gmeow-english ;
@@ -5081,6 +5733,7 @@ logic:repairsDiscipline
 
 logic:repairStrategy
     a logic:ObjectProperty ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     gmeow:useWhen "Use on a schema to select the supported candidate-derivation mechanism appropriate to its declared completeness structure."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid reading the strategy link as the repair itself or as an instruction to assert every possible candidate."@x-gmeow-english ;
@@ -5088,11 +5741,12 @@ logic:repairStrategy
     skos:scopeNote "The strategy link selects how candidates are read from a schema. It does not replace the guard, the completeness consequent, or the individual warrant attached to a suggestion."@x-gmeow-english ;
     skos:example "In Turtle, logic:WemiChainAbductiveSchema logic:repairStrategy logic:StrategyChainCompletion . chooses chain completion; the schema's formula identifies gmeow:exemplifies as the required relation."@x-gmeow-english ;
     rdfs:label "repair strategy"@x-gmeow-english ;
-    rdfs:range logic:AbductiveRepairStrategy ;
+    logic:range logic:AbductiveRepairStrategy ;
     skos:definition "Names, on a logic:AbductiveSchema, the logic:AbductiveRepairStrategy by which the abductive producer reads the candidate addition off the governed subject's declared structure — the single knob that lets a further discipline of an existing kind be registered as data rather than code."@x-gmeow-english .
 
 logic:completenessFormula
     a logic:ObjectProperty ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     gmeow:useWhen "Use to attach a schema-owned formula describing the condition that the modeled subject should satisfy after repair."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid asserting the formula as a live-model axiom or confusing satisfaction of one repaired conjunct with satisfaction of an entire multi-part target."@x-gmeow-english ;
@@ -5100,7 +5754,7 @@ logic:completenessFormula
     skos:scopeNote "The formula is an advisory target reached through its schema. Current candidate warranting uses fresh-witness construction for missing relations or disjointness filtering for sortals; this link does not itself request a separate reasoning run."@x-gmeow-english ;
     skos:example "In Turtle, logic:ReferenceFrameAbductiveSchema logic:completenessFormula logic:referenceFrameComplete . identifies the expression-frame target without asserting that every expression already has a frame."@x-gmeow-english ;
     rdfs:label "completeness formula"@x-gmeow-english ;
-    rdfs:range logic:Formula ;
+    logic:range logic:Formula ;
     skos:definition "Relates a logic:AbductiveSchema to its discipline-satisfied target, authored as a logic:Formula over the subject variable this. The formula supplies the guard and the conjunctive missing-relation or disjunctive sortal structure consumed by the advice producer. Current warranting constructs a fresh witness for each missing relation in the supported conjunctive cases or filters supported sortal candidates through supplied type and disjointness information; it does not run a conjecture engine for each addition. A per-conjunct suggestion need not satisfy the whole target when other conjuncts remain missing. Reaching this formula through the schema does not assert it as a free-standing axiom or change the live model."@x-gmeow-english .
 
 # The five abductive schemas — one per canonical case. Each logic:formalizes the governed term
@@ -5225,6 +5879,35 @@ logic:wemiChainGuard a logic:Formula ; logic:relation <http://www.w3.org/1999/02
 logic:wemiChainCons a logic:Formula ; logic:relation gmeow:exemplifies ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "manifestationValue" ] .
 
+# Required facts of a schema. The strategy and the completeness formula are closed-world
+# required paths; the strategy value class is the four supported individuals. The governed
+# term is required by the guarded constraint below, because logic:formalizes is an annotation
+# property and carries no restriction.
+
+[ a logic:ClosureEntry ; logic:onClass logic:AbductiveSchema ; logic:closureKey "https://blackcatinformatics.ca/logic/repairStrategy" ; logic:closureValue logic:ClosedWorldClosure ] .
+[ a logic:ClosureEntry ; logic:onClass logic:AbductiveSchema ; logic:closureKey "https://blackcatinformatics.ca/logic/completenessFormula" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+logic:AbductiveSchema logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty logic:repairStrategy ; logic:allValuesFrom [ logic:oneOf ( logic:StrategyRelatumCompletion logic:StrategyChainCompletion logic:StrategySortalSpecialization logic:StrategyFrameDeclaration ) ] ] ,
+    [ a logic:Restriction ; logic:onProperty logic:completenessFormula ; logic:allValuesFrom logic:Formula ] .
+
+logic:AbductiveSchemaFormalizesConstraint
+    a logic:GuardedImplicationConstraint ;
+    logic:formalizes logic:AbductiveSchema ;
+    logic:onClass logic:AbductiveSchema ;
+    logic:trigger logic:repairStrategy ;
+    logic:requires logic:formalizes ;
+    gmeow:graphBoxRole gmeow:boxCBox ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "abductive schema names its governed term"@x-gmeow-english ;
+    skos:definition "Requires a logic:AbductiveSchema that selects a repair strategy to name the term it governs through logic:formalizes. The advice producer discovers a schema by that link, so a schema without it supplies no advice."@x-gmeow-english ;
+    gmeow:useWhen "Use when admitting a schema record that selects a repair strategy for a modeling discipline."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not satisfy the requirement with a link to the discipline the schema repairs; that provenance belongs on logic:repairsDiscipline."@x-gmeow-english ;
+    gmeow:howToUse "Link the schema to the class or property whose completeness it advises through logic:formalizes, alongside its strategy and completeness formula."@x-gmeow-english ;
+    skos:scopeNote "The constraint reads the schema record alone. It checks that the governed term is named and neither resolves that term nor judges the completeness formula."@x-gmeow-english ;
+    skos:example "ex:schema logic:repairStrategy logic:StrategyChainCompletion ; logic:formalizes gmeow:Item ."@x-gmeow-english ;
+    logic:message "An abductive schema that selects a repair strategy must name the term it governs through logic:formalizes." .
+
 # ── Property-characteristic markers + the assertion vocabulary ────────────────────
 # The five property-characteristic sorts, minted standalone as the canonical logic:
 # carriers. logic:transitiveProperty, logic:asymmetricProperty and
@@ -5236,7 +5919,7 @@ logic:wemiChainCons a logic:Formula ; logic:relation gmeow:exemplifies ;
 # THIS SLICE OWNS THE VOCABULARY, NOT EVERY RECORD: an assertion about a term owned by
 # a non-grounding slice is authored in THAT slice's module.ttl, which declares
 # gmeow:sliceDependsOn logic to consume this vocabulary. A grounding slice never
-# depends on a non-grounding slice (docs/GROUNDING.md, the tier rule), so only the
+# depends on a non-grounding slice (slices/grounding/README.md, the tier rule), so only the
 # assertions characterising logic:'s and its grounding peers' own terms live below.
 
 logic:symmetricProperty
@@ -5306,7 +5989,7 @@ logic:characteristicSort
 # The OWL grounding view projects OWL FunctionalProperty from these records; no slice declares it
 # directly. Records are individually crafted from each property's own definition (no templates).
 # The same carrier records for ANY other slice's own properties live in that slice's module.ttl,
-# under its "logic: assertion carriers" section — a grounding peer included: docs/GROUNDING.md's
+# under its "logic: assertion carriers" section — a grounding peer included: slices/grounding/README.md's
 # seam rule makes an unregistered logic: -> lang:/math: reference a violation exactly as its tier
 # rule makes a downward one. This slice reaches into a peer exactly once, through the registered
 # quantity-boundary seam (one term, math:Quantity, in mappings/grounding-bridges.ttl), and never
@@ -5887,7 +6570,7 @@ logic:satisfactionStatusFunctionality
         logic:PropertyCharacteristicAssertion ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "satisfactionStatus is functional"@x-gmeow-english ;
-    skos:definition "Asserts on the canonical carrier that logic:satisfactionStatus is functional: a goal evaluation carries exactly one logic:SatisfactionStatus — the satisfaction axis of the factored outcome — a single value that varies independently of the feasibility, lifecycle, and goal-evaluation axes yet is itself one-valued per evaluation. This record is not a definition of that term and never a shape: the obligation is reasoned from the record, not restated elsewhere."@x-gmeow-english ;
+    skos:definition "A goal evaluation carries at most one satisfaction status. The evidence constraint determines when a status is required."@x-gmeow-english ;
     logic:characterizes logic:satisfactionStatus ;
     logic:characteristicSort logic:functionalProperty ;
     logic:formalizes logic:satisfactionStatus ;
@@ -6129,7 +6812,7 @@ logic:guardedByCounterExampleFunctionality
 # logic:distinctnessTarget + the two logic:distinctnessRole values to raise a violation
 # when they coincide, and the generated SHACL constraint surface is its projection.
 # This slice owns the vocabulary; every record whose logic:distinctnessTarget is a term of a
-# non-grounding slice is authored in THAT slice's module.ttl (the tier rule, docs/GROUNDING.md).
+# non-grounding slice is authored in THAT slice's module.ttl (the tier rule, slices/grounding/README.md).
 
 logic:RelatumDistinctnessAssertion
     a logic:Class ;
@@ -6163,7 +6846,7 @@ logic:distinctnessRole
 # joins logic:keyClass + logic:keyProperty to decide the key-agreement clash; the OWL OWL hasKey
 # axiom is its lossy DL view and the derived inverse sh:maxCount 1 its SHACL projection.
 # This slice owns the vocabulary; every record whose logic:keyClass is a term of a non-grounding
-# slice is authored in THAT slice's module.ttl (the tier rule, docs/GROUNDING.md).
+# slice is authored in THAT slice's module.ttl (the tier rule, slices/grounding/README.md).
 
 logic:KeyAssertion
     a logic:Class ;
@@ -6201,7 +6884,7 @@ logic:keyProperty
 # violation when the discriminant matches but the required type is absent, and the generated
 # SHACL constraint surface is its projection. This slice owns the vocabulary; every record whose
 # logic:conditionalRangeTarget is a term of a non-grounding slice is authored in THAT slice's
-# module.ttl (the tier rule, docs/GROUNDING.md).
+# module.ttl (the tier rule, slices/grounding/README.md).
 
 logic:ConditionalRangeAssertion
     a logic:Class ;
@@ -6259,7 +6942,7 @@ logic:conditionalRangeRequiredType
 # the native coherence gate raises a violation when the part role coincides with a component of
 # the whole role, and the generated SHACL constraint surface is its projection. This slice owns
 # the vocabulary; every record whose logic:compositionExclusionTarget is a term of a non-grounding
-# slice is authored in THAT slice's module.ttl (the tier rule, docs/GROUNDING.md).
+# slice is authored in THAT slice's module.ttl (the tier rule, slices/grounding/README.md).
 
 logic:RoleCompositionExclusionAssertion
     a logic:Class ;
@@ -6308,7 +6991,7 @@ logic:compositionExclusionVia
 # the native coherence gate raises a violation when a mediated value lacks the required
 # property, and the generated SHACL constraint surface is its projection. This slice owns the
 # vocabulary; every record whose logic:mediatedRequirementTarget is a term of a non-grounding
-# slice is authored in THAT slice's module.ttl (the tier rule, docs/GROUNDING.md).
+# slice is authored in THAT slice's module.ttl (the tier rule, slices/grounding/README.md).
 
 logic:MediatedPropertyRequirementAssertion
     a logic:Class ;
@@ -16869,7 +17552,12 @@ logic:termDistinct
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "term distinct"@x-gmeow-english ;
-    skos:definition "A comparison relation the procedural-constraint SPARQL fragment lowers to a FILTER ( ?a != ?b ) over two already-bound terms (rather than a triple pattern). The inequality peer of logic:termEqual; it binds nothing, only tests inequality."@x-gmeow-english ;
+    skos:definition "A comparison relation with two uses. Inside a rule body or constraint, the procedural-constraint SPARQL fragment lowers it to a FILTER ( ?a != ?b ) over two already-bound terms (rather than a triple pattern); it binds nothing, only tests inequality, and is the inequality peer of logic:termEqual. As a standalone top-level formula over two logic:termIri constants it asserts that those two named terms are not the same term, and the native engine reads it as logic:differentFrom."@x-gmeow-english ;
+    skos:example "ex:notTheSameClass a logic:Formula ; logic:relation logic:termDistinct ; logic:argument ex:Employee , ex:Contractor ."@x-gmeow-english ;
+    skos:scopeNote "Two class terms that are not the same class may still share instances: a top-level non-identity of class terms is a statement about the classes as individuals and is not disjointness. A top-level atom with a variable argument asserts nothing and is rejected."@x-gmeow-english ;
+    gmeow:useWhen "Use as a standalone ground formula to assert that two named terms, including two class terms, are not the same term, or as an inequality test inside a rule body or constraint."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use it with a variable argument at top level, and do not use it to claim that two classes share no instance; use logic:disjointWith for that."@x-gmeow-english ;
+    gmeow:howToUse "Assert it as a standalone formula over two logic:termIri constants, or place it in a rule body or constraint over bound terms."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:termIn
@@ -20008,7 +20696,6 @@ logic:candidateNoOverTyping
 [ a logic:ClosureEntry ; logic:onClass logic:FormalizationCandidate ; logic:closureKey "https://blackcatinformatics.ca/logic/candidateSemanticRisk" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass logic:Plan ; logic:closureKey "https://blackcatinformatics.ca/logic/planGoal" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass logic:Plan ; logic:closureKey "https://blackcatinformatics.ca/logic/planSuccessMode" ; logic:closureValue logic:ClosedWorldClosure ] .
-[ a logic:ClosureEntry ; logic:onClass logic:GoalEvaluation ; logic:closureKey "https://blackcatinformatics.ca/logic/satisfactionStatus" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass logic:GoalEvaluation ; logic:closureKey "https://blackcatinformatics.ca/logic/feasibilityStatus" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass logic:GoalEvaluation ; logic:closureKey "https://blackcatinformatics.ca/logic/lifecycleStatus" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass logic:GoalEvaluation ; logic:closureKey "https://blackcatinformatics.ca/logic/goalEvaluationStatus" ; logic:closureValue logic:ClosedWorldClosure ] .
@@ -21536,7 +22223,7 @@ logic:differentFrom
     skos:example "ex:markTwain logic:differentFrom ex:charlesDickens ."@x-gmeow-english ;
     skos:scopeNote "The assertion blocks an identity inference that would otherwise unify the two individuals."@x-gmeow-english ;
     gmeow:useWhen "Use when two individuals must be kept distinct under the unique-name-defeating open world."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not use for classes; use logic:disjointWith there."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use for classes; assert their non-identity with a top-level ground logic:termDistinct over the two class terms, or use logic:disjointWith when they share no instance."@x-gmeow-english ;
     gmeow:howToUse "Relate the two individuals to forbid their identification."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -22477,7 +23164,7 @@ logic:existentialChaseDemonstrandBeta
 # TBox / RBox / ABox is the description-logic partition of a knowledge base
 # into terminology, role behaviour, and assertions; CBox and ConfigBox extend
 # it to statement context and operational configuration. That subject matter is
-# a LOGICAL FORMALISM, so docs/GROUNDING.md's "External grounding ownership"
+# a LOGICAL FORMALISM, so slices/grounding/README.md's "External grounding ownership"
 # table places it in the logical grounding domain and its tier rule fixes the
 # reconciliation direction: `logic:` owns the concept and every other slice
 # consumes it. The cluster — the gmeow:GraphBoxRole value type, its five role
@@ -24577,6 +25264,32 @@ logic:DirectSemanticsServiceBoundary
     skos:example "A malformed role chain retains the original native hierarchy error in the diagnostic."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox .
 
+logic:CanonProofRequestRefusal
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    logic:subClassOf logic:LogicConformanceFailure ;
+    rdfs:label "canon proof request refusal"@x-gmeow-english ;
+    skos:definition "A refusal raised when a caller's premise or goal fails the native canon proof profile, or when a premise targets a source-owned definition or uses its reserved grammar."@x-gmeow-english ;
+    gmeow:useWhen "Use for a refusal issued by logic:CanonProofRequestBoundary."@x-gmeow-english ;
+    gmeow:avoidWhen "Use the evaluation result for an admitted request whose goal remains undecided."@x-gmeow-english ;
+    gmeow:howToUse "Identify the refused premise or goal and retain any original diagnostic cause."@x-gmeow-english ;
+    skos:scopeNote "The refusal applies to admission of the typed proof request before goal evaluation."@x-gmeow-english ;
+    skos:example "The proof request is refused when a caller premise declares a new existential rule."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:CanonProofRequestBoundary
+    a logic:NamedIndividual ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    gmeow:enforcesFailureClass logic:CanonProofRequestRefusal ;
+    rdfs:label "canon proof request boundary"@x-gmeow-english ;
+    skos:definition "The native admission boundary that checks caller premises and a goal against the positive ground binary proof profile and preserves the authenticated canon's authority over its definitions."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify the native checks that admit caller facts for proving a goal over the prepared canon."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading request admission as evidence for the goal."@x-gmeow-english ;
+    gmeow:howToUse "Validate each atom, then reject any premise that targets a source-owned definition or uses reserved definition grammar."@x-gmeow-english ;
+    skos:scopeNote "Admitted atoms have a named subject, an admitted predicate, and a named or literal object."@x-gmeow-english ;
+    skos:example "A goal with a variable object is refused before native goal evaluation."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
 logic:NativeSourceCoverageRefusal
     a logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
@@ -24668,6 +25381,32 @@ logic:CompilerSourceBoundary
     gmeow:howToUse "Select the source, retain its path or format, and propagate the original failure."@x-gmeow-english ;
     skos:scopeNote "Successful source decoding does not establish semantic completeness."@x-gmeow-english ;
     skos:example "An unreadable source file fails before a theory is emitted."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
+logic:BloodPressureCorrespondenceRefusal
+    a logic:Class ;
+    logic:subClassOf logic:LogicConformanceFailure ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "Blood Pressure Correspondence Refusal"@x-gmeow-english ;
+    skos:definition "The operational refusal raised when the selected two-measurement Blutdruck correspondence cannot admit the template, source graph, Reference Model composition, edit or recovery witness it needs for the requested operation."@x-gmeow-english ;
+    skos:scopeNote "The refusal applies to the selected magnitude projection, recovery or edit. Clinical interpretation and external openEHR validation have independent requirements."@x-gmeow-english ;
+    skos:example "Recovery refuses a composition whose embedded witness binding differs from the binding computed from that composition and its Turtle complement."@x-gmeow-english ;
+    gmeow:useWhen "Use for a refusal issued by logic:BloodPressureCorrespondenceBoundary."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid attributing a failed clinical assessment or a failed external openEHR validation to this profile."@x-gmeow-english ;
+    gmeow:howToUse "Retain the requested operation and the violated requirement together with any original codec or native cause."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:BloodPressureCorrespondenceBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass logic:BloodPressureCorrespondenceRefusal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "Blood Pressure Correspondence Boundary"@x-gmeow-english ;
+    skos:definition "The native admission and execution boundary for the Blutdruck correspondence that exchanges two magnitude values between the selected RDF source and an openEHR composition with its recovery witness."@x-gmeow-english ;
+    skos:scopeNote "The bound profile admits an exact Operational Template and validates the selected paths, magnitude intervals, source claims and recovery binding as required by the operation."@x-gmeow-english ;
+    skos:example "Applying an edit to a prior RDF graph that differs from the recovered original refuses the edit before producing an updated source."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify the native profile enforcing source admission, projection, recovery and update for the two measurements."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating an admitted operation as evidence of clinical validity or conformance of the full archetype."@x-gmeow-english ;
+    gmeow:howToUse "Supply the selected template, preserve the source and composition identities, and carry the recovery witness when the requested operation requires it."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox .
 
 # Callable interfaces retain parameter identity, position and declared value types.
@@ -25295,3 +26034,284 @@ logic:termGreater
     gmeow:useWhen "Use in an integrity Formula to compare bound finite numeric values without lexical ordering, RDF term-identity comparison or value creation."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid asserting this predicate as data, binding an operand with it, coercing invalid literals, treating it as ordinary-rule rdfNumericGreater or claiming identical projected semantics for every RDF datatype."@x-gmeow-english ;
     gmeow:howToUse "Supply exactly two ordered operands and bind every variable through positive stored relations. Native evaluation compares shared finite numeric values; procedural projection emits greater-than or its less-than-or-equal negation. Retain explicit numeric admission for equivalence within a finite numeric profile."@x-gmeow-english .
+
+logic:termTypedLess
+    a logic:ObjectProperty ;
+    gmeow:groundingConceptDomain gmeow:groundingDomainLogical ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "term typed less than"@x-gmeow-english ;
+    skos:definition "A bound integrity predicate that holds when the first time or digest value is strictly before the second under the typed comparison of their shared value family."@x-gmeow-english ;
+    skos:scopeNote "The two ordered operands are original RDF terms. Time operands are xsd:dateTime or xsd:dateTimeStamp values that both carry a timezone; digest operands share one declared digest datatype. Any other pair is refused explicitly, and the refusal holds in both polarities: a refused comparison is never true and its negation is also refused. It creates no value or output binding and is never a stored tuple."@x-gmeow-english ;
+    skos:example "A bound integrity atom termTypedLess(startedAt, endedAt) tests that a run began before it ended, both operands being timestamps with a timezone."@x-gmeow-english ;
+    gmeow:useWhen "Use in an integrity Formula to order bound time values or same-datatype digests without lexical ordering, numeric coercion or RDF term-identity comparison."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting this predicate as data, binding an operand with it, comparing a timezone-bearing time with a timezoneless one, ordering digests of different datatypes, or using the numeric termGreater for time or digest operands."@x-gmeow-english ;
+    gmeow:howToUse "Supply exactly two ordered operands and bind every variable through positive stored relations. State frame, profile and algorithm compatibility as a separate premise; this predicate does not establish it. Native evaluation uses the typed literal comparison with the declared digest profile."@x-gmeow-english .
+
+logic:termTypedAtMost
+    a logic:ObjectProperty ;
+    gmeow:groundingConceptDomain gmeow:groundingDomainLogical ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "term typed at most"@x-gmeow-english ;
+    skos:definition "A bound integrity predicate that holds when the first time or digest value is before or equal to the second under the typed comparison of their shared value family."@x-gmeow-english ;
+    skos:scopeNote "The two ordered operands are original RDF terms with the same value families and refusal behaviour as the typed less-than predicate. Equality is equality of the typed value, not of the lexical form. A refused comparison is never true and its negation is also refused."@x-gmeow-english ;
+    skos:example "A bound integrity atom termTypedAtMost(observedAt, recordedAt) tests that a fact was recorded no earlier than it was observed."@x-gmeow-english ;
+    gmeow:useWhen "Use in an integrity Formula for a non-strict order over bound time values or same-datatype digests."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting this predicate as data, binding an operand with it, coercing operands of different families, or using it where the strict order is meant."@x-gmeow-english ;
+    gmeow:howToUse "Supply exactly two ordered operands and bind every variable through positive stored relations. State frame, profile and algorithm compatibility as a separate premise."@x-gmeow-english .
+
+logic:termTypedEqual
+    a logic:ObjectProperty ;
+    gmeow:groundingConceptDomain gmeow:groundingDomainLogical ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "term typed equal"@x-gmeow-english ;
+    skos:definition "A bound integrity predicate that holds when the first time or digest value equals the second under the typed comparison of their shared value family."@x-gmeow-english ;
+    skos:scopeNote "The two ordered operands are original RDF terms. Two time values with a timezone are equal when they denote one instant. Two digests are equal only within one declared digest datatype. Any other pair is refused in both polarities, so its negation is not true either; this differs from the RDF term-identity predicate termEqual."@x-gmeow-english ;
+    skos:example "A bound integrity atom termTypedEqual(sealedAt, closedAt) tests that two timestamps denote the same instant even when written in different timezones."@x-gmeow-english ;
+    gmeow:useWhen "Use in an integrity Formula to compare time instants or same-datatype digests by value."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting this predicate as data, binding an operand with it, using it for RDF term identity (use termEqual) or relying on its negation to hold for operands that are refused."@x-gmeow-english ;
+    gmeow:howToUse "Supply exactly two ordered operands and bind every variable through positive stored relations. State frame, profile and algorithm compatibility as a separate premise."@x-gmeow-english .
+
+# --- Schematic individuals: determination and concretization ---------------------
+
+logic:SchematicIndividual
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "Schematic Individual"@x-gmeow-english ;
+    logic:disjointWith logic:ConcreteParticular ;
+    skos:definition "A repeatable individual whose identity is independent of any description of it and of any copy of it: a product model, a procedure, a standing specification. It is an individual, not a class, so it can be named, versioned, determined further and concretized; classification of a particular under a class stays a separate act (logic:instanceOf)."@x-gmeow-english ;
+    skos:example "ex:modelA is a logic:SchematicThing; ex:modelARevB logic:isDeterminationOf ex:modelA; ex:unit17 logic:isConcretizationOf ex:modelARevB ."@x-gmeow-english ;
+    skos:scopeNote "Covers schematic things (SchematicThing) and schematic eventualities (SchematicEventuality). Exhaustiveness and single-location commitments belong to the selected LOZE theory, not to this class."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a class whose members are the point (use logic:Class), for a document that merely describes the individual, and for a particular copy (use logic:ConcreteParticular)."@x-gmeow-english ;
+    gmeow:howToUse "Type the repeatable individual with the thing or eventuality subclass, link more specific versions with logic:isDeterminationOf and attach each copy or run with logic:isConcretizationOf."@x-gmeow-english ;
+    gmeow:useWhen "Use for a model, specification or procedure that several particulars realize and that can be refined by further specification while keeping its identity."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:SchematicThing
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "Schematic Thing"@x-gmeow-english ;
+    logic:subClassOf logic:SchematicIndividual ;
+    skos:definition "A logic:SchematicIndividual whose concretizations are enduring things: a product model, a component design, a standing physical specification."@x-gmeow-english ;
+    skos:example "ex:modelA a logic:SchematicThing ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a procedure or any specification whose realizations unfold in time (use logic:SchematicEventuality)."@x-gmeow-english ;
+    gmeow:howToUse "Type the model with it and attach each built unit with logic:isConcretizationOf."@x-gmeow-english ;
+    gmeow:useWhen "Use for the repeatable specification of a physical or enduring kind of thing."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:SchematicEventuality
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "Schematic Eventuality"@x-gmeow-english ;
+    logic:subClassOf logic:SchematicIndividual ;
+    skos:definition "A logic:SchematicIndividual whose concretizations are occurrences: a procedure, a protocol, a plan version whose runs are the particulars that realize it."@x-gmeow-english ;
+    skos:example "ex:procedureV2 a logic:SchematicEventuality ; ex:run9 logic:isConcretizationOf ex:procedureV2 ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for an enduring physical specification (use logic:SchematicThing)."@x-gmeow-english ;
+    gmeow:howToUse "Type the procedure with it and attach each run with logic:isConcretizationOf; keep domain links such as logic:instantiatesPlan at their own domain."@x-gmeow-english ;
+    gmeow:useWhen "Use for the repeatable specification of something that happens."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:ConcreteParticular
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "Concrete Particular"@x-gmeow-english ;
+    skos:definition "A particular that realizes a logic:SchematicIndividual: an identified unit built to a model or a run executed under a procedure. It is not itself repeatable and is disjoint from every logic:SchematicIndividual."@x-gmeow-english ;
+    skos:example "ex:unit17 a logic:ConcreteParticular ; logic:isConcretizationOf ex:modelARevB ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a class of particulars or for a repeatable specification."@x-gmeow-english ;
+    gmeow:howToUse "Type the identified unit or run with it and relate it to its specification with logic:isConcretizationOf."@x-gmeow-english ;
+    gmeow:useWhen "Use for an identified copy or occurrence whose specification you want to query."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:isDeterminationOf
+    a logic:ObjectProperty ,
+        logic:transitiveProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "is determination of"@x-gmeow-english ;
+    logic:domain logic:SchematicIndividual ;
+    logic:inverseOf logic:hasDetermination ;
+    logic:range logic:SchematicIndividual ;
+    skos:definition "Relates a more specific schematic individual to the less specific one it determines further: it keeps every essential commitment of the determined individual and may add more. Transitive: a determination of a determination is a determination."@x-gmeow-english ;
+    skos:example "ex:modelARevB logic:isDeterminationOf ex:modelA ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a revision that drops an essential commitment of the earlier individual, and for a class subsumption; neither is determination."@x-gmeow-english ;
+    gmeow:howToUse "Assert it from the more specific individual to the less specific one; the transitive closure and the inverse are derived."@x-gmeow-english ;
+    gmeow:useWhen "Use to say one specification refines another while keeping what the earlier one committed to."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasDetermination
+    a logic:ObjectProperty ,
+        logic:transitiveProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has determination"@x-gmeow-english ;
+    logic:domain logic:SchematicIndividual ;
+    logic:inverseOf logic:isDeterminationOf ;
+    logic:range logic:SchematicIndividual ;
+    skos:definition "The inverse of logic:isDeterminationOf: relates a schematic individual to a more specific individual that determines it further."@x-gmeow-english ;
+    skos:example "ex:modelA logic:hasDetermination ex:modelARevB ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting it alongside its inverse; assert one direction and read the other."@x-gmeow-english ;
+    gmeow:howToUse "Read it as the inverse view of logic:isDeterminationOf when walking from a general specification to its refinements."@x-gmeow-english ;
+    gmeow:useWhen "Use to enumerate the specifications that refine a given one."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:isConcretizationOf
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "is concretization of"@x-gmeow-english ;
+    logic:domain logic:ConcreteParticular ;
+    logic:inverseOf logic:hasConcretization ;
+    logic:propertyChainAxiom ( logic:isConcretizationOf logic:isDeterminationOf ) ;
+    logic:range logic:SchematicIndividual ;
+    skos:definition "Relates a particular to a schematic individual it realizes. A concretization of a determination also concretizes the determined ancestor (isConcretizationOf composed with isDeterminationOf entails isConcretizationOf), so the specifications a particular realizes are read off one query. It entails neither a class hierarchy, a passing assessment nor an advertised value as an observation."@x-gmeow-english ;
+    skos:example "ex:unit17 logic:isConcretizationOf ex:modelARevB ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it to claim that the particular conforms to the specification, that its measured values equal the advertised ones, or that a class is a subclass of another."@x-gmeow-english ;
+    gmeow:howToUse "Assert it from the most specific specification the particular was built or run to; ancestors are derived by the property chain."@x-gmeow-english ;
+    gmeow:useWhen "Use to relate an identified unit or run to the model or procedure it realizes."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:hasConcretization
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "has concretization"@x-gmeow-english ;
+    logic:domain logic:SchematicIndividual ;
+    logic:inverseOf logic:isConcretizationOf ;
+    logic:range logic:ConcreteParticular ;
+    skos:definition "The inverse of logic:isConcretizationOf: relates a schematic individual to a particular that realizes it, directly or through a determination."@x-gmeow-english ;
+    skos:example "ex:modelA logic:hasConcretization ex:unit17 ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting it alongside its inverse; assert one direction and read the other."@x-gmeow-english ;
+    gmeow:howToUse "Query it to list the distinct units that share a model."@x-gmeow-english ;
+    gmeow:useWhen "Use to enumerate the particulars that realize a specification."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:essentialCommitment
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "essential commitment"@x-gmeow-english ;
+    logic:domain logic:SchematicIndividual ;
+    skos:definition "Relates a schematic individual to a feature it is essentially committed to. A determination must retain every essential commitment of the individual it determines (logic:DeterminationRetainsEssentialCommitmentConstraint) and may add others."@x-gmeow-english ;
+    skos:example "ex:modelA logic:essentialCommitment ex:ratedLoad ."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for incidental features that a revision may drop."@x-gmeow-english ;
+    gmeow:howToUse "Name the feature as a resource and assert it on the individual that is committed to it."@x-gmeow-english ;
+    gmeow:useWhen "Use to record what a specification may never lose when it is determined further."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:DeterminationRetainsEssentialCommitmentConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "a determination retains the essential commitments it determines"@x-gmeow-english ;
+    skos:definition "The logic:Constraint rejecting a schematic individual that is a logic:isDeterminationOf another but lacks one of that individual's logic:essentialCommitment values. A revision that drops an essential feature is therefore not a determination."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    logic:formalizes logic:isDeterminationOf ;
+    logic:severity "Violation" ;
+    logic:message "A logic:isDeterminationOf individual must carry every logic:essentialCommitment of the individual it determines; a revision that drops one is not a determination." ;
+    logic:integrity logic:determinationRetainsCommitmentForall .
+logic:determinationRetainsCommitmentForall a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "base" ] , [ logic:termIndex 2 ; logic:termVariable "commitment" ] ;
+    logic:forall logic:determinationRetainsCommitmentImpl .
+logic:determinationRetainsCommitmentImpl a logic:Formula ; logic:antecedent logic:determinationRetainsCommitmentGuard ; logic:consequent logic:determinationRetainsCommitmentCons .
+logic:determinationRetainsCommitmentGuard a logic:Formula ; logic:and logic:determinationRetainsCommitmentDetermines , logic:determinationRetainsCommitmentBaseCommits .
+logic:determinationRetainsCommitmentDetermines a logic:Formula ; logic:relation logic:isDeterminationOf ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "base" ] .
+logic:determinationRetainsCommitmentBaseCommits a logic:Formula ; logic:relation logic:essentialCommitment ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "base" ] , [ logic:termIndex 1 ; logic:termVariable "commitment" ] .
+logic:determinationRetainsCommitmentCons a logic:Formula ; logic:relation logic:essentialCommitment ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "commitment" ] .
+
+logic:ProtocolMessage
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "protocol message"@x-gmeow-english ;
+    skos:definition "An action schema for one communication between two scoped protocol roles. The schema specifies observable prerequisites and any authorized commitment transition."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    logic:subClassOf logic:ActionSchema .
+
+logic:protocolMessage
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "protocol message schema"@x-gmeow-english ;
+    skos:definition "Includes a named communication in the finite message inventory of an interaction plan."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:Plan ;
+    logic:range logic:ProtocolMessage .
+
+logic:protocolAgent
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "protocol agent"@x-gmeow-english ;
+    skos:definition "Identifies the agent acting in a participant role within one protocol scope."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:ProtocolScope ;
+    logic:range gmeow:Agent .
+
+logic:messageSender
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "message sender scope"@x-gmeow-english ;
+    skos:definition "Selects the scope that binds the sending role to the message protocol."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:ProtocolMessage ;
+    logic:range logic:ProtocolScope .
+
+logic:messageReceiver
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "message receiver scope"@x-gmeow-english ;
+    skos:definition "Selects the scope that binds the receiving role to the message protocol."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:ProtocolMessage ;
+    logic:range logic:ProtocolScope .
+
+logic:messagePrerequisite
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "message prerequisite"@x-gmeow-english ;
+    skos:definition "Names a message whose occurrence must precede an occurrence of the subject message in the same interaction plan."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:ProtocolMessage ;
+    logic:range logic:ProtocolMessage .
+
+logic:messageMove
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "message transition"@x-gmeow-english ;
+    skos:definition "Names the commitment transition prescribed by a message. Only an attributed occurrence can change the observed position."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:ProtocolMessage ;
+    logic:range logic:AxisMove .
+
+logic:moveAuthority
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "transition authority"@x-gmeow-english ;
+    skos:definition "Identifies the protocol scope authorized to trigger this move by sending the governing message."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:AxisMove ;
+    logic:range logic:ProtocolScope .
+
+logic:moveCommitment
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "affected commitment"@x-gmeow-english ;
+    skos:definition "Identifies the commitment whose lifecycle position changes when the authorized message occurs."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:AxisMove ;
+    logic:range gmeow:Commitment .
+
+logic:roleProjectionEvidence
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "role projection evidence"@x-gmeow-english ;
+    skos:definition "Records the source identities, checked relational plan, role observations and commitment effects of a finite protocol projection."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain logic:Correspondence ;
+    logic:range rdf:JSON .
+
+logic:ProtocolMessage logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty logic:messageSender ; logic:allValuesFrom logic:ProtocolScope ] ,
+    [ a logic:Restriction ; logic:onProperty logic:messageSender ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:ProtocolScope ] .
+[ a logic:ClosureEntry ; logic:onClass logic:ProtocolMessage ; logic:closureKey "https://blackcatinformatics.ca/logic/messageSender" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+logic:ProtocolMessage logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty logic:messageReceiver ; logic:allValuesFrom logic:ProtocolScope ] ,
+    [ a logic:Restriction ; logic:onProperty logic:messageReceiver ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:ProtocolScope ] .
+[ a logic:ClosureEntry ; logic:onClass logic:ProtocolMessage ; logic:closureKey "https://blackcatinformatics.ca/logic/messageReceiver" ; logic:closureValue logic:ClosedWorldClosure ] .

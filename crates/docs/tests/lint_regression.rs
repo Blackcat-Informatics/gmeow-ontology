@@ -104,7 +104,7 @@ fn model_with_terms(terms: Vec<DocTerm>) -> DocsModel {
         learning_paths: Vec::new(),
         constraint_rules: Vec::new(),
         advice_entries: Vec::new(),
-        four_boxes: None,
+        publications: Default::default(),
         concept_doi: None,
         pipeline: None,
         available_languages: vec!["english".to_string()],

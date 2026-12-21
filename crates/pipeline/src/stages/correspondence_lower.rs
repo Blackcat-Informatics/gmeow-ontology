@@ -69,6 +69,8 @@ pub(crate) fn record_worked_envelope(
 /// All four alignment dialects' outputs, keyed by bare file name within each
 /// generated directory.
 pub struct CorrespondenceArtifacts {
+    /// Checked role judgment for the protocol in the same source inventory.
+    pub projection: gmeow_logic::correspondence_exec::protocol::Projection,
     /// Same-read governance declarations for the selected native source program.
     pub catalog_registry: crate::catalog_families::CatalogRegistry,
     /// Physical source proofs for the source-scoped native catalog families.
@@ -137,8 +139,9 @@ pub struct CorrespondenceArtifacts {
 pub fn lower_all(
     root: &Path,
     catalog: Option<&SliceCatalog>,
+    gates: &gmeow_logic::verify::PreparedReasonedGates,
 ) -> gmeow_errors::Result<CorrespondenceArtifacts> {
-    let (onto, ownership) = merge_ontology(root, catalog)?;
+    let (onto, ownership, protocol) = merge_ontology(root, catalog)?;
     let onto_view = DslView::new(&onto);
     let (version, release_date) = read_self_metadata(root)?;
 
@@ -190,12 +193,43 @@ pub fn lower_all(
         gmeow_logic_compile::projections::get_leg::PROFILES,
     )
     .map_err(|e| crate::error::parse_diag(e.to_string()))?;
-    let correspondences = correspondences
+    let mut correspondences = correspondences
         .with_projection_bindings(sparql.bindings.clone())
         .and_then(|program| {
             program.with_projection_profiles(sparql.profiles.values().cloned().collect())
         })
         .map_err(|e| crate::error::parse_diag(e.to_string()))?;
+    let protocol = protocol.ok_or_else(|| {
+        crate::error::parse_diag("missing slices/grounding/logic/examples/protocol.ttl")
+    })?;
+    let projection = gmeow_logic::correspondence_exec::protocol::project_with_gates(
+        &protocol,
+        "http://example.org/protocol/delivery",
+        "http://example.org/protocol/provider",
+        gates,
+    )?;
+    let cell = projection.correspondence().ok_or_else(|| {
+        crate::error::parse_diag(format!(
+            "protocol projection failed: {:?}",
+            projection.refusal()
+        ))
+    })?;
+    if correspondences
+        .correspondences
+        .iter()
+        .any(|prior| prior.iri == cell.iri)
+    {
+        return Err(crate::error::parse_diag(format!(
+            "duplicate role correspondence <{}>",
+            cell.iri
+        )));
+    }
+    // Role judgments join the admitted catalog before law discharge, which
+    // must preserve every identity and can change only the set of claims.
+    correspondences.correspondences.push(cell.clone());
+    correspondences
+        .correspondences
+        .sort_by(|a, b| a.iri.cmp(&b.iri));
     // Required catalog reconstruction proves that transported native support
     // still agrees with the actual canonical ontology used by this lowering.
     let grounding_catalog =
@@ -238,10 +272,21 @@ pub fn lower_all(
     loss.union(&sparql.loss);
     loss.union(&emotionml.loss);
 
-    let dsl_stats = statistics::emit(&dsl_view, &lookup, &gmeow_ns::gmeow_slice_vocab())
-        .map_err(|error| crate::error::parse_diag(error.to_string()))?;
+    let grounding = statistics::GroundingInventory::collect(
+        &originals,
+        &correspondences,
+        &catalog_registry.families,
+    )?;
+    let dsl_stats = statistics::emit(
+        &dsl_view,
+        &lookup,
+        &gmeow_ns::gmeow_slice_vocab(),
+        grounding,
+    )
+    .map_err(|error| crate::error::parse_diag(error.to_string()))?;
 
     Ok(CorrespondenceArtifacts {
+        projection,
         catalog_registry,
         native_kernel_evidence,
         grounding_catalog,
@@ -388,8 +433,8 @@ fn collect_ttl_files(dir: &Path, out: &mut Vec<PathBuf>) -> gmeow_errors::Result
     if !dir.is_dir() {
         return Ok(());
     }
-    for entry in std::fs::read_dir(dir).map_err(crate::error::io_diag)? {
-        let path = entry.map_err(crate::error::io_diag)?.path();
+    for entry in std::fs::read_dir(dir).map_err(|error| crate::error::io_diag(&error))? {
+        let path = entry.map_err(|error| crate::error::io_diag(&error))?.path();
         if path.is_dir() {
             collect_ttl_files(&path, out)?;
         } else if path.extension().and_then(|e| e.to_str()) == Some("ttl") {
@@ -399,10 +444,10 @@ fn collect_ttl_files(dir: &Path, out: &mut Vec<PathBuf>) -> gmeow_errors::Result
     Ok(())
 }
 
-fn slice_artifacts(
-    catalog: Option<&SliceCatalog>,
-    role: ArtifactRole,
-) -> Vec<(PathBuf, &str, &[u8])> {
+fn slice_artifacts<'a>(
+    catalog: Option<&'a SliceCatalog>,
+    role: &ArtifactRole,
+) -> Vec<(PathBuf, &'a str, &'a [u8])> {
     let Some(catalog) = catalog else {
         return Vec::new();
     };
@@ -410,7 +455,7 @@ fn slice_artifacts(
     let mut artifacts = Vec::new();
     for record in catalog.records() {
         for artifact in &record.artifacts {
-            if artifact.role == role {
+            if artifact.role == *role {
                 artifacts.push((
                     record.slice_dir.join(&artifact.logical_path),
                     record.manifest.slice_iri.as_str(),
@@ -444,7 +489,7 @@ fn merge_dsl(
     collect_ttl_files(&root.join("dsl").join("mappings"), &mut files)?;
     files.sort();
     for path in &files {
-        let bytes = std::fs::read(path).map_err(crate::error::io_diag)?;
+        let bytes = std::fs::read(path).map_err(|error| crate::error::io_diag(&error))?;
         let ds = parse_turtle(&bytes, &path.display().to_string())?;
         let relative = path
             .strip_prefix(root)
@@ -461,7 +506,7 @@ fn merge_dsl(
         b.push_dataset(&ds)?;
         originals.push(original);
     }
-    for (path, owner, bytes) in slice_artifacts(catalog, ArtifactRole::Mapping) {
+    for (path, owner, bytes) in slice_artifacts(catalog, &ArtifactRole::Mapping) {
         let relative = path
             .strip_prefix(root)
             .map_err(|error| crate::error::parse_diag(error.to_string()))?;
@@ -495,12 +540,13 @@ fn merge_ontology(
 ) -> gmeow_errors::Result<(
     Arc<RdfDataset>,
     crate::catalog_families::native_kernel::SourceOwnership,
+    Option<Arc<RdfDataset>>,
 )> {
     let mut b = RdfDatasetBuilder::new();
     let mut ownership = crate::catalog_families::native_kernel::SourceOwnership::default();
     let onto = root.join("ontology").join("gmeow.ttl");
     if onto.is_file() {
-        let bytes = std::fs::read(&onto).map_err(crate::error::io_diag)?;
+        let bytes = std::fs::read(&onto).map_err(|error| crate::error::io_diag(&error))?;
         let ds = parse_turtle(&bytes, "ontology/gmeow.ttl")?;
         ownership.record_module(
             "https://blackcatinformatics.ca/gmeow",
@@ -510,7 +556,7 @@ fn merge_ontology(
         );
         b.push_dataset(&ds)?;
     }
-    for (path, owner, bytes) in slice_artifacts(catalog, ArtifactRole::Module) {
+    for (path, owner, bytes) in slice_artifacts(catalog, &ArtifactRole::Module) {
         let relative = path
             .strip_prefix(root)
             .map_err(|error| crate::error::parse_diag(error.to_string()))?;
@@ -518,7 +564,8 @@ fn merge_ontology(
         ownership.record_module(owner, &relative.to_string_lossy(), bytes, &ds);
         b.push_dataset(&ds)?;
     }
-    for (path, owner, bytes) in slice_artifacts(catalog, ArtifactRole::Example) {
+    let mut protocol = None;
+    for (path, owner, bytes) in slice_artifacts(catalog, &ArtifactRole::Example) {
         if !crate::catalog_families::native_kernel::kernel_owner(owner) {
             continue;
         }
@@ -527,11 +574,19 @@ fn merge_ontology(
             .map_err(|error| crate::error::parse_diag(error.to_string()))?;
         let ds = parse_turtle(bytes, &path.display().to_string())?;
         ownership.record_example(owner, &relative.to_string_lossy(), bytes, &ds)?;
+        if relative == Path::new("slices/grounding/logic/examples/protocol.ttl")
+            && protocol.replace(ds).is_some()
+        {
+            return Err(crate::error::parse_diag(
+                "duplicate role projection input".to_owned(),
+            ));
+        }
     }
     Ok((
         b.freeze()
             .map_err(|e| crate::error::parse_diag(e.to_string()))?,
         ownership,
+        protocol,
     ))
 }
 
@@ -539,7 +594,7 @@ fn merge_ontology(
 /// the subject of `gmeow:versionFingerprint`; its `gmeow:datePublished` is the date).
 fn read_self_metadata(root: &Path) -> gmeow_errors::Result<(String, String)> {
     let bytes = std::fs::read(root.join("metadata").join("gmeow-self.ttl"))
-        .map_err(crate::error::io_diag)?;
+        .map_err(|error| crate::error::io_diag(&error))?;
     let ds = parse_turtle(&bytes, "metadata/gmeow-self.ttl")?;
     let vfp = ds
         .as_ref()

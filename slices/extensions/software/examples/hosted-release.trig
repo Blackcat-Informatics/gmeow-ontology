@@ -1,0 +1,178 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Worked example: one release hosted as two websites, two independent browser
+# applications and one native protocol service, plus a static-only mirror.
+# Every binding names the release it selects, a pin for the tree it serves, a
+# logical origin, and, for an application, its own client metadata URL and the
+# operations it requests. The manifest records requests only: it holds no grant,
+# no certificate and no signing material, and a rebinding to an older tree adds a
+# superseding binding without touching any other record.
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/software/hosting/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+{
+    ex:project a gmeow:Project .
+    ex:release a gmeow:Release ; gmeow:releaseOf ex:project .
+
+    # --- Operations and resources that applications ask for.
+    ex:readFile a gmeow:OperationDescriptor ; rdfs:label "read file"@x-gmeow-english .
+    ex:writeFile a gmeow:OperationDescriptor ; rdfs:label "write file"@x-gmeow-english .
+    ex:appendEntry a gmeow:OperationDescriptor ; rdfs:label "append entry"@x-gmeow-english .
+    ex:replicate a gmeow:OperationDescriptor ; rdfs:label "replicate archive"@x-gmeow-english .
+    ex:archive a gmeow:Work ; rdfs:label "shared archive"@x-gmeow-english .
+
+    # --- Two websites with their pages.
+    ex:docsSite a gmeow:WebSite .
+    ex:docsHome a gmeow:WebPage ; gmeow:pageOfSite ex:docsSite .
+    ex:blogSite a gmeow:WebSite .
+    ex:blogHome a gmeow:WebPage ; gmeow:pageOfSite ex:blogSite .
+
+    # --- Two distinct browser applications and one native service.
+    ex:editorApp a gmeow:BrowserApplication .
+    ex:editorSite a gmeow:WebSite .
+    ex:editorIndex a gmeow:WebPage ; gmeow:pageOfSite ex:editorSite .
+    ex:editorIndexOlder a gmeow:WebPage ; gmeow:pageOfSite ex:editorSite .
+    ex:composerApp a gmeow:BrowserApplication .
+    ex:composerSite a gmeow:WebSite .
+    ex:composerIndex a gmeow:WebPage ; gmeow:pageOfSite ex:composerSite .
+    ex:syncService a gmeow:NativeProtocolService .
+
+    # --- Published trees (rendered) and their pins (identity).
+    ex:docsTree a gmeow:Manifestation .
+    ex:blogTree a gmeow:Manifestation .
+    ex:editorTree a gmeow:Manifestation .
+    ex:editorTreeOlder a gmeow:Manifestation .
+    ex:composerTree a gmeow:Manifestation .
+    ex:syncTree a gmeow:Manifestation .
+
+    ex:docsPin a gmeow:TreePin ;
+        gmeow:contentDigest "1111111111111111111111111111111111111111111111111111111111111111"^^gmeow:sha256Digest .
+    ex:blogPin a gmeow:TreePin ;
+        gmeow:contentDigest "2222222222222222222222222222222222222222222222222222222222222222"^^gmeow:sha256Digest .
+    ex:editorPin a gmeow:TreePin ;
+        gmeow:contentDigest "3333333333333333333333333333333333333333333333333333333333333333"^^gmeow:sha256Digest .
+    ex:editorPinOlder a gmeow:TreePin ;
+        gmeow:contentDigest "4444444444444444444444444444444444444444444444444444444444444444"^^gmeow:sha256Digest .
+    ex:composerPin a gmeow:TreePin ;
+        gmeow:contentDigest "5555555555555555555555555555555555555555555555555555555555555555"^^gmeow:sha256Digest .
+    ex:syncPin a gmeow:TreePin ;
+        gmeow:contentDigest "6666666666666666666666666666666666666666666666666666666666666666"^^gmeow:sha256Digest .
+
+    # --- Website bindings. The docs site is read-only: it requests nothing.
+    ex:docsBinding a gmeow:HostedApplicationBinding ;
+        gmeow:selectedRelease ex:release ;
+        gmeow:bindsRelease ex:docsTree ;
+        gmeow:hostedPin ex:docsPin ;
+        gmeow:entryPoint ex:docsHome ;
+        gmeow:logicalOrigin "https://docs.example.org/"^^xsd:anyURI ;
+        gmeow:logicalMount "/" .
+
+    ex:blogBinding a gmeow:HostedApplicationBinding ;
+        gmeow:selectedRelease ex:release ;
+        gmeow:bindsRelease ex:blogTree ;
+        gmeow:hostedPin ex:blogPin ;
+        gmeow:entryPoint ex:blogHome ;
+        gmeow:logicalOrigin "https://blog.example.org/"^^xsd:anyURI ;
+        gmeow:logicalMount "/" ;
+        gmeow:requestsCapability ex:blogReadRequest .
+
+    ex:blogReadRequest a gmeow:CapabilityRequest ;
+        gmeow:requestedOperation ex:readFile ;
+        gmeow:requestedResource ex:archive .
+
+    # --- Static-only variant: the docs tree mirrored on another origin, with no
+    #     application and no requested operation.
+    ex:docsMirrorBinding a gmeow:HostedApplicationBinding ;
+        gmeow:selectedRelease ex:release ;
+        gmeow:bindsRelease ex:docsTree ;
+        gmeow:hostedPin ex:docsPin ;
+        gmeow:entryPoint ex:docsHome ;
+        gmeow:logicalOrigin "https://mirror.example.org/"^^xsd:anyURI ;
+        gmeow:logicalMount "/" .
+
+    # --- Two browser applications sharing one origin on distinct mounts, each with
+    #     its own client identity and its own requests.
+    ex:editorBinding a gmeow:HostedApplicationBinding ;
+        gmeow:selectedRelease ex:release ;
+        gmeow:bindsRelease ex:editorTree ;
+        gmeow:bindsApplication ex:editorApp ;
+        gmeow:hostedPin ex:editorPin ;
+        gmeow:entryPoint ex:editorIndex ;
+        gmeow:logicalOrigin "https://archive.example.org/"^^xsd:anyURI ;
+        gmeow:logicalMount "/editor/" ;
+        gmeow:clientMetadataUrl "https://archive.example.org/editor/client-metadata.json"^^xsd:anyURI ;
+        gmeow:requestsCapability ex:editorReadRequest , ex:editorWriteRequest .
+
+    ex:editorReadRequest a gmeow:CapabilityRequest ;
+        gmeow:requestedOperation ex:readFile ;
+        gmeow:requestedResource ex:archive .
+
+    ex:editorWriteRequest a gmeow:CapabilityRequest ;
+        gmeow:requestedOperation ex:writeFile ;
+        gmeow:requestedResource ex:archive .
+
+    ex:composerBinding a gmeow:HostedApplicationBinding ;
+        gmeow:selectedRelease ex:release ;
+        gmeow:bindsRelease ex:composerTree ;
+        gmeow:bindsApplication ex:composerApp ;
+        gmeow:hostedPin ex:composerPin ;
+        gmeow:entryPoint ex:composerIndex ;
+        gmeow:logicalOrigin "https://archive.example.org/"^^xsd:anyURI ;
+        gmeow:logicalMount "/composer/" ;
+        gmeow:clientMetadataUrl "https://archive.example.org/composer/client-metadata.json"^^xsd:anyURI ;
+        gmeow:requestsCapability ex:composerReadRequest , ex:composerAppendRequest .
+
+    ex:composerReadRequest a gmeow:CapabilityRequest ;
+        gmeow:requestedOperation ex:readFile ;
+        gmeow:requestedResource ex:archive .
+
+    ex:composerAppendRequest a gmeow:CapabilityRequest ;
+        gmeow:requestedOperation ex:appendEntry ;
+        gmeow:requestedResource ex:archive .
+
+    # --- A native protocol service: no browser entry point.
+    ex:syncBinding a gmeow:HostedApplicationBinding ;
+        gmeow:selectedRelease ex:release ;
+        gmeow:bindsRelease ex:syncTree ;
+        gmeow:bindsApplication ex:syncService ;
+        gmeow:hostedPin ex:syncPin ;
+        gmeow:logicalOrigin "https://archive.example.org/"^^xsd:anyURI ;
+        gmeow:logicalMount "/sync/" ;
+        gmeow:requestsCapability ex:syncReplicateRequest .
+
+    ex:syncReplicateRequest a gmeow:CapabilityRequest ;
+        gmeow:requestedOperation ex:replicate ;
+        gmeow:requestedResource ex:archive .
+
+    # --- Rebinding the editor to an older tree: a new binding that supersedes the
+    #     current one at the same address. Nothing else on record changes.
+    ex:editorRollbackBinding a gmeow:HostedApplicationBinding ;
+        gmeow:selectedRelease ex:release ;
+        gmeow:bindsRelease ex:editorTreeOlder ;
+        gmeow:bindsApplication ex:editorApp ;
+        gmeow:hostedPin ex:editorPinOlder ;
+        gmeow:entryPoint ex:editorIndexOlder ;
+        gmeow:logicalOrigin "https://archive.example.org/"^^xsd:anyURI ;
+        gmeow:logicalMount "/editor/" ;
+        gmeow:clientMetadataUrl "https://archive.example.org/editor/client-metadata.json"^^xsd:anyURI ;
+        gmeow:supersedesBinding ex:editorBinding ;
+        gmeow:requestsCapability ex:editorReadRequest , ex:editorWriteRequest .
+
+    # --- Restoring the editor's newer tree: a third binding at the same address.
+    #     The record keeps all three; only this one is current, because each
+    #     earlier binding is superseded by a later one.
+    ex:editorRestoreBinding a gmeow:HostedApplicationBinding ;
+        gmeow:selectedRelease ex:release ;
+        gmeow:bindsRelease ex:editorTree ;
+        gmeow:bindsApplication ex:editorApp ;
+        gmeow:hostedPin ex:editorPin ;
+        gmeow:entryPoint ex:editorIndex ;
+        gmeow:logicalOrigin "https://archive.example.org/"^^xsd:anyURI ;
+        gmeow:logicalMount "/editor/" ;
+        gmeow:clientMetadataUrl "https://archive.example.org/editor/client-metadata.json"^^xsd:anyURI ;
+        gmeow:supersedesBinding ex:editorRollbackBinding ;
+        gmeow:requestsCapability ex:editorReadRequest , ex:editorWriteRequest .
+}

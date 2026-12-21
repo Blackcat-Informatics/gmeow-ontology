@@ -21,11 +21,11 @@ const TOOL: &str = "pipeline-reads";
 /// The CLI admits the producer first. Returns 0 after writing `out`, or 1 when the run
 /// or the write fails.
 pub(crate) fn run(out: &Path, jobs: Option<usize>) -> i32 {
-    let jobs = match crate::dev_common::resolve_jobs(jobs) {
+    let jobs = match gmeow_dev_support::dev_common::resolve_jobs(jobs) {
         Ok(jobs) => jobs,
         Err(code) => return code,
     };
-    let root = crate::dev_common::project_root();
+    let root = gmeow_dev_support::dev_common::project_root();
     let turtle = match gmeow_pipeline::reads::record_run(root.as_path(), jobs) {
         Ok(turtle) => turtle,
         Err(err) => {

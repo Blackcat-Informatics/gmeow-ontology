@@ -71,6 +71,8 @@ impl Frame {
             WORLD,
             Some(&TermValue::iri(WORLD)),
             &self.sources,
+            // The fixture runs no program, so no closure writer produces a predicate.
+            |_| false,
         )
         .unwrap()
     }

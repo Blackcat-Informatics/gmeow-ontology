@@ -1,0 +1,17 @@
+# Competency question: "Does the status that a rule map declares for a provision version establish
+# that the version changed?"
+#
+# A rulemap status record names a version and a status token. A change is a legal effect event that
+# ended the version through gmeow:versionEndedBy, never the status token. Each status of expired,
+# replaced or suspended is reported with the ending event of its version, which is unbound when no
+# legal effect event ended the version: the status alone established no change.
+
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+
+SELECT ?record ?status ?version ?ended WHERE {
+    ?record a gmeow:RulemapStatusRecord ;
+        gmeow:statusOfVersion ?version ;
+        gmeow:rulemapStatus ?status .
+    FILTER(?status IN ("expired", "replaced", "suspended"))
+    OPTIONAL { ?version gmeow:versionEndedBy ?ended . }
+}

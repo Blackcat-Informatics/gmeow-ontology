@@ -1067,3 +1067,19 @@ msgstr "梦境报告是一次回忆事件：它是 gmeow:Experience 的实例，
 msgctxt "https://blackcatinformatics.ca/gmeow/DreamReport|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A recollection experience in which an agent reports or recalls a dream — a gmeow:Experience whose mental-process kind is gmeow:processRecollection and whose content originates in imagination (gmeow:contentOrigin gmeow:originImagined). A standpoint-indexed, low-metacognitive-reliability claim: competing reports coexist; a report its own author withdrew or replaced is suppressed, not deleted, and a report another party disputes or corrects takes no display flag."
 msgstr "一次回忆体验，其中某个主体报告或回忆一个梦——即 gmeow:Experience，其心理过程类型为 gmeow:processRecollection，其内容源于想象（gmeow:contentOrigin gmeow:originImagined）。一种按立场索引、元认知可靠性较低的主张：相互竞争的报告并存；其作者自己撤回或替换的报告被隐藏而非删除，而另一方提出异议或更正的报告不带显示标志。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/dreaming|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dreaming"
+msgstr "梦境"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/dreaming|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Dreaming Module"
+msgstr "GMEOW 梦境模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/dreaming|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dreaming slice of the GMEOW ontology (extension tier): GMEOW Dreaming Module — a published composition over the experiential/mentation layer with no new primitives. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 dreaming 切片（扩展层）：GMEOW 梦境模块——建立在体验与心理活动层之上的已发布组合，不引入新的原语。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/dreaming|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Dreaming Module — a published extension-tier composition over the experiential/mentation layer: dreams, dream reports, and dream elements are built from gmeow:Experience, gmeow:AwarenessMode, gmeow:ContentOrigin, gmeow:LearningEvent, gmeow:Analogy, and metacognition with no new primitives."
+msgstr "GMEOW 梦境模块——建立在体验与心理活动层之上的已发布扩展层组合：梦、梦境报告与梦的元素由 gmeow:Experience、gmeow:AwarenessMode、gmeow:ContentOrigin、gmeow:LearningEvent、gmeow:Analogy 以及元认知构建，不引入新的原语。"

@@ -51,6 +51,17 @@ impl OriginalMapping {
         self.physical
             .get_or_try_init(|| OwnedGroundingSource::new(&self.owner, &self.path, &self.bytes))
     }
+
+    /// Count physical declarations before union and semantic deduplication.
+    /// Anonymous RDF 1.2 reifiers and named mappings are both subjects.
+    pub(crate) fn grounding_declarations(&self) -> (&str, usize) {
+        let count = DslView::new(&self.dataset)
+            .quads_with_predicate(RDF_TYPE)
+            .into_iter()
+            .filter(|(_, class)| class.as_iri() == Some(GROUNDING))
+            .count();
+        (&self.path, count)
+    }
 }
 
 /// Producer-verified ownership and admitted identity of one kernel correspondence.
@@ -179,7 +190,7 @@ impl SourceOwnership {
                 return Ok(None);
             };
             if declarations.len() != 1 {
-                return Err(registry_err(format!(
+                return Err(registry_err(&format!(
                     "example source <{source}> has ambiguous physical declarations"
                 )));
             }
@@ -194,7 +205,7 @@ impl SourceOwnership {
                 }
             }
             if !owned_type {
-                return Err(registry_err(format!(
+                return Err(registry_err(&format!(
                     "example source <{source}> requires an explicitly declared type owned by its grounding slice"
                 )));
             }
@@ -204,7 +215,7 @@ impl SourceOwnership {
         if claims.is_none_or(|claims| claims.len() != 1 || claims.contains(&None))
             || declaration.is_none_or(|declarations| declarations.len() != 1)
         {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "native kernel candidate <{source}> requires one unambiguous canonical declaration in its actual owner's Module-role artifact"
             )));
         }
@@ -234,7 +245,7 @@ impl SourceOwnership {
                 .split('/')
                 .any(|part| part.is_empty() || part == "." || part == "..")
         {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "example declaration artifact {path} is outside its actual grounding owner home"
             )));
         }
@@ -267,17 +278,17 @@ impl SourceOwnership {
 impl CanonicalModuleTargets for SourceOwnership {
     fn module_target(&self, target: &str) -> gmeow_errors::Result<CanonicalModuleTarget<'_>> {
         if !self.module_subjects.contains(target) {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "canonical callable target <{target}> requires a physical Module declaration"
             )));
         }
         let declaration = self.source(target)?.ok_or_else(|| {
-            registry_err(format!(
+            registry_err(&format!(
                 "canonical callable target <{target}> has no canonical Module declaration"
             ))
         })?;
         if declaration.role != "module" {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "canonical callable target <{target}> must be declared in a Module-role artifact"
             )));
         }
@@ -299,7 +310,7 @@ pub(super) fn families_from_dataset(
         if quad.predicate == RDF_TYPE && quad.object == RdfTerm::Iri(class.clone()) {
             let RdfTerm::Iri(family) = quad.subject else {
                 return Err(registry_err(
-                    "native kernel guard requires a named catalog family".into(),
+                    "native kernel guard requires a named catalog family",
                 ));
             };
             families.insert(family);
@@ -314,7 +325,7 @@ pub(super) fn check_regimes(
 ) -> gmeow_errors::Result<()> {
     for family in &registry.native_kernel_families {
         if !registry.families.iter().any(|item| &item.iri == family) {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "native kernel guard names unregistered family {family}"
             )));
         }
@@ -332,7 +343,7 @@ pub(super) fn check_regimes(
             .count();
         let native = usize::from(registry.native_kernel_families.contains(&family.iri));
         if usize::from(broad) + exempt + native != 1 {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{} requires exactly one governance regime: broad guard, bounded exemption or native kernel guard",
                 family.name
             )));
@@ -379,7 +390,7 @@ fn require_kernel_source(
         .iter()
         .any(|family| registry.native_kernel_families.contains(&family.iri));
     if selected && scoped_family(registry, ownership, source, target)?.is_none() {
-        return Err(registry_err(format!(
+        return Err(registry_err(&format!(
             "grounding correspondence from <{source}> to <{target}> requires a canonical kernel-owned source"
         )));
     }
@@ -415,7 +426,7 @@ pub(crate) fn admit_source(
                 .any(|family| registry.native_kernel_families.contains(&family.iri))
         {
             let TermRef::Iri(source_iri) = &source else {
-                return Err(registry_err(format!(
+                return Err(registry_err(&format!(
                     "{path}: native grounding correspondence to <{target_iri}> requires an IRI source"
                 )));
             };
@@ -432,7 +443,7 @@ pub(crate) fn admit_source(
                 || !statement.annotation_has_type(GROUNDING)
                 || statement.annotation_literal(SSSOM_FILE)?.is_none()
             {
-                return Err(registry_err(format!(
+                return Err(registry_err(&format!(
                     "{path}: kernel alignment <{source}> <{predicate}> <{target}> requires a complete native grounding envelope and sssomFile discriminator"
                 )));
             }
@@ -452,7 +463,7 @@ pub(crate) fn admit_source(
                 && cell.obj == *target
                 && cell.grounding
         }) {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{path}: kernel alignment <{source}> <{predicate}> <{target}> has no admitted native grounding witness"
             )));
         }
@@ -471,7 +482,7 @@ pub(crate) fn admit_source(
             continue;
         };
         if !correspondence.grounding || !family.owners.contains(&identity.owner) {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{path}: kernel correspondence {} lacks the family's physically owned native grounding authority",
                 correspondence.iri
             )));
@@ -560,7 +571,7 @@ pub(crate) fn check_projection_alternatives(
                 })
             });
         if native_intent && cell.grounding.is_none() {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "projection {} has native authoring fields without its grounding marker",
                 cell.iri
             )));
@@ -632,7 +643,7 @@ pub(crate) fn check_projection_alternatives(
                         analysis.projection_definition_subjects(&cell.iri)?
                     } else {
                         untyped.definition_subjects.get(&cell.iri).ok_or_else(|| {
-                            registry_err(format!(
+                            registry_err(&format!(
                                 "projection {} has no recorded definition reads",
                                 cell.iri
                             ))
@@ -640,7 +651,7 @@ pub(crate) fn check_projection_alternatives(
                     };
                     let origins = projection_origins(definitions, &named);
                     if origins.is_empty() {
-                        return Err(registry_err(format!(
+                        return Err(registry_err(&format!(
                             "kernel projection {} has no original physical defining occurrence",
                             cell.iri
                         )));
@@ -670,7 +681,7 @@ pub(crate) fn check_projection_alternatives(
                         }
                         let physical = original.physical()?;
                         if !family.owners.contains(&physical.identity().owner) {
-                            return Err(registry_err(format!(
+                            return Err(registry_err(&format!(
                                 "{}: kernel projection {} is outside its catalog owner",
                                 original.path, cell.iri
                             )));
@@ -678,7 +689,7 @@ pub(crate) fn check_projection_alternatives(
                         if !view.subjects_of_type(PROJECTION).contains(&cell.iri)
                             || !view.subjects_of_type(GROUNDING).contains(&cell.iri)
                         {
-                            return Err(registry_err(format!(
+                            return Err(registry_err(&format!(
                                 "{}: kernel projection {} requires both native frontend and grounding markers",
                                 original.path, cell.iri
                             )));
@@ -726,7 +737,7 @@ pub(crate) fn check_projection_alternatives(
                             || (!binding.emit_sssom
                                 && cell.pattern.edoal_source.as_deref() != Some(source.as_str()))
                         {
-                            return Err(registry_err(format!(
+                            return Err(registry_err(&format!(
                                 "{}: kernel projection {} sourceEndpoint differs from its actual parsed source",
                                 original.path, cell.iri
                             )));
@@ -735,7 +746,7 @@ pub(crate) fn check_projection_alternatives(
                         if let Some(previous) = &admitted
                             && native_semantic_key(previous) != native_semantic_key(&correspondence)
                         {
-                            return Err(registry_err(format!(
+                            return Err(registry_err(&format!(
                                 "kernel projection {} has conflicting physical envelopes",
                                 cell.iri
                             )));
@@ -743,27 +754,27 @@ pub(crate) fn check_projection_alternatives(
                         admitted = Some(correspondence);
                     }
                     let correspondence = admitted.ok_or_else(|| {
-                        registry_err(format!(
+                        registry_err(&format!(
                             "kernel projection {} lacks its complete original grounding envelope",
                             cell.iri
                         ))
                     })?;
                     let source_endpoint =
                         correspondence.source_endpoint.as_ref().ok_or_else(|| {
-                            registry_err(format!(
+                            registry_err(&format!(
                                 "kernel projection {} lacks its source endpoint",
                                 cell.iri
                             ))
                         })?;
                     let target_endpoint =
                         correspondence.target_endpoint.as_ref().ok_or_else(|| {
-                            registry_err(format!(
+                            registry_err(&format!(
                                 "kernel projection {} lacks its target endpoint",
                                 cell.iri
                             ))
                         })?;
                     if target_endpoint != &target {
-                        return Err(registry_err(format!(
+                        return Err(registry_err(&format!(
                             "kernel projection {} reaches <{target}> outside its grounding target endpoint <{target_endpoint}>",
                             cell.iri
                         )));
@@ -772,7 +783,7 @@ pub(crate) fn check_projection_alternatives(
                         let physical = originals[index].physical()?;
                         let identity = physical.identity();
                         if !family.owners.contains(&identity.owner) {
-                            return Err(registry_err(format!(
+                            return Err(registry_err(&format!(
                                 "{}: kernel projection {} consumes off-owner defining metadata",
                                 identity.path, cell.iri
                             )));
@@ -823,7 +834,7 @@ pub(crate) fn check_projection_alternatives(
                         .iter()
                         .any(|cell| cell.iri == subject)
                 {
-                    return Err(registry_err(format!(
+                    return Err(registry_err(&format!(
                         "{}: kernel endpoint declaration <{subject}> has no native frontend",
                         original.path
                     )));
@@ -843,7 +854,7 @@ fn singular_iri(
     let objects = view.objects_of(subject, predicate);
     match objects.as_slice() {
         [value] if value.as_iri().is_some() => Ok(value.as_iri().expect("matched IRI").to_owned()),
-        _ => Err(registry_err(format!(
+        _ => Err(registry_err(&format!(
             "original projection <{subject}> requires one IRI <{predicate}>"
         ))),
     }
@@ -875,7 +886,7 @@ pub(super) fn validate_evidence(
             .iter()
             .find(|family| family.iri == proof.family)
         else {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "native proof names unregistered family {}",
                 proof.family
             )));
@@ -938,7 +949,7 @@ pub(super) fn validate_evidence(
                 .iter()
                 .any(|namespace| proof.target.starts_with(namespace))
         {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "invalid native kernel proof for {}",
                 proof.correspondence
             )));
@@ -954,7 +965,7 @@ pub(super) fn validate_evidence(
         if let Some(previous) = semantics.insert(&proof.correspondence, signature)
             && previous != signature
         {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "conflicting native kernel proofs for {}",
                 proof.correspondence
             )));
@@ -971,7 +982,7 @@ pub(super) fn validate_evidence(
     {
         let count = admitted.get(family.iri.as_str()).map_or(0, BTreeSet::len);
         if count < family.minimum {
-            return Err(registry_err(format!(
+            return Err(registry_err(&format!(
                 "{} native kernel evidence has {count} admitted correspondences below minimum {}",
                 family.name, family.minimum
             )));
@@ -1005,7 +1016,7 @@ pub(crate) fn reconcile(
         }
         if scoped_family(registry, ownership, source, target)?.is_some() {
             if !correspondence.grounding {
-                return Err(registry_err(format!(
+                return Err(registry_err(&format!(
                     "kernel correspondence {} lost its grounding marker",
                     correspondence.iri
                 )));
@@ -1018,7 +1029,7 @@ pub(crate) fn reconcile(
     }
     if observed != expected {
         return Err(registry_err(
-            "native kernel source proof differs from the lowered correspondence program".into(),
+            "native kernel source proof differs from the lowered correspondence program",
         ));
     }
     Ok(())
@@ -1053,7 +1064,7 @@ pub(super) fn verify_transport(
             .find(|proof| proof.correspondence == correspondence.iri)
         {
             if endpoints != Some((proof.source.as_str(), proof.target.as_str())) {
-                return Err(registry_err(format!(
+                return Err(registry_err(&format!(
                     "transported correspondence {} differs from its admitted endpoint evidence",
                     correspondence.iri
                 )));
@@ -1074,7 +1085,7 @@ pub(super) fn verify_transport(
                 _ => false,
             };
             if !authority_matches {
-                return Err(registry_err(format!(
+                return Err(registry_err(&format!(
                     "transported source <{}> differs from its admitted {} declaration authority",
                     proof.source, proof.source_role
                 )));
@@ -1089,14 +1100,14 @@ pub(super) fn verify_transport(
                 if correspondence.grounding
                     && (owners.len() != 1 || !owners[0].as_iri().is_some_and(kernel_owner))
                 {
-                    return Err(registry_err(format!(
+                    return Err(registry_err(&format!(
                         "transported grounding source <{source}> requires a canonical kernel owner"
                     )));
                 }
                 if owners.is_empty() {
                     false
                 } else if owners.len() != 1 || owners[0].as_iri().is_none() {
-                    return Err(registry_err(format!(
+                    return Err(registry_err(&format!(
                         "transported catalog source <{source}> lacks unambiguous canonical ownership"
                     )));
                 } else {
@@ -1110,7 +1121,7 @@ pub(super) fn verify_transport(
         };
         if required {
             if !correspondence.grounding {
-                return Err(registry_err(format!(
+                return Err(registry_err(&format!(
                     "transported correspondence {} lost its native grounding marker",
                     correspondence.iri
                 )));
@@ -1126,7 +1137,9 @@ pub(super) fn verify_transport(
             .iter()
             .any(|(iri, key)| expected.get(iri).copied() != Some(key.as_str()))
     {
-        return Err(registry_err("transported kernel correspondences differ from their complete admitted semantic envelopes".into()));
+        return Err(registry_err(
+            "transported kernel correspondences differ from their complete admitted semantic envelopes",
+        ));
     }
     Ok(())
 }

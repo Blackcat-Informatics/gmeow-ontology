@@ -1,15 +1,29 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Well-formed: a math:Theorem carrying a theory context (math:roleInTheory) and warranted
-# by an in-graph math:Proof (math:provesStatement it). Theorem-hood is a theory-scoped,
-# proof-backed role, not a truth bit. Conforms to math:TheoremGroundingShape.
-# Bound by ex:ecTheoremGrounded.
+# Two theories give the same conclusion different epistemic roles. Only the
+# theorem in the first theory has an in-graph proof. A separate theorem cites
+# a published proof as its external warrant.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .
 
-ex:groundedTheorem a math:Theorem ;
+ex:groundedTheorem a math:MathematicalStatement ;
+    math:hasConclusion ex:claim ;
+    math:statementRole math:roleTheorem ;
     math:roleInTheory ex:euclideanGeometryV2 .
 
 ex:groundedTheoremProof a math:Proof ;
     math:provesStatement ex:groundedTheorem .
+
+ex:openConjecture a math:MathematicalStatement ;
+    math:hasConclusion ex:claim ;
+    math:statementRole math:roleConjecture ;
+    math:roleInTheory ex:neutralGeometryV1 .
+
+ex:claim a math:SymbolReference ;
+    math:hasMathematicalSymbol ex:pythagoreanEquation .
+ex:pythagoreanEquation a math:MathematicalSymbol .
+
+ex:citedTheorem a math:Theorem ;
+    math:roleInTheory ex:euclideanGeometryV2 ;
+    math:externalWarrant ex:publishedProof .

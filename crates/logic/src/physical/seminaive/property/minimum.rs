@@ -139,7 +139,7 @@ impl PreparedMinimum {
             context.rel,
             caches,
             context.delta,
-            CountSearch {
+            &CountSearch {
                 minimum,
                 record_evidence: false,
             },

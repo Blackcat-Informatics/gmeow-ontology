@@ -63,11 +63,21 @@ fn bilingual_model() -> DocsModel {
     let translations = Translations::from_entries(
         [
             (
-                (iri("Alpha"), RDFS_LABEL.to_string(), "fr".to_string()),
+                (
+                    iri("Alpha"),
+                    RDFS_LABEL.to_string(),
+                    "ALPHALABELEN".to_string(),
+                    "fr".to_string(),
+                ),
                 "ALPHALABELFR".to_string(),
             ),
             (
-                (iri("Alpha"), SKOS_DEFINITION.to_string(), "fr".to_string()),
+                (
+                    iri("Alpha"),
+                    SKOS_DEFINITION.to_string(),
+                    "ALPHADEFEN".to_string(),
+                    "fr".to_string(),
+                ),
                 "ALPHADEFFR".to_string(),
             ),
         ],
@@ -96,7 +106,7 @@ fn bilingual_model() -> DocsModel {
         learning_paths: Vec::new(),
         constraint_rules: Vec::new(),
         advice_entries: Vec::new(),
-        four_boxes: None,
+        publications: Default::default(),
         concept_doi: None,
         pipeline: None,
         available_languages: vec!["english".to_string(), "fr".to_string(), "zh".to_string()],

@@ -607,7 +607,7 @@ impl ActionStore {
         };
         let lease = self.lock_store(false)?;
         let (receipt, inserted) =
-            self.publish_prepared(context, product_digest.into(), payload, blob, |path| {
+            self.publish_prepared(context, product_digest.into(), payload, &blob, |path| {
                 write_content_addressed(path, bytes, self.limits.max_entry_bytes)
             })?;
         drop(lease);
@@ -668,7 +668,7 @@ impl ActionStore {
         };
         let payload = payload(&blob)?;
         let (receipt, inserted) =
-            self.publish_prepared(context, product_digest.into(), payload, blob, |path| {
+            self.publish_prepared(context, product_digest.into(), payload, &blob, |path| {
                 publish_staged_blob(path, temporary, bytes)
             })?;
         drop(lease);
@@ -693,7 +693,7 @@ impl ActionStore {
         context: &ActionContext,
         product_digest: String,
         payload: P,
-        blob: BlobRef,
+        blob: &BlobRef,
         publish_blob: impl FnOnce(&Path) -> Result<(), ActionCacheError>,
     ) -> Result<(ActionReceipt<P>, bool), ActionCacheError>
     where
@@ -736,7 +736,7 @@ impl ActionStore {
                     receipt.digest()
                 )));
             }
-            self.verify_blob(&blob)?;
+            self.verify_blob(blob)?;
             return Ok((existing, false));
         }
         publish_blob(&self.blob_path(&blob.digest))?;
@@ -841,7 +841,7 @@ impl ActionStore {
     {
         let bytes = read_bounded(path, self.limits.max_receipt_bytes, "action receipt")?;
         let envelope: ReceiptEnvelope<P> =
-            json::record::from_slice(&bytes).map_err(receipt_json::decode_error)?;
+            json::record::from_slice(&bytes).map_err(|error| receipt_json::decode_error(&error))?;
         if envelope.receipt.schema_version != RECEIPT_SCHEMA_VERSION {
             return Err(ActionCacheError::message(format!(
                 "action receipt schema {} != {RECEIPT_SCHEMA_VERSION}",
@@ -1078,8 +1078,8 @@ impl ActionStore {
                 self.limits.max_receipt_bytes,
                 "action receipt",
             )?;
-            let envelope: ReceiptEnvelope<json::Value> =
-                json::record::from_slice(&bytes).map_err(receipt_json::decode_error)?;
+            let envelope: ReceiptEnvelope<json::Value> = json::record::from_slice(&bytes)
+                .map_err(|error| receipt_json::decode_error(&error))?;
             live.insert(envelope.receipt.product_blob.digest);
         }
         for entry in fs::read_dir(self.dir.join("blobs"))? {
@@ -1118,10 +1118,7 @@ pub fn content_digest(fields: &[&[u8]]) -> String {
 }
 
 /// SHA-256 of one blob.
-#[must_use]
-pub fn bytes_digest(bytes: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(bytes))
-}
+pub use gmeow_build_inputs::digest as bytes_digest;
 
 fn receipt_key(path: &Path) -> Option<ActionKey> {
     if path.extension()?.to_str()? != "json" {

@@ -78,12 +78,17 @@ impl AtomicComposition {
     /// Every stage retains its own direction and native retention limits.
     ///
     /// # Errors
-    /// Refuses an empty program or a source predicate different from the preceding
-    /// view predicate. A lossful nonmatching bridge needs its own correspondence.
+    /// Refuses an empty program, a fixed-value focus or a source predicate different
+    /// from the preceding view predicate.
     pub fn new(stages: Vec<AtomicPropertyLens>) -> gmeow_errors::Result<Self> {
         if stages.is_empty() {
             return Err(exec_error(
                 "atomic composition requires an executable stage",
+            ));
+        }
+        if stages.iter().any(|stage| stage.fixed_objects.is_some()) {
+            return Err(exec_error(
+                "atomic composition requires whole-predicate focus",
             ));
         }
         for (index, pair) in stages.windows(2).enumerate() {
@@ -308,9 +313,9 @@ impl AtomicCompositionState {
     pub fn check_put_get(
         &self,
         identity: &str,
-        view: Arc<RdfDataset>,
+        view: &Arc<RdfDataset>,
     ) -> gmeow_errors::Result<DischargeOutcome> {
-        let updated = self.put_shared_scopes(Arc::clone(&view))?;
+        let updated = self.put_shared_scopes(Arc::clone(view))?;
         let source = updated
             .carrier()
             .materialize()
@@ -320,7 +325,7 @@ impl AtomicCompositionState {
             &case(identity),
             "composed get(put(v, s)) = v",
             actual.dataset(),
-            &view,
+            view,
         )
     }
 

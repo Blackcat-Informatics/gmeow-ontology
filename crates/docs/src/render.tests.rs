@@ -591,12 +591,15 @@ fn align_tag_handles_trailing_separators() {
 /// A minimal two-term model with one French translation, used to assert the
 /// language-parametrized renderer picks the translation and falls back to
 /// English elsewhere.
+const FOO_LABEL_EN: &str = "Foo";
+const FOO_DEFINITION_EN: &str = "A foo.";
+
 fn tiny_model() -> DocsModel {
     let foo = DocTerm {
         iri: format!("{GMEOW_NS}Foo"),
         curie: "gmeow:Foo".to_string(),
-        label: Some("Foo".to_string()),
-        definition: Some("A foo.".to_string()),
+        label: Some(FOO_LABEL_EN.to_string()),
+        definition: Some(FOO_DEFINITION_EN.to_string()),
         category: DocTermCategory::Class,
         owner_slice: format!("{GMEOW_NS}slices/demo"),
         parents: Vec::new(),
@@ -637,6 +640,7 @@ fn tiny_model() -> DocsModel {
                 (
                     format!("{GMEOW_NS}Foo"),
                     RDFS_LABEL.to_string(),
+                    FOO_LABEL_EN.to_string(),
                     "fr".to_string(),
                 ),
                 "Fou".to_string(),
@@ -645,6 +649,7 @@ fn tiny_model() -> DocsModel {
                 (
                     format!("{GMEOW_NS}Foo"),
                     SKOS_DEFINITION.to_string(),
+                    FOO_DEFINITION_EN.to_string(),
                     "fr".to_string(),
                 ),
                 "Un fou.".to_string(),
@@ -675,7 +680,7 @@ fn tiny_model() -> DocsModel {
         learning_paths: Vec::new(),
         constraint_rules: Vec::new(),
         advice_entries: Vec::new(),
-        four_boxes: None,
+        publications: Default::default(),
         concept_doi: None,
         pipeline: None,
         available_languages: vec!["english".to_string(), "fr".to_string()],
@@ -1027,8 +1032,8 @@ fn html_rewrites_only_site_relative_markdown_links() {
     }
 }
 
-/// Localized fixture panels and the documentation graph use each registry
-/// cell's own reviewed translation and retain the complete authored literals.
+/// A registered slice example appears in the fixture panel and the documentation
+/// graph with each cell's reviewed translation and complete authored literals.
 #[test]
 fn fixture_rationales_localize_by_source_cell_in_pages_and_rdf() {
     use std::fs;
@@ -1037,11 +1042,7 @@ fn fixture_rationales_localize_by_source_cell_in_pages_and_rdf() {
 
     let tmp = tempfile::tempdir().expect("create synthetic slice");
     let slice = tmp.path().join("demo");
-    for dir in [
-        "tests/conformance-fixtures",
-        "tests/counter-examples",
-        "i18n",
-    ] {
+    for dir in ["examples", "tests/counter-examples", "i18n"] {
         fs::create_dir_all(slice.join(dir)).expect("create source directory");
     }
     fs::write(
@@ -1056,7 +1057,8 @@ fn fixture_rationales_localize_by_source_cell_in_pages_and_rdf() {
     .expect("write synthetic manifest");
     fs::write(slice.join("module.ttl"), "").expect("write inert module");
     for path in [
-        "tests/conformance-fixtures/number-ok.ttl",
+        "examples/number-ok.ttl",
+        "examples/unregistered.ttl",
         "tests/counter-examples/number-bad.ttl",
     ] {
         fs::write(slice.join(path), "<urn:number> a <urn:data:Kind> .")
@@ -1067,11 +1069,11 @@ fn fixture_rationales_localize_by_source_cell_in_pages_and_rdf() {
         r#"
 @prefix gm: <https://blackcatinformatics.ca/gmeow/> .
 <urn:control> a gm:ExampleConformance ;
-    gm:exampleFile "tests/conformance-fixtures/number-ok.ttl" ;
+    gm:exampleFile "examples/number-ok.ttl" ;
     gm:expectedOutcome gm:conforms ;
     gm:conformanceRationale "An authored control explanation"@x-gmeow-english .
 <urn:also> a gm:ExampleConformance ;
-    gm:exampleFile "tests/conformance-fixtures/number-ok.ttl" ;
+    gm:exampleFile "examples/number-ok.ttl" ;
     gm:expectedOutcome gm:conforms ;
     gm:conformanceRationale "An authored control explanation"@x-gmeow-english, "علة"@ar--rtl .
 <urn:counter> a gm:ExampleConformance ;
@@ -1103,6 +1105,11 @@ msgstr "Ancienne exigence"
     fs::write(slice.join("i18n/fr.po"), french).expect("write French catalog");
 
     let mut model = DocsModel::from_slice_dir(tmp.path()).expect("build docs from supplied slice");
+    assert_eq!(
+        model.fixtures.len(),
+        2,
+        "only registered examples join fixtures"
+    );
     let code = "shacl.MinCountConstraintComponent";
     let slug = gmeow_validate::rule_catalog::slugify(code);
     model

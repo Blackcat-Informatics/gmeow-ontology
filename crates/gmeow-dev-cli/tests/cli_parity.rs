@@ -47,11 +47,21 @@ fn version_prints_package_version() {
         .stdout(predicate::str::starts_with(env!("CARGO_PKG_VERSION")));
 }
 
+/// Protects the contract that `gmeow-dev i18n lint` reports each inconsistent catalog as its
+/// own finding and exits 1. A catalog directory needs an owning slice manifest (discovery
+/// refuses a catalog with no declared owner), so the fixture root authors a minimal one;
+/// without it the run stops at the missing manifest before it reads any catalog.
 #[test]
 fn i18n_lint_cli_preserves_distinct_source_findings_and_failure_exit() {
     let root = tempfile::tempdir().unwrap();
     let catalogs = root.path().join("slices/core/example/i18n");
     std::fs::create_dir_all(&catalogs).unwrap();
+    std::fs::write(
+        root.path().join("slices/core/example/manifest.ttl"),
+        "<https://blackcatinformatics.ca/gmeow/slices/example> \
+         a <https://blackcatinformatics.ca/gmeow/Slice> .\n",
+    )
+    .unwrap();
     for name in ["first.po", "second.po"] {
         std::fs::write(catalogs.join(name), "msgid \"\"\nmsgstr \"\"\n").unwrap();
     }
@@ -151,19 +161,20 @@ fn unknown_subcommand_is_a_usage_error() {
         .code(2);
 }
 
-/// Help and usage errors return through observer shutdown, including native
-/// report capture and C stream closure, without reaching any corpus producer.
+/// Help and usage errors return through observer shutdown, including statistics
+/// capture, without reaching any corpus producer.
 #[cfg(all(target_os = "linux", target_env = "gnu"))]
 #[test]
 fn selected_allocator_observer_finishes_for_help_and_usage_error() {
     for (argument, status) in [("--help", 0), ("definitely-not-a-real-command", 2)] {
         let output = dev_cmd()
-            .env("GMEOW_ALLOCATOR_OBSERVATIONS", "glibc")
+            .env("GMEOW_ALLOCATOR_OBSERVATIONS", "jemalloc")
             .arg(argument)
             .output()
             .expect("run observed CLI metadata command");
         assert_eq!(output.status.code(), Some(status));
-        let stderr = String::from_utf8(output.stderr).expect("allocator XML and CLI diagnostics");
+        let stderr =
+            String::from_utf8(output.stderr).expect("allocator statistics and CLI diagnostics");
         if status == 0 {
             let stdout = String::from_utf8(output.stdout).expect("CLI help");
             assert!(stdout.contains("Usage:"));
@@ -182,11 +193,12 @@ fn selected_allocator_observer_finishes_for_help_and_usage_error() {
                 })
                 .expect("baseline and final allocator frames");
             let (_, body) = frame.split_once('\n').expect("allocator frame header");
-            let (xml, end) = body
+            let (report, end) = body
                 .split_once("\nallocator-observation end ")
                 .expect("allocator frame completion");
-            assert!(xml.starts_with("<malloc "));
-            assert!(xml.trim_end().ends_with("</malloc>"));
+            let statistics: serde_json::Value =
+                serde_json::from_str(report.trim()).expect("jemalloc JSON statistics");
+            assert!(statistics["jemalloc"]["stats"]["allocated"].as_u64() > Some(0));
             assert!(
                 end.lines()
                     .next()

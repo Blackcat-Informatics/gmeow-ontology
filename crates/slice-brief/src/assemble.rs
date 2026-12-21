@@ -142,7 +142,7 @@ fn assemble_packet_from_source(
         None => terms_all.clone(),
     };
     let (batch_index, covered_iris): (u32, Vec<String>) = match (inputs.axis, inputs.batch) {
-        (None, None) => (0, filtered.clone()),
+        (None, None) => (0, filtered),
         _ => {
             let b = inputs.batch.unwrap_or(0);
             let Some(range) = batch_range(b as usize, filtered.len()) else {
@@ -259,13 +259,26 @@ fn assemble_packet_from_source(
     let langs = [GroundingAttribute::Fr, GroundingAttribute::Zh];
 
     // Translation-disagreement map: (term, lang, predicate-curie) -> counterpart term.
+    // Each side's translation is read under that term's own English value, so the
+    // coat of a related term outside this batch is built on demand.
+    let mut coats: BTreeMap<String, Vec<Annotation>> = terms
+        .iter()
+        .map(|term| (term.iri.clone(), term.coat.clone()))
+        .collect();
     let mut conflict_map: BTreeMap<(String, &'static str, String), String> = BTreeMap::new();
     for (a, b) in &related {
+        for iri in [a, b] {
+            if !coats.contains_key(iri) {
+                coats.insert(iri.clone(), build_covered_term(ds, iri).coat);
+            }
+        }
         for attr in langs {
             let lang = attr.lang().expect("language attribute");
             for pred in LOCALIZABLE_PREDICATES {
-                let va = translations.lookup(a, pred, lang);
-                let vb = translations.lookup(b, pred, lang);
+                let va = english_value(&coats[a], pred, a)?
+                    .and_then(|english| translations.lookup(a, pred, english, lang));
+                let vb = english_value(&coats[b], pred, b)?
+                    .and_then(|english| translations.lookup(b, pred, english, lang));
                 if let (Some(x), Some(y)) = (va, vb)
                     && x != y
                 {
@@ -314,7 +327,8 @@ fn assemble_packet_from_source(
             for pred in &preds {
                 let curie = ns::curie(pred);
                 let pred_seg = ns::safe_segment(&curie);
-                let hit = translations.lookup(&term.iri, pred, lang);
+                let hit = english_value(&term.coat, pred, &term.iri)?
+                    .and_then(|english| translations.lookup(&term.iri, pred, english, lang));
                 let (conflict, conflict_with) =
                     match conflict_map.get(&(term.iri.clone(), lang, curie.clone())) {
                         Some(other) if hit.is_some() => (true, Some(other.clone())),
@@ -606,15 +620,17 @@ pub fn exemplar_tiers(
         .map(purrdf::shapes::report::ValidationResult::focus_value)
         .collect();
 
-    let pred_ids: Vec<Option<purrdf::TermId>> =
-        COAT_PREDICATES.iter().map(|p| graph::id(&ds, p)).collect();
+    let pred_ids: Vec<Option<purrdf::TermId>> = COAT_PREDICATES
+        .iter()
+        .map(|p| ds.term_id_by_iri(p))
+        .collect();
     let mut tiers: BTreeMap<String, i64> = BTreeMap::new();
     for term in &terms {
         // A violating term is ineligible (rank 0) regardless of coat completeness; a
         // conforming term ranks by the count of coat predicates present.
         let rank = if violating.contains(term) {
             0
-        } else if let Some(tid) = graph::id(&ds, term) {
+        } else if let Some(tid) = ds.term_id_by_iri(term) {
             let mut count = 0i64;
             for pid in pred_ids.iter().flatten() {
                 if graph::has_any(&ds, tid, *pid) {
@@ -639,8 +655,8 @@ pub fn exemplar_tiers(
 #[must_use]
 pub fn defined_terms(ds: &RdfDataset, slice_iri: &str) -> Vec<String> {
     let (Some(pred), Some(slice_id)) = (
-        graph::id(ds, ns::RDFS_IS_DEFINED_BY),
-        graph::id(ds, slice_iri),
+        ds.term_id_by_iri(ns::RDFS_IS_DEFINED_BY),
+        ds.term_id_by_iri(slice_iri),
     ) else {
         return Vec::new();
     };
@@ -669,13 +685,43 @@ fn term_localizable_predicates(term: &CoveredTerm) -> Vec<String> {
     preds.into_iter().collect()
 }
 
+/// The English value of `predicate` in a term's annotation coat, or `None` when the
+/// term carries none. Translations are keyed by their English source, so this is
+/// the value a term's translation is read under. Two distinct English values for
+/// one predicate leave no single source to read under, so the term is refused.
+fn english_value<'a>(
+    coat: &'a [Annotation],
+    predicate: &str,
+    iri: &str,
+) -> gmeow_errors::Result<Option<&'a str>> {
+    let mut values = coat
+        .iter()
+        .filter(|a| {
+            a.predicate == predicate
+                && matches!(
+                    a.language.as_deref(),
+                    None | Some("en" | gmeow_errors::abox::X_GMEOW_ENGLISH)
+                )
+        })
+        .map(|a| a.value.as_str());
+    let Some(first) = values.next() else {
+        return Ok(None);
+    };
+    if values.any(|other| other != first) {
+        return Err(gmeow_errors::Diag::of_kind(error::Partition {
+            detail: format!("<{iri}> carries two English values for {predicate}"),
+        }));
+    }
+    Ok(Some(first))
+}
+
 /// Build the full authoring content of one covered term.
 fn build_covered_term(ds: &RdfDataset, iri: &str) -> CoveredTerm {
     let mut coat: BTreeSet<Annotation> = BTreeSet::new();
     let mut axioms: BTreeSet<Triple> = BTreeSet::new();
     let mut blank_stack: Vec<purrdf::TermId> = Vec::new();
 
-    if let Some(tid) = graph::id(ds, iri) {
+    if let Some(tid) = ds.term_id_by_iri(iri) {
         for q in ds.quads_for_pattern(Some(tid), None, None, GraphMatch::Any) {
             let TermRef::Iri(pred) = ds.resolve(q.p) else {
                 continue;
@@ -760,11 +806,15 @@ fn build_covered_term(ds: &RdfDataset, iri: &str) -> CoveredTerm {
     }
     let mut closure: Vec<ClosureEntry> = Vec::new();
     for r in refs {
-        let Some(rid) = graph::id(ds, &r) else {
+        let Some(rid) = ds.term_id_by_iri(&r) else {
             continue;
         };
-        let rlabel = graph::id(ds, ns::RDFS_LABEL).and_then(|p| graph::one_lit(ds, rid, p));
-        let rdef = graph::id(ds, ns::SKOS_DEFINITION).and_then(|p| graph::one_lit(ds, rid, p));
+        let rlabel = ds
+            .term_id_by_iri(ns::RDFS_LABEL)
+            .and_then(|p| graph::one_lit(ds, rid, p));
+        let rdef = ds
+            .term_id_by_iri(ns::SKOS_DEFINITION)
+            .and_then(|p| graph::one_lit(ds, rid, p));
         if rlabel.is_some() || rdef.is_some() {
             closure.push(ClosureEntry {
                 iri: r,
@@ -774,8 +824,12 @@ fn build_covered_term(ds: &RdfDataset, iri: &str) -> CoveredTerm {
         }
     }
 
-    let definition_digest = graph::id(ds, ns::GMEOW_DEFINITION_DIGEST)
-        .and_then(|p| graph::id(ds, iri).and_then(|tid| graph::one_lit(ds, tid, p)));
+    let definition_digest = ds
+        .term_id_by_iri(ns::GMEOW_DEFINITION_DIGEST)
+        .and_then(|p| {
+            ds.term_id_by_iri(iri)
+                .and_then(|tid| graph::one_lit(ds, tid, p))
+        });
 
     let content_digest = digest::term_content_digest(&digest::TermDigestInput {
         iri,

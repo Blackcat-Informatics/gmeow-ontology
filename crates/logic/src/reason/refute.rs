@@ -298,7 +298,7 @@ pub(crate) fn boundary_diag_ledger(reason: &FragmentBoundary) -> DiagLedger {
         let grade = Grade::new(severity, category, Standpoint::Binding);
         let focus = [REFUTATION_KERNEL_CATEGORY, reason.focus_key().as_str()].join(FOCUS_SEP);
         let diag = Diag::new(code, grade, reason.detail()).with_focus(focus);
-        ledger.attach(diag, StageId::new(REFUTATION_KERNEL_STAGE));
+        ledger.attach(&diag, StageId::new(REFUTATION_KERNEL_STAGE));
     }
     let mut ledger = DiagLedger::new();
     attach(reason, &mut ledger);

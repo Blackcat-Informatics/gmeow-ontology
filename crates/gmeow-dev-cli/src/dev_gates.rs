@@ -14,14 +14,14 @@ use std::time::Duration;
 use gmeow_errors::{Finding, Report, Severity, render};
 use purrdf_lex::json::{self, Object, Value, record::ToJson as _};
 
-use crate::dev_common::{
+use gmeow_dev_support::dev_common::{
     NAMESPACE, ONTOLOGY_IRI, emit_report, fail, note, project_root, snapshot_bytes,
 };
-use crate::error;
+use gmeow_dev_support::error;
 
 /// The authored term sources the default repo-only audit covers: every slice
 /// `module.ttl` + `manifest.ttl` plus the shared slice `vocabulary.ttl`.
-pub fn default_audit_paths(root: &Path) -> Vec<PathBuf> {
+pub(crate) fn default_audit_paths(root: &Path) -> Vec<PathBuf> {
     let mut paths = Vec::new();
     let slices = root.join("slices");
     collect_ttl_named(&slices, "module.ttl", &mut paths);
@@ -52,7 +52,7 @@ fn collect_ttl_named(dir: &Path, name: &str, out: &mut Vec<PathBuf>) {
 // ── box-roles audit ─────────────────────────────────────────────────────────
 
 /// `gmeow-dev box-roles audit [--json]` — audit graph-box role coverage.
-pub fn box_roles_audit(json_out: bool) -> i32 {
+pub(crate) fn box_roles_audit(json_out: bool) -> i32 {
     let root = project_root();
     let paths = default_audit_paths(&root);
     let audit = match gmeow_validate::box_roles::audit_box_roles(&paths, ONTOLOGY_IRI, NAMESPACE) {
@@ -115,14 +115,14 @@ fn box_roles_json(audit: &gmeow_validate::box_roles::BoxRoleAudit) -> std::io::R
         )
         .with("ok", audit.missing.is_empty() && audit.invalid.is_empty())
         .into();
-    let bytes = crate::dev_common::encode_metadata_json(&value)?;
+    let bytes = gmeow_dev_support::dev_common::encode_metadata_json(&value)?;
     String::from_utf8(bytes).map_err(std::io::Error::other)
 }
 
 // ── constitution-check ──────────────────────────────────────────────────────
 
 /// `gmeow-dev constitution-check` — verify every principle has live enforcement.
-pub fn constitution_check() -> i32 {
+pub(crate) fn constitution_check() -> i32 {
     let root = project_root();
     let findings = gmeow_validate::constitution::constitution_full_report(
         &root.join("governance").join("constitution.ttl"),
@@ -143,7 +143,7 @@ pub fn constitution_check() -> i32 {
 }
 
 /// Authenticate the standalone fuzz workspace's selected PurRDF substrate.
-pub fn fuzz_substrate_check() -> i32 {
+pub(crate) fn fuzz_substrate_check() -> i32 {
     match gmeow_validate::substrate::verify_fuzz_substrate(&project_root()) {
         Ok(()) => {
             println!("fuzz and production PurRDF resolutions agree");
@@ -156,7 +156,7 @@ pub fn fuzz_substrate_check() -> i32 {
 // ── crate-check ─────────────────────────────────────────────────────────────
 
 /// `gmeow-dev crate-check` — verify Rust crate layering + repo-static policy.
-pub fn crate_check() -> i32 {
+pub(crate) fn crate_check() -> i32 {
     let root = project_root();
     let layering = gmeow_validate::crate_layering::check_crate_layering(&root.join("crates"));
     let static_rep = gmeow_validate::repo_static::check_repo_static(&root);
@@ -350,7 +350,7 @@ fn load_vendored_corpus_descriptor(
 
 /// `gmeow-dev coverage [--gaps --min-class --min-predicate]` — vendored-entity
 /// coverage report, optionally a hard gate against coverage floors.
-pub fn coverage(show_gaps: bool, min_class: Option<f64>, min_predicate: Option<f64>) -> i32 {
+pub(crate) fn coverage(show_gaps: bool, min_class: Option<f64>, min_predicate: Option<f64>) -> i32 {
     let root = project_root();
     let report = match gmeow_validate::coverage::run_coverage(
         &root.join("tests/fixtures/coverage"),
@@ -413,7 +413,7 @@ fn ratio(n: usize, d: usize) -> f64 {
 }
 
 /// `gmeow-dev wikidata-coverage [--json --threshold]`.
-pub fn wikidata_coverage(json_mode: bool, threshold: f64) -> i32 {
+pub(crate) fn wikidata_coverage(json_mode: bool, threshold: f64) -> i32 {
     let root = project_root();
     match gmeow_validate::mapping_eval::wikidata_coverage(
         &root,
@@ -433,7 +433,7 @@ pub fn wikidata_coverage(json_mode: bool, threshold: f64) -> i32 {
 }
 
 /// `gmeow-dev dc-coverage [--json --threshold]`.
-pub fn dc_coverage(json_mode: bool, threshold: f64) -> i32 {
+pub(crate) fn dc_coverage(json_mode: bool, threshold: f64) -> i32 {
     let root = project_root();
     match gmeow_validate::mapping_eval::dc_coverage(&root.join("generated/mappings"), threshold) {
         Ok(report) => {
@@ -449,7 +449,7 @@ pub fn dc_coverage(json_mode: bool, threshold: f64) -> i32 {
 }
 
 /// `gmeow-dev wikidata [--existence --fixtures]` — validate the Wikidata entity ids in use.
-pub fn wikidata(existence: bool, fixtures: bool) -> i32 {
+pub(crate) fn wikidata(existence: bool, fixtures: bool) -> i32 {
     let root = project_root();
     if fixtures {
         let mut paths: Vec<PathBuf> = Vec::new();
@@ -597,7 +597,7 @@ fn seam_registry_drift_over_rendered_site(
 }
 
 /// `gmeow-dev doc-lint` — lint the rust-rendered ontology-docs site.
-pub fn doc_lint() -> i32 {
+pub(crate) fn doc_lint() -> i32 {
     let root = project_root();
     // The model and the English site come from the content-addressed
     // shared `.cache/gmeow-sync/actions/` store, NOT a fresh ~12 s
@@ -661,7 +661,7 @@ pub fn doc_lint() -> i32 {
 // ── lint-alignment ──────────────────────────────────────────────────────────
 
 /// `gmeow-dev lint-alignment [--network --strict]`.
-pub fn lint_alignment(network: bool, strict: bool) -> i32 {
+pub(crate) fn lint_alignment(network: bool, strict: bool) -> i32 {
     let root = project_root();
     let findings =
         match gmeow_pipeline::stages::correspondence_soundness::lint_correspondence_soundness(
@@ -699,7 +699,7 @@ pub fn lint_alignment(network: bool, strict: bool) -> i32 {
 // ── audit ───────────────────────────────────────────────────────────────────
 
 /// `gmeow-dev audit FILES… [--json --strict]` — claim gates over data files.
-pub fn audit(files: &[PathBuf], json_out: bool, strict: bool) -> i32 {
+pub(crate) fn audit(files: &[PathBuf], json_out: bool, strict: bool) -> i32 {
     let root = project_root();
     let report = match gmeow_pipeline::scoreboards::claim_audit(&root, files) {
         Ok(r) => r,
@@ -733,7 +733,11 @@ pub fn audit(files: &[PathBuf], json_out: bool, strict: bool) -> i32 {
 // ── acceptance ──────────────────────────────────────────────────────────────
 
 /// `gmeow-dev acceptance [SOURCE -o --min-recall]`.
-pub fn acceptance(source: Option<&Path>, out: Option<&Path>, min_recall: Option<f64>) -> i32 {
+pub(crate) fn acceptance(
+    source: Option<&Path>,
+    out: Option<&Path>,
+    min_recall: Option<f64>,
+) -> i32 {
     let root = project_root();
     let results = match gmeow_pipeline::scoreboards::run_acceptance_corpus(&root, source) {
         Ok(r) => r,
@@ -782,7 +786,7 @@ pub fn acceptance(source: Option<&Path>, out: Option<&Path>, min_recall: Option<
 
 /// `gmeow-dev extract --target T` — report the import/extract policy for an
 /// alignment target, refusing (exit 1) reference-only targets.
-pub fn extract(target: &str) -> i32 {
+pub(crate) fn extract(target: &str) -> i32 {
     let Some((name, license)) = crate::dev_targets::target(target) else {
         return fail(format!("unknown alignment target: {target}"));
     };
@@ -801,7 +805,7 @@ pub fn extract(target: &str) -> i32 {
 
 /// `gmeow-dev quality [--foops-url --strict]` — OOPS! (pitfalls) + optional
 /// FOOPS! (FAIR). Network, best-effort unless `--strict`.
-pub fn quality(foops_url: &str, strict: bool) -> i32 {
+pub(crate) fn quality(foops_url: &str, strict: bool) -> i32 {
     let root = project_root();
     let bytes = match snapshot_bytes(&root) {
         Ok(b) => b,

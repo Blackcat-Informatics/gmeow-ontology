@@ -297,7 +297,7 @@ fn assess<D: DatasetView<ReadError = std::convert::Infallible> + ?Sized>(
             provenance.projection_class = preservation.clone();
             let mut diagnostics = DiagLedger::new();
             diagnostics.attach(
-                diagnostic(AdmissionError::OutsideFragment(detail)).with_focus(&identity),
+                &diagnostic(AdmissionError::OutsideFragment(detail)).with_focus(&identity),
                 StageId("finite-attributed-modal".into()),
             );
             return Ok(ContextualAssessment {

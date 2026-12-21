@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# SYNTHETIC fixture. A version ended by an enactment, which only begins a version.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex: <https://blackcatinformatics.ca/gmeow/examples/norms/tests/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:jurisdiction a gmeow:Place .
+ex:provision a gmeow:Norm .
+ex:work a gmeow:Document .
+ex:selector a gmeow:Selector ; gmeow:selectorLocator "synthetic section, text" .
+ex:citation a gmeow:CitationAct ;
+    gmeow:citingEntity ex:version ; gmeow:citedEntity ex:work ;
+    gmeow:citationIntent gmeow:intentCitesAsDataSource ; gmeow:viaSelector ex:selector .
+
+ex:beginEvent a gmeow:LegalEffectEvent ;
+    gmeow:effectKind gmeow:effectEnactment ;
+    gmeow:eventTime "2000-01-01"^^xsd:date .
+ex:endEvent a gmeow:LegalEffectEvent ;
+    gmeow:effectKind gmeow:effectEnactment ;
+    gmeow:eventTime "2010-01-01"^^xsd:date .
+
+ex:version a gmeow:ProvisionVersion ;
+    gmeow:versionOf ex:provision ;
+    gmeow:versionJurisdiction ex:jurisdiction ;
+    gmeow:versionBeganBy ex:beginEvent ;
+    gmeow:versionEndedBy ex:endEvent ;
+    gmeow:versionSource ex:citation .

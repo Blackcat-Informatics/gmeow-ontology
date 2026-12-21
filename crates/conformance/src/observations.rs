@@ -76,6 +76,9 @@ pub type NumericOutcome = Result<AnswerSet, gmeow_errors::RecordedDiag>;
 struct NumericInput {
     #[serde(default)]
     facts: Vec<NumericFact>,
+    /// Further facts as Turtle, loaded into the same world as `facts`.
+    #[serde(default)]
+    facts_ttl: Option<String>,
     program: String,
 }
 
@@ -106,6 +109,22 @@ pub fn numeric_oracle(bytes: &[u8]) -> gmeow_errors::Result<NumericOutcome> {
             purrdf::TermValue::typed_literal(fact.lex, fact.datatype),
         )?;
     }
+    if let Some(turtle) = &input.facts_ttl {
+        let dataset = purrdf::parse_dataset(
+            turtle.as_bytes(),
+            purrdf::NativeRdfFormat::Turtle.media_type(),
+            None,
+        )
+        .map_err(gmeow_errors::Diag::from)?;
+        for quad in dataset.quads() {
+            store.insert_quad_terms(
+                WORLD,
+                dataset.term_value(quad.s),
+                dataset.term_value(quad.p),
+                dataset.term_value(quad.o),
+            )?;
+        }
+    }
     let foreign = WorldFactSnapshot::from_world(&store, WORLD, PROCEDURAL_PROLOG_PROFILE)?;
     Ok(gmeow_logic::dispatch::dispatch_query(
         &foreign,
@@ -116,7 +135,7 @@ pub fn numeric_oracle(bytes: &[u8]) -> gmeow_errors::Result<NumericOutcome> {
     )
     .map_err(|error| {
         gmeow_errors::DiagLedger::new()
-            .record(error, gmeow_errors::StageId::new("native-numeric-oracle"))
+            .record(&error, gmeow_errors::StageId::new("native-numeric-oracle"))
     }))
 }
 

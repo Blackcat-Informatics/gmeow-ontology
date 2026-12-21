@@ -1,0 +1,18 @@
+{
+  "op": "bilinear_sqdist_elation",
+  "mode": "value",
+  "facts_ttl": "@prefix m: <https://blackcatinformatics.ca/math/> .\n@prefix ex: <https://example.org/moded/> .\nex:g a m:GramMatrix ; m:hasEntry ex:g00 , ex:g11 .\nex:g00 m:atRow 0 ; m:atColumn 0 ; m:entryValue ex:two .\nex:g11 m:atRow 1 ; m:atColumn 1 ; m:entryValue ex:one .\nex:two m:numerator 2 ; m:denominator 1 .\nex:one m:numerator 1 ; m:denominator 1 .\nex:state m:hasComponent ex:s0 , ex:s1 .\nex:s0 m:atIndex 0 ; m:componentValue ex:half .\nex:s1 m:atIndex 1 ; m:componentValue ex:zero .\nex:half m:numerator 1 ; m:denominator 2 .\nex:zero m:numerator 0 ; m:denominator 1 .\nex:contentment m:hasComponent ex:c0 , ex:c1 .\nex:c0 m:atIndex 0 ; m:componentValue ex:fifth .\nex:c1 m:atIndex 1 ; m:componentValue ex:half .\nex:fifth m:numerator 1 ; m:denominator 5 .\nex:elation m:hasComponent ex:e0 , ex:e1 .\nex:e0 m:atIndex 0 ; m:componentValue ex:threeFifths .\nex:e1 m:atIndex 1 ; m:componentValue ex:threeFifths .\nex:threeFifths m:numerator 3 ; m:denominator 5 .\n",
+  "program": ":- prefix(ex, 'https://example.org/moded/').\n:- prefix(m, 'https://blackcatinformatics.ca/math/').\nex:res(ex:episode, D) :- D is bilinearSqDist(ex:g, ex:state, ex:elation).\n?- ex:res(ex:episode, D).\n",
+  "checks": [
+    {
+      "var": "D",
+      "value_kind": "rational",
+      "expected": "19/50"
+    }
+  ],
+  "provenance": {
+    "generator": "hand-derived exact-ℚ reference",
+    "derivation": "state (1/2, 0) minus elation (3/5, 3/5) is (-1/10, -3/5); with G = diag(2, 1) the form is 2*(1/10)^2 + 1*(3/5)^2 = 2/100 + 36/100 = 38/100. It is smaller than the contentment distance, so the metric-nearest prototype is elation.",
+    "note": "independently derived; never hand-edited to match the native engine"
+  }
+}

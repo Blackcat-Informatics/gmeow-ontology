@@ -74,11 +74,11 @@ fn json_glossary_and_auxiliary_refusals_preserve_causal_identity_and_replay() {
     use gmeow_errors::{Diag, DiagLedger, StageId};
     let mut ledger = DiagLedger::new();
     let premise = ledger.attach(
-        Diag::from(std::io::Error::other("source unavailable")).with_focus("urn:glossary:source"),
+        &Diag::from(std::io::Error::other("source unavailable")).with_focus("urn:glossary:source"),
         StageId::new("read"),
     );
     let refusal = ledger.record(
-        Diag::from(std::io::Error::other("observation refused"))
+        &Diag::from(std::io::Error::other("observation refused"))
             .with_focus("urn:glossary:observation")
             .with_antecedents([premise]),
         StageId::new("observe"),

@@ -167,7 +167,7 @@ impl DocFixtureRationale {
 }
 
 pub(super) struct FixtureBinding {
-    expected_outcome: Option<String>,
+    pub(super) expected_outcome: Option<String>,
     violation_code: Option<String>,
     rationales: Vec<DocFixtureRationale>,
 }

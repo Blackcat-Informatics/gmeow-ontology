@@ -11,10 +11,9 @@
 //! witnesses, runs `gmeow_logic::reason::reason_all`, and serializes the
 //! committed artifacts via the `gmeow_logic::reason::artifacts` builders. The single
 //! result also backs the bundle's `graph/reasoning` projection (dual carriage), so
-//! the closure shipped in `gmeow.gts` and the committed files agree by construction —
-//! there is no separate full-fold export leaf. Reasoning requires the exclusive
-//! [`ENGINE_RESOURCE`], so the scheduler serializes it against any stage competing
-//! for the reasoning engine (this is the sole resource-bearing build stage).
+//! the closure shipped in `gmeow.gts` and the committed files agree by construction.
+//! The stage reserves the reasoning engine and the carrier materialization buffer
+//! for the canonical EDB and closure.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::ops::Deref;
@@ -36,8 +35,8 @@ use purrdf::{RdfDataset, RdfDatasetBuilder, RdfLiteral, RdfTerm};
 
 use crate::bundle::PipelineHandle;
 use crate::node::{
-    CachePolicy, ENGINE_RESOURCE, Stage, StageInput, StageOutput, StageProduct, StageRunTiming,
-    measure_stage_phase,
+    CachePolicy, ENGINE_RESOURCE, SERIALIZATION_BUFFER_RESOURCE, Stage, StageInput, StageOutput,
+    StageProduct, StageRunTiming, measure_stage_phase,
 };
 
 /// COMMITTED logical path of the native told-vs-inferred closure (RDF 1.2). This is
@@ -109,14 +108,14 @@ fn reason_product_from_artifacts(
     );
     let pinned = bundle.graph_digest(
         GRAPH_REASONING,
-        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )?;
     bundle
         .pin_handle(
             GRAPH_REASONING,
             PipelineHandle::Reasoning(Arc::new(reasoned.result)),
             pinned,
-            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             gmeow_errors::Diag::of_kind(crate::error::StageFailed {
@@ -135,10 +134,8 @@ fn reason_product_from_artifacts(
 /// selected blank graph identities cannot cross relabelling without its issuer map.
 /// The caller supplies the exact theory-role domain authority; merely occupying
 /// a support or diagnostic graph does not select a domain law.
-/// The carrier is consumed and dropped after its final read, the authored-expression
-/// projection, which runs before the engine. A caller that passes its only owner
-/// therefore has the EDB freed before reasoning starts; a caller that passes a
-/// borrow keeps it.
+/// The carrier is consumed after expression projection and canonicalization. A
+/// caller that passes its only owner frees the EDB before reasoning starts.
 ///
 /// # Errors
 /// Rejects native input/domain admission, execution, evidence or projection failures.
@@ -153,9 +150,21 @@ pub fn reason_over_dataset(
             "pipeline theory roles require Default or named IRIs; a selected blank graph cannot cross canonical relabelling without its issuer mapping",
         ));
     }
+    // The `math:` expression-identity derivation over the SAME asserted EDB the closure is
+    // reasoned from. Lowered from `edb`, not `canon` and not the closure: the derivation is a
+    // claim about the structure an author WROTE, and
+    // `gmeow_logic::math_expression::alpha_equivalence_edges` is the one place that rule
+    // lives (it is also what the reason-verify / `validate --deep` gates splice into their
+    // in-process reasoned graph). It runs first, while the canonical copy does not yet exist,
+    // so its string index never coexists with the canonical dataset.
+    let alpha_edges = measure_stage_phase("stage-reason", "project-expression-identities", || {
+        gmeow_logic::math_expression::alpha_equivalence_edges(&edb)
+    });
     // Issue canonical labels directly over the native RDF 1.2 carrier. The
     // shared issuer determines Skolem identity without a text document and a
     // second parse/freeze; every statement-layer row remains in its own table.
+    // The canonical copy is built from `edb`, so the asserted dataset stays resident
+    // until that copy exists; it is released immediately after.
     let input_quads = edb.quad_count();
     let input_terms = edb.term_count();
     let canon = measure_stage_phase("stage-reason", "canonicalize-edb", || {
@@ -171,17 +180,6 @@ pub fn reason_over_dataset(
         output_terms = canon.term_count(),
         "canonical reasoning input size",
     );
-    // The `math:` expression-identity derivation over the SAME asserted EDB the closure is
-    // reasoned from. Lowered from `edb`, not `canon` and not the closure: the derivation is a
-    // claim about the structure an author WROTE, and
-    // `gmeow_logic::math_expression::alpha_equivalence_edges` is the one place that rule
-    // lives (it is also what the reason-verify / `validate --deep` gates splice into their
-    // in-process reasoned graph). It is a function of the asserted dataset alone and is the
-    // dataset's last reader, so it runs here and the dataset is released before the engine
-    // starts rather than held through the whole reasoning pass.
-    let alpha_edges = measure_stage_phase("stage-reason", "project-expression-identities", || {
-        gmeow_logic::math_expression::alpha_equivalence_edges(&edb)
-    });
     drop(edb);
     let input = measure_stage_phase("stage-reason", "prepare-reasoning-input", || {
         prepare_reasoning_input(canon.as_ref())
@@ -194,7 +192,7 @@ pub fn reason_over_dataset(
         "stage-reason",
         Some("prepare-reasoning-input"),
     ));
-    reason_prepared_input(alpha_edges, input, domains)
+    reason_prepared_input(&alpha_edges, input, domains)
 }
 
 fn stage_failure(message: impl Into<String>) -> gmeow_errors::Diag {
@@ -209,7 +207,7 @@ fn stage_failure(message: impl Into<String>) -> gmeow_errors::Diag {
 /// `alpha_edges` are the expression-identity edges of the asserted dataset the input
 /// was prepared from ([`gmeow_logic::math_expression::alpha_equivalence_edges`]).
 fn reason_prepared_input(
-    alpha_edges: Vec<(String, String)>,
+    alpha_edges: &[(String, String)],
     input: PreparedReasoningInput,
     domains: &SelectedDomains,
 ) -> Result<ReasonArtifacts, gmeow_errors::Diag> {
@@ -232,7 +230,7 @@ fn reason_prepared_input(
         Some("reason-all"),
     ));
     measure_stage_phase("stage-reason", "project-reason-artifacts", || {
-        project_reason_artifacts(result, &alpha_edges)
+        project_reason_artifacts(result, alpha_edges)
     })
 }
 
@@ -356,7 +354,7 @@ pub(crate) fn canonicalize_edb(
 ) -> Result<Arc<RdfDataset>, gmeow_errors::Diag> {
     purrdf::canonical_relabel(
         edb,
-        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map(Arc::new)
     .map_err(|e| {
@@ -692,9 +690,9 @@ pub struct ReasonStage {
 impl ReasonStage {
     /// Construct the stage. It reasons over the object-level EDB assembled from the
     /// compile-logic / source-load / statements producers; the slice DAG's `stage-reason`
-    /// `dataflowConsumes` mirrors this set. It requires the exclusive
-    /// [`ENGINE_RESOURCE`] (the sole resource-bearing build stage), so the scheduler
-    /// serializes it against any stage competing for the reasoning engine.
+    /// `dataflowConsumes` mirrors this set. The stage reserves [`ENGINE_RESOURCE`]
+    /// for native reasoning and [`SERIALIZATION_BUFFER_RESOURCE`] for carrier-scale
+    /// materialization.
     ///
     /// There is no `stage-math-producers` edge: every graph that stage attaches is a
     /// COMPUTED producer graph the presenter folds into the bundle, and none of them is
@@ -716,7 +714,10 @@ impl ReasonStage {
                 "stage-source-load".to_string(),
                 "stage-statements".to_string(),
             ],
-            resources: vec![ENGINE_RESOURCE.to_string()],
+            resources: vec![
+                ENGINE_RESOURCE.to_string(),
+                SERIALIZATION_BUFFER_RESOURCE.to_string(),
+            ],
             entities: vec![(
                 "stage-compile-logic".to_string(),
                 crate::stages::compile_logic::object_level_entity_list(),
@@ -895,10 +896,7 @@ impl Stage for ReasonStage {
                 let pinned = measure_stage_phase(self.id(), "pin-reason-graph-digest", || {
                     bundle.graph_digest(
                         GRAPH_REASONING,
-                        &mut purrdf::CanonicalizationControl::new(
-                            purrdf::CANON_CORPUS_POLICY,
-                            None,
-                        ),
+                        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
                     )
                 })?;
                 measure_stage_phase(self.id(), "pin-reason-handle", || {
@@ -906,10 +904,7 @@ impl Stage for ReasonStage {
                         GRAPH_REASONING,
                         PipelineHandle::Reasoning(Arc::new(reasoned.result)),
                         pinned,
-                        &mut purrdf::CanonicalizationControl::new(
-                            purrdf::CANON_CORPUS_POLICY,
-                            None,
-                        ),
+                        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
                     )
                 })
                 .map_err(|e| {

@@ -287,3 +287,107 @@ msgstr "Contrainte de présence en monde clos : un gmeow:SeqPath doit porter exa
 msgctxt "https://blackcatinformatics.ca/gmeow/SeqPathStepsRequiredConstraint|https://blackcatinformatics.ca/logic/message"
 msgid "SeqPath must have exactly one gmeow:pathSteps value for the head of its ordered members"
 msgstr "SeqPath doit avoir exactement une valeur gmeow:pathSteps pour la tête de ses membres ordonnés"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CatalogSource|rdfs:label"
+msgid "catalog source pin"
+msgstr "point d’ancrage de source de catalogue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CatalogSource|skos:definition"
+msgid "The pinned upstream release a catalog family reads as authority: one revision of a published ontology release, with the modules it ships and the separate rule file it carries. It is also a gmeow:CreativeWork, so a gmeow:CitationAct can cite it, its revision is a gmeow:versionFingerprint, its licence is dcterms:license and its credit line is gmeow:attributionText. It is NOT the gmeow:CatalogFamily (that classifies target IRIs) and NOT a snapshot of a fetch (it records no retrieval): admission recomputes every bound digest from the vendored bytes."
+msgstr "La version amont figée qu’une famille de catalogues utilise comme référence : une révision d’une publication d’ontologie, avec les modules qu’elle fournit et le fichier de règle distinct qu’elle porte. C’est aussi une gmeow:CreativeWork : une gmeow:CitationAct peut la citer, sa révision est une gmeow:versionFingerprint, sa licence est dcterms:license et sa mention de crédit est gmeow:attributionText. Ce n’est PAS la gmeow:CatalogFamily (qui classe les IRI cibles) ni un instantané de récupération (aucune récupération n’y est consignée) : l’admission recalcule chaque empreinte liée à partir des octets embarqués."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CatalogSourceModule|rdfs:label"
+msgid "catalog source module"
+msgstr "module de source de catalogue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CatalogSourceModule|skos:definition"
+msgid "One module of a pinned upstream release: the ontology it declares, the ontologies it imports, the SHA-256 identity of its vendored file and the number of named constructs it declares. It is also a gmeow:CreativeWork carrying gmeow:contentDigest and gmeow:sourceLocation. A module whose recomputed digest, ontology header or construct count differs from this record is a wrong module identity and fails admission."
+msgstr "Un module d’une publication amont figée : l’ontologie qu’il déclare, les ontologies qu’il importe, l’identité SHA-256 de son fichier embarqué et le nombre de constructions nommées qu’il déclare. C’est aussi une gmeow:CreativeWork portant gmeow:contentDigest et gmeow:sourceLocation. Un module dont l’empreinte recalculée, l’en-tête d’ontologie ou le nombre de constructions diffère de cet enregistrement a une identité de module erronée et échoue à l’admission."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogSource|rdfs:label"
+msgid "catalog source"
+msgstr "source de catalogue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogSource|skos:definition"
+msgid "Binds a gmeow:CatalogFamily to the gmeow:CatalogSource pin its target IRIs are admitted against. At most one per family; a family with a pin must name exactly one gmeow:catalogOwner, so every target has one unambiguous owner."
+msgstr "Associe une gmeow:CatalogFamily à la gmeow:CatalogSource figée sur laquelle ses IRI cibles sont admises. Au plus une par famille ; une famille dotée d’une source figée doit nommer exactement un gmeow:catalogOwner, de sorte que chaque cible ait un propriétaire sans ambiguïté."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceModule|rdfs:label"
+msgid "source module"
+msgstr "module de source"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceModule|skos:definition"
+msgid "Relates a gmeow:CatalogSource to one of the gmeow:CatalogSourceModule records of its release. Every module of the release is listed; a module absent here is unregistered and none of its constructs is admitted."
+msgstr "Relie une gmeow:CatalogSource à l’un des enregistrements gmeow:CatalogSourceModule de sa publication. Tous les modules de la publication sont listés ; un module absent ici n’est pas enregistré et aucune de ses constructions n’est admise."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceRule|rdfs:label"
+msgid "source rule"
+msgstr "règle de source"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceRule|skos:definition"
+msgid "Relates a gmeow:CatalogSource to the separate rule file its release ships beside its modules. The rule is a gmeow:CreativeWork bound by gmeow:contentDigest and gmeow:sourceLocation; it is not a module and declares no named construct."
+msgstr "Relie une gmeow:CatalogSource au fichier de règle distinct que sa publication fournit à côté de ses modules. La règle est une gmeow:CreativeWork liée par gmeow:contentDigest et gmeow:sourceLocation ; ce n’est pas un module et elle ne déclare aucune construction nommée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/moduleOntology|rdfs:label"
+msgid "module ontology"
+msgstr "ontologie du module"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/moduleOntology|skos:definition"
+msgid "The IRI of the ontology a gmeow:CatalogSourceModule declares in its own header. Exactly one per module and unique across the release: a module whose header names another IRI, repeats it or omits it is a wrong module identity."
+msgstr "L’IRI de l’ontologie qu’un gmeow:CatalogSourceModule déclare dans son propre en-tête. Exactement une par module et unique dans la publication : un module dont l’en-tête nomme une autre IRI, la répète ou l’omet a une identité de module erronée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/moduleImports|rdfs:label"
+msgid "module imports"
+msgstr "importations du module"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/moduleImports|skos:definition"
+msgid "The IRI of an ontology a gmeow:CatalogSourceModule imports through owl:imports in its own header. Together the values across a release are its import graph, which admission compares with the imports the vendored header declares."
+msgstr "L’IRI d’une ontologie qu’un gmeow:CatalogSourceModule importe par owl:imports dans son propre en-tête. L’ensemble des valeurs d’une publication forme son graphe d’importation, que l’admission compare aux importations déclarées par l’en-tête embarqué."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/moduleNamedCount|rdfs:label"
+msgid "module named-construct count"
+msgstr "nombre de constructions nommées du module"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/moduleNamedCount|skos:definition"
+msgid "The number of distinct named classes and properties a gmeow:CatalogSourceModule declares. Exactly one per module. It is the per-module baseline: the totals across a release may be unchanged by one removal and one duplication, the per-module counts and the uniqueness of every IRI are not."
+msgstr "Le nombre de classes et de propriétés nommées distinctes qu’un gmeow:CatalogSourceModule déclare. Exactement un par module. C’est la référence par module : le total d’une publication peut rester inchangé après une suppression et une duplication, pas les comptes par module ni l’unicité de chaque IRI."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceInventory|rdfs:label"
+msgid "source inventory path"
+msgstr "chemin de l’inventaire de source"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceInventory|skos:definition"
+msgid "The repository-relative path of the construct inventory derived from the vendored modules of a gmeow:CatalogSource. Exactly one per pin. Admission reads it, and holds its recorded revision, module identities, rule digest, named constructs and per-module counts to the pin."
+msgstr "Le chemin relatif au dépôt de l’inventaire des constructions dérivé des modules embarqués d’une gmeow:CatalogSource. Exactement un par source figée. L’admission le lit et confronte sa révision, ses identités de module, l’empreinte de la règle, ses constructions nommées et ses comptes par module à la source figée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogFamily-loze|rdfs:label"
+msgid "catalog family — LOZE"
+msgstr "famille de catalogue — LOZE"
+
+msgctxt "https://github.com/Semantic-partners/loze/tree/8c4910104c778be55eed565c290eed85baf1f089|rdfs:label"
+msgid "LOZE ontology release at the pinned revision"
+msgstr "publication LOZE à la révision figée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogSourceModule-loze-foundation|rdfs:label"
+msgid "LOZE module — foundation"
+msgstr "module LOZE — foundation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogSourceModule-loze-materials-and-composition|rdfs:label"
+msgid "LOZE module — materials-and-composition"
+msgstr "module LOZE — materials-and-composition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogSourceModule-loze-temporal-relations|rdfs:label"
+msgid "LOZE module — temporal-relations"
+msgstr "module LOZE — temporal-relations"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogSourceModule-loze-artefacts-information-and-instructions|rdfs:label"
+msgid "LOZE module — artefacts-information-and-instructions"
+msgstr "module LOZE — artefacts-information-and-instructions"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogSourceModule-loze-suggested-social-extension|rdfs:label"
+msgid "LOZE module — suggested-social-extension"
+msgstr "module LOZE — suggested-social-extension"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogSourceRule-loze-concretization|rdfs:label"
+msgid "LOZE concretization rule"
+msgstr "règle de concrétisation LOZE"

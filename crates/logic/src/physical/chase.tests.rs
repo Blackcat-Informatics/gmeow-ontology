@@ -2,8 +2,40 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 use super::*;
+use crate::physical::seminaive::UnsupportedKind;
 use crate::provenance::LOGIC_NAMESPACE;
 use purrdf::TermValue;
+
+/// Certify `rules`, then run the chase iff the program is certified terminating or a step
+/// budget bounds it; an uncertified, unbudgeted program is `Unsupported`.
+fn route_chase(
+    world: &str,
+    edb_facts: &[Fact],
+    rules: &[ExistentialRule],
+    max_steps: Option<u64>,
+) -> gmeow_errors::Result<(ChaseAdmission, ChaseOutcome)> {
+    let admission = ChaseAdmission::certify(rules);
+    let outcome = if admission.admits_native() || max_steps.is_some() {
+        chase_world(world, edb_facts, rules, max_steps)?
+    } else {
+        NativeOutcome::Unsupported(UnsupportedKind::NonTerminatingExistential)
+    };
+    Ok((admission, outcome))
+}
+
+/// Certify the binary `rules` together with the property rules of the same program.
+fn certify_with_properties(
+    rules: &[ExistentialRule],
+    properties: &[crate::physical::PreparedPropertyRule],
+    semantics: crate::native_semantics::SemanticVocabulary,
+) -> ChaseAdmission {
+    let analysis: Vec<_> = rules
+        .iter()
+        .map(StatementRule::from_binary)
+        .chain(properties.iter().map(StatementRule::from_property))
+        .collect();
+    ChaseAdmission::certify_statements(&analysis, semantics, Ladder::Complete)
+}
 
 const W: &str = "https://blackcatinformatics.ca/gmeow/world/default";
 const P: &str = "http://ex/p";
@@ -346,7 +378,7 @@ fn conjunctive_blocker_stops_at_a_witness_and_unfinished_search_never_invents() 
     assert_eq!(result.rows.len(), edb.len());
     assert_eq!(result.consumed_steps, 0);
     assert_eq!(
-        registry.len(),
+        registry.witnesses().count(),
         0,
         "an existing full blocker must prevent invention"
     );
@@ -357,7 +389,7 @@ fn conjunctive_blocker_stops_at_a_witness_and_unfinished_search_never_invents() 
     assert_eq!(result.rows.len(), edb.len());
     assert_eq!(result.consumed_steps, 0);
     assert_eq!(
-        registry.len(),
+        registry.witnesses().count(),
         0,
         "unfinished blocking cannot authorize invention"
     );
@@ -443,35 +475,6 @@ fn chase_at_least_two_requires_two_distinct_witnesses() {
         targets.len() >= 2,
         "≥2 distinct witnesses, got {}",
         targets.len()
-    );
-}
-
-#[test]
-fn chase_materialize_echoes_later_worlds_asserted_facts_after_budget_exhaustion() {
-    // A step budget governs DERIVED steps, not input. When it is spent in an earlier
-    // world, later worlds' ASSERTED (EDB) facts must still be echoed — never dropped
-    // with the derivations.
-    let w1 = "http://ex/world/1";
-    let w2 = "http://ex/world/2";
-    let store = crate::store::WorldStore::new().unwrap();
-    // Two obligations in world 1 exhaust a 1-step budget before world 2 is reached.
-    store.insert_quad(w1, "http://ex/a1", TYPE, C);
-    store.insert_quad(w1, "http://ex/a2", TYPE, C);
-    store.insert_quad(w2, "http://ex/b", TYPE, C);
-    let (_admission, outcome) =
-        chase_materialize(&store, &[some_values_from_rule()], Some(1)).unwrap();
-    let b = decided(outcome);
-    assert_eq!(
-        b.status,
-        BudgetStatus::Exhausted,
-        "the 1-step budget must exhaust before world 2"
-    );
-    assert!(
-        b.rows.iter().any(|r| r.graph == w2
-            && r.predicate == TYPE
-            && term_display(&r.subject) == "<http://ex/b>"),
-        "world 2's asserted EDB must survive world 1's budget exhaustion; rows: {:#?}",
-        b.rows
     );
 }
 
@@ -1153,36 +1156,6 @@ fn certifier_refuses_non_terminating_programs() {
 }
 
 #[test]
-fn certify_lattice_ranks_are_strictly_ordered() {
-    // The explicit escalation order (never a derived `Ord`): the ranks strictly
-    // increase Uncertified < WA < JA < SWA < MSA.
-    let ev = |s: &str| s.to_owned();
-    let ranks = [
-        ChaseAdmission::Uncertified {
-            violations: vec![],
-            bounds: vec![],
-        }
-        .rank(),
-        ChaseAdmission::WeaklyAcyclic { evidence: ev("wa") }.rank(),
-        ChaseAdmission::JointlyAcyclic { evidence: ev("ja") }.rank(),
-        ChaseAdmission::SuperWeaklyAcyclic {
-            evidence: ev("swa"),
-        }
-        .rank(),
-        ChaseAdmission::ModelSummarizingAcyclic {
-            evidence: ev("msa"),
-        }
-        .rank(),
-    ];
-    for w in ranks.windows(2) {
-        assert!(
-            w[0] < w[1],
-            "certificate ranks must strictly increase: {ranks:?}"
-        );
-    }
-}
-
-#[test]
 fn certify_non_existential_program_is_trivially_weakly_acyclic() {
     // A plain Datalog rule (no ∃ head var) has no special edges → certified.
     let datalog = ExistentialRule {
@@ -1202,144 +1175,7 @@ fn certify_non_existential_program_is_trivially_weakly_acyclic() {
     ));
 }
 
-#[test]
-fn certify_lattice_combine_takes_the_weaker() {
-    // The whole program is admitted only if every part is: combine → the weaker.
-    let good = ChaseAdmission::certify(&[some_values_from_rule()]);
-    let bad = ChaseAdmission::certify(&[restriction_rule("http://ex/r", D, P, D)]);
-    assert!(!good.clone().combine(bad.clone()).admits_native());
-    assert!(!bad.combine(good).admits_native());
-}
-
-#[test]
-fn certify_lattice_combine_merges_uncertified_violations() {
-    // Two uncertified parts meet to Uncertified keeping EVERY violation — merged,
-    // sorted, deduped — so no termination-failure diagnostic is dropped by the meet.
-    let a = ChaseAdmission::Uncertified {
-        violations: vec!["edge y -> z in cycle".to_owned(), "shared".to_owned()],
-        bounds: vec![],
-    };
-    let b = ChaseAdmission::Uncertified {
-        violations: vec!["edge p -> q in cycle".to_owned(), "shared".to_owned()],
-        bounds: vec![],
-    };
-    match a.combine(b) {
-        ChaseAdmission::Uncertified { violations, .. } => assert_eq!(
-            violations,
-            vec![
-                "edge p -> q in cycle".to_owned(),
-                "edge y -> z in cycle".to_owned(),
-                "shared".to_owned(),
-            ],
-            "combine keeps every violation, sorted and deduped (no lost diagnostic)"
-        ),
-        other => panic!("two uncertified parts combine to Uncertified, got {other:?}"),
-    }
-}
-
-#[test]
-fn certify_lattice_combine_is_the_strength_poset_meet() {
-    // combine is the certificate-STRENGTH lattice meet (glb) over the poset
-    // WA ⊏ {JA ∥ SWA} ⊏ MSA — NOT a linearization by escalation rank. The incomparable
-    // siblings JA and SWA meet to their glb, WeaklyAcyclic.
-    let ev = |s: &str| s.to_owned();
-    let wa = || ChaseAdmission::WeaklyAcyclic { evidence: ev("wa") };
-    let ja = || ChaseAdmission::JointlyAcyclic { evidence: ev("ja") };
-    let swa = || ChaseAdmission::SuperWeaklyAcyclic {
-        evidence: ev("swa"),
-    };
-    let msa = || ChaseAdmission::ModelSummarizingAcyclic {
-        evidence: ev("msa"),
-    };
-
-    for cert in [wa(), ja(), swa(), msa()] {
-        assert!(
-            cert.admits_native(),
-            "every certified class admits: {cert:?}"
-        );
-    }
-
-    // Comparable pairs meet to the lower (more conservative) class, commutatively.
-    let comparable = [
-        (wa(), ja(), wa()),
-        (wa(), swa(), wa()),
-        (wa(), msa(), wa()),
-        (ja(), msa(), ja()),
-        (swa(), msa(), swa()),
-    ];
-    for (a, b, glb) in comparable {
-        assert_eq!(a.clone().combine(b.clone()), glb, "meet({a:?}, {b:?})");
-        assert_eq!(b.combine(a), glb, "meet is commutative");
-    }
-
-    // The INCOMPARABLE siblings JA ∥ SWA meet to their glb, WeaklyAcyclic — never to
-    // JA (the escalation-cheaper sibling), which a rank linearization would give.
-    match ja().combine(swa()) {
-        ChaseAdmission::WeaklyAcyclic { evidence } => assert!(
-            evidence.contains("incomparable") && evidence.contains("greatest lower bound"),
-            "JA ∧ SWA glb evidence must record the incomparable meet: {evidence}"
-        ),
-        other => panic!("JA ∧ SWA must meet to WeaklyAcyclic (glb), got {other:?}"),
-    }
-    assert!(
-        matches!(swa().combine(ja()), ChaseAdmission::WeaklyAcyclic { .. }),
-        "the incomparable meet is commutative"
-    );
-    assert_ne!(
-        ja().combine(swa()),
-        ja(),
-        "combine must NOT linearize JA ∥ SWA to JointlyAcyclic"
-    );
-
-    // Any certified class meets Uncertified down to Uncertified.
-    let uncertified = ChaseAdmission::Uncertified {
-        violations: vec![ev("v")],
-        bounds: vec![],
-    };
-    for cert in [wa(), ja(), swa(), msa()] {
-        assert!(!cert.clone().combine(uncertified.clone()).admits_native());
-        assert!(!uncertified.clone().combine(cert).admits_native());
-    }
-}
-
 // ── route_chase: certify → chase / refuse / budget ───────────────────────────
-
-#[test]
-fn route_certified_program_runs_natively() {
-    let edb = vec![fact("http://ex/a", TYPE, C)];
-    let (admission, outcome) = route_chase(W, &edb, &[some_values_from_rule()], None).unwrap();
-    assert!(admission.admits_native());
-    let b = decided(outcome);
-    assert_eq!(b.status, BudgetStatus::Ok);
-    assert_eq!(count(&b.rows, P), 1);
-}
-
-#[test]
-fn route_uncertified_without_budget_refuses_to_the_oracle() {
-    // Cyclic D⊑∃p.D, no budget ⇒ a first-class declared gap, never
-    // a native loop.
-    let cyclic = restriction_rule("http://ex/rule/cyclic", D, P, D);
-    let edb = vec![fact("http://ex/a", TYPE, D)];
-    let (admission, outcome) = route_chase(W, &edb, &[cyclic], None).unwrap();
-    assert!(!admission.admits_native());
-    assert!(matches!(
-        outcome,
-        NativeOutcome::Unsupported(UnsupportedKind::NonTerminatingExistential)
-    ));
-}
-
-#[test]
-fn route_uncertified_with_budget_runs_partial() {
-    // Cyclic program WITH a budget ⇒ budgeted-partial native run (incomplete, never
-    // wrong), deterministically selected by budget config.
-    let cyclic = restriction_rule("http://ex/rule/cyclic", D, P, D);
-    let edb = vec![fact("http://ex/a", TYPE, D)];
-    let (admission, outcome) = route_chase(W, &edb, &[cyclic], Some(2)).unwrap();
-    assert!(!admission.admits_native());
-    let b = decided(outcome);
-    assert_eq!(b.status, BudgetStatus::Exhausted);
-    assert_eq!(b.consumed_steps, 2);
-}
 
 // ── H3: capability-gap counting, invented-individual explain, certificate Finding ──
 
@@ -1411,7 +1247,11 @@ fn explain_recovers_the_recipe_of_a_chase_invented_witness() {
         .and_then(|s| s.strip_suffix('>'))
         .expect("witness is an IRI display form");
 
-    assert_eq!(registry.len(), 1, "exactly one witness invented");
+    assert_eq!(
+        registry.witnesses().count(),
+        1,
+        "exactly one witness invented"
+    );
     let derivation = registry
         .explain(witness_iri)
         .expect("the invented witness must be explainable from the registry");
@@ -1832,34 +1672,6 @@ fn without_the_inverse_rule_the_pair_stays_uncertified() {
 }
 
 #[test]
-fn restricted_joint_acyclicity_meets_incomparable_classes_to_their_glb() {
-    let rja = || ChaseAdmission::RestrictedJointlyAcyclic {
-        evidence: "rja".to_owned(),
-    };
-    let swa = ChaseAdmission::SuperWeaklyAcyclic {
-        evidence: "swa".to_owned(),
-    };
-    let msa = ChaseAdmission::ModelSummarizingAcyclic {
-        evidence: "msa".to_owned(),
-    };
-    let ja = ChaseAdmission::JointlyAcyclic {
-        evidence: "ja".to_owned(),
-    };
-    assert!(matches!(
-        rja().combine(swa),
-        ChaseAdmission::WeaklyAcyclic { .. }
-    ));
-    assert!(matches!(
-        rja().combine(msa),
-        ChaseAdmission::JointlyAcyclic { .. }
-    ));
-    assert!(matches!(
-        rja().combine(ja),
-        ChaseAdmission::JointlyAcyclic { .. }
-    ));
-}
-
-#[test]
 fn a_guarded_rule_never_blocks_a_restricted_trigger() {
     // The inverse rule here carries an inequality guard. Evaluating it without the guard
     // could fabricate the back edge, so the closure leaves it out entirely and the edge it
@@ -2028,7 +1840,7 @@ fn vocabulary_data_constants_cannot_fabricate_a_restricted_inverse() {
         "data-valued marker spellings are distinct: {admission:?}"
     );
     assert!(
-        !ChaseAdmission::certify_with_properties(
+        !certify_with_properties(
             &rules,
             &[],
             crate::native_semantics::SemanticVocabulary::GroundedLogicV1,
@@ -2042,7 +1854,7 @@ fn grounded_operator_spellings_keep_a_valid_inverse_certificate() {
     let mut rules = inverse_pair(true);
     rules[1].body[0].predicate = "https://blackcatinformatics.ca/logic/instanceOf".into();
     rules[1].head[1].predicate = "https://blackcatinformatics.ca/logic/instanceOf".into();
-    let admission = ChaseAdmission::certify_with_properties(
+    let admission = certify_with_properties(
         &rules,
         &[],
         crate::native_semantics::SemanticVocabulary::GroundedLogicV1,

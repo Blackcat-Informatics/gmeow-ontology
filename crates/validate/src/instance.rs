@@ -185,7 +185,7 @@ fn schema_registry() -> gmeow_errors::Result<Registry> {
 #[track_caller]
 fn parse_error(operation: &str, source: impl Error + Send + Sync + 'static) -> Diag {
     let kind = crate::error::Parse::new(format!("{operation}: {source}"));
-    diagnostic_with_source(kind, source)
+    diagnostic_with_source(&kind, source)
 }
 
 /// Preserve evaluation failures as hard engine errors, never invalid verdicts.
@@ -194,11 +194,14 @@ fn engine_error(operation: &str, source: impl Error + Send + Sync + 'static) -> 
     let kind = crate::error::Engine {
         detail: format!("{operation}: {source}"),
     };
-    diagnostic_with_source(kind, source)
+    diagnostic_with_source(&kind, source)
 }
 
 #[track_caller]
-fn diagnostic_with_source(kind: impl DiagKind, source: impl Error + Send + Sync + 'static) -> Diag {
+fn diagnostic_with_source(
+    kind: &impl DiagKind,
+    source: impl Error + Send + Sync + 'static,
+) -> Diag {
     let mut diag = Diag::new(kind.code(), kind.grade(), kind.to_string());
     diag.inner_mut().source = Some(Box::new(source));
     diag

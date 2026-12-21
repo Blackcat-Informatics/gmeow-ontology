@@ -287,3 +287,107 @@ msgstr "闭世界必需性约束：gmeow:SeqPath 必须具有恰好一个 gmeow:
 msgctxt "https://blackcatinformatics.ca/gmeow/SeqPathStepsRequiredConstraint|https://blackcatinformatics.ca/logic/message"
 msgid "SeqPath must have exactly one gmeow:pathSteps value for the head of its ordered members"
 msgstr "SeqPath 必须具有恰好一个 gmeow:pathSteps 值，以指明其有序成员的头"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CatalogSource|rdfs:label"
+msgid "catalog source pin"
+msgstr "固定的目录来源"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CatalogSource|skos:definition"
+msgid "The pinned upstream release a catalog family reads as authority: one revision of a published ontology release, with the modules it ships and the separate rule file it carries. It is also a gmeow:CreativeWork, so a gmeow:CitationAct can cite it, its revision is a gmeow:versionFingerprint, its licence is dcterms:license and its credit line is gmeow:attributionText. It is NOT the gmeow:CatalogFamily (that classifies target IRIs) and NOT a snapshot of a fetch (it records no retrieval): admission recomputes every bound digest from the vendored bytes."
+msgstr "目录族以其作为权威依据的固定上游发布：某个本体发布的一个修订版，包含它提供的模块和随附的独立规则文件。它同时是 gmeow:CreativeWork，因此可被 gmeow:CitationAct 引用；其修订版是 gmeow:versionFingerprint，许可证是 dcterms:license，署名行是 gmeow:attributionText。它不是 gmeow:CatalogFamily（后者对目标 IRI 分类），也不是抓取快照（不记录抓取）：准入会根据随库字节重新计算每一个绑定的摘要。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CatalogSourceModule|rdfs:label"
+msgid "catalog source module"
+msgstr "目录来源模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CatalogSourceModule|skos:definition"
+msgid "One module of a pinned upstream release: the ontology it declares, the ontologies it imports, the SHA-256 identity of its vendored file and the number of named constructs it declares. It is also a gmeow:CreativeWork carrying gmeow:contentDigest and gmeow:sourceLocation. A module whose recomputed digest, ontology header or construct count differs from this record is a wrong module identity and fails admission."
+msgstr "固定上游发布的一个模块：它声明的本体、它导入的本体、其随库文件的 SHA-256 标识以及它声明的命名构造数量。它同时是携带 gmeow:contentDigest 与 gmeow:sourceLocation 的 gmeow:CreativeWork。重新计算的摘要、本体头部或构造数量与此记录不符的模块属于错误的模块标识，准入失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogSource|rdfs:label"
+msgid "catalog source"
+msgstr "目录来源"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogSource|skos:definition"
+msgid "Binds a gmeow:CatalogFamily to the gmeow:CatalogSource pin its target IRIs are admitted against. At most one per family; a family with a pin must name exactly one gmeow:catalogOwner, so every target has one unambiguous owner."
+msgstr "将 gmeow:CatalogFamily 与其目标 IRI 据以准入的 gmeow:CatalogSource 固定来源关联起来。每个族至多一个；带有固定来源的族必须恰好指定一个 gmeow:catalogOwner，使每个目标都有明确的唯一所有者。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceModule|rdfs:label"
+msgid "source module"
+msgstr "来源模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceModule|skos:definition"
+msgid "Relates a gmeow:CatalogSource to one of the gmeow:CatalogSourceModule records of its release. Every module of the release is listed; a module absent here is unregistered and none of its constructs is admitted."
+msgstr "将 gmeow:CatalogSource 与其发布中的某个 gmeow:CatalogSourceModule 记录关联。发布的所有模块都须列出；此处缺失的模块未注册，其任何构造均不被准入。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceRule|rdfs:label"
+msgid "source rule"
+msgstr "来源规则"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceRule|skos:definition"
+msgid "Relates a gmeow:CatalogSource to the separate rule file its release ships beside its modules. The rule is a gmeow:CreativeWork bound by gmeow:contentDigest and gmeow:sourceLocation; it is not a module and declares no named construct."
+msgstr "将 gmeow:CatalogSource 与其发布在模块之外附带的独立规则文件关联。该规则是由 gmeow:contentDigest 和 gmeow:sourceLocation 绑定的 gmeow:CreativeWork；它不是模块，也不声明任何命名构造。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/moduleOntology|rdfs:label"
+msgid "module ontology"
+msgstr "模块本体"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/moduleOntology|skos:definition"
+msgid "The IRI of the ontology a gmeow:CatalogSourceModule declares in its own header. Exactly one per module and unique across the release: a module whose header names another IRI, repeats it or omits it is a wrong module identity."
+msgstr "gmeow:CatalogSourceModule 在自身头部声明的本体 IRI。每个模块恰好一个，且在发布内唯一：头部指明其他 IRI、重复该 IRI 或缺失该 IRI 的模块属于错误的模块标识。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/moduleImports|rdfs:label"
+msgid "module imports"
+msgstr "模块导入"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/moduleImports|skos:definition"
+msgid "The IRI of an ontology a gmeow:CatalogSourceModule imports through owl:imports in its own header. Together the values across a release are its import graph, which admission compares with the imports the vendored header declares."
+msgstr "gmeow:CatalogSourceModule 在自身头部通过 owl:imports 导入的本体 IRI。一个发布内所有取值共同构成其导入图，准入会将其与随库头部声明的导入进行比较。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/moduleNamedCount|rdfs:label"
+msgid "module named-construct count"
+msgstr "模块命名构造数量"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/moduleNamedCount|skos:definition"
+msgid "The number of distinct named classes and properties a gmeow:CatalogSourceModule declares. Exactly one per module. It is the per-module baseline: the totals across a release may be unchanged by one removal and one duplication, the per-module counts and the uniqueness of every IRI are not."
+msgstr "gmeow:CatalogSourceModule 声明的不同命名类和属性的数量。每个模块恰好一个。这是按模块的基线：一次删除加一次重复可使发布总数保持不变，但各模块计数和每个 IRI 的唯一性会随之改变。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceInventory|rdfs:label"
+msgid "source inventory path"
+msgstr "来源清单路径"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceInventory|skos:definition"
+msgid "The repository-relative path of the construct inventory derived from the vendored modules of a gmeow:CatalogSource. Exactly one per pin. Admission reads it, and holds its recorded revision, module identities, rule digest, named constructs and per-module counts to the pin."
+msgstr "由 gmeow:CatalogSource 的随库模块派生的构造清单相对于仓库的路径。每个固定来源恰好一个。准入会读取它，并将其记录的修订版、模块标识、规则摘要、命名构造和各模块计数与固定来源进行比对。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogFamily-loze|rdfs:label"
+msgid "catalog family — LOZE"
+msgstr "目录族 — LOZE"
+
+msgctxt "https://github.com/Semantic-partners/loze/tree/8c4910104c778be55eed565c290eed85baf1f089|rdfs:label"
+msgid "LOZE ontology release at the pinned revision"
+msgstr "固定修订版的 LOZE 本体发布"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogSourceModule-loze-foundation|rdfs:label"
+msgid "LOZE module — foundation"
+msgstr "LOZE 模块 — foundation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogSourceModule-loze-materials-and-composition|rdfs:label"
+msgid "LOZE module — materials-and-composition"
+msgstr "LOZE 模块 — materials-and-composition"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogSourceModule-loze-temporal-relations|rdfs:label"
+msgid "LOZE module — temporal-relations"
+msgstr "LOZE 模块 — temporal-relations"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogSourceModule-loze-artefacts-information-and-instructions|rdfs:label"
+msgid "LOZE module — artefacts-information-and-instructions"
+msgstr "LOZE 模块 — artefacts-information-and-instructions"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogSourceModule-loze-suggested-social-extension|rdfs:label"
+msgid "LOZE module — suggested-social-extension"
+msgstr "LOZE 模块 — suggested-social-extension"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/catalogSourceRule-loze-concretization|rdfs:label"
+msgid "LOZE concretization rule"
+msgstr "LOZE 具体化规则"

@@ -86,7 +86,7 @@ fn fact_key_hash(predicate: &str, args: &[TermId]) -> u64 {
 /// Prefix for Skolem IRIs derived from blank-node identifiers.
 ///
 /// Matches the retired Python oracle: `{NAMESPACE}skolem/{sha1_hex(bnode_id_utf8)}`.
-pub(crate) const SKOLEM_PREFIX: &str = "https://blackcatinformatics.ca/gmeow/skolem/";
+pub(crate) const SKOLEM_PREFIX: &str = gmeow_logic_compile::ir::SKOLEM_NAMESPACE;
 
 /// Compute the SHA-1 hex digest of a UTF-8 string — matching the Python recipe
 /// `sha1(str(bnode).encode("utf-8")).hexdigest()`.

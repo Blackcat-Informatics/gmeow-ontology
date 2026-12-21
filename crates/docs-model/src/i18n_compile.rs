@@ -15,7 +15,7 @@ use gmeow_errors::{
     Diag, DiagLedger, FindingCategory, GateVerdict, Grade, Result, Severity, StageId, Standpoint,
 };
 use gmeow_validate::distinctiveness::{distinctiveness_violations, skeleton};
-use purrdf::slice::{ArtifactRole, SliceCatalog};
+use purrdf::slice::{ArtifactRole, SliceCatalog, SliceInventory};
 use purrdf_hash::sha1::Sha1;
 use purrdf_lex::json::{self, record::ToJson};
 use regex::Regex;
@@ -80,7 +80,7 @@ impl I18nLintReport {
         self.ledger.verdict() == GateVerdict::Collected
     }
 
-    fn record(&mut self, diag: Diag) {
+    fn record(&mut self, diag: &Diag) {
         self.ledger.attach(diag, StageId::new("docs.i18n-lint"));
     }
 
@@ -101,7 +101,7 @@ impl I18nLintReport {
                 Standpoint::Binding,
             )
         };
-        self.record(at_source(
+        self.record(&at_source(
             Diag::new(
                 CatalogInconsistent::register(),
                 Grade::new(severity, category, standpoint),
@@ -665,12 +665,14 @@ pub fn merge_markdown_text(source: &str, po_text: &str) -> Result<String> {
 fn authored_literal_rows(root: &Path) -> Result<Vec<RdfLiteralRow>> {
     let mut rows = Vec::new();
     for source in authored_turtle_files(root)? {
-        let bytes = fs::read(&source).map_err(|error| source_io_error(&source, "read", error))?;
-        let parsed =
-            parse_rdf_literals(&bytes, "turtle").map_err(|error| at_source(error, &source))?;
-        rows.extend(parsed);
+        rows.extend(read_literal_rows(&source)?);
     }
     Ok(rows)
+}
+
+fn read_literal_rows(source: &Path) -> Result<Vec<RdfLiteralRow>> {
+    let bytes = fs::read(source).map_err(|error| source_io_error(source, "read", error))?;
+    parse_rdf_literals(&bytes, "turtle").map_err(|error| at_source(error, source))
 }
 
 fn bcp47_to_internal_map_from_rows(rows: &[RdfLiteralRow]) -> BTreeMap<String, String> {
@@ -803,19 +805,56 @@ pub fn collect_po_paths(root: &Path) -> Result<Vec<PathBuf>> {
         .collect())
 }
 
-fn current_english_values_from_rows(
+fn current_english_values(
+    root: &Path,
     rows: &[RdfLiteralRow],
-) -> BTreeMap<(String, String), BTreeSet<String>> {
-    let mut values: BTreeMap<(String, String), BTreeSet<String>> = BTreeMap::new();
-    for row in rows {
-        if row.language.as_deref() == Some(ENGLISH_TAG) {
-            values
-                .entry((row.subject.clone(), row.predicate.clone()))
-                .or_default()
-                .insert(row.lexical.clone());
+) -> Result<BTreeMap<(String, String), BTreeSet<String>>> {
+    let mut values = BTreeMap::<_, BTreeSet<_>>::new();
+    let mut collect = |rows: &[RdfLiteralRow]| {
+        for row in rows {
+            if row.language.as_deref() == Some(ENGLISH_TAG) {
+                values
+                    .entry((row.subject.clone(), row.predicate.clone()))
+                    .or_default()
+                    .insert(row.lexical.clone());
+            }
+        }
+    };
+    collect(rows);
+    let vocabulary = gmeow_ns::gmeow_slice_vocab();
+    for slice in slice_directories(root)? {
+        let examples = slice.join("examples");
+        if optional_metadata(&examples)?.is_some() {
+            let mut paths = directory_entries(&examples)?;
+            paths.sort();
+            for source in paths
+                .iter()
+                .filter(|path| path.extension().is_some_and(|ext| ext == "ttl"))
+            {
+                collect(&read_literal_rows(source)?);
+            }
+        }
+        let mappings = slice.join("mappings");
+        let has_mappings = match mappings.symlink_metadata() {
+            Ok(metadata) => metadata.is_dir(),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => false,
+            Err(error) => return Err(source_io_error(&mappings, "read metadata", error)),
+        };
+        if has_mappings && optional_metadata(&slice.join("manifest.ttl"))?.is_some() {
+            let input = SliceInventory::from_slice_dir(&slice, &vocabulary)?;
+            for artifact in input
+                .artifacts()
+                .iter()
+                .filter(|artifact| artifact.role() == &ArtifactRole::Mapping)
+            {
+                let source = slice.join(artifact.logical_path());
+                let rows = parse_rdf_literals(artifact.content(), "turtle")
+                    .map_err(|error| at_source(error, &source))?;
+                collect(&rows);
+            }
         }
     }
-    values
+    Ok(values)
 }
 
 type FixtureSourceValues = BTreeMap<PathBuf, BTreeMap<String, BTreeSet<String>>>;
@@ -864,16 +903,22 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
     let authored = match authored_literal_rows(root) {
         Ok(rows) => rows,
         Err(error) => {
-            report.record(error);
+            report.record(&error);
             return report;
         }
     };
     let tag_map = bcp47_to_internal_map_from_rows(&authored);
-    let current = current_english_values_from_rows(&authored);
+    let current = match current_english_values(root, &authored) {
+        Ok(values) => values,
+        Err(error) => {
+            report.record(&error);
+            return report;
+        }
+    };
     let fixtures = match fixture_source_values(root) {
         Ok(values) => values,
         Err(error) => {
-            report.record(error);
+            report.record(&error);
             return report;
         }
     };
@@ -885,7 +930,7 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
     let paths = match collect_po_paths(root) {
         Ok(paths) => paths,
         Err(error) => {
-            report.record(error);
+            report.record(&error);
             return report;
         }
     };
@@ -898,7 +943,7 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
         let text = match fs::read_to_string(&path) {
             Ok(text) => text,
             Err(err) => {
-                report.record(source_io_error(&path, "read PO file", err));
+                report.record(&source_io_error(&path, "read PO file", err));
                 continue;
             }
         };
@@ -915,7 +960,7 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
                 continue;
             }
             Err(err) => {
-                report.record(at_source(
+                report.record(&at_source(
                     err.with_context(format!("{rel}: PO parse error")),
                     &path,
                 ));
@@ -935,7 +980,7 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
         let entries = match parse_po(&text, true) {
             Ok(entries) => entries,
             Err(err) => {
-                report.record(at_source(
+                report.record(&at_source(
                     err.with_context(format!("{rel}: PO parse error")),
                     &path,
                 ));
@@ -1248,6 +1293,22 @@ pub fn extract_catalog(
         fs::create_dir_all(&docs_output)?;
         let mut md_sources = Vec::new();
         collect_markdown_sources(root, &mut md_sources);
+        for record in catalog.records() {
+            md_sources.extend(
+                record
+                    .artifacts
+                    .iter()
+                    .filter(|a| a.media_type == "text/markdown")
+                    .map(|a| record.slice_dir.join(&a.logical_path)),
+            );
+        }
+        md_sources.extend(
+            crate::publications::project_sources(root)?
+                .into_iter()
+                .filter(|p| p.extension().is_some_and(|e| e == "md")),
+        );
+        md_sources.sort();
+        md_sources.dedup();
         for source in md_sources {
             let rel = source.strip_prefix(root).unwrap_or(&source);
             let text = fs::read_to_string(&source)?;
@@ -1301,18 +1362,6 @@ pub fn extract_catalog(
 }
 
 fn collect_markdown_sources(root: &Path, out: &mut Vec<PathBuf>) {
-    if let Ok(groups) = fs::read_dir(root.join("slices")) {
-        for group in groups.flatten() {
-            if let Ok(slices) = fs::read_dir(group.path()) {
-                for slice in slices.flatten() {
-                    let docs = slice.path().join("docs.md");
-                    if docs.is_file() {
-                        out.push(docs);
-                    }
-                }
-            }
-        }
-    }
     if let Ok(docs) = fs::read_dir(root.join("docs")) {
         for doc in docs.flatten() {
             let path = doc.path();
@@ -1492,7 +1541,7 @@ pub fn merge_terms(root: &Path, output: Option<&Path>, lang: Option<&str>) -> Re
     // [`authored_literal_rows`]).
     let authored = authored_literal_rows(root)?;
     let tag_map = bcp47_to_internal_map_from_rows(&authored);
-    let base_values = current_english_values_from_rows(&authored);
+    let base_values = current_english_values(root, &authored)?;
     let fixtures = fixture_source_values(root)?;
     let mut fixture_targets = BTreeMap::new();
     let mut added = 0usize;

@@ -501,7 +501,7 @@ impl<'a> ResolveState<'a> {
                 obj_term.as_ref(),
             )?
             .into_iter()
-            .map(|dq| (dq.subject.clone(), dq.object.clone()))
+            .map(|dq| (dq.subject.clone(), dq.object))
             .collect();
 
         for (dq_subj, dq_obj) in matched {

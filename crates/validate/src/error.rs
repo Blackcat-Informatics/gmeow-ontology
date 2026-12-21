@@ -32,6 +32,17 @@ define_diag_kind! {
     message = "{}", detail;
 }
 
+// Its only callers are the lint module, which is compiled for non-wasm targets alone.
+#[cfg(not(target_arch = "wasm32"))]
+impl Parse {
+    /// Keep the parse detail and typed cause in the validation diagnostic.
+    #[track_caller]
+    #[must_use]
+    pub(crate) fn diagnostic(detail: String) -> gmeow_errors::Diag {
+        gmeow_errors::Diag::of_kind(Self::new(detail))
+    }
+}
+
 define_diag_kind! {
     native_cause;
     /// A source document failed to parse through the native codecs: a Turtle /

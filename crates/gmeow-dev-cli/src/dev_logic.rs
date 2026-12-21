@@ -17,7 +17,7 @@ use std::path::Path;
 use clap::builder::{StringValueParser, TypedValueParser};
 use gmeow_logic::counterfactual;
 use gmeow_logic::dispatch::dispatch_query;
-use gmeow_logic::probabilistic::{self, SelectedModel};
+use gmeow_logic::probabilistic::{self, Probability, SelectedModel};
 use gmeow_logic::profile_gate;
 use gmeow_logic::query_ir::{Budget, parse_query_program};
 use gmeow_logic::seam::WorldFactSnapshot;
@@ -28,20 +28,21 @@ use gmeow_pipeline::stages::compile_logic::{
     OWL_EL_PATH, PROJECTION_REPORT_PATH, XCL_PATH,
 };
 
-use crate::dev_common::{fail, note, project_root, reporter_for, resolve_console, resolve_jobs};
 use crate::dev_sync::accept_pipeline_report;
-use crate::error;
+use gmeow_dev_support::dev_common::{
+    fail, note, project_root, reporter_for, resolve_console, resolve_jobs,
+};
+use gmeow_dev_support::error;
 
 /// One resolved answer binding, `var → canonical-value`, plus an optional weight.
 struct Answer {
     vars: Vec<(String, String)>,
-    probability: Option<f64>,
+    probability: Option<Probability>,
 }
 
 /// `gmeow-dev logic query WORLD QUERY_FILE …` — resolve a backward goal over a
 /// materialized world, routing through the native dispatcher.
-#[allow(clippy::too_many_arguments)]
-pub fn query(
+pub(crate) fn query(
     world: &Path,
     query_file: &Path,
     profile: &str,
@@ -114,19 +115,16 @@ fn resolve_query(
     if profile_gate::is_probabilistic_profile(profile) {
         let answer = probabilistic::evaluate(&store, &world, &program, profile, None)
             .map_err(error::logic)?;
+        let status = answer.status_str().to_owned();
         let answers = answer
             .bindings
-            .iter()
+            .into_iter()
             .map(|b| Answer {
-                vars: b.vars.clone().into_iter().collect(),
+                vars: b.vars.into_iter().collect(),
                 probability: Some(b.probability),
             })
             .collect();
-        return Ok((
-            answers,
-            answer.status_str().to_owned(),
-            answer.selected_model,
-        ));
+        return Ok((answers, status, answer.selected_model));
     }
 
     let budget = Budget {
@@ -171,7 +169,7 @@ fn query_json(
     status: &str,
     model: Option<&SelectedModel>,
 ) -> std::io::Result<String> {
-    use purrdf_lex::json::{self, Number, Object, Value};
+    use purrdf_lex::json::{self, Object, Value};
     let bindings = answers
         .iter()
         .map(|answer| {
@@ -179,10 +177,11 @@ fn query_json(
             for (name, value) in &answer.vars {
                 row.insert(name.clone(), value.as_str());
             }
-            // Preserve the existing response profile: only finite optional weights
-            // replace a binding named probability; nonfinite weights add no member.
-            if let Some(probability) = answer.probability.and_then(Number::from_f64) {
-                row.insert("probability", Value::Number(probability));
+            if let Some(probability) = &answer.probability {
+                let fraction = Object::new()
+                    .with("numerator", probability.value().numerator().to_string())
+                    .with("denominator", probability.value().denominator().to_string());
+                row.insert("probability", Value::Object(fraction));
             }
             Value::Object(row)
         })
@@ -228,7 +227,11 @@ fn render_query(
         for a in answers {
             let mut vars = a.vars.clone();
             vars.sort();
-            let rendered: Vec<String> = vars.iter().map(|(k, v)| format!("{k} = {v}")).collect();
+            let mut rendered: Vec<String> =
+                vars.iter().map(|(k, v)| format!("{k} = {v}")).collect();
+            if let Some(probability) = &a.probability {
+                rendered.push(format!("probability = {probability}"));
+            }
             if rendered.is_empty() {
                 println!("(true)");
             } else {
@@ -253,7 +256,7 @@ fn render_query(
 }
 
 /// The ten `logic compile --mode` back-ends, in the Python `_LOGIC_MODES` order.
-pub const LOGIC_MODES: &[&str] = &[
+pub(crate) const LOGIC_MODES: &[&str] = &[
     "owl-dl",
     "owl-el",
     "datalog",
@@ -267,7 +270,7 @@ pub const LOGIC_MODES: &[&str] = &[
 ];
 
 /// Validate a selected projection before admitting a corpus-producing command.
-pub fn parse_mode(mode: &str) -> gmeow_errors::Result<String> {
+pub(crate) fn parse_mode(mode: &str) -> gmeow_errors::Result<String> {
     if LOGIC_MODES.contains(&mode) {
         Ok(mode.to_owned())
     } else {
@@ -279,7 +282,7 @@ pub fn parse_mode(mode: &str) -> gmeow_errors::Result<String> {
 }
 
 /// Adapt the typed diagnostic to Clap's external parsing-error boundary.
-pub fn mode_parser() -> impl TypedValueParser<Value = String> {
+pub(crate) fn mode_parser() -> impl TypedValueParser<Value = String> {
     StringValueParser::new().try_map(|mode| {
         parse_mode(&mode).map_err(|diagnostic| {
             clap::Error::raw(clap::error::ErrorKind::InvalidValue, diagnostic.to_string())
@@ -289,7 +292,7 @@ pub fn mode_parser() -> impl TypedValueParser<Value = String> {
 
 /// `gmeow-dev logic compile [--check] [--mode M]` — emit or drift-check the
 /// generated logic artifacts.
-pub fn compile(check: bool, mode: Option<&str>) -> i32 {
+pub(crate) fn compile(check: bool, mode: Option<&str>) -> i32 {
     if let Some(mode) = mode
         && let Err(error) = parse_mode(mode)
     {
@@ -350,38 +353,25 @@ fn mode_path(mode: &str) -> &'static str {
 }
 
 /// Inspect the producer's portable native lowering without admitting it for proof.
-pub fn prepared_canon(path: &Path) -> i32 {
+pub(crate) fn prepared_canon(path: &Path) -> i32 {
     use std::io::Read as _;
 
-    use gmeow_gts_profile::archive::{MAX_PREPARED_CANON_BYTES, read_prepared_canon};
-    use gmeow_logic::reason::prepared_canon::PreparedCanonProof;
-    use purrdf::gts::reader::GtsReadLimits;
-    use purrdf_hash::hex::Digest32;
-
-    // Production bundles can exceed the generic encoded and aggregate limits.
-    // Bound their whole read separately from the smaller selected proof payload.
-    const LIMITS: GtsReadLimits = GtsReadLimits {
-        encoded_input_bytes: 512 * 1024 * 1024,
-        encoded_frame_bytes: 256 * 1024 * 1024,
-        decoded_frame_bytes: 1024 * 1024 * 1024,
-        decoded_blob_bytes: 1024 * 1024 * 1024,
-        total_decoded_bytes: 3 * 1024 * 1024 * 1024,
-        terms: 8_000_000,
-        rows: 32_000_000,
-        work: 4_000_000_000,
-        ..GtsReadLimits::DEFAULT
+    use gmeow_gts_profile::archive::{
+        MAX_PREPARED_CANON_BYTES, PREPARED_CANON_BUNDLE_LIMITS, read_prepared_canon,
     };
+    use gmeow_logic::reason::prepared_canon::PreparedCanonProof;
+    use purrdf_hash::hex::Digest32;
 
     let report = match (|| {
         let input = std::fs::File::open(path)
             .map_err(|error| fail(format!("open {}: {error}", path.display())))?;
         let mut bytes = Vec::new();
         input
-            .take(LIMITS.encoded_input_bytes as u64 + 1)
+            .take(PREPARED_CANON_BUNDLE_LIMITS.encoded_input_bytes as u64 + 1)
             .read_to_end(&mut bytes)
             .map_err(|error| fail(format!("read {}: {error}", path.display())))?;
         let bundle_digest = Digest32::new(*purrdf_hash::blake3::hash(&bytes).as_bytes());
-        let payload = read_prepared_canon(&bytes, LIMITS).map_err(fail)?;
+        let payload = read_prepared_canon(&bytes, PREPARED_CANON_BUNDLE_LIMITS).map_err(fail)?;
         drop(bytes);
         let prepared =
             PreparedCanonProof::decode(&payload, MAX_PREPARED_CANON_BYTES).map_err(fail)?;

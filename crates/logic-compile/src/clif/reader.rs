@@ -51,7 +51,7 @@ pub fn parse_clif_str(
     // ── RDF / predication channel (the round-trip authority) ────────────────────
     // Reconstruct the WHOLE program from the predications after the sentinel, by lifting
     // them through the canonical RDF frontend (reuse, not reinvention).
-    let (program, meta_diags) = parse_meta_block(&meta_src, source_iri.clone())?;
+    let (program, meta_diags) = parse_meta_block(&meta_src, source_iri)?;
     diagnostics.extend(meta_diags);
 
     // ── FOL channel (human-readable view) — VALIDATE ONLY ───────────────────────
@@ -66,7 +66,8 @@ pub fn parse_clif_str(
         return Err(Diag::of_kind(crate::error::Clif {
             detail:
                 "CLIF has idiomatic FOL sentences but no `;; @@gmeow-rdf-meta@@` carrier block; \
-             reconstruction from the FOL view alone is lossy and unsupported."
+             reconstruction from the FOL view alone is lossy and unsupported; read external CLIF \
+             with `read_external_clif`."
                     .to_owned(),
         }));
     }

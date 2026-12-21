@@ -8,9 +8,8 @@
 //! collects every failure (anchored to its cell IRI) rather than stopping at the
 //! first. The cached repository verdict, not a nextest case, owns the result.
 //!
-//! * Competency questions run over the merged ontology ([`crate::stores`]):
-//!   the asserted graph by default, or its RDFS closure when the question sets
-//!   `gmeow:cqReasoning gmeow:reasoningRdfs`.
+//! * Competency questions run over the selected asserted graph or its RDFS
+//!   or native closure, including every declared data source and import.
 //! * Structural assertions run a SPARQL ASK over the slice module alone, or the
 //!   module plus its `examples/`, per `gmeow:saScope`.
 //! * Example-conformance fixtures validate the bound example against the slice
@@ -26,10 +25,12 @@ use gmeow_errors::{Diag, Result, Severity};
 use gmeow_logic::math_expression::check_math_expression_findings;
 use gmeow_logic::reason::math_gate::dimension_gate_markers;
 use gmeow_logic_compile::result_shape::{ObservedBinding, ObservedTerm};
+use gmeow_select_rows::{SelectFoldError, fold_select_rows};
 use gmeow_validate::findings::{FailureClassIndex, finding_from_shacl};
 use gmeow_validate::lint::{LintConfig, structural_lint_dataset};
 use purrdf::shapes::engine::parse_shapes;
 use purrdf::shapes::shapes::Shapes;
+use purrdf::sparql::{NativeSparqlEngine, Query, QueryOptions};
 use purrdf::{DatasetView, GraphMatch, RdfDataset, RdfTerm, SparqlResult, TermValue};
 
 use crate::dsl::{
@@ -42,7 +43,7 @@ use crate::error::{
 };
 use crate::native_query::{self, render_term, union};
 use crate::paths;
-use crate::stores::{merged_store, native_closed_store, rdfs_closed_store};
+use crate::stores::{CompetencyStore, selected_store};
 
 /// A canonical (variable-name, term-N-Triples) binding set for one result row,
 /// sorted so row identity is independent of projection/iteration order.
@@ -50,22 +51,83 @@ type CanonRow = Vec<(String, String)>;
 
 // ── Per-file aggregators (the explicit producer entry points) ──────────────────
 
+/// One successful check with the verdict observed on the selected graph. The
+/// containing task receipt authenticates all source bytes and query selections.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub(crate) struct CompetencyResult {
+    pub(crate) question: String,
+    pub(crate) corpus: String,
+    pub(crate) lane: String,
+    pub(crate) verdict: String,
+    pub(crate) unsupported: Vec<String>,
+    pub(crate) gaps: Vec<String>,
+}
+
+impl CompetencyResult {
+    fn observed(cq: &CompetencyQuestion, store: &CompetencyStore) -> Self {
+        let lane = match cq.reasoning {
+            ReasoningProfile::None => "reasoningNone",
+            ReasoningProfile::Rdfs => "reasoningRdfs",
+            ReasoningProfile::Native => "reasoningLogic",
+        };
+        Self {
+            question: cq.iri.clone(),
+            corpus: cq
+                .external_corpus
+                .clone()
+                .unwrap_or_else(|| "repository".to_owned()),
+            lane: format!("{}{lane}", dsl::NS),
+            verdict: store.verdict.to_owned(),
+            unsupported: store.unsupported.clone(),
+            gaps: store.gaps.clone(),
+        }
+    }
+}
+
+/// Run every competency question in one slice's `tests/competency.ttl` against the
+/// checkout at `root` and return how many questions were run. The run writes nothing and
+/// records no verdict or receipt. Each question is evaluated in the lane it declares,
+/// over `root`'s repository graph plus the question's own data and import files (an
+/// external-corpus question uses only its own data and imports). Every
+/// failing question is aggregated into one error rather than counted.
+///
+/// # Errors
+///
+/// Returns an error when `root` is not a directory, is not the checkout already bound
+/// for this process, or does not contain `path`; when the spec does not load; or the
+/// aggregated diagnostic of each failing question.
+pub fn check_competency_file(root: &Path, path: &Path) -> Result<usize> {
+    let root = paths::bind_repo_root(root)?;
+    let spec = path.canonicalize().map_err(|error| {
+        gmeow_errors::Diag::of_kind(crate::error::CellAggregate {
+            detail: format!("canonicalize competency spec {}: {error}", path.display()),
+        })
+    })?;
+    if !spec.starts_with(root) {
+        return Err(gmeow_errors::Diag::of_kind(crate::error::CellAggregate {
+            detail: format!(
+                "competency spec {} is outside the bound checkout {}",
+                spec.display(),
+                root.display()
+            ),
+        }));
+    }
+    run_competency_file(&spec).map(|results| results.len())
+}
+
 /// Run every competency question in a `competency.ttl` spec file.
 ///
 /// # Errors
 ///
 /// Hard-fails with a diagnostic aggregating each failing cell's diagnostic.
-pub fn run_competency_file(path: &Path) -> Result<()> {
+pub(crate) fn run_competency_file(path: &Path) -> Result<Vec<CompetencyResult>> {
     let spec = dsl::load_spec(path)?;
     let slice_dir = paths::slice_dir(path);
-    // The asserted merged graph is the default lane and is always built once.
-    // The RDFS-closed graph is built lazily — only if some question opts into it
-    // via gmeow:cqReasoning gmeow:reasoningRdfs — and then reused across cells.
-    let merged = merged_store()?;
-    let mut rdfs: Option<Arc<RdfDataset>> = None;
-    // The native logic:-reasoned closure is built lazily — only if some question opts into
-    // gmeow:reasoningLogic — and then reused across cells (it pays the native chase once).
-    let mut native: Option<Arc<RdfDataset>> = None;
+    let mut observations = Vec::with_capacity(spec.competency.len());
+    // One bounded native plan cache per spec. Group by all input selectors so
+    // each distinct closure is built once and released after its last consumer.
+    let engine = NativeSparqlEngine::new();
+    let mut selections = BTreeMap::new();
 
     // Build an IRI→question index so gmeow:cqConsumes can resolve its producer
     // within this spec file. Built once outside the loop (O(n log n)), reused
@@ -119,24 +181,29 @@ pub fn run_competency_file(path: &Path) -> Result<()> {
             }
         }
 
-        let store: &Arc<RdfDataset> = match cq.reasoning {
-            ReasoningProfile::None => &merged,
-            ReasoningProfile::Rdfs => {
-                if rdfs.is_none() {
-                    rdfs = Some(rdfs_closed_store()?);
-                }
-                rdfs.as_ref().expect("rdfs store just built")
-            }
-            ReasoningProfile::Native => {
-                if native.is_none() {
-                    native = Some(native_closed_store()?);
-                }
-                native.as_ref().expect("native store just built")
-            }
-        };
-        results.push((cq.iri.as_str(), run_competency_cell(store, cq, &slice_dir)));
+        let key = (
+            &cq.external_corpus,
+            &cq.data_file,
+            &cq.import_files,
+            cq.reasoning,
+        );
+        selections.entry(key).or_insert_with(Vec::new).push(cq);
     }
-    aggregate(path, "competency", results.into_iter())
+    for group in selections.values() {
+        let store = selected_store(group[0], &slice_dir).map_err(|e| {
+            e.with_context(format!("select competency inputs for <{}>", group[0].iri))
+        })?;
+        for cq in group {
+            let result = run_competency_cell(&engine, &store, cq);
+            if result.is_ok() {
+                observations.push(CompetencyResult::observed(cq, &store));
+            }
+            results.push((cq.iri.as_str(), result));
+        }
+    }
+    aggregate(path, "competency", results.into_iter())?;
+    observations.sort_by(|a, b| a.question.cmp(&b.question));
+    Ok(observations)
 }
 
 /// Run every structural assertion in a `structural.ttl` spec file.
@@ -318,42 +385,79 @@ fn aggregate<'a>(
 
 // ── Competency ──────────────────────────────────────────────────────────────────
 
+/// Coverage gaps permit witnessed answers only. Check the parsed algebra so
+/// nested absence tests, aggregates and bounded result sets cannot pass as
+/// proofs of presence merely because the outer form is ASK or SELECT.
+fn positive_pattern(pattern: &purrdf::sparql::GraphPattern) -> bool {
+    use purrdf::sparql::{Expression as E, GraphPattern as P};
+    fn local(expression: &E) -> bool {
+        match expression {
+            E::NamedNode(_) | E::Literal(_) | E::Variable(_) | E::Bound(_) => true,
+            E::Not(inner) | E::UnaryMinus(inner) | E::UnaryPlus(inner) => local(inner),
+            E::Equal(left, right)
+            | E::SameTerm(left, right)
+            | E::Greater(left, right)
+            | E::GreaterOrEqual(left, right)
+            | E::Less(left, right)
+            | E::LessOrEqual(left, right) => local(left) && local(right),
+            E::Or(items) | E::And(items) => items.iter().all(local),
+            E::FunctionCall(_, args) | E::Coalesce(args) => args.iter().all(local),
+            E::In(value, items) => local(value) && items.iter().all(local),
+            E::If(condition, yes, no) => local(condition) && local(yes) && local(no),
+            E::Arithmetic(first, rest) => local(first) && rest.iter().all(|(_, item)| local(item)),
+            E::Exists(_) => false,
+        }
+    }
+    match pattern {
+        P::Bgp { .. } | P::Path { .. } | P::Values { .. } => true,
+        P::Join { left, right } => positive_pattern(left) && positive_pattern(right),
+        P::Union { arms } => arms.iter().all(positive_pattern),
+        P::Graph { inner, .. }
+        | P::Project { inner, .. }
+        | P::ProjectStar { inner, .. }
+        | P::Distinct { inner }
+        | P::Reduced { inner }
+        | P::OrderBy { inner, .. } => positive_pattern(inner),
+        P::Filter { expr, inner } => local(expr) && positive_pattern(inner),
+        P::Extend {
+            expression, inner, ..
+        } => local(expression) && positive_pattern(inner),
+        _ => false,
+    }
+}
+
 fn run_competency_cell(
-    store: &Arc<RdfDataset>,
+    engine: &NativeSparqlEngine,
+    store: &CompetencyStore,
     cq: &CompetencyQuestion,
-    slice_dir: &Path,
 ) -> Result<()> {
     let query = load_query(cq)?;
-
-    // The dataset the cqQuery runs over starts as the (asserted or RDFS) merged store.
-    // A gmeow:cqDataFile overlays a slice-relative ABox fixture by UNION (the IR is
-    // immutable — `RdfDataset::union` produces a fresh dataset, standardizing the
-    // fixture's blanks apart, so the shared base is never mutated and there is nothing
-    // to remove afterwards).
-    let base: Arc<RdfDataset> = match &cq.data_file {
-        None => Arc::clone(store),
-        Some(rel) => {
-            if cq.reasoning != ReasoningProfile::None {
-                // The RDFS/native closure is computed BEFORE the overlay, so an overlaid
-                // fixture's entailments would be invisible. Refuse rather than silently
-                // under-answer.
-                return Err(Diag::of_kind(CompetencyMismatch {
-                    detail: format!(
-                        "{}: gmeow:cqDataFile is only honoured in the asserted (reasoningNone) lane, \
-                         not gmeow:reasoningRdfs / gmeow:reasoningLogic",
-                        cq.iri
-                    ),
-                }));
-            }
-            let fixture_path = paths::example_file(slice_dir, rel);
-            let fixture = native_query::dataset_from_file(&fixture_path).map_err(|e| {
-                Diag::of_kind(DatasetRead {
-                    detail: format!("parsing cqDataFile {}: {e}", fixture_path.display()),
-                })
-            })?;
-            union(&[store.as_ref(), fixture.as_ref()])?
+    if !store.gaps.is_empty() || !store.unsupported.is_empty() {
+        let exact = cq.expect_ask == Some(false)
+            || cq.expect_row_count.is_some()
+            || cq.exact_rows
+            || cq.result_shape.as_ref().is_some_and(|shape| {
+                !matches!(
+                    shape.cardinality,
+                    gmeow_logic_compile::result_shape::RowCardinality::Contains
+                )
+            });
+        let prepared = engine.prepare_query(&query, None).map_err(|error| {
+            Diag::of_kind(SparqlEval {
+                detail: format!("query error: {error}"),
+            })
+        })?;
+        if exact || cq.project_query_file.is_some() || !positive_pattern(prepared.query().pattern())
+        {
+            return Err(Diag::of_kind(CompetencyMismatch {
+                detail: format!(
+                    "{} requires complete evidence for absence, exact answers or projection: gaps {:?}, unsupported {:?}",
+                    cq.iri, store.gaps, store.unsupported
+                ),
+            }));
         }
-    };
+    }
+    let base = Arc::clone(&store.dataset);
 
     // Optional projection step: a gmeow:cqProject names a CONSTRUCT query that
     // MATERIALIZES a computed projection (e.g. the flat upper-projection edges that
@@ -388,24 +492,34 @@ fn run_competency_cell(
         }
     };
 
-    execute_competency_query(&dataset, cq, &query)
+    execute_competency_query(engine, &dataset, cq, &query)
 }
 
 /// Execute a competency question's (already-resolved) query over `store` and
 /// check the result against its expectation.
 fn execute_competency_query(
+    engine: &NativeSparqlEngine,
     store: &Arc<RdfDataset>,
     cq: &CompetencyQuestion,
     query: &str,
 ) -> Result<()> {
-    let results = native_query::query(store, query).map_err(|e| {
+    let query_error = |detail: String| {
         Diag::of_kind(SparqlEval {
-            detail: format!("query error: {e}"),
+            detail: format!("query error: {detail}"),
         })
-    })?;
+    };
+    let prepared = engine
+        .prepare_query(query, None)
+        .map_err(|e| query_error(e.to_string()))?;
 
-    match results {
-        SparqlResult::Boolean(actual) => {
+    match prepared.query() {
+        Query::Ask { .. } => {
+            let SparqlResult::Boolean(actual) = engine
+                .query_prepared(store, &prepared, &[], &QueryOptions::EMPTY)
+                .map_err(|e| query_error(e.to_string()))?
+            else {
+                return Err(query_error("ASK query did not return a boolean".to_owned()));
+            };
             let expected = cq.expect_ask.ok_or_else(|| {
                 Diag::of_kind(CompetencyMismatch {
                     detail: "ASK query but no gmeow:cqExpectAsk on the question".to_owned(),
@@ -418,29 +532,38 @@ fn execute_competency_query(
             }
             Ok(())
         }
-        SparqlResult::Solutions {
-            variables, rows, ..
-        } => {
-            let mut actual: Vec<CanonRow> = Vec::new();
-            // The observed (var, term-kind) bindings, kept alongside the canonical
-            // rows so the declared output shape can type-check them.
-            let mut observed: Vec<Vec<ObservedBinding>> = Vec::new();
-            for solution in &rows {
-                let mut row: CanonRow = Vec::new();
-                let mut obs: Vec<ObservedBinding> = Vec::new();
-                for (v, cell) in variables.iter().zip(solution) {
-                    if let Some(t) = cell {
-                        row.push((v.clone(), render_term(t)));
-                        obs.push(ObservedBinding::new(
-                            v.clone(),
-                            observed_term(&cq.iri, v, t)?,
-                        ));
+        Query::Select { .. } => {
+            // The canonical rows, kept alongside the observed (var, term-kind) bindings so
+            // the declared output shape can type-check them.
+            let (actual, observed) = fold_select_rows(
+                engine,
+                store,
+                &prepared,
+                &[],
+                &[],
+                (Vec::<CanonRow>::new(), Vec::<Vec<ObservedBinding>>::new()),
+                |(actual, observed), columns, cells| -> Result<()> {
+                    let mut row: CanonRow = Vec::new();
+                    let mut obs: Vec<ObservedBinding> = Vec::new();
+                    for (v, cell) in columns.names().iter().zip(cells) {
+                        if let Some(t) = cell {
+                            row.push((v.clone(), render_term(t)));
+                            obs.push(ObservedBinding::new(
+                                v.clone(),
+                                observed_term(&cq.iri, v, t)?,
+                            ));
+                        }
                     }
-                }
-                row.sort();
-                actual.push(row);
-                observed.push(obs);
-            }
+                    row.sort();
+                    actual.push(row);
+                    observed.push(obs);
+                    Ok(())
+                },
+            )
+            .map_err(|error| match error {
+                SelectFoldError::Step(diag) => diag,
+                other => query_error(other.to_string()),
+            })?;
             // Output contract: type-check the bindings against the declared result
             // shape (term-kind / datatype / requiredness / cardinality) BEFORE the
             // example-row comparison. Hard-fail, surfaced.
@@ -453,9 +576,11 @@ fn execute_competency_query(
             }
             check_select(cq, &actual)
         }
-        SparqlResult::Graph(_) => Err(Diag::of_kind(CompetencyMismatch {
-            detail: "competency query must be ASK or SELECT, got CONSTRUCT/DESCRIBE".to_owned(),
-        })),
+        Query::Construct { .. } | Query::Describe { .. } => {
+            Err(Diag::of_kind(CompetencyMismatch {
+                detail: "competency query must be ASK or SELECT, got CONSTRUCT/DESCRIBE".to_owned(),
+            }))
+        }
     }
 }
 

@@ -48,6 +48,7 @@ pub mod canon_profile;
 pub mod const_str;
 pub mod error;
 mod ingestion_receipt;
+pub mod replay_import;
 pub mod transport;
 pub use ingestion_receipt::{
     GmeowGtsReceipt, GmeowGtsSourceReceipt, ingestion_receipt, ingestion_receipt_path,

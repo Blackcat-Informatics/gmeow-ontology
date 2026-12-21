@@ -15,10 +15,9 @@ static ADMITTED_IDENTITY: OnceLock<ProducerIdentity> = OnceLock::new();
 
 /// Return the exact identity of the producer after executable and source admission.
 pub(crate) fn admitted_identity() -> gmeow_errors::Result<ProducerIdentity> {
-    ADMITTED_IDENTITY
-        .get()
-        .cloned()
-        .ok_or_else(|| crate::error::sync("validation requires an admitted producer identity"))
+    ADMITTED_IDENTITY.get().cloned().ok_or_else(|| {
+        gmeow_dev_support::error::sync("validation requires an admitted producer identity")
+    })
 }
 
 /// Classify commands that must authenticate the optimized producer before dispatch.
@@ -44,12 +43,14 @@ pub(crate) fn requires_admission(command: &Commands) -> bool {
         | Commands::NativeReceiptVectors
         | Commands::MediumSweep(_)
         | Commands::PipelineReads(_)
+        | Commands::PipelineRunGrade(_)
         | Commands::PipelineScopeCheck
         | Commands::MediumSeed(_)
         | Commands::TermReleaseAuthority(_)
         | Commands::DocsMeasure
         | Commands::DocsMeasureVerify
         | Commands::DocsPackage(_)
+        | Commands::DocsSeal(_)
         | Commands::DocLint
         | Commands::Normalize
         | Commands::Transform(_)
@@ -99,6 +100,10 @@ pub(crate) fn requires_admission(command: &Commands) -> bool {
         | Commands::CrateCheck
         | Commands::FuzzSubstrateCheck
         | Commands::RefreshTargetAxioms(_)
+        | Commands::BfoInventory(_)
+        | Commands::LozeInventory(_)
+        | Commands::LozeCoverage(_)
+        | Commands::LozeTrace(_)
         | Commands::Wikidata(_)
         | Commands::WikidataCoverage(_)
         | Commands::DcCoverage(_)
@@ -117,6 +122,7 @@ pub(crate) fn requires_admission(command: &Commands) -> bool {
         | Commands::Logic(crate::LogicArgs {
             command: LogicCommands::Query { .. } | LogicCommands::PreparedCanon { .. },
         })
+        | Commands::SliceCompetency(_)
         | Commands::I18n(_) => false,
     }
 }
@@ -128,7 +134,7 @@ pub(crate) fn requires_admission(command: &Commands) -> bool {
 /// receipt. Missing evidence, test/debug identities, and stale sources fail;
 /// this boundary never builds or repairs the producer.
 pub(crate) fn admit() -> gmeow_errors::Result<()> {
-    let fail = |error: String| -> Diag { crate::error::sync(error) };
+    let fail = |error: String| -> Diag { gmeow_dev_support::error::sync(error) };
     let contract = gmeow_pipeline::cache::PRODUCER_BUILD_CONTRACT;
     if contract.len() != 64 || !contract.bytes().all(|b| b.is_ascii_hexdigit()) {
         return Err(fail("this executable is a test/debug build, not an admitted O3/full-LTO producer; run make producer-build".into()));
@@ -154,7 +160,24 @@ pub(crate) fn admit() -> gmeow_errors::Result<()> {
             "producer receipt does not select the pipeline profile".into(),
         ));
     }
-    let root = crate::dev_common::project_root();
+    // The diagnostic recipe keeps the symbol table. It authenticates against its own
+    // embedded digest, so only this check keeps it from any command.
+    let final_strip = receipt
+        .recipe
+        .compiler_environment
+        .get("CARGO_ENCODED_RUSTFLAGS")
+        .and_then(|flags| {
+            flags
+                .split('\u{1f}')
+                .rfind(|flag| flag.starts_with("-Cstrip="))
+        });
+    if final_strip != Some("-Cstrip=symbols") {
+        return Err(fail(
+            "producer receipt does not strip symbols; a diagnostic producer is admitted for no command"
+                .into(),
+        ));
+    }
+    let root = gmeow_dev_support::dev_common::project_root();
     receipt
         .verify_current_sources(&root)
         .map_err(|e| fail(e.to_string()))?;
@@ -172,7 +195,7 @@ pub(crate) fn admit() -> gmeow_errors::Result<()> {
         digest: contract.to_owned(),
         toolchain: Some(receipt.recipe.rustc.clone()),
         target: None,
-        profile: Some(receipt.recipe.profile.clone()),
+        profile: Some(receipt.recipe.profile),
         features: Vec::new(),
     };
     if let Some(previous) = ADMITTED_IDENTITY.get() {

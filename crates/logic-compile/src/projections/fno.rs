@@ -429,7 +429,7 @@ fn extract_cells(cells: &[MappingCell]) -> gmeow_errors::Result<Vec<ProjectionCe
     cells
         .iter()
         .map(|cell| {
-            let binds = cell
+            let binds: Vec<Bind> = cell
                 .pattern
                 .binds
                 .iter()
@@ -454,7 +454,7 @@ fn extract_cells(cells: &[MappingCell]) -> gmeow_errors::Result<Vec<ProjectionCe
                     })
                     .collect(),
                 value: cell.pattern.value.clone(),
-                binds: order_binds(binds)?,
+                binds: order_binds(&binds)?,
                 transform_bindings: cell
                     .bindings
                     .iter()
@@ -484,10 +484,10 @@ fn collect_expr_vars(expr: &Expr, out: &mut BTreeSet<String>) {
     }
 }
 
-fn order_binds(binds: Vec<Bind>) -> gmeow_errors::Result<Vec<String>> {
+fn order_binds(binds: &[Bind]) -> gmeow_errors::Result<Vec<String>> {
     let own: BTreeSet<String> = binds.iter().map(|b| b.var.clone()).collect();
     let mut deps: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
-    for b in &binds {
+    for b in binds {
         let d: BTreeSet<String> = b
             .refs
             .iter()
@@ -497,7 +497,7 @@ fn order_binds(binds: Vec<Bind>) -> gmeow_errors::Result<Vec<String>> {
         deps.insert(b.var.clone(), d);
     }
     let mut placed: BTreeSet<String> = BTreeSet::new();
-    let mut remaining: BTreeSet<String> = own.clone();
+    let mut remaining: BTreeSet<String> = own;
     let mut ordered: Vec<String> = Vec::new();
     while !remaining.is_empty() {
         let ready: Vec<String> = remaining

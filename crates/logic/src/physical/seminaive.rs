@@ -47,13 +47,6 @@
 //! → [`NativeOutcome::Unsupported`]`(`[`UnsupportedKind::NonStratifiable`]`)`.
 //! Strata run in increasing order. A predicate is marked settled only after its
 //! last possible writer completes, including writers of disjoint class markers.
-//!
-//! # Internal helper coverage
-//!
-//! The production native paths and focused parity tests exercise different subsets
-//! of this module's kernels. The module-level `dead_code` allowance keeps those
-//! verification helpers together rather than scattering per-item attributes.
-#![allow(dead_code)]
 
 #[cfg(test)]
 mod builtin_tests;
@@ -297,34 +290,6 @@ impl StepGovernor {
             limit: max_steps,
             consumed: 0,
         }
-    }
-
-    /// Continue a measured native prefix under the original total allowance.
-    pub(crate) fn from_consumed(max_steps: Option<u64>, consumed: u64) -> Self {
-        assert!(
-            max_steps.is_none_or(|limit| consumed <= limit),
-            "prefix exceeds its governor"
-        );
-        Self {
-            limit: max_steps,
-            consumed,
-        }
-    }
-
-    /// Temporarily tighten this same governor for one bounded native operation.
-    /// A returned error/refusal restores the caller's ceiling too; committed work
-    /// always remains charged exactly once.
-    pub(crate) fn with_backstop<T>(
-        &mut self,
-        backstop: u64,
-        operation: impl FnOnce(&mut Self) -> T,
-    ) -> T {
-        let original = self.limit;
-        let ceiling = self.consumed.saturating_add(backstop);
-        self.limit = Some(original.map_or(ceiling, |limit| limit.min(ceiling)));
-        let result = operation(self);
-        self.limit = original;
-        result
     }
 
     /// Remaining commit allowance; absence means the caller selected no limit.
@@ -800,80 +765,9 @@ fn extend_slot_consts<const SCAN: u8>(
     next
 }
 
-/// Extend each partial solution by index-selecting `atom`'s matching rows under `scan`.
-///
-/// This is the ONE-TIME [`Scan`]-mode dispatch: once per operator
-/// (per atom-scan invocation, NOT per row) it lifts the semi-naive scan mode to the
-/// `const SCAN: u8` compile-time parameter of [`extend_solutions_kernel`] via this
-/// single enum `match`, so the per-row delta filter is resolved at monomorphization
-/// instead of re-branched per tuple.  Dispatch is a plain enum `match` into the
-/// concrete monomorphized kernel — never a trait object.
-fn extend_solutions_indexed(
-    atom: &EvalAtom,
-    rel: &RelationStore,
-    delta: Delta,
-    scan: Scan,
-    solutions: &[Solution],
-) -> Vec<Solution> {
-    match scan {
-        Scan::Delta => extend_solutions_kernel::<SCAN_DELTA>(atom, rel, delta, solutions),
-        Scan::Full => extend_solutions_kernel::<SCAN_FULL>(atom, rel, delta, solutions),
-        Scan::OldOnly => extend_solutions_kernel::<SCAN_OLD_ONLY>(atom, rel, delta, solutions),
-    }
-}
-
-/// The monomorphized index-selected join kernel for a fixed compile-time scan mode.
-///
-/// The index-selected analogue of `rule_ir::extend_solutions`: instead of scanning the
-/// whole predicate bucket and post-filtering on the bound positions, it computes a
-/// [`Bound`] from each partial solution and calls [`RelationStore::select`], which
-/// returns ONLY the matching rows in insertion order.  Each returned `(subject, object)`
-/// tuple is wrapped as a [`Fact`] and handed to [`crate::rule_ir::match_atom`] exactly as
-/// `extend_solutions` does, so the produced solution sequence (and `source_facts` order)
-/// is identical to the full-scan engine.
-///
-/// `SCAN` is a compile-time constant ([`SCAN_DELTA`] / [`SCAN_FULL`] / [`SCAN_OLD_ONLY`]),
-/// so the per-row semi-naive delta filter ([`keep_row`]) monomorphizes to a single
-/// constant / one-word bitset probe with NO runtime branch on the scan mode — the
-/// `match scan { … }` that formerly sat INSIDE this per-tuple loop is gone (greenfield).
-fn extend_solutions_kernel<const SCAN: u8>(
-    atom: &EvalAtom,
-    rel: &RelationStore,
-    delta: Delta,
-    solutions: &[Solution],
-) -> Vec<Solution> {
-    let interner = rel.interner();
-    let mut next: Vec<Solution> = Vec::new();
-    for sol in solutions {
-        let mut cursor = rel.select_atom(atom, sol);
-        while let Some((s_id, o_id, row_id, predicate)) = cursor.next() {
-            // Semi-naive position decomposition on the selected row's dense RowId — the
-            // same delta×full split `extend_solutions` applies, but membership is one
-            // `u64`-word test on the delta bitset.  `SCAN` is a
-            // monomorphization constant, so `keep_row` is branch-free on the scan mode,
-            // with NO three-`String` `Fact::key()` allocation and NO hashing per row.
-            if !keep_row::<SCAN>(delta, row_id) {
-                continue;
-            }
-            // Resolve the id row to its `TermValue` surfaces ONLY now — at the single
-            // point the `Fact` (and its downstream reifier / provenance) needs them.
-            let f = Fact {
-                subject: interner.resolve(s_id).clone(),
-                predicate: predicate.to_owned(),
-                object: interner.resolve(o_id).clone(),
-            };
-            if let Some(mut merged) = rel.match_selected(atom, &f, sol) {
-                merged.source_facts.push(f);
-                next.push(merged);
-            }
-        }
-    }
-    next
-}
-
-/// The compile-time scan-mode codes for [`extend_solutions_kernel`]'s `const SCAN`
-/// parameter — the const-generic translation of [`Scan`]'s three variants (Rust const
-/// generics range over primitive `u8`, not enum variants directly).
+/// The compile-time scan-mode codes for [`keep_row`]'s `const SCAN` parameter: the
+/// const-generic translation of [`Scan`]'s three variants (Rust const generics range over
+/// primitive `u8`, not enum variants directly).
 const SCAN_DELTA: u8 = 0;
 const SCAN_FULL: u8 = 1;
 const SCAN_OLD_ONLY: u8 = 2;
@@ -895,9 +789,6 @@ pub(super) struct Delta {
 }
 
 impl Delta {
-    /// The empty delta — used by `Full` scans, which ignore membership entirely.
-    const EMPTY: Self = Self { lo: 0, hi: 0 };
-
     /// The round-1 seed: every accumulated row `[0, row_count)` is "new" this round
     /// (mirrors `least_model_of_reduct`'s `delta = key_set()`).
     #[inline]
@@ -1566,10 +1457,10 @@ impl CellResolver for RelationCellResolver<'_> {
     fn dimension(&self, iri: &str) -> Option<gmeow_math::dimension::DimVector> {
         // The ONLY substrate the `math:` dimension-gate builtins (`DimEqual`/
         // `DimProduct`) ever probe: a constraint-tagged violation rule's forward
-        // chase seeds its `RelationStore` from the FULL asserted quad set (via
-        // `WorldStore::load_dataset`, never the literal-dropping typed-EDB fact
-        // stream), so a dimension's `math:baseDimensionExponent` cells — numerator
-        // and denominator literals included — are present here to walk.
+        // chase seeds its `RelationStore` from the full native input, literal objects
+        // included (never the literal-dropping fixed-calculus EDB), so a dimension's
+        // `math:baseDimensionExponent` cells — numerator and denominator literals
+        // included — are present here to walk.
         load_dimension_cells(self, iri)
     }
 }
@@ -2523,8 +2414,8 @@ fn commit_round(
 /// fact set (EDB ∪ derived) of the stratified least model.
 ///
 /// This is the [`RelationStore`]-seeded sibling of [`materialize_native`]: the backward
-/// (`resolve_native`) leg magic-transforms a query into binary [`EvalRule`]s, extracts the
-/// world EDB columnar-form via [`crate::physical::store::extract_edb`], seeds the magic
+/// (`resolve_native_under`) leg magic-transforms a query into binary [`EvalRule`]s, extracts the
+/// world EDB columnar-form via [`crate::physical::store::extract_edb_patterns`], seeds the magic
 /// fact(s), and runs the SAME stratified semi-naive fixpoint the forward path uses.  The
 /// caller then reads the goal predicate's tuples out of the returned facts.  Provenance
 /// (`DerivedRow`) is not needed for answer projection, so this entry returns bare
@@ -2541,7 +2432,7 @@ fn commit_round(
 /// caller (`magic::eval_with_base_fallback`) before an [`Executable`] exists; the only
 /// `Unsupported` this leg raises is [`UnsupportedKind::Arithmetic`] (a builtin gap).
 pub(crate) fn evaluate(
-    edb: RelationStore,
+    edb: &RelationStore,
     exe: &Executable,
     max_steps: Option<u64>,
 ) -> gmeow_errors::Result<NativeOutcome<Budgeted<Vec<Fact>>>> {

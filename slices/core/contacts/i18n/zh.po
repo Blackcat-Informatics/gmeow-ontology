@@ -236,3 +236,19 @@ msgstr "不要将此属性附于地址字面值或人，不要将其用于其他
 msgctxt "https://blackcatinformatics.ca/gmeow/addressNormalizationPolicy|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Link the EmailAddress to its supplied policy IRI and retain the existing functional gmeow:addressValue in the same selected identity context. Keep occurrence spelling on MessageParticipant through gmeow:rawAddressValue or retain other exact source evidence. Record any source-to-store correspondence explicitly; do not add transformations or change policy meaning during lookup."
 msgstr "将 EmailAddress 关联到所提供的策略 IRI，并在同一所选身份上下文中保留现有具函数性的 gmeow:addressValue。通过 gmeow:rawAddressValue 在 MessageParticipant 上保留该次出现的原始写法，或保留其他确切来源证据。明确记录来源到存储系统的任何对应；查询时不要添加转换或改变策略含义。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/contacts|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contacts"
+msgstr "联系人"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/contacts|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Contacts Module"
+msgstr "GMEOW 联系人模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/contacts|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The contacts slice of the GMEOW ontology (core tier): GMEOW Contacts Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 contacts 切片（核心层）：GMEOW 联系人模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/contacts|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Contacts Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "GMEOW 联系人模块——GMEOW 超级词汇表中的类、属性与个体。"

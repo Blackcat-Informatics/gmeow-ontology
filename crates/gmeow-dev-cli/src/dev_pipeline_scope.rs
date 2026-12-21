@@ -13,8 +13,9 @@ use gmeow_errors::{Diag, Result};
 use gmeow_pipeline::registry::registry_for;
 use gmeow_pipeline::run::{BuildProfile, RunOutputScope, spec_for_scope};
 use gmeow_pipeline::{PipelineSpec, bind, full_spec};
+use gmeow_select_rows::{SelectFoldError, fold_select_rows};
 use purrdf::sparql::NativeSparqlEngine;
-use purrdf::{RdfDataset, SparqlEngine, SparqlRequest, SparqlResult, TermValue, parse_dataset};
+use purrdf::{RdfDataset, TermValue, parse_dataset};
 
 const MODULE: &str = "slices/core/pipeline/module.ttl";
 const QUERY: &str = "slices/core/pipeline/queries/competency/output-scope-stages.rq";
@@ -30,96 +31,94 @@ fn invalid(message: impl Into<String>) -> Diag {
 }
 
 fn read_source(root: &Path, relative: &str) -> Result<String> {
-    std::fs::read_to_string(root.join(relative))
-        .map_err(|error| crate::error::source(format!("cannot read {relative}")).with_source(error))
+    std::fs::read_to_string(root.join(relative)).map_err(|error| {
+        gmeow_dev_support::error::source_caused(format!("cannot read {relative}"), error)
+    })
 }
 
 fn query_rows(dataset: &Arc<RdfDataset>, query: &str) -> Result<BTreeSet<(String, String)>> {
-    let result = NativeSparqlEngine::new()
-        .query(
-            dataset,
-            SparqlRequest {
-                query,
-                base_iri: None,
-                substitutions: &[],
-            },
-        )
-        .map_err(|error| crate::error::rdf("execute pipeline scope query").with_source(error))?;
-    let SparqlResult::Solutions {
-        variables, rows, ..
-    } = result
-    else {
-        return Err(invalid("pipeline scope query must return SELECT solutions"));
-    };
-    if variables.len() != 2 {
-        return Err(invalid(format!(
-            "pipeline scope query needs exactly scope/stage columns; got {variables:?}"
-        )));
-    }
-    let column = |name: &str| {
-        variables
-            .iter()
-            .position(|value| value.as_str() == name)
-            .ok_or_else(|| invalid(format!("pipeline scope query is missing ?{name}")))
-    };
-    let scope = column("scope")?;
-    let stage = column("stage")?;
-    let mut selected = BTreeSet::new();
-    for row in rows {
-        if row.len() != variables.len() {
-            return Err(invalid(format!(
-                "pipeline scope query has malformed row {row:?}"
-            )));
+    let engine = NativeSparqlEngine::new();
+    let prepared = engine.prepare_query(query, None).map_err(|error| {
+        gmeow_dev_support::error::rdf_caused("execute pipeline scope query", error)
+    })?;
+    fold_select_rows(
+        &engine,
+        dataset,
+        &prepared,
+        &[],
+        &["scope", "stage"],
+        BTreeSet::new(),
+        |selected, columns, cells| -> Result<()> {
+            let &[scope, stage] = columns.required() else {
+                return Err(invalid("pipeline scope query lost a required column"));
+            };
+            if columns.names().len() != 2 {
+                return Err(invalid(format!(
+                    "pipeline scope query needs exactly scope/stage columns; got {:?}",
+                    columns.names()
+                )));
+            }
+            let Some(TermValue::Literal {
+                lexical_form,
+                datatype,
+                language: None,
+                direction: None,
+            }) = &cells[scope]
+            else {
+                return Err(invalid(format!(
+                    "pipeline scope query needs a bound untagged scope string; got {:?}",
+                    cells[scope]
+                )));
+            };
+            if datatype.as_str() != "http://www.w3.org/2001/XMLSchema#string"
+                || !SCOPES
+                    .iter()
+                    .any(|(label, _)| *label == lexical_form.as_str())
+            {
+                return Err(invalid(format!(
+                    "pipeline scope query has unknown or ill-typed scope {:?}",
+                    cells[scope]
+                )));
+            }
+            let Some(TermValue::Iri(iri)) = &cells[stage] else {
+                return Err(invalid(format!(
+                    "pipeline scope query needs a bound stage IRI; got {:?}",
+                    cells[stage]
+                )));
+            };
+            let id = iri
+                .strip_prefix(gmeow_dev_support::dev_common::NAMESPACE)
+                .filter(|id| !id.is_empty())
+                .ok_or_else(|| {
+                    invalid(format!(
+                        "pipeline scope query stage {iri} is outside the build namespace"
+                    ))
+                })?;
+            if !selected.insert((lexical_form.clone(), id.to_owned())) {
+                return Err(invalid(format!(
+                    "pipeline scope query repeats ({lexical_form}, {iri}) despite DISTINCT"
+                )));
+            }
+            Ok(())
+        },
+    )
+    .map_err(|error| match error {
+        SelectFoldError::Step(diag) => diag,
+        SelectFoldError::MissingColumn(name) => {
+            invalid(format!("pipeline scope query is missing ?{name}"))
         }
-        let Some(TermValue::Literal {
-            lexical_form,
-            datatype,
-            language: None,
-            direction: None,
-        }) = &row[scope]
-        else {
-            return Err(invalid(format!(
-                "pipeline scope query needs a bound untagged scope string; got {:?}",
-                row[scope]
-            )));
-        };
-        if datatype.as_str() != "http://www.w3.org/2001/XMLSchema#string"
-            || !SCOPES
-                .iter()
-                .any(|(label, _)| *label == lexical_form.as_str())
-        {
-            return Err(invalid(format!(
-                "pipeline scope query has unknown or ill-typed scope {:?}",
-                row[scope]
-            )));
+        SelectFoldError::Open(error) => {
+            gmeow_dev_support::error::rdf_caused("execute pipeline scope query", error)
         }
-        let Some(TermValue::Iri(iri)) = &row[stage] else {
-            return Err(invalid(format!(
-                "pipeline scope query needs a bound stage IRI; got {:?}",
-                row[stage]
-            )));
-        };
-        let id = iri
-            .strip_prefix(crate::dev_common::NAMESPACE)
-            .filter(|id| !id.is_empty())
-            .ok_or_else(|| {
-                invalid(format!(
-                    "pipeline scope query stage {iri} is outside the build namespace"
-                ))
-            })?;
-        if !selected.insert((lexical_form.clone(), id.to_owned())) {
-            return Err(invalid(format!(
-                "pipeline scope query repeats ({lexical_form}, {iri}) despite DISTINCT"
-            )));
-        }
-    }
-    Ok(selected)
+        other => invalid(format!("pipeline scope query failed: {other}")),
+    })
 }
 
 fn check(root: &Path) -> Result<Vec<(String, &'static str, String)>> {
     let source = read_source(root, MODULE)?;
-    let dataset = parse_dataset(source.as_bytes(), "text/turtle", None)
-        .map_err(|error| crate::error::rdf("parse pipeline description").with_source(error))?;
+    let dataset = parse_dataset(source.as_bytes(), "text/turtle", None).map_err(|error| {
+        gmeow_dev_support::error::rdf_caused("parse pipeline description", error)
+    })?;
     let spec = PipelineSpec::from_dataset(&dataset)?;
     if spec != full_spec() {
         return Err(invalid(
@@ -166,20 +165,23 @@ fn check(root: &Path) -> Result<Vec<(String, &'static str, String)>> {
 /// Check every profile/scope before publishing deterministic tab-separated rows.
 /// Producer admission is required by the command dispatcher before this function runs.
 pub(crate) fn run() -> i32 {
-    let outcome = check(&crate::dev_common::project_root()).and_then(|rows| {
+    let outcome = check(&gmeow_dev_support::dev_common::project_root()).and_then(|rows| {
         let mut stdout = std::io::stdout().lock();
         writeln!(stdout, "profile\tscope\tstage").map_err(|error| {
-            crate::error::encoding("write pipeline scope header").with_source(error)
+            gmeow_dev_support::error::encoding_caused("write pipeline scope header", error)
         })?;
         for (profile, scope, stage) in rows {
             writeln!(stdout, "{profile}\t{scope}\t{stage}").map_err(|error| {
-                crate::error::encoding("write pipeline scope row").with_source(error)
+                gmeow_dev_support::error::encoding_caused("write pipeline scope row", error)
             })?;
         }
         Ok(())
     });
     if let Err(error) = outcome {
-        crate::dev_common::emit_report(&gmeow_cli_core::report_diag(error, "pipeline-scope-check"));
+        gmeow_dev_support::dev_common::emit_report(&gmeow_cli_core::report_diag(
+            &error,
+            "pipeline-scope-check",
+        ));
         return 1;
     }
     0

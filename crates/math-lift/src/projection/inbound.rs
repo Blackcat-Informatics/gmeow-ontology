@@ -40,6 +40,7 @@ pub fn lift(
         )
     })?;
     let mut frame = RunFrame::mint(BridgeKind::Projection(target), mint_base, bytes);
+    let mut losses = std::collections::BTreeSet::new();
     let mut sink = Sink::new();
     let root = match target {
         Target::MathMl | Target::OpenMath => {
@@ -70,7 +71,8 @@ pub fn lift(
                     )));
                 }
                 if target == Target::MathMl {
-                    frame.record_unmapped("MathML display placement is retained in the source witness, not asserted as mathematical content");
+                    losses.insert(format!("{MML}#display"));
+                    frame.record_unmapped("The source witness retains MathML display placement");
                 }
             }
             let children = elements(root)?;
@@ -104,12 +106,19 @@ pub fn lift(
                     &format!("{LANG}renderingPreservation"),
                     &format!("{LOGIC}ValidationOnly"),
                 )?;
-                frame.record_unmapped("MathML presentation carries notation only; mathematical content and AST identity are not inferred");
+                losses.insert(math("MathematicalExpression"));
+                frame.record_unmapped("MathML presentation carries notation without AST identity");
                 rendering
             } else {
                 let mut input = Source::new(reference);
                 let expression =
                     read_expression(*expression, target, &mut input, &frame, &mut sink)?;
+                losses.extend([
+                    math("MathematicalTheory"),
+                    math("Proof"),
+                    "https://blackcatinformatics.ca/gmeow/Standpoint".to_owned(),
+                    format!("{LOGIC}Type"),
+                ]);
                 frame.record_unmapped("The external expression supplies no GMEOW source theory, proof, standpoint or semantic type context");
                 expression
             }
@@ -129,11 +138,18 @@ pub fn lift(
                 Target::MathMl | Target::OpenMath => unreachable!("XML targets handled above"),
             }
             for predicate in input.losses() {
+                losses.insert(predicate.clone());
                 frame.record_unmapped(format!(
                     "External RDF construct not reconstructed: {predicate}"
                 ));
             }
-            frame.record_unmapped("External RDF supplies a mathematical draft; absent model assumptions, proof, source provenance and standpoint are not reconstructed");
+            losses.extend([
+                math("ModelAssumption"),
+                math("Proof"),
+                format!("{LOGIC}provenance"),
+                "https://blackcatinformatics.ca/gmeow/Standpoint".to_owned(),
+            ]);
+            frame.record_unmapped("The mathematical draft lacks model assumptions, proof, source provenance and standpoint");
             root
         }
     };
@@ -149,11 +165,11 @@ pub fn lift(
         &math("projectionTargetName"),
         "math:canonical-draft",
     )?;
-    for construct in &frame.unmapped {
-        sink.string(
+    for construct in losses {
+        sink.iri(
             &frame.correspondence_iri,
             &format!("{LOGIC}unsupportedConstruct"),
-            construct,
+            &construct,
         )?;
     }
     frame.generated(&mut sink, &root)?;

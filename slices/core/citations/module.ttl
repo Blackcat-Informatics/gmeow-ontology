@@ -446,7 +446,7 @@ gmeow:CitationAct logic:subClassOf
 # the condition, and the OWL grounding view projects OWL FunctionalProperty (and friends)
 # from it. Authored here rather than in the logic slice because the fact asserted is a
 # fact about this slice's own term, and a grounding slice never depends on a non-grounding
-# slice (docs/GROUNDING.md, the tier rule): the logic: assertion vocabulary is CONSUMED
+# slice (slices/grounding/README.md, the tier rule): the logic: assertion vocabulary is CONSUMED
 # here (gmeow:sliceDependsOn logic), never owned.
 #   logic:PropertyCharacteristicAssertion — logic:characterizes names the property, logic:characteristicSort its characteristic.
 
@@ -495,3 +495,46 @@ gmeow:citingEntityFunctionality
     skos:scopeNote "Scope: this record carries ONE integrity obligation about gmeow:citingEntity and nothing else. It is not a definition of gmeow:citingEntity (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."@x-gmeow-english ;
     skos:example "gmeow:citingEntityFunctionality logic:characterizes gmeow:citingEntity ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox .
+
+gmeow:sourcePath
+    a logic:DatatypeProperty ;
+    logic:domain gmeow:EvidenceSpan ;
+    logic:range rdfs:Literal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/citations> ;
+    rdfs:label "source path"@x-gmeow-english ;
+    skos:definition "The path of the file a cited span was read from, relative to a stated root directory."@x-gmeow-english ;
+    skos:scopeNote "The path is relative to the root directory that the citing context names. It locates the file only; the position of the span within that file is a sourceLocator, not part of this path."@x-gmeow-english ;
+    skos:example "ex:span-1 gmeow:sourcePath \"notes/2026-12-01.md\" ."@x-gmeow-english ;
+    gmeow:useWhen "Use to record which file, relative to a stated root, a cited span was read from."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid an absolute or private location, and avoid a position within the file, which belongs to a sourceLocator."@x-gmeow-english ;
+    gmeow:howToUse "Resolve the path against the root directory that the citing context names, because the citation record does not carry the root."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:sourceLocator
+    a logic:DatatypeProperty ;
+    logic:domain gmeow:EvidenceSpan ;
+    logic:range rdfs:Literal ;
+    logic:subPropertyOf gmeow:selectorLocator ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/citations> ;
+    rdfs:label "source locator"@x-gmeow-english ;
+    skos:definition "The position of a cited span within its source file: a JSON pointer, a section heading, a line range, or an identifier of a sub-record."@x-gmeow-english ;
+    skos:scopeNote "The locator addresses a position inside one file. The file itself is named by sourcePath, and the byte or character offsets of a span are not recorded here."@x-gmeow-english ;
+    skos:example "ex:span-1 gmeow:sourceLocator \"/scenes/3/stage\" ."@x-gmeow-english ;
+    gmeow:useWhen "Use to record where inside its source file a cited span sits, in the addressing form that file's format provides."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid a file path, which belongs to sourcePath, and avoid a locator that does not resolve inside the named file."@x-gmeow-english ;
+    gmeow:howToUse "Give one locator per span, in the form the source format defines, and pair it with sourcePath."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:unitDigest
+    a logic:DatatypeProperty ;
+    logic:domain gmeow:EvidenceSpan ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( gmeow:blake3_256Digest gmeow:sha256Digest gmeow:md5Digest ) ] ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/citations> ;
+    rdfs:label "unit digest"@x-gmeow-english ;
+    skos:definition "A digest of the source unit that a cited span is a verbatim part of."@x-gmeow-english ;
+    skos:scopeNote "The digest covers the whole unit the span was taken from, not the span alone. The lexical form is bare lowercase hexadecimal, and the algorithm is carried by the datatype: gmeow:blake3_256Digest, gmeow:sha256Digest or gmeow:md5Digest."@x-gmeow-english ;
+    skos:example "ex:span-1 gmeow:unitDigest \"9f2c0a41d7b3e8a65c1d04f2b7a9e3c8d5f1a6b2c4e7d0938a1b5c6e2f4d7a90\"^^gmeow:sha256Digest ."@x-gmeow-english ;
+    gmeow:useWhen "Use to let a consumer check that a cited span still matches the unit it was taken from."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid a digest of the span itself, and avoid a digest of an artifact that is not the span's source unit."@x-gmeow-english ;
+    gmeow:howToUse "Compute the digest over the exact bytes of the source unit and state the algorithm beside it."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .

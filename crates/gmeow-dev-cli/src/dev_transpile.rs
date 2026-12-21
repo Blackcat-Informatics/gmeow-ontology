@@ -15,8 +15,8 @@ use gmeow_pipeline::projections::{
     self, GTS_VIEW_ALL, GTS_VIEW_GMEOW, MaximalInputs, TagMap, UpProjectionInputs,
 };
 
-use crate::dev_common::{fail, note, project_root, snapshot_bytes};
-use crate::error;
+use gmeow_dev_support::dev_common::{fail, note, project_root, snapshot_bytes};
+use gmeow_dev_support::error;
 
 /// The internal→BCP-47 retag map (used-tags only) built from a snapshot.
 fn tag_map(bytes: &[u8]) -> TagMap {
@@ -64,7 +64,7 @@ fn nt_to_turtle(nt: &str) -> gmeow_errors::Result<Vec<u8>> {
 // ── build ─────────────────────────────────────────────────────────────────────
 
 /// `gmeow-dev build` — write derived serializations of the committed snapshot.
-pub fn build() -> i32 {
+pub(crate) fn build() -> i32 {
     let root = project_root();
     let bytes = match snapshot_bytes(&root) {
         Ok(b) => b,
@@ -214,7 +214,12 @@ fn load_source_nt(source: &Path) -> gmeow_errors::Result<(String, String)> {
 
 /// `gmeow-dev project [SOURCE] --profile --data --lang` — a per-profile CONSTRUCT
 /// over a data file, or a view filter over a `.gts` / the committed snapshot.
-pub fn project(source: Option<&Path>, profile: &str, data: &str, _lang: Option<&str>) -> i32 {
+pub(crate) fn project(
+    source: Option<&Path>,
+    profile: &str,
+    data: &str,
+    _lang: Option<&str>,
+) -> i32 {
     let root = project_root();
     let src: Option<std::path::PathBuf> = source.map(Path::to_path_buf).or_else(|| {
         if data.is_empty() {
@@ -351,8 +356,7 @@ fn project_data_file(
 // ── transform ──────────────────────────────────────────────────────────────────
 
 /// `gmeow-dev transform ABOX -o --profiles --diff-target --report --lang`.
-#[allow(clippy::too_many_arguments)]
-pub fn transform(
+pub(crate) fn transform(
     abox: &Path,
     out: Option<&Path>,
     profiles: &str,
@@ -479,7 +483,7 @@ fn predicate_set(ds: &purrdf::RdfDataset) -> std::collections::BTreeSet<String> 
 
 /// `gmeow-dev up-project SOURCE -o` — lift a consumer-vocabulary RDF file UP into
 /// pure GMEOW.
-pub fn up_project(source: &Path, out: Option<&Path>) -> i32 {
+pub(crate) fn up_project(source: &Path, out: Option<&Path>) -> i32 {
     let root = project_root();
     let snapshot = match snapshot_bytes(&root) {
         Ok(b) => b,

@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/math/pair/>
+PREFIX math: <https://blackcatinformatics.ca/math/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Show the two witnesses that a view alone cannot distinguish.
+SELECT ?arrow ?law ?verdict ?focus ?leftWitness ?rightWitness ?notation
+WHERE {
+    ex:augment math:sourceObject ?source ; math:targetObject ?augmented ;
+        math:composesWith ex:recover .
+    ex:recover math:sourceObject ?augmented ; math:targetObject ?source ;
+        math:composesWith ex:project .
+    ex:project math:sourceObject ?source ; math:targetObject ex:views .
+    ?source rdfs:seeAlso ?notation .
+    VALUES ?arrow { ex:project ex:recover }
+    ?arrow rdfs:seeAlso ?claim .
+    ?claim logic:lawClaimed ?law ; logic:lawDischargeVerdict ?verdict ;
+        logic:lawDischargeCondition logic:DischargeBoundedCorpus .
+    ex:left ex:first ?focus ; ex:second ?leftWitness .
+    ex:right ex:first ?focus ; ex:second ?rightWitness .
+    FILTER (?leftWitness != ?rightWitness)
+}
+ORDER BY ?arrow ?law

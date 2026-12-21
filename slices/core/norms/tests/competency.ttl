@@ -424,3 +424,30 @@ ex:rowWithdrawalNoChange a gmeow:ExpectedRow ;
         [ a gmeow:ExpectedCell ; gmeow:cellVar "withdrawnAt" ; gmeow:cellValueLiteral "2011-06-01"^^xsd:date ] ,
         [ a gmeow:ExpectedCell ; gmeow:cellVar "reportedAt" ; gmeow:cellValueLiteral "2011-07-01T00:00:00Z"^^xsd:dateTime ] ,
         [ a gmeow:ExpectedCell ; gmeow:cellVar "version" ; gmeow:cellValueIri exp:sec7v1 ] .
+
+ex:cqProvisionRulemapStatusNotChange a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "slices/core/norms/queries/competency/provision-rulemap-status-not-change.rq" ;
+    gmeow:cqDataFile "examples/provision-applicability.ttl" ;
+    gmeow:cqRationale "A rule map declares section 7 expired although no legal effect event ended that version, so its ending column is unbound: the status alone does not establish a change. The earlier section 5 version is declared replaced and reports the amendment that ended it, which is the change. Both status records stay queryable with the version they describe." ;
+    gmeow:cqResultShape ex:cqRulemapStatusShape ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow ex:rowStatusNoChange , ex:rowStatusWithChange .
+
+ex:cqRulemapStatusShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+        [ logic:columnVariable "record" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "status" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "version" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "ended" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] .
+
+ex:rowStatusNoChange a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "record" ; gmeow:cellValueIri exp:statusSec7 ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "status" ; gmeow:cellValueLiteral "expired" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "version" ; gmeow:cellValueIri exp:sec7v1 ] .
+
+ex:rowStatusWithChange a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "record" ; gmeow:cellValueIri exp:statusSec5Prior ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "status" ; gmeow:cellValueLiteral "replaced" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "version" ; gmeow:cellValueIri exp:sec5v1 ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "ended" ; gmeow:cellValueIri exp:evAmend ] .

@@ -14,7 +14,7 @@ use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
 use gmeow_errors::{Finding, Report, Severity};
-use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef, TermValue};
+use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef};
 use regex::Regex;
 // YAML is read as the substrate JSON data model (`purrdf_lex::yaml`).
 use purrdf_lex::json::{Object as YamlMap, Value as Yaml};
@@ -453,20 +453,20 @@ impl ProjectionBacking {
     fn new(ds: &RdfDataset) -> Self {
         let mut shape_members = BTreeSet::new();
         let mut directly_backed: BTreeSet<TermId> = BTreeSet::new();
-        if let Some(fid) = iri_id_static(ds, PROJECTION_FORMALIZES_IRI) {
+        if let Some(fid) = ds.term_id_by_iri(PROJECTION_FORMALIZES_IRI) {
             for q in ds.quads_for_pattern(None, Some(fid), None, GraphMatch::Any) {
                 directly_backed.insert(q.s);
             }
         }
         let mut parents: BTreeMap<TermId, BTreeSet<TermId>> = BTreeMap::new();
         for local in ["rule", "js", "values", "sparql", "target"] {
-            if let Some(pid) = iri_id_static(ds, &format!("{SHACL_NS}{local}")) {
+            if let Some(pid) = ds.term_id_by_iri(&format!("{SHACL_NS}{local}")) {
                 for q in ds.quads_for_pattern(None, Some(pid), None, GraphMatch::Any) {
                     parents.entry(q.o).or_default().insert(q.s);
                 }
             }
         }
-        if let Some(pid) = iri_id_static(ds, &format!("{SHACL_NS}property")) {
+        if let Some(pid) = ds.term_id_by_iri(&format!("{SHACL_NS}property")) {
             for q in ds.quads_for_pattern(None, Some(pid), None, GraphMatch::Any) {
                 shape_members.insert(q.o);
                 parents.entry(q.o).or_default().insert(q.s);
@@ -477,9 +477,9 @@ impl ProjectionBacking {
         // semantics ("on it or its owning shape"): the shape is the migration-tracking unit and
         // its back-reference covers its whole logical structure, not only direct `sh:property`
         // children. `sh:and`/`sh:or`/`sh:xone` take an RDF list of shapes; `sh:not` a single shape.
-        let rdf_first = iri_id_static(ds, "http://www.w3.org/1999/02/22-rdf-syntax-ns#first");
-        let rdf_rest = iri_id_static(ds, "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest");
-        let rdf_nil = iri_id_static(ds, "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil");
+        let rdf_first = ds.term_id_by_iri("http://www.w3.org/1999/02/22-rdf-syntax-ns#first");
+        let rdf_rest = ds.term_id_by_iri("http://www.w3.org/1999/02/22-rdf-syntax-ns#rest");
+        let rdf_nil = ds.term_id_by_iri("http://www.w3.org/1999/02/22-rdf-syntax-ns#nil");
         let list_members = |head: TermId| -> Vec<TermId> {
             let (Some(first), Some(rest)) = (rdf_first, rdf_rest) else {
                 return Vec::new();
@@ -505,7 +505,7 @@ impl ProjectionBacking {
             out
         };
         for comb in ["and", "or", "xone"] {
-            if let Some(cid) = iri_id_static(ds, &format!("{SHACL_NS}{comb}")) {
+            if let Some(cid) = ds.term_id_by_iri(&format!("{SHACL_NS}{comb}")) {
                 for q in ds.quads_for_pattern(None, Some(cid), None, GraphMatch::Any) {
                     for member in list_members(q.o) {
                         shape_members.insert(member);
@@ -514,7 +514,7 @@ impl ProjectionBacking {
                 }
             }
         }
-        if let Some(nid) = iri_id_static(ds, &format!("{SHACL_NS}not")) {
+        if let Some(nid) = ds.term_id_by_iri(&format!("{SHACL_NS}not")) {
             for q in ds.quads_for_pattern(None, Some(nid), None, GraphMatch::Any) {
                 shape_members.insert(q.o);
                 parents.entry(q.o).or_default().insert(q.s);
@@ -537,7 +537,7 @@ impl ProjectionBacking {
             "http://www.w3.org/2002/07/owl#propertyChainAxiom",
             "http://www.w3.org/2002/07/owl#onProperties",
         ] {
-            if let Some(id) = iri_id_static(ds, predicate) {
+            if let Some(id) = ds.term_id_by_iri(predicate) {
                 for quad in ds.quads_for_pattern(None, Some(id), None, GraphMatch::Any) {
                     for member in list_members(quad.o) {
                         if (!predicate.starts_with("http://ns.inria.org/")
@@ -575,7 +575,7 @@ impl ProjectionBacking {
             "http://www.w3.org/2002/07/owl#onClass",
             "http://www.w3.org/2002/07/owl#onDataRange",
         ] {
-            if let Some(id) = iri_id_static(ds, predicate) {
+            if let Some(id) = ds.term_id_by_iri(predicate) {
                 for quad in ds.quads_for_pattern(None, Some(id), None, GraphMatch::Any) {
                     if matches!(ds.resolve(quad.o), TermRef::Blank { .. }) {
                         parents.entry(quad.o).or_default().insert(quad.s);
@@ -606,7 +606,7 @@ fn check_compute_constructs(
     let mut construct_subjects: BTreeMap<TermId, BTreeSet<String>> = BTreeMap::new();
 
     for local in COMPUTE_PROPERTY_LOCALS {
-        let Some(pid) = iri_id_static(ds, &format!("{SHACL_NS}{local}")) else {
+        let Some(pid) = ds.term_id_by_iri(&format!("{SHACL_NS}{local}")) else {
             continue;
         };
         for q in ds.quads_for_pattern(None, Some(pid), None, GraphMatch::Any) {
@@ -616,9 +616,9 @@ fn check_compute_constructs(
                 .insert(format!("sh:{local}"));
         }
     }
-    if let Some(type_id) = iri_id_static(ds, rdf::TYPE) {
+    if let Some(type_id) = ds.term_id_by_iri(rdf::TYPE) {
         for local in COMPUTE_CLASS_LOCALS {
-            let Some(cid) = iri_id_static(ds, &format!("{SHACL_NS}{local}")) else {
+            let Some(cid) = ds.term_id_by_iri(&format!("{SHACL_NS}{local}")) else {
                 continue;
             };
             for q in ds.quads_for_pattern(None, Some(type_id), Some(cid), GraphMatch::Any) {
@@ -674,7 +674,7 @@ fn check_migrated_constraint_constructs(
     backing: &ProjectionBacking,
     report: &mut RepoStaticReport,
 ) {
-    let Some(sel_id) = iri_id_static(ds, &format!("{SHACL_NS}select")) else {
+    let Some(sel_id) = ds.term_id_by_iri(&format!("{SHACL_NS}select")) else {
         return;
     };
     for q in ds.quads_for_pattern(None, Some(sel_id), None, GraphMatch::Any) {
@@ -728,9 +728,9 @@ fn check_declarative_constructs(
     // object of an `sh:property` triple (an inline property shape). Resolve the class /
     // property IRIs (not source tokens), so an alternate prefix or a full IRI cannot bypass.
     let mut construct_subjects: BTreeSet<TermId> = BTreeSet::new();
-    if let Some(type_id) = iri_id_static(ds, rdf::TYPE) {
+    if let Some(type_id) = ds.term_id_by_iri(rdf::TYPE) {
         for local in ["NodeShape", "PropertyShape"] {
-            let Some(cid) = iri_id_static(ds, &format!("{SHACL_NS}{local}")) else {
+            let Some(cid) = ds.term_id_by_iri(&format!("{SHACL_NS}{local}")) else {
                 continue;
             };
             for q in ds.quads_for_pattern(None, Some(type_id), Some(cid), GraphMatch::Any) {
@@ -975,11 +975,6 @@ fn check_slice_ttl_trailing_newline(root: &Path, report: &mut RepoStaticReport) 
     }
 }
 
-/// Resolve an IRI to its interned [`TermId`] in `ds`, if present.
-fn iri_id_static(ds: &RdfDataset, iri: &str) -> Option<TermId> {
-    ds.term_id_by_value(&TermValue::iri(iri))
-}
-
 /// The predicate a `gmeow:StructuralAssertion` cell uses to name the fixture that DELIBERATELY
 /// commits the pattern its `mustNot` polarity bans — the fail-witness that proves the ban is
 /// non-vacuous (a ban over a module that, by construction, never contains the banned pattern
@@ -1037,7 +1032,7 @@ pub fn registered_fail_witnesses(slice_dir: &Path) -> BTreeSet<PathBuf> {
         let Ok(ds) = purrdf::parse_dataset(&bytes, "text/turtle", None) else {
             continue;
         };
-        let Some(p) = iri_id_static(&ds, GMEOW_SA_FAIL_WITNESS_IRI) else {
+        let Some(p) = ds.term_id_by_iri(GMEOW_SA_FAIL_WITNESS_IRI) else {
             continue;
         };
         for q in ds.quads_for_pattern(None, Some(p), None, GraphMatch::Any) {
@@ -1826,17 +1821,29 @@ const BANNED_ERROR_CRATES: &[&str] = &["thiserror", "anyhow"];
 /// Every dependency table in `manifest` a banned crate could be declared in: the three
 /// top-level tables plus the same three tables nested under every `[target.'cfg(...)'.…]`
 /// entry (the native-only-dependency idiom this workspace's own crates use).
-fn dependency_tables_static(manifest: &toml::Value) -> Vec<&toml::map::Map<String, toml::Value>> {
+fn dependency_tables_static(manifest: &gmeow_toml_value::Value) -> Vec<&gmeow_toml_value::Table> {
     let mut tables = Vec::new();
     for key in DEP_TABLE_KEYS_STATIC {
-        if let Some(table) = manifest.get(*key).and_then(toml::Value::as_table) {
+        if let Some(table) = manifest
+            .get(key)
+            .and_then(gmeow_toml_value::Value::as_table)
+        {
             tables.push(table);
         }
     }
-    if let Some(targets) = manifest.get("target").and_then(toml::Value::as_table) {
-        for cfg_table in targets.values().filter_map(toml::Value::as_table) {
+    if let Some(targets) = manifest
+        .get("target")
+        .and_then(gmeow_toml_value::Value::as_table)
+    {
+        for cfg_table in targets
+            .values()
+            .filter_map(gmeow_toml_value::Value::as_table)
+        {
             for key in DEP_TABLE_KEYS_STATIC {
-                if let Some(table) = cfg_table.get(*key).and_then(toml::Value::as_table) {
+                if let Some(table) = cfg_table
+                    .get(*key)
+                    .and_then(gmeow_toml_value::Value::as_table)
+                {
                     tables.push(table);
                 }
             }
@@ -1887,7 +1894,7 @@ fn check_no_first_party_error_crate_deps(root: &Path, report: &mut RepoStaticRep
                 continue;
             }
         };
-        let manifest = match text.parse::<toml::Value>() {
+        let manifest = match text.parse::<gmeow_toml_value::Value>() {
             Ok(manifest) => manifest,
             Err(err) => {
                 report.error(format!("{rel}: cannot parse Cargo.toml: {err}"));
@@ -1896,9 +1903,9 @@ fn check_no_first_party_error_crate_deps(root: &Path, report: &mut RepoStaticRep
         };
         let crate_name = manifest
             .get("package")
-            .and_then(toml::Value::as_table)
+            .and_then(gmeow_toml_value::Value::as_table)
             .and_then(|package| package.get("name"))
-            .and_then(toml::Value::as_str)
+            .and_then(gmeow_toml_value::Value::as_str)
             .unwrap_or("<unnamed>")
             .to_owned();
         for table in dependency_tables_static(&manifest) {
@@ -2120,7 +2127,7 @@ fn check_rdf_stack_is_purrdf_only(root: &Path, report: &mut RepoStaticReport) {
                 continue;
             }
         };
-        let manifest = match text.parse::<toml::Value>() {
+        let manifest = match text.parse::<gmeow_toml_value::Value>() {
             Ok(manifest) => manifest,
             Err(err) => {
                 report.error(format!("{rel}: cannot parse Cargo.toml: {err}"));
@@ -2129,9 +2136,9 @@ fn check_rdf_stack_is_purrdf_only(root: &Path, report: &mut RepoStaticReport) {
         };
         let crate_name = manifest
             .get("package")
-            .and_then(toml::Value::as_table)
+            .and_then(gmeow_toml_value::Value::as_table)
             .and_then(|package| package.get("name"))
-            .and_then(toml::Value::as_str)
+            .and_then(gmeow_toml_value::Value::as_str)
             .unwrap_or("<unnamed>")
             .to_owned();
         for table in dependency_tables_static(&manifest) {
@@ -2366,22 +2373,22 @@ fn check_wasm_bindgen_pin_parity(root: &Path, report: &mut RepoStaticReport) {
             return;
         }
     };
-    let Ok(manifest) = text.parse::<toml::Value>() else {
+    let Ok(manifest) = text.parse::<gmeow_toml_value::Value>() else {
         report.error(format!("{}: cannot parse", root_manifest.display()));
         check_wasm_bindgen_ci_pin(root, None, report);
         return;
     };
     let declared = manifest
         .get("workspace")
-        .and_then(toml::Value::as_table)
+        .and_then(gmeow_toml_value::Value::as_table)
         .and_then(|ws| ws.get("dependencies"))
-        .and_then(toml::Value::as_table)
+        .and_then(gmeow_toml_value::Value::as_table)
         .and_then(|deps| deps.get("wasm-bindgen"))
         .and_then(|dep| match dep {
-            toml::Value::String(version) => Some(version.clone()),
-            toml::Value::Table(table) => table
+            gmeow_toml_value::Value::String(version) => Some(version.clone()),
+            gmeow_toml_value::Value::Table(table) => table
                 .get("version")
-                .and_then(toml::Value::as_str)
+                .and_then(gmeow_toml_value::Value::as_str)
                 .map(str::to_owned),
             _ => None,
         });
@@ -2441,7 +2448,7 @@ fn check_wasm_bindgen_pin_parity(root: &Path, report: &mut RepoStaticReport) {
                     continue;
                 }
             };
-            let parsed = match member.parse::<toml::Value>() {
+            let parsed = match member.parse::<gmeow_toml_value::Value>() {
                 Ok(parsed) => parsed,
                 Err(err) => {
                     report.error(format!("{}: cannot parse: {err}", manifest_path.display()));
@@ -2450,12 +2457,12 @@ fn check_wasm_bindgen_pin_parity(root: &Path, report: &mut RepoStaticReport) {
             };
             let dep = parsed
                 .get("dependencies")
-                .and_then(toml::Value::as_table)
+                .and_then(gmeow_toml_value::Value::as_table)
                 .and_then(|deps| deps.get("wasm-bindgen"));
             let uses_workspace = matches!(
                 dep,
-                Some(toml::Value::Table(table))
-                    if table.get("workspace").and_then(toml::Value::as_bool) == Some(true)
+                Some(gmeow_toml_value::Value::Table(table))
+                    if table.get("workspace").and_then(gmeow_toml_value::Value::as_bool) == Some(true)
             );
             match dep {
                 None => report.error(format!(
@@ -2516,7 +2523,7 @@ fn purrdf_source_key_of(manifest_path: &Path, workspace: bool) -> gmeow_errors::
             manifest_path.display()
         )))
     })?;
-    let manifest = text.parse::<toml::Value>().map_err(|err| {
+    let manifest = text.parse::<gmeow_toml_value::Value>().map_err(|err| {
         gmeow_errors::Diag::of_kind(crate::error::Parse::new(format!(
             "{}: cannot parse: {err}",
             manifest_path.display()
@@ -2525,22 +2532,22 @@ fn purrdf_source_key_of(manifest_path: &Path, workspace: bool) -> gmeow_errors::
     let deps = if workspace {
         manifest
             .get("workspace")
-            .and_then(toml::Value::as_table)
+            .and_then(gmeow_toml_value::Value::as_table)
             .and_then(|ws| ws.get("dependencies"))
     } else {
         manifest.get("dependencies")
     };
     let dep = deps
-        .and_then(toml::Value::as_table)
+        .and_then(gmeow_toml_value::Value::as_table)
         .and_then(|t| t.get("purrdf"));
     Ok(match dep {
         None => "absent".to_owned(),
-        Some(toml::Value::String(version)) => format!("registry;version={version}"),
-        Some(toml::Value::Table(table)) => {
+        Some(gmeow_toml_value::Value::String(version)) => format!("registry;version={version}"),
+        Some(gmeow_toml_value::Value::Table(table)) => {
             let field = |key: &str| {
                 table
                     .get(key)
-                    .and_then(toml::Value::as_str)
+                    .and_then(gmeow_toml_value::Value::as_str)
                     .unwrap_or("")
                     .to_owned()
             };
@@ -2576,20 +2583,20 @@ pub fn locked_package_version_of(lock_path: &Path, name: &str) -> gmeow_errors::
             lock_path.display()
         )))
     })?;
-    let lock = text.parse::<toml::Value>().map_err(|err| {
+    let lock = text.parse::<gmeow_toml_value::Value>().map_err(|err| {
         gmeow_errors::Diag::of_kind(crate::error::Parse::new(format!(
             "{}: cannot parse: {err}",
             lock_path.display()
         )))
     })?;
     lock.get("package")
-        .and_then(toml::Value::as_array)
+        .and_then(gmeow_toml_value::Value::as_array)
         .and_then(|packages| {
             packages
                 .iter()
-                .find(|pkg| pkg.get("name").and_then(toml::Value::as_str) == Some(name))
+                .find(|pkg| pkg.get("name").and_then(gmeow_toml_value::Value::as_str) == Some(name))
         })
-        .and_then(|pkg| pkg.get("version").and_then(toml::Value::as_str))
+        .and_then(|pkg| pkg.get("version").and_then(gmeow_toml_value::Value::as_str))
         .map(str::to_owned)
         .ok_or_else(|| {
             gmeow_errors::Diag::of_kind(crate::error::Parse::new(format!(
@@ -3308,9 +3315,9 @@ fn declared_gts_producers(
             }
         };
         let (Some(call_site), Some(producer_medium), Some(source_kind)) = (
-            iri_id_static(&ds, CALL_SITE),
-            iri_id_static(&ds, PRODUCER_MEDIUM),
-            iri_id_static(&ds, MEDIUM_SOURCE_KIND),
+            ds.term_id_by_iri(CALL_SITE),
+            ds.term_id_by_iri(PRODUCER_MEDIUM),
+            ds.term_id_by_iri(MEDIUM_SOURCE_KIND),
         ) else {
             continue;
         };
@@ -3651,7 +3658,7 @@ fn ontology_failure_classes(root: &Path, report: &mut RepoStaticReport) -> BTree
                 continue;
             }
         };
-        let Some(pid) = iri_id_static(&ds, ENFORCES_FAILURE_CLASS) else {
+        let Some(pid) = ds.term_id_by_iri(ENFORCES_FAILURE_CLASS) else {
             continue;
         };
         for quad in ds.quads_for_pattern(None, Some(pid), None, GraphMatch::Any) {
@@ -4224,7 +4231,7 @@ fn test_module_exclusions(root: &Path) -> gmeow_errors::Result<BTreeSet<PathBuf>
             continue;
         }
         let text = fs::read_to_string(&manifest)?;
-        let value: toml::Value = text.parse().map_err(|error| {
+        let value: gmeow_toml_value::Value = text.parse().map_err(|error| {
             module_ownership_failure(error).with_context(manifest.display().to_string())
         })?;
         let package = value.get("package");
@@ -4244,21 +4251,22 @@ fn test_module_exclusions(root: &Path) -> gmeow_errors::Result<BTreeSet<PathBuf>
         if value.get("lib").is_some()
             || package
                 .and_then(|p| p.get("autolib"))
-                .and_then(toml::Value::as_bool)
+                .and_then(gmeow_toml_value::Value::as_bool)
                 != Some(false)
         {
             let path = value
                 .get("lib")
                 .and_then(|v| v.get("path"))
-                .and_then(toml::Value::as_str)
+                .and_then(gmeow_toml_value::Value::as_str)
                 .unwrap_or("src/lib.rs");
             select(directory.join(path), value.get("lib").is_some())?;
         }
-        if let Some(bins) = value.get("bin").and_then(toml::Value::as_array) {
+        if let Some(bins) = value.get("bin").and_then(gmeow_toml_value::Value::as_array) {
             for bin in bins {
-                if let Some(path) = bin.get("path").and_then(toml::Value::as_str) {
+                if let Some(path) = bin.get("path").and_then(gmeow_toml_value::Value::as_str) {
                     select(directory.join(path), true)?;
-                } else if let Some(name) = bin.get("name").and_then(toml::Value::as_str) {
+                } else if let Some(name) = bin.get("name").and_then(gmeow_toml_value::Value::as_str)
+                {
                     // Cargo's named conventional bin locations. Every existing
                     // candidate is retained conservatively if a manifest is ambiguous.
                     let flat = directory.join(format!("src/bin/{name}.rs"));
@@ -4266,7 +4274,7 @@ fn test_module_exclusions(root: &Path) -> gmeow_errors::Result<BTreeSet<PathBuf>
                     let main = directory.join("src/main.rs");
                     let package_main = package
                         .and_then(|p| p.get("name"))
-                        .and_then(toml::Value::as_str)
+                        .and_then(gmeow_toml_value::Value::as_str)
                         == Some(name);
                     if !flat.is_file() && !nested.is_file() && !(package_main && main.is_file()) {
                         return Err(std::io::Error::other(format!(
@@ -4279,7 +4287,7 @@ fn test_module_exclusions(root: &Path) -> gmeow_errors::Result<BTreeSet<PathBuf>
                     select(nested, false)?;
                     if package
                         .and_then(|p| p.get("name"))
-                        .and_then(toml::Value::as_str)
+                        .and_then(gmeow_toml_value::Value::as_str)
                         == Some(name)
                     {
                         select(main, false)?;
@@ -4289,7 +4297,7 @@ fn test_module_exclusions(root: &Path) -> gmeow_errors::Result<BTreeSet<PathBuf>
         }
         if package
             .and_then(|p| p.get("autobins"))
-            .and_then(toml::Value::as_bool)
+            .and_then(gmeow_toml_value::Value::as_bool)
             != Some(false)
         {
             select(directory.join("src/main.rs"), false)?;
@@ -4306,8 +4314,8 @@ fn test_module_exclusions(root: &Path) -> gmeow_errors::Result<BTreeSet<PathBuf>
             }
         }
         match package.and_then(|p| p.get("build")) {
-            Some(toml::Value::Boolean(false)) => {}
-            Some(toml::Value::String(path)) => select(directory.join(path), true)?,
+            Some(gmeow_toml_value::Value::Boolean(false)) => {}
+            Some(gmeow_toml_value::Value::String(path)) => select(directory.join(path), true)?,
             _ => select(directory.join("build.rs"), false)?,
         }
     }

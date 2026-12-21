@@ -57,6 +57,7 @@ fn projection_literal_i18n_uses_actual_dsl_owner_across_native_index_export_and_
         translations.lookup(
             "urn:authored:selector",
             "http://www.w3.org/2000/01/rdf-schema#label",
+            "selected predicate",
             "fr"
         ),
         Some("prédicat sélectionné")
@@ -185,6 +186,7 @@ fn cq_rationale_i18n_test_dsl_owner_reaches_all_shared_catalog_consumers() {
         translations.lookup(
             "urn:authored:rationale",
             "http://www.w3.org/2000/01/rdf-schema#label",
+            "authored rationale",
             "fr"
         ),
         Some("justification rédigée")

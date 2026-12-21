@@ -30,6 +30,7 @@ _:a__b gmeow:predicate gmeow:object .
     assert_eq!(reports.coverage.uncovered_quad_count, 1);
 }
 
+/// Missing mandatory regex evidence must fail even if other examples remain.
 #[test]
 fn required_grounding_domain_rejects_a_missing_module_or_examples() {
     let root = tempfile::tempdir().unwrap();
@@ -41,7 +42,15 @@ fn required_grounding_domain_rejects_a_missing_module_or_examples() {
         std::fs::write(dir.join("module.ttl"), "").unwrap();
         std::fs::write(dir.join("examples/tiny.ttl"), "").unwrap();
     }
-    assert_eq!(input_files(root.path()).unwrap().len(), 6);
+    assert!(input_files(root.path()).is_err());
+    std::fs::write(root.path().join(regex_observations::SOURCE), "")
+        .expect("the lang examples directory exists");
+    assert_eq!(
+        input_files(root.path())
+            .expect("the domain is complete")
+            .len(),
+        7
+    );
     let module = root.path().join("slices/grounding/math/module.ttl");
     std::fs::remove_file(&module).unwrap();
     assert!(input_files(root.path()).is_err());

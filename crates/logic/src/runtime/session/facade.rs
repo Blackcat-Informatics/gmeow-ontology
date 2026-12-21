@@ -212,7 +212,10 @@ impl ReasoningSession {
     ///
     /// `world` names the single named-graph world the incremental maintainer folds
     /// (the fragment is single-world). `limits` bounds the demand scan.
-    #[allow(clippy::result_large_err)]
+    #[expect(
+        clippy::result_large_err,
+        reason = "the diagnostic is the workspace's one error type and boxing it would change every caller"
+    )]
     pub fn open_paged(
         source: &PagedDataset,
         identity: WorldSourceIdentity,
@@ -554,7 +557,10 @@ impl ReasoningSession {
     // The error carrier is deliberately the API's own `OperationOutcome` (the same
     // value `apply` returns by value): a restore refusal IS an operation outcome, so
     // boxing only this path would make the surface inconsistent for no ergonomic gain.
-    #[allow(clippy::result_large_err)]
+    #[expect(
+        clippy::result_large_err,
+        reason = "the diagnostic is the workspace's one error type and boxing it would change every caller"
+    )]
     pub fn restore(
         cp: &Checkpoint,
         authorized_edb: &std::sync::Arc<RdfDataset>,
@@ -580,7 +586,7 @@ impl ReasoningSession {
             return Err(OperationOutcome::Invalid {
                 fault: IntegrityFault::IdentityMismatch {
                     expected: cp.identity.descriptor_hash.clone(),
-                    found: session.identity.descriptor_hash.clone(),
+                    found: session.identity.descriptor_hash,
                 },
             });
         }
@@ -589,7 +595,7 @@ impl ReasoningSession {
             return Err(OperationOutcome::Invalid {
                 fault: IntegrityFault::IdentityMismatch {
                     expected: cp.edb_generation.clone(),
-                    found: session.identity.data_generation.generation.clone(),
+                    found: session.identity.data_generation.generation,
                 },
             });
         }
@@ -635,7 +641,10 @@ impl ReasoningSession {
     /// the checkpoint integrity, replay the committed deltas, and verify the reproduced
     /// `journal_head`); the distinct name is the crash-recovery/resume entry point. It is
     /// total and never panics.
-    #[allow(clippy::result_large_err)]
+    #[expect(
+        clippy::result_large_err,
+        reason = "the diagnostic is the workspace's one error type and boxing it would change every caller"
+    )]
     pub fn restart(
         cp: &Checkpoint,
         authorized_edb: &std::sync::Arc<RdfDataset>,

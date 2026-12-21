@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix ex:   <http://example.org/math/topology/> .
+@prefix math: <https://blackcatinformatics.ca/math/> .
+
+ex:space a math:TopologicalSpace ;
+    math:topologicalCarrier ex:first, ex:second .
+
+ex:first a math:Set .
+ex:second a math:Set .

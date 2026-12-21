@@ -24,7 +24,7 @@ use gmeow_errors::{
     Diag, DiagLedger, FindingCategory, GateVerdict, Grade, Location, Report, Severity, StageId,
     Standpoint, register_code,
 };
-use toml::Value;
+use gmeow_toml_value::Value;
 
 /// The generic RDF 1.2 kernel. Slice/domain/adapter semantics layer above it.
 pub const KERNEL_CRATE: &str = "gmeow-rdf-core";
@@ -121,10 +121,10 @@ fn crate_name(manifest: &Value) -> Option<&str> {
         .and_then(Value::as_str)
 }
 
-fn dependency_tables(manifest: &Value) -> Vec<&toml::map::Map<String, Value>> {
+fn dependency_tables(manifest: &Value) -> Vec<&gmeow_toml_value::Table> {
     let mut tables = Vec::new();
     for key in DEP_TABLE_KEYS {
-        if let Some(table) = manifest.get(*key).and_then(Value::as_table) {
+        if let Some(table) = manifest.get(key).and_then(Value::as_table) {
             tables.push(table);
         }
     }
@@ -258,14 +258,14 @@ pub fn check_crate_layering(crates_dir: &Path) -> CrateLayeringReport {
     let directory = match source_path(crates_dir, crates_dir) {
         Ok(directory) => directory,
         Err(diag) => {
-            report.ledger.attach(diag, layering_stage());
+            report.ledger.attach(&diag, layering_stage());
             return report;
         }
     };
 
     if !crates_dir.is_dir() {
         report.ledger.attach(
-            violation(
+            &violation(
                 &directory,
                 "directory",
                 format!("crates directory not found: {}", crates_dir.display()),
@@ -278,13 +278,13 @@ pub fn check_crate_layering(crates_dir: &Path) -> CrateLayeringReport {
     let manifests = match manifest_paths(crates_dir) {
         Ok(paths) => paths,
         Err(diag) => {
-            report.ledger.attach(diag, layering_stage());
+            report.ledger.attach(&diag, layering_stage());
             return report;
         }
     };
     if manifests.is_empty() {
         report.ledger.attach(
-            violation(
+            &violation(
                 &directory,
                 "directory",
                 format!("no crates/*/Cargo.toml under {}", crates_dir.display()),
@@ -299,7 +299,7 @@ pub fn check_crate_layering(crates_dir: &Path) -> CrateLayeringReport {
         let source = match source_path(crates_dir, &manifest_path) {
             Ok(source) => source,
             Err(diag) => {
-                report.ledger.attach(diag, layering_stage());
+                report.ledger.attach(&diag, layering_stage());
                 continue;
             }
         };
@@ -307,7 +307,7 @@ pub fn check_crate_layering(crates_dir: &Path) -> CrateLayeringReport {
             Ok(text) => text,
             Err(err) => {
                 report.ledger.attach(
-                    violation(
+                    &violation(
                         &source,
                         "manifest",
                         format!("{}: cannot read Cargo.toml: {err}", manifest_path.display()),
@@ -322,7 +322,7 @@ pub fn check_crate_layering(crates_dir: &Path) -> CrateLayeringReport {
             Ok(manifest) => manifest,
             Err(err) => {
                 report.ledger.attach(
-                    violation(
+                    &violation(
                         &source,
                         "manifest",
                         format!(
@@ -338,7 +338,7 @@ pub fn check_crate_layering(crates_dir: &Path) -> CrateLayeringReport {
         };
         let Some(name) = crate_name(&manifest) else {
             report.ledger.attach(
-                violation(
+                &violation(
                     &source,
                     "package.name",
                     format!("{}: no [package] name", manifest_path.display()),
@@ -349,7 +349,7 @@ pub fn check_crate_layering(crates_dir: &Path) -> CrateLayeringReport {
         };
         if manifest_sources.contains_key(name) {
             report.ledger.attach(
-                violation(
+                &violation(
                     &source,
                     name,
                     format!(
@@ -379,7 +379,7 @@ pub fn check_crate_layering(crates_dir: &Path) -> CrateLayeringReport {
         for dep in deps {
             if !report.edges.contains_key(dep) {
                 report.ledger.attach(
-                    violation(
+                    &violation(
                         &manifest_sources[krate],
                         dep,
                         format!("{krate}: first-party dependency {dep:?} is not a crates/* member"),
@@ -392,7 +392,7 @@ pub fn check_crate_layering(crates_dir: &Path) -> CrateLayeringReport {
 
     if let Some(cycle) = find_cycle(&report.edges) {
         report.ledger.attach(
-            violation(
+            &violation(
                 &directory,
                 &cycle.join(" -> "),
                 format!("first-party crate dependency cycle: {}", cycle.join(" -> ")),

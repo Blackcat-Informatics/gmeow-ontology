@@ -5,101 +5,13 @@ use super::*;
 
 use gmeow_term_arena::engine::TermDag;
 
-fn forall_p_x() -> Formula {
-    // ∀x. p(x)
-    Formula::Forall {
-        vars: vec!["x".to_owned()],
-        body: Box::new(
-            Formula::atom(
-                Term::iri("https://example.org/p").expect("iri"),
-                vec![Term::var("x").expect("var")],
-            )
-            .expect("atom"),
-        ),
+impl MathGraph {
+    /// Build a [`MathGraph`] from a Turtle document of the `math:` expression vocabulary.
+    pub(crate) fn from_turtle(turtle: &[u8]) -> Result<Self> {
+        let dataset = purrdf::parse_dataset(turtle, "text/turtle", None)
+            .map_err(|err| ir_err(format!("cannot parse math expression Turtle: {err}")))?;
+        Ok(Self::from_dataset(&dataset))
     }
-}
-
-/// A `lang:` form (an English sentence) whose meaning IS a `logic:` formula.
-fn sentence_form() -> gmeow_lang_form::Form {
-    gmeow_lang_form::Form::Composed {
-        sign_system: "https://example.org/english".to_owned(),
-        level: "sentence".to_owned(),
-        analysis: None,
-        head: None,
-        slots: Vec::new(),
-    }
-}
-
-// ── THE acceptance: one arena, three surfaces, alpha-equivalent ⇒ one node ──────────
-
-#[test]
-fn cross_consumer_alpha_equivalent_interns_to_one_node_and_key() {
-    const P: &str = "https://example.org/p";
-    let mut dag = TermDag::new();
-
-    // (1) logic: ∀x. p(x) as an ir::Formula, lowered directly.
-    let logic_formula = forall_p_x();
-    let logic_node = lower_logic_formula(&mut dag, &logic_formula).expect("logic lowering");
-
-    // (2) math: the SAME shape as a BindingExpression (∀-operator) binding one
-    //     occurrence of p applied to the bound variable, authored as RDF.
-    let math_ttl = format!(
-        "@prefix math: <https://blackcatinformatics.ca/math/> .\n\
-             @prefix ex: <https://example.org/> .\n\
-             @prefix op: <https://blackcatinformatics.ca/logic/dag/op/> .\n\
-             ex:binder a math:BindingExpression ;\n\
-             \x20 math:operator op:forall ;\n\
-             \x20 math:boundVariable ex:xDecl ;\n\
-             \x20 math:argumentSlot ex:bodySlot .\n\
-             ex:xDecl a math:VariableDeclaration .\n\
-             ex:bodySlot a math:ArgumentSlot ; math:slotIndex 0 ; math:slotExpression ex:app .\n\
-             ex:app a math:ApplicationExpression ;\n\
-             \x20 math:operator <{P}> ;\n\
-             \x20 math:argumentSlot ex:appSlot0 .\n\
-             ex:appSlot0 a math:ArgumentSlot ; math:slotIndex 0 ; math:slotExpression ex:xOcc .\n\
-             ex:xOcc a math:VariableExpression ; math:variableOccurrence ex:xOccurrence .\n\
-             ex:xOccurrence a math:VariableOccurrence ; math:declaredVariable ex:xDecl .\n"
-    );
-    let math_graph = MathGraph::from_turtle(math_ttl.as_bytes()).expect("math parse");
-    let math_node = lower_math_expression(&mut dag, &math_graph, "https://example.org/binder")
-        .expect("math lowering");
-
-    // (3) lang: a form whose denotation IS the same logic formula.
-    let denoted = LangDenotedForm {
-        form: sentence_form(),
-        denotation: LangDenotation::LogicFormula(forall_p_x()),
-    };
-    let lang_node = lower_lang_form(&mut dag, &denoted).expect("lang lowering");
-
-    // All three alpha-equivalent inputs collapse to ONE NodeId and ONE content key.
-    assert_eq!(
-        logic_node, math_node,
-        "logic: and math: alpha-equivalent inputs must intern to one NodeId"
-    );
-    assert_eq!(
-        logic_node, lang_node,
-        "lang: denotation must intern to the same NodeId as its logic: target"
-    );
-    assert_eq!(
-        dag.key(logic_node),
-        dag.key(math_node),
-        "logic: and math: must share a byte-identical content key"
-    );
-    assert_eq!(
-        dag.key(logic_node),
-        dag.key(lang_node),
-        "lang: must share the byte-identical content key"
-    );
-
-    // Guard against a vacuous acceptance: the shared node really is a binder over an
-    // application over a bound-variable occurrence (BIND / APP / B kind tags present).
-    let key = dag.key(logic_node);
-    assert!(key.starts_with("BIND"), "shared node is a binder: {key}");
-    assert!(key.contains("APP"), "binder body is an application: {key}");
-    assert!(
-        key.contains('B'),
-        "application argument is a bound occurrence: {key}"
-    );
 }
 
 // ── math: slotIndex ordering is respected; a slot gap hard-fails ────────────────────
@@ -138,21 +50,6 @@ fn math_slot_index_orders_operands_regardless_of_authoring_order() {
         n_forward, n_reversed,
         "operand order is carried by slotIndex, not authoring order"
     );
-
-    // It matches the logic: atom p(a, b) — cross-consumer, same arena.
-    let logic_pab = lower_logic_formula(
-        &mut dag,
-        &Formula::atom(
-            Term::iri("https://example.org/p").unwrap(),
-            vec![
-                Term::iri("https://example.org/a").unwrap(),
-                Term::iri("https://example.org/b").unwrap(),
-            ],
-        )
-        .unwrap(),
-    )
-    .expect("logic p(a,b)");
-    assert_eq!(n_forward, logic_pab, "math p(a,b) == logic p(a,b)");
 
     // Swapping the operands (p(b, a)) is a DISTINCT node — order is identity-bearing.
     let swapped = MathGraph::from_turtle(application_ttl(&[(0, "ex:b"), (1, "ex:a")]).as_bytes())
@@ -263,12 +160,12 @@ fn a_multi_operand_binder_folds_to_its_operator_applied_in_slot_order() {
         .expect("a binder over two indexed operands lowers");
 
     // Hand-build the SAME term: bind(op, [sort], app(op, [a, b])).
-    let op = dag.intern_leaf(TermValue::iri(
+    let op = dag.intern_leaf(&TermValue::iri(
         "https://blackcatinformatics.ca/logic/dag/op/tilde",
     ));
-    let sort = dag.intern_leaf(TermValue::iri(canon::SORT_INDIVIDUAL));
-    let a = dag.intern_leaf(TermValue::iri("https://example.org/symA"));
-    let b = dag.intern_leaf(TermValue::iri("https://example.org/symB"));
+    let sort = dag.intern_leaf(&TermValue::iri(canon::SORT_INDIVIDUAL));
+    let a = dag.intern_leaf(&TermValue::iri("https://example.org/symA"));
+    let b = dag.intern_leaf(&TermValue::iri("https://example.org/symB"));
     let body = dag.intern_app(op, vec![a, b]);
     let expected = dag.intern_binder(op, vec![sort], body);
     assert_eq!(
@@ -331,13 +228,6 @@ fn math_declared_domain_changes_binder_sort_child() {
         dag.key(n_typed),
         "distinct content keys"
     );
-
-    // The untyped math binder collapses with the untyped logic ∀ (default sort shared).
-    let logic_node = lower_logic_formula(&mut dag, &forall_p_x()).expect("logic");
-    assert_eq!(
-        n_untyped, logic_node,
-        "an undeclared math: domain defaults to the untyped individual sort"
-    );
 }
 
 // ── math: free vs unscoped occurrences ──────────────────────────────────────────────
@@ -384,218 +274,26 @@ fn math_free_declaration_lowers_to_free_and_unscoped_hard_fails() {
     );
 }
 
-// ── logic: a sequence marker is a hard fail, never a silent single-term coercion ────
-
-#[test]
-fn logic_sequence_marker_hard_fails() {
-    let mut dag = TermDag::new();
-    let formula = Formula::atom(
-        Term::iri("https://example.org/p").unwrap(),
-        vec![Term::sequence_marker("xs").unwrap()],
-    )
-    .unwrap();
-    let err = lower_logic_formula(&mut dag, &formula).expect_err("sequence marker hard-fails");
-    assert!(
-        err.message().contains("sequence marker"),
-        "diagnostic names the sequence marker: {}",
-        err.message()
-    );
-}
-
 // ── overflow guard: minting a Bound occurrence past the field width hard-fails ──────
 
+/// A bound occurrence whose binder slot or de-Bruijn distance exceeds the node's field
+/// width hard-fails instead of silently wrapping into a variable-capture bug.
 #[test]
-fn bound_slot_overflow_hard_fails() {
-    // A binder with u16::MAX + 2 slots, whose body references the last (slot 65536):
-    // minting Bound{slot: 65536} must hard-fail rather than silently wrap a u16.
+fn bound_occurrence_overflow_hard_fails() {
     let mut dag = TermDag::new();
-    let count: usize = u16::MAX as usize + 2; // 65537
-    let vars: Vec<String> = (0..count).map(|i| format!("v{i}")).collect();
-    let last = format!("v{}", count - 1); // resolves to slot 65536
-    let formula = Formula::Forall {
-        vars,
-        body: Box::new(
-            Formula::atom(
-                Term::iri("https://example.org/p").unwrap(),
-                vec![Term::var(last).unwrap()],
-            )
-            .unwrap(),
-        ),
-    };
-    let err = lower_logic_formula(&mut dag, &formula).expect_err("slot overflow hard-fails");
+    let slot_err = intern_bound_checked(&mut dag, 0, u16::MAX as usize + 1)
+        .expect_err("slot overflow hard-fails");
     assert!(
-        err.message().contains("u16::MAX") && err.message().contains("slot"),
+        slot_err.message().contains("u16::MAX") && slot_err.message().contains("slot"),
         "diagnostic names the slot overflow: {}",
-        err.message()
+        slot_err.message()
     );
-}
-
-// ── lang: an ill-formed form (empty sign system) carrying a denotation hard-fails ──
-
-#[test]
-fn lang_empty_sign_system_hard_fails() {
-    let mut dag = TermDag::new();
-    let denoted = LangDenotedForm {
-        form: gmeow_lang_form::Form::Composed {
-            sign_system: String::new(),
-            level: "sentence".to_owned(),
-            analysis: None,
-            head: None,
-            slots: Vec::new(),
-        },
-        denotation: LangDenotation::LogicFormula(forall_p_x()),
-    };
-    let err = lower_lang_form(&mut dag, &denoted).expect_err("empty sign system hard-fails");
+    let distance_err = intern_bound_checked(&mut dag, u32::MAX as usize + 1, 0)
+        .expect_err("distance overflow hard-fails");
     assert!(
-        err.message().contains("sign system"),
-        "diagnostic names the sign system: {}",
-        err.message()
-    );
-}
-
-#[test]
-fn lang_entity_and_class_denotations_lower_to_leaf() {
-    let mut dag = TermDag::new();
-    let entity = lower_lang_denotation(
-        &mut dag,
-        &LangDenotation::Entity("https://example.org/venus".to_owned()),
-    )
-    .expect("entity");
-    // The same IRI as a bare logic: term leaf must intern to the same node.
-    let term_leaf =
-        lower_logic_term(&mut dag, &Term::iri("https://example.org/venus").unwrap()).expect("term");
-    assert_eq!(
-        entity, term_leaf,
-        "lang: entity IRI and logic: IRI leaf coincide"
-    );
-
-    let empty = lower_lang_denotation(&mut dag, &LangDenotation::Class(String::new()))
-        .expect_err("empty class IRI hard-fails");
-    assert!(empty.message().contains("non-empty"), "{}", empty.message());
-}
-
-// ── logic: Term::App lowers into a real App node (the former hard-fail seam) ───────
-
-#[test]
-fn term_app_lowers_matching_hand_built_intern_app() {
-    let mut dag = TermDag::new();
-    let term = Term::app(
-        "https://example.org/f",
-        vec![
-            Term::iri("https://example.org/a").unwrap(),
-            Term::iri("https://example.org/b").unwrap(),
-        ],
-    )
-    .unwrap();
-    let lowered = lower_logic_term(&mut dag, &term).expect("Term::App lowers");
-
-    // By hand, exactly mirroring `Formula::Atom`'s own lowering shape: a reified leaf
-    // op applied to its lowered argument carriers.
-    let op = dag.intern_leaf(TermValue::iri("https://example.org/f"));
-    let a = dag.intern_leaf(TermValue::iri("https://example.org/a"));
-    let b = dag.intern_leaf(TermValue::iri("https://example.org/b"));
-    let hand_built = dag.intern_app(op, vec![a, b]);
-
-    // Hash-consing means a matching by-hand build interns to the SAME NodeId, not
-    // merely an equal content key.
-    assert_eq!(
-        lowered, hand_built,
-        "Term::App lowering interns to the same node as a by-hand intern_app build"
-    );
-    assert_eq!(dag.key(lowered), dag.key(hand_built));
-    assert!(
-        dag.key(lowered).starts_with("APP"),
-        "lowered node is an application: {}",
-        dag.key(lowered)
-    );
-}
-
-#[test]
-fn nested_application_lowers_and_round_trips() {
-    // cons(H, cons(1, nil)): the second argument is itself an application, so a nested
-    // `Term::App` must round-trip through the lowering, not just a flat one.
-    fn cons_h_cons_one_nil() -> Term {
-        Term::app(
-            "https://example.org/cons",
-            vec![
-                Term::var("H").unwrap(),
-                Term::app(
-                    "https://example.org/cons",
-                    vec![
-                        Term::literal("1", None).unwrap(),
-                        Term::iri("https://example.org/nil").unwrap(),
-                    ],
-                )
-                .unwrap(),
-            ],
-        )
-        .unwrap()
-    }
-
-    // Built and lowered in two SEPARATE fresh arenas: the nested shape must fold to
-    // the identical content key regardless of which arena minted it — hash-consing
-    // determinism for a NESTED application, not just a flat one.
-    let mut dag_a = TermDag::new();
-    let node_a = lower_logic_term(&mut dag_a, &cons_h_cons_one_nil()).expect("nested lowers (a)");
-    let mut dag_b = TermDag::new();
-    let node_b = lower_logic_term(&mut dag_b, &cons_h_cons_one_nil()).expect("nested lowers (b)");
-    assert_eq!(
-        dag_a.key(node_a),
-        dag_b.key(node_b),
-        "the same nested-application shape interns to the same content key in a \
-             separate arena"
-    );
-
-    // Inspect the lowered structure; content keys are opaque identity bytes.
-    use gmeow_term_arena::engine::NodeData;
-    let NodeData::App { args, .. } = dag_a.data(node_a) else {
-        panic!("outer application must survive lowering");
-    };
-    let NodeData::Free(head) = dag_a.data(args[0]) else {
-        panic!("H must remain a free occurrence");
-    };
-    assert_eq!(dag_a.atom_value(*head), &TermValue::simple_literal("H"));
-    let NodeData::App { args, .. } = dag_a.data(args[1]) else {
-        panic!("inner application must survive lowering");
-    };
-    let NodeData::Leaf(nil) = dag_a.data(args[1]) else {
-        panic!("nil must remain a leaf");
-    };
-    assert_eq!(
-        dag_a.atom_value(*nil),
-        &TermValue::iri("https://example.org/nil")
-    );
-}
-
-// ── commutative sort key is CONTENT KEY, never NodeId ───────────────────────────
-
-#[test]
-fn g4_and_operand_order_content_key_stable_across_separate_dags() {
-    fn atom(name: &str) -> Formula {
-        Formula::atom(
-            Term::iri(format!("https://example.org/{name}")).unwrap(),
-            Vec::new(),
-        )
-        .unwrap()
-    }
-    let pq = Formula::And(vec![atom("p"), atom("q")]);
-    let qp = Formula::And(vec![atom("q"), atom("p")]);
-
-    // Built and interned in two SEPARATE fresh DAGs, so `p`/`q`'s NodeIds are minted
-    // in the OPPOSITE order between the two arenas — a NodeId-keyed sort would then
-    // disagree on operand order between the two DAGs, while a content-key-keyed sort
-    // agrees regardless.
-    let mut dag1 = TermDag::new();
-    let node_pq = lower_logic_formula(&mut dag1, &pq).expect("And[p,q] lowers");
-    let mut dag2 = TermDag::new();
-    let node_qp = lower_logic_formula(&mut dag2, &qp).expect("And[q,p] lowers");
-
-    assert_eq!(
-        dag1.key(node_pq),
-        dag2.key(node_qp),
-        "And[p,q] and And[q,p], each built in a SEPARATE fresh DAG, must intern to the \
-             same content key regardless of interning order (sorted by content key, never \
-             NodeId)"
+        distance_err.message().contains("u32::MAX"),
+        "diagnostic names the distance overflow: {}",
+        distance_err.message()
     );
 }
 
@@ -623,13 +321,40 @@ fn g7_math_number_literal_preserves_typed_datatype() {
     );
 
     // It interns to the SAME node as a by-hand `typed_literal` build through the arena.
-    let hand_built = dag.intern_leaf(TermValue::typed_literal(
+    let hand_built = dag.intern_leaf(&TermValue::typed_literal(
         "42",
         "http://www.w3.org/2001/XMLSchema#integer",
     ));
     assert_eq!(
         node, hand_built,
         "math:NumberLiteral lowering interns to the SAME node as a by-hand typed literal"
+    );
+}
+
+/// Expression identity keeps the full index's first-value precedence across
+/// graphs, even among unrelated authored statements.
+#[test]
+fn projected_expression_index_preserves_cross_graph_object_precedence() {
+    let dataset = purrdf::parse_dataset(
+        br"
+            @prefix ex: <https://example.org/> .
+            @prefix math: <https://blackcatinformatics.ca/math/> .
+            ex:other ex:metadata 4 .
+            ex:first { ex:lit a math:NumberLiteral ; math:literalValue 7 . }
+            ex:second { ex:lit math:literalValue 7, 11 ; ex:metadata 12 . }
+        ",
+        "application/trig",
+        None,
+    )
+    .expect("parse the expression and metadata");
+    let root = "https://example.org/lit";
+    let full = MathGraph {
+        index: gmeow_math::index_dataset(dataset.as_ref()),
+    };
+    let expected = arena_structural_key(&full, root).expect("full index lowers the expression");
+    assert_eq!(
+        math_expression_structural_keys(dataset.as_ref()).get(root),
+        Some(&Ok(expected))
     );
 }
 

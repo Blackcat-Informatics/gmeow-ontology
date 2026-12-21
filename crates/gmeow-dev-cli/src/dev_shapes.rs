@@ -41,7 +41,7 @@ use gmeow_validate::shape_oracle::{
 };
 use purrdf::{DatasetView, GraphMatch, RdfDataset, TermRef, TermValue, parse_dataset};
 
-use crate::dev_common::{fail, project_root};
+use gmeow_dev_support::dev_common::{fail, project_root};
 
 const SH_NODESHAPE: &str = "http://www.w3.org/ns/shacl#NodeShape";
 const SH_SPARQL: &str = "http://www.w3.org/ns/shacl#sparql";
@@ -583,18 +583,20 @@ impl OracleCtx {
             }
         }
         if record_ttl.is_empty() {
-            return Err(crate::error::clearance(format!(
+            return Err(gmeow_dev_support::error::clearance(format!(
                 "semantic clearance: no logic:formalizes <{iri}> record subject found on the \
                  projected constraint surfaces"
             )));
         }
-        let plan = semantic_witness_plan(legacy_ds, iri, read).map_err(crate::error::clearance)?;
+        let plan = semantic_witness_plan(legacy_ds, iri, read)
+            .map_err(gmeow_dev_support::error::clearance)?;
         let mut witnesses = plan.conforming;
         witnesses.extend(plan.residue);
         if include_covered {
             witnesses.extend(plan.covered);
         }
-        semantic_cross_check(&legacy_ttl, &record_ttl, &witnesses).map_err(crate::error::clearance)
+        semantic_cross_check(&legacy_ttl, &record_ttl, &witnesses)
+            .map_err(gmeow_dev_support::error::clearance)
     }
 
     /// Whether an exact `logic:formalizes <iri>` record on a projected constraint surface
@@ -975,7 +977,7 @@ impl OracleCtx {
                             v.reason
                         ))
                     } else {
-                        Verdict::EquivResidue(v.unsupported.clone())
+                        Verdict::EquivResidue(v.unsupported)
                     };
                 }
                 if grounded && !v.residue_bearing {
@@ -998,7 +1000,7 @@ impl OracleCtx {
                     // cross-check verifies the RESIDUE constructs only against the record.
                     Verdict::EquivGroundedResidueSemantic
                 } else if grounded {
-                    Verdict::EquivResidue(v.unsupported.clone())
+                    Verdict::EquivResidue(v.unsupported)
                 } else {
                     Verdict::NotEquiv(v.reason)
                 }
@@ -1030,7 +1032,7 @@ fn scan_scope(root: &Path, path: Option<&Path>) -> PathBuf {
 }
 
 /// `gmeow-dev shape-equivalence [--path <dir>]` — the wired command body.
-pub fn shape_equivalence(path: Option<&Path>) -> i32 {
+pub(crate) fn shape_equivalence(path: Option<&Path>) -> i32 {
     let root = project_root();
     let ctx = match OracleCtx::load(&root, "shape-equivalence") {
         Ok(c) => c,
@@ -1112,7 +1114,7 @@ pub fn shape_equivalence(path: Option<&Path>) -> i32 {
 ///
 /// Exits non-zero when any proposal fails to certify (a lift that does not re-derive its own shape
 /// would be an unsound migration suggestion) or a shape cannot be read.
-pub fn shape_lift(path: Option<&Path>) -> i32 {
+pub(crate) fn shape_lift(path: Option<&Path>) -> i32 {
     let root = project_root();
     let scan_root = match path {
         Some(p) if p.is_absolute() => p.to_path_buf(),
@@ -2458,9 +2460,7 @@ fn subject_span(text: &str, local: &str) -> Option<(usize, usize)> {
 }
 
 /// The local name of a GMEOW/authored IRI (the part after the last `/` or `#`).
-fn local_name(iri: &str) -> &str {
-    iri.rsplit(['/', '#']).next().unwrap_or(iri)
-}
+use gmeow_ns::local_name;
 
 /// Splice the given `[start, end)` statement spans out of `text`, longest-offset-first (so
 /// earlier spans stay valid), consuming each block's trailing newline run up to one blank line
@@ -2494,7 +2494,7 @@ fn splice_out_spans(text: &mut String, mut spans: Vec<(usize, usize)>) {
 ///
 /// After an `--apply` run the caller regenerates (`make check`) and prunes the now-equivalent
 /// blocks (`shape-migrate --prune`); equivalence is proven by the oracle, never trusted.
-pub fn shape_migrate(path: Option<&Path>, apply: bool) -> i32 {
+pub(crate) fn shape_migrate(path: Option<&Path>, apply: bool) -> i32 {
     let root = project_root();
     let class_owner = class_owner_modules(&root);
     // A max-1 is credited only for properties ALREADY declared owl:FunctionalProperty (the existing
@@ -2683,7 +2683,7 @@ pub fn shape_migrate(path: Option<&Path>, apply: bool) -> i32 {
 /// `shapes.ttl` block whose verdict is `EQUIV` or `EQUIV-GROUNDED-RESIDUE` (proven-redundant
 /// projections). `--apply` rewrites the files; the default lists what would be deleted. A block is
 /// removed only when the projector reproduces it — equivalence-before-deletion, enforced by the tool.
-pub fn shape_prune(path: Option<&Path>, apply: bool) -> i32 {
+pub(crate) fn shape_prune(path: Option<&Path>, apply: bool) -> i32 {
     let root = project_root();
     let ctx = match OracleCtx::load(&root, "shape-migrate") {
         Ok(c) => c,

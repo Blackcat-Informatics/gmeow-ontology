@@ -102,7 +102,7 @@ fn coherence_certificate_surfaces_a_certificate_with_the_pinned_digests() {
         axiom_hashes.clone(),
         ContradictionPolicy::ForbidGapAndGlut,
         "1970-01-01T00:00:00Z",
-        std::collections::BTreeSet::new(),
+        &std::collections::BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -162,7 +162,7 @@ fn coherence_certificate_maps_an_attestation_never_a_certificate() {
         ["blake3:axioms".to_owned()],
         ContradictionPolicy::ForbidGapAndGlut,
         "1970-01-01T00:00:00Z",
-        std::collections::BTreeSet::new(),
+        &std::collections::BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -211,7 +211,7 @@ fn coherence_certificate_hard_fails_on_an_ambiguous_bundle() {
         ["blake3:axioms-a".to_owned()],
         ContradictionPolicy::ForbidGapAndGlut,
         "1970-01-01T00:00:00Z",
-        std::collections::BTreeSet::new(),
+        &std::collections::BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -225,7 +225,7 @@ fn coherence_certificate_hard_fails_on_an_ambiguous_bundle() {
         ["blake3:axioms-b".to_owned()],
         ContradictionPolicy::ForbidGapAndGlut,
         "1970-01-01T00:00:00Z",
-        std::collections::BTreeSet::new(),
+        &std::collections::BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -262,7 +262,7 @@ fn coherence_certificate_json_hard_fails_on_a_dual_typed_subject() {
         ["blake3:axioms-dual".to_owned()],
         ContradictionPolicy::ForbidGapAndGlut,
         "1970-01-01T00:00:00Z",
-        std::collections::BTreeSet::new(),
+        &std::collections::BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -320,7 +320,7 @@ fn coherence_certificate_json_hard_fails_on_each_missing_required_field() {
         ["blake3:axioms-required".to_owned()],
         ContradictionPolicy::ForbidGapAndGlut,
         "1970-01-01T00:00:00Z",
-        std::collections::BTreeSet::new(),
+        &std::collections::BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -399,7 +399,7 @@ fn coherence_certificate_tool_reads_the_carried_bundle() {
         ["blake3:axioms-carried".to_owned()],
         ContradictionPolicy::ForbidGapAndGlut,
         "1970-01-01T00:00:00Z",
-        std::collections::BTreeSet::new(),
+        &std::collections::BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();

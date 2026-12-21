@@ -149,6 +149,47 @@ fn schema_publication_matches_authored_dataflow_and_attachments() {
     );
 }
 
+/// Carrier materializers contend for one serialization buffer in the authored
+/// DAG and in the stage implementations.
+#[test]
+fn carrier_materializers_share_serialization_buffer() {
+    let spec = crate::loader::PipelineSpec::from_turtle(&[include_str!(
+        "../../../../slices/core/pipeline/module.ttl"
+    )])
+    .expect("authored pipeline is readable");
+    let json = JsonSchemaStage::new();
+    let pydantic = crate::stages::pydantic::PydanticStage::new();
+    let schemas = crate::stages::schemas::SchemasStage::new();
+    let archive = crate::stages::archive_blobs::ArchiveBlobsStage::new();
+    let snapshot = crate::stages::carrier::SnapshotStage::new();
+    for stage in [
+        &json as &dyn Stage,
+        &pydantic,
+        &schemas,
+        &archive,
+        &snapshot,
+    ] {
+        let declared = spec.stage(stage.id()).expect("materializer is declared");
+        assert_eq!(
+            stage.resources(),
+            [crate::node::SERIALIZATION_BUFFER_RESOURCE]
+        );
+        assert_eq!(declared.resources.as_slice(), stage.resources());
+    }
+    let reason = crate::stages::reason::ReasonStage::new();
+    let declared = spec
+        .stage(reason.id())
+        .expect("the reasoning stage is declared");
+    assert_eq!(
+        reason.resources(),
+        [
+            crate::node::ENGINE_RESOURCE,
+            crate::node::SERIALIZATION_BUFFER_RESOURCE,
+        ]
+    );
+    assert_eq!(declared.resources.as_slice(), reason.resources());
+}
+
 #[test]
 fn schema_publication_preserves_distinct_loss_targets_in_rdf() {
     let mut losses = purrdf::LossLedger::new();

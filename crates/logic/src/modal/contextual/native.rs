@@ -27,7 +27,7 @@ use crate::reason::refute::RefutationPremise;
 use crate::rule_ir::Fact;
 use purrdf::TermValue;
 
-pub use evidence::{
+pub(crate) use evidence::{
     NativeContextualAnalysisStop, NativeContextualReceipt, NativeContextualUpstreamStop,
 };
 
@@ -128,6 +128,58 @@ pub(crate) fn definition_vocabulary() -> impl Iterator<Item = StatementPattern> 
         )))
 }
 
+/// Standpoint qualification fields read from original contextual source records.
+pub(crate) fn source_qualification_vocabulary() -> impl Iterator<Item = StatementPattern> {
+    [OWNER, STATUS]
+        .into_iter()
+        .map(|predicate| StatementPattern::relation(Some(predicate), None))
+}
+
+/// Gather just the declaration and observation worlds selected by goal requests.
+/// The contextual source view preserves statement scopes and blank identities.
+fn goal_input(
+    sources: &BTreeMap<String, Arc<[RefutationPremise]>>,
+    worlds: &mut BTreeMap<String, LogicalGraph>,
+) -> gmeow_errors::Result<Option<Arc<purrdf::RdfDataset>>> {
+    let mut selected = BTreeMap::new();
+    for (world, rows) in sources {
+        let requests: BTreeSet<_> = rows
+            .iter()
+            .filter(|row| {
+                row.predicate == super::RDF_TYPE
+                    && row.object.as_iri()
+                        == Some("https://blackcatinformatics.ca/logic/GoalEvaluationRequest")
+            })
+            .map(|row| &row.subject)
+            .collect();
+        if requests.is_empty() {
+            continue;
+        }
+        selected.insert(world.clone(), Arc::clone(rows));
+        for row in rows.iter().filter(|row| {
+            row.predicate == "https://blackcatinformatics.ca/logic/evaluatedAgainst"
+                && requests.contains(&row.subject)
+        }) {
+            let name = LogicalGraph::Named(row.object.clone());
+            let graph = name.world()?;
+            let observed = sources.get(&graph).ok_or_else(|| {
+                diagnostic(super::malformed(
+                    "a goal request selects an absent observation graph",
+                ))
+            })?;
+            worlds.insert(graph.clone(), name);
+            selected.insert(graph, Arc::clone(observed));
+        }
+    }
+    if selected.is_empty() {
+        return Ok(None);
+    }
+    let view = source::SourceView::new(&selected)?;
+    let mut builder = purrdf::RdfDatasetBuilder::new();
+    purrdf::ir::import::DatasetImporter::new(&mut builder, &view)?.append()?;
+    Ok(Some(builder.freeze()?))
+}
+
 struct Request {
     identity: String,
     formula: String,
@@ -140,6 +192,7 @@ struct Request {
 
 /// Shared immutable contextual preparation for one exact original source.
 pub(crate) struct NativeContextualProgram {
+    pub(crate) goal_input: Option<Arc<purrdf::RdfDataset>>,
     requests: Vec<Request>,
     effects: Vec<WorldProducerEffect>,
     worlds: BTreeMap<String, LogicalGraph>,
@@ -174,19 +227,34 @@ impl NativeContextualProgram {
         sources: &BTreeMap<String, Arc<[RefutationPremise]>>,
     ) -> gmeow_errors::Result<Self> {
         let mut prepared = Self {
+            goal_input: None,
             requests: Vec::new(),
             effects: Vec::new(),
             worlds: BTreeMap::new(),
             definitions: Vec::new(),
         };
-        let has_request = sources
-            .values()
-            .flat_map(|sources| sources.iter())
-            .any(|row| {
-                row.predicate == super::RDF_TYPE
-                    && row.object.as_iri()
-                        == Some("https://blackcatinformatics.ca/logic/ContextualEvaluationRequest")
-            });
+        let mut has_request = false;
+        let mut has_goal = false;
+        for row in sources.values().flat_map(|rows| rows.iter()) {
+            if row.predicate != super::RDF_TYPE {
+                continue;
+            }
+            match row.object.as_iri() {
+                Some("https://blackcatinformatics.ca/logic/ContextualEvaluationRequest") => {
+                    has_request = true
+                }
+                Some("https://blackcatinformatics.ca/logic/GoalEvaluationRequest") => {
+                    has_goal = true
+                }
+                _ => continue,
+            }
+            if has_request && has_goal {
+                break;
+            }
+        }
+        if has_goal {
+            prepared.goal_input = goal_input(sources, &mut prepared.worlds)?;
+        }
         if has_request {
             let view = source::SourceView::new(sources)?;
             let requests = request_sources(&view, None).map_err(diagnostic)?;
@@ -419,7 +487,7 @@ impl NativeContextualProgram {
         state: &mut NativeContextualExecution,
         worlds: &mut BTreeMap<&str, NativeWorldSnapshot<'_>>,
         governor: &StepGovernor,
-        stop: NativeContextualUpstreamStop,
+        stop: &NativeContextualUpstreamStop,
     ) -> gmeow_errors::Result<NativeContextualBatch> {
         use crate::result::{
             Assumption, BudgetLimit, BudgetUsage, CompletenessStatus, EvaluationStatus,
@@ -440,7 +508,7 @@ impl NativeContextualProgram {
             }
             let frame = request.frame.unvisited();
             let allowance = governor.remaining();
-            let mut provenance = Self::provenance(request, &frame, allowance, Some(&stop))?;
+            let mut provenance = Self::provenance(request, &frame, allowance, Some(stop))?;
             let inference = matches!(&stop, NativeContextualUpstreamStop::InferenceExhausted);
             let blocked = matches!(&stop, NativeContextualUpstreamStop::Blocked { .. });
             provenance.consumed_budget = BudgetUsage {

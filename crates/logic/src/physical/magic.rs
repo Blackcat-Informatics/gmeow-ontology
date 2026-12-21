@@ -98,8 +98,6 @@ use purrdf::TermValue;
 use crate::physical::binding_pattern::BindingPattern;
 use crate::physical::incremental::{IncrementalSession, SignedFact};
 use crate::physical::seminaive::{NativeOutcome, UnsupportedKind, evaluate};
-#[cfg(test)]
-use crate::physical::store::extract_edb;
 use crate::physical::store::{RelationStore, extract_edb_patterns};
 use crate::profile_gate;
 use crate::provenance::term_display;
@@ -1374,7 +1372,6 @@ pub(crate) fn prepare_incremental_query(
     foreign: &dyn WorldFactSource,
     world: &str,
     program: &QProgram,
-    contract_hash: &str,
     budget: &Budget,
 ) -> gmeow_errors::Result<Option<IncrementalQuerySession>> {
     if budget.max_steps.is_some() || profile_gate::has_cut(program) || program.goal.atoms.len() != 1
@@ -1449,7 +1446,7 @@ pub(crate) fn prepare_incremental_query(
     for seed in &transformed.seeds {
         edb.push(seed_to_fact(seed)?);
     }
-    let state = IncrementalSession::new(contract_hash, edb, &transformed.rules)?;
+    let state = IncrementalSession::new(edb, &transformed.rules)?;
     Ok(Some(IncrementalQuerySession {
         state,
         goal: goal_atom,
@@ -1524,7 +1521,7 @@ enum FallbackOutcome {
 /// failure) from either the transformed or the base evaluation.
 fn eval_with_base_fallback(
     contract_hash: &str,
-    edb: RelationStore,
+    edb: &RelationStore,
     transformed_rules: Vec<EvalRule>,
     base_rules: Vec<EvalRule>,
     max_steps: Option<u64>,
@@ -1548,7 +1545,7 @@ fn eval_with_base_fallback(
                 UnsupportedKind::NonStratifiable,
             ));
         };
-        return match evaluate(base_edb()?, base_exe.as_ref(), max_steps)? {
+        return match evaluate(&base_edb()?, base_exe.as_ref(), max_steps)? {
             NativeOutcome::Decided(budgeted) => {
                 let frontier = budgeted.frontier();
                 Ok(FallbackOutcome::Decided {
@@ -1610,10 +1607,6 @@ struct BinaryEvaluation {
     frontier: CompletionFrontier,
     demand_pruning_dropped: bool,
     goal_atom: EvalAtom,
-    base_rules: Vec<EvalRule>,
-    executed_rules: Vec<EvalRule>,
-    base_edb_facts: Vec<Fact>,
-    control_predicates: BTreeSet<String>,
 }
 
 type AnnotatedRows<E> = BTreeMap<Binding, (E, Vec<AnnotationDerivation<E>>)>;
@@ -1687,15 +1680,6 @@ fn evaluate_binary_under(
         Err(kind) => return Ok(NativeOutcome::Unsupported(kind)),
     };
     let transformed = magic_transform(&rules, &goal_atom, goal_adornment(goal));
-    let mut control_predicates: BTreeSet<String> = transformed
-        .rules
-        .iter()
-        .filter(|rule| rule.rule_iri.contains("::magic/"))
-        .map(|rule| rule.head.predicate.clone())
-        .collect();
-    for seed in &transformed.seeds {
-        control_predicates.insert(seed.predicate.clone());
-    }
 
     let mut source_patterns = binary_source_patterns(&rules, &goal_atom);
     // A metric-form builtin's Gram/vector cells ride in no body atom, so probe the
@@ -1716,9 +1700,9 @@ fn evaluate_binary_under(
     let base_rules = rules;
     let outcome = eval_with_base_fallback(
         contract_hash,
-        edb,
-        transformed_rules.clone(),
-        base_rules.clone(),
+        &edb,
+        transformed_rules,
+        base_rules,
         budget.max_steps,
         || extract_edb_patterns(foreign, world, &source_patterns),
     )?;
@@ -1734,53 +1718,9 @@ fn evaluate_binary_under(
             frontier,
             demand_pruning_dropped,
             goal_atom,
-            base_rules: base_rules.clone(),
-            executed_rules: if demand_pruning_dropped {
-                base_rules
-            } else {
-                transformed_rules
-            },
-            base_edb_facts,
-            control_predicates: if demand_pruning_dropped {
-                BTreeSet::new()
-            } else {
-                control_predicates
-            },
         })),
         FallbackOutcome::Unsupported(kind) => Ok(NativeOutcome::Unsupported(kind)),
     }
-}
-
-/// Resolve `program`'s single backward goal against `world` via the native magic-sets core.
-///
-/// # Native-authority contract
-///
-/// The native core is AUTHORITATIVE for every request it decides: a
-/// [`NativeOutcome::Decided`] answer is the whole answer (exact, or an honestly-downgraded
-/// complete over-approximation on the native base fallback). A
-/// [`NativeOutcome::Unsupported`] gap — cut, arithmetic residue, a non-binary shape, a
-/// genuinely non-stratifiable program, or a floundering NAF goal — is surfaced by production
-/// [`crate::dispatch::dispatch_query`] as a typed hard failure. There is no external oracle,
-/// secondary evaluator, or demotion route. Stratified negation stays entirely inside this
-/// native path (decided or a declared gap); it is never a silent drop.
-pub(crate) fn resolve_native(
-    foreign: &dyn WorldFactSource,
-    world: &str,
-    program: &QProgram,
-    budget: &Budget,
-) -> gmeow_errors::Result<NativeOutcome<AnswerSet>> {
-    // A bare-`QProgram` entry owns no structured-term arena; a parsed program is flat, so the
-    // fresh DAG is unused. A caller holding a STRUCTURED program interned into a live DAG calls
-    // `resolve_native_under` directly, passing that owning arena so the `Struct` nodes resolve.
-    let mut dag = gmeow_term_arena::engine::TermDag::new();
-    resolve_native_under(
-        "gmeow-backward-unscoped-v1",
-        foreign,
-        world,
-        program,
-        budget,
-        &mut dag,
-    )
 }
 
 /// Contract-scoped form used by production dispatch.
@@ -2124,7 +2064,7 @@ where
         world,
         &edb,
         executable.as_ref(),
-        super::annotation::AnnotationExecution::new(
+        &super::annotation::AnnotationExecution::new(
             budget.max_steps,
             &seed_annotations,
             &control_predicates,

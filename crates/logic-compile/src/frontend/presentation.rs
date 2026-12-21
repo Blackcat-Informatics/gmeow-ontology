@@ -24,7 +24,7 @@ mod tests;
 const MAX_SOURCE_WORK: usize = 1_048_576;
 const MAX_SOURCE_MERGES: usize = 4096;
 
-fn family(kind: &SourceUnitKind) -> Option<OwnerFamily> {
+fn family(kind: SourceUnitKind) -> Option<OwnerFamily> {
     Some(match kind {
         SourceUnitKind::FinitePresentation => OwnerFamily::FinitePresentation,
         SourceUnitKind::PresentationContext => OwnerFamily::PresentationContext,
@@ -37,7 +37,7 @@ fn family(kind: &SourceUnitKind) -> Option<OwnerFamily> {
     })
 }
 
-pub(super) fn owns_kind(kind: &SourceUnitKind) -> bool {
+pub(super) fn owns_kind(kind: SourceUnitKind) -> bool {
     family(kind).is_some()
         || matches!(
             kind,
@@ -73,7 +73,7 @@ pub(super) fn extract(
         .flat_map(|unit| {
             unit.declared_kinds
                 .union(&unit.required_kinds)
-                .filter_map(|kind| family(kind).map(|family| (unit.node, family)))
+                .filter_map(|kind| family(*kind).map(|family| (unit.node, family)))
         })
         .collect();
     if roots.is_empty() {
@@ -486,11 +486,7 @@ impl Reader<'_> {
         }
         let mut unsupported_constructs = BTreeSet::new();
         for value in self.values(node, "unsupportedConstruct")? {
-            let value = self.string(value, "unsupportedConstruct")?;
-            if value.trim().is_empty() {
-                return Err(self.error(node, "unsupportedConstruct requires a nonempty xsd:string"));
-            }
-            unsupported_constructs.insert(value);
+            unsupported_constructs.insert(self.named(value)?);
         }
         self.data.evidence.insert(
             name.clone(),

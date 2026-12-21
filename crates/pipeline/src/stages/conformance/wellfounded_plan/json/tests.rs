@@ -49,11 +49,11 @@ fn json_conformance_plan_and_signature_errors_preserve_causal_replay() {
     use gmeow_errors::{Diag, DiagLedger, StageId};
     let mut ledger = DiagLedger::new();
     let premise = ledger.attach(
-        Diag::from(std::io::Error::other("parse premise")).with_focus("urn:plan:premise"),
+        &Diag::from(std::io::Error::other("parse premise")).with_focus("urn:plan:premise"),
         StageId::new("parse"),
     );
     let failure = ledger.record(
-        Diag::from(std::io::Error::other("walk refused"))
+        &Diag::from(std::io::Error::other("walk refused"))
             .with_focus("urn:plan:walk")
             .with_antecedents([premise]),
         StageId::new("walk"),

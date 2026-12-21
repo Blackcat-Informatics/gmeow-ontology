@@ -1,170 +1,162 @@
 <!-- SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca> -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 
-# GMEOW Language — The Projection Contract
+# Language projections
 
-> The **projection charter** of the GMEOW Language design set: the generated lossy lowerings from
-> the canonical `lang:` model to the external linguistic ecosystems, each carrying a preservation
-> judgment in the loss ledger. Every artifact named here is a **projection of `gmeow.gts`** under
-> the pipeline-spine doctrine — generated from the canon, gated for drift, and never a second
-> source of truth. The canonical structures being lowered are defined in
-> [`LANG-FORMS.md`](LANG-FORMS.md), [`LANG-MEANING.md`](LANG-MEANING.md), and
-> [`LANG-TRANSLATION.md`](LANG-TRANSLATION.md); the gates that police this contract are in
-> [`LANG-CONFORMANCE.md`](LANG-CONFORMANCE.md); ingestion — each projection run backwards — is in
-> [`LANG-RUNTIME.md`](LANG-RUNTIME.md).
->
-> **Reading this charter.** The declarative present tense is normative: "X is" means a conforming
-> realization implements X, established by the slice's shapes, competency queries, and the
-> projection loss ledger — not a claim that any implementation already realizes X except as those
-> gates demonstrate.
+A correspondence states what a mapping preserves. A projection emits a
+particular document or graph. The [grounding contract](../../README.md)
+assigns the correspondence to the slice that understands the target.
+The [projection registry](../../../../crates/lang-bridge/src/registry.rs)
+associates each emission with a correspondence and a loss record.
+Inspect that record before admitting the output for a particular use.
 
-## The contract
+## Grounding laws and generated views
 
-Five rules govern every projection in this charter, restated from the manifesto once and enforced
-per target:
+The [lexical mappings](../mappings/lexical-bridges.ttl) cover selected OntoLex,
+LexInfo, Global WordNet, NIF and Web Annotation terms. The
+[identifier mappings](../mappings/equivalences.ttl) relate local individuals
+to external authorities. These laws belong to `graph/correspondence-laws`
+in `gmeow.gts` independently of which presentation formats are requested.
+A close match between classes cannot establish an exact document round trip.
 
-1. **Generated, never hand-authored.** Each surface is emitted from the canonical model by the
-   pipeline; a hand edit to a generated surface is drift and fails the gate.
-2. **Preservation is declared per target** using the existing `logic:` `preservationKind`
-   vocabulary verbatim — the slice mints no near-synonyms — and recorded in the same loss ledger
-   as the OWL, Datalog, SHACL, and correspondence lowerings.
-3. **Unsupported constructs are enumerated.** Each target declares what it cannot carry; an
-   undeclared unsupported construct is a conformance failure, not a footnote.
-4. **Declared-exact projections round-trip.** Any target claiming `ExactPreservation` for a
-   fragment is held to section/retraction on the conformance corpus.
-5. **External identifiers name alignments, not identity** — inherited unchanged.
+For each emission, state the preserved observation, list unsupported constructs
+and identify any lost information. Exactness requires checking the declared
+round trip on the admitted fragment. See the
+[correspondence calculus](../../logic/design/LOGIC-CORRESPONDENCE.md)
+and the [conformance matrix](LANG-CONFORMANCE.md).
 
-## Shipped grounding laws versus projections
+## Selected literal projection contracts
 
-The `lang:` grounding slice owns both, but they are different artifacts. The
-canonical correspondence catalogs under `mappings/` compile to shipped,
-content-addressed `logic:GroundingCorrespondence` records. The 21-row
-`lexical-bridges.ttl` catalog covers OntoLex-Lemon, LexInfo, Global WordNet
-schema, NIF, and Web Annotation; the existing equivalence catalog carries
-identifier and lexical authority links. These laws remain in
-`graph/correspondence-laws` even when no presentation export is requested.
+`lang:literalValue` carries a complete RDF literal with lexical form,
+datatype, language and direction as applicable. A domain property can
+specialize the carrier while keeping its owner, domain and cardinality.
+See [literal language and direction](LANG-FORMS.md#literal-language-and-direction)
+for the narrower rules on natural-language fields.
 
-OntoLex documents, CoNLL-U, SemAF/AMR, NIF/OA selector documents, TEI, BCP-47,
-EBNF/ABNF, and GMN emissions are codec or presentation projections. They are
-generated views with preservation/loss records. A target can have a narrow
-grounding row and a richer output projection, but the output never becomes the
-authority for the row.
+The [named correspondence](../mappings/literal-value-bridge.ttl)
+`lang:literalValueSchemaBridge` relates this carrier to
+[Schema.org value](https://schema.org/value)<!-- cite:lang-projections-schema-value -->.
+Its `logic:ValidationOnly` judgment warrants no equivalence between
+numeric, textual and domain-specific meanings.
 
-## The targets
+1. A mapping template chooses exactly one target mode, `gmeow:tPred` or
+   `gmeow:tPredFromCorrespondence`. The latter selects the actual named
+   correspondence. Admission binds its canonical content identity,
+   original owned mapping artifact and exact source-property premises.
+   The template subject and object must be the two variables of one
+   admitted mandatory source atom.
+2. [Template selection](../../../../crates/logic-compile/src/projections/selected_templates.rs)
+   rejects an unresolved alias, conflicting modes, malformed witness or
+   missing source specialization before lowering or classifying residue.
+   A domain mapping cannot confer grounding authority by redeclaration.
+3. The native correspondence graph retains each binding's realized source
+   body and its selected dependencies. The typed `<profile>.projection.json`
+   product derives its forward CONSTRUCT and required SELECT checks from
+   that body. Transport reconstruction checks the independent binding
+   premises, so editing the product and its check list together cannot
+   remove an obligation. Content, catalog, binding and program identities
+   bind the actual content and original sources. Use `.rq` files for
+   inspection. They cannot replace the typed program.
+4. All selected profiles preflight their matched subject and value rows on
+   the same immutable input before any CONSTRUCT runs. An unbound,
+   nonliteral or malformed value requires refusal of the operation.
+   Valid values retain every RDF literal component. Installed consumers
+   require the structural graph and exact bounded members of authenticated
+   cell and query archives. A missing or duplicate required member fails.
 
-### OntoLex-Lemon — the lexicon surface
+[Authored execution cases](../../../../crates/pipeline/src/projection_execution/tests.rs)
+describe the boundaries on controlled inputs. Generated-bundle, installed
+consumer and repository-wide ratchet acceptance each require their own
+authenticated inputs and results.
 
-The primary lexical projection: `lang:Lexeme` → `ontolex:LexicalEntry`, `lang:WordForm` →
-`ontolex:Form` (with UD-aligned features lowered to lexinfo properties), `lang:Sense` →
-`ontolex:LexicalSense`, entity-kind denotation records → `ontolex:denotes`/`ontolex:reference`.
+## Lexicons and sense inventories
 
-**Declared loss.** Lemon has no vantage, no interpretation acts, no co-resident readings with
-held support, and no preservation-judged translation — the epistemic layer flattens. Denotation
-kinds beyond entity/class reference (`lang:denotesLogicFormula` and kin) have no Lemon target and
-are enumerated unsupported. Judgment: faithful for form/sense/reference structure, lossy for
-epistemic shape.
+The [OntoLex exporter](../../../../crates/lang-bridge/src/ontolex.rs)
+projects a lexeme to a lexical entry, a word form to a form and a sense
+to a lexical sense. Follow the distinctions in the
+[OntoLex community report](https://www.w3.org/2016/05/ontolex/)<!-- cite:lang-projections-lex -->.
 
-### WordNet / ILI — the sense-inventory alignment
+| Relationship | Property on an entry | Property on a sense |
+|---|---|---|
+| Link to a lexical concept | `ontolex:evokes` | `ontolex:isLexicalizedSenseOf` |
+| Reference to an entity | `ontolex:denotes` | `ontolex:reference` |
 
-Not an emission target but an **alignment surface**: `lang:Sense` individuals align to synsets via
-native alignment cells (reified `skos:*Match` statements) lowered as `logic:Correspondence`, with the interlingual index as
-the cross-language pivot where it helps. **Declared loss.** A synset is coarser than a GMEOW
-sense with its contexts; alignment confidence is recorded per mapping, and synset membership is
-never imported as sense identity.
+The emitted view omits support for competing readings and the structure of
+interpretation acts. A formula-valued denotation falls outside the exported
+entity and class references. On import, an ambiguous entry-level reference
+cannot choose a sense. See the [runtime contract](LANG-RUNTIME.md).
 
-### Universal Dependencies / CoNLL-U — the morphosyntax surface
+[Global WordNet Formats](https://globalwordnet.github.io/schemas/)<!-- cite:lang-projections-gw -->
+distinguishes synset membership and a link to an interlingual index.
+[Wikidata's lexicographical model](https://www.wikidata.org/wiki/Wikidata:Lexicographical_data/Documentation)<!-- cite:lang-projections-lexemes -->
+distinguishes lexemes, senses and forms. Align the appropriate local
+object. A lexical alignment supplies neither the referent of an occurrence
+nor a logical subsumption axiom.
 
-Analyzed composed forms lower to CoNLL-U: word forms to token rows, `lang:MorphFeature` pairs to
-the FEATS column, `lang:slotRole` individuals to UD relations, `lang:formHead` to HEAD. This is
-also the highest-traffic **ingestion** surface (backwards, in
-[`LANG-RUNTIME.md`](LANG-RUNTIME.md)).
+## Token and document structure
 
-**Declared loss.** CoNLL-U is per-sentence and tree-shaped: cross-sentence structure, readings
-beyond the single tree (ambiguity!), senses, denotations, and all provenance drop. The projection
-therefore emits one file per *reading*, never a silently chosen winner. Judgment: faithful for
-single-reading morphosyntax, lossy above it.
+[CoNLL-U version 2](https://universaldependencies.org/format.html)<!-- cite:lang-projections-ud -->
+defines ten tab-separated fields and distinct identifiers for words,
+multiword ranges and empty nodes. The [forward projection](../../../../crates/lang-bridge/src/conllu.rs)
+works per analysis. In the [ambiguous sentence](../examples/forms-and-sign-systems.ttl),
+the noun and verb readings of *duck* have different dependencies.
+Keep both. A missing part of speech remains unspecified. Importing an
+existing document has a separate byte recovery contract.
 
-### ISO 24617 SemAF / AMR — the meaning-annotation surface
+The [TEI exporter](../../../../crates/lang-bridge/src/tei.rs) selects an
+ordered word and analysis view. Its omissions include alternative readings,
+denotations, support and preservation judgments. These are limits of this
+export. [TEI P5, chapter 18](https://tei-c.org/release/doc/tei-p5-doc/en/html/AI.html)<!-- cite:lang-projections-tei -->
+describes other ways to associate interpretations and linguistic analyses
+with text.
 
-Denotation records whose targets are `logic:` formulas lower to meaning-graph annotations: AMR
-graphs and SemAF (dialogue acts from `lang:communicativeForce`, semantic roles read off the
-lowered `logic:` predicates). **Declared loss.** AMR has no quantifier scope, no modality depth,
-and no vantage; role inventories are coarser than full-FOL structure. The lowering is
-program-dependent: disclosed, judged per emission, never treated
-as the meaning itself.
+## Meaning annotations
 
-### NIF / Web Annotation — the stand-off anchoring surface
+The [SemAF and AMR exporter](../../../../crates/lang-bridge/src/semaf.rs)
+selects a coarse graph for a formula denotation and can label a communicative
+act by force. The [AMR paper](https://aclanthology.org/W13-2322/)<!-- cite:lang-projections-amr -->
+describes rooted, labeled graphs for sentence meaning. The local output
+carries a bounded reading of the selected formula. It supplies no general
+recovery of quantifier scope or guarantee of conformance to every SemAF
+part. Other denotation kinds receive an unsupported judgment.
 
-Surface forms with declared normalization anchor NIF/OA selectors (offsets, quotes) for
-interoperability with annotation tooling. **Declared loss.** Offsets bind to one surface form —
-re-encoding invalidates them by design; the projection records which surface (with which
-normalization) each anchor addresses, which is exactly the invariant NIF itself leaves implicit.
+## Stand-off anchors
 
-### TEI — the document surface
+[NIF Core](https://raw.githubusercontent.com/NLP2RDF/ontologies/master/nif-core/nif-core.ttl)<!-- cite:lang-projections-nifsrc -->
+relates a span to its context and boundary indices.
+[Web Annotation, §4.2.5](https://www.w3.org/TR/annotation-model/)<!-- cite:lang-projections-oa -->
+uses Unicode code points, with the start included and the end excluded.
+Keep a reference to the exact source and normalization. Editing or
+normalizing the text can move the selected span.
 
-Document-scale composed forms and their renderings lower to TEI encodings for scholarly
-interchange. **Declared loss.** TEI carries structure and some analysis but not denotation
-records, readings, or preservation judgments; the emission enumerates the dropped strata.
+The [selector exporter](../../../../crates/lang-bridge/src/nif.rs)
+copies numeric endpoints and adds `x-offset-space` to its Web Annotation
+output. This field does not convert offsets. For standards-based position
+selection, supply code-point offsets against the correct representation.
+For example, a UTF-8 byte end of 2 just after *é* in *éx* would select both
+characters if read as a code-point end. A byte or grapheme index needs a
+separate conversion justified by the source text.
 
-### BCP-47 / ISO 639 / ISO 15924 — the identification surface
+## Language tags
 
-Sign systems, varieties, scripts, and orthographies emit their registry identifiers — the
-existing `gmeow:bcp47Tag` discipline, now generated from variety structure (`fr` + Canada →
-`fr-CA`) rather than asserted. **Declared loss.** Tags are lossy by construction (no history, no
-variety relations, no orthography split); the tag-emission map is total over systems that have
-registry entries and records the systems that do not, which is data, not failure.
+The [tag projection](../../../../crates/lang-bridge/src/bcp47.rs)
+uses the parent system's notation, a script derived from the orthography
+and a region or variant classified by the shape of the variety's notation.
+It omits a script matching the parent's default. In the form example the
+result is `fr-CA`. This procedure covers a restricted pattern. It cannot
+validate every combination against the registry or uniquely identify a
+variety. For syntax, validity and selection see
+[RFC 5646](https://www.rfc-editor.org/rfc/rfc5646.txt)<!-- cite:lang-projections-rfc -->.
 
-### EBNF / ABNF — the grammar surface
+## Grammars and model notation
 
-`lang:Grammar` objects emit ISO 14977 EBNF and RFC 5234 ABNF files. For formal sign systems this
-is the strongest projection in the charter: the emitted grammar is held to **round-trip**
-(parse-back to an isomorphic grammar object) and claims `ExactPreservation` for the
-context-free fragment, gated by section/retraction on the conformance corpus — the `lang:` peer
-of the CL-dialect round-trip bar. **Declared loss.** Rule provenance, licensing links from forms,
-and versioning drop into the file's comments at best; non-context-free side conditions are
-enumerated unsupported per emission.
+The [grammar bridge](../../../../crates/lang-bridge/src/grammar.rs)
+handles selected EBNF and ABNF constructs. Compare the EBNF notation in
+[XML, §6](https://www.w3.org/TR/xml/)<!-- cite:lang-projections-ebnf -->
+with the rules and operators of [RFC 5234](https://www.rfc-editor.org/rfc/rfc5234.txt)<!-- cite:lang-projections-abnf -->.
+The local round trip compares canonical grammar trees. It proves no
+equivalence between arbitrary grammar languages.
 
-### GMN — the model-notation surface
-
-The token-compact model surface of [`LANG-GMN.md`](LANG-GMN.md): the GMN writer emits the GMN-1
-notation (`gmeow:gmnModelNotation`) from the GMN-0 narrow-waist normal form — the forward/put leg,
-registered through this charter's registry like every other target, with its preservation
-**derived** from the executed dialect crossings (`gmeow:gmnCorrNormalToGmn` and kin), never
-declared. **Preservation kind `ExactPreservation`.** The GMN-0 → GMN-1 crossing is a
-section/retraction with a retained mnemomorphic witness: full IRIs invert through the codebook's
-version-pinned, injectivity-gated alias bijection; confidence and annotations ride BY REFERENCE
-(never inlined, never lost). **Enumerated unsupported constructs: none within its covered
-domain.** The declared domain is the ENTIRE GMN-0 normal form; the codec is total over the
-grounding slices' GMN-0 (logic, lang, math) now (hard-fail on any uncovered grounding construct —
-`lang:GmnUncoveredTerm`, never a silent drop), and coverage of every other slice's GMN-0 is a
-measured, gated slice-quality axis (`axisGmn1Coverage`) rather than a silently assumed drop.
-**Round-trip verdict: discharged by execution.** The claim is honest only once the GMN-1
-round-trip gate (a `superset.rs`-style byte-teeth gate over the codec) runs green, exactly as
-`gmeow:gmnCorrNormalToGts` is discharged by the narrow-waist superset gate. GMN's declared rate
-(`gmeow:gmnDeclaredRate`) is the loss ledger's first rate–fidelity instance: a target whose ledger
-row carries the token rate the encoding is contracted to, now alongside a zero structural-drop set.
-
-### Wikidata lexemes — the authority surface
-
-Lexemes, senses, and sign systems align to Wikidata L-ids, sense ids, and QIDs as
-native alignment cells — authority links naming alignments, with the GMEOW term
-remaining the definition. Live-verification of ids follows the repository's established
-curl-validation discipline for QIDs.
-
-## The docs trees — a projection this slice re-types, not re-builds
-
-The multilingual documentation trees are already generated projections of `gmeow.gts`. This
-charter adds no second docs pipeline; it types what the existing one produces — each non-English
-page a `lang:Rendering` and its pairing with the English peer a `lang:Translation` with
-per-unit judgments ([`LANG-TRANSLATION.md`](LANG-TRANSLATION.md)) — so translation loss lands in
-the same ledger as every other projection loss. The executable-docs bloat boundary (exec assets
-gated to the English tree) becomes a *declared* asymmetry of the translation records rather than
-an undocumented pipeline fact.
-
-## Loss-ledger placement
-
-Every target above lands one row per emission in the projection loss ledger with: target, fragment
-projected, `logic:preservationKind`, enumerated unsupported constructs, and the round-trip verdict
-where exactness is claimed. Adding a target to this charter is a `LEDGER_TARGETS`-class change
-with the known drift profile (projection-report snapshots, mappings-union, conformance ledger
-rows) and is wired at implementation time through the same sites as every other projection.
+The [GMN projection](LANG-GMN.md#generated-projections) publishes
+versioned model-notation artifacts. The [translation guide](LANG-TRANSLATION.md)
+describes catalog-based page renderings and controlled verbalizations.

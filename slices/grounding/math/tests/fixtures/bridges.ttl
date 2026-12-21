@@ -25,13 +25,15 @@ ex:rCorr a logic:Correspondence ;
     logic:morphismClass logic:LossyLens ;
     logic:preservationKind logic:ValidationOnly ;
     logic:mnemomorphic true .
-# The computation product routed to logic: (the math:/logic: split).
-# A math:SymbolReference: the concrete form for a computation that is NAMED but not
-# decomposed. The abstract math:MathematicalExpression base names no concrete form, so it
-# carries no structural identity at all (math:UnrecognizedExpressionType).
-ex:rComp a math:SymbolReference ;
+# The conclusion names the computation and records its propositional lowering.
+ex:rStatement a math:MathematicalStatement ;
+    gmeow:wasGeneratedBy ex:rRun ;
+    math:hasConclusion ex:rComp .
+ex:rComp a math:MathematicalExpression , math:SymbolReference ;
     math:hasMathematicalSymbol ex:rCompSymbol ;
     gmeow:wasGeneratedBy ex:rRun ;
+    math:denotationKind math:denotesProposition ;
+    math:logicLoweringPreservation logic:SoundUnderApproximation ;
     math:compilesToLogicFormula ex:rLogic .
 ex:rCompSymbol a math:MathematicalSymbol .
 # A well-formed atomic logic: AST node. logic:FormulaConstructorConstraint requires EXACTLY

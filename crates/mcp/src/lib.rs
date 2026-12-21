@@ -279,7 +279,7 @@ use purrdf::{RdfDatasetBuilder, RdfQuad, RdfTerm};
 
 // The bundle READ side is a CORE-segment dependency in full: the fold view, the consumer
 // term record, and the export renderers are reached only by core tools and core resources.
-// The reasoning image reads the carrier dataset straight off `purrdf::import_gts_events`
+// The reasoning image reads the carrier dataset straight off the replay import
 // and needs none of it.
 #[cfg(feature = "core")]
 use gmeow_bundle_view::export::{self, FoldView, Term};
@@ -1203,10 +1203,6 @@ fn search_documentation(
                 .to_string(),
         )));
     }
-    let value = query_results::envelope(gmeow_bundle_view::native_query::query(
-        docs,
-        DOC_SEARCH_QUERY,
-    )?)?;
 
     // Aggregate the (repeatable advice/alignment/missing) rows back per entry subject.
     #[derive(Default)]
@@ -1221,18 +1217,18 @@ fn search_documentation(
         missing: BTreeSet<String>,
     }
     let mut by_subject: BTreeMap<String, Acc> = BTreeMap::new();
-    for row in select_rows(&value) {
+    docs_select_each(docs, DOC_SEARCH_QUERY, |row| {
         let (Some(subject), Some(ty), Some(label)) =
             (row.get("s"), row.get("type"), row.get("label"))
         else {
-            continue;
+            return Ok(());
         };
         let kind = match iri_local_name(ty) {
             "DocumentedTerm" => "term",
             "DocumentedSlice" => "slice",
             "DocumentedConcern" => "concern",
             // Any other typed subject is not a searchable documentation-entry record.
-            _ => continue,
+            _ => return Ok(()),
         };
         let acc = by_subject.entry(subject.clone()).or_default();
         acc.kind = kind.to_string();
@@ -1256,7 +1252,8 @@ fn search_documentation(
         if let Some(missing) = row.get("missing") {
             acc.missing.insert(iri_local_name(missing).to_string());
         }
-    }
+        Ok(())
+    })?;
 
     let query_lc = query.to_lowercase();
     let tokens: Vec<&str> = query_lc.split_whitespace().collect();
@@ -1301,34 +1298,39 @@ fn search_documentation(
     Ok(hits)
 }
 
-/// Extract the `results.bindings` of a native SPARQL JSON envelope into flat
-/// `var → lexical-value` rows for explicitly lexical display panels. This exit
-/// retains string-valued cells, not complete RDF terms; generic query tools use
-/// the complete native envelope. Shared by [`McpView::docs_select_rows`] and
-/// [`search_documentation`].
+/// Hand each row of a documentation SELECT to `each` as flat `var → lexical-value` entries for
+/// explicitly lexical display panels. This exit retains string-valued cells, not complete RDF
+/// terms: an IRI is its text, a literal its lexical form, a blank node its SPARQL results
+/// label, and a triple term is omitted; generic query tools use the complete native envelope.
+/// Shared by [`McpView::docs_select_each`] and [`search_documentation`].
 #[cfg(feature = "core")]
-fn select_rows(value: &purrdf_lex::json::Value) -> Vec<BTreeMap<String, String>> {
-    value
-        .get("results")
-        .and_then(|r| r.get("bindings"))
-        .and_then(purrdf_lex::json::Value::as_array)
-        .map(|bindings| {
-            bindings
-                .iter()
-                .filter_map(purrdf_lex::json::Value::as_object)
-                .map(|binding| {
-                    binding
-                        .iter()
-                        .filter_map(|(var, cell)| {
-                            cell.get("value")
-                                .and_then(purrdf_lex::json::Value::as_str)
-                                .map(|v| (var.clone(), v.to_owned()))
-                        })
-                        .collect::<BTreeMap<String, String>>()
-                })
-                .collect()
-        })
-        .unwrap_or_default()
+fn docs_select_each(
+    docs: &Arc<purrdf::RdfDataset>,
+    sparql: &str,
+    mut each: impl FnMut(&BTreeMap<String, String>) -> gmeow_errors::Result<()>,
+) -> gmeow_errors::Result<()> {
+    use purrdf::TermValue;
+    use purrdf_core::blank_label::{LabelAlphabet, encode_blank_label};
+    gmeow_bundle_view::native_query::select_each(docs, sparql, &[], |columns, cells| {
+        let row: BTreeMap<String, String> = columns
+            .names()
+            .iter()
+            .zip(cells)
+            .filter_map(|(var, cell)| {
+                let value = match cell.as_ref()? {
+                    TermValue::Iri(iri) => iri.clone(),
+                    TermValue::Literal { lexical_form, .. } => lexical_form.clone(),
+                    TermValue::Blank { label, scope } => {
+                        encode_blank_label(label, *scope, LabelAlphabet::BlankNodeLabel)
+                            .into_owned()
+                    }
+                    TermValue::Triple { .. } => return None,
+                };
+                Some((var.clone(), value))
+            })
+            .collect();
+        each(&row)
+    })
 }
 
 /// The string value of `key` in a JSON object, or `""` when absent / non-string.
@@ -1528,7 +1530,7 @@ impl McpView {
     /// Resolve a CURIE / local name / IRI / unambiguous prefix to its public
     /// metadata record (JSON envelope with `"ok"`), or a not-found envelope.
     #[cfg(feature = "core")]
-    fn lookup_term_json(&self, term: &str, requested: Vec<String>) -> String {
+    fn lookup_term_json(&self, term: &str, requested: &[String]) -> String {
         self.with_terms(requested, |terms| export::lookup_envelope(terms, term))
     }
 
@@ -1541,7 +1543,7 @@ impl McpView {
     /// allocate ONE owned `String` here because the resolved IRI has to outlive the
     /// cached `terms` slice that `with_terms` only lends for the closure's duration.
     #[cfg(feature = "core")]
-    fn resolve_term_iri(&self, term: &str, requested: Vec<String>) -> ConsumerResolution<String> {
+    fn resolve_term_iri(&self, term: &str, requested: &[String]) -> ConsumerResolution<String> {
         self.with_terms(requested, |terms| {
             match export::resolve_term_iri(terms, term) {
                 ConsumerResolution::Resolved(iri) => ConsumerResolution::Resolved(iri.to_owned()),
@@ -1568,11 +1570,11 @@ impl McpView {
         // Aggregate scalar fixture fields by IRI. Rationales are read separately
         // with full term identity. BTreeMap gives fixture-IRI order.
         let mut by_fixture: BTreeMap<String, (String, FixtureView)> = BTreeMap::new();
-        for row in self.docs_select_rows(&query)? {
+        self.docs_select_each(&query, |row| {
             let (Some(fixture), Some(kind), Some(text)) =
                 (row.get("f"), row.get("kind"), row.get("text"))
             else {
-                continue;
+                return Ok(());
             };
             by_fixture.entry(fixture.clone()).or_insert_with(|| {
                 (
@@ -1586,7 +1588,8 @@ impl McpView {
                     },
                 )
             });
-        }
+            Ok(())
+        })?;
 
         let wellformed_kind = format!("{GMEOW_NS}docFixtureKindWellformed");
         let counter_kind = format!("{GMEOW_NS}docFixtureKindCounterExample");
@@ -1614,11 +1617,11 @@ impl McpView {
         // Aggregate the (repeatable-premise) rows back per entailment IRI.
         let mut by_entailment: BTreeMap<String, (String, String, BTreeSet<String>)> =
             BTreeMap::new();
-        for row in self.docs_select_rows(&query)? {
+        self.docs_select_each(&query, |row| {
             let (Some(entailment), Some(rule), Some(conclusion)) =
                 (row.get("e"), row.get("rule"), row.get("conclusion"))
             else {
-                continue;
+                return Ok(());
             };
             let entry = by_entailment
                 .entry(entailment.clone())
@@ -1626,7 +1629,8 @@ impl McpView {
             if let Some(premise) = row.get("premise") {
                 entry.2.insert(premise.clone());
             }
-        }
+            Ok(())
+        })?;
         let out = by_entailment
             .into_values()
             .map(|(rule, conclusion, premises)| {
@@ -1651,14 +1655,13 @@ impl McpView {
     #[cfg(feature = "core")]
     fn competency_questions(&self, term_iri: Option<&str>) -> gmeow_errors::Result<Vec<Value>> {
         let query = competency_query(term_iri);
-        let result = gmeow_bundle_view::native_query::query(self.documentation()?, &query)?;
-        competency::records(result)
+        competency::records(self.documentation()?, &query)
     }
 
     /// The standard llmstxt.org vocabulary index (`llms.txt`) for `requested`,
     /// with bullets linking into the published docs site.
     #[cfg(feature = "core")]
-    fn llms_txt_text(&self, requested: Vec<String>) -> String {
+    fn llms_txt_text(&self, requested: &[String]) -> String {
         let title = self.title.clone();
         let version = self.version.clone();
         let doc_urls = self.doc_urls();
@@ -1671,7 +1674,7 @@ impl McpView {
     /// GMN-1 teachability primer. A carrier that fails to yield the primer's GMN-1 codebook is a
     /// HARD FAIL (no-optionality), never a silently primer-less complete form.
     #[cfg(feature = "core")]
-    fn llms_full_text(&self, requested: Vec<String>) -> gmeow_errors::Result<String> {
+    fn llms_full_text(&self, requested: &[String]) -> gmeow_errors::Result<String> {
         let title = self.title.clone();
         let version = self.version.clone();
         let modeled_defs = self.modeled_defs();
@@ -1712,7 +1715,7 @@ impl McpView {
         term: &str,
         detail: gmeow_docs_model::card::CardDetail,
         format: CardFormat,
-        requested: Vec<String>,
+        requested: &[String],
     ) -> gmeow_errors::Result<String> {
         use gmeow_docs_model::card::CardDetail;
         let modeled_defs = self.modeled_defs();
@@ -1793,12 +1796,13 @@ impl McpView {
         term_iri: &str,
     ) -> gmeow_errors::Result<Vec<gmeow_docs_model::card::CardDiagnostic>> {
         let mut by_code: BTreeMap<String, String> = BTreeMap::new();
-        for row in self.docs_select_rows(&diagnostics_by_term_query(term_iri))? {
+        self.docs_select_each(&diagnostics_by_term_query(term_iri), |row| {
             let (Some(code), Some(claim)) = (row.get("code"), row.get("claim")) else {
-                continue;
+                return Ok(());
             };
             by_code.entry(code.clone()).or_insert_with(|| claim.clone());
-        }
+            Ok(())
+        })?;
         Ok(by_code
             .into_iter()
             .map(|(code, note)| gmeow_docs_model::card::CardDiagnostic { code, note })
@@ -1816,14 +1820,15 @@ impl McpView {
         term_iri: &str,
     ) -> gmeow_errors::Result<Vec<gmeow_docs_model::card::CardLoss>> {
         let mut by_target: BTreeMap<String, String> = BTreeMap::new();
-        for row in self.docs_select_rows(&loss_by_term_query(term_iri))? {
+        self.docs_select_each(&loss_by_term_query(term_iri), |row| {
             let (Some(target), Some(judgment)) = (row.get("target"), row.get("judgment")) else {
-                continue;
+                return Ok(());
             };
             by_target
                 .entry(target.clone())
                 .or_insert_with(|| judgment.clone());
-        }
+            Ok(())
+        })?;
         Ok(by_target
             .into_iter()
             .map(|(target, preservation)| gmeow_docs_model::card::CardLoss {
@@ -1835,7 +1840,7 @@ impl McpView {
 
     /// The OKF manifest JSON envelope for `requested`.
     #[cfg(feature = "core")]
-    fn okf_index_json(&self, requested: Vec<String>) -> String {
+    fn okf_index_json(&self, requested: &[String]) -> String {
         self.with_terms(requested, export::okf_index_envelope)
     }
 
@@ -1859,76 +1864,67 @@ impl McpView {
         query_results::envelope(result)
     }
 
-    /// Run a SELECT over the documentation graph and return its rows as flat
-    /// `var → lexical-value` maps (the `results.bindings` of the native JSON
-    /// envelope, with each binding's `"value"` extracted). A missing/optional
-    /// variable is simply absent from a row's map.
+    /// Run a SELECT over the documentation graph and hand each row to `each` as a flat
+    /// `var → lexical-value` map. A missing/optional variable is simply absent from a row's map.
     #[cfg(feature = "core")]
-    fn docs_select_rows(
+    fn docs_select_each(
         &self,
         sparql: &str,
-    ) -> gmeow_errors::Result<Vec<BTreeMap<String, String>>> {
-        let value = self.run_docs_query(sparql)?;
-        Ok(select_rows(&value))
+        each: impl FnMut(&BTreeMap<String, String>) -> gmeow_errors::Result<()>,
+    ) -> gmeow_errors::Result<()> {
+        docs_select_each(self.documentation()?, sparql, each)
     }
 
     /// Read rationale terms separately from scalar fixture fields and term joins.
     #[cfg(feature = "core")]
     fn fixture_rationales(&self) -> gmeow_errors::Result<BTreeMap<String, Vec<LiteralView>>> {
         let docs = self.documentation()?;
-        let result = gmeow_bundle_view::native_query::query(
-            docs,
-            "PREFIX gm: <https://blackcatinformatics.ca/gmeow/> SELECT ?f ?rationale WHERE { ?f a gm:DocFixture ; gm:conformanceRationale ?rationale . }",
-        )?;
         let invalid = |message: &str| {
             gmeow_errors::Diag::of_kind(crate::error::Mcp::new(format!(
                 "fixture rationales: {message}"
             )))
         };
-        let purrdf::SparqlResult::Solutions {
-            variables, rows, ..
-        } = result
-        else {
-            return Err(invalid("expected native SELECT solutions"));
-        };
-        if variables != ["f", "rationale"] {
-            return Err(invalid("unexpected native SELECT columns"));
-        }
         let mut values = BTreeMap::<String, BTreeSet<LiteralView>>::new();
-        for row in rows {
-            if row.len() != variables.len() {
-                return Err(invalid("malformed native SELECT row width"));
-            }
-            let terms = row
-                .into_iter()
-                .map(|value| value.map(|term| term.to_rdf_term()).transpose())
-                .collect::<Result<Vec<_>, _>>()
-                .map_err(|why| invalid(&format!("malformed native term: {why}")))?;
-            let [
-                Some(purrdf::RdfTerm::Iri(subject)),
-                Some(purrdf::RdfTerm::Literal(literal)),
-            ] = terms.as_slice()
-            else {
-                return Err(invalid(
-                    "fixture must be an IRI and rationale must be a literal",
-                ));
-            };
-            purrdf::RdfLiteral::validate_components(
-                literal.datatype_iri(),
-                literal.language.as_deref(),
-                literal.direction,
-            )
-            .map_err(|why| {
-                gmeow_errors::Diag::of_kind(crate::error::Mcp::caused_by(
-                    format!("fixture rationales: malformed rationale: {why}"),
-                    why,
-                ))
-            })?;
-            values
-                .entry(subject.clone())
-                .or_default()
-                .insert(LiteralView::from(literal));
-        }
+        gmeow_bundle_view::native_query::select_each(
+            docs,
+            "PREFIX gm: <https://blackcatinformatics.ca/gmeow/> SELECT ?f ?rationale WHERE { ?f a gm:DocFixture ; gm:conformanceRationale ?rationale . }",
+            &["f", "rationale"],
+            |columns, row| {
+                if columns.names() != ["f", "rationale"] {
+                    return Err(invalid("unexpected native SELECT columns"));
+                }
+                let terms = row
+                    .iter()
+                    .map(|value| value.as_ref().map(|term| term.to_rdf_term()).transpose())
+                    .collect::<Result<Vec<_>, _>>()
+                    .map_err(|why| invalid(&format!("malformed native term: {why}")))?;
+                let [
+                    Some(purrdf::RdfTerm::Iri(subject)),
+                    Some(purrdf::RdfTerm::Literal(literal)),
+                ] = terms.as_slice()
+                else {
+                    return Err(invalid(
+                        "fixture must be an IRI and rationale must be a literal",
+                    ));
+                };
+                purrdf::RdfLiteral::validate_components(
+                    literal.datatype_iri(),
+                    literal.language.as_deref(),
+                    literal.direction,
+                )
+                .map_err(|why| {
+                    gmeow_errors::Diag::of_kind(crate::error::Mcp::caused_by(
+                        format!("fixture rationales: malformed rationale: {why}"),
+                        why,
+                    ))
+                })?;
+                values
+                    .entry(subject.clone())
+                    .or_default()
+                    .insert(LiteralView::from(literal));
+                Ok(())
+            },
+        )?;
         Ok(values
             .into_iter()
             .map(|(iri, values)| (iri, values.into_iter().collect()))
@@ -1953,11 +1949,11 @@ impl McpView {
         // set. BTreeMap keeps the fixture IRIs sorted → deterministic first-wins.
         let mut counter_by_fixture: BTreeMap<String, (FixtureView, BTreeSet<String>)> =
             BTreeMap::new();
-        for row in self.docs_select_rows(COUNTER_EXAMPLE_FIXTURE_QUERY)? {
+        self.docs_select_each(COUNTER_EXAMPLE_FIXTURE_QUERY, |row| {
             let (Some(fixture), Some(code), Some(text)) =
                 (row.get("f"), row.get("code"), row.get("text"))
             else {
-                continue;
+                return Ok(());
             };
             let entry = counter_by_fixture
                 .entry(fixture.clone())
@@ -1976,15 +1972,16 @@ impl McpView {
             if let Some(term) = row.get("term") {
                 entry.1.insert(term.clone());
             }
-        }
+            Ok(())
+        })?;
 
         // Well-formed fixtures: same aggregation, no violation code (they violate
         // nothing).
         let mut wellformed_by_fixture: BTreeMap<String, (FixtureView, BTreeSet<String>)> =
             BTreeMap::new();
-        for row in self.docs_select_rows(WELLFORMED_FIXTURE_QUERY)? {
+        self.docs_select_each(WELLFORMED_FIXTURE_QUERY, |row| {
             let (Some(fixture), Some(text)) = (row.get("f"), row.get("text")) else {
-                continue;
+                return Ok(());
             };
             let entry = wellformed_by_fixture
                 .entry(fixture.clone())
@@ -2003,7 +2000,8 @@ impl McpView {
             if let Some(term) = row.get("term") {
                 entry.1.insert(term.clone());
             }
-        }
+            Ok(())
+        })?;
 
         // code → counter-example (first fixture IRI wins) + the code's referenced terms.
         let mut counter_examples_by_code: BTreeMap<String, FixtureView> = BTreeMap::new();
@@ -2056,14 +2054,14 @@ impl McpView {
         // Aggregate the (possibly multi-premise) rows back per entailment IRI.
         let mut by_entailment: BTreeMap<String, (String, String, String, BTreeSet<String>)> =
             BTreeMap::new();
-        for row in self.docs_select_rows(ENTAILMENT_QUERY)? {
+        self.docs_select_each(ENTAILMENT_QUERY, |row| {
             let (Some(entailment), Some(term), Some(rule), Some(conclusion)) = (
                 row.get("e"),
                 row.get("term"),
                 row.get("rule"),
                 row.get("conclusion"),
             ) else {
-                continue;
+                return Ok(());
             };
             let entry = by_entailment.entry(entailment.clone()).or_insert_with(|| {
                 (
@@ -2076,7 +2074,8 @@ impl McpView {
             if let Some(premise) = row.get("premise") {
                 entry.3.insert(premise.clone());
             }
-        }
+            Ok(())
+        })?;
 
         let mut entailments_by_term: BTreeMap<String, Vec<EntailmentView>> = BTreeMap::new();
         for (term, rule, conclusion, premises) in by_entailment.into_values() {
@@ -2747,7 +2746,7 @@ impl McpView {
     /// Run `f` over the terms collected for `requested`, collecting (and caching)
     /// on first use per requested-tag list.
     #[cfg(feature = "core")]
-    fn with_terms<R>(&self, requested: Vec<String>, f: impl FnOnce(&[Term]) -> R) -> R {
+    fn with_terms<R>(&self, requested: &[String], f: impl FnOnce(&[Term]) -> R) -> R {
         let key = requested.join(",");
         let terms = {
             let mut cache = self.cache.lock().expect("McpView term cache poisoned");
@@ -2825,9 +2824,7 @@ fn import_snapshot_dataset(snapshot: &[u8]) -> gmeow_errors::Result<Arc<purrdf::
         }
     }
 
-    purrdf::import_gts_events(snapshot)
-        .with_ctx(|| "read snapshot gmeow.gts".to_string())
-        .map(|bundle| bundle.dataset)
+    read_snapshot_dataset(snapshot)
 }
 
 /// Reuse the complete immutable MCP view for the exact bundle identity selected by the
@@ -2870,9 +2867,19 @@ fn selected_snapshot_view(snapshot: &[u8]) -> gmeow_errors::Result<Option<Arc<Mc
 /// Browser and explicitly core-only builds carry no filesystem cache dependency.
 #[cfg(target_arch = "wasm32")]
 fn import_snapshot_dataset(snapshot: &[u8]) -> gmeow_errors::Result<Arc<purrdf::RdfDataset>> {
-    purrdf::import_gts_events(snapshot)
-        .with_ctx(|| "read snapshot gmeow.gts".to_string())
-        .map(|bundle| bundle.dataset)
+    read_snapshot_dataset(snapshot)
+}
+
+/// The one whole-bundle read: frames, accepted rows and resolved quads stage through
+/// chunked scratch, so the complete bundle imports under a 32-bit address space.
+fn read_snapshot_dataset(snapshot: &[u8]) -> gmeow_errors::Result<Arc<purrdf::RdfDataset>> {
+    gmeow_gts_profile::replay_import::import_selected(
+        snapshot,
+        &[],
+        purrdf::GtsBlobLimits::new(0, 0),
+    )
+    .with_ctx(|| "read snapshot gmeow.gts".to_string())
+    .map(|imported| imported.bundle.dataset)
 }
 
 impl McpServer {
@@ -3376,14 +3383,14 @@ pub fn resource(uri: &str, name: &str, description: &str, mime: &str) -> Value {
     })
 }
 
-fn tool_text(text: String, is_error: bool) -> Value {
+fn tool_text(text: &str, is_error: bool) -> Value {
     json!({
         "content": [{"type": "text", "text": text}],
         "isError": is_error,
     })
 }
 
-fn rpc_error(id: Value, code: i64, message: &str) -> String {
+fn rpc_error(id: &Value, code: i64, message: &str) -> String {
     json!({
         "jsonrpc": "2.0",
         "id": id,
@@ -4710,3 +4717,7 @@ mod packet_submission_tests;
 #[cfg(all(test, feature = "core"))]
 #[path = "card_json.tests.rs"]
 mod card_json_tests;
+
+#[cfg(all(test, feature = "core"))]
+#[path = "docs_select_rows.tests.rs"]
+mod docs_select_rows_tests;

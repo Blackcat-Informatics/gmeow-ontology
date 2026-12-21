@@ -326,26 +326,6 @@ impl JointTemplate {
         self
     }
 
-    pub(crate) fn new(
-        rules: &[EvalRule],
-        producers: &[ExistentialRule],
-        properties: &[PreparedPropertyRule],
-        semantics: SemanticVocabulary,
-    ) -> gmeow_errors::Result<Self> {
-        Self::build(
-            rules,
-            producers,
-            properties,
-            semantics,
-            SourceTemplates {
-                rules: &[],
-                definitions: None,
-            },
-            &crate::physical::SelectedDomains::new([])?,
-            super::JointOperation::Relational,
-        )
-    }
-
     pub(crate) fn with_sources(
         rules: &[EvalRule],
         templates: &[ExistentialRule],
@@ -779,7 +759,7 @@ impl JointTemplate {
                 }
             }
             if let Some(proof) = super::source_grammar::ConstructorClosedLists::certify(
-                super::source_grammar::GrammarInput {
+                &mut super::source_grammar::GrammarInput {
                     world,
                     facts: local,
                     possible: &possible,
@@ -1088,10 +1068,21 @@ impl JointInput<'_> {
             selected_worlds: BTreeMap::new(),
         };
         for (world, graph) in graphs {
+            let effects = self.world_effects.get(world).ok_or_else(|| {
+                seminaive_err("native class preparation lacks its world's producer effects")
+            })?;
             let class = crate::reason::refute::PreparedClassAnalysis::from_native_sources(
                 world,
                 graph.as_ref(),
                 &sources[world],
+                |predicate| {
+                    self.flow
+                        .overlapping_writer(
+                            &StatementPattern::relation(Some(predicate), None),
+                            effects,
+                        )
+                        .is_some()
+                },
             )?;
             class_admission.source_worlds.extend(
                 class
@@ -1208,10 +1199,6 @@ impl JointInput<'_> {
             modal,
             contextual,
         })
-    }
-
-    pub(crate) fn template(&self) -> Arc<JointTemplate> {
-        Arc::clone(&self.template)
     }
 
     pub(crate) fn identity(&self) -> &[u8; 32] {
@@ -1397,23 +1384,6 @@ impl JointProgram {
             Some(binding),
             Some(retained),
         )
-    }
-
-    /// The sole execution entry for a source-bound schedule. Its input remains
-    /// borrowed from the exact summary constructor throughout admission and use.
-    pub(crate) fn materialize_input(
-        &self,
-        input: &JointInput<'_>,
-        max_steps: Option<u64>,
-    ) -> gmeow_errors::Result<NativeOutcome<JointMaterialization>> {
-        if self.source_contract != Some(input.identity)
-            || self.operation != super::JointOperation::Relational
-        {
-            return Err(seminaive_err(
-                "joint schedule does not admit this native input summary",
-            ));
-        }
-        self.materialize_native_input(input.facts, max_steps)
     }
 }
 

@@ -48,22 +48,13 @@ fn grounding_err(detail: impl Into<String>) -> gmeow_errors::Diag {
     })
 }
 
-/// One active ground-rule insertion (`+1`) or retraction (`-1`).
-#[derive(Debug, Clone)]
-pub(crate) struct GroundRuleChange {
-    /// Fully-ground rule instance.
-    pub(crate) rule: EvalRule,
-    /// Set-boundary change; exactly `+1` or `-1`.
-    pub(crate) weight: i64,
-}
-
 /// The semantic delta produced by one incremental-grounding transaction.
 #[derive(Debug, Clone)]
 pub(crate) struct GroundingUpdate {
     /// Consolidated asserted-EDB changes in lexical [`FactKey`] order.
     pub(crate) edb_changes: Vec<SignedFact>,
-    /// Active ground-rule zero-crossings in canonical rendered-rule order.
-    pub(crate) rule_changes: Vec<GroundRuleChange>,
+    /// Number of active ground-rule zero-crossings (insertions and retractions).
+    pub(crate) rule_changes: usize,
     /// Number of candidate-universe fact zero-crossings maintained by the recursive
     /// positive circuit.
     pub(crate) universe_changes: usize,
@@ -144,11 +135,7 @@ impl IncrementalGroundProgram {
         let contract_hash = contract_hash.into();
         let positive_rules = positive_projection(rules)?;
         let edb = keyed_facts(edb);
-        let positive = IncrementalSession::new(
-            format!("{contract_hash}:nonmonotone-grounding"),
-            edb.values().cloned(),
-            &positive_rules,
-        )?;
+        let positive = IncrementalSession::new(edb.values().cloned(), &positive_rules)?;
         let mut scratch_ground_rule_probe_rows = 0;
         let ground_rules =
             ground_from_scratch(rules, &positive, &mut scratch_ground_rule_probe_rows)?;
@@ -190,7 +177,7 @@ impl IncrementalGroundProgram {
         if consolidated.is_empty() {
             return Ok(GroundingUpdate {
                 edb_changes: Vec::new(),
-                rule_changes: Vec::new(),
+                rule_changes: 0,
                 universe_changes: 0,
                 joined_rows: 0,
                 universe_joined_rows: 0,
@@ -249,7 +236,7 @@ impl IncrementalGroundProgram {
         // keeps the whole transaction atomic even when a checked ring operation or
         // grounding invariant fails after the positive session has settled.
         let mut adjusted = Vec::with_capacity(weighted_delta.len());
-        let mut rule_changes = Vec::new();
+        let mut rule_changes = 0usize;
         for (key, delta) in weighted_delta {
             let old_weight = self.ground_rules.get(&key).map_or(0, |entry| entry.weight);
             let new_weight = ZWeightSemiring.add(old_weight, delta.weight)?;
@@ -261,19 +248,7 @@ impl IncrementalGroundProgram {
             let was_active = old_weight > 0;
             let is_active = new_weight > 0;
             if was_active != is_active {
-                let rule = if is_active {
-                    delta.rule.clone()
-                } else {
-                    self.ground_rules
-                        .get(&key)
-                        .expect("positive old support must have a stored ground rule")
-                        .rule
-                        .clone()
-                };
-                rule_changes.push(GroundRuleChange {
-                    rule,
-                    weight: if is_active { 1 } else { -1 },
-                });
+                rule_changes += 1;
             }
             adjusted.push((key, delta.rule, new_weight));
         }
@@ -297,7 +272,7 @@ impl IncrementalGroundProgram {
         self.scratch_ground_rule_probe_rows.set(None);
 
         Ok(GroundingUpdate {
-            slice_changed: !edb_changes.is_empty() || !rule_changes.is_empty(),
+            slice_changed: !edb_changes.is_empty() || rule_changes != 0,
             edb_changes,
             rule_changes,
             universe_changes: positive_delta.changes.len(),

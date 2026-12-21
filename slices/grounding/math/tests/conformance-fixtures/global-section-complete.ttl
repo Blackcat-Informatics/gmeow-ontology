@@ -22,8 +22,8 @@ ex:sheaf a math:CellularSheaf ;
 ex:base a math:CellComplex .
 ex:subregion a math:CellComplex .
 
-ex:vertexStalk a math:SheafStalk ; math:stalkOverCell ex:vertex ; math:stalkValue 1 .
-ex:edgeStalk a math:SheafStalk ; math:stalkOverCell ex:edge ; math:stalkValue 1 .
+ex:vertexStalk a math:SheafStalk ; math:stalkOverCell ex:vertex .
+ex:edgeStalk a math:SheafStalk ; math:stalkOverCell ex:edge .
 ex:vertexToEdge a math:SheafRestrictionMap ;
     math:sourceObject ex:vertexStalk ;
     math:targetObject ex:edgeStalk ;
@@ -32,10 +32,15 @@ ex:vertexToEdgeImage a math:RestrictionImage ;
     math:imageSourceValue 1 ; math:imageTargetValue 1 .
 
 # The global section over the ENTIRE base — the map's declared image agrees with
-# the target stalk's declared value (1 ↦ 1 = 1).
+# the section's target assignment (1 ↦ 1 = 1).
 ex:globalSection a math:GlobalSection ;
     math:overSheaf ex:sheaf ;
-    math:sectionRegion ex:base .
+    math:sectionRegion ex:base ;
+    math:sectionAssignment ex:vertexAssignment , ex:edgeAssignment .
+ex:vertexAssignment a math:StalkAssignment ;
+    math:assignedStalk ex:vertexStalk ; math:stalkValue 1 .
+ex:edgeAssignment a math:StalkAssignment ;
+    math:assignedStalk ex:edgeStalk ; math:stalkValue 1 .
 
 # A local section over a proper subcomplex — legitimately scoped smaller.
 ex:localSection a math:LocalSection ;

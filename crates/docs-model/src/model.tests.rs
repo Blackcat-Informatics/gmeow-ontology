@@ -497,7 +497,7 @@ fn authored_and_computed_changelog_entries_remain_distinct_and_stable() {
         },
     )]);
 
-    apply_term_manifest(&mut model, manifest.clone());
+    apply_term_manifest(&mut model, &manifest.clone());
     assert_eq!(
         model.terms[0].changelog,
         vec![authored.clone(), computed_same_release, computed_later],
@@ -505,7 +505,7 @@ fn authored_and_computed_changelog_entries_remain_distinct_and_stable() {
              remain visible"
     );
     let first = model.terms[0].changelog.clone();
-    apply_term_manifest(&mut model, manifest);
+    apply_term_manifest(&mut model, &manifest);
     assert_eq!(
         model.terms[0].changelog, first,
         "reapplying the fixed-point manifest must not rewrite or duplicate authored history"

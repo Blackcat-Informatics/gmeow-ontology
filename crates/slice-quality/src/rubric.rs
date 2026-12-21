@@ -11,7 +11,7 @@
 
 use purrdf::{DatasetView, GraphMatch, RdfDataset, TermRef};
 
-use crate::graph::{all_iris, all_lits, g, id, instances_of, label_of, one_iri, one_lit};
+use crate::graph::{all_iris, all_lits, g, instances_of, label_of, one_iri, one_lit};
 use crate::model::{
     Axis, AxisFloorCommitment, CeilingRelocation, ContextScope, CountKind, Exemption,
     GovernanceFloors, GroundingOwners, MeasurementStandard, ProjectionCeilingCommitment,
@@ -75,10 +75,12 @@ fn prose_literals(
 /// unknown tier. A missing required binding is a hard fail, never papered over.
 pub fn load_rubric(ds: &RdfDataset) -> gmeow_errors::Result<Rubric> {
     // --- Tiers -------------------------------------------------------------
-    let rank_p = id(ds, &g("tierRank"));
+    let rank_p = ds.term_id_by_iri(&g("tierRank"));
     let mut tiers: Vec<Tier> = Vec::new();
     for iri in instances_of(ds, &g("QualityTier")) {
-        let sid = id(ds, &iri).ok_or_else(|| rubric_err(format!("tier {iri} not resolvable")))?;
+        let sid = ds
+            .term_id_by_iri(&iri)
+            .ok_or_else(|| rubric_err(format!("tier {iri} not resolvable")))?;
         let rank = rank_p
             .and_then(|p| one_lit(ds, sid, p))
             .and_then(|s| s.parse::<i64>().ok())
@@ -95,10 +97,11 @@ pub fn load_rubric(ds: &RdfDataset) -> gmeow_errors::Result<Rubric> {
     tiers.sort_by(|a, b| a.sort_key().cmp(&b.sort_key()));
 
     // --- Thresholds (resolved inline per axis) -----------------------------
-    let thr_tier_p = id(ds, &g("thresholdTier"));
-    let thr_floor_p = id(ds, &g("thresholdFloor"));
+    let thr_tier_p = ds.term_id_by_iri(&g("thresholdTier"));
+    let thr_floor_p = ds.term_id_by_iri(&g("thresholdFloor"));
     let load_threshold = |thr_iri: &str| -> gmeow_errors::Result<Threshold> {
-        let tid = id(ds, thr_iri)
+        let tid = ds
+            .term_id_by_iri(thr_iri)
             .ok_or_else(|| rubric_err(format!("threshold {thr_iri} not resolvable")))?;
         let tier_iri = thr_tier_p
             .and_then(|p| one_iri(ds, tid, p))
@@ -124,16 +127,18 @@ pub fn load_rubric(ds: &RdfDataset) -> gmeow_errors::Result<Rubric> {
     };
 
     // --- Axes --------------------------------------------------------------
-    let producer_p = id(ds, &g("axisProducer"));
-    let dimension_p = id(ds, &g("axisDimension"));
-    let threshold_p = id(ds, &g("axisThreshold"));
-    let weight_p = id(ds, &g("axisWeight"));
-    let scope_p = id(ds, &g("axisContextScope"));
-    let advice_p = id(ds, &g("axisAdviceTemplate"));
+    let producer_p = ds.term_id_by_iri(&g("axisProducer"));
+    let dimension_p = ds.term_id_by_iri(&g("axisDimension"));
+    let threshold_p = ds.term_id_by_iri(&g("axisThreshold"));
+    let weight_p = ds.term_id_by_iri(&g("axisWeight"));
+    let scope_p = ds.term_id_by_iri(&g("axisContextScope"));
+    let advice_p = ds.term_id_by_iri(&g("axisAdviceTemplate"));
 
     let mut axes: Vec<Axis> = Vec::new();
     for iri in instances_of(ds, &g("QualityAxis")) {
-        let sid = id(ds, &iri).ok_or_else(|| rubric_err(format!("axis {iri} not resolvable")))?;
+        let sid = ds
+            .term_id_by_iri(&iri)
+            .ok_or_else(|| rubric_err(format!("axis {iri} not resolvable")))?;
         let producer = producer_p
             .and_then(|p| one_lit(ds, sid, p))
             .ok_or_else(|| rubric_err(format!("axis {iri} has no gmeow:axisProducer")))?;
@@ -216,14 +221,15 @@ pub fn load_rubric(ds: &RdfDataset) -> gmeow_errors::Result<Rubric> {
     axes.sort_by(|a, b| a.iri.cmp(&b.iri));
 
     // --- Exemptions --------------------------------------------------------
-    let exempts_p = id(ds, &g("exemptsAxis"));
-    let reason_p = id(ds, &g("exemptionReason"));
-    let date_p = id(ds, &g("exemptionDate"));
-    let exproducer_p = id(ds, &g("exemptionProducer"));
+    let exempts_p = ds.term_id_by_iri(&g("exemptsAxis"));
+    let reason_p = ds.term_id_by_iri(&g("exemptionReason"));
+    let date_p = ds.term_id_by_iri(&g("exemptionDate"));
+    let exproducer_p = ds.term_id_by_iri(&g("exemptionProducer"));
     let mut exemptions: Vec<Exemption> = Vec::new();
     for iri in instances_of(ds, &g("AxisExemption")) {
-        let sid =
-            id(ds, &iri).ok_or_else(|| rubric_err(format!("exemption {iri} not resolvable")))?;
+        let sid = ds
+            .term_id_by_iri(&iri)
+            .ok_or_else(|| rubric_err(format!("exemption {iri} not resolvable")))?;
         let axis_iri = exempts_p
             .and_then(|p| one_iri(ds, sid, p))
             .unwrap_or_default();
@@ -272,10 +278,10 @@ pub fn load_rubric(ds: &RdfDataset) -> gmeow_errors::Result<Rubric> {
     // required bindings (floorSlice, floorAxis, floorValue) is a hard fail when
     // missing — a floor with no slice, no axis, or no value cannot pin a
     // regression bar, so we never silently default it (.goals no-optionality).
-    let floor_slice_p = id(ds, &g("floorSlice"));
-    let floor_axis_p = id(ds, &g("floorAxis"));
-    let floor_value_p = id(ds, &g("floorValue"));
-    let floor_tier_p = id(ds, &g("floorTier"));
+    let floor_slice_p = ds.term_id_by_iri(&g("floorSlice"));
+    let floor_axis_p = ds.term_id_by_iri(&g("floorAxis"));
+    let floor_value_p = ds.term_id_by_iri(&g("floorValue"));
+    let floor_tier_p = ds.term_id_by_iri(&g("floorTier"));
     let mut commitments: Vec<(String, AxisFloorCommitment)> = Vec::new();
     // Two AxisFloorCommitment individuals for the same (slice, axis) pair
     // collapse silently in the downstream BTreeMap keyed on that pair
@@ -283,7 +289,8 @@ pub fn load_rubric(ds: &RdfDataset) -> gmeow_errors::Result<Rubric> {
     let mut seen_floor_keys: std::collections::BTreeSet<(String, String)> =
         std::collections::BTreeSet::new();
     for iri in instances_of(ds, &g("AxisFloorCommitment")) {
-        let sid = id(ds, &iri)
+        let sid = ds
+            .term_id_by_iri(&iri)
             .ok_or_else(|| rubric_err(format!("floor commitment {iri} not resolvable")))?;
         let slice = floor_slice_p
             .and_then(|p| one_iri(ds, sid, p))
@@ -337,8 +344,9 @@ pub fn load_rubric(ds: &RdfDataset) -> gmeow_errors::Result<Rubric> {
     let mut seen_tier_floor_slices: std::collections::BTreeSet<String> =
         std::collections::BTreeSet::new();
     for iri in instances_of(ds, &g("SliceTierFloor")) {
-        let sid =
-            id(ds, &iri).ok_or_else(|| rubric_err(format!("tier floor {iri} not resolvable")))?;
+        let sid = ds
+            .term_id_by_iri(&iri)
+            .ok_or_else(|| rubric_err(format!("tier floor {iri} not resolvable")))?;
         let slice = floor_slice_p
             .and_then(|p| one_iri(ds, sid, p))
             .ok_or_else(|| rubric_err(format!("tier floor {iri} has no gmeow:floorSlice")))?;
@@ -372,15 +380,15 @@ pub fn load_rubric(ds: &RdfDataset) -> gmeow_errors::Result<Rubric> {
     // hard fail when missing — a vocabulary with no prefix, namespace, subsumer,
     // count-kind, default ceiling, or preservation cannot drive the counter, so we
     // never silently default one (.goals no-optionality).
-    let vocab_prefix_p = id(ds, &g("vocabularyPrefix"));
-    let vocab_ns_p = id(ds, &g("vocabularyNamespace"));
-    let vocab_subsumed_p = id(ds, &g("vocabularySubsumedBy"));
-    let vocab_owner_p = id(ds, &g("vocabularyOwner"));
-    let vocab_countkind_p = id(ds, &g("vocabularyCountKind"));
-    let vocab_default_p = id(ds, &g("vocabularyDefaultCeiling"));
-    let vocab_preservation_p = id(ds, &g("vocabularyPreservation"));
-    let vocab_align_p = id(ds, &g("vocabularyAlignmentPredicate"));
-    let vocab_countpred_p = id(ds, &g("vocabularyCountPredicate"));
+    let vocab_prefix_p = ds.term_id_by_iri(&g("vocabularyPrefix"));
+    let vocab_ns_p = ds.term_id_by_iri(&g("vocabularyNamespace"));
+    let vocab_subsumed_p = ds.term_id_by_iri(&g("vocabularySubsumedBy"));
+    let vocab_owner_p = ds.term_id_by_iri(&g("vocabularyOwner"));
+    let vocab_countkind_p = ds.term_id_by_iri(&g("vocabularyCountKind"));
+    let vocab_default_p = ds.term_id_by_iri(&g("vocabularyDefaultCeiling"));
+    let vocab_preservation_p = ds.term_id_by_iri(&g("vocabularyPreservation"));
+    let vocab_align_p = ds.term_id_by_iri(&g("vocabularyAlignmentPredicate"));
+    let vocab_countpred_p = ds.term_id_by_iri(&g("vocabularyCountPredicate"));
     let mut vocabularies: Vec<(String, ProjectionVocabulary)> = Vec::new();
     // The vocab IRI → prefix map the ceiling loop validates gmeow:ceilingVocabulary
     // against; an unknown vocab reference is a hard fail there, never a silent skip.
@@ -391,7 +399,8 @@ pub fn load_rubric(ds: &RdfDataset) -> gmeow_errors::Result<Rubric> {
     let mut seen_vocab_prefixes: std::collections::BTreeSet<String> =
         std::collections::BTreeSet::new();
     for iri in instances_of(ds, &g("ProjectionVocabulary")) {
-        let sid = id(ds, &iri)
+        let sid = ds
+            .term_id_by_iri(&iri)
             .ok_or_else(|| rubric_err(format!("projection vocabulary {iri} not resolvable")))?;
         let prefix = vocab_prefix_p
             .and_then(|p| one_lit(ds, sid, p))
@@ -523,16 +532,17 @@ pub fn load_rubric(ds: &RdfDataset) -> gmeow_errors::Result<Rubric> {
     // twin of gmeow:AxisFloorCommitment (lower-only, not raise-only). Each of the three
     // bindings (ceilingSlice, ceilingVocabulary, ceilingCount) is a hard fail when
     // missing; the vocabulary reference must resolve to a loaded ProjectionVocabulary.
-    let ceiling_slice_p = id(ds, &g("ceilingSlice"));
-    let ceiling_vocab_p = id(ds, &g("ceilingVocabulary"));
-    let ceiling_count_p = id(ds, &g("ceilingCount"));
+    let ceiling_slice_p = ds.term_id_by_iri(&g("ceilingSlice"));
+    let ceiling_vocab_p = ds.term_id_by_iri(&g("ceilingVocabulary"));
+    let ceiling_count_p = ds.term_id_by_iri(&g("ceilingCount"));
     let mut ceilings: Vec<(String, ProjectionCeilingCommitment)> = Vec::new();
     // Two ceilings for the same (slice, vocab) collapse in the downstream BTreeMap
     // keyed on that pair (last-writer-wins) — a hard fail here, never a silent skip.
     let mut seen_ceiling_keys: std::collections::BTreeSet<(String, String)> =
         std::collections::BTreeSet::new();
     for iri in instances_of(ds, &g("ProjectionCeilingCommitment")) {
-        let sid = id(ds, &iri)
+        let sid = ds
+            .term_id_by_iri(&iri)
             .ok_or_else(|| rubric_err(format!("ceiling commitment {iri} not resolvable")))?;
         let slice = ceiling_slice_p
             .and_then(|p| one_iri(ds, sid, p))
@@ -609,14 +619,15 @@ pub fn load_rubric(ds: &RdfDataset) -> gmeow_errors::Result<Rubric> {
     // cross-node `from_slice == to_slice` rejection and the unknown-vocabulary-
     // reference rejections below are genuinely procedural checks with no declarative
     // cardinality/class/datatype form, so they remain enforced here only.
-    let reloc_term_p = id(ds, &g("relocationTerm"));
-    let reloc_from_p = id(ds, &g("relocationFromSlice"));
-    let reloc_to_p = id(ds, &g("relocationToSlice"));
-    let reloc_vocab_p = id(ds, &g("relocationVocabulary"));
-    let reloc_date_p = id(ds, &g("relocationDate"));
+    let reloc_term_p = ds.term_id_by_iri(&g("relocationTerm"));
+    let reloc_from_p = ds.term_id_by_iri(&g("relocationFromSlice"));
+    let reloc_to_p = ds.term_id_by_iri(&g("relocationToSlice"));
+    let reloc_vocab_p = ds.term_id_by_iri(&g("relocationVocabulary"));
+    let reloc_date_p = ds.term_id_by_iri(&g("relocationDate"));
     let mut relocations: Vec<CeilingRelocation> = Vec::new();
     for iri in instances_of(ds, &g("CeilingRelocation")) {
-        let sid = id(ds, &iri)
+        let sid = ds
+            .term_id_by_iri(&iri)
             .ok_or_else(|| rubric_err(format!("ceiling relocation {iri} not resolvable")))?;
         let mut terms = reloc_term_p
             .map(|p| all_iris(ds, sid, p))

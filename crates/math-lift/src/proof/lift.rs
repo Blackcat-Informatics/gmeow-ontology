@@ -365,7 +365,7 @@ impl Lift<'_> {
     }
 
     fn atom(&mut self, text: &str) -> StructNode {
-        self.arena.intern_leaf(TermValue::simple_literal(text))
+        self.arena.intern_leaf(&TermValue::simple_literal(text))
     }
 
     fn app(&mut self, head: &str, args: &[StructNode]) -> StructNode {
@@ -1162,7 +1162,7 @@ impl Lift<'_> {
                 }
                 None => self
                     .arena
-                    .intern_free(TermValue::simple_literal(format!("tstp:var:{name}"))),
+                    .intern_free(&TermValue::simple_literal(format!("tstp:var:{name}"))),
             },
             Term::Apply { functor, args } if args.is_empty() => {
                 self.atom(&format!("tstp:sym:{functor}"))
@@ -1258,7 +1258,7 @@ impl Lift<'_> {
     ) -> gmeow_errors::Result<(StructNode, String)> {
         let node = self
             .arena
-            .intern_free(TermValue::simple_literal(format!("tstp:var:{name}")));
+            .intern_free(&TermValue::simple_literal(format!("tstp:var:{name}")));
         let (iri, fresh) = self.scoped_expression(node, scope)?;
         if fresh {
             let key = self.key_of(node).into_string();

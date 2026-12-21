@@ -284,7 +284,7 @@ pub(crate) fn seal_owned_digests(
     Ok(MediumEnvelope {
         frame: facts.frame,
         schema: row.schema.clone(),
-        medium: row.medium.clone(),
+        medium: row.medium,
         dictionary,
         stratum: facts.stratum,
         strata_digest: facts.strata_digest,

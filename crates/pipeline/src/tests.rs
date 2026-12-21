@@ -6,6 +6,13 @@
 //! Turtle round-trip. P2: the self-verifying cache, provenance stamping, and
 //! scheduler determinism.
 
+/// The unit tests run on the producer allocator so the memory records and the purge they
+/// exercise read the allocator that serves them.
+#[cfg(all(target_os = "linux", target_env = "gnu"))]
+#[global_allocator]
+static TEST_ALLOCATOR: crate::allocator_observation::ProducerAllocator =
+    crate::allocator_observation::ProducerAllocator;
+
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -500,6 +507,7 @@ enum Misbehaviour {
 struct MisbehavingStage {
     id: String,
     consumes: Vec<String>,
+    resources: Vec<String>,
     how: Misbehaviour,
 }
 
@@ -512,6 +520,9 @@ impl Stage for MisbehavingStage {
     }
     fn consumes(&self) -> &[String] {
         &self.consumes
+    }
+    fn resources(&self) -> &[String] {
+        &self.resources
     }
     fn impl_version(&self) -> &str {
         "v1"
@@ -538,19 +549,20 @@ impl Stage for MisbehavingStage {
     }
 }
 
-/// Run the diamond with `a` misbehaving as `how`, and return the error the run ends with.
-fn run_diamond_with_misbehaving_a(how: Misbehaviour) -> String {
-    let s = diamond();
+fn run_diamond_with_a(a: Arc<dyn Stage>) -> Result<usize, gmeow_errors::Diag> {
+    let mut s = diamond();
+    let replacement = s
+        .stages
+        .iter_mut()
+        .find(|stage| stage.id == "a")
+        .expect("the diamond contains stage a");
+    replacement.resources = a.resources().to_vec();
     let g = s.validate().unwrap();
     let reg = registry_for(
         &s,
         vec![
             fake("source", &[]),
-            Arc::new(MisbehavingStage {
-                id: "a".to_string(),
-                consumes: vec!["source".to_string()],
-                how,
-            }) as Arc<dyn Stage>,
+            a,
             fake("b", &["source"]),
             fake("sink", &["a", "b"]),
         ],
@@ -558,10 +570,19 @@ fn run_diamond_with_misbehaving_a(how: Misbehaviour) -> String {
     let bound = bind(&s, &g, &reg).unwrap();
     let dir = tempfile::tempdir().unwrap();
     let mut ctx = RunContext::open_uncached(dir.path(), 2);
-    run(&g, &bound, &mut ctx)
-        .map(|result| result.products.len())
-        .expect_err("the misbehaving stage fails the run")
-        .to_string()
+    run(&g, &bound, &mut ctx).map(|result| result.products.len())
+}
+
+/// Run the diamond with `a` misbehaving as `how`, and return the error the run ends with.
+fn run_diamond_with_misbehaving_a(how: Misbehaviour) -> String {
+    run_diamond_with_a(Arc::new(MisbehavingStage {
+        id: "a".to_owned(),
+        consumes: vec!["source".to_owned()],
+        resources: Vec::new(),
+        how,
+    }))
+    .expect_err("the misbehaving stage fails the run")
+    .to_string()
 }
 
 /// An undeclared dataset read of a released producer is reported as a read difference
@@ -598,16 +619,30 @@ fn a_failing_stage_still_reports_its_undeclared_reads() {
     );
 }
 
-/// A panic in a stage body must reach the coordinator as a failure. The coordinator holds
-/// its own sender, so a worker that died without sending would leave the run waiting for
-/// ever; this test returns only if the worker delivered its result.
+/// A panicking stage fails its run and releases its process-wide permit for the next run.
 #[test]
-fn a_panicking_stage_fails_the_run_instead_of_hanging_it() {
-    let text = run_diamond_with_misbehaving_a(Misbehaviour::Panic);
+fn a_panicking_stage_fails_the_run_and_releases_its_resource() {
+    let resources = vec!["https://example.test/panic-recovery".to_owned()];
+    let text = run_diamond_with_a(Arc::new(MisbehavingStage {
+        id: "a".to_owned(),
+        consumes: vec!["source".to_owned()],
+        resources: resources.clone(),
+        how: Misbehaviour::Panic,
+    }))
+    .expect_err("the panicking stage fails the run")
+    .to_string();
     assert!(
         text.contains("stage body panicked: deliberate stage panic"),
         "{text}"
     );
+    run_diamond_with_a(Arc::new(FakeStage {
+        id: "a".to_owned(),
+        capabilities: capabilities_for("a"),
+        consumes: vec!["source".to_owned()],
+        carrier_consumes: None,
+        resources,
+    }))
+    .expect("the next run can acquire the failed stage's permit");
 }
 
 #[test]
@@ -1786,10 +1821,13 @@ impl Stage for FileReadingStage {
     fn run(&self, _input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
         self.runs.fetch_add(1, Ordering::SeqCst);
         let bytes = std::fs::read(&self.file)?;
-        Ok(StageOutput::new(StageProduct::new(
+        // A committed artifact makes the leaf an exit, not a dead product.
+        let artifacts =
+            std::collections::BTreeMap::from([("generated/file-leaf.txt".to_owned(), bytes)]);
+        Ok(StageOutput::new(StageProduct::from_artifacts(
             "file-leaf",
-            crate::cache::content_digest(&[&bytes]),
-        )))
+            artifacts,
+        )?))
     }
 }
 
@@ -3061,7 +3099,8 @@ fn artifact_only_dependency_releases_at_the_producers_own_level() {
     );
 }
 
-/// Cache hydration preserves the generated inventory and pending keyed reads.
+/// Cache hydration preserves the generated inventory and pending keyed reads: a path
+/// stays served until its keyed reader completes, then expires with the reader.
 /// Identical downstream publication remains inherited after the upstream payload expires.
 #[test]
 fn carrier_release_preserves_fanout_inventory_and_pending_reads() {
@@ -3089,7 +3128,9 @@ fn carrier_release_preserves_fanout_inventory_and_pending_reads() {
             .any(|timing| timing.stage_id == "source" && timing.cached),
         "the producer must hydrate its output from the stage cache"
     );
-    assert_eq!(update.released_fanout_paths, [released]);
+    let mut expired = update.released_fanout_paths.clone();
+    expired.sort();
+    assert_eq!(expired, [released, pending]);
     assert_eq!(update.combined_digest, check.combined_digest);
     assert_eq!(update.receipt_root, check.receipt_root);
     let downstream_receipt = update
@@ -3110,10 +3151,7 @@ fn carrier_release_preserves_fanout_inventory_and_pending_reads() {
     );
     assert!(check.products["source"].artifact(released).is_some());
     assert!(update.products["source"].artifact(released).is_none());
-    assert_eq!(
-        update.products["source"].artifact(pending),
-        Some(b"source".as_slice())
-    );
+    assert!(update.products["source"].artifact(pending).is_none());
     assert_eq!(
         update.products["source"].artifact("generated/retention/source.report"),
         Some(b"report for source".as_slice())
@@ -3147,9 +3185,9 @@ fn a_declared_internal_read_survives_every_release_of_its_producer() {
     }
 }
 
-/// A skipped sink's declared internal input remains in the stage product
-/// after the scheduler releases the carrier. Its bytes and digest agree
-/// with a run that retains the entire carrier.
+/// In a memory-ordered producer run, a skipped sink's declared internal input
+/// stays available after carrier release with the same bytes and digest as
+/// the retain-all control.
 #[test]
 fn a_declared_post_run_artifact_stays_borrowable_after_carrier_release() {
     let ArtifactOnlyPair { graph, bound, .. } = artifact_only_pair(
@@ -3167,7 +3205,8 @@ fn a_declared_post_run_artifact_stays_borrowable_after_carrier_release() {
     let reference = crate::scheduler::run_without(&graph, &bound, &mut ctx, &skip)
         .expect("retain-all control completes");
 
-    ctx.carrier_retention = crate::scheduler::CarrierRetention::DropAfterLastConsumer;
+    let mut ctx = RunContext::open_producer(dir.path(), 2, crate::scheduler::ReadyOrder::Memory)
+        .expect("open memory-ordered producer");
     ctx.retain_post_run_inputs(sink.reads());
     let released = crate::scheduler::run_without(&graph, &bound, &mut ctx, &skip)
         .expect("the post-run input survives");
@@ -3604,4 +3643,118 @@ fn releasing_carriers_changes_no_byte_the_run_produces() {
             "{id}: every committed artifact byte survives the release"
         );
     }
+}
+
+/// A declared dataset read that the consumer never makes fails the run, and the message
+/// names the consumer, the producer and the declaration to remove.
+#[test]
+fn a_declared_input_that_a_stage_ignores_fails_the_run() {
+    let mut s = diamond();
+    let a = s
+        .stages
+        .iter_mut()
+        .find(|stage| stage.id == "a")
+        .expect("the diamond contains stage a");
+    a.reads.insert(
+        "source".to_owned(),
+        std::iter::once(crate::reads::Read::Dataset).collect(),
+    );
+    let g = s.validate().unwrap();
+    let reg = registry_for(
+        &s,
+        vec![
+            fake("source", &[]),
+            fake("a", &["source"]),
+            fake("b", &["source"]),
+            fake("sink", &["a", "b"]),
+        ],
+    );
+    let bound = bind(&s, &g, &reg).unwrap();
+    let dir = tempfile::tempdir().unwrap();
+    let mut ctx = RunContext::open_uncached(dir.path(), 2);
+    let text = run(&g, &bound, &mut ctx)
+        .map(|result| result.products.len())
+        .expect_err("an ignored declared input fails the run")
+        .to_string();
+    assert!(
+        text.contains("a declares it reads the dataset of source and never did"),
+        "{text}"
+    );
+}
+
+/// A product that no stage declares an edge from, that holds no committed artifact and
+/// attaches no graph fails the run as a dead product; the terminal sink is an exit.
+#[test]
+fn a_product_nothing_reads_fails_as_a_dead_product() {
+    let s = PipelineSpec {
+        id: "pipeline-build".to_string(),
+        stages: vec![
+            spec("source", &[]),
+            spec("orphan", &["source"]),
+            spec("sink", &["source"]),
+        ],
+    };
+    let g = s.validate().unwrap();
+    let reg = registry_for(
+        &s,
+        vec![
+            fake("source", &[]),
+            fake("orphan", &["source"]),
+            fake("sink", &["source"]),
+        ],
+    );
+    let bound = bind(&s, &g, &reg).unwrap();
+    let dir = tempfile::tempdir().unwrap();
+    let mut ctx = RunContext::open_uncached(dir.path(), 2);
+    let text = run(&g, &bound, &mut ctx)
+        .map(|result| result.products.len())
+        .expect_err("a dead product fails the run")
+        .to_string();
+    assert!(text.contains("1 dead product(s)"), "{text}");
+    assert!(text.contains("orphan is a dead product"), "{text}");
+    assert!(!text.contains("sink is a dead product"), "{text}");
+}
+
+/// A validation gate holds no artifact and nothing reads it, yet it is an exit: the
+/// verdict is its output, so it is not reported as a dead product.
+struct GateStage;
+
+impl Stage for GateStage {
+    fn id(&self) -> &str {
+        "gate"
+    }
+    fn output_family(&self) -> crate::node::OutputFamily {
+        crate::node::OutputFamily::Generated
+    }
+    fn consumes(&self) -> &[String] {
+        &[]
+    }
+    fn verdict_gate(&self) -> bool {
+        true
+    }
+    fn impl_version(&self) -> &str {
+        "v1"
+    }
+    fn run(&self, _input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
+        Ok(StageOutput::new(StageProduct::new("gate", "ok")))
+    }
+}
+
+#[test]
+fn a_validation_gate_is_an_exit_not_a_dead_product() {
+    let s = PipelineSpec {
+        id: "pipeline-build".to_string(),
+        stages: vec![spec("gate", &[]), spec("sink", &[])],
+    };
+    let g = s.validate().unwrap();
+    let mut reg = StageRegistry::new();
+    reg.register(
+        "impl:gate".to_string(),
+        Arc::new(GateStage) as Arc<dyn Stage>,
+    );
+    reg.register("impl:sink".to_string(), fake("sink", &[]));
+    let bound = bind(&s, &g, &reg).unwrap();
+    let dir = tempfile::tempdir().unwrap();
+    let mut ctx = RunContext::open_uncached(dir.path(), 2);
+    run(&g, &bound, &mut ctx).expect("a gate with no reader is an exit");
 }

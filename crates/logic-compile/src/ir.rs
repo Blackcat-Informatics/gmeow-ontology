@@ -31,7 +31,7 @@ mod numeric_literal;
 pub use numeric_literal::{FiniteNumericLiteral, NumericLiteral, UnitInterval};
 
 mod term_kind;
-pub use term_kind::{TermComponent, TermKindPredicate};
+pub use term_kind::{SKOLEM_NAMESPACE, TermComponent, TermKindPredicate, is_skolem_iri};
 
 mod axis_evidence;
 pub use axis_evidence::AxisEvidence;
@@ -1723,16 +1723,11 @@ impl MorphismClass {
         format!("{LOGIC_NAMESPACE}{}", self.as_str())
     }
 
-    /// Whether the rung is injective enough to carry a full round-trip / section claim:
-    /// the top three rungs (iso, section/retraction, well-behaved lens). Matched
-    /// EXPLICITLY rather than via the derived `Ord` (`<= WellBehavedLens`) so a future
-    /// reordering of the spine variants cannot silently change injectivity classification —
-    /// the load-bearing predicate every correspondence gate keys on.
+    /// Whether the declared forward map must be injective on its source domain.
+    /// Update laws alone permit loss of an arbitrary component of the prior state.
+    #[must_use]
     pub fn is_injective_rung(self) -> bool {
-        matches!(
-            self,
-            Self::Isomorphism | Self::SectionRetraction | Self::WellBehavedLens
-        )
+        matches!(self, Self::Isomorphism | Self::SectionRetraction)
     }
 
     /// Parse a local name back to the enum (inverse of [`Self::as_str`]).
@@ -2184,7 +2179,10 @@ impl Correspondence {
     /// Construct a correspondence, validating identity, the optional-string
     /// determinism guards, and the unit-interval axes, and canonicalizing the law
     /// claims (sorted + deduped at construction).
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "the constructor validates the fields of one correspondence that its invariants relate (relation, morphism class and kind, legs, law claims, the four numeric annotations, preservation), and the IR type cannot exist without them"
+    )]
     pub fn new(
         iri: impl Into<String>,
         relation: CorrespondenceRelation,

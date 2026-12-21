@@ -190,8 +190,8 @@ struct Graph {
 }
 
 impl Graph {
-    fn from_quads(quads: Vec<RdfQuad>) -> gmeow_errors::Result<Self> {
-        let ds = purrdf::flat_dataset_from_quads(&quads).map_err(|e| {
+    fn from_quads(quads: &[RdfQuad]) -> gmeow_errors::Result<Self> {
+        let ds = purrdf::flat_dataset_from_quads(quads).map_err(|e| {
             gmeow_errors::Diag::of_kind(crate::error::Transform {
                 message: format!("flat dataset build failed: {e}"),
             })
@@ -215,11 +215,10 @@ impl Graph {
                 ds: Arc::clone(source),
             });
         }
-        Self::from_quads(
-            purrdf::native_quads::flat_rdf_quads(source)
-                .filter(|quad| quad.graph_name.is_none())
-                .collect(),
-        )
+        let quads: Vec<RdfQuad> = purrdf::native_quads::flat_rdf_quads(source)
+            .filter(|quad| quad.graph_name.is_none())
+            .collect();
+        Self::from_quads(&quads)
     }
 
     fn id(&self, value: &TermValue) -> Option<TermId> {
@@ -475,14 +474,14 @@ fn skolemized_graph(raw_nt: &str) -> gmeow_errors::Result<Graph> {
         None,
     )
     .ctx("skolem input parse failed")?;
-    let flat = Graph::from_quads(purrdf::flat_rdf_quads_from_dataset(&parsed))?;
+    let flat = Graph::from_quads(&purrdf::flat_rdf_quads_from_dataset(&parsed))?;
     skolemized_dataset(&flat.ds)
 }
 
 fn skolemized_dataset(parsed: &RdfDataset) -> gmeow_errors::Result<Graph> {
     let canon = purrdf::canonical_relabel(
         parsed,
-        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map_err(|e| {
         gmeow_errors::Diag::of_kind(crate::error::Transform {
@@ -507,7 +506,7 @@ fn skolemized_dataset(parsed: &RdfDataset) -> gmeow_errors::Result<Graph> {
         }
         out.push(q);
     }
-    Graph::from_quads(out)
+    Graph::from_quads(&out)
 }
 
 /// Map a term to its skolemized form: a blank node becomes the deterministic skolem
@@ -775,7 +774,7 @@ fn projection_input_graph(abox: &Graph, onto: &Graph) -> gmeow_errors::Result<Gr
     for triple in materialized_claims(abox) {
         quads.push(triple);
     }
-    Graph::from_quads(quads)
+    Graph::from_quads(&quads)
 }
 
 fn materialized_claims(abox: &Graph) -> Vec<RdfQuad> {
@@ -836,7 +835,7 @@ fn base_plus_derived_graph(
         ));
     }
     retag_quads(&mut quads, tag_map);
-    Graph::from_quads(quads)
+    Graph::from_quads(&quads)
 }
 
 fn gts_from_maximal(
@@ -928,7 +927,7 @@ fn published_graph(abox: &Graph, suppressed: &BTreeSet<String>) -> gmeow_errors:
             ));
         }
     }
-    Graph::from_quads(quads)
+    Graph::from_quads(&quads)
 }
 
 fn suppression_vocab(onto: &Graph) -> gmeow_errors::Result<SuppressionVocab> {
@@ -1284,7 +1283,7 @@ fn parse_graph(data: &[u8]) -> gmeow_errors::Result<Graph> {
     // Un-fold to the flat quad stream so `rdf:reifies` / quoted-triple rows stay plain
     // quads (the old oxigraph `Store` held them flat), then re-freeze flat.
     let flat = purrdf::flat_rdf_quads_from_dataset(parsed.as_ref());
-    Graph::from_quads(flat)
+    Graph::from_quads(&flat)
 }
 
 #[path = "transform.tests.rs"]

@@ -18,7 +18,7 @@ sha2.workspace = true
 semver.workspace = true
 syn.workspace = true
 proc-macro2.workspace = true
-toml = "0.8"
+gmeow-toml-value = { path = "../toml-value" }
 
 [dev-dependencies]
 tempfile.workspace = true

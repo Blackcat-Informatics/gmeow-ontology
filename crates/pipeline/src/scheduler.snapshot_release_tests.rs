@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 use std::collections::BTreeMap;
-use std::num::NonZeroU64;
 use std::sync::{Arc, Mutex, mpsc};
 use std::time::Duration;
 
@@ -21,6 +20,10 @@ use crate::scheduler::{CarrierRetention, ReadyOrder, RunContext, RunResult, run}
 const ARTIFACT: &str = "generated/shared.txt";
 const SNAPSHOT_ARTIFACT: &str = "generated/snapshot-only.txt";
 const POST_RUN_ARTIFACT: &str = "pipeline/post-run.txt";
+const FANOUT_ARTIFACTS: [(&str, &[u8]); 2] = [
+    ("generated/first.txt", b"first payload"),
+    ("generated/second.txt", b"second payload"),
+];
 const POST_RUN_BYTES: &[u8] = b"retained for the post-run reader";
 const USED_HANDLE: &str = "urn:handle:snapshot-used";
 const UNREAD_HANDLE: &str = "urn:handle:snapshot-unread";
@@ -85,6 +88,10 @@ impl Stage for SnapshotStage {
 
     fn cache_policy(&self) -> CachePolicy {
         self.spec.cache_disposition
+    }
+
+    fn resources(&self) -> &[String] {
+        &self.spec.resources
     }
 
     fn attaches_graphs(&self) -> &[String] {
@@ -190,7 +197,6 @@ impl Stage for SnapshotStage {
 fn run_parallel_snapshot(
     panic_after_publication: bool,
     retain_snapshot: bool,
-    ready_order: ReadyOrder,
 ) -> gmeow_errors::Result<RunResult> {
     let (digest_finished, digest) = mpsc::channel();
     let (sibling_published, publication) = mpsc::channel();
@@ -204,6 +210,7 @@ fn run_parallel_snapshot(
     let snapshot_inputs = ["a-exclusive", "b-shared", "c-later-reader", "d-retained"];
     let mut snapshot = spec("stage-snapshot", &snapshot_inputs);
     snapshot.cache_disposition = CachePolicy::Recompute;
+    snapshot.resources = vec![crate::node::SERIALIZATION_BUFFER_RESOURCE.to_owned()];
     snapshot.attaches_graphs = [UNREAD_HANDLE, USED_HANDLE].map(str::to_owned).to_vec();
     for input in snapshot_inputs {
         snapshot
@@ -229,6 +236,8 @@ fn run_parallel_snapshot(
         "stage-snapshot".to_owned(),
         [Read::Handle(USED_HANDLE.to_owned())].into(),
     );
+    let mut deferred = spec("deferred", &["stage-sibling"]);
+    deferred.resources.clone_from(&snapshot.resources);
     let pipeline = PipelineSpec {
         id: "parallel-snapshot-release".to_owned(),
         stages: vec![
@@ -239,7 +248,7 @@ fn run_parallel_snapshot(
             snapshot,
             sibling,
             after_sibling,
-            spec("deferred", &["stage-sibling"]),
+            deferred,
             sink,
         ],
     };
@@ -271,37 +280,18 @@ fn run_parallel_snapshot(
         "a-exclusive".to_owned(),
         [Read::Artifact(POST_RUN_ARTIFACT.to_owned())].into(),
     )]);
-    ctx.ready_order = ready_order;
     run(&graph, &bound, &mut ctx)
 }
 
 /// Snapshot releases exclusive inputs and unread output handles before hashing.
 /// Pending readers and explicitly retained products keep their payloads, and
-/// the receipt commits both handles. The work charge admits only the lighter
-/// sibling successor before publication.
+/// the receipt commits both handles. A sibling stage publishes while the snapshot
+/// remains unpublished. A stage that requires the snapshot's resource stays ready
+/// until snapshot publication releases the reservation.
 #[test]
 fn snapshot_handoff_keeps_sibling_publication_live() {
-    let readiness = || {
-        ReadyOrder::from_estimate_json(
-            br#"{
-            "a-exclusive":{"transient_bytes":0,"published_bytes":0},
-            "b-shared":{"transient_bytes":0,"published_bytes":0},
-            "c-later-reader":{"transient_bytes":0,"published_bytes":0},
-            "d-retained":{"transient_bytes":0,"published_bytes":0},
-            "stage-snapshot":{"transient_bytes":8,"published_bytes":0},
-            "stage-sibling":{"transient_bytes":1,"published_bytes":0},
-            "after-sibling":{"transient_bytes":1,"published_bytes":0},
-            "deferred":{"transient_bytes":3,"published_bytes":0},
-            "sink":{"transient_bytes":0,"published_bytes":0}
-        }"#,
-            NonZeroU64::new(10),
-        )
-        .expect("fixed snapshot admission estimates")
-    };
-    let result =
-        run_parallel_snapshot(false, false, readiness()).expect("parallel snapshot publishes");
-    let retained =
-        run_parallel_snapshot(false, true, readiness()).expect("retained snapshot publishes");
+    let result = run_parallel_snapshot(false, false).expect("parallel snapshot publishes");
+    let retained = run_parallel_snapshot(false, true).expect("retained snapshot publishes");
     let boundary = |stage, event| {
         let mut records = result
             .memory
@@ -369,11 +359,139 @@ fn snapshot_handoff_keeps_sibling_publication_live() {
 /// A panic in the snapshot continuation reports a terminal result to the scheduler.
 #[test]
 fn snapshot_progress_panic_reaches_terminal_failure() {
-    let error = run_parallel_snapshot(true, false, ReadyOrder::StageId)
-        .expect_err("snapshot panic is a failure");
+    let error = run_parallel_snapshot(true, false).expect_err("snapshot panic is a failure");
     assert!(
         error
             .message()
             .contains("snapshot publication panicked: snapshot progress panic")
     );
+}
+
+struct FanoutProducer {
+    spec: StageSpec,
+}
+
+impl Stage for FanoutProducer {
+    fn id(&self) -> &str {
+        &self.spec.id
+    }
+
+    fn impl_version(&self) -> &str {
+        "fanout-expiry-fixture-v1"
+    }
+
+    fn output_family(&self) -> OutputFamily {
+        self.spec.output_family
+    }
+
+    fn consumes(&self) -> &[String] {
+        &self.spec.consumes
+    }
+
+    fn capabilities(&self) -> &[String] {
+        &self.spec.capabilities
+    }
+
+    fn cache_policy(&self) -> CachePolicy {
+        self.spec.cache_disposition
+    }
+
+    fn attaches_graphs(&self) -> &[String] {
+        &self.spec.attaches_graphs
+    }
+
+    fn run(&self, input: StageInput<'_>) -> gmeow_errors::Result<StageOutput> {
+        let read = match self.id() {
+            "first-reader" => Some(FANOUT_ARTIFACTS[0]),
+            "second-reader" => Some(FANOUT_ARTIFACTS[1]),
+            _ => None,
+        };
+        if let Some((path, bytes)) = read {
+            assert_eq!(input.upstream["producer"].artifact(path), Some(bytes));
+        }
+        let artifacts = if self.id() == "producer" {
+            FANOUT_ARTIFACTS
+                .map(|(path, bytes)| (path.to_owned(), bytes.to_vec()))
+                .into()
+        } else {
+            BTreeMap::new()
+        };
+        Ok(StageOutput::new(StageProduct::from_artifacts(
+            self.id(),
+            artifacts,
+        )?))
+    }
+}
+
+/// A producer whose carrier is released while two readers are still outstanding
+/// expires each fanout artifact when its own reader completes. The released
+/// carrier keeps being narrowed: each path is reported released exactly once, the
+/// later expiry is a fanout-expire record and not a second carrier release, and the
+/// artifact records still return the digests of both expired payloads.
+#[test]
+fn released_carrier_expires_fanout_artifacts_as_readers_complete() {
+    let mut first = spec("first-reader", &["producer"]);
+    first.reads.insert(
+        "producer".to_owned(),
+        [Read::Artifact(FANOUT_ARTIFACTS[0].0.to_owned())].into(),
+    );
+    let mut second = spec("second-reader", &["first-reader", "producer"]);
+    second.reads.insert(
+        "producer".to_owned(),
+        [Read::Artifact(FANOUT_ARTIFACTS[1].0.to_owned())].into(),
+    );
+    let pipeline = PipelineSpec {
+        id: "fanout-expiry".to_owned(),
+        stages: vec![
+            spec("producer", &[]),
+            first,
+            second,
+            spec("sink", &["second-reader"]),
+        ],
+    };
+    let graph = pipeline.validate().expect("valid fanout expiry graph");
+    let registry = registry_for(
+        &pipeline,
+        pipeline
+            .stages
+            .iter()
+            .map(|spec| Arc::new(FanoutProducer { spec: spec.clone() }) as Arc<dyn Stage>)
+            .collect(),
+    );
+    let bound = crate::loader::bind(&pipeline, &graph, &registry).expect("bound fanout graph");
+    let root = tempfile::tempdir().expect("synthetic pipeline root");
+    let mut ctx = RunContext::open_ephemeral(root.path(), 1).expect("ephemeral run context");
+    ctx.carrier_retention = CarrierRetention::DropAfterLastConsumer;
+    ctx.ready_order = ReadyOrder::StageId;
+    ctx.fanout_paths
+        .extend(FANOUT_ARTIFACTS.map(|(path, _)| path.to_owned()));
+    let result = run(&graph, &bound, &mut ctx).expect("fanout expiry run publishes");
+
+    let mut released = result.released_fanout_paths.clone();
+    released.sort();
+    assert_eq!(released, FANOUT_ARTIFACTS.map(|(path, _)| path));
+    let count = |event| {
+        result
+            .memory
+            .iter()
+            .filter(|record| record.stage_id == "producer" && record.event == event)
+            .count()
+    };
+    assert_eq!(count(MemoryEvent::Release), 1);
+    assert_eq!(count(MemoryEvent::FanoutExpire), 2);
+    let producer = &result.products["producer"];
+    assert!(
+        FANOUT_ARTIFACTS
+            .iter()
+            .all(|(path, _)| producer.artifact(path).is_none())
+    );
+    let expected = StageProduct::from_artifacts(
+        "producer",
+        FANOUT_ARTIFACTS
+            .map(|(path, bytes)| (path.to_owned(), bytes.to_vec()))
+            .into(),
+    )
+    .expect("reference product")
+    .artifact_records();
+    assert_eq!(producer.artifact_records(), expected);
 }

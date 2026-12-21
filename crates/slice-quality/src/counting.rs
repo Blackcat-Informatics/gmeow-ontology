@@ -42,7 +42,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef};
 
-use crate::graph::{self, RDF_TYPE, all_iris, id, instances_of};
+use crate::graph::{self, RDF_TYPE, all_iris, instances_of};
 use crate::model::{CountKind, GMEOW, ProjectionVocabulary};
 use gmeow_logic_compile::projections::grounding_catalog::GroundingCatalog;
 
@@ -264,7 +264,7 @@ impl AnchorIndex {
     fn collect(ds: &RdfDataset) -> Self {
         let mut parents: BTreeMap<TermId, BTreeSet<TermId>> = BTreeMap::new();
         for pred_iri in [SH_PROPERTY, SH_NODE] {
-            let Some(pred) = id(ds, pred_iri) else {
+            let Some(pred) = ds.term_id_by_iri(pred_iri) else {
                 continue;
             };
             for q in ds.quads_for_pattern(None, Some(pred), None, GraphMatch::Any) {
@@ -336,7 +336,9 @@ fn term_key(ds: &RdfDataset, term: TermId) -> String {
 /// Every subject typed `class_iri` (IRI OR blank-node subjects) — the structural-role
 /// sibling of [`graph::instances_of`], which yields IRI subjects only.
 fn typed_subjects(ds: &RdfDataset, class_iri: &str) -> Vec<TermId> {
-    let (Some(type_p), Some(class_id)) = (id(ds, RDF_TYPE), id(ds, class_iri)) else {
+    let (Some(type_p), Some(class_id)) =
+        (ds.term_id_by_iri(RDF_TYPE), ds.term_id_by_iri(class_iri))
+    else {
         return Vec::new();
     };
     ds.quads_for_pattern(None, Some(type_p), Some(class_id), GraphMatch::Any)
@@ -346,7 +348,7 @@ fn typed_subjects(ds: &RdfDataset, class_iri: &str) -> Vec<TermId> {
 
 /// Every subject of `pred_iri`, for any object (IRI OR blank-node subjects).
 fn subjects_of(ds: &RdfDataset, pred_iri: &str) -> Vec<TermId> {
-    let Some(pred_id) = id(ds, pred_iri) else {
+    let Some(pred_id) = ds.term_id_by_iri(pred_iri) else {
         return Vec::new();
     };
     ds.quads_for_pattern(None, Some(pred_id), None, GraphMatch::Any)
@@ -358,7 +360,7 @@ fn subjects_of(ds: &RdfDataset, pred_iri: &str) -> Vec<TermId> {
 /// `sh:property`/`sh:node` obligation points at). Literal objects are skipped —
 /// only a shape node is a construct.
 fn objects_of(ds: &RdfDataset, pred_iri: &str) -> Vec<TermId> {
-    let Some(pred_id) = id(ds, pred_iri) else {
+    let Some(pred_id) = ds.term_id_by_iri(pred_iri) else {
         return Vec::new();
     };
     ds.quads_for_pattern(None, Some(pred_id), None, GraphMatch::Any)
@@ -378,11 +380,14 @@ fn objects_of(ds: &RdfDataset, pred_iri: &str) -> Vec<TermId> {
 /// subject, the axiom it re-encodes is the object); the phantom `logic:grounds` — a
 /// predicate the ontology never defined — is gone.
 fn resolvable_grounding(ds: &RdfDataset, subject: TermId) -> bool {
-    let (Some(formalizes_p), Some(type_p)) = (id(ds, LOGIC_FORMALIZES), id(ds, RDF_TYPE)) else {
+    let (Some(formalizes_p), Some(type_p)) = (
+        ds.term_id_by_iri(LOGIC_FORMALIZES),
+        ds.term_id_by_iri(RDF_TYPE),
+    ) else {
         return false;
     };
     for target_iri in all_iris(ds, subject, formalizes_p) {
-        let Some(target_id) = id(ds, &target_iri) else {
+        let Some(target_id) = ds.term_id_by_iri(&target_iri) else {
             continue; // the target IRI never appears in ds at all → dangling
         };
         for type_iri in all_iris(ds, target_id, type_p) {
@@ -414,9 +419,9 @@ impl AlignmentBridges {
         let mut grounding = BTreeSet::new();
         for cell in crate::grounding::native_alignment_cells(ds) {
             let (Some(s), Some(p), Some(o)) = (
-                id(ds, &cell.subject),
-                id(ds, &cell.predicate),
-                id(ds, &cell.obj),
+                ds.term_id_by_iri(&cell.subject),
+                ds.term_id_by_iri(&cell.predicate),
+                ds.term_id_by_iri(&cell.obj),
             ) else {
                 continue;
             };
@@ -502,7 +507,8 @@ fn is_bridge_exempt(
 /// `shape_migration_axis` criterion (a dangling back-ref grounds exactly as it did
 /// before this refactor) — used ONLY under [`CountMode::Historical`].
 fn presence_grounding(ds: &RdfDataset, subject: TermId) -> bool {
-    id(ds, LOGIC_FORMALIZES).is_some_and(|p| graph::has_any(ds, subject, p))
+    ds.term_id_by_iri(LOGIC_FORMALIZES)
+        .is_some_and(|p| graph::has_any(ds, subject, p))
 }
 
 /// Enumerate `vocab`'s hand-authored constructs in `ds` at the given [`CountMode`].
@@ -620,7 +626,9 @@ fn enumerate_shape(ds: &RdfDataset, mode: CountMode) -> Vec<Construct> {
             authored
                 .into_iter()
                 .map(|iri| {
-                    let grounded = id(ds, &iri).is_some_and(|s| presence_grounding(ds, s));
+                    let grounded = ds
+                        .term_id_by_iri(&iri)
+                        .is_some_and(|s| presence_grounding(ds, s));
                     Construct {
                         // Historical scope is IRI-subjects-only, so the construct is
                         // always anchored on its own subject term IRI.
@@ -890,8 +898,10 @@ pub fn relocation_reasons(
     // the exact predicate [`resolvable_grounding`] applies to residue membership,
     // evaluated on the relocation-invariant anchor rather than on a blank-node key that
     // cannot cross a dataset boundary.
-    let grounded_in =
-        |ds: &RdfDataset, iri: &str| id(ds, iri).is_some_and(|term| resolvable_grounding(ds, term));
+    let grounded_in = |ds: &RdfDataset, iri: &str| {
+        ds.term_id_by_iri(iri)
+            .is_some_and(|term| resolvable_grounding(ds, term))
+    };
 
     let mut out: BTreeMap<String, BTreeSet<RelocationReason>> = BTreeMap::new();
     for c in &at_source {
@@ -909,7 +919,7 @@ pub fn relocation_reasons(
         }
         // Grounding is a property of the per-slice dataset, not of the surface IRI:
         // consult the destination dataset the construct actually moved into.
-        if id(destination, anchor).is_some()
+        if destination.term_id_by_iri(anchor).is_some()
             && grounded_in(source, anchor)
             && !grounded_in(destination, anchor)
         {
@@ -926,7 +936,10 @@ pub fn relocation_reasons(
 /// `grounded / authored` semantics, `1.0` when there is nothing authored. This is the
 /// quantity the advisory `shape_migration_axis` measures.
 #[must_use]
-#[allow(clippy::cast_precision_loss)]
+#[expect(
+    clippy::cast_precision_loss,
+    reason = "the ratio grounded as f64 / constructs.len() as f64 divides two in-memory element counts, which stay below the 2^53 exact range of f64"
+)]
 pub fn grounded_fraction(ds: &AdmittedProjectionSurface<'_>, vocab: &ProjectionVocabulary) -> f64 {
     let constructs = enumerate_at(ds, vocab, CountMode::Historical, OwnerBoundary::Neutral);
     if constructs.is_empty() {

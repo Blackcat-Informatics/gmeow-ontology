@@ -42,35 +42,10 @@ use crate::rule_ir::{
 };
 use crate::seam::BudgetStatus;
 
-const INCREMENTAL_SOLVER_VERSION: &str = "gmeow-native-dbsp-v2-native-bindings";
-
 fn incremental_err(detail: impl Into<String>) -> gmeow_errors::Diag {
     gmeow_errors::Diag::of_kind(crate::error::Reason {
         detail: detail.into(),
     })
-}
-
-/// The immutable identity under which an incremental state is valid.
-///
-/// The contract hash is supplied by the caller.  The rule hash is minted from the
-/// canonical rule rendering and the solver version is pinned here.  Because a session
-/// owns its rules, no update API can accidentally apply a delta under a different rule
-/// set; consumers additionally compare this identity when retrieving cached sessions.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct IncrementalIdentity {
-    pub(crate) contract_hash: String,
-    pub(crate) rule_hash: String,
-    pub(crate) solver_version: &'static str,
-}
-
-impl IncrementalIdentity {
-    fn new(contract_hash: impl Into<String>, rules: &[EvalRule]) -> Self {
-        Self {
-            contract_hash: contract_hash.into(),
-            rule_hash: purrdf_hash::hex::encode(&super::plan::canonical_rule_hash(rules)),
-            solver_version: INCREMENTAL_SOLVER_VERSION,
-        }
-    }
 }
 
 /// One row of a signed input or output batch.
@@ -120,13 +95,16 @@ pub(crate) struct IncrementalDerivation {
 /// The deterministic total-order key that selects the canonical proof witness for one
 /// derived fact, mirroring `crate::rule_ir::RuleRoundCandidate::tiebreak_key` — smaller
 /// wins. `proof_height` is the leading component, so the winner is always a
-/// minimal-height derivation.
+/// minimal-height derivation. The rule and the premise terms decide next, so the
+/// witness is a function of derivation content and never of a content-addressed
+/// identifier; the reifier components only close the order.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 struct WitnessTiebreak {
     proof_height: ProofHeight,
     source_height_sum: u64,
-    sorted_reifiers: Vec<String>,
     rule_iri: String,
+    source_content: Vec<FactKey>,
+    sorted_reifiers: Vec<String>,
     source_reifiers: Vec<String>,
 }
 
@@ -171,7 +149,6 @@ struct WeightedSolution {
 /// indexes only.
 #[derive(Debug, Clone)]
 pub(crate) struct IncrementalSession {
-    identity: IncrementalIdentity,
     /// Immutable across a fixed contract; every branch clone shares the rule plan.
     rules: Arc<[EvalRule]>,
     /// Append-only fact arena. Branch clones share it until a transaction interns a
@@ -192,13 +169,11 @@ impl IncrementalSession {
     /// Returns an error for an uncovered rule fragment, an unsafe/unbound rule, or
     /// integer-weight overflow.  Inputs are set-deduplicated in lexical key order.
     pub(crate) fn new(
-        contract_hash: impl Into<String>,
         edb: impl IntoIterator<Item = Fact>,
         rules: &[EvalRule],
     ) -> gmeow_errors::Result<Self> {
         validate_fragment(rules)?;
 
-        let identity = IncrementalIdentity::new(contract_hash, rules);
         let mut arena = FactStore::new();
         let mut keyed_edb: BTreeMap<FactKey, Fact> = BTreeMap::new();
         for fact in edb {
@@ -213,7 +188,6 @@ impl IncrementalSession {
         }
 
         let mut session = Self {
-            identity,
             rules: Arc::from(rules.to_vec()),
             arena: Arc::new(arena),
             edb: Arc::new(edb_ids.clone()),
@@ -222,10 +196,6 @@ impl IncrementalSession {
         };
         session.settle_from_scratch()?;
         Ok(session)
-    }
-
-    pub(crate) fn identity(&self) -> &IncrementalIdentity {
-        &self.identity
     }
 
     /// The current least-model facts in lexical key order.
@@ -642,8 +612,8 @@ impl IncrementalSession {
     ///
     /// Witness selection mirrors the full reasoner's total-order tiebreak
     /// (`crate::rule_ir::RuleRoundCandidate::tiebreak_key`):
-    /// `(proof_height, sum_src_depth, sorted_source_reifiers, rule_iri, source_reifiers)`,
-    /// smaller wins. Because `proof_height` is the leading key, the selected witness is
+    /// `(proof_height, sum_src_depth, rule_iri, source content, sorted_source_reifiers,
+    /// source_reifiers)`, smaller wins. Because `proof_height` is the leading key, the selected witness is
     /// always a minimal-height derivation, so its stamped height equals the fact's
     /// [`Self::settled_heights`] value — identical, field-for-field, to the from-scratch
     /// oracle's choice.
@@ -703,8 +673,9 @@ impl IncrementalSession {
                 let tiebreak = WitnessTiebreak {
                     proof_height,
                     source_height_sum,
-                    sorted_reifiers,
                     rule_iri: rule.rule_iri.clone(),
+                    source_content: sources.iter().map(Fact::key).collect(),
+                    sorted_reifiers,
                     source_reifiers,
                 };
                 let candidate = IncrementalDerivation {

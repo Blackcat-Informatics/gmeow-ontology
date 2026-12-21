@@ -17,7 +17,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::io::Read as _;
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, LazyLock, Mutex, mpsc};
+use std::sync::{Arc, Condvar, LazyLock, Mutex, mpsc};
 use std::time::Duration;
 
 use crate::bundle::set_bundle_provenance;
@@ -39,27 +39,57 @@ pub(crate) use ready_order::ReadyOrder;
 
 const SNAPSHOT_STAGE_ID: &str = "stage-snapshot";
 
-/// The process-wide registry of per-resource mutexes. A stage that declares a
+/// The process-wide registry of per-resource permits. A stage that declares a
 /// `gmeow:requiresResource` acquires that resource's permit before running, so two
 /// stages competing for the same resource serialize. A permit, not data — results
 /// are returned, never stored behind the lock. The engine resource
 /// ([`crate::node::ENGINE_RESOURCE`]) mirrors the `CHASE_LOCK` in `gmeow-logic`
 /// (the process-wide reasoning state is exclusive); any other shared resource a
 /// stage declares serializes the same way, with no new special case.
-static RESOURCE_LOCKS: LazyLock<Mutex<HashMap<String, Arc<Mutex<()>>>>> =
+static RESOURCE_LOCKS: LazyLock<Mutex<HashMap<String, Arc<StageResource>>>> =
     LazyLock::new(|| Mutex::new(HashMap::new()));
 
-/// The permit mutex for `resource`, created on first request. The registry mutex is
-/// held only to look up / insert the `Arc`, never across a stage's execution.
-fn resource_lock(resource: &str) -> Arc<Mutex<()>> {
-    let mut registry = RESOURCE_LOCKS
-        .lock()
-        .expect("resource-lock registry poisoned");
-    Arc::clone(
-        registry
-            .entry(resource.to_string())
-            .or_insert_with(|| Arc::new(Mutex::new(()))),
-    )
+#[derive(Default)]
+struct StageResource {
+    held: Mutex<bool>,
+    released: Condvar,
+}
+
+/// An exclusive permit that can follow snapshot assembly between workers.
+struct ResourcePermit(Arc<StageResource>);
+
+impl Drop for ResourcePermit {
+    fn drop(&mut self) {
+        *self.0.held.lock().expect("stage resource lock poisoned") = false;
+        self.0.released.notify_one();
+    }
+}
+
+fn acquire_resources(stage: &dyn Stage) -> Vec<ResourcePermit> {
+    // Common acquisition order prevents cycles between stages with multiple resources.
+    let mut resources: Vec<_> = stage.resources().iter().collect();
+    resources.sort_unstable();
+    resources.dedup();
+    resources
+        .into_iter()
+        .map(|resource| {
+            let state = {
+                let mut registry = RESOURCE_LOCKS
+                    .lock()
+                    .expect("resource-lock registry poisoned");
+                Arc::clone(registry.entry(resource.clone()).or_default())
+            };
+            {
+                let held = state.held.lock().expect("stage resource lock poisoned");
+                let mut held = state
+                    .released
+                    .wait_while(held, |held| *held)
+                    .expect("stage resource lock poisoned");
+                *held = true;
+            }
+            ResourcePermit(state)
+        })
+        .collect()
 }
 
 /// Admits one return of freed pages at a time in this process. A permit, not data.
@@ -67,17 +97,17 @@ static RECLAIM_IN_PROGRESS: Mutex<()> = Mutex::new(());
 
 /// Return wholly free allocator pages to the system and record what that gave back.
 ///
-/// Dropping a stage's owners makes their allocations unreachable, but glibc may
-/// retain their pages in process arenas. The scheduler calls this once after each
-/// stage's publication. The reasoning and snapshot stages also call it at handoffs
-/// inside their bodies, naming the phase that just ended. The GNU hint scans all
-/// arenas for whole free pages. Fragmented free bytes may remain resident.
-/// `malloc_trim` is MT-Safe, including when sibling stages still allocate. It holds
-/// each arena's lock while it scans that arena, so it can delay an allocation there. It
-/// cannot change a product, cache key, or stage order. On other targets, ordinary
-/// drop behavior applies and the helper still attempts both resident samples.
+/// Dropping a stage's owners makes their allocations unreachable, but the allocator may
+/// retain their pages. The scheduler calls this once after each stage's publication. The
+/// reasoning and snapshot stages also call it at handoffs inside their bodies, naming the
+/// phase that just ended. The producer allocator's purge returns the free pages of every
+/// arena to the system at once, ahead of its background decay, and is MT-Safe while
+/// sibling stages still allocate. It can delay an allocation in the arena it is purging.
+/// It cannot change a product, cache key, or stage order. In a process the producer
+/// allocator does not serve, ordinary drop behavior applies and the helper still
+/// attempts both resident samples.
 ///
-/// The return is process-wide, so two at once would walk the same arenas for the same
+/// The return is process-wide, so two at once would purge the same arenas for the same
 /// pages. Callers therefore take turns, which keeps one return's two resident readings
 /// clear of another return. Callers are the coordinator for each pipeline run and
 /// the in-flight reasoning and snapshot stage bodies that reach their reclaim boundaries.
@@ -93,22 +123,9 @@ pub(crate) fn reclaim_allocator_slack(stage_id: &str, phase: Option<&str>) -> Me
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rss_before_kib = ProcessMemory::sample().rss_kib;
     let started = std::time::Instant::now();
-    return_free_allocator_pages();
+    crate::allocator_observation::purge_free_pages();
     crate::memory_record::reclaimed(stage_id, phase, rss_before_kib, started.elapsed())
 }
-
-#[cfg(all(target_os = "linux", target_env = "gnu"))]
-fn return_free_allocator_pages() {
-    // SAFETY: glibc documents `malloc_trim` as MT-Safe. The argument merely requests
-    // release of whole free pages in all arenas; no live Rust allocation is exposed
-    // or accessed. Returning zero is a valid result when no pages can be returned.
-    unsafe {
-        libc::malloc_trim(0);
-    }
-}
-
-#[cfg(not(all(target_os = "linux", target_env = "gnu")))]
-fn return_free_allocator_pages() {}
 
 /// What the scheduler does with a stage's carrier once its LAST declared carrier
 /// consumer has run and no artifact-lane view of it is in flight.
@@ -166,10 +183,9 @@ pub struct RunContext {
     pub provenance: DatasetProvenance,
     /// What happens to a stage's carrier once its last declared consumer has run.
     ///
-    /// [`CarrierRetention::RetainAll`] on every constructor — the conservative identity
-    /// — so a caller that reads an intermediate carrier post-run keeps working until it
-    /// explicitly opts in. Whole-repository callers select
-    /// [`CarrierRetention::DropAfterLastConsumer`] and declare their post-run inputs.
+    /// Public constructors default to [`CarrierRetention::RetainAll`]. Persistent
+    /// producer runs select [`CarrierRetention::DropAfterLastConsumer`] and declare
+    /// their post-run inputs.
     pub carrier_retention: CarrierRetention,
     /// Intermediate carriers an explicit out-of-band caller will read after the DAG.
     ///
@@ -232,6 +248,18 @@ impl RunContext {
             // temporary directory, so there is nothing to tear down.
             _ephemeral_cache_dir: None,
         })
+    }
+
+    /// Open a persistent producer with last-reader release and its selected dispatch order.
+    pub(crate) fn open_producer(
+        root: impl Into<PathBuf>,
+        jobs: usize,
+        ready_order: ReadyOrder,
+    ) -> Result<Self, gmeow_errors::Diag> {
+        let mut context = Self::open(root, jobs)?;
+        context.carrier_retention = CarrierRetention::DropAfterLastConsumer;
+        context.ready_order = ready_order;
+        Ok(context)
     }
 
     /// Construct a run context whose cache lives in a FRESH, run-unique temp
@@ -472,6 +500,7 @@ struct PreparedSnapshot {
     key_context: StageKeyContext,
     started: std::time::Instant,
     edges: Vec<Arc<crate::reads::EdgeAccess>>,
+    permits: Vec<ResourcePermit>,
 }
 
 /// Run a validated, bound pipeline. `bound` is the stages in topological order
@@ -698,10 +727,7 @@ pub fn run_without(
         }
     }
     let declared_level_frontier = last_consumer_levels(graph, &by_id);
-    let mut active_work = ctx
-        .ready_order
-        .active_work_admission(executed.iter().map(|id| by_id[id.as_str()].as_ref()))?;
-    let depth = if matches!(ctx.ready_order, ReadyOrder::Memory(_)) {
+    let depth = if matches!(ctx.ready_order, ReadyOrder::Memory) {
         ready_order::critical_depth(graph, &dependents)
     } else {
         BTreeMap::new()
@@ -747,6 +773,14 @@ pub fn run_without(
     // Every stage whose recorded reads differ from its declared dataflow. The run goes
     // on, so one pass names them all, and then fails.
     let mut read_differences: Vec<(String, Vec<String>)> = Vec::new();
+    // Every product that nothing reads and that leaves the run through no exit lane.
+    let mut dead_products: Vec<String> = Vec::new();
+    // The producers some stage of the whole pipeline declares an edge from, whether or
+    // not that stage is selected by this run: a scoped run does not make a product dead.
+    let declared_readers: BTreeSet<&str> = bound
+        .iter()
+        .flat_map(|stage| stage.consumes().iter().map(String::as_str))
+        .collect();
     // Before any stage runs: every dependency edge of the selected graph declares what
     // it reads. An edge with no declared read would run the consumer after the producer
     // for no stated reason. Every such edge is reported together.
@@ -818,20 +852,13 @@ pub fn run_without(
         && executed.contains(SNAPSHOT_STAGE_ID);
     if early_snapshot {
         let snapshot = by_id[SNAPSHOT_STAGE_ID];
-        if snapshot.cache_policy() != CachePolicy::Recompute || !snapshot.resources().is_empty() {
+        if snapshot.cache_policy() != CachePolicy::Recompute {
             return Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
                 cause: None,
                 stage: SNAPSHOT_STAGE_ID.to_owned(),
-                message: "snapshot handoff requires a resource-free recomputed stage".to_owned(),
+                message: "snapshot handoff requires a recomputed stage".to_owned(),
             }));
         }
-    }
-    if let Some(admission) = &active_work {
-        tracing::info!(
-            target: crate::memory_record::TARGET,
-            active_work_ceiling_bytes = admission.remaining,
-            "scheduler active-work ceiling"
-        );
     }
 
     let scheduling_result = pool.in_place_scope_fifo(|scope| -> Result<(), gmeow_errors::Diag> {
@@ -851,20 +878,17 @@ pub fn run_without(
             // Fill the available stage slots from the dependency-ready frontier. A locally active
             // declared resource is excluded before dispatch, so a blocked resource user
             // never occupies a worker while unrelated ready work exists. The process-wide
-            // locks in `exec_stage` remain authoritative across concurrent pipeline runs.
+            // permits remain authoritative across concurrent pipeline runs.
             while first_error.is_none() && active < stage_limit {
                 let mut eligible = ready.iter().filter(|stage_id| {
                     by_id[stage_id.as_str()]
                         .resources()
                         .iter()
                         .all(|resource| !active_resources.contains(resource))
-                        && active_work.as_ref().is_none_or(|admission| {
-                            admission.charges[stage_id.as_str()] <= admission.remaining
-                        })
                 });
                 let next = match ready_order {
                     ReadyOrder::StageId | ReadyOrder::Calibrate => eligible.next(),
-                    ReadyOrder::Memory(schedule) => {
+                    ReadyOrder::Memory => {
                         let live = ready_order::LiveReads {
                             products: &products,
                             dataset_bytes: &dataset_bytes,
@@ -883,14 +907,7 @@ pub fn run_without(
                                         )
                                     })
                             });
-                            live.priority(
-                                by_id[id.as_str()].as_ref(),
-                                schedule
-                                    .as_ref()
-                                    .and_then(|schedule| schedule.estimates.get(*id)),
-                                terminal_only,
-                                depth[*id],
-                            )
+                            live.priority(by_id[id.as_str()].as_ref(), terminal_only, depth[*id])
                         })
                     }
                 }
@@ -961,9 +978,6 @@ pub fn run_without(
                 ));
                 let tx = tx.clone();
                 let progress = progress.clone();
-                if let Some(admission) = &mut active_work {
-                    admission.remaining -= admission.charges[stage_id.as_str()];
-                }
                 active += 1;
                 // The worker reports its edges whether the stage returns, fails or
                 // panics: the reads recorded before a failure still say what the stage
@@ -1163,7 +1177,7 @@ pub fn run_without(
                                 phase_records,
                             ));
                         });
-                        // Keep the stage slot, active-work charge and reader counts
+                        // Keep the stage slot, resource reservation and reader counts
                         // until the digest worker sends its final result.
                         continue;
                     }
@@ -1171,9 +1185,6 @@ pub fn run_without(
                 Err(error) => Err(error),
             };
             active -= 1;
-            if let Some(admission) = &mut active_work {
-                admission.remaining += admission.charges[stage_id.as_str()];
-            }
             for resource in resources {
                 active_resources.remove(&resource);
             }
@@ -1218,6 +1229,17 @@ pub fn run_without(
                 // is not admitted to the persistent cache, whose key assumes the
                 // declarations.
                 let mut reads_differ = false;
+                // A stage served from the cache keeps the reads its stored receipt
+                // recorded; only a stage body that ran now records new ones.
+                let receipt_reads = if run.cached {
+                    None
+                } else {
+                    Some(crate::reads::receipt_reads(
+                        stage.as_ref(),
+                        &run.product,
+                        &run.edges,
+                    )?)
+                };
                 if !run.cached {
                     let mismatches = crate::reads::mismatches(&run.edges);
                     if !mismatches.is_empty() && read_policy == crate::reads::ReadPolicy::Enforce {
@@ -1226,30 +1248,38 @@ pub fn run_without(
                     }
                     recorded_edges.append(&mut run.edges);
                 }
+                if read_policy == crate::reads::ReadPolicy::Enforce
+                    && let Some(line) =
+                        crate::reads::dead_product(stage.as_ref(), &run.product, &declared_readers)?
+                {
+                    dead_products.push(line);
+                }
                 if stage_cache_enabled
                     && !reads_differ
                     && !run.cached
                     && stage.stability() == StageStability::StablePrefix
                     && stage.cache_policy() == CachePolicy::Persistent
                 {
-                    let receipt = cache.put(
+                    let receipt = cache.put_recorded(
                         &run.key_context,
                         stage.stability().iri(),
                         stage.cache_policy().iri(),
                         &run.output_selection,
                         &run.product,
+                        receipt_reads.as_ref(),
                     )?;
                     run.cache_write_bytes = receipt.product_blob_bytes;
                     run.receipt = Some(receipt);
                 }
                 if stage_receipts_enabled && run.receipt.is_none() {
                     let build_receipt = || {
-                        PipelineCache::receipt_only(
+                        PipelineCache::receipt_only_recorded(
                             &run.key_context,
                             stage.stability().iri(),
                             stage.cache_policy().iri(),
                             &run.output_selection,
                             &run.product,
+                            receipt_reads.as_ref(),
                         )
                     };
                     let receipt = if early_snapshot && run.id == SNAPSHOT_STAGE_ID {
@@ -1289,6 +1319,15 @@ pub fn run_without(
                     level_timing.elapsed_ms = run.elapsed_ms;
                     level_timing.critical_stage = run.id.clone();
                 }
+                tracing::info!(
+                    target: "sync_stage",
+                    stage = %run.id,
+                    event = "end",
+                    elapsed_ms = run.elapsed_ms,
+                    cached = run.cached,
+                    rss_kib = ProcessMemory::sample().rss_kib.unwrap_or(0),
+                    "producer sync stage"
+                );
                 stage_timings.push(StageTiming {
                     level,
                     stage_id: run.id.clone(),
@@ -1320,7 +1359,17 @@ pub fn run_without(
                         .insert((selected_stage.clone(), path.clone()), bytes.to_vec());
                 }
                 let footprint = run.product.footprint();
-                if matches!(ready_order, ReadyOrder::Memory(_)) {
+                if let Some(overrun) =
+                    ready_order::memory_overrun(&run.id, stage.memory_budget_bytes(), &footprint)
+                {
+                    tracing::warn!(
+                        target: crate::memory_record::TARGET,
+                        stage = run.id.as_str(),
+                        "{overrun}"
+                    );
+                    run_ledger.attach(&overrun, gmeow_errors::StageId::new(run.id.as_str()));
+                }
+                if matches!(ready_order, ReadyOrder::Memory) {
                     dataset_bytes.insert(run.id.clone(), footprint.dataset_payload_bytes);
                 }
                 memory.push(crate::memory_record::record(
@@ -1464,6 +1513,23 @@ pub fn run_without(
             message: format!(
                 "{} stage(s) read differently from their declared dataflow ({total} difference(s)):\n  {listing}{failure}",
                 read_differences.len()
+            ),
+        }));
+    }
+    if !dead_products.is_empty() {
+        dead_products.sort();
+        let failure = scheduling_error
+            .as_ref()
+            .map(|error| format!("\n  the run also failed: {error}"))
+            .unwrap_or_default();
+        return Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
+            cause: None,
+            stage: "<scheduler>".to_string(),
+            message: format!(
+                "{} dead product(s): no stage reads them, they hold no committed artifact and \
+                 attach no graph, so remove the stage or give it a reader:\n  {}{failure}",
+                dead_products.len(),
+                dead_products.join("\n  ")
             ),
         }));
     }
@@ -1745,15 +1811,12 @@ fn release_carrier(
     fanout: Option<FanoutRelease<'_>>,
     memory: &mut Vec<MemoryRecord>,
 ) -> Result<Option<u64>, gmeow_errors::Diag> {
-    let Some(product) = products
-        .get(producer)
-        .filter(|product| !product.carrier_released)
-    else {
+    let Some(product) = products.get(producer) else {
         return Ok(None);
     };
-    let before = product.footprint();
+    let already_released = product.carrier_released;
     let mut expired = BTreeSet::new();
-    if let Some(fanout) = fanout {
+    if let Some(fanout) = &fanout {
         for path in product.artifact_refs()?.into_keys() {
             if fanout.expected.contains(path)
                 && path != crate::run::GTS_PATH
@@ -1766,10 +1829,13 @@ fn release_carrier(
                     .any(|(stage, selected)| stage == producer && selected == path)
             {
                 expired.insert(path);
-                fanout.paths.push(path.to_owned());
             }
         }
     }
+    if already_released && expired.is_empty() {
+        return Ok(None);
+    }
+    let before = product.footprint();
     let released = product
         .clone()
         .into_carrier_released_except(kept, &expired)?;
@@ -1779,17 +1845,22 @@ fn release_carrier(
         detached.representation_records,
         detached.representation_payload_bytes,
     ) = crate::bundle::released_rep_blobs(product.raw_bundle(), released.raw_bundle())?;
+    if let Some(fanout) = fanout {
+        fanout
+            .paths
+            .extend(expired.iter().map(|path| (*path).to_owned()));
+    }
     products.insert(producer.to_owned(), released);
-    let record = crate::memory_record::record(
-        producer,
-        MemoryEvent::Release,
-        None,
-        Some(after),
-        Some(detached),
-    );
+    let event = if already_released {
+        MemoryEvent::FanoutExpire
+    } else {
+        MemoryEvent::Release
+    };
+    let record = crate::memory_record::record(producer, event, None, Some(after), Some(detached));
     let seq = record.seq;
     memory.push(record);
-    Ok(Some(seq))
+    // A later expiry on a released carrier is not a second carrier release.
+    Ok((!already_released).then_some(seq))
 }
 
 fn prepare_snapshot(
@@ -1799,6 +1870,7 @@ fn prepare_snapshot(
 ) -> Result<PreparedSnapshot, gmeow_errors::Diag> {
     let key_context = action_key_context(stage, root, upstream)?;
     let started = std::time::Instant::now();
+    let permits = acquire_resources(stage);
     let bundle = stage.prepare_snapshot_before_digest(StageInput { root, upstream })?;
     let attachments =
         crate::node::measure_stage_phase(stage.id(), "collect-attachment-inputs", || {
@@ -1814,6 +1886,7 @@ fn prepare_snapshot(
         key_context,
         started,
         edges,
+        permits,
     })
 }
 
@@ -1831,6 +1904,7 @@ impl PreparedSnapshot {
         let output_selection = crate::node::measure_stage_phase(&id, "verify-attachments", || {
             verify_attachments(stage, &self.attachments, &product)
         })?;
+        drop(self.permits);
         Ok(StageRun {
             id,
             key_context: self.key_context,
@@ -1947,30 +2021,14 @@ fn exec_stage(
         root,
         upstream: &upstream,
     };
-    // Acquire the stage's declared resources exclusively, in sorted IRI order
-    // (deadlock-free: every stage takes a common subset of locks in the same
-    // order), holding them across `run`. Two stages requiring the same resource
-    // serialize — the resource-conflict replacement for the former engine lock.
-    let mut resources: Vec<&str> = stage.resources().iter().map(String::as_str).collect();
-    resources.sort_unstable();
-    resources.dedup();
-    let locks: Vec<Arc<Mutex<()>>> = resources.iter().map(|r| resource_lock(r)).collect();
-    let mut _guards = Vec::with_capacity(locks.len());
-    for (lock, resource) in locks.iter().zip(&resources) {
-        _guards.push(lock.lock().map_err(|e| {
-            gmeow_errors::Diag::of_kind(crate::error::StageFailed {
-                cause: None,
-                stage: stage.id().to_string(),
-                message: format!("resource lock {resource} poisoned: {e}"),
-            })
-        })?);
-    }
     // Carrier-scale serializers share one permit because each owns a whole-document
     // buffer. Within one run, the pages a sibling serializer freed are returned to the
     // system when the coordinator publishes that sibling, which is before it dispatches
-    // the next holder of the permit.
+    // the next holder of the permit. The permit also covers attachment verification:
+    // the default-graph and provenance commitments collect the product's quad and row
+    // material into canonical buffers that scale with the dataset.
+    let _permits = acquire_resources(stage);
     let out = stage.run(input)?;
-    drop(_guards);
 
     // Verify the stage's ACTUAL attach delta against its declaration on the cache-miss
     // path too — the same compare as the cache-hit branch, so drift HARD-fails regardless
@@ -2278,7 +2336,7 @@ impl ActionIdentity for StageProduct {
                 .raw_bundle()
                 .graph_digest(
                     entity,
-                    &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                    &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
                 )?
                 .to_hex(),
             self.handle_commitments()

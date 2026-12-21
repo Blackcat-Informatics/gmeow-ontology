@@ -320,7 +320,10 @@ impl<'a> Reader<'a> {
     pub fn read_i64(&mut self) -> gmeow_errors::Result<i64> {
         let raw = self.read_varint()?;
         // Not a lossy cast: protobuf `int64` IS the two's-complement bit pattern.
-        #[allow(clippy::cast_possible_wrap)]
+        #[expect(
+            clippy::cast_possible_wrap,
+            reason = "protobuf int64 is the two's-complement bit pattern of the varint"
+        )]
         let signed = raw as i64;
         Ok(signed)
     }
@@ -455,7 +458,8 @@ impl<'a> Reader<'a> {
                 if byte > 1 {
                     return Err(self.fail(format!(
                         "a protobuf varint beginning at byte offset {start} overflows 64 bits: \
-                         its tenth byte is 0x{byte:02x}, which carries value bits above bit 63"
+                         its tenth byte is 0x{}, which carries value bits above bit 63",
+                        purrdf_hash::hex::Lower(&[byte])
                     )));
                 }
             }

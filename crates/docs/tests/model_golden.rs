@@ -158,7 +158,7 @@ impl ModelSummary {
             sample_external_term: model.external_terms.first().cloned(),
             recipe_count: model.recipes.len(),
             learning_path_count: model.learning_paths.len(),
-            has_four_boxes: model.four_boxes.is_some(),
+            has_four_boxes: model.publications.pages.contains_key("four-boxes"),
             sample_recipe: model.recipes.first().cloned(),
             sample_learning_path: model.learning_paths.first().cloned(),
             shape_count: model.shapes.len(),

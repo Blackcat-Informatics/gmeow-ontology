@@ -387,7 +387,7 @@ pub fn try_load_or_build(root: &Path) -> Result<DocsModel, DocsError> {
 pub fn prepare_model_from_sources(root: &Path) -> Result<ProducedModel, DocsError> {
     let context = model_context(root)
         .map_err(|error| model_cache_error(error, "authenticate documentation fixture inputs"))?;
-    prepare_model(root, context, || DocsModel::discover(root))
+    prepare_model(root, &context, || DocsModel::discover(root))
 }
 
 /// The model and exact selected action returned by the cache producer.
@@ -430,7 +430,7 @@ pub fn prepare_model_from_catalogs(
         ));
     }
     verify_catalog_bytes(&context, [constraint_catalog, term_manifest])?;
-    prepare_model(root, context, || {
+    prepare_model(root, &context, || {
         DocsModel::discover_with_manifest_and_catalog(root, term_manifest, constraint_catalog)
     })
 }
@@ -454,27 +454,22 @@ fn verify_catalog_bytes(context: &ActionContext, artifacts: [&[u8]; 2]) -> Resul
 
 fn prepare_model(
     root: &Path,
-    context: ActionContext,
+    context: &ActionContext,
     discover: impl FnOnce() -> Result<DocsModel, DocsError>,
 ) -> Result<ProducedModel, DocsError> {
     let store = open_action_store(root)
         .map_err(|error| model_cache_error(error, "open documentation action cache"))?;
     let key = context.key();
-    let cache_path = cache_path_for_context(root, &context);
+    let cache_path = cache_path_for_context(root, context);
     let outcome = store.coordinate::<_, ModelCacheError, _, _>(
         &key,
-        || probe_model(&store, &context, &cache_path).map_err(ModelCacheError::from),
+        || probe_model(&store, context, &cache_path).map_err(ModelCacheError::from),
         || {
             let model = discover().map_err(ModelCacheError::Build)?;
             let cached = CachedModel::from_model(&model);
             let bytes = serde_json::to_vec(&cached).map_err(ActionCacheError::from)?;
             let receipt = store
-                .publish(
-                    &context,
-                    cached.digest.clone(),
-                    model_payload(&context),
-                    &bytes,
-                )
+                .publish(context, cached.digest, model_payload(context), &bytes)
                 .map_err(ModelCacheError::from)?;
             Ok(ProducedModel::new(model, &receipt))
         },
@@ -734,13 +729,10 @@ fn cache_key_for_paths(
     );
     // Runtime files discover() reads directly. Registry and Git dependencies are
     // already bound by selected lock records in the shared implementation inventory.
-    for file in [
-        "docs/four-boxes.md",
-        "metadata/gmeow-self.ttl",
-        "dsl/mappings/mapping-sets.ttl",
-    ]
-    .into_iter()
-    .chain(catalog_paths.iter().copied())
+    crate::publications::extend_publication_inputs(root, &mut files)?;
+    for file in ["metadata/gmeow-self.ttl", "dsl/mappings/mapping-sets.ttl"]
+        .into_iter()
+        .chain(catalog_paths.iter().copied())
     {
         let p = root.join(file);
         if p.is_file() {

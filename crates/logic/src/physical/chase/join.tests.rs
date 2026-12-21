@@ -47,7 +47,7 @@ fn late_match_retains_its_actual_body_provenance_and_exact_cap_completes() {
     let atoms = [atom("?x", "urn:p", "?y"), atom("?y", "urn:q", "?z")];
     let mut found = Vec::new();
     assert_eq!(
-        walk(&atoms, &store, &seed(), policy(128), |solution| {
+        walk(&atoms, &store, &seed(), &policy(128), |solution| {
             found.push(solution);
             Ok(true)
         })
@@ -63,7 +63,7 @@ fn late_match_retains_its_actual_body_provenance_and_exact_cap_completes() {
     );
     assert_eq!(found[0].source_facts[1].predicate, "urn:q");
     assert_eq!(
-        walk(&atoms, &store, &seed(), policy(1), |_| Ok(true)).unwrap(),
+        walk(&atoms, &store, &seed(), &policy(1), |_| Ok(true)).unwrap(),
         Outcome::Exhausted
     );
 }
@@ -91,7 +91,7 @@ fn distinct_existential_probe_stops_at_one_witness_without_cross_product() {
         &atoms,
         &store,
         &seed(),
-        Policy {
+        &Policy {
             max_matches: 32,
             distinct: &distinct,
             retain_sources: false,
@@ -121,7 +121,7 @@ fn repeated_variable_and_empty_body_keep_their_native_join_meaning() {
             &[atom("?x", "urn:p", "?x")],
             &store,
             &seed(),
-            policy(1),
+            &policy(1),
             |solution| {
                 visits += 1;
                 assert_eq!(solution.get("?x"), Some(&TermValue::iri("urn:c")));
@@ -133,7 +133,7 @@ fn repeated_variable_and_empty_body_keep_their_native_join_meaning() {
     );
     assert_eq!(visits, 1);
     assert_eq!(
-        walk(&[], &store, &seed(), policy(1), |solution| {
+        walk(&[], &store, &seed(), &policy(1), |solution| {
             assert!(solution.bindings.is_empty());
             Ok(false)
         })
@@ -141,7 +141,7 @@ fn repeated_variable_and_empty_body_keep_their_native_join_meaning() {
         Outcome::Stopped
     );
     assert_eq!(
-        walk(&[], &store, &seed(), policy(0), |_| panic!(
+        walk(&[], &store, &seed(), &policy(0), |_| panic!(
             "zero budget cannot visit"
         ))
         .unwrap(),

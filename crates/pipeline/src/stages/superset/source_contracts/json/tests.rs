@@ -145,12 +145,12 @@ fn json_source_contracts_definition_failure_preserves_actual_causal_record() {
     use gmeow_errors::{Diag, DiagLedger, StageId};
     let mut ledger = DiagLedger::new();
     let cause = ledger.attach(
-        Diag::from(std::io::Error::other("definition source"))
+        &Diag::from(std::io::Error::other("definition source"))
             .with_focus("urn:source-contract:definition"),
         StageId::new("source"),
     );
     let rejection = ledger.record(
-        Diag::from(std::io::Error::other("values refused"))
+        &Diag::from(std::io::Error::other("values refused"))
             .with_focus("urn:source-contract:values")
             .with_antecedents([cause]),
         StageId::new("values"),

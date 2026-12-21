@@ -208,7 +208,7 @@ fn cached_materialization_cannot_execute_unadmitted_scope_in_any_selected_profil
                 &input,
                 limits,
                 Some(profile),
-                AnnotationRequest::new(
+                &AnnotationRequest::new(
                     &crate::provenance::ZWeightSemiring,
                     &annotation,
                     |_fact: AnnotationFactRef<'_>| {

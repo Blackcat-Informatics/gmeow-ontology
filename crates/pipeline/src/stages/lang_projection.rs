@@ -44,6 +44,7 @@
 //! A target whose individuals the composed model does not carry folds ONE honest no-source
 //! ledger row (as `lang_form` was empty until data appeared).
 
+use gmeow_docs_catalog::identity::triple_lit;
 use purrdf::slice::SliceCatalog;
 
 use gmeow_lang_bridge::registry::{
@@ -210,6 +211,18 @@ fn enforce_invariants(
     emission: &LangEmission,
     derived: PreservationKind,
 ) -> Result<(), gmeow_errors::Diag> {
+    if (derived == PreservationKind::Exact) != emission.dropped_iris.is_empty() {
+        return Err(stage_err(format!(
+            "lang:UndeclaredUnsupportedConstruct: {target} preservation {derived:?} disagrees with dropped construct IRIs for <{}>",
+            emission.source_iri
+        )));
+    }
+    if derived == PreservationKind::Exact && !is_exact_correspondence(&emission.correspondence) {
+        return Err(stage_err(format!(
+            "lang:ExactPreservationViolated: {target} lacks a discharged section for <{}>",
+            emission.source_iri
+        )));
+    }
     // Invariant 1: an emission that DERIVES Exact must actually round-trip (measured), and
     // its carried leg pair must be the structural inverse.
     if derived == PreservationKind::Exact {
@@ -295,10 +308,17 @@ fn emit_projection_record(
         &iri(LOGIC_NS, "preservationKind"),
         &derived.iri(),
     ));
+    for construct in &emission.dropped_iris {
+        lines.push(triple(
+            &emission_iri,
+            &iri(LOGIC_NS, "unsupportedConstruct"),
+            construct,
+        ));
+    }
     for construct in &emission.unsupported {
         lines.push(triple_lit(
             &emission_iri,
-            &iri(LANG_NS, "unsupportedConstruct"),
+            "http://www.w3.org/2000/01/rdf-schema#comment",
             construct,
         ));
     }
@@ -553,10 +573,6 @@ fn digest16(domain: &str, key: &str) -> String {
 
 fn triple(subject: &str, predicate: &str, object: &str) -> String {
     format!("<{subject}> <{predicate}> <{object}> .")
-}
-
-fn triple_lit(subject: &str, predicate: &str, literal: &str) -> String {
-    format!("<{subject}> <{predicate}> {} .", nt_literal(literal))
 }
 
 fn triple_typed(subject: &str, predicate: &str, literal: &str, datatype: &str) -> String {

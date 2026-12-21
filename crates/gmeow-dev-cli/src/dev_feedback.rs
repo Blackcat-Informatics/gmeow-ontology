@@ -10,41 +10,22 @@
 //! `slice-fix-deps` renders the native ownership analyzer's manifest patches as a
 //! reviewable unified diff.
 
-use std::collections::HashMap;
 use std::io::IsTerminal;
 use std::path::Path;
 use std::process::Command;
 
 use gmeow_cli_core::{ConsoleMode, DiagnosticsConfig};
-use gmeow_errors::{Finding, Report, Severity, render};
+use gmeow_errors::{Finding, Report, Severity};
 
-use crate::dev_common::{NAMESPACE, ONTOLOGY_IRI, fail, note, project_root, reporter_for};
-use crate::error;
+use gmeow_dev_support::dev_common::{NAMESPACE, ONTOLOGY_IRI, fail, project_root, reporter_for};
+use gmeow_dev_support::diagnostics_rail::{diagnostics_env, write_artifacts};
+use gmeow_dev_support::error;
 
 /// Logs at or under this many characters ride verbatim in a finding's detail;
 /// larger logs are digested (head + tail + a SHA-256 of the full bytes).
 const DEFAULT_DETAIL_LIMIT: usize = 4096;
 
 // ── external-tool ─────────────────────────────────────────────────────────────
-
-/// Read the `GMEOW_DIAGNOSTICS_*` environment variables into a map for
-/// [`DiagnosticsConfig::resolve`]. Only variables the config cares about are
-/// captured; everything else is ignored.
-pub(crate) fn diagnostics_env() -> HashMap<String, String> {
-    let mut env = HashMap::new();
-    for key in [
-        "GMEOW_DIAGNOSTICS_CONSOLE",
-        "GMEOW_DIAGNOSTICS_ARTIFACTS",
-        "GMEOW_DIAGNOSTICS_CATEGORY",
-        "GMEOW_DIAGNOSTICS_STEM",
-        "GMEOW_DIAGNOSTICS_DIR",
-    ] {
-        if let Ok(value) = std::env::var(key) {
-            env.insert(key.to_owned(), value);
-        }
-    }
-    env
-}
 
 /// Deterministic head/tail digest of an over-budget log (mirrors `_digest_detail`).
 fn digest_detail(raw: &str, limit: usize) -> String {
@@ -97,8 +78,7 @@ fn external_report(name: &str, argv: &[String], code: i32, stdout: &str, stderr:
 
 /// `gmeow-dev external-tool COMMAND… --name N` — run a foreign tool, wrap failure
 /// as a finding, MIRROR its exit code.
-#[allow(clippy::too_many_arguments)]
-pub fn external_tool(
+pub(crate) fn external_tool(
     command: &[String],
     name: &str,
     console: Option<ConsoleMode>,
@@ -163,50 +143,6 @@ pub fn external_tool(
     }
 }
 
-/// Write the selected `{json,sarif,html}` artifacts for a report under the
-/// resolved directory. Product artifacts → filesystem; the "wrote" lines → stdout.
-pub(crate) fn write_artifacts(report: &Report, config: &DiagnosticsConfig) -> Result<(), i32> {
-    if config.artifacts.is_empty() {
-        return Ok(());
-    }
-    if let Err(e) = std::fs::create_dir_all(&config.directory) {
-        return Err(fail(format!(
-            "cannot create {}: {e}",
-            config.directory.display()
-        )));
-    }
-    let normalized = report.normalized();
-    for kind in DiagnosticsConfig::ARTIFACT_KINDS {
-        if !config.artifacts.contains(*kind) {
-            continue;
-        }
-        let (ext, body) = match *kind {
-            "json" => (
-                "json",
-                render::to_json(&normalized).map_err(|e| fail(format!("json render: {e}")))?,
-            ),
-            "sarif" => (
-                "sarif",
-                render::to_sarif(&normalized).map_err(|e| fail(format!("sarif render: {e}")))?,
-            ),
-            "html" => ("html", render::to_html(&normalized)),
-            other => return Err(fail(format!("unknown artifact kind {other:?}"))),
-        };
-        let path = config.directory.join(format!("{}.{ext}", config.stem));
-        if let Err(e) = std::fs::write(&path, body) {
-            return Err(fail(format!("cannot write {}: {e}", path.display())));
-        }
-        // Progress notice on STDERR, never stdout: stdout carries the command's data
-        // render (e.g. `slice-quality --all --format json`), so a "wrote …" line must
-        // not contaminate an otherwise single, parseable JSON/SARIF document.
-        note(
-            "gmeow-dev.feedback.wrote",
-            format!("wrote {}", path.display()),
-        );
-    }
-    Ok(())
-}
-
 // ── feedback ──────────────────────────────────────────────────────────────────
 
 /// `gmeow-dev feedback` — fold every offline dev-gate surface into one report,
@@ -215,7 +151,7 @@ pub(crate) fn write_artifacts(report: &Report, config: &DiagnosticsConfig) -> Re
 /// Every selected surface is mandatory. The native producer verdict and aggregate
 /// verdict are retained explicitly in the report metadata shipped in JSON/GTS;
 /// collected diagnostics remain intact and are never regraded by severity.
-pub fn feedback(
+pub(crate) fn feedback(
     console: Option<ConsoleMode>,
     artifacts: Option<&str>,
     directory: Option<&Path>,
@@ -303,7 +239,7 @@ fn collect_feedback(
 fn append_surface_failure(report: &mut Report, label: &str, error: gmeow_errors::Diag) {
     let mut ledger = gmeow_errors::DiagLedger::new();
     ledger.attach(
-        error.with_context(format!("feedback surface {label} failed")),
+        &error.with_context(format!("feedback surface {label} failed")),
         gmeow_errors::StageId::new(label),
     );
     for finding in ledger.findings(label) {
@@ -354,11 +290,11 @@ fn generated_feedback(root: &Path) -> gmeow_errors::Result<(Report, bool)> {
         gmeow_pipeline::run::RunMode::Check,
         gmeow_pipeline::BuildProfile::Ordinary,
     )?;
-    Ok(pipeline_feedback(run))
+    Ok(pipeline_feedback(&run))
 }
 
 /// The lossy report carries every finding; acceptance stays with the native ledger.
-fn pipeline_feedback(run: gmeow_pipeline::run::RunReport) -> (Report, bool) {
+fn pipeline_feedback(run: &gmeow_pipeline::run::RunReport) -> (Report, bool) {
     let accepted = run.is_clean();
     let mut report = Report::new("feedback");
     record_gate_verdict(&mut report, "pipeline_gate_verdict", accepted);
@@ -592,7 +528,7 @@ fn merged_ontology_nt(root: &Path) -> gmeow_errors::Result<String> {
 
 /// `gmeow-dev slice-fix-deps [--apply] [--slices-dir DIR]` — render (or apply)
 /// the native ownership analyzer's manifest-dependency patches as a unified diff.
-pub fn slice_fix_deps(apply: bool, slices_dir: Option<&Path>) -> i32 {
+pub(crate) fn slice_fix_deps(apply: bool, slices_dir: Option<&Path>) -> i32 {
     let root = project_root();
     let slices = slices_dir
         .map(Path::to_path_buf)

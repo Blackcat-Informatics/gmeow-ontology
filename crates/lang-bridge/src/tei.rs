@@ -41,7 +41,7 @@ const TEI_DROPPED_STRATA: &[&str] = &[
     "co-resident lang:Reading alternatives of an ambiguous form collapse to a single TEI \
      constituent structure",
     "logic:preservationKind / preservation judgments have no TEI target",
-    "lang:vantage / perspectival standpoint support is not carried into TEI",
+    "gmeow:vantage / perspectival standpoint support is not carried into TEI",
     "lang:Sense inventory (the middle Frege corner) has no TEI element",
 ];
 
@@ -168,13 +168,20 @@ fn emit_composed_form(
             false,
             PreservationKind::SoundUnder,
             "n/a".to_owned(),
-            Vec::new(),
-            residue.clone(),
+            &Vec::new(),
+            &residue.clone(),
         )],
         loss,
         leg_pair: None,
         emitted_reading_count: None,
         source_iri,
+        dropped_iris: vec![
+            format!("{}Denotation", gmeow_ns::LANG_NS),
+            format!("{}Reading", gmeow_ns::LANG_NS),
+            format!("{}preservationKind", gmeow_ns::LOGIC_NS),
+            format!("{}vantage", gmeow_ns::GMEOW_NS),
+            format!("{}Sense", gmeow_ns::LANG_NS),
+        ],
         unsupported: residue,
         grammar_reparse: None,
         round_trip_holds: false,

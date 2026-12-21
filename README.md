@@ -90,7 +90,7 @@ Memory."*
 **Principles.** Every design decision and pull request is measured against
 [`CONSTITUTION.md`](./CONSTITUTION.md) — nineteen normative principles (claim-not-truth,
 the-product-is-a-tool, RDF-1.2-first, one-canonical-source, maximal bridging, greenfield,
-verified-by-construction, frame-relativity, suppression-never-erasure, logic-is-canonical,
+verified-by-construction, frame-relativity, revision and governed erasure, logic-is-canonical,
 the-grounding-layer-triad, …).
 Cite them by number in issues and PRs.
 
@@ -100,7 +100,7 @@ Cite them by number in issues and PRs.
 - **Tooling license:** [AGPL-3.0-only](./LICENSE) (dual-licensed — see [Licensing](#licensing))
 - **Copyright:** © 2026 Blackcat Informatics® Inc.
 
-**Four things GMEOW does that no agent-memory store does:**
+## Four design choices in GMEOW
 
 - **Statement-level provenance & confidence.** RDF 1.2 / RDF\*-first: every fact is an
   attributed, confidence-weighted, time-scoped claim, downcast losslessly to OWL axiom
@@ -108,14 +108,14 @@ Cite them by number in issues and PRs.
   A sensor reading, a human assertion, and a model output are the *same reified construct*.
 - **Contested facts without a winner.** Disputed facts — including two models disagreeing —
   are recorded as coexisting, standpoint-indexed claims, never collapsed to a preferred,
-  ranked, or latest value ([`docs/standpoints.md`](./docs/standpoints.md)).
-- **Forgetting with an audit trail.** Belief revision is supersession + suppression
-  (`gmeow:displayable false`), never deletion: the superseded belief is withheld from every
-  projection and recall path, and retained — with when, on whose say-so, and why — forever
-  ([Principle 10](./CONSTITUTION.md)).
+  ranked, or latest value ([`docs/POSITIONS/standpoints.md`](docs/POSITIONS/standpoints.md)).
+- **Revision and erasure have different consequences.** Ordinary revision
+  preserves the superseded belief and suppresses it from display.
+  [Governed erasure](docs/POSITIONS/revision-and-erasure.md) removes selected
+  records and the fulfilled request from the governed store.
 - **Identity, naming & display safety — for human *and* digital subjects.** Names and
   identity are reified, co-equal and self-asserted — no `primaryName`/`preferredGender`,
-  deadnames suppressed-not-deleted, a 7-axis orthogonality matrix (pronouns ⟂ honorifics ⟂
+  suppression of withdrawn names, a 7-axis orthogonality matrix (pronouns ⟂ honorifics ⟂
   gender identity ⟂ expression ⟂ sex ⟂ sexual ⟂ romantic orientation) **enforced by
   tests** — and self-assertion outranks any inference, for people and for AI entities alike
   ([Principles 9 & 16](./CONSTITUTION.md); [`slices/core/names/docs.md`](./slices/core/names/docs.md),
@@ -145,26 +145,28 @@ slice's model *and* how it aligns/projects.
 | [`CONSTITUTION.md`](./CONSTITUTION.md) | Governance | The nineteen normative principles every design decision and PR is measured against |
 | [`docs/RATIONALE.md`](./docs/RATIONALE.md) | Doctrine | Why GMEOW exists — the nine challenges of digital existence and the architectural answers |
 | [`docs/mcp-server.md`](./docs/mcp-server.md) | Product | The MCP server: the grounded-memory triad (`store_claim`/`recall`/`revise_belief`) + the ontology toolchain tools; one-line install |
-| [`docs/hallucination-resistant-kg.md`](./docs/hallucination-resistant-kg.md) | Doctrine | The claim-extraction spine done right — fixture, prompt, audit gates, `gmeow audit`; scored across models on the [eval leaderboard](./generated/evals/leaderboard.md) |
+| [`docs/hallucination-resistant-kg.md`](./docs/hallucination-resistant-kg.md) | Doctrine | The claim-extraction spine done right — fixture, prompt, audit gates, `gmeow audit`; scored across models on the eval leaderboard in `generated/evals/leaderboard.md` |
 | [`docs/GTS-SPEC.md`](https://github.com/Blackcat-Informatics/gmeow-gts/blob/main/docs/GTS-SPEC.md) | Specification | The Graph Transport Substrate — the content-addressed, append-only single-file format behind the `ai-package` memory and the narrow-waist exports |
 | [`docs/VERIFY-EXAMPLE.md`](./docs/VERIFY-EXAMPLE.md) | Reference | Sample signed `gmeow.gts` verification output: signature counts, transport-key fingerprint, emoji hash, randomart, and bundled ontology checks |
 | [`docs/cli-extensions.md`](./docs/cli-extensions.md) | Specification | The `gmeow` CLI extension roll-up — subcommand discovery from slice manifests, GTS profile gating, and solver-layer transforms |
 | [`docs/validation-thresholds.md`](./docs/validation-thresholds.md) | Reference | The four blocking validation gate floors — SHACL, vendored-entity coverage, slice-example, transpile recall — their measured values, where each floor lives, and the ratchet rule |
 | [`docs/i18n.md`](./docs/i18n.md) | Process | The compiled PO translation layer: `.po` layout, extract/merge/export/sync commands, translator workflow, and i18n quality gates |
+| [Positions](docs/POSITIONS/README.md) | Essays | [Standpoints](docs/POSITIONS/standpoints.md), [language identity](docs/POSITIONS/languages.md), [self-asserted identity](docs/POSITIONS/identity.md), [revision and erasure](docs/POSITIONS/revision-and-erasure.md) and [the three grounding peers](docs/POSITIONS/grounding.md) |
+| [Grounding](slices/grounding/README.md) | Shared contract | [Language](slices/grounding/lang/docs.md), [mathematics](slices/grounding/math/docs.md) and [logic](slices/grounding/logic/docs.md), their registered references and a worked comparison |
+| [Language design](slices/grounding/lang/design/LANG.md) | Doctrine | Sign systems, forms, readings, translation, serialization and model notation |
 | [`slices/grounding/logic/design/LOGIC.md`](./slices/grounding/logic/design/LOGIC.md) | Doctrine | The native RDF 1.2 `logic:` layer: canonical logic source, projection profiles, conformance, runtime, and migration — the design-set entrypoint |
-| [`slices/grounding/logic/design/LOGIC-CORRESPONDENCE.md`](./slices/grounding/logic/design/LOGIC-CORRESPONDENCE.md) | Doctrine | The correspondence calculus — cross-ontology alignment as the ninth `logic:` node kind; the law-spine, mnemomorphism, and section/retraction ("perfectly subsume V" as a CI-checkable law); rationale in [`docs/APPLIED_CATEGORY_THEORY/`](./docs/APPLIED_CATEGORY_THEORY/) |
+| [Correspondence calculus](slices/grounding/logic/design/LOGIC-CORRESPONDENCE.md) | Doctrine | [Recovery and update laws](slices/grounding/logic/design/correspondence/rationale.md), [blood pressure](slices/grounding/logic/design/correspondence/usecase_openehr_bloodpressure.md) and [task planning](slices/grounding/logic/design/correspondence/usecase_openehr_taskplan_rchops21.md) |
 | [`slices/grounding/math/docs.md`](./slices/grounding/math/docs.md) | Doctrine | The shipped `math:` grounding layer: exact structure, computational topology, sheaves/Hodge, Hamiltonian systems, reduction and information measures, vector-symbolic operations, Clifford algebras, external bridges, and native calculation seams |
-| [`docs/reasoning.md`](./docs/reasoning.md) | Doctrine | The OWL-infers / SHACL-validates split, the four verification lanes, and why OWL cardinality is avoided |
+| [`docs/reasoning.md`](./docs/reasoning.md) | Operations | Reasoning, validation and verification commands. See [inference and validation](slices/grounding/logic/design/LOGIC-VALIDATION.md#inference-and-validation) for the semantics. |
 | [`docs/four-boxes.md`](./docs/four-boxes.md) | Doctrine | ABox/TBox/RBox/CBox as explicit graph roles for docs, validation diagnostics, GTS/package surfaces, and RDF 1.2 statement context |
 | [`docs/projections.md`](./docs/projections.md) | Doctrine | The generated alignment lowerings (SSSOM / EDOAL / FnO / SPARQL) of `logic:Correspondence`, and how lossy down-projection works |
 | [`docs/PIPELINE_SPINE.md`](./docs/PIPELINE_SPINE.md) | Specification | The build dataflow — the in-memory carrier spine, the single `gmeow.gts` terminal, and the post-pipeline fanout; every `generated/` file is a projection of the bundle |
 | [`docs/GATE-AND-PIPELINE.md`](./docs/GATE-AND-PIPELINE.md) | Doctrine | How `make check` and the single `check-sync` producer are designed and why: one producer per run, the host-global lock as a fairness queue with no override, "the pipeline records, the gate grades", when a gate may read a recorded result instead of recomputing it, `check` vs the CI-only `heavy` lane, and the ratchet and truth-in-claims rules — each grounded in the real defect that produced it, with checklists for adding a gate task or a pipeline stage |
 | [`docs/transpile.md`](./docs/transpile.md) | Doctrine | The full transpile — consumer RDF → pure-GMEOW draft → MAXIMAL multi-vocab; `gmeow transpile`, stdin streaming, and the draft as a first-class artifact |
 | [`docs/okf.md`](./docs/okf.md) | Doctrine | The Open Knowledge Format agent surface — bidirectional Markdown-per-concept export (`gmeow okf`) + lift (`gmeow transpile <okf-dir>`); a lossy projection consuming the Rust `gts from-okf` codec |
-| [`docs/foundational-bridging.md`](./docs/foundational-bridging.md) | Doctrine | The shipped `logic:` grounding correspondence catalogs for gUFO, BFO, OBO/RO, SUMO, OWL/RDFS, and SHACL, with explicit bridge and preservation policy |
+| [`slices/grounding/logic/design/LOGIC-BRIDGES.md`](slices/grounding/logic/design/LOGIC-BRIDGES.md) | Doctrine | The shipped `logic:` grounding correspondence catalogs for gUFO, BFO, OBO/RO, SUMO, OWL/RDFS, and SHACL, with explicit bridge and preservation policy |
 | [`docs/import-provenance.md`](./docs/import-provenance.md) | Doctrine | How external vocabularies are sourced; the IMPORT_OK vs reference-only license policy and carrier-time |
 | [`docs/CITATIONS.md`](./docs/CITATIONS.md) | Doctrine | The canonical citation ledger, generated bibliography exports, and agent maintenance rule |
-| [`docs/standpoints.md`](./docs/standpoints.md) | Doctrine | Contested facts as coexisting, standpoint-indexed claims — no privileged winner |
 | [`docs/rights.md`](./docs/rights.md) | Doctrine | Rights / IP / licensing as reified, temporally-bound, machine-readable claims (ODRL superset) |
 | [`docs/temporal-queries.md`](./docs/temporal-queries.md) | Reference | TQL — the parameterized temporal query algebra (Allen relations) over the events/temporal model |
 | [`slices/core/names/docs.md`](./slices/core/names/docs.md) | Domain guide | Names as reified, co-equal, anti-colonial relationships; pronouns & honorifics as first-class facets |
@@ -229,6 +231,10 @@ first when it is not current). `build` and `run` accept a checkout with uncommit
 binary comes only from `cargo xtask cli build --native`, and `install` places one only with
 `--allow-native`.
 
+Run `bash scripts/test-one-file-prover.sh dist/bin/gmeow` after staging the portable
+Linux binary to verify native proof and GMN digest execution with checkout access
+denied. This test requires Bubblewrap and jq and reads the staged binary directly.
+
 A source build needs git, the nightly toolchain named in `rust-toolchain.toml`, a C compiler
 for the vendored native code, and network access to crates.io while it compiles. Besides the
 clone and the chosen directory, it writes the Cargo registry cache and the host lock file
@@ -283,7 +289,37 @@ is a developer command.
 
 ### `gmeow prove`
 
-`gmeow prove` takes one theory, from the files named on the command line or from the
+`gmeow prove request.json --format json` evaluates a ground binary goal against the
+complete embedded canon and the request's premises. The report includes the bundle
+and prepared canon digests, the source account, and any matching derivation or
+contradiction witness. A missing derivation yields `not-decided`. Use typed assertions
+with named subjects and named or literal objects. An ordinary domain triple needs a
+correspondence that admits it to the proof profile.
+If writing the requested evidence file fails after evaluation, the JSON report
+returns `execution-failure` with the observed canon report under `completed`.
+
+```sh
+cat > request.json <<'JSON'
+{
+  "premises": [{
+    "subject": {"Iri": "urn:example:individual"},
+    "predicate": "https://blackcatinformatics.ca/logic/instanceOf",
+    "object": {"Iri": "urn:example:Class"}
+  }],
+  "goal": {
+    "subject": {"Iri": "urn:example:individual"},
+    "predicate": "https://blackcatinformatics.ca/logic/instanceOf",
+    "object": {"Iri": "urn:example:Class"}
+  }
+}
+JSON
+gmeow prove request.json --format json
+```
+
+Library consumers open the bundle with `AuthenticatedPreparedCanon::open` and its trusted
+BLAKE3 digest, then pass a typed `CanonProofRequest` to `evaluate`.
+
+With RDF inputs, `gmeow prove` takes one theory from the files named on the command line or the
 `module.ttl` and `*.logic.ttl` files under `--dir`, and returns exactly one verdict.
 Repeat `--module IRI` to compose selected modules with their actual transitive
 `logic:imports` and the supplied top-level obligations. Roots and imported targets must
@@ -364,6 +400,8 @@ make check           # synchronize generated outputs, then run the local gate DA
 make reason-verify   # one fresh native closure feeding reasoned-graph verify (native, Docker-free)
 make reason-verify   # native reasoning + reasoned-graph verify (consistency), one closure (Docker-free)
 ```
+
+The producer can reuse a verified build from a per-host store. Set `GMEOW_PRODUCER_STORE` to an absolute directory (for example in the shell profile of the account that runs the gates) to enable it. Unset, every worktree builds its own producer. A worktree restores a stored pair only when its receipt verifies against the current recipe; the store keeps the newest three recipes.
 
 `make check` is the normal local gate and the normal synchronization entry point:
 it updates only byte-changed generated outputs, then runs fully Java/Docker-free
@@ -483,7 +521,7 @@ hash, text labels, randomart, and valid/invalid/unverified signature counts. See
 | `make validate` | Turtle syntax + term-annotation lint + SHACL |
 | `make reason` | Native Docker-free EL/DL reasoning authority |
 | `make reason-verify` | Native reasoning + reasoned-graph verify (consistency), one closure (Docker-free) |
-| `make verify` | Reasoned-graph SPARQL QC (native EL/DL closure over `queries/verify/`, Java/Docker-free) — the closed-world half of the [OWL-infers / SHACL-validates split](./docs/reasoning.md) |
+| `make verify` | Reasoned-graph SPARQL QC (native EL/DL closure over `queries/verify/`, Java/Docker-free) — see [running reasoning and validation](docs/reasoning.md) |
 | `make check` | THE entry point: run the single producer (materializing `generated/` + the bundle), then the whole local gate DAG — one host-locked pass |
 | `make check-sync` | The single producer, standalone: read-only drift + orphan + internal-tag-leak gate by default; `SYNC_MODE=update` materializes, `SYNC_OUTPUTS={generated,docs,all}` scopes the fanout, `SYNC_VERBOSE=1` streams live phases |
 | `make mappings` | SSSOM → OWL/SKOS alignment axioms + VoID linksets; validates Wikidata QID syntax |
@@ -542,12 +580,12 @@ generated/dist/gmeow.gts  The single canonical terminal — a content-addressed,
                           signable bundle every generated/ artifact is a
                           projection of (docs/PIPELINE_SPINE.md)
 slices/grounding/logic/design/      Canonical design sets — the logic: layer +
-docs/APPLIED_CATEGORY_THEORY/  the correspondence-calculus rationale; read in
+slices/grounding/logic/design/correspondence/  the correspondence-calculus rationale; read in
                           full before working in those areas
 ```
 
 The per-slice audit state — tier, dependencies, term counts, documentation
-status — is the generated [`generated/module-status.md`](./generated/module-status.md).
+status — is the generated `generated/module-status.md`.
 
 ### Reasoning: native authority, single source of truth
 
@@ -578,19 +616,46 @@ second engine on every build.
   `BridgeView` + `CommitmentShiftingBridge` correspondences, so no equivalence can be fabricated.
   BFO IRIs and labels are verified against `imports/targets/bfo.ttl`; BFO/OBO/SUMO target axioms
   stay outside object-level closure. OWL/RDFS is a `SoundUnderApproximation` compiler dialect and
-  SHACL Core/AF is `ValidationOnly`. The 140-row core and 25-row additive sources are
+  SHACL Core/AF is `ValidationOnly`. The core and additive sources are
   `slices/grounding/logic/mappings/grounding-bridges.ttl` and
   `slices/grounding/logic/mappings/foundation-bridges.ttl`; the 37-row process-model
   catalog (P-Plan, PROV-O, schema.org HowTo/Recipe, OPMW, BPMN, RO-Crate Workflow-Run,
   Airflow/CWL/WDL/Temporal/Nextflow, openEHR Task Planning) is
   `slices/grounding/logic/mappings/plan-enactment-bridges.ttl`; full guide:
-  [`docs/foundational-bridging.md`](./docs/foundational-bridging.md).
+  [`slices/grounding/logic/design/LOGIC-BRIDGES.md`](slices/grounding/logic/design/LOGIC-BRIDGES.md).
 - **The peer grounding slices ship their laws too.** `math:` owns reusable mathematical structure
   (including computational topology, sheaves/Hodge, Hamiltonian systems, reduction/information,
   vector-symbolic operations, and Clifford algebras) plus Data Cube, STATO, OBCS, SIO/OBI, QUDT,
   OpenMath, and mathematical identifier correspondences; `lang:` owns
   OntoLex-Lemon, LexInfo, Global WordNet schema, NIF, Web Annotation, and linguistic identifier
   correspondences. Domain slices consume the grounding terms and do not re-author these links.
+
+### Trace a grounding claim
+
+Run `gmeow trace <iri> --format json` against the embedded bundle or select a
+snapshot with `--gts`. For the statistical report, start at
+`https://blackcatinformatics.ca/gmeow/examples/math/statistics/pvalue-tri-slice#pvalueSurface`.
+The trace follows all readings within each graph and retains RDF 1.2 statement
+evidence. It reports the authored probability and input activity. It does
+not recompute a test statistic.
+
+Use `gmeow correspondence inspect` to find a cell, then
+`gmeow correspondence cell <iri> <source.ttl> --format json` to acquire its
+view and inspect the applicable law receipts. Supply independent inputs with
+`--prior`, `--edit`, `--second-edit` and `--complement`. Use named nodes
+across files. Each document has its own blank node scope. A violated law
+produces a nonzero exit status even when the report renders successfully.
+
+Use `gmeow logic goals <input.trig>` to evaluate every explicit goal request.
+The JSON keeps the selected path, standpoint, supporting and opposing evidence,
+and execution status together. An open observation can decide an achievement
+while leaving a maintenance goal pending. Set `--max-steps` to share a budget
+across requests. An exhausted budget returns the evidence and a nonzero exit
+status. See [goal evaluation](slices/grounding/logic/design/LOGIC-TELEOLOGY.md).
+
+Use `gmeow prove` for a canonical logic selection. The OWL Direct Semantics
+`consistency` command reports unsupported when the input asserts a `logic:`
+predicate or assigns a `logic:` type.
 
 ### Linking & the license policy
 
@@ -624,7 +689,7 @@ subsumes vocabulary V" into a **CI-checkable section/retraction law** (`u ∘ d 
 slogan. It is *proven*, not asserted: the openEHR blood-pressure archetype round-trips through an
 in-band complement and passes a real (Archie RM) validator. Design + rationale:
 [`LOGIC-CORRESPONDENCE.md`](./slices/grounding/logic/design/LOGIC-CORRESPONDENCE.md) and
-[`docs/APPLIED_CATEGORY_THEORY/`](./docs/APPLIED_CATEGORY_THEORY/); the projection reference:
+[`slices/grounding/logic/design/correspondence/`](slices/grounding/logic/design/correspondence/); the projection reference:
 [`docs/projections.md`](./docs/projections.md).
 
 ### Projection targets
@@ -653,9 +718,9 @@ examples lives in
 | **BOT** | <https://w3id.org/bot> | Building-topology projection of indoor places — `bot:Zone`/`Element`/`hasSpace` |
 | **RDF Data Cube** | <https://www.w3.org/TR/vocab-data-cube/> | Well-formed `qb:Observation` + `qb:DataSet` + `qb:DataStructureDefinition` — a statistical-cube projection of spatial aggregations (IC-1, IC-2) |
 | **OntoLex-Lemon** | <https://www.w3.org/2016/05/ontolex/> | `ontolex:LexicalEntry`/`Form`/`writtenRep` from appellations and language data |
-| **GMN-1** (token-compact model notation) | [`docs/projections.md`](./docs/projections.md#gmn-1--the-token-compact-model-notation-projection) | The `lang:` token-compact serialization for LLM producers + constrained decoding: EBNF/ABNF + GBNF/Lark grammars, a token-metric 7-vector, GMN↔NL verbalizations, and a proof-carrying training corpus, version-keyed under `generated/projections/lang/gmn1/v*/**` |
+| **GMN-1** (token-compact model notation) | [GMN projections](slices/grounding/lang/design/LANG-GMN.md#generated-projections) | The `lang:` token-compact serialization for LLM producers + constrained decoding: EBNF/ABNF + GBNF/Lark grammars, a token-metric 7-vector, GMN↔NL verbalizations, and a proof-carrying training corpus, version-keyed under `generated/projections/lang/gmn1/v*/**` |
 | **W3C Web Annotation** | <https://www.w3.org/TR/annotation-vocab/> | `oa:Annotation` body/target projection (tags, standpoints) |
-| **Standpoint projections** | [`docs/standpoints.md`](./docs/standpoints.md) | Five frame-preserving exports of contested claims: **CRMinf**, **PROV-O**, **schema:Claim**, **Web Annotation**, **Standpoint-OWL 2** — never one that picks a winner |
+| **Standpoint projections** | [Standpoint contract](slices/core/standpoint/docs.md#projection-boundaries) | Five views of contested claims with different limits on denial and attribution. **CRMinf**, **PROV-O**, **schema:Claim**, **Web Annotation**, **Standpoint-OWL 2** — never one that picks a winner |
 
 ### Aligned by reference
 
@@ -663,7 +728,7 @@ Beyond what it projects, GMEOW **aligns by reference** (`skos:exactMatch` / `clo
 `owl:equivalentClass`, copying no axioms — [Principle 5](./CONSTITUTION.md)) to dozens more
 vocabularies, so data already published elsewhere is covered without rewriting. The
 **exhaustive, authoritative list is the SSSOM output set** under
-[`generated/mappings/`](./generated/mappings/) (one table per slice/domain); this is a
+`generated/mappings/` (one table per slice/domain); this is a
 representative, grouped sample:
 
 | Domain | Aligned vocabularies (by reference) |
@@ -740,9 +805,8 @@ named × which name × toward whom × in what register × over what period*. Tha
 non-standard in deliberate, useful ways (full rationale in
 [`slices/core/names/docs.md`](./slices/core/names/docs.md)):
 
-- **Co-equal, anti-colonial.** A person's names in different languages/scripts (e.g.
-  *Patrick Colm Audley* and *欧德理*) are **co-equal full names** — neither is the other's
-  alternate or romanization, and **there is no `primaryName`/`preferredForDisplay` term**.
+- **Co-equal names.** A person can hold full names in multiple languages and scripts.
+  Each name has equal standing. There is no `primaryName` or `preferredForDisplay`.
   Display selection is locale-relative and symmetric; self-asserted names are top authority.
 - **Genuinely multi-cultural.** Name parts are an open value vocabulary — patronymic, Arabic
   *ism/kunya/nasab/laqab/nisba*, Spanish double surname, East-Asian generation & clan names,
@@ -758,10 +822,10 @@ non-standard in deliberate, useful ways (full rationale in
 
 ### Languages: registry-independent, conlang- & AI-ready
 
-Most vocabularies treat a language as an opaque tag (`inLanguage "ja"`) — *a language **is**
-its ISO/BCP-47 code*. GMEOW inverts that: a **`gmeow:Language` has a self-minted IRI**,
-registry codes are optional alignments (never identity), and **internal string literals use private-use BCP-47 tags (e.g., `@x-gmeow-japanese`)** to isolate GMEOW graphs from external registries. Standard BCP-47 tags are reconstructed on-demand during down-projection. Full rationale is in
-[`slices/extensions/languages/docs.md`](./slices/extensions/languages/docs.md):
+The [position on language identity](docs/POSITIONS/languages.md) explains
+why a `gmeow:Language` has its own IRI. See the [core guide](slices/core/language/docs.md)
+for the entity model and [literal language and direction](slices/grounding/lang/design/LANG-FORMS.md#literal-language-and-direction)
+for how text crosses the registry boundary.
 
 - **Registry-independent.** A code-less conlang (**Ithkuil**), a fast-versioning AI-minted
   interlingua, an under-coded sign/minority language, and a programming language are all
@@ -797,7 +861,7 @@ sexuality as **reified, self-asserted, co-equal facets** on a shared
 - **Self-assertion is the top authority**, and identities are **co-equal** — bigender
   is two facets, neither primary. There is no `primaryGender`; a superseded label
   (a former gender, like a deadname) is kept with `gmeow:displayable false` —
-  recorded yet **never displayed, never deleted**.
+  suppressed from display during ordinary revision.
 - **Inclusive without overtyping.** Gender and orientation are **open value
   vocabularies of individuals** (woman, non-binary, agender, Two-Spirit, …;
   bi/pan/ace/aro/…) — never per-value `Person` subclasses, never a forced enum. An
@@ -808,33 +872,19 @@ sexuality as **reified, self-asserted, co-equal facets** on a shared
   source. Displayable gender projects to `schema:gender`/`foaf:gender`; suppressed
   labels never leak, and orientation is a documented lossy drop.
 
-### Standpoints: contested facts that coexist, no winner
+### Standpoints and contested facts
 
-A flat model gives a disputed fact **one slot** two parties must both own — so they
-edit-war over it. GMEOW records a contested fact as **several standpoint-indexed
-claims that coexist, none privileged** (full rationale in
-[`docs/standpoints.md`](./docs/standpoints.md)):
+A maintenance crew needs a colour for a door. An investigator needs to know
+who disputed the original report and why. The [standpoints position](docs/POSITIONS/standpoints.md)
+shows how the same graph can answer both questions.
 
-- **Three orthogonal axes.** `gmeow:accordingTo` (*whose frame* — the standpoint) is
-  held apart from `gmeow:wasAttributedTo` (*which source* recorded it) and
-  `gmeow:confidence` (*how sure* we are); a neutral source can record a partisan
-  claim. The axis is an annotation property, so the OWL downcast stays OWL 2 DL.
-- **Two clocks.** Fact-time (`validFrom`/`validUntil`, when the fact holds) is kept
-  distinct from standpoint-time (a `gmeow:StandpointTenure`, when the frame held the
-  position — recognition granted then withdrawn, suppressed not deleted).
-- **No single slot to win.** There is no `preferredRank`/`primary*` — refused three
-  ways (a SHACL shape, a statement-DSL lint, and a term-absence test). Crimea
-  contained-in Russia *and* Ukraine coexist, neither privileged, and the reasoned
-  graph stays consistent.
-- **At least as expressive as CRMinf, formally grounded, projected losslessly.** The
-  facility realises **Standpoint Logic** (`gmeow:standpointModality` spans □/◊ *and*
-  the CRMinf belief value true/probable/possible/**false**, so a standpoint's *denial*
-  is first-class; `gmeow:sharpens` = the standpoint poset; `gmeow:universalStandpoint`
-  = the universal `*`). Five projections — **Standpoint-OWL 2** (`standpointLabel`,
-  for a standpoint reasoner), **CRMinf** (the CIDOC-CRM argumentation/belief model),
-  **PROV-O** (qualified attribution), **W3C Web Annotation**, and **schema.org Claim**
-  — each preserve every frame. There is deliberately **no** projection that selects
-  one standpoint: collapsing a contested fact to a chosen frame is picking a winner.
+- Keep the standpoint, the source and confidence separate. A source can
+  faithfully record a position it disputes.
+- Record the time a fact concerns separately from the time a standpoint
+  holds that position. See the [standpoint guide](slices/core/standpoint/docs.md).
+- Choose a [projection](slices/core/standpoint/docs.md#projection-boundaries)
+  that preserves the distinctions the reader needs. The CRMinf view
+  carries an explicit denial. The Standpoint-OWL view omits it.
 
 ### Rights & IP: instance-level, machine-readable, temporally bound
 
@@ -855,7 +905,7 @@ the build-time `LinkPolicy` that governs copying axioms *into* GMEOW (full ratio
   *spatial = EU* + logical and/or/xone), conflict-resolution strategy and consequence/
   remedy chaining. Licences are **temporally bound** (`validFrom`/`validUntil` + dateTime
   constraints); claims carry **provenance/confidence/standpoint** (the RDF-1.2 layer);
-  expired rights are suppressed, never deleted.
+  ordinary revision suppresses expired rights.
 - **Maximal superset, by reference.** One canonical term per concept, aligned to **ODRL,
   CC REL, Dublin Core, schema.org, SPDX, RightsStatements.org (all 12), PREMIS 3, W3C
   Media Resources, WIPO/Wikidata** (every QID curl-validated) — and **projected** to pure
@@ -880,14 +930,14 @@ wizard's tower (full rationale in [`docs/location-mapping.md`](./docs/location-m
   descriptors (`frameRealm`, `frameKind`, `hasAxis`, `dimensionCount`, `hasMetricKind`,
   `determinacyModel`) and open values. Seed frames span terrestrial (WGS-84), indoor (Cartesian
   grid), celestial (ICRS, FK5, Galactic), virtual/network (IP/DNS topology), robotic (C-space,
-  TF), mathematical/n-D (Hilbert, latent vector, phase space), biological-sequence (GRCh38),
+  TF), mathematical/n-D (Hilbert, latent vector, phase space), biological-sequence (`GRCh38`),
   geocoding (Plus Codes, what3words), psychological/cognitive, and fictional/narrative realms.
   A new realm is *data*, never a schema change.
 - **Time-scoped, contested, never a winner.** A place's name, jurisdiction, boundary, and
   parent containment are time-indexed and disputed. `JurisdictionTenure` and `ContainmentTenure`
   reify sovereignty and border changes as `gufo:SituationType` relators; contested claims
   (Crimea-class) coexist as standpoint-indexed instances, none privileged (Principle 9).
-  Superseded places (Constantinople → Istanbul) are retained, never deleted (Principle 10); which
+  Superseded places (Constantinople → Istanbul) remain recorded during ordinary revision (Principle 10). Which
   name a reader is shown is that reader's policy, decided at projection.
 - **Pose, motion, and trajectories.** A `gmeow:Pose` carries position + orientation as peers
   (quaternion, Euler angles, heading/bearing, or homogeneous matrix). `LocationState` captures
@@ -904,7 +954,7 @@ wizard's tower (full rationale in [`docs/location-mapping.md`](./docs/location-m
   `GranularityLevel`) withholds or generalizes sensitive locations at projection time.
 - **Maximal bridging, by reference.** Aligned to GeoSPARQL, BOT, CIDOC-CRM+CRMgeo, IVOA, UAT,
   SWEET, FALDO, Sequence Ontology, LADM, AIXM, UNCLOS, IEEE 1872-2015, OGC GeoPose, schema.org,
-  vCard, WGS84, Wikidata — all by reference, never imported (Principle 5).
+  vCard, `WGS84`, Wikidata — all by reference, never imported (Principle 5).
 
 ### Scientific & measurement utility
 
@@ -936,7 +986,7 @@ provenance/confidence/standpoint layer every other slice already uses:
   **ISO 19157** records completeness, accuracy, and lineage as structured, queryable claims.
 - **Domain realms for real disciplines.** The reference-frame kernel now spans
   **astronomy** (celestial frames ICRS/FK5/Galactic; IVOA/UAT/SWEET), **genomics**
-  (biological-sequence locations on GRCh38; FALDO/Sequence Ontology/GFF3, with liftover left
+  (biological-sequence locations on `GRCh38`; FALDO/Sequence Ontology/GFF3, with liftover left
   to the solver), **robotics** (C-space, TF transform trees, SLAM occupancy grids;
   IEEE 1872-2015), and **mathematics/n-D** (Hilbert spaces, latent vectors, phase spaces;
   OpenMath/MEX) — each *data over the same kernel*, never a schema fork. Domain-specific
@@ -1023,8 +1073,8 @@ to grant separate commercial/proprietary licenses.
   place of — Blackcat Informatics®' right to license either part under separate commercial
   terms. Contact `licensing@blackcatinformatics.ca`.
 
-**Trademarks.** "BLACKCAT INFORMATICS" (word mark, CIPO TMA1066935) and the
-black-cat-silhouette & Sierpinski-triangle design mark (CIPO TMA1233860) are registered
+**Trademarks.** "BLACKCAT INFORMATICS" (word mark, CIPO `TMA1066935`) and the
+black-cat-silhouette & Sierpinski-triangle design mark (CIPO `TMA1233860`) are registered
 trademarks of Blackcat Informatics® Inc.; "GMEOW" is not a trademark. Neither open license
 grants any right to use these marks or logos (the AGPL-3.0 grants no trademark rights;
 CC BY 4.0 §2(b)).

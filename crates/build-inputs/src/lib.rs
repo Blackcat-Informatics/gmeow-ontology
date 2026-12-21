@@ -56,7 +56,7 @@ pub(crate) fn fail(error: impl std::fmt::Display) -> InputError {
 }
 /// SHA-256 commitment used by input records and source-migration evidence.
 pub fn digest(bytes: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(bytes))
+    purrdf_hash::hex::encode(&purrdf_hash::sha2::Sha256::digest(bytes))
 }
 
 /// Why a complete physical file belongs to this selected compilation.
@@ -251,4 +251,11 @@ pub(crate) fn relative(workspace: &Path, path: &Path) -> Result<String> {
         .to_str()
         .map(str::to_owned)
         .ok_or_else(|| fail("input path is not UTF-8"))
+}
+
+/// Whether `text` is a lowercase-or-uppercase hexadecimal digest of 64 digits, the length of
+/// a SHA-256 content address. Callers validate receipt roots and digests read from disk.
+#[must_use]
+pub fn is_hex_digest(text: &str) -> bool {
+    text.len() == 64 && text.bytes().all(|byte| byte.is_ascii_hexdigit())
 }

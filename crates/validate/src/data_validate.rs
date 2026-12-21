@@ -300,7 +300,7 @@ impl Tier1Shapes {
             let mut advisory_ledger = DiagLedger::new();
             for advisory in &advisories {
                 let projection = advisory.project();
-                advisory_ledger.attach(projection.diag, StageId::new("validate.advisory"));
+                advisory_ledger.attach(&projection.diag, StageId::new("validate.advisory"));
                 report.add_rule(advisory.rule());
             }
 
@@ -318,17 +318,17 @@ impl Tier1Shapes {
             // ontology (`self.ontology`, the bundle's already-folded reason-stage closure). This
             // supplies the vocabulary WITHOUT fabricating any entailment over the user's data.
             let abductive_input = union_for_abductive(&self.ontology, &dataset)?;
-            for suggestion in crate::abductive::abductive_advisories(&abductive_input) {
+            for suggestion in crate::abductive::abductive_advisories(&abductive_input)? {
                 // Attach the warrant Diag first, capturing its DiagRef, then attach the advisory
                 // Diag carrying a genuine finding→finding antecedent to that warrant — the same
                 // dual projection `validate_all` performs, so the abductive findings carry real
                 // ledger identity (finding_iri/anchor + the findingAntecedent warrant edge) and
                 // the warrant join resolves non-DARK.
                 let warrant_ref =
-                    advisory_ledger.attach(suggestion.warrant, StageId::new("validate.advisory"));
+                    advisory_ledger.attach(&suggestion.warrant, StageId::new("validate.advisory"));
                 let projection = suggestion.advisory.project();
                 advisory_ledger.attach(
-                    projection.diag.with_antecedents([warrant_ref]),
+                    &projection.diag.with_antecedents([warrant_ref]),
                     StageId::new("validate.advisory"),
                 );
                 report.add_rule(suggestion.advisory.rule());
@@ -405,7 +405,7 @@ pub fn shacl_report_via_ledger(
     let mut ledger = DiagLedger::new();
     for result in &shacl_report.results {
         ledger.attach(
-            diag_from_shacl(result, &tier1.failure_classes),
+            &diag_from_shacl(result, &tier1.failure_classes),
             StageId::new("validate.data.shacl"),
         );
     }
@@ -642,7 +642,7 @@ fn fold_deep_outcome(
     match outcome {
         Err(DeepPassError::Native(error)) => {
             let mut ledger = gmeow_errors::DiagLedger::new();
-            ledger.attach(error, gmeow_errors::StageId::new("validate-deep"));
+            ledger.attach(&error, gmeow_errors::StageId::new("validate-deep"));
             for mut finding in ledger.findings("validate") {
                 finding.add_location(Location {
                     path: Some(origin.to_owned()),
@@ -1051,12 +1051,16 @@ fn import_validation_bundle(
         ));
     }
     let limit = gmeow_gts_profile::archive::MAX_SELECTED_ARCHIVE_BYTES;
-    purrdf::import_gts_events_with_blobs(bytes, &selected, purrdf::GtsBlobLimits::new(limit, limit))
-        .map_err(|error| {
-            gmeow_errors::Diag::of_kind(crate::error::Dataset {
-                detail: format!("import selected validation bundle: {error}"),
-            })
+    gmeow_gts_profile::replay_import::import_selected(
+        bytes,
+        &selected,
+        purrdf::GtsBlobLimits::new(limit, limit),
+    )
+    .map_err(|error| {
+        gmeow_errors::Diag::of_kind(crate::error::Dataset {
+            detail: format!("import selected validation bundle: {error}"),
         })
+    })
 }
 
 /// Assemble the data-graph shape union from an already authenticated archive.

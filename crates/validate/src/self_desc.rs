@@ -147,16 +147,12 @@ impl SelfDescription {
 // Graph helpers
 // ─────────────────────────────────────────────────────────────────────────────
 
-fn iri_id(ds: &RdfDataset, iri: &str) -> Option<TermId> {
-    ds.term_id_by_value(&TermValue::iri(iri))
-}
-
 /// Versioned manifestations reached through expression IRIs realizing this work.
 fn work_manifestations(ds: &RdfDataset, work: TermId) -> Vec<TermId> {
     let (Some(realizes), Some(embodies), Some(fingerprint)) = (
-        iri_id(ds, &gmeow("realizes")),
-        iri_id(ds, &gmeow("embodies")),
-        iri_id(ds, &gmeow("versionFingerprint")),
+        ds.term_id_by_iri(&gmeow("realizes")),
+        ds.term_id_by_iri(&gmeow("embodies")),
+        ds.term_id_by_iri(&gmeow("versionFingerprint")),
     ) else {
         return Vec::new();
     };
@@ -184,7 +180,7 @@ fn work_manifestations(ds: &RdfDataset, work: TermId) -> Vec<TermId> {
 
 /// The first literal object of `subject predicate`, if any.
 fn opt_lit(ds: &RdfDataset, subject: TermId, predicate: &str) -> Option<String> {
-    let pred_id = iri_id(ds, predicate)?;
+    let pred_id = ds.term_id_by_iri(predicate)?;
     ds.quads_for_pattern(Some(subject), Some(pred_id), None, GraphMatch::Any)
         .find_map(|q| match ds.resolve(q.o) {
             TermRef::Literal { lexical, .. } => Some(lexical.to_string()),
@@ -208,7 +204,7 @@ fn lit(
 
 /// The first IRI object of `subject predicate`, if any.
 fn opt_iri(ds: &RdfDataset, subject: TermId, predicate: &str) -> Option<String> {
-    let pred_id = iri_id(ds, predicate)?;
+    let pred_id = ds.term_id_by_iri(predicate)?;
     ds.quads_for_pattern(Some(subject), Some(pred_id), None, GraphMatch::Any)
         .find_map(|q| match ds.resolve(q.o) {
             TermRef::Iri(n) => Some(n.to_string()),
@@ -218,7 +214,7 @@ fn opt_iri(ds: &RdfDataset, subject: TermId, predicate: &str) -> Option<String> 
 
 /// Every IRI object of `subject predicate`, in dataset order.
 fn iri_objects(ds: &RdfDataset, subject: TermId, predicate: &str) -> Vec<String> {
-    let Some(pred_id) = iri_id(ds, predicate) else {
+    let Some(pred_id) = ds.term_id_by_iri(predicate) else {
         return Vec::new();
     };
     ds.quads_for_pattern(Some(subject), Some(pred_id), None, GraphMatch::Any)
@@ -250,16 +246,16 @@ fn load_contributors(ds: &RdfDataset, work: TermId) -> Vec<Contributor> {
     let mut orgs: Vec<Contributor> = Vec::new();
     let mut persons: Vec<Contributor> = Vec::new();
 
-    let Some(type_id) = iri_id(ds, RDF_TYPE) else {
+    let Some(type_id) = ds.term_id_by_iri(RDF_TYPE) else {
         return Vec::new();
     };
-    let Some(contribution_id) = iri_id(ds, &gmeow("Contribution")) else {
+    let Some(contribution_id) = ds.term_id_by_iri(&gmeow("Contribution")) else {
         return Vec::new();
     };
-    let target_pred = iri_id(ds, &gmeow("contributionTarget"));
-    let role_pred = iri_id(ds, &gmeow("contributionRole"));
-    let role_author = iri_id(ds, &gmeow("roleAuthor"));
-    let contributor_pred = iri_id(ds, &gmeow("contributor"));
+    let target_pred = ds.term_id_by_iri(&gmeow("contributionTarget"));
+    let role_pred = ds.term_id_by_iri(&gmeow("contributionRole"));
+    let role_author = ds.term_id_by_iri(&gmeow("roleAuthor"));
+    let contributor_pred = ds.term_id_by_iri(&gmeow("contributor"));
 
     for q in ds.quads_for_pattern(None, Some(type_id), Some(contribution_id), GraphMatch::Any) {
         let contrib = q.s;
@@ -369,7 +365,7 @@ pub fn load_self_description(path: &Path) -> gmeow_errors::Result<SelfDescriptio
 pub fn load_self_description_from_dataset(
     ds: &RdfDataset,
 ) -> gmeow_errors::Result<SelfDescription> {
-    let work = iri_id(ds, WORK_IRI).ok_or_else(|| {
+    let work = ds.term_id_by_iri(WORK_IRI).ok_or_else(|| {
         gmeow_errors::Diag::of_kind(crate::error::SelfDescription {
             detail: format!("No work subject <{WORK_IRI}> found in self-description"),
         })
@@ -516,7 +512,8 @@ pub fn load_self_description_from_dataset(
 
     let description = opt_lit(ds, work, SKOS_DEFINITION).unwrap_or_default();
 
-    let repo_url = iri_id(ds, "https://blackcatinformatics.ca/gmeow/self#project")
+    let repo_url = ds
+        .term_id_by_iri("https://blackcatinformatics.ca/gmeow/self#project")
         .and_then(|project| opt_iri_term(ds, project, &gmeow("hasRepository")))
         .and_then(|repository| {
             let web_url = gmeow("webUrl");
@@ -556,7 +553,7 @@ pub fn load_self_description_from_dataset(
 
 /// The first IRI object of `subject predicate` resolved to its [`TermId`].
 fn opt_iri_term(ds: &RdfDataset, subject: TermId, predicate: &str) -> Option<TermId> {
-    let pred_id = iri_id(ds, predicate)?;
+    let pred_id = ds.term_id_by_iri(predicate)?;
     ds.quads_for_pattern(Some(subject), Some(pred_id), None, GraphMatch::Any)
         .find_map(|q| match ds.resolve(q.o) {
             TermRef::Iri(_) => Some(q.o),

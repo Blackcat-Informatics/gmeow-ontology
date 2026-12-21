@@ -121,6 +121,31 @@ fn class_expression_equivalence_does_not_withhold_the_whole_graph_read() {
     assert_clash_is_decided(construct);
 }
 
+/// An equivalence between a named class and a class expression entails membership of the
+/// expression for every member of the named class. The read is not withheld, and the
+/// named-to-expression direction is decided: the expression side's general axiom and the
+/// subclass path derive the witness's membership.
+#[test]
+fn class_expression_equivalence_entails_expression_membership_of_a_named_member() {
+    let mut quads = clash();
+    quads.extend(list_of(EXPRESSION, &format!("{OWL}unionOf"), OPERAND));
+    quads.push(fact(NAMED, &format!("{OWL}equivalentClass"), EXPRESSION));
+    quads.push(fact(WITNESS, TYPE, NAMED));
+    let result = run(&program(Vec::new()), &source(quads));
+    assert_eq!(
+        result.native_status,
+        NativeClosureStatus::Completed,
+        "the closure is blocked: {:?}",
+        obstructions(&result)
+    );
+    assert!(
+        result.inferred.iter().any(|row| row.subject == WITNESS
+            && row.predicate == TYPE
+            && crate::provenance::term_display(&row.object) == format!("<{EXPRESSION}>")),
+        "a member of the named class is not entailed to be a member of the equivalent expression"
+    );
+}
+
 /// A restriction predicate on a class connected to a selected class expression leaves the
 /// world's cardinality definitions decidable: the class model decides the restriction, and
 /// the clash is independent of it.
@@ -131,15 +156,91 @@ fn a_restriction_predicate_in_a_selected_class_model_does_not_withhold_the_whole
     assert_clash_is_decided(construct);
 }
 
-/// A nominal class (an enumeration of individuals) leaves the world's cardinality
-/// definitions decidable.
-///
-/// Obstruction kind: nominal class. This is a known defect: the class model requires
-/// complete set-equality admission for an enumeration, so the world's completed statement
-/// read is withheld. The change that gives the class model support for this kind removes
-/// the `should_panic` attribute, which turns the test green.
+/// The signature of a never-asserted property connected to a selected class expression
+/// leaves the world's cardinality definitions decidable. The shape is the authored one: a
+/// class bounded by a universal restriction whose filler is a union, over a property that
+/// also states its domain and range, beside a property that states only its domain and
+/// range. The class model decides every premise through the empty interpretation of both
+/// properties.
 #[test]
-#[should_panic(expected = "a cardinality definition waits on a withheld read")]
+fn a_never_asserted_property_signature_does_not_withhold_the_whole_graph_read() {
+    const RDFS: &str = "http://www.w3.org/2000/01/rdf-schema#";
+    let values = "urn:wg:valuesOfSource";
+    let source = "urn:wg:source";
+    let concept = "urn:wg:concept";
+    let mut construct = list_of(EXPRESSION, &format!("{OWL}unionOf"), OPERAND);
+    construct.extend([
+        fact(NAMED, &format!("{RDFS}subClassOf"), values),
+        fact(values, TYPE, &format!("{OWL}Restriction")),
+        fact(values, &format!("{OWL}onProperty"), source),
+        fact(values, &format!("{OWL}allValuesFrom"), EXPRESSION),
+        fact(source, TYPE, &format!("{OWL}ObjectProperty")),
+        fact(source, &format!("{RDFS}domain"), NAMED),
+        fact(source, &format!("{RDFS}range"), EXPRESSION),
+        fact(concept, &format!("{RDFS}domain"), NAMED),
+        fact(concept, &format!("{RDFS}range"), "urn:wg:Concept"),
+        fact(WITNESS, TYPE, NAMED),
+    ]);
+    assert_clash_is_decided(construct);
+}
+
+/// A property that a program rule writes holds between elements even though no source
+/// statement uses it, so its restriction premises stay retained obstructions. Deciding them
+/// would hide a refutation: with `a written b` derived and `a` a member of `∀written.F` and
+/// `b` of `¬F`, or `a` a member of `≤0 counted` with `a counted b` derived, the world is
+/// inconsistent, and the class model does not see derived edges. Both the
+/// empty-interpretation rule and the isolated-restriction rule must count the rule head as
+/// a used predicate. A property first named by derived schema, here an `owl:onProperty`
+/// that a rule writes, was never checked against the writers and fails closed.
+#[test]
+fn a_property_a_rule_writes_keeps_its_restriction_premises_obstructed() {
+    const RDFS: &str = "http://www.w3.org/2000/01/rdf-schema#";
+    let (written, counted, derived) = ("urn:wg:written", "urn:wg:counted", "urn:wg:derived");
+    let (all, none, late) = ("urn:wg:allWritten", "urn:wg:noCounted", "urn:wg:allDerived");
+    let mut quads = clash();
+    quads.extend(list_of(EXPRESSION, &format!("{OWL}unionOf"), OPERAND));
+    quads.extend([
+        fact(OPERAND, &format!("{RDFS}subClassOf"), all),
+        fact(all, TYPE, &format!("{OWL}Restriction")),
+        fact(all, &format!("{OWL}onProperty"), written),
+        fact(all, &format!("{OWL}allValuesFrom"), "urn:wg:F"),
+        fact("urn:wg:notF", &format!("{OWL}complementOf"), "urn:wg:F"),
+        fact(OPERAND, &format!("{RDFS}subClassOf"), none),
+        fact(none, TYPE, &format!("{OWL}Restriction")),
+        fact(none, &format!("{OWL}onProperty"), counted),
+        literal(none, MAXIMUM, "0", INTEGER),
+        fact(OPERAND, &format!("{RDFS}subClassOf"), late),
+        fact(late, TYPE, &format!("{OWL}Restriction")),
+        fact(late, "urn:wg:restricts", derived),
+        fact(late, &format!("{OWL}allValuesFrom"), "urn:wg:F"),
+        fact("urn:wg:a", TYPE, OPERAND),
+        fact("urn:wg:b", TYPE, "urn:wg:notF"),
+        fact("urn:wg:a", "urn:wg:seed", "urn:wg:b"),
+    ]);
+    let rules = vec![
+        (atom("?x", "urn:wg:seed", "?y"), atom("?x", written, "?y")),
+        (atom("?x", "urn:wg:seed", "?y"), atom("?x", counted, "?y")),
+        (atom("?x", "urn:wg:seed", "?y"), atom("?x", derived, "?y")),
+        (
+            atom("?c", "urn:wg:restricts", "?q"),
+            atom("?c", &format!("{OWL}onProperty"), "?q"),
+        ),
+    ];
+    let result = run(&program(rules), &source(quads));
+    let retained = obstructions(&result);
+    for property in [written, counted, derived] {
+        assert!(
+            retained.iter().any(|obstruction| obstruction
+                .ends_with(&format!("owl#onProperty> Iri(\"{property}\")"))),
+            "the restriction over the rule-written property <{property}> was decided: {retained:?}"
+        );
+    }
+}
+
+/// A nominal class (an enumeration of individuals) leaves the world's cardinality
+/// definitions decidable: the class model admits the enumeration with its set-equality, so
+/// it retains no obstruction for it and the completed statement read is not withheld.
+#[test]
 fn a_nominal_class_does_not_withhold_the_whole_graph_read() {
     assert_clash_is_decided(list_of(NAMED, &format!("{OWL}oneOf"), WITNESS));
 }
@@ -151,7 +252,8 @@ fn a_nominal_class_does_not_withhold_the_whole_graph_read() {
 /// The value space has no decision procedure for membership and no model of its values, so
 /// the premise that the literal is a member stays undecided. The cardinality definition that
 /// waits on the read therefore stays blocked, and the closure carries the obstruction for the
-/// unsupported value.
+/// unsupported value. The blocked definition reports the reads the obstructed writers
+/// withheld, not the whole-world read it awaits.
 #[test]
 fn an_uninterpreted_literal_datatype_withholds_the_whole_graph_read() {
     let mut quads = clash();
@@ -188,19 +290,32 @@ fn an_uninterpreted_literal_datatype_withholds_the_whole_graph_read() {
         "the withheld read must name the unsupported value: {:?}",
         obstructions(&result)
     );
+    // A blocked obligation names the dependency the obstructed writers withheld, not only its
+    // own wider whole-world read.
+    let NativeClosureStatus::Blocked { reads: withheld } = &result.native_status else {
+        panic!("the closure must be blocked: {:?}", result.native_status);
+    };
+    for outcome in
+        outcomes().filter(|outcome| outcome.family == NativeRefutationFamily::Cardinality)
+    {
+        if let NativeFamilyCompletion::Blocked { reads } = &outcome.completion {
+            assert!(
+                reads.iter().any(|read| withheld.contains(read)),
+                "{:?} names no withheld read: it reports {reads:?}, withheld {withheld:?}",
+                outcome.family
+            );
+        }
+    }
 }
 
 /// A maximum bound on a datatype property leaves an unrelated cardinality definition
 /// decidable.
 ///
-/// Obstruction kind: datatype upper-bound consistency. It depends on the cardinality
-/// obligation: the datatype owner retains an obstruction until the complete native
-/// cardinality obligation decides the bound, so this kind clears only with the cardinality
-/// support. This is a known defect: the world's completed statement read is withheld. The
-/// change that gives the cardinality obligation that support removes the `should_panic`
-/// attribute, which turns the test green.
+/// Obstruction kind: datatype upper-bound consistency. The datatype owner retains an
+/// obstruction until the complete native cardinality obligation decides the bound; the
+/// cardinality obligation decides it, so the world's completed statement read is not
+/// withheld.
 #[test]
-#[should_panic(expected = "a cardinality definition waits on a withheld read")]
 fn a_datatype_upper_bound_does_not_withhold_the_whole_graph_read() {
     assert_clash_is_decided(vec![
         fact("urn:wg:dp", TYPE, &format!("{OWL}DatatypeProperty")),

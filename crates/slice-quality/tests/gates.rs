@@ -8,7 +8,7 @@
 //! the tests prove real symbol resolution rather than list membership.
 
 use std::collections::HashSet;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use gmeow_slice_quality::gate::{binding_gate, completeness_gate};
 use gmeow_slice_quality::model::{
@@ -28,35 +28,13 @@ fn rubric() -> Rubric {
     gmeow_slice_quality::rubric::load_rubric(&ds).unwrap()
 }
 
-/// Walk `.rs` files under `dir`, calling `f` with each file's text.
-fn scan_rs(dir: &Path, f: &mut impl FnMut(&str)) {
-    let Ok(rd) = std::fs::read_dir(dir) else {
-        return;
-    };
-    for e in rd.flatten() {
-        let p = e.path();
-        if p.is_dir() {
-            if p.file_name().is_some_and(|n| n == "target") {
-                continue;
-            }
-            scan_rs(&p, f);
-        } else if p.extension().is_some_and(|x| x == "rs")
-            && let Ok(text) = std::fs::read_to_string(&p)
-        {
-            f(&text);
-        }
-    }
-}
-
 /// The set of every Rust item name defined in this crate's `src/` — the real
 /// primitive set the binding gate resolves producers against.
 fn primitive_symbols() -> HashSet<String> {
     let src = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("src");
-    let mut names = HashSet::new();
-    scan_rs(&src, &mut |text| {
-        names.extend(gmeow_validate::constitution::rust_item_names(text));
-    });
-    names
+    gmeow_validate::constitution::rust_item_names_under(&src)
+        .into_iter()
+        .collect()
 }
 
 /// A minimal axis binding the given producer.

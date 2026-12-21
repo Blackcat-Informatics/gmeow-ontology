@@ -1,0 +1,470 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Competency questions for time-scoped account identity, answered from
+# examples/atproto-identity.ttl. Each question gives the current and the historical
+# answer, and the rows that are absent are the counterexamples: a transferred
+# handle, a stale key, one-sided and unreachable resolutions.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix test:  <https://blackcatinformatics.ca/gmeow/examples/accounts/tests/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/> .
+@prefix tests: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/> .
+@prefix delx:  <https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/> .
+@prefix unres:   <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/> .
+@prefix prt:    <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/> .
+
+
+test:cqHandleHolderBeforeTransfer a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?account WHERE { ?claim rdf:reifies <<( ?account gmeow:accountName \"alice.example.test\" )>> ; gmeow:validFrom ?from . OPTIONAL { ?claim gmeow:validUntil ?until } FILTER ( ?from <= \"2026-03-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-03-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
+    gmeow:cqRationale "On the day before the transfer the handle belongs to the original account."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeHandleHolderBeforeTransfer ;
+    gmeow:cqExpectRow test:rowHandleHolderBeforeTransfer0 .
+test:shapeHandleHolderBeforeTransfer a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "account" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowHandleHolderBeforeTransfer0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctA> ] .
+
+
+test:cqHandleHolderAfterTransfer a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?account WHERE { ?claim rdf:reifies <<( ?account gmeow:accountName \"alice.example.test\" )>> ; gmeow:validFrom ?from . OPTIONAL { ?claim gmeow:validUntil ?until } FILTER ( ?from <= \"2026-05-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-05-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
+    gmeow:cqRationale "After the transfer the same handle belongs to the other account, and the original account is not returned."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeHandleHolderAfterTransfer ;
+    gmeow:cqExpectRow test:rowHandleHolderAfterTransfer0 .
+test:shapeHandleHolderAfterTransfer a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "account" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowHandleHolderAfterTransfer0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctB> ] .
+
+
+test:cqEndpointBeforeMigration a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT (STR(?uri) AS ?endpoint) WHERE { ?claim rdf:reifies <<( ex:acctA gmeow:accountServiceEndpoint ?uri )>> ; gmeow:validFrom ?from . OPTIONAL { ?claim gmeow:validUntil ?until } FILTER ( ?from <= \"2026-02-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-02-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
+    gmeow:cqRationale "Before the migration the account is hosted at the first endpoint."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeEndpointBeforeMigration ;
+    gmeow:cqExpectRow test:rowEndpointBeforeMigration0 .
+test:shapeEndpointBeforeMigration a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "endpoint" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:rowEndpointBeforeMigration0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "endpoint" ; gmeow:cellValueLiteral "https://pds-one.example.test" ] .
+
+
+test:cqEndpointAfterMigration a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT (STR(?uri) AS ?endpoint) WHERE { ?claim rdf:reifies <<( ex:acctA gmeow:accountServiceEndpoint ?uri )>> ; gmeow:validFrom ?from . OPTIONAL { ?claim gmeow:validUntil ?until } FILTER ( ?from <= \"2026-07-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-07-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
+    gmeow:cqRationale "After a DID-preserving migration the same account is hosted at the second endpoint; no second account appears."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeEndpointAfterMigration ;
+    gmeow:cqExpectRow test:rowEndpointAfterMigration0 .
+test:shapeEndpointAfterMigration a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "endpoint" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:rowEndpointAfterMigration0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "endpoint" ; gmeow:cellValueLiteral "https://pds-two.example.test" ] .
+
+
+test:cqSameAccountAcrossMigration a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?did WHERE { ex:acctA gmeow:accountDid ?did }" ;
+    gmeow:cqRationale "The migrated account keeps one DID, so the hosting change adds an endpoint statement and not an account."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeSameAccountAcrossMigration ;
+    gmeow:cqExpectRow test:rowSameAccountAcrossMigration0 .
+test:shapeSameAccountAcrossMigration a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "did" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:rowSameAccountAcrossMigration0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "did" ; gmeow:cellValueLiteral "did:plc:examplealpha000000000001" ] .
+
+
+test:cqSignerAtSigningTime a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?signed ?account WHERE { ?signed gmeow:hasSignature ?sig ; gmeow:dateCreated ?made . ?sig gmeow:signingKey ?key . ?binding rdf:reifies <<( ?account gmeow:boundToKey ?key )>> ; gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from <= ?made && ( !BOUND(?until) || ?made < ?until ) ) }" ;
+    gmeow:cqRationale "Each signed record is explained by the key binding that applied when it was made. The record signed after the rotation with the retired key has no row, and records made before and after the handle transfer keep their own accounts."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeSignerAtSigningTime ;
+    gmeow:cqExpectRow test:rowSignerAtSigningTime0 , test:rowSignerAtSigningTime1 , test:rowSignerAtSigningTime2 , test:rowSignerAtSigningTime3 .
+test:shapeSignerAtSigningTime a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "signed" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "account" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowSignerAtSigningTime0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/postOld> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctA> ] .
+test:rowSignerAtSigningTime1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/repoOldState> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctA> ] .
+test:rowSignerAtSigningTime2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/repoNewState> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctA> ] .
+test:rowSignerAtSigningTime3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/postNew> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctB> ] .
+
+
+test:cqCurrentSigningKey a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?key WHERE { ?binding rdf:reifies <<( ex:acctA gmeow:boundToKey ?key )>> ; gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from <= \"2026-07-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-07-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
+    gmeow:cqRationale "After the rotation only the new key is currently bound; the retired key stays on record without being current."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeCurrentSigningKey ;
+    gmeow:cqExpectRow test:rowCurrentSigningKey0 .
+test:shapeCurrentSigningKey a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "key" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowCurrentSigningKey0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "key" ; gmeow:cellValueIri <https://example.org/atproto-identity/keyA2> ] .
+
+
+test:cqHandleCheckOutcomes a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?check ?outcome WHERE { ?check a gmeow:HandleResolution ; gmeow:observationResult ?outcome }" ;
+    gmeow:cqRationale "Every check keeps its own explicit outcome: reciprocal, one-sided in either direction, and an unreachable resolver, none collapsed into a pass or fail flag."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeHandleCheckOutcomes ;
+    gmeow:cqExpectRow test:rowHandleCheckOutcomes0 , test:rowHandleCheckOutcomes1 , test:rowHandleCheckOutcomes2 , test:rowHandleCheckOutcomes3 , test:rowHandleCheckOutcomes4 .
+test:shapeHandleCheckOutcomes a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "check" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "outcome" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowHandleCheckOutcomes0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "check" ; gmeow:cellValueIri <https://example.org/atproto-identity/checkA1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "outcome" ; gmeow:cellValueIri gmeow:handleCheckReciprocal ] .
+test:rowHandleCheckOutcomes1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "check" ; gmeow:cellValueIri <https://example.org/atproto-identity/checkA2> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "outcome" ; gmeow:cellValueIri gmeow:handleCheckBackwardOnly ] .
+test:rowHandleCheckOutcomes2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "check" ; gmeow:cellValueIri <https://example.org/atproto-identity/checkB1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "outcome" ; gmeow:cellValueIri gmeow:handleCheckForwardOnly ] .
+test:rowHandleCheckOutcomes3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "check" ; gmeow:cellValueIri <https://example.org/atproto-identity/checkB2> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "outcome" ; gmeow:cellValueIri gmeow:handleCheckReciprocal ] .
+test:rowHandleCheckOutcomes4 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "check" ; gmeow:cellValueIri <https://example.org/atproto-identity/checkB3> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "outcome" ; gmeow:cellValueIri gmeow:handleCheckUnreachable ] .
+
+
+test:cqResolutionEvidence a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?resolver ?version (STR(?observed) AS ?time) WHERE { ex:checkB2 gmeow:vantage ?resolver ; gmeow:observedAt ?observed ; gmeow:resolvedDocument ?doc . ?doc gmeow:versionLabel ?version }" ;
+    gmeow:cqRationale "A check retains its resolver, the revision of the document it read and its observation time."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeResolutionEvidence ;
+    gmeow:cqExpectRow test:rowResolutionEvidence0 .
+test:shapeResolutionEvidence a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "resolver" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "version" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "time" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:rowResolutionEvidence0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "resolver" ; gmeow:cellValueIri <https://example.org/atproto-identity/resolver> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "version" ; gmeow:cellValueLiteral "2" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "time" ; gmeow:cellValueLiteral "2026-04-03T12:00:00Z" ] .
+
+
+test:cqUnreachableResolverHasNoDocument a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?check WHERE { ?check gmeow:observationResult gmeow:handleCheckUnreachable . FILTER NOT EXISTS { ?check gmeow:resolvedDocument ?doc } }" ;
+    gmeow:cqRationale "An unreachable result records a direction of the check that did not complete, so it cannot be read as evidence for or against the binding."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeUnreachableResolverHasNoDocument ;
+    gmeow:cqExpectRow test:rowUnreachableResolverHasNoDocument0 .
+test:shapeUnreachableResolverHasNoDocument a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "check" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowUnreachableResolverHasNoDocument0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "check" ; gmeow:cellValueIri <https://example.org/atproto-identity/checkB3> ] .
+
+# --- AT Protocol records, replies, quotes and moderation labels, answered from the
+#     account repository in examples/at-records.trig. Its named graph is read as an
+#     external corpus in the asserted lane.
+
+# A quote keeps the CID it referenced. The slot may hold a later version; the
+# answer for the quote is the referenced CID, not the slot's CID.
+tests:cqQuoteReferencedCid a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "queries/competency/at-quote-referenced-cid.rq" ;
+    gmeow:cqDataFile "examples/at-records.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-records> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A strong reference names particular content by URI and CID. The quote answers with the CID it referenced and the CID the slot holds now, read separately, so an edit does not move the quote to the newer version."@x-gmeow-english ;
+    gmeow:cqResultShape tests:cqQuoteReferencedCidShape ;
+    gmeow:cqExpectRow tests:rowQuoteReferencedCid .
+
+tests:cqQuoteReferencedCidShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "quote" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "referencedCid" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "slotCid" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+tests:rowQuoteReferencedCid a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "quote" ; gmeow:cellValueIri ex:quotePost ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "referencedCid" ; gmeow:cellValueLiteral "bafy-cid-old" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "slotCid" ; gmeow:cellValueLiteral "bafy-cid-new" ] .
+
+# Labels in force at a fixed instant: an expired label and a retracted label
+# are not in force, and each labeler's remaining label is answered separately.
+tests:cqLabelsInForce a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "queries/competency/at-labels-in-force.rq" ;
+    gmeow:cqDataFile "examples/at-records.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-records> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A label is in force while its expiry is later than the instant asked about and no retraction names it. Retraction is a separate claim, so the label itself is not deleted."@x-gmeow-english ;
+    gmeow:cqResultShape tests:cqLabelsInForceShape ;
+    gmeow:cqExpectRow tests:rowLabelsInForceQuote .
+
+tests:cqLabelsInForceShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "record" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "labeler" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "value" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+tests:rowLabelsInForceQuote a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "record" ; gmeow:cellValueIri ex:quotePost ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "labeler" ; gmeow:cellValueIri ex:labelerB ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "value" ; gmeow:cellValueLiteral "graphic-media" ] .
+
+test:cqReassignedHandleHolderHasNoGrant a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?holder WHERE { ?h rdf:reifies <<( ?holder gmeow:accountName \"alice.example.test\" )>> ; gmeow:validFrom ?from . OPTIONAL { ?h gmeow:validUntil ?until } FILTER ( ?from <= \"2026-07-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-07-01T00:00:00Z\"^^xsd:dateTime ) ) FILTER NOT EXISTS { ?grant gmeow:ruleAssignee ?holder } }" ;
+    gmeow:cqRationale "The account that holds the handle after the transfer is granted nothing by that fact. The grant made to the earlier holder stays with the earlier account."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeReassignedHandleHolderHasNoGrant ;
+    gmeow:cqExpectRow test:rowReassignedHandleHolderHasNoGrant0 .
+test:shapeReassignedHandleHolderHasNoGrant a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "holder" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowReassignedHandleHolderHasNoGrant0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "holder" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctB> ] .
+
+test:cqReassignedHandleHolderHasNoWebId a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?holder WHERE { ?h rdf:reifies <<( ?holder gmeow:accountName \"alice.example.test\" )>> ; gmeow:validFrom ?from . OPTIONAL { ?h gmeow:validUntil ?until } FILTER ( ?from <= \"2026-07-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-07-01T00:00:00Z\"^^xsd:dateTime ) ) FILTER NOT EXISTS { ?holder gmeow:hasIdentifier ?id . ?id gmeow:identifierScheme \"WebID\" } }" ;
+    gmeow:cqRationale "The account that holds the handle after the transfer carries no WebID. The WebID bound to the earlier holder stays with the earlier account, and equal handles never join the two."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeReassignedHandleHolderHasNoWebId ;
+    gmeow:cqExpectRow test:rowReassignedHandleHolderHasNoWebId0 .
+test:shapeReassignedHandleHolderHasNoWebId a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "holder" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowReassignedHandleHolderHasNoWebId0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "holder" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctB> ] .
+
+test:cqSignedBytesWithoutAuthorship a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?signed WHERE { ?signed gmeow:hasSignature ?sig ; gmeow:dateCreated ?made . ?sig gmeow:signingKey ?key . ?binding rdf:reifies <<( ?account gmeow:boundToKey ?key )>> ; gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from <= ?made && ( !BOUND(?until) || ?made < ?until ) ) FILTER NOT EXISTS { ?signed gmeow:hasAuthor ?author } }" ;
+    gmeow:cqRationale "A verified signature ties signed bytes to an account, not to an author. The records that carry no authorship claim have no author row, and the one record with an authorship claim keeps it as its own statement."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeSignedBytesWithoutAuthorship ;
+    gmeow:cqExpectRow test:rowSignedBytesWithoutAuthorship0 , test:rowSignedBytesWithoutAuthorship1 , test:rowSignedBytesWithoutAuthorship2 .
+test:shapeSignedBytesWithoutAuthorship a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "signed" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowSignedBytesWithoutAuthorship0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/postOld> ] .
+test:rowSignedBytesWithoutAuthorship1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/repoOldState> ] .
+test:rowSignedBytesWithoutAuthorship2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/repoNewState> ] .
+
+# A deleted post is suppressed from the current answer and never removed: the
+# current answer returns only the live post, and the deleted post stays on record.
+tests:cqDeletedPostSuppressedFromCurrentAnswer a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?post WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/repo> {
+    ?post a gmeow:FeedPosting .
+    FILTER NOT EXISTS { ?post gmeow:displayable false }
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-deletion.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-deletion> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A deletion suppresses the post from the current answer with gmeow:displayable false. The suppressed post is not removed from the record, so only the live post is current."@x-gmeow-english ;
+    gmeow:cqResultShape tests:cqDeletedPostCurrentShape ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow tests:rowDeletedPostLive .
+
+tests:cqDeletedPostCurrentShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "post" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+tests:rowDeletedPostLive a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "post" ; gmeow:cellValueIri delx:livePost ] .
+
+# The historical answer keeps the deleted post: the record still holds it, with its
+# text, and the deletion is a separate record that names it.
+tests:cqDeletedPostRemainsOnRecord a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/>
+SELECT ?post ?deletion WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/repo> {
+    ?post a gmeow:FeedPosting .
+    ?deletion ex:deletes ?post .
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-deletion.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-deletion> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The deleted post stays on record and the deletion names it as a separate claim. The historical answer still finds the post, though the current answer does not return it."@x-gmeow-english ;
+    gmeow:cqResultShape tests:cqDeletedPostHistoricalShape ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow tests:rowDeletedPostHistorical .
+
+tests:cqDeletedPostHistoricalShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "post" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "deletion" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+tests:rowDeletedPostHistorical a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "post" ; gmeow:cellValueIri delx:deletedPost ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "deletion" ; gmeow:cellValueIri delx:deletion ] .
+
+# A strong reference that names a record in the repository resolves to it. A quote
+# whose strong reference names no record in the repository is not dropped: it answers
+# as unresolved, so an absent target is never mistaken for a resolved one.
+tests:cqStrongRefResolves a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/>
+SELECT ?quote WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/repo> {
+    ?quote ex:strongRef ?ref .
+    ?ref ex:atUri ?uri .
+    ?target a gmeow:FeedPosting ; ex:atUri ?uri .
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-unresolved.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-unresolved> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A quote whose strong reference names a record in the repository resolves to that record. The quote naming no record is excluded from the resolved answer."@x-gmeow-english ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape tests:cqStrongRefResolvesShape ;
+    gmeow:cqExpectRow tests:rowResolvedQuote .
+
+tests:cqStrongRefResolvesShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+        [ logic:columnVariable "quote" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+tests:rowResolvedQuote a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "quote" ; gmeow:cellValueIri unres:resolvedQuote ] .
+
+tests:cqStrongRefUnresolved a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/>
+SELECT ?quote WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/repo> {
+    ?quote ex:strongRef ?ref .
+    ?ref ex:atUri ?uri .
+    FILTER NOT EXISTS { ?target a gmeow:FeedPosting ; ex:atUri ?uri . }
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-unresolved.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-unresolved> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A strong reference that names no record in the repository is reported as unresolved, with the quote that holds it, so the absence is visible rather than silently dropped."@x-gmeow-english ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape tests:cqStrongRefUnresolvedShape ;
+    gmeow:cqExpectRow tests:rowDanglingQuote .
+
+tests:cqStrongRefUnresolvedShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+        [ logic:columnVariable "quote" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+tests:rowDanglingQuote a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "quote" ; gmeow:cellValueIri unres:danglingQuote ] .
+
+# Non-acknowledgement: the reader-visible graph names the visible post and carries no
+# trace of the withheld label or the decision; the decision is held on the policy side.
+prt:cqReaderViewHasOnlyVisiblePost a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?post WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/readerView> {
+    ?post a gmeow:FeedPosting .
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-protected.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-protected> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The reader view answers with exactly the post the reader may see."@x-gmeow-english ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape tests:cqReaderViewShape ;
+    gmeow:cqExpectRow tests:rowVisiblePost .
+
+tests:cqReaderViewShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+        [ logic:columnVariable "post" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+tests:rowVisiblePost a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "post" ; gmeow:cellValueIri prt:visiblePost ] .
+
+prt:cqNonAcknowledgementAbsentFromReaderView a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?decision WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/readerView> {
+    ?decision gmeow:observationResult gmeow:disclosureNonAcknowledgement .
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-protected.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-protected> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The reader-visible graph holds no decision that acknowledges an omission, so the non-acknowledgement is not visible to the reader."@x-gmeow-english ;
+    gmeow:cqExpectRowCount 0 ;
+    gmeow:cqResultShape tests:cqNonAckAbsentShape .
+
+tests:cqNonAckAbsentShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsCount ;
+    logic:shapeRowCount 0 ;
+    logic:declaresColumn
+        [ logic:columnVariable "decision" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+prt:cqNonAcknowledgementHeldOnPolicySide a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?decision WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/policy> {
+    ?decision gmeow:observationResult gmeow:disclosureNonAcknowledgement .
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-protected.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-protected> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The withholding decision is recorded on the policy side, where its protected label stays."@x-gmeow-english ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape tests:cqNonAckPolicyShape ;
+    gmeow:cqExpectRow tests:rowNonAckPolicy .
+
+tests:cqNonAckPolicyShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+        [ logic:columnVariable "decision" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+tests:rowNonAckPolicy a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "decision" ; gmeow:cellValueIri prt:withholdDecision ] .
+
+# No trace of the withheld label or the decision reaches the reader view: no triple in
+# that graph names either resource as subject or as object.
+prt:cqReaderViewHasNoProtectedTrace a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/>
+SELECT ?s ?p ?o WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/readerView> {
+    ?s ?p ?o .
+    FILTER (?s IN (ex:protectedLabel, ex:withholdDecision) || ?o IN (ex:protectedLabel, ex:withholdDecision))
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-protected.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-protected> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The reader-visible graph carries no triple that names the withheld label or the decision as subject or object, so a copied label or policy triple fails this question."@x-gmeow-english ;
+    gmeow:cqExpectRowCount 0 ;
+    gmeow:cqResultShape tests:cqReaderTraceShape .
+
+tests:cqReaderTraceShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsCount ;
+    logic:shapeRowCount 0 ;
+    logic:declaresColumn
+        [ logic:columnVariable "s" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "p" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "o" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .

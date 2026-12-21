@@ -12,6 +12,7 @@
 //! `not-decided` with each drop named. Nothing here spawns a process, opens a
 //! socket or reads a clock, so two runs over the same inputs print the same bytes.
 
+mod canon;
 mod files;
 use files::{FilePlan, OpenedInput, Sink};
 
@@ -352,8 +353,8 @@ struct ProveReport<'inventory> {
 }
 
 impl<'inventory> ProveReport<'inventory> {
-    fn blank(decision: DecisionClass, diagnostic: Diag) -> Self {
-        let inputs = recorded_inputs(&diagnostic);
+    fn blank(decision: DecisionClass, diagnostic: &Diag) -> Self {
+        let inputs = recorded_inputs(diagnostic);
         Self {
             common: ReasoningReportCore::refused(
                 ReasoningOperation::AxiomConsistency,
@@ -367,7 +368,7 @@ impl<'inventory> ProveReport<'inventory> {
                 inputs,
                 ProgramIdentity::selected(PROVE_PROFILE, &["source-admission-pending"]),
                 EngineIdentity::gmeow_native(),
-                ReportDiagnostic::from_diag(&diagnostic),
+                ReportDiagnostic::from_diag(diagnostic),
             ),
             semantics: PROVE_SEMANTICS,
             refutations: Vec::new(),
@@ -383,7 +384,7 @@ impl<'inventory> ProveReport<'inventory> {
     /// what was established before the failure, marked incomplete, so the drops
     /// already named are not lost with the verdict.
     fn engine_failure(
-        failure: EngineFailure,
+        failure: Box<EngineFailure>,
         inputs: &[InputIdentity],
         admission: Option<SourceAdmission>,
         native_admission: NativeSourceAdmission<'inventory>,
@@ -395,11 +396,11 @@ impl<'inventory> ProveReport<'inventory> {
             diagnostic,
             claims_read,
             native,
-        } = failure;
+        } = *failure;
         let completed = native.map(|native| (native, OwlDlLeg::failed(&diagnostic)));
         let mut report = Self::blank(
             DecisionClass::ExecutionFailure,
-            with_inputs(diagnostic, inputs),
+            &with_inputs(diagnostic, inputs),
         );
         report.common.program = ProgramIdentity {
             profile: PROVE_PROFILE.to_owned(),
@@ -428,7 +429,7 @@ impl<'inventory> ProveReport<'inventory> {
         report
     }
 
-    fn execution_failure(&mut self, diagnostic: Diag) {
+    fn execution_failure(&mut self, diagnostic: &Diag) {
         self.common.verdict = DecisionClass::ExecutionFailure.as_str().to_owned();
         self.common.decision = DecisionClass::ExecutionFailure;
         self.common.evaluation_status = "failed".to_owned();
@@ -438,7 +439,7 @@ impl<'inventory> ProveReport<'inventory> {
         self.common.gate_admission = GateAdmission::Refused;
         self.common
             .diagnostics
-            .push(ReportDiagnostic::from_diag(&diagnostic));
+            .push(ReportDiagnostic::from_diag(diagnostic));
     }
 }
 
@@ -608,9 +609,11 @@ enum LoadFailure {
 impl LoadFailure {
     fn into_report(self) -> ProveReport<'static> {
         match self {
-            Self::Malformed(diagnostic) => ProveReport::blank(DecisionClass::Malformed, diagnostic),
+            Self::Malformed(diagnostic) => {
+                ProveReport::blank(DecisionClass::Malformed, &diagnostic)
+            }
             Self::Execution(diagnostic) => {
-                ProveReport::blank(DecisionClass::ExecutionFailure, diagnostic)
+                ProveReport::blank(DecisionClass::ExecutionFailure, &diagnostic)
             }
         }
     }
@@ -663,7 +666,7 @@ fn refuse_composed_outputs(
     let selection = admission.resolved_selection();
     let mut report = ProveReport::blank(
         DecisionClass::ExecutionFailure,
-        with_inputs(
+        &with_inputs(
             failure(
                 "COMPOSED_REQUIRED_OUTPUT_UNSUPPORTED",
                 "the resolved composed theory has no selected FOF export or proof-file contract",
@@ -696,16 +699,16 @@ fn refuse_composed_outputs(
             }],
         });
         if let Err(diagnostic) = remove_stale_required_output(files, Sink::Fof, path) {
-            report.execution_failure(diagnostic);
+            report.execution_failure(&diagnostic);
         }
     }
     if let Some(path) = request.proof_out {
-        report.execution_failure(failure(
+        report.execution_failure(&failure(
             "COMPOSED_PROOF_OUTPUT_UNSUPPORTED",
             "composed theory proof files require a composition-bound proof contract",
         ));
         if let Err(diagnostic) = remove_stale_required_output(files, Sink::Proof, path) {
-            report.execution_failure(diagnostic);
+            report.execution_failure(&diagnostic);
         }
     }
     report.native_admission = Some(admission);
@@ -727,6 +730,27 @@ pub(crate) fn prove(reporter: &dyn Reporter, request: &ProveRequest<'_>) -> i32 
             return publish_failure(reporter, failure.into_report(), &safe, &FilePlan::default());
         }
     };
+    if let [path] = request.inputs
+        && path
+            .extension()
+            .is_some_and(|extension| extension.eq_ignore_ascii_case("json"))
+    {
+        let [input] = files.sources.as_slice() else {
+            return publish_failure(
+                reporter,
+                ProveReport::blank(
+                    DecisionClass::Malformed,
+                    &failure(
+                        "CANON_PROOF_INPUTS",
+                        "supply one JSON proof request for the embedded canon",
+                    ),
+                ),
+                request,
+                &files,
+            );
+        };
+        return canon::prove(reporter, request, &files, input);
+    }
     if let Some(proof) = request.check_proof {
         return check_proof(reporter, request, proof, &files);
     }
@@ -748,7 +772,7 @@ fn prove_admitted(reporter: &dyn Reporter, request: &ProveRequest<'_>, files: &F
                 reporter,
                 ProveReport::blank(
                     DecisionClass::Malformed,
-                    with_inputs(diagnostic, &loaded.identities),
+                    &with_inputs(diagnostic, &loaded.identities),
                 ),
                 request,
                 files,
@@ -763,7 +787,7 @@ fn prove_admitted(reporter: &dyn Reporter, request: &ProveRequest<'_>, files: &F
                 reporter,
                 ProveReport::blank(
                     DecisionClass::ExecutionFailure,
-                    with_inputs(diagnostic, &loaded.identities),
+                    &with_inputs(diagnostic, &loaded.identities),
                 ),
                 request,
                 files,
@@ -788,7 +812,7 @@ fn prove_admitted(reporter: &dyn Reporter, request: &ProveRequest<'_>, files: &F
             .join("; ");
         let mut report = ProveReport::blank(
             DecisionClass::Malformed,
-            with_inputs(
+            &with_inputs(
                 failure("SOURCE_ADMISSION_MALFORMED", detail),
                 &loaded.identities,
             ),
@@ -808,7 +832,7 @@ fn prove_admitted(reporter: &dyn Reporter, request: &ProveRequest<'_>, files: &F
                 reporter,
                 ProveReport::blank(
                     DecisionClass::ExecutionFailure,
-                    with_inputs(diagnostic, &loaded.identities),
+                    &with_inputs(diagnostic, &loaded.identities),
                 ),
                 request,
                 files,
@@ -826,11 +850,11 @@ fn prove_admitted(reporter: &dyn Reporter, request: &ProveRequest<'_>, files: &F
     )
     .and_then(|native| match owl_dl_leg(&canonical, request.step_cap) {
         Ok(owl) => Ok((native, owl)),
-        Err(diagnostic) => Err(EngineFailure {
+        Err(diagnostic) => Err(Box::new(EngineFailure {
             diagnostic,
             claims_read: native.claims_read.clone(),
             native: Some(native),
-        }),
+        })),
     });
     let (native, (owl_dl, proof)) = match legs {
         Ok(legs) => legs,
@@ -981,13 +1005,13 @@ fn prove_admitted(reporter: &dyn Reporter, request: &ProveRequest<'_>, files: &F
                 report.export = Some(export);
                 if !written {
                     report.admission = admission;
-                    report.execution_failure(failure("SELECTED_EXPORT_BLOCKED", "--out selected a classical FOF output that its source admission cannot produce; inspect export.blockers and admission"));
+                    report.execution_failure(&failure("SELECTED_EXPORT_BLOCKED", "--out selected a classical FOF output that its source admission cannot produce; inspect export.blockers and admission"));
                     return publish_failure(reporter, report, request, files);
                 }
             }
             Err(diagnostic) => {
                 report.admission = admission;
-                report.execution_failure(diagnostic);
+                report.execution_failure(&diagnostic);
                 return publish_failure(reporter, report, request, files);
             }
         }
@@ -1003,12 +1027,12 @@ fn prove_admitted(reporter: &dyn Reporter, request: &ProveRequest<'_>, files: &F
                 )
             }),
             None => {
-                report.execution_failure(failure(
+                report.execution_failure(&failure(
                     "PROOF_NOT_RECORDED",
                     "--proof-out was selected but the OWL 2 DL leg recorded no proof for this selection",
                 ));
                 if let Err(error) = files.remove(Sink::Proof) {
-                    report.execution_failure(caused_failure(
+                    report.execution_failure(&caused_failure(
                         "PROOF_STALE_REMOVE_FAILED",
                         error,
                         format!("remove stale proof {}", path.display()),
@@ -1018,7 +1042,7 @@ fn prove_admitted(reporter: &dyn Reporter, request: &ProveRequest<'_>, files: &F
             }
         };
         if let Err(diagnostic) = written {
-            report.execution_failure(diagnostic);
+            report.execution_failure(&diagnostic);
             return publish_failure(reporter, report, request, files);
         }
     }
@@ -1114,7 +1138,7 @@ fn native_leg(
     admission: &mut NativeSourceAdmission<'_>,
     max_steps: Option<u64>,
     drops: &mut BTreeSet<DropRecord>,
-) -> Result<NativeLeg, EngineFailure> {
+) -> Result<NativeLeg, Box<EngineFailure>> {
     let theory = inventory.theory();
     // Every scoped claim of the compiled theory is read into the selected world or
     // named here before the engine starts; the engine then ignores axiom scopes.
@@ -1196,7 +1220,7 @@ fn native_leg(
         Ok(outcome) => outcome,
         Err(error) => {
             if let Some(budget) = diag_canonicalization_limit(&error) {
-                return Err(EngineFailure {
+                return Err(Box::new(EngineFailure {
                     native: None,
                     diagnostic: canonicalization_limit_failure(
                         &budget,
@@ -1205,7 +1229,7 @@ fn native_leg(
                         &[],
                     ),
                     claims_read,
-                });
+                }));
             }
             let authored = match selected
                 .as_ref()
@@ -1214,11 +1238,11 @@ fn native_leg(
             {
                 Ok(names) => names.unwrap_or_default(),
                 Err(diagnostic) => {
-                    return Err(EngineFailure {
+                    return Err(Box::new(EngineFailure {
                         native: None,
                         diagnostic,
                         claims_read,
-                    });
+                    }));
                 }
             };
             if let Some(refusal) = error.downcast_ref::<gmeow_logic::error::NativeRefusal>() {
@@ -1257,7 +1281,7 @@ fn native_leg(
                 insert_lowering_residue(drops, selected.as_ref());
                 return Ok(NativeLeg::refused(claims_read));
             }
-            return Err(EngineFailure {
+            return Err(Box::new(EngineFailure {
                 native: None,
                 diagnostic: caused_diagnostic(
                     "NATIVE_EXECUTION_FAILED",
@@ -1266,16 +1290,16 @@ fn native_leg(
                     serde_json::Value::Null,
                 ),
                 claims_read,
-            });
+            }));
         }
     };
-    let source_complete = admission
-        .complete_for(&result)
-        .map_err(|diagnostic| EngineFailure {
+    let source_complete = admission.complete_for(&result).map_err(|diagnostic| {
+        Box::new(EngineFailure {
             native: None,
             diagnostic,
             claims_read: claims_read.clone(),
-        })?;
+        })
+    })?;
     let mut refutations: Vec<Refutation> = result
         .inferred()
         .iter()
@@ -2223,7 +2247,7 @@ fn publish_report(
                 format!("write evidence report {}", path.display()),
             );
             let detail = diagnostic.message().to_owned();
-            report.execution_failure(diagnostic);
+            report.execution_failure(&diagnostic);
             emit_error(reporter, "gmeow-cli.prove.evidence-write-failed", detail);
         }
     }

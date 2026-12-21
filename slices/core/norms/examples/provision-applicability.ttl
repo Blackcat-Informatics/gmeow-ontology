@@ -238,3 +238,15 @@ ex:withdrawalSec7 a gmeow:InterpretationWithdrawal ;
     gmeow:wasAssociatedWith ex:assessor ;
     gmeow:withdrawalSource ex:citeWithdrawalSec7 ;
     gmeow:eventTime "2011-06-01"^^xsd:date .
+
+# --- Rule map status of the versions ---------------------------------------------------------
+# An external rule map declares a status for each version. The map reports section 7 as expired
+# although no legal effect event ended that version: the status alone does not establish a change.
+# It reports the earlier section 5 version as replaced, and the amendment that ended that version
+# is the change, recorded separately through versionEndedBy.
+ex:statusSec7 a gmeow:RulemapStatusRecord ;
+    gmeow:statusOfVersion ex:sec7v1 ;
+    gmeow:rulemapStatus "expired" .
+ex:statusSec5Prior a gmeow:RulemapStatusRecord ;
+    gmeow:statusOfVersion ex:sec5v1 ;
+    gmeow:rulemapStatus "replaced" .

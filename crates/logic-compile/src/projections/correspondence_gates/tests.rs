@@ -120,7 +120,15 @@ fn derived(correspondences: Vec<Correspondence>) -> CorrespondenceProgram {
 fn verdicts_all(prog: &CorrespondenceProgram, v: DischargeVerdict) -> CorrespondenceVerdicts {
     prog.correspondences
         .iter()
-        .map(|c| (c.iri.clone(), ExecutedCorrespondenceLaws::section_only(v)))
+        .map(|c| {
+            (
+                c.iri.clone(),
+                ExecutedCorrespondenceLaws {
+                    put_get: ExecutedLaw::bounded(v),
+                    ..ExecutedCorrespondenceLaws::section_only(v)
+                },
+            )
+        })
         .collect()
 }
 
@@ -205,6 +213,16 @@ fn iso_with_derived_put_passes_round_trip_and_law() {
         Vec::new(),
     );
     let prog = derived(vec![c]);
+    let only_section = BTreeMap::from([(
+        prog.correspondences[0].iri.clone(),
+        ExecutedCorrespondenceLaws::section_only(DischargeVerdict::ObligationDischarged),
+    )]);
+    assert!(
+        evaluate_gates(&prog, &[], &only_section).per_correspondence[0]
+            .round_trip
+            .is_red(),
+        "recovering the forward image alone cannot support an isomorphism"
+    );
     let report = evaluate_gates(
         &prog,
         &[],

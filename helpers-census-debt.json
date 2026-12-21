@@ -3,28 +3,28 @@
   {
    "kind": "body",
    "members": [
-    "docs_print::doc_render::atx_heading",
+    "docs_print_source::doc_render::atx_heading",
     "gmeow_docs_model::source_map::atx_heading"
    ]
   },
   {
    "kind": "body",
    "members": [
-    "docs_print::doc_render::fence_marker",
+    "docs_print_source::doc_render::fence_marker",
     "gmeow_docs_model::source_map::fence_open"
    ]
   },
   {
    "kind": "body",
    "members": [
-    "docs_print::doc_render::find_backtick_run",
+    "docs_print_source::doc_render::find_backtick_run",
     "gmeow_docs::render::find_backtick_run"
    ]
   },
   {
    "kind": "body",
    "members": [
-    "docs_print::doc_render::sanitize",
+    "docs_print_source::doc_render::sanitize",
     "gmeow_docs::render::slugify",
     "gmeow_docs_model::rdf::iri_slug",
     "gmeow_docs_model::slug::slugify",
@@ -35,7 +35,7 @@
   {
    "kind": "body",
    "members": [
-    "docs_print::render::category_label",
+    "docs_print_source::render::category_label",
     "gmeow_docs::render::category_dir",
     "gmeow_docs::render::category_plural",
     "gmeow_docs::render::category_singular",
@@ -47,7 +47,7 @@
   {
    "kind": "body",
    "members": [
-    "docs_print::render::stage_local_name",
+    "docs_print_source::render::stage_local_name",
     "gmeow_bundle_view::export::slice_local_name",
     "gmeow_docs::render::local_name",
     "gmeow_docs_model::coverage::local_name",
@@ -146,14 +146,6 @@
   {
    "kind": "body",
    "members": [
-    "gmeow_cli::commands::error_diag",
-    "gmeow_dev_cli::dev_common::error_diag",
-    "perf_gate_merge::error_diag"
-   ]
-  },
-  {
-   "kind": "body",
-   "members": [
     "gmeow_cli::commands::reasoning_report::EvidenceGrade::as_str",
     "gmeow_cli::commands::reasoning_report::GateAdmission::as_str"
    ]
@@ -234,13 +226,6 @@
   {
    "kind": "body",
    "members": [
-    "gmeow_dev_cli::dev_project::namespace_for",
-    "gmeow_lang_bridge::conllu::ud_deprel"
-   ]
-  },
-  {
-   "kind": "body",
-   "members": [
     "gmeow_dev_cli::dev_shapes::already_functional",
     "gmeow_dev_cli::dev_shapes::object_property_iris"
    ]
@@ -257,13 +242,6 @@
    "members": [
     "gmeow_dev_cli::dev_shapes::value_desc",
     "gmeow_validate::shape_oracle::shape_value_term"
-   ]
-  },
-  {
-   "kind": "body",
-   "members": [
-    "gmeow_dev_cli::dev_slice_quality::scan_rs",
-    "gmeow_slice_quality::test_crate::gates::scan_rs"
    ]
   },
   {
@@ -548,27 +526,6 @@
     "gmeow_lang_bridge::nif::NifBridge::emit",
     "gmeow_lang_bridge::semaf::SemafBridge::emit",
     "gmeow_lang_bridge::tei::TeiBridge::emit"
-   ]
-  },
-  {
-   "kind": "body",
-   "members": [
-    "gmeow_lang_bridge::ontolex::literal_of",
-    "gmeow_lang_bridge::rdf_scan::literal_of"
-   ]
-  },
-  {
-   "kind": "body",
-   "members": [
-    "gmeow_lang_bridge::ontolex::objects",
-    "gmeow_lang_bridge::rdf_scan::objects"
-   ]
-  },
-  {
-   "kind": "body",
-   "members": [
-    "gmeow_lang_bridge::ontolex::term_label",
-    "gmeow_lang_bridge::rdf_scan::term_label"
    ]
   },
   {
@@ -1134,13 +1091,6 @@
   {
    "kind": "body",
    "members": [
-    "gmeow_pipeline::stages::constraint_catalog::load_authored_no_imports",
-    "gmeow_pipeline::stages::term_manifest::load_authored_no_imports"
-   ]
-  },
-  {
-   "kind": "body",
-   "members": [
     "gmeow_pipeline::stages::constraint_shapes::ConstraintShapesStage::input_files",
     "gmeow_pipeline::stages::frame_shapes::FrameShapesStage::input_files"
    ]
@@ -1604,37 +1554,6 @@
   {
    "kind": "shim",
    "members": [
-    "gmeow_action_cache::bytes_digest",
-    "gmeow_build_inputs::digest",
-    "gmeow_pipeline::fixture::sha256"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
-    "gmeow_affect_ingest::local_name",
-    "gmeow_dev_cli::dev_shapes::local_name",
-    "gmeow_dev_cli::dev_slice_quality::axis_local_name",
-    "gmeow_logic_compile::projections::emotionml::local_name",
-    "gmeow_logic_compile::projections::shapes::local_name",
-    "gmeow_pipeline::stages::constraint_catalog::local_name",
-    "gmeow_pipeline::stages::governance_floors::local",
-    "gmeow_pipeline::stages::projection_ceilings::local",
-    "gmeow_slice_quality::gate::local_name",
-    "gmeow_slice_quality::test_crate::migrated_ceilings::local_name",
-    "gmeow_slice_quality::test_crate::migrated_floors::local_name"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
-    "gmeow_build_inputs::build_script::hex_digest",
-    "gmeow_dev_cli::dev_sync::is_sha256"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
     "gmeow_cli::commands::short",
     "gmeow_logic::obligations::logic_local",
     "gmeow_pipeline::stages::result_shape_composition::logic_local",
@@ -1812,18 +1731,6 @@
   {
    "kind": "shim",
    "members": [
-    "gmeow_docs_catalog::identity::triple_lit",
-    "gmeow_pipeline::stages::docs_format_rendering::triple_lit",
-    "gmeow_pipeline::stages::lang_docs_rendering::triple_lit",
-    "gmeow_pipeline::stages::lang_form::triple_lit",
-    "gmeow_pipeline::stages::lang_glossary::triple_lit",
-    "gmeow_pipeline::stages::lang_projection::triple_lit",
-    "gmeow_pipeline::stages::lang_translation::triple_lit"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
     "gmeow_docs_catalog::identity::triple_typed",
     "gmeow_pipeline::stages::docs_format_rendering::triple_typed",
     "gmeow_pipeline::stages::lang_docs_rendering::triple_typed",
@@ -1859,7 +1766,6 @@
     "gmeow_logic::dense::DenseInterner::new",
     "gmeow_logic::facts::PredInterner::new",
     "gmeow_logic::facts::TypedFactSet::new",
-    "gmeow_logic::physical::arena::RowArena::new",
     "gmeow_logic::physical::bitset::DenseBitset::new",
     "gmeow_logic::physical::store::witness::SkolemRegistry::new",
     "gmeow_logic::physical::unify::Subst::new",
@@ -1954,48 +1860,6 @@
   {
    "kind": "shim",
    "members": [
-    "gmeow_lang_bridge::grammar::AbnfBridge::emit",
-    "gmeow_lang_bridge::grammar::EbnfBridge::emit",
-    "gmeow_lang_bridge::plain_text::PlainTextBridge::emit"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
-    "gmeow_lang_bridge::ontolex::iri_id",
-    "gmeow_lang_bridge::rdf_scan::iri_id",
-    "gmeow_pipeline::medium::registry::iri_id",
-    "gmeow_pipeline::scoreboards::iri_id",
-    "gmeow_pipeline::stages::matrix::id",
-    "gmeow_slice_quality::graph::id",
-    "gmeow_validate::constitution::iri_id",
-    "gmeow_validate::gufo::iri_id",
-    "gmeow_validate::repo_static::iri_id_static",
-    "gmeow_validate::self_desc::iri_id",
-    "gmeow_validate::statement::ds_iri_id",
-    "gmeow_validate::test_crate::compliance::term_id"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
-    "gmeow_lang_bridge::ontolex::iri_of",
-    "gmeow_lang_bridge::rdf_scan::iri_of"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
-    "gmeow_lang_bridge::ontolex::local_name",
-    "gmeow_lang_bridge::rdf_scan::local_name",
-    "gmeow_pipeline::scoreboards::local_name",
-    "gmeow_pipeline::stages::schema_ident::local_name",
-    "gmeow_slice_brief::ns::local_name"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
     "gmeow_logic::bench_crate::purremb_retrieval::provider_for",
     "gmeow_logic::test_crate::purremb_perf::provider_for"
    ]
@@ -2038,7 +1902,6 @@
    "kind": "shim",
    "members": [
     "gmeow_logic::derivation_graph::provenance_err",
-    "gmeow_logic::physical::proof::proof_err",
     "gmeow_logic::provenance::provenance_err"
    ]
   },
@@ -2054,13 +1917,6 @@
    "members": [
     "gmeow_logic::entrenchment::named_iri",
     "gmeow_logic::entrenchment::term_iri"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
-    "gmeow_logic::explain::strip_iri_n3",
-    "gmeow_logic::foundation::strip_angle_opt"
    ]
   },
   {
@@ -2107,7 +1963,6 @@
    "members": [
     "gmeow_logic::modal::modal_err",
     "gmeow_logic::reason::artifacts::reason_err",
-    "gmeow_logic::reason::el::reason_err",
     "gmeow_logic::reason::enactment::enactment_gate_err",
     "gmeow_logic::reason::enactment::refine::refine_err",
     "gmeow_logic::reason::math_gate::math_gate_err",
@@ -2429,13 +2284,6 @@
   {
    "kind": "shim",
    "members": [
-    "gmeow_pipeline::stages::constraint_catalog::ConstraintCatalogStage::new",
-    "gmeow_pipeline::stages::term_manifest::TermManifestStage::new"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
     "gmeow_pipeline::stages::frame_shapes::local_name",
     "gmeow_slicetest::dsl::local_name"
    ]
@@ -2482,13 +2330,6 @@
     "gmeow_pipeline::stages::research_objects::ro_err",
     "gmeow_pipeline::stages::shape_union_fresh::parse_err",
     "gmeow_pipeline::stages::skos_surface::parse_err"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
-    "gmeow_pipeline::stages::schemas::SchemasStage::new",
-    "gmeow_pipeline::stages::slice_brief::SliceBriefStage::new"
    ]
   },
   {
@@ -2588,13 +2429,6 @@
   {
    "kind": "shim",
    "members": [
-    "gmeow_validate::shape_grounding::grounding_err",
-    "gmeow_validate::shape_oracle::parse_err"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
     "gmeow_validate::test_crate::conformance_suite::conformance_aboutness::aboutness",
     "gmeow_validate::test_crate::conformance_suite::conformance_affect::conforms",
     "gmeow_validate::test_crate::conformance_suite::conformance_affect::hard_fails",
@@ -2658,12 +2492,11 @@
   "cli-shared-stdin": 1,
   "counting-allocator": 2,
   "escape-decode": 8,
-  "fixed-hasher-everywhere": 680,
+  "fixed-hasher-everywhere": 673,
   "fnv1a64": 5,
-  "frame-le": 52,
+  "frame-le": 51,
   "grammar-ws": 13,
   "hash-domain": 45,
-  "hex": 1,
   "json-pointer": 2,
   "literal-and-iri-escape": 13,
   "media-type-by-extension": 3,

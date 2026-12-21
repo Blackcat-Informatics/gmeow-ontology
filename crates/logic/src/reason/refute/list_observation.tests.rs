@@ -85,12 +85,12 @@ fn native_list_observation_wire_retains_all_source_issues_and_quoted_identity() 
 fn native_list_observation_refusal_retains_the_complete_causal_closure() {
     let mut ledger = gmeow_errors::DiagLedger::new();
     let premise = ledger.attach(
-        gmeow_errors::Diag::from(std::io::Error::other("authored catalog refusal"))
+        &gmeow_errors::Diag::from(std::io::Error::other("authored catalog refusal"))
             .with_focus("urn:list:catalog"),
         gmeow_errors::StageId::new("list-input"),
     );
     let refusal = ledger.record(
-        gmeow_errors::Diag::from(std::io::Error::other("authored list refusal"))
+        &gmeow_errors::Diag::from(std::io::Error::other("authored list refusal"))
             .with_focus("urn:list:projection")
             .with_antecedents([premise]),
         gmeow_errors::StageId::new("list-observation"),

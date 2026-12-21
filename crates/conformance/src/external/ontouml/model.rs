@@ -71,7 +71,7 @@ impl std::error::Error for OntoumlError {}
 impl From<gmeow_errors::Diag> for OntoumlError {
     fn from(error: gmeow_errors::Diag) -> Self {
         Self::Failure(gmeow_errors::DiagLedger::new().record(
-            error,
+            &error,
             gmeow_errors::StageId::new("ontouml-native-execution"),
         ))
     }

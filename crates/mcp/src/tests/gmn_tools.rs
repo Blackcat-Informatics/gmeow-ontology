@@ -258,7 +258,7 @@ fn gmn1_primer_resource_is_advertised_and_readable() {
     // The same primer section rides the shared `llms_full` surface.
     let full = consumer
         .view
-        .llms_full_text(vec!["en".to_string()])
+        .llms_full_text(&["en".to_string()])
         .expect("llms_full builds with the primer");
     assert!(
         full.contains(&format!("## {}", gmn1_primer_heading())),

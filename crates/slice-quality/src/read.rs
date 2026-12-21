@@ -195,8 +195,8 @@ fn read_fingerprint(ds: &RdfDataset) -> gmeow_errors::Result<String> {
         })
     };
     let (Some(subject), Some(pred)) = (
-        graph::id(ds, SLICE_QUALITY_GRAPH),
-        graph::id(ds, VERSION_FINGERPRINT),
+        ds.term_id_by_iri(SLICE_QUALITY_GRAPH),
+        ds.term_id_by_iri(VERSION_FINGERPRINT),
     ) else {
         return Err(missing());
     };
@@ -213,8 +213,8 @@ fn read_record_fingerprint(ds: &RdfDataset) -> gmeow_errors::Result<RdfLiteral> 
         ))
     };
     let (Some(subject), Some(pred)) = (
-        graph::id(ds, SLICE_QUALITY_GRAPH),
-        graph::id(ds, QUALITY_RECORD_FINGERPRINT),
+        ds.term_id_by_iri(SLICE_QUALITY_GRAPH),
+        ds.term_id_by_iri(QUALITY_RECORD_FINGERPRINT),
     ) else {
         return Err(missing());
     };
@@ -268,17 +268,17 @@ fn read_assessments(
     standard: &MeasurementStandard,
 ) -> gmeow_errors::Result<BTreeMap<String, SliceAssessment>> {
     let assessment_class = format!("{GMEOW}QualityAssessment");
-    let assessed_entity = graph::id(ds, &format!("{GMEOW}assessedEntity"));
-    let assessment_axis = graph::id(ds, &format!("{GMEOW}assessmentAxis"));
-    let observation_result = graph::id(ds, &format!("{GMEOW}observationResult"));
-    let quantity_value = graph::id(ds, &format!("{MATH}quantityValue"));
+    let assessed_entity = ds.term_id_by_iri(&format!("{GMEOW}assessedEntity"));
+    let assessment_axis = ds.term_id_by_iri(&format!("{GMEOW}assessmentAxis"));
+    let observation_result = ds.term_id_by_iri(&format!("{GMEOW}observationResult"));
+    let quantity_value = ds.term_id_by_iri(&format!("{MATH}quantityValue"));
 
     // Per slice: the per-axis grades collected so far, and the roll-up tier IRI.
     let mut grades: BTreeMap<String, Vec<AxisGrade>> = BTreeMap::new();
     let mut rollups: BTreeMap<String, String> = BTreeMap::new();
 
     for subject_iri in graph::instances_of(ds, &assessment_class) {
-        let Some(subject) = graph::id(ds, &subject_iri) else {
+        let Some(subject) = ds.term_id_by_iri(&subject_iri) else {
             continue;
         };
         let slice = assessed_entity
@@ -320,7 +320,7 @@ fn read_assessments(
         let mut score: Option<f64> = None;
         let mut tier_iri: Option<String> = None;
         for result in &results {
-            let Some(result_id) = graph::id(ds, result) else {
+            let Some(result_id) = ds.term_id_by_iri(result) else {
                 continue;
             };
             match quantity_value.and_then(|p| graph::one_lit(ds, result_id, p)) {

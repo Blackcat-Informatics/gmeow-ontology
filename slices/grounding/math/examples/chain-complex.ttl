@@ -115,9 +115,8 @@ excc:edgeAB math:oppositeIncidenceProductRel excc:edgeAC .
 
 # Coboundary co-diamond at vertexA (upward, via math:cofaceRel = incidentTo reversed):
 # the same two intermediate edges are cofaces of vertexA and faces of the face, with
-# opposite products. Firing math:coboundarySquareZeroLaw DERIVES
-# math:coCancellingPairRel(edgeAB, edgeAC).
-excc:cochainComplex math:chainBoundaryRel excc:coboundaryOp .
+# opposite products. The law reads the cochain complex's math:cochainCoboundary
+# edge and derives math:coCancellingPairRel(edgeAB, edgeAC).
 excc:vertexA math:cofaceRel excc:edgeAB , excc:edgeAC .
 excc:edgeAB math:cofaceRel excc:faceABC .
 excc:edgeAC math:cofaceRel excc:faceABC .

@@ -262,3 +262,19 @@ msgstr "Composant universel d’étiquetage : folksonomie ouverte, sujet traité
 msgctxt "https://blackcatinformatics.ca/gmeow/taggingInterval|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Link the Tagging to its gmeow:TimeInterval. Record the supplied end on that interval. Record the tagger's explicit withdrawal as a separate activity using gmeow:retractsClaim."
 msgstr "Relier le Tagging à son gmeow:TimeInterval. Consigner la fin fournie sur cet intervalle. Consigner le retrait explicite de l’auteur dans une activité distincte avec gmeow:retractsClaim."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/tags|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tags"
+msgstr "étiquettes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/tags|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Tags Module"
+msgstr "Module GMEOW Étiquettes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/tags|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The tags slice of the GMEOW ontology (core tier): GMEOW Tags Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « tags » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Étiquettes. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/tags|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Tags Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Étiquettes — classes, propriétés et individus du super-vocabulaire GMEOW."

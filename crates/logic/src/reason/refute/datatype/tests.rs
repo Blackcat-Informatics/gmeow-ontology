@@ -764,9 +764,17 @@ fn a_restricting_class_that_can_still_be_asserted_keeps_the_property_waiting() {
     }
 
     // This is the class owner's actual possible head, unlike an arbitrary B
-    // membership. Its ordinary obstruction withholds a relevant writer.
+    // membership. Its ordinary obstruction withholds a relevant writer: the
+    // existential on the carrier of S is outside the class model, so the class
+    // family stays obstructed.
     let mut facts = obstructed_world(P, STRING, "x", STRING);
-    facts.extend([fact(NOTHING, PROPERTY, P), fact(NOTHING, ALL, INTEGER)]);
+    facts.extend([
+        fact(NOTHING, PROPERTY, P),
+        fact(NOTHING, ALL, INTEGER),
+        fact("urn:carrier", SUBCLASS, "urn:witnessed"),
+        fact("urn:witnessed", PROPERTY, "urn:q"),
+        fact("urn:witnessed", SOME, "urn:B"),
+    ]);
     let held = joint_result(facts, Vec::new());
     assert!(matches!(
         held.native_status,
@@ -834,4 +842,76 @@ fn an_opaque_asserted_value_names_its_datatype_and_lexical_form() {
         ))),
         "long literal summarized in {long:?}"
     );
+}
+
+/// An intrinsic datatype is a data range wherever it appears, so the datatype family keeps
+/// its own refusal of a resource enumeration that redefines one, with no other use of the
+/// datatype, rather than leaving it to the class model as a nominal class.
+#[test]
+fn an_enumeration_on_an_intrinsic_datatype_keeps_its_definition_refusal() {
+    let facts = vec![
+        fact(INTEGER, ONE_OF, "urn:l0"),
+        fact("urn:l0", FIRST, "urn:a"),
+        fact("urn:l0", REST, NIL),
+    ];
+    let details = observations(facts)
+        .iter()
+        .flat_map(|ledger| ledger.outcomes.iter())
+        .flat_map(|outcome| outcome.obstructions.iter())
+        .filter(|obstruction| obstruction.kind == NativeObstructionKind::IncompleteDefinition)
+        .map(|obstruction| obstruction.detail.clone())
+        .collect::<Vec<_>>();
+    assert!(
+        details.iter().any(|detail| detail
+            == "an intrinsic datatype cannot be silently redefined by a constructor"),
+        "{details:?}"
+    );
+}
+
+/// A datatype node over integers from `min` to `max` inclusive, whose facets are the RDF list
+/// `list`.
+fn integer_range(node: &str, list: &str, min: &str, max: &str) -> Vec<RdfQuad> {
+    let (rest, low, high) = (
+        format!("{list}:rest"),
+        format!("{list}:min"),
+        format!("{list}:max"),
+    );
+    vec![
+        fact(node, ON_DATATYPE, INTEGER),
+        fact(node, RESTRICTIONS, list),
+        fact(list, FIRST, &low),
+        fact(list, REST, &rest),
+        fact(&rest, FIRST, &high),
+        fact(&rest, REST, NIL),
+        literal(&low, MIN_I, min, INTEGER),
+        literal(&high, MAX_I, max, INTEGER),
+    ]
+}
+
+/// Two selected plans that each admit a count of three decide it only through their conjunction.
+/// The property range admits 1 to 3 and the qualifier admits `qualifier_min` to 10. Their
+/// conjunction is {2, 3} for a minimum of 2, so three qualified fillers are inconsistent, while
+/// a minimum of 1 leaves {1, 2, 3}, which holds three.
+#[test]
+fn selected_plans_that_each_admit_a_count_are_decided_by_their_conjunction() {
+    for (qualifier_min, expected) in [("2", Decision::Inconsistent), ("1", Decision::Consistent)] {
+        let mut facts = base();
+        facts.extend(integer_range("urn:range", "urn:range-list", "1", "3"));
+        facts.push(fact(P, RANGE, "urn:range"));
+        facts.extend(integer_range(
+            "urn:qualifier",
+            "urn:qualifier-list",
+            qualifier_min,
+            "10",
+        ));
+        facts.extend([
+            literal(R, QUALIFIED_MIN, "3", INTEGER),
+            fact(R, QUALIFIER, "urn:qualifier"),
+        ]);
+        assert_eq!(
+            decision(facts),
+            Some(expected),
+            "qualifier minimum {qualifier_min}"
+        );
+    }
 }

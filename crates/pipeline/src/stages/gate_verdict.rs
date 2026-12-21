@@ -33,10 +33,11 @@ use gmeow_logic_compile::frontend::{
     CompiledTheory, OwnerDisposition, OwnerFamily, PreparedLogicSource, default_source_statements,
 };
 use gmeow_logic_compile::ir::LogicProgram;
-use purrdf::sparql::{NativeSparqlEngine, PreparedQuery, QueryOptions};
+use gmeow_select_rows::{CursorDatasetView, SelectFoldError, fold_select_rows};
+use purrdf::sparql::{NativeSparqlEngine, PreparedQuery};
 use purrdf::{
-    NativeRdfFormat, RdfDataset, RdfDatasetBuilder, RdfQuad, RdfTerm, SparqlResult, TermRef,
-    TermValue, dataset_from_bytes,
+    NativeRdfFormat, RdfDataset, RdfDatasetBuilder, RdfQuad, RdfTerm, TermRef, TermValue,
+    dataset_from_bytes,
 };
 
 use gmeow_ns::GMEOW_NS;
@@ -212,7 +213,7 @@ impl GateProgram {
         let verdicts = self.derived_verdict_dataset(dataset.as_ref(), graph_iri)?;
         purrdf::canonical_flat_nquads(
             &verdicts,
-            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map(|canonical| canonical.nquads().to_owned())
         .map_err(|error| gate_error(format!("render derived gate verdicts: {error}")))
@@ -233,7 +234,7 @@ impl GateProgram {
         graph_iri: &str,
     ) -> gmeow_errors::Result<Arc<RdfDataset>>
     where
-        D: purrdf::DatasetView<ReadError = std::convert::Infallible> + Sync,
+        D: CursorDatasetView<ReadError = std::convert::Infallible>,
     {
         let mut output = RdfDatasetBuilder::new();
         for subject in self.derived_fatal(findings)? {
@@ -259,7 +260,7 @@ impl GateProgram {
     /// Derive the fatal finding identities without materializing a projection dataset.
     pub(crate) fn derived_fatal<D>(&self, findings: &D) -> gmeow_errors::Result<BTreeSet<String>>
     where
-        D: purrdf::DatasetView<ReadError = std::convert::Infallible> + Sync,
+        D: CursorDatasetView<ReadError = std::convert::Infallible>,
     {
         let tuples = grade_tuples(self, findings)?;
         if tuples.is_empty() {
@@ -340,43 +341,43 @@ fn grade_tuples<D>(
     dataset: &D,
 ) -> gmeow_errors::Result<Vec<(String, String, String, String)>>
 where
-    D: purrdf::DatasetView<ReadError = std::convert::Infallible> + Sync,
+    D: CursorDatasetView<ReadError = std::convert::Infallible>,
 {
     let sb = |message: String| gmeow_errors::Diag::of_kind(crate::error::Scoreboard { message });
-    let result = gate
-        .engine
-        .query_prepared_view(dataset, &gate.grade_query, &[], &QueryOptions::EMPTY)
-        .map_err(|e| sb(format!("grade-tuple query: {e}")))?;
-    let (variables, rows) = match result {
-        SparqlResult::Solutions {
-            variables, rows, ..
-        } => (variables, rows),
-        _ => return Err(sb("grade-tuple query must be a SELECT".to_owned())),
+    let bound_iri = |cells: &[Option<TermValue>], idx: usize, name: &str| {
+        cells
+            .get(idx)
+            .and_then(|t| t.as_ref())
+            .and_then(iri_of)
+            .ok_or_else(|| sb(format!("grade term ?{name} must be a bound IRI")))
     };
-    let col = |n: &str| {
-        variables
-            .iter()
-            .position(|v| v == n)
-            .ok_or_else(|| sb(format!("grade-tuple query missing column {n}")))
-    };
-    let (fi, si, ci, pi) = (col("f")?, col("sev")?, col("cat")?, col("sp")?);
-    let bound_iri =
-        |sol: &[Option<TermValue>], idx: usize, name: &str| -> gmeow_errors::Result<String> {
-            sol.get(idx)
-                .and_then(|t| t.as_ref())
-                .and_then(iri_of)
-                .ok_or_else(|| sb(format!("grade term ?{name} must be a bound IRI")))
-        };
-    let mut out = Vec::with_capacity(rows.len());
-    for sol in &rows {
-        out.push((
-            bound_iri(sol, fi, "f")?,
-            bound_iri(sol, si, "sev")?,
-            bound_iri(sol, ci, "cat")?,
-            bound_iri(sol, pi, "sp")?,
-        ));
-    }
-    Ok(out)
+    fold_select_rows(
+        &gate.engine,
+        dataset,
+        &gate.grade_query,
+        &[],
+        &["f", "sev", "cat", "sp"],
+        Vec::new(),
+        |out, columns, cells| -> gmeow_errors::Result<()> {
+            let &[fi, si, ci, pi] = columns.required() else {
+                return Err(sb("grade-tuple query lost a required column".to_owned()));
+            };
+            out.push((
+                bound_iri(cells, fi, "f")?,
+                bound_iri(cells, si, "sev")?,
+                bound_iri(cells, ci, "cat")?,
+                bound_iri(cells, pi, "sp")?,
+            ));
+            Ok(())
+        },
+    )
+    .map_err(|error| match error {
+        SelectFoldError::Step(diagnostic) => diagnostic,
+        SelectFoldError::MissingColumn(name) => {
+            sb(format!("grade-tuple query missing column {name}"))
+        }
+        other => sb(format!("grade-tuple query: {other}")),
+    })
 }
 
 #[path = "gate_verdict.tests.rs"]

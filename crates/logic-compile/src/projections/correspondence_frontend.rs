@@ -558,8 +558,18 @@ pub fn transpile_correspondences_indexed(
 
     // The frontend's preservation polarity for the lane: the alignment lowerings are a
     // sound under-approximation (they refuse the forced-equality reading), never exact.
+    // Authored compositions name their members by the native alias (the named reifier) of an
+    // alignment cell; each alias resolves to that cell's correspondence identity.
+    let compositions =
+        super::correspondence::read_declared_compositions(dsl_view.dataset(), |reference| {
+            native_sources
+                .iter()
+                .find(|source| source.alias == reference)
+                .map(|source| source.correspondence.clone())
+        })?;
     let program = CorrespondenceProgram::new(correspondences, PreservationKind::SoundUnder)
-        .with_native_sources(native_sources)?;
+        .with_native_sources(native_sources)?
+        .with_compositions(compositions);
     Ok((
         program,
         CorrespondenceAnalysis {

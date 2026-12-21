@@ -138,7 +138,7 @@ fn small_model() -> DocsModel {
         learning_paths: Vec::new(),
         constraint_rules: Vec::new(),
         advice_entries: Vec::new(),
-        four_boxes: None,
+        publications: Default::default(),
         concept_doi: None,
         // A minimal pipeline so every term projects a `provenance`
         // gmeow:DocEvidence node with a real stage-docs-render grounding + chain.

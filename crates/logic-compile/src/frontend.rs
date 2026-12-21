@@ -28,6 +28,9 @@
 //! 4. **Rules** — `logic:Rule` nodes with `logic:head` / `logic:body` /
 //!    `logic:negatedBody` / `logic:distinctBody` links.
 
+mod diagnostic;
+pub use diagnostic::{Diagnostic, Severity};
+
 mod json;
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -59,9 +62,10 @@ pub use source_shapes::{
 mod presentation;
 mod source_graph;
 pub use source_graph::{
-    SourceBase, SourceBaseOrigin, SourceCarrier, SourceDocument, SourceDocumentOccurrences,
-    SourceEdge, SourceEdgeRole, SourceNode, SourceNodeBinding, SourceOccurrencePosition,
-    SourcePredicate, SourceStatementBinding, SourceUnit, SourceUnitKind, StructuralSourceGraph,
+    SourceBase, SourceBaseOrigin, SourceCarrier, SourceDocument, SourceDocumentNode,
+    SourceDocumentOccurrences, SourceEdge, SourceEdgeRole, SourceNode, SourceNodeBinding,
+    SourceOccurrencePosition, SourcePredicate, SourceStatementBinding, SourceUnit, SourceUnitKind,
+    StructuralSourceGraph,
 };
 pub(crate) use source_graph::{
     collection_roles, collection_sources, rewritten_owner_role, source_fields,
@@ -85,6 +89,9 @@ pub use claims::{ClaimCarrier, ClaimResolver, ClaimStatement};
 
 mod contract_config;
 use contract_config::collect_contract_config_subjects;
+
+mod ordered_source;
+pub use ordered_source::CompilerSourceSnapshot;
 
 mod prepared;
 pub use crate::graphutil::default_graph_pattern as default_source_statements;
@@ -129,6 +136,56 @@ pub use crate::clif::parse_clif_str;
 /// `gmeow_logic_compile::xcl::parse_xcl_str`).
 pub use crate::xcl::parse_xcl_str;
 
+/// How a top-level atom over a procedural relation is read.
+enum TopLevelProcedural {
+    /// A ground `logic:termDistinct` over two named terms: the asserted non-identity of those
+    /// terms, lowered to the individual-distinctness axiom the native engine reads.
+    AssertedDistinct(Box<LogicAxiom>),
+    /// Any other procedural atom has no asserted reading; the reason names the canonical form.
+    Refused(String),
+}
+
+/// Classify a trivially-Horn top-level atom whose relation is a procedural `logic:` relation.
+///
+/// Returns `None` for an ordinary relation. A procedural relation tests or binds terms inside a
+/// rule body or constraint; at top level only a ground `logic:termDistinct` over two named terms
+/// has an asserted reading, and every other procedural atom is refused rather than left inert.
+fn top_level_procedural_atom(formula: &Formula) -> Option<TopLevelProcedural> {
+    let Formula::Atom {
+        relation: Term::Iri(relation),
+        args,
+    } = formula
+    else {
+        return None;
+    };
+    if !source_admission::is_known_procedural(relation) {
+        return None;
+    }
+    let local = relation.strip_prefix(LOGIC_NAMESPACE).unwrap_or(relation);
+    if local == "termDistinct"
+        && let [Term::Iri(left), Term::Iri(right)] = args.as_slice()
+        && let Ok(axiom) = LogicAxiom::ground(
+            left.clone(),
+            logic_iri("differentFrom"),
+            crate::ir::AtomicTerm::Iri(right.clone()),
+        )
+    {
+        return Some(TopLevelProcedural::AssertedDistinct(Box::new(axiom)));
+    }
+    Some(TopLevelProcedural::Refused(if local == "termDistinct" {
+        "a top-level logic:termDistinct asserts the non-identity of two named terms and needs two \
+         logic:termIri constants; state a variable-bearing inequality as a test in a rule body or \
+         constraint, or assert two individuals distinct with logic:differentFrom"
+            .to_owned()
+    } else {
+        format!(
+            "logic:{local} is a procedural relation that binds or tests terms inside a rule body or \
+             constraint; a top-level atom over it has no asserted reading, so place it in a rule body \
+             or constraint, or assert the statement with its denotational relation"
+        )
+    }))
+}
+
 fn logic_iri(local: &str) -> String {
     format!("{LOGIC_NAMESPACE}{local}")
 }
@@ -141,65 +198,6 @@ fn owner_source(store: &RdfDataset, node: &Subject) -> SourceNode {
 }
 
 // --------------------------------------------------------------------------- //
-// Diagnostics
-// --------------------------------------------------------------------------- //
-
-/// Severity of a [`Diagnostic`].
-#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub enum Severity {
-    /// A hard error: accepting the offending structure would change program meaning.
-    Error,
-    /// A recoverable issue: the offending element was skipped.
-    Warning,
-    /// Informational note.
-    Info,
-}
-
-impl Severity {
-    /// The canonical token (`"ERROR"` / `"WARNING"` / `"INFO"`).
-    pub fn as_str(&self) -> &'static str {
-        match self {
-            Self::Error => "ERROR",
-            Self::Warning => "WARNING",
-            Self::Info => "INFO",
-        }
-    }
-}
-
-/// A structured diagnostic emitted during parsing (mirrors the Python
-/// `Diagnostic` dataclass).
-#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub struct Diagnostic {
-    /// Severity token.
-    pub severity: Severity,
-    /// A short machine-readable code (e.g. `"MALFORMED_AXIOM"`).
-    pub code: String,
-    /// A human-readable description.
-    pub message: String,
-    /// The IRI / blank-node id of the problematic element, or `None`.
-    pub subject: Option<String>,
-}
-
-impl Diagnostic {
-    fn warning(code: &str, message: impl Into<String>, subject: Option<String>) -> Self {
-        Self {
-            severity: Severity::Warning,
-            code: code.to_owned(),
-            message: message.into(),
-            subject,
-        }
-    }
-
-    pub(crate) fn error(code: &str, message: impl Into<String>, subject: Option<String>) -> Self {
-        Self {
-            severity: Severity::Error,
-            code: code.to_owned(),
-            message: message.into(),
-            subject,
-        }
-    }
-}
-
 // --------------------------------------------------------------------------- //
 // Scope extraction
 // --------------------------------------------------------------------------- //
@@ -965,7 +963,7 @@ fn extract_axioms(
                     .declared_kinds
                     .iter()
                     .chain(&unit.required_kinds)
-                    .any(presentation::owns_kind)
+                    .any(|kind| presentation::owns_kind(*kind))
         })
         .map(|unit| unit.node.term)
         .collect();
@@ -3656,7 +3654,7 @@ fn read_path_value_type(store: &RdfDataset, node: &Subject) -> gmeow_errors::Res
         (None, Some(q)) => {
             let obj = match value(store, node, &nn(&logic_iri("valueObject"))) {
                 Some(Node::Iri(i)) => Term::iri(&i)?,
-                Some(Node::Lit(literal)) => Term::rdf_literal(literal.clone())?,
+                Some(Node::Lit(literal)) => Term::rdf_literal(literal)?,
                 _ => {
                     return Err(sugar_err(
                         "logic:PathValueTypeConstraint with logic:valuePredicate requires a \
@@ -4714,7 +4712,26 @@ fn compile_source_graph(
     let mut horn_axioms: Vec<AxiomEmission> = Vec::new();
     for SourceFormula { source, formula: f } in extracted_formulas {
         if f.is_trivially_horn() {
-            match f.as_horn_axiom() {
+            let routed = match top_level_procedural_atom(&f) {
+                Some(TopLevelProcedural::AssertedDistinct(axiom)) => Ok(Some(*axiom)),
+                Some(TopLevelProcedural::Refused(reason)) => Err(reason),
+                None => Ok(f.as_horn_axiom()),
+            };
+            if let Err(reason) = routed {
+                formula_lowerings.push(FormulaLowering {
+                    source,
+                    disposition: FormulaDisposition::Malformed {
+                        diagnostic: diagnostics.len(),
+                    },
+                });
+                diagnostics.push(Diagnostic::error(
+                    "PROCEDURAL_ATOM_AT_TOP_LEVEL",
+                    reason,
+                    Some(source_graph::focus(store, source.term)),
+                ));
+                continue;
+            }
+            match routed.unwrap_or(None) {
                 Some(ax) => horn_axioms.push(AxiomEmission::new(ax, AxiomSource::Formula(source))),
                 None => {
                     formula_lowerings.push(FormulaLowering {

@@ -19,7 +19,10 @@ use std::borrow::Cow;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use crate::node::{CachePolicy, Stage, StageInput, StageOutput, StageProduct, StageRunTiming};
+use crate::node::{
+    CachePolicy, SERIALIZATION_BUFFER_RESOURCE, Stage, StageInput, StageOutput, StageProduct,
+    StageRunTiming,
+};
 use gmeow_gts_profile::GmeowGtsBlob;
 use purrdf::RdfDatasetBuilder;
 #[cfg(test)]
@@ -38,12 +41,6 @@ use crate::stages::archive_blobs::{
     REP_AXIOMS, REP_LANG_PROJECTIONS, REP_MAPPINGS, REP_QUERIES, REP_SCHEMAS, REP_SHAPES,
     REP_STATEMENTS, is_lang_projection_member, is_statements_member,
 };
-// The compiled logic/DL projection listing the print-PDF renderer inlines — the SAME
-// member list `axioms-archive` folds, so the two can never disagree about which
-// projections a consumer sees.
-#[cfg(test)]
-#[cfg(feature = "print")]
-use crate::stages::archive_blobs::AXIOM_FILES;
 
 use gmeow_ns::GMEOW_NS;
 use purrdf_lex::json::{
@@ -123,7 +120,7 @@ pub(crate) const GRAPH_VERIFY: &str = "https://blackcatinformatics.ca/gmeow/grap
 const GRAPH_SLICE_ANALYSIS: &str = "https://blackcatinformatics.ca/gmeow/graph/slice-analysis";
 /// The grounding seam registry: every `gmeow:Seam` individual authored in a grounding
 /// slice's `manifest.ttl` — the CLOSED set of sanctioned cross-grounding reference
-/// channels (docs/GROUNDING.md, "The seam registry") — re-projected LOSSLESSLY as its
+/// channels (slices/grounding/README.md, "The seam registry") — re-projected LOSSLESSLY as its
 /// own queryable named graph: each seam's `rdfs:label`(s), every `gmeow:seamDirection`
 /// leg (with its `gmeow:seamFromSlice` / `gmeow:seamToSlice`), every
 /// `gmeow:seamCarryingTerm`, and every `gmeow:seamOwningDoc`.
@@ -230,7 +227,6 @@ pub(crate) use crate::bundle_blobs::REP_DOCS_BOOK;
 /// blob (the `docs-print` archive). Re-exported from the reader-side definition in
 /// [`crate::bundle_blobs`] so the producer and reader share ONE constant.
 #[cfg(test)]
-#[cfg(feature = "print")]
 pub(crate) use crate::bundle_blobs::REP_DOCS_PRINT;
 /// The by-reference blob `representation` under which `stage-source-load` carries its
 /// authored subject→source-position [`SpanIndex`](crate::ingest::SpanIndex) (raw JSON)
@@ -337,13 +333,10 @@ pub(crate) const CORRESPONDENCE_LAWS_PATH: &str = "generated/logic/gmeow.corresp
 pub(crate) const GRAPH_AUTHORED_DEFAULT: &str =
     "https://blackcatinformatics.ca/gmeow/graph/authored-default";
 
-/// The ten `math:` producer graphs, one per native producer entrypoint — five bound to the
+/// The ten `math:` producer graphs, five bound to the
 /// flagship-acceptance manifest's `gmeow:FlagshipScenario` individuals (`e8-weyl`,
 /// `additive-he`, `proof-ingest`, `r-lift`, `pca-residual`), plus
-/// `probability-model` ([`gmeow_math::producers::probability_model_seam`]), the probability
-/// layer's live `logic:probabilityModel` seam producer, and `pvalue-tri-slice`
-/// ([`gmeow_math::producers::pvalue_tri_slice`]), the signature `lang:` → `logic:` → `math:`
-/// p-value round-trip, and `clifford-12-13`
+/// the slice-owned examples `probability-model` and `pvalue-tri-slice`, and `clifford-12-13`
 /// ([`gmeow_math::producers::clifford_twelve_thirteen`]), the exact positive-extension
 /// calculation. `r-lift` / `onnx-lift` /
 /// `proof-lift` ([`gmeow_math::producers::r_lift`], [`onnx_lift`](gmeow_math::producers::onnx_lift),
@@ -598,7 +591,7 @@ pub fn snapshot_frames<'a>(
     let lang_form_catalog = purrdf::slice::SliceCatalog::discover(
         &root.join("slices"),
         gmeow_ns::gmeow_slice_vocab(),
-        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map_err(|e| stage_err(&format!("lang-form slice catalog: {e}")))?;
     blobs.extend(
@@ -1847,26 +1840,17 @@ pub fn assemble_object_level_edb(
     // per-world certificate ships into `gmeow.gts` (the reasoner dogfooding its full
     // termination-certification power into the deliverable).
     datasets.extend(termination_demonstrator_graphs()?);
-    let refs: Vec<&purrdf::RdfDataset> = datasets.iter().map(|d| d.as_ref()).collect();
     // Exclude any inline `logic:GroundingCorrespondence` records (authored in an object-level
     // graph body) exactly as the snapshot twin `project_object_level_edb` does, so the shipped
     // reasoned closure and a consumer's fresh re-derivation cannot drift: a correspondence is
     // meta-level, re-projected into `graph/correspondence-laws`, never an object-level construct.
-    let unioned = purrdf::RdfDataset::union(&refs)?;
-    let unioned = gmeow_logic::reasoning_graphs::exclude_grounding_correspondences(&unioned)?;
-    without_recovery_case_envelopes(unioned.as_ref())
-}
-
-/// Remove correspondence-owned recovery evidence from an otherwise object-level dataset —
-/// a thin re-export of
-/// [`gmeow_logic::reasoning_graphs::without_recovery_case_envelopes`], the SHARED
-/// authority [`snapshot_reasoning_edb`] (via
-/// [`gmeow_logic::reasoning_graphs::project_object_level_edb`]) and `crates/validate`'s
-/// deep-semantic pass also delegate to.
-fn without_recovery_case_envelopes(
-    dataset: &purrdf::RdfDataset,
-) -> Result<std::sync::Arc<purrdf::RdfDataset>, gmeow_errors::Diag> {
-    gmeow_logic::reasoning_graphs::without_recovery_case_envelopes(dataset)
+    let union = {
+        let refs: Vec<&purrdf::RdfDataset> = datasets.iter().map(|d| d.as_ref()).collect();
+        purrdf::RdfDataset::union(&refs)?
+    };
+    // The union holds every input's statements: release the inputs before the filters run.
+    drop(datasets);
+    gmeow_logic::reasoning_graphs::without_correspondences_and_recovery_case_envelopes(&union)
 }
 
 /// Project a shipped snapshot back to the exact object-level EDB admitted by
@@ -2226,7 +2210,7 @@ fn pass_one_receipt_input_digest(
         let canonical = purrdf::canonical_flat_nquads_with(
             graph.as_ref(),
             purrdf::rdfc12::CanonHash::Sha256,
-            &mut purrdf::CanonicalizationControl::new(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             stage_err(&format!(
@@ -2331,7 +2315,7 @@ fn flat_rdfc_digest<D: purrdf::FallibleDatasetView<Error = std::convert::Infalli
     let measured = purrdf::rdfc12::try_flat_blake3_measured_view(
         view,
         purrdf::rdfc12::CanonHash::Sha256,
-        &mut purrdf::CanonicalizationControl::new(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::rdfc12::RDFC_V2_CORPUS_POLICY, None),
     )
     .map_err(|e| {
         let error = match e {
@@ -3555,6 +3539,7 @@ pub(crate) fn archive_blob(
 /// narrow-waist invariant: one Sink, the sole byte writer).
 pub struct SnapshotStage {
     consumes: Vec<String>,
+    resources: Vec<String>,
 }
 
 impl SnapshotStage {
@@ -3628,6 +3613,7 @@ impl SnapshotStage {
                 // stage-reason's typed result without constructing another closure.
                 "stage-verify-attestation".to_string(),
             ],
+            resources: vec![SERIALIZATION_BUFFER_RESOURCE.to_owned()],
         }
     }
 }
@@ -3647,6 +3633,9 @@ impl Stage for SnapshotStage {
     }
     fn consumes(&self) -> &[String] {
         &self.consumes
+    }
+    fn resources(&self) -> &[String] {
+        &self.resources
     }
     fn cache_policy(&self) -> CachePolicy {
         // Snapshot is a cumulative carrier boundary. Restoring its packed cache
@@ -3815,7 +3804,7 @@ fn build_snapshot_bundle(
         crate::node::measure_stage_phase("stage-snapshot", "digest-logic-handle", || {
             bundle.graph_digest(
                 crate::stages::compile_logic::GRAPH_LOGIC,
-                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )
         })?;
     bundle
@@ -3823,14 +3812,14 @@ fn build_snapshot_bundle(
             crate::stages::compile_logic::GRAPH_LOGIC,
             crate::bundle::PipelineHandle::Logic(program),
             pinned_logic,
-            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| stage_err(&format!("re-pin Logic handle on snapshot product: {e}")))?;
     let pinned_reasoning =
         crate::node::measure_stage_phase("stage-snapshot", "digest-reasoning-handle", || {
             bundle.graph_digest(
                 gmeow_logic::result_rdf::GRAPH_REASONING,
-                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )
         })?;
     bundle
@@ -3838,14 +3827,14 @@ fn build_snapshot_bundle(
             gmeow_logic::result_rdf::GRAPH_REASONING,
             crate::bundle::PipelineHandle::Reasoning(result),
             pinned_reasoning,
-            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| stage_err(&format!("re-pin Reasoning handle on snapshot product: {e}")))?;
     let pinned_rc =
         crate::node::measure_stage_phase("stage-snapshot", "digest-relational-handle", || {
             bundle.graph_digest(
                 crate::stages::compile_logic::GRAPH_RELATIONAL_CORE,
-                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )
         })?;
     bundle
@@ -3853,7 +3842,7 @@ fn build_snapshot_bundle(
             crate::stages::compile_logic::GRAPH_RELATIONAL_CORE,
             crate::bundle::PipelineHandle::RelationalCore(rc_program),
             pinned_rc,
-            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             stage_err(&format!(
@@ -3864,7 +3853,7 @@ fn build_snapshot_bundle(
         crate::node::measure_stage_phase("stage-snapshot", "digest-correspondence-handle", || {
             bundle.graph_digest(
                 crate::stages::compile_logic::GRAPH_CORRESPONDENCE,
-                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )
         })?;
     bundle
@@ -3872,7 +3861,7 @@ fn build_snapshot_bundle(
             crate::stages::compile_logic::GRAPH_CORRESPONDENCE,
             crate::bundle::PipelineHandle::Correspondence(corr_program),
             pinned_corr,
-            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             stage_err(&format!(
@@ -4006,7 +3995,7 @@ fn merge_translations(root: &Path, quads: &mut Vec<RdfQuad>) -> Result<(), gmeow
     let catalog = purrdf::slice::SliceCatalog::discover(
         &root.join("slices"),
         gmeow_ns::gmeow_slice_vocab(),
-        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map_err(|e| stage_err(&format!("slice catalog: {e}")))?;
     let translation_sources = gmeow_docs::ontology_catalogs::for_repository(root, &catalog)?;
@@ -4031,11 +4020,11 @@ fn merge_translations(root: &Path, quads: &mut Vec<RdfQuad>) -> Result<(), gmeow
         let RdfTerm::Iri(subject) = &quad.subject else {
             continue;
         };
-        if !matches!(&quad.object, RdfTerm::Literal(_)) {
+        let RdfTerm::Literal(english) = &quad.object else {
             continue;
-        }
+        };
         for lang in &langs {
-            if let Some(msgstr) = translations.lookup(subject, pred, lang) {
+            if let Some(msgstr) = translations.lookup(subject, pred, &english.lexical_form, lang) {
                 let tag = translations.internal_tag(lang);
                 additions.push(RdfQuad::new(
                     RdfTerm::iri(subject.clone()),
@@ -4082,7 +4071,7 @@ fn discover_slice_catalog(root: &Path) -> Result<purrdf::slice::SliceCatalog, gm
     purrdf::slice::SliceCatalog::discover(
         &slices_dir,
         gmeow_ns::gmeow_slice_vocab(),
-        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map_err(|e| stage_err(&format!("slice catalog discover: {e}")))
 }
@@ -4537,7 +4526,7 @@ fn canonicalize_nq(nq_bytes: &[u8], _scope: &str) -> Result<String, gmeow_errors
         .map_err(|e| stage_err(&format!("canonicalize parse: {e}")))?;
     purrdf::canonical_flat_nquads(
         &dataset,
-        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map(|canonical| canonical.nquads().to_owned())
     .map_err(|e| stage_err(&format!("canonicalize: {e}")))

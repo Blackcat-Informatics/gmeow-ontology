@@ -23,7 +23,7 @@ ex:baseEvidence a logic:PresentationEvidence ; logic:evidenceOrigin ex:apexSourc
     logic:preservationKind logic:ExactPreservation .
 ex:positiveEvidence a logic:PresentationEvidence ; logic:evidenceOrigin ex:leftSource ;
     logic:preservationKind logic:SoundUnderApproximation, logic:InconsistencyPreserving ;
-    logic:unsupportedConstruct "urn:presentation-example:unprojectedConstraint" .
+    logic:unsupportedConstruct <urn:presentation-example:unprojectedConstraint> .
 ex:negativeEvidence a logic:PresentationEvidence ; logic:evidenceOrigin ex:rightSource ;
     logic:preservationKind logic:CompleteOverApproximation .
 ex:base a logic:PresentationSentence ; logic:presentationFormula ex:body ;

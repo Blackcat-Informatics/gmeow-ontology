@@ -222,3 +222,5 @@ pub fn mcp(request_json: &str) -> Result<String, JsError> {
         )),
     })
 }
+
+::gmeow_browser_host::export_install_scratch!();

@@ -18,6 +18,7 @@ name = "gmeow-dev"
 path = "src/main.rs"
 
 [dependencies]
+gmeow-build-inputs = { path = "../build-inputs" }
 # The substrate's one lowercase-hex spelling for digests.
 purrdf-hash.workspace = true
 gmeow-action-cache = { path = "../action-cache" }
@@ -27,7 +28,7 @@ clap = { workspace = true, features = ["derive"] }
 gmeow-ns = { path = "../ns" }
 gmeow-errors = { path = "../errors" }
 # The repo-maintenance engines the dev toolchain drives (default features, no python).
-gmeow-pipeline = { path = "../pipeline", features = ["print"] }
+gmeow-pipeline = { path = "../pipeline" }
 # The conformance runner and its golden writer, for `conformance-bless`.
 gmeow-conformance = { path = "../conformance" }
 # The DEVELOPER MCP surface `gmeow-dev mcp` serves: the consumer engine (pulled in
@@ -40,40 +41,46 @@ gmeow-mcp = { path = "../mcp" }
 gmeow-logic = { path = "../logic" }
 gmeow-bundle-import = { path = "../bundle-import" }
 gmeow-logic-compile = { path = "../logic-compile" }
+# Row-at-a-time SELECT consumption through the native cursor.
+gmeow-select-rows = { path = "../select-rows" }
 gmeow-validate = { path = "../validate" }
 # Repository-wide declarative slice validation is an explicit, cache-keyed producer
 # action. It is linked into this maintenance binary rather than exposed to nextest,
 # so no test executable can discover sources or rebuild the merged ontology corpus.
 gmeow-slicetest = { path = "../slicetest" }
 gmeow-docs = { path = "../docs" }
+# The Typst-source renderer only; the PDF is compiled by the separate `docs-print-pdf` program.
+docs-print-source = { path = "../docs-print-source" }
 # The ONE mandated GMEOW GTS authorship door: the feedback bundle is authored GMEOW GTS,
 # so it goes through the profile rather than purrdf's raw writer.
 gmeow-gts-profile = { path = "../gts-profile" }
-# Self-cleaning system temp dirs. A NORMAL (not dev-only) dependency: the slice-quality
-# ratchet materializes the merge-base authoring surfaces into one on the PRODUCTION gate
-# path, and the guard is what removes that tree on a hard-failing gate and while unwinding
-# from a panic. Hand-rolling a path under `std::env::temp_dir()` is banned by
-# `check_no_unmanaged_temp_dir` in crates/validate/src/repo_static.rs.
+# Self-cleaning system temp dirs: atomic writes stage into a managed temp file. Hand-rolling
+# a path under `std::env::temp_dir()` is banned by `check_no_unmanaged_temp_dir` in
+# crates/validate/src/repo_static.rs.
 tempfile.workspace = true
+# Structured stage-boundary events on the `sync_stage` target.
+tracing.workspace = true
 # The docs MODEL, direct: `doc-lint` loads the model from the content-addressed
 # shared `.cache/gmeow-sync/actions/` store, whose model half + action key live in this crate
 # (`gmeow_docs_model::fixture`) so that every model consumer — `gmeow-slice-quality`
 # included — can reach the cache without an edge to the renderer. The renderer-side
 # site loader still comes from `gmeow-docs` above.
 gmeow-docs-model = { path = "../docs-model" }
-docs-print = { path = "../docs-print" }
-gmeow-slice-quality = { path = "../slice-quality" }
+gmeow-dev-support = { path = "../dev-support" }
+# The `slice-quality*` command bodies; the clap surface and dispatch stay here.
+gmeow-dev-slice-quality = { path = "../dev-slice-quality" }
 gmeow-foundation-corpus = { path = "../foundation-corpus" }
 # The RDF-1.2 umbrella: GTS read/fold, the slice ownership/fix-deps analyzer, and
 # the OpenPGP secret-key parse the signed release/compile-gts lanes need.
 purrdf.workspace = true
+purrdf-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
 # The dependency-free license-token policy classifier the `extract` guard uses.
 gmeow-license = { path = "../license" }
 # The trust-policy TOML the signed-bundle `validate` pre-gate reads.
-toml.workspace = true
+gmeow-toml-value = { path = "../toml-value" }
 # The repo HTTP client for the `refresh-target-axioms` re-vendor lane.
 ureq.workspace = true
 # The substrate CBOR value a GTS blob's public metadata is read as (feedback-bundle reader).

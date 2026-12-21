@@ -11,8 +11,8 @@ use std::{fmt::Debug, path::Path};
 
 const IDENTITY: &str =
     r#"{"kind":"competency","path":"tiny/测试.ttl","action_key":"a","receipt_digest":"r"}"#;
-const TASK: &str = r#"{"schema_version":1,"kind":"competency","path":"tiny/测试.ttl"}"#;
-const VERDICT: &str = r#"{"schema_version":3,"input_files":7,"competency_files":1,"structural_files":0,"conformance_files":0,"flagship_manifests":2,"task_receipts":[{"kind":"competency","path":"tiny/测试.ttl","action_key":"a","receipt_digest":"r"}]}"#;
+const TASK: &str = r#"{"schema_version":2,"kind":"competency","path":"tiny/测试.ttl","competency_results":[{"question":"urn:q","corpus":"urn:tiny","lane":"https://blackcatinformatics.ca/gmeow/reasoningLogic","verdict":"supported","unsupported":[],"gaps":[]}]}"#;
+const VERDICT: &str = r#"{"schema_version":4,"input_files":7,"competency_files":1,"structural_files":0,"conformance_files":0,"flagship_manifests":2,"flagship_receipts":[],"task_receipts":[{"kind":"competency","path":"tiny/测试.ttl","action_key":"a","receipt_digest":"r"}]}"#;
 
 fn verdict() -> SliceSpecVerdict {
     from_slice(VERDICT.as_bytes()).unwrap()
@@ -119,7 +119,7 @@ fn json_spec_records_require_all_fields_and_refuse_known_duplicates() {
 #[test]
 fn json_spec_unsigned_syntax_widths_and_nested_field_pointers() {
     for (field, old) in [
-        ("schema_version", "3"),
+        ("schema_version", "4"),
         ("input_files", "7"),
         ("competency_files", "1"),
         ("structural_files", "0"),
@@ -154,7 +154,7 @@ fn json_spec_unsigned_syntax_widths_and_nested_field_pointers() {
     );
     for invalid in ["-0", "1.0", "1e0", "4294967296"] {
         let text = TASK.replace(
-            "\"schema_version\":1",
+            "\"schema_version\":2",
             &format!("\"schema_version\":{invalid}"),
         );
         assert!(
@@ -182,7 +182,7 @@ fn json_spec_unsigned_syntax_widths_and_nested_field_pointers() {
     assert!(
         from_slice::<SliceSpecVerdict>(
             VERDICT
-                .replace("\"schema_version\":3", "\"schema_version\":4294967296")
+                .replace("\"schema_version\":4", "\"schema_version\":4294967296")
                 .as_bytes()
         )
         .is_err()
@@ -191,8 +191,29 @@ fn json_spec_unsigned_syntax_widths_and_nested_field_pointers() {
 
 #[test]
 fn json_spec_actual_aggregate_replay_validates_payload_schema_census_and_digest() {
-    let accepted = outcome_from_entry(aggregate_entry(verdict()), false, 7).unwrap();
-    assert_eq!(accepted.verdict, verdict());
+    let mut complete = verdict();
+    complete.flagship_manifests = 3;
+    complete.flagship_receipts = gmeow_logic::flagship::CONTRACTS
+        .into_iter()
+        .map(|contract| gmeow_logic::flagship::Receipt {
+            scenario: contract.scenario.into(),
+            producer: contract.producer.into(),
+            failure: contract.failure.into(),
+            contract: contract.scope.into(),
+            engine_digest: gmeow_logic::runtime::EngineContract::current().descriptor_hash,
+            input_digest: format!("blake3:{}", "0".repeat(64)),
+            observation: "sample observation".into(),
+        })
+        .collect();
+    let accepted = outcome_from_entry(&aggregate_entry(complete.clone()), false, 7).unwrap();
+    assert_eq!(accepted.verdict, complete);
+    complete.flagship_receipts[0].producer = complete.flagship_receipts[1].producer.clone();
+    assert!(
+        outcome_from_entry(&aggregate_entry(complete), false, 7)
+            .unwrap_err()
+            .to_string()
+            .contains("flagship evidence")
+    );
     assert!(!accepted.built);
     assert_eq!(accepted.action_key.len(), 64);
     assert_eq!(accepted.receipt_digest.len(), 64);
@@ -200,7 +221,7 @@ fn json_spec_actual_aggregate_replay_validates_payload_schema_census_and_digest(
     let mut invalid = aggregate_entry(verdict());
     invalid.receipt.payload.input_files += 1;
     assert!(
-        outcome_from_entry(invalid, false, 7)
+        outcome_from_entry(&invalid, false, 7)
             .unwrap_err()
             .to_string()
             .contains("payload differs")
@@ -208,13 +229,13 @@ fn json_spec_actual_aggregate_replay_validates_payload_schema_census_and_digest(
     let mut invalid = verdict();
     invalid.schema_version += 1;
     assert!(
-        outcome_from_entry(aggregate_entry(invalid), false, 7)
+        outcome_from_entry(&aggregate_entry(invalid), false, 7)
             .unwrap_err()
             .to_string()
             .contains("schema")
     );
     assert!(
-        outcome_from_entry(aggregate_entry(verdict()), false, 8)
+        outcome_from_entry(&aggregate_entry(verdict()), false, 8)
             .unwrap_err()
             .to_string()
             .contains("input census")
@@ -222,7 +243,7 @@ fn json_spec_actual_aggregate_replay_validates_payload_schema_census_and_digest(
     let mut invalid = aggregate_entry(verdict());
     invalid.receipt.product_digest = "wrong".into();
     assert!(
-        outcome_from_entry(invalid, false, 7)
+        outcome_from_entry(&invalid, false, 7)
             .unwrap_err()
             .to_string()
             .contains("product digest")
@@ -230,7 +251,7 @@ fn json_spec_actual_aggregate_replay_validates_payload_schema_census_and_digest(
     let mut invalid = aggregate_entry(verdict());
     invalid.bytes = b"{".to_vec();
     assert!(
-        outcome_from_entry(invalid, false, 7)
+        outcome_from_entry(&invalid, false, 7)
             .unwrap_err()
             .to_string()
             .contains("decode slice-spec verdict product")
@@ -243,7 +264,7 @@ fn json_spec_actual_aggregate_replay_refuses_vacuity_count_and_duplicate_tasks()
     invalid.competency_files = 0;
     invalid.task_receipts.clear();
     assert!(
-        outcome_from_entry(aggregate_entry(invalid), false, 7)
+        outcome_from_entry(&aggregate_entry(invalid), false, 7)
             .unwrap_err()
             .to_string()
             .contains("covers no")
@@ -251,7 +272,7 @@ fn json_spec_actual_aggregate_replay_refuses_vacuity_count_and_duplicate_tasks()
     let mut invalid = verdict();
     invalid.structural_files = 1;
     assert!(
-        outcome_from_entry(aggregate_entry(invalid), false, 7)
+        outcome_from_entry(&aggregate_entry(invalid), false, 7)
             .unwrap_err()
             .to_string()
             .contains("task receipts for 2")
@@ -260,7 +281,7 @@ fn json_spec_actual_aggregate_replay_refuses_vacuity_count_and_duplicate_tasks()
     invalid.competency_files = 2;
     invalid.task_receipts.push(invalid.task_receipts[0].clone());
     assert!(
-        outcome_from_entry(aggregate_entry(invalid), false, 7)
+        outcome_from_entry(&aggregate_entry(invalid), false, 7)
             .unwrap_err()
             .to_string()
             .contains("duplicate task receipt identities")
@@ -274,7 +295,7 @@ fn json_spec_actual_aggregate_replay_refuses_both_census_overflows() {
         invalid.competency_files = competency;
         invalid.structural_files = structural;
         invalid.conformance_files = conformance;
-        let error = outcome_from_entry(aggregate_entry(invalid), false, 7).unwrap_err();
+        let error = outcome_from_entry(&aggregate_entry(invalid), false, 7).unwrap_err();
         assert!(
             error
                 .to_string()
@@ -295,7 +316,7 @@ fn json_spec_actual_task_replay_preserves_identity_and_refuses_conflicts() {
     let valid_entry = entry(payload(), TASK.as_bytes().to_vec());
     let action_key = valid_entry.receipt.action_key.as_str().to_owned();
     let receipt_digest = valid_entry.receipt.digest();
-    let actual = task_identity_from_entry(root, &task, valid_entry).unwrap();
+    let actual = task_identity_from_entry(root, &task, &valid_entry).unwrap();
     assert_eq!(
         actual,
         SliceSpecTaskIdentity {
@@ -315,7 +336,7 @@ fn json_spec_actual_task_replay_preserves_identity_and_refuses_conflicts() {
         }
         let bytes = to_vec(&changed);
         assert!(
-            task_identity_from_entry(root, &task, entry(changed, bytes))
+            task_identity_from_entry(root, &task, &entry(changed, bytes))
                 .unwrap_err()
                 .to_string()
                 .contains("identity mismatch")
@@ -324,7 +345,7 @@ fn json_spec_actual_task_replay_preserves_identity_and_refuses_conflicts() {
     let mut changed = entry(payload(), TASK.as_bytes().to_vec());
     changed.receipt.payload.path.push('x');
     assert!(
-        task_identity_from_entry(root, &task, changed)
+        task_identity_from_entry(root, &task, &changed)
             .unwrap_err()
             .to_string()
             .contains("identity mismatch")
@@ -332,7 +353,7 @@ fn json_spec_actual_task_replay_preserves_identity_and_refuses_conflicts() {
     let mut changed = entry(payload(), TASK.as_bytes().to_vec());
     changed.receipt.product_digest = "wrong".into();
     assert!(
-        task_identity_from_entry(root, &task, changed)
+        task_identity_from_entry(root, &task, &changed)
             .unwrap_err()
             .to_string()
             .contains("product digest mismatch")
@@ -342,13 +363,13 @@ fn json_spec_actual_task_replay_preserves_identity_and_refuses_conflicts() {
         path: Path::new("/elsewhere/tiny.ttl").into(),
     };
     assert!(
-        task_identity_from_entry(root, &escaped, entry(payload(), TASK.as_bytes().to_vec()))
+        task_identity_from_entry(root, &escaped, &entry(payload(), TASK.as_bytes().to_vec()))
             .unwrap_err()
             .to_string()
             .contains("escaped repository root")
     );
     assert!(
-        task_identity_from_entry(root, &task, entry(payload(), b"{".to_vec()))
+        task_identity_from_entry(root, &task, &entry(payload(), b"{".to_vec()))
             .unwrap_err()
             .to_string()
             .contains("decode slice-spec task verdict")

@@ -85,6 +85,12 @@ fn put_get_claim() -> LawClaimIr {
     }
 }
 
+fn recovery_cell() -> ProjectionCell {
+    let mut cell = class_cell("=", true, None);
+    cell.bindings[0].morphism_class = Some(MorphismClass::SectionRetraction);
+    cell
+}
+
 fn predicate_atom(subject: &str, predicate_iri: &str, object: &str) -> Atom {
     Atom {
         subject_var: subject.to_owned(),
@@ -146,7 +152,7 @@ fn has(triples: &[TriplePattern], predicate: &str, object: TermPattern) -> bool 
 
 #[test]
 fn complete_over_multi_atom_emits_every_source_atom_bare_and_no_envelope() {
-    let mut cell = class_cell("=", true, None);
+    let mut cell = recovery_cell();
     cell.pattern.atoms.push(Item::Atom(Box::new(predicate_atom(
         "x",
         "urn:related",
@@ -264,7 +270,7 @@ fn validation_only_binding_reifies_the_lift_as_an_inert_claim() {
 
 #[test]
 fn mixed_profile_asserts_recovery_bare_and_reifies_the_lossy_lift_under_one_import() {
-    let recovery = class_cell("=", true, None);
+    let recovery = recovery_cell();
     let mut lossy = class_cell("<=", false, Some(put_get_claim()));
     lossy.pattern.anchor = "y".into();
     lossy.pattern.atoms = vec![Item::Atom(Box::new(type_atom("y", GM_MODEL_ARTIFACT)))];
@@ -353,6 +359,7 @@ fn binding_residue_is_interned_once_and_unsupported_put_is_absent() {
     assert!(emitted(&[cell.clone()]).is_none());
     cell.bindings[0].relation = "=".into();
     cell.bindings[0].mnemomorphic = true;
+    cell.bindings[0].morphism_class = Some(MorphismClass::SectionRetraction);
     let recovery = lower_binding(
         &cell,
         &cell.bindings[0],
@@ -410,6 +417,10 @@ fn classify_put_is_the_single_authority_for_the_three_polarities() {
     );
     assert_eq!(
         classify_put(true, MorphismClass::WellBehavedLens, &[]),
+        PutClass::Unsupported
+    );
+    assert_eq!(
+        classify_put(true, MorphismClass::SectionRetraction, &[]),
         PutClass::CompleteOver
     );
     assert_eq!(

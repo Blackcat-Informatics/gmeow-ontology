@@ -4,8 +4,21 @@
 //! Whole-solution publication and lineage through native post-join evaluation.
 
 use super::*;
-use crate::physical::builtin_eval::{NoCellResolver, Value};
+use crate::physical::builtin_eval::{CellResolver, Value};
 use crate::query_ir::{ArithOp, CmpOp, QTerm};
+use gmeow_math::Rational;
+
+/// A resolver that names no cells: scalar-only evaluation never reads a metric form.
+struct NoCellResolver;
+
+impl CellResolver for NoCellResolver {
+    fn gram(&self, _iri: &str) -> Option<Vec<(usize, usize, Rational)>> {
+        None
+    }
+    fn vector(&self, _iri: &str) -> Option<Vec<Rational>> {
+        None
+    }
+}
 
 fn variable(name: &str) -> QTerm {
     QTerm::Var(name.into())
@@ -13,11 +26,11 @@ fn variable(name: &str) -> QTerm {
 
 fn solution(value: i64) -> Solution {
     Solution {
-        bindings: vec![("value".into(), emit_term(&Value::Int(value)))],
+        bindings: vec![("value".into(), emit_term(&Value::int(value)))],
         source_facts: vec![Fact {
             subject: purrdf::TermValue::iri("urn:source"),
             predicate: "urn:value".into(),
-            object: emit_term(&Value::Int(value)),
+            object: emit_term(&Value::int(value)),
         }],
     }
 }
@@ -50,7 +63,7 @@ fn native_post_join_generators_feed_later_filters_and_retain_lineage() {
         "post-join filtering retains the existing allocation"
     );
     for (row, (source, result)) in output.iter().zip([(2, 6), (3, 4)]) {
-        assert_eq!(row.get("result"), Some(&emit_term(&Value::Int(result))));
+        assert_eq!(row.get("result"), Some(&emit_term(&Value::int(result))));
         assert_eq!(row.source_facts, solution(source).source_facts);
     }
 }
@@ -78,7 +91,7 @@ fn a_later_ordinary_builtin_gap_discards_all_prior_candidates() {
         gaps[0].bindings,
         [(
             "value".into(),
-            crate::provenance::term_display(&emit_term(&Value::Int(0)))
+            crate::provenance::term_display(&emit_term(&Value::int(0)))
         )]
     );
 }
@@ -187,7 +200,7 @@ fn forward_and_demand_execution_refuse_a_failed_round_before_committing() {
         for fact in &facts {
             relation.insert(&fact.predicate, &fact.subject, &fact.object);
         }
-        let result = evaluate(relation, &exe, budget).unwrap();
+        let result = evaluate(&relation, &exe, budget).unwrap();
         let NativeOutcome::Unsupported(UnsupportedKind::Arithmetic(gaps)) = result else {
             panic!("a failed numeric round cannot publish an answer")
         };

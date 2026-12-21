@@ -8,7 +8,7 @@ fn inventory_payload_keeps_literal_legacy_bytes_and_refuses_duplicates() {
     let xml = r#"<testsuite><testcase classname="c" name="a" time="0.001"/></testsuite>"#;
     let cases = parse_junit(xml, Path::new("a.xml")).unwrap();
     let digest = digest_inventory(&cases);
-    let payload = inventory_payload(cases.clone(), Vec::new()).unwrap();
+    let payload = inventory_payload(&mut cases.clone(), &[]).unwrap();
     let directory = tempfile::tempdir().unwrap();
     let output = directory.path().join("inventory.json");
     write_json_atomic(&output, &payload).unwrap();
@@ -22,7 +22,7 @@ fn inventory_payload_keeps_literal_legacy_bytes_and_refuses_duplicates() {
     ).replace("DIGEST", &digest);
     assert_eq!(fs::read_to_string(&output).unwrap(), expected);
     assert!(
-        inventory_payload(vec![cases[0].clone(), cases[0].clone()], Vec::new())
+        inventory_payload(&mut [cases[0].clone(), cases[0].clone()], &[])
             .unwrap_err()
             .to_string()
             .contains("duplicate JUnit testcase identity")

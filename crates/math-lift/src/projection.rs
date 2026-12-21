@@ -576,6 +576,13 @@ fn observation(input: &mut Source, root: &RdfTerm, source: &str) -> gmeow_errors
         sink.iri(&structure, &format!("{qb}component"), &component)?;
         sink.typed(&component, &format!("{qb}ComponentSpecification"))?;
         sink.iri(&component, &format!("{qb}{kind}"), &property)?;
+        if *kind == "dimension" {
+            sink.iri(
+                &property,
+                "http://www.w3.org/2000/01/rdf-schema#range",
+                "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+            )?;
+        }
         sink.typed(
             &property,
             &format!(

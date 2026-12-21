@@ -39,9 +39,7 @@ use gmeow_logic::result::ReasoningResult;
 use crate::cache::StageReceipt;
 use crate::loader::{PipelineSpec, bind};
 use crate::node::{SINK_CAPABILITY, StageProduct};
-use crate::scheduler::{
-    CarrierRetention, LevelTiming, RunContext, StagePhaseTiming, StageTiming, run,
-};
+use crate::scheduler::{LevelTiming, RunContext, StagePhaseTiming, StageTiming, run};
 
 /// The stage id every drift/superset diagnostic is attributed to on the carrier
 /// ledger (pin-on-attach).
@@ -88,7 +86,7 @@ fn attach_pipeline_finding(ledger: &mut DiagLedger, code: &str, focus: &str, mes
         message,
     )
     .with_focus(focus);
-    ledger.attach(diag, StageId::new(PIPELINE_STAGE_ID));
+    ledger.attach(&diag, StageId::new(PIPELINE_STAGE_ID));
 }
 
 /// The file-level result of reconciling one canonical abstract projection.
@@ -111,7 +109,10 @@ fn reconcile_canonical_target(
             written: write_artifact(root, target.path, &target.bytes)?,
         });
     }
-    if std::fs::read(root.join(target.path)).is_ok_and(|bytes| bytes == target.bytes) {
+    if matches!(
+        file_matches_bytes(&root.join(target.path), &target.bytes),
+        Ok(true)
+    ) {
         Ok(CanonicalTargetOutcome::Reproduced { written: false })
     } else {
         Ok(CanonicalTargetOutcome::Drifted)
@@ -169,8 +170,9 @@ pub enum RunOutputScope {
 
 /// Which kind of build a run is: an ordinary build or a release.
 ///
-/// A release is selected EXPLICITLY by its caller (`gmeow-dev sync --profile release`,
-/// which the `release` and `full-release` Make targets pass), never inferred from an
+/// A release is selected EXPLICITLY by its caller (`gmeow-dev sync --profile release`
+/// through `SYNC_PROFILE=release` in the `release` and `full-release` Make targets,
+/// and `gmeow-dev compile-gts --profile release` in `release-sign-gts`), never inferred from an
 /// output scope, a mode, or the environment. It changes one behaviour today: a
 /// release refuses committed dictionary sweep evidence measured over a corpus other
 /// than the one the build resolved ([`crate::medium::sweep::grade_dictionary`]), where
@@ -266,6 +268,34 @@ impl RunReport {
     /// Collected diagnostics are retained; any fatal witness or drift refuses reuse.
     pub fn is_clean(&self) -> bool {
         self.ledger.verdict() == GateVerdict::Collected && self.drifted.is_empty()
+    }
+
+    /// Publish the recorded reads of a successful run as RDF for the gate to grade.
+    /// An unclean run refuses reuse and records nothing, so a record never outlives its
+    /// run's verdict.
+    fn record_run_record(
+        &mut self,
+        root: &Path,
+        scope: RunOutputScope,
+        combined_digest: &str,
+    ) -> gmeow_errors::Result<()> {
+        if !self.is_clean() {
+            return Ok(());
+        }
+        let started = Instant::now();
+        crate::run_record::write_run_record(
+            root,
+            scope,
+            &self.stage_receipts,
+            &self.stage_receipt_root,
+            combined_digest,
+        )?;
+        self.timings.push(TimingRecord {
+            phase: "pipeline-run-record".to_string(),
+            elapsed_ms: started.elapsed().as_millis(),
+            metadata: Some(format!("receipt-root={}", self.stage_receipt_root)),
+        });
+        Ok(())
     }
 
     /// Record only the exact receipts of a successful materializing run.
@@ -392,29 +422,6 @@ pub fn spec_for_scope(
     })
 }
 
-/// Validate an explicit active-work ceiling without running a stage. A caller
-/// reusing a current manifest can check the scoped configuration on its no-work path.
-///
-/// # Errors
-/// Refuses malformed or incompatible configuration and any selected stage that
-/// cannot fit under the ceiling.
-pub fn validate_active_work_ceiling(
-    scope: RunOutputScope,
-    profile: BuildProfile,
-) -> gmeow_errors::Result<()> {
-    if !crate::scheduler::ReadyOrder::active_work_is_requested() {
-        return Ok(());
-    }
-    let order = crate::scheduler::ReadyOrder::from_environment()?;
-    let registry = crate::registry::registry_for(profile);
-    let spec = spec_for_scope(full_spec(), scope, &registry)?;
-    let graph = spec.validate()?;
-    let stages = crate::loader::bind(&spec, &graph, &registry)?;
-    order
-        .active_work_admission(stages.iter().map(|stage| stage.as_ref()))
-        .map(drop)
-}
-
 /// Run the FULL dogfooded build single-pass and either write every produced
 /// artifact (update) or compare it to the committed bytes (check).
 ///
@@ -454,7 +461,7 @@ pub fn run_full_scoped_with_progress(
     mode: RunMode,
     output_scope: RunOutputScope,
     profile: BuildProfile,
-    progress: Option<Arc<dyn Reporter>>,
+    progress: Option<&Arc<dyn Reporter>>,
 ) -> Result<RunReport, gmeow_errors::Diag> {
     let ready_order = crate::scheduler::ReadyOrder::from_environment()?;
     let total_started = Instant::now();
@@ -511,7 +518,6 @@ pub fn run_full_scoped_with_progress(
     // contributions to the structural cache while the four cumulative carrier
     // aggregates recompute from the live frontier. Cache misses still execute every
     // selected stage and all attach/receipt/provenance gates remain mandatory.
-    let mut ctx = RunContext::open(root, jobs)?;
     // Bound peak residency: release each stage's carrier once its last declared carrier
     // consumer has run and no artifact-only consumer is still reading it by reference
     // (after production when every later edge is artifact-only).
@@ -521,11 +527,10 @@ pub fn run_full_scoped_with_progress(
     // OOM-kills a 16 GB CI runner. Update mode reconciles expired fanout artifacts
     // from their paths and the terminal bundle. Check mode keeps the stage bytes for
     // comparison. Both preserve the published product digest.
-    ctx.carrier_retention = CarrierRetention::DropAfterLastConsumer;
+    let mut ctx = RunContext::open_producer(root, jobs, ready_order)?;
     if mode == RunMode::Update {
         ctx.fanout_paths = authored_pipeline().fanout_paths.clone();
     }
-    ctx.ready_order = ready_order;
     let gmn_observation_key = (
         "stage-conformance".to_owned(),
         crate::stages::conformance::gmn_grounding::CHANNEL.to_owned(),
@@ -622,6 +627,7 @@ pub fn run_full_scoped_with_progress(
         });
     }
     let stage_receipt_root = result.receipt_root.clone();
+    let combined_digest = result.combined_digest.clone();
     let stage_timings = result.stage_timings.clone();
     let stage_phase_timings = result.stage_phase_timings.clone();
     let stage_memory = result.memory.clone();
@@ -894,8 +900,18 @@ pub fn run_full_scoped_with_progress(
                 continue;
             }
 
-            // ── Check mode: compare to the committed bytes. ──
-            let committed = match std::fs::read(root.join(path)) {
+            // ── Check mode: compare to the committed bytes. A matching file is verified
+            // through the fixed-size comparator and never loaded whole; only a file that
+            // differs is read in full, for the isomorphism test and the diagnostic. ──
+            let read = match file_matches_bytes(&root.join(path), bytes) {
+                Ok(true) => {
+                    reproduced += 1;
+                    continue;
+                }
+                Ok(false) => std::fs::read(root.join(path)),
+                Err(error) => Err(error),
+            };
+            let committed = match read {
                 Ok(c) => c,
                 Err(e) => {
                     drifted.push(path.to_string());
@@ -1028,6 +1044,7 @@ pub fn run_full_scoped_with_progress(
     // Reuse this run's exact receipts without walking nonpersistent dependencies.
     // The same typed verdict governs CLI completion and manifest publication.
     report.record_fixture_candidate(root)?;
+    report.record_run_record(root, output_scope, &combined_digest)?;
     report.timings.push(TimingRecord {
         phase: "pipeline-total".to_string(),
         elapsed_ms: total_started.elapsed().as_millis(),
@@ -1290,24 +1307,26 @@ fn is_rdf_artifact(path: &str) -> bool {
 /// of quads after RDFC-1.0 blank-node canonicalization. Returns false on any
 /// parse error (treated as drift).
 fn graphs_isomorphic(committed: &[u8], produced: &[u8]) -> bool {
-    canonical_quad_set(committed)
-        .zip(canonical_quad_set(produced))
+    canonical_digest(committed)
+        .zip(canonical_digest(produced))
         .map(|(c, p)| c == p)
         .unwrap_or(false)
 }
 
-/// Parse RDF (lenient, Turtle for `.ttl`, N-Quads otherwise) and return the
-/// canonicalized quad set as sorted strings. `None` on a parse error or a
-/// canonicalization refusal, which the caller reports as drift.
-fn canonical_quad_set(bytes: &[u8]) -> Option<std::collections::BTreeSet<String>> {
+/// Parse RDF (lenient, Turtle for `.ttl`, N-Quads otherwise) and return the digest of
+/// its canonical line sequence. `None` on a parse error or a canonicalization
+/// refusal, which the caller reports as drift.
+///
+/// Only equality is asked, and the canonical document is sorted and deduplicated,
+/// so equal digests are equal quad sets; no document is built.
+fn canonical_digest(bytes: &[u8]) -> Option<impl Eq> {
     // Try Turtle first, then N-Quads — the leaves emit one of these.
     // Native text ingress + native full RDFC-1.0: no oxigraph::io
     // parse, no oxrdf `Dataset::canonicalize`. The parsed IR is FLATTENED back to its
     // un-folded plain-quad stream (`flat_rdf_quads_from_dataset`) before re-freezing
     // and canonicalizing, so the RDF 1.2 statement overlay canonicalizes as the same
     // flat `rdf:reifies` / annotation triple set the prior oxigraph-flat path produced
-    // — NOT the native folded overlay sentinels. The canonical N-Quads lines are then
-    // collected into the order-independent set (each already `.`-terminated).
+    // — NOT the native folded overlay sentinels.
     for media_type in ["text/turtle", "application/n-quads"] {
         let Ok(ir) = purrdf::parse_dataset(bytes, media_type, None) else {
             continue;
@@ -1317,16 +1336,11 @@ fn canonical_quad_set(bytes: &[u8]) -> Option<std::collections::BTreeSet<String>
         let quads = purrdf::flat_rdf_quads_from_dataset(&ir);
         if !quads.is_empty() {
             let flat = purrdf::flat_dataset_from_quads(&quads).ok()?;
-            let set: std::collections::BTreeSet<String> = purrdf::try_canonicalize(
-                &flat,
-                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            return purrdf::try_canonical_digest_view(
+                &*flat,
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )
-            .ok()?
-            .nquads()
-            .lines()
-            .map(str::to_owned)
-            .collect();
-            return Some(set);
+            .ok();
         }
     }
     None
@@ -1370,7 +1384,7 @@ fn certify_build_plan(spec: &PipelineSpec) -> Result<ReasoningResult, gmeow_erro
             ),
         }));
     }
-    Ok(cert.into_reasoning_result(BUILD_DAG_CONTRACT, BUILD_DAG_WORLD))
+    cert.into_reasoning_result(BUILD_DAG_CONTRACT, BUILD_DAG_WORLD)
 }
 
 /// Compare file contents exactly with a fixed-size buffer.

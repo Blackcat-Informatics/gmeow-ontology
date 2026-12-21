@@ -42,33 +42,33 @@ impl Exports {
         id
     }
 
-    pub fn begin_scan(&mut self, unit: &UnitSelection) -> Option<OwnerId> {
+    pub(super) fn begin_scan(&mut self, unit: &UnitSelection) -> Option<OwnerId> {
         let id = self.intern(unit);
         self.scanned.insert(id).then_some(id)
     }
 
-    pub fn is_scanned(&self, id: OwnerId) -> bool {
+    pub(super) fn is_scanned(&self, id: OwnerId) -> bool {
         self.scanned.contains(&id)
     }
 
-    pub fn unit(&self, id: OwnerId) -> &UnitSelection {
+    pub(super) fn unit(&self, id: OwnerId) -> &UnitSelection {
         &self.units[id.0]
     }
 
-    pub fn definition(&mut self, owner: OwnerId, name: String) {
+    pub(super) fn definition(&mut self, owner: OwnerId, name: String) {
         *self.definitions.entry((owner, name)).or_default() += 1;
     }
 
-    pub fn reexport(&mut self, owner: OwnerId, mut module: Vec<String>, name: String) {
+    pub(super) fn reexport(&mut self, owner: OwnerId, mut module: Vec<String>, name: String) {
         module.push(name);
         *self.reexports.entry((owner, module)).or_default() += 1;
     }
 
-    pub fn shadow(&mut self, owner: OwnerId, binding: String) {
+    pub(super) fn shadow(&mut self, owner: OwnerId, binding: String) {
         self.shadows.insert((owner, binding));
     }
 
-    pub fn defer(&mut self, owner: OwnerId, path: &syn::Path) -> bool {
+    pub(super) fn defer(&mut self, owner: OwnerId, path: &syn::Path) -> bool {
         if path.segments.len() < 2 || path.segments.iter().any(|part| !part.arguments.is_empty()) {
             return false;
         }
@@ -91,7 +91,7 @@ impl Exports {
 
     /// Return the next owner to traverse, not an accepted capability. `finish`
     /// checks every invocation only after all recursively needed sources pass.
-    pub fn next_owner(
+    pub(super) fn next_owner(
         &mut self,
         workspace: &Path,
         selected: Option<&[UnitSelection]>,
@@ -129,7 +129,7 @@ impl Exports {
         Ok(Some(id))
     }
 
-    pub fn finish(&self) -> Result<()> {
+    pub(super) fn finish(&self) -> Result<()> {
         for invocation in &self.pending {
             let binding = (invocation.owner, invocation.path[0].clone());
             let key = *self
@@ -161,7 +161,11 @@ impl Exports {
     }
 }
 
-fn document(workspace: &Path, path: &str, inventory: &mut InputInventory) -> Result<toml::Value> {
+fn document(
+    workspace: &Path,
+    path: &str,
+    inventory: &mut InputInventory,
+) -> Result<gmeow_toml_value::Value> {
     inventory.add_file(workspace, path, "local-macro-selection", InputRole::Policy)?;
     std::fs::read_to_string(checked_path(workspace, Path::new(path))?)
         .map_err(fail)?
@@ -169,16 +173,21 @@ fn document(workspace: &Path, path: &str, inventory: &mut InputInventory) -> Res
         .map_err(fail)
 }
 
-fn library_source(workspace: &Path, manifest: &str, value: &toml::Value) -> Result<String> {
+fn library_source(
+    workspace: &Path,
+    manifest: &str,
+    value: &gmeow_toml_value::Value,
+) -> Result<String> {
     if value.get("lib").is_some_and(|lib| !lib.is_table()) {
         return Err(fail("local macro library declaration is not a table"));
     }
-    if value.get("lib").and_then(|lib| lib.get("proc-macro")) == Some(&toml::Value::Boolean(true))
+    if value.get("lib").and_then(|lib| lib.get("proc-macro"))
+        == Some(&gmeow_toml_value::Value::Boolean(true))
         || (value.get("lib").is_none()
             && value
                 .get("package")
                 .and_then(|package| package.get("autolib"))
-                == Some(&toml::Value::Boolean(false)))
+                == Some(&gmeow_toml_value::Value::Boolean(false)))
     {
         return Err(fail(
             "local exported macro requires a declared ordinary library",
@@ -200,7 +209,7 @@ fn declared_owner(
     unit: &UnitSelection,
     alias: &str,
     inventory: &mut InputInventory,
-) -> Result<(String, toml::Value)> {
+) -> Result<(String, gmeow_toml_value::Value)> {
     let manifest = unit
         .manifest
         .as_deref()
@@ -219,7 +228,10 @@ fn declared_owner(
     let mut owners = BTreeSet::new();
     let mut package = None;
     for declaration in declarations {
-        let inherited = declaration.get("workspace").and_then(toml::Value::as_bool) == Some(true);
+        let inherited = declaration
+            .get("workspace")
+            .and_then(gmeow_toml_value::Value::as_bool)
+            == Some(true);
         if inherited
             && declaration.as_table().is_none_or(|fields| {
                 fields.keys().any(|key| {
@@ -258,7 +270,7 @@ fn declared_owner(
         }
         let path = dependency
             .get("path")
-            .and_then(toml::Value::as_str)
+            .and_then(gmeow_toml_value::Value::as_str)
             .ok_or_else(|| fail("exported macro owner has no declared local path"))?;
         let base = if inherited {
             Path::new("")
@@ -291,7 +303,7 @@ fn declared_owner(
     if value
         .get("package")
         .and_then(|value| value.get("name"))
-        .and_then(toml::Value::as_str)
+        .and_then(gmeow_toml_value::Value::as_str)
         != package.as_deref()
     {
         return Err(fail(
@@ -305,7 +317,7 @@ fn selected_library(
     workspace: &Path,
     unit: &UnitSelection,
     manifest: &str,
-    value: &toml::Value,
+    value: &gmeow_toml_value::Value,
 ) -> Result<()> {
     let source = library_source(workspace, manifest, value)?;
     let (package_source, package, _) = crate::cargo::package_parts(&unit.package)?;
@@ -320,7 +332,7 @@ fn selected_library(
         || value
             .get("package")
             .and_then(|value| value.get("name"))
-            .and_then(toml::Value::as_str)
+            .and_then(gmeow_toml_value::Value::as_str)
             != Some(package)
     {
         return Err(fail(format!(

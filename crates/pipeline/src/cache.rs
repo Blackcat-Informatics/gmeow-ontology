@@ -97,7 +97,7 @@ use crate::node::StageProduct;
 /// subdirectory and the [`CachedBundle`] manifest so a stale cache (e.g. the C4-spine
 /// byte-only stand-in, version-less or an older rev) is treated as a clean MISS, not
 /// mis-decoded. Bump on ANY change to the persisted shape (no migration path).
-pub const CACHE_VERSION: u32 = 25;
+pub const CACHE_VERSION: u32 = 26;
 
 /// Schema revision for the canonical action-key rows and immutable stage receipt.
 pub const RECEIPT_SCHEMA_VERSION: u32 = 2;
@@ -105,7 +105,7 @@ pub const RECEIPT_SCHEMA_VERSION: u32 = 2;
 /// The structural codec identity. This is explicit in every action key rather than
 /// relying only on [`CACHE_VERSION`], because a receipt must name the representation
 /// it authenticates without knowing its storage path.
-pub const CACHE_CODEC_IDENTITY: &str = "bincode-1+purrpack1+typed-ir5+typed-payload8-binary-native-receipt+compiled-logic-cbor2+diagnostics-cbor2+receipt-json-2";
+pub const CACHE_CODEC_IDENTITY: &str = "bincode-1+purrpack1+typed-ir5+typed-payload9-binary-native-receipt+compiled-logic-cbor2+diagnostics-cbor2+receipt-json-2";
 
 /// Complete independently reusable contributions use the shared store's byte
 /// budget. Stage disposition and authenticated output selection determine which
@@ -404,6 +404,30 @@ pub struct ReceiptEntity {
     pub decoded_bytes: u64,
 }
 
+/// What one stage read of each producer's product when its product was made, and whether
+/// that product leaves the pipeline by a route the authored pipeline graph cannot state.
+///
+/// A receipt carries this outside the action key: a stage served from the cache re-serves
+/// the reads recorded when it ran. A receipt without it is a receipt whose reads were never
+/// recorded, which is different from a stage that read nothing.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ReceiptReads {
+    /// One row per producer edge the stage read through, sorted by producer. An edge the
+    /// stage declared data lanes for and never read has no row.
+    pub edges: Vec<ReceiptEdgeReads>,
+    /// Whether the product holds a committed byte artifact or its stage is a validation
+    /// gate: the exits the authored pipeline graph does not declare.
+    pub holds_exit: bool,
+}
+
+/// The lanes one stage read of one producer's product, in the record spelling of
+/// [`crate::reads::Read::record`], sorted.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ReceiptEdgeReads {
+    pub producer: String,
+    pub lanes: Vec<String>,
+}
+
 /// Immutable deterministic receipt for one stage action. Observations such as
 /// hit/miss, elapsed time, RSS, and transfer bytes deliberately live elsewhere.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -424,6 +448,10 @@ pub struct StageReceipt {
     pub blob_representations: Vec<ReceiptEntity>,
     pub logical_artifacts: Vec<ReceiptEntity>,
     pub typed_handles: Vec<ReceiptEntity>,
+    /// The reads recorded when the product was made; absent when none were recorded. Absent
+    /// is omitted from the serialized receipt, so a receipt written without it keeps its bytes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reads: Option<ReceiptReads>,
 }
 
 impl StageReceipt {
@@ -431,6 +459,12 @@ impl StageReceipt {
     pub fn digest(&self) -> String {
         let bytes = serde_json::to_vec(self).expect("StageReceipt JSON serialization");
         content_digest(&[b"gmeow:stage-receipt:v2", &bytes])
+    }
+
+    /// This receipt carrying `reads`.
+    fn with_reads(mut self, reads: Option<ReceiptReads>) -> Self {
+        self.reads = reads;
+        self
     }
 
     fn from_product(
@@ -476,10 +510,7 @@ impl StageReceipt {
                     digest: bundle
                         .graph_digest(
                             &graph,
-                            &mut purrdf::CanonicalizationControl::new(
-                                purrdf::CANON_CORPUS_POLICY,
-                                None,
-                            ),
+                            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
                         )?
                         .to_hex(),
                     structural_count: u64::try_from(count).map_err(|_| {
@@ -587,6 +618,7 @@ impl StageReceipt {
             blob_representations,
             logical_artifacts,
             typed_handles,
+            reads: None,
         })
     }
 }
@@ -953,7 +985,7 @@ fn validate_handle_projection(
             purrdf::datasets_isomorphic(
                 graph,
                 &expected,
-                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )
             .map_err(|e| error(e.to_string()))?
         }
@@ -1309,15 +1341,15 @@ impl CachedBundle {
         fn exact_lane(
             stage: &str,
             lane: &str,
-            actual: BTreeSet<String>,
+            actual: &BTreeSet<String>,
             selected: &[String],
         ) -> Result<(), gmeow_errors::Diag> {
             let selected: BTreeSet<String> = selected.iter().cloned().collect();
-            if actual == selected {
+            if *actual == selected {
                 return Ok(());
             }
             let unselected: Vec<String> = actual.difference(&selected).cloned().collect();
-            let absent: Vec<String> = selected.difference(&actual).cloned().collect();
+            let absent: Vec<String> = selected.difference(actual).cloned().collect();
             Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
                 cause: None,
                 stage: stage.to_string(),
@@ -1332,10 +1364,10 @@ impl CachedBundle {
         fn exact_commitment(
             stage: &str,
             lane: &str,
-            actual: Option<ReceiptEntity>,
+            actual: Option<&ReceiptEntity>,
             selected: &Option<ReceiptEntity>,
         ) -> Result<(), gmeow_errors::Diag> {
-            if actual == *selected {
+            if actual == selected.as_ref() {
                 return Ok(());
             }
             Err(gmeow_errors::Diag::of_kind(crate::error::StageFailed {
@@ -1364,24 +1396,29 @@ impl CachedBundle {
                 })),
             })
             .collect::<Result<BTreeSet<_>, _>>()?;
-        exact_lane(&product.stage_id, "named graphs", graphs, &selection.graphs)?;
+        exact_lane(
+            &product.stage_id,
+            "named graphs",
+            &graphs,
+            &selection.graphs,
+        )?;
 
         exact_commitment(
             &product.stage_id,
             "default graph",
-            default_graph_commitment(product)?,
+            default_graph_commitment(product)?.as_ref(),
             &selection.default_graph,
         )?;
         exact_commitment(
             &product.stage_id,
             "provenance",
-            provenance_commitment(product)?,
+            provenance_commitment(product)?.as_ref(),
             &selection.provenance,
         )?;
         exact_commitment(
             &product.stage_id,
             "content store",
-            content_store_commitment(product)?,
+            content_store_commitment(product)?.as_ref(),
             &selection.content_store,
         )?;
 
@@ -1400,7 +1437,7 @@ impl CachedBundle {
         exact_lane(
             &product.stage_id,
             "blob representations",
-            blob_representations,
+            &blob_representations,
             &selection.blob_representations,
         )?;
 
@@ -1428,14 +1465,18 @@ impl CachedBundle {
         exact_lane(
             &product.stage_id,
             "logical artifacts",
-            artifacts,
+            &artifacts,
             &selection.logical_artifacts,
         )?;
 
         exact_lane(
             &product.stage_id,
             "typed handles",
-            bundle.handles().keys().cloned().collect(),
+            &bundle
+                .handles()
+                .keys()
+                .cloned()
+                .collect::<BTreeSet<String>>(),
             &selection.handles,
         )
     }
@@ -1452,7 +1493,7 @@ impl CachedBundle {
         // value and its query indexes without serializing through RDF text.
         let dataset_pack = PackBuilder::build_bytes(
             bundle.dataset(),
-            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )
         .map_err(|e| {
             gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
@@ -1470,26 +1511,38 @@ impl CachedBundle {
 
         // provenance → PUBLIC projection rows only.
         let provenance = bundle.provenance().public_projection();
-        let quads = if provenance.is_empty() {
-            Vec::new()
+        // One pass over the dataset keys only the rows a provenance entry names; the
+        // dataset's quads are never collected into an owned copy.
+        let quad_keys = if provenance.is_empty() {
+            BTreeMap::new()
         } else {
-            bundle.dataset().owned_quads().collect::<Vec<_>>()
+            let wanted: BTreeSet<usize> = provenance.iter().map(|row| row.0).collect();
+            let mut keys = BTreeMap::new();
+            for (index, quad) in bundle.dataset().owned_quads().enumerate() {
+                if wanted.contains(&index) {
+                    keys.insert(index, quad_content_key(&quad));
+                    if keys.len() == wanted.len() {
+                        break;
+                    }
+                }
+            }
+            keys
         };
         let provenance = provenance
             .into_iter()
             .map(|(quad_index, unit, kind, artifact, location)| {
-                let quad = quads.get(quad_index).ok_or_else(|| {
+                let quad_key = quad_keys.get(&quad_index).ok_or_else(|| {
                     gmeow_errors::Diag::of_kind(crate::error::StageFailed {
                         cause: None,
                         stage: product.stage_id.clone(),
                         message: format!(
                             "provenance row references absent quad index {quad_index} of {}",
-                            quads.len()
+                            bundle.dataset().quad_count()
                         ),
                     })
                 })?;
                 Ok(CachedProvRow {
-                    quad_key: quad_content_key(quad),
+                    quad_key: quad_key.clone(),
                     unit,
                     kind,
                     artifact,
@@ -1627,7 +1680,7 @@ impl<Bytes: AsRef<[u8]> + Into<Vec<u8>>> CachedBundle<Bytes> {
             let pinned = bundle
                 .graph_digest(
                     &h.graph,
-                    &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                    &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
                 )
                 .map_err(|e| {
                     gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
@@ -1662,7 +1715,7 @@ impl<Bytes: AsRef<[u8]> + Into<Vec<u8>>> CachedBundle<Bytes> {
                     h.graph.clone(),
                     payload,
                     pinned,
-                    &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                    &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
                 )
                 .map_err(|e| {
                     gmeow_errors::Diag::of_kind(crate::error::Decode::new(format!(
@@ -1680,7 +1733,7 @@ impl<Bytes: AsRef<[u8]> + Into<Vec<u8>>> CachedBundle<Bytes> {
                 crate::bundle::bundle_from_artifacts(BTreeMap::new(), DatasetProvenance::new());
             let carrier_digest = |bundle: &PipelineBundleAlias| {
                 bundle
-                    .digest(&mut purrdf::CanonicalizationControl::new(
+                    .digest(&mut crate::canon_control::admitted(
                         purrdf::CANON_CORPUS_POLICY,
                         None,
                     ))
@@ -2079,9 +2132,7 @@ impl PipelineCache {
         }))
     }
 
-    /// Store a stage product under its typed action context and publish its immutable
-    /// receipt. Same-key writers must produce the same receipt; otherwise the action
-    /// is nondeterministic and publication hard-fails.
+    /// [`Self::put_recorded`] for a product whose reads were not recorded.
     pub fn put(
         &self,
         context: &StageKeyContext,
@@ -2089,6 +2140,29 @@ impl PipelineCache {
         cache_disposition: &str,
         selection: &ReceiptOutputSelection,
         product: &StageProduct,
+    ) -> Result<StageReceipt, gmeow_errors::Diag> {
+        self.put_recorded(
+            context,
+            stability,
+            cache_disposition,
+            selection,
+            product,
+            None,
+        )
+    }
+
+    /// Store a stage product under its typed action context and publish its immutable
+    /// receipt, carrying the reads recorded when the product was made. Same-key writers
+    /// must produce the same receipt; otherwise the action is nondeterministic and
+    /// publication hard-fails.
+    pub fn put_recorded(
+        &self,
+        context: &StageKeyContext,
+        stability: &str,
+        cache_disposition: &str,
+        selection: &ReceiptOutputSelection,
+        product: &StageProduct,
+        reads: Option<&ReceiptReads>,
     ) -> Result<StageReceipt, gmeow_errors::Diag> {
         let manifest = CachedBundle::from_product(product, selection)?;
         let serialized_bytes = bincode::serialized_size(&manifest).map_err(|e| {
@@ -2141,6 +2215,7 @@ impl PipelineCache {
                         Some(blob.digest.clone()),
                         blob.bytes,
                     )
+                    .map(|receipt| receipt.with_reads(reads.cloned()))
                     .map_err(PipelineActionError::from)
                 },
             )
@@ -2155,13 +2230,33 @@ impl PipelineCache {
         Ok(common.payload)
     }
 
-    /// Build a deterministic non-persisted receipt for a recomputed aggregate.
+    /// [`Self::receipt_only_recorded`] for a product whose reads were not recorded.
     pub fn receipt_only(
         context: &StageKeyContext,
         stability: &str,
         cache_disposition: &str,
         selection: &ReceiptOutputSelection,
         product: &StageProduct,
+    ) -> Result<StageReceipt, gmeow_errors::Diag> {
+        Self::receipt_only_recorded(
+            context,
+            stability,
+            cache_disposition,
+            selection,
+            product,
+            None,
+        )
+    }
+
+    /// Build a deterministic non-persisted receipt for a recomputed aggregate, carrying
+    /// the reads recorded when the product was made.
+    pub fn receipt_only_recorded(
+        context: &StageKeyContext,
+        stability: &str,
+        cache_disposition: &str,
+        selection: &ReceiptOutputSelection,
+        product: &StageProduct,
+        reads: Option<&ReceiptReads>,
     ) -> Result<StageReceipt, gmeow_errors::Diag> {
         StageReceipt::from_product(
             context.clone(),
@@ -2172,6 +2267,7 @@ impl PipelineCache {
             None,
             0,
         )
+        .map(|receipt| receipt.with_reads(reads.cloned()))
     }
 
     /// Rebuild the deterministic receipt projection from a hydrated product and
@@ -2192,7 +2288,8 @@ impl PipelineCache {
             &hit.product,
             hit.receipt.product_blob_digest.clone(),
             hit.receipt.product_blob_bytes,
-        )?;
+        )?
+        .with_reads(hit.receipt.reads.clone());
         if expected != hit.receipt {
             return Err(gmeow_errors::Diag::of_kind(crate::error::CacheMismatch {
                 cause: None,

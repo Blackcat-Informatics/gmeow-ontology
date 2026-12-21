@@ -203,15 +203,13 @@ fn shapes(store: &Arc<RdfDataset>) -> Result<BTreeMap<String, Vec<Column>>, gmeo
                logic:columnBinding ?binding .\n\
           OPTIONAL { ?col logic:columnDatatype ?datatype }\n\
         }";
-    let solutions = native_query::select(store, query)?;
-    let c_shape = solutions.col("shape");
-    let c_var = solutions.col("var");
-    let c_kind = solutions.col("kind");
-    let c_binding = solutions.col("binding");
-    let c_datatype = solutions.col("datatype");
-
     let mut by_shape: BTreeMap<String, BTreeMap<String, Column>> = BTreeMap::new();
-    for cells in &solutions.rows {
+    native_query::select_each(store, query, &[], |columns, cells| {
+        let c_shape = columns.position("shape");
+        let c_var = columns.position("var");
+        let c_kind = columns.position("kind");
+        let c_binding = columns.position("binding");
+        let c_datatype = columns.position("datatype");
         let shape = iri(cells, c_shape).ok_or_else(|| {
             gmeow_errors::Diag::of_kind(crate::error::Parse {
                 message: "result-shapes: ?shape did not bind an IRI".to_owned(),
@@ -240,7 +238,8 @@ fn shapes(store: &Arc<RdfDataset>) -> Result<BTreeMap<String, Vec<Column>>, gmeo
                 datatype,
             },
         );
-    }
+        Ok(())
+    })?;
     Ok(by_shape
         .into_iter()
         .map(|(s, cols)| (s, cols.into_values().collect()))

@@ -6,7 +6,7 @@
  * In Node the wasm bytes are read from the colocated file; in a browser pass the
  * bytes/URL or omit to fetch the colocated `.wasm`.
  */
-export function ready(wasmBytesOrUrl?: BufferSource | URL | string): Promise<void>;
+export function ready(wasmBytesOrUrl?: BufferSource | URL | string, scratchOpener?: () => HostScratch): Promise<void>;
 
 /**
  * Extract a `gmeow.gts` bundle's RDF as graph-preserving N-Quads text, so an in-browser
@@ -47,3 +47,25 @@ export function validate(
 
 /** The validator version (the crate's SemVer). */
 export function version(): string;
+
+/**
+ * Scratch the JavaScript host owns. The bundle import stages its frames, rows and quads
+ * in objects drawn from the host's opener, so none of that scratch occupies the module's
+ * linear memory. `view` and `bytes` are valid only for the duration of the call.
+ */
+export interface HostScratch {
+  /** Current length in bytes. */
+  len(): number;
+  /** Fill `view` from `position`; return the byte count, zero at the end. */
+  readInto(position: number, view: Uint8Array): number;
+  /** Copy `bytes` to `position`, growing the object when needed. */
+  writeAt(position: number, bytes: Uint8Array): void;
+  /** Release the object after a successful import. */
+  finish(): void;
+}
+
+/** Install the host's scratch opener; `ready()` installs `openScratch` by default. */
+export function install_scratch(opener: () => HostScratch): void;
+
+/** The default host scratch opener: a fresh, empty, chunked in-memory object per call. */
+export function openScratch(): HostScratch;

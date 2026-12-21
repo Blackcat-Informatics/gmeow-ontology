@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix math: <https://blackcatinformatics.ca/math/> .
+@prefix ex:   <http://example.org/math/> .
+
+# The evidence cannot be assigned to a unique theory on this merged claim.
+ex:mergedClaim a math:MathematicalStatement ;
+    math:statementRole math:roleTheorem ;
+    math:roleInTheory ex:euclideanGeometryV2 , ex:neutralGeometryV1 .
+ex:proof a math:Proof ; math:provesStatement ex:mergedClaim .

@@ -307,6 +307,51 @@ fn the_default_form_passes_a_bundle_with_no_records_and_still_refuses_a_stale_on
     }
 }
 
+/// Every `xsd:boolean` true form flags a realization stale: a record that writes the
+/// flag as `"1"` is refused as stale evidence by both forms, and the strict reader reads
+/// it instead of rejecting it as malformed.
+#[test]
+fn a_numeric_stale_flag_is_refused_as_stale_by_both_forms() {
+    let registry = registry();
+    let stale = vec![realized(
+        "gmeow-core-v1",
+        DictionaryStrategy::Trained,
+        blake3_digest(b"the corpus the table measured"),
+    )];
+    let mut quads: Vec<RdfQuad> =
+        purrdf::flat_rdf_quads_from_dataset(fixture::dataset("").as_ref())
+            .into_iter()
+            .collect();
+    let mut rewritten = 0;
+    for mut quad in project(&registry, &stale, &[]).expect("project") {
+        if quad.predicate == gm("evidenceCorpusStale")
+            && let RdfTerm::Literal(literal) = &mut quad.object
+        {
+            assert_eq!(
+                literal.lexical_form, "true",
+                "the projected record is stale"
+            );
+            literal.lexical_form = "1".to_owned();
+            rewritten += 1;
+        }
+        quads.push(quad);
+    }
+    assert_eq!(rewritten, 1, "exactly one stale flag is rewritten");
+    let dataset = purrdf::dataset_from_quads(&quads).expect("freeze the bundle dataset");
+    for requirement in [
+        EvidenceRequirement::RefuseStale,
+        EvidenceRequirement::RequireRecords,
+    ] {
+        let diag = require_current_evidence(dataset.as_ref(), requirement)
+            .expect_err("a numeric stale flag is refused in both forms");
+        assert!(
+            diag.downcast_ref::<crate::error::MediumCorpusDrift>()
+                .is_some(),
+            "{diag}"
+        );
+    }
+}
+
 /// An envelope that records no canonical profile is refused with an actionable message
 /// rather than assumed to match the reader; the same envelope with its marker reads back.
 #[test]

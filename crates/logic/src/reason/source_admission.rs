@@ -31,7 +31,10 @@ use super::{ClaimIngress, PreparedReasoningInput, SelectedProgram, reason_err};
 use crate::physical::{LogicalGraph, SelectedDomains};
 use crate::query_ir::Budget;
 use crate::result::{EvaluationStatus, InformationState, ReasoningResult};
-use accounting::{AtomPolarity, UnitTerm, account_axiom, account_formula, account_predication};
+use accounting::{
+    AtomPolarity, UnitTerm, account_axiom, account_formula, account_predication,
+    account_property_chain,
+};
 pub use governance::{
     NonEntailmentSourceBoundary, SelectedNonEntailment, SelectedNonEntailmentDisposition,
     SelectedNonEntailmentObligation,
@@ -47,6 +50,17 @@ const GOVERNED_SOURCE_ACCOUNTING_DOMAIN: purrdf_hash::Domain =
     purrdf_hash::Domain::new(b"gmeow-native-source-accounting-v2\0");
 const SOURCE_EXECUTION_DOMAIN: purrdf_hash::Domain =
     purrdf_hash::Domain::new(b"gmeow-live-native-source-execution-v1\0");
+
+pub(super) fn admit_canon_predication(
+    axiom: &gmeow_logic_compile::ir::LogicAxiom,
+) -> gmeow_errors::Result<()> {
+    if let Some(reason) = account_axiom(axiom, AtomPolarity::Positive) {
+        return Err(super::reason_err(format!(
+            "canon proof predication requires an admitted native correspondence: {reason}"
+        )));
+    }
+    Ok(())
+}
 
 /// One named source or execution boundary. It never grants proof authority.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize)]
@@ -457,6 +471,14 @@ fn classify(
                     route: "validated correspondence catalogue record; no object premise or law execution",
                 };
             }
+            if let Some(chain) = unit.property_chain() {
+                return match account_property_chain(chain) {
+                    None => Disposition::accounted(
+                        "property chain statement or list cell; closed by dl:property-chain",
+                    ),
+                    Some(reason) => Disposition::blocked("PROPERTY_CHAIN_NOT_ACCOUNTED", reason),
+                };
+            }
             if unit.requires_class_law() {
                 return Disposition::blocked(
                     "CLASS_DEFINITION_NOT_ACCOUNTED",
@@ -644,7 +666,7 @@ fn classify(
             axiom_sources,
         ),
         SourceObligationOrigin::Axiom(index) => {
-            classify_axiom(theory, index, ingress, axiom_sources)
+            classify_axiom(inventory, index, ingress, axiom_sources)
         }
         SourceObligationOrigin::Import(index) => {
             let edge = &theory.source().source_graph().edges()[index];
@@ -754,7 +776,9 @@ fn classify_formula(
             "MALFORMED_SELECTED_FORMULA",
             format!("compiler rejected formula at diagnostic {diagnostic}"),
         ),
-        FormulaDisposition::Axiom(index) => classify_axiom(theory, index, ingress, axiom_sources),
+        FormulaDisposition::Axiom(index) => {
+            classify_axiom(inventory, index, ingress, axiom_sources)
+        }
         FormulaDisposition::Formula(index) => {
             let Some(formula) = theory.program().formulas.get(index) else {
                 return Disposition::malformed(
@@ -792,7 +816,9 @@ fn classify_selected(
         });
     }
     if let Some(ordinal) = selection.selected_module_formula(unit)? {
-        if formula_axiom(inventory, ordinal).is_some() {
+        if let Some(index) = formula_axiom(inventory, ordinal)
+            && !asserts_distinctness(inventory.theory(), index)
+        {
             return Ok(unread_atomic_formula());
         }
         return Ok(
@@ -927,6 +953,18 @@ fn account_formula_evidence(
     Ok(())
 }
 
+/// Whether the axiom is the asserted non-identity of two named terms. A top-level ground
+/// `logic:termDistinct` formula lowers to it, and the native engine reads it as a denial that
+/// the two terms are the same, so its formula is a read statement rather than an inert atom.
+fn asserts_distinctness(
+    theory: &gmeow_logic_compile::frontend::CompiledTheory,
+    index: usize,
+) -> bool {
+    theory.program().axioms.get(index).is_some_and(|axiom| {
+        axiom.predicate == "https://blackcatinformatics.ca/logic/differentFrom"
+    })
+}
+
 fn unread_atomic_formula() -> Disposition {
     Disposition::blocked(
         "FORMULA_AXIOM_NOT_READ",
@@ -934,12 +972,31 @@ fn unread_atomic_formula() -> Disposition {
     )
 }
 
+/// Whether every source of a lowered axiom is the collection of a property chain the
+/// accounting admits, so the axiom is part of the chain law `dl:property-chain` closes.
+fn only_accounted_chain_collections(
+    inventory: &SourceInventory<'_>,
+    sources: &[AxiomSource],
+) -> bool {
+    !sources.is_empty()
+        && sources.iter().all(|source| match source {
+            AxiomSource::Collection { source, .. } => inventory
+                .property_chain(source.constructor)
+                .is_some_and(|chain| account_property_chain(chain).is_none()),
+            _ => false,
+        })
+}
+
 fn classify_axiom(
-    theory: &gmeow_logic_compile::frontend::CompiledTheory,
+    inventory: &SourceInventory<'_>,
     index: usize,
     ingress: Option<&ClaimIngress>,
     sources: &[AxiomSource],
 ) -> Disposition {
+    let theory = inventory.theory();
+    if only_accounted_chain_collections(inventory, sources) {
+        return Disposition::accounted("property chain lowering; closed by dl:property-chain");
+    }
     let Some(axiom) = theory.program().axioms.get(index) else {
         return Disposition::malformed(
             "MISSING_AXIOM_IR",
@@ -973,6 +1030,7 @@ fn classify_axiom(
     if sources
         .iter()
         .any(|source| matches!(source, AxiomSource::Formula(_)))
+        && !asserts_distinctness(theory, index)
         && !sources.iter().any(|source| {
             matches!(
                 source,
@@ -1177,7 +1235,7 @@ pub fn reason_admitted_theory_within(
     super::admit_selected_source_rules(
         admission.inventory,
         &admission.selection,
-        super::SelectedRuleProfile::SourceProof,
+        &super::SelectedRuleProfile::SourceProof,
     )?;
     let contract = *input.ingress_contract();
     let closure = super::program::execute(&selected.prepared, input, domains, budget.max_steps)?;

@@ -13,7 +13,7 @@
 
 use std::collections::BTreeSet;
 use std::ffi::OsStr;
-use std::io::{BufRead, BufReader, Write};
+use std::io::{BufRead, BufReader};
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode, Stdio};
@@ -41,8 +41,8 @@ fn fail(error: impl std::fmt::Display) -> Diag {
 }
 
 /// Dispatch a `cargo xtask cli` operation, printing typed failures.
-pub(super) fn command(args: Vec<String>) -> ExitCode {
-    match parse(&args).and_then(|operation| execute(&crate::workspace_root(), operation)) {
+pub(super) fn command(args: &[String]) -> ExitCode {
+    match parse(args).and_then(|operation| execute(&crate::workspace_root(), operation)) {
         Ok(code) => code,
         Err(error) => {
             eprintln!("{error}");
@@ -597,7 +597,11 @@ fn build(root: &Path, staged: &Path, options: BuildOptions) -> Result<Value> {
             "the checkout changed during compilation; nothing was staged",
         ));
     }
-    let temporary = staged.with_extension(format!("tmp-{}", std::process::id()));
+    let staging = tempfile::Builder::new()
+        .prefix(".gmeow-stage.")
+        .tempdir_in(parent)
+        .map_err(fail)?;
+    let temporary = staging.path().join("gmeow");
     std::fs::copy(&built, &temporary).map_err(fail)?;
     let lock_text = std::fs::read_to_string(root.join("Cargo.lock")).map_err(fail)?;
     let receipt = json!({
@@ -628,12 +632,9 @@ fn build(root: &Path, staged: &Path, options: BuildOptions) -> Result<Value> {
         "bundle": payload_record(&recipe.bundle, "GMEOW_BUNDLE_PATH")?,
         "codebook": payload_record(&recipe.codebook, "GMEOW_CODEBOOK_PATH")?,
     });
-    if let Err(error) = verify_identity(&temporary, &receipt) {
-        let _ = std::fs::remove_file(&temporary);
-        return Err(error);
-    }
+    verify_identity(&temporary, &receipt)?;
     let receipt_path = receipt_path(staged);
-    let receipt_temporary = receipt_path.with_extension(format!("tmp-{}", std::process::id()));
+    let receipt_temporary = staging.path().join("gmeow.receipt.json");
     let mut text = serde_json::to_string_pretty(&receipt).map_err(fail)?;
     text.push('\n');
     std::fs::write(&receipt_temporary, text).map_err(fail)?;
@@ -894,8 +895,8 @@ fn install(staged: &Path, bin_dir: &Path, receipt: &Value) -> Result<(PathBuf, S
         .prefix(".gmeow.")
         .tempfile_in(bin_dir)
         .map_err(fail)?;
-    let bytes = std::fs::read(staged).map_err(fail)?;
-    temporary.write_all(&bytes).map_err(fail)?;
+    let mut source = std::fs::File::open(staged).map_err(fail)?;
+    std::io::copy(&mut source, temporary.as_file_mut()).map_err(fail)?;
     temporary.as_file().sync_all().map_err(fail)?;
     std::fs::set_permissions(temporary.path(), std::fs::Permissions::from_mode(0o755))
         .map_err(fail)?;

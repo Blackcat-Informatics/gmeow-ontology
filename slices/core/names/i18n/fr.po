@@ -484,3 +484,19 @@ msgstr "Un modèle de nommage universel, multiculturel et inclusif (la couche su
 msgctxt "https://blackcatinformatics.ca/gmeow/usageInterval|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid gmeow:duringInterval for a relator's own period (use this, matching contacts' relationshipInterval) and avoid deleting a lapsed usage: it stays in the data with its interval closed and takes no display flag from lapsing; set gmeow:displayable false only on a name its holder superseded."
 msgstr "Éviter gmeow:duringInterval pour la période propre à un relateur (utiliser celle-ci, comme relationshipInterval des contacts) et éviter de supprimer un usage révolu : il reste dans les données avec son intervalle clos et ne reçoit aucun indicateur d’affichage du fait de son expiration ; ne mettre gmeow:displayable à false que sur un nom que son titulaire a remplacé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/names|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "names"
+msgstr "noms"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/names|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Names Module"
+msgstr "Module GMEOW Noms"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/names|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The names slice of the GMEOW ontology (core tier): the universal, multi-culture, anti-colonial naming model. A name is never a bare attribute — it is a reified gmeow:Appellation (with typed gmeow:NamePart components) borne co-equally by an entity, and gmeow:NameUsage is the gufo:Relator binding who-is-named, which-appellation, toward-whom, in-what-register, over-what-period. No name is primary (Principle 9): co-equal multilingual/multiscript names, endonym/exonym parity, perspectival usages, and suppression-not-deletion (gmeow:displayable false) for deadnames. Also seeds the open value vocabularies (name-part types, purposes, registers, pronoun sets, honorifics) and the gmeow:Register umbrella. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « names » de l’ontologie GMEOW (niveau cœur) : le modèle universel, multiculturel et anticolonial du nom. Un nom n’est jamais un simple attribut : c’est un gmeow:Appellation réifié (avec des composantes typées gmeow:NamePart) porté de façon co-égale par une entité, et gmeow:NameUsage est le gufo:Relator qui lie qui est nommé, quelle appellation, envers qui, dans quel registre, sur quelle période. Aucun nom n’est primaire (principe 9) : noms multilingues et multi-écritures co-égaux, parité endonyme et exonyme, usages perspectivistes, et suppression plutôt que suppression définitive (gmeow:displayable false) pour les deadnames. Elle amorce aussi les vocabulaires ouverts de valeurs (types de composantes, finalités, registres, ensembles de pronoms, formules d’adresse) et l’ombrelle gmeow:Register. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/names|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Names Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Noms — classes, propriétés et individus du super-vocabulaire GMEOW."

@@ -10,7 +10,9 @@ use super::{
 };
 
 /// Destination collection in the compiled program, distinct from source typing.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
+)]
 pub enum OwnerFamily {
     Rule,
     Contract,
@@ -31,7 +33,7 @@ pub enum OwnerFamily {
 
 /// An owner's extraction outcome. Emission alone does not imply native admission;
 /// attached diagnostics may still reject a contract or another selected capability.
-#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum OwnerDisposition {
     Emitted { index: usize },
     Rejected,
@@ -51,7 +53,9 @@ pub struct OwnerLowering {
 }
 
 /// Semantic responsibility of an actual lowering owner.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
+)]
 pub enum SourceOwnerRole {
     /// A constructor defining a genuine class expression.
     ClassDefinition,
@@ -62,7 +66,9 @@ pub enum SourceOwnerRole {
 }
 
 /// The semantic positions of one collection's members, independent of its owner.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
+)]
 pub enum CollectionMembers {
     Classes,
     Values,
@@ -72,7 +78,9 @@ pub enum CollectionMembers {
 }
 
 /// One actual constructor's distinct owner and member roles.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
+)]
 pub struct CollectionRole {
     /// Whether this constructor defines a class or states a separate law.
     pub owner: SourceOwnerRole,
@@ -91,7 +99,9 @@ pub struct CollectionSource {
 }
 
 /// The emitted part of an actual collection lowering.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
+)]
 pub enum CollectionField {
     /// The original constructor's link to the canonical head.
     Constructor,
@@ -179,7 +189,7 @@ impl AxiomSource {
 
 /// What happened to one declared formula in this compiler invocation.
 /// Reading an owned formula validates its syntax; it does not execute its owner.
-#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum FormulaDisposition {
     /// Index into this compilation's canonical `program().axioms`.
     Axiom(usize),
@@ -384,7 +394,7 @@ pub(super) struct AxiomEmission {
 }
 
 impl AxiomEmission {
-    pub fn new(axiom: LogicAxiom, source: AxiomSource) -> Self {
+    pub(super) fn new(axiom: LogicAxiom, source: AxiomSource) -> Self {
         Self {
             axiom,
             sources: vec![source],

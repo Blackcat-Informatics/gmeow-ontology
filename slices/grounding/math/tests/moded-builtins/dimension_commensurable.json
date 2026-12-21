@@ -1,0 +1,19 @@
+{
+  "op": "dimension_commensurable",
+  "mode": "compare",
+  "facts_ttl": "@prefix ex: <https://example.org/moded/> .\nex:a ex:dimLen \"1/1,0/1,0/1,0/1,0/1,0/1,0/1\"^^<urn:gmeow:transport:dimension> ;\n    ex:dimLenAgain \"1/1,0/1,0/1,0/1,0/1,0/1,0/1\"^^<urn:gmeow:transport:dimension> ;\n    ex:dimMass \"0/1,1/1,0/1,0/1,0/1,0/1,0/1\"^^<urn:gmeow:transport:dimension> .\n",
+  "expect_bindings": 1,
+  "program": ":- prefix(ex, 'https://example.org/moded/').\nex:same(X, Y) :- ex:dimLen(X, A), ex:dimLenAgain(X, B), A =:= B, Y is 1.\n?- ex:same(X, Y).\n",
+  "checks": [
+    {
+      "var": "X",
+      "value_kind": "const",
+      "expected": "<https://example.org/moded/a>"
+    }
+  ],
+  "provenance": {
+    "generator": "hand-derived ℚ⁷ reference",
+    "derivation": "Both operands are the length vector [1,0,0,0,0,0,0], so the commensurability test holds and the single record `a` is the one answer.",
+    "note": "independently derived; never hand-edited to match the native engine"
+  }
+}

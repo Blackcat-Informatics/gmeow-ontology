@@ -46,7 +46,7 @@ fn nested_refinement_limit_preserves_execution_evidence() {
     else {
         panic!("the search limit must produce an execution failure");
     };
-    let report = super::ProveReport::blank(super::DecisionClass::ExecutionFailure, diagnostic);
+    let report = super::ProveReport::blank(super::DecisionClass::ExecutionFailure, &diagnostic);
     let failure = &report.common.diagnostics[0];
     assert_eq!(failure.code, "SOURCE_CANONICALIZATION_LIMIT");
     let fields = &failure
@@ -82,7 +82,7 @@ fn malformed_later_source_preserves_prior_and_failing_input_identity() {
         Err(super::LoadFailure::Execution(_)) => panic!("unreadable input is malformed"),
         Ok(_) => panic!("the removed discovered file cannot open"),
     };
-    let report = super::ProveReport::blank(super::DecisionClass::Malformed, error);
+    let report = super::ProveReport::blank(super::DecisionClass::Malformed, &error);
     assert_eq!(report.common.inputs.len(), 1);
     assert_eq!(report.common.inputs[0].path, first.display().to_string());
     assert_eq!(report.common.inputs[0].media_type, "text/turtle");
@@ -93,7 +93,7 @@ fn malformed_later_source_preserves_prior_and_failing_input_identity() {
         Err(super::LoadFailure::Execution(_)) => panic!("a parse refusal is malformed input"),
         Ok(_) => panic!("malformed source must fail"),
     };
-    let report = super::ProveReport::blank(super::DecisionClass::Malformed, error);
+    let report = super::ProveReport::blank(super::DecisionClass::Malformed, &error);
     assert_eq!(report.common.inputs.len(), 2);
     assert_eq!(report.common.diagnostics[0].code, "SOURCE_PARSE_FAILED");
     let diagnostic = report.common.diagnostics[0]
@@ -115,7 +115,7 @@ fn empty_selected_source_preserves_the_frontend_refusal_and_input_identity() {
         Err(super::LoadFailure::Execution(_)) => panic!("an empty source is malformed input"),
         Ok(_) => panic!("an empty selected theory cannot authorize proof"),
     };
-    let report = super::ProveReport::blank(super::DecisionClass::Malformed, error);
+    let report = super::ProveReport::blank(super::DecisionClass::Malformed, &error);
     assert_eq!(report.common.inputs.len(), 1);
     let diagnostic = &report.common.diagnostics[0];
     assert_eq!(diagnostic.code, "SOURCE_PREPARATION_FAILED");
@@ -145,7 +145,7 @@ fn source_refusal_retains_the_shared_diagnostic_projection() {
         "prepare selected proof source",
         serde_json::json!({"path": "selected.ttl"}),
     );
-    let report = super::ProveReport::blank(super::DecisionClass::Malformed, failure);
+    let report = super::ProveReport::blank(super::DecisionClass::Malformed, &failure);
     let diagnostic = &report.common.diagnostics[0];
     assert_eq!(diagnostic.code, "SOURCE_PREPARATION_FAILED");
     let evidence = diagnostic.diagnostic.as_ref().expect("prove diagnostic");
@@ -193,11 +193,11 @@ fn an_engine_failure_keeps_the_selection_and_the_drops_named_before_it() {
     let units = native_admission.units();
     let named = super::DropRecord::new(super::ENGINE_NATIVE, "SCOPED_CLAIM_NOT_READ", "before");
     let report = super::ProveReport::engine_failure(
-        super::EngineFailure {
+        Box::new(super::EngineFailure {
             diagnostic: super::failure("NATIVE_EXECUTION_FAILED", "the engine stopped"),
             claims_read: Vec::new(),
             native: None,
-        },
+        }),
         &loaded.identities,
         Some(admission),
         native_admission,

@@ -8,6 +8,23 @@ file and adds nothing of its own. Order of authority: [CONSTITUTION.md](./CONSTI
 this file, then the rest of it. Cite Constitution principles by number (for example "Principle 4") in
 commit messages, pull requests and reviews.
 
+## Before you state a result
+
+A statement about the repository is made from the command that proves it, run in the same turn.
+
+* **"Nothing unique is left in this worktree"** comes from `git status --short --ignored` showing no
+  untracked source file. Run it before every `git worktree remove`.
+* **A snapshot commit takes everything:** `git add -A`, never `git add -u`, which leaves untracked
+  files behind.
+* **"This branch holds unique work"** or **"this branch is already on `main`"** comes from
+  `git cherry main <branch>` or a trial cherry-pick, never from the branch name or its age.
+* **"Merged"** comes from `git merge-base --is-ancestor <commit> main` in the top-level checkout,
+  with the commit named.
+* **Where a tool or a pinned version comes from** is read from the `Makefile` pin and the CI
+  workflow that provisions it before anyone is asked.
+
+A result that was not checked is reported as not checked.
+
 ---
 
 ## 1. Goals and standing rules
@@ -110,8 +127,8 @@ gUFO and other external formalisms are typed target views of the canonical kerne
   dialects in `slices/grounding/logic`. The grounding term is the source and the external vocabulary
   the target. A domain slice uses the grounding term and never authors a competing grounding.
   Correspondences ship in the meta-level `graph/correspondence-laws` graph of `gmeow.gts`; SSSOM,
-  EDOAL and FnO are generated views. Read [docs/GROUNDING.md](./docs/GROUNDING.md),
-  [docs/foundational-bridging.md](./docs/foundational-bridging.md) and the owning slice's design set
+  EDOAL and FnO are generated views. Read [slices/grounding/README.md](slices/grounding/README.md),
+  [slices/grounding/logic/design/LOGIC-BRIDGES.md](slices/grounding/logic/design/LOGIC-BRIDGES.md) and the owning slice's design set
   before editing these seams.
 * **Typed views.** OWL and RDFS, Datalog, SHACL, Prolog and gUFO are typed views of the `logic:`
   core. BFO, OBO and RO, SUMO, DUL, YAMATO and OpenCyc are commitment-shifting `BridgeView`s. `math:`
@@ -130,7 +147,7 @@ gUFO and other external formalisms are typed target views of the canonical kerne
   in exactly one slice.
 * **Canonical design sets.** [`slices/grounding/logic/design/`](./slices/grounding/logic/design/),
   [`slices/core/inhabitation/design/`](./slices/core/inhabitation/design/) and
-  [`docs/APPLIED_CATEGORY_THEORY/`](./docs/APPLIED_CATEGORY_THEORY/) are canonical. Read the relevant
+  [`slices/grounding/logic/design/correspondence/`](slices/grounding/logic/design/correspondence/) are canonical. Read the relevant
   ones in full before working in those areas.
 
 ### Validation is authored in `logic:`, never on a shape surface (Principle 17)
@@ -237,6 +254,9 @@ A call that raises a permission prompt stops the session until a person looks.
 * **Measure once.** A measurement taken for one change is the baseline for the next and is retaken
   only when a named merge affects it. Before a long run, say what decision its result changes; if
   none, do not run it.
+* **A measurement is not a merge condition** unless the issue's acceptance names it. A change whose
+  review and gate pass merges; a measurement the issue asks for is taken on `main` afterwards and
+  the issue stays open until its figures are recorded.
 
 ### Delegating
 
@@ -303,6 +323,7 @@ bundled first so it can be `gmeow`.
 | Release | `make release`; `make release-sign-gts SIGN_KEY=… GTS_OUT=dist/gmeow.gts` |
 | Breadth lanes (CI only) | `make heavy` |
 | Off-gate heavy Rust suite | `make maint-rust-heavy` |
+| Import the produced Pydantic wheel and check it against the packed schema | `make maint-pydantic-conformance` |
 
 Targets prefixed `maint-` are maintainer work (network, Docker, heavyweight or report-only) and stay
 outside `make check`.
@@ -320,6 +341,11 @@ says a gate enforces something. A false claim in help text or a comment is itsel
 * `SYNC_OUTPUTS` selects the scope: `generated` (default: the bundle and the `generated/` tree),
   `docs`, or `all` (adds runtime projections such as JSON-LD, YAML-LD and OKF). Narrowing the scope
   never weakens the selected profile's gates. `SYNC_VERBOSE=1` streams stages.
+* `SYNC_PROFILE` selects the build profile (`ordinary` by default, `release` in the release
+  targets). It changes one gate: a release refuses committed dictionary sweep evidence measured
+  over a corpus other than the one it resolved, where an ordinary build warns and records the
+  stale evidence. The declared-point check runs under both. Details: the build-profile section of
+  [docs/GATE-AND-PIPELINE.md](./docs/GATE-AND-PIPELINE.md).
 * Update mode writes only changed files and removes stale owned outputs; check mode renders and
   validates without touching files. CI uses check mode, so it fails on drift.
 * A clean manifest makes a warm run skip the pipeline. The pipeline uses every CPU unless

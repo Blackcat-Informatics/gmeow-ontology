@@ -1506,7 +1506,7 @@ fn logic_fragments_source_admission_records_are_complete_and_separate() {
 
 /// `gmeow logic fragments --format json` with NO `--bundle` — the DEFAULT
 /// production path every real consumer of the shipped `gmeow` binary takes,
-/// exercising the embedded `BUNDLE_GTS` (`crates/gmeow-cli/src/lib.rs`'s
+/// exercising the embedded `shipped bundle` (`crates/gmeow-cli/src/lib.rs`'s
 /// `include_bytes!(env!("GMEOW_BUNDLE_PATH"))`) rather than the `--bundle
 /// <logic module.ttl>` override the other `logic_fragments_*` tests above use to
 /// reach the manifest independent of `make check`.
@@ -1517,7 +1517,7 @@ fn logic_fragments_source_admission_records_are_complete_and_separate() {
 /// users run against. It pins the same real, falsifiable content as
 /// `logic_fragments_json_carries_the_manifest`: all seven
 /// `logic:DecidedFragment` ids and all three retained-boundary ids (with their
-/// technical reasons), read back from `BUNDLE_GTS`.
+/// technical reasons), read back from `shipped bundle`.
 ///
 /// A stale embedded bundle predating the manifest's addition to `module.ttl`
 /// hits the verb's "empty-surface" hard fail (`gmeow-cli.logic-fragments.empty-surface`

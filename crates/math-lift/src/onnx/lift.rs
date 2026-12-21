@@ -242,7 +242,7 @@ impl Lift<'_> {
     }
 
     fn atom(&mut self, text: &str) -> StructNode {
-        self.arena.intern_leaf(TermValue::simple_literal(text))
+        self.arena.intern_leaf(&TermValue::simple_literal(text))
     }
 
     fn app(&mut self, operator: &str, args: &[StructNode]) -> StructNode {
@@ -488,7 +488,7 @@ impl Lift<'_> {
     fn emit_leaf(&mut self, name: &str) -> gmeow_errors::Result<Value> {
         let node = self
             .arena
-            .intern_free(TermValue::simple_literal(format!("onnx:value:{name}")));
+            .intern_free(&TermValue::simple_literal(format!("onnx:value:{name}")));
         let key = self.key_of(node).into_string();
         let (iri, fresh) = self.mint("expr", &key)?;
         if fresh {

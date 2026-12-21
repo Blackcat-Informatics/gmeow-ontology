@@ -5,7 +5,7 @@
 
 use std::collections::BTreeMap;
 
-use purrdf::{RdfLiteral, RdfTerm, SparqlResult};
+use purrdf::{RdfLiteral, RdfTerm};
 use serde_json::{Value, json};
 
 type LiteralKey = (String, String, Option<String>, Option<String>);
@@ -16,18 +16,13 @@ struct Question {
     rationales: BTreeMap<LiteralKey, RdfLiteral>,
 }
 
-pub(super) fn records(result: SparqlResult) -> gmeow_errors::Result<Vec<Value>> {
-    let SparqlResult::Solutions {
-        variables, rows, ..
-    } = result
-    else {
-        return Err(invalid("expected native SELECT solutions"));
-    };
+pub(super) fn records(
+    docs: &std::sync::Arc<purrdf::RdfDataset>,
+    query: &str,
+) -> gmeow_errors::Result<Vec<Value>> {
     let mut questions: BTreeMap<String, Question> = BTreeMap::new();
-    for row in rows {
-        if row.len() != variables.len() {
-            return Err(invalid("malformed native SELECT row width"));
-        }
+    gmeow_bundle_view::native_query::select_each(docs, query, &[], |columns, row| {
+        let variables = columns.names();
         let mut fields = BTreeMap::new();
         for (name, value) in variables.iter().zip(row) {
             if fields.contains_key(name.as_str()) {
@@ -36,7 +31,8 @@ pub(super) fn records(result: SparqlResult) -> gmeow_errors::Result<Vec<Value>> 
             fields.insert(
                 name.as_str(),
                 value
-                    .map(|term| term.to_rdf_term())
+                    .as_ref()
+                    .map(purrdf::TermValue::to_rdf_term)
                     .transpose()
                     .map_err(|why| invalid(&format!("malformed native term: {why}")))?,
             );
@@ -98,7 +94,8 @@ pub(super) fn records(result: SparqlResult) -> gmeow_errors::Result<Vec<Value>> 
             );
             question.rationales.insert(key, value.clone());
         }
-    }
+        Ok(())
+    })?;
     questions
         .into_values()
         .map(|question| {

@@ -3663,3 +3663,83 @@ ex:r a logic:Rule; logic:provenance ex:r;
     assert_eq!(restored.rules, program.rules);
     assert!(restored.axioms.is_empty());
 }
+
+const DISTINCT_NAMES: &str = "ex:f a logic:Formula ; logic:relation logic:termDistinct ;
+    logic:argument [ logic:termIndex 0 ; logic:termIri ex:a ] ,
+                   [ logic:termIndex 1 ; logic:termIri ex:b ] .";
+
+/// PROTECTS: a standalone top-level ground `logic:termDistinct` over two named terms is an
+/// asserted non-identity, lowered to the `logic:differentFrom` axiom the engine reads, not an
+/// inert `termDistinct` fact.
+#[test]
+fn ground_term_distinct_at_top_level_lowers_to_differentfrom() {
+    let (prog, diags) = parse(DISTINCT_NAMES);
+    assert!(
+        !diags
+            .iter()
+            .any(|d| d.code == "PROCEDURAL_ATOM_AT_TOP_LEVEL"),
+        "{diags:?}"
+    );
+    let differs: Vec<_> = prog
+        .axioms
+        .iter()
+        .filter(|a| a.predicate == "https://blackcatinformatics.ca/logic/differentFrom")
+        .collect();
+    assert_eq!(differs.len(), 1, "{:?}", prog.axioms);
+    assert!(
+        !prog
+            .axioms
+            .iter()
+            .any(|a| a.predicate.ends_with("/termDistinct")),
+        "no inert procedural axiom: {:?}",
+        prog.axioms
+    );
+}
+
+/// PROTECTS: a top-level atom that asserts nothing is rejected with a diagnostic naming the
+/// canonical form, never left as an inert axiom: a variable-bearing `logic:termDistinct`, and
+/// any other procedural relation over ground terms.
+#[test]
+fn top_level_procedural_atoms_without_an_asserted_reading_are_refused() {
+    for source in [
+        "ex:f a logic:Formula ; logic:relation logic:termDistinct ;
+            logic:argument [ logic:termIndex 0 ; logic:termVariable \"x\" ] ,
+                           [ logic:termIndex 1 ; logic:termIri ex:b ] .",
+        "ex:f a logic:Formula ; logic:relation logic:termEqual ;
+            logic:argument [ logic:termIndex 0 ; logic:termIri ex:a ] ,
+                           [ logic:termIndex 1 ; logic:termIri ex:b ] .",
+    ] {
+        let (prog, diags) = parse(source);
+        assert!(
+            diags
+                .iter()
+                .any(|d| d.code == "PROCEDURAL_ATOM_AT_TOP_LEVEL"),
+            "{source}: {diags:?}"
+        );
+        assert!(
+            !prog.axioms.iter().any(|a| a.predicate.contains("/term")),
+            "{source}: {:?}",
+            prog.axioms
+        );
+    }
+}
+
+/// PROTECTS: `logic:termDistinct` keeps its inequality-test role inside a formula tree: a
+/// variable-bearing atom nested under a conjunction is unchanged and raises no top-level refusal.
+#[test]
+fn nested_term_distinct_test_is_unchanged() {
+    let (_, diags) = parse(
+        "ex:f a logic:Formula ; logic:and
+            [ a logic:Formula ; logic:relation ex:p ;
+              logic:argument [ logic:termIndex 0 ; logic:termVariable \"x\" ] ] ,
+            [ a logic:Formula ; logic:relation logic:termDistinct ;
+              logic:argument [ logic:termIndex 0 ; logic:termVariable \"x\" ] ,
+                             [ logic:termIndex 1 ; logic:termIri ex:b ] ] .",
+    );
+    assert!(
+        !diags
+            .iter()
+            .any(|d| d.code == "PROCEDURAL_ATOM_AT_TOP_LEVEL"),
+        "{diags:?}"
+    );
+}

@@ -1114,7 +1114,7 @@ gmeow:Merge logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:merg
 # the condition, and the OWL grounding view projects OWL FunctionalProperty (and friends)
 # from it. Authored here rather than in the logic slice because the fact asserted is a
 # fact about this slice's own term, and a grounding slice never depends on a non-grounding
-# slice (docs/GROUNDING.md, the tier rule): the logic: assertion vocabulary is CONSUMED
+# slice (slices/grounding/README.md, the tier rule): the logic: assertion vocabulary is CONSUMED
 # here (gmeow:sliceDependsOn logic), never owned.
 #   logic:PropertyCharacteristicAssertion — logic:characterizes names the property, logic:characteristicSort its characteristic.
 
@@ -2066,3 +2066,245 @@ gmeow:AnnotatedTagSourceIdentityConstraint
     logic:choiceMode "at-least-one" ;
     logic:formalizes gmeow:AnnotatedTag ;
     logic:message "A source object requires a typed byte digest or its supplied scheme fingerprint." .
+
+# Hosted application bindings. The core documents slice supplies the binding, its
+# entry point, origin and capability request; the terms below add the release
+# selection, the content pin, the logical mount, the client identity, the kinds of
+# hosted application and the requested operation and resource. A binding is a
+# request and never a grant: authority is a separate decision recorded elsewhere.
+
+gmeow:TreePin
+    a logic:Class ;
+    logic:subClassOf gmeow:InformationObject ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "tree pin"@x-gmeow-english ;
+    skos:definition "The content-addressed identity of one published tree that a hosted application binding serves. It carries a gmeow:contentDigest of the tree root and, where the tree has a native identity such as a GTS asset root, a files root or a Git tree, that identity as a gmeow:versionFingerprint."@x-gmeow-english ;
+    gmeow:useWhen "Use to fix exactly which bytes a hosted application binding serves, so that serving a different tree is a visible change of pin."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the release event (gmeow:Release) and for the published tree as a rendering (gmeow:Manifestation); it names the identity of the tree, not the tree."@x-gmeow-english ;
+    gmeow:howToUse "Mint one pin per published tree, give it a gmeow:contentDigest and, where known, a gmeow:versionFingerprint, and attach it to the binding with gmeow:hostedPin."@x-gmeow-english ;
+    skos:scopeNote "A pin identifies a tree by digest and holds no credential, signing key or certificate."@x-gmeow-english ;
+    skos:example "ex:pin a gmeow:TreePin ; gmeow:contentDigest \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"^^gmeow:sha256Digest ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:NativeProtocolService
+    a logic:Class ;
+    logic:subClassOf gmeow:Service ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "native protocol service"@x-gmeow-english ;
+    skos:definition "A service that speaks a native protocol to its clients and is not run by a browser. It is disjoint from a browser application, so a binding states which kind of application it hosts."@x-gmeow-english ;
+    gmeow:useWhen "Use for a hosted service that clients reach over a native protocol, such as a replication or synchronization endpoint."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a web application that a browser runs (use gmeow:BrowserApplication) and for the operation descriptor that lists its operations (use gmeow:OperationDescriptor)."@x-gmeow-english ;
+    gmeow:howToUse "Type the service gmeow:NativeProtocolService and attach it to a hosted application binding with gmeow:bindsApplication."@x-gmeow-english ;
+    skos:scopeNote "The class names a kind of service. Whether any client may call it is a separate decision that this vocabulary does not record."@x-gmeow-english ;
+    skos:example "ex:sync a gmeow:NativeProtocolService ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:OperationDescriptor
+    a logic:Class ;
+    logic:subClassOf gmeow:InformationObject ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "operation descriptor"@x-gmeow-english ;
+    skos:definition "A machine-readable description of one operation that a client can ask a host to perform. It is distinct from a browser asset and from the service that performs the operation."@x-gmeow-english ;
+    gmeow:useWhen "Use to name an operation in a capability request so that the request is stated independently of any grant."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a browser asset (a gmeow:WebPage or other gmeow:Manifestation), for a native service (gmeow:NativeProtocolService) and for a granted permission (gmeow:Permission)."@x-gmeow-english ;
+    gmeow:howToUse "Mint one descriptor per operation, give it a label, and reference it from gmeow:requestedOperation on a gmeow:CapabilityRequest."@x-gmeow-english ;
+    skos:scopeNote "A descriptor says what an operation is. It does not say who may perform it, on what, or until when."@x-gmeow-english ;
+    skos:example "ex:readFile a gmeow:OperationDescriptor ; rdfs:label \"read file\"@x-gmeow-english ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:selectedRelease
+    a logic:ObjectProperty ;
+    logic:domain gmeow:HostedApplicationBinding ;
+    logic:range gmeow:Release ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "selected release"@x-gmeow-english ;
+    skos:definition "Relates a hosted application binding to the release it selects. Several bindings may select one release, each for an independent application or static website."@x-gmeow-english ;
+    gmeow:useWhen "Use to state which release a binding hosts."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the published tree (use gmeow:bindsRelease) and for the project a release belongs to (use gmeow:releaseOf)."@x-gmeow-english ;
+    gmeow:howToUse "Assert one gmeow:selectedRelease per binding; give two bindings the same release when one release serves two applications."@x-gmeow-english ;
+    skos:scopeNote "Selecting a release is a declaration and confers no authority."@x-gmeow-english ;
+    skos:example "ex:binding gmeow:selectedRelease ex:release ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:hostedPin
+    a logic:ObjectProperty ;
+    logic:domain gmeow:HostedApplicationBinding ;
+    logic:range gmeow:TreePin ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "hosted pin"@x-gmeow-english ;
+    skos:definition "Relates a hosted application binding to the pin that identifies the exact tree it serves."@x-gmeow-english ;
+    gmeow:useWhen "Use to pin the tree a binding serves by its content identity."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it to name the tree as a rendering (use gmeow:bindsRelease) or to record a grant."@x-gmeow-english ;
+    gmeow:howToUse "Give every binding a pin; the missing-pin constraint reports a binding without one. A rebinding to another tree states a different pin on a new binding."@x-gmeow-english ;
+    skos:scopeNote "The pin is content identity only. It holds no certificate, key or secret."@x-gmeow-english ;
+    skos:example "ex:binding gmeow:hostedPin ex:pin ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:logicalMount
+    a logic:DatatypeProperty ;
+    logic:domain gmeow:HostedApplicationBinding ;
+    logic:range xsd:string ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "logical mount"@x-gmeow-english ;
+    skos:definition "The absolute path prefix, beneath the logical origin, at which a hosted application binding is mounted. Two current bindings on one origin do not share a mount."@x-gmeow-english ;
+    gmeow:useWhen "Use to state where beneath its origin a binding is served, so that several applications share one origin without colliding."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a filesystem path of the published tree and for a full URL; the origin is gmeow:logicalOrigin."@x-gmeow-english ;
+    gmeow:howToUse "Write the mount as an absolute path ending in a slash, for example /editor/, or / for a binding that owns the whole origin."@x-gmeow-english ;
+    skos:scopeNote "The mount is a logical address in the host's namespace. It names no network address."@x-gmeow-english ;
+    skos:example "ex:binding gmeow:logicalMount \"/editor/\" ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:clientMetadataUrl
+    a logic:DatatypeProperty ;
+    logic:domain gmeow:HostedApplicationBinding ;
+    logic:range xsd:anyURI ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "client metadata URL"@x-gmeow-english ;
+    skos:definition "The explicit URL of the client metadata document that identifies the client a hosted application binding presents. Two applications that share a host have distinct client identities."@x-gmeow-english ;
+    gmeow:useWhen "Use to give a browser application its own client identity, so that approving one client never approves another."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for an authorization decision and for a credential; it locates a public description of the client."@x-gmeow-english ;
+    gmeow:howToUse "Assert the URL of the application's own client metadata document; do not reuse one URL for two applications."@x-gmeow-english ;
+    skos:scopeNote "The URL identifies a client. Whether that client holds any authority is decided elsewhere."@x-gmeow-english ;
+    skos:example "ex:binding gmeow:clientMetadataUrl \"https://apps.example.org/editor/client-metadata.json\"^^xsd:anyURI ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:bindsApplication
+    a logic:ObjectProperty ;
+    logic:domain gmeow:HostedApplicationBinding ;
+    logic:range gmeow:Service ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "binds application"@x-gmeow-english ;
+    skos:definition "Relates a hosted application binding to the application it hosts: a gmeow:BrowserApplication or a gmeow:NativeProtocolService. A binding with no application hosts a static website."@x-gmeow-english ;
+    gmeow:useWhen "Use to say which application a binding runs, so that one release can host several independent applications."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a static website, which is hosted by a binding with no application, and for the release."@x-gmeow-english ;
+    gmeow:howToUse "Assert it once per binding, and omit it entirely for a static-only binding that requests no capability."@x-gmeow-english ;
+    skos:scopeNote "Hosting an application is a declaration and confers no authority on it."@x-gmeow-english ;
+    skos:example "ex:editorBinding gmeow:bindsApplication ex:editorApp ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:supersedesBinding
+    a logic:ObjectProperty ;
+    logic:domain gmeow:HostedApplicationBinding ;
+    logic:range gmeow:HostedApplicationBinding ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "supersedes binding"@x-gmeow-english ;
+    skos:definition "Relates a hosted application binding to an earlier binding that it replaces at the same address. The current binding at an address is the one that no other binding supersedes. The replaced binding stays on record."@x-gmeow-english ;
+    gmeow:useWhen "Use to rebind an address to another tree, including an older one, without editing the earlier binding."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it to retire an authority decision; grants and revocations are separate records that a rebinding leaves untouched."@x-gmeow-english ;
+    gmeow:howToUse "State the new binding with its own pin and the same origin and mount, then link it to the binding it replaces."@x-gmeow-english ;
+    skos:scopeNote "Superseding changes which binding is current and changes nothing else on record."@x-gmeow-english ;
+    skos:example "ex:rollback gmeow:supersedesBinding ex:editorBinding ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:HostedGrantRevocation
+    a logic:Class ;
+    logic:subClassOf gmeow:InformationObject ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "hosted grant revocation"@x-gmeow-english ;
+    skos:definition "A record that revokes a rights permission held for a hosted application binding. It is a separate record: it never edits the grant, the binding or any rebinding, and a rebinding leaves it on record."@x-gmeow-english ;
+    skos:example "ex:revocation a gmeow:HostedGrantRevocation ; gmeow:revokesPermission ex:grant ."@x-gmeow-english ;
+    gmeow:useWhen "Use to withdraw a permission that was granted for a hosted application binding while keeping the grant and the binding unchanged."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it to supersede a binding (use gmeow:supersedesBinding) or to state a request (use gmeow:CapabilityRequest); a revocation withdraws only an authority decision."@x-gmeow-english ;
+    gmeow:howToUse "Mint one revocation per withdrawn grant and link it with gmeow:revokesPermission. Keep the revocation out of the manifest; it belongs to the authority record."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:revokesPermission
+    a logic:ObjectProperty ;
+    logic:domain gmeow:HostedGrantRevocation ;
+    logic:range gmeow:Permission ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "revokes permission"@x-gmeow-english ;
+    skos:definition "Relates a hosted grant revocation to the rights permission it withdraws."@x-gmeow-english ;
+    skos:example "ex:revocation gmeow:revokesPermission ex:grant ."@x-gmeow-english ;
+    gmeow:useWhen "Use on a gmeow:HostedGrantRevocation to name the permission it withdraws."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it to grant a permission or to state a request; a permission is an authority decision recorded elsewhere."@x-gmeow-english ;
+    gmeow:howToUse "Name one gmeow:Permission per revocation; a revocation of several permissions is several revocations."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:grantedToBinding
+    a logic:ObjectProperty ;
+    logic:domain gmeow:Permission ;
+    logic:range gmeow:HostedApplicationBinding ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "granted to binding"@x-gmeow-english ;
+    skos:definition "Relates a rights permission to the hosted application binding whose client it authorizes. The permission's assignee is the operator who decided it, which a hosted client cannot be because a client is a service rather than an agent."@x-gmeow-english ;
+    skos:example "ex:grant gmeow:grantedToBinding ex:editorBinding ."@x-gmeow-english ;
+    gmeow:useWhen "Use on a rights permission to state which hosted application binding it authorizes."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it on a capability request, which states an ask, and avoid it to state the binding's tree or entry point."@x-gmeow-english ;
+    gmeow:howToUse "Assert from the gmeow:Permission to the gmeow:HostedApplicationBinding. A rebinding does not move the grant: the grant keeps naming the binding it was decided for."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:requestedOperation
+    a logic:ObjectProperty ;
+    logic:domain gmeow:CapabilityRequest ;
+    logic:range gmeow:OperationDescriptor ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "requested operation"@x-gmeow-english ;
+    skos:definition "Relates a capability request to the operation it asks to perform. The operation is stated independently of the resource, the audience and any grant."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the operation of one capability request."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it to record a permitted action; a permission is a gmeow:Permission decided by an operator."@x-gmeow-english ;
+    gmeow:howToUse "Give each capability request one operation and one resource; use several requests for several operations."@x-gmeow-english ;
+    skos:scopeNote "The property states an ask. It never states an effective grant."@x-gmeow-english ;
+    skos:example "ex:request gmeow:requestedOperation ex:readFile ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:requestedResource
+    a logic:ObjectProperty ;
+    logic:domain gmeow:CapabilityRequest ;
+    logic:range logic:Thing ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "requested resource"@x-gmeow-english ;
+    skos:definition "Relates a capability request to the resource on which the operation is asked, such as an archive or a file root."@x-gmeow-english ;
+    gmeow:useWhen "Use to state what a request is about, separately from the operation and the audience."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the application that asks; that is the binding that carries the request."@x-gmeow-english ;
+    gmeow:howToUse "Point it at the archive, file root or other resource named by the request."@x-gmeow-english ;
+    skos:scopeNote "Naming a resource in a request gives no access to it."@x-gmeow-english ;
+    skos:example "ex:request gmeow:requestedResource ex:archive ."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:HostedMountConflictConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    logic:formalizes gmeow:logicalMount ;
+    logic:message "Two current hosted application bindings on one logical origin cannot share a logical mount; a binding that a later binding supersedes is not current." ;
+    logic:integrity [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "other" ] , [ logic:termIndex 2 ; logic:termVariable "origin" ] , [ logic:termIndex 3 ; logic:termVariable "mount" ] ; logic:forall [ a logic:Formula ; logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation gmeow:logicalOrigin ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "origin" ] ] , [ a logic:Formula ; logic:relation gmeow:logicalOrigin ; logic:argument [ logic:termIndex 0 ; logic:termVariable "other" ] , [ logic:termIndex 1 ; logic:termVariable "origin" ] ] , [ a logic:Formula ; logic:relation gmeow:logicalMount ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "mount" ] ] , [ a logic:Formula ; logic:relation gmeow:logicalMount ; logic:argument [ logic:termIndex 0 ; logic:termVariable "other" ] , [ logic:termIndex 1 ; logic:termVariable "mount" ] ] ] ; logic:consequent [ a logic:Formula ; logic:or [ a logic:Formula ; logic:relation logic:termEqual ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "other" ] ] , [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "newer" ] ; logic:exists [ a logic:Formula ; logic:relation gmeow:supersedesBinding ; logic:argument [ logic:termIndex 0 ; logic:termVariable "newer" ] , [ logic:termIndex 1 ; logic:termVariable "this" ] ] ] , [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "newer" ] ; logic:exists [ a logic:Formula ; logic:relation gmeow:supersedesBinding ; logic:argument [ logic:termIndex 0 ; logic:termVariable "newer" ] , [ logic:termIndex 1 ; logic:termVariable "other" ] ] ] ] ] ] ;
+    rdfs:label "hosted mount conflict constraint"@x-gmeow-english ;
+    skos:definition "Two hosted application bindings that name the same logical origin and the same logical mount are the same binding or one of them is superseded by a later binding at that address. A current binding is one that no later binding supersedes, so a chain of rebindings leaves one current binding. Otherwise two applications would answer one address."@x-gmeow-english ;
+    gmeow:useWhen "Use to refuse a release manifest in which two current bindings claim one origin and mount."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating it as a check of network reachability or of what a host actually serves; it reads only the declared bindings."@x-gmeow-english ;
+    gmeow:howToUse "Give each application its own mount beneath a shared origin, or link a replacing binding to the replaced one with gmeow:supersedesBinding."@x-gmeow-english ;
+    skos:scopeNote "The constraint compares mounts by exact value. It does not normalize paths or compare prefixes."@x-gmeow-english ;
+    skos:example "The source record is governed by gmeow:HostedMountConflictConstraint."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:HostedBindingPinConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    logic:formalizes gmeow:hostedPin ;
+    logic:message "A hosted application binding names a pin that carries a content digest." ;
+    logic:integrity [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ; logic:forall [ a logic:Formula ; logic:antecedent [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:HostedApplicationBinding ] ] ; logic:consequent [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "pin" ] , [ logic:termIndex 1 ; logic:termVariable "digest" ] ; logic:exists [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation gmeow:hostedPin ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "pin" ] ] , [ a logic:Formula ; logic:relation gmeow:contentDigest ; logic:argument [ logic:termIndex 0 ; logic:termVariable "pin" ] , [ logic:termIndex 1 ; logic:termVariable "digest" ] ] ] ] ] ] ;
+    rdfs:label "hosted binding pin constraint"@x-gmeow-english ;
+    skos:definition "Every hosted application binding names a pin that carries a content digest, so that the bytes it serves are identified. A binding without a pin, or with a pin that has no digest, is refused."@x-gmeow-english ;
+    gmeow:useWhen "Use to refuse a binding that does not say which tree it serves."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating it as a check that the digest matches the bytes on disk; it reads the declared pin only."@x-gmeow-english ;
+    gmeow:howToUse "Attach a gmeow:TreePin with a gmeow:contentDigest to every binding by gmeow:hostedPin."@x-gmeow-english ;
+    skos:scopeNote "The constraint applies to every hosted application binding, whether or not it states a logical origin, so it covers static-only bindings as well."@x-gmeow-english ;
+    skos:example "The source record is governed by gmeow:HostedBindingPinConstraint."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:HostedEntryPointAmbiguityConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    logic:formalizes gmeow:entryPoint ;
+    logic:message "A hosted application binding has at most one entry point." ;
+    logic:integrity [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "first" ] , [ logic:termIndex 2 ; logic:termVariable "second" ] ; logic:forall [ a logic:Formula ; logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation gmeow:entryPoint ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "first" ] ] , [ a logic:Formula ; logic:relation gmeow:entryPoint ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "second" ] ] ] ; logic:consequent [ a logic:Formula ; logic:relation logic:termEqual ; logic:argument [ logic:termIndex 0 ; logic:termVariable "first" ] , [ logic:termIndex 1 ; logic:termVariable "second" ] ] ] ] ;
+    rdfs:label "hosted entry point ambiguity constraint"@x-gmeow-english ;
+    skos:definition "A hosted application binding names at most one entry point. Two different entry pages make the page at which the application opens ambiguous."@x-gmeow-english ;
+    gmeow:useWhen "Use to refuse a binding whose opening page cannot be determined from the declaration."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a binding with no entry point, such as a native service; the constraint bounds the count above and requires none."@x-gmeow-english ;
+    gmeow:howToUse "Name one gmeow:entryPoint per binding; to change the entry page, state a new binding that supersedes the old one."@x-gmeow-english ;
+    skos:scopeNote "The constraint compares entry points by identity of the page resource."@x-gmeow-english ;
+    skos:example "The source record is governed by gmeow:HostedEntryPointAmbiguityConstraint."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:NativeProtocolService logic:disjointWith gmeow:BrowserApplication .

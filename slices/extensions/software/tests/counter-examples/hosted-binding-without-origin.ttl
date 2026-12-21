@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Counter-example: a binding states neither a logical origin nor a pin. The pin
+# requirement does not depend on an origin, so the binding is still refused.
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/software/hosting/counter/> .
+
+ex:unplacedBinding a gmeow:HostedApplicationBinding ;
+    gmeow:logicalMount "/app/" .

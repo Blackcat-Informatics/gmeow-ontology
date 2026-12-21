@@ -3,50 +3,6 @@
 version = 4
 
 [[package]]
-name = "aead"
-version = "0.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1973cfbc1a2daf9cf550e74e1f088c28e7f7d8c1e1418fb6c9dc5184b7e84c99"
-dependencies = [
- "crypto-common 0.2.2",
- "inout",
-]
-
-[[package]]
-name = "aes"
-version = "0.9.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "35f0f96ce78e38c3dc6d8948aa8163d06385be74000f3c7a95bf1eef35d3ea32"
-dependencies = [
- "cipher",
- "cpubits",
- "cpufeatures 0.3.0",
-]
-
-[[package]]
-name = "aes-gcm"
-version = "0.11.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f2b8006a0c83f52b62ba44a97b58bf76fe2f70a329e588f67f89691d93d498f"
-dependencies = [
- "aead",
- "aes",
- "cipher",
- "ctr",
- "ctutils",
- "ghash",
-]
-
-[[package]]
-name = "aho-corasick"
-version = "1.1.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ddd31a130427c27518df266943a5308ed92d4b226cc639f5a8f1002816174301"
-dependencies = [
- "memchr",
-]
-
-[[package]]
 name = "allocator-api2"
 version = "0.2.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -62,30 +18,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "block-buffer"
-version = "0.12.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
-dependencies = [
- "hybrid-array",
-]
-
-[[package]]
 name = "cfg-if"
 version = "1.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
-
-[[package]]
-name = "cipher"
-version = "0.5.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e8cf2a2c93cd704877c0858356ed03480ff301ee950b43f1cbe4573b088bfa6c"
-dependencies = [
- "block-buffer 0.12.1",
- "crypto-common 0.2.2",
- "inout",
-]
 
 [[package]]
 name = "clif2tptp"
@@ -95,24 +31,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cmov"
-version = "0.5.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
-
-[[package]]
-name = "const-oid"
-version = "0.10.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
-
-[[package]]
-name = "cpubits"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "15b85f9c39137c3a891689859392b1bd49812121d0d61c9caf00d46ed5ce06ae"
-
-[[package]]
 name = "cpufeatures"
 version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -120,40 +38,6 @@ checksum = "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
 dependencies = [
  "libc",
 ]
-
-[[package]]
-name = "cpufeatures"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8b2a41393f66f16b0823bb79094d54ac5fbd34ab292ddafb9a0456ac9f87d201"
-dependencies = [
- "libc",
-]
-
-[[package]]
-name = "crossbeam-deque"
-version = "0.8.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "622f3fc73690be383c7214310406f28a90e6edeadc3cea882f9d71e495b9711a"
-dependencies = [
- "crossbeam-epoch",
- "crossbeam-utils",
-]
-
-[[package]]
-name = "crossbeam-epoch"
-version = "0.9.21"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dc74980687109a3b14c72fd458107bf0baa1da1a1a805e178d15501ba9b86d9d"
-dependencies = [
- "crossbeam-utils",
-]
-
-[[package]]
-name = "crossbeam-utils"
-version = "0.8.23"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
 
 [[package]]
 name = "crypto-common"
@@ -166,58 +50,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "crypto-common"
-version = "0.2.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
-dependencies = [
- "hybrid-array",
-]
-
-[[package]]
-name = "ctr"
-version = "0.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "baaca1c4b237092596f64d571e9db6ce4109c4ef9742e27590f1709594461f21"
-dependencies = [
- "cipher",
-]
-
-[[package]]
-name = "ctutils"
-version = "0.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d5515a3834141de9eafb9717ad39eea8247b5674e6066c404e8c4b365d2a29e"
-dependencies = [
- "cmov",
-]
-
-[[package]]
 name = "digest"
 version = "0.10.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
 dependencies = [
- "block-buffer 0.10.4",
- "crypto-common 0.1.7",
+ "block-buffer",
+ "crypto-common",
 ]
-
-[[package]]
-name = "digest"
-version = "0.11.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
-dependencies = [
- "block-buffer 0.12.1",
- "const-oid",
- "crypto-common 0.2.2",
-]
-
-[[package]]
-name = "either"
-version = "1.18.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "252afb9ae5eaa683babdc6a068b3f5726eb19e05070c731f9b2a23a7c3e8ed34"
 
 [[package]]
 name = "equivalent"
@@ -250,15 +90,6 @@ dependencies = [
  "cfg-if",
  "libc",
  "r-efi",
-]
-
-[[package]]
-name = "ghash"
-version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2eecf2d5dc9b66b732b97707a0210906b1d30523eb773193ab777c0c84b3e8d5"
-dependencies = [
- "polyval",
 ]
 
 [[package]]
@@ -297,7 +128,7 @@ dependencies = [
  "purrdf-lex",
  "serde",
  "serde_json",
- "sha2 0.10.9",
+ "sha2",
 ]
 
 [[package]]
@@ -331,24 +162,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "hybrid-array"
-version = "0.4.13"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "818356c5132c1fede50f837ca96afbe78ff42413047f4abb886217845e1b6c8c"
-dependencies = [
- "typenum",
-]
-
-[[package]]
-name = "inout"
-version = "0.2.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4250ce6452e92010fdf7268ccc5d14faa80bb12fc741938534c58f16804e03c7"
-dependencies = [
- "hybrid-array",
-]
-
-[[package]]
 name = "itoa"
 version = "1.0.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -367,17 +180,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
-name = "polyval"
-version = "0.7.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f0fa31d631f2b2cb2a544d0aa321ce847a94764d701ca2becc411138b93d49cd"
-dependencies = [
- "cpubits",
- "cpufeatures 0.3.0",
- "universal-hash",
-]
-
-[[package]]
 name = "proc-macro2"
 version = "1.0.106"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -388,9 +190,8 @@ dependencies = [
 
 [[package]]
 name = "purrdf"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d6adeb5f4c7d5b2afa02d698dda9695d5c5f8c443112a00ae4f42244b0250af3"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-columnar",
  "purrdf-core",
@@ -407,7 +208,10 @@ dependencies = [
  "purrdf-lex",
  "purrdf-markdown",
  "purrdf-mime",
+ "purrdf-model",
+ "purrdf-org",
  "purrdf-rdf",
+ "purrdf-regex",
  "purrdf-retrieval",
  "purrdf-shapes",
  "purrdf-shex",
@@ -420,14 +224,21 @@ dependencies = [
  "purrdf-validate",
  "purrdf-xsd",
  "purrdf-yaml",
- "sha2 0.11.0",
+]
+
+[[package]]
+name = "purrdf-aes"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+dependencies = [
+ "purrdf-ed25519",
+ "purrdf-hash",
 ]
 
 [[package]]
 name = "purrdf-cdt"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "747a883ddfe9826d5fa26d130802c5c71811b23655215aa7885ae118920c766f"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-events",
  "purrdf-hash",
@@ -438,9 +249,8 @@ dependencies = [
 
 [[package]]
 name = "purrdf-columnar"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "32d54f1d24126af78cd024542686303a587ace636a6718351c2baaff758c99a7"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-deflate",
@@ -451,9 +261,8 @@ dependencies = [
 
 [[package]]
 name = "purrdf-core"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a397ccb8f029b38c7a1795b1d11b4e73528416e605a70c877efe1443d3374e26"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-cdt",
  "purrdf-deflate",
@@ -461,49 +270,42 @@ dependencies = [
  "purrdf-hash",
  "purrdf-iri",
  "purrdf-lex",
+ "purrdf-regex",
  "purrdf-stack",
  "purrdf-xsd",
- "regex",
- "regex-syntax",
- "sha2 0.11.0",
 ]
 
 [[package]]
 name = "purrdf-datalog"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6801db6869631f0f183bd6a1bfeebcfdbd428503ea57f5812ca21ec692229a06"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
  "purrdf-lex",
- "rayon",
+ "purrdf-par",
 ]
 
 [[package]]
 name = "purrdf-deflate"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e5c1c7345e8fe905aec5e34eda22cc90291a1ed0a62d3d8b971bc89cc0e25a9f"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-hash",
 ]
 
 [[package]]
 name = "purrdf-ed25519"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6811605ad6d577e4f13b1e8b5c3c05ec4fbdcdaae0a5f8659200a756ddc86345"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-hash",
- "sha2 0.11.0",
 ]
 
 [[package]]
 name = "purrdf-entail"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5f2bf99633ec97a139ad26b1002bebb035aef06b9483b878a6d4b7e3622995c1"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-datalog",
@@ -515,18 +317,16 @@ dependencies = [
 
 [[package]]
 name = "purrdf-events"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "02077e4604401eadac676e6b529885589f8cbe11920d034e5c49f4d1ab23a2d6"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-hash",
 ]
 
 [[package]]
 name = "purrdf-geo"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b11a946431e893c73bce842d04420eae80807d2d5bc0cd8b095abc7cd6ac000d"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-geo-kernel",
  "purrdf-sparql-eval",
@@ -534,9 +334,8 @@ dependencies = [
 
 [[package]]
 name = "purrdf-geo-kernel"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "79ffc4b81ffa4cfc4eeddefec05c5a893966fd2319bf96e374673dfd276cacc1"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
@@ -547,9 +346,8 @@ dependencies = [
 
 [[package]]
 name = "purrdf-glob"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d17aceca3d9147884ff18d3d9b7224ddc5de5ecab5ed1ce238ea0085edde3fe"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
@@ -559,48 +357,44 @@ dependencies = [
 
 [[package]]
 name = "purrdf-gts"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ec9de8f2f265117b74d29b38233d7d17a5ef4c09fe4ee649cb579d717b66a607"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
- "aes-gcm",
+ "purrdf-aes",
+ "purrdf-core",
  "purrdf-deflate",
  "purrdf-ed25519",
  "purrdf-events",
  "purrdf-hash",
  "purrdf-iri",
  "purrdf-lex",
+ "purrdf-par",
  "purrdf-xsd",
  "purrdf-zstd",
- "rayon",
- "sha2 0.11.0",
 ]
 
 [[package]]
 name = "purrdf-hash"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1cbe7e1b1b6ebe3e36de11945079d55a129555fb35127f43bebf0e6d7a881594"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 
 [[package]]
 name = "purrdf-hnsw"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9eb416b3f0d7c88003e2bc4b5bcc35bba08a0977f672f4daf9265f258ee5c8d6"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
  "purrdf-lex",
+ "purrdf-par",
  "purrdf-sparql-eval",
  "purrdf-xsd",
- "rayon",
 ]
 
 [[package]]
 name = "purrdf-iri"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7c0cdb396dcc0c71dcb374a313cc0efbdf9da847c96e14ac9cc12a31387252e4"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-hash",
  "purrdf-lex",
@@ -608,9 +402,8 @@ dependencies = [
 
 [[package]]
 name = "purrdf-json"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a95688250e2038f68cf10e8134c3402e8e91f2d25fa5551bf20b6fe7bd9bdcdb"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
@@ -619,18 +412,16 @@ dependencies = [
 
 [[package]]
 name = "purrdf-lex"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "028953d9bd42808b4afc162c58d8ccb22164b366344bb3553ecd63dcc02d25a1"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-hash",
 ]
 
 [[package]]
 name = "purrdf-markdown"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f17544e8691048c96941af88fc0aed8b2390310f9f41e71b58fd3b9d48ed93e2"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
@@ -639,9 +430,8 @@ dependencies = [
 
 [[package]]
 name = "purrdf-mime"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "923275f6c4f4562310bd881b5e5897f90da64bccc0b03893b6d6823f51a94298"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
@@ -650,10 +440,47 @@ dependencies = [
 ]
 
 [[package]]
+name = "purrdf-model"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+dependencies = [
+ "purrdf-hash",
+ "purrdf-lex",
+ "purrdf-model-derive",
+]
+
+[[package]]
+name = "purrdf-model-derive"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+dependencies = [
+ "purrdf-hash",
+]
+
+[[package]]
+name = "purrdf-org"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+dependencies = [
+ "purrdf-core",
+ "purrdf-hash",
+ "purrdf-lex",
+ "purrdf-regex",
+ "purrdf-xsd",
+]
+
+[[package]]
+name = "purrdf-par"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+dependencies = [
+ "purrdf-hash",
+]
+
+[[package]]
 name = "purrdf-rdf"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "adff826372682206b1ee767ed79ad716bd46f3bd86823f4bcf2fd1473bceffba"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-ed25519",
@@ -662,19 +489,26 @@ dependencies = [
  "purrdf-hash",
  "purrdf-iri",
  "purrdf-lex",
+ "purrdf-model",
+ "purrdf-par",
+ "purrdf-regex",
  "purrdf-sparql-algebra",
  "purrdf-sparql-eval",
  "purrdf-xsd",
- "rayon",
- "regex",
- "sha2 0.11.0",
+]
+
+[[package]]
+name = "purrdf-regex"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
+dependencies = [
+ "purrdf-hash",
 ]
 
 [[package]]
 name = "purrdf-retrieval"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c73705b5faf111d56f2a3a45a8ab2eede89f3513c431f4244b4e7ead3a3245a1"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
@@ -687,9 +521,8 @@ dependencies = [
 
 [[package]]
 name = "purrdf-shapes"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7c87fafe944f392bb93e60eb35195d09b68a687f891456b32c739cbd86d4bee8"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-datalog",
@@ -697,21 +530,20 @@ dependencies = [
  "purrdf-hash",
  "purrdf-iri",
  "purrdf-lex",
+ "purrdf-par",
  "purrdf-rdf",
+ "purrdf-regex",
  "purrdf-slice",
  "purrdf-sparql-algebra",
  "purrdf-sparql-eval",
  "purrdf-stack",
  "purrdf-xsd",
- "rayon",
- "regex",
 ]
 
 [[package]]
 name = "purrdf-shex"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b1260d8357efc7320ca5b5333d5bfd56216a26ec05f0de1183ee9da7312f2793"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
@@ -723,27 +555,24 @@ dependencies = [
 
 [[package]]
 name = "purrdf-slice"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5937a290b47b25775301d4256050105064d7990ff471dbe55b4f4d74523b6121"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-gts",
  "purrdf-hash",
  "purrdf-iri",
  "purrdf-lex",
+ "purrdf-par",
  "purrdf-rdf",
+ "purrdf-regex",
  "purrdf-sparql-algebra",
- "rayon",
- "regex",
- "sha2 0.11.0",
 ]
 
 [[package]]
 name = "purrdf-sparql-algebra"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "129178b686fe6e866f1220f409d48070f6b5497e1105edf68264c44b289cffd7"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-cdt",
  "purrdf-hash",
@@ -754,9 +583,8 @@ dependencies = [
 
 [[package]]
 name = "purrdf-sparql-eval"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0fe4ecd4a1023b45beb93bb12eb3d27dd86e3df2027da2bf1acae887dff78b83"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "getrandom",
  "purrdf-cdt",
@@ -765,19 +593,17 @@ dependencies = [
  "purrdf-hash",
  "purrdf-iri",
  "purrdf-lex",
+ "purrdf-par",
  "purrdf-sparql-algebra",
  "purrdf-sparql-results",
  "purrdf-stack",
  "purrdf-xsd",
- "rayon",
- "sha2 0.11.0",
 ]
 
 [[package]]
 name = "purrdf-sparql-results"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7886048e6754bd260224ca81d64ecad649a50c9b1982cc1c6b2e4dd76147f865"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
@@ -787,9 +613,8 @@ dependencies = [
 
 [[package]]
 name = "purrdf-stack"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "36798bc41673c8343edeb1d1362e2982f0ef000538ce7222d76db2f19e4020ca"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "libc",
  "purrdf-hash",
@@ -798,9 +623,8 @@ dependencies = [
 
 [[package]]
 name = "purrdf-text"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "68d1ce83fda1cadeaeed000fd25699ae2130c9b388efadf1030e5c6e74388970"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
@@ -811,26 +635,26 @@ dependencies = [
 
 [[package]]
 name = "purrdf-toml"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b6c92724dea2ce845448efdd49ceeb254a0af7960a2bf65d0381ebf5589d1e3c"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
  "purrdf-lex",
+ "purrdf-model",
  "purrdf-xsd",
 ]
 
 [[package]]
 name = "purrdf-validate"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a59d47c0f207cc94860e77542610486b065d347bed7565016e026d2b0562833d"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-datalog",
  "purrdf-entail",
  "purrdf-geo-kernel",
+ "purrdf-gts",
  "purrdf-hash",
  "purrdf-iri",
  "purrdf-lex",
@@ -840,14 +664,12 @@ dependencies = [
  "purrdf-sparql-results",
  "purrdf-xsd",
  "purrdf-yaml",
- "sha2 0.11.0",
 ]
 
 [[package]]
 name = "purrdf-xsd"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0213c81a34f0abc00f6b25b663935a9f26b0e8acc474fc0b5eff068903a343bb"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-hash",
  "purrdf-lex",
@@ -855,9 +677,8 @@ dependencies = [
 
 [[package]]
 name = "purrdf-yaml"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fb303dca0b8ccf1187c079fe6e833427afe4e60b0db867a5c312d0c25c6a95e0"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-core",
  "purrdf-hash",
@@ -866,9 +687,8 @@ dependencies = [
 
 [[package]]
 name = "purrdf-zstd"
-version = "5.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "937513929488b2efa3cb6c88f5a4cd0a645b431bd0fe24c87b8758acb62193b1"
+version = "5.1.2"
+source = "git+https://github.com/Blackcat-Informatics/purrdf?rev=3e34a5c0893600f0ce405c0480cb55ba08ea6874#3e34a5c0893600f0ce405c0480cb55ba08ea6874"
 dependencies = [
  "purrdf-hash",
  "purrdf-lex",
@@ -888,55 +708,6 @@ name = "r-efi"
 version = "6.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
-
-[[package]]
-name = "rayon"
-version = "1.12.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fb39b166781f92d482534ef4b4b1b2568f42613b53e5b6c160e24cfbfa30926d"
-dependencies = [
- "either",
- "rayon-core",
-]
-
-[[package]]
-name = "rayon-core"
-version = "1.13.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91"
-dependencies = [
- "crossbeam-deque",
- "crossbeam-utils",
-]
-
-[[package]]
-name = "regex"
-version = "1.13.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d"
-dependencies = [
- "aho-corasick",
- "memchr",
- "regex-automata",
- "regex-syntax",
-]
-
-[[package]]
-name = "regex-automata"
-version = "0.4.18"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ad8553b9b26413251cbf30e620595c7a41b3887f03da04579c0e6b0d6a06b4b2"
-dependencies = [
- "aho-corasick",
- "memchr",
- "regex-syntax",
-]
-
-[[package]]
-name = "regex-syntax"
-version = "0.8.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
 
 [[package]]
 name = "serde"
@@ -988,19 +759,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
 dependencies = [
  "cfg-if",
- "cpufeatures 0.2.17",
- "digest 0.10.7",
-]
-
-[[package]]
-name = "sha2"
-version = "0.11.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "446ba717509524cb3f22f17ecc096f10f4822d76ab5c0b9822c5f9c284e825f4"
-dependencies = [
- "cfg-if",
- "cpufeatures 0.3.0",
- "digest 0.11.3",
+ "cpufeatures",
+ "digest",
 ]
 
 [[package]]
@@ -1031,16 +791,6 @@ name = "unicode-ident"
 version = "1.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
-
-[[package]]
-name = "universal-hash"
-version = "0.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f4987bdc12753382e0bec4a65c50738ffaabc998b9cdd1f952fb5f39b0048a96"
-dependencies = [
- "crypto-common 0.2.2",
- "ctutils",
-]
 
 [[package]]
 name = "version_check"

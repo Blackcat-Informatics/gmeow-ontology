@@ -22,6 +22,7 @@ pub(crate) use session::NativeReasoningSession;
 pub mod dl;
 pub mod el;
 pub(crate) mod enactment;
+pub use enactment::{ConstraintFinding, grade_constraints};
 mod leave_one_out;
 pub mod ledger;
 pub mod math_gate;
@@ -750,7 +751,7 @@ pub fn reason_prepared_theory_within(
     admit_selected_source_rules(
         inventory,
         ingress.resolved_selection(),
-        SelectedRuleProfile::Procedural,
+        &SelectedRuleProfile::Procedural,
     )?;
     let closure = program::execute(&selected.prepared, input, domains, budget.max_steps)?;
     Ok(result_from_closure(&selected.prepared, closure, budget.max_steps)?.0)
@@ -767,7 +768,7 @@ enum SelectedRuleProfile {
 fn admit_selected_source_rules(
     inventory: &gmeow_logic_compile::source_inventory::SourceInventory<'_>,
     selection: &gmeow_logic_compile::source_inventory::ResolvedTheorySelection,
-    profile: SelectedRuleProfile,
+    profile: &SelectedRuleProfile,
 ) -> gmeow_errors::Result<()> {
     use gmeow_logic_compile::frontend::{OwnerDisposition, OwnerFamily};
     use gmeow_logic_compile::source_inventory::{SourceObligationOrigin, TheoryUnitSelection};
@@ -831,8 +832,21 @@ pub(crate) fn reason_program_budgeted(
     max_steps: Option<u64>,
 ) -> gmeow_errors::Result<(ReasoningResult, BudgetStatus, u64)> {
     let prepared = crate::program_analysis::prepare_program(program)?;
-    let closure = program::execute(&prepared, input, domains, max_steps)?;
-    result_from_closure(&prepared, closure, max_steps)
+    reason_prepared_program(&prepared, input, domains, max_steps)
+}
+
+/// Execute one native preparation over `input`: the single forward path every
+/// program-driven reasoning entry shares, whether the preparation was lowered from a
+/// [`gmeow_logic_compile::ir::LogicProgram`] or carries gate rules hydrated from an
+/// authenticated law record.
+pub(crate) fn reason_prepared_program(
+    prepared: &crate::program_analysis::PreparedProgram,
+    input: PreparedReasoningInput,
+    domains: &crate::physical::SelectedDomains,
+    max_steps: Option<u64>,
+) -> gmeow_errors::Result<(ReasoningResult, BudgetStatus, u64)> {
+    let closure = program::execute(prepared, input, domains, max_steps)?;
+    result_from_closure(prepared, closure, max_steps)
 }
 
 fn result_from_closure(
@@ -866,6 +880,7 @@ fn result_from_closure(
         classes: closure.classes,
         chase_certificates: closure.certificates,
         witness_derivations: closure.witnesses,
+        goal_assessments: closure.goal_assessments,
     };
     let result = ReasoningResult::from_native_closure(
         closure.inferred,

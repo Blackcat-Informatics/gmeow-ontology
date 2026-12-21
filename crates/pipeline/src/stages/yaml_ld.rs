@@ -129,10 +129,10 @@ impl Stage for YamlLdStage {
         // v2: adds deterministic YAML-LD-star output and the preservation ledger.
         "yaml_ld.jsonld_star.v2-yaml-ld"
     }
-    fn run(&self, _input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
+    fn run(&self, input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
         // THIS run's carrier dataset, read directly off the snapshot product's bundle
         // — no re-parse of the gmeow.gts bytes (GTS is exit-only).
-        let dataset = crate::stages::carrier::snapshot_dataset(_input.upstream)?;
+        let dataset = crate::stages::carrier::snapshot_dataset(input.upstream)?;
         let json = serialize_graph(dataset.as_ref())?;
         let yaml = serialize_graph_yaml(dataset.as_ref(), None)?;
         let preservation = preservation_ledger();
@@ -258,7 +258,7 @@ pub(crate) fn canonical_lines(dataset: &RdfDataset) -> Vec<String> {
     // triples before canonicalizing.
     let canonical = purrdf::canonical_flat_nquads(
         dataset,
-        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+        &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
     )
     .expect("RDFC-1.0 canonicalization of parsed dataset");
     let mut lines: Vec<String> = canonical.nquads().lines().map(str::to_owned).collect();

@@ -66,10 +66,10 @@ use std::collections::{BTreeMap, HashMap};
 
 use gmeow_logic_compile::ir::ReasoningProgramIr;
 
-// The structured proof view projects PurRDF's `FolProof` (the backward lane's proof term), NOT
-// the retired native `crate::physical::proof` arena term. Step identity is
-// PurRDF's content-addressed proof digest (`derivation_id`) under gmeow's own `DERIVATION_PREFIX`,
-// and conclusion surfaces are explicitly rendered from its retained structural terms.
+// The structured proof view projects PurRDF's `FolProof` (the backward lane's proof term).
+// Step identity is PurRDF's content-addressed proof digest (`derivation_id`) under gmeow's own
+// `DERIVATION_PREFIX`, and conclusion surfaces are explicitly rendered from its retained
+// structural terms.
 use purrdf::datalog::resolve_fol::{
     FolAnswerContract, FolControl, FolProof, FolStatus, FolTerm, check_fol_proof, render,
     resolve_fol,

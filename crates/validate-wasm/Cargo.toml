@@ -42,12 +42,10 @@ purrdf-lex.workspace = true
 # library version byte-for-byte, and one CLI serves every wasm crate in the build.
 # `make wasm-pkg` and the CI Node lane install the matching `wasm-bindgen-cli`.
 wasm-bindgen.workspace = true
+gmeow-browser-host.workspace = true
 # Host-target unit tests parse the `gmn_validate` JSON verdict back to assert the exact
 # `conformant` flag + `failureClass` IRI (the load-bearing unknown-glyph rejection); they
 # reuse the native JSON dependency above (a normal dep is already in scope for tests).
-
-[target.'cfg(target_arch = "wasm32")'.dependencies]
-gmeow-browser-host.workspace = true
 
 [dev-dependencies]
 # Corpus-backed host contracts only read compact, producer-selected source verdicts.

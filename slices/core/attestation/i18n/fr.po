@@ -860,3 +860,19 @@ msgstr "Ne pas créer de sel par défaut ou de remplacement, traiter un sel abse
 msgctxt "https://blackcatinformatics.ca/gmeow/leafSalt|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Preserve the supplied bytes and selected disclosure context with the corresponding kind and identifier. This property generates no randomness, validates no salt length and authorizes no retention of earlier openings."
 msgstr "Conserver les octets fournis et le contexte de divulgation sélectionné avec le type et l’identifiant correspondants. Cette propriété ne génère aucun aléa, ne valide aucune longueur de sel et n’autorise aucune conservation d’ouvertures antérieures."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/attestation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "attestation"
+msgstr "attestation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/attestation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Attestation Module"
+msgstr "Module GMEOW d’attestation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/attestation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The attestation slice of the GMEOW ontology (core tier): GMEOW Attestation Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "La tranche « attestation » de l’ontologie GMEOW (niveau cœur) : Module GMEOW d’attestation. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/attestation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Attestation Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW d’attestation — classes, propriétés et individus du super-vocabulaire GMEOW."

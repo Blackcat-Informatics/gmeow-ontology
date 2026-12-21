@@ -43,7 +43,7 @@
 
 gmeow:CompetencyQuestion a logic:Class ;
     rdfs:label "competency question"@x-gmeow-english ;
-    skos:definition "A declarative competency test: a SPARQL ASK or SELECT query (inline via gmeow:cqQuery or referenced via gmeow:cqQueryFile) paired with an expected outcome and a rationale, authored as ontology data resident in a slice's tests/ directory. An ASK question pins gmeow:cqExpectAsk; a SELECT question pins its result set via gmeow:cqExpectRow (preferred) or a coarse gmeow:cqExpectRowCount. By default the query runs over the asserted merged ontology (TBox); a question that classifies synthetic instances may overlay a slice-relative ABox fixture via gmeow:cqDataFile, which is inserted onto the asserted merged graph for that one cell only (and only in the gmeow:reasoningNone lane)."@x-gmeow-english ;
+    skos:definition "A declarative ASK or SELECT query with an expected outcome and rationale. The selected graph includes the data overlay before any reasoning. An explicit external corpus isolates the question from repository vocabulary."@x-gmeow-english ;
     skos:example "ex:cqHasName a gmeow:CompetencyQuestion ; gmeow:cqQuery \"ASK { ?p gmeow:hasName ?n }\" ; gmeow:cqExpectAsk true ; gmeow:cqRationale \"Every modelled person must expose a name.\" ."@x-gmeow-english ;
     gmeow:useWhen "Use to pin a question the ontology must be able to answer — a query whose result (a boolean for ASK, a row set for SELECT) is the acceptance criterion for a slice's modelling decisions."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid for structural MUST / MUST-NOT invariants over the module graph (use gmeow:StructuralAssertion) and for example-validation outcomes (use gmeow:ExampleConformance); a competency question is about query-answerability, not graph well-formedness."@x-gmeow-english ;
@@ -52,7 +52,7 @@ gmeow:CompetencyQuestion a logic:Class ;
     logic:subClassOf [
         a logic:Restriction ;
         logic:onProperty gmeow:cqReasoning ;
-        logic:allValuesFrom [ logic:oneOf ( gmeow:reasoningNone gmeow:reasoningRdfs ) ] ;
+        logic:allValuesFrom [ logic:oneOf ( gmeow:reasoningNone gmeow:reasoningRdfs gmeow:reasoningLogic ) ] ;
     ] .
 
 gmeow:StructuralAssertion a logic:Class ;
@@ -178,17 +178,17 @@ gmeow:violates a gmeow:ConformanceOutcome ;
 
 gmeow:reasoningNone a gmeow:ReasoningProfile ;
     rdfs:label "reasoning: none"@x-gmeow-english ;
-    skos:definition "Evaluate the competency question over the ASSERTED merged ontology, with no materialized entailment — the default. SPARQL property paths (rdfs:subClassOf*, rdfs:subPropertyOf*) still compute transitive closure at query time, so most 'what kinds of X?' questions are answered correctly at no reasoning cost."@x-gmeow-english ;
+    skos:definition "Evaluate the query on the selected asserted graph. SPARQL property paths remain available at query time."@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/test-dsl> .
 
 gmeow:reasoningRdfs a gmeow:ReasoningProfile ;
     rdfs:label "reasoning: RDFS"@x-gmeow-english ;
-    skos:definition "Evaluate the competency question over the merged ontology closed under RDFS — the rdfs2/rdfs3 (domain/range typing), rdfs9 (rdf:type propagation up the class hierarchy), and rdfs5/rdfs7/rdfs11 (subproperty/subclass transitivity and property propagation) rules. Opt into this only when the answer depends on entailment a SPARQL property path cannot express. Computed natively in oxigraph via CONSTRUCT rules iterated to fixpoint — not the OWL 2 RL chase."@x-gmeow-english ;
+    skos:definition "Run the native RDFS domain, range, type and subsumption rules to a fixed point on the selected inputs before answering the competency question."@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/test-dsl> .
 
 gmeow:reasoningLogic a gmeow:ReasoningProfile ;
     rdfs:label "reasoning: native logic:"@x-gmeow-english ;
-    skos:definition "Evaluate the competency question over the FULL native logic: entailment closure — the canonical reasoner (gmeow_logic::reason::reason_program) run over the LogicProgram compiled from the merged sources, including its first-order logic:Formula ASTs. Opt into this when the expected answer is a consequent a law DERIVES, not an asserted fact — in particular a consequent reached through fixed-arity n-ary predication (a reified op/act/mul tuple), which neither the asserted lane nor RDFS can produce. This is the deliberate, opt-in heavy lane (it runs the native chase); the four math: algebra laws (associativity, the determinant homomorphism, the E8 group action, and homomorphic encryption) are its charter consumers."@x-gmeow-english ;
+    skos:definition "Evaluate the question on the native closure of the selected sources. The reasoner compiles the canonical logic program and records its coverage verdict for this selection."@x-gmeow-english ;
     gmeow:useWhen "Use when a competency question's answer is entailed by a logic:Formula (e.g. an equational law over reified n-ary operations) and is absent from the asserted graph and its RDFS closure."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid for questions the asserted graph or its RDFS closure already answer — the native chase is the heaviest lane and pulls the full reasoner into the run; reach for it only for genuine law-entailment questions."@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/test-dsl> .
@@ -229,11 +229,25 @@ gmeow:cqProject a logic:DatatypeProperty ;
 gmeow:cqDataFile a logic:DatatypeProperty  ;
     logic:range xsd:string ;
     rdfs:label "competency data file"@x-gmeow-english ;
-    skos:definition "A SLICE-RELATIVE path to a .ttl file of synthetic instance data (an ABox) overlaid onto the asserted merged ontology for this one competency question only, then removed — resolved against the slice directory, NOT the repository root (the same base as gmeow:exampleFile, and the opposite of the repo-root-relative gmeow:cqQueryFile). The merged ontology is TBox-only, so a competency question that classifies instances (e.g. 'is this event a lie?') has nothing to match against the bare ontology; gmeow:cqDataFile supplies the instances. The overlay only applies in the gmeow:reasoningNone lane: pairing it with gmeow:reasoningRdfs is rejected, because the RDFS closure is computed before the overlay and would not see the fixture's entailments."@x-gmeow-english ;
+    skos:definition "The slice-relative path of a Turtle data file or an external TriG dataset for one competency question. The producer adds this file to the selected graph before any closure. An external corpus requires exactly one data file."@x-gmeow-english ;
     skos:example "ex:cqLie gmeow:cqQueryFile \"queries/competency/deception-lie.rq\" ; gmeow:cqDataFile \"tests/fixtures/deception-lie.ttl\" ; gmeow:cqExpectRow ex:lieRow ."@x-gmeow-english ;
     gmeow:useWhen "Use for a competency question whose query selects over INSTANCE data (an ABox classifier) rather than the asserted vocabulary — supply the synthetic instances as a slice-resident fixture and let the harness overlay them for that cell."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid for questions answered by the asserted ontology alone (omit it — the merged TBox is the graph) and avoid pairing it with gmeow:cqReasoning gmeow:reasoningRdfs (the overlay is only honoured in the asserted lane)."@x-gmeow-english ;
-    gmeow:howToUse "Write the path relative to the OWNING SLICE (e.g. `tests/fixtures/<name>.ttl`), author the synthetic instances the query is meant to classify in that .ttl, and pin the expected classification with gmeow:cqExpectRow; the harness overlays the fixture onto the asserted merged graph, runs the one query, and removes it again."@x-gmeow-english ;
+    gmeow:avoidWhen "Omit a data overlay when the repository graph alone supplies the selected evidence."@x-gmeow-english ;
+    gmeow:howToUse "Give the path from the owning slice. Select the required reasoning lane and record the expected answer."@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/test-dsl> .
+
+gmeow:cqExternalCorpus a logic:ObjectProperty ;
+    logic:domain gmeow:CompetencyQuestion ;
+    logic:range rdfs:Resource ;
+    rdfs:label "external competency corpus"@x-gmeow-english ;
+    skos:definition "The IRI identifying a self-contained competency corpus. The selected files preserve the default graph and all explicit named worlds. No repository module enters implicitly."@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/test-dsl> .
+
+gmeow:cqImportFile a logic:DatatypeProperty ;
+    logic:domain gmeow:CompetencyQuestion ;
+    logic:range xsd:string ;
+    rdfs:label "competency import file"@x-gmeow-english ;
+    skos:definition "A required Turtle input for an external competency corpus. Resolve each path relative to the owning slice and admit all selected inputs before computing the closure."@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/test-dsl> .
 
 gmeow:cqRationale a logic:DatatypeProperty ;
@@ -319,11 +333,11 @@ gmeow:cqConsumes a logic:ObjectProperty  ;
 gmeow:cqReasoning a logic:ObjectProperty  ;
     logic:range gmeow:ReasoningProfile ;
     rdfs:label "competency reasoning profile"@x-gmeow-english ;
-    skos:definition "The entailment lane a competency question is evaluated under (a gmeow:ReasoningProfile). Optional; when omitted the default is gmeow:reasoningNone — the ASSERTED merged ontology, over which SPARQL property paths (rdfs:subClassOf*, rdfs:subPropertyOf*) still supply transitive closure at query time. Set gmeow:reasoningRdfs to evaluate over the RDFS closure of the merged graph for questions whose expected answer is entailed (e.g. a type inferred from a property's rdfs:domain), not asserted."@x-gmeow-english ;
+    skos:definition "The reasoning profile applied to the complete selected input of a competency question. The default profile, gmeow:reasoningNone, evaluates the asserted graph."@x-gmeow-english ;
     skos:example "ex:cq gmeow:cqReasoning gmeow:reasoningRdfs ."@x-gmeow-english ;
     gmeow:useWhen "Use only when a SELECT/ASK answer depends on RDFS entailment the asserted graph does not carry — domain/range typing, rdf:type propagation up the class hierarchy, or subclass/subproperty transitivity that a property path cannot express in the query itself."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid for the common case answerable on the asserted graph: every profile above gmeow:reasoningNone closes the graph first, so omitting it keeps the question on the fast default lane. Reasoning is monotonic, so a question that does NOT need entailment returns the same answer either way."@x-gmeow-english ;
-    gmeow:howToUse "Leave it unset for the default (asserted + property paths); set gmeow:reasoningRdfs to opt the single question into the RDFS-closed graph. The harness builds the closure once per spec file and only when some question requests it."@x-gmeow-english ;
+    gmeow:howToUse "Choose gmeow:reasoningRdfs for domain and subsumption closure, or gmeow:reasoningLogic for native entailments. Apply the selection to the data and all declared imports together."@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/test-dsl> .
 
 # --------------------------------------------------------------------------- #
@@ -530,35 +544,6 @@ gmeow:CompetencyQuestionQueryChoiceConstraint
     logic:choiceMode "exactly-one" ;
     logic:formalizes gmeow:CompetencyQuestion ;
     logic:message "CompetencyQuestion needs exactly one of gmeow:cqQuery (inline) or gmeow:cqQueryFile (referenced)"@x-gmeow-english .
-
-# gmeow:cqDataFile is only honoured in the asserted (gmeow:reasoningNone) lane —
-# pairing it with gmeow:reasoningRdfs is a closed-world co-occurrence violation,
-# so this mirrors the organization gmeow:MembershipFillsPostOrgMismatchConstraint
-# raw-Formula idiom (a guarded non-existence over two named values).
-gmeow:CompetencyQuestionDataFileReasoningConstraint
-    a logic:Constraint ;
-    rdfs:label "CompetencyQuestion data-file reasoning-lane constraint"@x-gmeow-english ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/test-dsl> ;
-    gmeow:graphBoxRole gmeow:boxTBox ;
-    skos:definition "A closed-world integrity constraint: a gmeow:CompetencyQuestion carrying a gmeow:cqDataFile must not also declare gmeow:cqReasoning gmeow:reasoningRdfs — the overlay is only honoured in the asserted lane."@x-gmeow-english ;
-    logic:formalizes gmeow:CompetencyQuestion ;
-    logic:message "CompetencyQuestion gmeow:cqDataFile is only honoured in the asserted (gmeow:reasoningNone) lane, not gmeow:reasoningRdfs"@x-gmeow-english ;
-    logic:integrity logic:cqdfForall .
-logic:cqdfForall a logic:Formula ;
-    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
-    logic:forall logic:cqdfImpl .
-logic:cqdfImpl a logic:Formula ; logic:antecedent logic:cqdfGuard ; logic:consequent logic:cqdfNot .
-logic:cqdfGuard a logic:Formula ; logic:relation <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:CompetencyQuestion ] .
-logic:cqdfNot a logic:Formula ; logic:not logic:cqdfExists .
-logic:cqdfExists a logic:Formula ;
-    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "d" ] ;
-    logic:exists logic:cqdfBody .
-logic:cqdfBody a logic:Formula ; logic:and logic:cqdfHasData , logic:cqdfIsRdfs .
-logic:cqdfHasData a logic:Formula ; logic:relation gmeow:cqDataFile ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "d" ] .
-logic:cqdfIsRdfs a logic:Formula ; logic:relation gmeow:cqReasoning ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:reasoningRdfs ] .
 
 # gmeow:cqExpectAsk XOR (gmeow:cqExpectRow OR gmeow:cqExpectRowCount): the SELECT
 # side is itself a disjunction of two predicates, so this is NOT a flat
@@ -830,6 +815,16 @@ gmeow:reasonerDrivenDischarge a gmeow:CounterExampleDischarge ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/test-dsl> .
 
 # Canonical property characteristics (Principle 17).
+
+gmeow:testDslCqExternalCorpusFunctionality
+    a logic:NamedIndividual, logic:PropertyCharacteristicAssertion ;
+    rdfs:label "single external corpus"@x-gmeow-english ;
+    skos:definition "A competency question names at most one external corpus."@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/test-dsl> ;
+    logic:characterizes gmeow:cqExternalCorpus ;
+    logic:characteristicSort logic:functionalProperty ;
+    logic:formalizes gmeow:cqExternalCorpus ;
+    gmeow:graphBoxRole gmeow:boxABox .
 
 gmeow:testDslCqDataFileFunctionality
     a logic:NamedIndividual, logic:PropertyCharacteristicAssertion ;

@@ -94,7 +94,7 @@ pub fn observe_positive(
 }
 
 fn record_failure(error: impl Into<gmeow_errors::Diag>) -> gmeow_errors::RecordedDiag {
-    gmeow_errors::DiagLedger::new().record(error.into(), gmeow_errors::StageId::new("gmn1-vector"))
+    gmeow_errors::DiagLedger::new().record(&error.into(), gmeow_errors::StageId::new("gmn1-vector"))
 }
 
 #[path = "gmn_conformance.tests.rs"]

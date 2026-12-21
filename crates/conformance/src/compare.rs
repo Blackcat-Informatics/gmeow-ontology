@@ -55,23 +55,34 @@ fn parse_native_dataset(
     })
 }
 
-/// Canonicalize a serialized RDF document to a sorted list of canonical N-Quads
-/// strings.
-///
-/// Parses `text` in `format`, applies RDFC-1.0 canonical blank-node labelling, and
-/// returns the canonicalized quads as a sorted `Vec` of their N-Quads strings. Two
-/// RDF documents are graph-isomorphic iff their canonical quad lists are equal — the
+/// The digest of the canonical line sequence of `dataset`; no document is built.
+/// Two RDF documents are graph-isomorphic iff these digests are equal — the
 /// rdflib-free replacement for `rdflib.compare.isomorphic`.
-fn canonical_quads(text: &str, media_type: &str) -> gmeow_errors::Result<Vec<String>> {
-    // Native text ingress: parse via the gmeow-gts codecs, not oxigraph::io.
-    let dataset = parse_native_dataset(text, media_type)?;
+fn canonical_digest(dataset: &purrdf::RdfDataset) -> gmeow_errors::Result<impl Eq + use<>> {
+    purrdf::try_canonical_digest_view(
+        dataset,
+        &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+    )
+    .map_err(|e| {
+        Diag::of_kind(RdfCompare {
+            detail: format!("RDF canonicalization error: {e}"),
+        })
+    })
+}
+
+/// The sorted list of canonical N-Quads strings of `dataset`, built only to describe
+/// a mismatch quad by quad.
+///
+/// Applies RDFC-1.0 canonical blank-node labelling and returns the canonicalized
+/// quads as a sorted `Vec` of their N-Quads strings.
+fn canonical_quads(dataset: &purrdf::RdfDataset) -> gmeow_errors::Result<Vec<String>> {
     // Native flat RDFC-1.0: the oxigraph-free canonical N-Quads document. This
     // is byte-identical to the prior oxigraph flat-canonical path (proven by the
     // `canonical_flat_nquads_byte_matches_oxigraph_path` gate in purrdf), so the
     // graph-isomorphism verdict is unchanged. Splitting into lines and sorting yields
     // the same canonical quad set the comparator compared before.
     let canonical = purrdf::canonical_flat_nquads(
-        &dataset,
+        dataset,
         &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
     )
     .map_err(|e| {
@@ -123,17 +134,34 @@ pub fn compare_text(actual: &str, expected: &str) -> Vec<String> {
 /// Python runner did). A parse error on either side surfaces as a single diff
 /// line (it still fails the case loudly).
 pub fn compare_rdf(actual_text: &str, expected_text: &str, media_type: &str) -> Vec<String> {
-    let actual = match canonical_quads(actual_text, media_type) {
+    // Native text ingress: parse via the gmeow-gts codecs, not oxigraph::io.
+    let actual_dataset = match parse_native_dataset(actual_text, media_type) {
+        Ok(d) => d,
+        Err(e) => return vec![format!("actual {e}")],
+    };
+    let actual_digest = match canonical_digest(&actual_dataset) {
+        Ok(d) => d,
+        Err(e) => return vec![format!("actual {e}")],
+    };
+    let expected_dataset = match parse_native_dataset(expected_text, media_type) {
+        Ok(d) => d,
+        Err(e) => return vec![format!("expected {e}")],
+    };
+    let expected_digest = match canonical_digest(&expected_dataset) {
+        Ok(d) => d,
+        Err(e) => return vec![format!("expected {e}")],
+    };
+    if actual_digest == expected_digest {
+        return vec![];
+    }
+    let actual = match canonical_quads(&actual_dataset) {
         Ok(q) => q,
         Err(e) => return vec![format!("actual {e}")],
     };
-    let expected = match canonical_quads(expected_text, media_type) {
+    let expected = match canonical_quads(&expected_dataset) {
         Ok(q) => q,
         Err(e) => return vec![format!("expected {e}")],
     };
-    if actual == expected {
-        return vec![];
-    }
 
     let actual_set: BTreeSet<&String> = actual.iter().collect();
     let expected_set: BTreeSet<&String> = expected.iter().collect();

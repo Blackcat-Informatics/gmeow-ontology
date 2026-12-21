@@ -92,7 +92,7 @@ gmeow:accountService
     rdfs:range gmeow:OnlineService ;
     skos:definition "The online service an account is held with. Functional — an account is on one service."@x-gmeow-english ;
     skos:example "ex:lillithMastodon gmeow:accountService ex:fosstodon ."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid for the holder of the account (use gmeow:holdsAccount) and for the service's homepage IRI (use gmeow:accountServiceHomepage); since it is functional, never assert two services for one account — model a moved account as a distinct OnlineAccount."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for the holder of the account (use gmeow:holdsAccount) and for the service's homepage IRI (use gmeow:accountServiceHomepage); since it is functional, never assert two services for one account ; a host change that keeps the account's identifier keeps the account and is recorded as a time-scoped gmeow:accountServiceEndpoint statement."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox ;
     gmeow:howToUse "Assert gmeow:accountService from the OnlineAccount to its gmeow:OnlineService; read the service's liveness from that service object rather than duplicating status on every account."@x-gmeow-english ;
     gmeow:useWhen "Use to link an account to the single service or platform it is held with — the account-to-service edge that places a handle on its network, forge, or federated instance."@x-gmeow-english .
@@ -310,7 +310,7 @@ gmeow:serviceStatusShutDown
 # the condition, and the OWL grounding view projects OWL FunctionalProperty (and friends)
 # from it. Authored here rather than in the logic slice because the fact asserted is a
 # fact about this slice's own term, and a grounding slice never depends on a non-grounding
-# slice (docs/GROUNDING.md, the tier rule): the logic: assertion vocabulary is CONSUMED
+# slice (slices/grounding/README.md, the tier rule): the logic: assertion vocabulary is CONSUMED
 # here (gmeow:sliceDependsOn logic), never owned.
 #   logic:PropertyCharacteristicAssertion — logic:characterizes names the property, logic:characteristicSort its characteristic.
 
@@ -319,7 +319,7 @@ gmeow:accountServiceFunctionality
         logic:PropertyCharacteristicAssertion ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/accounts> ;
     rdfs:label "accountService is functional"@x-gmeow-english ;
-    skos:definition "Asserts on the canonical carrier that gmeow:accountService is functional: an online account is held with exactly one service, so the account-to-service edge that places a handle on its network, forge, or federated instance carries a single value, and a moved account is modelled as a distinct OnlineAccount rather than a second service."@x-gmeow-english ;
+    skos:definition "Asserts on the canonical carrier that gmeow:accountService is functional: an online account is held with exactly one service, so the account-to-service edge that places a handle on its network, forge, or federated instance carries a single value, and a host change that keeps the account's identifier keeps the same OnlineAccount, recorded as a time-scoped gmeow:accountServiceEndpoint statement rather than a second service."@x-gmeow-english ;
     logic:characterizes gmeow:accountService ;
     logic:characteristicSort logic:functionalProperty ;
     logic:formalizes gmeow:accountService ;
@@ -359,3 +359,31 @@ gmeow:serviceShutdownDateFunctionality
     skos:scopeNote "Scope: this record carries ONE integrity obligation about gmeow:serviceShutdownDate and nothing else. It is not a definition of gmeow:serviceShutdownDate (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."@x-gmeow-english ;
     skos:example "gmeow:serviceShutdownDateFunctionality logic:characterizes gmeow:serviceShutdownDate ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox .
+
+gmeow:accountDid
+    a logic:DatatypeProperty ;
+    logic:domain gmeow:OnlineAccount ;
+    logic:range xsd:string ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/accounts> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "account DID"@x-gmeow-english ;
+    skos:definition "The decentralized identifier (DID) that names an online account and survives a change of its handle."@x-gmeow-english ;
+    gmeow:useWhen "Use to record the stable identifier of an account whose handle may change."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the handle itself, which is gmeow:accountName, and avoid it for a key or a service endpoint."@x-gmeow-english ;
+    gmeow:howToUse "Assert the DID on the OnlineAccount once and carry every changing attribute of the account as its own time-scoped statement: the handle with gmeow:accountName, the hosting endpoint with gmeow:accountServiceEndpoint, the signing key with gmeow:boundToKey and the controlling agent with gmeow:holdsAccount, each annotated with gmeow:validFrom and gmeow:validUntil."@x-gmeow-english ;
+    skos:scopeNote "The DID identifies the account across a handle change and a move to another hosting endpoint; a migration that keeps the DID keeps the account. A handle or display name shared by two accounts never makes them the same account, and a reassigned handle carries no past post, grant or external identity association from its earlier account to the later one. A verified signature made with a key bound to the account supports a statement about the signed bytes only; it does not show that any individual authored or endorsed the signed text."@x-gmeow-english ;
+    skos:example "ex:aliceAccount a gmeow:OnlineAccount ; gmeow:accountDid \"did:plc:examplealice0000000000\" ; gmeow:accountName \"alice.example.test\" {| gmeow:validFrom \"2026-01-01T00:00:00Z\"^^xsd:dateTime |} ."@x-gmeow-english .
+
+gmeow:accountServiceEndpoint
+    a logic:DatatypeProperty ;
+    logic:domain gmeow:OnlineAccount ;
+    logic:range xsd:anyURI ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/accounts> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "account service endpoint"@x-gmeow-english ;
+    skos:definition "The URL of the server that hosts an online account's data at a given time, such as the personal data server named in a DID document."@x-gmeow-english ;
+    skos:example "ex:aliceAccount gmeow:accountServiceEndpoint \"https://pds.example.test\"^^xsd:anyURI {| gmeow:validFrom \"2026-01-01T00:00:00Z\"^^xsd:dateTime ; gmeow:validUntil \"2026-06-01T00:00:00Z\"^^xsd:dateTime |} ."@x-gmeow-english ;
+    skos:scopeNote "Deliberately not functional: successive hosting endpoints of one account coexist, each scoped by gmeow:validFrom and gmeow:validUntil on its own statement, so a migration adds a statement and ends the earlier one without creating a second account. The network an account belongs to stays on the functional gmeow:accountService; a change of hosting endpoint is not a change of service."@x-gmeow-english ;
+    gmeow:useWhen "Use to record where an account was hosted over a period, so that the same account can be traced across a move between hosting servers."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the service or network the account belongs to, which is gmeow:accountService, for the service's homepage, which is gmeow:accountServiceHomepage, and for a key or an identifier."@x-gmeow-english ;
+    gmeow:howToUse "Assert one gmeow:accountServiceEndpoint statement per hosting period on the OnlineAccount and annotate it with gmeow:validFrom and, once the account has moved, gmeow:validUntil; read the current endpoint as the statement whose period contains the instant of interest."@x-gmeow-english .

@@ -236,3 +236,19 @@ msgstr "Portée : cet enregistrement porte UNE seule obligation d'intégrité au
 msgctxt "https://blackcatinformatics.ca/gmeow/postInFunctionality|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Scope: this record carries ONE integrity obligation about gmeow:postIn and nothing else. It is not a definition of gmeow:postIn (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."
 msgstr "Portée : cet enregistrement porte UNE seule obligation d'intégrité au sujet de gmeow:postIn, et rien d'autre. Ce n'est pas une définition de gmeow:postIn (celle-ci figure sur le terme lui-même), ni une forme, ni un second endroit où énoncer le sens du terme — retirez l'enregistrement plutôt que de l'élargir."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/organization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "organization"
+msgstr "organisation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/organization|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Organization Module"
+msgstr "Module GMEOW Organisation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/organization|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The organization slice of the GMEOW ontology (core tier): the ORG-superset layer modelling organizations as gmeow:Agent functional complexes. Membership is a gufo:Relator (foundedOn an agreement, bearing role, post, and period); gmeow:subOrganizationOf specializes the kernel gmeow:partOf spine so department membership propagates by property chain. Roles are values, posts are holder-independent seats, and organization/site/service kinds are open value vocabularies (Principle 9) — never subclasses. Carries the universal reified gmeow:Identifier, the commercial offerings surface, and multi-organization change events; contested membership, succession, and recognition coexist as standpoint-indexed claims (Principles 9/10). Anatomy, dependencies, and consumer are declared in this manifest, which is the sole source of slice identity and tier."
+msgstr "La tranche « organization » de l’ontologie GMEOW (niveau cœur) : la couche de surensemble ORG, qui modélise les organisations comme complexes fonctionnels de gmeow:Agent. L’appartenance est un gufo:Relator (fondée sur un accord, portant un rôle, un poste et une période) ; gmeow:subOrganizationOf spécialise l’épine noyau gmeow:partOf afin que l’appartenance à un département se propage par chaîne de propriétés. Les rôles sont des valeurs, les postes sont des sièges indépendants de leur titulaire, et les types d’organisations, de sites et de services sont des vocabulaires ouverts (principe 9), jamais des sous-classes. Elle porte l’identifiant réifié universel gmeow:Identifier, la surface des offres commerciales et les événements multi-organisationnels ; appartenances contestées, successions et reconnaissances coexistent comme revendications indexées par point de vue (principes 9 et 10). La structure, les dépendances et le consommateur sont déclarés dans ce manifeste, qui est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/organization|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Organization Module — classes, properties, and individuals of the GMEOW super-vocabulary."
+msgstr "Module GMEOW Organisation — classes, propriétés et individus du super-vocabulaire GMEOW."

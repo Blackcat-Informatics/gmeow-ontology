@@ -36,7 +36,7 @@
 use std::collections::{BTreeSet, HashSet, VecDeque};
 
 use gmeow_errors::model::{Finding, Location, Severity};
-use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef, TermValue};
+use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef};
 
 use crate::model::{logic, owl, rdf, rdfs};
 
@@ -50,12 +50,6 @@ fn constraint_source(role: &str, participants: impl IntoIterator<Item = String>)
         ),
         ..Location::default()
     }
-}
-
-/// Resolve an IRI value to its dataset-local [`TermId`], if interned.
-#[inline]
-fn iri_id(ds: &RdfDataset, iri: &str) -> Option<TermId> {
-    ds.term_id_by_value(&TermValue::iri(iri))
 }
 
 /// The OntoUML anti-pattern catalogue URL, cited in messages so failures
@@ -197,7 +191,7 @@ fn local(iri: &str, cfg: &GufoConfig) -> String {
 /// output (mirrors `_gmeow_classes`).
 fn gmeow_classes(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<String> {
     let mut classes: BTreeSet<String> = BTreeSet::new();
-    let Some(type_id) = iri_id(ds, rdf::TYPE) else {
+    let Some(type_id) = ds.term_id_by_iri(rdf::TYPE) else {
         return Vec::new();
     };
     // A class is typed in the canonical `logic:Class`; its generated OWL view uses
@@ -205,7 +199,7 @@ fn gmeow_classes(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<String> {
     // class-less after the `owl:`→`logic:` surface flip.
     for class_id in [owl::CLASS, gmeow_ns::LOGIC_CLASS]
         .into_iter()
-        .filter_map(|m| iri_id(ds, m))
+        .filter_map(|m| ds.term_id_by_iri(m))
     {
         for q in ds.quads_for_pattern(None, Some(type_id), Some(class_id), GraphMatch::Any) {
             if let TermRef::Iri(iri) = ds.resolve(q.s)
@@ -239,13 +233,13 @@ pub(crate) fn proper_ancestors(ds: &RdfDataset, cls: &str) -> HashSet<String> {
     visited.insert(cls.to_owned());
     let subclass_ids: Vec<_> = gmeow_ns::SUB_CLASS_OF
         .iter()
-        .filter_map(|p| iri_id(ds, p))
+        .filter_map(|p| ds.term_id_by_iri(p))
         .collect();
     if subclass_ids.is_empty() {
         return seen;
     }
     while let Some(node) = queue.pop_front() {
-        let Some(subject_id) = iri_id(ds, &node) else {
+        let Some(subject_id) = ds.term_id_by_iri(&node) else {
             continue;
         };
         for subclass_id in &subclass_ids {
@@ -271,7 +265,8 @@ pub(crate) fn proper_ancestors(ds: &RdfDataset, cls: &str) -> HashSet<String> {
 /// `_stereotypes`). Only IRIs in `meta` are kept.
 fn stereotypes(ds: &RdfDataset, cls: &str, meta: &HashSet<String>) -> HashSet<String> {
     let mut out: HashSet<String> = HashSet::new();
-    let (Some(subject_id), Some(type_id)) = (iri_id(ds, cls), iri_id(ds, rdf::TYPE)) else {
+    let (Some(subject_id), Some(type_id)) = (ds.term_id_by_iri(cls), ds.term_id_by_iri(rdf::TYPE))
+    else {
         return out;
     };
     for q in ds.quads_for_pattern(Some(subject_id), Some(type_id), None, GraphMatch::Any) {
@@ -286,9 +281,11 @@ fn stereotypes(ds: &RdfDataset, cls: &str, meta: &HashSet<String>) -> HashSet<St
 
 /// Whether `cls` has `rdf:type cls_type` (a direct type probe).
 fn has_type(ds: &RdfDataset, cls: &str, cls_type: &str) -> bool {
-    let (Some(subject_id), Some(type_id), Some(object_id)) =
-        (iri_id(ds, cls), iri_id(ds, rdf::TYPE), iri_id(ds, cls_type))
-    else {
+    let (Some(subject_id), Some(type_id), Some(object_id)) = (
+        ds.term_id_by_iri(cls),
+        ds.term_id_by_iri(rdf::TYPE),
+        ds.term_id_by_iri(cls_type),
+    ) else {
         return false;
     };
     ds.quads_for_pattern(
@@ -330,7 +327,7 @@ pub fn exactly_one_stereotype(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<Finding>
                 message,
             );
             f.add_location(Location {
-                logical: Some(cls.clone()),
+                logical: Some(cls),
                 ..Location::default()
             });
             problems.push(f);
@@ -349,7 +346,7 @@ pub fn exactly_one_stereotype(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<Finding>
                 message,
             );
             f.add_location(Location {
-                logical: Some(cls.clone()),
+                logical: Some(cls),
                 ..Location::default()
             });
             problems.push(f);
@@ -423,7 +420,7 @@ pub fn identity_overlap(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<Finding> {
                 message,
             );
             f.add_location(Location {
-                logical: Some(cls.clone()),
+                logical: Some(cls),
                 ..Location::default()
             });
             problems.push(f);
@@ -511,7 +508,7 @@ pub fn anti_rigidity_discipline(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<Findin
                     ..Location::default()
                 });
                 f.related_locations
-                    .push(constraint_source("mixed-rigidity", [cls.clone()]));
+                    .push(constraint_source("mixed-rigidity", [cls]));
                 problems.push(f);
             }
         }
@@ -528,11 +525,11 @@ pub fn relator_mediation(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<Finding> {
 
     // The GMEOW object properties (graph iteration order; output is count-only).
     let mut gmeow_object_properties: Vec<String> = Vec::new();
-    if let Some(type_id) = iri_id(ds, rdf::TYPE) {
+    if let Some(type_id) = ds.term_id_by_iri(rdf::TYPE) {
         // Both the canonical `logic:ObjectProperty` and its generated `owl:` view.
         for obj_prop_id in [owl::OBJECT_PROPERTY, gmeow_ns::LOGIC_OBJECT_PROPERTY]
             .into_iter()
-            .filter_map(|m| iri_id(ds, m))
+            .filter_map(|m| ds.term_id_by_iri(m))
         {
             for q in ds.quads_for_pattern(None, Some(type_id), Some(obj_prop_id), GraphMatch::Any) {
                 if let TermRef::Iri(iri) = ds.resolve(q.s)
@@ -617,7 +614,7 @@ pub fn relator_mediation(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<Finding> {
                 message,
             );
             f.add_location(Location {
-                logical: Some(cls.clone()),
+                logical: Some(cls),
                 ..Location::default()
             });
             problems.push(f);
@@ -631,11 +628,11 @@ pub fn relator_mediation(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<Finding> {
 /// `rdfs:subClassOf` or the canonical `logic:subClassOf` subsumption edge.
 fn gmeow_subclasses(ds: &RdfDataset, cls: &str) -> HashSet<String> {
     let mut out: HashSet<String> = HashSet::new();
-    let Some(object_id) = iri_id(ds, cls) else {
+    let Some(object_id) = ds.term_id_by_iri(cls) else {
         return out;
     };
     for pred in gmeow_ns::SUB_CLASS_OF {
-        let Some(subclass_id) = iri_id(ds, pred) else {
+        let Some(subclass_id) = ds.term_id_by_iri(pred) else {
             continue;
         };
         for q in ds.quads_for_pattern(None, Some(subclass_id), Some(object_id), GraphMatch::Any) {
@@ -650,9 +647,10 @@ fn gmeow_subclasses(ds: &RdfDataset, cls: &str) -> HashSet<String> {
 /// Named-node object IRIs of `(subject_iri, predicate_iri, ?)`.
 fn object_iris(ds: &RdfDataset, subject_iri: &str, predicate_iri: &str) -> HashSet<String> {
     let mut out: HashSet<String> = HashSet::new();
-    let (Some(subject_id), Some(predicate_id)) =
-        (iri_id(ds, subject_iri), iri_id(ds, predicate_iri))
-    else {
+    let (Some(subject_id), Some(predicate_id)) = (
+        ds.term_id_by_iri(subject_iri),
+        ds.term_id_by_iri(predicate_iri),
+    ) else {
         return out;
     };
     for q in ds.quads_for_pattern(Some(subject_id), Some(predicate_id), None, GraphMatch::Any) {
@@ -673,7 +671,7 @@ fn is_functional(ds: &RdfDataset, prop: &str) -> bool {
 /// `_all_disjoint_member_sets`). Walks the `owl:members` RDF Collection by hand.
 fn all_disjoint_member_sets(ds: &RdfDataset) -> Vec<HashSet<String>> {
     let mut sets: Vec<HashSet<String>> = Vec::new();
-    let Some(type_id) = iri_id(ds, rdf::TYPE) else {
+    let Some(type_id) = ds.term_id_by_iri(rdf::TYPE) else {
         return sets;
     };
     // A slice authors the axiom in the canonical `logic:` spelling
@@ -681,11 +679,11 @@ fn all_disjoint_member_sets(ds: &RdfDataset) -> Vec<HashSet<String>> {
     // too so an owl:-authored or mixed corpus still walks.
     let adc_ids: Vec<TermId> = [logic::ALL_DISJOINT_CLASSES, owl::ALL_DISJOINT_CLASSES]
         .iter()
-        .filter_map(|iri| iri_id(ds, iri))
+        .filter_map(|iri| ds.term_id_by_iri(iri))
         .collect();
     let members_ids: Vec<TermId> = [logic::MEMBERS, owl::MEMBERS]
         .iter()
-        .filter_map(|iri| iri_id(ds, iri))
+        .filter_map(|iri| ds.term_id_by_iri(iri))
         .collect();
     for adc_id in &adc_ids {
         for q in ds.quads_for_pattern(None, Some(type_id), Some(*adc_id), GraphMatch::Any) {
@@ -715,8 +713,10 @@ fn all_disjoint_member_sets(ds: &RdfDataset) -> Vec<HashSet<String>> {
 /// rdflib's `Collection` follows `rdf:rest` cells; this mirrors that, guarding
 /// against a malformed cyclic list by tracking visited cells (by term id).
 fn collection_members(ds: &RdfDataset, head: TermId) -> HashSet<String> {
-    let rdf_nil = iri_id(ds, rdf::NIL);
-    let (Some(first_id), Some(rest_id)) = (iri_id(ds, rdf::FIRST), iri_id(ds, rdf::REST)) else {
+    let rdf_nil = ds.term_id_by_iri(rdf::NIL);
+    let (Some(first_id), Some(rest_id)) =
+        (ds.term_id_by_iri(rdf::FIRST), ds.term_id_by_iri(rdf::REST))
+    else {
         return HashSet::new();
     };
     let mut out: HashSet<String> = HashSet::new();
@@ -751,7 +751,7 @@ pub fn coequal_facet_orthogonality(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<Fin
 
     // axes = sorted subjects of (?, coequalFacet, "true").
     let mut axes_set: BTreeSet<String> = BTreeSet::new();
-    if let Some(coequal_id) = iri_id(ds, &coequal) {
+    if let Some(coequal_id) = ds.term_id_by_iri(&coequal) {
         for q in ds.quads_for_pattern(None, Some(coequal_id), None, GraphMatch::Any) {
             let is_true =
                 matches!(ds.resolve(q.o), TermRef::Literal { lexical, .. } if lexical == "true");
@@ -912,7 +912,7 @@ fn bridged_pairs(ds: &RdfDataset, axes: &[String]) -> Vec<(String, String)> {
     use std::collections::HashMap;
     let mut adjacency: HashMap<String, HashSet<String>> = HashMap::new();
     for pred in gmeow_ns::SUB_PROPERTY_OF {
-        let Some(subprop_id) = iri_id(ds, pred) else {
+        let Some(subprop_id) = ds.term_id_by_iri(pred) else {
             continue;
         };
         for q in ds.quads_for_pattern(None, Some(subprop_id), None, GraphMatch::Any) {
@@ -931,7 +931,7 @@ fn bridged_pairs(ds: &RdfDataset, axes: &[String]) -> Vec<(String, String)> {
         owl::EQUIVALENT_PROPERTY.to_owned(),
     ]
     .into_iter()
-    .filter_map(|m| iri_id(ds, &m))
+    .filter_map(|m| ds.term_id_by_iri(&m))
     {
         for q in ds.quads_for_pattern(None, Some(equiv_id), None, GraphMatch::Any) {
             if let (TermRef::Iri(s), TermRef::Iri(o)) = (ds.resolve(q.s), ds.resolve(q.o)) {
@@ -977,7 +977,7 @@ fn bridged_pairs(ds: &RdfDataset, axes: &[String]) -> Vec<(String, String)> {
 pub fn frame_declaration_completeness(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<Finding> {
     let has_frame = format!("{}hasReferenceFrame", cfg.namespace);
     let requires = format!("{}requiresFrame", cfg.namespace);
-    let requires_id = iri_id(ds, &requires);
+    let requires_id = ds.term_id_by_iri(&requires);
 
     // props = sorted union of transitive_subjects(subPropertyOf, has_frame) over BOTH
     // the canonical `logic:subPropertyOf` edge and its `rdfs:` projection
@@ -997,7 +997,11 @@ pub fn frame_declaration_completeness(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<
         domains.sort();
         for domain in &domains {
             // (domain, requires, prop) not in graph.
-            let present = match (requires_id, iri_id(ds, domain), iri_id(ds, prop)) {
+            let present = match (
+                requires_id,
+                ds.term_id_by_iri(domain),
+                ds.term_id_by_iri(prop),
+            ) {
                 (Some(p_id), Some(s_id), Some(o_id)) => ds
                     .quads_for_pattern(Some(s_id), Some(p_id), Some(o_id), GraphMatch::Any)
                     .next()
@@ -1035,11 +1039,11 @@ fn transitive_subjects(ds: &RdfDataset, predicate_iri: &str, target: &str) -> Ha
     let mut queue: VecDeque<String> = VecDeque::new();
     seen.insert(target.to_owned());
     queue.push_back(target.to_owned());
-    let Some(predicate_id) = iri_id(ds, predicate_iri) else {
+    let Some(predicate_id) = ds.term_id_by_iri(predicate_iri) else {
         return seen;
     };
     while let Some(node) = queue.pop_front() {
-        let Some(object_id) = iri_id(ds, &node) else {
+        let Some(object_id) = ds.term_id_by_iri(&node) else {
             continue;
         };
         for q in ds.quads_for_pattern(None, Some(predicate_id), Some(object_id), GraphMatch::Any) {

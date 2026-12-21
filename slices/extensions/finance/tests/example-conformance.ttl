@@ -54,6 +54,22 @@ ex:ecReturnCurrencyMismatch a gmeow:ExampleConformance ;
     gmeow:expectedSoleFinding true ;
     gmeow:conformanceRationale "The counter-example is the conforming fixture with one change: the closing gmeow:MonetaryAmount of the gmeow:HoldingPeriodReturnCalculation is in the euro frame while the opening amount is in the dollar frame, so the return would divide a difference of unlike currencies. The constraint urn:gmeow:finance:constraint:return-currency-match requires the closing amount to share the opening amount's currency frame, so validation MUST emit shacl.SPARQLConstraintComponent from the shape that constraint projects to, pinned by IRI, and no other finding. The simple-interest calculation uses only the dollar principal, so it is unaffected." .
 
+ex:ecUnitPriceUnitMismatch a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/unit-price-unit-mismatch.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:UnitPriceUnitMatchConstraintProceduralConstraintShape ;
+    gmeow:expectedSoleFinding true ;
+    gmeow:conformanceRationale "The counter-example is the conforming unit-price fixture with one change: the priced gmeow:HoldingAssetQuantity names a count frame other than the denominator of the gmeow:UnitPrice quotient frame, although both name the same asset and both are dimensionless. The constraint gmeow:UnitPriceUnitMatchConstraint requires the counted quantity to use exactly the price denominator frame and priced asset, and records the failure class gmeow:UnitPriceUnitMismatch, so validation MUST emit shacl.SPARQLConstraintComponent from the shape that constraint projects to, pinned by IRI, and no other finding. A price per one count frame is never multiplied by a count of another." .
+
+ex:ecUnitPriceCurrencyMismatch a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/unit-price-currency-mismatch.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:UnitPriceCurrencyMatchConstraintProceduralConstraintShape ;
+    gmeow:expectedSoleFinding true ;
+    gmeow:conformanceRationale "The counter-example is the conforming unit-price fixture with one change: the gmeow:UnitPriceTotalCalculation requests the euro output frame while the numerator of the gmeow:UnitPrice quotient frame is the dollar frame. The constraint gmeow:UnitPriceCurrencyMatchConstraint requires the requested output frame to be the scalar currency frame identical to the price numerator, and records the failure class gmeow:UnitPriceCurrencyMismatch, so validation MUST emit shacl.SPARQLConstraintComponent from the shape that constraint projects to, pinned by IRI, and no other finding. No conversion between currencies is performed." .
+
 ex:ecTotalsAndJournal a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/conformance-fixtures/totals-and-journal.ttl" ;
     gmeow:expectedOutcome gmeow:conforms ;

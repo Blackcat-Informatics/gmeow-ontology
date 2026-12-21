@@ -136,7 +136,7 @@ pub(crate) fn reasoning_result_from_product<'a>(
         || entry.content_digest
             != bundle.graph_digest(
                 GRAPH_REASONING,
-                &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+                &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
             )?
     {
         return Err(fail(
@@ -752,18 +752,27 @@ fn render_docs_graph(
                 ),
             })
         })?;
-    // The constraint catalog, rendered FRESH from THIS run's authored sources (root
-    // ontology + slice modules) — never the committed
+    // The constraint catalog, read off THIS run's stage-constraint-catalog product
+    // (hard-fails on a missing artifact) — never the committed
     // generated/catalog/constraint-catalog.nq, which is absent on a cold tree and the
     // previous run's bytes on a warm one (the stale-disk-fold / cold-absence class).
-    // render_constraint_catalog is a pure function of the authored sources this stage's
-    // input_files already declare, and the catalog content does not feed the documentation
-    // named graph (to_gmeow_rdf ignores constraint_rules), so this render is byte-neutral
-    // to the output and needs no new DAG edge — it only keeps the model build from
-    // hard-failing on the not-yet-materialized file.
-    let catalog_bytes = crate::stages::constraint_catalog::render_constraint_catalog(root)?;
+    let catalog_bytes = upstream
+        .get("stage-constraint-catalog")
+        .and_then(|p| p.artifact(crate::stages::constraint_catalog::CONSTRAINT_CATALOG_RDF_PATH))
+        .ok_or_else(|| {
+            gmeow_errors::Diag::of_kind(crate::error::StageFailed {
+                cause: None,
+                stage: "stage-docs-render".to_string(),
+                message: format!(
+                    "stage-constraint-catalog produced no {} product for the constraint \
+                     catalog; refusing to fall back to a stale on-disk read (the \
+                     stale-disk-fold class, fail-closed)",
+                    crate::stages::constraint_catalog::CONSTRAINT_CATALOG_RDF_PATH
+                ),
+            })
+        })?;
     let mut model =
-        DocsModel::discover_with_manifest_and_catalog(root, manifest_bytes, &catalog_bytes)
+        DocsModel::discover_with_manifest_and_catalog(root, manifest_bytes, catalog_bytes)
             .map_err(|e| {
                 gmeow_errors::Diag::of_kind(crate::error::StageFailed::caused_by(
                     "stage-docs-render".to_owned(),
@@ -771,7 +780,6 @@ fn render_docs_graph(
                     e,
                 ))
             })?;
-    drop(catalog_bytes);
     model.attach_reasoning(verdict);
     let known_term_iris: BTreeSet<String> = model.terms.iter().map(|t| t.iri.clone()).collect();
     let diagnostics =
@@ -883,7 +891,7 @@ fn walk_markdown(dir: &Path, out: &mut Vec<std::path::PathBuf>) -> Result<(), gm
 /// every recursively-discovered per-slice Markdown source (the `docs.md` guide AND
 /// every nested `design/*.md` / other `*.md` — the same `text/markdown` set the
 /// model projects as first-class `DocMarkdownDocument`s), the vendored documentation
-/// site assets (`crates/docs/assets/**`), slice `examples/*.ttl`, `docs/four-boxes.md`,
+/// site assets (`crates/docs/assets/**`), slice `examples/*.ttl`, shared publications, citation ledger and linked files,
 /// per-slice `i18n/<lang>.po` gettext translation catalogs, per-slice
 /// `shapes.ttl` SHACL constraint files, per-slice `tests/competency.ttl`
 /// competency-question overlays, per-slice `tests/conformance-fixtures/*.ttl` /
@@ -976,10 +984,7 @@ pub(crate) fn docs_source_files(
         // `gmeow:cqQueryFile` this slice's `competency.ttl` declares may resolve here.
         walk_files(&dir.join("queries"), &mut files)?;
     }
-    let four_boxes = root.join("docs").join("four-boxes.md");
-    if four_boxes.is_file() {
-        files.push(four_boxes);
-    }
+    gmeow_docs::publications::extend_publication_inputs(root, &mut files)?;
     // NOTE: the term content manifest is NOT declared here. The in-pipeline
     // `DocsRenderStage` consumes `stage-term-manifest` as an upstream PRODUCT and
     // reads the fresh manifest bytes off it (see `render_docs_graph`), so the cache
@@ -1034,7 +1039,8 @@ impl DocsRenderStage {
     /// `stage-export-json-schema` so the model's per-term JSON-Schema/OpenAPI
     /// fragment digest reads THIS run's schema product rather than the previous
     /// run's committed `generated/schemas/*.json` (the stale-disk-fold class), and
-    /// `stage-term-manifest` so the model's per-term content-address provenance
+    /// `stage-constraint-catalog` so the model's constraint rules read THIS run's
+    /// catalog product, and `stage-term-manifest` so the model's per-term content-address provenance
     /// (definition digest + first-seen version + computed changelog) reads THIS
     /// run's freshly-computed manifest product rather than the previous run's
     /// committed `generated/catalog/term-content-manifest.nq`, which lags one
@@ -1044,6 +1050,7 @@ impl DocsRenderStage {
         Self {
             consumes: vec![
                 "stage-compile-logic".to_string(),
+                "stage-constraint-catalog".to_string(),
                 "stage-export-json-schema".to_string(),
                 "stage-mappings".to_string(),
                 "stage-reason".to_string(),
@@ -1111,7 +1118,7 @@ impl Stage for DocsRenderStage {
         // v6: adds `term_loss_digest_from_upstream`, folding the dynamic per-term
         // projection-loss join from the `stage-mappings` product's live
         // `GRAPH_PROJECTION_LEDGER` graph.
-        "docs_render.v18-admit-rendered-graph"
+        "docs_render.v19-publications"
     }
     fn input_files(&self, root: &Path) -> Result<Vec<std::path::PathBuf>, gmeow_errors::Diag> {
         // Guides, four-boxes patterns and locale catalogs contribute to the graph

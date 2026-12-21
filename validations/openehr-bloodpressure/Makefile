@@ -8,7 +8,7 @@
 COMPOSE ?= docker compose
 JBANG ?= jbang
 
-FIXTURES := ../../docs/APPLIED_CATEGORY_THEORY/fixtures
+FIXTURES := fixtures
 
 .PHONY: validate up probe down clean help validate-archie
 

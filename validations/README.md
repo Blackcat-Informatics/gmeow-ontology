@@ -20,7 +20,7 @@ One self-contained subdirectory per lane, each with its own `Makefile` and `READ
 
 | Lane | What it proves |
 |------|----------------|
-| [`openehr-bloodpressure/`](./openehr-bloodpressure/) | The down-projection `d(g)` = `blood_pressure.augmented.json` (a valid openEHR composition + the GMEOW in-band complement) validates under the real `Blutdruck.opt` Operational Template, in an openEHR reference CDR (EHRbase) or the Archie RM validator — the empirical half of the openEHR blood-pressure section/retraction claim (`docs/APPLIED_CATEGORY_THEORY/usecase_openehr_bloodpressure.md`). |
+| [`openehr-bloodpressure/`](./openehr-bloodpressure/) | The down-projection `d(g)` = `blood_pressure.augmented.json` (a valid openEHR composition + the GMEOW in-band complement) validates under the real `Blutdruck.opt` Operational Template, in an openEHR reference CDR (EHRbase) or the Archie RM validator — the empirical half of the openEHR blood-pressure section/retraction claim (`slices/grounding/logic/design/correspondence/usecase_openehr_bloodpressure.md`). |
 | [`common-logic-fol/`](./common-logic-fol/) | The CLIF export of the `logic:` foundation is FOL-consistent, and the native-derived ancestor entailment over an ingested CL KB is confirmed by an external first-order reasoner (E prover), via a semantics-preserving CLIF→TPTP-FOF translation — the empirical native ⊇ oracle cross-check. |
 
 ## Running a lane

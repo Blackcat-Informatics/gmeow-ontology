@@ -48,8 +48,6 @@
 //! each clause has a reachable red arm — the gate's fixtures perturb the working text and
 //! require a refusal.
 
-#![allow(dead_code)]
-
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 

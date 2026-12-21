@@ -57,7 +57,7 @@ use executable::{
 pub use executable::{
     body_carries_interactive_control, interactive_asset_files, okf_doc_reference,
 };
-use guides::{md_four_boxes, md_learning_path, md_learning_path_index, md_recipe, md_recipe_index};
+use guides::{md_learning_path, md_learning_path_index, md_recipe, md_recipe_index};
 use logic_products::{
     md_logic_canonical_ir, md_logic_derivation_graph, md_logic_diagnostics, md_logic_loss_ledger,
 };
@@ -215,8 +215,8 @@ pub enum Page {
     LearningPathIndex,
     /// A single learning-path page (`learning-paths/<slug>/index`).
     LearningPath(String),
-    /// The "four boxes" doctrine page (`four-boxes/index`).
-    FourBoxes,
+    /// Published project Markdown, addressed by generated directory.
+    Project(String),
     /// The build-pipeline DAG page (`pipeline/index`) — the dogfooded
     /// `gmeow:Pipeline` build graph rendered as a deterministic SVG plus a stage
     /// table (impl, capabilities, resources, dataflow). Emitted only when the
@@ -289,7 +289,7 @@ impl Page {
             Page::Recipe(slug) => format!("recipes/{slug}"),
             Page::LearningPathIndex => "learning-paths".to_string(),
             Page::LearningPath(slug) => format!("learning-paths/{slug}"),
-            Page::FourBoxes => "four-boxes".to_string(),
+            Page::Project(dir) => dir.clone(),
             Page::PipelineDag => "pipeline".to_string(),
             Page::Glossary => "glossary".to_string(),
             Page::SeamRegistry => "seams".to_string(),
@@ -378,7 +378,11 @@ impl Page {
                 .find(|p| p.slug == *slug)
                 .map(|p| p.title.clone())
                 .unwrap_or_else(|| slug.clone()),
-            Page::FourBoxes => "What is this?".to_string(),
+            Page::Project(dir) => model
+                .publications
+                .pages
+                .get(dir)
+                .map_or_else(|| dir.clone(), |doc| doc.title.clone()),
             Page::PipelineDag => "Build pipeline".to_string(),
             Page::Glossary => "Glossary".to_string(),
             Page::SeamRegistry => "Grounding seams".to_string(),
@@ -752,10 +756,7 @@ fn pages(model: &DocsModel) -> Vec<Page> {
         Page::Glossary,
         Page::SeamRegistry,
     ];
-    // The curated "four boxes" doctrine page only when its prose is present.
-    if model.four_boxes.is_some() {
-        pages.push(Page::FourBoxes);
-    }
+    pages.extend(model.publications.pages.keys().cloned().map(Page::Project));
     // The build-pipeline DAG page only when a pipeline was discovered (a bare
     // unit-test model without the pipeline module omits it — honest absence).
     if model.pipeline.is_some() {
@@ -917,7 +918,29 @@ fn to_markdown_base(model: &DocsModel, page: &Page, page_map: &SourceToPageMap) 
         Page::Recipe(slug) => md_recipe(model, slug),
         Page::LearningPathIndex => md_learning_path_index(model),
         Page::LearningPath(slug) => md_learning_path(model, slug),
-        Page::FourBoxes => md_four_boxes(model),
+        Page::Project(dir) => {
+            let doc = model.publications.pages.get(dir).ok_or_else(|| {
+                Diag::of_kind(crate::render_error::DanglingLink {
+                    detail: format!("unknown project document {dir}"),
+                })
+            })?;
+            let mut body = rewrite_doc_body(
+                &doc.source,
+                page_map,
+                &doc.iri,
+                &doc.path,
+                dir,
+                HeadingDemotion::Keep,
+                true,
+            )?;
+            if dir == "grounding" {
+                body.push_str(&format!(
+                    "\n[Browse the registered grounding seams]({}index.md)\n",
+                    rel(dir, "seams")
+                ));
+            }
+            body
+        }
         Page::PipelineDag => md_pipeline_dag(model),
         Page::Glossary => md_glossary(model),
         Page::SeamRegistry => md_seam_registry(model),
@@ -1254,6 +1277,13 @@ fn md_seam_registry(model: &DocsModel) -> String {
         ),
     );
 
+    if model.publications.pages.contains_key("grounding") {
+        line(
+            &mut out,
+            "[Grounding contract](../grounding/index.md#the-seam-registry)",
+        );
+    }
+
     if model.seams.is_empty() {
         line(&mut out, "No grounding seams are declared in this model.");
         return out;
@@ -1287,7 +1317,16 @@ fn md_seam_registry(model: &DocsModel) -> String {
         let owning = seam
             .owning_docs
             .iter()
-            .map(|d| format!("`{}`", code_escape(d)))
+            .map(|d| {
+                let label = format!("`{}`", code_escape(d));
+                match model.publications.seam_documents.get(d) {
+                    Some(page) => format!(
+                        "[{label}]({}index.md)",
+                        rel(&from, page.trim_end_matches('/'))
+                    ),
+                    None => label,
+                }
+            })
             .collect::<Vec<_>>()
             .join(", ");
         push_line(
@@ -1689,10 +1728,8 @@ fn md_slice(model: &DocsModel, slug: &str, page_map: &SourceToPageMap) -> Result
 /// document's `source_text` Markdown IS the page body — its authored H1 stays the
 /// page H1 (NO heading demotion) — with every internal markdown→markdown link and
 /// fragment rewritten through the single [`SourceToPageMap`] authority. A dangling
-/// WITHIN-slice link hard-fails (never renders silently); off-corpus references
-/// (another slice, a repo `docs/` file, a non-markdown asset) are absolutized to
-/// the published site. List provenance (source path + digest) lives on the SLICE
-/// page's document index, not on the child body itself.
+/// link fails rendering. Shared and cross-slice targets stay inside the site,
+/// while repository assets link to GitHub. The slice index carries provenance.
 fn md_slice_document(
     model: &DocsModel,
     slice_iri: &str,
@@ -1715,7 +1752,7 @@ fn md_slice_document(
         line(&mut out, model.ui("body_slice_not_found"));
         return Ok(out);
     };
-    rewrite_doc_body(
+    let mut body = rewrite_doc_body(
         &doc.source_text,
         page_map,
         slice_iri,
@@ -1723,7 +1760,19 @@ fn md_slice_document(
         &page_dir,
         HeadingDemotion::Keep,
         true,
-    )
+    )?;
+    if model
+        .publications
+        .seam_documents
+        .values()
+        .any(|page| page.trim_end_matches('/') == page_dir)
+    {
+        body.push_str(&format!(
+            "\n[Seam registry]({}index.md)\n",
+            rel(&page_dir, "seams")
+        ));
+    }
+    Ok(body)
 }
 
 /// Render the distinct "Advice" section: the non-gating recommendation tier. Headed
@@ -1938,6 +1987,14 @@ pub(crate) fn to_html_lang_exec_with_map(
         ),
         nav_item(&root, &Page::About.dir(), &label("page_about", "About")),
     ];
+    for (dir, key, title) in [
+        ("grounding", "nav_grounding", "Grounding"),
+        ("positions", "nav_positions", "Positions"),
+    ] {
+        if model.publications.pages.contains_key(dir) {
+            nav.push(nav_item(&root, dir, &label(key, title)));
+        }
+    }
     // The offline SPARQL playground joins the nav only when the pipeline shipped its
     // bundled query asset (never in a model-only render, so the goldens are stable).
     if exec.has_playground() {
@@ -2055,13 +2112,17 @@ fn localize_model(model: &DocsModel, lang: &str) -> DocsModel {
     let tr = &model.translations;
     let mut out = model.clone();
 
-    // Translate a value for (iri, predicate); definition tries skos:definition
-    // then rdfs:comment, mirroring the model's English fallback chain.
-    let tr_one = |iri: &str, predicate: &str| -> Option<String> {
-        tr.lookup(iri, predicate, lang).map(str::to_string)
+    // Translate a value for (iri, predicate) whose English source is `english`:
+    // a subject can carry two English values for one predicate, and each has its
+    // own translation. Definition tries skos:definition then rdfs:comment,
+    // mirroring the model's English fallback chain.
+    let tr_one = |iri: &str, predicate: &str, english: Option<&str>| -> Option<String> {
+        english
+            .and_then(|english| tr.lookup(iri, predicate, english, lang))
+            .map(str::to_string)
     };
-    let tr_def = |iri: &str| -> Option<String> {
-        tr_one(iri, SKOS_DEFINITION).or_else(|| tr_one(iri, RDFS_COMMENT))
+    let tr_def = |iri: &str, english: Option<&str>| -> Option<String> {
+        tr_one(iri, SKOS_DEFINITION, english).or_else(|| tr_one(iri, RDFS_COMMENT, english))
     };
 
     for term in &mut out.terms {
@@ -2074,30 +2135,30 @@ fn localize_model(model: &DocsModel, lang: &str) -> DocsModel {
         // preserved even when only one of the two carriers has a translation.
         term.canonical_label = term.label.clone();
         term.canonical_definition = term.definition.clone();
-        if let Some(v) = tr_one(&term.iri, RDFS_LABEL) {
+        if let Some(v) = tr_one(&term.iri, RDFS_LABEL, term.label.as_deref()) {
             term.label = Some(v);
         }
-        if let Some(v) = tr_def(&term.iri) {
+        if let Some(v) = tr_def(&term.iri, term.definition.as_deref()) {
             term.definition = Some(v);
         }
     }
 
     for slice in &mut out.slices {
-        if let Some(v) = tr_one(&slice.iri, RDFS_LABEL) {
+        if let Some(v) = tr_one(&slice.iri, RDFS_LABEL, slice.label.as_deref()) {
             slice.label = Some(v);
         }
         // Slice display prefers `title`; translate it from dcterms:title, else
         // promote a translated label / skos:definition is not a title source.
-        if let Some(v) = tr_one(&slice.iri, DCTERMS_TITLE) {
+        if let Some(v) = tr_one(&slice.iri, DCTERMS_TITLE, slice.title.as_deref()) {
             slice.title = Some(v);
         }
     }
 
     for concern in &mut out.concerns {
-        if let Some(v) = tr_one(&concern.iri, RDFS_LABEL) {
+        if let Some(v) = tr_one(&concern.iri, RDFS_LABEL, concern.label.as_deref()) {
             concern.label = Some(v);
         }
-        if let Some(v) = tr_def(&concern.iri) {
+        if let Some(v) = tr_def(&concern.iri, concern.definition.as_deref()) {
             concern.definition = Some(v);
         }
     }
@@ -2112,22 +2173,28 @@ fn localize_model(model: &DocsModel, lang: &str) -> DocsModel {
     let guide_iri = |slug: &str| format!("{GMEOW_NS}{slug}");
     for recipe in &mut out.recipes {
         let iri = guide_iri(&recipe.slug);
-        if let Some(v) = tr_one(&iri, GMEOW_GUIDE_TITLE).or_else(|| tr_one(&iri, RDFS_LABEL)) {
+        let title = Some(recipe.title.as_str());
+        if let Some(v) =
+            tr_one(&iri, GMEOW_GUIDE_TITLE, title).or_else(|| tr_one(&iri, RDFS_LABEL, title))
+        {
             recipe.title = v;
         }
-        if let Some(v) = tr_one(&iri, GMEOW_GUIDE_GOAL) {
+        if let Some(v) = tr_one(&iri, GMEOW_GUIDE_GOAL, Some(recipe.goal.as_str())) {
             recipe.goal = v;
         }
     }
     for path in &mut out.learning_paths {
         let iri = guide_iri(&path.slug);
-        if let Some(v) = tr_one(&iri, GMEOW_GUIDE_TITLE).or_else(|| tr_one(&iri, RDFS_LABEL)) {
+        let title = Some(path.title.as_str());
+        if let Some(v) =
+            tr_one(&iri, GMEOW_GUIDE_TITLE, title).or_else(|| tr_one(&iri, RDFS_LABEL, title))
+        {
             path.title = v;
         }
-        if let Some(v) = tr_one(&iri, GMEOW_GUIDE_GOAL) {
+        if let Some(v) = tr_one(&iri, GMEOW_GUIDE_GOAL, Some(path.goal.as_str())) {
             path.goal = v;
         }
-        if let Some(v) = tr_one(&iri, GMEOW_LEARNING_AUDIENCE) {
+        if let Some(v) = tr_one(&iri, GMEOW_LEARNING_AUDIENCE, Some(path.audience.as_str())) {
             path.audience = v;
         }
     }
@@ -2960,6 +3027,18 @@ pub(crate) fn search_index_json_with_map(model: &DocsModel, doc_map: &SourceToPa
         }
     }
 
+    for (dir, doc) in &model.publications.pages {
+        records.push(SearchRecord {
+            kind: "document",
+            id: doc.path.clone(),
+            label: doc.title.clone(),
+            definition: Some(doc.source.clone()),
+            url: format!("{dir}/index.html"),
+            advice: Vec::new(),
+            alignments: Vec::new(),
+            missing_coverage: Vec::new(),
+        });
+    }
     search_records_json(records)
 }
 
@@ -3119,6 +3198,14 @@ pub(crate) fn llms_txt_with_map(model: &DocsModel, doc_map: &SourceToPageMap) ->
                 )),
             });
         }
+    }
+    for (dir, doc) in &model.publications.pages {
+        document_bullets.push(LlmsBullet {
+            text: doc.title.clone(),
+            url: Some(format!("{dir}/index.html")),
+            signature: String::new(),
+            note: llms::cap_note(&doc.path),
+        });
     }
     if !document_bullets.is_empty() {
         sections.push(LlmsSection {
@@ -3315,9 +3402,22 @@ pub(crate) fn llms_full_txt_with_map(
     // prose, with intra-corpus links resolved through the SAME `SourceToPageMap`
     // authority (this self-contained corpus is a T3 link domain rooted at the site
     // root). `model.slices` is IRI-sorted and each `documents` is path-sorted. ──
-    let has_documents = model.slices.iter().any(|s| !s.documents.is_empty());
+    let has_documents = !model.publications.pages.is_empty()
+        || model.slices.iter().any(|s| !s.documents.is_empty());
     if has_documents {
         out.push_str("## Documents\n\n");
+        for doc in model.publications.pages.values() {
+            out.push_str(&rewrite_doc_body(
+                &doc.source,
+                doc_map,
+                &doc.iri,
+                &doc.path,
+                "",
+                HeadingDemotion::CorpusFloor,
+                false,
+            )?);
+            out.push('\n');
+        }
         for slice in &model.slices {
             for doc in &slice.documents {
                 out.push_str(&format!("### {} — {}\n\n", slice_display(slice), doc.title));

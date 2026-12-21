@@ -11,6 +11,13 @@ TARGET ?= foaf
 # Override: make commit MESSAGE="feat: add foaf alignment"
 MESSAGE ?= chore: synchronize checked-in artifacts
 GMEOW_DEV ?= cargo xtask producer run --
+
+# Fail before the producer build when a generated input a gate reads is absent. The gate
+# DAG (`make check`) materializes generated/ first and calls each target while it holds
+# the host gate lock, so a target must not re-run the pipeline itself.
+define require-generated
+	@test -e "$(1)" || { echo "error: $(1) is missing; materialize generated/ first with: make check-sync SYNC_MODE=update" >&2; exit 1; }
+endef
 # The single producer's two selectors (see the `check-sync` target). ONE variable
 # names the mode: `check` is read-only verification, `update` materializes. The
 # default is deliberately read-only so a bare `make check-sync` can never mutate the
@@ -92,13 +99,17 @@ BINARYEN_VER := version_130
 BINARYEN_NUM := $(patsubst version_%,%,$(BINARYEN_VER))
 # Official version_130 x86_64-linux release asset SHA-256.
 BINARYEN_LINUX_X64_SHA256 := 0a18362361ad05465118cd8eeb72edaeec89de6894bc283576ef4e07aa3babcc
+# User-local install of the pinned release, written by `make binaryen-pinned`. Nothing here is
+# system-wide, and the wasm rules put this directory first on PATH only inside their own recipes.
+BINARYEN_DIR := $(HOME)/.local/share/gmeow/binaryen/$(BINARYEN_VER)
+BINARYEN_BIN := $(BINARYEN_DIR)/bin
 
 # Refuse to optimize with an unpinned binaryen. `command -v` alone proved only that A
 # wasm-opt exists, which is how a version mismatch reached CI as an unknown-option error
 # instead of a version error.
 define REQUIRE_WASM_OPT
-@command -v wasm-opt >/dev/null 2>&1 || { echo "ERROR: wasm-opt (binaryen) not found — it is a REQUIRED wasm build dependency; install binaryen $(BINARYEN_VER)"; exit 1; }
-@have=$$(wasm-opt --version 2>/dev/null | sed -n 's/^wasm-opt version \([0-9][0-9]*\).*/\1/p'); \
+@PATH="$(BINARYEN_BIN):$$PATH" command -v wasm-opt >/dev/null 2>&1 || { echo "ERROR: wasm-opt (binaryen) not found — it is a REQUIRED wasm build dependency; run make binaryen-pinned to install $(BINARYEN_VER) into $(BINARYEN_DIR)"; exit 1; }
+@have=$$(PATH="$(BINARYEN_BIN):$$PATH" wasm-opt --version 2>/dev/null | sed -n 's/^wasm-opt version \([0-9][0-9]*\).*/\1/p'); \
 	[ -n "$$have" ] || { echo "ERROR: cannot read 'wasm-opt --version' — refusing to optimize with an unidentified binaryen"; exit 1; }; \
 	[ "$$have" = "$(BINARYEN_NUM)" ] || { echo "ERROR: wasm-opt is binaryen $$have but the pin is $(BINARYEN_NUM) ($(BINARYEN_VER)) — wasm-opt output is part of the shipped bytes, so a different binaryen vendors different artifacts; install the pinned release"; exit 1; }
 endef
@@ -122,7 +133,7 @@ PATH="$$HOME/.cargo/bin:$$PATH" wasm-bindgen \
 	$(CARGO_TARGET_DIR)/wasm32-unknown-unknown/release/gmeow_$(subst -,_,$(1))_wasm.wasm \
 	--out-dir crates/$(1)-wasm/js/pkg --target web
 @# wasm-opt -Oz is a REQUIRED build step (roughly halves the artifact).
-wasm-opt -Oz --enable-bulk-memory --enable-bulk-memory-opt $(2) \
+PATH="$(BINARYEN_BIN):$$PATH" wasm-opt -Oz --enable-bulk-memory --enable-bulk-memory-opt $(2) \
 	-o crates/$(1)-wasm/js/pkg/gmeow_$(subst -,_,$(1))_wasm_bg.wasm \
 	   crates/$(1)-wasm/js/pkg/gmeow_$(subst -,_,$(1))_wasm_bg.wasm
 @echo "OK: gmeow-$(1)-wasm npm package built (crates/$(1)-wasm/js/, pkg/ generated)"
@@ -214,6 +225,15 @@ RUST_READY_STAMP := $(CARGO_TARGET_DIR)/.gmeow-rust-ready.stamp
 RUST_INPUTS := Makefile Cargo.toml Cargo.lock .cargo/config.toml .config/nextest.toml rust-toolchain.toml $(shell find crates -type f \( -name Cargo.toml -o -name '*.rs' -o -name build.rs \) 2>/dev/null)
 TEST_FIXTURE_TOOL := $(abspath dist/bin/gmeow-dev)
 
+binaryen-pinned: ## Fetch the pinned binaryen release into BINARYEN_DIR, verify its SHA-256 and confirm the version.
+	@test -x "$(BINARYEN_BIN)/wasm-opt" || { \
+		mkdir -p "$(BINARYEN_DIR)" && \
+		curl -fsSL -o "$(BINARYEN_DIR)/binaryen.tar.gz" "https://github.com/WebAssembly/binaryen/releases/download/$(BINARYEN_VER)/binaryen-$(BINARYEN_VER)-x86_64-linux.tar.gz" && \
+		echo "$(BINARYEN_LINUX_X64_SHA256)  $(BINARYEN_DIR)/binaryen.tar.gz" | sha256sum -c - && \
+		tar -xzf "$(BINARYEN_DIR)/binaryen.tar.gz" -C "$(BINARYEN_DIR)" --strip-components=1; } || { echo "ERROR: could not install binaryen $(BINARYEN_VER) into $(BINARYEN_DIR)"; exit 1; }
+	@PATH="$(BINARYEN_BIN):$$PATH" wasm-opt --version | grep -q 'version $(BINARYEN_NUM)' || { echo "ERROR: $(BINARYEN_BIN)/wasm-opt does not report binaryen $(BINARYEN_NUM)"; exit 1; }
+	@echo "OK: binaryen $(BINARYEN_VER) at $(BINARYEN_BIN)/wasm-opt"
+
 print-binaryen-ver: ## Print the pinned binaryen release tag (CI provisions exactly this).
 	@echo "$(BINARYEN_VER)"
 
@@ -245,6 +265,7 @@ print-mdbook-ver: ## Print the pinned mdBook lane-tool version (Pages caches exa
 	maint-bench-engines maint-bench-cost-baseline maint-medium-sweep maint-refresh-term-release-authority \
 	maint-medium-model-facing-diff maint-rust-heavy \
 	maint-mdbook-smoke \
+	maint-pydantic-conformance \
 	maint-external-corpora maint-tptp-corpus \
 	maint-chasebench-corpus maint-gmn-cost-matrix
 
@@ -294,7 +315,7 @@ reason: ## Run the native Docker-free EL/DL reasoning authority.
 verify: ## Run native reasoned-graph negative tests.
 	$(GMEOW_DEV) verify --mode native
 
-reason-verify: ## Run native reasoning + reasoned-graph verify with one closure.
+reason-verify: ## Run native reasoning + reasoned-graph verify with one closure, then the math slice's frozen moded-builtin answers.
 	$(GMEOW_DEV) reason-verify $(REASON_VERIFY_TIMINGS_ARG)
 
 rust-build: test-corpus-purity $(RUST_READY_STAMP) ## Compile Rust workspace test binaries without running them.
@@ -312,6 +333,7 @@ gts-frame-profile-gate: ## Enforce zstd-rsyncable level 12 on every materialized
 	$(GMEOW_DEV) gts-frame-profile generated/dist/gmeow.gts
 
 medium-gate: ## Audit the whole medium axis of the materialized bundle: every frame decoded, every envelope re-derived, every dictionary paid for, and the declared reader contract matched.
+	$(call require-generated,generated/dist/gmeow.gts)
 	$(GMEOW_DEV) medium-gate generated/dist/gmeow.gts
 
 medium-consumer-surface: test-corpus-purity ## HEAVY (CI-only lane, `make heavy`) the two CONSUMER-SURFACE medium suites over the authenticated producer-materialized bundle.
@@ -351,6 +373,10 @@ producer-verify: ## Authenticate the staged producer against the current build r
 .PHONY: pipeline-scope-check
 pipeline-scope-check: ## Compare the authored pipeline scope query with both executable build profiles without running stage bodies.
 	$(GMEOW_DEV) pipeline-scope-check
+
+.PHONY: pipeline-run-grade
+pipeline-run-grade: ## Grade the reads the last pipeline run recorded against the pipeline slice's recorded-read constraints; reads the run record and never runs the pipeline.
+	$(GMEOW_DEV) pipeline-run-grade --outputs $(SYNC_OUTPUTS) --profile $(SYNC_PROFILE)
 
 producer-recipe: ## Print the resolved producer recipe digest for exact binary-cache admission.
 	@cargo xtask producer recipe
@@ -466,6 +492,16 @@ check-sync: ## The one pipeline producer: materialize (SYNC_MODE=update) or read
 		$(MAKE) build; \
 	fi
 	$(GMEOW_DEV) sync --mode $(SYNC_MODE) --outputs $(SYNC_OUTPUTS) --profile $(SYNC_PROFILE) $(if $(filter 1 true yes on,$(strip $(SYNC_VERBOSE))),--verbose,) $(if $(strip $(SYNC_TIMINGS_JSON)),--timings-json $(SYNC_TIMINGS_JSON),)
+	@# The docs scopes finish with the PDF compiler and the manifest seal, in the same mode:
+	@# update writes gmeow.pdf and the manifest, check fails on a stale or missing one.
+	@if [ "$(SYNC_OUTPUTS)" = "docs" ] || [ "$(SYNC_OUTPUTS)" = "all" ]; then \
+		$(MAKE) docs-finish SYNC_MODE=$(SYNC_MODE); \
+	fi
+
+.PHONY: docs-finish
+docs-finish: ## After a docs sync: compile gmeow.pdf from the synced gmeow.typ, then seal the docs release manifest (SYNC_MODE=check verifies both instead of writing).
+	cargo run --release --locked -p docs-print --bin docs-print-pdf -- $(if $(filter update,$(SYNC_MODE)),,--check) dist/gmeow-docs/pdf/gmeow.typ generated/references/references.bib dist/gmeow-docs/pdf/gmeow.pdf
+	$(GMEOW_DEV) docs-seal $(if $(filter update,$(SYNC_MODE)),,--check)
 
 .PHONY: check-sync-prerequisite-test
 check-sync-prerequisite-test: ## Verify docs prerequisite failure propagation using inert producer stubs.
@@ -574,12 +610,12 @@ full-release: ## Signed release-as-evidence: gate + oracle lane + conformance + 
 	$(MAKE) crossref
 	@echo "full-release: signed evidence bundle written to $(GTS_OUT)"
 
-verify-release: ## Consumer verification of a signed release bundle: signature + trust policy + attestation frames (§18).
+verify-release: ## Consumer verification of a signed release bundle: signature + trust policy + attestation frames + current dictionary evidence (§18).
 	@if [ ! -f "$(GTS_OUT)" ]; then \
 		echo "no signed release bundle at $(GTS_OUT); run 'make full-release SIGN_KEY=...' first"; exit 1; \
 	fi
 	cargo run --release --locked -p gmeow-cli -- verify-release-bundle --require-dictionary-evidence --bundle "$(GTS_OUT)" $(if $(PUBLIC_KEY),--public-key "$(PUBLIC_KEY)",)
-	@echo "verify-release: signature + trust policy + attestation frames verified over $(GTS_OUT)"
+	@echo "verify-release: signature + trust policy + attestation frames + current dictionary evidence verified over $(GTS_OUT)"
 
 release-publish: ## USER-driven publish of a verified signed bundle: content-addressed GitHub release + Crossref DOI deposit (§18 step 7).
 	@if [ ! -f "$(GTS_OUT)" ]; then \
@@ -681,6 +717,8 @@ lint-alignment: ## Lint SSSOM mappings for inverse and domain/range mismatches.
 	$(GMEOW_DEV) lint-alignment
 
 doc-lint: ## Lint ontology-docs for dangling links and coverage gaps.
+	$(call require-generated,generated/catalog/constraint-catalog.nq)
+	$(call require-generated,generated/catalog/term-content-manifest.nq)
 	$(GMEOW_DEV) doc-lint
 
 # The three Rust lanes are INDEPENDENT once `rust-build` has warmed the workspace: none
@@ -962,11 +1000,18 @@ query-wasm-pkg-test: query-wasm-pkg ## Build the query engine npm package and ru
 	cd crates/query-wasm/js && node --test tests/*.test.mjs
 	@echo "OK: gmeow-query-wasm Node native↔wasm parity witness lane passed"
 
-.PHONY: maint-prepare-wasm-assets maint-refresh-wasm-assets maint-refresh-validate-witness maint-refresh-wasm-witnesses verify-vendored-wasm-assets
+.PHONY: maint-prepare-wasm-assets maint-refresh-wasm-assets maint-refresh-validate-witness maint-refresh-wasm-witnesses verify-vendored-wasm-assets verify-lang-source-pin
+verify-lang-source-pin: ## Fail in seconds when the codebook source pin differs from the authored lang source digest.
+	@command -v b3sum >/dev/null || { echo "verify-lang-source-pin: b3sum is required on PATH" >&2; exit 1; }
+	@pin=$$(sed -n 's/^pub const SOURCE_BLAKE3: &str = "\([0-9a-f]\{64\}\)";$$/\1/p' crates/lang-bridge/src/gmn1_codec/native.rs); \
+	test -n "$$pin" || { echo "verify-lang-source-pin: SOURCE_BLAKE3 is not found in native.rs" >&2; exit 1; }; \
+	actual=$$(b3sum --no-names slices/grounding/lang/module.ttl); \
+	test "$$pin" = "$$actual" || { echo "verify-lang-source-pin: SOURCE_BLAKE3 ($$pin) differs from slices/grounding/lang/module.ttl ($$actual); update the pin in native.rs" >&2; exit 1; }
+
 maint-refresh-validate-witness: ## Refresh the native validation attestation from the existing bundle; review the diff, then run native and Node parity.
 	cargo run -p gmeow-validate --example refresh-witness-validation
 
-maint-prepare-wasm-assets: ## Prepare all six browser assets and stamps; verification remains mandatory through maint-refresh-wasm-assets.
+maint-prepare-wasm-assets: verify-lang-source-pin ## Prepare all six browser assets and stamps; verification remains mandatory through maint-refresh-wasm-assets.
 	@# Build inputs must exist before the optimized producer can reconcile their
 	@# substrate identities. Parity consumers run after that producer, never against
 	@# an obsolete bundle which the new substrate may correctly reject.
@@ -998,7 +1043,10 @@ maint-refresh-wasm-witnesses: producer-verify verify-bundle-import-test-fixture 
 	cargo run -p gmeow-docs --example refresh-vendored-asset -- all
 	$(MAKE) verify-vendored-wasm-assets
 
-maint-refresh-wasm-assets: ## Prepare all browser assets, produce and gate once, then verify every Node parity lane against that bundle.
+maint-wasm-target-check: ## Type-check every browser engine crate for wasm32 before any wasm build starts.
+	$(WASM_CARGO) check --locked --target wasm32-unknown-unknown -p gmeow-query-wasm -p gmeow-validate-wasm -p gmeow-reason-wasm -p gmeow-gmn-wasm -p gmeow-mcp-wasm -p gmeow-mcp-core-wasm
+
+maint-refresh-wasm-assets: binaryen-pinned maint-wasm-target-check ## Prepare all browser assets, produce and gate once, then verify every Node parity lane against that bundle.
 	$(MAKE) maint-prepare-wasm-assets
 	$(MAKE) check
 	@set -eu; for engine in query validate reason gmn mcp mcp-core; do \
@@ -1006,18 +1054,24 @@ maint-refresh-wasm-assets: ## Prepare all browser assets, produce and gate once,
 	done
 	@echo "OK: all six browser assets passed the full gate and Node parity."
 
+# Every PurRDF package the workspace manifest declares; all of them lock to one release.
+PURRDF_PACKAGES := $(shell sed -n 's/^\(purrdf[a-z0-9-]*\) = .*/\1/p' Cargo.toml)
+
 .PHONY: maint-pin-purrdf
 maint-pin-purrdf: ## Resolve the authored PurRDF dependency requirements in all three committed workspace locks; qualification is separate.
-	cargo update -p purrdf
+	cargo update $(addprefix -p ,$(PURRDF_PACKAGES))
 	cargo update --manifest-path fuzz/Cargo.toml -p purrdf
 	cargo update --manifest-path validations/common-logic-fol/clif2tptp/Cargo.toml -p purrdf
 
-maint-bump-purrdf: ## Select VERSION within the declared PurRDF requirements, update both locks, and gate every wasm engine.
+maint-bump-purrdf: ## Select VERSION within the declared PurRDF requirements, update all three locks, and gate every wasm engine.
 	@test -n "$(VERSION)" || { echo "ERROR: VERSION is required, e.g. make maint-bump-purrdf VERSION=3.0.0"; exit 1; }
-	@# Requirements stay authored in the manifests. Both committed lockfiles select
+	@# Requirements stay authored in the manifests. The committed lockfiles select
 	@# exact releases; every statically linked browser engine must be rebuilt too.
-	cargo update -p purrdf --precise $(VERSION)
+	@# The native substrate refuses mixed PurRDF versions, so every package the
+	@# workspace declares is selected, including those outside the facade's graph.
+	@set -e; for package in $(PURRDF_PACKAGES); do cargo update -p "$$package" --precise $(VERSION); done
 	cargo update --manifest-path fuzz/Cargo.toml -p purrdf --precise $(VERSION)
+	cargo update --manifest-path validations/common-logic-fol/clif2tptp/Cargo.toml -p purrdf --precise $(VERSION)
 	$(MAKE) maint-refresh-wasm-assets
 	@# Every engine must stamp the selected substrate AND carry current digests.
 	@# Each explicit refresh updates only its own files. The MCP digest inventories
@@ -1128,7 +1182,7 @@ console-smoke: console ## HEAVY (CI-only lane, `make heavy`) drive the assembled
 	@#
 	@# Its runtime is set by breadth — 41 browser cases spanning the whole read surface,
 	@# offline installation, package installation, and perturbed deployment trees — so it
-	@# lives in `make heavy` and runs on every PR as its own CI matrix branch. It remains
+	@# lives in `make heavy` as its own CI matrix branch of the hosted workflow. It remains
 	@# directly runnable by name and HARD-FAILS when invoked without its dependencies; the
 	@# two commands that install them are named below, verbatim.
 	@command -v node >/dev/null 2>&1 || { \
@@ -1233,7 +1287,10 @@ maint-lang-corpus-sweeps: rust-build ## Round-trip a real UD treebank and OntoLe
 	cargo nextest run --run-ignored all -p gmeow-lang-bridge \
 	  -E 'test(maint_conllu_treebank_sweep) | test(maint_lexicon_extract_sweep)'
 
-maint-docs-measure-determinism: ## Verify two independent documentation productions and their size accounting with the admitted O3/full-LTO producer.
+maint-docs-measure-determinism: ## Verify two independent in-memory documentation productions and their size accounting (the print PDF is read from dist/ and checked against the source) with the admitted O3/full-LTO producer.
+	@# The measurement takes the PDF as recorded, so the PDF compiler verifies it first:
+	@# `docs-finish SYNC_MODE=check` runs docs-print-pdf --check (record compiler digest, input key, PDF digest; the compiler itself is not admitted).
+	$(MAKE) docs-finish SYNC_MODE=check
 	$(GMEOW_DEV) docs-measure-verify
 
 slicetest: rust-build verify-producer-bound-test-fixtures ## Run focused synthetic checks for the slice engine; declarative repository specs are already covered by the authenticated producer verdict.
@@ -1324,6 +1381,14 @@ compliance-report: ## Emit dist/compliance-report.ttl from already-passing gates
 	$(GMEOW_DEV) compliance-report --from-passing-check
 
 ##@ Maintainer Tasks
+
+PYDANTIC_CONFORMANCE_DIR ?= $(CURDIR)/.stage/pydantic-conformance
+
+maint-pydantic-conformance: ## Import the produced gmeow_models wheel and check version, model_json_schema() agreement and term metadata (off-gate; refuses when the package is absent or stale, never produces it).
+	python3 -I packages/python/tests/conformance.py --preflight
+	rm -rf "$(PYDANTIC_CONFORMANCE_DIR)"
+	uv build --wheel --out-dir "$(PYDANTIC_CONFORMANCE_DIR)" packages/python
+	uv run --isolated --no-project --with pydantic --with "$(PYDANTIC_CONFORMANCE_DIR)"/gmeow_ontology-*.whl python -I packages/python/tests/conformance.py
 
 maint-mdbook-smoke: ## Build and audit the emitted interactive mdBook with pinned off-gate mdBook lane tooling.
 	$(MAKE) check-sync SYNC_MODE=update SYNC_OUTPUTS=docs
@@ -1517,7 +1582,7 @@ maint-medium-model-facing-diff: ## (maintainer) Cross-branch ZERO-MODEL-FACING-C
 	@# WHAT IT COMPARES, exactly: the set of paths the declared GMN-dialect predicate
 	@# (crates/pipeline/src/gmn_dialect.rs) selects out of each tree's materialized
 	@# generated/ directory — the EBNF / GBNF / Lark grammar surfaces, the whole versioned
-	@# GMN-1 pack, gmn1/v*/token-metrics.ttl and the operator glyph tables — first as SETS
+	@# GMN-1 pack, gmn1/v*/token-metrics.ttl and the glyph tables for operator symbols — first as SETS
 	@# (an artifact that appeared or vanished is a model-facing change) and then BYTE FOR
 	@# BYTE. Two predicate clauses are DECLARED to resolve to zero paths and are documented
 	@# in that module rather than silently absent: `abnf/**` (no authored grammar is inside

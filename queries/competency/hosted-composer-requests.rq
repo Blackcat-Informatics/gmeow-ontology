@@ -1,0 +1,12 @@
+# Competency question: which operations on which resources does the composer
+# application request? The answer reads requests only; the manifest carries no
+# grant, so nothing here is an effective permission.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/software/hosting/>
+
+SELECT ?operation ?resource WHERE {
+    ?binding gmeow:bindsApplication ex:composerApp ;
+        gmeow:requestsCapability ?request .
+    ?request gmeow:requestedOperation ?operation ;
+        gmeow:requestedResource ?resource .
+}

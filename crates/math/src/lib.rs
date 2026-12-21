@@ -29,7 +29,10 @@ use purrdf::gts::model::{Graph, RDF_LANG_STRING, Term, TermKind, XSD_STRING};
 
 pub mod clifford;
 pub mod dimension;
+pub mod exact;
 pub mod producers;
+
+pub use exact::{ExactRational, Probability};
 
 mod error;
 use error::{
@@ -41,7 +44,7 @@ use error::{
 // (`gmeow_logic::math_dimension`) distinguishes an out-of-range authored matrix index
 // from a shape-caught structural fault to surface it as a typed `math:MalformedDimension`
 // finding rather than silently skipping.
-pub use error::{IndexOutOfRange, MATH_DIAG_CODES, register_all};
+pub use error::{ExactResourceLimit, IndexOutOfRange, MATH_DIAG_CODES, register_all};
 
 /// Shared RDF emission primitives for the math producers and their domain ingesters.
 pub use gmeow_math_lift::sink::{Sink as RdfSink, f64_decimal_lexical};
@@ -730,18 +733,31 @@ pub fn index_graph(graph: &Graph) -> TripleIndex {
 /// (blank-node labels scope-qualified), and quoted-triple terms are skipped — the
 /// same node projection [`index_graph`] applies.
 pub fn index_dataset(dataset: &purrdf::RdfDataset) -> TripleIndex {
+    index_dataset_where(dataset, |_| true)
+}
+
+/// Index selected predicates across all graphs without allocating terms for discarded rows.
+/// Retained objects have the same order and duplicate handling as in [`index_dataset`].
+#[must_use]
+pub fn index_dataset_where(
+    dataset: &purrdf::RdfDataset,
+    include_predicate: impl Fn(&str) -> bool,
+) -> TripleIndex {
     use purrdf::{DatasetView, GraphMatch, TermRef};
     let mut index = TripleIndex::default();
     for quad in dataset.quads_for_pattern(None, None, None, GraphMatch::Any) {
+        let TermRef::Iri(predicate) = dataset.resolve(quad.p) else {
+            continue;
+        };
+        if !include_predicate(predicate) {
+            continue;
+        }
         let subject = match dataset.resolve(quad.s) {
             TermRef::Iri(iri) => iri.to_owned(),
             TermRef::Blank { label, scope } => {
                 format!("_:{}", scope.qualify_label(label))
             }
             TermRef::Literal { .. } | TermRef::Triple { .. } => continue,
-        };
-        let TermRef::Iri(predicate) = dataset.resolve(quad.p) else {
-            continue;
         };
         let object = match dataset.resolve(quad.o) {
             TermRef::Iri(iri) => Node::Iri(iri.to_owned()),
@@ -789,6 +805,9 @@ pub fn index_dataset(dataset: &purrdf::RdfDataset) -> TripleIndex {
     // produced — the digests computed over this index are unchanged.
     for predicates in index.by_subject.values_mut() {
         for objects in predicates.values_mut() {
+            if objects.len() <= 1 {
+                continue;
+            }
             let mut seen: HashSet<Node> = HashSet::with_capacity(objects.len());
             objects.retain(|object| seen.insert(object.clone()));
         }

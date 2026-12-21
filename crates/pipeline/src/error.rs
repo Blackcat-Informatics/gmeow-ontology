@@ -238,6 +238,21 @@ define_diag_kind! {
         .map(|cause| cause as &(dyn std::error::Error + 'static));
 }
 
+define_diag_kind! {
+    /// Advisory: a stage's memory, attributable to that stage and measured when it completed,
+    /// exceeds the bound authored with `gmeow:budgetMaxMemoryBytes`. The run continues.
+    pub struct StageMemoryOverrun {
+        stage: String,
+        observed_bytes: u64,
+        declared_bytes: u64,
+        margin_bytes: u64
+    }
+    code = "pipeline.stage.memory-overrun";
+    grade = Grade::new(Severity::Warning, FindingCategory::PolicyWarning, Standpoint::Advisory);
+    message = "stage {} held {} bytes, exceeding its declared memory budget of {} bytes by {} bytes", stage, observed_bytes, declared_bytes, margin_bytes;
+    failure_class = "https://blackcatinformatics.ca/gmeow/PipelineStageMemoryOverrun";
+}
+
 impl StageFailed {
     /// Retain the native refusal beneath the stage's downcastable diagnostic.
     pub fn caused_by(
@@ -362,6 +377,7 @@ define_diag_kind! {
 }
 
 define_diag_kind! {
+    native_cause;
     /// A hard defect raised while measuring the documentation-distribution
     /// designs (`docs_measure`): a renderer failure, a missing upstream
     /// pipeline product, or a GTS-framing failure while computing a
@@ -524,6 +540,7 @@ pub const PIPELINE_DIAG_CODES: &[&str] = &[
     CacheMismatch::CODE,
     CarrierDigest::CODE,
     StageFailed::CODE,
+    StageMemoryOverrun::CODE,
     Transform::CODE,
     Scoreboard::CODE,
     Projection::CODE,
@@ -577,6 +594,7 @@ pub fn register_all() -> Vec<Code> {
         CacheMismatch::register(),
         CarrierDigest::register(),
         StageFailed::register(),
+        StageMemoryOverrun::register(),
         Transform::register(),
         Scoreboard::register(),
         Projection::register(),
@@ -615,7 +633,7 @@ pub(crate) fn parse_diag(message: impl Into<String>) -> gmeow_errors::Diag {
 }
 
 /// An [`Io`] diagnostic for a filesystem failure reading a source artifact.
-pub(crate) fn io_diag(error: std::io::Error) -> gmeow_errors::Diag {
+pub(crate) fn io_diag(error: &std::io::Error) -> gmeow_errors::Diag {
     gmeow_errors::Diag::of_kind(Io {
         message: error.to_string(),
     })

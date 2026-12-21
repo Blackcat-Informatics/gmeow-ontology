@@ -24,6 +24,7 @@ use crate::rule_ir::{Fact, FactKey};
 /// The physical closure together with the admission of its complete producer graph.
 pub(super) struct ProgramClosure {
     pub(super) inferred: Vec<InferredAxiom>,
+    pub(super) goal_assessments: Vec<crate::physical::WitnessStatement>,
     pub(super) frontier: crate::query_ir::CompletionFrontier,
     pub(super) status: crate::seam::BudgetStatus,
     pub(super) native_status: super::refute::native::NativeClosureStatus,
@@ -117,10 +118,10 @@ impl PreparedReasoningInput {
     /// source columns remain separate from derived rows; no RDF carrier is rebuilt.
     pub(crate) fn assert_fact(
         &mut self,
-        graph: crate::physical::LogicalGraph,
+        graph: &crate::physical::LogicalGraph,
         fact: Fact,
     ) -> gmeow_errors::Result<bool> {
-        self.assert_facts(&graph, [fact])
+        self.assert_facts(graph, [fact])
     }
 
     /// Apply a set of native assertions to one explicitly named source context as
@@ -374,6 +375,19 @@ fn prepare_reasoning_input_under(
             return Err(reason_err("reasoning predicate must be an IRI".to_owned()));
         };
         let source_subject = crate::reason::dataset::native(edb, quad.s);
+        // The engine Skolemizes blank nodes into the reserved namespace, so an authored IRI
+        // there would be indistinguishable from a blank node: refuse it before any write.
+        let source_object_term = crate::reason::dataset::native(edb, quad.o);
+        for authored in [&source_subject, &source_object_term] {
+            if let TermValue::Iri(iri) = authored
+                && gmeow_logic_compile::ir::is_skolem_iri(authored)
+            {
+                return Err(reason_err(format!(
+                    "authored IRI <{iri}> lies in the reserved Skolem namespace <{}>; that namespace names blank nodes and may not be authored",
+                    gmeow_logic_compile::ir::SKOLEM_NAMESPACE
+                )));
+            }
+        }
         let subject = crate::facts::skolemize(&source_subject);
         // Preserve selected source owners until class/source admission can issue
         // its precise typed boundary. The executable input checks row subjects
@@ -766,6 +780,7 @@ pub(super) fn execute_transaction(
         event = "start",
         "reason phase boundary",
     );
+    let goal_input = contextual.goal_input.clone();
     let binding =
         admitted_input.bind_native(&occurrences, &graphs, Some(modal), Some(contextual))?;
     if binding.source_refused {
@@ -879,7 +894,7 @@ pub(super) fn execute_transaction(
         event = "start",
         "reason phase boundary",
     );
-    let result = publish(
+    let mut result = publish(
         result,
         input_contract,
         graphs,
@@ -888,6 +903,9 @@ pub(super) fn execute_transaction(
         &world_programs,
         reachability,
     )?;
+    if let Some(goals) = goal_input {
+        publish_goals(&mut result, &goals, &mut governor)?;
+    }
     tracing::info!(
         target: "pipeline_phase",
         stage = "stage-reason",
@@ -898,6 +916,51 @@ pub(super) fn execute_transaction(
         "reason phase boundary",
     );
     Ok(result)
+}
+
+/// Goal judgments are terminal evidence. They cannot become premises of the
+/// very closure they summarize or grant a stronger model-theoretic verdict.
+fn publish_goals(
+    closure: &mut ProgramClosure,
+    dataset: &purrdf::RdfDataset,
+    governor: &mut crate::physical::StepGovernor,
+) -> gmeow_errors::Result<()> {
+    let mut statements = BTreeSet::new();
+    for observation in
+        crate::teleology::evaluate_goal_requests(dataset, governor.remaining(), None)?
+    {
+        if governor
+            .remaining()
+            .is_some_and(|steps| steps < observation.consumed)
+        {
+            return Err(reason_err(
+                "goal judgments exceeded the shared inference allowance".into(),
+            ));
+        }
+        governor.consumed = governor
+            .consumed
+            .checked_add(observation.consumed)
+            .ok_or_else(|| reason_err("goal judgment step count overflow".into()))?;
+        if observation.execution == crate::result::EvaluationStatus::BudgetExhausted {
+            closure.inference_exhausted = true;
+            closure.status = crate::seam::BudgetStatus::Exhausted;
+            if closure.native_status == super::refute::native::NativeClosureStatus::Completed {
+                closure.native_status = super::refute::native::NativeClosureStatus::Exhausted;
+            }
+        }
+        for judgment in &observation.evidence {
+            statements.extend(
+                crate::result_rdf::contextual_assessment_facts(judgment)?
+                    .iter()
+                    .map(crate::physical::WitnessStatement::from),
+            );
+        }
+        statements.extend(observation.statements);
+    }
+    closure.consumed_steps = governor.consumed;
+    closure.frontier.consumed_steps = governor.consumed;
+    closure.goal_assessments = statements.into_iter().collect();
+    Ok(())
 }
 
 /// The class-only diagnostic selects no ordinary, schema or authored EDB
@@ -931,7 +994,7 @@ pub(super) fn class_diagnostic(
     let binding = admitted.bind_native(&input.occurrences, &input.graphs, None, None)?;
     if binding.source_refused {
         return Ok(ClassDiagnosticRun::SourceRefused {
-            admission: binding.class_admission.clone(),
+            admission: binding.class_admission,
         });
     }
     let input_contract = binding.input_contract;
@@ -1036,6 +1099,7 @@ fn publish(
         })
         .collect::<gmeow_errors::Result<Vec<_>>>()?;
     Ok(ProgramClosure {
+        goal_assessments: Vec::new(),
         inferred,
         frontier,
         status,

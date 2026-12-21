@@ -165,7 +165,7 @@ fn merge_ontology(
     let mut b = RdfDatasetBuilder::new();
     let onto = root.join("ontology").join("gmeow.ttl");
     if onto.is_file() {
-        let bytes = std::fs::read(&onto).map_err(crate::error::io_diag)?;
+        let bytes = std::fs::read(&onto).map_err(|error| crate::error::io_diag(&error))?;
         let ds = parse_turtle(&bytes, "ontology/gmeow.ttl")?;
         b.push_dataset(&ds)?;
     }
@@ -198,8 +198,8 @@ fn collect_ttl_files(dir: &Path, out: &mut Vec<PathBuf>) -> Result<(), gmeow_err
     if !dir.is_dir() {
         return Ok(());
     }
-    for entry in std::fs::read_dir(dir).map_err(crate::error::io_diag)? {
-        let path = entry.map_err(crate::error::io_diag)?.path();
+    for entry in std::fs::read_dir(dir).map_err(|error| crate::error::io_diag(&error))? {
+        let path = entry.map_err(|error| crate::error::io_diag(&error))?.path();
         if path.is_dir() {
             collect_ttl_files(&path, out)?;
         } else if path.extension().and_then(|e| e.to_str()) == Some("ttl") {
@@ -223,7 +223,7 @@ fn merge_dsl(
     collect_ttl_files(&root.join("dsl").join("mappings"), &mut files)?;
     files.sort();
     for path in &files {
-        let bytes = std::fs::read(path).map_err(crate::error::io_diag)?;
+        let bytes = std::fs::read(path).map_err(|error| crate::error::io_diag(&error))?;
         let ds = parse_turtle(&bytes, &path.display().to_string())?;
         b.push_dataset(&ds)?;
     }
@@ -259,7 +259,7 @@ fn load_sssom_mappings(root: &Path) -> Result<Vec<Mapping>, gmeow_errors::Diag> 
     // stage folding stale bytes into the bundle). None of its output reaches gmeow.gts.
     let mappings_dir = root.join("generated").join("mappings");
     if !mappings_dir.is_dir() {
-        return Err(crate::error::io_diag(std::io::Error::new(
+        return Err(crate::error::io_diag(&std::io::Error::new(
             std::io::ErrorKind::NotFound,
             format!(
                 "missing SSSOM mappings directory {}",
@@ -268,8 +268,8 @@ fn load_sssom_mappings(root: &Path) -> Result<Vec<Mapping>, gmeow_errors::Diag> 
         )));
     }
     let mut files: Vec<PathBuf> = Vec::new();
-    for entry in std::fs::read_dir(&mappings_dir).map_err(crate::error::io_diag)? {
-        let path = entry.map_err(crate::error::io_diag)?.path();
+    for entry in std::fs::read_dir(&mappings_dir).map_err(|error| crate::error::io_diag(&error))? {
+        let path = entry.map_err(|error| crate::error::io_diag(&error))?.path();
         if path.is_file()
             && path
                 .file_name()
@@ -282,7 +282,7 @@ fn load_sssom_mappings(root: &Path) -> Result<Vec<Mapping>, gmeow_errors::Diag> 
     files.sort();
     let mut mappings: Vec<Mapping> = Vec::new();
     for path in &files {
-        let text = std::fs::read_to_string(path).map_err(crate::error::io_diag)?;
+        let text = std::fs::read_to_string(path).map_err(|error| crate::error::io_diag(&error))?;
         let rows = parse_sssom_tsv(&text)
             .map_err(|e| crate::error::parse_diag(format!("{}: {e}", path.display())))?;
         mappings.extend(rows);
@@ -341,7 +341,7 @@ fn load_target_axioms(
         .join("targets")
         .join(format!("{prefix}.ttl"));
     if snapshot.is_file() {
-        let bytes = std::fs::read(&snapshot).map_err(crate::error::io_diag)?;
+        let bytes = std::fs::read(&snapshot).map_err(|error| crate::error::io_diag(&error))?;
         let ds = parse_turtle(&bytes, &snapshot.display().to_string())?;
         b.push_dataset(&ds)?;
         has = true;
@@ -352,7 +352,7 @@ fn load_target_axioms(
         .join("target_axioms")
         .join(format!("{prefix}.ttl"));
     if fixture.is_file() {
-        let bytes = std::fs::read(&fixture).map_err(crate::error::io_diag)?;
+        let bytes = std::fs::read(&fixture).map_err(|error| crate::error::io_diag(&error))?;
         let ds = parse_turtle(&bytes, &fixture.display().to_string())?;
         b.push_dataset(&ds)?;
         has = true;
@@ -369,7 +369,7 @@ fn load_target_axioms(
 /// are never substituted for the selected generated artifact.
 fn fno_catalog(projections: &Path) -> Result<Arc<RdfDataset>, gmeow_errors::Diag> {
     let functions = projections.join(FNO_FUNCTIONS_FILE);
-    let bytes = std::fs::read(&functions).map_err(crate::error::io_diag)?;
+    let bytes = std::fs::read(&functions).map_err(|error| crate::error::io_diag(&error))?;
     parse_turtle(&bytes, &functions.display().to_string())
 }
 
@@ -379,8 +379,10 @@ fn edoal_datasets(
 ) -> Result<Vec<(String, Arc<RdfDataset>)>, gmeow_errors::Diag> {
     let mut files: Vec<PathBuf> = Vec::new();
     if projections.is_dir() {
-        for entry in std::fs::read_dir(projections).map_err(crate::error::io_diag)? {
-            let path = entry.map_err(crate::error::io_diag)?.path();
+        for entry in
+            std::fs::read_dir(projections).map_err(|error| crate::error::io_diag(&error))?
+        {
+            let path = entry.map_err(|error| crate::error::io_diag(&error))?.path();
             if path
                 .file_name()
                 .and_then(|n| n.to_str())
@@ -398,7 +400,7 @@ fn edoal_datasets(
             .and_then(|n| n.to_str())
             .unwrap_or_default()
             .to_owned();
-        let bytes = std::fs::read(path).map_err(crate::error::io_diag)?;
+        let bytes = std::fs::read(path).map_err(|error| crate::error::io_diag(&error))?;
         out.push((name, parse_turtle(&bytes, &path.display().to_string())?));
     }
     Ok(out)
@@ -413,13 +415,13 @@ fn fetch_target_axioms(prefix: &str) -> Result<Arc<RdfDataset>, gmeow_errors::Di
         .iter()
         .find(|s| s.prefix == prefix)
         .ok_or_else(|| {
-            crate::error::io_diag(std::io::Error::new(
+            crate::error::io_diag(&std::io::Error::new(
                 std::io::ErrorKind::NotFound,
                 format!("no network source configured for target {prefix}"),
             ))
         })?;
     let namespace = gmeow_logic_compile::ingest::registry_iri(prefix).ok_or_else(|| {
-        crate::error::io_diag(std::io::Error::new(
+        crate::error::io_diag(&std::io::Error::new(
             std::io::ErrorKind::NotFound,
             format!("no namespace configured for target {prefix}"),
         ))
@@ -435,7 +437,7 @@ fn fetch_target_axioms(prefix: &str) -> Result<Arc<RdfDataset>, gmeow_errors::Di
         .build()
         .call()
         .map_err(|e| {
-            crate::error::io_diag(std::io::Error::other(format!(
+            crate::error::io_diag(&std::io::Error::other(format!(
                 "network fetch failed for {prefix}: {e}"
             )))
         })?;
@@ -444,7 +446,7 @@ fn fetch_target_axioms(prefix: &str) -> Result<Arc<RdfDataset>, gmeow_errors::Di
         .into_with_config()
         .read_to_vec()
         .map_err(|e| {
-            crate::error::io_diag(std::io::Error::other(format!("read body {prefix}: {e}")))
+            crate::error::io_diag(&std::io::Error::other(format!("read body {prefix}: {e}")))
         })?;
 
     let parsed = parse_dataset(&bytes, source.media_type, None)
@@ -582,7 +584,7 @@ pub fn lint_correspondence_soundness(
         Some(SliceCatalog::discover(
             &slices_dir,
             gmeow_ns::gmeow_slice_vocab(),
-            &mut purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None),
+            &mut crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None),
         )?)
     } else {
         None

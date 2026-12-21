@@ -318,7 +318,7 @@ impl StageProduct {
                 Some("release-output-handles"),
             ));
         }
-        let mut control = purrdf::CanonicalizationControl::new(purrdf::CANON_CORPUS_POLICY, None);
+        let mut control = crate::canon_control::admitted(purrdf::CANON_CORPUS_POLICY, None);
         let digest = measure_stage_phase(&stage_id, "digest-stage-product", || {
             crate::handle_identity::product_digest(&bundle, &handle_commitments, &mut control)
         })
@@ -385,10 +385,17 @@ impl StageProduct {
         let released_artifact_records = if expired.is_empty() {
             self.released_artifact_records
         } else {
-            Some(Arc::new(crate::bundle::artifact_lane_records(
-                &self.bundle,
-                |path| expired.contains(path),
-            )))
+            let mut records = self
+                .released_artifact_records
+                .as_deref()
+                .cloned()
+                .unwrap_or_default();
+            for (path, digests) in
+                crate::bundle::artifact_lane_records(&self.bundle, |path| expired.contains(path))
+            {
+                records.entry(path).or_default().extend(digests);
+            }
+            Some(Arc::new(records))
         };
         Ok(Self {
             stage_id: self.stage_id,
@@ -1109,6 +1116,14 @@ pub trait Stage: Send + Sync {
     /// empty.
     fn attaches_blob_reps(&self) -> &[String] {
         &[]
+    }
+    /// Whether this stage is a validation gate: its output is its verdict, and a
+    /// violation fails the build from inside [`Self::run`]. A gate holds no artifact and
+    /// attaches no graph, so it is an exit even though nothing reads its product. The
+    /// default is `false`; a stage that is not a gate and whose product nothing reads is
+    /// a dead product.
+    fn verdict_gate(&self) -> bool {
+        false
     }
     /// A version string folded into the cache key; bump to invalidate this
     /// stage's cached products when its logic changes.

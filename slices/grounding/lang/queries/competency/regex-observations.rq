@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX lang:  <https://blackcatinformatics.ca/lang/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+PREFIX math:  <https://blackcatinformatics.ca/math/>
+PREFIX skos:  <http://www.w3.org/2004/02/skos/core#>
+PREFIX ex:    <https://blackcatinformatics.ca/gmeow/examples/lang/regex/>
+ASK {
+  ex:shortFirst skos:notation "a|ab"^^gmeow:linearRegex .
+  ex:longFirst skos:notation "ab|a"^^gmeow:linearRegex .
+  ex:wholeString logic:hasFormula ?claim .
+  ?claim logic:forall ?body ; logic:quantifiedVariable [ logic:termVariable "w" ] .
+  ?body logic:iff ?leftAtom , ?rightAtom .
+  ?leftAtom logic:relation math:hasElement ; logic:argument [ logic:termIndex 0 ; logic:termIri ?left ] , ?w .
+  ?rightAtom logic:relation math:hasElement ; logic:argument [ logic:termIndex 0 ; logic:termIri ?right ] , ?w .
+  ?w logic:termIndex 1 ; logic:termVariable "w" .
+  ?short lang:denotedForm ex:shortFirst ; lang:denotationContext ex:wholeString ; lang:denotationTarget ?left .
+  ?long lang:denotedForm ex:longFirst ; lang:denotationContext ex:wholeString ; lang:denotationTarget ?right .
+  FILTER (?left != ?right)
+  ?left a math:FiniteSet ; math:quantityValue 2 ; math:hasElement ex:a , ex:ab .
+  ?right a math:FiniteSet ; math:quantityValue 2 ; math:hasElement ex:a , ex:ab .
+  FILTER NOT EXISTS { ?left math:hasElement ?extra . FILTER (?extra NOT IN (ex:a, ex:ab)) }
+  FILTER NOT EXISTS { ?right math:hasElement ?extra . FILTER (?extra NOT IN (ex:a, ex:ab)) }
+  ex:input lang:surfaceText "ab" ; lang:surfaceAnchor ?prefix , ?full .
+  ?shortHit lang:denotedForm ex:shortFirst ; lang:denotationContext ex:firstMatch ; lang:denotationTarget ?prefix .
+  ?longHit lang:denotedForm ex:longFirst ; lang:denotationContext ex:firstMatch ; lang:denotationTarget ?full .
+  ?prefix lang:anchorSource ex:input ; lang:offsetSpace lang:codepointOffset ; lang:anchorStart 0 ; lang:anchorEnd 1 .
+  ?full lang:anchorSource ex:input ; lang:offsetSpace lang:codepointOffset ; lang:anchorStart 0 ; lang:anchorEnd 2 .
+}

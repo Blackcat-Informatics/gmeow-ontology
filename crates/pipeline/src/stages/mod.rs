@@ -115,7 +115,6 @@ pub(crate) mod schema_compile;
 pub mod schemas;
 // Shared identifier / text helpers lifted out of `schemas` so the LinkML/TS/GraphQL
 // renderer and the Pydantic package emitter share ONE copy of each rule.
-pub(crate) mod schema_ident;
 // The FRESH shape-union loader: the registry union with the produced
 // `generated/shapes/*.ttl` members sourced from THIS run's consumed products instead
 // of disk (the stale-disk-fold class fix; ONE semantics shared by json-schema,
@@ -195,11 +194,14 @@ pub fn register_default(registry: &mut StageRegistry, profile: crate::run::Build
         Arc::new(term_manifest::TermManifestStage::new()),
     );
     registry.register("profiles", Arc::new(profiles::ProfilesStage));
-    registry.register("frame_shapes", Arc::new(frame_shapes::FrameShapesStage));
+    registry.register(
+        "frame_shapes",
+        Arc::new(frame_shapes::FrameShapesStage::new()),
+    );
     registry.register("skos_surface", Arc::new(skos_surface::SkosSurfaceStage));
     registry.register(
         "constraint_shapes",
-        Arc::new(constraint_shapes::ConstraintShapesStage),
+        Arc::new(constraint_shapes::ConstraintShapesStage::new()),
     );
     registry.register(
         "governance_floors",

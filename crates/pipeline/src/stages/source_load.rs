@@ -170,18 +170,6 @@ pub fn build_source_span_index(
     Ok(ParsedAuthoredSources::load(root)?.source_span_index())
 }
 
-/// Load `ontology/gmeow.ttl` + all slice modules + all imports into one frozen dataset.
-///
-/// Each authored file is parsed standalone (its anonymous blanks `_:gts_<counter>`
-/// restart at 0 per parse), and the per-file datasets are merged via
-/// [`RdfDataset::union`], which standardizes blank scopes apart per input (the native
-/// twin of the old per-source FNV blank-prefix ingest) so two files' identically-labelled
-/// anonymous blanks stay disjoint. The union canonicalizes on freeze, so the result is
-/// order-independent.
-pub fn load_authored_dataset(root: &Path) -> Result<Arc<RdfDataset>, gmeow_errors::Diag> {
-    ParsedAuthoredSources::load(root)?.merged_dataset()
-}
-
 /// The sorted authored Turtle files that form the base graph (the hidden-input
 /// closure `source_load` declares so the cache key cannot go stale).
 pub fn authored_files(root: &Path) -> Result<Vec<PathBuf>, gmeow_errors::Diag> {
@@ -223,7 +211,7 @@ pub fn example_files(root: &Path) -> Result<Vec<PathBuf>, gmeow_errors::Diag> {
 /// `logic:GroundingCorrespondence` and, alongside it, representative `logic:`-native
 /// class-expression constructs (`logic:inverseFunctionalProperty`, `logic:oneOf`, …) purely
 /// to DEMONSTRATE the grounding surface. That is META/grounding material — the same doctrine
-/// (`docs/GROUNDING.md`, CONSTITUTION Principle 17) that keeps `graph/correspondence-laws`
+/// (`slices/grounding/README.md`, CONSTITUTION Principle 17) that keeps `graph/correspondence-laws`
 /// OUT of the reasoned object-level EDB applies to it: a worked grounding surface is a
 /// correspondence demonstration, not a production object-level ABox, so its out-of-fragment
 /// demonstration constructs must not enter object-level reasoning (where the native DL path
@@ -552,8 +540,9 @@ impl Stage for SourceLoadStage {
         // the constraint-catalog stage — which cannot precede this DAG root anyway — and is
         // byte-identical to what that stage produces and the fanout writes.
         let started = Instant::now();
-        let catalog_bytes =
-            crate::stages::constraint_catalog::render_constraint_catalog(input.root)?;
+        let catalog_bytes = crate::stages::constraint_catalog::render_constraint_catalog(
+            &crate::stages::parse_sources::authored_query_dataset(&input)?,
+        )?;
         let quality =
             gmeow_slice_quality::assessment_artifacts_with_catalog(input.root, &catalog_bytes)
                 .map_err(|e| {

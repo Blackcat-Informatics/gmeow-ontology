@@ -3,6 +3,18 @@
 
 use super::*;
 
+/// A resolver that names no cells: scalar-only evaluation never reads a metric form.
+struct NoCellResolver;
+
+impl CellResolver for NoCellResolver {
+    fn gram(&self, _iri: &str) -> Option<Vec<(usize, usize, Rational)>> {
+        None
+    }
+    fn vector(&self, _iri: &str) -> Option<Vec<Rational>> {
+        None
+    }
+}
+
 /// Scalar-only test shim: the arithmetic/comparison unit tests never exercise a
 /// metric-form builtin, so they route through the zero-capability resolver. This
 /// two-argument `eval` shadows [`super::eval`] inside the test module only, so the
@@ -151,12 +163,17 @@ fn dimension_cell_with_duplicate_exponent_of_dimension_declines_not_mis_decodes(
     );
 }
 
-/// A generator outcome binding `var` to `Value::Int(value)` — the integer
+/// A generator outcome binding `var` to `Value::int(value)` — the integer
 /// commit form, unchanged across the carrier generalization.
 fn gen_int(var: &str, value: i64) -> BuiltinOutcome {
+    gen_value(var, Value::int(value))
+}
+
+/// A generator outcome binding `var` to `value`.
+fn gen_value(var: &str, value: Value) -> BuiltinOutcome {
     BuiltinOutcome::Generate {
         var: var.to_owned(),
-        value: Value::Int(value),
+        value,
     }
 }
 
@@ -166,7 +183,11 @@ fn gen_int(var: &str, value: i64) -> BuiltinOutcome {
 fn emit_and_parse_round_trip() {
     for n in [-7, -1, 0, 1, 42, i64::MAX, i64::MIN] {
         let s = emit_integer_surface(n);
-        assert_eq!(parse_integer_surface(&s), Some(n), "round-trip {n}");
+        assert_eq!(
+            parse_integer_surface(&s),
+            Some(Integer::from(n)),
+            "round-trip {n}"
+        );
     }
     // Canonical form.
     assert_eq!(
@@ -177,8 +198,8 @@ fn emit_and_parse_round_trip() {
 
 #[test]
 fn parse_accepts_bare_integer_and_rejects_non_numeric() {
-    assert_eq!(parse_integer_surface("5"), Some(5));
-    assert_eq!(parse_integer_surface("-5"), Some(-5));
+    assert_eq!(parse_integer_surface("5"), Some(Integer::from(5)));
+    assert_eq!(parse_integer_surface("-5"), Some(Integer::from(-5)));
     assert_eq!(parse_integer_surface("<https://example.org/x>"), None);
     assert_eq!(parse_integer_surface("\"hello\""), None);
     // A decimal-typed literal is not an xsd:integer.
@@ -249,7 +270,7 @@ fn is_literal_num_target_is_filter() {
 #[test]
 fn is_filter_cross_type_int_vs_exact_rational_is_equal() {
     // Regression: exact `/` commits `Value::Rat(3/1)`; a structural `==` against a
-    // `Value::Int(3)` target would (wrongly) reject it. `3 is 6 / 2` MUST filter true
+    // `Value::int(3)` target would (wrongly) reject it. `3 is 6 / 2` MUST filter true
     // — an integer target equals the mathematically-equal exact-ℚ result.
     let lookup = env(&[]);
     assert_eq!(
@@ -371,17 +392,71 @@ fn division_by_zero_is_error() {
     );
 }
 
+/// Integer `+ - * //` are unbounded: operands beyond `i64` and `i128`, and results
+/// crossing either boundary, are exact and keep the `xsd:integer` datatype.
 #[test]
-fn overflow_is_error_not_wraparound() {
-    let lookup = env(&[]);
-    let b = is(var("X"), QTerm::Num(i64::MAX), ArithOp::Add, QTerm::Num(1));
+fn integer_arithmetic_is_unbounded_across_the_i64_and_i128_boundaries() {
+    let int = |lex: &str| format!("\"{lex}\"^^<{XSD_INTEGER}>");
+    let huge = "340282366920938463463374607431768211456123456789"; // beyond i128
+    let lookup = env(&[("A", &int(huge)), ("B", &int("-7"))]);
+    let eval_is = |lhs: QTerm, op, rhs: QTerm| eval(&is(var("X"), lhs, op, rhs), &lookup);
+    let expect = |lex: &str| gen_value("X", Value::Int(lex.parse().expect("valid integer")));
+
+    // Crossing the i64 boundary from small operands.
+    assert_eq!(
+        eval_is(QTerm::Num(i64::MAX), ArithOp::Add, QTerm::Num(1)),
+        expect("9223372036854775808")
+    );
+    assert_eq!(
+        eval_is(QTerm::Num(i64::MIN), ArithOp::Div, QTerm::Num(-1)),
+        expect("9223372036854775808")
+    );
+    // Crossing the i128 boundary.
+    assert_eq!(
+        eval_is(QTerm::Num(i64::MAX), ArithOp::Mul, QTerm::Num(i64::MAX)),
+        expect("85070591730234615847396907784232501249")
+    );
+    // Mixed small and beyond-i128 operands, with negative truncating division.
+    assert_eq!(
+        eval_is(var("A"), ArithOp::Add, QTerm::Num(1)),
+        expect("340282366920938463463374607431768211456123456790")
+    );
+    assert_eq!(eval_is(var("A"), ArithOp::Sub, var("A")), expect("0"));
+    assert_eq!(
+        eval_is(var("A"), ArithOp::Div, var("B")),
+        expect("-48611766702991209066196372490252601636589065255")
+    );
+    assert_eq!(eval_is(QTerm::Num(-7), ArithOp::Div, var("A")), expect("0"));
+    // Division by zero keeps its declared error, for huge dividends too.
+    assert_eq!(
+        eval_is(var("A"), ArithOp::Div, QTerm::Num(0)),
+        BuiltinOutcome::Error(BuiltinError::ZeroDivisor)
+    );
+    // Comparison and target filtering are exact beyond i128.
+    let wider = env(&[("A", &int(huge)), ("C", &int(&format!("{huge}1")))]);
+    assert_eq!(
+        eval(&cmp(var("A"), CmpOp::Lt, var("C")), &wider),
+        BuiltinOutcome::Filter(true)
+    );
+    assert_eq!(
+        eval(&cmp(var("A"), CmpOp::Eq, var("A")), &wider),
+        BuiltinOutcome::Filter(true)
+    );
+    assert_eq!(
+        eval(&is(var("A"), var("A"), ArithOp::Add, QTerm::Num(0)), &wider),
+        BuiltinOutcome::Filter(true)
+    );
+}
+
+/// An integer beyond the exact-rational (`i128`) range mixed into ℚ arithmetic is
+/// a declared overflow, never a wrong answer.
+#[test]
+fn integer_beyond_the_rational_range_mixed_with_a_rational_is_overflow() {
+    let huge = format!("\"340282366920938463463374607431768211456123456789\"^^<{XSD_INTEGER}>");
+    let lookup = env(&[("A", &huge), ("R", &rat_surface(1, 2))]);
+    let b = is(var("X"), var("A"), ArithOp::Add, var("R"));
     assert_eq!(
         eval(&b, &lookup),
-        BuiltinOutcome::Error(BuiltinError::Overflow)
-    );
-    let b2 = is(var("X"), QTerm::Num(i64::MIN), ArithOp::Div, QTerm::Num(-1));
-    assert_eq!(
-        eval(&b2, &lookup),
         BuiltinOutcome::Error(BuiltinError::Overflow)
     );
 }
@@ -442,9 +517,9 @@ fn value_transport_round_trip_each_variant() {
     // L^1 · T^-2 · (4th base)^(3/2): exercises negative and fractional exponents.
     let dim = dim_of(&[(0, 1, 1), (2, -2, 1), (3, 3, 2)]);
     let cases = [
-        Value::Int(42),
-        Value::Int(-7),
-        Value::Int(i64::MIN),
+        Value::int(42),
+        Value::int(-7),
+        Value::int(i64::MIN),
         Value::Rat(rat(3, 4)),
         Value::Rat(rat(-1, 2)),
         Value::Dim(Box::new(dim)),
@@ -463,9 +538,9 @@ fn value_transport_round_trip_each_variant() {
 fn value_int_transport_is_the_integer_surface() {
     // Value::Int emits exactly the canonical integer surface and parses back.
     for n in [-7, 0, 1, 42, i64::MAX, i64::MIN] {
-        let surface = emit_surface(&Value::Int(n));
+        let surface = emit_surface(&Value::int(n));
         assert_eq!(surface, emit_integer_surface(n));
-        assert_eq!(parse_value_surface(&surface), Some(Value::Int(n)));
+        assert_eq!(parse_value_surface(&surface), Some(Value::int(n)));
     }
 }
 
@@ -1137,7 +1212,7 @@ fn bilinear_sqdist_one_by_one_form_is_exact() {
 }
 
 /// An absent Gram / vector (no cells) is a typed [`BuiltinError::MetricForm`], not a
-/// gap or a wrong answer — with [`NoCellResolver`] every operand is absent.
+/// gap or a wrong answer — with a resolver that names no cells every operand is absent.
 #[test]
 fn bilinear_sqdist_absent_form_is_metric_form_error() {
     let b = bilinear(

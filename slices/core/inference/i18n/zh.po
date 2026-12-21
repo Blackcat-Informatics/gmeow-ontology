@@ -656,3 +656,19 @@ msgstr "范围：该记录仅承载关于 gmeow:Attack 的一项完整性义务�
 msgctxt "https://blackcatinformatics.ca/gmeow/attackComponentSelfExclusion|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Scope: this record carries ONE integrity obligation about gmeow:Attack and nothing else. It is not a definition of gmeow:Attack (that lives on the term itself), not a shape, and not a second place to state the term's meaning — retire the record rather than broaden it."
 msgstr "范围：该记录仅承载关于 gmeow:Attack 的一项完整性义务，别无其他。它不是 gmeow:Attack 的定义（定义位于术语自身），不是形状，也不是重述该术语含义的第二处位置——应撤回该记录而非扩大其范围。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inference|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inference"
+msgstr "推理"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inference|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "GMEOW Inference Module"
+msgstr "GMEOW 推理模块"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inference|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inference slice of the GMEOW ontology (core tier): GMEOW Inference Module — Peirce's tetrad (deduction / induction / abduction + analogy) as the epistemic face of a logic: derivation. The conclusion of every inference is an ordinary gmeow:StandpointClaim; the four modes differ by a gmeow:InferenceMode value plus a warrant, never by subsumption (the deception discipline). Strength rides the existing logic: axes (BY REFERENCE — no asserted triples into logic:); modality reuses the existing gmeow:StandpointModality; the doxastic seam (gmeow:believes / gmeow:Proposition, epistemics) and the suppression idiom (gmeow:displayable, names) are likewise consumed by reference. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
+msgstr "GMEOW 本体的 inference 切片（核心层）：GMEOW 推理模块——皮尔斯四分法（演绎、归纳、溯因与类比）作为 logic: 推导的认识论一面。每个推理的结论都是普通的 gmeow:StandpointClaim；四种模式仅以 gmeow:InferenceMode 值和担保相区别，绝不通过包含关系区分（欺骗规范）。强度依托既有的逻辑结构（轴通过引用消费，不向 logic: 断言三元组）；模态复用 gmeow:StandpointModality；认知接入点（gmeow:believes、gmeow:Proposition、认识论）和抑制惯用法（gmeow:displayable、names）同样通过引用消费。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/inference|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The GMEOW Inference Module — Peirce's tetrad (deduction, induction, abduction, analogy) as the epistemic face of a logic: derivation: what an agent believes when it accepts a reasoning step's conclusion."
+msgstr "GMEOW 推理模块——皮尔斯四分法（演绎、归纳、溯因、类比）作为逻辑推导的认识论一面：智能体在接受某一推理步骤的结论时所相信的内容。"

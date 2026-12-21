@@ -11,7 +11,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
-use purrdf::{DatasetView, GraphMatch, RdfDataset, TermId, TermRef, TermValue, parse_dataset};
+use purrdf::{DatasetView, GraphMatch, RdfDataset, TermRef, parse_dataset};
 
 use crate::node::{Stage, StageInput, StageOutput, StageProduct};
 use crate::stages::source_load::module_files;
@@ -121,17 +121,15 @@ fn parse_store(path: &Path) -> Result<std::sync::Arc<RdfDataset>, gmeow_errors::
     })
 }
 
-/// Resolve an IRI to its dataset-local term id (absent IRIs have no id → `None`).
-fn id(ds: &RdfDataset, iri: &str) -> Option<TermId> {
-    ds.term_id_by_value(&TermValue::iri(iri))
-}
-
 /// `(slice_iri, tier, depends_on count)` from a manifest.
 fn parse_manifest(path: &Path) -> Result<(String, String, usize), gmeow_errors::Diag> {
     let ds = parse_store(path)?;
     let ds: &RdfDataset = &ds;
     let mut iri = None;
-    if let (Some(p), Some(o)) = (id(ds, RDF_TYPE), id(ds, &format!("{NS}Slice"))) {
+    if let (Some(p), Some(o)) = (
+        ds.term_id_by_iri(RDF_TYPE),
+        ds.term_id_by_iri(&format!("{NS}Slice")),
+    ) {
         for q in ds.quads_for_pattern(None, Some(p), Some(o), GraphMatch::Default) {
             if let TermRef::Iri(n) = ds.resolve(q.s) {
                 iri = Some(n.to_owned());
@@ -143,9 +141,9 @@ fn parse_manifest(path: &Path) -> Result<(String, String, usize), gmeow_errors::
             message: format!("no slice in {}", path.display()),
         })
     })?;
-    let subj = id(ds, &iri);
+    let subj = ds.term_id_by_iri(&iri);
     let mut tier = "extension".to_string();
-    if let (Some(s), Some(p)) = (subj, id(ds, &format!("{NS}sliceTier"))) {
+    if let (Some(s), Some(p)) = (subj, ds.term_id_by_iri(&format!("{NS}sliceTier"))) {
         for q in ds.quads_for_pattern(Some(s), Some(p), None, GraphMatch::Default) {
             if let TermRef::Iri(n) = ds.resolve(q.o) {
                 if n == format!("{NS}tierCore") {
@@ -156,7 +154,7 @@ fn parse_manifest(path: &Path) -> Result<(String, String, usize), gmeow_errors::
             }
         }
     }
-    let deps = match (subj, id(ds, &format!("{NS}sliceDependsOn"))) {
+    let deps = match (subj, ds.term_id_by_iri(&format!("{NS}sliceDependsOn"))) {
         (Some(s), Some(p)) => ds
             .quads_for_pattern(Some(s), Some(p), None, GraphMatch::Default)
             .filter(|q| matches!(ds.resolve(q.o), TermRef::Iri(_)))
@@ -173,7 +171,7 @@ fn term_counts(path: &Path) -> Result<(usize, usize, usize, usize, usize), gmeow
     let in_ns = |s: &str| s.starts_with(NS) || s.starts_with(LOGIC_NS);
     let subjects_of = |class: &str| -> BTreeSet<String> {
         let mut set = BTreeSet::new();
-        let (Some(p), Some(o)) = (id(ds, RDF_TYPE), id(ds, class)) else {
+        let (Some(p), Some(o)) = (ds.term_id_by_iri(RDF_TYPE), ds.term_id_by_iri(class)) else {
             return set;
         };
         for q in ds.quads_for_pattern(None, Some(p), Some(o), GraphMatch::Default) {
@@ -216,7 +214,7 @@ fn term_counts(path: &Path) -> Result<(usize, usize, usize, usize, usize), gmeow
     public.extend(dt);
     public.extend(ann);
     let has = |subj: &str, pred: &str| -> bool {
-        let (Some(s), Some(p)) = (id(ds, subj), id(ds, pred)) else {
+        let (Some(s), Some(p)) = (ds.term_id_by_iri(subj), ds.term_id_by_iri(pred)) else {
             return false;
         };
         ds.quads_for_pattern(Some(s), Some(p), None, GraphMatch::Default)

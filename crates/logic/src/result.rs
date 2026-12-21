@@ -399,6 +399,24 @@ pub struct PreservationClaim {
     pub unsupported_constructs: BTreeSet<String>,
 }
 
+/// Resolve the construct identifiers carried by native reasoning diagnostics.
+/// Preserve the vocabulary IRI where known and encode an opaque engine label
+/// reversibly in the dedicated construct namespace.
+pub(crate) fn construct_iri(value: &str) -> String {
+    if let Some(local) = value.strip_prefix("owl:") {
+        return purrdf::turtle::rule_iri("http://www.w3.org/2002/07/owl#", local);
+    }
+    if let Some(local) = value.strip_prefix("logic:") {
+        return purrdf::turtle::rule_iri("https://blackcatinformatics.ca/logic/", local);
+    }
+    if (value.starts_with("https://") || value.starts_with("http://") || value.starts_with("urn:"))
+        && purrdf::slice::NamedNode::new(value).is_ok()
+    {
+        return value.to_owned();
+    }
+    purrdf::turtle::rule_iri("https://blackcatinformatics.ca/logic/construct/", value)
+}
+
 impl PreservationClaim {
     /// `{exact}` with no unsupported constructs: passed through no lowering
     /// (SEMANTICS:283).
@@ -455,9 +473,8 @@ impl PreservationClaim {
     /// legalization floor with disclosure. Like [`Self::unsupported`] (the program
     /// was refused and never evaluated, so no answer-preservation polarity applies),
     /// but the refused constructs are NAMED in `unsupported_constructs` so a consumer
-    /// sees exactly what could not be carried (never silently truncated). The single
-    /// place the unsupported-with-disclosure shape is built (One-Path), used by the
-    /// DAG-workflow certifier for the offending cycle members.
+    /// sees exactly what could not be carried. A DAG refusal identifies
+    /// `logic:planFlowEdge` here and carries the cycle members in the payload.
     pub fn unsupported_with<I, S>(constructs: I) -> Self
     where
         I: IntoIterator<Item = S>,
@@ -802,6 +819,8 @@ pub enum ResultPayload {
     Marginals(Vec<ProbBinding>),
     /// No answer payload (a pure verdict, an invalid request).
     Empty,
+    /// Cycle members outside the DAG profile, scoped to the evaluated plan.
+    DagCycleWitness(BTreeSet<String>),
 }
 
 // --------------------------------------------------------------------------- //
@@ -945,6 +964,20 @@ impl ReasoningResult {
             ));
         }
         self.preservation.validate()?;
+        if let ResultPayload::DagCycleWitness(members) = &self.payload
+            && (members.is_empty()
+                || members.iter().any(|m| m.trim().is_empty())
+                || self.evaluation != EvaluationStatus::Unsupported
+                || self.completeness != CompletenessStatus::Unknown
+                || self.information != InformationState::NotEvaluated
+                || self.preservation
+                    != PreservationClaim::unsupported_with([crate::dag_profile::cycle_construct()]))
+        {
+            return Err(result_err(
+                "DAG cycle witnesses require members and an unsupported planFlowEdge verdict"
+                    .into(),
+            ));
+        }
         self.validate_certified_fragment()?;
         if self.information == InformationState::Both
             && (self.provenance.proof.is_none() || self.provenance.counterproof.is_none())
@@ -976,7 +1009,9 @@ impl ReasoningResult {
         let (kind, required) = match &self.payload {
             ResultPayload::Bindings(_) => ("counterfactual", crate::counterfactual::FRAGMENT),
             ResultPayload::Marginals(_) => ("probabilistic", crate::probabilistic::FRAGMENT),
-            ResultPayload::Inferred(_) | ResultPayload::Empty => return Ok(()),
+            ResultPayload::Inferred(_)
+            | ResultPayload::DagCycleWitness(_)
+            | ResultPayload::Empty => return Ok(()),
         };
         match self.provenance.certified_fragment.as_deref() {
             Some(fragment) if fragment == required => Ok(()),
@@ -1248,8 +1283,10 @@ impl ReasoningResult {
                         .collect()
                 })
                 .collect(),
-            // Inferred / Empty payloads carry no SELECT-style bindings; validate as zero rows.
-            ResultPayload::Inferred(_) | ResultPayload::Empty => vec![],
+            // These payloads carry no SELECT-style bindings.
+            ResultPayload::Inferred(_)
+            | ResultPayload::DagCycleWitness(_)
+            | ResultPayload::Empty => vec![],
         };
 
         schema.validate_bindings(&rows)?;
@@ -1283,7 +1320,10 @@ impl ReasoningResult {
     /// `semantics_available == false` ⇒ `not-evaluated`. When `both`, the proof and
     /// counterproof themselves are the glut witnesses the [`Self::validate`]
     /// invariant requires.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "a query result is its payload, proof, counterproof, evaluation and completeness status, preservation claim, semantics flag and provenance; each is produced by a different stage of query evaluation"
+    )]
     pub fn from_query(
         payload: ResultPayload,
         proof: Option<DerivationRef>,

@@ -283,21 +283,20 @@ impl<'a> CoverageContext<'a> {
         }
         // The authored (canonical) carrier is what needs translating — read it, not
         // the possibly already-localized display field (see `DocTerm::coverage_label`).
-        let label_needed = term.coverage_label().is_some_and(|s| !s.trim().is_empty());
-        let def_needed = term
-            .coverage_definition()
-            .is_some_and(|s| !s.trim().is_empty());
+        // Each English value is looked up under its own source, so a translation of
+        // one English value does not stand in for another.
+        let label = term.coverage_label().filter(|s| !s.trim().is_empty());
+        let definition = term.coverage_definition().filter(|s| !s.trim().is_empty());
         self.non_english_langs.iter().all(|lang| {
-            (!label_needed
-                || self
-                    .translations
-                    .lookup(&term.iri, RDFS_LABEL, lang)
-                    .is_some())
-                && (!def_needed
-                    || self
-                        .translations
-                        .lookup(&term.iri, SKOS_DEFINITION, lang)
-                        .is_some())
+            label.is_none_or(|english| {
+                self.translations
+                    .lookup(&term.iri, RDFS_LABEL, english, lang)
+                    .is_some()
+            }) && definition.is_none_or(|english| {
+                self.translations
+                    .lookup(&term.iri, SKOS_DEFINITION, english, lang)
+                    .is_some()
+            })
         })
     }
 
