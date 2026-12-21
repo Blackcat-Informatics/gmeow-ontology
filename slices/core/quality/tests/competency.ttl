@@ -141,3 +141,39 @@ ex:multiResultLength a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "physicalDimension" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/lengthDimension> ] .
 ex:multiResultRatio a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "physicalDimension" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/dimensionless> ] .
+
+ex:cqRealizationAnswersModelExpectationWithAttributedObservation a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/realization-assessment.ttl" ;
+    gmeow:cqQuery """PREFIX g: <https://blackcatinformatics.ca/gmeow/>
+PREFIX m: <https://blackcatinformatics.ca/math/>
+SELECT ?realization ?expectation ?vantage ?observed WHERE {
+  ?model a g:Entity . ?realization g:realizes ?model .
+  ?expectation a g:RealizationExpectation ; g:expectationOf ?model .
+  ?assessment g:assessedEntity ?realization ; g:assessedExpectation ?expectation ;
+              g:vantage ?vantage ; g:observationResult ?result .
+  ?result m:quantityValue ?observed .
+}""" ;
+    gmeow:cqRationale "A passing and a defective realization of one model answer one query returning the model's expectation, the observed value and the vantage holding the observation. The expectation supplies no observed value." ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape ex:realizationShape ;
+    gmeow:cqExpectRow ex:realizationPassingRow , ex:realizationDefectiveRow .
+
+ex:realizationShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+      [ logic:columnVariable "realization" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ],
+      [ logic:columnVariable "expectation" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ],
+      [ logic:columnVariable "vantage" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ],
+      [ logic:columnVariable "observed" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+ex:realizationPassingRow a gmeow:ExpectedRow ;
+    gmeow:rowCell
+      [ a gmeow:ExpectedCell ; gmeow:cellVar "realization" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/quality/realization/passingRealization> ],
+      [ a gmeow:ExpectedCell ; gmeow:cellVar "expectation" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/quality/realization/runtimeExpectation> ],
+      [ a gmeow:ExpectedCell ; gmeow:cellVar "vantage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/quality/realization/auditor> ],
+      [ a gmeow:ExpectedCell ; gmeow:cellVar "observed" ; gmeow:cellValueLiteral 118 ] .
+ex:realizationDefectiveRow a gmeow:ExpectedRow ;
+    gmeow:rowCell
+      [ a gmeow:ExpectedCell ; gmeow:cellVar "realization" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/quality/realization/defectiveRealization> ],
+      [ a gmeow:ExpectedCell ; gmeow:cellVar "expectation" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/quality/realization/runtimeExpectation> ],
+      [ a gmeow:ExpectedCell ; gmeow:cellVar "vantage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/quality/realization/auditor> ],
+      [ a gmeow:ExpectedCell ; gmeow:cellVar "observed" ; gmeow:cellValueLiteral 240 ] .
