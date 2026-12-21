@@ -200,7 +200,9 @@ ex:cqSupplierClaimAndMeasurementRemainSeparate a gmeow:CompetencyQuestion ;
     gmeow:cqQuery """PREFIX g: <https://blackcatinformatics.ca/gmeow/>
 PREFIX m: <https://blackcatinformatics.ca/math/>
 SELECT ?vantage ?observed WHERE {
-  ?assessment g:assessedEntity ?realization ; g:vantage ?vantage ; g:observationResult ?result .
+  ?assessment g:assessedEntity <https://blackcatinformatics.ca/gmeow/examples/quality/realization/disputedRealization> ;
+              g:assessedExpectation <https://blackcatinformatics.ca/gmeow/examples/quality/realization/runtimeExpectation> ;
+              g:vantage ?vantage ; g:observationResult ?result .
   ?result m:quantityValue ?observed .
   FILTER (?vantage = <https://blackcatinformatics.ca/gmeow/examples/quality/realization/supplier> || ?vantage = <https://blackcatinformatics.ca/gmeow/examples/quality/realization/auditor>)
 }""" ;
