@@ -12,6 +12,7 @@
 @prefix test:  <https://blackcatinformatics.ca/gmeow/examples/accounts/tests/> .
 @prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/> .
 @prefix tests: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/> .
+@prefix delx:  <https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/> .
 
 
 test:cqHandleHolderBeforeTransfer a gmeow:CompetencyQuestion ;
@@ -235,3 +236,58 @@ test:rowUnreachableCheckWithNoCompletedDirection0 a gmeow:ExpectedRow ;
 test:shapeUnreachableCheckWithNoCompletedDirection a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
     logic:declaresColumn [ logic:columnVariable "check" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+# A deleted post is suppressed from the current answer and never removed: the
+# current answer returns only the live post, and the deleted post stays on record.
+tests:cqDeletedPostSuppressedFromCurrentAnswer a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?post WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/repo> {
+    ?post a gmeow:FeedPosting .
+    FILTER NOT EXISTS { ?post gmeow:displayable false }
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-deletion.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-deletion> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A deletion suppresses the post from the current answer with gmeow:displayable false. The suppressed post is not removed from the record, so only the live post is current." ;
+    gmeow:cqResultShape tests:cqDeletedPostCurrentShape ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow tests:rowDeletedPostLive .
+
+tests:cqDeletedPostCurrentShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "post" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+tests:rowDeletedPostLive a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "post" ; gmeow:cellValueIri delx:livePost ] .
+
+# The historical answer keeps the deleted post: the record still holds it, with its
+# text, and the deletion is a separate record that names it.
+tests:cqDeletedPostRemainsOnRecord a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/>
+SELECT ?post ?deletion WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/repo> {
+    ?post a gmeow:FeedPosting .
+    ?deletion ex:deletes ?post .
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-deletion.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-deletion> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The deleted post stays on record and the deletion names it as a separate claim. The historical answer still finds the post, though the current answer does not return it." ;
+    gmeow:cqResultShape tests:cqDeletedPostHistoricalShape ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow tests:rowDeletedPostHistorical .
+
+tests:cqDeletedPostHistoricalShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "post" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "deletion" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+tests:rowDeletedPostHistorical a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "post" ; gmeow:cellValueIri delx:deletedPost ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "deletion" ; gmeow:cellValueIri delx:deletion ] .
