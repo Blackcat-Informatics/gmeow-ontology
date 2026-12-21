@@ -152,6 +152,22 @@ fn medium_maintenance_selects_its_output_before_producer_admission() {
     }
 }
 
+/// Protect the route's choice: `crate-check` runs from the development build, and a
+/// producing command is classified `producer`, so the route sends it to the producer
+/// build, where admission refuses an executable that is not an admitted producer.
+#[test]
+fn route_sends_static_checks_to_the_development_build_and_producers_to_their_build() {
+    let argv = |arguments: &[&str]| -> Vec<String> {
+        arguments
+            .iter()
+            .map(|argument| (*argument).to_string())
+            .collect()
+    };
+    assert_eq!(boundary_kind(&argv(&["crate-check"])), "exempt");
+    assert_eq!(boundary_kind(&argv(&["validate"])), "producer");
+    assert_eq!(boundary_kind(&argv(&["no-such-command"])), "exempt");
+}
+
 /// Reject a test binary whose build carries no admitted producer identity.
 #[test]
 fn test_executable_cannot_admit_itself_as_a_corpus_producer() {

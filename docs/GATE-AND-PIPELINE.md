@@ -163,6 +163,16 @@ A producing command run through a development binary still refuses at admission.
 argument list the CLI cannot parse is exempt, because parsing produces nothing and the
 development binary reports the usage error.
 
+The command is the same in every CI job. `make crate-check` runs the same way everywhere,
+and so does every other target. The tool it runs is set per job. A job that already holds
+the admitted producer binary sets `GMEOW_DEV` (producing and validation targets) and
+`TEST_FIXTURE_TOOL` (read-only fixture verification) to `./dist/bin/gmeow-dev`. No other
+job sets either variable. A job without the binary takes the route. The jobs set as follows:
+`maint-wasm-refresh`, `fixture-prefix`, `fixture-complete` and `heavy` set both variables;
+`ontology-validate` and `ontology-generated` set `GMEOW_DEV`; `rust-archive` and `rust-static`
+set `TEST_FIXTURE_TOOL`. A job that holds the binary therefore never compiles a second, debug
+binary for its checks; the debug build costs about 39 minutes on a cold cache.
+
 ### Hosted CI jobs
 
 The hosted workflow is `.github/workflows/ci.yml`. Its `quality` job is the verdict:

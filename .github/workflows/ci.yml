@@ -269,6 +269,8 @@ jobs:
     timeout-minutes: 180
     env:
       GMEOW_DEV: ./dist/bin/gmeow-dev
+      # Read-only fixture verify reuses the producer this job downloads.
+      TEST_FIXTURE_TOOL: ./dist/bin/gmeow-dev
       ASSET_REFRESH_PHASE: ${{ inputs.maint_wasm_refresh }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -743,6 +745,8 @@ jobs:
       selector_sha256: ${{ steps.selector.outputs.sha256 }}
     env:
       GMEOW_DEV: ./dist/bin/gmeow-dev
+      # Read-only fixture verify reuses the producer this job downloads.
+      TEST_FIXTURE_TOOL: ./dist/bin/gmeow-dev
     runs-on: ubuntu-latest
     # This job owns the cold 30-action producer-independent fixture prefix after
     # producer/toolchain admission. Its former 90-minute whole-job budget killed
@@ -866,6 +870,8 @@ jobs:
       selector_sha256: ${{ steps.selector.outputs.sha256 }}
     env:
       GMEOW_DEV: ./dist/bin/gmeow-dev
+      # Read-only fixture verify reuses the producer this job downloads.
+      TEST_FIXTURE_TOOL: ./dist/bin/gmeow-dev
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -1020,7 +1026,8 @@ jobs:
   rust-archive:
     needs: [producer, rust-prebuild, fixture-complete]
     env:
-      GMEOW_DEV: ./dist/bin/gmeow-dev
+      # Read-only fixture verify reuses the producer this job downloads.
+      TEST_FIXTURE_TOOL: ./dist/bin/gmeow-dev
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -1548,6 +1555,9 @@ jobs:
     needs: [producer, rust-prebuild, fixture-prefix]
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      # Read-only fixture verify reuses the producer this job downloads.
+      TEST_FIXTURE_TOOL: ./dist/bin/gmeow-dev
     permissions:
       contents: read
       security-events: write
@@ -1942,6 +1952,8 @@ jobs:
     timeout-minutes: 120
     env:
       GMEOW_DEV: ./dist/bin/gmeow-dev
+      # Read-only fixture verify reuses the producer this job downloads.
+      TEST_FIXTURE_TOOL: ./dist/bin/gmeow-dev
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

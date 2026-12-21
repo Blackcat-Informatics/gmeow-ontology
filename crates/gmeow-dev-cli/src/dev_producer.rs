@@ -20,14 +20,19 @@ use crate::{Cli, Commands, LogicCommands, TestFixtureMode, TestFixtureScope};
 /// it chooses which build runs the command, so the classification is the one
 /// [`requires_admission`] makes and no second list exists.
 pub(crate) fn report_boundary(argv: &[String]) -> i32 {
+    println!("{}", boundary_kind(argv));
+    0
+}
+
+/// Return `producer` or `exempt` for the developer command named by `argv`, using the
+/// same [`requires_admission`] decision that admission applies.
+pub(crate) fn boundary_kind(argv: &[String]) -> &'static str {
     let parsed =
         Cli::try_parse_from(std::iter::once("gmeow-dev".to_string()).chain(argv.iter().cloned()));
-    let kind = match parsed {
+    match parsed {
         Ok(cli) if requires_admission(&cli.command) => "producer",
         _ => "exempt",
-    };
-    println!("{kind}");
-    0
+    }
 }
 
 static ADMITTED_IDENTITY: OnceLock<ProducerIdentity> = OnceLock::new();
