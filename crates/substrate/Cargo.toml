@@ -22,8 +22,10 @@ path = "src/main.rs"
 [dependencies]
 semver.workspace = true
 purrdf-lex.workspace = true
-gmeow-errors = { path = "../errors" }
-gmeow-toml-value = { path = "../toml-value" }
+gmeow-errors.workspace = true
+gmeow-cli-core.workspace = true
+tracing.workspace = true
+gmeow-toml-value.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true
