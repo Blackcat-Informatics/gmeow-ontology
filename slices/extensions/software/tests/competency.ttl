@@ -70,3 +70,30 @@ tests:cqNoGrantInManifest a gmeow:CompetencyQuestion ;
     gmeow:cqReasoning gmeow:reasoningNone ;
     gmeow:cqRationale "The manifest states requests only. No binding or capability request holds a permission, so the manifest alone confers no effective grant."@x-gmeow-english ;
     gmeow:cqExpectAsk false .
+
+tests:cqRevocationSurvivesRebinding a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?revocation ?binding ?rollback WHERE {
+  ?revocation a gmeow:HostedGrantRevocation ; gmeow:revokesPermission ?grant .
+  ?grant gmeow:grantedToBinding ?binding .
+  ?rollback gmeow:supersedesBinding ?binding .
+}""" ;
+    gmeow:cqDataFile "examples/hosted-release.trig" ;
+    gmeow:cqImportFile "examples/hosted-grant-revocation.ttl" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:software:hosted-revocation> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A rebinding of the editor to an older tree leaves its write-grant revocation on record: the revocation still names the binding it withdraws, and the rollback that supersedes that binding does not move it." ;
+    gmeow:cqResultShape tests:cqRevocationShape ;
+    gmeow:cqExpectRow tests:rowRevocation .
+
+tests:cqRevocationShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "revocation" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "binding" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "rollback" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+tests:rowRevocation a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revocation" ; gmeow:cellValueIri ex:editorWriteRevocation ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "binding" ; gmeow:cellValueIri ex:editorBinding ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "rollback" ; gmeow:cellValueIri ex:editorRollbackBinding ] .

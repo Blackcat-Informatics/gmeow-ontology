@@ -93,7 +93,7 @@ use gmeow_pipeline::diagnostics_reader::{
     read_findings, read_invented_witnesses, render_shared_dag, verdict,
 };
 
-use crate::{BUNDLE_GTS, NAMESPACE, OutputFormat};
+use crate::{NAMESPACE, OutputFormat, shipped_bundle};
 
 /// Render a reasoning term for line-oriented CLI output.
 /// Use the term's debug representation when it has no IRI.
@@ -147,14 +147,14 @@ pub(crate) fn fail_code(
     exit
 }
 
-/// The bytes of `file` (read from disk), or the embedded [`BUNDLE_GTS`] when
+/// The bytes of `file` (read from disk), or the embedded [`shipped_bundle()`] when
 /// `file` is `None` — the repo-free default every command shares.
 pub(crate) fn gts_bytes(
     reporter: &dyn Reporter,
     file: Option<&Path>,
 ) -> Result<Cow<'static, [u8]>, i32> {
     match file {
-        None => Ok(Cow::Borrowed(BUNDLE_GTS)),
+        None => Ok(Cow::Borrowed(shipped_bundle())),
         Some(path) => match std::fs::read(path) {
             Ok(bytes) => Ok(Cow::Owned(bytes)),
             Err(e) => Err(fail(
@@ -303,8 +303,8 @@ fn build_identity() -> Vec<(&'static str, serde_json::Value)> {
         ("source_revision", text(env!("GMEOW_BUILD_SOURCE_REVISION"))),
         ("source_tree", text(env!("GMEOW_BUILD_SOURCE_TREE"))),
         ("purrdf_version", text(env!("GMEOW_BUILD_PURRDF_VERSION"))),
-        ("bundle_sha256", text(&sha256_hex(crate::BUNDLE_GTS))),
-        ("bundle_bytes", Value::from(crate::BUNDLE_GTS.len())),
+        ("bundle_sha256", text(&sha256_hex(crate::shipped_bundle()))),
+        ("bundle_bytes", Value::from(crate::shipped_bundle().len())),
         ("codebook_sha256", text(&sha256_hex(crate::GMN_CODEBOOK))),
         ("codebook_bytes", Value::from(crate::GMN_CODEBOOK.len())),
         ("target", text(env!("GMEOW_BUILD_TARGET"))),
@@ -1182,7 +1182,7 @@ pub(crate) fn project(
             );
         }
         let member = gmeow_pipeline::bundle_blobs::YAMLLD_YAMLLD_MEMBER;
-        let yamlld = match gmeow_pipeline::bundle_blobs::bundled_yaml_ld(BUNDLE_GTS) {
+        let yamlld = match gmeow_pipeline::bundle_blobs::bundled_yaml_ld(shipped_bundle()) {
             Ok(map) => map.get(member).cloned(),
             Err(e) => {
                 return fail(
@@ -1321,7 +1321,8 @@ fn project_data_file(
 ) -> i32 {
     // The compiled CONSTRUCT for this profile, from the bundle's query archive.
     let program = match gmeow_pipeline::projection_execution::PreparedProjectionProfile::from_bundle(
-        BUNDLE_GTS, profile,
+        shipped_bundle(),
+        profile,
     ) {
         Ok(program) => program,
         Err(e) => {
@@ -1334,7 +1335,7 @@ fn project_data_file(
     };
 
     // source_nt = the bundle ontology base graph + the user's instance data.
-    let base = match gmeow_pipeline::projections::gts_base_graph(BUNDLE_GTS) {
+    let base = match gmeow_pipeline::projections::gts_base_graph(shipped_bundle()) {
         Ok(b) => b,
         Err(e) => {
             return fail(
@@ -1435,7 +1436,7 @@ pub(crate) fn transpile(
 ) -> i32 {
     use gmeow_pipeline::projections::{self, TagMap};
 
-    let selector_bytes: Cow<'static, [u8]> = Cow::Borrowed(BUNDLE_GTS);
+    let selector_bytes: Cow<'static, [u8]> = Cow::Borrowed(shipped_bundle());
     let _selector = match resolve_selector(reporter, lang, &selector_bytes) {
         Ok(s) => s,
         Err(code) => return code,
@@ -1568,7 +1569,7 @@ fn assemble_transpile_inputs() -> gmeow_errors::Result<(
 )> {
     use gmeow_pipeline::bundle_blobs;
 
-    let sssom_texts: Vec<String> = bundle_blobs::bundled_sssom(BUNDLE_GTS)
+    let sssom_texts: Vec<String> = bundle_blobs::bundled_sssom(shipped_bundle())
         .map_err(|e| {
             Diag::of_kind(crate::error::BundleReadFailed {
                 detail: format!("cannot read bundled SSSOM: {e}"),
@@ -1580,7 +1581,7 @@ fn assemble_transpile_inputs() -> gmeow_errors::Result<(
     // The authored `gmeow:ProjectionMapping` cells live in the CELLS archive (the mappings
     // archive holds only the SSSOM surface). Reading REP_CELLS is what puts the EDOAL `=` cells
     // in front of the lawful-lift program; the old REP_MAPPINGS read folded an EMPTY `.ttl` set.
-    let projection_ttls: Vec<String> = bundle_blobs::Bundle::from_snapshot(BUNDLE_GTS)
+    let projection_ttls: Vec<String> = bundle_blobs::Bundle::from_snapshot(shipped_bundle())
         .map_err(|e| {
             Diag::of_kind(crate::error::RdfPipelineFailed {
                 detail: format!("cannot fold bundle: {e}"),
@@ -1599,14 +1600,13 @@ fn assemble_transpile_inputs() -> gmeow_errors::Result<(
     // The A→B authorization channel: the discharged mnemomorphic `=` cells (Deliverable A),
     // read from the bundle's `graph/correspondence-laws`.
     let discharged_section_cells =
-        gmeow_pipeline::projections::discharged_section_cells_from_bundle(BUNDLE_GTS).map_err(
-            |e| {
+        gmeow_pipeline::projections::discharged_section_cells_from_bundle(shipped_bundle())
+            .map_err(|e| {
                 Diag::of_kind(crate::error::BundleReadFailed {
                     detail: format!("cannot read discharged section cells: {e}"),
                 })
-            },
-        )?;
-    let base = gmeow_pipeline::projections::gts_base_graph(BUNDLE_GTS).map_err(|e| {
+            })?;
+    let base = gmeow_pipeline::projections::gts_base_graph(shipped_bundle()).map_err(|e| {
         Diag::of_kind(crate::error::RdfPipelineFailed {
             detail: format!("cannot read bundled base graph: {e}"),
         })
@@ -1614,10 +1614,10 @@ fn assemble_transpile_inputs() -> gmeow_errors::Result<(
     let ontology_nt = quads_to_nt(&base)?;
 
     let projection_programs = gmeow_pipeline::projection_execution::prepared_from_bundle(
-        BUNDLE_GTS,
+        shipped_bundle(),
         gmeow_logic_compile::projections::get_leg::PROFILES,
     )?;
-    let denied = bundle_blobs::bundled_denied_cells(BUNDLE_GTS)
+    let denied = bundle_blobs::bundled_denied_cells(shipped_bundle())
         .map_err(|e| {
             Diag::of_kind(crate::error::BundleReadFailed {
                 detail: format!("cannot read denied cells: {e}"),
@@ -1963,7 +1963,7 @@ pub(crate) fn crossref(reporter: &dyn Reporter, out: &Path, gts: Option<&Path>) 
 
 /// `gmeow mcp` — serve the native, bundle-only MCP consumer surface over stdio.
 ///
-/// The embedded [`BUNDLE_GTS`] snapshot is the sole ontology source (repo-free).
+/// The embedded [`shipped_bundle()`] snapshot is the sole ontology source (repo-free).
 /// This binary links `gmeow-mcp` alone, never `gmeow-mcp-dev`, so the repo-reading
 /// dev tools are not merely hidden here — they are not compiled in. Blocks on the
 /// stdio JSON-RPC loop until EOF, then exits `0`; a construction or I/O error maps
@@ -1976,7 +1976,7 @@ pub(crate) fn mcp(reporter: &dyn Reporter) -> i32 {
         .with_resource(gmeow_mcp::medium_resource_descriptor(), |server, _args| {
             gmeow_pipeline::medium::inspect::inventory_json(server.view().gts_bytes())
         });
-    let server = match McpServer::from_snapshot_with(BUNDLE_GTS, medium) {
+    let server = match McpServer::from_snapshot_with(shipped_bundle(), medium) {
         Ok(server) => server,
         Err(e) => return fail(reporter, "gmeow-cli.mcp.construct", format!("mcp: {e}")),
     };
@@ -2323,7 +2323,9 @@ pub(crate) fn slice_quality(
     profile: &str,
 ) -> i32 {
     let report = match gmeow_slice_quality::score_external_slice_bytes_with_profile(
-        BUNDLE_GTS, dir, profile,
+        shipped_bundle(),
+        dir,
+        profile,
     ) {
         Ok(r) => r,
         Err(e) => {
@@ -2381,7 +2383,7 @@ pub(crate) fn slice_lint(
     min_tier: Option<&str>,
     format: &str,
 ) -> i32 {
-    let report = match gmeow_slice_quality::score_external_slice_bytes(BUNDLE_GTS, dir) {
+    let report = match gmeow_slice_quality::score_external_slice_bytes(shipped_bundle(), dir) {
         Ok(r) => r,
         Err(e) => {
             return fail_code(
@@ -2508,17 +2510,21 @@ fn slice_brief_from_bundle(
     batch: Option<u32>,
     format: &str,
 ) -> i32 {
-    let out =
-        match gmeow_mcp::slice_brief_from_bundle(BUNDLE_GTS, slice, axis, batch.map(u64::from)) {
-            Ok(v) => v,
-            Err(e) => {
-                return fail(
-                    reporter,
-                    "gmeow-cli.slice.brief.bundle",
-                    format!("cannot serve packet for slice {slice:?}: {e}"),
-                );
-            }
-        };
+    let out = match gmeow_mcp::slice_brief_from_bundle(
+        shipped_bundle(),
+        slice,
+        axis,
+        batch.map(u64::from),
+    ) {
+        Ok(v) => v,
+        Err(e) => {
+            return fail(
+                reporter,
+                "gmeow-cli.slice.brief.bundle",
+                format!("cannot serve packet for slice {slice:?}: {e}"),
+            );
+        }
+    };
     let rendered = match format {
         "json" => serde_json::to_string_pretty(&out).unwrap_or_else(|_| out.to_string()),
         "turtle" => out
@@ -2663,7 +2669,7 @@ fn slice_brief_live(
 /// deliverable. This is the COMMITMENTS view: the resident individuals, not the live
 /// measured residue (which needs authored input; see [`slice_projection_debt`]).
 pub(crate) fn slice_projection_ceilings(reporter: &dyn Reporter, format: &str) -> i32 {
-    let floors = match gmeow_slice_quality::ceilings_from_gts(BUNDLE_GTS) {
+    let floors = match gmeow_slice_quality::ceilings_from_gts(shipped_bundle()) {
         Ok(f) => f,
         Err(e) => {
             return fail(
@@ -2727,11 +2733,11 @@ pub(crate) fn slice_projection_ceilings(reporter: &dyn Reporter, format: &str) -
 
 /// Measure explicitly supplied authored sources against the embedded governance.
 pub(crate) fn slice_projection_debt(reporter: &dyn Reporter, dir: &Path, format: &str) -> i32 {
-    let result = gmeow_slice_quality::ceilings_from_gts(BUNDLE_GTS)
+    let result = gmeow_slice_quality::ceilings_from_gts(shipped_bundle())
         .and_then(|governance| {
             let grounding =
                 gmeow_logic_compile::projections::grounding_catalog::GroundingCatalog::from_bundle(
-                    BUNDLE_GTS,
+                    shipped_bundle(),
                 )?;
             gmeow_slice_quality::projection_debt::measure_slice_debt(dir, &governance, &grounding)
         })
@@ -2759,7 +2765,7 @@ pub(crate) fn slice_projection_debt(reporter: &dyn Reporter, dir: &Path, format:
 /// rather than re-deriving a static table. Prints a deterministic table (slug |
 /// family | consumers | media-type | dropped-capabilities) to stdout.
 pub(crate) fn docs_matrix(reporter: &dyn Reporter) -> i32 {
-    let rows = match gmeow_pipeline::docs_distribution::read_distribution_matrix(BUNDLE_GTS) {
+    let rows = match gmeow_pipeline::docs_distribution::read_distribution_matrix(shipped_bundle()) {
         Ok(rows) => rows,
         Err(e) => {
             return fail(
@@ -2847,7 +2853,7 @@ mod explain_tests {
     use gmeow_cli_core::{ConsoleMode, reporter_for};
 
     use super::*;
-    use crate::BUNDLE_GTS;
+    use crate::shipped_bundle;
 
     #[test]
     fn explain_walks_a_real_shipped_finding_and_hard_fails_unknown() {
@@ -2855,7 +2861,8 @@ mod explain_tests {
         // loss-ledger / projection-loss witnesses populate it even when clean). If
         // it is empty, explain has nothing to walk on the shippable surface — a
         // blocker to surface, not to paper over.
-        let dataset = diagnostics_dataset(BUNDLE_GTS).expect("fold shipped bundle diagnostics");
+        let dataset =
+            diagnostics_dataset(shipped_bundle()).expect("fold shipped bundle diagnostics");
         let index = read_findings(&dataset).expect("read diagnostics from shipped bundle");
         assert!(
             !index.is_empty(),
@@ -2986,7 +2993,8 @@ mod explain_tests {
         // AC2 on the PRODUCTION surface: the shipped gmeow.gts carries chase-invented
         // nulls; `gmeow explain <skolem-iri>` decomposes one over the real bundle,
         // reading its skolem IRI FROM the bundle (never hand-built).
-        let dataset = diagnostics_dataset(BUNDLE_GTS).expect("fold shipped bundle diagnostics");
+        let dataset =
+            diagnostics_dataset(shipped_bundle()).expect("fold shipped bundle diagnostics");
         let witnesses = read_invented_witnesses(&dataset).expect("read shipped invented witnesses");
         assert!(
             !witnesses.is_empty(),
@@ -3205,7 +3213,7 @@ fn operator_rules(
         std::sync::OnceLock::new();
     RULES
         .get_or_init(|| {
-            let bundle = gmeow_pipeline::bundle_blobs::Bundle::from_snapshot(BUNDLE_GTS)?;
+            let bundle = gmeow_pipeline::bundle_blobs::Bundle::from_snapshot(shipped_bundle())?;
             let bytes = bundle.required_archive_member(
                 gmeow_gts_profile::archive::PREPARED_REASONING_REP,
                 gmeow_logic::operator_rules::PREPARED_OPERATOR_MEMBER,

@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix math: <https://blackcatinformatics.ca/math/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix ex: <https://blackcatinformatics.ca/gmeow/examples/quality/realization/> .
+
+# One per-unit expectation and one statistical expectation about the same model. The
+# mean is a math:Estimate over the batch; it is never typed as a per-unit quantity.
+ex:model a gmeow:Entity .
+ex:auditor a gmeow:Organization .
+
+ex:unitExpectation a gmeow:RealizationExpectation ;
+    gmeow:expectationOf ex:model ;
+    gmeow:expectedResult ex:unitRuntimeLimit .
+ex:unitRuntimeLimit a math:Quantity ;
+    math:hasDimension math:timeDimension ;
+    math:quantityValue 120 .
+
+ex:meanExpectation a gmeow:RealizationExpectation ;
+    gmeow:expectationOf ex:model ;
+    gmeow:expectedResult ex:batchMean .
+ex:batchMean a math:Estimate ;
+    math:estimateValue ex:batchMeanValue ;
+    math:estimator ex:sampleMean ;
+    math:estimatedParameter ex:populationMeanRuntime .
+ex:batchMeanValue a math:Quantity ;
+    math:hasDimension math:timeDimension ;
+    math:quantityValue 110 .
+ex:sampleMean a math:Estimator .
+ex:populationMeanRuntime a logic:Individual .

@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Synthetic account repository with one deleted post. Every record here is invented.
+# The deletion is a separate record that names the post; the post stays on record,
+# and its suppression is gmeow:displayable false, never removal from the graph.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+ex:repo {
+    ex:livePost a gmeow:FeedPosting ;
+        ex:recordPath "app.example.feed.post/3klive1" ;
+        ex:text "Still published."@x-gmeow-english .
+
+    ex:deletedPost a gmeow:FeedPosting ;
+        ex:recordPath "app.example.feed.post/3kdeleted1" ;
+        ex:text "Withdrawn by its author."@x-gmeow-english ;
+        gmeow:displayable false .
+
+    ex:deletion a ex:RecordDeletion ;
+        ex:deletes ex:deletedPost ;
+        ex:deletedAt "2026-12-01T10:00:00Z"^^xsd:dateTime .
+}

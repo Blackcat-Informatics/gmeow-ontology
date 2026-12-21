@@ -16,8 +16,8 @@ use purrdf_lex::cbor::Value;
 
 use crate::commands::{fail, fail_code, gts_bytes};
 use crate::{
-    AffectCommands, BUNDLE_GTS, ClassifyMetric, FinanceCommands, GtsCommands, MathCommands,
-    MusicCommands,
+    AffectCommands, ClassifyMetric, FinanceCommands, GtsCommands, MathCommands, MusicCommands,
+    shipped_bundle,
 };
 
 /// The canonical core-affect metric profile — the default `gmeow affect classify`
@@ -552,7 +552,7 @@ fn read_source_bytes(path: &std::path::Path) -> std::io::Result<Vec<u8>> {
 /// (the claim-routing map's single source of truth). The registered label set and
 /// canonical EmotionType typing come from the base graph itself.
 fn bundled_sssom_texts() -> gmeow_errors::Result<Vec<String>> {
-    let sssom = gmeow_pipeline::bundle_blobs::bundled_sssom(BUNDLE_GTS).map_err(|e| {
+    let sssom = gmeow_pipeline::bundle_blobs::bundled_sssom(shipped_bundle()).map_err(|e| {
         gmeow_errors::Diag::of_kind(crate::error::BundleReadFailed {
             detail: format!("cannot read bundled SSSOM: {e}"),
         })
@@ -739,13 +739,16 @@ pub(crate) fn affect(reporter: &dyn Reporter, command: &AffectCommands) -> i32 {
                 Ok(texts) => texts,
                 Err(e) => return fail(reporter, "gmeow-cli.affect.sssom", format!("Error: {e}")),
             };
-            let config =
-                match gmeow_affect_ingest::config_for_capture(BUNDLE_GTS, &sssom_texts, &capture) {
-                    Ok(config) => config,
-                    Err(e) => {
-                        return fail(reporter, "gmeow-cli.affect.config", format!("Error: {e}"));
-                    }
-                };
+            let config = match gmeow_affect_ingest::config_for_capture(
+                shipped_bundle(),
+                &sssom_texts,
+                &capture,
+            ) {
+                Ok(config) => config,
+                Err(e) => {
+                    return fail(reporter, "gmeow-cli.affect.config", format!("Error: {e}"));
+                }
+            };
             match gmeow_affect_ingest::produce(&capture, &config) {
                 Ok(ttl) => match out {
                     Some(out) => match std::fs::write(out, &ttl) {
@@ -779,13 +782,16 @@ pub(crate) fn affect(reporter: &dyn Reporter, command: &AffectCommands) -> i32 {
                 Ok(texts) => texts,
                 Err(e) => return fail(reporter, "gmeow-cli.affect.sssom", format!("Error: {e}")),
             };
-            let config =
-                match gmeow_affect_ingest::config_for_evidence(BUNDLE_GTS, &sssom_texts, &ttl) {
-                    Ok(config) => config,
-                    Err(e) => {
-                        return fail(reporter, "gmeow-cli.affect.config", format!("Error: {e}"));
-                    }
-                };
+            let config = match gmeow_affect_ingest::config_for_evidence(
+                shipped_bundle(),
+                &sssom_texts,
+                &ttl,
+            ) {
+                Ok(config) => config,
+                Err(e) => {
+                    return fail(reporter, "gmeow-cli.affect.config", format!("Error: {e}"));
+                }
+            };
             match gmeow_affect_ingest::recover(&ttl, &config) {
                 Ok(capture) => {
                     let value = purrdf_lex::json::record::ToJson::to_json(&capture);
@@ -810,7 +816,7 @@ pub(crate) fn finance(reporter: &dyn Reporter, command: &FinanceCommands) -> i32
         let input = purrdf::parse_dataset(&bytes, "text/turtle", None)?;
         // Both recipes/signatures and the generated validation products come
         // from this exact authenticated installed snapshot, never a checkout.
-        let bundle = gmeow_pipeline::bundle_blobs::Bundle::from_snapshot(BUNDLE_GTS)?;
+        let bundle = gmeow_pipeline::bundle_blobs::Bundle::from_snapshot(shipped_bundle())?;
         let owner = bundle.dataset()?;
         let callable = bundle.required_archive_member(
             gmeow_pipeline::bundle_blobs::REP_CELLS,
@@ -847,7 +853,7 @@ pub(crate) fn finance(reporter: &dyn Reporter, command: &FinanceCommands) -> i32
         })?;
         let identity = format!(
             "blake3:{}",
-            purrdf_hash::hex::encode(purrdf_hash::blake3::hash(BUNDLE_GTS).as_bytes())
+            purrdf_hash::hex::encode(purrdf_hash::blake3::hash(shipped_bundle()).as_bytes())
         );
         let evaluation = gmeow_logic::finance_evaluation::evaluate(
             &input,

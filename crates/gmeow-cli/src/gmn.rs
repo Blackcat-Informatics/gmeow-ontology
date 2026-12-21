@@ -14,7 +14,7 @@
 //! never a soft warning (no-optionality).
 //!
 //! The GMN codebook and dictionary are hydrated from producer-prepared native tables.
-//! Grammar leaves and pack identity are resolved from the EMBEDDED `gmeow.gts` bundle ([`crate::BUNDLE_GTS`]) — the same authored
+//! Grammar leaves and pack identity are resolved from the EMBEDDED `gmeow.gts` bundle ([`crate::shipped_bundle()`]) — the same authored
 //! `gmeow:gmnCodebookCurrent` / `gmeow:gmnDictV3` the production gate loads, folded
 //! into the shipped snapshot — so `digest` / `encode` / `decode` run from the installed
 //! binary with NO repository checkout (`crates/gmeow-cli` coding guideline). The
@@ -92,7 +92,7 @@ pub enum DecodeFormat {
 /// authored `gmeow:gmnCodebookCurrent` / `gmeow:gmnDictV3` / `gmeow:gmnGrammarDigest` /
 /// `gmeow:gmnPackRoot`. A load failure is a HARD fail (exit 1), never a degraded default.
 fn bundle_dataset(reporter: &dyn Reporter) -> Result<Arc<RdfDataset>, i32> {
-    gmeow_pipeline::bundle_blobs::Bundle::from_snapshot(crate::BUNDLE_GTS)
+    gmeow_pipeline::bundle_blobs::Bundle::from_snapshot(crate::shipped_bundle())
         .and_then(|bundle| bundle.dataset())
         .map_err(|e| {
             fail(
