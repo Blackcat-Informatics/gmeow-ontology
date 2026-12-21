@@ -701,8 +701,11 @@ fn fixture_production_and_test_consumption_are_structurally_separate() {
         .expect("read pipeline build identity");
     let controller = std::fs::read_to_string(repo_root().join("crates/xtask/src/producer.rs"))
         .expect("read authenticated producer launcher");
+    let route = std::fs::read_to_string(repo_root().join("scripts/gmeow-dev-route"))
+        .expect("read the static-check route");
     assert!(
-        makefile.contains("GMEOW_DEV ?= cargo xtask producer run --")
+        makefile.contains("GMEOW_DEV ?= scripts/gmeow-dev-route")
+            && route.contains("exec cargo xtask producer run -- \"$@\"")
             && controller.contains("Self::Strip => root.join(\"dist/bin/gmeow-dev\"),")
             && controller.contains("let staged = symbols.staged(&root);")
             && controller.contains("verify(&root, &staged, &receipt_path, recipe)?;")
@@ -721,7 +724,7 @@ fn fixture_production_and_test_consumption_are_structurally_separate() {
         "the shared build must precompile the exact CI-profile nextest inventory"
     );
     assert!(
-        makefile.contains("TEST_FIXTURE_TOOL := $(abspath dist/bin/gmeow-dev)")
+        makefile.contains("TEST_FIXTURE_TOOL ?= $(abspath scripts/gmeow-dev-route)")
             && producer.contains("$(GMEOW_DEV) test-fixtures produce --scope all")
             && verifier.contains("$(TEST_FIXTURE_TOOL) test-fixtures verify --scope all")
             && verifier.contains("$(TEST_FIXTURE_ENV)"),
