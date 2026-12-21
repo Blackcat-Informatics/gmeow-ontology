@@ -89,7 +89,7 @@ pub(crate) fn describe(
 /// The hot store medium, resolved from the embedded bundle exactly as the MCP engine resolves
 /// it — the CLI and the tool run one implementation, so they prime one way.
 fn hot_store_medium() -> gmeow_errors::Result<gmeow_mcp::StoreMedium> {
-    gmeow_mcp::store_medium(BUNDLE_GTS, gmeow_mcp::MEMORY_HOT_DICTIONARY)
+    gmeow_mcp::store_medium(shipped_bundle(), gmeow_mcp::MEMORY_HOT_DICTIONARY)
 }
 
 /// `gmeow conjecture test` — test a candidate `logic:` formula against a KB in an
@@ -168,7 +168,7 @@ pub(crate) fn conjecture_test(
             );
         }
     };
-    let policy = match gmeow_mcp::prepared_action_policy(BUNDLE_GTS) {
+    let policy = match gmeow_mcp::prepared_action_policy(shipped_bundle()) {
         Ok(policy) => policy,
         Err(error) => {
             return fail(
@@ -359,7 +359,7 @@ pub(crate) fn candidate_submit(
             );
         }
     };
-    let policy = match gmeow_mcp::prepared_action_policy(BUNDLE_GTS) {
+    let policy = match gmeow_mcp::prepared_action_policy(shipped_bundle()) {
         Ok(policy) => policy,
         Err(error) => {
             return fail(
@@ -475,7 +475,7 @@ pub(crate) fn candidate_withdraw(
             );
         }
     };
-    let policy = match gmeow_mcp::prepared_action_policy(BUNDLE_GTS) {
+    let policy = match gmeow_mcp::prepared_action_policy(shipped_bundle()) {
         Ok(policy) => policy,
         Err(error) => {
             return fail(
@@ -2516,7 +2516,7 @@ fn fragments_graph_source(
     bundle: Option<&Path>,
 ) -> Result<Arc<purrdf::RdfDataset>, i32> {
     match bundle {
-        None => purrdf::gts::flattened_dataset_from_bytes(BUNDLE_GTS).map_err(|e| {
+        None => purrdf::gts::flattened_dataset_from_bytes(shipped_bundle()).map_err(|e| {
             fail(
                 reporter,
                 "gmeow-cli.logic-fragments.fold-bundle",
@@ -3964,7 +3964,7 @@ fn validate_rdf(
     let report = match gmeow_validate::data_validate::run(
         &data,
         fmt,
-        BUNDLE_GTS,
+        shipped_bundle(),
         NAMESPACE,
         &instance.display().to_string(),
         deep,
@@ -4046,7 +4046,7 @@ fn validate_instance(reporter: &dyn Reporter, instance: &Path, schema: Option<&P
             Ok(b) => b,
             Err(code) => return code,
         },
-        None => match gmeow_pipeline::bundle_blobs::bundled_schema(BUNDLE_GTS) {
+        None => match gmeow_pipeline::bundle_blobs::bundled_schema(shipped_bundle()) {
             Ok(Some(b)) => b,
             Ok(None) => {
                 return fail(

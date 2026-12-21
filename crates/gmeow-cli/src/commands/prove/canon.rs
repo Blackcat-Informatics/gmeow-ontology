@@ -178,8 +178,8 @@ fn run(input: &OpenedInput, max_steps: Option<u64>) -> Result<Report, Box<ProveR
             &with_inputs(error, std::slice::from_ref(&identity)),
         ))
     };
-    let prepared =
-        AuthenticatedPreparedCanon::open_embedded(crate::BUNDLE_GTS).map_err(execution_failure)?;
+    let prepared = AuthenticatedPreparedCanon::open_embedded(crate::shipped_bundle())
+        .map_err(execution_failure)?;
     let (bundle_digest, prepared_digest, prepared_bytes) = prepared.identities();
     let preparation_identity = prepared.preparation().preparation_identity().to_hex();
     let binding = prepared.preparation().binding().clone();
