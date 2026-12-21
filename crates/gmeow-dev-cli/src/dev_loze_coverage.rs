@@ -550,7 +550,7 @@ pub(crate) fn derive(
 
 /// Whether to check the committed inventory or publish it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Mode {
+pub(crate) enum Mode {
     /// Fail when the committed inventory is not the derivation.
     Check,
     /// Publish the derived inventory.

@@ -75,20 +75,20 @@ fn run(output: &Path, inputs: &[PathBuf]) -> InventoryResult<()> {
                 .with("bytes", (bytes.len()).to_json()),
         ));
     }
-    let payload = inventory_payload(testcases, input_receipts)?;
+    let payload = inventory_payload(&mut testcases, &input_receipts)?;
     write_json_atomic(output, &payload)?;
     println!("{}", output.display());
     Ok(())
 }
 
 fn inventory_payload(
-    mut testcases: Vec<Testcase>,
-    input_receipts: Vec<Value>,
+    testcases: &mut [Testcase],
+    input_receipts: &[Value],
 ) -> InventoryResult<Value> {
     testcases.sort();
 
     let mut identities = BTreeSet::new();
-    for testcase in &testcases {
+    for testcase in testcases.iter() {
         let identity = format!("{}\0{}", testcase.classname, testcase.name);
         if !identities.insert(identity) {
             return Err(format!(
@@ -99,7 +99,7 @@ fn inventory_payload(
         }
     }
 
-    let inventory_sha256 = digest_inventory(&testcases);
+    let inventory_sha256 = digest_inventory(testcases);
     let duration_micros = testcases
         .iter()
         .map(|testcase| testcase.duration_micros)

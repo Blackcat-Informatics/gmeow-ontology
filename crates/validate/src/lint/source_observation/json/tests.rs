@@ -95,7 +95,7 @@ fn json_source_lint_records_refuse_missing_null_duplicate_and_malformed_fields()
 #[test]
 fn json_source_lint_native_diagnostics_keep_identity_and_complete_payload() {
     let recorded = gmeow_errors::DiagLedger::new().record(
-        gmeow_errors::Diag::from(std::io::Error::other("native lint refusal"))
+        &gmeow_errors::Diag::from(std::io::Error::other("native lint refusal"))
             .with_focus("urn:source-lint:refusal")
             .with_context("original lint context"),
         gmeow_errors::StageId::new("lint"),

@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Authority records for the hosted release, imported beside the manifest. The grant
+# is an operator decision held outside the manifest, so hosted-release.trig stays
+# grant-free. The write grant names the editor binding; the rollback supersedes it,
+# and the revocation of that grant stays on record.
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/software/hosting/> .
+
+ex:archive a gmeow:Work .
+ex:archiveOperator a gmeow:Organization .
+
+ex:editorWriteGrant a gmeow:Permission ;
+    gmeow:ruleAction gmeow:actionModify ;
+    gmeow:ruleTarget ex:archive ;
+    gmeow:ruleAssignee ex:archiveOperator ;
+    gmeow:grantedToBinding ex:editorBinding .
+
+ex:editorWriteRevocation a gmeow:HostedGrantRevocation ;
+    gmeow:revokesPermission ex:editorWriteGrant .

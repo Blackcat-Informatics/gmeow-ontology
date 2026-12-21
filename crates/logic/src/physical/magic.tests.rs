@@ -12,6 +12,30 @@ const W: &str = "http://logic.test/world/magic";
 const PROFILE: &str = "https://blackcatinformatics.ca/logic/PositiveHornProfile";
 const BASE: &str = "https://example.org/";
 
+/// The unscoped backward entry the tests drive: the contract-scoped resolver over a fresh
+/// structured-term arena (a parsed program is flat, so the arena goes unused).
+fn resolve_native(
+    foreign: &dyn WorldFactSource,
+    world: &str,
+    program: &QProgram,
+    budget: &Budget,
+) -> gmeow_errors::Result<NativeOutcome<AnswerSet>> {
+    let mut dag = gmeow_term_arena::engine::TermDag::new();
+    resolve_native_under(
+        "gmeow-backward-unscoped-v1",
+        foreign,
+        world,
+        program,
+        budget,
+        &mut dag,
+    )
+}
+
+/// The EDB of `world` in columnar form (every quad).
+fn extract_edb(foreign: &dyn WorldFactSource, world: &str) -> gmeow_errors::Result<RelationStore> {
+    extract_edb_patterns(foreign, world, std::slice::from_ref(&WorldFactPattern::ANY))
+}
+
 /// Drive the type-state plan pipeline for a stratifiable test program — the only path
 /// to the `Executable` the backward `evaluate` executor accepts.
 fn exe(rules: &[EvalRule]) -> crate::physical::plan::Executable {
@@ -598,7 +622,7 @@ fn magic_bf_demand_does_not_evaluate_unrelated_starts() {
         let f = seed_to_fact(seed).unwrap();
         edb.insert(&f.predicate, &f.subject, &f.object);
     }
-    let facts = match evaluate(edb, &exe(&transformed.rules), None).unwrap() {
+    let facts = match evaluate(&edb, &exe(&transformed.rules), None).unwrap() {
         NativeOutcome::Decided(budgeted) => budgeted.rows,
         other => panic!("expected Decided, got {other:?}"),
     };
@@ -1196,7 +1220,7 @@ fn eval_with_base_fallback_fires_on_nonstratifiable_transform() {
     // `evaluate` short-circuits before touching it.
     let out = eval_with_base_fallback(
         "fallback-test",
-        RelationStore::new(),
+        &RelationStore::new(),
         transformed,
         base,
         None,
@@ -1256,7 +1280,7 @@ fn eval_with_base_fallback_passes_through_when_base_also_nonstratifiable() {
     // its `evaluate` short-circuits at stratification.
     let out = eval_with_base_fallback(
         "fallback-both-gap-test",
-        RelationStore::new(),
+        &RelationStore::new(),
         transformed,
         base,
         None,
@@ -1641,7 +1665,7 @@ fn answers_via(
         let f = seed_to_fact(seed).unwrap();
         edb.insert(&f.predicate, &f.subject, &f.object);
     }
-    let facts = match evaluate(edb, &exe(&transformed.rules), None).unwrap() {
+    let facts = match evaluate(&edb, &exe(&transformed.rules), None).unwrap() {
         NativeOutcome::Decided(b) => b.rows,
         other => panic!("expected Decided, got {other:?}"),
     };
@@ -1867,7 +1891,7 @@ fn magic_subsumptive_residual_no_leak() {
         let f = seed_to_fact(seed).unwrap();
         edb.insert(&f.predicate, &f.subject, &f.object);
     }
-    let facts = match evaluate(edb, &exe(&mp.rules), None).unwrap() {
+    let facts = match evaluate(&edb, &exe(&mp.rules), None).unwrap() {
         NativeOutcome::Decided(b) => b.rows,
         other => panic!("expected Decided, got {other:?}"),
     };
@@ -2122,13 +2146,12 @@ fn magic_leading_bound_recursive_idb_incremental_capable() {
              ?- ex:c(P, S).\n",
     );
     let prog = parse_query_program(&src).unwrap();
-    let mut session =
-        prepare_incremental_query(&foreign, &world_nn, &prog, "test-contract-1511", &budget)
-            .unwrap()
-            .expect(
-                "a leading-bound recursive-IDB program must now prepare an incremental \
+    let mut session = prepare_incremental_query(&foreign, &world_nn, &prog, &budget)
+        .unwrap()
+        .expect(
+            "a leading-bound recursive-IDB program must now prepare an incremental \
                      session (its demand is a lifted seed, not a bodyless rule)",
-            );
+        );
     // Apply no changes: the base least model already carries the demanded join.
     let ans = session
         .apply_iri_changes(std::iter::empty::<(String, String, String, i64)>(), None)
@@ -2286,14 +2309,8 @@ fn prepare_incremental_query_declines_ground_naf() {
              ?- ex:p(X, Y).\n"
     );
     let prog = parse_query_program(&src).unwrap();
-    let session = prepare_incremental_query(
-        &foreign,
-        &world_nn,
-        &prog,
-        "test-contract-1511-unpositive",
-        &Budget::default(),
-    )
-    .unwrap();
+    let session =
+        prepare_incremental_query(&foreign, &world_nn, &prog, &Budget::default()).unwrap();
     assert!(
         session.is_none(),
         "a ground-NAF-only body must decline incremental preparation, not panic: \

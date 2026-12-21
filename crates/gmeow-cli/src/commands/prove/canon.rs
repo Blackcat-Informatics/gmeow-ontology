@@ -56,7 +56,7 @@ pub(super) fn prove(
             reporter,
             ProveReport::blank(
                 DecisionClass::Malformed,
-                failure(
+                &failure(
                     "CANON_PROOF_OPTIONS",
                     "a canon proof request selects the embedded theory and the native goal operation",
                 ),
@@ -147,7 +147,7 @@ fn run(input: &OpenedInput, max_steps: Option<u64>) -> Result<Report, Box<ProveR
     let bytes = input.read().map_err(|error| {
         Box::new(ProveReport::blank(
             DecisionClass::Malformed,
-            caused_failure(
+            &caused_failure(
                 "CANON_PROOF_READ_FAILED",
                 error,
                 format!("read {}", input.path.display()),
@@ -162,7 +162,7 @@ fn run(input: &OpenedInput, max_steps: Option<u64>) -> Result<Report, Box<ProveR
         &bytes,
     );
     let request: CanonProofRequest = serde_json::from_slice(&bytes).map_err(|error| {
-        Box::new(ProveReport::blank(DecisionClass::Malformed, with_inputs(
+        Box::new(ProveReport::blank(DecisionClass::Malformed, &with_inputs(
             caused_failure(
                 "CANON_PROOF_REQUEST_INVALID",
                 error,
@@ -175,11 +175,11 @@ fn run(input: &OpenedInput, max_steps: Option<u64>) -> Result<Report, Box<ProveR
     let execution_failure = |error| {
         Box::new(ProveReport::blank(
             DecisionClass::ExecutionFailure,
-            with_inputs(error, std::slice::from_ref(&identity)),
+            &with_inputs(error, std::slice::from_ref(&identity)),
         ))
     };
-    let prepared =
-        AuthenticatedPreparedCanon::open_embedded(crate::BUNDLE_GTS).map_err(execution_failure)?;
+    let prepared = AuthenticatedPreparedCanon::open_embedded(crate::shipped_bundle())
+        .map_err(execution_failure)?;
     let (bundle_digest, prepared_digest, prepared_bytes) = prepared.identities();
     let preparation_identity = prepared.preparation().preparation_identity().to_hex();
     let binding = prepared.preparation().binding().clone();
@@ -191,7 +191,7 @@ fn run(input: &OpenedInput, max_steps: Option<u64>) -> Result<Report, Box<ProveR
         };
         Box::new(ProveReport::blank(
             decision,
-            with_inputs(error, std::slice::from_ref(&identity)),
+            &with_inputs(error, std::slice::from_ref(&identity)),
         ))
     })?;
     Ok(Report {

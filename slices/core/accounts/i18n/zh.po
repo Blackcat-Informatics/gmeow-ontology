@@ -18,8 +18,8 @@ msgid "accountService is functional"
 msgstr "accountService 具有函数性"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceFunctionality|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Asserts on the canonical carrier that gmeow:accountService is functional: an online account is held with exactly one service, so the account-to-service edge that places a handle on its network, forge, or federated instance carries a single value, and a moved account is modelled as a distinct OnlineAccount rather than a second service."
-msgstr "在规范载体上断言 gmeow:accountService 是函数性的:一个在线账户恰好托管于一个服务,因此将某个账号置于其网络、代码托管平台或联邦实例上的账户到服务这条边只承载单一值,而迁移后的账户被建模为一个不同的 OnlineAccount,而非第二个服务。"
+msgid "Asserts on the canonical carrier that gmeow:accountService is functional: an online account is held with exactly one service, so the account-to-service edge that places a handle on its network, forge, or federated instance carries a single value, and a host change that keeps the account's identifier keeps the same OnlineAccount, recorded as a time-scoped gmeow:accountServiceEndpoint statement rather than a second service."
+msgstr "在规范载体上断言 gmeow:accountService 是函数性的:一个在线账户恰好托管于一个服务,因此将某个账号置于其网络、代码托管平台或联邦实例上的账户到服务这条边只承载单一值,保留账户标识符的主机变更保留同一个 OnlineAccount,并记录为有时间范围的 gmeow:accountServiceEndpoint 声明,而非第二个服务。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceHomepageFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "accountServiceHomepage is functional"
@@ -486,8 +486,8 @@ msgid "Avoid for cryptographic or protocol identifiers (use gmeow:nostrPubkey, g
 msgstr "避免用于密码学或协议标识符（使用 gmeow:nostrPubkey、gmeow:nip05 或 gmeow:activityPubActor），也避免用于持有者的个人姓名（使用 gmeow:Agent 上的姓名层）。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountService|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid for the holder of the account (use gmeow:holdsAccount) and for the service's homepage IRI (use gmeow:accountServiceHomepage); since it is functional, never assert two services for one account — model a moved account as a distinct OnlineAccount."
-msgstr "避免用于账户的持有者（使用 gmeow:holdsAccount），也避免用于服务主页 IRI（使用 gmeow:accountServiceHomepage）；由于它是函数式的，切勿为同一账户断言两个服务——将迁移后的账户建模为独立的 OnlineAccount。"
+msgid "Avoid for the holder of the account (use gmeow:holdsAccount) and for the service's homepage IRI (use gmeow:accountServiceHomepage); since it is functional, never assert two services for one account ; a host change that keeps the account's identifier keeps the account and is recorded as a time-scoped gmeow:accountServiceEndpoint statement."
+msgstr "避免用于账户的持有者（使用 gmeow:holdsAccount），也避免用于服务主页 IRI（使用 gmeow:accountServiceHomepage）；由于它是函数式的，切勿为同一账户断言两个服务；保留账户标识符的主机变更保留同一账户，并记录为有时间范围的 gmeow:accountServiceEndpoint 声明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceHomepage|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid when the service is already a gmeow:OnlineService (link with gmeow:accountService and carry the homepage there) and for the account's own profile URL; this is the service homepage, not the account page."
@@ -660,3 +660,43 @@ msgstr "用于记录句柄可能变更的账户的稳定标识符。"
 msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid it for the handle itself, which is gmeow:accountName, and avoid it for a key or a service endpoint."
 msgstr "不要用于句柄本身（句柄使用 gmeow:accountName），也不要用于密钥或服务端点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert the DID on the OnlineAccount once and carry every changing attribute of the account as its own time-scoped statement: the handle with gmeow:accountName, the hosting endpoint with gmeow:accountServiceEndpoint, the signing key with gmeow:boundToKey and the controlling agent with gmeow:holdsAccount, each annotated with gmeow:validFrom and gmeow:validUntil."
+msgstr "在 OnlineAccount 上只断言一次 DID，并把账户每个会变化的属性各自作为带时间范围的陈述：句柄用 gmeow:accountName，托管端点用 gmeow:accountServiceEndpoint，签名密钥用 gmeow:boundToKey，控制者用 gmeow:holdsAccount，均以 gmeow:validFrom 和 gmeow:validUntil 标注。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The DID identifies the account across a handle change and a move to another hosting endpoint; a migration that keeps the DID keeps the account. A handle or display name shared by two accounts never makes them the same account, and a reassigned handle carries no past post, grant or external identity association from its earlier account to the later one. A verified signature made with a key bound to the account supports a statement about the signed bytes only; it does not show that any individual authored or endorsed the signed text."
+msgstr "DID 在句柄变更和迁移到其他托管端点后仍标识同一账户；保留 DID 的迁移保留同一账户。两个账户共用句柄或显示名，绝不使它们成为同一账户；被重新分配的句柄也不会把先前账户的过往帖子、授权或外部身份关联转移给后来的账户。用绑定到账户的密钥所作的已验证签名，只支持关于被签名字节的陈述，并不表明某个人撰写或认可了被签名的文本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountDid|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceAccount a gmeow:OnlineAccount ; gmeow:accountDid \"did:plc:examplealice0000000000\" ; gmeow:accountName \"alice.example.test\" {| gmeow:validFrom \"2026-01-01T00:00:00Z\"^^xsd:dateTime |} ."
+msgstr "ex:aliceAccount a gmeow:OnlineAccount ; gmeow:accountDid \"did:plc:examplealice0000000000\" ; gmeow:accountName \"alice.example.test\" {| gmeow:validFrom \"2026-01-01T00:00:00Z\"^^xsd:dateTime |} ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "account service endpoint"
+msgstr "账户服务端点"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The URL of the server that hosts an online account's data at a given time, such as the personal data server named in a DID document."
+msgstr "在给定时间托管在线账户数据的服务器 URL，例如 DID 文档中指明的个人数据服务器。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:aliceAccount gmeow:accountServiceEndpoint \"https://pds.example.test\"^^xsd:anyURI {| gmeow:validFrom \"2026-01-01T00:00:00Z\"^^xsd:dateTime ; gmeow:validUntil \"2026-06-01T00:00:00Z\"^^xsd:dateTime |} ."
+msgstr "ex:aliceAccount gmeow:accountServiceEndpoint \"https://pds.example.test\"^^xsd:anyURI {| gmeow:validFrom \"2026-01-01T00:00:00Z\"^^xsd:dateTime ; gmeow:validUntil \"2026-06-01T00:00:00Z\"^^xsd:dateTime |} ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Deliberately not functional: successive hosting endpoints of one account coexist, each scoped by gmeow:validFrom and gmeow:validUntil on its own statement, so a migration adds a statement and ends the earlier one without creating a second account. The network an account belongs to stays on the functional gmeow:accountService; a change of hosting endpoint is not a change of service."
+msgstr "有意不设为函数性：同一账户先后的托管端点并存，各自在其陈述上以 gmeow:validFrom 和 gmeow:validUntil 限定时间范围；迁移只是新增一条陈述并结束前一条，而不会产生第二个账户。账户所属网络仍由函数性的 gmeow:accountService 表示；托管端点的变化不是服务的变化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to record where an account was hosted over a period, so that the same account can be traced across a move between hosting servers."
+msgstr "用于记录账户在某段时间托管于何处，从而在托管服务器之间迁移时追踪同一账户。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the service or network the account belongs to, which is gmeow:accountService, for the service's homepage, which is gmeow:accountServiceHomepage, and for a key or an identifier."
+msgstr "不要用于账户所属的服务或网络（用 gmeow:accountService）、服务主页（用 gmeow:accountServiceHomepage），也不要用于密钥或标识符。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:accountServiceEndpoint statement per hosting period on the OnlineAccount and annotate it with gmeow:validFrom and, once the account has moved, gmeow:validUntil; read the current endpoint as the statement whose period contains the instant of interest."
+msgstr "在 OnlineAccount 上为每个托管时段断言一条 gmeow:accountServiceEndpoint 陈述，以 gmeow:validFrom 标注，账户迁走后再加 gmeow:validUntil；当前端点即其时段包含所关注时刻的那条陈述。"

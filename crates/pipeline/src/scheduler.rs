@@ -1229,6 +1229,17 @@ pub fn run_without(
                 // is not admitted to the persistent cache, whose key assumes the
                 // declarations.
                 let mut reads_differ = false;
+                // A stage served from the cache keeps the reads its stored receipt
+                // recorded; only a stage body that ran now records new ones.
+                let receipt_reads = if run.cached {
+                    None
+                } else {
+                    Some(crate::reads::receipt_reads(
+                        stage.as_ref(),
+                        &run.product,
+                        &run.edges,
+                    )?)
+                };
                 if !run.cached {
                     let mismatches = crate::reads::mismatches(&run.edges);
                     if !mismatches.is_empty() && read_policy == crate::reads::ReadPolicy::Enforce {
@@ -1249,24 +1260,26 @@ pub fn run_without(
                     && stage.stability() == StageStability::StablePrefix
                     && stage.cache_policy() == CachePolicy::Persistent
                 {
-                    let receipt = cache.put(
+                    let receipt = cache.put_recorded(
                         &run.key_context,
                         stage.stability().iri(),
                         stage.cache_policy().iri(),
                         &run.output_selection,
                         &run.product,
+                        receipt_reads.as_ref(),
                     )?;
                     run.cache_write_bytes = receipt.product_blob_bytes;
                     run.receipt = Some(receipt);
                 }
                 if stage_receipts_enabled && run.receipt.is_none() {
                     let build_receipt = || {
-                        PipelineCache::receipt_only(
+                        PipelineCache::receipt_only_recorded(
                             &run.key_context,
                             stage.stability().iri(),
                             stage.cache_policy().iri(),
                             &run.output_selection,
                             &run.product,
+                            receipt_reads.as_ref(),
                         )
                     };
                     let receipt = if early_snapshot && run.id == SNAPSHOT_STAGE_ID {
@@ -1354,7 +1367,7 @@ pub fn run_without(
                         stage = run.id.as_str(),
                         "{overrun}"
                     );
-                    run_ledger.attach(overrun, gmeow_errors::StageId::new(run.id.as_str()));
+                    run_ledger.attach(&overrun, gmeow_errors::StageId::new(run.id.as_str()));
                 }
                 if matches!(ready_order, ReadyOrder::Memory) {
                     dataset_bytes.insert(run.id.clone(), footprint.dataset_payload_bytes);

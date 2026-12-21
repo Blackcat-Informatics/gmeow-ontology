@@ -649,6 +649,7 @@ fn mutable_selector_rows_past_the_analysis_bound_leave_the_input_certificate_dec
 }
 
 #[test]
+#[ignore = "heavy: 262,145 selector rows take about 22 s in the engine; runs in make maint-rust-heavy and by hand on a change to admission.rs or MAX_BINDINGS"]
 fn immutable_selector_rows_past_the_analysis_bound_name_the_undecided_certificate() {
     // Schema rows past the bound leave the input certificate undecided. The
     // source-independent certificate refuses the minimum laws alone, and the

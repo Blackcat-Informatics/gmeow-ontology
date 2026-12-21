@@ -1248,3 +1248,199 @@ msgstr "La tranche « observations » de l’ontologie GMEOW (niveau cœur) : Mo
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/observations|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The GMEOW Observations Module — classes, properties, and individuals of the GMEOW super-vocabulary."
 msgstr "Module GMEOW Observations — classes, propriétés et individus du super-vocabulaire GMEOW."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HandleCheckOutcome|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Handle check outcome"
+msgstr "Résultat de vérification de nom d’utilisateur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HandleCheckOutcome|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The explicit result of checking, in both directions, that a handle and an account identifier name each other."
+msgstr "Le résultat explicite de la vérification, dans les deux sens, que le nom d’utilisateur et l’identifiant du compte se désignent mutuellement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HandleCheckOutcome|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:handleCheckReciprocal a gmeow:HandleCheckOutcome ."
+msgstr "gmeow:handleCheckReciprocal a gmeow:HandleCheckOutcome ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HandleCheckOutcome|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "An open result vocabulary. An unreachable resolver is its own outcome and is neither a successful nor a failed match, so absence of a reciprocal confirmation is never read as a refutation."
+msgstr "Un vocabulaire de résultats ouvert. Un résolveur injoignable est un résultat à part entière ; il n’est ni une concordance ni un échec, et l’absence de confirmation réciproque n’est donc jamais lue comme une réfutation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HandleCheckOutcome|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the individual-valued result of a HandleResolution."
+msgstr "À utiliser comme résultat individuel d’une HandleResolution."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HandleCheckOutcome|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the verification of a cryptographic signature, which is a verification result on the signature, and avoid reading any value as proof that the handle holder controls the account."
+msgstr "À éviter pour la vérification d’une signature cryptographique, qui est un résultat de vérification porté par la signature, et pour tout usage qui présenterait une valeur comme preuve que le titulaire du nom d’utilisateur contrôle le compte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HandleCheckOutcome|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Reference one outcome individual through observationResult on a HandleResolution and keep the resolver, the resolved document and the observation time on the same record."
+msgstr "Référencer un individu de résultat par observationResult sur une HandleResolution et conserver sur le même enregistrement le résolveur, le document résolu et l’instant d’observation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckReciprocal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reciprocal"
+msgstr "réciproque"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckReciprocal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The handle resolves to the account identifier and the document for that identifier lists the same handle."
+msgstr "Le nom d’utilisateur se résout vers l’identifiant du compte et le document de cet identifiant énumère le même nom d’utilisateur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckReciprocal|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:check gmeow:observationResult gmeow:handleCheckReciprocal ."
+msgstr "ex:check gmeow:observationResult gmeow:handleCheckReciprocal ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckReciprocal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The result holds for the named resolver at the observation time only; a later check may differ."
+msgstr "Le résultat vaut pour le résolveur nommé et à l’instant d’observation seulement ; une vérification ultérieure peut différer."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckReciprocal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when both directions of the check agree at the time of observation."
+msgstr "À utiliser lorsque les deux sens de la vérification concordent à l’instant d’observation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckReciprocal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when either direction was not reached or did not match."
+msgstr "À éviter lorsqu’un des deux sens n’a pas été atteint ou ne concorde pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckReciprocal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it as the observationResult of a HandleResolution that retained both documents it relied on."
+msgstr "Le placer comme observationResult d’une HandleResolution qui a conservé les deux documents sur lesquels elle s’appuie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckForwardOnly|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "handle resolves, document does not list it"
+msgstr "le nom se résout, le document ne le liste pas"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckForwardOnly|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The handle resolves to the account identifier, but the document for that identifier does not list the handle."
+msgstr "Le nom d’utilisateur se résout vers l’identifiant du compte, mais le document de cet identifiant ne l’énumère pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckForwardOnly|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:check gmeow:observationResult gmeow:handleCheckForwardOnly ."
+msgstr "ex:check gmeow:observationResult gmeow:handleCheckForwardOnly ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckForwardOnly|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A one-sided resolution is not a confirmation: the handle owner's claim lacks the account's agreement."
+msgstr "Une résolution à sens unique n’est pas une confirmation : l’affirmation du détenteur du nom d’utilisateur n’a pas l’accord du compte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckForwardOnly|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the handle-to-identifier direction matched and the identifier-to-handle direction did not."
+msgstr "À utiliser lorsque le sens nom d’utilisateur vers identifiant concorde et que le sens inverse ne concorde pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckForwardOnly|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the document could not be fetched; use the unreachable outcome."
+msgstr "À éviter lorsque le document n’a pas pu être obtenu ; utiliser le résultat injoignable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckForwardOnly|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it as the observationResult of a HandleResolution and retain the document that omitted the handle."
+msgstr "Le placer comme observationResult d’une HandleResolution et conserver le document qui omettait le nom d’utilisateur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckBackwardOnly|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "document lists handle, handle does not resolve to it"
+msgstr "le document liste le nom, le nom ne se résout pas vers lui"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckBackwardOnly|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The document for the account identifier lists the handle, but the handle does not resolve to that identifier."
+msgstr "Le document de l’identifiant du compte énumère le nom d’utilisateur, mais ce nom ne se résout pas vers cet identifiant."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckBackwardOnly|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:check gmeow:observationResult gmeow:handleCheckBackwardOnly ."
+msgstr "ex:check gmeow:observationResult gmeow:handleCheckBackwardOnly ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckBackwardOnly|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A one-sided resolution is not a confirmation: the account's claim to the handle is unconfirmed or contested, as when the handle was reassigned."
+msgstr "Une résolution à sens unique n’est pas une confirmation : la revendication du nom par le compte n’est pas confirmée ou est contestée, par exemple lorsque le nom a été réattribué."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckBackwardOnly|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the identifier-to-handle direction matched and the handle-to-identifier direction named another identifier or none."
+msgstr "À utiliser lorsque le sens identifiant vers nom d’utilisateur concorde et que le nom se résout vers un autre identifiant ou vers aucun."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckBackwardOnly|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it when the handle lookup did not complete, as when it timed out or was refused; use the unreachable outcome."
+msgstr "À éviter lorsque la requête sur le nom d’utilisateur n’a pas abouti, par exemple parce qu’elle a expiré ou a été refusée ; utiliser le résultat injoignable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckBackwardOnly|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it as the observationResult of a HandleResolution and retain the document that listed the handle."
+msgstr "Le placer comme observationResult d’une HandleResolution et conserver le document qui énumérait le nom d’utilisateur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "resolver unreachable"
+msgstr "résolveur injoignable"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The resolver could not complete a direction of the check, so neither a match nor a mismatch was observed."
+msgstr "Le résolveur n’a pas pu mener à terme un sens de la vérification : ni concordance ni discordance n’a été observée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:check gmeow:observationResult gmeow:handleCheckUnreachable ."
+msgstr "ex:check gmeow:observationResult gmeow:handleCheckUnreachable ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "This outcome carries no evidence about the binding and does not end an earlier reciprocal result."
+msgstr "Ce résultat n’apporte aucune preuve sur la liaison et ne met pas fin à un résultat réciproque antérieur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a lookup in either direction did not complete: it timed out, was refused or returned a response that could not be read."
+msgstr "À utiliser lorsqu’une requête dans l’un ou l’autre sens n’a pas abouti : elle a expiré, a été refusée ou a renvoyé une réponse illisible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a lookup that completed and found a different identifier or no listing."
+msgstr "À éviter pour une requête qui a abouti et trouvé un autre identifiant ou aucune mention."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/handleCheckUnreachable|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Set it as the observationResult of a HandleResolution and point the record at each document fetched by a direction that completed; a direction that did not complete contributes no document."
+msgstr "Le placer comme observationResult d’une HandleResolution et rattacher l’enregistrement à chaque document récupéré par un sens qui a abouti ; un sens qui n’a pas abouti n’apporte aucun document."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HandleResolution|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Handle resolution"
+msgstr "Résolution de nom d’utilisateur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HandleResolution|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An observation by a named resolver that checks a handle-to-account binding in both directions at a stated time."
+msgstr "Une observation, par un résolveur nommé, qui vérifie dans les deux sens la liaison entre un nom d’utilisateur et un compte à un instant donné."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HandleResolution|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:check a gmeow:HandleResolution ; gmeow:vantage ex:resolver ; gmeow:observedFeature ex:handleClaim ; gmeow:observedAt \"2026-03-01T12:00:00Z\"^^xsd:dateTime ; gmeow:resolvedDocument ex:didDocumentV3 ; gmeow:observationResult gmeow:handleCheckReciprocal ."
+msgstr "ex:check a gmeow:HandleResolution ; gmeow:vantage ex:resolver ; gmeow:observedFeature ex:handleClaim ; gmeow:observedAt \"2026-03-01T12:00:00Z\"^^xsd:dateTime ; gmeow:resolvedDocument ex:didDocumentV3 ; gmeow:observationResult gmeow:handleCheckReciprocal ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HandleResolution|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The record is the resolver's observation, not the binding itself: the vantage is the resolver, the observed feature is the reified handle claim, and the document's version or digest lives on the resolved document. A reassigned handle and an unreachable resolver each get their own record and never rewrite an earlier one."
+msgstr "L’enregistrement est l’observation du résolveur, non la liaison elle-même : le point de vue est le résolveur, la caractéristique observée est l’assertion réifiée du nom d’utilisateur, et la version ou l’empreinte du document figure sur le document résolu. Un nom réattribué et un résolveur injoignable ont chacun leur enregistrement et ne réécrivent jamais un enregistrement antérieur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HandleResolution|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to retain which resolver checked a handle claim, against which document revision, at what time and with what outcome."
+msgstr "À utiliser pour conserver quel résolveur a vérifié une assertion de nom d’utilisateur, sur quelle révision de document, à quel instant et avec quel résultat."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HandleResolution|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to assert the handle binding itself, to prove who controls the account or to record a signature check."
+msgstr "À éviter pour affirmer la liaison du nom d’utilisateur elle-même, prouver qui contrôle le compte ou consigner la vérification d’une signature."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HandleResolution|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Name the resolver as vantage, the reified handle claim as observedFeature, the check time with observedAt, the fetched document with resolvedDocument and one HandleCheckOutcome as observationResult."
+msgstr "Nommer le résolveur comme vantage, l’assertion réifiée du nom d’utilisateur comme observedFeature, l’instant de vérification avec observedAt, le document obtenu avec resolvedDocument et un HandleCheckOutcome comme observationResult."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/resolvedDocument|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "resolved document"
+msgstr "document résolu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/resolvedDocument|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The document a resolver fetched and relied on in a handle resolution."
+msgstr "Le document qu’un résolveur a obtenu et sur lequel il s’est appuyé dans une résolution de nom d’utilisateur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/resolvedDocument|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:check gmeow:resolvedDocument ex:didDocumentV3 ."
+msgstr "ex:check gmeow:resolvedDocument ex:didDocumentV3 ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/resolvedDocument|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Non-functional: each direction of the check may rely on its own document. The document carries its own version label and content digest."
+msgstr "Non fonctionnelle : chaque sens de la vérification peut s’appuyer sur son propre document. Le document porte sa propre étiquette de version et son empreinte de contenu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/resolvedDocument|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to tie a resolution to the exact document revision it read."
+msgstr "À utiliser pour lier une résolution à la révision exacte du document qu’elle a lue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/resolvedDocument|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a document the resolver did not obtain."
+msgstr "À éviter pour un document que le résolveur n’a pas obtenu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/resolvedDocument|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point the HandleResolution at each fetched document and describe its revision with gmeow:versionLabel and gmeow:contentDigest on that document."
+msgstr "Faire pointer la HandleResolution vers chaque document obtenu et décrire sa révision avec gmeow:versionLabel et gmeow:contentDigest sur ce document."

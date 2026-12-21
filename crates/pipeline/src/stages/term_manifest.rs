@@ -104,32 +104,6 @@ const TERM_TYPE_IRIS: [&str; 13] = [
     "http://www.w3.org/2000/01/rdf-schema#Datatype",
 ];
 
-/// Load the root ontology + every slice module into one frozen dataset (NO imports),
-/// the source the digests are computed over. Mirrors
-/// `constraint_catalog::load_authored_no_imports`.
-fn load_authored_no_imports(root: &Path) -> Result<Dataset, gmeow_errors::Diag> {
-    let mut acc = purrdf::slice::rdf_query::DatasetAccumulator::new();
-    let mut files = vec![root.join("ontology").join("gmeow.ttl")];
-    files.extend(module_files(root)?);
-    for path in files {
-        if !path.is_file() {
-            continue;
-        }
-        let bytes = std::fs::read(&path)?;
-        acc.add_turtle(&bytes, None, &path.display().to_string())
-            .map_err(|e| {
-                gmeow_errors::Diag::of_kind(crate::error::Parse {
-                    message: e.to_string(),
-                })
-            })?;
-    }
-    acc.freeze().map_err(|e| {
-        gmeow_errors::Diag::of_kind(crate::error::Parse {
-            message: e.to_string(),
-        })
-    })
-}
-
 /// The authored ontology `owl:versionInfo` — a hard requirement, never defaulted.
 fn release_version(dataset: &Dataset) -> Result<String, gmeow_errors::Diag> {
     dataset
@@ -506,7 +480,7 @@ fn resolve_term_records(
                 (prior_term.first_seen.clone(), changed)
             }
             None => (
-                authored_added.clone().unwrap_or_else(|| release.clone()),
+                authored_added.unwrap_or_else(|| release.clone()),
                 Vec::new(),
             ),
         };
@@ -574,11 +548,10 @@ fn render_with_authority(
 /// Render the materialized term-content-manifest bytes against the tracked
 /// previous-release authority, then canonicalize them through the SAME fold the
 /// superset gate uses (`file == fold` by construction).
-pub fn render_term_manifest(root: &Path) -> Result<Vec<u8>, gmeow_errors::Diag> {
-    let dataset = load_authored_no_imports(root)?;
+pub fn render_term_manifest(root: &Path, dataset: &Dataset) -> Result<Vec<u8>, gmeow_errors::Diag> {
     let authority = read_release_authority(root)?;
-    release_boundary_order(&dataset, &authority)?;
-    render_with_authority(&dataset, &authority.terms)
+    release_boundary_order(dataset, &authority)?;
+    render_with_authority(dataset, &authority.terms)
 }
 
 /// Advance the tracked previous-release authority at an explicit maintainer release
@@ -590,7 +563,10 @@ pub fn refresh_release_authority(
     root: &Path,
     bootstrap: bool,
 ) -> Result<(String, usize, bool), gmeow_errors::Diag> {
-    publish_release_authority(root, bootstrap, || load_authored_no_imports(root))
+    publish_release_authority(root, bootstrap, || {
+        let catalog = crate::stages::parse_sources::SourceCatalog::load(root)?;
+        crate::stages::parse_sources::authored_query_dataset_of(&catalog)
+    })
 }
 
 /// Publish release evidence from an explicitly supplied dataset loader.
@@ -685,11 +661,11 @@ pub struct TermManifestStage {
 }
 
 impl TermManifestStage {
-    /// Construct the stage. It consumes `stage-reason` so it runs after the reasoned
-    /// closure is available (mirroring the constraint-catalog leaf's placement).
+    /// Construct the stage. It consumes `stage-parse-sources` and digests the authored
+    /// documents of that catalog.
     pub fn new() -> Self {
         Self {
-            consumes: vec!["stage-reason".to_string()],
+            consumes: vec![crate::stages::parse_sources::STAGE_ID.to_string()],
         }
     }
 }
@@ -732,7 +708,8 @@ impl Stage for TermManifestStage {
         Ok(files)
     }
     fn run(&self, input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
-        let bytes = render_term_manifest(input.root)?;
+        let dataset = crate::stages::parse_sources::authored_query_dataset(&input)?;
+        let bytes = render_term_manifest(input.root, &dataset)?;
         let mut artifacts: BTreeMap<String, Vec<u8>> = BTreeMap::new();
         artifacts.insert(TERM_MANIFEST_RDF_PATH.to_string(), bytes);
         Ok(StageOutput::new(StageProduct::from_artifacts(

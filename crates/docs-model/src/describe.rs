@@ -397,7 +397,7 @@ pub fn resolve_term(graph: &DescribeGraph, query: &str) -> Resolution {
     }
     if exact.len() > 1 {
         return Resolution::Ambiguous {
-            candidates: sorted_curies(exact),
+            candidates: sorted_curies(&exact),
         };
     }
     // Then case-insensitive exact.
@@ -406,7 +406,7 @@ pub fn resolve_term(graph: &DescribeGraph, query: &str) -> Resolution {
     }
     if exact_ci.len() > 1 {
         return Resolution::Ambiguous {
-            candidates: sorted_curies(exact_ci),
+            candidates: sorted_curies(&exact_ci),
         };
     }
     // Finally, a unique case-insensitive prefix resolves; multiple are suggestions.
@@ -422,7 +422,7 @@ pub fn resolve_term(graph: &DescribeGraph, query: &str) -> Resolution {
     if let [only] = prefix_matches.as_slice() {
         return Resolution::Resolved(only.clone());
     }
-    let mut suggestions = sorted_curies(prefix_matches);
+    let mut suggestions = sorted_curies(&prefix_matches);
     suggestions.truncate(10);
     Resolution::NotFound { suggestions }
 }
@@ -535,8 +535,8 @@ pub fn build_card(
     parents.sort();
     parents.dedup();
 
-    let domain = sorted_curies(graph.named_objects(term, RDFS_DOMAIN));
-    let range = sorted_curies(graph.named_objects(term, RDFS_RANGE));
+    let domain = sorted_curies(&graph.named_objects(term, RDFS_DOMAIN));
+    let range = sorted_curies(&graph.named_objects(term, RDFS_RANGE));
 
     let definition = selected_single(graph, term, SKOS_DEFINITION, selector, tag_map);
 
@@ -546,8 +546,8 @@ pub fn build_card(
     let avoid_when = selected_texts(graph, term, GM_AVOID_WHEN, selector, tag_map);
     let how_to_use = selected_texts(graph, term, GM_HOW_TO_USE, selector, tag_map);
 
-    let use_for_consumer = sorted_curies(graph.named_objects(term, GM_USE_FOR_CONSUMER));
-    let avoid_for_consumer = sorted_curies(graph.named_objects(term, GM_AVOID_FOR_CONSUMER));
+    let use_for_consumer = sorted_curies(&graph.named_objects(term, GM_USE_FOR_CONSUMER));
+    let avoid_for_consumer = sorted_curies(&graph.named_objects(term, GM_AVOID_FOR_CONSUMER));
 
     // The flat-first/reify-on-demand pairing, from BOTH directions, merged into
     // the canonical `related_terms` field (the one-path Card carries no direction
@@ -561,7 +561,7 @@ pub fn build_card(
     related.sort();
     related.dedup();
 
-    let box_roles = sorted_curies(graph.named_objects(term, GM_GRAPH_BOX_ROLE));
+    let box_roles = sorted_curies(&graph.named_objects(term, GM_GRAPH_BOX_ROLE));
 
     // Owning slice: keep the full isDefinedBy IRI (the Pydantic module route needs
     // it) and derive the display name (its local segment) for the card header.
@@ -628,7 +628,7 @@ pub fn build_card(
 }
 
 /// Map IRIs to display CURIEs, sorted + deduped.
-fn sorted_curies(iris: Vec<String>) -> Vec<String> {
+fn sorted_curies(iris: &[String]) -> Vec<String> {
     let mut out: Vec<String> = iris.iter().map(|iri| short(iri)).collect();
     out.sort();
     out.dedup();
@@ -720,7 +720,7 @@ pub fn describe(
         Err(e) => return (e.to_string(), DescribeStatus::LoadFailed),
     };
 
-    describe_graph(query, graph, lang, format, modeled_defs)
+    describe_graph(query, &graph, lang, format, modeled_defs)
 }
 
 /// Resolve and render a term card from an already-materialized GTS dataset.
@@ -738,7 +738,7 @@ pub fn describe_dataset(
 ) -> (String, DescribeStatus) {
     describe_graph(
         query,
-        DescribeGraph::from_dataset(dataset),
+        &DescribeGraph::from_dataset(dataset),
         lang,
         format,
         modeled_defs,
@@ -747,12 +747,12 @@ pub fn describe_dataset(
 
 fn describe_graph(
     query: &str,
-    graph: DescribeGraph,
+    graph: &DescribeGraph,
     lang: Option<&str>,
     format: CardFormat,
     modeled_defs: &BTreeSet<String>,
 ) -> (String, DescribeStatus) {
-    let term = match resolve_term(&graph, query) {
+    let term = match resolve_term(graph, query) {
         Resolution::Resolved(iri) => iri,
         Resolution::Ambiguous { candidates } => {
             let options = candidates
@@ -827,7 +827,7 @@ fn describe_graph(
         }
     };
 
-    let card = build_card(&graph, &term, &selector, &tag_map, modeled_defs);
+    let card = build_card(graph, &term, &selector, &tag_map, modeled_defs);
     // The prose card header is the term's own display CURIE (`gmeow:Entity`,
     // `lang:Denotation`, …), shortened through the canonical registry. The
     // structured formats carry the full IRI (and every card field) directly.

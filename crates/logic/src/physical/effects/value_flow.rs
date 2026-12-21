@@ -337,8 +337,8 @@ struct RowTableFootprint {
 impl RowTable {
     /// Retire a replaced content only when the table and this displaced owner
     /// are its sole owners. Other keyed rows and cloned summaries keep it live.
-    fn retire(&mut self, displaced: Row) {
-        if Row::strong_count(&displaced) != 2 {
+    fn retire(&mut self, displaced: &Row) {
+        if Row::strong_count(displaced) != 2 {
             return;
         }
         let fold = displaced.content_fold();
@@ -347,7 +347,7 @@ impl RowTable {
         };
         let Some(index) = bucket
             .iter()
-            .position(|resident| resident.same_content(&displaced))
+            .position(|resident| resident.same_content(displaced))
         else {
             return;
         };
@@ -1258,33 +1258,6 @@ impl AdaptiveDomain {
             Self::Sparse { values, .. } => Box::new(values.iter().copied()),
         }
     }
-
-    /// The set's nonzero bitset words in index order, whichever representation
-    /// stores it: one word per 64 dense cells, never one step per member.
-    fn nonzero_words(&self) -> Box<dyn Iterator<Item = (usize, u64)> + '_> {
-        match self {
-            Self::Dense(domain) => Box::new(
-                domain
-                    .0
-                    .iter()
-                    .copied()
-                    .enumerate()
-                    .filter(|(_, word)| *word != 0),
-            ),
-            Self::Sparse { values, .. } => {
-                let mut values = values.iter().copied().peekable();
-                Box::new(std::iter::from_fn(move || {
-                    let first = values.next()?;
-                    let index = first / 64;
-                    let mut word = 1u64 << (first % 64);
-                    while let Some(value) = values.next_if(|value| value / 64 == index) {
-                        word |= 1 << (value % 64);
-                    }
-                    Some((index, word))
-                }))
-            }
-        }
-    }
 }
 
 impl RelationSummary {
@@ -1813,7 +1786,7 @@ impl FlowSummary {
         };
         let shared = self.rows.intern_folded(grown.fold, grown.row);
         if let Some(displaced) = supports.insert(value, shared) {
-            self.rows.retire(displaced);
+            self.rows.retire(&displaced);
         }
         if grown.changed {
             self.index_condition(predicate, side, value, size);
@@ -1866,25 +1839,6 @@ pub(crate) struct InterningCut {
 }
 
 impl ValueFlow {
-    pub(crate) fn new(
-        rules: &[FlowRule],
-        effects: &[ProducerEffect],
-        semantics: SemanticVocabulary,
-    ) -> Self {
-        Self::with_observations(rules, effects, semantics, &[])
-    }
-
-    /// Retain exact protected source grammar cells in the same abstract domain;
-    /// these are observations, never fake rules or asserted facts.
-    pub(crate) fn with_observations(
-        rules: &[FlowRule],
-        effects: &[ProducerEffect],
-        semantics: SemanticVocabulary,
-        observed: &[StatementPattern],
-    ) -> Self {
-        Self::with_conditioned_observations(rules, effects, semantics, observed, observed)
-    }
-
     /// Register every comparison constant, while retaining tuple supports only
     /// for the exact protected grammar cells supplied by the caller.
     pub(crate) fn with_conditioned_observations(
@@ -2736,7 +2690,10 @@ impl ValueFlow {
     /// representative whose support was computed; exchanging the two values is an
     /// automorphism of every input of that join, so the member's exact support is
     /// the representative's with the pair transposed.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "publishing head support mutates the flow state, the scratch buffers, the three domains and the changed-predicate set, which are disjoint borrows of the evaluator and cannot be bundled behind one reference"
+    )]
     fn publish_head_support(
         &self,
         state: &mut FlowSummary,
@@ -2803,7 +2760,10 @@ impl ValueFlow {
     /// two members of one head share a value, so the conditions prepared for the
     /// members of a head are the same whether prepared before or between each
     /// other's installation.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "preparing head support reads the flow state and writes the transpose scratch; slot, value, support, exchange and side flag select one head and cannot be bundled with the borrowed scratch"
+    )]
     fn prepare_head_support(
         &self,
         state: &FlowSummary,
@@ -3865,16 +3825,6 @@ impl ValueFlow {
             cardinality_inputs: self.cardinality_inputs.clone(),
             possible_writes: self.possible_writes.clone(),
         })
-    }
-
-    /// Complete abstract reachability bounds each body variable. A finite domain
-    /// excludes Other; variables that may carry future witnesses stay unbound in
-    /// the proof. Cartesian enumeration can add matches but cannot lose a firing.
-    pub(crate) fn finite_bindings<'a>(
-        &self,
-        facts: impl Iterator<Item = &'a Fact>,
-    ) -> Vec<Option<BTreeMap<String, Vec<&TermValue>>>> {
-        self.finite_bindings_with_patterns(facts, std::iter::empty())
     }
 
     /// Bound every producer after admitting typed external output envelopes.

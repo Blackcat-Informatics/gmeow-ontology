@@ -201,7 +201,7 @@ fn annotated_paged_dispatch_preserves_source_lineage_and_completeness() {
         &reachability_program(),
         PROFILE,
         &Budget::default(),
-        AnnotationRequest::new(
+        &AnnotationRequest::new(
             &ZWeightSemiring,
             &contract,
             |fact: gmeow_logic::annotation::AnnotationFactRef<'_>| {

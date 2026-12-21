@@ -867,3 +867,51 @@ fn an_enumeration_on_an_intrinsic_datatype_keeps_its_definition_refusal() {
         "{details:?}"
     );
 }
+
+/// A datatype node over integers from `min` to `max` inclusive, whose facets are the RDF list
+/// `list`.
+fn integer_range(node: &str, list: &str, min: &str, max: &str) -> Vec<RdfQuad> {
+    let (rest, low, high) = (
+        format!("{list}:rest"),
+        format!("{list}:min"),
+        format!("{list}:max"),
+    );
+    vec![
+        fact(node, ON_DATATYPE, INTEGER),
+        fact(node, RESTRICTIONS, list),
+        fact(list, FIRST, &low),
+        fact(list, REST, &rest),
+        fact(&rest, FIRST, &high),
+        fact(&rest, REST, NIL),
+        literal(&low, MIN_I, min, INTEGER),
+        literal(&high, MAX_I, max, INTEGER),
+    ]
+}
+
+/// Two selected plans that each admit a count of three decide it only through their conjunction.
+/// The property range admits 1 to 3 and the qualifier admits `qualifier_min` to 10. Their
+/// conjunction is {2, 3} for a minimum of 2, so three qualified fillers are inconsistent, while
+/// a minimum of 1 leaves {1, 2, 3}, which holds three.
+#[test]
+fn selected_plans_that_each_admit_a_count_are_decided_by_their_conjunction() {
+    for (qualifier_min, expected) in [("2", Decision::Inconsistent), ("1", Decision::Consistent)] {
+        let mut facts = base();
+        facts.extend(integer_range("urn:range", "urn:range-list", "1", "3"));
+        facts.push(fact(P, RANGE, "urn:range"));
+        facts.extend(integer_range(
+            "urn:qualifier",
+            "urn:qualifier-list",
+            qualifier_min,
+            "10",
+        ));
+        facts.extend([
+            literal(R, QUALIFIED_MIN, "3", INTEGER),
+            fact(R, QUALIFIER, "urn:qualifier"),
+        ]);
+        assert_eq!(
+            decision(facts),
+            Some(expected),
+            "qualifier minimum {qualifier_min}"
+        );
+    }
+}

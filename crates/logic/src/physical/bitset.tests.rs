@@ -7,6 +7,11 @@ fn row(slot: usize) -> RowId {
     RowId::from_index(slot)
 }
 
+/// The number of members among rows `0..upto`.
+fn members(b: &DenseBitset, upto: usize) -> usize {
+    (0..upto).filter(|&slot| b.contains(row(slot))).count()
+}
+
 /// `set`/`contains` round-trip across word boundaries — the `>> 6` / `& 63` split
 /// must address the right word and bit at slot 0, mid-word, the word edge (63/64),
 /// and well past the first word.
@@ -22,7 +27,11 @@ fn bitset_set_contains_across_word_boundaries() {
     assert!(!b.contains(row(2)));
     assert!(!b.contains(row(62)));
     assert!(!b.contains(row(126)));
-    assert_eq!(b.len(), 8, "exactly the eight set rows are members");
+    assert_eq!(
+        members(&b, 5000),
+        8,
+        "exactly the eight set rows are members"
+    );
 }
 
 /// `contains` on a row beyond the addressed words is absent, never a panic — a row
@@ -41,12 +50,15 @@ fn bitset_out_of_range_is_absent_not_panic() {
 fn bitset_all_set_covers_zero_to_n_exclusive() {
     for n in [0usize, 1, 63, 64, 65, 130] {
         let b = DenseBitset::all_set(n);
-        assert_eq!(b.len(), n, "all_set({n}) has exactly {n} members");
+        assert_eq!(
+            members(&b, n + 200),
+            n,
+            "all_set({n}) has exactly {n} members"
+        );
         for slot in 0..n {
             assert!(b.contains(row(slot)), "all_set({n}) must contain {slot}");
         }
         assert!(!b.contains(row(n)), "all_set({n}) must NOT contain {n}");
-        assert_eq!(b.is_empty(), n == 0);
     }
 }
 
@@ -58,5 +70,5 @@ fn bitset_set_grows_beyond_initial_capacity() {
     assert!(!b.contains(row(500)));
     b.set(row(500));
     assert!(b.contains(row(500)));
-    assert_eq!(b.len(), 1);
+    assert_eq!(members(&b, 600), 1);
 }

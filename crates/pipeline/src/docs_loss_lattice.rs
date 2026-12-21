@@ -52,7 +52,7 @@ impl DocsLossLatticeReport {
     #[track_caller]
     fn violation(&mut self, identity: &[&str], message: String) {
         self.ledger.attach(
-            Diag::new(
+            &Diag::new(
                 register_code("docs-loss-lattice-violation"),
                 Grade::new(
                     Severity::Error,

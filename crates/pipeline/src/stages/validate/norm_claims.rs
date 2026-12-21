@@ -109,7 +109,7 @@ pub(super) fn record(
             let source_digest = catalog.document_digest(NORMS_SOURCE)?.to_owned();
             close(norms, &source_digest, claims)
         })()
-        .map_err(|error| DiagLedger::new().record(error, StageId::new("validate.norm-claims"))),
+        .map_err(|error| DiagLedger::new().record(&error, StageId::new("validate.norm-claims"))),
     };
     artifacts.insert(
         CHANNEL.to_owned(),

@@ -260,3 +260,99 @@ msgstr "质量"
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/quality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The quality slice of the GMEOW ontology (core tier): GMEOW Data Quality Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
 msgstr "GMEOW 本体的 quality 切片（核心层）：GMEOW 数据质量模块。其结构、依赖关系和消费者均在本清单中声明；本清单是切片身份与层级的唯一来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RealizationExpectation|rdfs:label"
+msgid "Realization Expectation"
+msgstr "实现期望"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RealizationExpectation|skos:definition"
+msgid "An expectation a model states about its realizations, such as an expected runtime. The expectation is a requirement-side record: it supplies no observed value and no verdict about any realization."
+msgstr "模型对其各个实现所陈述的期望，例如预期运行时长。期望是需求一侧的记录：它不提供任何观测值，也不对任何实现作出结论。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RealizationExpectation|skos:example"
+msgid "ex:runtimeExpectation a gmeow:RealizationExpectation ; gmeow:expectationOf ex:model ."
+msgstr "ex:runtimeExpectation a gmeow:RealizationExpectation ; gmeow:expectationOf ex:model ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RealizationExpectation|gmeow:useWhen"
+msgid "Use to record what a model expects of its realizations, apart from what any assessment observed."
+msgstr "用于记录模型对其实现的期望，并与评估所观测到的内容分开。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RealizationExpectation|gmeow:avoidWhen"
+msgid "Avoid for an observed value or a verdict; those belong to a QualityAssessment held by a vantage."
+msgstr "观测值或结论不要用它；二者属于由观察视角持有的 QualityAssessment。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RealizationExpectation|gmeow:howToUse"
+msgid "Mint the expectation, link it to its model with gmeow:expectationOf and to its expected quantity with gmeow:expectedResult, and let each realization's assessment point back with gmeow:assessedExpectation."
+msgstr "创建该期望，用 gmeow:expectationOf 连到其模型，用 gmeow:expectedResult 连到其预期数量，再让每个实现的评估通过 gmeow:assessedExpectation 指回它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectationOf|rdfs:label"
+msgid "expectation of"
+msgstr "期望所属模型"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectationOf|skos:definition"
+msgid "Links a realization expectation to the model it is stated about."
+msgstr "把一项实现期望连到它所针对的模型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectationOf|skos:example"
+msgid "ex:runtimeExpectation gmeow:expectationOf ex:model ."
+msgstr "ex:runtimeExpectation gmeow:expectationOf ex:model ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectationOf|gmeow:useWhen"
+msgid "Use to attach an expectation to its model."
+msgstr "用于把期望附着到其模型。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectationOf|gmeow:avoidWhen"
+msgid "Avoid on an assessment; an assessment uses gmeow:assessedExpectation."
+msgstr "不要用在评估上；评估使用 gmeow:assessedExpectation。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectationOf|gmeow:howToUse"
+msgid "Assert from the RealizationExpectation to the model entity."
+msgstr "从 RealizationExpectation 指向模型实体。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedResult|rdfs:label"
+msgid "expected result"
+msgstr "预期结果"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedResult|skos:definition"
+msgid "The quantity a model expects of its realizations. It is an expectation, never an observation, and an observed value never replaces it."
+msgstr "模型期望其实现具备的数量。它是期望而不是观测，观测值永远不会取代它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedResult|skos:example"
+msgid "ex:runtimeExpectation gmeow:expectedResult ex:expectedRuntime ."
+msgstr "ex:runtimeExpectation gmeow:expectedResult ex:expectedRuntime ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedResult|gmeow:useWhen"
+msgid "Use to state the expected magnitude of an expectation."
+msgstr "用于陈述一项期望的预期量值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedResult|gmeow:avoidWhen"
+msgid "Avoid for a measured value; that is gmeow:observationResult."
+msgstr "实测值不要用它；实测值属于 gmeow:observationResult。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedResult|gmeow:howToUse"
+msgid "Assert from the RealizationExpectation to a math:Quantity."
+msgstr "从 RealizationExpectation 指向一个 math:Quantity。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedExpectation|rdfs:label"
+msgid "assessed expectation"
+msgstr "被评估的期望"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedExpectation|skos:definition"
+msgid "Links a quality assessment to the realization expectation its observation is read against. The assessment keeps its own vantage and result, so competing assessments of one expectation stay separately attributable."
+msgstr "把一项质量评估连到其观测所对照的实现期望。评估保留自己的观察视角和结果，因此对同一期望的相互竞争的评估仍可分别归属。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedExpectation|skos:example"
+msgid "ex:assessment gmeow:assessedExpectation ex:runtimeExpectation ."
+msgstr "ex:assessment gmeow:assessedExpectation ex:runtimeExpectation ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedExpectation|gmeow:useWhen"
+msgid "Use on a QualityAssessment of a realization to name the expectation it is read against."
+msgstr "用于实现的 QualityAssessment，指明它所对照的期望。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedExpectation|gmeow:avoidWhen"
+msgid "Avoid for the entity under assessment; that is gmeow:assessedEntity."
+msgstr "被评估的实体不要用它；那属于 gmeow:assessedEntity。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedExpectation|gmeow:howToUse"
+msgid "Assert from the QualityAssessment to the RealizationExpectation, alongside gmeow:assessedEntity and gmeow:vantage."
+msgstr "从 QualityAssessment 指向 RealizationExpectation，并与 gmeow:assessedEntity 和 gmeow:vantage 并用。"

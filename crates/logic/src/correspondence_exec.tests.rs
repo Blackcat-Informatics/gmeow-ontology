@@ -484,7 +484,7 @@ fn every_unavailable_law_case_survives_the_diagnostic_boundary() {
     let error = discharge_section_law(RECOVERY_GET, RECOVERY_PUT, &[second, first])
         .expect_err("unavailable cases never manufacture semantic verdicts");
     let recorded = gmeow_errors::DiagLedger::new()
-        .record(error, gmeow_errors::StageId::new("law-test-consumer"));
+        .record(&error, gmeow_errors::StageId::new("law-test-consumer"));
     let observed = recorded.root.observations[0].observed.as_ref().unwrap();
     assert_eq!(
         observed.datatype.as_deref(),
@@ -790,7 +790,7 @@ fn fixed_value_formula_passes_round_trip_with_an_independent_edit() {
         second_edit: None,
         complement: None,
     };
-    let execution = execute_cell(&program, &name, inputs(("urn:edit", new, false)))
+    let execution = execute_cell(&program, &name, &inputs(("urn:edit", new, false)))
         .expect("an independently edited view");
     let put_get = execution
         .report
@@ -815,12 +815,12 @@ fn fixed_value_formula_passes_round_trip_with_an_independent_edit() {
         ))
     );
     for edit in [("urn:edit", old, false), ("urn:edit", new, true)] {
-        assert!(execute_cell(&program, &name, inputs(edit)).is_err());
+        assert!(execute_cell(&program, &name, &inputs(edit)).is_err());
     }
     let inserted = execute_cell(
         &program,
         &name,
-        CellInputs {
+        &CellInputs {
             prior: Some(carrier(&[], true)),
             ..inputs(("urn:edit", new, false))
         },
@@ -875,7 +875,7 @@ fn cell_separates_prior_state_from_recovery_and_rejects_a_wrong_witness() {
         second_edit: Some(graph(&[("urn:view", "urn:five")])),
         complement: None,
     };
-    let plain = execute_cell(&program, &name, inputs()).expect("well-behaved projection");
+    let plain = execute_cell(&program, &name, &inputs()).expect("well-behaved projection");
     assert_eq!(plain.report.laws.len(), 4);
     for receipt in &plain.report.laws {
         assert_eq!(
@@ -894,7 +894,7 @@ fn cell_separates_prior_state_from_recovery_and_rejects_a_wrong_witness() {
     );
     program.correspondences[0].morphism_class = MorphismClass::SectionRetraction;
     program.correspondences[0].mnemomorphic = true;
-    let augmented = execute_cell(&program, &name, inputs()).expect("paired witness");
+    let augmented = execute_cell(&program, &name, &inputs()).expect("paired witness");
     assert!(
         augmented
             .report
@@ -907,7 +907,7 @@ fn cell_separates_prior_state_from_recovery_and_rejects_a_wrong_witness() {
             execute_cell(
                 &program,
                 &name,
-                CellInputs {
+                &CellInputs {
                     complement: Some(wrong),
                     ..inputs()
                 }
@@ -924,11 +924,11 @@ fn cell_separates_prior_state_from_recovery_and_rejects_a_wrong_witness() {
     };
     program.correspondences[0].mnemomorphic = false;
     program.correspondences[0].morphism_class = MorphismClass::Prism;
-    let prism = execute_cell(&program, &name, absent()).expect("unmatched prism");
+    let prism = execute_cell(&program, &name, &absent()).expect("unmatched prism");
     assert_eq!(prism.report.acquisition, Acquisition::PrismPassThrough);
     assert_eq!(prism.view.rdf_row_count(), 1);
     program.correspondences[0].morphism_class = MorphismClass::AffineCorrespondence;
-    let affine = execute_cell(&program, &name, absent()).expect("empty affine focus");
+    let affine = execute_cell(&program, &name, &absent()).expect("empty affine focus");
     assert_eq!(affine.report.acquisition, Acquisition::AffineComponent);
     assert_eq!(affine.view.rdf_row_count(), 0);
 }

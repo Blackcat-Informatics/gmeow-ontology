@@ -300,7 +300,7 @@ impl Tier1Shapes {
             let mut advisory_ledger = DiagLedger::new();
             for advisory in &advisories {
                 let projection = advisory.project();
-                advisory_ledger.attach(projection.diag, StageId::new("validate.advisory"));
+                advisory_ledger.attach(&projection.diag, StageId::new("validate.advisory"));
                 report.add_rule(advisory.rule());
             }
 
@@ -325,10 +325,10 @@ impl Tier1Shapes {
                 // ledger identity (finding_iri/anchor + the findingAntecedent warrant edge) and
                 // the warrant join resolves non-DARK.
                 let warrant_ref =
-                    advisory_ledger.attach(suggestion.warrant, StageId::new("validate.advisory"));
+                    advisory_ledger.attach(&suggestion.warrant, StageId::new("validate.advisory"));
                 let projection = suggestion.advisory.project();
                 advisory_ledger.attach(
-                    projection.diag.with_antecedents([warrant_ref]),
+                    &projection.diag.with_antecedents([warrant_ref]),
                     StageId::new("validate.advisory"),
                 );
                 report.add_rule(suggestion.advisory.rule());
@@ -405,7 +405,7 @@ pub fn shacl_report_via_ledger(
     let mut ledger = DiagLedger::new();
     for result in &shacl_report.results {
         ledger.attach(
-            diag_from_shacl(result, &tier1.failure_classes),
+            &diag_from_shacl(result, &tier1.failure_classes),
             StageId::new("validate.data.shacl"),
         );
     }
@@ -642,7 +642,7 @@ fn fold_deep_outcome(
     match outcome {
         Err(DeepPassError::Native(error)) => {
             let mut ledger = gmeow_errors::DiagLedger::new();
-            ledger.attach(error, gmeow_errors::StageId::new("validate-deep"));
+            ledger.attach(&error, gmeow_errors::StageId::new("validate-deep"));
             for mut finding in ledger.findings("validate") {
                 finding.add_location(Location {
                     path: Some(origin.to_owned()),

@@ -45,7 +45,7 @@ use super::store::{Batch, Bound, Relation};
 /// be re-implemented (or its `next` invariant weakened) from outside.
 mod sealed {
     /// The private supertrait; unreachable outside `physical::cursor`.
-    pub trait Sealed {}
+    pub(crate) trait Sealed {}
 
     impl Sealed for super::RowCursor<'_> {}
 }
@@ -152,13 +152,6 @@ impl<'a> RowCursor<'a> {
             Bound::Object(bo) => o == bo,
             Bound::Both(bs, bo) => s == bs && o == bo,
         }
-    }
-
-    /// Whether the cursor has at least one remaining row — the allocation-free
-    /// membership probe used by existential NAF (no `Vec` materialized just to ask
-    /// `!is_empty()`).
-    pub(crate) fn any_remaining(mut self) -> bool {
-        self.next().is_some()
     }
 }
 

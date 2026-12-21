@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix math: <https://blackcatinformatics.ca/math/> .
+@prefix ex: <https://blackcatinformatics.ca/gmeow/examples/quality/realization/> .
+
+# One model states an expectation about its realizations. A passing and a defective
+# realization both answer the same model query. The expectation supplies no observed
+# value: each observed runtime belongs to an assessment held by its own vantage.
+ex:model a gmeow:Entity .
+ex:auditor a gmeow:Organization .
+
+ex:runtimeExpectation a gmeow:RealizationExpectation ;
+    gmeow:expectationOf ex:model ;
+    gmeow:expectedResult ex:expectedRuntime .
+ex:expectedRuntime a math:Quantity ;
+    math:hasDimension math:timeDimension ;
+    math:quantityValue 120 .
+
+ex:passingRealization a gmeow:Entity ; gmeow:realizes ex:model .
+ex:defectiveRealization a gmeow:Entity ; gmeow:realizes ex:model .
+
+ex:passingAssessment a gmeow:QuantitativeQualityAssessment ;
+    gmeow:assessedEntity ex:passingRealization ;
+    gmeow:assessedExpectation ex:runtimeExpectation ;
+    gmeow:vantage ex:auditor ;
+    gmeow:observationResult ex:passingRuntime .
+ex:passingRuntime a math:Quantity ;
+    math:hasDimension math:timeDimension ;
+    math:quantityValue 118 .
+
+ex:defectiveAssessment a gmeow:QuantitativeQualityAssessment ;
+    gmeow:assessedEntity ex:defectiveRealization ;
+    gmeow:assessedExpectation ex:runtimeExpectation ;
+    gmeow:vantage ex:auditor ;
+    gmeow:observationResult ex:defectiveRuntime .
+ex:defectiveRuntime a math:Quantity ;
+    math:hasDimension math:timeDimension ;
+    math:quantityValue 240 .

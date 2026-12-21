@@ -1387,7 +1387,7 @@ fn docs_term_corpus(repo_root: &Path) -> Result<DocsTermCorpus> {
                 assertions.push((
                     term.clone(),
                     match object {
-                        Object::Named(owner) => Some(owner.clone()),
+                        Object::Named(owner) => Some(owner),
                         _ => None,
                     },
                     source.clone(),

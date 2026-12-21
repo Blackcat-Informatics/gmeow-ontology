@@ -203,7 +203,7 @@ pub(crate) fn restriction_nodes(store: &RdfDataset, vocab: &RestrictionVocab) ->
                 &restriction_ty,
             ) && term_str(&q.object) == restriction_ty);
         if is_node && seen.insert(subject_str(&q.subject)) {
-            out.push(q.subject.clone());
+            out.push(q.subject);
         }
     }
     out
@@ -359,7 +359,7 @@ pub(crate) fn skolemize_restrictions(
             sources: vec![crate::frontend::AxiomSource::ClassExpression(source)],
             subject: skolem.clone(),
             predicate: logic(ON_PROPERTY_LOCAL),
-            obj: AtomicTerm::resource(on_property.clone()),
+            obj: AtomicTerm::resource(on_property),
         });
         for c in &constraints {
             out.push(LiftedTriple {
@@ -415,7 +415,7 @@ fn enumeration_nodes(store: &RdfDataset, vocab: &RestrictionVocab) -> Vec<Subjec
             && matches!(q.subject, Subject::Blank { .. })
             && seen.insert(subject_str(&q.subject))
         {
-            out.push(q.subject.clone());
+            out.push(q.subject);
         }
     }
     out
@@ -843,7 +843,7 @@ pub(crate) fn skolemize_dataranges(
             sources: vec![crate::frontend::AxiomSource::ClassExpression(source)],
             subject: skolem.clone(),
             predicate: logic(ON_DATATYPE_LOCAL),
-            obj: AtomicTerm::resource(on_datatype.clone()),
+            obj: AtomicTerm::resource(on_datatype),
         });
         for f in &facets {
             out.push(LiftedTriple {

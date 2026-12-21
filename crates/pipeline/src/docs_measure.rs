@@ -360,10 +360,7 @@ fn render_every_format(
 /// disk read of `generated/catalog/*.nq` or `generated/schemas/*.json`
 /// (the stale-disk-fold class; those files do not exist at all until a prior
 /// `make check` has materialized them, and this module never writes to disk).
-/// The one on-disk-adjacent call, [`crate::stages::constraint_catalog::render_constraint_catalog`],
-/// is a pure function of the AUTHORED sources (root ontology + slice
-/// modules), not a read of the generated projection, so it needs no upstream
-/// product and works on a cold tree.
+/// The constraint catalog is the `stage-constraint-catalog` product of the same run.
 fn build_docs_model(
     root: &Path,
     products: &BTreeMap<String, StageProduct>,
@@ -372,12 +369,16 @@ fn build_docs_model(
         .get("stage-term-manifest")
         .and_then(|p| p.artifact(crate::stages::term_manifest::TERM_MANIFEST_RDF_PATH))
         .ok_or_else(|| err("missing stage-term-manifest product for the documentation model"))?;
-    let catalog_bytes = crate::stages::constraint_catalog::render_constraint_catalog(root)
-        .map_err(|e| err(format!("render the constraint catalog: {e}")))?;
+    let catalog_bytes = products
+        .get("stage-constraint-catalog")
+        .and_then(|p| p.artifact(crate::stages::constraint_catalog::CONSTRAINT_CATALOG_RDF_PATH))
+        .ok_or_else(|| {
+            err("missing stage-constraint-catalog product for the documentation model")
+        })?;
     let mut model = gmeow_docs::DocsModel::discover_with_manifest_and_catalog(
         root,
         manifest_bytes,
-        &catalog_bytes,
+        catalog_bytes,
     )
     .map_err(|e| err(format!("discover the documentation model: {e}")))?;
 

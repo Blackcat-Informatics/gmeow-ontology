@@ -44,7 +44,7 @@ const DOCS_DIST_REL: &str = "dist/gmeow-docs";
 const DOCS_MANIFEST_REL: &str = "dist/gmeow-docs/manifest/docs-manifest.ttl";
 
 /// `gmeow-dev docs-package [--out PATH]`.
-pub fn docs_package(out: &std::path::Path) -> i32 {
+pub(crate) fn docs_package(out: &std::path::Path) -> i32 {
     package_at_root(&project_root(), out)
 }
 

@@ -1218,7 +1218,7 @@ fn check_equivalence_collapse(
                 "declared disjoint, but the equivalence closure connects them \
                  (Principle 5): {chain}"
             ),
-            instance: Some(a.clone()),
+            instance: Some(a),
             subject_id: None,
             predicate_id: None,
             object_id: None,

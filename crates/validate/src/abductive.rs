@@ -529,7 +529,7 @@ fn warrant(
         reasoned,
         schema,
         candidate,
-        WarrantProse::ByConstruction,
+        &WarrantProse::ByConstruction,
     )))
 }
 
@@ -618,7 +618,12 @@ fn sortal_suggestions_for_subject(
     corroborated
         .into_iter()
         .map(|candidate| {
-            build_suggestion(reasoned, schema, candidate, WarrantProse::ClassDisjointness)
+            build_suggestion(
+                reasoned,
+                schema,
+                candidate,
+                &WarrantProse::ClassDisjointness,
+            )
         })
         .collect()
 }
@@ -806,7 +811,7 @@ fn build_suggestion(
     reasoned: &RdfDataset,
     schema: &DiscoveredSchema,
     candidate: &Candidate,
-    prose: WarrantProse,
+    prose: &WarrantProse,
 ) -> AbductiveSuggestion {
     let discipline = code_local(&schema.term);
     let digest = candidate_digest(candidate);

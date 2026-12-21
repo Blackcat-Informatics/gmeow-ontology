@@ -349,7 +349,7 @@ fn lower_get(
                 "selected literal bridge cannot replace its source value through language retagging",
             ));
         }
-        pattern = apply_retag(pattern, value, retag, names)?;
+        pattern = apply_retag(pattern, value, &retag, names)?;
         variables.insert(value.clone(), names.final_value.clone());
     }
     // Group filters see the complete group, including later BIND/OPTIONAL.
@@ -553,7 +553,7 @@ fn retag_source(pattern: &MappingPattern, names: &HelperNames) -> Option<RetagSo
 fn apply_retag(
     pattern: GraphPattern,
     value: &str,
-    source: RetagSource,
+    source: &RetagSource,
     names: &HelperNames,
 ) -> gmeow_errors::Result<GraphPattern> {
     let mut triples = Vec::new();

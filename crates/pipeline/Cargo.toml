@@ -191,6 +191,8 @@ tempfile.workspace = true
 # and never a gate — the events surface only when a subscriber (e.g. the CLI's
 # `init_tracing`) is installed and the level is enabled.
 tracing.workspace = true
+# The digest validator (`is_hex_digest`) has one home in the build-input crate.
+gmeow-build-inputs = { path = "../build-inputs" }
 
 [build-dependencies]
 gmeow-build-inputs = { path = "../build-inputs" }

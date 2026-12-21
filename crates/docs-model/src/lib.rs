@@ -53,7 +53,10 @@ pub mod reviewed_coverage;
 // crate without creating the renderer/model dependency cycle this crate exists to
 // break. Keep the lint exception at the module boundary so the frozen emitter remains
 // byte-identical; every other intra-doc link in the crate remains denied by rustdoc.
-#[allow(rustdoc::broken_intra_doc_links)]
+#[expect(
+    rustdoc::broken_intra_doc_links,
+    reason = "the frozen llms emitter carries links that rustdoc cannot resolve; the exception is kept at this module boundary so its output stays byte-identical"
+)]
 pub mod llms;
 pub mod maturity;
 pub mod model;

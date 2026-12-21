@@ -16,12 +16,6 @@
 //! lexical value AND its datatype IRI / language tag ([`Node::Lit`]), so a typed value
 //! (`"1"^^xsd:integer`) round-trips its datatype into the derived `sh:hasValue` / `sh:in`
 //! surfaces; [`term_str`] still yields the bare lexical form for the callers that want it.
-//!
-//! This is a shared toolkit built up across the tasks; a few helpers
-//! (e.g. [`contains`]) land here for the projection back-ends before they have an
-//! in-tree caller, so the module allows `dead_code` crate-internally rather than
-//! scattering per-item attributes.
-#![allow(dead_code)]
 
 use gmeow_errors::Diag;
 use purrdf::dataset_view::{DatasetView, GraphMatch, TermGuard};
@@ -85,17 +79,6 @@ impl Node {
     /// Construct a named-node (IRI) object term.
     pub(crate) fn iri(iri: impl Into<String>) -> Self {
         Node::Iri(iri.into())
-    }
-
-    /// Construct an untyped (plain `xsd:string`) literal object term — the datatype/language
-    /// carriers are `None`. Used by the term-model constructors that never mint a typed literal.
-    pub(crate) fn plain_lit(lexical: impl Into<String>) -> Self {
-        Node::Lit(purrdf::RdfLiteral {
-            lexical_form: lexical.into(),
-            datatype: None,
-            language: None,
-            direction: None,
-        })
     }
 }
 
@@ -641,30 +624,6 @@ pub(crate) fn structural_classes(ds: &RdfDataset, subject: &Subject) -> Vec<Node
         .filter(|quad| seen.insert(quad.o))
         .map(|quad| node_of(ds, quad.o))
         .collect()
-}
-
-/// Whether the triple `(subject, predicate, object)` exists in the default graph.
-pub(crate) fn contains(ds: &RdfDataset, subject: &Subject, predicate: &Iri, object: &Node) -> bool {
-    let (Some(s_id), Some(p_id), Some(o_id)) = (
-        subject_id(ds, subject),
-        predicate_id(ds, predicate),
-        object_id(ds, object),
-    ) else {
-        return false;
-    };
-    default_graph_pattern(ds, Some(s_id), Some(p_id), Some(o_id))
-        .next()
-        .is_some()
-}
-
-/// Whether any triple in the default graph has predicate `predicate` and object `object`.
-pub(crate) fn has_predicate_object(ds: &RdfDataset, predicate: &Iri, object: &Node) -> bool {
-    let (Some(p_id), Some(o_id)) = (predicate_id(ds, predicate), object_id(ds, object)) else {
-        return false;
-    };
-    default_graph_pattern(ds, None, Some(p_id), Some(o_id))
-        .next()
-        .is_some()
 }
 
 // --------------------------------------------------------------------------- //

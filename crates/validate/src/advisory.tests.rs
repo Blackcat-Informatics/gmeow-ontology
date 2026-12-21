@@ -8,7 +8,7 @@ use gmeow_errors::{DiagLedger, StageId};
 /// [`gmeow_errors::Finding`] the renderers consume — the real intern path.
 fn project_diag_finding(diag: Diag) -> gmeow_errors::Finding {
     let mut ledger = DiagLedger::new();
-    ledger.attach(diag, StageId::new("validate.advisory"));
+    ledger.attach(&diag, StageId::new("validate.advisory"));
     ledger
         .findings("validate")
         .pop()

@@ -43,7 +43,7 @@ fn distinct_wire_coordinates_never_merge_at_one_source_anchor() {
             );
         }
         ledger.attach(
-            diag_at(
+            &diag_at(
                 "test.wire.anchor",
                 FindingCategory::DataShapeViolation,
                 "bundle.gts",
@@ -73,7 +73,7 @@ fn distinct_wire_coordinates_never_merge_at_one_source_anchor() {
 fn recorded_rejection_preserves_causal_closure_and_live_source_at_the_boundary() {
     let mut ledger = DiagLedger::new();
     let cause = ledger.attach(
-        diag_at(
+        &diag_at(
             "test.record.cause",
             FindingCategory::DataShapeViolation,
             "cause.ttl",
@@ -83,7 +83,7 @@ fn recorded_rejection_preserves_causal_closure_and_live_source_at_the_boundary()
         StageId::new("source"),
     );
     ledger.attach(
-        diag_at(
+        &diag_at(
             "test.record.unrelated",
             FindingCategory::DataShapeViolation,
             "unrelated.ttl",
@@ -96,7 +96,7 @@ fn recorded_rejection_preserves_causal_closure_and_live_source_at_the_boundary()
         .with_focus("urn:source:focus")
         .with_antecedents([cause]);
     assert!(live.is::<std::io::Error>());
-    let recorded = ledger.record(live, StageId::new("observation"));
+    let recorded = ledger.record(&live, StageId::new("observation"));
     assert_eq!(recorded.causes.len(), 1);
     assert_eq!(recorded.causes[0].derived_from_quads, ["urn:source:quad"]);
     assert_eq!(
@@ -132,8 +132,8 @@ fn hash_cons_identity_dedups_and_message_is_not_in_the_fingerprint() {
         "a.ttl",
         "DIFFERENT message",
     );
-    let ra = ledger.attach(a, StageId::new("stage-1"));
-    let rb = ledger.attach(b, StageId::new("stage-1"));
+    let ra = ledger.attach(&a, StageId::new("stage-1"));
+    let rb = ledger.attach(&b, StageId::new("stage-1"));
     // Same (code, category, anchor) => one node, same handle, despite different message.
     assert_eq!(ra, rb);
     assert_eq!(ledger.len(), 1);
@@ -158,8 +158,8 @@ fn distinct_observed_slots_are_not_silently_collapsed() {
         "cardinality",
     );
     b = b.with_observed(Slot::new("7"));
-    ledger.attach(a, StageId::new("s"));
-    ledger.attach(b, StageId::new("s"));
+    ledger.attach(&a, StageId::new("s"));
+    ledger.attach(&b, StageId::new("s"));
     let node = ledger.emit_sorted()[0];
     assert_eq!(
         node.observations.len(),
@@ -176,7 +176,7 @@ fn typed_citations_survive_join_projection_and_replay() {
         ["urn:citation:c", "urn:citation:a"],
     ] {
         ledger.attach(
-            diag_at(
+            &diag_at(
                 "test.ledger.citations",
                 FindingCategory::DataShapeViolation,
                 "source.ttl",
@@ -240,7 +240,7 @@ fn length_prefixed_fingerprint_resists_delimiter_injection() {
 fn fresh_and_replayed_ledger_are_byte_identical_and_carry_no_arena_ref() {
     let mut fresh = DiagLedger::new();
     fresh.attach(
-        diag_at(
+        &diag_at(
             "test.ledger.replay",
             FindingCategory::DataShapeViolation,
             "r.ttl",
@@ -402,11 +402,11 @@ fn hash_cons_merge_of_grades_is_order_independent() {
             Standpoint::Advisory,
         ));
         if loud_first {
-            l.attach(loud, StageId::new("s"));
-            l.attach(quiet, StageId::new("s"));
+            l.attach(&loud, StageId::new("s"));
+            l.attach(&quiet, StageId::new("s"));
         } else {
-            l.attach(quiet, StageId::new("s"));
-            l.attach(loud, StageId::new("s"));
+            l.attach(&quiet, StageId::new("s"));
+            l.attach(&loud, StageId::new("s"));
         }
         l.emit_sorted()[0].grade
     };
@@ -441,11 +441,11 @@ fn cross_stage_merge_keeps_emit_sorted_attach_order_independent() {
             "second",
         );
         if b_first {
-            l.attach(first, StageId::new("stage-b"));
-            l.attach(second, StageId::new("stage-a"));
+            l.attach(&first, StageId::new("stage-b"));
+            l.attach(&second, StageId::new("stage-a"));
         } else {
-            l.attach(first, StageId::new("stage-a"));
-            l.attach(second, StageId::new("stage-b"));
+            l.attach(&first, StageId::new("stage-a"));
+            l.attach(&second, StageId::new("stage-b"));
         }
         l
     };
@@ -486,7 +486,7 @@ fn annotate_by_fingerprint_is_idempotent_and_preserves_identity() {
         "a.ttl",
         "boom",
     );
-    ledger.attach(d, StageId::new("s"));
+    ledger.attach(&d, StageId::new("s"));
     let fp = ledger.emit_sorted()[0].fingerprint;
     let iri_before = fingerprint_iri(&fp);
     let arena_len_before = ledger.len();
@@ -651,7 +651,7 @@ fn ledger_from(indices: &[usize]) -> DiagLedger {
     for &i in indices {
         // Clone the spec by rebuilding from the pool each time (Diag is not Clone).
         let d = pool_diag(&pool, i);
-        l.attach(d, StageId::new("s"));
+        l.attach(&d, StageId::new("s"));
     }
     l
 }

@@ -126,7 +126,7 @@ fn diagnostic_contributions_survive_persistent_cache_and_warm_replay() {
         let mut ledger = gmeow_errors::DiagLedger::new();
         for subject in &subjects {
             ledger.attach(
-                gmeow_errors::Diag::from_rdf_loss(purrdf::LossEntry {
+                &gmeow_errors::Diag::from_rdf_loss(purrdf::LossEntry {
                     code: "schema.unrepresentable".into(),
                     from: "shacl".into(),
                     to: "json-schema".into(),
@@ -2747,4 +2747,60 @@ fn cached_correspondence_handle_re_derives_the_program() {
             .expect("the original carrier digests"),
         "bundle digest preserved"
     );
+}
+
+/// A receipt without recorded reads serializes without a `reads` member, so a receipt written
+/// before reads were recorded keeps its bytes and its digest; a receipt with reads carries
+/// them through both the JSON codec and serde unchanged.
+#[test]
+fn recorded_reads_are_omitted_when_absent_and_survive_the_codec_when_present() {
+    use purrdf_lex::json::record::{FromJson, ToJson};
+
+    let context = test_context("stage-reads", "codec");
+    let mut receipt = StageReceipt {
+        schema_version: context.schema_version,
+        action_key: stage_key(&context),
+        context,
+        stability: "stable".into(),
+        cache_disposition: "persistent".into(),
+        product_digest: "0".repeat(64),
+        product_blob_digest: None,
+        product_blob_bytes: 0,
+        dataset_quads: 0,
+        default_graph: None,
+        provenance: None,
+        content_store: None,
+        graphs: vec![],
+        blob_representations: vec![],
+        logical_artifacts: vec![],
+        typed_handles: vec![],
+        reads: None,
+    };
+    let without = receipt.digest();
+    assert!(
+        !serde_json::to_string(&receipt)
+            .unwrap()
+            .contains("\"reads\":")
+    );
+    let value = receipt.to_json();
+    assert!(value.as_object().unwrap().get("reads").is_none());
+    assert_eq!(StageReceipt::from_json(&value).unwrap(), receipt);
+
+    receipt.reads = Some(ReceiptReads {
+        edges: vec![ReceiptEdgeReads {
+            producer: "stage-a".into(),
+            lanes: vec!["dataset".into()],
+        }],
+        holds_exit: true,
+    });
+    assert_ne!(
+        receipt.digest(),
+        without,
+        "recorded reads are part of the receipt"
+    );
+    let value = receipt.to_json();
+    assert_eq!(StageReceipt::from_json(&value).unwrap(), receipt);
+    let serde_round: StageReceipt =
+        serde_json::from_str(&serde_json::to_string(&receipt).unwrap()).unwrap();
+    assert_eq!(serde_round, receipt);
 }

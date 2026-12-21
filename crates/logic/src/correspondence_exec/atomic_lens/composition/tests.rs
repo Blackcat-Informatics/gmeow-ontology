@@ -32,10 +32,10 @@ fn composed_laws_recover_rich_prior_state_and_independent_edits() {
     for outcome in [
         state.check_get_put("composed-acquisition").unwrap(),
         state
-            .check_put_get("composed-first-edit", Arc::clone(&first))
+            .check_put_get("composed-first-edit", &Arc::clone(&first))
             .unwrap(),
         state
-            .check_put_get("composed-second-edit", Arc::clone(&second))
+            .check_put_get("composed-second-edit", &Arc::clone(&second))
             .unwrap(),
         state
             .check_put_put("composed-two-edits", first, second)
@@ -44,7 +44,7 @@ fn composed_laws_recover_rich_prior_state_and_independent_edits() {
             .check_section("all-complements", AtomicInitialState::EmptyWithComplement)
             .unwrap(),
         state
-            .check_put_get("composed-deletion", edit(SUBJECT, FINAL, None))
+            .check_put_get("composed-deletion", &edit(SUBJECT, FINAL, None))
             .unwrap(),
     ] {
         assert_eq!(

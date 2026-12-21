@@ -247,7 +247,7 @@ fn fold_stats(store: &RdfDataset) -> Result<VoidStats, gmeow_errors::Diag> {
         {
             let key = subject_key(&q.subject);
             if CLASS_TYPES.contains(&obj) {
-                classes.insert(key.clone());
+                classes.insert(key);
             } else {
                 properties.insert(key);
             }

@@ -30,7 +30,8 @@ fn derive_with(plan: &Plan) -> Coverage {
 }
 
 /// The committed plan covers every inventory target exactly once and the committed coverage
-/// inventory is its derivation; no proposed row is counted as coverage.
+/// inventory is its derivation; no proposed row is counted as coverage, so only the targets
+/// of the verified families (determination and concretization) count as verified.
 #[test]
 fn committed_coverage_is_the_derivation_of_its_inputs() {
     let coverage = derive_with(&plan());
@@ -39,7 +40,7 @@ fn committed_coverage_is_the_derivation_of_its_inputs() {
         coverage.counts.targets, 110,
         "109 named constructs and the rule"
     );
-    assert_eq!(coverage.counts.verified_targets, 0);
+    assert_eq!(coverage.counts.verified_targets, 4);
     assert_eq!(
         gmeow_dev_support::dev_common::pretty_json(&coverage, "coverage")
             .expect("render")
@@ -71,12 +72,14 @@ fn target_coverage_must_be_exact() {
 #[test]
 fn verified_requires_an_existing_named_query() {
     let mut verified = plan();
+    let already_verified = derive_with(&verified).counts.verified_targets;
+    let added = verified.families[0].targets.len();
     verified.families[0].status = Status::Verified;
     assert!(kinds(&derive_with(&verified)).contains(&FindingKind::VerifiedWithoutQuery));
     verified.families[0].query = Some("grounding-bridge-surface".into());
     let coverage = derive_with(&verified);
     assert!(coverage.findings().is_empty(), "{:?}", coverage.findings());
-    assert_eq!(coverage.counts.verified_targets, 5);
+    assert_eq!(coverage.counts.verified_targets, already_verified + added);
 }
 
 /// A false friend without a reason, or naming an undeclared candidate, fails.

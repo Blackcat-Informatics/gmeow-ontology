@@ -963,7 +963,7 @@ fn extract_axioms(
                     .declared_kinds
                     .iter()
                     .chain(&unit.required_kinds)
-                    .any(presentation::owns_kind)
+                    .any(|kind| presentation::owns_kind(*kind))
         })
         .map(|unit| unit.node.term)
         .collect();
@@ -3654,7 +3654,7 @@ fn read_path_value_type(store: &RdfDataset, node: &Subject) -> gmeow_errors::Res
         (None, Some(q)) => {
             let obj = match value(store, node, &nn(&logic_iri("valueObject"))) {
                 Some(Node::Iri(i)) => Term::iri(&i)?,
-                Some(Node::Lit(literal)) => Term::rdf_literal(literal.clone())?,
+                Some(Node::Lit(literal)) => Term::rdf_literal(literal)?,
                 _ => {
                     return Err(sugar_err(
                         "logic:PathValueTypeConstraint with logic:valuePredicate requires a \

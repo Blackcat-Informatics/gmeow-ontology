@@ -1567,8 +1567,8 @@ fn lift_grammar(grammar: &Grammar) -> Result<Lifted, IngestDiagnostic> {
         true,
         PreservationKind::Exact,
         "n/a".to_owned(),
-        Vec::new(),
-        Vec::new(),
+        &Vec::new(),
+        &Vec::new(),
     )];
     Ok(Lifted {
         forms: Vec::new(),

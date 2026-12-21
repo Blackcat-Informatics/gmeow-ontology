@@ -59,14 +59,14 @@ mod purrdf_json {
         use super::super::ArtifactRole;
         use serde::{Deserializer, Serializer, de};
 
-        pub fn serialize<S: Serializer>(
+        pub(in crate::model) fn serialize<S: Serializer>(
             role: &ArtifactRole,
             serializer: S,
         ) -> Result<S::Ok, S::Error> {
             super::emit(&role.to_json(), serializer)
         }
 
-        pub fn deserialize<'de, D: Deserializer<'de>>(
+        pub(in crate::model) fn deserialize<'de, D: Deserializer<'de>>(
             deserializer: D,
         ) -> Result<ArtifactRole, D::Error> {
             ArtifactRole::from_json(&super::accept(deserializer)?).map_err(de::Error::custom)
@@ -77,7 +77,7 @@ mod purrdf_json {
         use super::super::SliceTier;
         use serde::{Deserializer, Serializer, de};
 
-        pub fn serialize<S: Serializer>(
+        pub(in crate::model) fn serialize<S: Serializer>(
             tier: &Option<SliceTier>,
             serializer: S,
         ) -> Result<S::Ok, S::Error> {
@@ -87,7 +87,7 @@ mod purrdf_json {
             }
         }
 
-        pub fn deserialize<'de, D: Deserializer<'de>>(
+        pub(in crate::model) fn deserialize<'de, D: Deserializer<'de>>(
             deserializer: D,
         ) -> Result<Option<SliceTier>, D::Error> {
             let value = super::accept(deserializer)?;
@@ -2438,7 +2438,7 @@ impl DocsModel {
     /// inconsistent citations, ambiguous routes or unresolved local links.
     pub fn discover(root: &Path) -> Result<Self, DocsError> {
         let manifest = read_term_manifest(root)?;
-        Self::discover_with_manifest_map(root, manifest, CatalogSource::Disk)
+        Self::discover_with_manifest_map(root, &manifest, &CatalogSource::Disk)
     }
 
     /// Same as [`discover`](Self::discover) but sources BOTH the per-term content
@@ -2468,7 +2468,7 @@ impl DocsModel {
         catalog_bytes: &[u8],
     ) -> Result<Self, DocsError> {
         let manifest = parse_term_manifest(manifest_bytes, "stage-term-manifest product")?;
-        Self::discover_with_manifest_map(root, manifest, CatalogSource::Live(catalog_bytes))
+        Self::discover_with_manifest_map(root, &manifest, &CatalogSource::Live(catalog_bytes))
     }
 
     /// Same as [`discover`](Self::discover) but sources the constraint catalog from
@@ -2493,7 +2493,7 @@ impl DocsModel {
     /// duplicate the same target gate.
     pub fn discover_with_catalog(root: &Path, catalog_bytes: &[u8]) -> Result<Self, DocsError> {
         let manifest = read_term_manifest(root)?;
-        Self::discover_with_manifest_map(root, manifest, CatalogSource::Live(catalog_bytes))
+        Self::discover_with_manifest_map(root, &manifest, &CatalogSource::Live(catalog_bytes))
     }
 
     /// The shared discovery body: build the model from the slice catalog and layer
@@ -2513,8 +2513,8 @@ impl DocsModel {
     /// duplicate the same target gate.
     fn discover_with_manifest_map(
         root: &Path,
-        manifest: BTreeMap<String, TermProvenance>,
-        catalog_source: CatalogSource<'_>,
+        manifest: &BTreeMap<String, TermProvenance>,
+        catalog_source: &CatalogSource<'_>,
     ) -> Result<Self, DocsError> {
         let catalog = SliceCatalog::discover(
             &root.join("slices"),
@@ -2788,7 +2788,7 @@ fn parse_term_manifest(
 /// fresh `stage-term-manifest` product bytes ([`parse_term_manifest`], used by
 /// [`DocsModel::discover_with_manifest_and_catalog`]) — so the pure application logic
 /// below is identical regardless of the manifest source.
-fn apply_term_manifest(model: &mut DocsModel, manifest: BTreeMap<String, TermProvenance>) {
+fn apply_term_manifest(model: &mut DocsModel, manifest: &BTreeMap<String, TermProvenance>) {
     for term in &mut model.terms {
         let Some(provenance) = manifest.get(&term.iri) else {
             continue;
@@ -4050,7 +4050,10 @@ fn push_turtle_predicate_lines(out: &mut String, lines: &[String]) {
 /// own authoring convention in `measure-and-dimension.ttl`). The dimensionless
 /// case (empty `dimension_exponents`) renders only the subject stanza — honest,
 /// not a fabricated breakdown.
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "the eight values are the subject, types, label, dimension IRI and label, exponents, unit and quantity of one worked-instance Turtle block; they come from different model records, so no existing struct owns them"
+)]
 fn render_worked_instance_turtle(
     subject_iri: &str,
     type_iris: &[String],
@@ -4516,7 +4519,7 @@ fn extract_guides(catalog: &SliceCatalog) -> (Vec<DocRecipe>, Vec<DocLearningPat
                 let example_paths = sorted_literals(&store, &iri, GMEOW_USES_EXAMPLE_PATH);
                 let term_curies = sorted_curie_objects(&store, &iri, GMEOW_USES_TERM);
                 let follow_pages = sorted_literals(&store, &iri, GMEOW_FOLLOWS_GUIDE_PATH);
-                recipe_slug_by_iri.insert(iri.clone(), slug.clone());
+                recipe_slug_by_iri.insert(iri, slug.clone());
                 recipes.push((
                     slug.clone(),
                     DocRecipe {

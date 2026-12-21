@@ -328,15 +328,20 @@ impl PreparedClassAnalysis {
             let support =
                 native_support(input, ledger, std::slice::from_ref(fact), &mut source_pool)?;
             self.scan.ingest(
-                super::supported_quad(&fact.subject, &fact.predicate, &fact.object, input.graph())?,
-                support,
+                &super::supported_quad(
+                    &fact.subject,
+                    &fact.predicate,
+                    &fact.object,
+                    input.graph(),
+                )?,
+                &support,
             );
             let predicate = super::semantic_predicate(&fact.predicate);
             schema_changed |= !matches!(
                 predicate.as_str(),
                 super::RDF_TYPE | super::OWL_SAME_AS | super::OWL_DIFFERENT_FROM
             ) || (predicate == super::RDF_TYPE
-                && super::semantic_value(super::RDF_TYPE, fact.object.clone())
+                && super::semantic_value(super::RDF_TYPE, &fact.object.clone())
                     .as_iri()
                     .is_some_and(|marker| {
                         super::DECLARATION_TYPE_OBJECTS.contains(&marker)
@@ -415,7 +420,7 @@ impl PreparedClassAnalysis {
                 continue;
             }
             let declaration = predicate == super::RDF_TYPE
-                && super::semantic_value(super::RDF_TYPE, fact.object.clone())
+                && super::semantic_value(super::RDF_TYPE, &fact.object.clone())
                     .as_iri()
                     .is_some_and(|marker| {
                         super::DECLARATION_TYPE_OBJECTS.contains(&marker)
@@ -438,8 +443,13 @@ impl PreparedClassAnalysis {
                 &mut native.source_pool,
             )?;
             self.scan.ingest(
-                super::supported_quad(&fact.subject, &fact.predicate, &fact.object, input.graph())?,
-                support,
+                &super::supported_quad(
+                    &fact.subject,
+                    &fact.predicate,
+                    &fact.object,
+                    input.graph(),
+                )?,
+                &support,
             );
             changed = true;
         }

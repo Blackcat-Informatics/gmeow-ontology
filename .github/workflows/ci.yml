@@ -470,6 +470,11 @@ jobs:
           SYNC_TIMINGS_JSON: dist/sync/check-timings.json
         run: make check-sync GMEOW_DEV=./dist/bin/gmeow-dev SYNC_MODE=check
 
+      # Grades the reads the cold materialization recorded; it reads the run record
+      # and the sync manifest that run wrote, and runs no pipeline pass.
+      - name: Pipeline run grade
+        run: make pipeline-run-grade GMEOW_DEV=./dist/bin/gmeow-dev
+
       - name: GTS frame/profile gate
         run: make gts-frame-profile-gate GMEOW_DEV=./dist/bin/gmeow-dev
 
@@ -719,10 +724,10 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: target
-          key: rust-prebuild-v1-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-${{github.run_id}}-${{github.run_attempt}}
+          key: rust-prebuild-v2-x86-64-v3-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-${{github.run_id}}-${{github.run_attempt}}
           restore-keys: |
-            rust-prebuild-v1-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-
-            rust-prebuild-v1-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-
+            rust-prebuild-v2-x86-64-v3-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-
+            rust-prebuild-v2-x86-64-v3-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-
 
       - name: Compile producer-independent CI tests
         run: make rust-prebuild
@@ -1060,10 +1065,10 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: target
-          key: rust-prebuild-v1-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-${{github.run_id}}-${{github.run_attempt}}
+          key: rust-prebuild-v2-x86-64-v3-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-${{github.run_id}}-${{github.run_attempt}}
           restore-keys: |
-            rust-prebuild-v1-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-
-            rust-prebuild-v1-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-
+            rust-prebuild-v2-x86-64-v3-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-
+            rust-prebuild-v2-x86-64-v3-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-
 
       - name: Rebuild producer-independent products on transfer miss
         if: steps.rust-prebuild-cache.outputs.cache-hit != 'true'
@@ -1518,10 +1523,10 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: target
-          key: rust-prebuild-v1-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-${{github.run_id}}-${{github.run_attempt}}
+          key: rust-prebuild-v2-x86-64-v3-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-${{github.run_id}}-${{github.run_attempt}}
           restore-keys: |
-            rust-prebuild-v1-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-
-            rust-prebuild-v1-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-
+            rust-prebuild-v2-x86-64-v3-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-
+            rust-prebuild-v2-x86-64-v3-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-
 
       - name: Workspace clippy
         run: cargo clippy --workspace --exclude gmeow-cli --exclude gmeow-lsp --exclude gmeow-gmn-wasm --exclude gmeow-validate-wasm --all-targets -- -D warnings
@@ -1572,10 +1577,10 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: target
-          key: rust-prebuild-v1-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-${{github.run_id}}-${{github.run_attempt}}
+          key: rust-prebuild-v2-x86-64-v3-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-${{github.run_id}}-${{github.run_attempt}}
           restore-keys: |
-            rust-prebuild-v1-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-
-            rust-prebuild-v1-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-
+            rust-prebuild-v2-x86-64-v3-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-${{github.sha}}-
+            rust-prebuild-v2-x86-64-v3-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-${{hashFiles('Cargo.lock','Cargo.toml','crates/**/Cargo.toml','.cargo/config.toml','rust-toolchain.toml','.config/nextest.toml')}}-
 
       - name: Download the producer-materialized generated/ tree
         # actions/download-artifact v8.0.1

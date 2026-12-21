@@ -194,11 +194,14 @@ pub fn register_default(registry: &mut StageRegistry, profile: crate::run::Build
         Arc::new(term_manifest::TermManifestStage::new()),
     );
     registry.register("profiles", Arc::new(profiles::ProfilesStage));
-    registry.register("frame_shapes", Arc::new(frame_shapes::FrameShapesStage));
+    registry.register(
+        "frame_shapes",
+        Arc::new(frame_shapes::FrameShapesStage::new()),
+    );
     registry.register("skos_surface", Arc::new(skos_surface::SkosSurfaceStage));
     registry.register(
         "constraint_shapes",
-        Arc::new(constraint_shapes::ConstraintShapesStage),
+        Arc::new(constraint_shapes::ConstraintShapesStage::new()),
     );
     registry.register(
         "governance_floors",

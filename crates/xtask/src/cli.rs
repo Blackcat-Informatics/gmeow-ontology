@@ -41,8 +41,8 @@ fn fail(error: impl std::fmt::Display) -> Diag {
 }
 
 /// Dispatch a `cargo xtask cli` operation, printing typed failures.
-pub(super) fn command(args: Vec<String>) -> ExitCode {
-    match parse(&args).and_then(|operation| execute(&crate::workspace_root(), operation)) {
+pub(super) fn command(args: &[String]) -> ExitCode {
+    match parse(args).and_then(|operation| execute(&crate::workspace_root(), operation)) {
         Ok(code) => code,
         Err(error) => {
             eprintln!("{error}");

@@ -168,20 +168,6 @@ fn cursor_tail_only_small_relation() {
     ));
 }
 
-#[test]
-fn cursor_any_remaining_probes_without_collecting() {
-    let s = big_store();
-    let a = s.iri_id("http://ex/a").expect("a interned");
-    assert!(s.select("http://ex/p", Bound::Subject(a)).any_remaining());
-    let missing = s.iri_id("http://ex/a").expect("a interned");
-    let none_obj = s.iri_id("http://ex/o000").expect("o000 interned");
-    // (a, o000) exists.
-    assert!(
-        s.select("http://ex/p", Bound::Both(missing, none_obj))
-            .any_remaining()
-    );
-}
-
 /// The trie cursor globally merges several immutable batches plus the tail in
 /// either orientation, and fixing the opposite column narrows the sorted stream.
 #[test]

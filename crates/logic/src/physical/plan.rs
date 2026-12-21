@@ -86,10 +86,6 @@ impl PlanIdentity {
         }
     }
 
-    pub(crate) fn contract_hash(&self) -> &str {
-        &self.contract_hash
-    }
-
     pub(crate) fn rule_hash(&self) -> &[u8; 32] {
         &self.rule_hash
     }
@@ -573,10 +569,6 @@ impl AtomOperator {
         self.body_index
     }
 
-    pub(crate) fn positive_position(&self) -> usize {
-        self.positive_position
-    }
-
     pub(crate) fn index(&self) -> IndexChoice {
         self.index
     }
@@ -649,20 +641,14 @@ impl PlannedAtom {
 pub(crate) struct CyclicPlan {
     /// Component atoms in authored positive-body order.
     atoms: Vec<PlannedAtom>,
-    /// Deterministic LFTJ variable order: structural degree descending, then first
-    /// authored occurrence, then lexical name.
-    variables: Vec<String>,
-    /// The same deterministic order lowered to the rule's flat binding slots.
+    /// Deterministic LFTJ variable order (structural degree descending, then first
+    /// authored occurrence, then lexical name) lowered to the rule's flat binding slots.
     variable_slots: Vec<usize>,
 }
 
 impl CyclicPlan {
     pub(crate) fn atoms(&self) -> &[PlannedAtom] {
         &self.atoms
-    }
-
-    pub(crate) fn variables(&self) -> &[String] {
-        &self.variables
     }
 
     pub(crate) fn variable_slots(&self) -> &[usize] {
@@ -1088,7 +1074,6 @@ fn certified_cyclic_components(
         let variable_slots = variables.iter().map(|variable| slots[variable]).collect();
         plans.push(CyclicPlan {
             atoms,
-            variables,
             variable_slots,
         });
     }

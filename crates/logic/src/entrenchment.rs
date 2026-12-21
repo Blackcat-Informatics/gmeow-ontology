@@ -339,7 +339,10 @@ impl Entrenchment {
 /// `String`-keyed traversal: the reachable set is the transitive successors
 /// (NOT including the start unless reached through a cycle), and only nodes with a
 /// non-empty reachable set are included.
-#[allow(clippy::needless_range_loop)] // Warshall: `i` indexes both contains(k) and union_with, which iter_mut() can't express
+#[expect(
+    clippy::needless_range_loop,
+    reason = "the index addresses two collections at once, which an iterator cannot express"
+)] // Warshall: `i` indexes both contains(k) and union_with, which iter_mut() can't express
 fn closure(edges: &BTreeSet<(String, String)>) -> BTreeMap<String, BTreeSet<String>> {
     use crate::dense::{BitSet, DenseInterner};
 

@@ -1,0 +1,15 @@
+# Competency question: which CID does each quote reference, and which CID does
+# the slot that the quoted record names hold now? The referenced CID answers for
+# the quote even after the slot has moved to a later version. The records are
+# read from the account repository's named graph.
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/>
+
+SELECT ?quote ?referencedCid ?slotCid WHERE {
+    GRAPH ex:repo {
+        ?quote ex:strongRef ?ref .
+        ?ref ex:atUri ?uri ;
+             ex:cid ?referencedCid .
+        ?target ex:atUri ?uri ;
+                ex:slotCid ?slotCid .
+    }
+}

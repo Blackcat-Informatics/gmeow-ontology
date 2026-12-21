@@ -41,7 +41,7 @@ const TYPST_MEMBER: &str = "gmeow.typ";
 
 /// `gmeow-dev docs-seal [--check]`. With `check`, nothing is written: the manifest on
 /// disk must equal the one the finished trees produce.
-pub fn docs_seal(check: bool) -> i32 {
+pub(crate) fn docs_seal(check: bool) -> i32 {
     let root = project_root();
     // The seal reads every distribution tree, so the entry point holds the host gate lock
     // as sync does: a second sync must not rewrite a tree between two reads.

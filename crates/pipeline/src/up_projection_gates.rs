@@ -934,7 +934,7 @@ fn gate_tier_for(term: &str, shape: &TermShape) -> gmeow_errors::Result<Tier> {
 /// now confined to *target resolution* only; the tier and orientation are the gate's job).
 /// Returns `(direct, inverse, claim)` candidate maps plus the count of multi-candidate terms
 /// dropped as ambiguous residue.
-#[allow(clippy::type_complexity)]
+#[expect(clippy::type_complexity)]
 fn candidate_lifts(
     sssom_texts: &[String],
     projection_ttls: &[String],

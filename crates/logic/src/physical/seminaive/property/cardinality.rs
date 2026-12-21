@@ -176,7 +176,7 @@ impl PreparedCardinality {
             rel,
             caches,
             delta,
-            CountSearch {
+            &CountSearch {
                 // Every native store has fewer than u128::MAX rows. Saturation
                 // therefore preserves the impossible-overflow result at that bound.
                 minimum: maximum.saturating_add(1),
@@ -192,7 +192,7 @@ impl PreparedCardinality {
         rel: &RelationStore,
         caches: &mut NativeCaches<'_>,
         delta: Delta,
-        request: CountSearch,
+        request: &CountSearch,
     ) -> gmeow_errors::Result<CountOutcome> {
         let get = |index: usize| {
             self.slots[index]
