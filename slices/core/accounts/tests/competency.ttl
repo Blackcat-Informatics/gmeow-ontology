@@ -12,6 +12,9 @@
 @prefix test:  <https://blackcatinformatics.ca/gmeow/examples/accounts/tests/> .
 @prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/> .
 @prefix tests: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/> .
+@prefix delx:  <https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/> .
+@prefix unres:   <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/> .
+@prefix prt:    <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/> .
 
 
 test:cqHandleHolderBeforeTransfer a gmeow:CompetencyQuestion ;
@@ -261,3 +264,207 @@ test:rowSignedBytesWithoutAuthorship1 a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/repoOldState> ] .
 test:rowSignedBytesWithoutAuthorship2 a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/repoNewState> ] .
+
+# A deleted post is suppressed from the current answer and never removed: the
+# current answer returns only the live post, and the deleted post stays on record.
+tests:cqDeletedPostSuppressedFromCurrentAnswer a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?post WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/repo> {
+    ?post a gmeow:FeedPosting .
+    FILTER NOT EXISTS { ?post gmeow:displayable false }
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-deletion.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-deletion> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A deletion suppresses the post from the current answer with gmeow:displayable false. The suppressed post is not removed from the record, so only the live post is current."@x-gmeow-english ;
+    gmeow:cqResultShape tests:cqDeletedPostCurrentShape ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow tests:rowDeletedPostLive .
+
+tests:cqDeletedPostCurrentShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "post" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+tests:rowDeletedPostLive a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "post" ; gmeow:cellValueIri delx:livePost ] .
+
+# The historical answer keeps the deleted post: the record still holds it, with its
+# text, and the deletion is a separate record that names it.
+tests:cqDeletedPostRemainsOnRecord a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/>
+SELECT ?post ?deletion WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/repo> {
+    ?post a gmeow:FeedPosting .
+    ?deletion ex:deletes ?post .
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-deletion.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-deletion> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The deleted post stays on record and the deletion names it as a separate claim. The historical answer still finds the post, though the current answer does not return it."@x-gmeow-english ;
+    gmeow:cqResultShape tests:cqDeletedPostHistoricalShape ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow tests:rowDeletedPostHistorical .
+
+tests:cqDeletedPostHistoricalShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "post" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "deletion" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+tests:rowDeletedPostHistorical a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "post" ; gmeow:cellValueIri delx:deletedPost ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "deletion" ; gmeow:cellValueIri delx:deletion ] .
+
+# A strong reference that names a record in the repository resolves to it. A quote
+# whose strong reference names no record in the repository is not dropped: it answers
+# as unresolved, so an absent target is never mistaken for a resolved one.
+tests:cqStrongRefResolves a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/>
+SELECT ?quote WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/repo> {
+    ?quote ex:strongRef ?ref .
+    ?ref ex:atUri ?uri .
+    ?target a gmeow:FeedPosting ; ex:atUri ?uri .
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-unresolved.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-unresolved> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A quote whose strong reference names a record in the repository resolves to that record. The quote naming no record is excluded from the resolved answer."@x-gmeow-english ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape tests:cqStrongRefResolvesShape ;
+    gmeow:cqExpectRow tests:rowResolvedQuote .
+
+tests:cqStrongRefResolvesShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+        [ logic:columnVariable "quote" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+tests:rowResolvedQuote a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "quote" ; gmeow:cellValueIri unres:resolvedQuote ] .
+
+tests:cqStrongRefUnresolved a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/>
+SELECT ?quote WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/repo> {
+    ?quote ex:strongRef ?ref .
+    ?ref ex:atUri ?uri .
+    FILTER NOT EXISTS { ?target a gmeow:FeedPosting ; ex:atUri ?uri . }
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-unresolved.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-unresolved> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A strong reference that names no record in the repository is reported as unresolved, with the quote that holds it, so the absence is visible rather than silently dropped."@x-gmeow-english ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape tests:cqStrongRefUnresolvedShape ;
+    gmeow:cqExpectRow tests:rowDanglingQuote .
+
+tests:cqStrongRefUnresolvedShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+        [ logic:columnVariable "quote" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+tests:rowDanglingQuote a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "quote" ; gmeow:cellValueIri unres:danglingQuote ] .
+
+# Non-acknowledgement: the reader-visible graph names the visible post and carries no
+# trace of the withheld label or the decision; the decision is held on the policy side.
+prt:cqReaderViewHasOnlyVisiblePost a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?post WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/readerView> {
+    ?post a gmeow:FeedPosting .
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-protected.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-protected> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The reader view answers with exactly the post the reader may see."@x-gmeow-english ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape tests:cqReaderViewShape ;
+    gmeow:cqExpectRow tests:rowVisiblePost .
+
+tests:cqReaderViewShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+        [ logic:columnVariable "post" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+tests:rowVisiblePost a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "post" ; gmeow:cellValueIri prt:visiblePost ] .
+
+prt:cqNonAcknowledgementAbsentFromReaderView a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?decision WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/readerView> {
+    ?decision gmeow:observationResult gmeow:disclosureNonAcknowledgement .
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-protected.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-protected> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The reader-visible graph holds no decision that acknowledges an omission, so the non-acknowledgement is not visible to the reader."@x-gmeow-english ;
+    gmeow:cqExpectRowCount 0 ;
+    gmeow:cqResultShape tests:cqNonAckAbsentShape .
+
+tests:cqNonAckAbsentShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsCount ;
+    logic:shapeRowCount 0 ;
+    logic:declaresColumn
+        [ logic:columnVariable "decision" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+prt:cqNonAcknowledgementHeldOnPolicySide a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?decision WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/policy> {
+    ?decision gmeow:observationResult gmeow:disclosureNonAcknowledgement .
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-protected.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-protected> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The withholding decision is recorded on the policy side, where its protected label stays."@x-gmeow-english ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape tests:cqNonAckPolicyShape ;
+    gmeow:cqExpectRow tests:rowNonAckPolicy .
+
+tests:cqNonAckPolicyShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+        [ logic:columnVariable "decision" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+tests:rowNonAckPolicy a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "decision" ; gmeow:cellValueIri prt:withholdDecision ] .
+
+# No trace of the withheld label or the decision reaches the reader view: no triple in
+# that graph names either resource as subject or as object.
+prt:cqReaderViewHasNoProtectedTrace a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/>
+SELECT ?s ?p ?o WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/readerView> {
+    ?s ?p ?o .
+    FILTER (?s IN (ex:protectedLabel, ex:withholdDecision) || ?o IN (ex:protectedLabel, ex:withholdDecision))
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-protected.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-protected> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The reader-visible graph carries no triple that names the withheld label or the decision as subject or object, so a copied label or policy triple fails this question."@x-gmeow-english ;
+    gmeow:cqExpectRowCount 0 ;
+    gmeow:cqResultShape tests:cqReaderTraceShape .
+
+tests:cqReaderTraceShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsCount ;
+    logic:shapeRowCount 0 ;
+    logic:declaresColumn
+        [ logic:columnVariable "s" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "p" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "o" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .

@@ -191,3 +191,53 @@ gmeow:AggregateQualityResultsConstraint
 [ a logic:Formula ; logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termIri gmeow:AggregateQualityAssessment ] ],
 [ a logic:Formula ; logic:relation gmeow:observationResult ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ], [ logic:termIndex 1 ; logic:termVariable "result" ] ] ] ; logic:consequent [ a logic:Formula ; logic:or [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "estimand" ] ; logic:exists [ a logic:Formula ; logic:relation math:estimatesEstimand ; logic:argument [ logic:termIndex 0 ; logic:termVariable "result" ], [ logic:termIndex 1 ; logic:termVariable "estimand" ] ] ],
 [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "parameter" ] ; logic:exists [ a logic:Formula ; logic:relation math:estimatedParameter ; logic:argument [ logic:termIndex 0 ; logic:termVariable "result" ], [ logic:termIndex 1 ; logic:termVariable "parameter" ] ] ] ] ] ] ] ] .
+
+gmeow:RealizationExpectation
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/quality> ;
+    rdfs:label "Realization Expectation"@x-gmeow-english ;
+    skos:definition "An expectation a model states about its realizations, such as an expected runtime. The expectation is a requirement-side record: it supplies no observed value and no verdict about any realization."@x-gmeow-english ;
+    skos:example "ex:runtimeExpectation a gmeow:RealizationExpectation ; gmeow:expectationOf ex:model ."@x-gmeow-english ;
+    gmeow:useWhen "Use to record what a model expects of its realizations, apart from what any assessment observed."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for an observed value or a verdict; those belong to a QualityAssessment held by a vantage."@x-gmeow-english ;
+    gmeow:howToUse "Mint the expectation, link it to its model with gmeow:expectationOf and to its expected quantity with gmeow:expectedResult, and let each realization's assessment point back with gmeow:assessedExpectation."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:expectationOf
+    a logic:ObjectProperty ;
+    logic:domain gmeow:RealizationExpectation ;
+    logic:range gmeow:Entity ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/quality> ;
+    rdfs:label "expectation of"@x-gmeow-english ;
+    skos:definition "Links a realization expectation to the model it is stated about."@x-gmeow-english ;
+    skos:example "ex:runtimeExpectation gmeow:expectationOf ex:model ."@x-gmeow-english ;
+    gmeow:useWhen "Use to attach an expectation to its model."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid on an assessment; an assessment uses gmeow:assessedExpectation."@x-gmeow-english ;
+    gmeow:howToUse "Assert from the RealizationExpectation to the model entity."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:expectedResult
+    a logic:ObjectProperty ;
+    logic:domain gmeow:RealizationExpectation ;
+    logic:range math:Quantity ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/quality> ;
+    rdfs:label "expected result"@x-gmeow-english ;
+    skos:definition "The quantity a model expects of its realizations. It is an expectation, never an observation, and an observed value never replaces it."@x-gmeow-english ;
+    skos:example "ex:runtimeExpectation gmeow:expectedResult ex:expectedRuntime ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the expected magnitude of an expectation."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for a measured value; that is gmeow:observationResult."@x-gmeow-english ;
+    gmeow:howToUse "Assert from the RealizationExpectation to a math:Quantity."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:assessedExpectation
+    a logic:ObjectProperty ;
+    logic:domain gmeow:QualityAssessment ;
+    logic:range gmeow:RealizationExpectation ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/quality> ;
+    rdfs:label "assessed expectation"@x-gmeow-english ;
+    skos:definition "Links a quality assessment to the realization expectation its observation is read against. The assessment keeps its own vantage and result, so competing assessments of one expectation stay separately attributable."@x-gmeow-english ;
+    skos:example "ex:assessment gmeow:assessedExpectation ex:runtimeExpectation ."@x-gmeow-english ;
+    gmeow:useWhen "Use on a QualityAssessment of a realization to name the expectation it is read against."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for the entity under assessment; that is gmeow:assessedEntity."@x-gmeow-english ;
+    gmeow:howToUse "Assert from the QualityAssessment to the RealizationExpectation, alongside gmeow:assessedEntity and gmeow:vantage."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .

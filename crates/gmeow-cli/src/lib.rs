@@ -6,7 +6,7 @@
 //! This crate is the shippable CLI a wheel installs: every subcommand it exposes
 //! runs WITHOUT the repository (the `gmeow` vs `gmeow-dev` razor). It is a single
 //! self-contained, repo-free binary — the canonical `generated/dist/gmeow.gts`
-//! snapshot is embedded in [`BUNDLE_GTS`] with `include_bytes!`, so every command that
+//! snapshot is embedded in the binary and registered with [`register_shipped_bundle`], so every command that
 //! defaults to "the bundle" reads those baked-in bytes unless the user passes a
 //! file or `--gts`.
 //!
@@ -27,25 +27,57 @@ mod passthrough;
 pub use gmn::{DecodeFormat, DigestFormat};
 
 use std::path::PathBuf;
+use std::sync::OnceLock;
 
 use clap::{Parser, Subcommand};
 use gmeow_cli_core::ConsoleMode;
 
-/// The embedded canonical GMEOW snapshot: the whole ontology + transforms, folded
-/// into one GTS bundle, baked into the binary so `gmeow` needs no repository, no
-/// generator inputs, and no network. Every command that defaults to "the bundle"
-/// reads these bytes unless the user supplies a file / `--gts`.
+/// The canonical GMEOW snapshot every command defaults to: the whole ontology and
+/// transforms folded into one GTS bundle.
 ///
-/// The bundle is a git-ignored staged product materialized by `make check` (or
-/// `make install`), never a committed input. `build.rs` resolves it to an
-/// absolute path, guards against it being absent or empty, and exposes that
-/// path via the `GMEOW_BUNDLE_PATH` build-time env var this `include_bytes!`
-/// reads — so the build fails closed with a bootstrap pointer (naming
-/// `make check`) rather than a bare "file not found" when the bundle hasn't
-/// been materialized yet. `GMEOW_BUNDLE_PATH` may be set in the environment to
-/// override the staged path for release/package flows; the same hard fail on
-/// absence still applies.
-pub const BUNDLE_GTS: &[u8] = include_bytes!(env!("GMEOW_BUNDLE_PATH"));
+/// The library does not embed the bundle. The `gmeow` binary embeds the staged
+/// `generated/dist/gmeow.gts` with `include_bytes!` and passes it to
+/// [`register_shipped_bundle`] before any command runs, so the shipped binary
+/// stays self-contained. Library consumers that run bundle-backed commands
+/// register the bytes they hold the same way.
+static SHIPPED_BUNDLE: OnceLock<&'static [u8]> = OnceLock::new();
+
+/// Registers the shipped bundle bytes. Call it once, before any command reads
+/// [`shipped_bundle`].
+///
+/// # Panics
+/// Panics when a bundle is already registered: the shipped bundle is one value
+/// for the process, and a second registration would silently change which
+/// snapshot the commands read.
+pub fn register_shipped_bundle(bytes: &'static [u8]) {
+    assert!(
+        SHIPPED_BUNDLE.set(bytes).is_ok(),
+        "the shipped bundle was registered twice in one process"
+    );
+}
+
+/// The registered shipped bundle bytes.
+///
+/// # Panics
+/// Panics when no bundle was registered. A command that defaults to the shipped
+/// bundle cannot run without one, so the caller that owns the process registers
+/// it before dispatch.
+#[must_use]
+pub fn shipped_bundle() -> &'static [u8] {
+    #[cfg(test)]
+    if SHIPPED_BUNDLE.get().is_none() {
+        // Unit tests of this crate read the bundle from the staged path that
+        // `build.rs` resolved, so the test binary carries no embedded copy.
+        let bytes = std::fs::read(env!("GMEOW_BUNDLE_PATH")).expect(
+            "read the staged bundle named by GMEOW_BUNDLE_PATH; run `make check` to materialize it",
+        );
+        let _ = SHIPPED_BUNDLE.set(Box::leak(bytes.into_boxed_slice()));
+    }
+    SHIPPED_BUNDLE
+        .get()
+        .copied()
+        .expect("no shipped bundle is registered; the gmeow binary registers it in main")
+}
 
 /// The embedded GMN codebook the default `gmeow gmn` codec decodes, resolved by
 /// `build.rs` through `GMEOW_CODEBOOK_PATH` under the same absent/empty guard as
