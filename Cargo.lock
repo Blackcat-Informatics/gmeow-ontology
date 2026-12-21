@@ -1849,6 +1849,7 @@ dependencies = [
  "gmeow-select-rows",
  "gmeow-slice-brief",
  "gmeow-slice-quality",
+ "gmeow-substrate",
  "gmeow-transcode",
  "gmeow-validate",
  "insta",
@@ -1968,6 +1969,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "gmeow-substrate"
+version = "0.4.0"
+dependencies = [
+ "gmeow-cli-core",
+ "gmeow-errors",
+ "gmeow-toml-value",
+ "purrdf-lex",
+ "semver",
+ "sha2",
+ "tempfile",
+ "tracing",
+]
+
+[[package]]
 name = "gmeow-term-arena"
 version = "0.4.0"
 dependencies = [
@@ -2024,6 +2039,7 @@ dependencies = [
  "gmeow-logic-compile",
  "gmeow-math",
  "gmeow-ns",
+ "gmeow-substrate",
  "gmeow-test-batch-macros",
  "gmeow-toml-value",
  "gungraun",

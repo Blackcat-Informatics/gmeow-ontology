@@ -1009,9 +1009,6 @@ pub enum Commands {
     /// Verify Rust crate layering and repository-static policy.
     #[command(name = "crate-check")]
     CrateCheck,
-    /// Verify that production and fuzzing resolve the same PurRDF package identities.
-    #[command(name = "fuzz-substrate-check")]
-    FuzzSubstrateCheck,
     /// Print `producer` or `exempt`: whether the command line after it needs the
     /// authenticated producer. `scripts/gmeow-dev-route` asks before choosing a build.
     #[command(name = "producer-boundary", hide = true)]
@@ -1545,7 +1542,6 @@ pub fn run() -> i32 {
         Commands::ProducerBoundary(ProducerBoundaryArgs { argv }) => {
             dev_producer::report_boundary(&argv)
         }
-        Commands::FuzzSubstrateCheck => dev_gates::fuzz_substrate_check(),
         Commands::RefreshTargetAxioms(RefreshTargetAxiomsArgs { target }) => {
             dev_project::refresh_target_axioms(&target)
         }

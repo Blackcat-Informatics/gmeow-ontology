@@ -266,14 +266,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "gmeow-lang-form"
-version = "0.4.0"
-dependencies = [
- "purrdf-hash",
- "sha2",
-]
-
-[[package]]
 name = "gmeow-logic"
 version = "0.4.0"
 dependencies = [
@@ -283,7 +275,6 @@ dependencies = [
  "gmeow-build-inputs",
  "gmeow-errors",
  "gmeow-gts-profile",
- "gmeow-lang-form",
  "gmeow-logic-compile",
  "gmeow-math",
  "gmeow-ns",

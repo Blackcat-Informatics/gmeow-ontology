@@ -1319,7 +1319,7 @@ fuzz-lock-check: ## Resolve the standalone fuzz workspace against its committed 
 	cargo metadata --locked --manifest-path fuzz/Cargo.toml --format-version 1 > /dev/null
 
 fuzz-substrate-check: fuzz-lock-check ## Verify identical committed PurRDF resolutions for production and fuzzing, without updating them.
-	$(GMEOW_DEV) fuzz-substrate-check
+	cargo run --locked --quiet -p gmeow-substrate --bin gmeow-substrate-check -- .
 
 fuzz-smoke: fuzz-substrate-check ## Run bounded coverage-guided fuzz smoke tests for each format frontend.
 	@for t in $(FUZZ_TARGETS); do \

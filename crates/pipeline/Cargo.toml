@@ -119,6 +119,7 @@ gmeow-cli-core = { path = "../cli-core" }
 # The statement feedback surface folds the native statement-stage output through
 # the Rust invariant and lossless checks so Python remains only an interface.
 gmeow-validate = { path = "../validate" }
+gmeow-substrate.workspace = true
 # The `conformance` stage grades the committed external corpus (native frozen
 # verdict vs published external verdict) and emits the divergences as a
 # `gmeow:Finding` graph via gmeow_conformance::divergence — the same emitter the

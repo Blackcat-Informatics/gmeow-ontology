@@ -142,17 +142,6 @@ pub(crate) fn constitution_check() -> i32 {
     }
 }
 
-/// Authenticate the standalone fuzz workspace's selected PurRDF substrate.
-pub(crate) fn fuzz_substrate_check() -> i32 {
-    match gmeow_validate::substrate::verify_fuzz_substrate(&project_root()) {
-        Ok(()) => {
-            println!("fuzz and production PurRDF resolutions agree");
-            0
-        }
-        Err(error) => fail(error.to_string()),
-    }
-}
-
 // ── crate-check ─────────────────────────────────────────────────────────────
 
 /// `gmeow-dev crate-check` — verify Rust crate layering + repo-static policy.
