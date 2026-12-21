@@ -339,6 +339,19 @@ gmeow:attachesBlobRep
     gmeow:howToUse "Assert one gmeow:attachesBlobRep per representation label under which the stage adds a content-distinct record beyond its inputs, matching attaches_blob_reps(); captured empirically from a full run's blob-rep delta."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
+gmeow:producesCommittedOutput
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "produces committed output"@x-gmeow-english ;
+    rdfs:domain gmeow:PipelineStage ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] ;
+    skos:definition "A committed generated/ path that a gmeow:PipelineStage is the exit producer of: the stage's product supplies the file's bytes, so the path is owned by that stage and by no other. Each committed output has exactly one producing stage."@x-gmeow-english ;
+    skos:example "gmeow:stage-mappings gmeow:producesCommittedOutput \"generated/projections/math/data-cube.ttl\" ."@x-gmeow-english ;
+    gmeow:useWhen "Declare a committed path a stage's product is the exit for, so the loader can check the stage/path binding against the executable producer."@x-gmeow-english ;
+    gmeow:avoidWhen "Do NOT list a path the stage merely carries forward from an upstream product, and do NOT list a path outside generated/."@x-gmeow-english ;
+    gmeow:howToUse "Assert one gmeow:producesCommittedOutput per committed path the stage exits with; the loader rejects a path outside generated/, a path that two stages declare, or a stage whose declared set disagrees with its executable producer."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
 # --- Fanout extraction map (path ↔ carrier representative, promoted to data) ----
 
 gmeow:FanoutExtraction
@@ -3079,7 +3092,12 @@ gmeow:stage-archive-blobs
 
 gmeow:stage-export-json-schema
     gmeow:attachesGraph <https://blackcatinformatics.ca/gmeow/graph/diagnostics> ;
-    gmeow:attachesBlobRep "diagnostics:nodes" .
+    gmeow:attachesBlobRep "diagnostics:nodes" ;
+    gmeow:producesCommittedOutput
+        "generated/schemas/card.schema.json",
+        "generated/schemas/gmeow.openapi.json",
+        "generated/schemas/gmeow.schema.json",
+        "generated/schemas/validate-finding.schema.json" .
 
 gmeow:stage-validate
     gmeow:attachesGraph <https://blackcatinformatics.ca/gmeow/graph/diagnostics>, <https://blackcatinformatics.ca/gmeow/graph/norm-claims> ;

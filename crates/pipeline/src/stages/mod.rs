@@ -28,6 +28,7 @@ pub mod archive_blobs;
 pub(crate) mod attach;
 pub mod bench;
 pub mod catalog;
+pub(crate) mod committed;
 pub mod compile_logic;
 pub mod conformance;
 pub mod constraint_catalog;

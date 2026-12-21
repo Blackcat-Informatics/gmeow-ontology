@@ -88,6 +88,10 @@ pub struct StageSpec {
     /// (e.g. `"axioms-archive"`, `"diagnostics:nodes"`), sorted and deduplicated.
     /// Validated against the Rust impl's `attaches_blob_reps()` at bind time.
     pub attaches_blob_reps: Vec<String>,
+    /// `gmeow:producesCommittedOutput` — the committed `generated/` paths this stage is
+    /// the exit producer of, sorted and deduplicated. Each path has exactly one owner
+    /// across the pipeline (checked after every stage is parsed).
+    pub produces_committed_outputs: Vec<String>,
 }
 
 /// A parsed `gmeow:Pipeline` individual: its id plus its stages.
@@ -247,6 +251,7 @@ impl PipelineSpec {
             stages.push(parse_stage(ds, stage_iri)?);
         }
         stages.sort_by(|a, b| a.id.cmp(&b.id));
+        check_committed_output_owners(&stages)?;
 
         // Attach the reified gmeow:BuildDataFlow typed-dataflow edges to their consumer
         // stages (the artifact-level dependency declarations).
@@ -359,6 +364,8 @@ fn parse_stage(ds: &RdfDataset, stage_iri: &str) -> Result<StageSpec, gmeow_erro
     attaches_graphs.dedup();
 
     let attaches_blob_reps = string_declarations(ds, stage_iri, "attachesBlobRep", &id)?;
+    let produces_committed_outputs =
+        string_declarations(ds, stage_iri, "producesCommittedOutput", &id)?;
     let memory_budget_bytes = stage_memory_budget(ds, stage_iri, &id)?;
 
     Ok(StageSpec {
@@ -377,10 +384,48 @@ fn parse_stage(ds: &RdfDataset, stage_iri: &str) -> Result<StageSpec, gmeow_erro
         formats,
         attaches_graphs,
         attaches_blob_reps,
+        produces_committed_outputs,
     })
 }
 
 /// Read the memory axis of a single named stage budget in the default graph.
+/// Checks every `gmeow:producesCommittedOutput` declaration across the pipeline.
+///
+/// A committed output is a path under `generated/`, written by exactly one exit
+/// producer. A path outside `generated/`, an empty path, or a path claimed by two
+/// stages is an invalid declaration naming the stage and the path.
+fn check_committed_output_owners(stages: &[StageSpec]) -> gmeow_errors::Result<()> {
+    let mut owners: BTreeMap<&str, &str> = BTreeMap::new();
+    for stage in stages {
+        for path in &stage.produces_committed_outputs {
+            let relative = path.strip_prefix("generated/").unwrap_or("");
+            if relative.is_empty() || relative.starts_with('/') || relative.contains("..") {
+                return Err(gmeow_errors::Diag::of_kind(
+                    crate::error::InvalidDeclaration {
+                        message: format!(
+                            "stage {} gmeow:producesCommittedOutput {path:?} must be a relative path under generated/",
+                            stage.id
+                        ),
+                    },
+                ));
+            }
+            if let Some(first) = owners.insert(path.as_str(), stage.id.as_str())
+                && first != stage.id.as_str()
+            {
+                return Err(gmeow_errors::Diag::of_kind(
+                    crate::error::InvalidDeclaration {
+                        message: format!(
+                            "committed output {path:?} is declared by both stage {first} and stage {} via gmeow:producesCommittedOutput; exactly one stage owns it",
+                            stage.id
+                        ),
+                    },
+                ));
+            }
+        }
+    }
+    Ok(())
+}
+
 fn stage_memory_budget(
     ds: &RdfDataset,
     stage_iri: &str,
@@ -822,6 +867,23 @@ pub fn bind(
             ));
         }
 
+        // Exit-producer agreement (both sides sorted+deduped, as the attach lanes are):
+        // the executable twin must produce exactly the committed paths the RDF
+        // gmeow:producesCommittedOutput names. Single ownership across stages is checked
+        // on the RDF side (check_committed_output_owners), so each path has one producer.
+        let mut rust_committed: Vec<String> = stage.produces_committed_outputs().to_vec();
+        rust_committed.sort();
+        rust_committed.dedup();
+        if rust_committed != s.produces_committed_outputs {
+            return Err(gmeow_errors::Diag::of_kind(
+                crate::error::CommittedOutputMismatch {
+                    stage: s.id.clone(),
+                    rdf: s.produces_committed_outputs.clone(),
+                    rust: rust_committed,
+                },
+            ));
+        }
+
         bound.push(Arc::new(BoundStage::new(s.clone(), stage)));
     }
     Ok(bound)
@@ -917,6 +979,9 @@ impl Stage for BoundStage {
     }
     fn attaches_blob_reps(&self) -> &[String] {
         &self.spec.attaches_blob_reps
+    }
+    fn produces_committed_outputs(&self) -> &[String] {
+        &self.spec.produces_committed_outputs
     }
     fn verdict_gate(&self) -> bool {
         self.body.verdict_gate()

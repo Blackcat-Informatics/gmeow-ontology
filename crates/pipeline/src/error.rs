@@ -153,6 +153,16 @@ define_diag_kind! {
 }
 
 define_diag_kind! {
+    /// The registry stage's `produces_committed_outputs()` disagrees with the RDF
+    /// `gmeow:producesCommittedOutput` declaration (Rust/RDF exit-producer agreement,
+    /// proved at load time).
+    pub struct CommittedOutputMismatch { stage: String, rdf: Vec<String>, rust: Vec<String> }
+    code = "pipeline.contract.committed-output-mismatch";
+    grade = Grade::new(Severity::Error, FindingCategory::ModelingDisciplineViolation, Standpoint::Binding);
+    message = "stage {}: RDF gmeow:producesCommittedOutput {:?} disagrees with the Rust impl produces_committed_outputs() {:?}", stage, rdf, rust;
+}
+
+define_diag_kind! {
     /// A stage's ACTUAL run-time attach delta (the named graphs / content-identified
     /// blob-rep records its output product carries beyond its assembled input) diverges
     /// from its DECLARED attach set — either an undeclared attachment (attached but not

@@ -77,6 +77,7 @@ fn spec(id: &str, consumes: &[&str]) -> StageSpec {
         formats: Vec::new(),
         attaches_graphs: Vec::new(),
         attaches_blob_reps: Vec::new(),
+        produces_committed_outputs: Vec::new(),
     }
 }
 
@@ -2976,6 +2977,7 @@ fn retention_chain() -> PipelineSpec {
         formats: Vec::new(),
         attaches_graphs: vec![watch_graph(id)],
         attaches_blob_reps: Vec::new(),
+        produces_committed_outputs: Vec::new(),
     };
     PipelineSpec {
         id: "retention".to_string(),

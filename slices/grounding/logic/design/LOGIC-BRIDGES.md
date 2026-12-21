@@ -192,10 +192,12 @@ its own domain and range: `logic:aspectProperPartOf`, `logic:eventProperPartOf`,
 `logic:objectProperPartOf`, `logic:situationProperPartOf`, `logic:componentOf` and, under object
 parthood, `logic:subCollectionOf` and `logic:subQuantityOf`. The aspect, event, object,
 sub-collection and sub-quantity properties assert the transitivity gUFO states for them. The
-component and situation properties assert none, matching gUFO, which states no transitivity for
-either; component parthood is not transitive in the general case. Each native property inherits
-the asymmetry and irreflexivity of `logic:properPartOf`, which the gUFO view does not emit, and
-each cell states that loss. The floor does not compare subsumption, domain or range.
+component and situation properties assert none. gUFO declares no transitivity for
+`gufo:isSituationProperPartOf`, and states that `gufo:isComponentOf` is not transitive in the
+general case, with particular sub-properties possibly transitive. The native module defines no
+intransitive characteristic for components; the absence of transitivity is the recorded judgment,
+and no term expresses it. Each native property inherits the asymmetry and irreflexivity of
+`logic:properPartOf`, which the gUFO view does not emit, and each cell states that loss. The floor does not compare subsumption, domain or range.
 
 `gufo:isCollectionMemberOf` is an earned counterpart of `logic:memberOf` by a narrow match.
 `logic:memberOf` is not parthood: it is no subproperty of `logic:properPartOf`, and the

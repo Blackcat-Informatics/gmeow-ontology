@@ -3600,3 +3600,27 @@ msgstr "死阶段产物约束"
 msgctxt "https://blackcatinformatics.ca/gmeow/DeadStageProductConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity law over a recorded run: the receipt of a stage of gmeow:pipeline-build that records its reads must have a reader or an exit. A reader is a receipt of the run that reads it or a stage that gmeow:dataflowConsumes it; an exit is a graph the stage gmeow:attachesGraph, the gmeow:sinkCapability, or a committed artifact or verdict the receipt records with gmeow:receiptHoldsExit. The focus is the receipt, so a finding names the receipt of the dead product."
 msgstr "针对已记录运行的封闭世界完整性法则：gmeow:pipeline-build 中记录了其读取的阶段回执必须有读取方或出口。读取方是该运行中读取它的回执，或通过 gmeow:dataflowConsumes 消费它的阶段；出口是阶段通过 gmeow:attachesGraph 附加的图、gmeow:sinkCapability，或回执通过 gmeow:receiptHoldsExit 记录的已提交制品或裁决。焦点是回执，因此发现项会指名死产物的回执。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesCommittedOutput|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "produces committed output"
+msgstr "生成已提交输出"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesCommittedOutput|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A committed generated/ path that a gmeow:PipelineStage is the exit producer of: the stage's product supplies the file's bytes, so the path is owned by that stage and by no other. Each committed output has exactly one producing stage."
+msgstr "一个 gmeow:PipelineStage 作为其出口生产者的已提交 generated/ 路径：该阶段的产物提供文件字节，因此该路径仅归该阶段所有。每个已提交输出恰有一个生产阶段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesCommittedOutput|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Declare a committed path a stage's product is the exit for, so the loader can check the stage/path binding against the executable producer."
+msgstr "声明阶段产物所出口的已提交路径，以便加载器对照可执行生产者检查阶段与路径的绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesCommittedOutput|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do NOT list a path the stage merely carries forward from an upstream product, and do NOT list a path outside generated/."
+msgstr "不要列出阶段仅从上游产物继承的路径，也不要列出 generated/ 之外的路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesCommittedOutput|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:producesCommittedOutput per committed path the stage exits with; the loader rejects a path outside generated/, a path that two stages declare, or a stage whose declared set disagrees with its executable producer."
+msgstr "每个阶段所出口的已提交路径断言一个 gmeow:producesCommittedOutput；加载器会拒绝位于 generated/ 之外的路径、被两个阶段声明的路径，或声明集合与其可执行生产者不一致的阶段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesCommittedOutput|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-mappings gmeow:producesCommittedOutput \"generated/projections/math/data-cube.ttl\" ."
+msgstr "gmeow:stage-mappings gmeow:producesCommittedOutput \"generated/projections/math/data-cube.ttl\" ."

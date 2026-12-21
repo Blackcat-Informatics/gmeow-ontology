@@ -3902,6 +3902,7 @@ const PINNED_DIAG_KINDS_WITHOUT_FAILURE_CLASS: &[&str] = &[
     "pipeline.contract.attach-decl-mismatch",
     "pipeline.contract.attach-drift",
     "pipeline.contract.capability-mismatch",
+    "pipeline.contract.committed-output-mismatch",
     "pipeline.contract.consumes-mismatch",
     "pipeline.contract.dataflow-mismatch",
     "pipeline.contract.expected-output",

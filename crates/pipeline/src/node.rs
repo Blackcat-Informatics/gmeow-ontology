@@ -1117,6 +1117,13 @@ pub trait Stage: Send + Sync {
     fn attaches_blob_reps(&self) -> &[String] {
         &[]
     }
+    /// The committed `generated/` paths this stage is the exit producer of, sorted and
+    /// deduplicated. Mirrors the RDF `gmeow:producesCommittedOutput` declarations and is
+    /// verified against them at bind time. The default reads the single table in
+    /// [`crate::stages::committed`]; a stage absent from it produces no committed output.
+    fn produces_committed_outputs(&self) -> &[String] {
+        crate::stages::committed::outputs(self.id())
+    }
     /// Whether this stage is a validation gate: its output is its verdict, and a
     /// violation fails the build from inside [`Self::run`]. A gate holds no artifact and
     /// attaches no graph, so it is an exit even though nothing reads its product. The

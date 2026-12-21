@@ -3600,3 +3600,27 @@ msgstr "contrainte de produit d’étape mort"
 msgctxt "https://blackcatinformatics.ca/gmeow/DeadStageProductConstraint|http://www.w3.org/2004/02/skos/core#definition"
 msgid "A closed-world integrity law over a recorded run: the receipt of a stage of gmeow:pipeline-build that records its reads must have a reader or an exit. A reader is a receipt of the run that reads it or a stage that gmeow:dataflowConsumes it; an exit is a graph the stage gmeow:attachesGraph, the gmeow:sinkCapability, or a committed artifact or verdict the receipt records with gmeow:receiptHoldsExit. The focus is the receipt, so a finding names the receipt of the dead product."
 msgstr "Une loi d’intégrité en monde clos sur une exécution consignée : le reçu d’une étape de gmeow:pipeline-build qui consigne ses lectures doit avoir un lecteur ou une sortie. Un lecteur est un reçu de l’exécution qui le lit ou une étape qui le consomme par gmeow:dataflowConsumes ; une sortie est un graphe que l’étape attache par gmeow:attachesGraph, la gmeow:sinkCapability, ou un artefact validé ou un verdict que le reçu consigne par gmeow:receiptHoldsExit. Le focus est le reçu, de sorte qu’un constat nomme le reçu du produit mort."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesCommittedOutput|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "produces committed output"
+msgstr "produit une sortie validée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesCommittedOutput|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A committed generated/ path that a gmeow:PipelineStage is the exit producer of: the stage's product supplies the file's bytes, so the path is owned by that stage and by no other. Each committed output has exactly one producing stage."
+msgstr "Chemin généré/ validé dont un gmeow:PipelineStage est le producteur de sortie : le produit de l’étape fournit les octets du fichier, de sorte que le chemin appartient à cette étape et à aucune autre. Chaque sortie validée a exactement une étape productrice."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesCommittedOutput|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Declare a committed path a stage's product is the exit for, so the loader can check the stage/path binding against the executable producer."
+msgstr "Déclarer un chemin validé dont le produit d’une étape est la sortie, afin que le chargeur vérifie la liaison étape/chemin avec le producteur exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesCommittedOutput|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do NOT list a path the stage merely carries forward from an upstream product, and do NOT list a path outside generated/."
+msgstr "Ne PAS lister un chemin que l’étape reprend simplement d’un produit amont, et ne PAS lister un chemin hors de generated/."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesCommittedOutput|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert one gmeow:producesCommittedOutput per committed path the stage exits with; the loader rejects a path outside generated/, a path that two stages declare, or a stage whose declared set disagrees with its executable producer."
+msgstr "Affirmer un gmeow:producesCommittedOutput par chemin validé avec lequel l’étape sort ; le chargeur rejette un chemin hors de generated/, un chemin déclaré par deux étapes, ou une étape dont l’ensemble déclaré diverge de son producteur exécutable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/producesCommittedOutput|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:stage-mappings gmeow:producesCommittedOutput \"generated/projections/math/data-cube.ttl\" ."
+msgstr "gmeow:stage-mappings gmeow:producesCommittedOutput \"generated/projections/math/data-cube.ttl\" ."
