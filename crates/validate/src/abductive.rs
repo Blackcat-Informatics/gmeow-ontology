@@ -301,9 +301,11 @@ fn required_schema_object(
     predicate: &str,
 ) -> gmeow_errors::Result<String> {
     first_object(reasoned, schema, &format!("{LOGIC}{predicate}")).ok_or_else(|| {
-        Diag::of_kind(crate::error::SelfDescription::new(format!(
-            "abductive schema <{schema}> lacks logic:{predicate}, which the advice producer requires"
-        )))
+        Diag::of_kind(crate::error::SelfDescription {
+            detail: format!(
+                "abductive schema <{schema}> lacks logic:{predicate}, which the advice producer requires"
+            ),
+        })
         .with_focus(schema)
     })
 }
