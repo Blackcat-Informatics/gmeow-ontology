@@ -2196,6 +2196,44 @@ gmeow:supersedesBinding
     skos:example "ex:rollback gmeow:supersedesBinding ex:editorBinding ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
+gmeow:HostedGrantRevocation
+    a logic:Class ;
+    logic:subClassOf gmeow:InformationObject ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "hosted grant revocation"@x-gmeow-english ;
+    skos:definition "A record that revokes a rights permission held for a hosted application binding. It is a separate record: it never edits the grant, the binding or any rebinding, and a rebinding leaves it on record."@x-gmeow-english ;
+    skos:example "ex:revocation a gmeow:HostedGrantRevocation ; gmeow:revokesPermission ex:grant ."@x-gmeow-english ;
+    gmeow:useWhen "Use to withdraw a permission that was granted for a hosted application binding while keeping the grant and the binding unchanged."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it to supersede a binding (use gmeow:supersedesBinding) or to state a request (use gmeow:CapabilityRequest); a revocation withdraws only an authority decision."@x-gmeow-english ;
+    gmeow:howToUse "Mint one revocation per withdrawn grant and link it with gmeow:revokesPermission. Keep the revocation out of the manifest; it belongs to the authority record."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:revokesPermission
+    a logic:ObjectProperty ;
+    logic:domain gmeow:HostedGrantRevocation ;
+    logic:range gmeow:Permission ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "revokes permission"@x-gmeow-english ;
+    skos:definition "Relates a hosted grant revocation to the rights permission it withdraws."@x-gmeow-english ;
+    skos:example "ex:revocation gmeow:revokesPermission ex:grant ."@x-gmeow-english ;
+    gmeow:useWhen "Use on a gmeow:HostedGrantRevocation to name the permission it withdraws."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it to grant a permission or to state a request; a permission is an authority decision recorded elsewhere."@x-gmeow-english ;
+    gmeow:howToUse "Name one gmeow:Permission per revocation; a revocation of several permissions is several revocations."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:grantedToBinding
+    a logic:ObjectProperty ;
+    logic:domain gmeow:Permission ;
+    logic:range gmeow:HostedApplicationBinding ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    rdfs:label "granted to binding"@x-gmeow-english ;
+    skos:definition "Relates a rights permission to the hosted application binding whose client it authorizes. The permission's assignee is the operator who decided it, which a hosted client cannot be because a client is a service rather than an agent."@x-gmeow-english ;
+    skos:example "ex:grant gmeow:grantedToBinding ex:editorBinding ."@x-gmeow-english ;
+    gmeow:useWhen "Use on a rights permission to state which hosted application binding it authorizes."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it on a capability request, which states an ask, and avoid it to state the binding's tree or entry point."@x-gmeow-english ;
+    gmeow:howToUse "Assert from the gmeow:Permission to the gmeow:HostedApplicationBinding. A rebinding does not move the grant: the grant keeps naming the binding it was decided for."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
 gmeow:requestedOperation
     a logic:ObjectProperty ;
     logic:domain gmeow:CapabilityRequest ;
