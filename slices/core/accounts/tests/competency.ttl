@@ -225,19 +225,45 @@ tests:rowLabelsInForceQuote a gmeow:ExpectedRow ;
         [ a gmeow:ExpectedCell ; gmeow:cellVar "labeler" ; gmeow:cellValueIri ex:labelerB ] ,
         [ a gmeow:ExpectedCell ; gmeow:cellVar "value" ; gmeow:cellValueLiteral "graphic-media" ] .
 
-test:cqUnreachableCheckWithNoCompletedDirection a gmeow:CompetencyQuestion ;
+test:cqReassignedHandleHolderHasNoGrant a gmeow:CompetencyQuestion ;
     gmeow:cqDataFile "examples/atproto-identity.ttl" ;
-    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?check WHERE { ?check gmeow:observationResult gmeow:handleCheckUnreachable . FILTER NOT EXISTS { ?check gmeow:resolvedDocument ?doc } }" ;
-    gmeow:cqRationale "An unreachable check with no completed direction names no document, so it cannot be read as evidence for or against the binding."@x-gmeow-english ;
-    gmeow:cqResultShape test:shapeUnreachableCheckWithNoCompletedDirection ;
-    gmeow:cqExpectRow test:rowUnreachableCheckWithNoCompletedDirection0 .
-
-test:rowUnreachableCheckWithNoCompletedDirection0 a gmeow:ExpectedRow ;
-    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "check" ; gmeow:cellValueIri <https://example.org/atproto-identity/checkB3> ] .
-
-test:shapeUnreachableCheckWithNoCompletedDirection a logic:ResultShape ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?holder WHERE { ?h rdf:reifies <<( ?holder gmeow:accountName \"alice.example.test\" )>> ; gmeow:validFrom ?from . OPTIONAL { ?h gmeow:validUntil ?until } FILTER ( ?from <= \"2026-07-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-07-01T00:00:00Z\"^^xsd:dateTime ) ) FILTER NOT EXISTS { ?grant gmeow:ruleAssignee ?holder } }" ;
+    gmeow:cqRationale "The account that holds the handle after the transfer is granted nothing by that fact. The grant made to the earlier holder stays with the earlier account."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeReassignedHandleHolderHasNoGrant ;
+    gmeow:cqExpectRow test:rowReassignedHandleHolderHasNoGrant0 .
+test:shapeReassignedHandleHolderHasNoGrant a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
-    logic:declaresColumn [ logic:columnVariable "check" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+    logic:declaresColumn [ logic:columnVariable "holder" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowReassignedHandleHolderHasNoGrant0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "holder" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctB> ] .
+
+test:cqReassignedHandleHolderHasNoWebId a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?holder WHERE { ?h rdf:reifies <<( ?holder gmeow:accountName \"alice.example.test\" )>> ; gmeow:validFrom ?from . OPTIONAL { ?h gmeow:validUntil ?until } FILTER ( ?from <= \"2026-07-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-07-01T00:00:00Z\"^^xsd:dateTime ) ) FILTER NOT EXISTS { ?holder gmeow:hasIdentifier ?id . ?id gmeow:identifierScheme \"WebID\" } }" ;
+    gmeow:cqRationale "The account that holds the handle after the transfer carries no WebID. The WebID bound to the earlier holder stays with the earlier account, and equal handles never join the two."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeReassignedHandleHolderHasNoWebId ;
+    gmeow:cqExpectRow test:rowReassignedHandleHolderHasNoWebId0 .
+test:shapeReassignedHandleHolderHasNoWebId a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "holder" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowReassignedHandleHolderHasNoWebId0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "holder" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctB> ] .
+
+test:cqSignedBytesWithoutAuthorship a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?signed WHERE { ?signed gmeow:hasSignature ?sig ; gmeow:dateCreated ?made . ?sig gmeow:signingKey ?key . ?binding rdf:reifies <<( ?account gmeow:boundToKey ?key )>> ; gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from <= ?made && ( !BOUND(?until) || ?made < ?until ) ) FILTER NOT EXISTS { ?signed gmeow:hasAuthor ?author } }" ;
+    gmeow:cqRationale "A verified signature ties signed bytes to an account, not to an author. The records that carry no authorship claim have no author row, and the one record with an authorship claim keeps it as its own statement."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeSignedBytesWithoutAuthorship ;
+    gmeow:cqExpectRow test:rowSignedBytesWithoutAuthorship0 , test:rowSignedBytesWithoutAuthorship1 , test:rowSignedBytesWithoutAuthorship2 .
+test:shapeSignedBytesWithoutAuthorship a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "signed" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowSignedBytesWithoutAuthorship0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/postOld> ] .
+test:rowSignedBytesWithoutAuthorship1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/repoOldState> ] .
+test:rowSignedBytesWithoutAuthorship2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/repoNewState> ] .
 
 # A deleted post is suppressed from the current answer and never removed: the
 # current answer returns only the live post, and the deleted post stays on record.
