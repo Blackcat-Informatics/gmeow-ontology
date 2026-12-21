@@ -530,3 +530,105 @@ tests:rowLabelConflict a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "record" ; gmeow:cellValueIri lab:contestedPost ] ,
         [ a gmeow:ExpectedCell ; gmeow:cellVar "valueA" ; gmeow:cellValueLiteral "misleading" ] ,
         [ a gmeow:ExpectedCell ; gmeow:cellVar "valueB" ; gmeow:cellValueLiteral "satire" ] .
+
+# --- Strong reference to a target deleted at an instant: the answer before and after
+#     the deletion is read as separate questions over the same quote.
+
+unres:cqStrongRefResolvedBeforeDeletion a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?quote WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/history> {
+    ?quote ex:strongRef ?ref .
+    ?ref ex:atUri ?uri .
+    ?target ex:atUri ?uri ; ex:deletedAt ?deleted .
+    FILTER (?deleted > "2026-06-01T00:00:00Z"^^xsd:dateTime)
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-unresolved.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-unresolved> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "At an instant before the target was deleted, a strong reference to it resolves, and the quote answers as resolved."@x-gmeow-english ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape unres:cqDeletionQuoteShape ;
+    gmeow:cqExpectRow unres:rowLateQuoteResolved .
+
+unres:cqStrongRefUnresolvedAfterDeletion a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?quote WHERE {
+  GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/history> {
+    ?quote ex:strongRef ?ref .
+    ?ref ex:atUri ?uri .
+    FILTER NOT EXISTS {
+      ?target ex:atUri ?uri ; ex:deletedAt ?deleted .
+      FILTER (?deleted > "2026-12-01T00:00:00Z"^^xsd:dateTime)
+    }
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-unresolved.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-unresolved> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "At an instant after the target was deleted, the same strong reference is unresolved, and the quote is reported rather than dropped."@x-gmeow-english ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape unres:cqDeletionQuoteShape ;
+    gmeow:cqExpectRow unres:rowLateQuoteUnresolved .
+
+unres:cqDeletionQuoteShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+        [ logic:columnVariable "quote" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+unres:rowLateQuoteResolved a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "quote" ; gmeow:cellValueIri unres:lateQuote ] .
+
+unres:rowLateQuoteUnresolved a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "quote" ; gmeow:cellValueIri unres:lateQuote ] .
+
+# --- Non-acknowledgement at two instants: the reader's view of the withdrawn post
+#     before and after its withdrawal, while the decision stays on the policy side.
+
+prt:cqReaderViewBeforeWithdrawal a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?post WHERE {
+  GRAPH ex:readerHistory {
+    ?post a gmeow:FeedPosting ; ex:withdrawnAt ?withdrawn .
+    FILTER (?withdrawn > "2026-09-01T00:00:00Z"^^xsd:dateTime)
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-protected.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-protected> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "Before its withdrawal instant the reader sees the post, and the reader's view carries no non-acknowledgement for it."@x-gmeow-english ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape prt:cqReaderHistoryShape ;
+    gmeow:cqExpectRow prt:rowEarlierPostVisible .
+
+prt:cqReaderViewAfterWithdrawal a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?post WHERE {
+  GRAPH ex:readerHistory {
+    ?post a gmeow:FeedPosting ; ex:withdrawnAt ?withdrawn .
+    FILTER (?withdrawn > "2026-12-01T00:00:00Z"^^xsd:dateTime)
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-protected.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-protected> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "After its withdrawal instant the post is absent from the reader's view, and the withdrawal leaves no reader-visible trace."@x-gmeow-english ;
+    gmeow:cqExpectRowCount 0 ;
+    gmeow:cqResultShape prt:cqReaderHistoryShape .
+
+prt:cqReaderHistoryShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+        [ logic:columnVariable "post" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+prt:rowEarlierPostVisible a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "post" ; gmeow:cellValueIri prt:earlierPost ] .
