@@ -177,3 +177,71 @@ ex:realizationDefectiveRow a gmeow:ExpectedRow ;
       [ a gmeow:ExpectedCell ; gmeow:cellVar "expectation" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/quality/realization/runtimeExpectation> ],
       [ a gmeow:ExpectedCell ; gmeow:cellVar "vantage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/quality/realization/auditor> ],
       [ a gmeow:ExpectedCell ; gmeow:cellVar "observed" ; gmeow:cellValueLiteral 240 ] .
+
+ex:cqExpectedDurationSuppliesNoObservedRuntime a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/claim-and-undetermined.ttl" ;
+    gmeow:cqQuery """PREFIX g: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?expectation WHERE {
+  ?expectation a g:RealizationExpectation ; g:expectedResult ?quantity .
+  FILTER EXISTS { ?assessment g:observationResult ?quantity }
+}""" ;
+    gmeow:cqRationale "The expected duration of an expectation is never an observed runtime: no assessment reports the expected quantity as its result." ;
+    gmeow:cqResultShape ex:expectedNotObservedShape ;
+    gmeow:cqExpectRowCount 0 .
+
+ex:expectedNotObservedShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "expectation" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsCount ;
+    logic:shapeRowCount 0 .
+
+ex:cqSupplierClaimAndMeasurementRemainSeparate a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/claim-and-undetermined.ttl" ;
+    gmeow:cqQuery """PREFIX g: <https://blackcatinformatics.ca/gmeow/>
+PREFIX m: <https://blackcatinformatics.ca/math/>
+SELECT ?vantage ?observed WHERE {
+  ?assessment g:assessedEntity ?realization ; g:vantage ?vantage ; g:observationResult ?result .
+  ?result m:quantityValue ?observed .
+  FILTER (?vantage = <https://blackcatinformatics.ca/gmeow/examples/quality/realization/supplier> || ?vantage = <https://blackcatinformatics.ca/gmeow/examples/quality/realization/auditor>)
+}""" ;
+    gmeow:cqRationale "A supplier claim and a measurement of one realization can disagree, and each stays attributable to its own vantage." ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape ex:disputedShape ;
+    gmeow:cqExpectRow ex:disputedSupplierRow , ex:disputedAuditorRow .
+
+ex:disputedShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+      [ logic:columnVariable "vantage" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ],
+      [ logic:columnVariable "observed" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+ex:disputedSupplierRow a gmeow:ExpectedRow ;
+    gmeow:rowCell
+      [ a gmeow:ExpectedCell ; gmeow:cellVar "vantage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/quality/realization/supplier> ],
+      [ a gmeow:ExpectedCell ; gmeow:cellVar "observed" ; gmeow:cellValueLiteral 120 ] .
+ex:disputedAuditorRow a gmeow:ExpectedRow ;
+    gmeow:rowCell
+      [ a gmeow:ExpectedCell ; gmeow:cellVar "vantage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/quality/realization/auditor> ],
+      [ a gmeow:ExpectedCell ; gmeow:cellVar "observed" ; gmeow:cellValueLiteral 240 ] .
+
+ex:cqRemovedMeasurementLeavesConformanceUndetermined a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/claim-and-undetermined.ttl" ;
+    gmeow:cqQuery """PREFIX g: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?realization ?expectation WHERE {
+  ?realization g:realizes ?model .
+  ?expectation a g:RealizationExpectation ; g:expectationOf ?model .
+  FILTER NOT EXISTS { ?assessment g:assessedEntity ?realization ; g:assessedExpectation ?expectation ; g:observationResult ?result }
+}""" ;
+    gmeow:cqRationale "Without a measurement that reads the expectation, conformance of a realization is undetermined: the query finds the expectation with no assessment against it." ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape ex:undeterminedShape ;
+    gmeow:cqExpectRow ex:undeterminedRow .
+
+ex:undeterminedShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+      [ logic:columnVariable "realization" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ],
+      [ logic:columnVariable "expectation" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+ex:undeterminedRow a gmeow:ExpectedRow ;
+    gmeow:rowCell
+      [ a gmeow:ExpectedCell ; gmeow:cellVar "realization" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/quality/realization/unmeasuredRealization> ],
+      [ a gmeow:ExpectedCell ; gmeow:cellVar "expectation" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/quality/realization/runtimeExpectation> ] .
