@@ -5,11 +5,30 @@
 
 use std::sync::OnceLock;
 
+use clap::Parser as _;
 use gmeow_action_cache::ProducerIdentity;
 use gmeow_action_cache::executable::ExecutableReceipt;
 use gmeow_errors::Diag;
 
-use crate::{Commands, LogicCommands, TestFixtureMode, TestFixtureScope};
+use crate::{Cli, Commands, LogicCommands, TestFixtureMode, TestFixtureScope};
+
+/// Print `producer` when the command line in `argv` needs the authenticated producer, and
+/// `exempt` otherwise. `argv` is the `gmeow-dev` command line without its program name.
+///
+/// A line that clap cannot parse is `exempt`: parsing performs no production, and the
+/// development binary reports the usage error itself. The route script asks this before
+/// it chooses which build runs the command, so the classification is the one
+/// [`requires_admission`] makes and no second list exists.
+pub(crate) fn report_boundary(argv: &[String]) -> i32 {
+    let parsed =
+        Cli::try_parse_from(std::iter::once("gmeow-dev".to_string()).chain(argv.iter().cloned()));
+    let kind = match parsed {
+        Ok(cli) if requires_admission(&cli.command) => "producer",
+        _ => "exempt",
+    };
+    println!("{kind}");
+    0
+}
 
 static ADMITTED_IDENTITY: OnceLock<ProducerIdentity> = OnceLock::new();
 
@@ -123,6 +142,7 @@ pub(crate) fn requires_admission(command: &Commands) -> bool {
             command: LogicCommands::Query { .. } | LogicCommands::PreparedCanon { .. },
         })
         | Commands::SliceCompetency(_)
+        | Commands::ProducerBoundary(_)
         | Commands::I18n(_) => false,
     }
 }

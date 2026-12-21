@@ -148,6 +148,21 @@ catalog and authored inputs, and the selected model, language sites and book
 read-only. `make nextest-docs-fixtures` binds the same selector and runs the
 documentation goldens. The full test gate uses its combined selector.
 
+### Producing and non-producing developer commands
+
+Only a command that produces needs the authenticated producer build. The developer CLI
+classifies each command in one place (`requires_admission` in
+`crates/gmeow-dev-cli/src/dev_producer.rs`), and `gmeow-dev producer-boundary -- <command>`
+prints `producer` or `exempt` for it. `scripts/gmeow-dev-route`, the default `GMEOW_DEV` of
+the Makefile, asks that question and runs a producing command through
+`cargo xtask producer run --`. It runs every other command, such as `make crate-check` and
+`make i18n-lint`, from an ordinary development build, so a static check never waits for the
+optimized producer. No second list of commands exists.
+
+A producing command run through a development binary still refuses at admission. An
+argument list the CLI cannot parse is exempt, because parsing produces nothing and the
+development binary reports the usage error.
+
 ### Hosted CI jobs
 
 The hosted workflow is `.github/workflows/ci.yml`. Its `quality` job is the verdict:
