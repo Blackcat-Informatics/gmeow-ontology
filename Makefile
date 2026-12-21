@@ -10,7 +10,9 @@ TARGET ?= foaf
 
 # Override: make commit MESSAGE="feat: add foaf alignment"
 MESSAGE ?= chore: synchronize checked-in artifacts
-GMEOW_DEV ?= cargo xtask producer run --
+# The route runs a producing command through the authenticated producer build and every other
+# command from an ordinary development build; the CLI classification decides which.
+GMEOW_DEV ?= scripts/gmeow-dev-route
 
 # Fail before the producer build when a generated input a gate reads is absent. The gate
 # DAG (`make check`) materializes generated/ first and calls each target while it holds

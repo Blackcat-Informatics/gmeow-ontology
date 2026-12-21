@@ -398,7 +398,7 @@ job_block() {
 
 # These five required job groups invoke Make targets backed by GMEOW_DEV. Without
 # an explicit artifact-backed override they each fall through to Make's source
-# `cargo xtask producer run --` default. Count the authored fallback groups exactly;
+# `scripts/gmeow-dev-route` default. Count the authored fallback groups exactly;
 # the counter is causal work, independent of runner timing or cache warmth.
 producer_fallback_groups=$tmp_dir/producer-fallback-groups.txt
 : > "$producer_fallback_groups"

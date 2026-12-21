@@ -160,6 +160,14 @@ pub struct Cli {
 
 // Field-bearing commands delegate their argument builders through Args.
 
+/// Arguments for [`Commands::ProducerBoundary`].
+#[derive(Debug, clap::Args)]
+pub struct ProducerBoundaryArgs {
+    /// The `gmeow-dev` command line to classify, without the program name.
+    #[arg(required = true, trailing_var_arg = true, allow_hyphen_values = true)]
+    pub argv: Vec<String>,
+}
+
 /// Arguments for [`Commands::TestFixtures`].
 #[derive(Debug, clap::Args)]
 #[group(id = "TestFixtures")]
@@ -1004,6 +1012,10 @@ pub enum Commands {
     /// Verify that production and fuzzing resolve the same PurRDF package identities.
     #[command(name = "fuzz-substrate-check")]
     FuzzSubstrateCheck,
+    /// Print `producer` or `exempt`: whether the command line after it needs the
+    /// authenticated producer. `scripts/gmeow-dev-route` asks before choosing a build.
+    #[command(name = "producer-boundary", hide = true)]
+    ProducerBoundary(ProducerBoundaryArgs),
     /// Run every competency question of one slice's `tests/competency.ttl`, read-only.
     #[command(name = "slice-competency")]
     SliceCompetency(SliceCompetencyArgs),
@@ -1530,6 +1542,9 @@ pub fn run() -> i32 {
         }
         Commands::DocLint => dev_gates::doc_lint(),
         Commands::CrateCheck => dev_gates::crate_check(),
+        Commands::ProducerBoundary(ProducerBoundaryArgs { argv }) => {
+            dev_producer::report_boundary(&argv)
+        }
         Commands::FuzzSubstrateCheck => dev_gates::fuzz_substrate_check(),
         Commands::RefreshTargetAxioms(RefreshTargetAxiomsArgs { target }) => {
             dev_project::refresh_target_axioms(&target)
