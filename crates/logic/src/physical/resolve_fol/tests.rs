@@ -490,7 +490,6 @@ fn order_sorted_query_resolves_subsort_and_rejects_incomparable() {
             meta_sorts,
         };
         let outcome = decided(resolve_fol(&mut dag, &program, &ctx, &Budget::default()));
-        if !outcome.answers.is_empty() {}
         outcome.answers.len()
     }
 

@@ -287,6 +287,12 @@ impl FrameShapesStage {
     }
 }
 
+impl Default for FrameShapesStage {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Stage for FrameShapesStage {
     fn id(&self) -> &str {
         "stage-export-frame-shapes"

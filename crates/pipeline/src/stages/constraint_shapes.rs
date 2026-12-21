@@ -427,6 +427,12 @@ impl ConstraintShapesStage {
     }
 }
 
+impl Default for ConstraintShapesStage {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Stage for ConstraintShapesStage {
     fn id(&self) -> &str {
         "stage-export-constraint-shapes"
