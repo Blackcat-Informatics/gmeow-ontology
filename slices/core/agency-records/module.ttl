@@ -1350,6 +1350,30 @@ gmeow:verifierForegroundYield
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:descriptor gmeow:conditionVerifierKind gmeow:verifierForegroundYield ."@x-gmeow-english .
 
+gmeow:verifierLegacyDirectAttempt
+    a gmeow:VerifierKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "legacy direct attempt verifier"@x-gmeow-english ;
+    skos:definition "Verification of a condition recorded as a direct attempt from before typed evidence existed. The record names an attempt, but it establishes neither a cited attempt-finish event nor that the condition held."@x-gmeow-english ;
+    gmeow:useWhen "Use only to carry a legacy record that predates typed evidence, when the source explicitly records this method."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid selecting this method for a new configuration, and avoid inferring execution or success from the attempt it names."@x-gmeow-english ;
+    gmeow:howToUse "Retain the source attempt, its identities and attribution exactly as recorded; do not convert the record into typed evidence."@x-gmeow-english ;
+    skos:scopeNote "A legacy direct attempt is a record of an attempt. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
+    skos:example "ex:descriptor gmeow:conditionVerifierKind gmeow:verifierLegacyDirectAttempt ."@x-gmeow-english .
+
+gmeow:verifierLegacyUnbound
+    a gmeow:VerifierKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "legacy unbound verifier"@x-gmeow-english ;
+    skos:definition "Verification of a condition recorded without a binding to a cited artifact, observation or event, from before typed evidence existed. It records the unbound condition as found and never establishes that the condition held."@x-gmeow-english ;
+    gmeow:useWhen "Use only to carry a legacy record that predates typed evidence, when the source explicitly records this method."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid selecting this method for a new configuration, and avoid inferring that the unbound condition was met."@x-gmeow-english ;
+    gmeow:howToUse "Retain the source condition and its attribution exactly as recorded; do not bind it to evidence it does not cite."@x-gmeow-english ;
+    skos:scopeNote "A legacy unbound condition has no cited evidence. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
+    skos:example "ex:descriptor gmeow:conditionVerifierKind gmeow:verifierLegacyUnbound ."@x-gmeow-english .
+
 gmeow:conditionKey
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/agency-records> ;
