@@ -2178,3 +2178,75 @@ msgstr "某个绑定既未声明逻辑源，也未声明固定标识。固定标
 msgctxt "https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/ecHostedAmbiguousEntryPoint|https://blackcatinformatics.ca/gmeow/conformanceRationale"
 msgid "A binding names two different entry pages, so the page at which the application opens is ambiguous."
 msgstr "某个绑定指定了两个不同的入口页面，因此应用打开时所在的页面不明确。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedGrantRevocation|rdfs:label"
+msgid "hosted grant revocation"
+msgstr "托管授权撤销"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedGrantRevocation|skos:definition"
+msgid "A record that revokes a rights permission held for a hosted application binding. It is a separate record: it never edits the grant, the binding or any rebinding, and a rebinding leaves it on record."
+msgstr "撤销为托管应用绑定持有的权限法律记录。它是独立记录：从不修改授权、绑定或任何重新绑定，重新绑定后它仍保留在记录中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedGrantRevocation|skos:example"
+msgid "ex:revocation a gmeow:HostedGrantRevocation ; gmeow:revokesPermission ex:grant ."
+msgstr "ex:revocation a gmeow:HostedGrantRevocation ; gmeow:revokesPermission ex:grant ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedGrantRevocation|gmeow:useWhen"
+msgid "Use to withdraw a permission that was granted for a hosted application binding while keeping the grant and the binding unchanged."
+msgstr "用于撤回为托管应用绑定授予的权限，同时保持授权与绑定不变。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedGrantRevocation|gmeow:avoidWhen"
+msgid "Avoid it to supersede a binding (use gmeow:supersedesBinding) or to state a request (use gmeow:CapabilityRequest); a revocation withdraws only an authority decision."
+msgstr "替代绑定时不要用（改用 gmeow:supersedesBinding）；陈述请求时也不要用（改用 gmeow:CapabilityRequest）。撤销只撤回权威决定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/HostedGrantRevocation|gmeow:howToUse"
+msgid "Mint one revocation per withdrawn grant and link it with gmeow:revokesPermission. Keep the revocation out of the manifest; it belongs to the authority record."
+msgstr "每撤回一项授权创建一个撤销，并用 gmeow:revokesPermission 连接。撤销不放入清单，它属于权威记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/revokesPermission|rdfs:label"
+msgid "revokes permission"
+msgstr "撤销权限"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/revokesPermission|skos:definition"
+msgid "Relates a hosted grant revocation to the rights permission it withdraws."
+msgstr "把托管授权撤销连到它所撤回的权限。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/revokesPermission|skos:example"
+msgid "ex:revocation gmeow:revokesPermission ex:grant ."
+msgstr "ex:revocation gmeow:revokesPermission ex:grant ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/revokesPermission|gmeow:useWhen"
+msgid "Use on a gmeow:HostedGrantRevocation to name the permission it withdraws."
+msgstr "用于在 gmeow:HostedGrantRevocation 上指明它撤回的权限。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/revokesPermission|gmeow:avoidWhen"
+msgid "Avoid it to grant a permission or to state a request; a permission is an authority decision recorded elsewhere."
+msgstr "授予权限或陈述请求时不要用；权限是在别处记录的权威决定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/revokesPermission|gmeow:howToUse"
+msgid "Name one gmeow:Permission per revocation; a revocation of several permissions is several revocations."
+msgstr "每次撤销指定一个 gmeow:Permission；撤销多项权限即为多次撤销。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/grantedToBinding|rdfs:label"
+msgid "granted to binding"
+msgstr "授予绑定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/grantedToBinding|skos:definition"
+msgid "Relates a rights permission to the hosted application binding whose client it authorizes. The permission's assignee is the operator who decided it, which a hosted client cannot be because a client is a service rather than an agent."
+msgstr "把权限法律关系连到它授权其客户端的托管应用绑定。权限的受让方是作出该决定的运营者，托管客户端不能充当，因为客户端是服务而非代理。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/grantedToBinding|skos:example"
+msgid "ex:grant gmeow:grantedToBinding ex:editorBinding ."
+msgstr "ex:grant gmeow:grantedToBinding ex:editorBinding ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/grantedToBinding|gmeow:useWhen"
+msgid "Use on a rights permission to state which hosted application binding it authorizes."
+msgstr "用于权限，指明它授权的托管应用绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/grantedToBinding|gmeow:avoidWhen"
+msgid "Avoid it on a capability request, which states an ask, and avoid it to state the binding's tree or entry point."
+msgstr "不要用于能力请求，它陈述的是请求；也不要用它陈述绑定的树或入口点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/grantedToBinding|gmeow:howToUse"
+msgid "Assert from the gmeow:Permission to the gmeow:HostedApplicationBinding. A rebinding does not move the grant: the grant keeps naming the binding it was decided for."
+msgstr "从 gmeow:Permission 指向 gmeow:HostedApplicationBinding。重新绑定不会移动授权：授权仍指向为其作出决定的绑定。"
