@@ -166,6 +166,14 @@ fn route_sends_static_checks_to_the_development_build_and_producers_to_their_bui
     assert_eq!(boundary_kind(&argv(&["crate-check"])), "exempt");
     assert_eq!(boundary_kind(&argv(&["validate"])), "producer");
     assert_eq!(boundary_kind(&argv(&["no-such-command"])), "exempt");
+    let refusal = admit()
+        .err()
+        .expect("a test build must not admit as a producer")
+        .to_string();
+    assert!(
+        refusal.contains("test/debug build"),
+        "admission must name the test build it refused, got: {refusal}"
+    );
 }
 
 /// Reject a test binary whose build carries no admitted producer identity.
