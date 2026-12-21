@@ -468,3 +468,65 @@ tests:cqReaderTraceShape a logic:ResultShape ;
         [ logic:columnVariable "s" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
         [ logic:columnVariable "p" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
         [ logic:columnVariable "o" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+# --- Moderation labels over examples/at-labels.trig: expiry, retraction and
+#     conflicting sources, each answered at an earlier and a later instant or
+#     with every source kept.
+
+@prefix lab:   <https://blackcatinformatics.ca/gmeow/examples/accounts/at-labels/> .
+
+tests:cqLabelExpiry a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "queries/competency/at-label-expiry.rq" ;
+    gmeow:cqDataFile "examples/at-labels.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-labels> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A label lapses when its expiry passes. The label is in force before the expiry and lapsed after it, and both answers are read from the one record."@x-gmeow-english ;
+    gmeow:cqResultShape tests:cqLabelStatusShape ;
+    gmeow:cqExpectRow tests:rowLabelExpiry .
+
+tests:cqLabelRetraction a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "queries/competency/at-label-retraction.rq" ;
+    gmeow:cqDataFile "examples/at-labels.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-labels> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "A retraction is a later claim by the labeler. The label is in force before the retraction was asserted and retracted after it, and the label itself stays on the record."@x-gmeow-english ;
+    gmeow:cqResultShape tests:cqLabelStatusShape ;
+    gmeow:cqExpectRow tests:rowLabelRetraction .
+
+tests:cqLabelStatusShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "label" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "before" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "after" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+tests:rowLabelExpiry a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "label" ; gmeow:cellValueIri lab:expiringLabel ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "before" ; gmeow:cellValueLiteral "in-force" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "after" ; gmeow:cellValueLiteral "lapsed" ] .
+
+tests:rowLabelRetraction a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "label" ; gmeow:cellValueIri lab:retractedLabel ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "before" ; gmeow:cellValueLiteral "in-force" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "after" ; gmeow:cellValueLiteral "retracted" ] .
+
+tests:cqLabelConflict a gmeow:CompetencyQuestion ;
+    gmeow:cqQueryFile "queries/competency/at-label-conflict.rq" ;
+    gmeow:cqDataFile "examples/at-labels.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-labels> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "Two labelers may label one record with different values. Both labels are in force and both are answered, so neither labeler's value replaces the other."@x-gmeow-english ;
+    gmeow:cqResultShape tests:cqLabelConflictShape ;
+    gmeow:cqExpectRow tests:rowLabelConflict .
+
+tests:cqLabelConflictShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "record" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "valueA" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "valueB" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+tests:rowLabelConflict a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "record" ; gmeow:cellValueIri lab:contestedPost ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "valueA" ; gmeow:cellValueLiteral "misleading" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "valueB" ; gmeow:cellValueLiteral "satire" ] .

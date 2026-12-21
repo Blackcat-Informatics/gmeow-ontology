@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Synthetic moderation labels on AT Protocol records: one that expires, one that
+# its labeler retracts, and one record that two labelers label differently. Every
+# record and label is invented. A retraction is its own claim and the label is
+# never deleted, so each case answers for an earlier and a later instant.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix lab:   <https://blackcatinformatics.ca/gmeow/examples/accounts/at-labels/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+lab:expiringPost a gmeow:FeedPosting ; lab:recordPath "app.example.feed.post/3kexp1" .
+lab:retractedPost a gmeow:FeedPosting ; lab:recordPath "app.example.feed.post/3kret1" .
+lab:contestedPost a gmeow:FeedPosting ; lab:recordPath "app.example.feed.post/3kcon1" .
+
+# Expiry: in force until the stated instant, then lapsed.
+lab:expiringLabel a lab:ModerationLabel ;
+    lab:labeler lab:labelerA ;
+    lab:labelsRecord lab:expiringPost ;
+    lab:labelValue "adult" ;
+    lab:expires "2026-06-01T00:00:00Z"^^xsd:dateTime .
+
+# Retraction: the label stays on the record; the retraction is a later claim.
+lab:retractedLabel a lab:ModerationLabel ;
+    lab:labeler lab:labelerB ;
+    lab:labelsRecord lab:retractedPost ;
+    lab:labelValue "spam" ;
+    lab:expires "2027-06-01T00:00:00Z"^^xsd:dateTime .
+
+lab:spamRetraction a lab:LabelRetraction ;
+    lab:labeler lab:labelerB ;
+    lab:retracts lab:retractedLabel ;
+    lab:asserted "2026-11-20T00:00:00Z"^^xsd:dateTime .
+
+# Conflicting sources: two labelers, two values, neither one preferred.
+lab:contestedByA a lab:ModerationLabel ;
+    lab:labeler lab:labelerA ;
+    lab:labelsRecord lab:contestedPost ;
+    lab:labelValue "satire" ;
+    lab:expires "2027-06-01T00:00:00Z"^^xsd:dateTime .
+
+lab:contestedByB a lab:ModerationLabel ;
+    lab:labeler lab:labelerB ;
+    lab:labelsRecord lab:contestedPost ;
+    lab:labelValue "misleading" ;
+    lab:expires "2027-06-01T00:00:00Z"^^xsd:dateTime .

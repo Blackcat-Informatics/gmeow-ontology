@@ -1,0 +1,9 @@
+PREFIX lab: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-labels/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?label ?before ?after WHERE {
+  ?label a lab:ModerationLabel ;
+         lab:labelsRecord lab:expiringPost ;
+         lab:expires ?expires .
+  BIND (IF(?expires > "2026-05-01T00:00:00Z"^^xsd:dateTime, "in-force", "lapsed") AS ?before)
+  BIND (IF(?expires > "2026-12-01T00:00:00Z"^^xsd:dateTime, "in-force", "lapsed") AS ?after)
+}

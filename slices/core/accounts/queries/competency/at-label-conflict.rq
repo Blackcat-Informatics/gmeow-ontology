@@ -1,0 +1,8 @@
+PREFIX lab: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-labels/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?record ?valueA ?valueB WHERE {
+  ?a a lab:ModerationLabel ; lab:labelsRecord ?record ; lab:labeler ?la ; lab:labelValue ?valueA ; lab:expires ?ea .
+  ?b a lab:ModerationLabel ; lab:labelsRecord ?record ; lab:labeler ?lb ; lab:labelValue ?valueB ; lab:expires ?eb .
+  FILTER (?la != ?lb && ?valueA < ?valueB)
+  FILTER (?ea > "2026-12-01T00:00:00Z"^^xsd:dateTime && ?eb > "2026-12-01T00:00:00Z"^^xsd:dateTime)
+}

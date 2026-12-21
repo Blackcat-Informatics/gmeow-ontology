@@ -1,0 +1,12 @@
+PREFIX lab: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-labels/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?label ?before ?after WHERE {
+  ?label a lab:ModerationLabel ;
+         lab:labelsRecord lab:retractedPost .
+  BIND (IF(EXISTS {
+      ?r a lab:LabelRetraction ; lab:retracts ?label ; lab:asserted ?a .
+      FILTER (?a <= "2026-11-01T00:00:00Z"^^xsd:dateTime) }, "retracted", "in-force") AS ?before)
+  BIND (IF(EXISTS {
+      ?r a lab:LabelRetraction ; lab:retracts ?label ; lab:asserted ?a .
+      FILTER (?a <= "2026-12-01T00:00:00Z"^^xsd:dateTime) }, "retracted", "in-force") AS ?after)
+}
