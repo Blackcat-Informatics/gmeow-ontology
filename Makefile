@@ -225,7 +225,7 @@ HEAVY_TASKS := wasm-parity console-smoke acceptance bench-soak conformance-heavy
 # environment sentinels: source timestamps decide when rebuilds are needed.
 RUST_READY_STAMP := $(CARGO_TARGET_DIR)/.gmeow-rust-ready.stamp
 RUST_INPUTS := Makefile Cargo.toml Cargo.lock .cargo/config.toml .config/nextest.toml rust-toolchain.toml $(shell find crates -type f \( -name Cargo.toml -o -name '*.rs' -o -name build.rs \) 2>/dev/null)
-TEST_FIXTURE_TOOL := $(abspath dist/bin/gmeow-dev)
+TEST_FIXTURE_TOOL ?= $(abspath scripts/gmeow-dev-route)
 
 binaryen-pinned: ## Fetch the pinned binaryen release into BINARYEN_DIR, verify its SHA-256 and confirm the version.
 	@test -x "$(BINARYEN_BIN)/wasm-opt" || { \
