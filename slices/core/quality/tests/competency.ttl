@@ -245,3 +245,24 @@ ex:undeterminedRow a gmeow:ExpectedRow ;
     gmeow:rowCell
       [ a gmeow:ExpectedCell ; gmeow:cellVar "realization" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/quality/realization/unmeasuredRealization> ],
       [ a gmeow:ExpectedCell ; gmeow:cellVar "expectation" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/quality/realization/runtimeExpectation> ] .
+
+ex:cqStatisticalMeanIsNotAPerUnitRequirement a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/realization-mean.ttl" ;
+    gmeow:cqQuery """PREFIX g: <https://blackcatinformatics.ca/gmeow/>
+PREFIX m: <https://blackcatinformatics.ca/math/>
+SELECT ?expectation WHERE {
+  ?expectation a g:RealizationExpectation ; g:expectedResult ?result .
+  ?result a m:Quantity .
+}""" ;
+    gmeow:cqRationale "Only the per-unit expectation states a quantity that each realization must meet. A statistical mean is an estimate over a batch and never becomes a per-unit requirement." ;
+    gmeow:cqExactRows true ;
+    gmeow:cqResultShape ex:perUnitShape ;
+    gmeow:cqExpectRow ex:perUnitRow .
+
+ex:perUnitShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+      [ logic:columnVariable "expectation" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+ex:perUnitRow a gmeow:ExpectedRow ;
+    gmeow:rowCell
+      [ a gmeow:ExpectedCell ; gmeow:cellVar "expectation" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/quality/realization/unitExpectation> ] .
