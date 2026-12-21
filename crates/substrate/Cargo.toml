@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[package]
+name = "gmeow-substrate"
+description = "Lock-identity check for the PurRDF substrate: the production and fuzz workspaces must resolve the same PurRDF packages. A leaf crate, so the fuzz gate builds without the full CLI."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["purrdf", "lockfile", "fuzz"]
+autobins = false
+
+[lib]
+crate-type = ["rlib"]
+path = "src/lib.rs"
+
+[[bin]]
+name = "gmeow-substrate-check"
+path = "src/main.rs"
+
+[dependencies]
+semver.workspace = true
+purrdf-lex.workspace = true
+gmeow-errors = { path = "../errors" }
+gmeow-toml-value = { path = "../toml-value" }
+
+[dev-dependencies]
+tempfile.workspace = true
+sha2.workspace = true

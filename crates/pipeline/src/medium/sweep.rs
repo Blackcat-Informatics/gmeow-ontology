@@ -72,7 +72,7 @@ use std::num::NonZeroUsize;
 use std::path::Path;
 use std::time::Instant;
 
-use gmeow_validate::substrate::{PurrdfPackageIdentity, resolve_purrdf};
+use gmeow_substrate::{PurrdfPackageIdentity, resolve_purrdf};
 use purrdf_lex::json::{
     self,
     record::{FromJson, Record, ToJson},

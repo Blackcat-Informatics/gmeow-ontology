@@ -334,8 +334,6 @@ fn exact_official_git_revision_is_authenticated_in_both_workspaces() {
         "BINARYEN_VER := version_130\n",
     )
     .unwrap();
-    let stamp = crate::repo_static::workspace_substrate_key(temp.path()).unwrap();
-    assert!(stamp.contains(&format!("purrdf.git-rev {REVISION};")));
     let resolution = resolve_purrdf(
         &temp.path().join("Cargo.toml"),
         &temp.path().join("Cargo.lock"),
@@ -359,11 +357,6 @@ fn exact_official_git_revision_is_authenticated_in_both_workspaces() {
     .unwrap();
     assert_eq!(resolution.version, other.version);
     assert_ne!(resolution.packages, other.packages);
-    assert_ne!(
-        stamp,
-        crate::repo_static::workspace_substrate_key(temp.path()).unwrap(),
-        "a same-version Git change invalidates shipped engine attestations"
-    );
     for file in ["Cargo.toml", "Cargo.lock"] {
         let path = temp.path().join(file);
         let text = std::fs::read_to_string(&path).unwrap();
