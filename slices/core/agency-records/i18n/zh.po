@@ -2301,6 +2301,62 @@ msgctxt "https://blackcatinformatics.ca/gmeow/verifierForegroundYield|http://www
 msgid "ex:descriptor gmeow:conditionVerifierKind gmeow:verifierForegroundYield ."
 msgstr "ex:descriptor gmeow:conditionVerifierKind gmeow:verifierForegroundYield ."
 
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyDirectAttempt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "legacy direct attempt verifier"
+msgstr "旧式直接尝试验证"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyDirectAttempt|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Verification of a condition recorded as a direct attempt from before typed evidence existed. The record names an attempt, but it establishes neither a cited attempt-finish event nor that the condition held."
+msgstr "对在类型化证据出现之前以直接尝试形式记录的条件进行验证。该记录指明一次尝试，但既不能证明存在被引用的尝试结束事件，也不能证明条件已满足。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyDirectAttempt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use only to carry a legacy record that predates typed evidence, when the source explicitly records this method."
+msgstr "仅当来源明确记录此方法时，用于承载早于类型化证据的旧式记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyDirectAttempt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting this method for a new configuration, and avoid inferring execution or success from the attempt it names."
+msgstr "避免为新配置选择此方法，也避免根据其所指的尝试推断执行或成功。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyDirectAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the source attempt, its identities and attribution exactly as recorded; do not convert the record into typed evidence."
+msgstr "原样保留来源尝试、其标识和归属；不要将该记录转换为类型化证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyDirectAttempt|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A legacy direct attempt is a record of an attempt. Competing attributed records may coexist without a preferred claim."
+msgstr "旧式直接尝试是对一次尝试的记录。相互竞争且注明归属的记录可并存，不设优先主张。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyDirectAttempt|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:descriptor gmeow:conditionVerifierKind gmeow:verifierLegacyDirectAttempt ."
+msgstr "ex:descriptor gmeow:conditionVerifierKind gmeow:verifierLegacyDirectAttempt ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyUnbound|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "legacy unbound verifier"
+msgstr "旧式未绑定验证"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyUnbound|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Verification of a condition recorded without a binding to a cited artifact, observation or event, from before typed evidence existed. It records the unbound condition as found and never establishes that the condition held."
+msgstr "对在类型化证据出现之前、未绑定到任何被引用的制品、观测或事件的条件进行验证。它按所见记录未绑定的条件，且从不证明该条件已满足。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyUnbound|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use only to carry a legacy record that predates typed evidence, when the source explicitly records this method."
+msgstr "仅当来源明确记录此方法时，用于承载早于类型化证据的旧式记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyUnbound|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting this method for a new configuration, and avoid inferring that the unbound condition was met."
+msgstr "避免为新配置选择此方法，也避免推断未绑定的条件已满足。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyUnbound|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the source condition and its attribution exactly as recorded; do not bind it to evidence it does not cite."
+msgstr "原样保留来源条件及其归属；不要将其绑定到它并未引用的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyUnbound|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A legacy unbound condition has no cited evidence. Competing attributed records may coexist without a preferred claim."
+msgstr "旧式未绑定条件没有被引用的证据。相互竞争且注明归属的记录可并存，不设优先主张。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyUnbound|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:descriptor gmeow:conditionVerifierKind gmeow:verifierLegacyUnbound ."
+msgstr "ex:descriptor gmeow:conditionVerifierKind gmeow:verifierLegacyUnbound ."
+
 msgctxt "https://blackcatinformatics.ca/gmeow/conditionKey|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "condition key"
 msgstr "条件键"

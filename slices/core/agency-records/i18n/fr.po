@@ -2301,6 +2301,62 @@ msgctxt "https://blackcatinformatics.ca/gmeow/verifierForegroundYield|http://www
 msgid "ex:descriptor gmeow:conditionVerifierKind gmeow:verifierForegroundYield ."
 msgstr "ex:descriptor gmeow:conditionVerifierKind gmeow:verifierForegroundYield ."
 
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyDirectAttempt|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "legacy direct attempt verifier"
+msgstr "vérification par tentative directe héritée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyDirectAttempt|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Verification of a condition recorded as a direct attempt from before typed evidence existed. The record names an attempt, but it establishes neither a cited attempt-finish event nor that the condition held."
+msgstr "Vérification d’une condition enregistrée comme tentative directe antérieure à l’existence de preuves typées. L’enregistrement nomme une tentative, mais n’établit ni un événement cité de fin de tentative, ni que la condition était remplie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyDirectAttempt|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use only to carry a legacy record that predates typed evidence, when the source explicitly records this method."
+msgstr "Utiliser uniquement pour porter un enregistrement hérité antérieur aux preuves typées, lorsque la source enregistre explicitement cette méthode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyDirectAttempt|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting this method for a new configuration, and avoid inferring execution or success from the attempt it names."
+msgstr "Éviter de choisir cette méthode pour une nouvelle configuration, et éviter de déduire exécution ou réussite de la tentative nommée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyDirectAttempt|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the source attempt, its identities and attribution exactly as recorded; do not convert the record into typed evidence."
+msgstr "Conserver la tentative source, ses identités et son attribution exactement tels qu’enregistrés ; ne pas convertir l’enregistrement en preuve typée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyDirectAttempt|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A legacy direct attempt is a record of an attempt. Competing attributed records may coexist without a preferred claim."
+msgstr "Une tentative directe héritée est un enregistrement de tentative. Des enregistrements attribués concurrents peuvent coexister sans déclaration privilégiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyDirectAttempt|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:descriptor gmeow:conditionVerifierKind gmeow:verifierLegacyDirectAttempt ."
+msgstr "ex:descriptor gmeow:conditionVerifierKind gmeow:verifierLegacyDirectAttempt ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyUnbound|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "legacy unbound verifier"
+msgstr "vérification héritée non liée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyUnbound|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Verification of a condition recorded without a binding to a cited artifact, observation or event, from before typed evidence existed. It records the unbound condition as found and never establishes that the condition held."
+msgstr "Vérification d’une condition enregistrée sans lien avec un artefact, une observation ou un événement cité, antérieure à l’existence de preuves typées. Elle consigne la condition non liée telle que trouvée et n’établit jamais qu’elle était remplie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyUnbound|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use only to carry a legacy record that predates typed evidence, when the source explicitly records this method."
+msgstr "Utiliser uniquement pour porter un enregistrement hérité antérieur aux preuves typées, lorsque la source enregistre explicitement cette méthode."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyUnbound|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting this method for a new configuration, and avoid inferring that the unbound condition was met."
+msgstr "Éviter de choisir cette méthode pour une nouvelle configuration, et éviter de déduire que la condition non liée était remplie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyUnbound|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Retain the source condition and its attribution exactly as recorded; do not bind it to evidence it does not cite."
+msgstr "Conserver la condition source et son attribution exactement telles qu’enregistrées ; ne pas la lier à une preuve qu’elle ne cite pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyUnbound|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A legacy unbound condition has no cited evidence. Competing attributed records may coexist without a preferred claim."
+msgstr "Une condition héritée non liée n’a aucune preuve citée. Des enregistrements attribués concurrents peuvent coexister sans déclaration privilégiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/verifierLegacyUnbound|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:descriptor gmeow:conditionVerifierKind gmeow:verifierLegacyUnbound ."
+msgstr "ex:descriptor gmeow:conditionVerifierKind gmeow:verifierLegacyUnbound ."
+
 msgctxt "https://blackcatinformatics.ca/gmeow/conditionKey|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "condition key"
 msgstr "clé de condition"
