@@ -1174,17 +1174,17 @@ fn ci_reuses_one_authenticated_nextest_archive_without_coverage_loss() {
         "the archive authority must join the producer artifact with the parallel Rust prebuild"
     );
     assert_eq!(
-        ci.matches("key: rust-prebuild-v1-").count(),
+        ci.matches("key: rust-prebuild-v2-x86-64-v3-").count(),
         4,
         "prebuild producer, archive consumer, and both static Rust consumers must name the same exact cache lineage"
     );
     let exact_keys: BTreeSet<&str> = ci
         .lines()
-        .filter_map(|line| line.trim().strip_prefix("key: rust-prebuild-v1-"))
+        .filter_map(|line| line.trim().strip_prefix("key: rust-prebuild-v2-x86-64-v3-"))
         .collect();
     let restore_keys: BTreeSet<&str> = ci
         .lines()
-        .filter_map(|line| line.trim().strip_prefix("rust-prebuild-v1-"))
+        .filter_map(|line| line.trim().strip_prefix("rust-prebuild-v2-x86-64-v3-"))
         .collect();
     assert_eq!(
         (exact_keys.len(), restore_keys.len()),
@@ -1194,7 +1194,7 @@ fn ci_reuses_one_authenticated_nextest_archive_without_coverage_loss() {
     let compact_ci = without_horizontal_whitespace(&ci);
     assert!(
         compact_ci.contains(
-            "rust-prebuild-v1-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-"
+            "rust-prebuild-v2-x86-64-v3-${{runner.os}}-${{runner.arch}}-${{steps.rust-prebuild-identity.outputs.rustc}}-"
         ) && !compact_ci.contains("steps.rust-prebuild-identity.outputs.runner"),
         "same-OS/architecture jobs must share the prebuild lineage across rolling image patch revisions while retaining exact rustc identity"
     );
@@ -1411,8 +1411,14 @@ fn ci_reuses_one_authenticated_nextest_archive_without_coverage_loss() {
     );
     assert_eq!(
         ci.matches("      GMEOW_DEV: ./dist/bin/gmeow-dev").count(),
-        9,
-        "maintenance, fixture, archive, ontology, and heavy lanes must use the authenticated producer binary"
+        8,
+        "maintenance, fixture, ontology, and heavy lanes that produce or validate must use the authenticated producer binary"
+    );
+    assert_eq!(
+        ci.matches("      TEST_FIXTURE_TOOL: ./dist/bin/gmeow-dev")
+            .count(),
+        6,
+        "lanes that verify fixtures with the producer they hold must set TEST_FIXTURE_TOOL to it"
     );
     assert!(
         console_producer_spec
