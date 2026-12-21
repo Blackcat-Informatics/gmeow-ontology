@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Counter-example for logic:AbductiveSchema: a relatum schema that selects a repair strategy and names
+# its governed term but carries no logic:completenessFormula, so the advice producer has no
+# target to read. logic:completenessFormula is a closed-world required path on the class, so
+# validation MUST emit shacl.MinCountConstraintComponent. A complete schema, the five authored
+# schemas and the four strategies appear beside the defect and satisfy every requirement.
+# Bound by tests/example-conformance.ttl (ex:ecAbductiveSchemaWithoutTarget). Lives under tests/
+# (NOT examples/) so the global make validate gate does not reject it.
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex:    <http://example.org/lgc/> .
+
+ex:schemaWithoutTarget a logic:AbductiveSchema ;
+    rdfs:label "relatum schema with no completeness formula (fixture)"@en ;
+    logic:formalizes gmeow:Commitment ;
+    logic:repairsDiscipline logic:RelComp ;
+    logic:repairStrategy logic:StrategyRelatumCompletion .
+
+ex:schemaWithTarget a logic:AbductiveSchema ;
+    rdfs:label "chain schema with its completeness formula (fixture)"@en ;
+    logic:formalizes gmeow:Item ;
+    logic:repairStrategy logic:StrategyChainCompletion ;
+    logic:completenessFormula ex:itemExemplifies .
+
+ex:itemExemplifies a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+    logic:forall ex:itemExemplifiesImpl .
+ex:itemExemplifiesImpl a logic:Formula ;
+    logic:antecedent logic:wemiChainGuard ; logic:consequent logic:wemiChainCons .
+
+ex:authoredSchemas a skos:Collection ;
+    rdfs:label "the authored abductive schemas (fixture)"@en ;
+    dcterms:type logic:AbductiveSchema ;
+    skos:member logic:RelatorMediationAbductiveSchema , logic:ReferenceFrameAbductiveSchema ,
+        logic:MeasurementFrameAbductiveSchema , logic:BareEntitySortalAbductiveSchema ,
+        logic:WemiChainAbductiveSchema .
+
+ex:supportedStrategies a skos:Collection ;
+    rdfs:label "the supported repair strategies (fixture)"@en ;
+    dcterms:type logic:AbductiveRepairStrategy ;
+    skos:member logic:StrategyRelatumCompletion , logic:StrategyChainCompletion ,
+        logic:StrategySortalSpecialization , logic:StrategyFrameDeclaration .

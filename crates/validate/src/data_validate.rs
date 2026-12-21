@@ -318,7 +318,7 @@ impl Tier1Shapes {
             // ontology (`self.ontology`, the bundle's already-folded reason-stage closure). This
             // supplies the vocabulary WITHOUT fabricating any entailment over the user's data.
             let abductive_input = union_for_abductive(&self.ontology, &dataset)?;
-            for suggestion in crate::abductive::abductive_advisories(&abductive_input) {
+            for suggestion in crate::abductive::abductive_advisories(&abductive_input)? {
                 // Attach the warrant Diag first, capturing its DiagRef, then attach the advisory
                 // Diag carrying a genuine finding→finding antecedent to that warrant — the same
                 // dual projection `validate_all` performs, so the abductive findings carry real

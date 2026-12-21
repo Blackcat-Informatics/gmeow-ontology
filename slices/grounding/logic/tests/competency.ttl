@@ -2785,3 +2785,108 @@ ex:rowRchopsObserve a gmeow:ExpectedRow ;
     gmeow:rowCell
         [ a gmeow:ExpectedCell ; gmeow:cellVar "event" ; gmeow:cellValueIri <urn:gmeow:execution:rchops21/cycle-1/observe> ] ,
         [ a gmeow:ExpectedCell ; gmeow:cellVar "schema" ; gmeow:cellValueIri <urn:gmeow:action:observe-response> ] .
+
+# --- The abductive schema family: what each schema formalizes, selects and targets --
+ex:cqAbductiveSchemaFamilyShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "subject" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "relation" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "object" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+ex:cqAbductiveSchemaFamily a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery "PREFIX logic: <https://blackcatinformatics.ca/logic/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> SELECT DISTINCT ?subject ?relation ?object WHERE { { VALUES ?object { logic:AbductiveSchema logic:AbductiveRepairStrategy } VALUES ?relation { rdf:type } ?subject ?relation ?object } UNION { VALUES ?relation { logic:repairStrategy logic:completenessFormula logic:repairsDiscipline } ?subject rdf:type logic:AbductiveSchema ; ?relation ?object } } ORDER BY ?relation ?subject ?object" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "Lists every constructive repair schema with the repair strategy it selects, the completeness formula that states its target and, where the repaired discipline is recorded, that discipline, together with the four strategy individuals of the closed strategy class. Exact rows expose a schema that loses its strategy or target, a discipline link that disappears, and a fifth strategy or an unregistered schema that would silently change which additions the advice producer can propose."@x-gmeow-english ;
+    gmeow:cqResultShape ex:cqAbductiveSchemaFamilyShape ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow ex:cqAbductiveSchemaFamilyRowRelatorMediationType , ex:cqAbductiveSchemaFamilyRowReferenceFrameType , ex:cqAbductiveSchemaFamilyRowMeasurementFrameType , ex:cqAbductiveSchemaFamilyRowBareEntitySortalType , ex:cqAbductiveSchemaFamilyRowWemiChainType , ex:cqAbductiveSchemaFamilyRowStrategyRelatumCompletionType , ex:cqAbductiveSchemaFamilyRowStrategyChainCompletionType , ex:cqAbductiveSchemaFamilyRowStrategySortalSpecializationType , ex:cqAbductiveSchemaFamilyRowStrategyFrameDeclarationType , ex:cqAbductiveSchemaFamilyRowRelatorMediationStrategy , ex:cqAbductiveSchemaFamilyRowReferenceFrameStrategy , ex:cqAbductiveSchemaFamilyRowMeasurementFrameStrategy , ex:cqAbductiveSchemaFamilyRowBareEntitySortalStrategy , ex:cqAbductiveSchemaFamilyRowWemiChainStrategy , ex:cqAbductiveSchemaFamilyRowRelatorMediationFormula , ex:cqAbductiveSchemaFamilyRowReferenceFrameFormula , ex:cqAbductiveSchemaFamilyRowMeasurementFrameFormula , ex:cqAbductiveSchemaFamilyRowBareEntitySortalFormula , ex:cqAbductiveSchemaFamilyRowWemiChainFormula , ex:cqAbductiveSchemaFamilyRowRelatorMediationDiscipline , ex:cqAbductiveSchemaFamilyRowMeasurementFrameDiscipline , ex:cqAbductiveSchemaFamilyRowBareEntitySortalDiscipline .
+
+ex:cqAbductiveSchemaFamilyRowRelatorMediationType a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:RelatorMediationAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:AbductiveSchema ] .
+ex:cqAbductiveSchemaFamilyRowReferenceFrameType a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:ReferenceFrameAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:AbductiveSchema ] .
+ex:cqAbductiveSchemaFamilyRowMeasurementFrameType a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:MeasurementFrameAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:AbductiveSchema ] .
+ex:cqAbductiveSchemaFamilyRowBareEntitySortalType a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:BareEntitySortalAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:AbductiveSchema ] .
+ex:cqAbductiveSchemaFamilyRowWemiChainType a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:WemiChainAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:AbductiveSchema ] .
+ex:cqAbductiveSchemaFamilyRowStrategyRelatumCompletionType a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:StrategyRelatumCompletion ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:AbductiveRepairStrategy ] .
+ex:cqAbductiveSchemaFamilyRowStrategyChainCompletionType a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:StrategyChainCompletion ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:AbductiveRepairStrategy ] .
+ex:cqAbductiveSchemaFamilyRowStrategySortalSpecializationType a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:StrategySortalSpecialization ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:AbductiveRepairStrategy ] .
+ex:cqAbductiveSchemaFamilyRowStrategyFrameDeclarationType a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:StrategyFrameDeclaration ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:AbductiveRepairStrategy ] .
+ex:cqAbductiveSchemaFamilyRowRelatorMediationStrategy a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:RelatorMediationAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri logic:repairStrategy ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:StrategyRelatumCompletion ] .
+ex:cqAbductiveSchemaFamilyRowReferenceFrameStrategy a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:ReferenceFrameAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri logic:repairStrategy ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:StrategyFrameDeclaration ] .
+ex:cqAbductiveSchemaFamilyRowMeasurementFrameStrategy a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:MeasurementFrameAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri logic:repairStrategy ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:StrategyFrameDeclaration ] .
+ex:cqAbductiveSchemaFamilyRowBareEntitySortalStrategy a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:BareEntitySortalAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri logic:repairStrategy ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:StrategySortalSpecialization ] .
+ex:cqAbductiveSchemaFamilyRowWemiChainStrategy a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:WemiChainAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri logic:repairStrategy ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:StrategyChainCompletion ] .
+ex:cqAbductiveSchemaFamilyRowRelatorMediationFormula a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:RelatorMediationAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri logic:completenessFormula ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:relatorMediationComplete ] .
+ex:cqAbductiveSchemaFamilyRowReferenceFrameFormula a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:ReferenceFrameAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri logic:completenessFormula ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:referenceFrameComplete ] .
+ex:cqAbductiveSchemaFamilyRowMeasurementFrameFormula a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:MeasurementFrameAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri logic:completenessFormula ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:measurementFrameComplete ] .
+ex:cqAbductiveSchemaFamilyRowBareEntitySortalFormula a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:BareEntitySortalAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri logic:completenessFormula ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:besSortalCandidateForall ] .
+ex:cqAbductiveSchemaFamilyRowWemiChainFormula a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:WemiChainAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri logic:completenessFormula ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:wemiChainComplete ] .
+ex:cqAbductiveSchemaFamilyRowRelatorMediationDiscipline a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:RelatorMediationAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri logic:repairsDiscipline ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:RelComp ] .
+ex:cqAbductiveSchemaFamilyRowMeasurementFrameDiscipline a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:MeasurementFrameAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri logic:repairsDiscipline ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri logic:MeasurementFrameMissing ] .
+ex:cqAbductiveSchemaFamilyRowBareEntitySortalDiscipline a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "subject" ; gmeow:cellValueIri logic:BareEntitySortalAbductiveSchema ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "relation" ; gmeow:cellValueIri logic:repairsDiscipline ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri gmeow:BareEntitySortalAdviceConstraint ] .

@@ -32462,3 +32462,31 @@ msgstr "把记录某一临时事态的 logic:Fluent 与处于该流变量中的�
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/logic|https://blackcatinformatics.ca/gmeow/sliceConsumer"
 msgid "The reasoning layer and every projection consumer: the native `logic:` solver is the production reasoning authority, and OWL/Datalog/SHACL/Prolog/N3 reasoners consume generated views of it (Principle 17). Foundational by Principle 15: it serves every consumer by construction, and it anchors the co-foundational grounding kernel (slices/grounding/README.md) as the semantic target of the `lang:` denotation seam and the `math:` compilation seam."
 msgstr "推理层和所有投影使用方以原生 `logic:` 求解器作为生产推理的权威。OWL、Datalog、SHACL、Prolog 和 N3 推理器使用其生成的视图（原则 17）。作为基础切片，它为所有使用方服务（原则 15）。在共同奠基的内核（slices/grounding/README.md）中，它是 `lang:` 指称接口和 `math:` 编译接口的语义目标。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "abductive schema names its governed term"
+msgstr "溯因模式必须指明其所管辖的术语"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Requires a logic:AbductiveSchema that selects a repair strategy to name the term it governs through logic:formalizes. The advice producer discovers a schema by that link, so a schema without it supplies no advice."
+msgstr "要求选定修复策略的 logic:AbductiveSchema 通过 logic:formalizes 指明其所管辖的术语。建议生成器依靠该链接发现模式，缺少该链接的模式不提供任何建议。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when admitting a schema record that selects a repair strategy for a modeling discipline."
+msgstr "在接纳为某一建模规范选定修复策略的模式记录时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not satisfy the requirement with a link to the discipline the schema repairs; that provenance belongs on logic:repairsDiscipline."
+msgstr "不要用指向模式所修复规范的链接来满足该要求；该来源信息属于 logic:repairsDiscipline。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link the schema to the class or property whose completeness it advises through logic:formalizes, alongside its strategy and completeness formula."
+msgstr "通过 logic:formalizes 将模式链接到其提供完备性建议的类或属性，并同时给出其策略和完备性公式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint reads the schema record alone. It checks that the governed term is named and neither resolves that term nor judges the completeness formula."
+msgstr "该约束只读取模式记录本身。它检查所管辖的术语是否被指明，既不解析该术语，也不评判完备性公式。"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:schema logic:repairStrategy logic:StrategyChainCompletion ; logic:formalizes gmeow:Item ."
+msgstr "ex:schema logic:repairStrategy logic:StrategyChainCompletion ; logic:formalizes gmeow:Item ."

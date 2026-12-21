@@ -750,7 +750,7 @@ impl ValidateStage {
             closure_dataset.as_ref(),
         ])?);
         let abductive_suggestions =
-            gmeow_validate::abductive::abductive_advisories(reasoned_dataset.as_ref());
+            gmeow_validate::abductive::abductive_advisories(reasoned_dataset.as_ref())?;
         // Suggestions own their evidence; retire the two temporary datasets
         // before building the diagnostic graphs and persistent stage product.
         drop(reasoned_dataset);
