@@ -1203,7 +1203,7 @@ fn class_key(other: &EvalTerm) -> ClassKey {
 }
 
 /// The termination certificate for the restricted chase — a certified-terminating class
-/// on an explicit **escalation order** ([`Self::rank`]):
+/// on an explicit **escalation order** ([`Self::certify`]):
 ///
 /// ```text
 /// Uncertified ⊏ WeaklyAcyclic ⊏ JointlyAcyclic ⊏ SuperWeaklyAcyclic ⊏ ModelSummarizingAcyclic
@@ -1232,7 +1232,7 @@ fn class_key(other: &EvalTerm) -> ClassKey {
 /// runs. It strictly contains joint acyclicity and is incomparable with super-weak and
 /// model-summarizing acyclicity.
 ///
-/// The order is implemented explicitly ([`Self::rank`]), never derived: a derived `Ord`
+/// The order is the sequence [`Self::certify`] applies, never derived: a derived `Ord`
 /// would order by declaration, not by the certified-strength meaning.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum ChaseAdmission {
