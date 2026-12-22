@@ -431,7 +431,7 @@ diagnostics-rust-sarif: ## Emit the user-facing rust diagnostics SARIF via gmeow
 	$(MAKE) lsp-release
 	$(CARGO_TARGET_DIR)/release/gmeow-lsp sarif --out dist/diagnostics/rust --category rust ontology/gmeow.ttl $(shell find conformance -name '*.logic')
 
-check: ## Synchronize generated outputs, then run the local gate DAG (every task, accurate dependencies). THE developer entry point: it materializes generated/ AND gates, in one host-locked run.
+check: verify-lang-source-pin ## Synchronize generated outputs, then run the local gate DAG (every task, accurate dependencies). THE developer entry point: it materializes generated/ AND gates, in one host-locked run.
 	SYNC_MODE=update cargo xtask check $(CHECK_ARGS)
 
 heavy: ## CI-ONLY breadth lane: the soak / whole-corpus / cross-toolchain gates lifted off `make check`. Refuses to run outside CI.
