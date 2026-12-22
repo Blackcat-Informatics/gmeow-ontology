@@ -24003,7 +24003,7 @@ msgstr "拒绝说明引擎拒绝运行了什么；它不对程序的模型作任
 
 msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|http://www.w3.org/2004/02/skos/core#example"
 msgid "Two rules that feed an existential head back into its own body have no termination certificate, so the native engine refuses the program."
-msgstr "两条把存在量化的头部回馈到自身主体的规则没有终止证书，因此原生引擎拒绝该程序。"
+msgstr "两条把存在量化的头部回馈到自身规则体的规则没有终止证书，因此原生引擎拒绝该程序。"
 
 msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "native engine admission"

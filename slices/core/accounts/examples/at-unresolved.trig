@@ -25,6 +25,11 @@ ex:repo {
         ex:strongRef [ ex:atUri "at://did:example:carol/app.example.feed.post/3kmissing" ;
                        ex:cid "bafy-missing" ] ;
         ex:text "Quoting a post that is not in this repository."@x-gmeow-english .
+
+    # Same URI as the target, different CID: the named version is not in the repository.
+    ex:staleQuote a gmeow:FeedPosting ;
+        ex:strongRef [ ex:atUri "at://did:example:bob/app.example.feed.post/3ktarget" ;
+                       ex:cid "bafy-older" ] .
 }
 
 # A quote whose target was deleted at a stated instant. The deleted record is kept in
@@ -40,4 +45,10 @@ ex:history {
         ex:strongRef [ ex:atUri "at://did:example:dave/app.example.feed.post/3kgone" ;
                        ex:cid "bafy-gone" ] ;
         ex:text "Quoting a post that was later deleted."@x-gmeow-english .
+
+    # Same URI, different CID: a strong reference names one version, so this quote
+    # never resolves to the deleted version above.
+    ex:staleLateQuote a gmeow:FeedPosting ;
+        ex:strongRef [ ex:atUri "at://did:example:dave/app.example.feed.post/3kgone" ;
+                       ex:cid "bafy-earlier" ] .
 }

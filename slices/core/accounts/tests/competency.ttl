@@ -329,8 +329,8 @@ PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved
 SELECT ?quote WHERE {
   GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/repo> {
     ?quote ex:strongRef ?ref .
-    ?ref ex:atUri ?uri .
-    ?target a gmeow:FeedPosting ; ex:atUri ?uri .
+    ?ref ex:atUri ?uri ; ex:cid ?cid .
+    ?target a gmeow:FeedPosting ; ex:atUri ?uri ; ex:cid ?cid .
   }
 }""" ;
     gmeow:cqDataFile "examples/at-unresolved.trig" ;
@@ -355,8 +355,8 @@ PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved
 SELECT ?quote WHERE {
   GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/repo> {
     ?quote ex:strongRef ?ref .
-    ?ref ex:atUri ?uri .
-    FILTER NOT EXISTS { ?target a gmeow:FeedPosting ; ex:atUri ?uri . }
+    ?ref ex:atUri ?uri ; ex:cid ?cid .
+    FILTER NOT EXISTS { ?target a gmeow:FeedPosting ; ex:atUri ?uri ; ex:cid ?cid . }
   }
 }""" ;
     gmeow:cqDataFile "examples/at-unresolved.trig" ;
@@ -365,7 +365,7 @@ SELECT ?quote WHERE {
     gmeow:cqRationale "A strong reference that names no record in the repository is reported as unresolved, with the quote that holds it, so the absence is visible rather than silently dropped."@x-gmeow-english ;
     gmeow:cqExactRows true ;
     gmeow:cqResultShape tests:cqStrongRefUnresolvedShape ;
-    gmeow:cqExpectRow tests:rowDanglingQuote .
+    gmeow:cqExpectRow tests:rowDanglingQuote , tests:rowStaleQuote .
 
 tests:cqStrongRefUnresolvedShape a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
@@ -374,6 +374,9 @@ tests:cqStrongRefUnresolvedShape a logic:ResultShape ;
 
 tests:rowDanglingQuote a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "quote" ; gmeow:cellValueIri unres:danglingQuote ] .
+
+tests:rowStaleQuote a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "quote" ; gmeow:cellValueIri unres:staleQuote ] .
 
 # Non-acknowledgement: the reader-visible graph names the visible post and carries no
 # trace of the withheld label or the decision; the decision is held on the policy side.
@@ -544,8 +547,8 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT ?quote WHERE {
   GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/history> {
     ?quote ex:strongRef ?ref .
-    ?ref ex:atUri ?uri .
-    ?target ex:atUri ?uri ; ex:deletedAt ?deleted .
+    ?ref ex:atUri ?uri ; ex:cid ?cid .
+    ?target ex:atUri ?uri ; ex:cid ?cid ; ex:deletedAt ?deleted .
     FILTER (?deleted > "2026-06-01T00:00:00Z"^^xsd:dateTime)
   }
 }""" ;
@@ -564,9 +567,9 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT ?quote WHERE {
   GRAPH <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/history> {
     ?quote ex:strongRef ?ref .
-    ?ref ex:atUri ?uri .
+    ?ref ex:atUri ?uri ; ex:cid ?cid .
     FILTER NOT EXISTS {
-      ?target ex:atUri ?uri ; ex:deletedAt ?deleted .
+      ?target ex:atUri ?uri ; ex:cid ?cid ; ex:deletedAt ?deleted .
       FILTER (?deleted > "2026-12-01T00:00:00Z"^^xsd:dateTime)
     }
   }
@@ -577,7 +580,7 @@ SELECT ?quote WHERE {
     gmeow:cqRationale "At an instant after the target was deleted, the same strong reference is unresolved, and the quote is reported rather than dropped."@x-gmeow-english ;
     gmeow:cqExactRows true ;
     gmeow:cqResultShape unres:cqDeletionQuoteShape ;
-    gmeow:cqExpectRow unres:rowLateQuoteUnresolved .
+    gmeow:cqExpectRow unres:rowLateQuoteUnresolved , unres:rowStaleLateQuoteUnresolved .
 
 unres:cqDeletionQuoteShape a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
@@ -589,6 +592,9 @@ unres:rowLateQuoteResolved a gmeow:ExpectedRow ;
 
 unres:rowLateQuoteUnresolved a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "quote" ; gmeow:cellValueIri unres:lateQuote ] .
+
+unres:rowStaleLateQuoteUnresolved a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "quote" ; gmeow:cellValueIri unres:staleLateQuote ] .
 
 # --- Non-acknowledgement at two instants: the reader's view of the withdrawn post
 #     before and after its withdrawal, while the decision stays on the policy side.
@@ -631,17 +637,19 @@ SELECT ?post WHERE {
 prt:cqReaderHistoryTrace a gmeow:CompetencyQuestion ;
     gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
 PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/>
-SELECT ?post WHERE {
+SELECT ?s ?p ?o WHERE {
   GRAPH ex:readerHistory {
-    ?post gmeow:observationResult gmeow:disclosureNonAcknowledgement .
+    ?s ?p ?o .
+    FILTER (?s IN (ex:protectedLabel, ex:withholdDecision)
+            || ?o IN (ex:protectedLabel, ex:withholdDecision, gmeow:disclosureNonAcknowledgement))
   }
 }""" ;
     gmeow:cqDataFile "examples/at-protected.trig" ;
     gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-protected> ;
     gmeow:cqReasoning gmeow:reasoningNone ;
-    gmeow:cqRationale "The historical reader view carries no non-acknowledgement at any instant, so neither the earlier visibility answer nor the withdrawal answer leaves a withholding trace there."@x-gmeow-english ;
+    gmeow:cqRationale "The historical reader view carries no non-acknowledgement and no triple that names the withheld label or the decision at any instant, so neither the earlier visibility answer nor the withdrawal answer leaves a withholding trace there."@x-gmeow-english ;
     gmeow:cqExpectRowCount 0 ;
-    gmeow:cqResultShape prt:cqReaderHistoryShape .
+    gmeow:cqResultShape tests:cqReaderTraceShape .
 
 prt:cqReaderHistoryShape a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
