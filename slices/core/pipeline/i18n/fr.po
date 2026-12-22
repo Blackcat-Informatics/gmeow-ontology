@@ -1545,6 +1545,38 @@ msgctxt "https://blackcatinformatics.ca/gmeow/PipelineStageMemoryBoundary|http:/
 msgid "The operational boundary reporting every stage that completes above its authored gmeow:budgetMaxMemoryBytes, with the stage, the observed bytes and the declared bound."
 msgstr "Frontière opérationnelle signalant chaque étape qui s’achève au-dessus de son gmeow:budgetMaxMemoryBytes déclaré, avec l’étape, les octets observés et la borne déclarée."
 
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockUnreadable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "substrate lock unreadable"
+msgstr "verrou de substrat illisible"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockUnreadable|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational failure of a build-input lock check that cannot read a manifest or lockfile from disk, retaining the path and the original I/O cause."
+msgstr "Défaillance opérationnelle d’une vérification de verrou d’entrées de construction qui ne peut lire un manifeste ou un fichier de verrouillage sur disque, avec conservation du chemin et de la cause d’E/S d’origine."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockReadBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "substrate lock read boundary"
+msgstr "frontière de lecture du verrou de substrat"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockReadBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring every manifest and lockfile named by the substrate lock check to be readable before the declared PurRDF requirement is resolved."
+msgstr "Frontière opérationnelle exigeant que chaque manifeste et chaque fichier de verrouillage nommés par la vérification du verrou de substrat soient lisibles avant la résolution de l’exigence PurRDF déclarée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "substrate lock refusal"
+msgstr "refus du verrou de substrat"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal of a manifest or lockfile that does not parse, or of a PurRDF resolution that does not satisfy the declared requirement, retaining the file and the defect."
+msgstr "Refus opérationnel d’un manifeste ou d’un fichier de verrouillage qui ne s’analyse pas, ou d’une résolution PurRDF qui ne satisfait pas l’exigence déclarée, avec conservation du fichier et du défaut."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockResolutionBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "substrate lock resolution boundary"
+msgstr "frontière de résolution du verrou de substrat"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockResolutionBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring every manifest and lockfile to parse and the locked PurRDF selection to satisfy the declared requirement before authenticated build inputs are accepted."
+msgstr "Frontière opérationnelle exigeant que chaque manifeste et chaque fichier de verrouillage s’analysent et que la sélection PurRDF verrouillée satisfasse l’exigence déclarée avant l’acceptation des entrées de construction authentifiées."
+
 msgctxt "https://blackcatinformatics.ca/gmeow/attachesGraph|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Declare a named graph a build stage contributes to the carrier, so the dependency order is derivable and the superset gate can map every output to its producer — and so the scheduler can verify at run time that the stage attaches exactly what it declares (no undeclared or unfulfilled attachment)."
 msgstr "Déclarer un graphe nommé auquel une étape de construction contribue dans le porteur, afin que l’ordre de dépendance soit dérivable et que la barrière de sur-ensemble puisse rattacher chaque sortie à son producteur — et afin que l’ordonnanceur puisse vérifier à l’exécution que l’étape rattache exactement ce qu’elle déclare (aucun rattachement non déclaré ni non tenu)."

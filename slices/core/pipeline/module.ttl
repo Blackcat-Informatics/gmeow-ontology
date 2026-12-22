@@ -5125,3 +5125,32 @@ gmeow:PipelineStageMemoryBoundary
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
     rdfs:label "pipeline stage memory boundary"@x-gmeow-english ;
     skos:definition "The operational boundary reporting every stage that completes above its authored gmeow:budgetMaxMemoryBytes, with the stage, the observed bytes and the declared bound."@x-gmeow-english .
+
+# Failure classes raised by the build-input lock check that resolves the PurRDF requirement.
+gmeow:SubstrateLockUnreadable
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "substrate lock unreadable"@x-gmeow-english ;
+    skos:definition "The operational failure of a build-input lock check that cannot read a manifest or lockfile from disk, retaining the path and the original I/O cause."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:SubstrateLockReadBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:SubstrateLockUnreadable ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "substrate lock read boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring every manifest and lockfile named by the substrate lock check to be readable before the declared PurRDF requirement is resolved."@x-gmeow-english .
+
+gmeow:SubstrateLockRefusal
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "substrate lock refusal"@x-gmeow-english ;
+    skos:definition "The operational refusal of a manifest or lockfile that does not parse, or of a PurRDF resolution that does not satisfy the declared requirement, retaining the file and the defect."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+gmeow:SubstrateLockResolutionBoundary
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass gmeow:SubstrateLockRefusal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/pipeline> ;
+    rdfs:label "substrate lock resolution boundary"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring every manifest and lockfile to parse and the locked PurRDF selection to satisfy the declared requirement before authenticated build inputs are accepted."@x-gmeow-english .
