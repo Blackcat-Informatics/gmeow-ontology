@@ -151,6 +151,34 @@ fn subclass_closure_traverses_canonical_logic_subclass_of() {
     );
 }
 
+/// The suppression vocabulary reads a property's signature through the canonical
+/// `logic:` spelling, so a property authored only with `logic:range` or `logic:domain`
+/// still bears or guards appellations, and conflicting spellings are refused.
+#[test]
+fn suppression_vocab_reads_canonical_logic_signature() {
+    const GM: &str = "https://blackcatinformatics.ca/gmeow/";
+    const LOGIC: &str = "https://blackcatinformatics.ca/logic/";
+    let canonical = format!(
+        "<{GM}hasName> <{LOGIC}range> <{GM}Appellation> .\n\
+         <{GM}fullName> <{LOGIC}domain> <{GM}Appellation> .\n"
+    );
+    let graph = parse_graph(canonical.as_bytes()).expect("fixture must parse");
+    let vocab = suppression_vocab(&graph).expect("canonical signature is admitted");
+    assert_eq!(vocab.bearer_props, vec![format!("{GM}hasName")]);
+    assert!(
+        vocab
+            .appellation_domain_props
+            .contains(&format!("{GM}fullName"))
+    );
+
+    let conflicting = format!(
+        "<{GM}hasName> <{LOGIC}range> <{GM}Appellation> .\n\
+         <{GM}hasName> <http://www.w3.org/2000/01/rdf-schema#range> <{GM}Other> .\n"
+    );
+    let graph = parse_graph(conflicting.as_bytes()).expect("fixture must parse");
+    assert!(suppression_vocab(&graph).is_err());
+}
+
 #[test]
 fn curie_prefers_longest_namespace() {
     assert_eq!(

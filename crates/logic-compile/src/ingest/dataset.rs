@@ -344,19 +344,43 @@ impl<'a> DslView<'a> {
 
     /// Read the named links of a property's authored domain and range. Canonical
     /// `logic:` declarations take precedence even when entirely anonymous.
-    /// Anonymous expressions are valid source values outside this named-link view.
+    /// Anonymous expressions are valid source values outside this named-link view,
+    /// except as a domain: a domain must name its classes by IRI.
+    ///
+    /// Several distinct named classes under one spelling are all returned, sorted and
+    /// deduplicated; no first-in-dataset-order choice is made.
     ///
     /// # Errors
-    /// Refuses a signature when both spellings of a field supply different
-    /// named endpoint sets.
+    /// Refuses a domain that is a class expression (any non-IRI value under either
+    /// spelling), and refuses a signature when both spellings of a field supply
+    /// different named endpoint sets.
     pub fn named_property_signature(
         &self,
         property: &str,
     ) -> gmeow_errors::Result<NamedPropertySignature> {
+        self.refuse_class_expression_domain(property)?;
         Ok(NamedPropertySignature {
             domain: self.named_signature_links(property, LOGIC_DOMAIN, RDFS_DOMAIN)?,
             range: self.named_signature_links(property, LOGIC_RANGE, RDFS_RANGE)?,
         })
+    }
+
+    fn refuse_class_expression_domain(&self, property: &str) -> gmeow_errors::Result<()> {
+        for predicate in [LOGIC_DOMAIN, RDFS_DOMAIN] {
+            if self
+                .objects_of(property, predicate)
+                .iter()
+                .any(|value| !matches!(value, DslTerm::Iri(_)))
+            {
+                return Err(gmeow_errors::Diag::of_kind(crate::error::Frontend::new(
+                    format!(
+                        "property <{property}> declares a class expression as its domain in \
+                         <{predicate}>. A domain must name its classes by IRI."
+                    ),
+                )));
+            }
+        }
+        Ok(())
     }
 
     fn named_signature_links(

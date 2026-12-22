@@ -33,7 +33,7 @@ fn compile(source: &str, ontology: &str) -> SparqlLowering {
     let (_, lookup) = transpile_correspondences_indexed(&dsl, &onto, &[]).unwrap();
     lower_cells(
         lookup.projection_cells(),
-        &suppression_vocab(&onto),
+        &suppression_vocab(&onto).unwrap(),
         &lookup,
         &["test"],
     )
@@ -786,4 +786,31 @@ fn name_part_retag_reuses_an_authored_parent_language_binding() {
         .expect("isomorphism is decided by canonical bytes"),
         "allocated helper names must not disconnect a real authored parent-language correlation"
     );
+}
+
+/// A property whose signature is authored only with `logic:domain` and `logic:range` is a
+/// suppression bearer and an appellation-domain property; the legacy `rdfs:` spelling is not
+/// the only door. A conflicting second spelling is refused rather than silently preferred.
+#[test]
+fn suppression_vocabulary_reads_the_canonical_logic_signature() {
+    let canonical = dataset(
+        "@prefix logic: <https://blackcatinformatics.ca/logic/> .
+         gm:hasName logic:range gm:Appellation . gm:fullName logic:domain gm:Appellation .",
+    );
+    let vocab = suppression_vocab(&DslView::new(&canonical)).unwrap();
+    assert_eq!(
+        vocab.bearer_props,
+        vec!["https://blackcatinformatics.ca/gmeow/hasName"]
+    );
+    assert!(
+        vocab
+            .appellation_domain_props
+            .contains("https://blackcatinformatics.ca/gmeow/fullName")
+    );
+
+    let conflicting = dataset(
+        "@prefix logic: <https://blackcatinformatics.ca/logic/> .
+         gm:hasName logic:range gm:Appellation; rdfs:range gm:Other .",
+    );
+    assert!(suppression_vocab(&DslView::new(&conflicting)).is_err());
 }

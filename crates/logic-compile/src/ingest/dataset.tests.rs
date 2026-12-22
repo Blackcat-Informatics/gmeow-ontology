@@ -3,6 +3,8 @@
 
 use super::*;
 use purrdf::{BlankScope, RdfDatasetBuilder};
+use std::collections::BTreeSet;
+use std::path::{Path, PathBuf};
 
 const EX: &str = "http://example.org/";
 
@@ -173,4 +175,132 @@ fn reified_statement_and_annotation_accessors_round_trip() {
     assert!(!stmt.annotation_has_type(&format!("{EX}Nope")));
     // A predicate/reifier miss yields nothing.
     assert_eq!(stmt.annotation_iri(&format!("{EX}missing")).unwrap(), None);
+}
+
+/// Several distinct named classes under one spelling are all returned, sorted; the
+/// reader makes no first-in-dataset-order choice.
+#[test]
+fn several_domains_of_one_spelling_are_all_returned_sorted() {
+    let domain = format!("i:{}", gmeow_ns::LOGIC_DOMAIN);
+    let ds = dataset(&[
+        ("i:http://example.org/p", &domain, "i:http://example.org/B"),
+        ("i:http://example.org/p", &domain, "i:http://example.org/A"),
+    ]);
+    let view = DslView::new(&ds);
+    let signature = view
+        .named_property_signature("http://example.org/p")
+        .expect("two named domains are a valid signature");
+    assert_eq!(
+        signature.domain,
+        vec![
+            "http://example.org/A".to_owned(),
+            "http://example.org/B".to_owned()
+        ]
+    );
+}
+
+/// A domain that is a class expression (a blank node here) is refused with a message
+/// that says so, instead of reading as "no domain".
+#[test]
+fn class_expression_domain_is_refused_with_a_reason() {
+    let domain = format!("i:{}", gmeow_ns::LOGIC_DOMAIN);
+    let ds = dataset(&[("i:http://example.org/p", &domain, "b:expr")]);
+    let view = DslView::new(&ds);
+    let err = view
+        .named_property_signature("http://example.org/p")
+        .err()
+        .expect("a blank-node domain is a class expression and is refused");
+    assert!(
+        err.to_string().contains("class expression"),
+        "refusal must name the cause: {err}"
+    );
+}
+
+/// Production code reads `rdfs:domain` and `rdfs:range` only in the files recorded
+/// here. A new production file that names either spelling fails this test, so a new
+/// authored-data read goes through `DslView::named_property_signature` or is recorded
+/// deliberately. The list only shrinks as sites move to the shared reader.
+#[test]
+fn production_rdfs_domain_and_range_reads_are_ratcheted() {
+    const RECORDED: &[&str] = &[
+        "docs-model/src/describe.rs",
+        "docs-model/src/svg.rs",
+        "gmeow-dev-cli/src/dev_project.rs",
+        "gmeow-dev-cli/src/dev_shapes.rs",
+        "logic-compile/src/frontend/source_shapes.rs",
+        "logic-compile/src/ingest/dataset.rs",
+        "logic-compile/src/projections/correspondence_soundness.rs",
+        "logic-compile/src/projections/edoal.rs",
+        "logic-compile/src/projections/fno.rs",
+        "logic-compile/src/projections/sparql.rs",
+        "logic-compile/src/tptp/writer.rs",
+        "logic/src/physical/seminaive/joint/families.rs",
+        "logic/src/reason/dl.rs",
+        "logic/src/reason/leave_one_out.rs",
+        "logic/src/reason/refute/casesplit/empty_property.rs",
+        "logic/src/reason/refute/casesplit.rs",
+        "logic/src/reason/refute/datatype.rs",
+        "logic/src/reason/schema.rs",
+        "logic/src/reason/source_admission/accounting.rs",
+        "math-lift/src/projection.rs",
+        "ns/src/calculus.rs",
+        "ns/src/lib.rs",
+        "pipeline/src/projections.rs",
+        "pipeline/src/scoreboards.rs",
+        "pipeline/src/stages/constraint_shapes.rs",
+        "pipeline/src/stages/correspondence_soundness.rs",
+        "pipeline/src/stages/schema_compile/ontology.rs",
+        "pipeline/src/stages/value_vocab.rs",
+        "pipeline/src/transform.rs",
+        "slice-quality/src/reasoner.rs",
+        "validate/src/model.rs",
+        "validate/src/repo_static.rs",
+        "validate/src/slice_peerage.rs",
+    ];
+    let crates = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("..")
+        .canonicalize()
+        .expect("crates directory exists");
+    let mut found = BTreeSet::new();
+    scan_for_rdfs_domain_or_range(&crates, &crates, &mut found);
+    let recorded: BTreeSet<&str> = RECORDED.iter().copied().collect();
+    let new: Vec<&String> = found
+        .iter()
+        .filter(|path| !recorded.contains(path.as_str()))
+        .collect();
+    assert!(
+        new.is_empty(),
+        "new production file(s) read rdfs:domain or rdfs:range outside the shared reader: {new:?}"
+    );
+}
+
+fn scan_for_rdfs_domain_or_range(root: &Path, dir: &Path, found: &mut BTreeSet<String>) {
+    let entries = std::fs::read_dir(dir).expect("readable crates directory");
+    for entry in entries {
+        let path: PathBuf = entry.expect("directory entry").path();
+        if path.is_dir() {
+            let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
+            if name != "target" && name != "tests" && !name.starts_with('.') {
+                scan_for_rdfs_domain_or_range(root, &path, found);
+            }
+            continue;
+        }
+        let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
+        if !name.ends_with(".rs") || name.ends_with("tests.rs") {
+            continue;
+        }
+        let text = std::fs::read_to_string(&path).expect("readable source file");
+        if [
+            "rdf-schema#domain",
+            "rdf-schema#range",
+            "RDFS_DOMAIN",
+            "RDFS_RANGE",
+        ]
+        .iter()
+        .any(|pattern| text.contains(pattern))
+        {
+            let relative = path.strip_prefix(root).expect("path under crates");
+            found.insert(relative.to_string_lossy().replace('\\', "/"));
+        }
+    }
 }
