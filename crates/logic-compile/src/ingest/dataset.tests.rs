@@ -216,6 +216,62 @@ fn class_expression_domain_is_refused_with_a_reason() {
     );
 }
 
+/// A domain that is a `logic:unionOf` of named classes reads as its members, so a
+/// union authored on a slice's domain is not refused and not read as "no domain".
+#[test]
+fn union_domain_of_named_classes_reads_its_members() {
+    let domain = format!("i:{}", gmeow_ns::LOGIC_DOMAIN);
+    let union = "i:https://blackcatinformatics.ca/logic/unionOf";
+    let rdf_first = "i:http://www.w3.org/1999/02/22-rdf-syntax-ns#first";
+    let rdf_rest = "i:http://www.w3.org/1999/02/22-rdf-syntax-ns#rest";
+    let rdf_nil = "i:http://www.w3.org/1999/02/22-rdf-syntax-ns#nil";
+    let ds = dataset(&[
+        ("i:http://example.org/p", &domain, "b:u"),
+        ("b:u", union, "b:l1"),
+        ("b:l1", rdf_first, "i:http://example.org/B"),
+        ("b:l1", rdf_rest, "b:l2"),
+        ("b:l2", rdf_first, "i:http://example.org/A"),
+        ("b:l2", rdf_rest, rdf_nil),
+    ]);
+    let view = DslView::new(&ds);
+    let signature = view
+        .named_property_signature("http://example.org/p")
+        .expect("a union of named classes is a valid domain");
+    assert_eq!(
+        signature.domain,
+        vec![
+            "http://example.org/A".to_owned(),
+            "http://example.org/B".to_owned()
+        ]
+    );
+}
+
+/// A union domain with a member that is itself an expression is refused, naming the
+/// member rule, rather than silently dropping that member.
+#[test]
+fn union_domain_with_an_anonymous_member_is_refused() {
+    let domain = format!("i:{}", gmeow_ns::LOGIC_DOMAIN);
+    let union = "i:https://blackcatinformatics.ca/logic/unionOf";
+    let rdf_first = "i:http://www.w3.org/1999/02/22-rdf-syntax-ns#first";
+    let rdf_rest = "i:http://www.w3.org/1999/02/22-rdf-syntax-ns#rest";
+    let rdf_nil = "i:http://www.w3.org/1999/02/22-rdf-syntax-ns#nil";
+    let ds = dataset(&[
+        ("i:http://example.org/p", &domain, "b:u"),
+        ("b:u", union, "b:l1"),
+        ("b:l1", rdf_first, "b:anon"),
+        ("b:l1", rdf_rest, rdf_nil),
+    ]);
+    let view = DslView::new(&ds);
+    let err = view
+        .named_property_signature("http://example.org/p")
+        .err()
+        .expect("an anonymous union member is refused");
+    assert!(
+        err.to_string().contains("must be an IRI"),
+        "refusal must name the member rule: {err}"
+    );
+}
+
 /// Production code reads `rdfs:domain` and `rdfs:range` only in the files recorded
 /// here. A new production file that names either spelling fails this test, so a new
 /// authored-data read goes through `DslView::named_property_signature` or is recorded

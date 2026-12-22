@@ -948,22 +948,33 @@ fn suppression_vocab(onto: &Graph) -> gmeow_errors::Result<SuppressionVocab> {
     }
     let mut bearer: BTreeSet<String> = BTreeSet::new();
     let mut domain_props: BTreeSet<String> = BTreeSet::new();
+    // Every refused signature is reported together, so one run names all of them.
+    let mut refusals = Vec::new();
     for prop in properties {
-        let signature = view.named_property_signature(&prop)?;
-        if signature
-            .range
-            .iter()
-            .any(|rng| classes.contains(&format!("<{rng}>")))
-        {
-            bearer.insert(prop.clone());
+        match view.named_property_signature(&prop) {
+            Ok(signature) => {
+                if signature
+                    .range
+                    .iter()
+                    .any(|rng| classes.contains(&format!("<{rng}>")))
+                {
+                    bearer.insert(prop.clone());
+                }
+                if signature
+                    .domain
+                    .iter()
+                    .any(|dom| classes.contains(&format!("<{dom}>")))
+                {
+                    domain_props.insert(prop);
+                }
+            }
+            Err(refusal) => refusals.push(refusal.to_string()),
         }
-        if signature
-            .domain
-            .iter()
-            .any(|dom| classes.contains(&format!("<{dom}>")))
-        {
-            domain_props.insert(prop);
-        }
+    }
+    if !refusals.is_empty() {
+        return Err(gmeow_errors::Diag::of_kind(crate::error::Transform {
+            message: refusals.join("\n"),
+        }));
     }
     let mut coarsen_guarded = BTreeSet::new();
     for (sub, obj) in subject_objects(onto, GM_COARSEN_GUARDED) {

@@ -669,14 +669,25 @@ fn suppression_vocab(onto: &DslView) -> gmeow_errors::Result<SuppressionVocab> {
     }
     let mut bearer = BTreeSet::new();
     let mut domain_props = BTreeSet::new();
+    // Every refused signature is reported together, so one run names all of them.
+    let mut refusals = Vec::new();
     for prop in properties {
-        let signature = onto.named_property_signature(&prop)?;
-        if signature.range.iter().any(|rng| classes.contains(rng)) {
-            bearer.insert(prop.clone());
+        match onto.named_property_signature(&prop) {
+            Ok(signature) => {
+                if signature.range.iter().any(|rng| classes.contains(rng)) {
+                    bearer.insert(prop.clone());
+                }
+                if signature.domain.iter().any(|dom| classes.contains(dom)) {
+                    domain_props.insert(prop);
+                }
+            }
+            Err(refusal) => refusals.push(refusal.to_string()),
         }
-        if signature.domain.iter().any(|dom| classes.contains(dom)) {
-            domain_props.insert(prop);
-        }
+    }
+    if !refusals.is_empty() {
+        return Err(gmeow_errors::Diag::of_kind(crate::error::Frontend::new(
+            refusals.join("\n"),
+        )));
     }
     let mut coarsen = BTreeSet::new();
     for (s, o) in onto.quads_with_predicate(GM_COARSEN_GUARDED) {
