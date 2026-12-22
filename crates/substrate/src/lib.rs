@@ -13,6 +13,30 @@ use purrdf_lex::json::{
     record::{DecodeError, FromJson, Record},
 };
 
+/// Diagnostic kinds for the substrate lock check. Each failure is a typed kind so a
+/// caller can report the lockfile, the defect and any native parser cause.
+mod error {
+    use gmeow_errors::{FindingCategory, Grade, Severity, Standpoint, define_diag_kind};
+
+    define_diag_kind! {
+        native_cause;
+        /// A lockfile or manifest could not be read from disk.
+        pub struct Io { detail: String }
+        code = "substrate.io";
+        grade = Grade::new(Severity::Error, FindingCategory::ModelingDisciplineViolation, Standpoint::Binding);
+        message = "{}", detail;
+    }
+
+    define_diag_kind! {
+        native_cause;
+        /// A manifest or lockfile did not parse, or a PurRDF resolution was refused.
+        pub struct Parse { detail: String }
+        code = "substrate.parse";
+        grade = Grade::new(Severity::Error, FindingCategory::ModelingDisciplineViolation, Standpoint::Binding);
+        message = "{}", detail;
+    }
+}
+
 /// The lowest PurRDF major release any declared requirement or locked package may name.
 ///
 /// Every `purrdf` and `purrdf-*` crate moved to the 3.x substrate together; a 2.x
@@ -107,18 +131,18 @@ impl FromJson for PurrdfPackageIdentity {
 }
 
 fn invalid(detail: impl Into<String>) -> Diag {
-    Diag::of_kind(crate::error::Parse::new(detail.into()))
+    Diag::of_kind(error::Parse::new(detail.into()))
 }
 
 fn read_toml(path: &Path) -> Result<gmeow_toml_value::Value> {
     let text = std::fs::read_to_string(path).map_err(|error| {
-        Diag::of_kind(crate::error::Io::caused_by(
+        Diag::of_kind(error::Io::caused_by(
             format!("{}: {error}", path.display()),
             error,
         ))
     })?;
     text.parse().map_err(|error| {
-        Diag::of_kind(crate::error::Parse::caused_by(
+        Diag::of_kind(error::Parse::caused_by(
             format!("{}: {error}", path.display()),
             error,
         ))
@@ -410,6 +434,6 @@ pub fn verify_fuzz_substrate(root: &Path) -> Result<()> {
     Ok(())
 }
 
-#[path = "substrate.tests.rs"]
+#[path = "tests.rs"]
 #[cfg(test)]
 mod tests;

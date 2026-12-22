@@ -211,6 +211,7 @@ struct FakeStage {
     consumes: Vec<String>,
     carrier_consumes: Option<Vec<String>>,
     resources: Vec<String>,
+    memory_budget_bytes: Option<u64>,
 }
 
 impl Stage for FakeStage {
@@ -232,6 +233,9 @@ impl Stage for FakeStage {
     fn resources(&self) -> &[String] {
         &self.resources
     }
+    fn memory_budget_bytes(&self) -> Option<u64> {
+        self.memory_budget_bytes
+    }
     fn impl_version(&self) -> &str {
         "v1"
     }
@@ -244,12 +248,17 @@ impl Stage for FakeStage {
 }
 
 fn fake(id: &str, consumes: &[&str]) -> Arc<dyn Stage> {
+    fake_with_budget(id, consumes, None)
+}
+
+fn fake_with_budget(id: &str, consumes: &[&str], budget: Option<u64>) -> Arc<dyn Stage> {
     Arc::new(FakeStage {
         id: id.to_string(),
         capabilities: capabilities_for(id),
         consumes: consumes.iter().map(|s| s.to_string()).collect(),
         carrier_consumes: None,
         resources: resources_for(id),
+        memory_budget_bytes: budget,
     })
 }
 
@@ -307,6 +316,52 @@ fn bind_refuses_an_authored_memory_budget_missing_from_rust() {
         refusal
             .message()
             .contains("gmeow:budgetMaxMemoryBytes Some(0)")
+    );
+}
+
+/// An authored memory budget must equal the Rust twin's declared budget. Equal values bind;
+/// a differing value is refused at bind time, so the scheduler never runs on a budget the
+/// RDF model did not declare.
+#[test]
+fn bind_requires_the_authored_memory_budget_to_equal_the_rust_twin() {
+    let mut pipeline = diamond();
+    pipeline
+        .stages
+        .iter_mut()
+        .find(|stage| stage.id == "a")
+        .expect("diamond declares stage a")
+        .memory_budget_bytes = Some(8);
+    let graph = pipeline.validate().expect("diamond graph");
+
+    let agreeing = registry_for(
+        &pipeline,
+        vec![
+            fake("source", &[]),
+            fake_with_budget("a", &["source"], Some(8)),
+            fake("b", &["source"]),
+            fake("sink", &["a", "b"]),
+        ],
+    );
+    bind(&pipeline, &graph, &agreeing).expect("equal budgets bind");
+
+    let disagreeing = registry_for(
+        &pipeline,
+        vec![
+            fake("source", &[]),
+            fake_with_budget("a", &["source"], Some(9)),
+            fake("b", &["source"]),
+            fake("sink", &["a", "b"]),
+        ],
+    );
+    let Err(refusal) = bind(&pipeline, &graph, &disagreeing) else {
+        panic!("a Rust twin budget that differs from the RDF budget must be refused");
+    };
+    assert!(
+        refusal.message().contains(
+            "budgetMaxMemoryBytes Some(8) disagrees with the Rust executable twin Some(9)"
+        ),
+        "{}",
+        refusal.message()
     );
 }
 
@@ -390,6 +445,7 @@ fn bind_rejects_resource_disagreement() {
             consumes: vec!["source".to_string()],
             carrier_consumes: None,
             resources: Vec::new(),
+            memory_budget_bytes: None,
         }) as Arc<dyn Stage>,
     );
     reg.register("impl:sink".to_string(), fake("sink", &["r"]));
@@ -641,6 +697,7 @@ fn a_panicking_stage_fails_the_run_and_releases_its_resource() {
         consumes: vec!["source".to_owned()],
         carrier_consumes: None,
         resources,
+        memory_budget_bytes: None,
     }))
     .expect("the next run can acquire the failed stage's permit");
 }
@@ -2218,6 +2275,7 @@ fn lane_test_stage(id: &str, consumes: &[&str]) -> FakeStage {
         consumes: consumes.iter().map(|value| (*value).to_string()).collect(),
         carrier_consumes: None,
         resources: Vec::new(),
+        memory_budget_bytes: None,
     }
 }
 
@@ -2292,6 +2350,7 @@ fn persistent_stage_does_not_inspect_released_artifact_only_carriers() {
         consumes: vec!["source".to_string()],
         carrier_consumes: Some(Vec::new()),
         resources: Vec::new(),
+        memory_budget_bytes: None,
     };
     let whole = lane_product(
         "source",

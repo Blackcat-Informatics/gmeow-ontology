@@ -420,7 +420,7 @@ pub struct ConstraintShapesStage {
 impl ConstraintShapesStage {
     /// Construct the stage. It consumes `stage-parse-sources` and reads the axioms and
     /// disjointness sets from the authored documents of that catalog.
-    pub fn new() -> Self {
+    pub(crate) fn new() -> Self {
         Self {
             consumes: vec![crate::stages::parse_sources::STAGE_ID.to_string()],
         }

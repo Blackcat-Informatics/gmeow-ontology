@@ -122,7 +122,6 @@ pub(crate) fn requires_admission(command: &Commands) -> bool {
         | Commands::Extract(_)
         | Commands::LintAlignment(_)
         | Commands::CrateCheck
-        | Commands::FuzzSubstrateCheck
         | Commands::RefreshTargetAxioms(_)
         | Commands::BfoInventory(_)
         | Commands::LozeInventory(_)
