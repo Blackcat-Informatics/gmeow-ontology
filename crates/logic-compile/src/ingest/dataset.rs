@@ -7,7 +7,7 @@
 //! neither graph labels nor quoted propositions become assertions implicitly.
 
 use crate::graphutil::default_graph_pattern;
-use gmeow_ns::{LOGIC_DOMAIN, LOGIC_RANGE, RDFS_DOMAIN, RDFS_RANGE};
+use gmeow_ns::{LOGIC_DOMAIN, LOGIC_RANGE, LOGIC_RESTRICTION, RDFS_DOMAIN, RDFS_RANGE};
 use purrdf::{RdfDataset, TermId, TermRef, TermValue};
 use std::collections::BTreeSet;
 use std::sync::Mutex;
@@ -36,6 +36,7 @@ pub fn literal_lexical(term: &DslTerm) -> Option<&str> {
 const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
 const RDF_FIRST: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#first";
 const LOGIC_UNION_OF: &str = "https://blackcatinformatics.ca/logic/unionOf";
+const LOGIC_ON_PROPERTY: &str = "https://blackcatinformatics.ca/logic/onProperty";
 const RDF_REST: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest";
 const RDF_NIL: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil";
 
@@ -335,9 +336,13 @@ impl<'a> DslView<'a> {
     ///
     /// A domain is a set of named classes: each value is an IRI, or a
     /// `logic:unionOf` whose members are all IRIs, and the union's members are read
-    /// as the domain (the property applies to any of them). Every other class
-    /// expression as a domain is refused. A range may be anonymous; it is outside
-    /// this named-link view.
+    /// as the domain (the property applies to any of them). A domain that is a
+    /// property restriction (a node typed `logic:Restriction` that names its property
+    /// with `logic:onProperty`) names no class, so it contributes nothing to this
+    /// view; such a domain carries a closed-world value check that the `logic:`
+    /// projection reads, not a class to link. Every other class expression as a
+    /// domain is refused. A range may be anonymous; it is outside this named-link
+    /// view.
     ///
     /// Several distinct named classes under one spelling are all returned, sorted and
     /// deduplicated; no first-in-dataset-order choice is made. Several separate
@@ -345,9 +350,9 @@ impl<'a> DslView<'a> {
     /// consumer reads the result as "any of these", not as a conjunction.
     ///
     /// # Errors
-    /// Refuses a domain that is a class expression other than a union of IRIs, and
-    /// refuses a signature when both spellings of a field supply different named
-    /// endpoint sets.
+    /// Refuses a domain that is a class expression other than a union of IRIs or a
+    /// property restriction, and refuses a signature when both spellings of a field
+    /// supply different named endpoint sets.
     pub fn named_property_signature(
         &self,
         property: &str,
@@ -359,7 +364,8 @@ impl<'a> DslView<'a> {
     }
 
     /// The named endpoints of one field, under one spelling. Domains expand a
-    /// `logic:unionOf` into its member IRIs and refuse any other class expression.
+    /// `logic:unionOf` into its member IRIs, pass over a property restriction, and
+    /// refuse any other class expression.
     fn signature_endpoints(
         &self,
         property: &str,
@@ -372,7 +378,7 @@ impl<'a> DslView<'a> {
                 names.push(iri.clone());
                 continue;
             }
-            if !domain {
+            if !domain || self.is_property_restriction(&value) {
                 continue;
             }
             let members = self.union_members(&value)?;
@@ -403,6 +409,21 @@ impl<'a> DslView<'a> {
         names.sort();
         names.dedup();
         Ok(names)
+    }
+
+    /// Whether a class expression is a property restriction: typed
+    /// `logic:Restriction` and naming its property with an IRI `logic:onProperty`.
+    /// A node that has only one of the two is not recognized.
+    fn is_property_restriction(&self, value: &DslTerm) -> bool {
+        let typed = self
+            .objects_of_term(value, RDF_TYPE)
+            .iter()
+            .any(|class| class.as_iri() == Some(LOGIC_RESTRICTION));
+        typed
+            && self
+                .objects_of_term(value, LOGIC_ON_PROPERTY)
+                .iter()
+                .any(|property| property.as_iri().is_some())
     }
 
     /// The members of a `logic:unionOf` class expression, or none when the value is

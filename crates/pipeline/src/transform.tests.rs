@@ -179,6 +179,29 @@ fn suppression_vocab_reads_canonical_logic_signature() {
     assert!(suppression_vocab(&graph).is_err());
 }
 
+/// The transform's suppression vocabulary builds over the repository's own slices that
+/// author a property-restriction domain (`gmeow:hasGranularity` and `gmeow:coarsenTo`
+/// in the kernel, `math:compilesToLogicFormula` in math), so saturation and prepared
+/// projection accept the corpus ontology.
+#[test]
+fn suppression_vocab_admits_the_repository_restriction_domains() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let modules = [
+        "slices/core/kernel/module.ttl",
+        "slices/grounding/math/module.ttl",
+    ]
+    .iter()
+    .map(|rel| std::fs::read_to_string(root.join(rel)).expect("authored slice module is readable"))
+    .collect::<Vec<_>>()
+    .join("\n");
+    let parsed = purrdf::parse_dataset(modules.as_bytes(), "text/turtle", None)
+        .expect("the authored slice modules parse");
+    let graph = Graph::from_default_dataset(&parsed).expect("the slice modules form one graph");
+    if let Err(refusal) = suppression_vocab(&graph) {
+        panic!("the repository's restriction domains are admitted: {refusal}");
+    }
+}
+
 #[test]
 fn curie_prefers_longest_namespace() {
     assert_eq!(

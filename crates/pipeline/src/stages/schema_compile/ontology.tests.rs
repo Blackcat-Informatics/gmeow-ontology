@@ -354,3 +354,37 @@ fn legacy_signature_lowers_a_named_class_list_shared_with_a_nominal() {
         serde_json::from_str(&compilation.compiled.schema_json).expect("compiled schema is JSON");
     assert!(schema["$defs"]["Person"]["properties"]["gmeow:displayName"].is_object());
 }
+
+/// The schema ontology builds over the repository's own slices that author a
+/// property-restriction domain. A canonical `logic:domain` restriction
+/// (`gmeow:hasGranularity`, `gmeow:coarsenTo`) names no class, so it adds no named
+/// domain. A legacy `rdfs:domain` restriction (`math:compilesToLogicFormula`) keeps
+/// both of its authored expressions as blank-node domains.
+#[test]
+fn schema_ontology_admits_the_repository_restriction_domains() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let modules = [
+        "slices/core/kernel/module.ttl",
+        "slices/grounding/math/module.ttl",
+    ]
+    .iter()
+    .map(|rel| std::fs::read_to_string(root.join(rel)).expect("authored slice module is readable"))
+    .collect::<Vec<_>>()
+    .join("\n");
+    let modules = purrdf::parse_dataset(modules.as_bytes(), "text/turtle", None)
+        .expect("the authored slice modules parse");
+    let ontology = match schema_ontology(b"", &modules) {
+        Ok(ontology) => ontology,
+        Err(refusal) => panic!("the repository's restriction domains are admitted: {refusal}"),
+    };
+    let domain = ontology
+        .term_id_by_iri(RDFS_DOMAIN)
+        .expect("signatures carry domain triples");
+    let lowering = ontology
+        .term_id_by_iri("https://blackcatinformatics.ca/math/compilesToLogicFormula")
+        .expect("the math lowering property is retained");
+    let expressions = default_graph_pattern(&ontology, Some(lowering), Some(domain), None)
+        .filter(|quad| matches!(ontology.resolve(quad.o), TermRef::Blank { .. }))
+        .count();
+    assert_eq!(expressions, 2, "both authored restriction domains are kept");
+}
