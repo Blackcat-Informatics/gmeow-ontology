@@ -650,4 +650,4 @@ msgstr "décrire"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/assertoricDescribe|skos:definition"
 msgid "The standpoint describes the proposition and does not put it forward. It does not assert, conjecture or suppose the proposition. A statement held with this force is reported as the source's description of a statement, with no claim that the statement holds."
-msgstr "Le point de vue décrit la proposition sans la mettre en avant. Il n'assert, ne conjecture ni ne suppose la proposition. Un énoncé porté avec cette force est rapporté comme la description d'un énoncé par sa source, sans prétendre que l'énoncé tient."
+msgstr "Le point de vue décrit la proposition sans la mettre en avant. Il n'affirme, ne conjecture ni ne suppose la proposition. Un énoncé porté avec cette force est rapporté comme la description d'un énoncé par sa source, sans prétendre que l'énoncé tient."
