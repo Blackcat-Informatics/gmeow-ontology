@@ -32,6 +32,7 @@ mod families;
 mod input;
 mod retained;
 pub(crate) mod source_grammar;
+mod withheld;
 pub(crate) use families::NativeWorldSnapshot;
 pub(crate) use retained::RetainedJoint;
 
@@ -644,6 +645,7 @@ impl JointProgram {
         }
         let mut terminal = NativeClosureStatus::Completed;
         let mut inference_exhausted = false;
+        let mut withheld = withheld::Withheld::new(&effects);
         'strata: for index in 0..total {
             tracing::info!(
                 target: "pipeline_phase",
@@ -657,8 +659,11 @@ impl JointProgram {
                     .sum::<usize>(),
                 "reason phase boundary",
             );
+            // A withheld world stops advancing: no later stratum starts in it.
             for (world, runtime) in &mut runtimes {
-                runtime.start_stratum(&plans[world], index);
+                if !withheld.contains(world) {
+                    runtime.start_stratum(&plans[world], index);
+                }
             }
             // A cut stops fresh work, but already admitted proofs in the reached
             // stratum can still publish through successive frozen rounds. This
@@ -668,7 +673,10 @@ impl JointProgram {
             // round that follows a Datalog-only round with nothing left to add, so every
             // trigger is checked against the Datalog closure of what already exists.
             // A witness obligation that derived facts already satisfy is never minted.
-            let has_minting = plans.values().any(|plan| {
+            let has_minting = plans.iter().any(|(world, plan)| {
+                if withheld.contains(world) {
+                    return false;
+                }
                 let stratum = &plan.strata[index];
                 stratum.producers.iter().any(|producer| producer.mints())
                     || stratum
@@ -697,9 +705,9 @@ impl JointProgram {
                 let mut rounds = std::collections::BTreeMap::new();
                 let mut truncated = false;
                 let mut inference_cut = false;
-                let mut blocked = BTreeSet::new();
+                let mut blocked = std::collections::BTreeMap::new();
                 for (world, runtime) in &mut runtimes {
-                    if draining_retained {
+                    if draining_retained || withheld.contains(world) {
                         rounds.insert(world.clone(), RoundCandidateBuffer::new());
                         continue;
                     }
@@ -713,7 +721,9 @@ impl JointProgram {
                     )?;
                     truncated |= round.truncated;
                     inference_cut |= round.inference_cut;
-                    blocked.extend(round.blocked);
+                    if !round.blocked.is_empty() {
+                        blocked.insert(world.clone(), round.blocked);
+                    }
                     if !runtime.gaps.is_empty() {
                         return Err(crate::reason::builtin_gap::builtin_gap_refusal(
                             &runtime.gaps,
@@ -734,16 +744,23 @@ impl JointProgram {
                         .sum::<usize>(),
                     "reason phase boundary",
                 );
-                let retained_heads = match &mut reuse {
+                let mut retained_heads = match &mut reuse {
                     Some(reuse) => reuse.gather(index, &runtimes, &mut rounds)?,
                     None => std::collections::BTreeMap::new(),
                 };
+                for (world, round) in &mut rounds {
+                    if withheld.contains(world) {
+                        *round = RoundCandidateBuffer::new();
+                        retained_heads.remove(world);
+                    }
+                }
                 // Every producer reads the same cross-world frozen round. World
                 // stores stay unchanged until all owner-routed candidates exist.
                 if !draining_retained && let Some(modal) = &modal {
                     let selected: Vec<_> = modal_range
                         .clone()
                         .filter(|effect| schedule.strata[*effect] == index)
+                        .filter(|effect| !withheld.contains(&effects[*effect].owner))
                         .map(|effect| effect - modal_start)
                         .collect();
                     let completion = schedule.completed_reads(modal_range.clone(), index);
@@ -775,6 +792,7 @@ impl JointProgram {
                     let selected: Vec<_> = contextual_range
                         .clone()
                         .filter(|effect| schedule.strata[*effect] == index)
+                        .filter(|effect| !withheld.contains(&effects[*effect].owner))
                         .map(|effect| effect - contextual_start)
                         .collect();
                     let completion = schedule.completed_reads(contextual_range.clone(), index);
@@ -839,14 +857,17 @@ impl JointProgram {
                         inference_exhausted |= inference_cut;
                         break 'strata;
                     }
-                    if !blocked.is_empty() {
-                        terminal = NativeClosureStatus::Blocked {
-                            reads: blocked.into_iter().collect(),
-                        };
-                        break 'strata;
-                    }
+                    // A world that concludes this stratum blocked, and every world with a
+                    // reader path to it, stops here. Every other world completes the
+                    // stratum and continues.
+                    withheld.withhold(blocked);
                     for (world, runtime) in &mut runtimes {
-                        runtime.complete_stratum(&plans[world], index);
+                        if !withheld.contains(world) {
+                            runtime.complete_stratum(&plans[world], index);
+                        }
+                    }
+                    if runtimes.keys().all(|world| withheld.contains(world)) {
+                        break 'strata;
                     }
                     break;
                 }
@@ -920,11 +941,15 @@ impl JointProgram {
                 "reason phase boundary",
             );
         }
-        // Final observations use the same scheduled terminal in every world.
-        // A later world's analysis cannot retroactively change the completion
-        // evidence supplied to an earlier or later sibling. Aggregate actual
-        // analysis exhaustion only after every required observation finishes.
-        for runtime in runtimes.values_mut() {
+        // Final observations use each world's own terminal. A world with no reader
+        // path to a withheld world is decided independently and observes the run's
+        // scheduled terminal; a withheld world and its readers keep the blocked
+        // terminal naming the reads that withheld them. A later world's analysis
+        // cannot retroactively change the completion evidence supplied to an earlier
+        // or later sibling. Aggregate actual analysis exhaustion only after every
+        // required observation finishes.
+        for (world, runtime) in &mut runtimes {
+            let terminal = withheld.terminal(world, &terminal);
             runtime.family.finish(
                 &families::FinalEvidence {
                     store: &runtime.store,
@@ -938,6 +963,13 @@ impl JointProgram {
                 &mut runtime.values,
                 &mut runtime.lists,
             )?;
+        }
+        // The run reports blocked while any world is withheld; a run-wide exhaustion
+        // stays exhausted.
+        if terminal == NativeClosureStatus::Completed && !withheld.is_empty() {
+            terminal = NativeClosureStatus::Blocked {
+                reads: withheld.reads(),
+            };
         }
         if runtimes
             .values()

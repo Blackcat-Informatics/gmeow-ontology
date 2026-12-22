@@ -324,3 +324,235 @@ fn a_datatype_upper_bound_does_not_withhold_the_whole_graph_read() {
         fact("urn:wg:holder", TYPE, "urn:wg:bounded"),
     ]);
 }
+
+/// A datatype property whose one asserted value has no admitted interpretation: the world
+/// that holds it retains an `UnsupportedValue` obstruction.
+fn uninterpreted_value() -> Vec<RdfQuad> {
+    vec![
+        fact("urn:wg:dp", TYPE, &format!("{OWL}DatatypeProperty")),
+        fact(
+            "urn:wg:dp",
+            "http://www.w3.org/2000/01/rdf-schema#range",
+            INTEGER,
+        ),
+        literal("urn:wg:v", "urn:wg:dp", "unknown", "urn:wg:uninterpreted"),
+    ]
+}
+
+/// A necessity frame in `world` over an accessibility edge to `endpoint`. A native modal frame
+/// reads the atom in every source world, so its owner reads each sibling world.
+fn modal_frame_in(world: &str, endpoint: &str) -> Vec<RdfQuad> {
+    use crate::modal::{
+        ATOM_OBJECT, ATOM_PREDICATE, ATOM_SUBJECT, MODAL_EVAL_WORLD, NECESSARILY,
+        OVER_ACCESSIBILITY,
+    };
+    const POSSIBLE: &str = "https://blackcatinformatics.ca/logic/epistemicallyPossible";
+    let (frame, body, w0) = (
+        format!("{world}#F"),
+        format!("{world}#B"),
+        format!("{world}#w0"),
+    );
+    in_world(
+        world,
+        vec![
+            fact(&frame, NECESSARILY, &body),
+            fact(&frame, OVER_ACCESSIBILITY, POSSIBLE),
+            fact(&frame, MODAL_EVAL_WORLD, &w0),
+            fact(&body, ATOM_SUBJECT, "urn:wg:x"),
+            fact(&body, ATOM_PREDICATE, "urn:wg:p"),
+            fact(&body, ATOM_OBJECT, "urn:wg:y"),
+            fact(&w0, POSSIBLE, endpoint),
+        ],
+    )
+}
+
+/// Places every statement of `quads` in the named world `graph`.
+fn in_world(graph: &str, quads: Vec<RdfQuad>) -> Vec<RdfQuad> {
+    quads
+        .into_iter()
+        .map(|mut quad| {
+            quad.graph_name = Some(RdfTerm::iri(graph));
+            quad
+        })
+        .collect()
+}
+
+/// The family of every outcome of `world` that the closure reports as blocked.
+fn blocked_outcomes_of(result: &ProgramClosure, world: &str) -> Vec<String> {
+    result
+        .native_families
+        .iter()
+        .filter(|ledger| ledger.world == world)
+        .flat_map(|ledger| &ledger.outcomes)
+        .filter(|outcome| matches!(outcome.completion, NativeFamilyCompletion::Blocked { .. }))
+        .map(|outcome| format!("{:?}", outcome.family))
+        .collect()
+}
+
+/// A world with no reader path to an obstructed sibling world is decided the same way whether
+/// or not the obstructed world is present: its clash completes and none of its families is
+/// withheld. The obstructed world is a datatype with an uninterpreted value, so its one
+/// obstruction cannot reach the clean world's evidence.
+#[test]
+fn a_clean_world_beside_an_obstructed_sibling_is_not_withheld() {
+    const CLEAN: &str = "urn:wg:clean";
+    const DIRTY: &str = "urn:wg:dirty";
+    let mut alone = in_world(CLEAN, clash());
+    let without = run(&program(Vec::new()), &source(alone.clone()));
+    alone.extend(in_world(DIRTY, uninterpreted_value()));
+    let with = run(&program(Vec::new()), &source(alone));
+    assert!(
+        blocked_outcomes_of(&without, CLEAN).is_empty(),
+        "the clean world is withheld with no obstructed sibling: {:?}",
+        blocked_outcomes_of(&without, CLEAN)
+    );
+    assert_eq!(
+        blocked_outcomes_of(&with, CLEAN),
+        Vec::<String>::new(),
+        "the clean world is withheld by its obstructed sibling: {:?}",
+        obstructions(&with)
+    );
+    assert!(
+        with.inferred.iter().any(|row| row.predicate == DONE),
+        "the clean clash is not decided beside an obstructed sibling"
+    );
+    let evidence = |result: &ProgramClosure| -> Vec<String> {
+        result
+            .native_families
+            .iter()
+            .filter(|ledger| ledger.world == CLEAN)
+            .flat_map(|ledger| &ledger.outcomes)
+            .map(|outcome| format!("{:?} {:?}", outcome.family, outcome.completion))
+            .collect()
+    };
+    assert_eq!(
+        evidence(&with),
+        evidence(&without),
+        "the clean world's family evidence changes when an obstructed sibling is present"
+    );
+}
+
+/// A world that reads an obstructed world stays withheld. The reader's modal frame reads the
+/// obstructed endpoint, so the reader's cardinality definition ends Blocked and the run reports
+/// Blocked; the same reader over a clean endpoint is decided.
+#[test]
+fn a_world_that_reads_an_obstructed_world_stays_blocked() {
+    const READER: &str = "urn:wg:reader";
+    const ENDPOINT: &str = "urn:wg:endpoint";
+    let mut quads = in_world(READER, clash());
+    quads.extend(modal_frame_in(READER, ENDPOINT));
+    quads.extend(in_world(
+        ENDPOINT,
+        vec![fact("urn:wg:x", "urn:wg:seed", "urn:wg:y")],
+    ));
+    let clean = run(&program(Vec::new()), &source(quads.clone()));
+    assert_eq!(
+        blocked_outcomes_of(&clean, READER),
+        Vec::<String>::new(),
+        "the reader of a clean endpoint is withheld: {:?}",
+        obstructions(&clean)
+    );
+    assert_eq!(clean.native_status, NativeClosureStatus::Completed);
+    quads.extend(in_world(ENDPOINT, uninterpreted_value()));
+    let obstructed = run(&program(Vec::new()), &source(quads));
+    assert!(
+        !blocked_outcomes_of(&obstructed, READER).is_empty(),
+        "the reader of an obstructed endpoint is decided: {:?}",
+        obstructions(&obstructed)
+    );
+    assert!(
+        matches!(
+            obstructed.native_status,
+            NativeClosureStatus::Blocked { .. }
+        ),
+        "the run reports {:?} while a world is withheld",
+        obstructed.native_status
+    );
+}
+
+/// A reader of a reader of an obstructed world stays withheld: the withheld set is the
+/// transitive closure of the read relation. The modal graph reads every source world, so it
+/// reads the obstructed world; the reasoning graph reads the modal graph through a contextual
+/// request whose context world it is, so the reasoning graph's families end Blocked beside
+/// the modal graph's. With the obstruction removed the reasoning graph is decided.
+#[test]
+fn a_reasoning_reader_behind_a_modal_graph_stays_blocked() {
+    use crate::result_rdf::GRAPH_REASONING;
+    const MODAL: &str = "urn:wg:modal";
+    const ENDPOINT: &str = "urn:wg:endpoint";
+    const OBSTRUCTED: &str = "urn:wg:obstructed";
+    let request = format!(
+        r#"
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix ex: <urn:example:> .
+ex:c a logic:AttributedContext ; logic:contextWorld <{MODAL}> ;
+  logic:contextStandpoint ex:s ; logic:evidenceClosure logic:ClosedWorldClosure .
+ex:request a logic:ContextualEvaluationRequest ;
+  logic:queryFormula ex:formula ; logic:queryContext ex:c .
+ex:formula a logic:Formula ; logic:relation ex:predicate ;
+  logic:argument [ logic:termIndex 0 ; logic:termIri ex:item ],
+                 [ logic:termIndex 1 ; logic:termIri ex:value ] .
+"#
+    );
+    let request = purrdf::parse_dataset(request.as_bytes(), "application/trig", None)
+        .expect("the contextual request is well formed");
+    let mut quads: Vec<RdfQuad> = request.owned_quads().collect();
+    quads.extend(modal_frame_in(MODAL, ENDPOINT));
+    quads.extend(in_world(OBSTRUCTED, clash()));
+    let clean = run(&program(Vec::new()), &source(quads.clone()));
+    assert!(
+        clean
+            .native_families
+            .iter()
+            .any(|ledger| ledger.world == GRAPH_REASONING),
+        "the contextual request did not run in the reasoning graph"
+    );
+    assert_eq!(
+        blocked_outcomes_of(&clean, GRAPH_REASONING),
+        Vec::<String>::new(),
+        "the reasoning graph is withheld with no obstructed world: {:?}",
+        obstructions(&clean)
+    );
+    quads.extend(in_world(OBSTRUCTED, uninterpreted_value()));
+    let obstructed = run(&program(Vec::new()), &source(quads));
+    assert!(
+        !blocked_outcomes_of(&obstructed, MODAL).is_empty(),
+        "the modal graph reads an obstructed world and is decided: {:?}",
+        obstructions(&obstructed)
+    );
+    assert!(
+        !blocked_outcomes_of(&obstructed, GRAPH_REASONING).is_empty(),
+        "the reasoning graph reads the withheld modal graph and is decided: {:?}",
+        obstructions(&obstructed)
+    );
+}
+
+/// The chase termination demonstrators read nothing from a sibling world, so an obstructed
+/// sibling withholds none of their families.
+#[test]
+fn the_termination_demonstrators_beside_an_obstructed_sibling_are_not_withheld() {
+    const DIRTY: &str = "urn:wg:dirty";
+    let demonstrators = crate::termination_demonstrators::termination_ladder_demonstrators();
+    let mut quads = in_world(DIRTY, uninterpreted_value());
+    for (graph, ttl) in demonstrators {
+        let dataset = purrdf::parse_dataset(ttl.as_bytes(), "text/turtle", None)
+            .expect("the demonstrator Turtle is well formed");
+        quads.extend(in_world(graph, dataset.owned_quads().collect()));
+    }
+    let result = run(&program(Vec::new()), &source(quads));
+    for (graph, _) in demonstrators {
+        assert!(
+            result
+                .native_families
+                .iter()
+                .any(|ledger| ledger.world == graph),
+            "the demonstrator <{graph}> was not run"
+        );
+        assert_eq!(
+            blocked_outcomes_of(&result, graph),
+            Vec::<String>::new(),
+            "the demonstrator <{graph}> is withheld by its obstructed sibling: {:?}",
+            obstructions(&result)
+        );
+    }
+}
