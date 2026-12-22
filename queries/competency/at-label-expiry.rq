@@ -1,0 +1,15 @@
+# Competency question: which moderation labels lapse between two instants, and what
+# is each one's status at the earlier and the later instant? A label is in force
+# while its expiry is later than the instant, and lapsed at or after it. The label
+# itself is never deleted, so both answers are read from the same record.
+PREFIX lab: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-labels/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?label ?before ?after WHERE {
+    ?label a lab:ModerationLabel ;
+           lab:expires ?expires .
+    FILTER (?expires > "2026-01-01T00:00:00Z"^^xsd:dateTime
+        && ?expires <= "2026-12-01T00:00:00Z"^^xsd:dateTime)
+    BIND (IF(?expires > "2026-01-01T00:00:00Z"^^xsd:dateTime, "in-force", "lapsed") AS ?before)
+    BIND (IF(?expires > "2026-12-01T00:00:00Z"^^xsd:dateTime, "in-force", "lapsed") AS ?after)
+}
