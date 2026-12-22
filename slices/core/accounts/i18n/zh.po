@@ -700,3 +700,9 @@ msgstr "不要用于账户所属的服务或网络（用 gmeow:accountService）
 msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Assert one gmeow:accountServiceEndpoint statement per hosting period on the OnlineAccount and annotate it with gmeow:validFrom and, once the account has moved, gmeow:validUntil; read the current endpoint as the statement whose period contains the instant of interest."
 msgstr "在 OnlineAccount 上为每个托管时段断言一条 gmeow:accountServiceEndpoint 陈述，以 gmeow:validFrom 标注，账户迁走后再加 gmeow:validUntil；当前端点即其时段包含所关注时刻的那条陈述。"
+
+msgid "A post the reader may see."
+msgstr "读者可以看到的一条帖子。"
+
+msgid "A post the reader saw before its withdrawal."
+msgstr "读者在撤回前看到过的一条帖子。"

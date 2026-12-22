@@ -700,3 +700,9 @@ msgstr "À éviter pour le service ou le réseau auquel appartient le compte (gm
 msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Assert one gmeow:accountServiceEndpoint statement per hosting period on the OnlineAccount and annotate it with gmeow:validFrom and, once the account has moved, gmeow:validUntil; read the current endpoint as the statement whose period contains the instant of interest."
 msgstr "Affirmer un énoncé gmeow:accountServiceEndpoint par période d’hébergement sur l’OnlineAccount et l’annoter avec gmeow:validFrom puis, une fois le compte déplacé, gmeow:validUntil ; lire le point de terminaison courant comme l’énoncé dont la période contient l’instant considéré."
+
+msgid "A post the reader may see."
+msgstr "Une publication que le lecteur peut voir."
+
+msgid "A post the reader saw before its withdrawal."
+msgstr "Une publication que le lecteur a vue avant son retrait."

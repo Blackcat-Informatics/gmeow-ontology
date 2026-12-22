@@ -625,6 +625,21 @@ SELECT ?post WHERE {
     gmeow:cqExpectRowCount 0 ;
     gmeow:cqResultShape prt:cqReaderHistoryShape .
 
+prt:cqReaderHistoryTrace a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/>
+SELECT ?post WHERE {
+  GRAPH ex:readerHistory {
+    ?post gmeow:observationResult gmeow:disclosureNonAcknowledgement .
+  }
+}""" ;
+    gmeow:cqDataFile "examples/at-protected.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:accounts:at-protected> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "The historical reader view carries no non-acknowledgement at any instant, so neither the earlier visibility answer nor the withdrawal answer leaves a withholding trace there."@x-gmeow-english ;
+    gmeow:cqExpectRowCount 0 ;
+    gmeow:cqResultShape prt:cqReaderHistoryShape .
+
 prt:cqReaderHistoryShape a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
     logic:declaresColumn
