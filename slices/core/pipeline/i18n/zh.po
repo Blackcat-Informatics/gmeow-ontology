@@ -1545,6 +1545,38 @@ msgctxt "https://blackcatinformatics.ca/gmeow/PipelineStageMemoryBoundary|http:/
 msgid "The operational boundary reporting every stage that completes above its authored gmeow:budgetMaxMemoryBytes, with the stage, the observed bytes and the declared bound."
 msgstr "报告每个完成时超过其所声明 gmeow:budgetMaxMemoryBytes 的阶段、并给出阶段、观测字节数和声明上限的操作性边界。"
 
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockUnreadable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "substrate lock unreadable"
+msgstr "基底锁文件不可读"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockUnreadable|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational failure of a build-input lock check that cannot read a manifest or lockfile from disk, retaining the path and the original I/O cause."
+msgstr "构建输入锁检查无法从磁盘读取清单或锁文件时的操作性故障，并保留路径与原始 I/O 原因。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockReadBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "substrate lock read boundary"
+msgstr "基底锁读取边界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockReadBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring every manifest and lockfile named by the substrate lock check to be readable before the declared PurRDF requirement is resolved."
+msgstr "要求基底锁检查所指明的每个清单和锁文件在解析所声明的 PurRDF 要求之前都可读的操作性边界。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "substrate lock refusal"
+msgstr "基底锁拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal of a manifest or lockfile that does not parse, or of a PurRDF resolution that does not satisfy the declared requirement, retaining the file and the defect."
+msgstr "对无法解析的清单或锁文件、或不满足所声明要求的 PurRDF 解析结果的操作性拒绝，并保留文件与缺陷。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockResolutionBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "substrate lock resolution boundary"
+msgstr "基底锁解析边界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockResolutionBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring every manifest and lockfile to parse and the locked PurRDF selection to satisfy the declared requirement before authenticated build inputs are accepted."
+msgstr "要求每个清单和锁文件都能解析、且所锁定的 PurRDF 选择在构建输入被认可之前满足所声明要求的操作性边界。"
+
 msgctxt "https://blackcatinformatics.ca/gmeow/attachesGraph|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Declare a named graph a build stage contributes to the carrier, so the dependency order is derivable and the superset gate can map every output to its producer — and so the scheduler can verify at run time that the stage attaches exactly what it declares (no undeclared or unfulfilled attachment)."
 msgstr "声明某个构建阶段向载体贡献的命名图，使依赖顺序可以推导，超集闸门能够把每个输出映射到其生产者——并使调度器能够在运行时核实该阶段恰好附加其所声明的内容（没有未声明或未履行的附加）。"

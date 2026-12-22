@@ -700,3 +700,43 @@ msgstr "不要用于账户所属的服务或网络（用 gmeow:accountService）
 msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceEndpoint|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Assert one gmeow:accountServiceEndpoint statement per hosting period on the OnlineAccount and annotate it with gmeow:validFrom and, once the account has moved, gmeow:validUntil; read the current endpoint as the statement whose period contains the instant of interest."
 msgstr "在 OnlineAccount 上为每个托管时段断言一条 gmeow:accountServiceEndpoint 陈述，以 gmeow:validFrom 标注，账户迁走后再加 gmeow:validUntil；当前端点即其时段包含所关注时刻的那条陈述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/visiblePost|https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/text"
+msgid "A post the reader may see."
+msgstr "读者可以看到的一条帖子。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/earlierPost|https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/text"
+msgid "A post the reader saw before its withdrawal."
+msgstr "读者在撤回前看到过的一条帖子。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/cqLabelExpiry|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A label lapses when its expiry passes. The label is in force before the expiry and lapsed after it, and both answers are read from the one record."
+msgstr "标签在到期时刻过去后失效。标签在到期之前有效，之后失效，两个答案都从同一条记录中读取。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/cqLabelRetraction|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A retraction is a later claim by the labeler. The label is in force before the retraction was asserted and retracted after it, and the label itself stays on the record."
+msgstr "撤销是标注者后来提出的一项断言。标签在撤销被断言之前有效，之后被撤销，而标签本身仍保留在记录上。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/cqLabelConflict|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Two labelers may label one record with different values. Both labels are in force and both are answered, so neither labeler's value replaces the other."
+msgstr "两个标注者可以用不同的值标注同一条记录。两个标签都有效，也都出现在答案中，因此任何一方的值都不会取代另一方。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/cqStrongRefResolvedBeforeDeletion|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "At an instant before the target was deleted, a strong reference to it resolves, and the quote answers as resolved."
+msgstr "在目标被删除之前的某一时刻，指向它的强引用可以解析，引用帖按已解析作答。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/cqStrongRefUnresolvedAfterDeletion|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "At an instant after the target was deleted, the same strong reference is unresolved, and the quote is reported rather than dropped."
+msgstr "在目标被删除之后的某一时刻，同一强引用无法解析，引用帖会被报告而不是被丢弃。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/cqReaderViewBeforeWithdrawal|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Before its withdrawal instant the reader sees the post, and the reader's view carries no non-acknowledgement for it."
+msgstr "在撤回时刻之前，读者能看到这条帖子，读者视图中没有针对它的不确认存在记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/cqReaderViewAfterWithdrawal|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "After its withdrawal instant the post is absent from the reader's view, and the withdrawal leaves no reader-visible trace."
+msgstr "在撤回时刻之后，这条帖子不在读者视图中，撤回也不会留下读者可见的痕迹。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/cqReaderHistoryTrace|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The historical reader view carries no non-acknowledgement and no triple that names the withheld label or the decision at any instant, so neither the earlier visibility answer nor the withdrawal answer leaves a withholding trace there."
+msgstr "历史读者视图在任何时刻都没有不确认存在记录，也没有提及被扣留标签或该决定的三元组，因此无论是先前的可见性答案还是撤回答案，都不会在其中留下扣留痕迹。"

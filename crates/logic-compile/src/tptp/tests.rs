@@ -1404,6 +1404,9 @@ fn blank_schema_class_support_does_not_admit_literal_class_objects() {
     }
 }
 
+/// PROTECTS: a source-admission diagnostic names the element the compiler objected to, as a
+/// `(subject <id>)` suffix, so a report points at the statement; and an ambiguous class
+/// constraint is malformed while an identical repetition is not.
 #[test]
 fn class_constraint_ambiguity_is_malformed_but_identical_repetition_is_not() {
     for (properties, ambiguous) in [("ex:p, ex:q", true), ("ex:p, ex:p", false)] {
@@ -1429,6 +1432,7 @@ fn class_constraint_ambiguity_is_malformed_but_identical_repetition_is_not() {
             assert!(projection.blockers.iter().any(|blocker| {
                 blocker.code == "COMPILER_ERROR_IN_SELECTED_THEORY"
                     && blocker.reason.contains("AMBIGUOUS_RESTRICTION_PROPERTY")
+                    && blocker.reason.ends_with("(subject https://example.org/r)")
             }));
         } else {
             assert_eq!(

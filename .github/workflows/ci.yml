@@ -325,6 +325,12 @@ jobs:
           tar xzf .cache/wasm-refresh/binaryen.tar.gz -C .cache/wasm-refresh/binaryen --strip-components=1
           echo "$GITHUB_WORKSPACE/.cache/wasm-refresh/binaryen/bin" >> "$GITHUB_PATH"
 
+      - name: Install the pinned BLAKE3 digest tool for the lang source pin check
+        if: ${{ inputs.maint_wasm_refresh == 'images' }}
+        run: |
+          set -euo pipefail
+          cargo install --locked b3sum --version "$(make --no-print-directory print-b3sum-ver)"
+
       - name: Record the pipeline stage's source quality assessment
         if: ${{ inputs.maint_wasm_refresh == 'images' }}
         run: |

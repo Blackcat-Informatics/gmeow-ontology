@@ -932,21 +932,49 @@ fn published_graph(abox: &Graph, suppressed: &BTreeSet<String>) -> gmeow_errors:
 
 fn suppression_vocab(onto: &Graph) -> gmeow_errors::Result<SuppressionVocab> {
     let classes = subclass_closure(onto, GM_APPELLATION);
-    let mut bearer: BTreeSet<String> = BTreeSet::new();
-    for (prop, rng) in subject_objects(onto, RDFS_RANGE) {
-        if classes.contains(&term_token(&rng))
-            && let Some(prop) = subject_iri(&prop)
-        {
-            bearer.insert(prop);
+    let view = gmeow_logic_compile::ingest::DslView::new(&onto.ds);
+    let mut properties: BTreeSet<String> = BTreeSet::new();
+    for predicate in [
+        gmeow_ns::LOGIC_DOMAIN,
+        gmeow_ns::LOGIC_RANGE,
+        RDFS_DOMAIN,
+        RDFS_RANGE,
+    ] {
+        for (subject, _) in subject_objects(onto, predicate) {
+            if let Some(prop) = subject_iri(&subject) {
+                properties.insert(prop);
+            }
         }
     }
+    let mut bearer: BTreeSet<String> = BTreeSet::new();
     let mut domain_props: BTreeSet<String> = BTreeSet::new();
-    for (prop, dom) in subject_objects(onto, RDFS_DOMAIN) {
-        if classes.contains(&term_token(&dom))
-            && let Some(prop) = subject_iri(&prop)
-        {
-            domain_props.insert(prop);
+    // Every refused signature is reported together, so one run names all of them.
+    let mut refusals = Vec::new();
+    for prop in properties {
+        match view.named_property_signature(&prop) {
+            Ok(signature) => {
+                if signature
+                    .range
+                    .iter()
+                    .any(|rng| classes.contains(&format!("<{rng}>")))
+                {
+                    bearer.insert(prop.clone());
+                }
+                if signature
+                    .domain
+                    .iter()
+                    .any(|dom| classes.contains(&format!("<{dom}>")))
+                {
+                    domain_props.insert(prop);
+                }
+            }
+            Err(refusal) => refusals.push(refusal.to_string()),
         }
+    }
+    if !refusals.is_empty() {
+        return Err(gmeow_errors::Diag::of_kind(crate::error::Transform {
+            message: refusals.join("\n"),
+        }));
     }
     let mut coarsen_guarded = BTreeSet::new();
     for (sub, obj) in subject_objects(onto, GM_COARSEN_GUARDED) {

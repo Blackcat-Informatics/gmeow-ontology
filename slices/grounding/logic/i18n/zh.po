@@ -23977,6 +23977,62 @@ msgctxt "https://blackcatinformatics.ca/logic/CompilerSourceBoundary|http://www.
 msgid "An unreadable source file fails before a theory is emitted."
 msgstr "无法读取的源文件会在输出理论之前导致失败。"
 
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "native engine refusal"
+msgstr "原生引擎拒绝"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An operational refusal by the native engine to execute a program for a reason it names: a program it cannot certify to terminate, or a source scope the selected profile does not execute. The engine neither failed nor decided, and the refusal retains its reason, the particulars the refusing step reported and any analysis bound that coarsened the analysis."
+msgstr "原生引擎出于其所指明的原因拒绝执行程序的操作性拒绝：无法证明会终止的程序，或所选配置不执行的源作用域。引擎既未失败也未作出判定，该拒绝保留其原因、拒绝步骤所报告的细节，以及使分析变粗的任何分析界限。"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the native engine declines a program or a source scope and reports why."
+msgstr "当原生引擎拒绝某个程序或源作用域并说明原因时使用。"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not classify a crash, an internal fault or an exhausted resource limit as a refusal, and do not read a refusal as consistency or as a refutation."
+msgstr "不要把崩溃、内部故障或资源上限耗尽归为拒绝，也不要把拒绝读作一致性或反驳。"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Report the selection as not decided, keep the refusal reason, each gap and each analysis bound, and let any other engine leg still decide."
+msgstr "将所选内容报告为未判定，保留拒绝原因、每项缺口与每个分析界限，并让其他引擎分支仍可作出判定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A refusal says what the engine declined to run; it makes no claim about the program's models."
+msgstr "拒绝说明引擎拒绝运行了什么；它不对程序的模型作任何断言。"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "Two rules that feed an existential head back into its own body have no termination certificate, so the native engine refuses the program."
+msgstr "两条把存在量化的头部回馈到自身规则体的规则没有终止证书，因此原生引擎拒绝该程序。"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "native engine admission"
+msgstr "原生引擎准入"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring the native engine to execute only programs it can certify and source scopes its selected profile executes, and to name the reason when it declines."
+msgstr "要求原生引擎只执行其能证明的程序以及所选配置所执行的源作用域，并在拒绝时指明原因的操作性边界。"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the boundary enforced by native engine refusal diagnostics."
+msgstr "用于标识由原生引擎拒绝诊断所强制执行的边界。"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not replace a declined program with an empty or partial closure."
+msgstr "不要用空的或部分的闭包取代被拒绝的程序。"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select the profile, retain the refusal reason, its gaps and its analysis bounds, and report the selection as not decided."
+msgstr "选定配置，保留拒绝原因、其缺口与分析界限，并将所选内容报告为未判定。"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Execution failures remain distinct from this boundary; only a named refusal is a refusal."
+msgstr "执行失败与此边界相区别；只有被指明的拒绝才是拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|http://www.w3.org/2004/02/skos/core#example"
+msgid "A module-scoped axiom handed to the world-local template profile is declined with the axiom named."
+msgstr "交给世界本地模板配置的模块作用域公理被拒绝，并指明该公理。"
+
 msgctxt "https://blackcatinformatics.ca/logic/rdfNumericExactDivide|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "exact RDF numeric quotient"
 msgstr "精确 RDF 数值商"

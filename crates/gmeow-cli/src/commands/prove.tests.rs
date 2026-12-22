@@ -219,3 +219,89 @@ fn an_engine_failure_keeps_the_selection_and_the_drops_named_before_it() {
     assert_eq!(selection.drops, [named]);
     assert!(report.admission.is_some());
 }
+
+/// PROTECTS: an engine that declines a program for a reason it names (including a source
+/// scope the world-local profile does not execute) leaves the native leg `refused` and
+/// reports the reason, each gap and each analysis bound as drops, so the selection is
+/// not decided rather than failed.
+#[test]
+fn a_named_native_refusal_refuses_the_leg_and_names_its_reasons_as_drops() {
+    let refusal = gmeow_errors::Diag::of_kind(gmeow_logic::error::NativeRefusal {
+        reason: "world-local template admission refuses unexecuted source scope".to_owned(),
+        gaps: vec!["rule/0: scope".to_owned()],
+        bounds: vec!["refinement depth 3".to_owned()],
+    });
+    let directory = tempfile::tempdir().expect("scratch directory");
+    let source = directory.path().join("a.logic.ttl");
+    std::fs::write(
+        &source,
+        "<urn:a> <https://blackcatinformatics.ca/logic/instanceOf> <urn:A> .",
+    )
+    .expect("source");
+    let Ok(loaded) = load(&[source]) else {
+        panic!("a one-fact theory loads");
+    };
+    let mut drops = std::collections::BTreeSet::new();
+    let leg = super::native_engine_error(refusal, &loaded.theory, None, Vec::new(), &mut drops)
+        .unwrap_or_else(|_| panic!("a named refusal is not an execution failure"));
+    assert_eq!(leg.verdict, "refused");
+    assert!(!leg.source_complete);
+    let wire = serde_json::to_value(&leg).expect("native leg serializes");
+    assert_eq!(wire["verdict"], "refused");
+    assert_eq!(
+        wire.get("information_state"),
+        Some(&serde_json::Value::Null)
+    );
+    assert_eq!(wire.get("completeness"), Some(&serde_json::Value::Null));
+    let codes: Vec<&str> = drops.iter().map(|drop| drop.code.as_str()).collect();
+    for expected in [
+        "NATIVE_REFUSED",
+        "NATIVE_REFUSAL_REASON",
+        "NATIVE_ANALYSIS_BOUND",
+    ] {
+        assert!(codes.contains(&expected), "{expected} in {codes:?}");
+    }
+}
+
+/// PROTECTS: an engine error that is not a named refusal is an execution failure, never a
+/// drop. It is reported as `NATIVE_EXECUTION_FAILED`, leaves the drops untouched, and the
+/// gate exits 5.
+#[test]
+fn an_internal_native_fault_is_an_execution_failure_with_exit_five() {
+    let fault = gmeow_errors::Diag::of_kind(gmeow_logic::error::Reason {
+        detail: "premise could not be decoded".to_owned(),
+    });
+    let directory = tempfile::tempdir().expect("scratch directory");
+    let source = directory.path().join("a.logic.ttl");
+    std::fs::write(
+        &source,
+        "<urn:a> <https://blackcatinformatics.ca/logic/instanceOf> <urn:A> .",
+    )
+    .expect("source");
+    let Ok(loaded) = load(&[source]) else {
+        panic!("a one-fact theory loads");
+    };
+    let mut drops = std::collections::BTreeSet::new();
+    let Err(failure) =
+        super::native_engine_error(fault, &loaded.theory, None, Vec::new(), &mut drops)
+    else {
+        panic!("an internal fault is not a refusal");
+    };
+    assert!(drops.is_empty(), "{drops:?}");
+    let selection = super::SourceSelection::all_classical_roots(&loaded.theory);
+    let inventory = super::SourceInventory::new(&loaded.theory, selection);
+    let resolved = super::resolve_requested_theory(&inventory, &[]).expect("top-level selection");
+    let native_admission = super::NativeSourceAdmission::inspect_selected(&inventory, &resolved)
+        .expect("native source admission");
+    let report = super::ProveReport::engine_failure(
+        failure,
+        &loaded.identities,
+        None,
+        native_admission,
+        &inventory,
+        1,
+        drops,
+    );
+    assert_eq!(report.common.diagnostics[0].code, "NATIVE_EXECUTION_FAILED");
+    assert_eq!(report.common.exit_code(true), 5);
+}

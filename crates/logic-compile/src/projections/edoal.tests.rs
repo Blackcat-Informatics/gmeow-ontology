@@ -309,6 +309,23 @@ fn object_property_subtype_alone_derives_relation() {
     );
 }
 
+// ── A present canonical `logic:range` decides the kind even when it has no IRI ──────
+
+/// An anonymous `logic:range` expression is a present canonical declaration with no IRI, so
+/// the legacy `rdfs:range` fallback must not decide the kind for it.
+#[test]
+fn anonymous_canonical_range_does_not_fall_back_to_rdfs_range() {
+    let onto_ds = ds(&format!(
+        "{OWL_PREFIX}@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\
+             @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n\
+             gm:anon a owl:AnnotationProperty ;\n\
+                 <https://blackcatinformatics.ca/logic/range> [ a owl:Class ] ;\n\
+                 rdfs:range xsd:dateTime .\n",
+    ));
+    let onto = DslView::new(&onto_ds);
+    assert_eq!(range_entity_kind(&onto, &format!("{GM}anon")), None);
+}
+
 // ── G4: an annotation property ranged on an RDF-namespace datatype (rdf:langString,
 // rdf:HTML, rdf:PlainLiteral) is a literal-valued `property`, not a `relation` ────
 

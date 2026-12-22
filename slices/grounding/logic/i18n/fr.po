@@ -23977,6 +23977,62 @@ msgctxt "https://blackcatinformatics.ca/logic/CompilerSourceBoundary|http://www.
 msgid "An unreadable source file fails before a theory is emitted."
 msgstr "Un fichier source illisible provoque un échec avant l’émission d’une théorie."
 
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "native engine refusal"
+msgstr "refus du moteur natif"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An operational refusal by the native engine to execute a program for a reason it names: a program it cannot certify to terminate, or a source scope the selected profile does not execute. The engine neither failed nor decided, and the refusal retains its reason, the particulars the refusing step reported and any analysis bound that coarsened the analysis."
+msgstr "Refus opérationnel du moteur natif d’exécuter un programme pour une raison qu’il nomme : un programme dont il ne peut certifier la terminaison, ou une portée de source que le profil sélectionné n’exécute pas. Le moteur n’a ni échoué ni décidé, et le refus conserve sa raison, les précisions rapportées par l’étape qui refuse et toute borne d’analyse qui a rendu l’analyse plus grossière."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the native engine declines a program or a source scope and reports why."
+msgstr "Utiliser lorsque le moteur natif décline un programme ou une portée de source et en indique la raison."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not classify a crash, an internal fault or an exhausted resource limit as a refusal, and do not read a refusal as consistency or as a refutation."
+msgstr "Ne pas classer un plantage, une défaillance interne ou une limite de ressource épuisée comme un refus, et ne pas lire un refus comme une cohérence ni comme une réfutation."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Report the selection as not decided, keep the refusal reason, each gap and each analysis bound, and let any other engine leg still decide."
+msgstr "Rapporter la sélection comme non décidée, conserver la raison du refus, chaque lacune et chaque borne d’analyse, et laisser tout autre moteur décider."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A refusal says what the engine declined to run; it makes no claim about the program's models."
+msgstr "Un refus dit ce que le moteur a décliné d’exécuter ; il n’affirme rien sur les modèles du programme."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "Two rules that feed an existential head back into its own body have no termination certificate, so the native engine refuses the program."
+msgstr "Deux règles qui réinjectent une tête existentielle dans leur propre corps n’ont aucun certificat de terminaison, de sorte que le moteur natif refuse le programme."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "native engine admission"
+msgstr "admission du moteur natif"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring the native engine to execute only programs it can certify and source scopes its selected profile executes, and to name the reason when it declines."
+msgstr "Frontière opérationnelle exigeant que le moteur natif n’exécute que les programmes qu’il peut certifier et les portées de source que son profil sélectionné exécute, et qu’il nomme la raison lorsqu’il décline."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the boundary enforced by native engine refusal diagnostics."
+msgstr "Utiliser pour identifier la frontière appliquée par les diagnostics de refus du moteur natif."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not replace a declined program with an empty or partial closure."
+msgstr "Ne pas remplacer un programme décliné par une clôture vide ou partielle."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select the profile, retain the refusal reason, its gaps and its analysis bounds, and report the selection as not decided."
+msgstr "Sélectionner le profil, conserver la raison du refus, ses lacunes et ses bornes d’analyse, et rapporter la sélection comme non décidée."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Execution failures remain distinct from this boundary; only a named refusal is a refusal."
+msgstr "Les échecs d’exécution restent distincts de cette frontière ; seul un refus nommé est un refus."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|http://www.w3.org/2004/02/skos/core#example"
+msgid "A module-scoped axiom handed to the world-local template profile is declined with the axiom named."
+msgstr "Un axiome à portée de module remis au profil de gabarit local au monde est décliné avec l’axiome nommé."
+
 msgctxt "https://blackcatinformatics.ca/logic/rdfNumericExactDivide|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "exact RDF numeric quotient"
 msgstr "quotient numérique RDF exact"

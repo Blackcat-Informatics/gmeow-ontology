@@ -25383,6 +25383,32 @@ logic:CompilerSourceBoundary
     skos:example "An unreadable source file fails before a theory is emitted."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox .
 
+logic:NativeEngineRefusal
+    a logic:Class ;
+    logic:subClassOf logic:LogicConformanceFailure ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "native engine refusal"@x-gmeow-english ;
+    skos:definition "An operational refusal by the native engine to execute a program for a reason it names: a program it cannot certify to terminate, or a source scope the selected profile does not execute. The engine neither failed nor decided, and the refusal retains its reason, the particulars the refusing step reported and any analysis bound that coarsened the analysis."@x-gmeow-english ;
+    gmeow:useWhen "Use when the native engine declines a program or a source scope and reports why."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not classify a crash, an internal fault or an exhausted resource limit as a refusal, and do not read a refusal as consistency or as a refutation."@x-gmeow-english ;
+    gmeow:howToUse "Report the selection as not decided, keep the refusal reason, each gap and each analysis bound, and let any other engine leg still decide."@x-gmeow-english ;
+    skos:scopeNote "A refusal says what the engine declined to run; it makes no claim about the program's models."@x-gmeow-english ;
+    skos:example "Two rules that feed an existential head back into its own body have no termination certificate, so the native engine refuses the program."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:NativeEngineAdmission
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass logic:NativeEngineRefusal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "native engine admission"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring the native engine to execute only programs it can certify and source scopes its selected profile executes, and to name the reason when it declines."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify the boundary enforced by native engine refusal diagnostics."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not replace a declined program with an empty or partial closure."@x-gmeow-english ;
+    gmeow:howToUse "Select the profile, retain the refusal reason, its gaps and its analysis bounds, and report the selection as not decided."@x-gmeow-english ;
+    skos:scopeNote "Execution failures remain distinct from this boundary; only a named refusal is a refusal."@x-gmeow-english ;
+    skos:example "A module-scoped axiom handed to the world-local template profile is declined with the axiom named."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
 logic:BloodPressureCorrespondenceRefusal
     a logic:Class ;
     logic:subClassOf logic:LogicConformanceFailure ;

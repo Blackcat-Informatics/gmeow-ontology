@@ -521,6 +521,14 @@ gmeow:assertoricRetract
     gmeow:graphBoxRole gmeow:boxABox ,
         gmeow:boxCBox .
 
+gmeow:assertoricDescribe
+    a gmeow:AssertoricForce ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/standpoint> ;
+    rdfs:label "describe"@x-gmeow-english ;
+    skos:definition "The standpoint describes the proposition and does not put it forward. It does not assert, conjecture or suppose the proposition. A statement held with this force is reported as the source's description of a statement, with no claim that the statement holds."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox ,
+        gmeow:boxCBox .
+
 gmeow:TruthDirectedness
     a logic:AbstractIndividualType ,
         logic:Class ;

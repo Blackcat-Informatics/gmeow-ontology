@@ -540,7 +540,7 @@ impl NonCouplingPredicates {
                     || object == OWL_ANNOTATION_PROPERTY)
             {
                 self.annotation.insert(subject);
-            } else if p == RDFS_RANGE && object == RDFS_RESOURCE {
+            } else if (p == RDFS_RANGE || p == gmeow_ns::LOGIC_RANGE) && object == RDFS_RESOURCE {
                 self.open_range.insert(subject);
             }
         });

@@ -1119,6 +1119,84 @@ fn insert_lowering_residue(
     }
 }
 
+/// Classify an error the native engine raised: a refusal it names, or a rule head the
+/// chase declines, leaves the leg `refused` with its reasons as drops; every other
+/// error is an execution failure (`NATIVE_EXECUTION_FAILED`, exit 5).
+fn native_engine_error(
+    error: Diag,
+    theory: &gmeow_logic_compile::frontend::CompiledTheory,
+    selected: Option<&gmeow_logic::reason::SelectedProgram>,
+    claims_read: Vec<ReadClaimReport>,
+    drops: &mut BTreeSet<DropRecord>,
+) -> Result<NativeLeg, Box<EngineFailure>> {
+    if let Some(budget) = diag_canonicalization_limit(&error) {
+        return Err(Box::new(EngineFailure {
+            native: None,
+            diagnostic: canonicalization_limit_failure(&budget, "native closure", error, &[]),
+            claims_read,
+        }));
+    }
+    let authored = match selected
+        .map(|program| program.authored_rule_formulas(theory))
+        .transpose()
+    {
+        Ok(names) => names.unwrap_or_default(),
+        Err(diagnostic) => {
+            return Err(Box::new(EngineFailure {
+                native: None,
+                diagnostic,
+                claims_read,
+            }));
+        }
+    };
+    if let Some(refusal) = error.downcast_ref::<gmeow_logic::error::NativeRefusal>() {
+        drops.insert(DropRecord::new(
+            ENGINE_NATIVE,
+            "NATIVE_REFUSED",
+            refusal.reason.clone(),
+        ));
+        for gap in &refusal.gaps {
+            drops.insert(DropRecord::new(
+                ENGINE_NATIVE,
+                "NATIVE_REFUSAL_REASON",
+                name_authored_rules(gap, &authored),
+            ));
+        }
+        for bound in &refusal.bounds {
+            drops.insert(DropRecord::new(
+                ENGINE_NATIVE,
+                ANALYSIS_BOUND,
+                bound.clone(),
+            ));
+        }
+        insert_lowering_residue(drops, selected);
+        return Ok(NativeLeg::refused(claims_read));
+    }
+    // A rule head the chase cannot carry is a construct the engine does not
+    // support, wherever the rule was authored. The chase's own check decides
+    // it; the whole program is then unexecuted, so the selection cannot be
+    // read as decided without this rule.
+    if let Some(refused) = error.downcast_ref::<gmeow_logic::error::RefusedRuleHead>() {
+        drops.insert(DropRecord::new(
+            ENGINE_NATIVE,
+            "UNSUPPORTED_CONSTRUCT",
+            name_authored_rules(&refused.to_string(), &authored),
+        ));
+        insert_lowering_residue(drops, selected);
+        return Ok(NativeLeg::refused(claims_read));
+    }
+    Err(Box::new(EngineFailure {
+        native: None,
+        diagnostic: caused_diagnostic(
+            "NATIVE_EXECUTION_FAILED",
+            error,
+            "run the native engine over the selection",
+            serde_json::Value::Null,
+        ),
+        claims_read,
+    }))
+}
+
 /// Run the native rule engine over the whole selection and add every construct it
 /// did not decide to `drops`. It ingests compiler-filtered raw assertions and
 /// admitted claims through the closed evidence-only and typed module routes.
@@ -1219,78 +1297,7 @@ fn native_leg(
     let (result, verdict) = match run {
         Ok(outcome) => outcome,
         Err(error) => {
-            if let Some(budget) = diag_canonicalization_limit(&error) {
-                return Err(Box::new(EngineFailure {
-                    native: None,
-                    diagnostic: canonicalization_limit_failure(
-                        &budget,
-                        "native closure",
-                        error,
-                        &[],
-                    ),
-                    claims_read,
-                }));
-            }
-            let authored = match selected
-                .as_ref()
-                .map(|program| program.authored_rule_formulas(theory))
-                .transpose()
-            {
-                Ok(names) => names.unwrap_or_default(),
-                Err(diagnostic) => {
-                    return Err(Box::new(EngineFailure {
-                        native: None,
-                        diagnostic,
-                        claims_read,
-                    }));
-                }
-            };
-            if let Some(refusal) = error.downcast_ref::<gmeow_logic::error::NativeRefusal>() {
-                drops.insert(DropRecord::new(
-                    ENGINE_NATIVE,
-                    "NATIVE_REFUSED",
-                    refusal.reason.clone(),
-                ));
-                for gap in &refusal.gaps {
-                    drops.insert(DropRecord::new(
-                        ENGINE_NATIVE,
-                        "NATIVE_REFUSAL_REASON",
-                        name_authored_rules(gap, &authored),
-                    ));
-                }
-                for bound in &refusal.bounds {
-                    drops.insert(DropRecord::new(
-                        ENGINE_NATIVE,
-                        ANALYSIS_BOUND,
-                        bound.clone(),
-                    ));
-                }
-                insert_lowering_residue(drops, selected.as_ref());
-                return Ok(NativeLeg::refused(claims_read));
-            }
-            // A rule head the chase cannot carry is a construct the engine does not
-            // support, wherever the rule was authored. The chase's own check decides
-            // it; the whole program is then unexecuted, so the selection cannot be
-            // read as decided without this rule.
-            if let Some(refused) = error.downcast_ref::<gmeow_logic::error::RefusedRuleHead>() {
-                drops.insert(DropRecord::new(
-                    ENGINE_NATIVE,
-                    "UNSUPPORTED_CONSTRUCT",
-                    name_authored_rules(&refused.to_string(), &authored),
-                ));
-                insert_lowering_residue(drops, selected.as_ref());
-                return Ok(NativeLeg::refused(claims_read));
-            }
-            return Err(Box::new(EngineFailure {
-                native: None,
-                diagnostic: caused_diagnostic(
-                    "NATIVE_EXECUTION_FAILED",
-                    error,
-                    "run the native engine over the selection",
-                    serde_json::Value::Null,
-                ),
-                claims_read,
-            }));
+            return native_engine_error(error, theory, selected.as_ref(), claims_read, drops);
         }
     };
     let source_complete = admission.complete_for(&result).map_err(|diagnostic| {

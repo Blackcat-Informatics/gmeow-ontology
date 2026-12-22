@@ -675,6 +675,11 @@ fn read_literal_rows(source: &Path) -> Result<Vec<RdfLiteralRow>> {
     parse_rdf_literals(&bytes, "turtle").map_err(|error| at_source(error, source))
 }
 
+fn read_dataset_literal_rows(source: &Path) -> Result<Vec<RdfLiteralRow>> {
+    let bytes = fs::read(source).map_err(|error| source_io_error(source, "read", error))?;
+    parse_rdf_literals(&bytes, "trig").map_err(|error| at_source(error, source))
+}
+
 fn bcp47_to_internal_map_from_rows(rows: &[RdfLiteralRow]) -> BTreeMap<String, String> {
     let mut out = BTreeMap::from([
         ("en".to_owned(), "x-gmeow-english".to_owned()),
@@ -827,12 +832,18 @@ fn current_english_values(
         if optional_metadata(&examples)?.is_some() {
             let mut paths = directory_entries(&examples)?;
             paths.sort();
-            for source in paths
-                .iter()
-                .filter(|path| path.extension().is_some_and(|ext| ext == "ttl"))
-            {
-                collect(&read_literal_rows(source)?);
+            for source in &paths {
+                match source.extension().and_then(|ext| ext.to_str()) {
+                    Some("ttl") => collect(&read_literal_rows(source)?),
+                    Some("trig") => collect(&read_dataset_literal_rows(source)?),
+                    _ => {}
+                }
             }
+        }
+        // Competency questions carry tagged rationales that catalogs translate.
+        let competency = slice.join("tests").join("competency.ttl");
+        if optional_metadata(&competency)?.is_some() {
+            collect(&read_literal_rows(&competency)?);
         }
         let mappings = slice.join("mappings");
         let has_mappings = match mappings.symlink_metadata() {

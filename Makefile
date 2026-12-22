@@ -189,6 +189,9 @@ NEXTEST_PERF_ACCEPT ?= dist/nextest/perf-accept
 MDBOOK_VERSION := 0.5.4
 MDBOOK_TOOL_ROOT := $(abspath .cache/gmeow-tools/mdbook/$(MDBOOK_VERSION))
 MDBOOK_BIN := $(MDBOOK_TOOL_ROOT)/bin/mdbook
+# `b3sum` computes the lang source digest for `verify-lang-source-pin`. CI runner images do
+# not ship it, so a CI lane that reaches the pin check installs exactly this release.
+B3SUM_VERSION := 1.8.7
 MDBOOK_SMOKE_OUT := $(abspath dist/mdbook-smoke)
 # These consumers embed artifacts from the explicit producer, so a source-only
 # prebuild cannot compile them before their exact prepared bytes exist.
@@ -246,7 +249,10 @@ print-binaryen-linux-x64-sha256: ## Print the pinned Linux x86_64 Binaryen archi
 print-mdbook-ver: ## Print the pinned mdBook lane-tool version (Pages caches exactly this).
 	@echo "$(MDBOOK_VERSION)"
 
-.PHONY: help print-binaryen-ver print-mdbook-ver \
+print-b3sum-ver: ## Print the pinned b3sum release (CI installs exactly this for the pin check).
+	@echo "$(B3SUM_VERSION)"
+
+.PHONY: help print-binaryen-ver print-mdbook-ver print-b3sum-ver \
 	install producer-build producer-verify producer-recipe producer-contract-test cli-build consumer-cli-build-materialized fmt lint check-lint lint-issue-refs i18n-lint \
 	validate gts-frame-profile-gate medium-gate medium-consumer-surface reason verify reason-verify rust-prebuild rust-build rust-test rust-docs check heavy check-sync \
 	regen fanout commit normalize build project release release-sign-gts full-release verify-release release-publish clean \
@@ -431,7 +437,7 @@ diagnostics-rust-sarif: ## Emit the user-facing rust diagnostics SARIF via gmeow
 	$(MAKE) lsp-release
 	$(CARGO_TARGET_DIR)/release/gmeow-lsp sarif --out dist/diagnostics/rust --category rust ontology/gmeow.ttl $(shell find conformance -name '*.logic')
 
-check: ## Synchronize generated outputs, then run the local gate DAG (every task, accurate dependencies). THE developer entry point: it materializes generated/ AND gates, in one host-locked run.
+check: verify-lang-source-pin ## Synchronize generated outputs, then run the local gate DAG (every task, accurate dependencies). THE developer entry point: it materializes generated/ AND gates, in one host-locked run.
 	SYNC_MODE=update cargo xtask check $(CHECK_ARGS)
 
 heavy: ## CI-ONLY breadth lane: the soak / whole-corpus / cross-toolchain gates lifted off `make check`. Refuses to run outside CI.
