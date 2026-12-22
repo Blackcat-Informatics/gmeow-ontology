@@ -1,0 +1,17 @@
+# Competency question: which moderation labels are retracted between two instants,
+# and what is each one's status at the earlier and the later instant? A label is in
+# force before its retraction is asserted and retracted from that assertion on. The
+# retraction is a later claim; the label itself stays on the record.
+PREFIX lab: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-labels/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?label ?before ?after WHERE {
+    ?label a lab:ModerationLabel .
+    ?retraction a lab:LabelRetraction ;
+                lab:retracts ?label ;
+                lab:asserted ?asserted .
+    FILTER (?asserted > "2026-11-01T00:00:00Z"^^xsd:dateTime
+        && ?asserted <= "2026-12-01T00:00:00Z"^^xsd:dateTime)
+    BIND (IF(?asserted > "2026-11-01T00:00:00Z"^^xsd:dateTime, "in-force", "retracted") AS ?before)
+    BIND (IF(?asserted > "2026-12-01T00:00:00Z"^^xsd:dateTime, "in-force", "retracted") AS ?after)
+}

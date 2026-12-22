@@ -7,6 +7,7 @@
 
 @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
 @prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 
 ex:repo {
     ex:targetPost a gmeow:FeedPosting ;
@@ -24,4 +25,19 @@ ex:repo {
         ex:strongRef [ ex:atUri "at://did:example:carol/app.example.feed.post/3kmissing" ;
                        ex:cid "bafy-missing" ] ;
         ex:text "Quoting a post that is not in this repository."@x-gmeow-english .
+}
+
+# A quote whose target was deleted at a stated instant. The deleted record is kept in
+# the history graph with its deletion time, so the quote resolves before that instant
+# and is unresolved after it. The repository graph above is unchanged.
+ex:history {
+    ex:deletedTarget a gmeow:FeedPosting ;
+        ex:atUri "at://did:example:dave/app.example.feed.post/3kgone" ;
+        ex:cid "bafy-gone" ;
+        ex:deletedAt "2026-09-01T00:00:00Z"^^xsd:dateTime .
+
+    ex:lateQuote a gmeow:FeedPosting ;
+        ex:strongRef [ ex:atUri "at://did:example:dave/app.example.feed.post/3kgone" ;
+                       ex:cid "bafy-gone" ] ;
+        ex:text "Quoting a post that was later deleted."@x-gmeow-english .
 }
