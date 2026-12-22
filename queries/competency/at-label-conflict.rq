@@ -1,21 +1,31 @@
-# Competency question: which record carries two labels in force at one instant with
-# different values, and what are the two values? Neither labeler's value replaces the
-# other. The values are ordered so the answer is one row per record and pair.
+# Competency question: which record carries two labels from different labelers in force at
+# one instant with different values, and what are the two values? Neither labeler's value
+# replaces the other. A label is in force at the instant when its expiry is later and no
+# retraction of it was asserted at or before the instant. The values are ordered so the
+# answer is one row per record and pair.
 PREFIX lab: <https://blackcatinformatics.ca/gmeow/examples/accounts/at-labels/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 SELECT ?record ?valueA ?valueB WHERE {
     ?a a lab:ModerationLabel ;
        lab:labelsRecord ?record ;
+       lab:labeler ?labelerA ;
        lab:labelValue ?valueA ;
        lab:expires ?expiresA .
     ?b a lab:ModerationLabel ;
        lab:labelsRecord ?record ;
+       lab:labeler ?labelerB ;
        lab:labelValue ?valueB ;
        lab:expires ?expiresB .
-    FILTER (?valueA < ?valueB)
+    FILTER (?labelerA != ?labelerB && ?valueA < ?valueB)
     FILTER (?expiresA > "2026-12-01T00:00:00Z"^^xsd:dateTime
         && ?expiresB > "2026-12-01T00:00:00Z"^^xsd:dateTime)
-    FILTER NOT EXISTS { ?retractionA lab:retracts ?a . }
-    FILTER NOT EXISTS { ?retractionB lab:retracts ?b . }
+    FILTER NOT EXISTS {
+        ?retractionA a lab:LabelRetraction ; lab:retracts ?a ; lab:asserted ?assertedA .
+        FILTER (?assertedA <= "2026-12-01T00:00:00Z"^^xsd:dateTime)
+    }
+    FILTER NOT EXISTS {
+        ?retractionB a lab:LabelRetraction ; lab:retracts ?b ; lab:asserted ?assertedB .
+        FILTER (?assertedB <= "2026-12-01T00:00:00Z"^^xsd:dateTime)
+    }
 }

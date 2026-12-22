@@ -482,6 +482,7 @@ tests:cqLabelExpiry a gmeow:CompetencyQuestion ;
     gmeow:cqReasoning gmeow:reasoningNone ;
     gmeow:cqRationale "A label lapses when its expiry passes. The label is in force before the expiry and lapsed after it, and both answers are read from the one record."@x-gmeow-english ;
     gmeow:cqResultShape tests:cqLabelStatusShape ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow tests:rowLabelExpiry .
 
 tests:cqLabelRetraction a gmeow:CompetencyQuestion ;
@@ -491,6 +492,7 @@ tests:cqLabelRetraction a gmeow:CompetencyQuestion ;
     gmeow:cqReasoning gmeow:reasoningNone ;
     gmeow:cqRationale "A retraction is a later claim by the labeler. The label is in force before the retraction was asserted and retracted after it, and the label itself stays on the record."@x-gmeow-english ;
     gmeow:cqResultShape tests:cqLabelStatusShape ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow tests:rowLabelRetraction .
 
 tests:cqLabelStatusShape a logic:ResultShape ;
@@ -517,6 +519,7 @@ tests:cqLabelConflict a gmeow:CompetencyQuestion ;
     gmeow:cqReasoning gmeow:reasoningNone ;
     gmeow:cqRationale "Two labelers may label one record with different values. Both labels are in force and both are answered, so neither labeler's value replaces the other."@x-gmeow-english ;
     gmeow:cqResultShape tests:cqLabelConflictShape ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow tests:rowLabelConflict .
 
 tests:cqLabelConflictShape a logic:ResultShape ;

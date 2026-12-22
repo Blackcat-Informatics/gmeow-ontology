@@ -706,3 +706,27 @@ msgstr "Une publication que le lecteur peut voir."
 
 msgid "A post the reader saw before its withdrawal."
 msgstr "Une publication que le lecteur a vue avant son retrait."
+
+msgid "A label lapses when its expiry passes. The label is in force before the expiry and lapsed after it, and both answers are read from the one record."
+msgstr "Une étiquette devient caduque lorsque son échéance passe. L'étiquette est en vigueur avant l'échéance et caduque après, et les deux réponses se lisent dans le même enregistrement."
+
+msgid "A retraction is a later claim by the labeler. The label is in force before the retraction was asserted and retracted after it, and the label itself stays on the record."
+msgstr "Un retrait est une assertion ultérieure de l'étiqueteur. L'étiquette est en vigueur avant l'assertion du retrait et retirée après, et l'étiquette elle-même reste sur l'enregistrement."
+
+msgid "Two labelers may label one record with different values. Both labels are in force and both are answered, so neither labeler's value replaces the other."
+msgstr "Deux étiqueteurs peuvent étiqueter un même enregistrement avec des valeurs différentes. Les deux étiquettes sont en vigueur et toutes deux figurent dans la réponse, de sorte que la valeur d'aucun étiqueteur ne remplace l'autre."
+
+msgid "At an instant before the target was deleted, a strong reference to it resolves, and the quote answers as resolved."
+msgstr "À un instant antérieur à la suppression de la cible, une référence forte vers elle se résout, et la citation est rapportée comme résolue."
+
+msgid "At an instant after the target was deleted, the same strong reference is unresolved, and the quote is reported rather than dropped."
+msgstr "À un instant postérieur à la suppression de la cible, la même référence forte n'est pas résolue, et la citation est signalée au lieu d'être écartée."
+
+msgid "Before its withdrawal instant the reader sees the post, and the reader's view carries no non-acknowledgement for it."
+msgstr "Avant l'instant de son retrait, le lecteur voit la publication, et la vue du lecteur ne porte aucune non-reconnaissance d'existence à son sujet."
+
+msgid "After its withdrawal instant the post is absent from the reader's view, and the withdrawal leaves no reader-visible trace."
+msgstr "Après l'instant de son retrait, la publication est absente de la vue du lecteur, et le retrait ne laisse aucune trace visible par le lecteur."
+
+msgid "The historical reader view carries no non-acknowledgement at any instant, so neither the earlier visibility answer nor the withdrawal answer leaves a withholding trace there."
+msgstr "La vue historique du lecteur ne porte aucune non-reconnaissance d'existence à aucun instant, de sorte que ni la réponse antérieure sur la visibilité ni la réponse sur le retrait n'y laissent de trace de rétention."
