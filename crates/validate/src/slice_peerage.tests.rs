@@ -1922,3 +1922,20 @@ fn the_real_corpus_marks_the_box_role_cluster_and_owns_every_marked_concept() {
              gmeow:groundingDomainOwner; these are not: {misowned:?}"
     );
 }
+
+/// A predicate declared `logic:range rdfs:Resource` is an open-range non-coupling
+/// predicate, as the `rdfs:range` spelling declares it: the canonical `logic:` spelling
+/// is not ignored in raw artifact graphs.
+#[test]
+fn logic_range_resource_declares_an_open_range_predicate() {
+    let ds = Dataset::parse_turtle(
+        b"<http://example.org/p> <https://blackcatinformatics.ca/logic/range> \
+          <http://www.w3.org/2000/01/rdf-schema#Resource> .",
+        None,
+        "fixture.ttl",
+    )
+    .expect("fixture parses");
+    let mut predicates = NonCouplingPredicates::default();
+    predicates.absorb(&ds);
+    assert!(predicates.contains("http://example.org/p"));
+}

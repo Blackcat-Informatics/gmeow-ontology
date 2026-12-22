@@ -232,3 +232,35 @@ fn ontology_source_discovery_refuses_unavailable_or_malformed_required_inputs() 
     assert!(malformed.contains("parse ontology source"));
     assert!(malformed.contains(module.to_str().unwrap()));
 }
+
+/// A value-vocabulary range authored only with `logic:range` repoints the field to the
+/// enum, as the `rdfs:range` spelling does: the canonical spelling is never ignored.
+#[test]
+fn logic_range_alone_repoints_a_value_vocabulary_field() {
+    let source = SYNTH_STORE.replace("rdfs:range", "logic:range");
+    let store = parse_dataset(source.as_bytes(), "text/turtle", None).expect("parse store");
+    let view = FoldView::new(&store);
+    let ns = gmeow_json_schema_namespaces();
+    let mut schema = json!({
+        "$defs": {
+            "NarrativeReferenceFrame": {
+                "type": "object",
+                "properties": {
+                    "@id": { "type": "string" },
+                    "gmeow:frameKind": multivalued_node_ref()
+                }
+            }
+        }
+    });
+
+    let vocabs = enrich_value_vocab_enums(&mut schema, &ns, &view);
+    assert!(
+        vocabs.iter().any(|v| v.enum_key == "FrameKindEnum"),
+        "value vocabulary derived from logic:range"
+    );
+    assert_eq!(
+        schema["$defs"]["NarrativeReferenceFrame"]["properties"]["gmeow:frameKind"],
+        json!({ "$ref": "#/$defs/FrameKindEnum" }),
+        "a logic:range-only field must repoint to the enum"
+    );
+}

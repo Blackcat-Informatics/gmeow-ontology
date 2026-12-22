@@ -447,10 +447,13 @@ fn gmeow_entity_kind(onto: &DslView, iri: &str) -> Option<&'static str> {
     None
 }
 
-/// The EDOAL kind implied by a term's `rdfs:range`: all datatype/literal ranges → a
+/// The EDOAL kind implied by a term's range (`logic:range`, else `rdfs:range`): all datatype/literal ranges → a
 /// `property`, any resource/class range → a `relation`. `None` when no range is declared.
 fn range_entity_kind(onto: &DslView, iri: &str) -> Option<&'static str> {
-    let ranges = onto.object_iris(iri, RDFS_RANGE);
+    let mut ranges = onto.object_iris(iri, gmeow_ns::LOGIC_RANGE);
+    if ranges.is_empty() {
+        ranges = onto.object_iris(iri, RDFS_RANGE);
+    }
     if ranges.is_empty() {
         return None;
     }

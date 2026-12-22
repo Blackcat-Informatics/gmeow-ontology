@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! Tiny GMEOW mapping controls. No repository sources or producer are consulted.
+//! Tiny GMEOW mapping controls, plus one check that reads the authored modules of the
+//! slices that state a property-restriction domain. No producer is consulted.
 
 use super::*;
 use crate::projections::correspondence_frontend::transpile_correspondences_indexed;
@@ -33,7 +34,7 @@ fn compile(source: &str, ontology: &str) -> SparqlLowering {
     let (_, lookup) = transpile_correspondences_indexed(&dsl, &onto, &[]).unwrap();
     lower_cells(
         lookup.projection_cells(),
-        &suppression_vocab(&onto),
+        &suppression_vocab(&onto).unwrap(),
         &lookup,
         &["test"],
     )
@@ -786,4 +787,53 @@ fn name_part_retag_reuses_an_authored_parent_language_binding() {
         .expect("isomorphism is decided by canonical bytes"),
         "allocated helper names must not disconnect a real authored parent-language correlation"
     );
+}
+
+/// A property whose signature is authored only with `logic:domain` and `logic:range` is a
+/// suppression bearer and an appellation-domain property; the legacy `rdfs:` spelling is not
+/// the only door. A conflicting second spelling is refused rather than silently preferred.
+#[test]
+fn suppression_vocabulary_reads_the_canonical_logic_signature() {
+    let canonical = dataset(
+        "@prefix logic: <https://blackcatinformatics.ca/logic/> .
+         gm:hasName logic:range gm:Appellation . gm:fullName logic:domain gm:Appellation .",
+    );
+    let vocab = suppression_vocab(&DslView::new(&canonical)).unwrap();
+    assert_eq!(
+        vocab.bearer_props,
+        vec!["https://blackcatinformatics.ca/gmeow/hasName"]
+    );
+    assert!(
+        vocab
+            .appellation_domain_props
+            .contains("https://blackcatinformatics.ca/gmeow/fullName")
+    );
+
+    let conflicting = dataset(
+        "@prefix logic: <https://blackcatinformatics.ca/logic/> .
+         gm:hasName logic:range gm:Appellation; rdfs:range gm:Other .",
+    );
+    assert!(suppression_vocab(&DslView::new(&conflicting)).is_err());
+}
+
+/// The suppression vocabulary builds over the repository's own slices that author a
+/// property-restriction domain (`gmeow:hasGranularity` and `gmeow:coarsenTo` in the
+/// kernel, `math:compilesToLogicFormula` in math), so those authored closed-world
+/// domains do not stop the SPARQL projection of the corpus.
+#[test]
+fn suppression_vocabulary_admits_the_repository_restriction_domains() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let modules = [
+        "slices/core/kernel/module.ttl",
+        "slices/grounding/math/module.ttl",
+    ]
+    .iter()
+    .map(|rel| std::fs::read_to_string(root.join(rel)).expect("authored slice module is readable"))
+    .collect::<Vec<_>>()
+    .join("\n");
+    let onto = parse_dataset(modules.as_bytes(), "text/turtle", None)
+        .expect("the authored slice modules parse");
+    if let Err(refusal) = suppression_vocab(&DslView::new(&onto)) {
+        panic!("the repository's restriction domains are admitted: {refusal}");
+    }
 }
