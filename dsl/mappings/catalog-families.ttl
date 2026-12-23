@@ -390,6 +390,34 @@ gmeow:catalogFamily-lexinfo a gmeow:CatalogFamily ;
     gmeow:catalogOwner <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     gmeow:catalogTargetMinimum 3 .
 
+gmeow:catalogFamily-ietf-rfc a gmeow:CatalogFamily ;
+    rdfs:label "catalog family — IETF RFC"@x-gmeow-english ;
+    gmeow:catalogFamilyName "IETF RFC" ;
+    gmeow:catalogNamespace "https://www.rfc-editor.org/rfc/"^^xsd:anyURI ;
+    gmeow:catalogOwner <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:catalogTargetMinimum 2 .
+
+gmeow:catalogFamily-apache-parquet a gmeow:CatalogFamily ;
+    rdfs:label "catalog family — Apache Parquet"@x-gmeow-english ;
+    gmeow:catalogFamilyName "Apache Parquet" ;
+    gmeow:catalogNamespace "https://github.com/apache/parquet-format/"^^xsd:anyURI ;
+    gmeow:catalogOwner <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:catalogTargetMinimum 1 .
+
+gmeow:catalogFamily-xsd a gmeow:CatalogFamily ;
+    rdfs:label "catalog family — XML Schema datatypes"@x-gmeow-english ;
+    gmeow:catalogFamilyName "XML Schema datatypes" ;
+    gmeow:catalogNamespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+    gmeow:catalogOwner <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    gmeow:catalogTargetMinimum 7 .
+
+gmeow:catalogFamily-isotrip a gmeow:CatalogFamily ;
+    rdfs:label "catalog family — isotrip GPD-2007 binding"@x-gmeow-english ;
+    gmeow:catalogFamilyName "isotrip GPD-2007" ;
+    gmeow:catalogNamespace "https://isotrip.dev/0.2/"^^xsd:anyURI ;
+    gmeow:catalogOwner <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    gmeow:catalogTargetMinimum 13 .
+
 gmeow:catalogFamily-wordnet a gmeow:CatalogFamily ;
     rdfs:label "catalog family — Global WordNet"@x-gmeow-english ;
     gmeow:catalogFamilyName "Global WordNet" ;
