@@ -1,0 +1,850 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Field-by-field mapping contract for AT Protocol records and labels.
+#
+# Two layers, two mappings, kept apart:
+#
+# * The structural mapping (atr:recordStructure) reads any AT object in the JSON
+#   representation of the AT data model without a Lexicon. Every member and element is
+#   recorded as a lang:SerializedOccurrence with its decoded name, exact token, decoded
+#   value, ordinal and container, and every byte span as a lang:SurfaceAnchor in
+#   lang:byteOffset space. Its only target is lang:SerializedOccurrence, so it recovers
+#   every field of a familiar or unfamiliar record type and states no social relation, no
+#   claim and no truth of any label.
+# * The semantic projections (atr:postSemantics, atr:repostSemantics,
+#   atr:followSemantics, atr:labelSemantics) read one pinned Lexicon revision each and
+#   project the fields that have a GMEOW term. A field without one is an exclusion in the
+#   ledger and stays recoverable from the structural layer. A record type with no pinned
+#   revision has no semantic projection at all.
+#
+# A label, or any signed record, projects to a gmeow:ClaimToken associated with its
+# source and held according to it; the label value is a gmeow:Proposition the token
+# expresses. No projection writes a statement about the labelled subject, so neither a
+# label signature nor a repository commit signature makes the proposition hold.
+#
+# Every field declaration gives the AT field name (gmeow:fieldName), its Lexicon or
+# specification source (gmeow:schemaPath, a JSON pointer into the pinned document), its
+# value domain and presence. Each semantic correspondence gives the GMEOW target
+# (logic:targetEndpoint) and the loss classification (logic:preservationKind); each
+# mapping gives the direction. The source version is the pinned document named by
+# gmeow:profileContext, with its SHA-256 digest and licence.
+#
+# Sources: the AT Protocol specifications at https://atproto.com/specs/data-model,
+# https://atproto.com/specs/at-uri-scheme and https://atproto.com/specs/label, read on
+# 2026-12-22; the app.bsky Lexicons at bluesky-social/bsky commit
+# 0903fac8cd88ed0cac4670015b4f1f76ce12034d and the com.atproto Lexicons at
+# bluesky-social/atproto commit 348394af9110f42261299c8d15267286eaa716ee. Every record,
+# account and label below is synthetic.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
+@prefix math:  <https://blackcatinformatics.ca/math/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix atr:   <https://blackcatinformatics.ca/gmeow/slices/accounts/at-records/> .
+
+# --- Pinned sources and licences --------------------------------------------- #
+
+atr:licenseMit a gmeow:License ;
+    gmeow:spdxLicenseId "MIT" .
+atr:licenseApache a gmeow:License ;
+    gmeow:spdxLicenseId "Apache-2.0" .
+
+<https://github.com/bluesky-social/bsky/blob/0903fac8cd88ed0cac4670015b4f1f76ce12034d/lexicons/app/bsky/feed/post.json>
+    a gmeow:InformationObject ;
+    gmeow:contentDigest "3f5a7e87bcf07a02143377d1629c82b11aab63c8308dd27421f9c8dc55b765cb"^^gmeow:sha256Digest ;
+    gmeow:hasLicense atr:licenseMit , atr:licenseApache .
+<https://github.com/bluesky-social/bsky/blob/0903fac8cd88ed0cac4670015b4f1f76ce12034d/lexicons/app/bsky/richtext/facet.json>
+    a gmeow:InformationObject ;
+    gmeow:contentDigest "ef44635c7fc3ab095bc02d29ecc2af6c410b4d5a4a82fd3a971a93674092ff8f"^^gmeow:sha256Digest ;
+    gmeow:hasLicense atr:licenseMit , atr:licenseApache .
+<https://github.com/bluesky-social/bsky/blob/0903fac8cd88ed0cac4670015b4f1f76ce12034d/lexicons/app/bsky/embed/record.json>
+    a gmeow:InformationObject ;
+    gmeow:contentDigest "54b125f3a69f2d985ea6729b16307d09fcd11eecc090835b1fbddc3243085ffd"^^gmeow:sha256Digest ;
+    gmeow:hasLicense atr:licenseMit , atr:licenseApache .
+<https://github.com/bluesky-social/bsky/blob/0903fac8cd88ed0cac4670015b4f1f76ce12034d/lexicons/app/bsky/feed/repost.json>
+    a gmeow:InformationObject ;
+    gmeow:contentDigest "ad7a400ee3bf3b2fc0f370e28d38871fa0a7f376fe5b2d9f773c8d8838a5afd2"^^gmeow:sha256Digest ;
+    gmeow:hasLicense atr:licenseMit , atr:licenseApache .
+<https://github.com/bluesky-social/bsky/blob/0903fac8cd88ed0cac4670015b4f1f76ce12034d/lexicons/app/bsky/graph/follow.json>
+    a gmeow:InformationObject ;
+    gmeow:contentDigest "507790a01b646d511277f09385c6712b6e986b6fa8f60abd4ad2a4d9b01b0723"^^gmeow:sha256Digest ;
+    gmeow:hasLicense atr:licenseMit , atr:licenseApache .
+<https://github.com/bluesky-social/atproto/blob/348394af9110f42261299c8d15267286eaa716ee/lexicons/com/atproto/repo/strongRef.json>
+    a gmeow:InformationObject ;
+    gmeow:contentDigest "2d27ecc2a09a86b5065c36e36b987ef726a814023c5e198a1eda8e4c283714e0"^^gmeow:sha256Digest ;
+    gmeow:hasLicense atr:licenseMit , atr:licenseApache .
+<https://github.com/bluesky-social/atproto/blob/348394af9110f42261299c8d15267286eaa716ee/lexicons/com/atproto/label/defs.json>
+    a gmeow:InformationObject ;
+    gmeow:contentDigest "b20ed39fa5530ff62a6b4bfbbd7a3648dd57896db7c9c7ac379e1bfc64d1f724"^^gmeow:sha256Digest ;
+    gmeow:hasLicense atr:licenseMit , atr:licenseApache .
+
+# --- Structural layer: the AT data model without a Lexicon ------------------- #
+
+atr:dataModelJsonR1 a gmeow:ProfileRevision ;
+    gmeow:profileFormat lang:orderedJson ;
+    gmeow:profileScope "Any AT object in the JSON representation of the AT data model, read without a Lexicon: maps keyed by strings, lists, strings, signed 64-bit integers, booleans, null, $link and $bytes objects and blob maps. Floats are refused. A $type member, when present, names a schema and is kept as a string; unknown $-prefixed members are kept and not interpreted." ;
+    gmeow:profileContext <https://atproto.com/specs/data-model> ;
+    gmeow:declaresField atr:dmType .
+atr:dmType a gmeow:FieldDeclaration ;
+    gmeow:fieldName "$type" ;
+    gmeow:schemaPath "https://atproto.com/specs/data-model#data-types" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceOptional .
+
+atr:structuralGraphR1 a gmeow:ProfileRevision ;
+    gmeow:profileScope "The RDF 1.2 record of one AT object: one lang:SerializedOccurrence per member and element with lang:decodedMemberName, lang:exactToken, lang:decodedScalarValue, lang:occurrenceOrdinal and lang:occurrenceContainer, and one lang:SurfaceAnchor in lang:byteOffset space per byte span. It types no posting, account, claim or label." .
+
+atr:memberStructure a logic:Correspondence ;
+    logic:sourceEndpoint atr:dataModelJsonR1 ;
+    logic:targetEndpoint lang:SerializedOccurrence ;
+    logic:morphismClass logic:SectionRetraction ;
+    logic:preservationKind logic:ExactPreservation ;
+    logic:hasLawClaim atr:memberSectionClaim .
+atr:memberSectionClaim a logic:LawClaim ;
+    logic:lawClaimed logic:SectionLaw ;
+    logic:lawDischargeVerdict logic:ObligationUnknown .
+
+atr:recordStructure a gmeow:DirectionalMapping ;
+    gmeow:mappingSource atr:dataModelJsonR1 ;
+    gmeow:mappingTarget atr:structuralGraphR1 ;
+    gmeow:conversionDirection gmeow:conversionForward ;
+    gmeow:comparisonKind gmeow:comparisonTyped ;
+    gmeow:recoveryMethod gmeow:recoveryIntrinsic ;
+    gmeow:mappingCorrespondence atr:memberStructure .
+
+# --- Semantic layer: one pinned Lexicon revision per record type ------------- #
+
+# app.bsky.feed.post
+atr:postR1 a gmeow:ProfileRevision ;
+    gmeow:profileFormat lang:orderedJson ;
+    gmeow:specializesProfile atr:dataModelJsonR1 ;
+    gmeow:profileScope "app.bsky.feed.post main record, lexicons/app/bsky/feed/post.json at bluesky-social/bsky commit 0903fac8cd88ed0cac4670015b4f1f76ce12034d, with app.bsky.richtext.facet, app.bsky.embed.record and com.atproto.repo.strongRef at the commits named in their contexts." ;
+    gmeow:profileContext
+        <https://github.com/bluesky-social/bsky/blob/0903fac8cd88ed0cac4670015b4f1f76ce12034d/lexicons/app/bsky/feed/post.json> ,
+        <https://github.com/bluesky-social/bsky/blob/0903fac8cd88ed0cac4670015b4f1f76ce12034d/lexicons/app/bsky/richtext/facet.json> ,
+        <https://github.com/bluesky-social/bsky/blob/0903fac8cd88ed0cac4670015b4f1f76ce12034d/lexicons/app/bsky/embed/record.json> ,
+        <https://github.com/bluesky-social/atproto/blob/348394af9110f42261299c8d15267286eaa716ee/lexicons/com/atproto/repo/strongRef.json> ;
+    gmeow:declaresField atr:postText , atr:postFacets , atr:postReply , atr:postEmbed , atr:postLangs , atr:postCreatedAt .
+
+atr:postText a gmeow:FieldDeclaration ;
+    gmeow:fieldName "text" ;
+    gmeow:schemaPath "app/bsky/feed/post.json#/defs/main/record/properties/text" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+atr:postFacets a gmeow:FieldDeclaration ;
+    gmeow:fieldName "facets" ;
+    gmeow:schemaPath "app/bsky/feed/post.json#/defs/main/record/properties/facets" ;
+    gmeow:fieldDomain math:sequenceConstructor ;
+    gmeow:presenceRule gmeow:presenceOptional ;
+    gmeow:elementDeclaration atr:facetByteStart , atr:facetByteEnd .
+# Byte offsets count bytes of the UTF-8 encoded text; the start is inclusive and the end
+# exclusive. The bounds are the Lexicon minimum and the data model's signed 64-bit range.
+atr:facetByteStart a gmeow:FieldDeclaration ;
+    gmeow:fieldName "byteStart" ;
+    gmeow:schemaPath "app/bsky/richtext/facet.json#/defs/byteSlice/properties/byteStart" ;
+    gmeow:fieldDomain math:integerRangeDomain ;
+    gmeow:lowerBound 0 ;
+    gmeow:upperBound 9223372036854775807 ;
+    gmeow:presenceRule gmeow:presenceRequired .
+atr:facetByteEnd a gmeow:FieldDeclaration ;
+    gmeow:fieldName "byteEnd" ;
+    gmeow:schemaPath "app/bsky/richtext/facet.json#/defs/byteSlice/properties/byteEnd" ;
+    gmeow:fieldDomain math:integerRangeDomain ;
+    gmeow:lowerBound 0 ;
+    gmeow:upperBound 9223372036854775807 ;
+    gmeow:presenceRule gmeow:presenceRequired .
+atr:postReply a gmeow:FieldDeclaration ;
+    gmeow:fieldName "reply" ;
+    gmeow:schemaPath "app/bsky/feed/post.json#/defs/main/record/properties/reply" ;
+    gmeow:fieldDomain math:recordConstructor ;
+    gmeow:presenceRule gmeow:presenceOptional ;
+    gmeow:elementDeclaration atr:replyRoot , atr:replyParent .
+atr:replyRoot a gmeow:FieldDeclaration ;
+    gmeow:fieldName "root" ;
+    gmeow:schemaPath "app/bsky/feed/post.json#/defs/replyRef/properties/root" ;
+    gmeow:fieldDomain math:recordConstructor ;
+    gmeow:presenceRule gmeow:presenceRequired ;
+    gmeow:elementDeclaration atr:replyRootUri , atr:replyRootCid .
+atr:replyRootUri a gmeow:FieldDeclaration ;
+    gmeow:fieldName "uri" ;
+    gmeow:schemaPath "com/atproto/repo/strongRef.json#/defs/main/properties/uri" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+atr:replyRootCid a gmeow:FieldDeclaration ;
+    gmeow:fieldName "cid" ;
+    gmeow:schemaPath "com/atproto/repo/strongRef.json#/defs/main/properties/cid" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+atr:replyParent a gmeow:FieldDeclaration ;
+    gmeow:fieldName "parent" ;
+    gmeow:schemaPath "app/bsky/feed/post.json#/defs/replyRef/properties/parent" ;
+    gmeow:fieldDomain math:recordConstructor ;
+    gmeow:presenceRule gmeow:presenceRequired ;
+    gmeow:elementDeclaration atr:replyParentUri , atr:replyParentCid .
+atr:replyParentUri a gmeow:FieldDeclaration ;
+    gmeow:fieldName "uri" ;
+    gmeow:schemaPath "com/atproto/repo/strongRef.json#/defs/main/properties/uri" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+atr:replyParentCid a gmeow:FieldDeclaration ;
+    gmeow:fieldName "cid" ;
+    gmeow:schemaPath "com/atproto/repo/strongRef.json#/defs/main/properties/cid" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+atr:postEmbed a gmeow:FieldDeclaration ;
+    gmeow:fieldName "embed" ;
+    gmeow:schemaPath "app/bsky/feed/post.json#/defs/main/record/properties/embed" ;
+    gmeow:fieldDomain math:choiceConstructor ;
+    gmeow:presenceRule gmeow:presenceOptional ;
+    gmeow:elementDeclaration atr:embedRecord .
+atr:embedRecord a gmeow:FieldDeclaration ;
+    gmeow:fieldName "record" ;
+    gmeow:schemaPath "app/bsky/embed/record.json#/defs/main/properties/record" ;
+    gmeow:fieldDomain math:recordConstructor ;
+    gmeow:presenceRule gmeow:presenceRequired ;
+    gmeow:elementDeclaration atr:embedRecordUri , atr:embedRecordCid .
+atr:embedRecordUri a gmeow:FieldDeclaration ;
+    gmeow:fieldName "uri" ;
+    gmeow:schemaPath "com/atproto/repo/strongRef.json#/defs/main/properties/uri" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+atr:embedRecordCid a gmeow:FieldDeclaration ;
+    gmeow:fieldName "cid" ;
+    gmeow:schemaPath "com/atproto/repo/strongRef.json#/defs/main/properties/cid" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+atr:postLangs a gmeow:FieldDeclaration ;
+    gmeow:fieldName "langs" ;
+    gmeow:schemaPath "app/bsky/feed/post.json#/defs/main/record/properties/langs" ;
+    gmeow:fieldDomain math:sequenceConstructor ;
+    gmeow:presenceRule gmeow:presenceOptional .
+atr:postCreatedAt a gmeow:FieldDeclaration ;
+    gmeow:fieldName "createdAt" ;
+    gmeow:schemaPath "app/bsky/feed/post.json#/defs/main/record/properties/createdAt" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+
+atr:postSemantics a gmeow:DirectionalMapping ;
+    gmeow:mappingSource atr:postR1 ;
+    gmeow:mappingTarget atr:feedSemanticsR1 ;
+    gmeow:conversionDirection gmeow:conversionForward ;
+    gmeow:comparisonKind gmeow:comparisonView ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:mappingCorrespondence atr:postIsPosting , atr:quoteTarget , atr:postLanguage , atr:postDate .
+
+atr:feedSemanticsR1 a gmeow:ProfileRevision ;
+    gmeow:profileScope "GMEOW semantic projection of AT records and labels: gmeow:FeedPosting with gmeow:quotesContent, gmeow:sharesContent, gmeow:contentLanguage and gmeow:dateCreated; gmeow:OnlineAccount by gmeow:accountDid; gmeow:ClaimToken with gmeow:wasAssociatedWith, gmeow:accordingTo, gmeow:expresses, gmeow:validFrom and gmeow:validUntil; gmeow:CryptographicSignature with gmeow:signedBy. A strong reference resolves to the gmeow:InformationObject of the version its CID names, never to whatever the slot holds later." .
+
+atr:postIsPosting a logic:Correspondence ;
+    logic:sourceEndpoint atr:dmType ;
+    logic:targetEndpoint gmeow:FeedPosting ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation .
+atr:quoteTarget a logic:Correspondence ;
+    logic:sourceEndpoint atr:embedRecord ;
+    logic:targetEndpoint gmeow:quotesContent ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation .
+atr:postLanguage a logic:Correspondence ;
+    logic:sourceEndpoint atr:postLangs ;
+    logic:targetEndpoint gmeow:contentLanguage ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation .
+atr:postDate a logic:Correspondence ;
+    logic:sourceEndpoint atr:postCreatedAt ;
+    logic:targetEndpoint gmeow:dateCreated ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation .
+
+# app.bsky.feed.repost
+atr:repostR1 a gmeow:ProfileRevision ;
+    gmeow:profileFormat lang:orderedJson ;
+    gmeow:specializesProfile atr:dataModelJsonR1 ;
+    gmeow:profileScope "app.bsky.feed.repost main record, lexicons/app/bsky/feed/repost.json at bluesky-social/bsky commit 0903fac8cd88ed0cac4670015b4f1f76ce12034d." ;
+    gmeow:profileContext
+        <https://github.com/bluesky-social/bsky/blob/0903fac8cd88ed0cac4670015b4f1f76ce12034d/lexicons/app/bsky/feed/repost.json> ,
+        <https://github.com/bluesky-social/atproto/blob/348394af9110f42261299c8d15267286eaa716ee/lexicons/com/atproto/repo/strongRef.json> ;
+    gmeow:declaresField atr:repostSubject , atr:repostVia , atr:repostCreatedAt .
+atr:repostSubject a gmeow:FieldDeclaration ;
+    gmeow:fieldName "subject" ;
+    gmeow:schemaPath "app/bsky/feed/repost.json#/defs/main/record/properties/subject" ;
+    gmeow:fieldDomain math:recordConstructor ;
+    gmeow:presenceRule gmeow:presenceRequired .
+atr:repostVia a gmeow:FieldDeclaration ;
+    gmeow:fieldName "via" ;
+    gmeow:schemaPath "app/bsky/feed/repost.json#/defs/main/record/properties/via" ;
+    gmeow:fieldDomain math:recordConstructor ;
+    gmeow:presenceRule gmeow:presenceOptional .
+atr:repostCreatedAt a gmeow:FieldDeclaration ;
+    gmeow:fieldName "createdAt" ;
+    gmeow:schemaPath "app/bsky/feed/repost.json#/defs/main/record/properties/createdAt" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+
+atr:repostSemantics a gmeow:DirectionalMapping ;
+    gmeow:mappingSource atr:repostR1 ;
+    gmeow:mappingTarget atr:feedSemanticsR1 ;
+    gmeow:conversionDirection gmeow:conversionForward ;
+    gmeow:comparisonKind gmeow:comparisonView ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:mappingCorrespondence atr:repostTarget , atr:repostDate .
+atr:repostTarget a logic:Correspondence ;
+    logic:sourceEndpoint atr:repostSubject ;
+    logic:targetEndpoint gmeow:sharesContent ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation .
+atr:repostDate a logic:Correspondence ;
+    logic:sourceEndpoint atr:repostCreatedAt ;
+    logic:targetEndpoint gmeow:dateCreated ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation .
+
+# app.bsky.graph.follow
+atr:followR1 a gmeow:ProfileRevision ;
+    gmeow:profileFormat lang:orderedJson ;
+    gmeow:specializesProfile atr:dataModelJsonR1 ;
+    gmeow:profileScope "app.bsky.graph.follow main record, lexicons/app/bsky/graph/follow.json at bluesky-social/bsky commit 0903fac8cd88ed0cac4670015b4f1f76ce12034d." ;
+    gmeow:profileContext <https://github.com/bluesky-social/bsky/blob/0903fac8cd88ed0cac4670015b4f1f76ce12034d/lexicons/app/bsky/graph/follow.json> ;
+    gmeow:declaresField atr:followSubject , atr:followVia , atr:followCreatedAt .
+atr:followSubject a gmeow:FieldDeclaration ;
+    gmeow:fieldName "subject" ;
+    gmeow:schemaPath "app/bsky/graph/follow.json#/defs/main/record/properties/subject" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+atr:followVia a gmeow:FieldDeclaration ;
+    gmeow:fieldName "via" ;
+    gmeow:schemaPath "app/bsky/graph/follow.json#/defs/main/record/properties/via" ;
+    gmeow:fieldDomain math:recordConstructor ;
+    gmeow:presenceRule gmeow:presenceOptional .
+atr:followCreatedAt a gmeow:FieldDeclaration ;
+    gmeow:fieldName "createdAt" ;
+    gmeow:schemaPath "app/bsky/graph/follow.json#/defs/main/record/properties/createdAt" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+
+atr:followSemantics a gmeow:DirectionalMapping ;
+    gmeow:mappingSource atr:followR1 ;
+    gmeow:mappingTarget atr:feedSemanticsR1 ;
+    gmeow:conversionDirection gmeow:conversionForward ;
+    gmeow:comparisonKind gmeow:comparisonView ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:mappingCorrespondence atr:followedAccount .
+atr:followedAccount a logic:Correspondence ;
+    logic:sourceEndpoint atr:followSubject ;
+    logic:targetEndpoint gmeow:accountDid ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation .
+
+# Labels: the core protocol object of the label specification, with the field
+# requirements of com.atproto.label.defs#label (ver and sig optional).
+atr:labelR1 a gmeow:ProfileRevision ;
+    gmeow:profileFormat lang:orderedJson ;
+    gmeow:specializesProfile atr:dataModelJsonR1 ;
+    gmeow:profileScope "Label version 1 as specified at https://atproto.com/specs/label, with the field requirements of com.atproto.label.defs#label in lexicons/com/atproto/label/defs.json at bluesky-social/atproto commit 348394af9110f42261299c8d15267286eaa716ee. The val field holds at most 128 bytes." ;
+    gmeow:profileContext
+        <https://atproto.com/specs/label> ,
+        <https://atproto.com/specs/at-uri-scheme> ,
+        <https://github.com/bluesky-social/atproto/blob/348394af9110f42261299c8d15267286eaa716ee/lexicons/com/atproto/label/defs.json> ;
+    gmeow:declaresField atr:labelVer , atr:labelSrc , atr:labelUri , atr:labelCid , atr:labelVal , atr:labelNeg , atr:labelCts , atr:labelExp , atr:labelSig .
+atr:labelVer a gmeow:FieldDeclaration ;
+    gmeow:fieldName "ver" ;
+    gmeow:schemaPath "com/atproto/label/defs.json#/defs/label/properties/ver" ;
+    gmeow:fieldDomain math:unboundedIntegerDomain ;
+    gmeow:presenceRule gmeow:presenceOptional .
+atr:labelSrc a gmeow:FieldDeclaration ;
+    gmeow:fieldName "src" ;
+    gmeow:schemaPath "com/atproto/label/defs.json#/defs/label/properties/src" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+atr:labelUri a gmeow:FieldDeclaration ;
+    gmeow:fieldName "uri" ;
+    gmeow:schemaPath "com/atproto/label/defs.json#/defs/label/properties/uri" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+atr:labelCid a gmeow:FieldDeclaration ;
+    gmeow:fieldName "cid" ;
+    gmeow:schemaPath "com/atproto/label/defs.json#/defs/label/properties/cid" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceOptional .
+atr:labelVal a gmeow:FieldDeclaration ;
+    gmeow:fieldName "val" ;
+    gmeow:schemaPath "com/atproto/label/defs.json#/defs/label/properties/val" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+atr:labelNeg a gmeow:FieldDeclaration ;
+    gmeow:fieldName "neg" ;
+    gmeow:schemaPath "com/atproto/label/defs.json#/defs/label/properties/neg" ;
+    gmeow:fieldDomain math:booleanDomain ;
+    gmeow:presenceRule gmeow:presenceOptional .
+atr:labelCts a gmeow:FieldDeclaration ;
+    gmeow:fieldName "cts" ;
+    gmeow:schemaPath "com/atproto/label/defs.json#/defs/label/properties/cts" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+atr:labelExp a gmeow:FieldDeclaration ;
+    gmeow:fieldName "exp" ;
+    gmeow:schemaPath "com/atproto/label/defs.json#/defs/label/properties/exp" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceOptional .
+atr:labelSig a gmeow:FieldDeclaration ;
+    gmeow:fieldName "sig" ;
+    gmeow:schemaPath "com/atproto/label/defs.json#/defs/label/properties/sig" ;
+    gmeow:fieldDomain math:octetStringDomain ;
+    gmeow:presenceRule gmeow:presenceOptional .
+
+atr:labelSemantics a gmeow:DirectionalMapping ;
+    gmeow:mappingSource atr:labelR1 ;
+    gmeow:mappingTarget atr:feedSemanticsR1 ;
+    gmeow:conversionDirection gmeow:conversionForward ;
+    gmeow:comparisonKind gmeow:comparisonView ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:mappingCorrespondence atr:labelSource , atr:labelSubject , atr:labelVersion , atr:labelValue ,
+        atr:labelNegation , atr:labelCreated , atr:labelExpiry , atr:labelSignature .
+atr:labelSource a logic:Correspondence ;
+    logic:sourceEndpoint atr:labelSrc ;
+    logic:targetEndpoint gmeow:wasAssociatedWith ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation .
+atr:labelSubject a logic:Correspondence ;
+    logic:sourceEndpoint atr:labelUri ;
+    logic:targetEndpoint gmeow:expresses ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation .
+atr:labelVersion a logic:Correspondence ;
+    logic:sourceEndpoint atr:labelCid ;
+    logic:targetEndpoint gmeow:expresses ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation .
+atr:labelValue a logic:Correspondence ;
+    logic:sourceEndpoint atr:labelVal ;
+    logic:targetEndpoint gmeow:expresses ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation .
+atr:labelNegation a logic:Correspondence ;
+    logic:sourceEndpoint atr:labelNeg ;
+    logic:targetEndpoint gmeow:ClaimToken ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation .
+atr:labelCreated a logic:Correspondence ;
+    logic:sourceEndpoint atr:labelCts ;
+    logic:targetEndpoint gmeow:validFrom ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation .
+atr:labelExpiry a logic:Correspondence ;
+    logic:sourceEndpoint atr:labelExp ;
+    logic:targetEndpoint gmeow:validUntil ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation .
+atr:labelSignature a logic:Correspondence ;
+    logic:sourceEndpoint atr:labelSig ;
+    logic:targetEndpoint gmeow:CryptographicSignature ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation .
+
+# --- Preservation claims ------------------------------------------------------ #
+
+atr:occurrenceArgument a gmeow:InformationObject ;
+    gmeow:evidenceExtent gmeow:extentEveryAdmittedValue .
+atr:claimStructureExact a gmeow:PreservationClaim ;
+    gmeow:claimMapping atr:recordStructure ;
+    gmeow:claimFeature gmeow:distinctionStructural ;
+    gmeow:claimPreservation logic:ExactPreservation ;
+    gmeow:claimExtent gmeow:extentEveryAdmittedValue ;
+    gmeow:claimEvidence atr:occurrenceArgument ;
+    gmeow:claimPrecondition "Every map member and list element is one occurrence with its ordinal among its siblings and its container, so nesting, member order, element order and repeated elements are kept for any record type." .
+atr:claimTokensExact a gmeow:PreservationClaim ;
+    gmeow:claimMapping atr:recordStructure ;
+    gmeow:claimFeature gmeow:distinctionLexical ;
+    gmeow:claimPreservation logic:ExactPreservation ;
+    gmeow:claimExtent gmeow:extentCheckedInstance ;
+    gmeow:claimEvidence atr:quoteCase , atr:facetCase , atr:unfamiliarCase , atr:labelWithCidCase , atr:labelWithoutCidCase ;
+    gmeow:claimPrecondition "Each scalar keeps its exact token, including escapes and the spelling of timestamps, beside its decoded value." .
+
+atr:labelAttributionArgument a gmeow:InformationObject ;
+    gmeow:evidenceExtent gmeow:extentEveryAdmittedValue .
+atr:claimLabelAttribution a gmeow:PreservationClaim ;
+    gmeow:claimMapping atr:labelSemantics ;
+    gmeow:claimFeature gmeow:distinctionProvenance ;
+    gmeow:claimPreservation logic:ExactPreservation ;
+    gmeow:claimExtent gmeow:extentEveryAdmittedValue ;
+    gmeow:claimEvidence atr:labelAttributionArgument ;
+    gmeow:claimPrecondition "Each label projects to one gmeow:ClaimToken associated with the account named by src and held according to it. The proposition the token expresses joins val with uri, and with cid when cid is present. No triple about the subject is written, so a valid sig, a repository commit signature or an expiry in the future never makes the proposition hold." ;
+    gmeow:claimPrecondition "A label without cid is about the record slot named by uri; a label with cid is about that one version and is never moved to a later version at the same slot." ;
+    gmeow:claimPrecondition "A label with neg true is a separate claim token that retracts an earlier label with the same src, uri and val. It asserts nothing about the subject and deletes neither label." .
+
+atr:claimStrongRefVersion a gmeow:PreservationClaim ;
+    gmeow:claimMapping atr:postSemantics ;
+    gmeow:claimFeature gmeow:distinctionContextual ;
+    gmeow:claimPreservation logic:ExactPreservation ;
+    gmeow:claimExtent gmeow:extentCheckedInstance ;
+    gmeow:claimObject atr:embedRecord ;
+    gmeow:claimEvidence atr:quoteCase ;
+    gmeow:claimPrecondition "gmeow:quotesContent and gmeow:sharesContent point at the version the strong reference's CID names. A target absent from the repository leaves the reference unresolved and is never replaced by the record now at the slot." .
+
+# --- Ledger: what each mapping leaves out or loses ---------------------------- #
+
+atr:structureExcludesMeaning a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryExclusion ;
+    gmeow:entryMapping atr:recordStructure ;
+    gmeow:originatingStep atr:recordStructure ;
+    gmeow:affectedFeature gmeow:distinctionSemantic ;
+    gmeow:countKnowledge gmeow:countUnknown ;
+    gmeow:lossCondition "The structural mapping reads no Lexicon and assigns no social meaning: a $type value is kept as a string and never selects a posting, follow, repost or label reading." .
+atr:structureDropsSpacing a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping atr:recordStructure ;
+    gmeow:originatingStep atr:recordStructure ;
+    gmeow:affectedFeature gmeow:distinctionPhysical ;
+    gmeow:countKnowledge gmeow:countUnknown ;
+    gmeow:recoveryMethod gmeow:recoveryArchival ;
+    gmeow:lossLocation "whitespace between JSON tokens" ;
+    gmeow:lossCondition "The JSON text separates tokens with whitespace. The AT JSON form is not byte-deterministic; the DRISL-CBOR form that signatures and CIDs cover is rebuilt from the kept tree, and the original JSON octets only from a retained copy." .
+
+atr:postExcludesText a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryExclusion ;
+    gmeow:entryMapping atr:postSemantics ;
+    gmeow:originatingStep atr:postSemantics ;
+    gmeow:selectedObject atr:postText ;
+    gmeow:affectedFeature gmeow:distinctionSemantic ;
+    gmeow:countKnowledge gmeow:countUnknown ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:lossCondition "GMEOW has no posting-body property; the text stays on its structural occurrence with its exact token and decoded value." .
+atr:postExcludesFacets a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryExclusion ;
+    gmeow:entryMapping atr:postSemantics ;
+    gmeow:originatingStep atr:postSemantics ;
+    gmeow:selectedObject atr:postFacets ;
+    gmeow:affectedFeature gmeow:distinctionSemantic ;
+    gmeow:countKnowledge gmeow:countUnknown ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:lossCondition "Facet features are not projected. Each byteStart and byteEnd stays on its structural occurrence and as a lang:SurfaceAnchor in lang:byteOffset space over the text occurrence, never converted to codepoints." .
+atr:postExcludesReplyRoot a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryExclusion ;
+    gmeow:entryMapping atr:postSemantics ;
+    gmeow:originatingStep atr:postSemantics ;
+    gmeow:selectedObject atr:replyRoot ;
+    gmeow:affectedFeature gmeow:distinctionSemantic ;
+    gmeow:countKnowledge gmeow:countUnknown ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:lossCondition "GMEOW has no thread-root relation between postings; gmeow:partOfThread and gmeow:inReplyTo relate messages. The root strong reference stays structural with its uri and cid." .
+atr:postExcludesReplyParent a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryExclusion ;
+    gmeow:entryMapping atr:postSemantics ;
+    gmeow:originatingStep atr:postSemantics ;
+    gmeow:selectedObject atr:replyParent ;
+    gmeow:affectedFeature gmeow:distinctionSemantic ;
+    gmeow:countKnowledge gmeow:countUnknown ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:lossCondition "GMEOW has no reply relation between postings; gmeow:inReplyTo relates messages. The parent strong reference stays structural with its uri and cid, so the version a reply answered survives an edit of the parent." .
+atr:postLangsLoseOrder a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping atr:postSemantics ;
+    gmeow:originatingStep atr:postSemantics ;
+    gmeow:selectedObject atr:postLangs ;
+    gmeow:affectedFeature gmeow:distinctionStructural ;
+    gmeow:countKnowledge gmeow:countUnknown ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:lossCondition "gmeow:contentLanguage is a set of values, so the order of langs and any repeated tag do not survive the projection." .
+atr:postDateLosesSpelling a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping atr:postSemantics ;
+    gmeow:originatingStep atr:postSemantics ;
+    gmeow:selectedObject atr:postCreatedAt ;
+    gmeow:affectedFeature gmeow:distinctionLexical ;
+    gmeow:countKnowledge gmeow:countUnknown ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:lossCondition "gmeow:dateCreated keeps the instant and not its spelling: fractional-second digits and the offset form are lost." .
+atr:postExcludesOtherMembers a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryExclusion ;
+    gmeow:entryMapping atr:postSemantics ;
+    gmeow:originatingStep atr:postSemantics ;
+    gmeow:affectedFeature gmeow:distinctionSemantic ;
+    gmeow:countKnowledge gmeow:countUnknown ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:lossLocation "labels, tags, topic, entities, and embed variants other than app.bsky.embed.record" ;
+    gmeow:lossCondition "These members have no projection in this revision and stay structural." .
+
+atr:repostExcludesVia a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryExclusion ;
+    gmeow:entryMapping atr:repostSemantics ;
+    gmeow:originatingStep atr:repostSemantics ;
+    gmeow:selectedObject atr:repostVia ;
+    gmeow:affectedFeature gmeow:distinctionProvenance ;
+    gmeow:countKnowledge gmeow:countUnknown ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:lossCondition "The record through which the repost was found stays structural." .
+atr:repostDateLosesSpelling a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping atr:repostSemantics ;
+    gmeow:originatingStep atr:repostSemantics ;
+    gmeow:selectedObject atr:repostCreatedAt ;
+    gmeow:affectedFeature gmeow:distinctionLexical ;
+    gmeow:countKnowledge gmeow:countUnknown ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:lossCondition "gmeow:dateCreated keeps the instant and not its spelling." .
+
+atr:followExcludesRelation a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryExclusion ;
+    gmeow:entryMapping atr:followSemantics ;
+    gmeow:originatingStep atr:followSemantics ;
+    gmeow:selectedObject atr:followSubject ;
+    gmeow:affectedFeature gmeow:distinctionSemantic ;
+    gmeow:countKnowledge gmeow:countUnknown ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:lossCondition "GMEOW has no follow relation between accounts. The followed account is identified by gmeow:accountDid; the follow itself stays structural with its createdAt." .
+atr:followExcludesVia a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryExclusion ;
+    gmeow:entryMapping atr:followSemantics ;
+    gmeow:originatingStep atr:followSemantics ;
+    gmeow:selectedObject atr:followVia ;
+    gmeow:affectedFeature gmeow:distinctionProvenance ;
+    gmeow:countKnowledge gmeow:countUnknown ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:lossCondition "The record through which the follow was made stays structural." .
+
+atr:labelExcludesVersion a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryExclusion ;
+    gmeow:entryMapping atr:labelSemantics ;
+    gmeow:originatingStep atr:labelSemantics ;
+    gmeow:selectedObject atr:labelVer ;
+    gmeow:affectedFeature gmeow:distinctionContextual ;
+    gmeow:countKnowledge gmeow:countUnknown ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:lossCondition "The label schema version stays structural; this revision reads version 1 only." .
+atr:labelTimesLoseSpelling a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping atr:labelSemantics ;
+    gmeow:originatingStep atr:labelSemantics ;
+    gmeow:affectedFeature gmeow:distinctionLexical ;
+    gmeow:countKnowledge gmeow:countUnknown ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:lossLocation "cts and exp" ;
+    gmeow:lossCondition "gmeow:validFrom and gmeow:validUntil keep the instants and not their spelling." .
+
+# --- Conformance cases: synthetic records with their occurrences -------------- #
+#
+# The strong references below name the native fixture identities of
+# examples/at-records.trig: the original post at
+# at://did:example:alice/app.example.feed.post/3kpost1 with CID bafy-cid-old before its
+# edit and bafy-cid-new after it. Format strings such as CIDs are kept as exact tokens;
+# their syntax is a Lexicon check the structural layer does not make.
+
+# A quote of the original version of the post.
+atr:quoteCase a gmeow:ConformanceCase ;
+    gmeow:caseInput '{"$type":"app.bsky.feed.post","text":"Quoting the release.","embed":{"$type":"app.bsky.embed.record","record":{"uri":"at://did:example:alice/app.example.feed.post/3kpost1","cid":"bafy-cid-old"}},"createdAt":"2026-05-02T10:00:00.000Z"}' ;
+    gmeow:exercisesField atr:embedRecord ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+atr:quoteInput a gmeow:InformationObject .
+atr:quoteTypeOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:quoteInput ;
+    lang:occurrenceOrdinal "0"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "$type" ;
+    lang:exactToken '"app.bsky.feed.post"' ;
+    lang:decodedScalarValue "app.bsky.feed.post" .
+atr:quoteTextOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:quoteInput ;
+    lang:occurrenceOrdinal "1"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "text" ;
+    lang:exactToken '"Quoting the release."' ;
+    lang:decodedScalarValue "Quoting the release." .
+atr:quoteEmbedOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:quoteInput ;
+    lang:occurrenceOrdinal "2"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "embed" .
+atr:quoteEmbedTypeOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:quoteInput ;
+    lang:occurrenceContainer atr:quoteEmbedOcc ;
+    lang:occurrenceOrdinal "0"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "$type" ;
+    lang:exactToken '"app.bsky.embed.record"' ;
+    lang:decodedScalarValue "app.bsky.embed.record" .
+atr:quoteEmbedRecordOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:quoteInput ;
+    lang:occurrenceContainer atr:quoteEmbedOcc ;
+    lang:occurrenceOrdinal "1"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "record" .
+atr:quoteRefUriOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:quoteInput ;
+    lang:occurrenceContainer atr:quoteEmbedRecordOcc ;
+    lang:occurrenceOrdinal "0"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "uri" ;
+    lang:exactToken '"at://did:example:alice/app.example.feed.post/3kpost1"' ;
+    lang:decodedScalarValue "at://did:example:alice/app.example.feed.post/3kpost1" .
+atr:quoteRefCidOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:quoteInput ;
+    lang:occurrenceContainer atr:quoteEmbedRecordOcc ;
+    lang:occurrenceOrdinal "1"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "cid" ;
+    lang:exactToken '"bafy-cid-old"' ;
+    lang:decodedScalarValue "bafy-cid-old" .
+atr:quoteCreatedOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:quoteInput ;
+    lang:occurrenceOrdinal "3"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "createdAt" ;
+    lang:exactToken '"2026-05-02T10:00:00.000Z"' ;
+    lang:decodedScalarValue "2026-05-02T10:00:00.000Z" .
+
+# A reply whose root and parent are both the original version of the post.
+atr:replyCase a gmeow:ConformanceCase ;
+    gmeow:caseInput '{"$type":"app.bsky.feed.post","text":"Thanks, testing it now.","reply":{"root":{"uri":"at://did:example:alice/app.example.feed.post/3kpost1","cid":"bafy-cid-old"},"parent":{"uri":"at://did:example:alice/app.example.feed.post/3kpost1","cid":"bafy-cid-old"}},"createdAt":"2026-05-01T12:00:00.000Z"}' ;
+    gmeow:exercisesField atr:postReply ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+# A tag facet after a two-byte character: the byte span is 6 to 13, the codepoint
+# span would be 5 to 12. The repeated language tag is two occurrences.
+atr:facetCase a gmeow:ConformanceCase ;
+    gmeow:caseInput '{"$type":"app.bsky.feed.post","text":"Café #parser","facets":[{"index":{"byteStart":6,"byteEnd":13},"features":[{"$type":"app.bsky.richtext.facet#tag","tag":"parser"}]}],"langs":["fr","fr"],"createdAt":"2026-05-03T09:00:00.000Z"}' ;
+    gmeow:exercisesField atr:postFacets ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+atr:facetInput a gmeow:InformationObject .
+atr:facetTextOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:facetInput ;
+    lang:occurrenceOrdinal "1"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "text" ;
+    lang:exactToken '"Café #parser"' ;
+    lang:decodedScalarValue "Café #parser" .
+atr:facetTagAnchor a lang:SurfaceAnchor ;
+    lang:anchorSource atr:facetTextOcc ;
+    lang:offsetSpace lang:byteOffset ;
+    lang:anchorStart 6 ;
+    lang:anchorEnd 13 .
+atr:facetLangsOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:facetInput ;
+    lang:occurrenceOrdinal "3"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "langs" ;
+    lang:exactToken '["fr","fr"]' .
+atr:facetLang0Occ a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:facetInput ;
+    lang:occurrenceContainer atr:facetLangsOcc ;
+    lang:occurrenceOrdinal "0"^^xsd:nonNegativeInteger ;
+    lang:exactToken '"fr"' ;
+    lang:decodedScalarValue "fr" .
+atr:facetLang1Occ a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:facetInput ;
+    lang:occurrenceContainer atr:facetLangsOcc ;
+    lang:occurrenceOrdinal "1"^^xsd:nonNegativeInteger ;
+    lang:exactToken '"fr"' ;
+    lang:decodedScalarValue "fr" .
+
+# A repost of the edited version, and a follow of the same account.
+atr:repostCase a gmeow:ConformanceCase ;
+    gmeow:caseInput '{"$type":"app.bsky.feed.repost","subject":{"uri":"at://did:example:alice/app.example.feed.post/3kpost1","cid":"bafy-cid-new"},"createdAt":"2026-05-04T00:00:00.000Z"}' ;
+    gmeow:exercisesField atr:repostSubject ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+atr:followCase a gmeow:ConformanceCase ;
+    gmeow:caseInput '{"$type":"app.bsky.graph.follow","subject":"did:example:alice","createdAt":"2026-05-05T00:00:00.000Z"}' ;
+    gmeow:exercisesField atr:followSubject ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+# Two labels on the original post: one pinned to a version by cid, one on the slot.
+atr:labelWithCidCase a gmeow:ConformanceCase ;
+    gmeow:caseInput '{"ver":1,"src":"did:example:labeler-a","uri":"at://did:example:alice/app.example.feed.post/3kpost1","cid":"bafy-cid-old","val":"adult","cts":"2026-03-01T00:00:00Z","exp":"2026-06-01T00:00:00Z","sig":{"$bytes":"c3ludGhldGljLXNpZ25hdHVyZQ=="}}' ;
+    gmeow:exercisesField atr:labelCid ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+atr:labelWithCidInput a gmeow:InformationObject .
+atr:labelWithCidUriOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:labelWithCidInput ;
+    lang:occurrenceOrdinal "2"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "uri" ;
+    lang:exactToken '"at://did:example:alice/app.example.feed.post/3kpost1"' ;
+    lang:decodedScalarValue "at://did:example:alice/app.example.feed.post/3kpost1" .
+atr:labelWithCidCidOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:labelWithCidInput ;
+    lang:occurrenceOrdinal "3"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "cid" ;
+    lang:exactToken '"bafy-cid-old"' ;
+    lang:decodedScalarValue "bafy-cid-old" .
+atr:labelWithCidValOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:labelWithCidInput ;
+    lang:occurrenceOrdinal "4"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "val" ;
+    lang:exactToken '"adult"' ;
+    lang:decodedScalarValue "adult" .
+
+atr:labelWithoutCidCase a gmeow:ConformanceCase ;
+    gmeow:caseInput '{"ver":1,"src":"did:example:labeler-b","uri":"at://did:example:alice/app.example.feed.post/3kpost1","val":"spam","cts":"2026-03-02T00:00:00Z","exp":"2027-06-01T00:00:00Z"}' ;
+    gmeow:exercisesField atr:labelUri ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+atr:labelWithoutCidInput a gmeow:InformationObject .
+atr:labelWithoutCidUriOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:labelWithoutCidInput ;
+    lang:occurrenceOrdinal "2"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "uri" ;
+    lang:exactToken '"at://did:example:alice/app.example.feed.post/3kpost1"' ;
+    lang:decodedScalarValue "at://did:example:alice/app.example.feed.post/3kpost1" .
+atr:labelWithoutCidValOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:labelWithoutCidInput ;
+    lang:occurrenceOrdinal "3"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "val" ;
+    lang:exactToken '"spam"' ;
+    lang:decodedScalarValue "spam" .
+
+# A record type with no pinned revision: recovered structurally, projected nowhere. The
+# escaped character keeps its escape in the token; the repeated element stays twice.
+atr:unfamiliarCase a gmeow:ConformanceCase ;
+    gmeow:caseInput '{"$type":"com.example.unknown.thing","note":"r\\u00e9sum\\u00e9","marks":["x","x"]}' ;
+    gmeow:exercisesField atr:dmType ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+atr:unfamiliarInput a gmeow:InformationObject .
+atr:unfamiliarTypeOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:unfamiliarInput ;
+    lang:occurrenceOrdinal "0"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "$type" ;
+    lang:exactToken '"com.example.unknown.thing"' ;
+    lang:decodedScalarValue "com.example.unknown.thing" .
+atr:unfamiliarNoteOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:unfamiliarInput ;
+    lang:occurrenceOrdinal "1"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "note" ;
+    lang:exactToken '"r\\u00e9sum\\u00e9"' ;
+    lang:decodedScalarValue "résumé" .
+atr:unfamiliarMarksOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:unfamiliarInput ;
+    lang:occurrenceOrdinal "2"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "marks" ;
+    lang:exactToken '["x","x"]' .
+atr:unfamiliarMark0Occ a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:unfamiliarInput ;
+    lang:occurrenceContainer atr:unfamiliarMarksOcc ;
+    lang:occurrenceOrdinal "0"^^xsd:nonNegativeInteger ;
+    lang:exactToken '"x"' ;
+    lang:decodedScalarValue "x" .
+atr:unfamiliarMark1Occ a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:unfamiliarInput ;
+    lang:occurrenceContainer atr:unfamiliarMarksOcc ;
+    lang:occurrenceOrdinal "1"^^xsd:nonNegativeInteger ;
+    lang:exactToken '"x"' ;
+    lang:decodedScalarValue "x" .
+
+# A float is outside the AT data model, whatever the record type.
+atr:floatCase a gmeow:ConformanceCase ;
+    gmeow:caseInput '{"$type":"com.example.unknown.thing","score":1.5}' ;
+    gmeow:exercisesField atr:dmType ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalType ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .

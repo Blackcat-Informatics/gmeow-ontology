@@ -740,3 +740,23 @@ msgstr "在撤回时刻之后，这条帖子不在读者视图中，撤回也不
 msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/cqReaderHistoryTrace|https://blackcatinformatics.ca/gmeow/cqRationale"
 msgid "The historical reader view carries no non-acknowledgement and no triple that names the withheld label or the decision at any instant, so neither the earlier visibility answer nor the withdrawal answer leaves a withholding trace there."
 msgstr "历史读者视图在任何时刻都没有不确认存在记录，也没有提及被扣留标签或该决定的三元组，因此无论是先前的可见性答案还是撤回答案，都不会在其中留下扣留痕迹。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAtStructureTargetsOccurrencesOnly|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The mapping that reads AT objects without a Lexicon targets serialized occurrences and nothing else, so recovering a record's fields assigns it no posting, follow, repost or label meaning."
+msgstr "不借助 Lexicon 读取 AT 对象的映射只以序列化出现为目标，因此恢复一条记录的字段不会赋予它帖子、关注、转发或标签的含义。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAtUnfamiliarRecordRecovered|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A record of a type with no pinned Lexicon is recovered member by member with its exact tokens: the escape in a string stays an escape and the repeated list element stays twice, in order."
+msgstr "没有固定 Lexicon 的类型的记录按成员逐一恢复，并保留其精确记号：字符串中的转义仍是转义，重复的列表元素按顺序保留两次。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAtQuoteRecoversFixtureIdentity|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The quote's strong reference, recovered from the structural layer alone, is the AT URI and CID that examples/at-records.trig gives the original post before its edit, so the quote names that version and not the record now at the slot."
+msgstr "仅从结构层恢复的引用强引用，正是 examples/at-records.trig 为原帖编辑前所给出的 AT URI 和 CID，因此该引用指向那个版本，而不是该槽位现在的记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAtLabelVersionScope|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A label with a CID applies to that version of the post, and a label without one applies to the record slot its URI names; neither scope is moved to the other."
+msgstr "带 CID 的标签适用于帖子的该版本，不带 CID 的标签适用于其 URI 所指的记录槽位；两种范围都不会移到另一种。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAtLabelFieldsLandOnClaim|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Every projected label field lands on the claim token, its expressed proposition, its validity or its signature, and none on a statement about the labelled record, so a signed label never entails what it asserts. The schema version has no projection."
+msgstr "每个被投射的标签字段都落在断言记号、其表达的命题、其有效期或其签名上，没有一个落在关于被标注记录的陈述上，因此已签名的标签从不蕴涵它所断言的内容。模式版本没有投射。"
