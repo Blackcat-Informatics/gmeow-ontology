@@ -740,3 +740,23 @@ msgstr "Après l'instant de son retrait, la publication est absente de la vue du
 msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/cqReaderHistoryTrace|https://blackcatinformatics.ca/gmeow/cqRationale"
 msgid "The historical reader view carries no non-acknowledgement and no triple that names the withheld label or the decision at any instant, so neither the earlier visibility answer nor the withdrawal answer leaves a withholding trace there."
 msgstr "La vue historique du lecteur ne porte, à aucun instant, ni non-reconnaissance d'existence ni triplet nommant l'étiquette retenue ou la décision, de sorte que ni la réponse antérieure sur la visibilité ni la réponse sur le retrait n'y laissent de trace de rétention."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAtStructureTargetsOccurrencesOnly|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The mapping that reads AT objects without a Lexicon targets serialized occurrences and nothing else, so recovering a record's fields assigns it no posting, follow, repost or label meaning."
+msgstr "La correspondance qui lit les objets AT sans Lexicon ne vise que des occurrences sérialisées, de sorte que récupérer les champs d'un enregistrement ne lui attribue aucun sens de publication, d'abonnement, de republication ou d'étiquette."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAtUnfamiliarRecordRecovered|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A record of a type with no pinned Lexicon is recovered member by member with its exact tokens: the escape in a string stays an escape and the repeated list element stays twice, in order."
+msgstr "Un enregistrement d'un type sans Lexicon épinglé est récupéré membre par membre avec ses jetons exacts : l'échappement dans une chaîne reste un échappement et l'élément de liste répété figure deux fois, dans l'ordre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAtQuoteRecoversFixtureIdentity|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The quote's strong reference, recovered from the structural layer alone, is the AT URI and CID that examples/at-records.trig gives the original post before its edit, so the quote names that version and not the record now at the slot."
+msgstr "La référence forte de la citation, récupérée à partir de la seule couche structurelle, est l'URI AT et le CID que examples/at-records.trig donne à la publication originale avant sa modification, de sorte que la citation désigne cette version et non l'enregistrement qui occupe maintenant l'emplacement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAtLabelVersionScope|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A label with a CID applies to that version of the post, and a label without one applies to the record slot its URI names; neither scope is moved to the other."
+msgstr "Une étiquette dotée d'un CID s'applique à cette version de la publication, et une étiquette sans CID s'applique à l'emplacement d'enregistrement que désigne son URI ; aucune des deux portées n'est déplacée vers l'autre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAtLabelFieldsLandOnClaim|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Every projected label field lands on the claim token, its expressed proposition, its validity or its signature, and none on a statement about the labelled record, so a signed label never entails what it asserts. The schema version has no projection."
+msgstr "Chaque champ d'étiquette projeté aboutit au jeton d'assertion, à la proposition qu'il exprime, à sa validité ou à sa signature, et aucun à un énoncé sur l'enregistrement étiqueté, de sorte qu'une étiquette signée n'entraîne jamais ce qu'elle affirme. La version du schéma n'a pas de projection."

@@ -68,7 +68,7 @@ tests:cqNoGrantInManifest a gmeow:CompetencyQuestion ;
     gmeow:cqDataFile "examples/hosted-release.trig" ;
     gmeow:cqExternalCorpus <urn:gmeow:examples:software:hosted-release> ;
     gmeow:cqReasoning gmeow:reasoningNone ;
-    gmeow:cqRationale "The manifest states requests only. No binding or capability request holds a permission, so the manifest alone confers no effective grant."@x-gmeow-english ;
+    gmeow:cqRationale "The manifest states requests only. It states no permission, grants none to a binding, and no binding or capability request holds one, so the manifest alone confers no effective grant."@x-gmeow-english ;
     gmeow:cqExpectAsk false .
 
 tests:cqRevocationSurvivesRebinding a gmeow:CompetencyQuestion ;
@@ -82,7 +82,7 @@ SELECT ?revocation ?binding ?rollback WHERE {
     gmeow:cqImportFile "examples/hosted-grant-revocation.ttl" ;
     gmeow:cqExternalCorpus <urn:gmeow:examples:software:hosted-revocation> ;
     gmeow:cqReasoning gmeow:reasoningNone ;
-    gmeow:cqRationale "A rebinding of the editor to an older tree leaves its write-grant revocation on record: the revocation still names the binding it withdraws, and the rollback that supersedes that binding does not move it." ;
+    gmeow:cqRationale "A rebinding of the editor to an older tree leaves its write-grant revocation on record: the revocation still names the binding it withdraws, and the rollback that supersedes that binding does not move it."@x-gmeow-english ;
     gmeow:cqResultShape tests:cqRevocationShape ;
     gmeow:cqExpectRow tests:rowRevocation .
 
@@ -97,3 +97,44 @@ tests:rowRevocation a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "revocation" ; gmeow:cellValueIri ex:editorWriteRevocation ] ,
         [ a gmeow:ExpectedCell ; gmeow:cellVar "binding" ; gmeow:cellValueIri ex:editorBinding ] ,
         [ a gmeow:ExpectedCell ; gmeow:cellVar "rollback" ; gmeow:cellValueIri ex:editorRollbackBinding ] .
+
+tests:cqRebindingKeepsData a gmeow:CompetencyQuestion ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT DISTINCT ?newer ?older ?resource WHERE {
+  ?newer gmeow:supersedesBinding ?older ; gmeow:hostedPin ?newerPin ; gmeow:requestsCapability ?newerRequest .
+  ?older gmeow:hostedPin ?olderPin ; gmeow:requestsCapability ?olderRequest .
+  FILTER ( ?newerPin != ?olderPin )
+  ?newerRequest gmeow:requestedResource ?resource .
+  ?olderRequest gmeow:requestedResource ?resource .
+  FILTER NOT EXISTS {
+    ?newer gmeow:requestsCapability ?gainedRequest . ?gainedRequest gmeow:requestedResource ?gained .
+    FILTER NOT EXISTS { ?older gmeow:requestsCapability ?keptRequest . ?keptRequest gmeow:requestedResource ?gained }
+  }
+  FILTER NOT EXISTS {
+    ?older gmeow:requestsCapability ?lostRequest . ?lostRequest gmeow:requestedResource ?lost .
+    FILTER NOT EXISTS { ?newer gmeow:requestsCapability ?keptRequest . ?keptRequest gmeow:requestedResource ?lost }
+  }
+}""" ;
+    gmeow:cqDataFile "examples/hosted-release.trig" ;
+    gmeow:cqExternalCorpus <urn:gmeow:examples:software:hosted-release> ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqRationale "Rebinding the editor to an older tree, and restoring the newer one, changes only the pinned tree: each superseding binding addresses exactly the data its predecessor addressed, the one shared archive, so no rebinding moves the application onto older data."@x-gmeow-english ;
+    gmeow:cqResultShape tests:cqRebindingKeepsDataShape ;
+    gmeow:cqExpectRow tests:rowRollbackKeepsArchive , tests:rowRestoreKeepsArchive .
+
+tests:cqRebindingKeepsDataShape a logic:ResultShape ;
+    logic:declaresColumn
+        [ logic:columnVariable "newer" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "older" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "resource" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:shapeCardinality logic:RowsExact .
+
+tests:rowRollbackKeepsArchive a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "newer" ; gmeow:cellValueIri ex:editorRollbackBinding ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "older" ; gmeow:cellValueIri ex:editorBinding ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "resource" ; gmeow:cellValueIri ex:archive ] .
+
+tests:rowRestoreKeepsArchive a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "newer" ; gmeow:cellValueIri ex:editorRestoreBinding ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "older" ; gmeow:cellValueIri ex:editorRollbackBinding ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "resource" ; gmeow:cellValueIri ex:archive ] .

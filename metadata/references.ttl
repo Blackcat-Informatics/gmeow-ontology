@@ -12432,6 +12432,7 @@ schema:validThrough a gmeow:CreativeWork ;
 
 <https://www.w3.org/TR/did-core/> a gmeow:CreativeWork ;
     rdfs:label "www.w3.org/TR/did-core"@en ;
+    gmeow:bibliographicCitation "W3C (2022) Decentralized Identifiers (DIDs) v1.0. W3C Recommendation, 19 July 2022." ;
     gmeow:sourceLocation "https://www.w3.org/TR/did-core/" .
 
 <https://www.w3.org/TR/odrl-model/> a gmeow:CreativeWork ;
@@ -18149,3 +18150,87 @@ repo:README.md a gmeow:CreativeWork ;
 <https://blackcatinformatics.ca/gmeow/references/selector/interchange-isotrip> a gmeow:Selector ;
     gmeow:locusHref "https://github.com/Blackcat-Informatics/isotrip/blob/ca30cdaab81284cc4a32d56070c923a6db083cb6/reference/isotrip-0.3/isotrip-fidelity-0.3.md" ;
     gmeow:selectorLocator "Sections 2 to 4" .
+
+<https://blackcatinformatics.ca/gmeow/repo/slices/core/accounts/mappings/at-records.ttl> a gmeow:CreativeWork ;
+    rdfs:label "slices/core/accounts/mappings/at-records.ttl"@en ;
+    gmeow:sourceLocation "slices/core/accounts/mappings/at-records.ttl" .
+
+<https://atproto.com/specs/data-model> a gmeow:CreativeWork ;
+    rdfs:label "AT Protocol Data Model"@en ;
+    gmeow:bibliographicCitation "Bluesky Social PBC. AT Protocol Specification: Data Model. https://atproto.com/specs/data-model, accessed 22 December 2026." ;
+    gmeow:sourceLocation "https://atproto.com/specs/data-model" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/accounts-at-data-model> a gmeow:CitationAct ;
+    rdfs:label "slices/core/accounts/mappings/at-records.ttl"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://atproto.com/specs/data-model> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/core/accounts/mappings/at-records.ttl> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/accounts-at-data-model> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/accounts-at-data-model> a gmeow:Selector ;
+    gmeow:locusHref "https://atproto.com/specs/data-model#data-types" ;
+    gmeow:selectorLocator "Data Types, blob Type, JSON Representation, and Link and CID Formats" .
+
+<https://atproto.com/specs/at-uri-scheme> a gmeow:CreativeWork ;
+    rdfs:label "AT Protocol AT URI Scheme"@en ;
+    gmeow:bibliographicCitation "Bluesky Social PBC. AT Protocol Specification: AT URI Scheme. https://atproto.com/specs/at-uri-scheme, accessed 22 December 2026." ;
+    gmeow:sourceLocation "https://atproto.com/specs/at-uri-scheme" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/accounts-at-uri> a gmeow:CitationAct ;
+    rdfs:label "slices/core/accounts/mappings/at-records.ttl"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://atproto.com/specs/at-uri-scheme> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/core/accounts/mappings/at-records.ttl> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/accounts-at-uri> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/accounts-at-uri> a gmeow:Selector ;
+    gmeow:locusHref "https://atproto.com/specs/at-uri-scheme" ;
+    gmeow:selectorLocator "Structure, Restricted AT URI Syntax, Normalization, and Usage and Implementation Guidelines" .
+
+<https://atproto.com/specs/label> a gmeow:CreativeWork ;
+    rdfs:label "AT Protocol Labels"@en ;
+    gmeow:bibliographicCitation "Bluesky Social PBC. AT Protocol Specification: Labels, label version 1. https://atproto.com/specs/label, accessed 22 December 2026." ;
+    gmeow:sourceLocation "https://atproto.com/specs/label" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/accounts-at-label> a gmeow:CitationAct ;
+    rdfs:label "slices/core/accounts/mappings/at-records.ttl"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://atproto.com/specs/label> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/core/accounts/mappings/at-records.ttl> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/accounts-at-label> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/accounts-at-label> a gmeow:Selector ;
+    gmeow:locusHref "https://atproto.com/specs/label" ;
+    gmeow:selectorLocator "Schema and Data Model, Label Lifecycle: Negation and Expiration, Signatures, and Self-Labels in Records" .
+
+<https://github.com/bluesky-social/bsky/tree/0903fac8cd88ed0cac4670015b4f1f76ce12034d/lexicons> a gmeow:CreativeWork ;
+    rdfs:label "app.bsky Lexicons at bluesky-social/bsky 0903fac8"@en ;
+    gmeow:bibliographicCitation "Bluesky Social PBC and contributors. app.bsky Lexicons, bluesky-social/bsky commit 0903fac8cd88ed0cac4670015b4f1f76ce12034d, accessed 22 December 2026. Dual-licensed MIT or Apache-2.0." ;
+    gmeow:sourceLocation "https://github.com/bluesky-social/bsky/tree/0903fac8cd88ed0cac4670015b4f1f76ce12034d/lexicons" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/accounts-at-bsky-lexicons> a gmeow:CitationAct ;
+    rdfs:label "slices/core/accounts/mappings/at-records.ttl"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://github.com/bluesky-social/bsky/tree/0903fac8cd88ed0cac4670015b4f1f76ce12034d/lexicons> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/core/accounts/mappings/at-records.ttl> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/accounts-at-bsky-lexicons> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/accounts-at-bsky-lexicons> a gmeow:Selector ;
+    gmeow:locusHref "https://github.com/bluesky-social/bsky/tree/0903fac8cd88ed0cac4670015b4f1f76ce12034d/lexicons" ;
+    gmeow:selectorLocator "app/bsky/feed/post.json, app/bsky/feed/repost.json, app/bsky/graph/follow.json, app/bsky/embed/record.json and app/bsky/richtext/facet.json" .
+
+<https://github.com/bluesky-social/atproto/tree/348394af9110f42261299c8d15267286eaa716ee/lexicons> a gmeow:CreativeWork ;
+    rdfs:label "com.atproto Lexicons at bluesky-social/atproto 348394af"@en ;
+    gmeow:bibliographicCitation "Bluesky Social PBC and contributors. com.atproto Lexicons, bluesky-social/atproto commit 348394af9110f42261299c8d15267286eaa716ee, accessed 22 December 2026. Dual-licensed MIT or Apache-2.0." ;
+    gmeow:sourceLocation "https://github.com/bluesky-social/atproto/tree/348394af9110f42261299c8d15267286eaa716ee/lexicons" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/accounts-at-atproto-lexicons> a gmeow:CitationAct ;
+    rdfs:label "slices/core/accounts/mappings/at-records.ttl"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://github.com/bluesky-social/atproto/tree/348394af9110f42261299c8d15267286eaa716ee/lexicons> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/core/accounts/mappings/at-records.ttl> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/accounts-at-atproto-lexicons> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/accounts-at-atproto-lexicons> a gmeow:Selector ;
+    gmeow:locusHref "https://github.com/bluesky-social/atproto/tree/348394af9110f42261299c8d15267286eaa716ee/lexicons" ;
+    gmeow:selectorLocator "com/atproto/repo/strongRef.json and com/atproto/label/defs.json" .

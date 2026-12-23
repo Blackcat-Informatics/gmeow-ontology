@@ -1,9 +1,14 @@
 # Competency question: does the manifest alone carry any effective grant? A
-# binding or capability request that holds a permission would answer true; a
-# manifest that only requests answers false.
+# permission of any form answers true: a stated gmeow:Permission, a permission
+# granted to a binding, or a permission held by a binding or capability request.
+# A manifest that only requests answers false.
 PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
 
 ASK {
-    { ?holder a gmeow:HostedApplicationBinding } UNION { ?holder a gmeow:CapabilityRequest }
-    ?holder gmeow:hasPermission ?permission .
+    { ?permission a gmeow:Permission }
+    UNION { ?permission gmeow:grantedToBinding ?binding }
+    UNION {
+        { ?holder a gmeow:HostedApplicationBinding } UNION { ?holder a gmeow:CapabilityRequest }
+        ?holder gmeow:hasPermission ?permission .
+    }
 }
