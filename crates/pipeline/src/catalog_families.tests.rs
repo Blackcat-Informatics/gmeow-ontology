@@ -78,14 +78,22 @@ fn the_authored_registry_loads_and_is_well_formed() {
 
 fn an_unregistered_target_hard_fails() {
     let families = observations().registry.families.clone();
+    // Two unregistered targets must fail once and name both: a registry gap is reported
+    // in full, not one missing catalog per run.
     let error = check_target_catalogs(
         &families,
-        [("ex:cell", "https://example.invalid/unvetted#Thing")],
+        [
+            ("ex:cell", "https://example.invalid/unvetted#Thing"),
+            ("ex:other", "https://example.invalid/unvetted#Other"),
+        ],
         "unit",
     )
     .expect_err("an unregistered target must hard-fail");
+    let message = error.to_string();
     assert!(
-        error.to_string().contains("belongs to 0 registered"),
+        message.contains("2 grounding target(s)")
+            && message.contains("ex:cell targets https://example.invalid/unvetted#Thing")
+            && message.contains("ex:other targets https://example.invalid/unvetted#Other"),
         "unexpected message: {error}"
     );
 }

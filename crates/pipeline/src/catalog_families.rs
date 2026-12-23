@@ -384,11 +384,31 @@ where
 {
     let mut measured: BTreeMap<String, usize> =
         families.iter().map(|f| (f.name.clone(), 0)).collect();
+    // Every unresolved target is reported in one failure, so a registry gap costs one
+    // run, not one run per missing catalog.
+    let mut unresolved: Vec<String> = Vec::new();
     for (correspondence, target) in targets {
-        let family = family_for_target(families, correspondence, target, context)?;
+        let matches = families_for_target(families, target);
+        let [family] = matches.as_slice() else {
+            unresolved.push(format!(
+                "{correspondence} targets {target}, which belongs to {} registered catalog \
+                 families ({:?})",
+                matches.len(),
+                matches.iter().map(|f| f.name.as_str()).collect::<Vec<_>>()
+            ));
+            continue;
+        };
         *measured
             .get_mut(family.name.as_str())
             .expect("measured map is seeded from the same family list") += 1;
+    }
+    if !unresolved.is_empty() {
+        return Err(registry_err(&format!(
+            "{context}: {} grounding target(s) do not belong to exactly one registered catalog \
+             family: {} — register each catalog as a gmeow:CatalogFamily before bridging onto it",
+            unresolved.len(),
+            unresolved.join("; ")
+        )));
     }
     let mut below: Vec<String> = Vec::new();
     for family in families {
