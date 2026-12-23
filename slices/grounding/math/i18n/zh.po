@@ -29144,7 +29144,7 @@ msgstr "按 IRI 引用 math:operationLength，不要创建本地副本。"
 
 msgctxt "https://blackcatinformatics.ca/math/operationMembership|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "membership"
-msgstr "成员判定"
+msgstr "成员关系"
 
 msgctxt "https://blackcatinformatics.ca/math/operationMembership|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The test that a candidate is one of the declared members."

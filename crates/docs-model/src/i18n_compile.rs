@@ -665,19 +665,16 @@ pub fn merge_markdown_text(source: &str, po_text: &str) -> Result<String> {
 fn authored_literal_rows(root: &Path) -> Result<Vec<RdfLiteralRow>> {
     let mut rows = Vec::new();
     for source in authored_turtle_files(root)? {
-        rows.extend(read_literal_rows(&source)?);
+        rows.extend(read_literal_rows(&source, "turtle")?);
     }
     Ok(rows)
 }
 
-fn read_literal_rows(source: &Path) -> Result<Vec<RdfLiteralRow>> {
+/// Read `source` and return every literal row it holds, parsed as `format` (`"turtle"` for a
+/// graph source, `"trig"` for a dataset source). A read or parse failure names the source.
+fn read_literal_rows(source: &Path, format: &str) -> Result<Vec<RdfLiteralRow>> {
     let bytes = fs::read(source).map_err(|error| source_io_error(source, "read", error))?;
-    parse_rdf_literals(&bytes, "turtle").map_err(|error| at_source(error, source))
-}
-
-fn read_dataset_literal_rows(source: &Path) -> Result<Vec<RdfLiteralRow>> {
-    let bytes = fs::read(source).map_err(|error| source_io_error(source, "read", error))?;
-    parse_rdf_literals(&bytes, "trig").map_err(|error| at_source(error, source))
+    parse_rdf_literals(&bytes, format).map_err(|error| at_source(error, source))
 }
 
 fn bcp47_to_internal_map_from_rows(rows: &[RdfLiteralRow]) -> BTreeMap<String, String> {
@@ -834,8 +831,8 @@ fn current_english_values(
             paths.sort();
             for source in &paths {
                 match source.extension().and_then(|ext| ext.to_str()) {
-                    Some("ttl") => collect(&read_literal_rows(source)?),
-                    Some("trig") => collect(&read_dataset_literal_rows(source)?),
+                    Some("ttl") => collect(&read_literal_rows(source, "turtle")?),
+                    Some("trig") => collect(&read_literal_rows(source, "trig")?),
                     _ => {}
                 }
             }
@@ -843,7 +840,7 @@ fn current_english_values(
         // Competency questions carry tagged rationales that catalogs translate.
         let competency = slice.join("tests").join("competency.ttl");
         if optional_metadata(&competency)?.is_some() {
-            collect(&read_literal_rows(&competency)?);
+            collect(&read_literal_rows(&competency, "turtle")?);
         }
         let mappings = slice.join("mappings");
         let has_mappings = match mappings.symlink_metadata() {
