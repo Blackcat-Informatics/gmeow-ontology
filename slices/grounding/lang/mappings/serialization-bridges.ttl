@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix gmeow:  <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic:  <https://blackcatinformatics.ca/logic/> .
+@prefix math:   <https://blackcatinformatics.ca/math/> .
+@prefix lang:   <https://blackcatinformatics.ca/lang/> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix semapv: <https://w3id.org/semapv/vocab/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+# Serialization bridges. Each lang: form is a restricted reading of an external format,
+# so every correspondence is validation evidence and grants no substitution.
+
+gmeow:mapsetLangSerialization a gmeow:MappingSet ;
+    rdfs:label "Language serialization mapping set"@x-gmeow-english ;
+    skos:definition "Correspondences from serialization forms to the documents that define their external formats."@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:sssomFile "gmeow-lang-serialization.sssom.tsv" ;
+    gmeow:setId "https://blackcatinformatics.ca/gmeow/mappings/lang-serialization" ;
+    gmeow:license "https://creativecommons.org/licenses/by/4.0/" ;
+    gmeow:setComment "Grounding of the structured serialization forms." .
+
+lang:csvRectangular skos:relatedMatch <https://www.rfc-editor.org/rfc/rfc4180> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-lang-serialization.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "The form fixes one record width and also admits bare line feed endings, which the referenced document does not describe." ;
+    logic:sourceEndpoint lang:csvRectangular ;
+    logic:targetEndpoint <https://www.rfc-editor.org/rfc/rfc4180> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+lang:orderedJson skos:relatedMatch <https://www.rfc-editor.org/rfc/rfc8259> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-lang-serialization.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.85 ;
+    gmeow:comment "The form retains member order, duplicate members and exact number tokens, which the referenced document leaves to implementations." ;
+    logic:sourceEndpoint lang:orderedJson ;
+    logic:targetEndpoint <https://www.rfc-editor.org/rfc/rfc8259> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+lang:parquetLogicalForm skos:relatedMatch <https://github.com/apache/parquet-format/blob/master/LogicalTypes.md> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-lang-serialization.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.75 ;
+    gmeow:comment "Only the decimal, timestamp, list, nesting and nullability declarations are covered." ;
+    logic:sourceEndpoint lang:parquetLogicalForm ;
+    logic:targetEndpoint <https://github.com/apache/parquet-format/blob/master/LogicalTypes.md> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .

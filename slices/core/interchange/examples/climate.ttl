@@ -1,0 +1,546 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# A synthetic satellite temperature footprint flattened to CSV. The model "145.F" is
+# fictional, every value is invented, and nothing here is a scientific finding. The
+# flat output keeps numbers and times; measurement, calibration, derivation and sample
+# structure need a companion witness or are lost.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix math:  <https://blackcatinformatics.ca/math/> .
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ix:    <https://blackcatinformatics.ca/gmeow/examples/interchange/> .
+
+lang:parquetLogicalForm a lang:SerializationForm .
+lang:csvRectangular a lang:SerializationForm .
+lang:orderedJson a lang:SerializationForm .
+lang:physicalInt32 a lang:PhysicalType .
+lang:physicalInt64 a lang:PhysicalType .
+lang:annotationDecimal a lang:LogicalAnnotation .
+lang:annotationTimestamp a lang:LogicalAnnotation .
+lang:annotationList a lang:LogicalAnnotation .
+lang:repetitionRequired a lang:RepetitionMode .
+lang:repetitionOptional a lang:RepetitionMode .
+math:scaledDecimalDomain a math:ValueDomain ;
+    math:admitsOperation math:operationNumericOrder .
+math:utcSecondDomain a math:ValueDomain ;
+    math:admitsOperation math:operationChronologicalOrder .
+math:scalarTextDomain a math:ValueDomain .
+math:integerRangeDomain a math:ValueDomain .
+math:sequenceConstructor a math:DomainConstructor .
+math:nullableConstructor a math:DomainConstructor .
+logic:ExactPreservation a logic:PreservationKind .
+logic:SoundUnderApproximation a logic:PreservationKind .
+logic:InfoSupported a logic:InformationState .
+logic:InfoOpposed a logic:InformationState .
+logic:InfoNeither a logic:InformationState .
+
+ix:footprintFrame a gmeow:ReferenceFrame .
+ix:utcFrame a gmeow:ReferenceFrame .
+
+# Profiles. Specialization narrows a range, composition combines two specializations,
+# derivation produces the flat form; each relation stays distinct.
+ix:kelvinContextR1 a gmeow:ProfileRevision ;
+    gmeow:profileScope "kelvin readings of a satellite footprint" .
+ix:climateR1 a gmeow:ProfileRevision ;
+    gmeow:profileFormat lang:parquetLogicalForm ;
+    gmeow:profileScope "synthetic footprint temperature exchange" ;
+    gmeow:dependsOnProfile ix:kelvinContextR1 ;
+    gmeow:declaresField ix:temperatureField , ix:timeField , ix:samplesField .
+ix:climateExtendedR1 a gmeow:ProfileRevision ;
+    gmeow:extendsProfile ix:climateR1 ;
+    gmeow:importsProfile ix:kelvinContextR1 .
+ix:temperatureField a gmeow:FieldDeclaration ;
+    gmeow:fieldName "temperature" ;
+    gmeow:fieldDomain math:scaledDecimalDomain ;
+    gmeow:scaleFactor "3"^^xsd:nonNegativeInteger ;
+    gmeow:lowerBound 0 ;
+    gmeow:upperBound 1000000 ;
+    gmeow:presenceRule gmeow:presenceRequired ;
+    gmeow:declaredUnit <http://qudt.org/vocab/unit/K> ;
+    gmeow:declaredFrame ix:footprintFrame ;
+    gmeow:declaredMethod gmeow:methodRemoteSensing ;
+    gmeow:declaredUncertainty "0.150"^^xsd:decimal .
+ix:timeField a gmeow:FieldDeclaration ;
+    gmeow:fieldName "time" ;
+    gmeow:fieldDomain math:utcSecondDomain ;
+    gmeow:presenceRule gmeow:presenceRequired ;
+    gmeow:declaredFrame ix:utcFrame .
+ix:samplesField a gmeow:FieldDeclaration ;
+    gmeow:fieldName "samples" ;
+    gmeow:fieldDomain math:sequenceConstructor ;
+    gmeow:presenceRule gmeow:presenceOptional ;
+    gmeow:elementDeclaration ix:samplesElement .
+ix:samplesElement a gmeow:FieldDeclaration ;
+    gmeow:fieldName "element" ;
+    gmeow:fieldDomain math:nullableConstructor ;
+    gmeow:presenceRule gmeow:presenceRequired ;
+    gmeow:elementDeclaration ix:samplesPayload .
+ix:samplesPayload a gmeow:FieldDeclaration ;
+    gmeow:fieldName "payload" ;
+    gmeow:fieldDomain math:scaledDecimalDomain ;
+    gmeow:scaleFactor "3"^^xsd:nonNegativeInteger ;
+    gmeow:presenceRule gmeow:presenceRequired .
+
+ix:oceanR1 a gmeow:ProfileRevision ;
+    gmeow:specializesProfile ix:climateR1 ;
+    gmeow:declaresField ix:oceanTemperature .
+ix:oceanTemperature a gmeow:FieldDeclaration ;
+    gmeow:fieldName "temperature" ;
+    gmeow:fieldDomain math:scaledDecimalDomain ;
+    gmeow:scaleFactor "3"^^xsd:nonNegativeInteger ;
+    gmeow:lowerBound 271000 ;
+    gmeow:upperBound 313000 ;
+    gmeow:presenceRule gmeow:presenceRequired .
+ix:polarR1 a gmeow:ProfileRevision ;
+    gmeow:specializesProfile ix:climateR1 ;
+    gmeow:declaresField ix:polarTemperature .
+ix:polarTemperature a gmeow:FieldDeclaration ;
+    gmeow:fieldName "temperature" ;
+    gmeow:fieldDomain math:scaledDecimalDomain ;
+    gmeow:scaleFactor "3"^^xsd:nonNegativeInteger ;
+    gmeow:lowerBound 180000 ;
+    gmeow:upperBound 270000 ;
+    gmeow:presenceRule gmeow:presenceRequired .
+ix:tropicalR1 a gmeow:ProfileRevision ;
+    gmeow:specializesProfile ix:climateR1 ;
+    gmeow:declaresField ix:tropicalTemperature .
+ix:tropicalTemperature a gmeow:FieldDeclaration ;
+    gmeow:fieldName "temperature" ;
+    gmeow:fieldDomain math:scaledDecimalDomain ;
+    gmeow:scaleFactor "3"^^xsd:nonNegativeInteger ;
+    gmeow:lowerBound 290000 ;
+    gmeow:upperBound 313000 ;
+    gmeow:presenceRule gmeow:presenceRequired .
+# Ocean and polar ranges are disjoint, so their composition is refused.
+ix:oceanPolar a gmeow:ProfileRevision ;
+    gmeow:composesProfile ix:oceanR1 , ix:polarR1 .
+ix:oceanPolarRefusal a gmeow:ExchangeReport ;
+    gmeow:reportSubject ix:oceanPolar ;
+    gmeow:reportStatus gmeow:reportRefused ;
+    gmeow:refusalCode gmeow:refusalConflict .
+ix:oceanTropical a gmeow:ProfileRevision ;
+    gmeow:composesProfile ix:oceanR1 , ix:tropicalR1 .
+
+# Flat forms.
+ix:flatR1 a gmeow:ProfileRevision ;
+    gmeow:profileFormat lang:parquetLogicalForm ;
+    gmeow:derivedFromProfile ix:climateR1 ;
+    gmeow:declaresField ix:flatTemperature , ix:flatTime .
+ix:flatCsvR1 a gmeow:ProfileRevision ;
+    gmeow:profileFormat lang:csvRectangular ;
+    gmeow:declaresField ix:csvTemperature , ix:csvTime .
+ix:flatTemperature a gmeow:FieldDeclaration ;
+    gmeow:fieldName "temperature" ;
+    gmeow:fieldDomain math:scaledDecimalDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+ix:flatTime a gmeow:FieldDeclaration ;
+    gmeow:fieldName "time" ;
+    gmeow:fieldDomain math:utcSecondDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+ix:csvTemperature a gmeow:FieldDeclaration ;
+    gmeow:fieldName "temperature" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+ix:csvTime a gmeow:FieldDeclaration ;
+    gmeow:fieldName "time" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+
+# Mappings. The composite keeps both member steps, so an early loss stays visible.
+ix:richToFlat a gmeow:DirectionalMapping ;
+    gmeow:mappingSource ix:climateR1 ;
+    gmeow:mappingTarget ix:flatR1 ;
+    gmeow:dependsOnProfile ix:kelvinContextR1 ;
+    gmeow:conversionDirection gmeow:conversionForward ;
+    gmeow:mappingCorrespondence ix:richFlatCorrespondence .
+ix:flatToCsv a gmeow:DirectionalMapping ;
+    gmeow:mappingSource ix:flatR1 ;
+    gmeow:mappingTarget ix:flatCsvR1 ;
+    gmeow:conversionDirection gmeow:conversionForward ;
+    gmeow:mappingCorrespondence ix:flatCsvCorrespondence .
+ix:richToCsv a gmeow:DirectionalMapping ;
+    gmeow:mappingSource ix:climateR1 ;
+    gmeow:mappingTarget ix:flatCsvR1 ;
+    gmeow:conversionDirection gmeow:conversionForward ;
+    gmeow:mappingCorrespondence ix:richCsvCorrespondence ;
+    gmeow:mappingComposition ix:richToCsvComposition .
+ix:richToCsvComposition a logic:CorrespondenceComposition ;
+    logic:compositionFirst ix:richFlatCorrespondence ;
+    logic:compositionSecond ix:flatCsvCorrespondence ;
+    logic:compositionResult ix:richCsvCorrespondence .
+ix:richFlatCorrespondence a logic:Correspondence ;
+    logic:sourceEndpoint ix:climateR1 ;
+    logic:targetEndpoint ix:flatR1 ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation ;
+    logic:lossyDrop "Calibration, method, inputs, derivation and sample structure are not carried."@x-gmeow-english .
+ix:flatCsvCorrespondence a logic:Correspondence ;
+    logic:sourceEndpoint ix:flatR1 ;
+    logic:targetEndpoint ix:flatCsvR1 ;
+    logic:morphismClass logic:SectionRetraction ;
+    logic:preservationKind logic:ExactPreservation .
+ix:richCsvCorrespondence a logic:Correspondence ;
+    logic:sourceEndpoint ix:climateR1 ;
+    logic:targetEndpoint ix:flatCsvR1 ;
+    logic:morphismClass logic:LossyLens ;
+    logic:preservationKind logic:SoundUnderApproximation ;
+    logic:lossyDrop "Everything the first step drops is absent from the composite."@x-gmeow-english .
+
+# Physical storage is bound to meaning, and one field may have a second binding.
+ix:temperatureColumn a lang:ColumnForm ;
+    lang:physicalType lang:physicalInt32 ;
+    lang:logicalAnnotation lang:annotationDecimal ;
+    lang:decimalPrecision "9"^^xsd:positiveInteger ;
+    lang:decimalScale "3"^^xsd:nonNegativeInteger ;
+    lang:repetitionMode lang:repetitionRequired .
+ix:timeColumn a lang:ColumnForm ;
+    lang:physicalType lang:physicalInt64 ;
+    lang:logicalAnnotation lang:annotationTimestamp ;
+    lang:temporalUnit "MICROS" ;
+    lang:adjustedToUtc true ;
+    lang:repetitionMode lang:repetitionRequired .
+ix:samplesColumn a lang:ColumnForm ;
+    lang:logicalAnnotation lang:annotationList ;
+    lang:repetitionMode lang:repetitionOptional ;
+    lang:childColumn ix:sampleElementColumn .
+ix:sampleElementColumn a lang:ColumnForm ;
+    lang:physicalType lang:physicalInt32 ;
+    lang:logicalAnnotation lang:annotationDecimal ;
+    lang:decimalPrecision "9"^^xsd:positiveInteger ;
+    lang:decimalScale "3"^^xsd:nonNegativeInteger ;
+    lang:repetitionMode lang:repetitionOptional .
+ix:temperatureJsonMember a lang:SerializedOccurrence ;
+    lang:decodedMemberName "temperature" .
+ix:temperatureBinding a gmeow:StorageBinding ;
+    gmeow:bindsField ix:temperatureField ;
+    gmeow:bindsColumn ix:temperatureColumn .
+ix:timeBinding a gmeow:StorageBinding ;
+    gmeow:bindsField ix:timeField ;
+    gmeow:bindsColumn ix:timeColumn .
+ix:samplesBinding a gmeow:StorageBinding ;
+    gmeow:bindsField ix:samplesField ;
+    gmeow:bindsColumn ix:samplesColumn .
+ix:temperatureJsonBinding a gmeow:StorageBinding ;
+    gmeow:bindsField ix:temperatureField ;
+    gmeow:bindsColumn ix:temperatureJsonMember .
+
+# A missing list, an empty list and a list holding one null are three values.
+ix:samplesNull a gmeow:ValueSlot ;
+    gmeow:slotOfField ix:samplesField ;
+    gmeow:presenceState gmeow:presenceNull .
+ix:samplesEmpty a gmeow:ValueSlot ;
+    gmeow:slotOfField ix:samplesField ;
+    gmeow:presenceState gmeow:presencePresent .
+ix:samplesWithNull a gmeow:ValueSlot ;
+    gmeow:slotOfField ix:samplesField ;
+    gmeow:presenceState gmeow:presencePresent ;
+    gmeow:hasElement ix:nullElement .
+ix:nullElement a gmeow:ValueSlot ;
+    gmeow:slotOfField ix:samplesElement ;
+    gmeow:presenceState gmeow:presenceNull ;
+    gmeow:elementIndex "0"^^xsd:nonNegativeInteger .
+
+# Measurement and model estimate of the same footprint.
+ix:satellite a gmeow:SoftwareAgent .
+ix:modelRunner a gmeow:SoftwareAgent .
+ix:footprint a gmeow:Place .
+ix:calibration a gmeow:InformationObject .
+ix:model145F a gmeow:InformationObject ;
+    rdfs:label "fictional model 145.F, one revision"@x-gmeow-english .
+ix:modelInputs a gmeow:InformationObject .
+ix:reasoningContract a gmeow:InformationObject .
+ix:measured289125 a gmeow:Observation , gmeow:Measurement ;
+    gmeow:observationType gmeow:observationTypeMeasurement ;
+    gmeow:observationMethod gmeow:methodRemoteSensing ;
+    gmeow:vantage ix:satellite ;
+    gmeow:observedFeature ix:footprint ;
+    gmeow:observedAt "2026-03-01T12:00:00Z"^^xsd:dateTime ;
+    gmeow:instrumentCalibration ix:calibration ;
+    gmeow:observationResult ix:measuredValue .
+ix:estimate289300 a gmeow:Observation ;
+    gmeow:observationType gmeow:observationTypeSimulation ;
+    gmeow:observationMethod gmeow:methodComputationalModel ;
+    gmeow:vantage ix:modelRunner ;
+    gmeow:observedFeature ix:footprint ;
+    gmeow:observedAt "2026-03-01T12:00:00Z"^^xsd:dateTime ;
+    gmeow:wasDerivedFrom ix:model145F , ix:modelInputs ;
+    gmeow:observationResult ix:estimatedValue .
+ix:measuredValue a math:Quantity ;
+    math:hasDimension math:temperatureDimension ;
+    math:quantityValue "289.125"^^xsd:decimal ;
+    gmeow:quantityUncertainty "0.150"^^xsd:decimal ;
+    gmeow:unit <http://qudt.org/vocab/unit/K> ;
+    gmeow:hasReferenceFrame gmeow:referenceFrameSI .
+ix:estimatedValue a math:Quantity ;
+    math:hasDimension math:temperatureDimension ;
+    math:quantityValue "289.300"^^xsd:decimal ;
+    gmeow:quantityUncertainty "0.800"^^xsd:decimal ;
+    gmeow:unit <http://qudt.org/vocab/unit/K> ;
+    gmeow:hasReferenceFrame gmeow:referenceFrameSI .
+
+# Ledger. Contract entries say what may be lost.
+ix:contractEpistemic a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ix:richToFlat ;
+    gmeow:originatingStep ix:richToFlat ;
+    gmeow:affectedFeature gmeow:distinctionEpistemic ;
+    gmeow:countKnowledge gmeow:countUnknown .
+ix:contractObservational a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ix:richToFlat ;
+    gmeow:originatingStep ix:richToFlat ;
+    gmeow:affectedFeature gmeow:distinctionObservational ;
+    gmeow:countKnowledge gmeow:countUnknown .
+ix:contractProvenance a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ix:richToFlat ;
+    gmeow:originatingStep ix:richToFlat ;
+    gmeow:affectedFeature gmeow:distinctionProvenance ;
+    gmeow:countKnowledge gmeow:countUnknown .
+# Projected entries say what each selected object needs for recovery.
+ix:projectedTime a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageProjected ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ix:richToFlat ;
+    gmeow:originatingStep ix:richToFlat ;
+    gmeow:affectedFeature gmeow:distinctionSemantic ;
+    gmeow:countKnowledge gmeow:countKnown ;
+    gmeow:lossCount "0"^^xsd:nonNegativeInteger ;
+    gmeow:selectedObject ix:timeField ;
+    gmeow:recoveryMethod gmeow:recoveryIntrinsic .
+ix:projectedTemperature a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageProjected ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ix:richToFlat ;
+    gmeow:originatingStep ix:richToFlat ;
+    gmeow:affectedFeature gmeow:distinctionDatatype ;
+    gmeow:countKnowledge gmeow:countKnown ;
+    gmeow:lossCount "0"^^xsd:nonNegativeInteger ;
+    gmeow:selectedObject ix:temperatureField ;
+    gmeow:recoveryMethod gmeow:recoveryIntrinsic .
+ix:projectedCalibration a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageProjected ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ix:richToFlat ;
+    gmeow:originatingStep ix:richToFlat ;
+    gmeow:affectedFeature gmeow:distinctionObservational ;
+    gmeow:countKnowledge gmeow:countKnown ;
+    gmeow:lossCount "1"^^xsd:nonNegativeInteger ;
+    gmeow:selectedObject ix:calibration ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:recoveryObligation ix:companionObligation .
+ix:projectedMethod a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageProjected ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ix:richToFlat ;
+    gmeow:originatingStep ix:richToFlat ;
+    gmeow:affectedFeature gmeow:distinctionEpistemic ;
+    gmeow:countKnowledge gmeow:countKnown ;
+    gmeow:lossCount "2"^^xsd:nonNegativeInteger ;
+    gmeow:selectedObject ix:measured289125 ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:recoveryObligation ix:companionObligation .
+ix:projectedInputs a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageProjected ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ix:richToFlat ;
+    gmeow:originatingStep ix:richToFlat ;
+    gmeow:affectedFeature gmeow:distinctionProvenance ;
+    gmeow:countKnowledge gmeow:countKnown ;
+    gmeow:lossCount "1"^^xsd:nonNegativeInteger ;
+    gmeow:selectedObject ix:modelInputs ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:recoveryObligation ix:companionObligation .
+# Realized entries record the run that delivers the flat output alone.
+ix:realizedEpistemic a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageRealized ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ix:richToFlat ;
+    gmeow:originatingStep ix:richToFlat ;
+    gmeow:affectedFeature gmeow:distinctionEpistemic ;
+    gmeow:countKnowledge gmeow:countKnown ;
+    gmeow:lossCount "2"^^xsd:nonNegativeInteger ;
+    gmeow:recoveryMethod gmeow:recoveryIrreversible .
+ix:realizedObservational a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageRealized ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ix:richToFlat ;
+    gmeow:originatingStep ix:richToFlat ;
+    gmeow:affectedFeature gmeow:distinctionObservational ;
+    gmeow:countKnowledge gmeow:countKnown ;
+    gmeow:lossCount "1"^^xsd:nonNegativeInteger ;
+    gmeow:recoveryMethod gmeow:recoveryIrreversible .
+ix:realizedProvenance a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageRealized ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ix:richToFlat ;
+    gmeow:originatingStep ix:richToFlat ;
+    gmeow:affectedFeature gmeow:distinctionProvenance ;
+    gmeow:countKnowledge gmeow:countKnown ;
+    gmeow:lossCount "3"^^xsd:nonNegativeInteger ;
+    gmeow:recoveryMethod gmeow:recoveryIrreversible .
+ix:realizedInferential a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageRealized ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ix:richToFlat ;
+    gmeow:originatingStep ix:richToFlat ;
+    gmeow:affectedFeature gmeow:distinctionInferential ;
+    gmeow:countKnowledge gmeow:countKnown ;
+    gmeow:lossCount "1"^^xsd:nonNegativeInteger ;
+    gmeow:recoveryMethod gmeow:recoveryIrreversible .
+
+# Recovery runs. The companion is a witness committed by digest.
+ix:companionObligation a gmeow:RecoveryObligation ;
+    gmeow:requiresWitness "the rich-companion-1 witness committed by digest" .
+ix:companion a gmeow:RecoveryWitness ;
+    gmeow:witnessFormat "rich-companion-1" ;
+    gmeow:witnessDigest "1ba38caa634cae8dbbe23c53cf15729f9e50489bae8cb774079714a2f62d1fe3"^^gmeow:sha256Digest .
+ix:otherCompanion a gmeow:RecoveryWitness ;
+    gmeow:witnessFormat "rich-companion-1" ;
+    gmeow:witnessDigest "c0965d89a1b1789aec4c5f520ab561b5ec78960e3e30fa0c1a6ea1aa26239107"^^gmeow:sha256Digest .
+ix:flatOutput a gmeow:InformationObject .
+ix:flatWithCompanion a gmeow:ExchangeReport ;
+    gmeow:reportMapping ix:richToFlat ;
+    gmeow:reportStatus gmeow:reportCommitted ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:committedWitnessDigest "1ba38caa634cae8dbbe23c53cf15729f9e50489bae8cb774079714a2f62d1fe3"^^gmeow:sha256Digest ;
+    gmeow:deliveredWitness ix:companion ;
+    gmeow:deliveredProduct ix:flatOutput .
+ix:flatIntrinsicRun a gmeow:ExchangeReport ;
+    gmeow:reportMapping ix:richToFlat ;
+    gmeow:reportStatus gmeow:reportRefused ;
+    gmeow:refusalCode gmeow:refusalLoss ;
+    gmeow:recoveryMethod gmeow:recoveryIntrinsic .
+ix:flatIrreversibleAuthorized a gmeow:ExchangeReport ;
+    gmeow:reportMapping ix:richToFlat ;
+    gmeow:reportStatus gmeow:reportCommitted ;
+    gmeow:recoveryMethod gmeow:recoveryIrreversible ;
+    gmeow:authorizedLoss gmeow:distinctionEpistemic , gmeow:distinctionObservational , gmeow:distinctionProvenance , gmeow:distinctionInferential ;
+    gmeow:reportEntry ix:realizedEpistemic , ix:realizedObservational , ix:realizedProvenance , ix:realizedInferential ;
+    gmeow:deliveredProduct ix:flatOutput .
+ix:companionMissing a gmeow:ExchangeReport ;
+    gmeow:reportMapping ix:richToFlat ;
+    gmeow:reportStatus gmeow:reportRefused ;
+    gmeow:refusalCode gmeow:refusalEvidence ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:committedWitnessDigest "1ba38caa634cae8dbbe23c53cf15729f9e50489bae8cb774079714a2f62d1fe3"^^gmeow:sha256Digest .
+ix:companionSubstituted a gmeow:ExchangeReport ;
+    gmeow:reportMapping ix:richToFlat ;
+    gmeow:reportStatus gmeow:reportRefused ;
+    gmeow:refusalCode gmeow:refusalEvidence ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:committedWitnessDigest "1ba38caa634cae8dbbe23c53cf15729f9e50489bae8cb774079714a2f62d1fe3"^^gmeow:sha256Digest ;
+    gmeow:deliveredWitness ix:otherCompanion .
+
+# Claims: every admitted value, a checked instance, or neither.
+ix:int32RangeArgument a gmeow:InformationObject ;
+    gmeow:evidenceExtent gmeow:extentEveryAdmittedValue .
+ix:binary64InstanceCheck a gmeow:InformationObject ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+ix:int16Coefficient a gmeow:FieldDeclaration ;
+    gmeow:fieldName "coefficient" ;
+    gmeow:fieldDomain math:integerRangeDomain ;
+    gmeow:lowerBound -32768 ;
+    gmeow:upperBound 32767 ;
+    gmeow:presenceRule gmeow:presenceRequired .
+ix:int16Overflow a gmeow:ConformanceCase ;
+    gmeow:exercisesField ix:int16Coefficient ;
+    gmeow:caseValue 289125 ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalType ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+ix:claimInt32Coefficient a gmeow:PreservationClaim ;
+    gmeow:claimMapping ix:richToFlat ;
+    gmeow:claimFeature gmeow:distinctionPhysical ;
+    gmeow:claimPreservation logic:ExactPreservation ;
+    gmeow:claimObject ix:temperatureField ;
+    gmeow:claimExtent gmeow:extentEveryAdmittedValue ;
+    gmeow:claimEvidence ix:int32RangeArgument .
+ix:claimBinary64 a gmeow:PreservationClaim ;
+    gmeow:claimMapping ix:richToFlat ;
+    gmeow:claimFeature gmeow:distinctionDatatype ;
+    gmeow:claimPreservation logic:ExactPreservation ;
+    gmeow:claimObject ix:temperatureField ;
+    gmeow:claimCounterexample ix:estimate289300 .
+ix:claimBinary64Measured a gmeow:PreservationClaim ;
+    gmeow:claimMapping ix:richToFlat ;
+    gmeow:claimFeature gmeow:distinctionDatatype ;
+    gmeow:claimPreservation logic:ExactPreservation ;
+    gmeow:claimObject ix:measured289125 ;
+    gmeow:claimExtent gmeow:extentCheckedInstance ;
+    gmeow:claimPrecondition "the value is 289.125" ;
+    gmeow:claimEvidence ix:binary64InstanceCheck .
+ix:claimInt16Coefficient a gmeow:PreservationClaim ;
+    gmeow:claimMapping ix:richToFlat ;
+    gmeow:claimFeature gmeow:distinctionPhysical ;
+    gmeow:claimPreservation logic:ExactPreservation ;
+    gmeow:claimObject ix:temperatureField ;
+    gmeow:claimCounterexample ix:int16Overflow .
+ix:claimFlatCompleteness a gmeow:PreservationClaim ;
+    gmeow:claimMapping ix:richToFlat ;
+    gmeow:claimFeature gmeow:distinctionLogical ;
+    gmeow:claimPreservation logic:ExactPreservation ;
+    gmeow:claimMissingEvidence "inspection of the source data" .
+ix:claimOverreach a gmeow:PreservationClaim ;
+    gmeow:claimMapping ix:richToFlat ;
+    gmeow:claimFeature gmeow:distinctionDatatype ;
+    gmeow:claimPreservation logic:ExactPreservation ;
+    gmeow:claimObject ix:temperatureField ;
+    gmeow:claimExtent gmeow:extentEveryAdmittedValue ;
+    gmeow:claimEvidence ix:binary64InstanceCheck .
+ix:claimFinalStepExact a gmeow:PreservationClaim ;
+    gmeow:claimMapping ix:flatToCsv ;
+    gmeow:claimFeature gmeow:distinctionStructural ;
+    gmeow:claimPreservation logic:ExactPreservation ;
+    gmeow:claimExtent gmeow:extentCheckedInstance ;
+    gmeow:claimEvidence ix:binary64InstanceCheck .
+ix:overreachRefusal a gmeow:ExchangeReport ;
+    gmeow:reportSubject ix:claimOverreach ;
+    gmeow:reportStatus gmeow:reportRefused ;
+    gmeow:refusalCode gmeow:refusalUnjustified .
+
+# Conclusions, assessed separately over the rich and flat forms.
+ix:c1 a gmeow:InformationObject ;
+    rdfs:label "a calibrated measurement exceeds 289 K"@x-gmeow-english .
+ix:c2 a gmeow:InformationObject ;
+    rdfs:label "the measured footprint value is below 289 K"@x-gmeow-english .
+ix:c3 a gmeow:InformationObject ;
+    rdfs:label "some retained value at this footprint and time exceeds 289 K"@x-gmeow-english .
+ix:c4 a gmeow:InformationObject ;
+    rdfs:label "fictional model 145.F derives a warm anomaly"@x-gmeow-english ;
+    gmeow:requiresPremise ix:calibration , ix:model145F , ix:reasoningContract .
+ix:c1Rich a gmeow:ConclusionAssessment ;
+    gmeow:assessedConclusion ix:c1 ;
+    gmeow:assessedOver ix:climateR1 ;
+    gmeow:assessedInformation logic:InfoSupported .
+ix:c1Flat a gmeow:ConclusionAssessment ;
+    gmeow:assessedConclusion ix:c1 ;
+    gmeow:assessedOver ix:flatR1 ;
+    gmeow:assessedInformation logic:InfoNeither .
+ix:c2Rich a gmeow:ConclusionAssessment ;
+    gmeow:assessedConclusion ix:c2 ;
+    gmeow:assessedOver ix:climateR1 ;
+    gmeow:assessedInformation logic:InfoOpposed .
+ix:c2Flat a gmeow:ConclusionAssessment ;
+    gmeow:assessedConclusion ix:c2 ;
+    gmeow:assessedOver ix:flatR1 ;
+    gmeow:assessedInformation logic:InfoNeither .
+ix:c3Flat a gmeow:ConclusionAssessment ;
+    gmeow:assessedConclusion ix:c3 ;
+    gmeow:assessedOver ix:flatR1 ;
+    gmeow:assessedInformation logic:InfoSupported .
+ix:c4Rich a gmeow:ConclusionAssessment ;
+    gmeow:assessedConclusion ix:c4 ;
+    gmeow:assessedOver ix:climateR1 ;
+    gmeow:assessedInformation logic:InfoSupported .
+ix:c4Flat a gmeow:ConclusionAssessment ;
+    gmeow:assessedConclusion ix:c4 ;
+    gmeow:assessedOver ix:flatR1 ;
+    gmeow:assessedInformation logic:InfoNeither .

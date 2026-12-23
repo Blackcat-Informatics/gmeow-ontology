@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# The same matrix is committed with its witness and refused without it.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?report ?status ?code ?witness WHERE {
+  ?report a gmeow:ExchangeReport ; gmeow:reportStatus ?status ; gmeow:reportMapping ?mapping .
+  OPTIONAL { ?report gmeow:refusalCode ?code }
+  OPTIONAL { ?report gmeow:committedWitnessDigest ?want }
+  OPTIONAL { ?report gmeow:deliveredWitness/gmeow:witnessDigest ?got }
+  BIND(IF(!BOUND(?want), "none", IF(!BOUND(?got), "missing", IF(?got = ?want, "matched", "substituted"))) AS ?witness) }

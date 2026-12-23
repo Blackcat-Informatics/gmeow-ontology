@@ -1,0 +1,99 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# One record per claim, ledger and report rule, each breaking only that rule.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://example.org/interchange/conformance/> .
+
+logic:ExactPreservation a logic:PreservationKind .
+
+ex:source a gmeow:ProfileRevision .
+ex:target a gmeow:ProfileRevision .
+ex:mapping a gmeow:DirectionalMapping ;
+    gmeow:mappingSource ex:source ;
+    gmeow:mappingTarget ex:target ;
+    gmeow:conversionDirection gmeow:conversionForward .
+ex:instanceEvidence a gmeow:InformationObject ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+ex:domainEvidence a gmeow:InformationObject ;
+    gmeow:evidenceExtent gmeow:extentEveryAdmittedValue .
+
+ex:unprovenClaim a gmeow:PreservationClaim ;
+    gmeow:claimMapping ex:mapping ;
+    gmeow:claimFeature gmeow:distinctionDatatype ;
+    gmeow:claimPreservation logic:ExactPreservation ;
+    gmeow:claimExtent gmeow:extentEveryAdmittedValue ;
+    gmeow:claimEvidence ex:instanceEvidence .
+ex:counterexampledClaim a gmeow:PreservationClaim ;
+    gmeow:claimMapping ex:mapping ;
+    gmeow:claimFeature gmeow:distinctionDatatype ;
+    gmeow:claimPreservation logic:ExactPreservation ;
+    gmeow:claimExtent gmeow:extentEveryAdmittedValue ;
+    gmeow:claimEvidence ex:domainEvidence ;
+    gmeow:claimCounterexample ex:instanceEvidence .
+
+ex:firstStepCorrespondence a logic:Correspondence .
+ex:secondStepCorrespondence a logic:Correspondence .
+ex:compositeCorrespondence a logic:Correspondence .
+ex:composition a logic:CorrespondenceComposition ;
+    logic:compositionFirst ex:firstStepCorrespondence ;
+    logic:compositionSecond ex:secondStepCorrespondence ;
+    logic:compositionResult ex:compositeCorrespondence .
+ex:firstStep a gmeow:DirectionalMapping ;
+    gmeow:mappingSource ex:source ;
+    gmeow:mappingTarget ex:target ;
+    gmeow:conversionDirection gmeow:conversionForward ;
+    gmeow:mappingCorrespondence ex:firstStepCorrespondence .
+ex:composite a gmeow:DirectionalMapping ;
+    gmeow:mappingSource ex:source ;
+    gmeow:mappingTarget ex:target ;
+    gmeow:conversionDirection gmeow:conversionForward ;
+    gmeow:mappingComposition ex:composition .
+ex:exactComposite a gmeow:PreservationClaim ;
+    gmeow:claimMapping ex:composite ;
+    gmeow:claimFeature gmeow:distinctionObservational ;
+    gmeow:claimPreservation logic:ExactPreservation .
+ex:earlierLoss a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageRealized ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ex:firstStep ;
+    gmeow:originatingStep ex:firstStep ;
+    gmeow:affectedFeature gmeow:distinctionObservational ;
+    gmeow:recoveryMethod gmeow:recoveryIrreversible ;
+    gmeow:countKnowledge gmeow:countKnown ;
+    gmeow:lossCount "1"^^xsd:nonNegativeInteger .
+ex:unknownWithNumber a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageRealized ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ex:firstStep ;
+    gmeow:originatingStep ex:firstStep ;
+    gmeow:affectedFeature gmeow:distinctionObservational ;
+    gmeow:countKnowledge gmeow:countUnknown ;
+    gmeow:lossCount "2"^^xsd:nonNegativeInteger .
+ex:knownWithoutNumber a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageRealized ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ex:firstStep ;
+    gmeow:originatingStep ex:firstStep ;
+    gmeow:affectedFeature gmeow:distinctionObservational ;
+    gmeow:countKnowledge gmeow:countKnown .
+
+ex:committedDigestHolder a gmeow:RecoveryWitness ;
+    gmeow:witnessDigest "0000000000000000000000000000000000000000000000000000000000000002"^^gmeow:sha256Digest .
+ex:substitutedCommit a gmeow:ExchangeReport ;
+    gmeow:reportStatus gmeow:reportCommitted ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:committedWitnessDigest "0000000000000000000000000000000000000000000000000000000000000001"^^gmeow:sha256Digest ;
+    gmeow:deliveredWitness ex:committedDigestHolder .
+ex:unauthorizedLossCommit a gmeow:ExchangeReport ;
+    gmeow:reportStatus gmeow:reportCommitted ;
+    gmeow:recoveryMethod gmeow:recoveryIrreversible ;
+    gmeow:reportEntry ex:earlierLoss .
+ex:product a gmeow:InformationObject .
+ex:refusedWithProduct a gmeow:ExchangeReport ;
+    gmeow:reportStatus gmeow:reportRefused ;
+    gmeow:refusalCode gmeow:refusalLoss ;
+    gmeow:deliveredProduct ex:product .

@@ -17,6 +17,7 @@ use crate::projections::get_leg::{
     Item, MappingPattern, ProfileBinding, ProjectionBinding, ProjectionCell, RDF_TYPE, binding_key,
 };
 use crate::projections::{ProjectionResult, correspondence_result};
+use gmeow_ns::{LOGIC_DOMAIN, LOGIC_RANGE};
 use native::{bgp, error, expr_var, extend, filter, iri, join, named, optional, triple, var};
 use purrdf::sparql::{
     BlankNode, Child, Expression, Function, GraphPattern, GroundTerm, Literal,
@@ -82,7 +83,7 @@ pub fn lower_sparql(
 ) -> gmeow_errors::Result<SparqlLowering> {
     lower_cells(
         lookup.projection_cells(),
-        &suppression_vocab(onto),
+        &suppression_vocab(onto)?,
         lookup,
         profiles,
     )
@@ -656,19 +657,37 @@ fn iri_pairs(view: &DslView, pred: &str) -> Vec<(String, String)> {
         .collect()
 }
 
-fn suppression_vocab(onto: &DslView) -> SuppressionVocab {
+fn suppression_vocab(onto: &DslView) -> gmeow_errors::Result<SuppressionVocab> {
     let classes = subclass_closure(onto, GM_APPELLATION);
-    let mut bearer = BTreeSet::new();
-    for (prop, rng) in iri_pairs(onto, RDFS_RANGE) {
-        if classes.contains(&rng) {
-            bearer.insert(prop);
+    let mut properties = BTreeSet::new();
+    for predicate in [LOGIC_DOMAIN, LOGIC_RANGE, RDFS_DOMAIN, RDFS_RANGE] {
+        for (subject, _) in onto.quads_with_predicate(predicate) {
+            if let Some(iri) = subject.as_iri() {
+                properties.insert(iri.to_owned());
+            }
         }
     }
+    let mut bearer = BTreeSet::new();
     let mut domain_props = BTreeSet::new();
-    for (prop, dom) in iri_pairs(onto, RDFS_DOMAIN) {
-        if classes.contains(&dom) {
-            domain_props.insert(prop);
+    // Every refused signature is reported together, so one run names all of them.
+    let mut refusals = Vec::new();
+    for prop in properties {
+        match onto.named_property_signature(&prop) {
+            Ok(signature) => {
+                if signature.range.iter().any(|rng| classes.contains(rng)) {
+                    bearer.insert(prop.clone());
+                }
+                if signature.domain.iter().any(|dom| classes.contains(dom)) {
+                    domain_props.insert(prop);
+                }
+            }
+            Err(refusal) => refusals.push(refusal.to_string()),
         }
+    }
+    if !refusals.is_empty() {
+        return Err(gmeow_errors::Diag::of_kind(crate::error::Frontend::new(
+            refusals.join("\n"),
+        )));
     }
     let mut coarsen = BTreeSet::new();
     for (s, o) in onto.quads_with_predicate(GM_COARSEN_GUARDED) {
@@ -678,12 +697,12 @@ fn suppression_vocab(onto: &DslView) -> SuppressionVocab {
             coarsen.insert(s.clone());
         }
     }
-    SuppressionVocab {
+    Ok(SuppressionVocab {
         bearer_props: bearer.into_iter().collect(),
         appellation_domain_props: domain_props,
         appellation_classes: classes,
         coarsen_guarded: coarsen,
-    }
+    })
 }
 
 fn subclass_closure(onto: &DslView, root: &str) -> BTreeSet<String> {

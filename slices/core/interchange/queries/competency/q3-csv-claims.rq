@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# String cells are claimed for every value, recovery for one instance, and syntax is refuted.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?claim ?extent ?counterexample WHERE {
+  ?claim a gmeow:PreservationClaim .
+  OPTIONAL { ?claim gmeow:claimExtent ?extent }
+  OPTIONAL { ?claim gmeow:claimCounterexample ?counterexample } }

@@ -1,0 +1,183 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix ex: <https://example.org/interchange/conformance/> .
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+
+ex:coverageConforms a gmeow:ExampleConformance ;
+    gmeow:exampleFile "examples/coverage.ttl" ;
+    gmeow:expectedOutcome gmeow:conforms ;
+    gmeow:conformanceRationale "Every datatype case, field and binding conforms." .
+
+ex:csvJsonConforms a gmeow:ExampleConformance ;
+    gmeow:exampleFile "examples/csv-json.ttl" ;
+    gmeow:expectedOutcome gmeow:conforms ;
+    gmeow:conformanceRationale "The CSV exchange with its runs, ledger and claims conforms." .
+
+ex:climateConforms a gmeow:ExampleConformance ;
+    gmeow:exampleFile "examples/climate.ttl" ;
+    gmeow:expectedOutcome gmeow:conforms ;
+    gmeow:conformanceRationale "The synthetic footprint exchange conforms; its refused composition and refused overreaching claim are recorded as refusals." .
+
+ex:EveryValueClaimNeedsProof a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/claims-and-ledger.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:EveryValueClaimNeedsProofConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "An every-value claim rests on one checked instance." .
+
+ex:CounterexampledClaim a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/claims-and-ledger.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:CounterexampledClaimConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A claim with a counterexample still claims every value." .
+
+ex:UnknownCountCarriesNoNumber a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/claims-and-ledger.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:UnknownCountCarriesNoNumberConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "An unknown count states a number." .
+
+ex:KnownCountStatesNumber a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/claims-and-ledger.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:KnownCountStatesNumberConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A known count states no number." .
+
+ex:ExactCompositeHidesNoEarlierLoss a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/claims-and-ledger.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:ExactCompositeHidesNoEarlierLossConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "An exact composite claim hides the loss of its first step." .
+
+ex:ResidualCommitNeedsMatchingWitness a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/claims-and-ledger.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:ResidualCommitNeedsMatchingWitnessConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A committed residual run delivers a substituted witness." .
+
+ex:IrreversibleLossNeedsAuthorization a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/claims-and-ledger.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:IrreversibleLossNeedsAuthorizationConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A committed run realizes a loss nobody authorized." .
+
+ex:RefusedReportDeliversNothing a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/claims-and-ledger.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:RefusedReportDeliversNothingConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A refused run still delivers output." .
+
+ex:FieldBoundOrder a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/declarations.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:FieldBoundOrderConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "The lower bound exceeds the upper bound." .
+
+ex:NullableIsNotNested a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/declarations.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:NullableIsNotNestedConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A nullable wraps a nullable." .
+
+ex:FieldNamesAreDistinct a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/declarations.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:FieldNamesAreDistinctConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "One revision declares a name twice." .
+
+ex:CsvFieldsAreRequiredAtoms a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/declarations.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:CsvFieldsAreRequiredAtomsConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A CSV revision declares an optional field." .
+
+ex:UnitNeedsFrame a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/declarations.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:UnitNeedsFrameConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A unit is given without a frame." .
+
+ex:SchemaPinMatches a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/declarations.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:SchemaPinMatchesConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "The expected pin differs from the schema digest." .
+
+ex:OneBindingPerSource a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/declarations.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:OneBindingPerSourceConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "One source has two bindings." .
+
+ex:CompositionAdmitsAValue a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/declarations.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:CompositionAdmitsAValueConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "Composed ranges are disjoint and nothing refuses them." .
+
+ex:AcceptedCaseIsBelowUpperBound a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/declarations.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:AcceptedCaseIsBelowUpperBoundConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A value above the bound is accepted." .
+
+ex:AcceptedCaseIsAboveLowerBound a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/declarations.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:AcceptedCaseIsAboveLowerBoundConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A value below the bound is accepted." .
+
+ex:FieldNamesADomain a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/declarations.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:FieldNamesADomainConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A field names no domain." .
+
+ex:reportWithoutStatus a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/report-without-status.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.MinCountConstraintComponent" ;
+    gmeow:conformanceRationale "A report states no status." .
+
+ex:mappingWithoutTarget a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/mapping-without-target.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.MinCountConstraintComponent" ;
+    gmeow:conformanceRationale "A mapping states no target revision." .
+
+ex:entryWithoutCountKnowledge a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/entry-without-count-knowledge.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.MinCountConstraintComponent" ;
+    gmeow:conformanceRationale "A loss entry does not say whether its count is known." .
+
+ex:fieldWithoutPresenceRule a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/field-without-presence-rule.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.MinCountConstraintComponent" ;
+    gmeow:conformanceRationale "A field states no presence rule." .
+
+ex:claimWithoutFeature a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/claim-without-feature.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.MinCountConstraintComponent" ;
+    gmeow:conformanceRationale "A claim names no feature." .

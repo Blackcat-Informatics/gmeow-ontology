@@ -1,0 +1,1627 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix math:  <https://blackcatinformatics.ca/math/> .
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+<https://blackcatinformatics.ca/gmeow/slices/interchange>
+    a logic:Ontology ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    rdfs:label "interchange"@x-gmeow-english ;
+    skos:definition "Versioned interchange profiles, directional mappings, preservation claims, loss ledgers, recovery obligations and conformance evidence."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxConfigBox , gmeow:boxTBox .
+
+gmeow:ProfileRevision
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "profile revision"@x-gmeow-english ;
+    skos:definition "An immutable revision of an interchange profile that declares a format, scope, context, dependencies and fields. A changed meaning takes a new revision; the description grants no authority to run or retrieve anything."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:FieldDeclaration
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "field declaration"@x-gmeow-english ;
+    skos:definition "The stated meaning of one field: name, schema path, value domain, presence rule, unit, frame, method and uncertainty, independent of any carrier column."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:TypeBinding
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "type binding"@x-gmeow-english ;
+    skos:definition "The binding of a type declaration to exact schema text and source digests, with an independent expected pin when one was negotiated."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:StorageBinding
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "storage binding"@x-gmeow-english ;
+    skos:definition "The assignment of a declared field to a physical carrier column, kept apart from the meaning of the field."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:DirectionalMapping
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "directional mapping"@x-gmeow-english ;
+    skos:definition "An operational mapping from one profile revision to another under a named comparison and recovery method; its direction is that of the conversion, not of any grounding."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:AdapterCapability
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "adapter capability"@x-gmeow-english ;
+    skos:definition "What an adapter states it supports for a mapping. The statement is a description and confers no execution or retrieval authority."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:PreservationClaim
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "preservation claim"@x-gmeow-english ;
+    skos:definition "A claim that a mapping preserves a named feature of a selected object, with its extent, preconditions, evidence, counterexample or missing evidence."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:FidelityLossEntry
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "fidelity loss entry"@x-gmeow-english ;
+    skos:definition "One ledger entry, at contract, projected or realized stage, naming a distinction that a mapping loses or excludes. It reports a loss and grants no permission to lose."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:RecoveryObligation
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "recovery obligation"@x-gmeow-english ;
+    skos:definition "What a receiver needs to recover the source: the law to satisfy, the witness to hold and the context that must be authorized."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:RecoveryWitness
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "recovery witness"@x-gmeow-english ;
+    skos:definition "A delivered complement artifact with a named format and digest, holding the information the primary output omits."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:ExchangeReport
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "exchange report"@x-gmeow-english ;
+    skos:definition "A record of one exchange operation or refusal: status, refusal code, delivered products, witnesses and ledger entries."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:ConformanceCase
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "conformance case"@x-gmeow-english ;
+    skos:definition "One accepted or refused instance check against a declaration, with the extent its evidence covers. A passing case proves nothing about the unchecked domain."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:ValueSlot
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "value slot"@x-gmeow-english ;
+    skos:definition "The presence state of one field value or list element, keeping absence, null and an empty value distinct."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:ConclusionAssessment
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "conclusion assessment"@x-gmeow-english ;
+    skos:definition "The information state of one conclusion over a stated premise set, distinguishing support, opposition and neither."@x-gmeow-english ;
+    logic:subClassOf gmeow:InformationObject .
+
+gmeow:DistinctionKind
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "distinction kind"@x-gmeow-english ;
+    skos:definition "A kind of information that a mapping may keep or lose."@x-gmeow-english .
+
+gmeow:LedgerStage
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "ledger stage"@x-gmeow-english ;
+    skos:definition "Whether a loss entry states what a contract permits, what inspection predicts or what happened."@x-gmeow-english .
+
+gmeow:LossEntryKind
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "loss entry kind"@x-gmeow-english ;
+    skos:definition "Whether an entry records a loss within the selection or an exclusion outside it."@x-gmeow-english .
+
+gmeow:CountKnowledge
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "count knowledge"@x-gmeow-english ;
+    skos:definition "Whether the number of affected occurrences is known, so that unknown is never read as zero."@x-gmeow-english .
+
+gmeow:RecoveryMethod
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "recovery method"@x-gmeow-english ;
+    skos:definition "How a source is returned from a delivered output."@x-gmeow-english .
+
+gmeow:ClaimExtent
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "claim extent"@x-gmeow-english ;
+    skos:definition "The set of source values over which a claim or its evidence holds."@x-gmeow-english .
+
+gmeow:PresenceState
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "presence state"@x-gmeow-english ;
+    skos:definition "What an artifact exhibits at a declared position."@x-gmeow-english .
+
+gmeow:PresenceRule
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "presence rule"@x-gmeow-english ;
+    skos:definition "Whether a declared field must occur."@x-gmeow-english .
+
+gmeow:Disposition
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "case disposition"@x-gmeow-english ;
+    skos:definition "Whether a case input is accepted or refused."@x-gmeow-english .
+
+gmeow:ReportStatus
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "report status"@x-gmeow-english ;
+    skos:definition "The outcome status of an exchange operation."@x-gmeow-english .
+
+gmeow:RefusalCode
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "refusal code"@x-gmeow-english ;
+    skos:definition "The reason class of a refusal."@x-gmeow-english .
+
+gmeow:ComparisonKind
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "comparison kind"@x-gmeow-english ;
+    skos:definition "The equality under which a mapping compares its source and result."@x-gmeow-english .
+
+gmeow:ConversionDirection
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "conversion direction"@x-gmeow-english ;
+    skos:definition "Whether an operation goes from source to target or returns toward the source."@x-gmeow-english .
+
+gmeow:distinctionPhysical
+    a logic:NamedIndividual , gmeow:DistinctionKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "physical distinction"@x-gmeow-english ;
+    skos:definition "Octet layout, encoding and storage organization."@x-gmeow-english .
+
+gmeow:distinctionLexical
+    a logic:NamedIndividual , gmeow:DistinctionKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "lexical distinction"@x-gmeow-english ;
+    skos:definition "Spelling, quoting, escapes and line endings."@x-gmeow-english .
+
+gmeow:distinctionStructural
+    a logic:NamedIndividual , gmeow:DistinctionKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "structural distinction"@x-gmeow-english ;
+    skos:definition "Nesting, order, multiplicity and membership."@x-gmeow-english .
+
+gmeow:distinctionDatatype
+    a logic:NamedIndividual , gmeow:DistinctionKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "datatype distinction"@x-gmeow-english ;
+    skos:definition "The declared value domain and its parameters."@x-gmeow-english .
+
+gmeow:distinctionSemantic
+    a logic:NamedIndividual , gmeow:DistinctionKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "semantic distinction"@x-gmeow-english ;
+    skos:definition "What a field or value means."@x-gmeow-english .
+
+gmeow:distinctionDimensional
+    a logic:NamedIndividual , gmeow:DistinctionKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "dimensional distinction"@x-gmeow-english ;
+    skos:definition "Unit and physical dimension."@x-gmeow-english .
+
+gmeow:distinctionContextual
+    a logic:NamedIndividual , gmeow:DistinctionKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "contextual distinction"@x-gmeow-english ;
+    skos:definition "Frame, scope and interpretation context."@x-gmeow-english .
+
+gmeow:distinctionObservational
+    a logic:NamedIndividual , gmeow:DistinctionKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "observational distinction"@x-gmeow-english ;
+    skos:definition "Instrument, calibration and observation method."@x-gmeow-english .
+
+gmeow:distinctionEpistemic
+    a logic:NamedIndividual , gmeow:DistinctionKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "epistemic distinction"@x-gmeow-english ;
+    skos:definition "Whether a value is measured, estimated or derived."@x-gmeow-english .
+
+gmeow:distinctionProvenance
+    a logic:NamedIndividual , gmeow:DistinctionKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "provenance distinction"@x-gmeow-english ;
+    skos:definition "Source, derivation and responsible method."@x-gmeow-english .
+
+gmeow:distinctionInferential
+    a logic:NamedIndividual , gmeow:DistinctionKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "inferential distinction"@x-gmeow-english ;
+    skos:definition "Premises and reasoning assumptions behind a conclusion."@x-gmeow-english .
+
+gmeow:distinctionLogical
+    a logic:NamedIndividual , gmeow:DistinctionKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "logical distinction"@x-gmeow-english ;
+    skos:definition "Constraints and logical form that restrict meaning."@x-gmeow-english .
+
+gmeow:stageContract
+    a logic:NamedIndividual , gmeow:LedgerStage ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "contract stage"@x-gmeow-english ;
+    skos:definition "Loss that the mapping contract permits."@x-gmeow-english .
+
+gmeow:stageProjected
+    a logic:NamedIndividual , gmeow:LedgerStage ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "projected stage"@x-gmeow-english ;
+    skos:definition "Loss that inspection of this input predicts."@x-gmeow-english .
+
+gmeow:stageRealized
+    a logic:NamedIndividual , gmeow:LedgerStage ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "realized stage"@x-gmeow-english ;
+    skos:definition "Loss that was found in what actually survived."@x-gmeow-english .
+
+gmeow:entryLoss
+    a logic:NamedIndividual , gmeow:LossEntryKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "loss"@x-gmeow-english ;
+    skos:definition "A selected distinction that did not survive."@x-gmeow-english .
+
+gmeow:entryExclusion
+    a logic:NamedIndividual , gmeow:LossEntryKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "exclusion"@x-gmeow-english ;
+    skos:definition "Material left outside the selection before mapping."@x-gmeow-english .
+
+gmeow:countKnown
+    a logic:NamedIndividual , gmeow:CountKnowledge ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "known count"@x-gmeow-english ;
+    skos:definition "The number of affected occurrences is stated."@x-gmeow-english .
+
+gmeow:countUnknown
+    a logic:NamedIndividual , gmeow:CountKnowledge ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "unknown count"@x-gmeow-english ;
+    skos:definition "The number of affected occurrences has not been determined."@x-gmeow-english .
+
+gmeow:recoveryIntrinsic
+    a logic:NamedIndividual , gmeow:RecoveryMethod ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "intrinsic recovery"@x-gmeow-english ;
+    skos:definition "The primary output alone, under its context, returns the source."@x-gmeow-english .
+
+gmeow:recoveryResidual
+    a logic:NamedIndividual , gmeow:RecoveryMethod ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "residual recovery"@x-gmeow-english ;
+    skos:definition "The primary output combined with identified missing information returns the source."@x-gmeow-english .
+
+gmeow:recoveryArchival
+    a logic:NamedIndividual , gmeow:RecoveryMethod ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "archival recovery"@x-gmeow-english ;
+    skos:definition "A retained complete representation returns the source."@x-gmeow-english .
+
+gmeow:recoveryIrreversible
+    a logic:NamedIndividual , gmeow:RecoveryMethod ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "irreversible mapping"@x-gmeow-english ;
+    skos:definition "No return of the source is claimed."@x-gmeow-english .
+
+gmeow:extentEveryAdmittedValue
+    a logic:NamedIndividual , gmeow:ClaimExtent ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "every admitted value"@x-gmeow-english ;
+    skos:definition "The claim or evidence covers the whole admitted source domain."@x-gmeow-english .
+
+gmeow:extentCheckedInstance
+    a logic:NamedIndividual , gmeow:ClaimExtent ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "checked instance"@x-gmeow-english ;
+    skos:definition "The claim or evidence covers only the instances that were checked."@x-gmeow-english .
+
+gmeow:presenceAbsent
+    a logic:NamedIndividual , gmeow:PresenceState ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "absent"@x-gmeow-english ;
+    skos:definition "Nothing occurs at the position."@x-gmeow-english .
+
+gmeow:presenceNull
+    a logic:NamedIndividual , gmeow:PresenceState ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "null"@x-gmeow-english ;
+    skos:definition "An explicit null occurs at the position."@x-gmeow-english .
+
+gmeow:presencePresent
+    a logic:NamedIndividual , gmeow:PresenceState ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "present"@x-gmeow-english ;
+    skos:definition "A value, possibly empty, occurs at the position."@x-gmeow-english .
+
+gmeow:presenceRequired
+    a logic:NamedIndividual , gmeow:PresenceRule ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "required"@x-gmeow-english ;
+    skos:definition "The field occurs exactly once."@x-gmeow-english .
+
+gmeow:presenceOptional
+    a logic:NamedIndividual , gmeow:PresenceRule ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "optional"@x-gmeow-english ;
+    skos:definition "The field occurs at most once."@x-gmeow-english .
+
+gmeow:dispositionAccepted
+    a logic:NamedIndividual , gmeow:Disposition ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "accepted"@x-gmeow-english ;
+    skos:definition "The input belongs to the declared domain."@x-gmeow-english .
+
+gmeow:dispositionRefused
+    a logic:NamedIndividual , gmeow:Disposition ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "refused"@x-gmeow-english ;
+    skos:definition "The input or declaration is rejected with a reason."@x-gmeow-english .
+
+gmeow:reportCommitted
+    a logic:NamedIndividual , gmeow:ReportStatus ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "committed"@x-gmeow-english ;
+    skos:definition "The products were committed for use."@x-gmeow-english .
+
+gmeow:reportRefused
+    a logic:NamedIndividual , gmeow:ReportStatus ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "refused status"@x-gmeow-english ;
+    skos:definition "The operation was refused and yields no usable output."@x-gmeow-english .
+
+gmeow:refusalSchema
+    a logic:NamedIndividual , gmeow:RefusalCode ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "schema refusal"@x-gmeow-english ;
+    skos:definition "The type contract is malformed or unsupported."@x-gmeow-english .
+
+gmeow:refusalBinding
+    a logic:NamedIndividual , gmeow:RefusalCode ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "binding refusal"@x-gmeow-english ;
+    skos:definition "A binding is missing, conflicting, stale or wrongly pinned."@x-gmeow-english .
+
+gmeow:refusalType
+    a logic:NamedIndividual , gmeow:RefusalCode ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "type refusal"@x-gmeow-english ;
+    skos:definition "A value violates its domain, lexical form or tree shape."@x-gmeow-english .
+
+gmeow:refusalLimit
+    a logic:NamedIndividual , gmeow:RefusalCode ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "limit refusal"@x-gmeow-english ;
+    skos:definition "A declared resource limit is exceeded."@x-gmeow-english .
+
+gmeow:refusalLoss
+    a logic:NamedIndividual , gmeow:RefusalCode ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "loss refusal"@x-gmeow-english ;
+    skos:definition "The representation cannot keep the promise without loss."@x-gmeow-english .
+
+gmeow:refusalEvidence
+    a logic:NamedIndividual , gmeow:RefusalCode ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "evidence refusal"@x-gmeow-english ;
+    skos:definition "A required witness or piece of evidence is missing or does not match."@x-gmeow-english .
+
+gmeow:refusalConflict
+    a logic:NamedIndividual , gmeow:RefusalCode ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "conflict refusal"@x-gmeow-english ;
+    skos:definition "The combined declarations admit no value or contradict each other."@x-gmeow-english .
+
+gmeow:refusalUnjustified
+    a logic:NamedIndividual , gmeow:RefusalCode ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "unjustified claim refusal"@x-gmeow-english ;
+    skos:definition "A claim exceeds what its evidence covers."@x-gmeow-english .
+
+gmeow:comparisonView
+    a logic:NamedIndividual , gmeow:ComparisonKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "view equality"@x-gmeow-english ;
+    skos:definition "Equality of the named projection."@x-gmeow-english .
+
+gmeow:comparisonTyped
+    a logic:NamedIndividual , gmeow:ComparisonKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "typed equality"@x-gmeow-english ;
+    skos:definition "Equal declaration and equal typed tree."@x-gmeow-english .
+
+gmeow:comparisonSource
+    a logic:NamedIndividual , gmeow:ComparisonKind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "source equality"@x-gmeow-english ;
+    skos:definition "Equal original octets."@x-gmeow-english .
+
+gmeow:conversionForward
+    a logic:NamedIndividual , gmeow:ConversionDirection ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "forward conversion"@x-gmeow-english ;
+    skos:definition "From the source representation to the target."@x-gmeow-english .
+
+gmeow:conversionReturn
+    a logic:NamedIndividual , gmeow:ConversionDirection ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "return conversion"@x-gmeow-english ;
+    skos:definition "From the target back toward the source."@x-gmeow-english .
+
+gmeow:profileFormat
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "profile format"@x-gmeow-english ;
+    skos:definition "Names the serialization form a revision describes."@x-gmeow-english ;
+    logic:domain gmeow:ProfileRevision .
+
+gmeow:profileScope
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "profile scope"@x-gmeow-english ;
+    skos:definition "States what object the revision covers."@x-gmeow-english ;
+    logic:domain gmeow:ProfileRevision ;
+    logic:range xsd:string .
+
+gmeow:profileContext
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "profile context"@x-gmeow-english ;
+    skos:definition "Names an interpretation context the revision needs."@x-gmeow-english ;
+    logic:domain gmeow:ProfileRevision .
+
+gmeow:importsProfile
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "imports profile"@x-gmeow-english ;
+    skos:definition "Relates a revision to one whose declarations it takes unchanged."@x-gmeow-english ;
+    logic:domain gmeow:ProfileRevision ;
+    logic:range gmeow:ProfileRevision .
+
+gmeow:dependsOnProfile
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "depends on revision"@x-gmeow-english ;
+    skos:definition "Relates a revision or mapping to an exact revision it cannot be read without."@x-gmeow-english ;
+    logic:range gmeow:ProfileRevision .
+
+gmeow:specializesProfile
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "specializes profile"@x-gmeow-english ;
+    skos:definition "Relates a revision to a base whose admitted values it narrows."@x-gmeow-english ;
+    logic:domain gmeow:ProfileRevision ;
+    logic:range gmeow:ProfileRevision .
+
+gmeow:extendsProfile
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "extends profile"@x-gmeow-english ;
+    skos:definition "Relates a revision to a base it adds declarations to."@x-gmeow-english ;
+    logic:domain gmeow:ProfileRevision ;
+    logic:range gmeow:ProfileRevision .
+
+gmeow:composesProfile
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "composes profile"@x-gmeow-english ;
+    skos:definition "Relates a combined revision to each revision it combines."@x-gmeow-english ;
+    logic:domain gmeow:ProfileRevision ;
+    logic:range gmeow:ProfileRevision .
+
+gmeow:derivedFromProfile
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "derived from profile"@x-gmeow-english ;
+    skos:definition "Relates a revision to the one it was derived from without inheriting its guarantees."@x-gmeow-english ;
+    logic:domain gmeow:ProfileRevision ;
+    logic:range gmeow:ProfileRevision .
+
+gmeow:declaresField
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "declares field"@x-gmeow-english ;
+    skos:definition "Relates a revision to one of its field declarations."@x-gmeow-english ;
+    logic:domain gmeow:ProfileRevision ;
+    logic:range gmeow:FieldDeclaration .
+
+gmeow:fieldName
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "field name"@x-gmeow-english ;
+    skos:definition "The declared name of a field, compared by scalar equality."@x-gmeow-english ;
+    logic:domain gmeow:FieldDeclaration ;
+    logic:range xsd:string .
+
+gmeow:schemaPath
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "schema path"@x-gmeow-english ;
+    skos:definition "The path of a declaration inside its schema text."@x-gmeow-english ;
+    logic:domain gmeow:FieldDeclaration ;
+    logic:range xsd:string .
+
+gmeow:fieldDomain
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "field domain"@x-gmeow-english ;
+    skos:definition "Names the value domain or constructor that governs a field."@x-gmeow-english ;
+    logic:domain gmeow:FieldDeclaration .
+
+gmeow:elementDeclaration
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "element declaration"@x-gmeow-english ;
+    skos:definition "Relates a composite declaration to a component or payload declaration."@x-gmeow-english ;
+    logic:domain gmeow:FieldDeclaration ;
+    logic:range gmeow:FieldDeclaration .
+
+gmeow:lowerBound
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "lower bound"@x-gmeow-english ;
+    skos:definition "The least admitted integer or scaled coefficient."@x-gmeow-english ;
+    logic:domain gmeow:FieldDeclaration ;
+    logic:range xsd:integer .
+
+gmeow:upperBound
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "upper bound"@x-gmeow-english ;
+    skos:definition "The greatest admitted integer or scaled coefficient."@x-gmeow-english ;
+    logic:domain gmeow:FieldDeclaration ;
+    logic:range xsd:integer .
+
+gmeow:scaleFactor
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "scale factor"@x-gmeow-english ;
+    skos:definition "The decimal scale of a scaled field."@x-gmeow-english ;
+    logic:domain gmeow:FieldDeclaration ;
+    logic:range xsd:nonNegativeInteger .
+
+gmeow:stateLabel
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "state label"@x-gmeow-english ;
+    skos:definition "One admitted label of a state field."@x-gmeow-english ;
+    logic:domain gmeow:FieldDeclaration ;
+    logic:range xsd:string .
+
+gmeow:presenceRule
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "presence rule of field"@x-gmeow-english ;
+    skos:definition "States whether a field must occur."@x-gmeow-english ;
+    logic:domain gmeow:FieldDeclaration ;
+    logic:range gmeow:PresenceRule .
+
+gmeow:declaredFrame
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "declared frame"@x-gmeow-english ;
+    skos:definition "Names the reference frame a field value is read in."@x-gmeow-english ;
+    logic:domain gmeow:FieldDeclaration .
+
+gmeow:declaredMethod
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "declared method"@x-gmeow-english ;
+    skos:definition "Names the observation method a field reports."@x-gmeow-english ;
+    logic:domain gmeow:FieldDeclaration .
+
+gmeow:declaredUnit
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "declared unit"@x-gmeow-english ;
+    skos:definition "Names the unit of a field value by reference; no conversion is implied."@x-gmeow-english ;
+    logic:domain gmeow:FieldDeclaration .
+
+gmeow:declaredUncertainty
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "declared uncertainty"@x-gmeow-english ;
+    skos:definition "The uncertainty a field declares for its values, in the field unit."@x-gmeow-english ;
+    logic:domain gmeow:FieldDeclaration ;
+    logic:range xsd:decimal .
+
+gmeow:bindsField
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "binds field"@x-gmeow-english ;
+    skos:definition "Names the field a storage binding places."@x-gmeow-english ;
+    logic:domain gmeow:StorageBinding ;
+    logic:range gmeow:FieldDeclaration .
+
+gmeow:bindsColumn
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "binds column"@x-gmeow-english ;
+    skos:definition "Names the physical column of a storage binding."@x-gmeow-english ;
+    logic:domain gmeow:StorageBinding .
+
+gmeow:schemaText
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "schema text"@x-gmeow-english ;
+    skos:definition "The exact schema text, never reserialized."@x-gmeow-english ;
+    logic:domain gmeow:TypeBinding ;
+    logic:range xsd:string .
+
+gmeow:schemaDigest
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "schema digest"@x-gmeow-english ;
+    skos:definition "The digest of the schema text octets."@x-gmeow-english ;
+    logic:domain gmeow:TypeBinding .
+
+gmeow:sourceDigest
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "source digest"@x-gmeow-english ;
+    skos:definition "The digest of the source octets a binding applies to."@x-gmeow-english ;
+    logic:domain gmeow:TypeBinding .
+
+gmeow:expectedSchemaPin
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "expected schema pin"@x-gmeow-english ;
+    skos:definition "A digest negotiated independently of the binding, which the schema digest must equal."@x-gmeow-english ;
+    logic:domain gmeow:TypeBinding .
+
+gmeow:mappingSource
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "mapping source"@x-gmeow-english ;
+    skos:definition "The revision a mapping reads."@x-gmeow-english ;
+    logic:domain gmeow:DirectionalMapping ;
+    logic:range gmeow:ProfileRevision .
+
+gmeow:mappingTarget
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "mapping target"@x-gmeow-english ;
+    skos:definition "The revision a mapping writes."@x-gmeow-english ;
+    logic:domain gmeow:DirectionalMapping ;
+    logic:range gmeow:ProfileRevision .
+
+gmeow:mappingCorrespondence
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "mapping correspondence"@x-gmeow-english ;
+    skos:definition "Names the law-bearing logic correspondence a mapping applies."@x-gmeow-english ;
+    logic:domain gmeow:DirectionalMapping .
+
+gmeow:mappingComposition
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "mapping composition"@x-gmeow-english ;
+    skos:definition "Names the declared composition a composite mapping executes."@x-gmeow-english ;
+    logic:domain gmeow:DirectionalMapping .
+
+gmeow:conversionDirection
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "direction of conversion"@x-gmeow-english ;
+    skos:definition "Records the operational direction of a conversion."@x-gmeow-english ;
+    logic:domain gmeow:DirectionalMapping ;
+    logic:range gmeow:ConversionDirection .
+
+gmeow:comparisonKind
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "comparison used"@x-gmeow-english ;
+    skos:definition "Names the equality under which a mapping is checked."@x-gmeow-english ;
+    logic:domain gmeow:DirectionalMapping ;
+    logic:range gmeow:ComparisonKind .
+
+gmeow:recoveryMethod
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "recovery method used"@x-gmeow-english ;
+    skos:definition "Names how a mapping, report or ledger entry returns the source."@x-gmeow-english ;
+    logic:range gmeow:RecoveryMethod .
+
+gmeow:claimMapping
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "claim about mapping"@x-gmeow-english ;
+    skos:definition "Names the mapping a claim is about."@x-gmeow-english ;
+    logic:domain gmeow:PreservationClaim ;
+    logic:range gmeow:DirectionalMapping .
+
+gmeow:claimObject
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "claim object"@x-gmeow-english ;
+    skos:definition "Names the selected object whose feature the claim concerns."@x-gmeow-english ;
+    logic:domain gmeow:PreservationClaim .
+
+gmeow:claimFeature
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "claimed feature"@x-gmeow-english ;
+    skos:definition "Names the distinction that a claim holds to be preserved."@x-gmeow-english ;
+    logic:domain gmeow:PreservationClaim ;
+    logic:range gmeow:DistinctionKind .
+
+gmeow:claimExtent
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "extent of the claim"@x-gmeow-english ;
+    skos:definition "States over which values the claim holds."@x-gmeow-english ;
+    logic:domain gmeow:PreservationClaim ;
+    logic:range gmeow:ClaimExtent .
+
+gmeow:claimPreservation
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "claimed preservation"@x-gmeow-english ;
+    skos:definition "The preservation judgment the claim asserts."@x-gmeow-english ;
+    logic:domain gmeow:PreservationClaim ;
+    logic:range logic:PreservationKind .
+
+gmeow:claimPrecondition
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "claim precondition"@x-gmeow-english ;
+    skos:definition "A condition that must hold for the claim."@x-gmeow-english ;
+    logic:domain gmeow:PreservationClaim ;
+    logic:range xsd:string .
+
+gmeow:claimEvidence
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "claim evidence"@x-gmeow-english ;
+    skos:definition "Relates a claim to evidence offered for it."@x-gmeow-english ;
+    logic:domain gmeow:PreservationClaim .
+
+gmeow:claimCounterexample
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "claim counterexample"@x-gmeow-english ;
+    skos:definition "Names a source value the mapping does not preserve."@x-gmeow-english ;
+    logic:domain gmeow:PreservationClaim .
+
+gmeow:claimMissingEvidence
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "missing evidence"@x-gmeow-english ;
+    skos:definition "States what would be needed to decide the claim."@x-gmeow-english ;
+    logic:domain gmeow:PreservationClaim ;
+    logic:range xsd:string .
+
+gmeow:ledgerStage
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "stage of the entry"@x-gmeow-english ;
+    skos:definition "Places a loss entry at the contract, projected or realized stage."@x-gmeow-english ;
+    logic:domain gmeow:FidelityLossEntry ;
+    logic:range gmeow:LedgerStage .
+
+gmeow:entryMapping
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "entry mapping"@x-gmeow-english ;
+    skos:definition "Names the mapping whose ledger holds the entry."@x-gmeow-english ;
+    logic:domain gmeow:FidelityLossEntry ;
+    logic:range gmeow:DirectionalMapping .
+
+gmeow:selectedObject
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "selected object"@x-gmeow-english ;
+    skos:definition "Names the object selected for the comparison."@x-gmeow-english ;
+    logic:domain gmeow:FidelityLossEntry .
+
+gmeow:affectedFeature
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "affected feature"@x-gmeow-english ;
+    skos:definition "Names the kind of distinction an entry concerns."@x-gmeow-english ;
+    logic:domain gmeow:FidelityLossEntry ;
+    logic:range gmeow:DistinctionKind .
+
+gmeow:lossLocation
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "loss location"@x-gmeow-english ;
+    skos:definition "Where in the object the loss occurs, when known."@x-gmeow-english ;
+    logic:domain gmeow:FidelityLossEntry ;
+    logic:range xsd:string .
+
+gmeow:lossCount
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "loss count"@x-gmeow-english ;
+    skos:definition "The number of affected occurrences, stated only when known."@x-gmeow-english ;
+    logic:domain gmeow:FidelityLossEntry ;
+    logic:range xsd:nonNegativeInteger .
+
+gmeow:countKnowledge
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "knowledge of the count"@x-gmeow-english ;
+    skos:definition "States whether the loss count is known."@x-gmeow-english ;
+    logic:domain gmeow:FidelityLossEntry ;
+    logic:range gmeow:CountKnowledge .
+
+gmeow:originatingStep
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "originating step"@x-gmeow-english ;
+    skos:definition "Names the mapping step at which a loss first occurred."@x-gmeow-english ;
+    logic:domain gmeow:FidelityLossEntry ;
+    logic:range gmeow:DirectionalMapping .
+
+gmeow:lossCondition
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "loss condition"@x-gmeow-english ;
+    skos:definition "The condition under which the loss occurs."@x-gmeow-english ;
+    logic:domain gmeow:FidelityLossEntry ;
+    logic:range xsd:string .
+
+gmeow:lossEvidence
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "loss evidence"@x-gmeow-english ;
+    skos:definition "Relates an entry to the evidence that establishes it."@x-gmeow-english ;
+    logic:domain gmeow:FidelityLossEntry .
+
+gmeow:recoveryObligation
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "recovery obligation of the entry"@x-gmeow-english ;
+    skos:definition "Names what would recover the lost distinction."@x-gmeow-english ;
+    logic:domain gmeow:FidelityLossEntry ;
+    logic:range gmeow:RecoveryObligation .
+
+gmeow:entryKind
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "kind of entry"@x-gmeow-english ;
+    skos:definition "Separates losses from exclusions."@x-gmeow-english ;
+    logic:domain gmeow:FidelityLossEntry ;
+    logic:range gmeow:LossEntryKind .
+
+gmeow:obligationLaw
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "obligation law"@x-gmeow-english ;
+    skos:definition "Names the lens law the recovery must satisfy."@x-gmeow-english ;
+    logic:domain gmeow:RecoveryObligation .
+
+gmeow:requiresWitness
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "required witness format"@x-gmeow-english ;
+    skos:definition "The witness format the recovery needs."@x-gmeow-english ;
+    logic:domain gmeow:RecoveryObligation ;
+    logic:range xsd:string .
+
+gmeow:authorizedContext
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "authorized context"@x-gmeow-english ;
+    skos:definition "Names a context the receiver must be authorized to use."@x-gmeow-english ;
+    logic:domain gmeow:RecoveryObligation .
+
+gmeow:witnessFormat
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "witness format"@x-gmeow-english ;
+    skos:definition "The named format of a witness."@x-gmeow-english ;
+    logic:domain gmeow:RecoveryWitness ;
+    logic:range xsd:string .
+
+gmeow:witnessDigest
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "witness digest"@x-gmeow-english ;
+    skos:definition "The digest of the delivered witness octets."@x-gmeow-english ;
+    logic:domain gmeow:RecoveryWitness .
+
+gmeow:committedWitnessDigest
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "committed witness digest"@x-gmeow-english ;
+    skos:definition "The witness digest the operation committed to."@x-gmeow-english ;
+    logic:domain gmeow:ExchangeReport .
+
+gmeow:reportStatus
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "status of the report"@x-gmeow-english ;
+    skos:definition "States whether the operation committed or was refused."@x-gmeow-english ;
+    logic:domain gmeow:ExchangeReport ;
+    logic:range gmeow:ReportStatus .
+
+gmeow:refusalCode
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "refusal reason"@x-gmeow-english ;
+    skos:definition "Names why a report or case refuses."@x-gmeow-english ;
+    logic:range gmeow:RefusalCode .
+
+gmeow:reportMapping
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "report mapping"@x-gmeow-english ;
+    skos:definition "Names the mapping an operation applied."@x-gmeow-english ;
+    logic:domain gmeow:ExchangeReport ;
+    logic:range gmeow:DirectionalMapping .
+
+gmeow:reportSubject
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "report subject"@x-gmeow-english ;
+    skos:definition "Names the declaration or claim a refusal is about."@x-gmeow-english ;
+    logic:domain gmeow:ExchangeReport .
+
+gmeow:reportEntry
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "report ledger entry"@x-gmeow-english ;
+    skos:definition "Relates a report to a ledger entry it realizes or predicts."@x-gmeow-english ;
+    logic:domain gmeow:ExchangeReport ;
+    logic:range gmeow:FidelityLossEntry .
+
+gmeow:deliveredWitness
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "delivered witness"@x-gmeow-english ;
+    skos:definition "Relates a report to a witness actually delivered."@x-gmeow-english ;
+    logic:domain gmeow:ExchangeReport ;
+    logic:range gmeow:RecoveryWitness .
+
+gmeow:deliveredProduct
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "delivered product"@x-gmeow-english ;
+    skos:definition "Relates a report to a primary output it delivered."@x-gmeow-english ;
+    logic:domain gmeow:ExchangeReport .
+
+gmeow:authorizedLoss
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "authorized loss"@x-gmeow-english ;
+    skos:definition "A feature whose loss the requester explicitly authorized."@x-gmeow-english ;
+    logic:domain gmeow:ExchangeReport ;
+    logic:range gmeow:DistinctionKind .
+
+gmeow:exercisesDomainMap
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "exercises domain map"@x-gmeow-english ;
+    skos:definition "Names the directed domain map a case checks."@x-gmeow-english ;
+    logic:domain gmeow:ConformanceCase .
+
+gmeow:exercisesField
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "exercises field"@x-gmeow-english ;
+    skos:definition "Names the field declaration a case checks against."@x-gmeow-english ;
+    logic:domain gmeow:ConformanceCase ;
+    logic:range gmeow:FieldDeclaration .
+
+gmeow:caseInput
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "case input"@x-gmeow-english ;
+    skos:definition "The exact input text of a case."@x-gmeow-english ;
+    logic:domain gmeow:ConformanceCase ;
+    logic:range xsd:string .
+
+gmeow:caseValue
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "case coefficient"@x-gmeow-english ;
+    skos:definition "The integer or scaled coefficient a case input denotes."@x-gmeow-english ;
+    logic:domain gmeow:ConformanceCase ;
+    logic:range xsd:integer .
+
+gmeow:caseTree
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "case tree value"@x-gmeow-english ;
+    skos:definition "The canonical tree value an accepted input yields."@x-gmeow-english ;
+    logic:domain gmeow:ConformanceCase ;
+    logic:range xsd:string .
+
+gmeow:expectedDisposition
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "expected disposition"@x-gmeow-english ;
+    skos:definition "States whether the case input is accepted or refused."@x-gmeow-english ;
+    logic:domain gmeow:ConformanceCase ;
+    logic:range gmeow:Disposition .
+
+gmeow:evidenceExtent
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "evidence extent"@x-gmeow-english ;
+    skos:definition "States how much of the domain a piece of evidence covers."@x-gmeow-english ;
+    logic:range gmeow:ClaimExtent .
+
+gmeow:slotOfField
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "slot of field"@x-gmeow-english ;
+    skos:definition "Names the field whose value a slot describes."@x-gmeow-english ;
+    logic:domain gmeow:ValueSlot ;
+    logic:range gmeow:FieldDeclaration .
+
+gmeow:presenceState
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "presence state of slot"@x-gmeow-english ;
+    skos:definition "Records what occurs at a slot."@x-gmeow-english ;
+    logic:domain gmeow:ValueSlot ;
+    logic:range gmeow:PresenceState .
+
+gmeow:hasElement
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "has element"@x-gmeow-english ;
+    skos:definition "Relates a list slot to one of its element slots."@x-gmeow-english ;
+    logic:domain gmeow:ValueSlot ;
+    logic:range gmeow:ValueSlot .
+
+gmeow:elementIndex
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "element index"@x-gmeow-english ;
+    skos:definition "The zero-based position of an element slot."@x-gmeow-english ;
+    logic:domain gmeow:ValueSlot ;
+    logic:range xsd:nonNegativeInteger .
+
+gmeow:assessedConclusion
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "assessed conclusion"@x-gmeow-english ;
+    skos:definition "Names the conclusion an assessment judges."@x-gmeow-english ;
+    logic:domain gmeow:ConclusionAssessment .
+
+gmeow:assessedOver
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "assessed over"@x-gmeow-english ;
+    skos:definition "Names the premise set or projection an assessment reads."@x-gmeow-english ;
+    logic:domain gmeow:ConclusionAssessment .
+
+gmeow:assessedInformation
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "assessed information state"@x-gmeow-english ;
+    skos:definition "The information state the assessment reaches."@x-gmeow-english ;
+    logic:domain gmeow:ConclusionAssessment ;
+    logic:range logic:InformationState .
+
+gmeow:requiresPremise
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "requires premise"@x-gmeow-english ;
+    skos:definition "Relates a conclusion to a premise it cannot be retained without."@x-gmeow-english .
+
+gmeow:instrumentCalibration
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "instrument calibration"@x-gmeow-english ;
+    skos:definition "Relates an observation to the calibration record its value depends on."@x-gmeow-english .
+
+# Required paths, closed over the recorded graph.
+
+gmeow:DirectionalMapping logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:mappingSource ; logic:allValuesFrom gmeow:ProfileRevision ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:DirectionalMapping ; logic:closureKey "https://blackcatinformatics.ca/gmeow/mappingSource" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:DirectionalMapping logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:mappingTarget ; logic:allValuesFrom gmeow:ProfileRevision ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:DirectionalMapping ; logic:closureKey "https://blackcatinformatics.ca/gmeow/mappingTarget" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:DirectionalMapping logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:conversionDirection ; logic:allValuesFrom gmeow:ConversionDirection ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:DirectionalMapping ; logic:closureKey "https://blackcatinformatics.ca/gmeow/conversionDirection" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:FieldDeclaration logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:presenceRule ; logic:allValuesFrom gmeow:PresenceRule ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:FieldDeclaration ; logic:closureKey "https://blackcatinformatics.ca/gmeow/presenceRule" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:PreservationClaim logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:claimMapping ; logic:allValuesFrom gmeow:DirectionalMapping ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:PreservationClaim ; logic:closureKey "https://blackcatinformatics.ca/gmeow/claimMapping" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:PreservationClaim logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:claimFeature ; logic:allValuesFrom gmeow:DistinctionKind ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:PreservationClaim ; logic:closureKey "https://blackcatinformatics.ca/gmeow/claimFeature" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:PreservationClaim logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:claimPreservation ; logic:allValuesFrom logic:PreservationKind ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:PreservationClaim ; logic:closureKey "https://blackcatinformatics.ca/gmeow/claimPreservation" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:FidelityLossEntry logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:ledgerStage ; logic:allValuesFrom gmeow:LedgerStage ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:FidelityLossEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/ledgerStage" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:FidelityLossEntry logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:entryMapping ; logic:allValuesFrom gmeow:DirectionalMapping ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:FidelityLossEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/entryMapping" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:FidelityLossEntry logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:affectedFeature ; logic:allValuesFrom gmeow:DistinctionKind ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:FidelityLossEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/affectedFeature" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:FidelityLossEntry logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:originatingStep ; logic:allValuesFrom gmeow:DirectionalMapping ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:FidelityLossEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/originatingStep" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:FidelityLossEntry logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:countKnowledge ; logic:allValuesFrom gmeow:CountKnowledge ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:FidelityLossEntry ; logic:closureKey "https://blackcatinformatics.ca/gmeow/countKnowledge" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+gmeow:ExchangeReport logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:reportStatus ; logic:allValuesFrom gmeow:ReportStatus ] .
+[ a logic:ClosureEntry ; logic:onClass gmeow:ExchangeReport ; logic:closureKey "https://blackcatinformatics.ca/gmeow/reportStatus" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+# Closed-world integrity constraints.
+
+gmeow:EveryValueClaimNeedsProofConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "every-value claim needs domain-wide evidence"@x-gmeow-english ;
+    skos:definition "A claim over every admitted value carries evidence with the same extent, unless a report refuses it."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:PreservationClaim ;
+    logic:message "A claim over every admitted value has no evidence of that extent; instance checks do not establish a domain guarantee." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:PreservationClaim ] ] , [ a logic:Formula ; logic:relation gmeow:claimExtent ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:extentEveryAdmittedValue ] ] , [ a logic:Formula ; logic:not [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "report" ] , [ logic:termIndex 1 ; logic:termVariable "code" ] ; logic:exists [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation gmeow:reportSubject ; logic:argument [ logic:termIndex 0 ; logic:termVariable "report" ] , [ logic:termIndex 1 ; logic:termVariable "this" ] ] , [ a logic:Formula ; logic:relation gmeow:refusalCode ; logic:argument [ logic:termIndex 0 ; logic:termVariable "report" ] , [ logic:termIndex 1 ; logic:termVariable "code" ] ] ] ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "e" ] ; logic:exists [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation gmeow:claimEvidence ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "e" ] ] , [ a logic:Formula ; logic:relation gmeow:evidenceExtent ; logic:argument [ logic:termIndex 0 ; logic:termVariable "e" ] , [ logic:termIndex 1 ; logic:termIri gmeow:extentEveryAdmittedValue ] ] ] ] ] ] .
+
+gmeow:CounterexampledClaimConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "counterexample excludes an every-value claim"@x-gmeow-english ;
+    skos:definition "A claim with a counterexample does not cover every admitted value."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:PreservationClaim ;
+    logic:message "A preservation claim names a counterexample and still claims every admitted value." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:PreservationClaim ] ] , [ a logic:Formula ; logic:relation gmeow:claimCounterexample ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "x" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:not [ a logic:Formula ; logic:relation gmeow:claimExtent ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:extentEveryAdmittedValue ] ] ] ] ] .
+
+gmeow:UnknownCountCarriesNoNumberConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "unknown count carries no number"@x-gmeow-english ;
+    skos:definition "An entry whose count is unknown states no number, so unknown is never read as zero."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:FidelityLossEntry ;
+    logic:message "A loss entry with an unknown count states a number." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:FidelityLossEntry ] ] , [ a logic:Formula ; logic:relation gmeow:countKnowledge ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:countUnknown ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:not [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "n" ] ; logic:exists [ a logic:Formula ; logic:relation gmeow:lossCount ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "n" ] ] ] ] ] ] .
+
+gmeow:KnownCountStatesNumberConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "known count states its number"@x-gmeow-english ;
+    skos:definition "An entry whose count is known states it, including zero."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:FidelityLossEntry ;
+    logic:message "A loss entry with a known count states no number." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:FidelityLossEntry ] ] , [ a logic:Formula ; logic:relation gmeow:countKnowledge ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:countKnown ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "n" ] ; logic:exists [ a logic:Formula ; logic:relation gmeow:lossCount ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "n" ] ] ] ] ] .
+
+gmeow:ExactCompositeHidesNoEarlierLossConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "exact composite claim hides no earlier loss"@x-gmeow-english ;
+    skos:definition "A composite claimed exact has no member step with a realized irreversible loss, however its final step reads."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:PreservationClaim ;
+    logic:message "A composite claims exact preservation although an earlier step has a realized irreversible loss." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:PreservationClaim ] ] , [ a logic:Formula ; logic:relation gmeow:claimPreservation ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri logic:ExactPreservation ] ] , [ a logic:Formula ; logic:relation gmeow:claimMapping ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "m" ] ] , [ a logic:Formula ; logic:relation gmeow:mappingComposition ; logic:argument [ logic:termIndex 0 ; logic:termVariable "m" ] , [ logic:termIndex 1 ; logic:termVariable "composition" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:not [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "member" ] , [ logic:termIndex 1 ; logic:termVariable "step" ] , [ logic:termIndex 2 ; logic:termVariable "entry" ] ; logic:exists [ a logic:Formula ; logic:and [ a logic:Formula ; logic:or [ a logic:Formula ; logic:relation logic:compositionFirst ; logic:argument [ logic:termIndex 0 ; logic:termVariable "composition" ] , [ logic:termIndex 1 ; logic:termVariable "member" ] ] , [ a logic:Formula ; logic:relation logic:compositionSecond ; logic:argument [ logic:termIndex 0 ; logic:termVariable "composition" ] , [ logic:termIndex 1 ; logic:termVariable "member" ] ] ] , [ a logic:Formula ; logic:relation gmeow:mappingCorrespondence ; logic:argument [ logic:termIndex 0 ; logic:termVariable "step" ] , [ logic:termIndex 1 ; logic:termVariable "member" ] ] , [ a logic:Formula ; logic:relation gmeow:originatingStep ; logic:argument [ logic:termIndex 0 ; logic:termVariable "entry" ] , [ logic:termIndex 1 ; logic:termVariable "step" ] ] , [ a logic:Formula ; logic:relation gmeow:ledgerStage ; logic:argument [ logic:termIndex 0 ; logic:termVariable "entry" ] , [ logic:termIndex 1 ; logic:termIri gmeow:stageRealized ] ] , [ a logic:Formula ; logic:relation gmeow:entryKind ; logic:argument [ logic:termIndex 0 ; logic:termVariable "entry" ] , [ logic:termIndex 1 ; logic:termIri gmeow:entryLoss ] ] , [ a logic:Formula ; logic:relation gmeow:recoveryMethod ; logic:argument [ logic:termIndex 0 ; logic:termVariable "entry" ] , [ logic:termIndex 1 ; logic:termIri gmeow:recoveryIrreversible ] ] ] ] ] ] ] .
+
+gmeow:ResidualCommitNeedsMatchingWitnessConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "residual commit needs the committed witness"@x-gmeow-english ;
+    skos:definition "A committed residual exchange delivers a witness whose digest equals the committed one."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:ExchangeReport ;
+    logic:message "A committed residual exchange has a missing or substituted witness." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:ExchangeReport ] ] , [ a logic:Formula ; logic:relation gmeow:reportStatus ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:reportCommitted ] ] , [ a logic:Formula ; logic:relation gmeow:recoveryMethod ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:recoveryResidual ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "witness" ] , [ logic:termIndex 1 ; logic:termVariable "digest" ] ; logic:exists [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation gmeow:deliveredWitness ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "witness" ] ] , [ a logic:Formula ; logic:relation gmeow:witnessDigest ; logic:argument [ logic:termIndex 0 ; logic:termVariable "witness" ] , [ logic:termIndex 1 ; logic:termVariable "digest" ] ] , [ a logic:Formula ; logic:relation gmeow:committedWitnessDigest ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "digest" ] ] ] ] ] ] .
+
+gmeow:IrreversibleLossNeedsAuthorizationConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "irreversible loss needs authorization"@x-gmeow-english ;
+    skos:definition "A committed operation that realizes an irreversible loss names the authorization for that feature."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:ExchangeReport ;
+    logic:message "A committed operation realizes an irreversible loss of an unauthorized feature." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:ExchangeReport ] ] , [ a logic:Formula ; logic:relation gmeow:reportStatus ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:reportCommitted ] ] , [ a logic:Formula ; logic:relation gmeow:reportEntry ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "entry" ] ] , [ a logic:Formula ; logic:relation gmeow:ledgerStage ; logic:argument [ logic:termIndex 0 ; logic:termVariable "entry" ] , [ logic:termIndex 1 ; logic:termIri gmeow:stageRealized ] ] , [ a logic:Formula ; logic:relation gmeow:recoveryMethod ; logic:argument [ logic:termIndex 0 ; logic:termVariable "entry" ] , [ logic:termIndex 1 ; logic:termIri gmeow:recoveryIrreversible ] ] , [ a logic:Formula ; logic:relation gmeow:affectedFeature ; logic:argument [ logic:termIndex 0 ; logic:termVariable "entry" ] , [ logic:termIndex 1 ; logic:termVariable "feature" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:relation gmeow:authorizedLoss ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "feature" ] ] ] ] .
+
+gmeow:RefusedReportDeliversNothingConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "refused report delivers nothing"@x-gmeow-english ;
+    skos:definition "A refused operation conveys no usable output."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:ExchangeReport ;
+    logic:message "A refused report delivers a product." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:ExchangeReport ] ] , [ a logic:Formula ; logic:relation gmeow:reportStatus ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:reportRefused ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:not [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "product" ] ; logic:exists [ a logic:Formula ; logic:relation gmeow:deliveredProduct ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "product" ] ] ] ] ] ] .
+
+gmeow:FieldBoundOrderConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "field bounds are ordered"@x-gmeow-english ;
+    skos:definition "The lower bound of a field does not exceed its upper bound."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:FieldDeclaration ;
+    logic:message "A field declares a lower bound above its upper bound." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:FieldDeclaration ] ] , [ a logic:Formula ; logic:relation gmeow:lowerBound ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "low" ] ] , [ a logic:Formula ; logic:relation gmeow:upperBound ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "high" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:not [ a logic:Formula ; logic:relation logic:termGreater ; logic:argument [ logic:termIndex 0 ; logic:termVariable "low" ] , [ logic:termIndex 1 ; logic:termVariable "high" ] ] ] ] ] .
+
+gmeow:NullableIsNotNestedConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "nullable payload is not nullable"@x-gmeow-english ;
+    skos:definition "The payload of a nullable declaration is not itself nullable."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:FieldDeclaration ;
+    logic:message "A nullable declaration wraps another nullable declaration." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:FieldDeclaration ] ] , [ a logic:Formula ; logic:relation gmeow:fieldDomain ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:nullableConstructor ] ] , [ a logic:Formula ; logic:relation gmeow:elementDeclaration ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "payload" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:not [ a logic:Formula ; logic:relation gmeow:fieldDomain ; logic:argument [ logic:termIndex 0 ; logic:termVariable "payload" ] , [ logic:termIndex 1 ; logic:termIri math:nullableConstructor ] ] ] ] ] .
+
+gmeow:FieldNamesAreDistinctConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "field names are distinct"@x-gmeow-english ;
+    skos:definition "One revision declares each field name once."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:ProfileRevision ;
+    logic:message "A profile revision declares one field name twice." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:ProfileRevision ] ] , [ a logic:Formula ; logic:relation gmeow:declaresField ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "left" ] ] , [ a logic:Formula ; logic:relation gmeow:declaresField ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "right" ] ] , [ a logic:Formula ; logic:relation gmeow:fieldName ; logic:argument [ logic:termIndex 0 ; logic:termVariable "left" ] , [ logic:termIndex 1 ; logic:termVariable "name" ] ] , [ a logic:Formula ; logic:relation gmeow:fieldName ; logic:argument [ logic:termIndex 0 ; logic:termVariable "right" ] , [ logic:termIndex 1 ; logic:termVariable "name" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:relation logic:termEqual ; logic:argument [ logic:termIndex 0 ; logic:termVariable "left" ] , [ logic:termIndex 1 ; logic:termVariable "right" ] ] ] ] .
+
+gmeow:CsvFieldsAreRequiredAtomsConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "CSV fields are required atoms"@x-gmeow-english ;
+    skos:definition "Every field of a CSV revision is required and atomic."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:ProfileRevision ;
+    logic:message "A CSV revision declares an optional or composite field." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:ProfileRevision ] ] , [ a logic:Formula ; logic:relation gmeow:profileFormat ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri lang:csvRectangular ] ] , [ a logic:Formula ; logic:relation gmeow:declaresField ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "field" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation gmeow:presenceRule ; logic:argument [ logic:termIndex 0 ; logic:termVariable "field" ] , [ logic:termIndex 1 ; logic:termIri gmeow:presenceRequired ] ] , [ a logic:Formula ; logic:not [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "element" ] ; logic:exists [ a logic:Formula ; logic:relation gmeow:elementDeclaration ; logic:argument [ logic:termIndex 0 ; logic:termVariable "field" ] , [ logic:termIndex 1 ; logic:termVariable "element" ] ] ] ] ] ] ] .
+
+gmeow:UnitNeedsFrameConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "a unit needs a frame"@x-gmeow-english ;
+    skos:definition "A field with a unit also names the frame its values are read in."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:FieldDeclaration ;
+    logic:message "A quantity field declares a unit without a reference frame." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:FieldDeclaration ] ] , [ a logic:Formula ; logic:relation gmeow:declaredUnit ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "unit" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "frame" ] ; logic:exists [ a logic:Formula ; logic:relation gmeow:declaredFrame ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "frame" ] ] ] ] ] .
+
+gmeow:SchemaPinMatchesConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "schema pin matches"@x-gmeow-english ;
+    skos:definition "The independent expected pin equals the digest of the bound schema text."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:TypeBinding ;
+    logic:message "A type binding does not match its expected schema pin." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:TypeBinding ] ] , [ a logic:Formula ; logic:relation gmeow:expectedSchemaPin ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "pin" ] ] , [ a logic:Formula ; logic:relation gmeow:schemaDigest ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "digest" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:relation logic:termEqual ; logic:argument [ logic:termIndex 0 ; logic:termVariable "pin" ] , [ logic:termIndex 1 ; logic:termVariable "digest" ] ] ] ] .
+
+gmeow:OneBindingPerSourceConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "one binding per source"@x-gmeow-english ;
+    skos:definition "At most one type binding applies to one source."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:TypeBinding ;
+    logic:message "Two type bindings apply to one source." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:TypeBinding ] ] , [ a logic:Formula ; logic:relation gmeow:sourceDigest ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "source" ] ] , [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "other" ] , [ logic:termIndex 1 ; logic:termIri gmeow:TypeBinding ] ] , [ a logic:Formula ; logic:relation gmeow:sourceDigest ; logic:argument [ logic:termIndex 0 ; logic:termVariable "other" ] , [ logic:termIndex 1 ; logic:termVariable "source" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:relation logic:termEqual ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "other" ] ] ] ] .
+
+gmeow:CompositionAdmitsAValueConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "composition admits a value"@x-gmeow-english ;
+    skos:definition "Composed revisions do not give one field disjoint ranges, unless a report refuses the combination."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:ProfileRevision ;
+    logic:message "A composed revision gives one field disjoint ranges and no report refuses it." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:ProfileRevision ] ] , [ a logic:Formula ; logic:relation gmeow:composesProfile ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "a" ] ] , [ a logic:Formula ; logic:relation gmeow:composesProfile ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "b" ] ] , [ a logic:Formula ; logic:relation gmeow:declaresField ; logic:argument [ logic:termIndex 0 ; logic:termVariable "a" ] , [ logic:termIndex 1 ; logic:termVariable "f" ] ] , [ a logic:Formula ; logic:relation gmeow:declaresField ; logic:argument [ logic:termIndex 0 ; logic:termVariable "b" ] , [ logic:termIndex 1 ; logic:termVariable "g" ] ] , [ a logic:Formula ; logic:relation gmeow:fieldName ; logic:argument [ logic:termIndex 0 ; logic:termVariable "f" ] , [ logic:termIndex 1 ; logic:termVariable "name" ] ] , [ a logic:Formula ; logic:relation gmeow:fieldName ; logic:argument [ logic:termIndex 0 ; logic:termVariable "g" ] , [ logic:termIndex 1 ; logic:termVariable "name" ] ] , [ a logic:Formula ; logic:relation gmeow:upperBound ; logic:argument [ logic:termIndex 0 ; logic:termVariable "f" ] , [ logic:termIndex 1 ; logic:termVariable "high" ] ] , [ a logic:Formula ; logic:relation gmeow:lowerBound ; logic:argument [ logic:termIndex 0 ; logic:termVariable "g" ] , [ logic:termIndex 1 ; logic:termVariable "low" ] ] , [ a logic:Formula ; logic:relation logic:termLess ; logic:argument [ logic:termIndex 0 ; logic:termVariable "high" ] , [ logic:termIndex 1 ; logic:termVariable "low" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "report" ] , [ logic:termIndex 1 ; logic:termVariable "code" ] ; logic:exists [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation gmeow:reportSubject ; logic:argument [ logic:termIndex 0 ; logic:termVariable "report" ] , [ logic:termIndex 1 ; logic:termVariable "this" ] ] , [ a logic:Formula ; logic:relation gmeow:refusalCode ; logic:argument [ logic:termIndex 0 ; logic:termVariable "report" ] , [ logic:termIndex 1 ; logic:termVariable "code" ] ] ] ] ] ] .
+
+gmeow:AcceptedCaseIsBelowUpperBoundConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "accepted case respects the upper bound"@x-gmeow-english ;
+    skos:definition "A case value above the declared upper bound is not accepted."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:ConformanceCase ;
+    logic:message "A case accepts a value above the field upper bound." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:ConformanceCase ] ] , [ a logic:Formula ; logic:relation gmeow:expectedDisposition ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:dispositionAccepted ] ] , [ a logic:Formula ; logic:relation gmeow:exercisesField ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "field" ] ] , [ a logic:Formula ; logic:relation gmeow:caseValue ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "value" ] ] , [ a logic:Formula ; logic:relation gmeow:upperBound ; logic:argument [ logic:termIndex 0 ; logic:termVariable "field" ] , [ logic:termIndex 1 ; logic:termVariable "high" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:not [ a logic:Formula ; logic:relation logic:termGreater ; logic:argument [ logic:termIndex 0 ; logic:termVariable "value" ] , [ logic:termIndex 1 ; logic:termVariable "high" ] ] ] ] ] .
+
+gmeow:AcceptedCaseIsAboveLowerBoundConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "accepted case respects the lower bound"@x-gmeow-english ;
+    skos:definition "A case value below the declared lower bound is not accepted."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:ConformanceCase ;
+    logic:message "A case accepts a value below the field lower bound." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:and [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:ConformanceCase ] ] , [ a logic:Formula ; logic:relation gmeow:expectedDisposition ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:dispositionAccepted ] ] , [ a logic:Formula ; logic:relation gmeow:exercisesField ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "field" ] ] , [ a logic:Formula ; logic:relation gmeow:caseValue ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "value" ] ] , [ a logic:Formula ; logic:relation gmeow:lowerBound ; logic:argument [ logic:termIndex 0 ; logic:termVariable "field" ] , [ logic:termIndex 1 ; logic:termVariable "low" ] ] ] ;
+            logic:consequent [ a logic:Formula ; logic:not [ a logic:Formula ; logic:relation logic:termLess ; logic:argument [ logic:termIndex 0 ; logic:termVariable "value" ] , [ logic:termIndex 1 ; logic:termVariable "low" ] ] ] ] ] .
+
+gmeow:FieldNamesADomainConstraint
+    a logic:Constraint ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/interchange> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "field names a domain"@x-gmeow-english ;
+    skos:definition "Every field declaration names the domain or constructor that governs it."@x-gmeow-english ;
+    logic:severity "Violation" ;
+    logic:formalizes gmeow:FieldDeclaration ;
+    logic:message "A field declaration names no value domain." ;
+    logic:integrity [ a logic:Formula ;
+        logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+        logic:forall [ a logic:Formula ;
+            logic:antecedent [ a logic:Formula ; logic:relation rdf:type ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri gmeow:FieldDeclaration ] ] ;
+            logic:consequent [ a logic:Formula ; logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "domain" ] ; logic:exists [ a logic:Formula ; logic:relation gmeow:fieldDomain ; logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "domain" ] ] ] ] ] .

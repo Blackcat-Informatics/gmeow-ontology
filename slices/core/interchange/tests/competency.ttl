@@ -1,0 +1,802 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Competency questions over three synthetic examples: what a profile means, which
+# claims cover every value or one instance, what a conversion loses and what recovery
+# needs, and which conclusions the flat output still supports.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix test:  <https://blackcatinformatics.ca/gmeow/examples/interchange/tests/> .
+
+test:q1-profile-format-and-dependency a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q1-profile-format-and-dependency.rq" ;
+    gmeow:cqRationale "A revision names its format and the context revision it depends on."@x-gmeow-english ;
+    gmeow:cqResultShape test:q1-profile-format-and-dependencyShape ;
+    gmeow:cqExpectRow test:q1-profile-format-and-dependencyRow0 .
+test:q1-profile-format-and-dependencyShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "profile" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "format" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "dependency" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q1-profile-format-and-dependencyRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "profile" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/climateR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "format" ; gmeow:cellValueIri <https://blackcatinformatics.ca/lang/parquetLogicalForm> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "dependency" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/kelvinContextR1> ] .
+
+test:q1-specialized-ranges a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q1-specialized-ranges.rq" ;
+    gmeow:cqRationale "Each specialization narrows the temperature range of its base revision."@x-gmeow-english ;
+    gmeow:cqResultShape test:q1-specialized-rangesShape ;
+    gmeow:cqExpectRow test:q1-specialized-rangesRow0 , test:q1-specialized-rangesRow1 , test:q1-specialized-rangesRow2 .
+test:q1-specialized-rangesShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "narrow" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "base" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "low" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "high" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:q1-specialized-rangesRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "narrow" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/oceanR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "base" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/climateR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "low" ; gmeow:cellValueLiteral "271000"^^xsd:integer ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "high" ; gmeow:cellValueLiteral "313000"^^xsd:integer ] .
+test:q1-specialized-rangesRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "narrow" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/polarR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "base" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/climateR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "low" ; gmeow:cellValueLiteral "180000"^^xsd:integer ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "high" ; gmeow:cellValueLiteral "270000"^^xsd:integer ] .
+test:q1-specialized-rangesRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "narrow" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/tropicalR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "base" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/climateR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "low" ; gmeow:cellValueLiteral "290000"^^xsd:integer ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "high" ; gmeow:cellValueLiteral "313000"^^xsd:integer ] .
+
+test:q1-incompatible-composition a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q1-incompatible-composition.rq" ;
+    gmeow:cqRationale "Only the composition with disjoint ranges conflicts; composing overlapping ranges does not."@x-gmeow-english ;
+    gmeow:cqResultShape test:q1-incompatible-compositionShape ;
+    gmeow:cqExpectRow test:q1-incompatible-compositionRow0 .
+test:q1-incompatible-compositionShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "combination" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "first" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "second" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q1-incompatible-compositionRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "combination" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/oceanPolar> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "first" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/oceanR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "second" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/polarR1> ] .
+
+test:q2-field-meaning a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q2-field-meaning.rq" ;
+    gmeow:cqRationale "A field states its domain, presence rule and, for a quantity, unit, frame, method and uncertainty."@x-gmeow-english ;
+    gmeow:cqResultShape test:q2-field-meaningShape ;
+    gmeow:cqExpectRow test:q2-field-meaningRow0 , test:q2-field-meaningRow1 , test:q2-field-meaningRow2 .
+test:q2-field-meaningShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "field" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "domain" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "presence" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "unit" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] ;
+    logic:declaresColumn [ logic:columnVariable "frame" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] ;
+    logic:declaresColumn [ logic:columnVariable "method" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] ;
+    logic:declaresColumn [ logic:columnVariable "uncertainty" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingOptional ] .
+test:q2-field-meaningRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "field" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/temperatureField> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/scaledDecimalDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "presence" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/presenceRequired> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "unit" ; gmeow:cellValueIri <http://qudt.org/vocab/unit/K> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "frame" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/footprintFrame> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "method" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/methodRemoteSensing> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "uncertainty" ; gmeow:cellValueLiteral "0.150"^^xsd:decimal ] .
+test:q2-field-meaningRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "field" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/timeField> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/utcSecondDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "presence" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/presenceRequired> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "frame" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/utcFrame> ] .
+test:q2-field-meaningRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "field" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/samplesField> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/sequenceConstructor> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "presence" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/presenceOptional> ] .
+
+test:q2-field-order a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q2-field-order.rq" ;
+    gmeow:cqRationale "Order comes from the domain, and a composite field is given none."@x-gmeow-english ;
+    gmeow:cqResultShape test:q2-field-orderShape ;
+    gmeow:cqExpectRow test:q2-field-orderRow0 , test:q2-field-orderRow1 .
+test:q2-field-orderShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "field" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "operation" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q2-field-orderRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "field" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/temperatureField> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "operation" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/operationNumericOrder> ] .
+test:q2-field-orderRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "field" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/timeField> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "operation" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/operationChronologicalOrder> ] .
+
+test:q2-storage-bindings a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q2-storage-bindings.rq" ;
+    gmeow:cqRationale "One field has two storage bindings, so storage does not define meaning."@x-gmeow-english ;
+    gmeow:cqResultShape test:q2-storage-bindingsShape ;
+    gmeow:cqExpectRow test:q2-storage-bindingsRow0 , test:q2-storage-bindingsRow1 .
+test:q2-storage-bindingsShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "binding" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "column" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q2-storage-bindingsRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "binding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/temperatureBinding> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "column" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/temperatureColumn> ] .
+test:q2-storage-bindingsRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "binding" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/temperatureJsonBinding> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "column" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/temperatureJsonMember> ] .
+
+test:q2-csv-text-columns a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/csv-json.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q2-csv-text-columns.rq" ;
+    gmeow:cqRationale "Both CSV columns are required text without a unit, so digits stay text."@x-gmeow-english ;
+    gmeow:cqResultShape test:q2-csv-text-columnsShape ;
+    gmeow:cqExpectRow test:q2-csv-text-columnsRow0 , test:q2-csv-text-columnsRow1 .
+test:q2-csv-text-columnsShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "field" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "domain" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "presence" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q2-csv-text-columnsRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "field" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/column0> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/scalarTextDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "presence" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/presenceRequired> ] .
+test:q2-csv-text-columnsRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "field" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/column1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/scalarTextDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "presence" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/presenceRequired> ] .
+
+test:q3-claim-extents a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q3-claim-extents.rq" ;
+    gmeow:cqRationale "Each claim is for every admitted value, for a checked instance, or for neither with a counterexample or missing evidence."@x-gmeow-english ;
+    gmeow:cqResultShape test:q3-claim-extentsShape ;
+    gmeow:cqExpectRow test:q3-claim-extentsRow0 , test:q3-claim-extentsRow1 , test:q3-claim-extentsRow2 , test:q3-claim-extentsRow3 , test:q3-claim-extentsRow4 , test:q3-claim-extentsRow5 , test:q3-claim-extentsRow6 .
+test:q3-claim-extentsShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "claim" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "extent" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] ;
+    logic:declaresColumn [ logic:columnVariable "counterexample" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] ;
+    logic:declaresColumn [ logic:columnVariable "missing" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingOptional ] .
+test:q3-claim-extentsRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "claim" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/claimInt32Coefficient> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "extent" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/extentEveryAdmittedValue> ] .
+test:q3-claim-extentsRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "claim" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/claimBinary64> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "counterexample" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/estimate289300> ] .
+test:q3-claim-extentsRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "claim" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/claimBinary64Measured> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "extent" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/extentCheckedInstance> ] .
+test:q3-claim-extentsRow3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "claim" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/claimInt16Coefficient> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "counterexample" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/int16Overflow> ] .
+test:q3-claim-extentsRow4 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "claim" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/claimFlatCompleteness> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "missing" ; gmeow:cellValueLiteral "inspection of the source data" ] .
+test:q3-claim-extentsRow5 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "claim" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/claimOverreach> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "extent" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/extentEveryAdmittedValue> ] .
+test:q3-claim-extentsRow6 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "claim" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/claimFinalStepExact> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "extent" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/extentCheckedInstance> ] .
+
+test:q3-unjustified-claim a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q3-unjustified-claim.rq" ;
+    gmeow:cqRationale "A claim over every value that rests on instance evidence is found."@x-gmeow-english ;
+    gmeow:cqResultShape test:q3-unjustified-claimShape ;
+    gmeow:cqExpectRow test:q3-unjustified-claimRow0 .
+test:q3-unjustified-claimShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "claim" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q3-unjustified-claimRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "claim" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/claimOverreach> ] .
+
+test:q3-refused-counterexample a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q3-refused-counterexample.rq" ;
+    gmeow:cqRationale "The counterexample to the narrow integer claim is a refused case."@x-gmeow-english ;
+    gmeow:cqResultShape test:q3-refused-counterexampleShape ;
+    gmeow:cqExpectRow test:q3-refused-counterexampleRow0 .
+test:q3-refused-counterexampleShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "claim" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "case" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "code" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q3-refused-counterexampleRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "claim" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/claimInt16Coefficient> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "case" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/int16Overflow> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalType> ] .
+
+test:q3-csv-claims a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/csv-json.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q3-csv-claims.rq" ;
+    gmeow:cqRationale "String cells are claimed for every value, recovery for one instance, and syntax is refuted."@x-gmeow-english ;
+    gmeow:cqResultShape test:q3-csv-claimsShape ;
+    gmeow:cqExpectRow test:q3-csv-claimsRow0 , test:q3-csv-claimsRow1 , test:q3-csv-claimsRow2 .
+test:q3-csv-claimsShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "claim" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "extent" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] ;
+    logic:declaresColumn [ logic:columnVariable "counterexample" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] .
+test:q3-csv-claimsRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "claim" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/claimCellText> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "extent" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/extentEveryAdmittedValue> ] .
+test:q3-csv-claimsRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "claim" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/claimSyntaxFromPrimary> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "counterexample" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/quotedAllInput> ] .
+test:q3-csv-claimsRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "claim" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/claimResidualSampleRecovery> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "extent" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/extentCheckedInstance> ] .
+
+test:boundary-refusals a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/coverage.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/boundary-refusals.rq" ;
+    gmeow:cqRationale "Each domain and constructor refuses an input next to an accepted one."@x-gmeow-english ;
+    gmeow:cqResultShape test:boundary-refusalsShape ;
+    gmeow:cqExpectRow test:boundary-refusalsRow0 , test:boundary-refusalsRow1 , test:boundary-refusalsRow2 , test:boundary-refusalsRow3 , test:boundary-refusalsRow4 , test:boundary-refusalsRow5 , test:boundary-refusalsRow6 , test:boundary-refusalsRow7 , test:boundary-refusalsRow8 , test:boundary-refusalsRow9 , test:boundary-refusalsRow10 , test:boundary-refusalsRow11 , test:boundary-refusalsRow12 , test:boundary-refusalsRow13 , test:boundary-refusalsRow14 , test:boundary-refusalsRow15 , test:boundary-refusalsRow16 , test:boundary-refusalsRow17 , test:boundary-refusalsRow18 , test:boundary-refusalsRow19 .
+test:boundary-refusalsShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "domain" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "input" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "code" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:boundary-refusalsRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/booleanDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral "TRUE" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalType> ] .
+test:boundary-refusalsRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/unboundedIntegerDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral "7.0" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalType> ] .
+test:boundary-refusalsRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/unboundedIntegerDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral "a number token longer than the declared digit limit" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalLimit> ] .
+test:boundary-refusalsRow3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/integerRangeDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral "101" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalType> ] .
+test:boundary-refusalsRow4 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/integerRangeDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral '["range","5","4"]' ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalSchema> ] .
+test:boundary-refusalsRow5 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/scaledDecimalDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral "1.205" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalType> ] .
+test:boundary-refusalsRow6 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/scaledDecimalDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral "1e2" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalType> ] .
+test:boundary-refusalsRow7 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/reducedRationalDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral '"1/0"' ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalType> ] .
+test:boundary-refusalsRow8 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/scalarTextDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral '"\\ud800"' ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalType> ] .
+test:boundary-refusalsRow9 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/stateDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral '"North, exposed"' ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalType> ] .
+test:boundary-refusalsRow10 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/octetStringDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral '"TR=="' ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalType> ] .
+test:boundary-refusalsRow11 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/utcSecondDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral '"2023-02-29T00:00:00Z"' ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalType> ] .
+test:boundary-refusalsRow12 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/utcSecondDomain> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral '"2016-12-31T23:59:60Z"' ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalType> ] .
+test:boundary-refusalsRow13 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/sequenceConstructor> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral '["a",1]' ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalType> ] .
+test:boundary-refusalsRow14 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/recordConstructor> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral '{"code":"a","co\\u0064e":"b"}' ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalType> ] .
+test:boundary-refusalsRow15 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/recordConstructor> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral "a CSV schema with an optional field" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalSchema> ] .
+test:boundary-refusalsRow16 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/choiceConstructor> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral '["other","x"]' ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalType> ] .
+test:boundary-refusalsRow17 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/nullableConstructor> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral '["nullable",["nullable",["text"]]]' ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalSchema> ] .
+test:boundary-refusalsRow18 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/recordConstructor> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral "an expected pin that differs from the schema digest" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalBinding> ] .
+test:boundary-refusalsRow19 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "domain" ; gmeow:cellValueIri <https://blackcatinformatics.ca/math/recordConstructor> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral "a second binding for the same source" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalBinding> ] .
+
+test:boundary-accepted-trees a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/coverage.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/boundary-accepted-trees.rq" ;
+    gmeow:cqRationale "Accepted neighbours of the refusals give one value tree, and an absent, null and empty member stay distinct."@x-gmeow-english ;
+    gmeow:cqResultShape test:boundary-accepted-treesShape ;
+    gmeow:cqExpectRow test:boundary-accepted-treesRow0 , test:boundary-accepted-treesRow1 , test:boundary-accepted-treesRow2 , test:boundary-accepted-treesRow3 , test:boundary-accepted-treesRow4 , test:boundary-accepted-treesRow5 , test:boundary-accepted-treesRow6 .
+test:boundary-accepted-treesShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "case" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "input" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "tree" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:boundary-accepted-treesRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "case" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/coverage/rangeOutUpper> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral "100" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "tree" ; gmeow:cellValueLiteral '"100"' ] .
+test:boundary-accepted-treesRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "case" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/coverage/scaledOutPlus> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral "+01.2" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "tree" ; gmeow:cellValueLiteral '"120"' ] .
+test:boundary-accepted-treesRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "case" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/coverage/scaledOutTrailing> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral "1.20" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "tree" ; gmeow:cellValueLiteral '"120"' ] .
+test:boundary-accepted-treesRow3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "case" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/coverage/reducedRationalOutOk> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral '"2/4"' ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "tree" ; gmeow:cellValueLiteral '"1/2"' ] .
+test:boundary-accepted-treesRow4 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "case" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/coverage/recordNullSlot> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral '{"code":"a","note":null}' ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "tree" ; gmeow:cellValueLiteral '[["a"],[null]]' ] .
+test:boundary-accepted-treesRow5 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "case" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/coverage/recordAbsentSlot> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral '{"code":"a"}' ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "tree" ; gmeow:cellValueLiteral '[["a"],[]]' ] .
+test:boundary-accepted-treesRow6 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "case" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/coverage/recordEmptySlot> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "input" ; gmeow:cellValueLiteral '{"code":"a","note":""}' ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "tree" ; gmeow:cellValueLiteral '[["a"],[""]]' ] .
+
+test:coverage-maps-without-accepted-case a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/coverage.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/coverage-maps-without-accepted-case.rq" ;
+    gmeow:cqRationale "Every directed domain map has been exercised by an accepted case."@x-gmeow-english ;
+    gmeow:cqResultShape test:coverage-maps-without-accepted-caseShape .
+test:coverage-maps-without-accepted-caseShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "map" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+test:coverage-domains-without-refusal a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/coverage.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/coverage-domains-without-refusal.rq" ;
+    gmeow:cqRationale "Every mapped domain and constructor has a refused case."@x-gmeow-english ;
+    gmeow:cqResultShape test:coverage-domains-without-refusalShape .
+test:coverage-domains-without-refusalShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "domain" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+test:coverage-no-domain-wide-case a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/coverage.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/coverage-no-domain-wide-case.rq" ;
+    gmeow:cqRationale "No executed case is offered as evidence over a whole domain."@x-gmeow-english ;
+    gmeow:cqResultShape test:coverage-no-domain-wide-caseShape .
+test:coverage-no-domain-wide-caseShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "c" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+
+test:q4-climate-ledger a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q4-climate-ledger.rq" ;
+    gmeow:cqRationale "The ledger separates what may be lost, what each selected object needs, and what one run lost."@x-gmeow-english ;
+    gmeow:cqResultShape test:q4-climate-ledgerShape ;
+    gmeow:cqExpectRow test:q4-climate-ledgerRow0 , test:q4-climate-ledgerRow1 , test:q4-climate-ledgerRow2 , test:q4-climate-ledgerRow3 , test:q4-climate-ledgerRow4 , test:q4-climate-ledgerRow5 , test:q4-climate-ledgerRow6 , test:q4-climate-ledgerRow7 , test:q4-climate-ledgerRow8 , test:q4-climate-ledgerRow9 , test:q4-climate-ledgerRow10 , test:q4-climate-ledgerRow11 .
+test:q4-climate-ledgerShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "entry" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "stage" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "feature" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "knowledge" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "count" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingOptional ] ;
+    logic:declaresColumn [ logic:columnVariable "step" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q4-climate-ledgerRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/contractEpistemic> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "stage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/stageContract> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionEpistemic> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "knowledge" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/countUnknown> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToFlat> ] .
+test:q4-climate-ledgerRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/contractObservational> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "stage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/stageContract> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionObservational> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "knowledge" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/countUnknown> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToFlat> ] .
+test:q4-climate-ledgerRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/contractProvenance> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "stage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/stageContract> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionProvenance> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "knowledge" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/countUnknown> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToFlat> ] .
+test:q4-climate-ledgerRow3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/projectedTime> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "stage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/stageProjected> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionSemantic> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "knowledge" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/countKnown> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "count" ; gmeow:cellValueLiteral "0"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToFlat> ] .
+test:q4-climate-ledgerRow4 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/projectedTemperature> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "stage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/stageProjected> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionDatatype> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "knowledge" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/countKnown> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "count" ; gmeow:cellValueLiteral "0"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToFlat> ] .
+test:q4-climate-ledgerRow5 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/projectedCalibration> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "stage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/stageProjected> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionObservational> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "knowledge" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/countKnown> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "count" ; gmeow:cellValueLiteral "1"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToFlat> ] .
+test:q4-climate-ledgerRow6 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/projectedMethod> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "stage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/stageProjected> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionEpistemic> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "knowledge" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/countKnown> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "count" ; gmeow:cellValueLiteral "2"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToFlat> ] .
+test:q4-climate-ledgerRow7 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/projectedInputs> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "stage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/stageProjected> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionProvenance> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "knowledge" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/countKnown> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "count" ; gmeow:cellValueLiteral "1"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToFlat> ] .
+test:q4-climate-ledgerRow8 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/realizedEpistemic> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "stage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/stageRealized> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionEpistemic> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "knowledge" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/countKnown> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "count" ; gmeow:cellValueLiteral "2"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToFlat> ] .
+test:q4-climate-ledgerRow9 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/realizedObservational> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "stage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/stageRealized> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionObservational> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "knowledge" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/countKnown> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "count" ; gmeow:cellValueLiteral "1"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToFlat> ] .
+test:q4-climate-ledgerRow10 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/realizedProvenance> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "stage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/stageRealized> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionProvenance> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "knowledge" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/countKnown> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "count" ; gmeow:cellValueLiteral "3"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToFlat> ] .
+test:q4-climate-ledgerRow11 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/realizedInferential> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "stage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/stageRealized> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionInferential> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "knowledge" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/countKnown> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "count" ; gmeow:cellValueLiteral "1"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToFlat> ] .
+
+test:q4-csv-ledger a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/csv-json.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q4-csv-ledger.rq" ;
+    gmeow:cqRationale "The CSV ledger counts the differing spellings and records that recovery leaves none lost."@x-gmeow-english ;
+    gmeow:cqResultShape test:q4-csv-ledgerShape ;
+    gmeow:cqExpectRow test:q4-csv-ledgerRow0 , test:q4-csv-ledgerRow1 , test:q4-csv-ledgerRow2 .
+test:q4-csv-ledgerShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "entry" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "stage" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "feature" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "knowledge" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "count" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingOptional ] ;
+    logic:declaresColumn [ logic:columnVariable "step" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q4-csv-ledgerRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/csvContractLexical> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "stage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/stageContract> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionLexical> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "knowledge" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/countUnknown> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/csvToJson> ] .
+test:q4-csv-ledgerRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/csvProjectedLexical> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "stage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/stageProjected> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionLexical> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "knowledge" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/countKnown> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "count" ; gmeow:cellValueLiteral "3"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/csvToJson> ] .
+test:q4-csv-ledgerRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/csvRealizedLexical> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "stage" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/stageRealized> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionLexical> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "knowledge" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/countKnown> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "count" ; gmeow:cellValueLiteral "0"^^xsd:nonNegativeInteger ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/csvToJson> ] .
+
+test:q4-composite-loss-origin a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q4-composite-loss-origin.rq" ;
+    gmeow:cqRationale "The composite inherits each loss from the step that caused it."@x-gmeow-english ;
+    gmeow:cqResultShape test:q4-composite-loss-originShape ;
+    gmeow:cqExpectRow test:q4-composite-loss-originRow0 , test:q4-composite-loss-originRow1 , test:q4-composite-loss-originRow2 , test:q4-composite-loss-originRow3 .
+test:q4-composite-loss-originShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "composite" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "step" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "feature" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q4-composite-loss-originRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "composite" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToCsv> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToFlat> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionEpistemic> ] .
+test:q4-composite-loss-originRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "composite" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToCsv> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToFlat> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionObservational> ] .
+test:q4-composite-loss-originRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "composite" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToCsv> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToFlat> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionProvenance> ] .
+test:q4-composite-loss-originRow3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "composite" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToCsv> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "step" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/richToFlat> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "feature" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/distinctionInferential> ] .
+
+test:q4-final-step-shows-no-loss a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q4-final-step-shows-no-loss.rq" ;
+    gmeow:cqRationale "A check of the final step alone reports no loss although the composite lost four features."@x-gmeow-english ;
+    gmeow:cqExpectAsk false .
+
+test:q5-climate-reports a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q5-climate-reports.rq" ;
+    gmeow:cqRationale "A run is committed only with a matching witness or an authorized loss."@x-gmeow-english ;
+    gmeow:cqResultShape test:q5-climate-reportsShape ;
+    gmeow:cqExpectRow test:q5-climate-reportsRow0 , test:q5-climate-reportsRow1 , test:q5-climate-reportsRow2 , test:q5-climate-reportsRow3 , test:q5-climate-reportsRow4 .
+test:q5-climate-reportsShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "report" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "status" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "code" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] ;
+    logic:declaresColumn [ logic:columnVariable "witness" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:q5-climate-reportsRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "report" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/flatWithCompanion> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "status" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/reportCommitted> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "witness" ; gmeow:cellValueLiteral "matched" ] .
+test:q5-climate-reportsRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "report" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/flatIntrinsicRun> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "status" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/reportRefused> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalLoss> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "witness" ; gmeow:cellValueLiteral "none" ] .
+test:q5-climate-reportsRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "report" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/flatIrreversibleAuthorized> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "status" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/reportCommitted> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "witness" ; gmeow:cellValueLiteral "none" ] .
+test:q5-climate-reportsRow3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "report" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/companionMissing> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "status" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/reportRefused> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalEvidence> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "witness" ; gmeow:cellValueLiteral "missing" ] .
+test:q5-climate-reportsRow4 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "report" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/companionSubstituted> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "status" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/reportRefused> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalEvidence> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "witness" ; gmeow:cellValueLiteral "substituted" ] .
+
+test:q5-recovery-per-object a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q5-recovery-per-object.rq" ;
+    gmeow:cqRationale "Time and temperature are recoverable from the output, while calibration, method and inputs need the companion."@x-gmeow-english ;
+    gmeow:cqResultShape test:q5-recovery-per-objectShape ;
+    gmeow:cqExpectRow test:q5-recovery-per-objectRow0 , test:q5-recovery-per-objectRow1 , test:q5-recovery-per-objectRow2 , test:q5-recovery-per-objectRow3 , test:q5-recovery-per-objectRow4 .
+test:q5-recovery-per-objectShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "object" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "method" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q5-recovery-per-objectRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/timeField> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "method" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/recoveryIntrinsic> ] .
+test:q5-recovery-per-objectRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/temperatureField> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "method" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/recoveryIntrinsic> ] .
+test:q5-recovery-per-objectRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/calibration> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "method" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/recoveryResidual> ] .
+test:q5-recovery-per-objectRow3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/measured289125> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "method" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/recoveryResidual> ] .
+test:q5-recovery-per-objectRow4 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "object" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/modelInputs> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "method" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/recoveryResidual> ] .
+
+test:q5-csv-reports a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/csv-json.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q5-csv-reports.rq" ;
+    gmeow:cqRationale "The same matrix is committed with its witness and refused without it."@x-gmeow-english ;
+    gmeow:cqResultShape test:q5-csv-reportsShape ;
+    gmeow:cqExpectRow test:q5-csv-reportsRow0 , test:q5-csv-reportsRow1 , test:q5-csv-reportsRow2 , test:q5-csv-reportsRow3 .
+test:q5-csv-reportsShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "report" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "status" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "code" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingOptional ] ;
+    logic:declaresColumn [ logic:columnVariable "witness" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:q5-csv-reportsRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "report" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/residualRun> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "status" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/reportCommitted> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "witness" ; gmeow:cellValueLiteral "matched" ] .
+test:q5-csv-reportsRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "report" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/intrinsicRun> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "status" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/reportRefused> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalLoss> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "witness" ; gmeow:cellValueLiteral "none" ] .
+test:q5-csv-reportsRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "report" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/missingRun> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "status" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/reportRefused> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalEvidence> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "witness" ; gmeow:cellValueLiteral "missing" ] .
+test:q5-csv-reportsRow3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "report" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/substitutedRun> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "status" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/reportRefused> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "code" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/refusalEvidence> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "witness" ; gmeow:cellValueLiteral "substituted" ] .
+
+test:q5-law-claims a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/csv-json.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q5-law-claims.rq" ;
+    gmeow:cqRationale "The recovery laws are claimed and not discharged."@x-gmeow-english ;
+    gmeow:cqResultShape test:q5-law-claimsShape ;
+    gmeow:cqExpectRow test:q5-law-claimsRow0 , test:q5-law-claimsRow1 .
+test:q5-law-claimsShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "law" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "verdict" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q5-law-claimsRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "law" ; gmeow:cellValueIri <https://blackcatinformatics.ca/logic/SectionLaw> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "verdict" ; gmeow:cellValueIri <https://blackcatinformatics.ca/logic/ObligationUnknown> ] .
+test:q5-law-claimsRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "law" ; gmeow:cellValueIri <https://blackcatinformatics.ca/logic/PutGet> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "verdict" ; gmeow:cellValueIri <https://blackcatinformatics.ca/logic/ObligationUnknown> ] .
+
+test:q5-no-edit-authority a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/csv-json.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q5-no-edit-authority.rq" ;
+    gmeow:cqRationale "Recovering a source gives no authority to edit through the mapping."@x-gmeow-english ;
+    gmeow:cqExpectAsk false .
+
+test:q6-measured-and-estimated a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q6-measured-and-estimated.rq" ;
+    gmeow:cqRationale "A measurement and a model estimate of one footprint stay apart."@x-gmeow-english ;
+    gmeow:cqResultShape test:q6-measured-and-estimatedShape ;
+    gmeow:cqExpectRow test:q6-measured-and-estimatedRow0 , test:q6-measured-and-estimatedRow1 .
+test:q6-measured-and-estimatedShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "observation" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "type" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "method" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "value" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "uncertainty" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:q6-measured-and-estimatedRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "observation" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/measured289125> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "type" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/observationTypeMeasurement> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "method" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/methodRemoteSensing> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "value" ; gmeow:cellValueLiteral "289.125"^^xsd:decimal ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "uncertainty" ; gmeow:cellValueLiteral "0.150"^^xsd:decimal ] .
+test:q6-measured-and-estimatedRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "observation" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/estimate289300> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "type" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/observationTypeSimulation> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "method" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/methodComputationalModel> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "value" ; gmeow:cellValueLiteral "289.300"^^xsd:decimal ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "uncertainty" ; gmeow:cellValueLiteral "0.800"^^xsd:decimal ] .
+
+test:q6-assessments a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q6-assessments.rq" ;
+    gmeow:cqRationale "The flat form leaves conclusions unsupported, which differs from contradicted."@x-gmeow-english ;
+    gmeow:cqResultShape test:q6-assessmentsShape ;
+    gmeow:cqExpectRow test:q6-assessmentsRow0 , test:q6-assessmentsRow1 , test:q6-assessmentsRow2 , test:q6-assessmentsRow3 , test:q6-assessmentsRow4 , test:q6-assessmentsRow5 , test:q6-assessmentsRow6 .
+test:q6-assessmentsShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "conclusion" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "over" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "information" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q6-assessmentsRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "conclusion" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/c1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "over" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/climateR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "information" ; gmeow:cellValueIri <https://blackcatinformatics.ca/logic/InfoSupported> ] .
+test:q6-assessmentsRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "conclusion" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/c1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "over" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/flatR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "information" ; gmeow:cellValueIri <https://blackcatinformatics.ca/logic/InfoNeither> ] .
+test:q6-assessmentsRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "conclusion" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/c2> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "over" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/climateR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "information" ; gmeow:cellValueIri <https://blackcatinformatics.ca/logic/InfoOpposed> ] .
+test:q6-assessmentsRow3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "conclusion" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/c2> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "over" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/flatR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "information" ; gmeow:cellValueIri <https://blackcatinformatics.ca/logic/InfoNeither> ] .
+test:q6-assessmentsRow4 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "conclusion" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/c3> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "over" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/flatR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "information" ; gmeow:cellValueIri <https://blackcatinformatics.ca/logic/InfoSupported> ] .
+test:q6-assessmentsRow5 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "conclusion" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/c4> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "over" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/climateR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "information" ; gmeow:cellValueIri <https://blackcatinformatics.ca/logic/InfoSupported> ] .
+test:q6-assessmentsRow6 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "conclusion" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/c4> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "over" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/flatR1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "information" ; gmeow:cellValueIri <https://blackcatinformatics.ca/logic/InfoNeither> ] .
+
+test:q6-premises a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q6-premises.rq" ;
+    gmeow:cqRationale "The derived conclusion names its calibration, model revision and reasoning contract."@x-gmeow-english ;
+    gmeow:cqResultShape test:q6-premisesShape ;
+    gmeow:cqExpectRow test:q6-premisesRow0 , test:q6-premisesRow1 , test:q6-premisesRow2 .
+test:q6-premisesShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "premise" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q6-premisesRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "premise" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/calibration> ] .
+test:q6-premisesRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "premise" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/model145F> ] .
+test:q6-premisesRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "premise" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/reasoningContract> ] .
+
+test:q6-null-empty-and-null-element a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q6-null-empty-and-null-element.rq" ;
+    gmeow:cqRationale "A missing list, an empty list and a list holding one null stay three values."@x-gmeow-english ;
+    gmeow:cqResultShape test:q6-null-empty-and-null-elementShape ;
+    gmeow:cqExpectRow test:q6-null-empty-and-null-elementRow0 , test:q6-null-empty-and-null-elementRow1 , test:q6-null-empty-and-null-elementRow2 .
+test:q6-null-empty-and-null-elementShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "slot" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "state" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "elements" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:q6-null-empty-and-null-elementRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "slot" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/samplesNull> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "state" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/presenceNull> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "elements" ; gmeow:cellValueLiteral "0"^^xsd:integer ] .
+test:q6-null-empty-and-null-elementRow1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "slot" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/samplesEmpty> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "state" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/presencePresent> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "elements" ; gmeow:cellValueLiteral "0"^^xsd:integer ] .
+test:q6-null-empty-and-null-elementRow2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "slot" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/samplesWithNull> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "state" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/presencePresent> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "elements" ; gmeow:cellValueLiteral "1"^^xsd:integer ] .
+
+test:q6-the-element-is-null a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/climate.ttl" ;
+    gmeow:cqQueryFile "slices/core/interchange/queries/competency/q6-the-element-is-null.rq" ;
+    gmeow:cqRationale "The single retained element is the null value."@x-gmeow-english ;
+    gmeow:cqResultShape test:q6-the-element-is-nullShape ;
+    gmeow:cqExpectRow test:q6-the-element-is-nullRow0 .
+test:q6-the-element-is-nullShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "element" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ;
+    logic:declaresColumn [ logic:columnVariable "state" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:q6-the-element-is-nullRow0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "element" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/examples/interchange/nullElement> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "state" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/presenceNull> ] .

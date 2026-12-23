@@ -147,6 +147,7 @@ define_diag_kind! {
     code = "logic.reason.native-refusal";
     grade = logic_grade!();
     message = "{}: {:?}; analysis bounds: {:?}", reason, gaps, bounds;
+    failure_class = "https://blackcatinformatics.ca/logic/NativeEngineRefusal";
 }
 
 define_diag_kind! {

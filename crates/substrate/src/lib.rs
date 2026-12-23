@@ -25,6 +25,7 @@ mod error {
         code = "substrate.io";
         grade = Grade::new(Severity::Error, FindingCategory::ModelingDisciplineViolation, Standpoint::Binding);
         message = "{}", detail;
+        failure_class = "https://blackcatinformatics.ca/gmeow/SubstrateLockUnreadable";
     }
 
     define_diag_kind! {
@@ -34,6 +35,7 @@ mod error {
         code = "substrate.parse";
         grade = Grade::new(Severity::Error, FindingCategory::ModelingDisciplineViolation, Standpoint::Binding);
         message = "{}", detail;
+        failure_class = "https://blackcatinformatics.ca/gmeow/SubstrateLockRefusal";
     }
 }
 

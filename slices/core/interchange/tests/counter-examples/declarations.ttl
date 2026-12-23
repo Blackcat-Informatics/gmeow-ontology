@@ -1,0 +1,92 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# One record per field, profile, binding and case rule, plus records missing a required path.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix math:  <https://blackcatinformatics.ca/math/> .
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:    <https://example.org/interchange/conformance/> .
+
+math:integerRangeDomain a math:ValueDomain .
+math:scalarTextDomain a math:ValueDomain .
+math:nullableConstructor a math:DomainConstructor .
+lang:csvRectangular a lang:SerializationForm .
+
+ex:invertedBounds a gmeow:FieldDeclaration ;
+    gmeow:fieldName "a" ;
+    gmeow:fieldDomain math:integerRangeDomain ;
+    gmeow:presenceRule gmeow:presenceRequired ;
+    gmeow:lowerBound 5 ;
+    gmeow:upperBound 4 .
+ex:innerNullable a gmeow:FieldDeclaration ;
+    gmeow:fieldName "payload" ;
+    gmeow:fieldDomain math:nullableConstructor ;
+    gmeow:presenceRule gmeow:presenceRequired .
+ex:nestedNullable a gmeow:FieldDeclaration ;
+    gmeow:fieldName "a" ;
+    gmeow:fieldDomain math:nullableConstructor ;
+    gmeow:presenceRule gmeow:presenceRequired ;
+    gmeow:elementDeclaration ex:innerNullable .
+ex:firstName a gmeow:FieldDeclaration ;
+    gmeow:fieldName "name" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+ex:secondName a gmeow:FieldDeclaration ;
+    gmeow:fieldName "name" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+ex:optionalColumn a gmeow:FieldDeclaration ;
+    gmeow:fieldName "b" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceOptional .
+ex:unframedQuantity a gmeow:FieldDeclaration ;
+    gmeow:fieldName "a" ;
+    gmeow:fieldDomain math:integerRangeDomain ;
+    gmeow:presenceRule gmeow:presenceRequired ;
+    gmeow:declaredUnit <http://qudt.org/vocab/unit/K> .
+ex:leftRange a gmeow:FieldDeclaration ;
+    gmeow:fieldName "reading" ;
+    gmeow:fieldDomain math:integerRangeDomain ;
+    gmeow:presenceRule gmeow:presenceRequired ;
+    gmeow:lowerBound 0 ;
+    gmeow:upperBound 10 .
+ex:rightRange a gmeow:FieldDeclaration ;
+    gmeow:fieldName "reading" ;
+    gmeow:fieldDomain math:integerRangeDomain ;
+    gmeow:presenceRule gmeow:presenceRequired ;
+    gmeow:lowerBound 20 ;
+    gmeow:upperBound 30 .
+ex:repeatedNames a gmeow:ProfileRevision ;
+    gmeow:declaresField ex:firstName , ex:secondName .
+ex:optionalCsv a gmeow:ProfileRevision ;
+    gmeow:profileFormat lang:csvRectangular ;
+    gmeow:declaresField ex:optionalColumn .
+ex:left a gmeow:ProfileRevision ;
+    gmeow:declaresField ex:leftRange .
+ex:right a gmeow:ProfileRevision ;
+    gmeow:declaresField ex:rightRange .
+ex:disjointComposition a gmeow:ProfileRevision ;
+    gmeow:composesProfile ex:left , ex:right .
+
+ex:wrongPin a gmeow:TypeBinding ;
+    gmeow:schemaDigest "0000000000000000000000000000000000000000000000000000000000000001"^^gmeow:sha256Digest ;
+    gmeow:expectedSchemaPin "0000000000000000000000000000000000000000000000000000000000000002"^^gmeow:sha256Digest .
+ex:firstBinding a gmeow:TypeBinding ;
+    gmeow:sourceDigest "0000000000000000000000000000000000000000000000000000000000000003"^^gmeow:sha256Digest .
+ex:secondBinding a gmeow:TypeBinding ;
+    gmeow:sourceDigest "0000000000000000000000000000000000000000000000000000000000000003"^^gmeow:sha256Digest .
+
+ex:aboveBound a gmeow:ConformanceCase ;
+    gmeow:exercisesField ex:leftRange ;
+    gmeow:caseValue 11 ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted .
+ex:belowBound a gmeow:ConformanceCase ;
+    gmeow:exercisesField ex:leftRange ;
+    gmeow:caseValue -1 ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted .
+
+ex:domainlessField a gmeow:FieldDeclaration ;
+    gmeow:fieldName "c" ;
+    gmeow:presenceRule gmeow:presenceRequired .

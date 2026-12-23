@@ -1,0 +1,1470 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+msgid ""
+msgstr ""
+"Project-Id-Version: gmeow\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProfileRevision|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "profile revision"
+msgstr "规范集修订版"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProfileRevision|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An immutable revision of an interchange profile that declares a format, scope, context, dependencies and fields. A changed meaning takes a new revision; the description grants no authority to run or retrieve anything."
+msgstr "互换规范集的不可变修订版，声明格式、范围、上下文、依赖和字段。含义变更须用新修订版；该描述不授予任何执行或获取权限。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FieldDeclaration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "field declaration"
+msgstr "字段声明"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FieldDeclaration|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The stated meaning of one field: name, schema path, value domain, presence rule, unit, frame, method and uncertainty, independent of any carrier column."
+msgstr "一个字段的声明含义：名称、模式路径、值域、出现规则、单位、参照系、方法和不确定度，独立于任何载体列。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TypeBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "type binding"
+msgstr "类型绑定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TypeBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The binding of a type declaration to exact schema text and source digests, with an independent expected pin when one was negotiated."
+msgstr "将类型声明绑定到精确的模式文本和来源摘要，协商过时带有独立的预期固定值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "storage binding"
+msgstr "存储绑定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The assignment of a declared field to a physical carrier column, kept apart from the meaning of the field."
+msgstr "将声明字段指派给物理载体列，与字段含义分开保存。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DirectionalMapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "directional mapping"
+msgstr "有向映射"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DirectionalMapping|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An operational mapping from one profile revision to another under a named comparison and recovery method; its direction is that of the conversion, not of any grounding."
+msgstr "在指定比较方式和恢复方法下，从一个规范集修订版到另一个的操作性映射；其方向是转换方向，而非奠基方向。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AdapterCapability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "adapter capability"
+msgstr "适配器能力声明"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AdapterCapability|http://www.w3.org/2004/02/skos/core#definition"
+msgid "What an adapter states it supports for a mapping. The statement is a description and confers no execution or retrieval authority."
+msgstr "适配器声明其对某映射支持的内容。该声明仅为描述，不授予执行或获取权限。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreservationClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "preservation claim"
+msgstr "保持性主张"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreservationClaim|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A claim that a mapping preserves a named feature of a selected object, with its extent, preconditions, evidence, counterexample or missing evidence."
+msgstr "关于映射保持所选对象某一指定特征的主张，附带范围、前提条件、证据、反例或缺失证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FidelityLossEntry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fidelity loss entry"
+msgstr "保真度损失条目"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FidelityLossEntry|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One ledger entry, at contract, projected or realized stage, naming a distinction that a mapping loses or excludes. It reports a loss and grants no permission to lose."
+msgstr "处于合约、预测或实现阶段的一条台账条目，指出映射丢失或排除的区分。它只报告损失，不授予丢失许可。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RecoveryObligation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recovery obligation"
+msgstr "恢复义务"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RecoveryObligation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "What a receiver needs to recover the source: the law to satisfy, the witness to hold and the context that must be authorized."
+msgstr "接收方恢复来源所需的条件：须满足的定律、须持有的见证物和须授权的上下文。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RecoveryWitness|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recovery witness"
+msgstr "恢复见证物"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RecoveryWitness|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A delivered complement artifact with a named format and digest, holding the information the primary output omits."
+msgstr "随附交付的补充工件，具有指定格式和摘要，保存主输出省略的信息。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExchangeReport|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exchange report"
+msgstr "互换报告"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExchangeReport|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A record of one exchange operation or refusal: status, refusal code, delivered products, witnesses and ledger entries."
+msgstr "一次互换操作或拒绝的记录：状态、拒绝代码、交付产物、见证物和台账条目。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConformanceCase|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conformance case"
+msgstr "一致性用例"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConformanceCase|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One accepted or refused instance check against a declaration, with the extent its evidence covers. A passing case proves nothing about the unchecked domain."
+msgstr "针对声明的一次接受或拒绝的实例检查，附其证据覆盖范围。通过的用例不证明任何未检查部分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ValueSlot|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "value slot"
+msgstr "值槽位"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ValueSlot|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The presence state of one field value or list element, keeping absence, null and an empty value distinct."
+msgstr "一个字段值或列表元素的出现状态，区分缺席、空值和空内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConclusionAssessment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conclusion assessment"
+msgstr "结论评估"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConclusionAssessment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The information state of one conclusion over a stated premise set, distinguishing support, opposition and neither."
+msgstr "某结论在所述前提集合上的信息状态，区分支持、反对和两者皆无。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DistinctionKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "distinction kind"
+msgstr "区分类别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DistinctionKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A kind of information that a mapping may keep or lose."
+msgstr "映射可能保留或丢失的信息类别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LedgerStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ledger stage"
+msgstr "台账阶段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LedgerStage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether a loss entry states what a contract permits, what inspection predicts or what happened."
+msgstr "表明损失条目陈述的是合约允许、检查预测还是实际发生。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LossEntryKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss entry kind"
+msgstr "损失条目类别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LossEntryKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether an entry records a loss within the selection or an exclusion outside it."
+msgstr "表明条目记录的是选定范围内的损失还是范围外的排除。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CountKnowledge|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "count knowledge"
+msgstr "计数知晓状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CountKnowledge|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether the number of affected occurrences is known, so that unknown is never read as zero."
+msgstr "表明受影响出现次数是否已知，使未知绝不被读作零。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RecoveryMethod|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recovery method"
+msgstr "恢复方法"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RecoveryMethod|http://www.w3.org/2004/02/skos/core#definition"
+msgid "How a source is returned from a delivered output."
+msgstr "从交付输出返回来源的方式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ClaimExtent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "claim extent"
+msgstr "主张范围"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ClaimExtent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The set of source values over which a claim or its evidence holds."
+msgstr "主张或其证据成立的来源值集合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PresenceState|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presence state"
+msgstr "出现状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PresenceState|http://www.w3.org/2004/02/skos/core#definition"
+msgid "What an artifact exhibits at a declared position."
+msgstr "工件在声明位置呈现的状态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PresenceRule|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presence rule"
+msgstr "出现规则"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PresenceRule|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether a declared field must occur."
+msgstr "声明字段是否必须出现。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Disposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "case disposition"
+msgstr "用例处置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Disposition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether a case input is accepted or refused."
+msgstr "用例输入被接受还是拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReportStatus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "report status"
+msgstr "报告状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReportStatus|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outcome status of an exchange operation."
+msgstr "互换操作的结果状态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RefusalCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "refusal code"
+msgstr "拒绝代码"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RefusalCode|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The reason class of a refusal."
+msgstr "拒绝原因类别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComparisonKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "comparison kind"
+msgstr "比较类别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComparisonKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The equality under which a mapping compares its source and result."
+msgstr "映射比较来源与结果时采用的相等关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConversionDirection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conversion direction"
+msgstr "转换方向"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConversionDirection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether an operation goes from source to target or returns toward the source."
+msgstr "操作是从源到目标还是返回源方向。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionPhysical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "physical distinction"
+msgstr "物理区分"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionPhysical|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Octet layout, encoding and storage organization."
+msgstr "八位组布局、编码与存储组织。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionLexical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lexical distinction"
+msgstr "词法区分"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionLexical|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Spelling, quoting, escapes and line endings."
+msgstr "写法、引号、转义和行结束符。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionStructural|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "structural distinction"
+msgstr "结构区分"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionStructural|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Nesting, order, multiplicity and membership."
+msgstr "嵌套、顺序、多重性与成员关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionDatatype|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "datatype distinction"
+msgstr "数据类型区分"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionDatatype|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The declared value domain and its parameters."
+msgstr "声明的值域及其参数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionSemantic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "semantic distinction"
+msgstr "语义区分"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionSemantic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "What a field or value means."
+msgstr "字段或值的含义。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionDimensional|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dimensional distinction"
+msgstr "量纲区分"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionDimensional|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Unit and physical dimension."
+msgstr "单位与物理量纲。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionContextual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contextual distinction"
+msgstr "语境区分"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionContextual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Frame, scope and interpretation context."
+msgstr "参照系、范围与解释上下文。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionObservational|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "observational distinction"
+msgstr "观测区分"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionObservational|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Instrument, calibration and observation method."
+msgstr "仪器、校准与观测方法。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionEpistemic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "epistemic distinction"
+msgstr "认识论区分"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionEpistemic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether a value is measured, estimated or derived."
+msgstr "值是实测、估计还是推导所得。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionProvenance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "provenance distinction"
+msgstr "来源区分"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionProvenance|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Source, derivation and responsible method."
+msgstr "来源、推导与负责方法。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionInferential|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inferential distinction"
+msgstr "推理区分"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionInferential|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Premises and reasoning assumptions behind a conclusion."
+msgstr "结论背后的前提与推理假设。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionLogical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logical distinction"
+msgstr "逻辑区分"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionLogical|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Constraints and logical form that restrict meaning."
+msgstr "限定含义的约束与逻辑形式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageContract|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contract stage"
+msgstr "合约阶段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageContract|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Loss that the mapping contract permits."
+msgstr "映射合约允许的损失。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageProjected|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "projected stage"
+msgstr "预测阶段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageProjected|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Loss that inspection of this input predicts."
+msgstr "对本输入的检查所预测的损失。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageRealized|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "realized stage"
+msgstr "实现阶段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageRealized|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Loss that was found in what actually survived."
+msgstr "在实际保留结果中发现的损失。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryLoss|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss"
+msgstr "损失"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryLoss|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A selected distinction that did not survive."
+msgstr "选定范围内未保留的区分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryExclusion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exclusion"
+msgstr "排除"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryExclusion|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Material left outside the selection before mapping."
+msgstr "映射前就排除在选定范围外的内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/countKnown|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "known count"
+msgstr "计数已知"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/countKnown|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The number of affected occurrences is stated."
+msgstr "已给出受影响出现次数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/countUnknown|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unknown count"
+msgstr "计数未知"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/countUnknown|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The number of affected occurrences has not been determined."
+msgstr "受影响出现次数尚未确定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryIntrinsic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "intrinsic recovery"
+msgstr "内在恢复"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryIntrinsic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The primary output alone, under its context, returns the source."
+msgstr "仅凭主输出及其上下文即可返回来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryResidual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "residual recovery"
+msgstr "残差恢复"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryResidual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The primary output combined with identified missing information returns the source."
+msgstr "主输出与识别出的缺失信息结合可返回来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryArchival|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "archival recovery"
+msgstr "存档恢复"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryArchival|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A retained complete representation returns the source."
+msgstr "由保留的完整表示返回来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryIrreversible|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "irreversible mapping"
+msgstr "不可逆映射"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryIrreversible|http://www.w3.org/2004/02/skos/core#definition"
+msgid "No return of the source is claimed."
+msgstr "不主张返回来源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extentEveryAdmittedValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "every admitted value"
+msgstr "全部允许值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extentEveryAdmittedValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The claim or evidence covers the whole admitted source domain."
+msgstr "主张或证据覆盖整个允许来源域。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extentCheckedInstance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "checked instance"
+msgstr "已检实例"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extentCheckedInstance|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The claim or evidence covers only the instances that were checked."
+msgstr "主张或证据仅覆盖已检查的实例。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceAbsent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "absent"
+msgstr "缺席"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceAbsent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Nothing occurs at the position."
+msgstr "该位置什么也没有。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceNull|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "null"
+msgstr "空值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceNull|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An explicit null occurs at the position."
+msgstr "该位置出现显式空值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presencePresent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "present"
+msgstr "有值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presencePresent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A value, possibly empty, occurs at the position."
+msgstr "该位置出现一个值（可为空内容）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceRequired|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "required"
+msgstr "必填"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceRequired|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The field occurs exactly once."
+msgstr "字段恰好出现一次。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceOptional|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "optional"
+msgstr "可选"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceOptional|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The field occurs at most once."
+msgstr "字段至多出现一次。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionAccepted|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "accepted"
+msgstr "接受"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionAccepted|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The input belongs to the declared domain."
+msgstr "输入属于声明域。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionRefused|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "refused"
+msgstr "拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionRefused|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The input or declaration is rejected with a reason."
+msgstr "输入或声明带原因被拒。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportCommitted|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "committed"
+msgstr "已提交"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportCommitted|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The products were committed for use."
+msgstr "产物已提交可用。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportRefused|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "refused status"
+msgstr "拒绝状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportRefused|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operation was refused and yields no usable output."
+msgstr "操作被拒且不产生可用输出。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalSchema|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "schema refusal"
+msgstr "模式拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalSchema|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The type contract is malformed or unsupported."
+msgstr "类型合约格式错误或不受支持。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binding refusal"
+msgstr "绑定拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A binding is missing, conflicting, stale or wrongly pinned."
+msgstr "绑定缺失、冲突、过期或固定值错误。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "type refusal"
+msgstr "类型拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A value violates its domain, lexical form or tree shape."
+msgstr "值违反其域、词法形式或树结构。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalLimit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "limit refusal"
+msgstr "限额拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalLimit|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A declared resource limit is exceeded."
+msgstr "超出声明的资源限额。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalLoss|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss refusal"
+msgstr "损失拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalLoss|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The representation cannot keep the promise without loss."
+msgstr "该表示无法无损兑现承诺。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evidence refusal"
+msgstr "证据拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A required witness or piece of evidence is missing or does not match."
+msgstr "所需见证物或证据缺失或不匹配。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalConflict|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conflict refusal"
+msgstr "冲突拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalConflict|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The combined declarations admit no value or contradict each other."
+msgstr "组合声明不允许任何值或相互矛盾。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalUnjustified|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unjustified claim refusal"
+msgstr "无依据主张拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalUnjustified|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A claim exceeds what its evidence covers."
+msgstr "主张超出其证据覆盖范围。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/comparisonView|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "view equality"
+msgstr "视图相等"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/comparisonView|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Equality of the named projection."
+msgstr "指定投影的相等。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/comparisonTyped|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "typed equality"
+msgstr "类型相等"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/comparisonTyped|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Equal declaration and equal typed tree."
+msgstr "声明与类型树均相等。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/comparisonSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "source equality"
+msgstr "来源相等"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/comparisonSource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Equal original octets."
+msgstr "原始八位组相等。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conversionForward|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "forward conversion"
+msgstr "正向转换"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conversionForward|http://www.w3.org/2004/02/skos/core#definition"
+msgid "From the source representation to the target."
+msgstr "从源表示到目标表示。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conversionReturn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "return conversion"
+msgstr "返回转换"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conversionReturn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "From the target back toward the source."
+msgstr "从目标返回源。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileFormat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "profile format"
+msgstr "规范集格式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileFormat|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the serialization form a revision describes."
+msgstr "指明修订版所描述的序列化形式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileScope|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "profile scope"
+msgstr "规范集范围"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileScope|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States what object the revision covers."
+msgstr "说明修订版覆盖的对象。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileContext|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "profile context"
+msgstr "规范集上下文"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileContext|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names an interpretation context the revision needs."
+msgstr "指明修订版所需的解释上下文。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/importsProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "imports profile"
+msgstr "导入规范集"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/importsProfile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a revision to one whose declarations it takes unchanged."
+msgstr "关联到原样采用其声明的修订版。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dependsOnProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "depends on revision"
+msgstr "依赖修订版"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dependsOnProfile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a revision or mapping to an exact revision it cannot be read without."
+msgstr "关联到缺之无法解读的精确修订版。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/specializesProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "specializes profile"
+msgstr "特化规范集"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/specializesProfile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a revision to a base whose admitted values it narrows."
+msgstr "关联到被其收窄允许值的基础修订版。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extendsProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extends profile"
+msgstr "扩展规范集"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extendsProfile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a revision to a base it adds declarations to."
+msgstr "关联到被其增添声明的基础修订版。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/composesProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composes profile"
+msgstr "组合规范集"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/composesProfile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a combined revision to each revision it combines."
+msgstr "将组合修订版关联到所组合的各修订版。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/derivedFromProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "derived from profile"
+msgstr "派生自规范集"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/derivedFromProfile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a revision to the one it was derived from without inheriting its guarantees."
+msgstr "关联到派生来源修订版，不继承其保证。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaresField|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declares field"
+msgstr "声明字段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaresField|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a revision to one of its field declarations."
+msgstr "将修订版关联到其字段声明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fieldName|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "field name"
+msgstr "字段名"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fieldName|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The declared name of a field, compared by scalar equality."
+msgstr "字段的声明名称，按标量相等比较。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/schemaPath|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "schema path"
+msgstr "模式路径"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/schemaPath|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The path of a declaration inside its schema text."
+msgstr "声明在模式文本中的路径。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fieldDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "field domain"
+msgstr "字段值域"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fieldDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the value domain or constructor that governs a field."
+msgstr "指明支配字段的值域或构造子。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elementDeclaration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "element declaration"
+msgstr "元素声明"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elementDeclaration|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a composite declaration to a component or payload declaration."
+msgstr "将复合声明关联到分量或载荷声明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lowerBound|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lower bound"
+msgstr "下界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lowerBound|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The least admitted integer or scaled coefficient."
+msgstr "允许的最小整数或缩放系数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/upperBound|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "upper bound"
+msgstr "上界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/upperBound|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The greatest admitted integer or scaled coefficient."
+msgstr "允许的最大整数或缩放系数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleFactor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scale factor"
+msgstr "缩放因子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleFactor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The decimal scale of a scaled field."
+msgstr "缩放字段的十进制标度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateLabel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state label"
+msgstr "状态标签"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateLabel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One admitted label of a state field."
+msgstr "状态字段的一个允许标签。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceRule|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presence rule of field"
+msgstr "字段出现规则"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceRule|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether a field must occur."
+msgstr "说明字段是否必须出现。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declared frame"
+msgstr "声明参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredFrame|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the reference frame a field value is read in."
+msgstr "指明读取字段值所用的参照系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredMethod|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declared method"
+msgstr "声明方法"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredMethod|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the observation method a field reports."
+msgstr "指明字段所报告的观测方法。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredUnit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declared unit"
+msgstr "声明单位"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredUnit|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the unit of a field value by reference; no conversion is implied."
+msgstr "按引用指明字段值单位，不含隐式换算。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredUncertainty|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declared uncertainty"
+msgstr "声明不确定度"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredUncertainty|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The uncertainty a field declares for its values, in the field unit."
+msgstr "字段为其值声明的不确定度，采用字段单位。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsField|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binds field"
+msgstr "绑定字段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsField|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the field a storage binding places."
+msgstr "指明存储绑定所放置的字段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsColumn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binds column"
+msgstr "绑定列"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsColumn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the physical column of a storage binding."
+msgstr "指明存储绑定的物理列。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/schemaText|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "schema text"
+msgstr "模式文本"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/schemaText|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exact schema text, never reserialized."
+msgstr "精确模式文本，绝不重新序列化。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/schemaDigest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "schema digest"
+msgstr "模式摘要"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/schemaDigest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The digest of the schema text octets."
+msgstr "模式文本八位组的摘要。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceDigest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "source digest"
+msgstr "来源摘要"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceDigest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The digest of the source octets a binding applies to."
+msgstr "绑定所适用来源八位组的摘要。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedSchemaPin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "expected schema pin"
+msgstr "预期模式固定值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedSchemaPin|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A digest negotiated independently of the binding, which the schema digest must equal."
+msgstr "独立于绑定协商的摘要，模式摘要须与之相等。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mappingSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mapping source"
+msgstr "映射来源"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mappingSource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The revision a mapping reads."
+msgstr "映射读取的修订版。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mappingTarget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mapping target"
+msgstr "映射目标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mappingTarget|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The revision a mapping writes."
+msgstr "映射写出的修订版。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mappingCorrespondence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mapping correspondence"
+msgstr "对应的逻辑对应关系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mappingCorrespondence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the law-bearing logic correspondence a mapping applies."
+msgstr "指明映射所应用的带定律逻辑对应关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mappingComposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mapping composition"
+msgstr "映射组合"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mappingComposition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the declared composition a composite mapping executes."
+msgstr "指明复合映射执行的声明组合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conversionDirection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "direction of conversion"
+msgstr "转换方向值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conversionDirection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Records the operational direction of a conversion."
+msgstr "记录转换的操作方向。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/comparisonKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "comparison used"
+msgstr "所用比较"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/comparisonKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the equality under which a mapping is checked."
+msgstr "指明检验映射所用的相等关系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryMethod|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recovery method used"
+msgstr "所用恢复方法"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryMethod|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names how a mapping, report or ledger entry returns the source."
+msgstr "指明映射、报告或条目返回来源的方式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimMapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "claim about mapping"
+msgstr "主张所涉映射"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimMapping|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the mapping a claim is about."
+msgstr "指明主张所针对的映射。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimObject|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "claim object"
+msgstr "主张对象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimObject|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the selected object whose feature the claim concerns."
+msgstr "指明主张涉及其特征的所选对象。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimFeature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "claimed feature"
+msgstr "所称特征"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimFeature|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the distinction that a claim holds to be preserved."
+msgstr "指明主张称其得以保持的区分。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimExtent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extent of the claim"
+msgstr "主张覆盖范围"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimExtent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States over which values the claim holds."
+msgstr "说明主张对哪些值成立。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimPreservation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "claimed preservation"
+msgstr "所称保持类别"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimPreservation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The preservation judgment the claim asserts."
+msgstr "主张所断言的保持判断。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimPrecondition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "claim precondition"
+msgstr "主张前提条件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimPrecondition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A condition that must hold for the claim."
+msgstr "主张成立须满足的条件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "claim evidence"
+msgstr "主张证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a claim to evidence offered for it."
+msgstr "将主张关联到为其提供的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimCounterexample|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "claim counterexample"
+msgstr "主张反例"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimCounterexample|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names a source value the mapping does not preserve."
+msgstr "指明映射未能保持的来源值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimMissingEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "missing evidence"
+msgstr "缺失证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimMissingEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States what would be needed to decide the claim."
+msgstr "说明判定主张还需什么。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ledgerStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage of the entry"
+msgstr "条目阶段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ledgerStage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Places a loss entry at the contract, projected or realized stage."
+msgstr "将条目置于合约、预测或实现阶段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryMapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "entry mapping"
+msgstr "条目所属映射"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryMapping|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the mapping whose ledger holds the entry."
+msgstr "指明台账持有该条目的映射。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedObject|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "selected object"
+msgstr "所选对象"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedObject|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the object selected for the comparison."
+msgstr "指明为比较选定的对象。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/affectedFeature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "affected feature"
+msgstr "受影响特征"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/affectedFeature|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the kind of distinction an entry concerns."
+msgstr "指明条目涉及的区分类别。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossLocation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss location"
+msgstr "损失位置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossLocation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Where in the object the loss occurs, when known."
+msgstr "损失在对象中的位置（若已知）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossCount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss count"
+msgstr "损失计数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossCount|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The number of affected occurrences, stated only when known."
+msgstr "受影响出现次数，仅在已知时给出。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/countKnowledge|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "knowledge of the count"
+msgstr "计数是否知晓"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/countKnowledge|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether the loss count is known."
+msgstr "说明损失计数是否已知。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/originatingStep|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "originating step"
+msgstr "起源步骤"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/originatingStep|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the mapping step at which a loss first occurred."
+msgstr "指明损失最初发生的映射步骤。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossCondition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss condition"
+msgstr "损失条件"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossCondition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The condition under which the loss occurs."
+msgstr "损失发生的条件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss evidence"
+msgstr "损失证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an entry to the evidence that establishes it."
+msgstr "将条目关联到确立它的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryObligation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recovery obligation of the entry"
+msgstr "条目的恢复义务"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryObligation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names what would recover the lost distinction."
+msgstr "指明可恢复所失区分的条件。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "kind of entry"
+msgstr "条目种类"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Separates losses from exclusions."
+msgstr "区分损失与排除。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/obligationLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "obligation law"
+msgstr "义务定律"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/obligationLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the lens law the recovery must satisfy."
+msgstr "指明恢复须满足的透镜定律。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresWitness|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "required witness format"
+msgstr "所需见证格式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresWitness|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The witness format the recovery needs."
+msgstr "恢复所需的见证物格式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizedContext|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "authorized context"
+msgstr "授权上下文"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizedContext|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names a context the receiver must be authorized to use."
+msgstr "指明接收方须获授权使用的上下文。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/witnessFormat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "witness format"
+msgstr "见证物格式"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/witnessFormat|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named format of a witness."
+msgstr "见证物的指定格式。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/witnessDigest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "witness digest"
+msgstr "见证物摘要"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/witnessDigest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The digest of the delivered witness octets."
+msgstr "交付见证物八位组的摘要。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/committedWitnessDigest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "committed witness digest"
+msgstr "承诺见证摘要"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/committedWitnessDigest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The witness digest the operation committed to."
+msgstr "操作所承诺的见证物摘要。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportStatus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "status of the report"
+msgstr "报告的状态值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportStatus|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether the operation committed or was refused."
+msgstr "说明操作已提交还是被拒。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "refusal reason"
+msgstr "拒绝原因"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalCode|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names why a report or case refuses."
+msgstr "指明报告或用例拒绝的原因。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportMapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "report mapping"
+msgstr "报告所涉映射"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportMapping|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the mapping an operation applied."
+msgstr "指明操作应用的映射。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportSubject|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "report subject"
+msgstr "报告主体"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportSubject|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the declaration or claim a refusal is about."
+msgstr "指明拒绝所针对的声明或主张。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportEntry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "report ledger entry"
+msgstr "报告台账条目"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportEntry|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a report to a ledger entry it realizes or predicts."
+msgstr "将报告关联到其实现或预测的条目。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deliveredWitness|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "delivered witness"
+msgstr "交付见证物"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deliveredWitness|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a report to a witness actually delivered."
+msgstr "将报告关联到实际交付的见证物。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deliveredProduct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "delivered product"
+msgstr "交付产物"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deliveredProduct|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a report to a primary output it delivered."
+msgstr "将报告关联到其交付的主输出。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizedLoss|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "authorized loss"
+msgstr "授权损失"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizedLoss|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A feature whose loss the requester explicitly authorized."
+msgstr "请求方明确授权丢失的特征。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exercisesDomainMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exercises domain map"
+msgstr "检验域映射"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exercisesDomainMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the directed domain map a case checks."
+msgstr "指明用例所检查的有向域映射。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exercisesField|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exercises field"
+msgstr "检验字段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exercisesField|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the field declaration a case checks against."
+msgstr "指明用例对照检查的字段声明。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/caseInput|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "case input"
+msgstr "用例输入"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/caseInput|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exact input text of a case."
+msgstr "用例的精确输入文本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/caseValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "case coefficient"
+msgstr "用例系数"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/caseValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The integer or scaled coefficient a case input denotes."
+msgstr "用例输入所指的整数或缩放系数。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/caseTree|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "case tree value"
+msgstr "用例树值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/caseTree|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The canonical tree value an accepted input yields."
+msgstr "被接受输入产生的规范树值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedDisposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "expected disposition"
+msgstr "预期处置"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedDisposition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether the case input is accepted or refused."
+msgstr "说明用例输入应接受还是拒绝。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceExtent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evidence extent"
+msgstr "证据范围"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceExtent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States how much of the domain a piece of evidence covers."
+msgstr "说明证据覆盖域的多少。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slotOfField|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "slot of field"
+msgstr "槽位所属字段"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slotOfField|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the field whose value a slot describes."
+msgstr "指明槽位描述其值的字段。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceState|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presence state of slot"
+msgstr "槽位出现状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceState|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Records what occurs at a slot."
+msgstr "记录槽位处出现的内容。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasElement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has element"
+msgstr "含元素"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasElement|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a list slot to one of its element slots."
+msgstr "将列表槽位关联到其元素槽位。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elementIndex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "element index"
+msgstr "元素下标"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elementIndex|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The zero-based position of an element slot."
+msgstr "元素槽位的从零起位置。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedConclusion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assessed conclusion"
+msgstr "所评结论"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedConclusion|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the conclusion an assessment judges."
+msgstr "指明评估所判断的结论。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedOver|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assessed over"
+msgstr "评估所基于的数据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedOver|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the premise set or projection an assessment reads."
+msgstr "指明评估读取的前提集合或投影。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedInformation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assessed information state"
+msgstr "评估所得信息状态"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedInformation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The information state the assessment reaches."
+msgstr "评估得出的信息状态。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresPremise|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "requires premise"
+msgstr "所需前提"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresPremise|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a conclusion to a premise it cannot be retained without."
+msgstr "将结论关联到缺之不能保留的前提。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentCalibration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "instrument calibration"
+msgstr "仪器校准"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentCalibration|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an observation to the calibration record its value depends on."
+msgstr "将观测关联到其数值依赖的校准记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EveryValueClaimNeedsProofConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "every-value claim needs domain-wide evidence"
+msgstr "全值主张需要全域证据"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EveryValueClaimNeedsProofConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A claim over every admitted value carries evidence with the same extent, unless a report refuses it."
+msgstr "覆盖全部允许值的主张须带有同等范围的证据，除非有报告拒绝它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CounterexampledClaimConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "counterexample excludes an every-value claim"
+msgstr "反例排除全值主张"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CounterexampledClaimConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A claim with a counterexample does not cover every admitted value."
+msgstr "带反例的主张不覆盖全部允许值。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnknownCountCarriesNoNumberConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unknown count carries no number"
+msgstr "未知计数不带数值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnknownCountCarriesNoNumberConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An entry whose count is unknown states no number, so unknown is never read as zero."
+msgstr "计数未知的条目不给出数值，使未知绝不被读作零。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnownCountStatesNumberConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "known count states its number"
+msgstr "已知计数须给出数值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnownCountStatesNumberConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An entry whose count is known states it, including zero."
+msgstr "计数已知的条目须给出数值（含零）。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExactCompositeHidesNoEarlierLossConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exact composite claim hides no earlier loss"
+msgstr "精确复合主张不得掩盖早先损失"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExactCompositeHidesNoEarlierLossConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A composite claimed exact has no member step with a realized irreversible loss, however its final step reads."
+msgstr "声称精确的复合映射其任一成员步骤不得有已实现的不可逆损失，无论末步如何。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ResidualCommitNeedsMatchingWitnessConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "residual commit needs the committed witness"
+msgstr "残差提交须有所承诺的见证物"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ResidualCommitNeedsMatchingWitnessConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A committed residual exchange delivers a witness whose digest equals the committed one."
+msgstr "已提交的残差互换须交付摘要与承诺一致的见证物。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IrreversibleLossNeedsAuthorizationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "irreversible loss needs authorization"
+msgstr "不可逆损失须经授权"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IrreversibleLossNeedsAuthorizationConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A committed operation that realizes an irreversible loss names the authorization for that feature."
+msgstr "实现不可逆损失的已提交操作须注明对该特征的授权。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RefusedReportDeliversNothingConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "refused report delivers nothing"
+msgstr "拒绝报告不交付产物"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RefusedReportDeliversNothingConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A refused operation conveys no usable output."
+msgstr "被拒操作不传递任何可用输出。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FieldBoundOrderConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "field bounds are ordered"
+msgstr "字段界限须有序"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FieldBoundOrderConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The lower bound of a field does not exceed its upper bound."
+msgstr "字段下界不超过上界。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NullableIsNotNestedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "nullable payload is not nullable"
+msgstr "可空载荷不可再为可空"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NullableIsNotNestedConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The payload of a nullable declaration is not itself nullable."
+msgstr "可空声明的载荷本身不可为可空。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FieldNamesAreDistinctConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "field names are distinct"
+msgstr "字段名互异"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FieldNamesAreDistinctConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One revision declares each field name once."
+msgstr "一个修订版中每个字段名只声明一次。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CsvFieldsAreRequiredAtomsConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CSV fields are required atoms"
+msgstr "CSV 字段须为必填原子"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CsvFieldsAreRequiredAtomsConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every field of a CSV revision is required and atomic."
+msgstr "CSV 修订版的每个字段均为必填且原子。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnitNeedsFrameConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a unit needs a frame"
+msgstr "有单位须有参照系"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnitNeedsFrameConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A field with a unit also names the frame its values are read in."
+msgstr "带单位的字段须同时指明读取其值的参照系。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SchemaPinMatchesConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "schema pin matches"
+msgstr "模式固定值须匹配"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SchemaPinMatchesConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The independent expected pin equals the digest of the bound schema text."
+msgstr "独立预期固定值须等于所绑定模式文本的摘要。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OneBindingPerSourceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "one binding per source"
+msgstr "每个来源仅一个绑定"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OneBindingPerSourceConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "At most one type binding applies to one source."
+msgstr "一个来源至多适用一个类型绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CompositionAdmitsAValueConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composition admits a value"
+msgstr "组合须可取值"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CompositionAdmitsAValueConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Composed revisions do not give one field disjoint ranges, unless a report refuses the combination."
+msgstr "组合的修订版不得给同一字段不相交范围，除非有报告拒绝该组合。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AcceptedCaseIsBelowUpperBoundConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "accepted case respects the upper bound"
+msgstr "接受用例须不超上界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AcceptedCaseIsBelowUpperBoundConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A case value above the declared upper bound is not accepted."
+msgstr "超过声明上界的用例值不得被接受。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AcceptedCaseIsAboveLowerBoundConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "accepted case respects the lower bound"
+msgstr "接受用例须不低于下界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AcceptedCaseIsAboveLowerBoundConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A case value below the declared lower bound is not accepted."
+msgstr "低于声明下界的用例值不得被接受。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FieldNamesADomainConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "field names a domain"
+msgstr "字段须指明值域"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FieldNamesADomainConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every field declaration names the domain or constructor that governs it."
+msgstr "每个字段声明须指明支配它的值域或构造子。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/interchange|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "interchange"
+msgstr "数据交换"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/interchange|http://purl.org/dc/terms/title"
+msgid "GMEOW Interchange"
+msgstr "GMEOW 数据交换"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/interchange|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Versioned interchange profiles, directional mappings, preservation claims, loss ledgers, recovery obligations and conformance evidence."
+msgstr "版本化的交换配置、定向映射、保留性声明、损失台账、恢复义务与一致性证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/interchange|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Interchange records: versioned profiles, directional mappings, feature preservation claims, loss ledgers, recovery obligations, exchange reports and bounded conformance evidence."
+msgstr "交换记录：版本化配置、定向映射、按特征划分的保留性声明、损失台账、恢复义务、交换报告与有界的一致性证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/interchange|https://blackcatinformatics.ca/gmeow/sliceConsumer"
+msgid "The isotrip fidelity contract, which names versioned profiles, directional mappings, preservation claims, loss ledgers and recovery witnesses for exchanges between tabular, JSON and columnar representations."
+msgstr "isotrip 保真度契约：为表格、JSON 与列式表示之间的交换指名版本化配置、定向映射、保留性声明、损失台账与恢复见证。"

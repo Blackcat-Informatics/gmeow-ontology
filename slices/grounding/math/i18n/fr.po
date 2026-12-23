@@ -28609,3 +28609,1963 @@ msgstr "Utilisez cette classe lorsque les étapes intermédiaires d’une réduc
 msgctxt "https://blackcatinformatics.ca/math/referenceDistribution|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use this property for the reference distribution that the scored distribution is compared with; the scored distribution goes on math:overDistribution. Do not use it on math:Entropy, math:Surprisal or math:MutualInformation, which take no second distribution."
 msgstr "Utilisez cette propriété pour la loi de référence à laquelle la loi évaluée est comparée ; la loi évaluée va sur math:overDistribution. Ne l’utilisez pas sur math:Entropy, math:Surprisal ni math:MutualInformation, qui ne prennent aucune seconde loi."
+
+msgctxt "https://blackcatinformatics.ca/math/ValueDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "value domain"
+msgstr "domaine de valeurs"
+
+msgctxt "https://blackcatinformatics.ca/math/ValueDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A set of values with declared equality, admitted operations and cardinality, not a carrier spelling or a host machine type."
+msgstr "Ensemble de valeurs doté d’une égalité, d’opérations admises et d’une cardinalité déclarées, et non une graphie de support ou un type machine."
+
+msgctxt "https://blackcatinformatics.ca/math/ValueDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value domain belongs to the bounded datatype grounding and covers no unrestricted standard datatype."
+msgstr "La notion « domaine de valeurs » relève de l’ancrage borné des types et ne couvre aucun type normalisé sans restriction."
+
+msgctxt "https://blackcatinformatics.ca/math/ValueDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a math:ValueDomain ."
+msgstr "ex:item a math:ValueDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/ValueDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the mathematical values a field declaration admits."
+msgstr "À employer pour les valeurs mathématiques qu’admet une déclaration de champ."
+
+msgctxt "https://blackcatinformatics.ca/math/ValueDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a file format or a physical column type."
+msgstr "À éviter pour un format de fichier ou un type physique de colonne."
+
+msgctxt "https://blackcatinformatics.ca/math/ValueDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type each individual as math:ValueDomain and state its own definition."
+msgstr "Typez chaque individu comme math:ValueDomain et donnez-lui sa propre définition."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainConstructor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "domain constructor"
+msgstr "constructeur de domaine"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainConstructor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A finite operator that forms a composite value domain from declared component domains, not a value or a carrier layout."
+msgstr "Opérateur fini qui forme un domaine composite à partir de domaines composants déclarés, et non une valeur ou une disposition de support."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainConstructor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The domain constructor belongs to the bounded datatype grounding and covers no unrestricted standard datatype."
+msgstr "La notion « constructeur de domaine » relève de l’ancrage borné des types et ne couvre aucun type normalisé sans restriction."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainConstructor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a math:DomainConstructor ."
+msgstr "ex:item a math:DomainConstructor ."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainConstructor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for sequences, records, choices and nullable payloads."
+msgstr "À employer pour les séquences, enregistrements, choix et charges annulables."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainConstructor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recursive or external type references."
+msgstr "À éviter pour les références de type récursives ou externes."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainConstructor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type each individual as math:DomainConstructor and state its own definition."
+msgstr "Typez chaque individu comme math:DomainConstructor et donnez-lui sa propre définition."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "domain operation"
+msgstr "opération de domaine"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainOperation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An operation a value domain admits, such as equality or numerical order, not an implementation of that operation."
+msgstr "Opération qu’un domaine de valeurs admet, comme l’égalité ou l’ordre numérique, et non son implémentation."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainOperation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The domain operation belongs to the bounded datatype grounding and covers no unrestricted standard datatype."
+msgstr "La notion « opération de domaine » relève de l’ancrage borné des types et ne couvre aucun type normalisé sans restriction."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainOperation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a math:DomainOperation ."
+msgstr "ex:item a math:DomainOperation ."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainOperation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to say which comparisons and accesses a domain supports."
+msgstr "À employer pour indiquer les comparaisons et accès qu’un domaine permet."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainOperation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting an order on a domain that declares none."
+msgstr "À éviter pour affirmer un ordre sur un domaine qui n’en déclare aucun."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainOperation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type each individual as math:DomainOperation and state its own definition."
+msgstr "Typez chaque individu comme math:DomainOperation et donnez-lui sa propre définition."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "domain parameter"
+msgstr "paramètre de domaine"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainParameter|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A value that a type declaration must fix before a parameterized domain or constructor is determined, not a runtime setting."
+msgstr "Valeur qu’une déclaration de type doit fixer avant qu’un domaine ou constructeur paramétré soit déterminé, et non un réglage d’exécution."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainParameter|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The domain parameter belongs to the bounded datatype grounding and covers no unrestricted standard datatype."
+msgstr "La notion « paramètre de domaine » relève de l’ancrage borné des types et ne couvre aucun type normalisé sans restriction."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainParameter|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a math:DomainParameter ."
+msgstr "ex:item a math:DomainParameter ."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainParameter|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to list what a declaration has to supply."
+msgstr "À employer pour énumérer ce qu’une déclaration doit fournir."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainParameter|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid supplying a default for a parameter the declaration omits."
+msgstr "À éviter de fournir une valeur par défaut pour un paramètre omis."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainParameter|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type each individual as math:DomainParameter and state its own definition."
+msgstr "Typez chaque individu comme math:DomainParameter et donnez-lui sa propre définition."
+
+msgctxt "https://blackcatinformatics.ca/math/MappingDirection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mapping direction"
+msgstr "sens de correspondance"
+
+msgctxt "https://blackcatinformatics.ca/math/MappingDirection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One of the two directions between a typed value and a member of its mathematical domain, not the orientation of a grounding correspondence."
+msgstr "L’un des deux sens entre une valeur typée et un membre de son domaine mathématique, et non l’orientation d’une correspondance d’ancrage."
+
+msgctxt "https://blackcatinformatics.ca/math/MappingDirection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The mapping direction belongs to the bounded datatype grounding and covers no unrestricted standard datatype."
+msgstr "La notion « sens de correspondance » relève de l’ancrage borné des types et ne couvre aucun type normalisé sans restriction."
+
+msgctxt "https://blackcatinformatics.ca/math/MappingDirection|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a math:MappingDirection ."
+msgstr "ex:item a math:MappingDirection ."
+
+msgctxt "https://blackcatinformatics.ca/math/MappingDirection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to separate outward interpretation from inward construction."
+msgstr "À employer pour séparer l’interprétation sortante de la construction entrante."
+
+msgctxt "https://blackcatinformatics.ca/math/MappingDirection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading a format conversion direction into it."
+msgstr "À éviter d’y lire le sens d’une conversion de format."
+
+msgctxt "https://blackcatinformatics.ca/math/MappingDirection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type each individual as math:MappingDirection and state its own definition."
+msgstr "Typez chaque individu comme math:MappingDirection et donnez-lui sa propre définition."
+
+msgctxt "https://blackcatinformatics.ca/math/DirectedDomainMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "directed domain map"
+msgstr "application orientée de domaine"
+
+msgctxt "https://blackcatinformatics.ca/math/DirectedDomainMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The interpretation of one domain or constructor in one mapping direction, with its inverse obligation, not evidence that any instance was checked."
+msgstr "Interprétation d’un domaine ou constructeur dans un sens donné, avec son obligation inverse, et non la preuve qu’une instance a été vérifiée."
+
+msgctxt "https://blackcatinformatics.ca/math/DirectedDomainMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The directed domain map belongs to the bounded datatype grounding and covers no unrestricted standard datatype."
+msgstr "La notion « application orientée de domaine » relève de l’ancrage borné des types et ne couvre aucun type normalisé sans restriction."
+
+msgctxt "https://blackcatinformatics.ca/math/DirectedDomainMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a math:DirectedDomainMap ."
+msgstr "ex:item a math:DirectedDomainMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/DirectedDomainMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to trace a datatype to both directions and to its evidence."
+msgstr "À employer pour relier un type à ses deux sens et à ses preuves."
+
+msgctxt "https://blackcatinformatics.ca/math/DirectedDomainMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a defined map as a proven or executed one."
+msgstr "À éviter de tenir une application définie pour prouvée ou exécutée."
+
+msgctxt "https://blackcatinformatics.ca/math/DirectedDomainMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type each individual as math:DirectedDomainMap and state its own definition."
+msgstr "Typez chaque individu comme math:DirectedDomainMap et donnez-lui sa propre définition."
+
+msgctxt "https://blackcatinformatics.ca/math/admitsOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "admits operation"
+msgstr "admet l’opération"
+
+msgctxt "https://blackcatinformatics.ca/math/admitsOperation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a value domain to an operation defined on its members."
+msgstr "Relie un domaine de valeurs à une opération définie sur ses membres."
+
+msgctxt "https://blackcatinformatics.ca/math/admitsOperation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property admits operation records a declared fact and derives no other."
+msgstr "La propriété « admet l’opération » consigne un fait déclaré et n’en déduit aucun autre."
+
+msgctxt "https://blackcatinformatics.ca/math/admitsOperation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject math:admitsOperation ex:value ."
+msgstr "ex:subject math:admitsOperation ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/math/admitsOperation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the admits operation of the subject."
+msgstr "À employer pour énoncer la propriété « admet l’opération » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/math/admitsOperation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the admits operation from spelling or position."
+msgstr "À éviter de déduire la propriété « admet l’opération » d’une graphie ou d’une position."
+
+msgctxt "https://blackcatinformatics.ca/math/admitsOperation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert math:admitsOperation once per justified value."
+msgstr "Affirmez math:admitsOperation une fois par valeur justifiée."
+
+msgctxt "https://blackcatinformatics.ca/math/declaresParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declares parameter"
+msgstr "déclare le paramètre"
+
+msgctxt "https://blackcatinformatics.ca/math/declaresParameter|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a domain or constructor to a parameter that each use must fix."
+msgstr "Relie un domaine ou constructeur à un paramètre que chaque usage doit fixer."
+
+msgctxt "https://blackcatinformatics.ca/math/declaresParameter|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property declares parameter records a declared fact and derives no other."
+msgstr "La propriété « déclare le paramètre » consigne un fait déclaré et n’en déduit aucun autre."
+
+msgctxt "https://blackcatinformatics.ca/math/declaresParameter|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject math:declaresParameter ex:value ."
+msgstr "ex:subject math:declaresParameter ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/math/declaresParameter|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the declares parameter of the subject."
+msgstr "À employer pour énoncer la propriété « déclare le paramètre » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/math/declaresParameter|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the declares parameter from spelling or position."
+msgstr "À éviter de déduire la propriété « déclare le paramètre » d’une graphie ou d’une position."
+
+msgctxt "https://blackcatinformatics.ca/math/declaresParameter|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert math:declaresParameter once per justified value."
+msgstr "Affirmez math:declaresParameter une fois par valeur justifiée."
+
+msgctxt "https://blackcatinformatics.ca/math/mapsDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "maps domain"
+msgstr "applique le domaine"
+
+msgctxt "https://blackcatinformatics.ca/math/mapsDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the domain or constructor a directed map interprets."
+msgstr "Désigne le domaine ou constructeur qu’une application orientée interprète."
+
+msgctxt "https://blackcatinformatics.ca/math/mapsDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property maps domain records a declared fact and derives no other."
+msgstr "La propriété « applique le domaine » consigne un fait déclaré et n’en déduit aucun autre."
+
+msgctxt "https://blackcatinformatics.ca/math/mapsDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject math:mapsDomain ex:value ."
+msgstr "ex:subject math:mapsDomain ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/math/mapsDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the maps domain of the subject."
+msgstr "À employer pour énoncer la propriété « applique le domaine » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/math/mapsDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the maps domain from spelling or position."
+msgstr "À éviter de déduire la propriété « applique le domaine » d’une graphie ou d’une position."
+
+msgctxt "https://blackcatinformatics.ca/math/mapsDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert math:mapsDomain once per justified value."
+msgstr "Affirmez math:mapsDomain une fois par valeur justifiée."
+
+msgctxt "https://blackcatinformatics.ca/math/mapDirection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "map direction"
+msgstr "sens de l’application"
+
+msgctxt "https://blackcatinformatics.ca/math/mapDirection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the direction of a directed domain map."
+msgstr "Désigne le sens d’une application orientée de domaine."
+
+msgctxt "https://blackcatinformatics.ca/math/mapDirection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property map direction records a declared fact and derives no other."
+msgstr "La propriété « sens de l’application » consigne un fait déclaré et n’en déduit aucun autre."
+
+msgctxt "https://blackcatinformatics.ca/math/mapDirection|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject math:mapDirection ex:value ."
+msgstr "ex:subject math:mapDirection ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/math/mapDirection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the map direction of the subject."
+msgstr "À employer pour énoncer la propriété « sens de l’application » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/math/mapDirection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the map direction from spelling or position."
+msgstr "À éviter de déduire la propriété « sens de l’application » d’une graphie ou d’une position."
+
+msgctxt "https://blackcatinformatics.ca/math/mapDirection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert math:mapDirection once per justified value."
+msgstr "Affirmez math:mapDirection une fois par valeur justifiée."
+
+msgctxt "https://blackcatinformatics.ca/math/canonicalRepresentative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "canonical representative"
+msgstr "représentant canonique"
+
+msgctxt "https://blackcatinformatics.ca/math/canonicalRepresentative|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the unique tree form an inward map produces for a domain member."
+msgstr "Désigne l’unique forme d’arbre qu’une application entrante produit pour un membre du domaine."
+
+msgctxt "https://blackcatinformatics.ca/math/canonicalRepresentative|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property canonical representative records a declared fact and derives no other."
+msgstr "La propriété « représentant canonique » consigne un fait déclaré et n’en déduit aucun autre."
+
+msgctxt "https://blackcatinformatics.ca/math/canonicalRepresentative|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject math:canonicalRepresentative ex:value ."
+msgstr "ex:subject math:canonicalRepresentative ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/math/canonicalRepresentative|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the canonical representative of the subject."
+msgstr "À employer pour énoncer la propriété « représentant canonique » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/math/canonicalRepresentative|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the canonical representative from spelling or position."
+msgstr "À éviter de déduire la propriété « représentant canonique » d’une graphie ou d’une position."
+
+msgctxt "https://blackcatinformatics.ca/math/canonicalRepresentative|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert math:canonicalRepresentative once per justified value."
+msgstr "Affirmez math:canonicalRepresentative une fois par valeur justifiée."
+
+msgctxt "https://blackcatinformatics.ca/math/inverseObligation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inverse obligation"
+msgstr "obligation inverse"
+
+msgctxt "https://blackcatinformatics.ca/math/inverseObligation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names what must be retained for the opposite direction to return the typed value and its declaration."
+msgstr "Désigne ce qu’il faut conserver pour que le sens opposé restitue la valeur typée et sa déclaration."
+
+msgctxt "https://blackcatinformatics.ca/math/inverseObligation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property inverse obligation records a declared fact and derives no other."
+msgstr "La propriété « obligation inverse » consigne un fait déclaré et n’en déduit aucun autre."
+
+msgctxt "https://blackcatinformatics.ca/math/inverseObligation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject math:inverseObligation ex:value ."
+msgstr "ex:subject math:inverseObligation ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/math/inverseObligation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the inverse obligation of the subject."
+msgstr "À employer pour énoncer la propriété « obligation inverse » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/math/inverseObligation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the inverse obligation from spelling or position."
+msgstr "À éviter de déduire la propriété « obligation inverse » d’une graphie ou d’une position."
+
+msgctxt "https://blackcatinformatics.ca/math/inverseObligation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert math:inverseObligation once per justified value."
+msgstr "Affirmez math:inverseObligation une fois par valeur justifiée."
+
+msgctxt "https://blackcatinformatics.ca/math/mapExact|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exact map"
+msgstr "application exacte"
+
+msgctxt "https://blackcatinformatics.ca/math/mapExact|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States that the directed map performs no rounding, coercion or unit conversion on an admitted value."
+msgstr "Indique que l’application n’effectue aucun arrondi, coercition ou conversion d’unité sur une valeur admise."
+
+msgctxt "https://blackcatinformatics.ca/math/mapExact|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property exact map records a declared fact and derives no other."
+msgstr "La propriété « application exacte » consigne un fait déclaré et n’en déduit aucun autre."
+
+msgctxt "https://blackcatinformatics.ca/math/mapExact|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject math:mapExact ex:value ."
+msgstr "ex:subject math:mapExact ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/math/mapExact|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the exact map of the subject."
+msgstr "À employer pour énoncer la propriété « application exacte » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/math/mapExact|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the exact map from spelling or position."
+msgstr "À éviter de déduire la propriété « application exacte » d’une graphie ou d’une position."
+
+msgctxt "https://blackcatinformatics.ca/math/mapExact|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert math:mapExact once per justified value."
+msgstr "Affirmez math:mapExact une fois par valeur justifiée."
+
+msgctxt "https://blackcatinformatics.ca/math/operationEquality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "equality"
+msgstr "égalité"
+
+msgctxt "https://blackcatinformatics.ca/math/operationEquality|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Exact identity of two domain members, with no tolerance."
+msgstr "Identité exacte de deux membres du domaine, sans tolérance."
+
+msgctxt "https://blackcatinformatics.ca/math/operationEquality|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The equality is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « égalité » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/operationEquality|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationEquality ."
+msgstr "ex:declaration ex:names math:operationEquality ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationEquality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the equality."
+msgstr "À employer lorsqu’une déclaration exige « égalité »."
+
+msgctxt "https://blackcatinformatics.ca/math/operationEquality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the equality from a field name or a packing tag."
+msgstr "À éviter de choisir « égalité » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/operationEquality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationEquality by IRI and add no local copy."
+msgstr "Désignez math:operationEquality par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/operationNumericOrder|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "numerical order"
+msgstr "ordre numérique"
+
+msgctxt "https://blackcatinformatics.ca/math/operationNumericOrder|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The total order of numbers by magnitude and sign."
+msgstr "Ordre total des nombres selon leur grandeur et leur signe."
+
+msgctxt "https://blackcatinformatics.ca/math/operationNumericOrder|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The numerical order is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « ordre numérique » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/operationNumericOrder|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationNumericOrder ."
+msgstr "ex:declaration ex:names math:operationNumericOrder ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationNumericOrder|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the numerical order."
+msgstr "À employer lorsqu’une déclaration exige « ordre numérique »."
+
+msgctxt "https://blackcatinformatics.ca/math/operationNumericOrder|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the numerical order from a field name or a packing tag."
+msgstr "À éviter de choisir « ordre numérique » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/operationNumericOrder|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationNumericOrder by IRI and add no local copy."
+msgstr "Désignez math:operationNumericOrder par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/operationChronologicalOrder|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "chronological order"
+msgstr "ordre chronologique"
+
+msgctxt "https://blackcatinformatics.ca/math/operationChronologicalOrder|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The total order of instants from earlier to later."
+msgstr "Ordre total des instants, du plus ancien au plus récent."
+
+msgctxt "https://blackcatinformatics.ca/math/operationChronologicalOrder|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The chronological order is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « ordre chronologique » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/operationChronologicalOrder|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationChronologicalOrder ."
+msgstr "ex:declaration ex:names math:operationChronologicalOrder ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationChronologicalOrder|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the chronological order."
+msgstr "À employer lorsqu’une déclaration exige « ordre chronologique »."
+
+msgctxt "https://blackcatinformatics.ca/math/operationChronologicalOrder|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the chronological order from a field name or a packing tag."
+msgstr "À éviter de choisir « ordre chronologique » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/operationChronologicalOrder|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationChronologicalOrder by IRI and add no local copy."
+msgstr "Désignez math:operationChronologicalOrder par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/operationArithmetic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "arithmetic"
+msgstr "arithmétique"
+
+msgctxt "https://blackcatinformatics.ca/math/operationArithmetic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Exact numerical operations, partial where the result leaves the declared domain."
+msgstr "Opérations numériques exactes, partielles quand le résultat sort du domaine déclaré."
+
+msgctxt "https://blackcatinformatics.ca/math/operationArithmetic|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The arithmetic is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « arithmétique » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/operationArithmetic|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationArithmetic ."
+msgstr "ex:declaration ex:names math:operationArithmetic ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationArithmetic|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the arithmetic."
+msgstr "À employer lorsqu’une déclaration exige « arithmétique »."
+
+msgctxt "https://blackcatinformatics.ca/math/operationArithmetic|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the arithmetic from a field name or a packing tag."
+msgstr "À éviter de choisir « arithmétique » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/operationArithmetic|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationArithmetic by IRI and add no local copy."
+msgstr "Désignez math:operationArithmetic par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/operationIndexing|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "indexed access"
+msgstr "accès indexé"
+
+msgctxt "https://blackcatinformatics.ca/math/operationIndexing|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Retrieval of a component by its zero-based position."
+msgstr "Accès à une composante par sa position à partir de zéro."
+
+msgctxt "https://blackcatinformatics.ca/math/operationIndexing|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The indexed access is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « accès indexé » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/operationIndexing|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationIndexing ."
+msgstr "ex:declaration ex:names math:operationIndexing ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationIndexing|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the indexed access."
+msgstr "À employer lorsqu’une déclaration exige « accès indexé »."
+
+msgctxt "https://blackcatinformatics.ca/math/operationIndexing|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the indexed access from a field name or a packing tag."
+msgstr "À éviter de choisir « accès indexé » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/operationIndexing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationIndexing by IRI and add no local copy."
+msgstr "Désignez math:operationIndexing par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/operationLength|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "length"
+msgstr "longueur"
+
+msgctxt "https://blackcatinformatics.ca/math/operationLength|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The count of components in a finite sequence."
+msgstr "Nombre de composantes d’une séquence finie."
+
+msgctxt "https://blackcatinformatics.ca/math/operationLength|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The length is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « longueur » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/operationLength|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationLength ."
+msgstr "ex:declaration ex:names math:operationLength ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationLength|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the length."
+msgstr "À employer lorsqu’une déclaration exige « longueur »."
+
+msgctxt "https://blackcatinformatics.ca/math/operationLength|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the length from a field name or a packing tag."
+msgstr "À éviter de choisir « longueur » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/operationLength|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationLength by IRI and add no local copy."
+msgstr "Désignez math:operationLength par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/operationMembership|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "membership"
+msgstr "appartenance"
+
+msgctxt "https://blackcatinformatics.ca/math/operationMembership|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The test that a candidate is one of the declared members."
+msgstr "Test établissant qu’un candidat est l’un des membres déclarés."
+
+msgctxt "https://blackcatinformatics.ca/math/operationMembership|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The membership is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « appartenance » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/operationMembership|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationMembership ."
+msgstr "ex:declaration ex:names math:operationMembership ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationMembership|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the membership."
+msgstr "À employer lorsqu’une déclaration exige « appartenance »."
+
+msgctxt "https://blackcatinformatics.ca/math/operationMembership|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the membership from a field name or a packing tag."
+msgstr "À éviter de choisir « appartenance » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/operationMembership|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationMembership by IRI and add no local copy."
+msgstr "Désignez math:operationMembership par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/operationSelection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "field selection"
+msgstr "sélection de champ"
+
+msgctxt "https://blackcatinformatics.ca/math/operationSelection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Retrieval of a record component by its declared name."
+msgstr "Accès à une composante d’enregistrement par son nom déclaré."
+
+msgctxt "https://blackcatinformatics.ca/math/operationSelection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The field selection is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « sélection de champ » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/operationSelection|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationSelection ."
+msgstr "ex:declaration ex:names math:operationSelection ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationSelection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the field selection."
+msgstr "À employer lorsqu’une déclaration exige « sélection de champ »."
+
+msgctxt "https://blackcatinformatics.ca/math/operationSelection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the field selection from a field name or a packing tag."
+msgstr "À éviter de choisir « sélection de champ » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/operationSelection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationSelection by IRI and add no local copy."
+msgstr "Désignez math:operationSelection par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/operationDiscrimination|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "discrimination"
+msgstr "discrimination"
+
+msgctxt "https://blackcatinformatics.ca/math/operationDiscrimination|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Determination of which declared alternative a value carries."
+msgstr "Détermination de l’alternative déclarée que porte une valeur."
+
+msgctxt "https://blackcatinformatics.ca/math/operationDiscrimination|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The discrimination is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « discrimination » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/operationDiscrimination|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationDiscrimination ."
+msgstr "ex:declaration ex:names math:operationDiscrimination ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationDiscrimination|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the discrimination."
+msgstr "À employer lorsqu’une déclaration exige « discrimination »."
+
+msgctxt "https://blackcatinformatics.ca/math/operationDiscrimination|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the discrimination from a field name or a packing tag."
+msgstr "À éviter de choisir « discrimination » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/operationDiscrimination|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationDiscrimination by IRI and add no local copy."
+msgstr "Désignez math:operationDiscrimination par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/operationConstruction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "construction"
+msgstr "construction"
+
+msgctxt "https://blackcatinformatics.ca/math/operationConstruction|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Formation of a composite value from admitted components."
+msgstr "Formation d’une valeur composite à partir de composantes admises."
+
+msgctxt "https://blackcatinformatics.ca/math/operationConstruction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The construction is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « construction » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/operationConstruction|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationConstruction ."
+msgstr "ex:declaration ex:names math:operationConstruction ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationConstruction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the construction."
+msgstr "À employer lorsqu’une déclaration exige « construction »."
+
+msgctxt "https://blackcatinformatics.ca/math/operationConstruction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the construction from a field name or a packing tag."
+msgstr "À éviter de choisir « construction » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/operationConstruction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationConstruction by IRI and add no local copy."
+msgstr "Désignez math:operationConstruction par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterLowerBound|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lower bound parameter"
+msgstr "paramètre de borne inférieure"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterLowerBound|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The least admitted integer or scaled coefficient, itself admitted."
+msgstr "Plus petit entier ou coefficient admis, lui-même inclus."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterLowerBound|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The lower bound parameter is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « paramètre de borne inférieure » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterLowerBound|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:parameterLowerBound ."
+msgstr "ex:declaration ex:names math:parameterLowerBound ."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterLowerBound|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the lower bound parameter."
+msgstr "À employer lorsqu’une déclaration exige « paramètre de borne inférieure »."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterLowerBound|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the lower bound parameter from a field name or a packing tag."
+msgstr "À éviter de choisir « paramètre de borne inférieure » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterLowerBound|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:parameterLowerBound by IRI and add no local copy."
+msgstr "Désignez math:parameterLowerBound par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterUpperBound|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "upper bound parameter"
+msgstr "paramètre de borne supérieure"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterUpperBound|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The greatest admitted integer or scaled coefficient, itself admitted."
+msgstr "Plus grand entier ou coefficient admis, lui-même inclus."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterUpperBound|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The upper bound parameter is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « paramètre de borne supérieure » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterUpperBound|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:parameterUpperBound ."
+msgstr "ex:declaration ex:names math:parameterUpperBound ."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterUpperBound|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the upper bound parameter."
+msgstr "À employer lorsqu’une déclaration exige « paramètre de borne supérieure »."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterUpperBound|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the upper bound parameter from a field name or a packing tag."
+msgstr "À éviter de choisir « paramètre de borne supérieure » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterUpperBound|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:parameterUpperBound by IRI and add no local copy."
+msgstr "Désignez math:parameterUpperBound par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterScaleFactor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scale factor parameter"
+msgstr "paramètre de facteur d’échelle"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterScaleFactor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The decimal exponent, from zero through thirty-eight, that turns a value into its integer coefficient."
+msgstr "Exposant décimal, de zéro à trente-huit, qui transforme une valeur en son coefficient entier."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterScaleFactor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The scale factor parameter is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « paramètre de facteur d’échelle » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterScaleFactor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:parameterScaleFactor ."
+msgstr "ex:declaration ex:names math:parameterScaleFactor ."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterScaleFactor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the scale factor parameter."
+msgstr "À employer lorsqu’une déclaration exige « paramètre de facteur d’échelle »."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterScaleFactor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the scale factor parameter from a field name or a packing tag."
+msgstr "À éviter de choisir « paramètre de facteur d’échelle » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterScaleFactor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:parameterScaleFactor by IRI and add no local copy."
+msgstr "Désignez math:parameterScaleFactor par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterStateLabel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state label parameter"
+msgstr "paramètre d’étiquette d’état"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterStateLabel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One of the distinct non-empty labels that enumerate a state domain."
+msgstr "L’une des étiquettes distinctes non vides qui énumèrent un domaine d’états."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterStateLabel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The state label parameter is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « paramètre d’étiquette d’état » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterStateLabel|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:parameterStateLabel ."
+msgstr "ex:declaration ex:names math:parameterStateLabel ."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterStateLabel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the state label parameter."
+msgstr "À employer lorsqu’une déclaration exige « paramètre d’étiquette d’état »."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterStateLabel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the state label parameter from a field name or a packing tag."
+msgstr "À éviter de choisir « paramètre d’étiquette d’état » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterStateLabel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:parameterStateLabel by IRI and add no local copy."
+msgstr "Désignez math:parameterStateLabel par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterMember|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "member declaration parameter"
+msgstr "paramètre de déclaration de membre"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterMember|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A named component declaration with its presence mode, or the element declaration of a sequence or nullable payload."
+msgstr "Déclaration nommée d’une composante avec son mode de présence, ou déclaration d’élément d’une séquence ou charge annulable."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterMember|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The member declaration parameter is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « paramètre de déclaration de membre » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterMember|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:parameterMember ."
+msgstr "ex:declaration ex:names math:parameterMember ."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterMember|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the member declaration parameter."
+msgstr "À employer lorsqu’une déclaration exige « paramètre de déclaration de membre »."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterMember|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the member declaration parameter from a field name or a packing tag."
+msgstr "À éviter de choisir « paramètre de déclaration de membre » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterMember|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:parameterMember by IRI and add no local copy."
+msgstr "Désignez math:parameterMember par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterAlternative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "alternative declaration parameter"
+msgstr "paramètre de déclaration d’alternative"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterAlternative|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A labelled payload declaration among the alternatives of a choice."
+msgstr "Déclaration étiquetée d’une charge parmi les alternatives d’un choix."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterAlternative|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The alternative declaration parameter is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « paramètre de déclaration d’alternative » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterAlternative|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:parameterAlternative ."
+msgstr "ex:declaration ex:names math:parameterAlternative ."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterAlternative|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the alternative declaration parameter."
+msgstr "À employer lorsqu’une déclaration exige « paramètre de déclaration d’alternative »."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterAlternative|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the alternative declaration parameter from a field name or a packing tag."
+msgstr "À éviter de choisir « paramètre de déclaration d’alternative » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterAlternative|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:parameterAlternative by IRI and add no local copy."
+msgstr "Désignez math:parameterAlternative par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/outwardMapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "outward mapping"
+msgstr "correspondance sortante"
+
+msgctxt "https://blackcatinformatics.ca/math/outwardMapping|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Interprets a typed tree value as a member of its mathematical domain."
+msgstr "Interprète une valeur d’arbre typée comme membre de son domaine mathématique."
+
+msgctxt "https://blackcatinformatics.ca/math/outwardMapping|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The outward mapping is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « correspondance sortante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/outwardMapping|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:outwardMapping ."
+msgstr "ex:declaration ex:names math:outwardMapping ."
+
+msgctxt "https://blackcatinformatics.ca/math/outwardMapping|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the outward mapping."
+msgstr "À employer lorsqu’une déclaration exige « correspondance sortante »."
+
+msgctxt "https://blackcatinformatics.ca/math/outwardMapping|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the outward mapping from a field name or a packing tag."
+msgstr "À éviter de choisir « correspondance sortante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/outwardMapping|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:outwardMapping by IRI and add no local copy."
+msgstr "Désignez math:outwardMapping par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/inwardMapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inward mapping"
+msgstr "correspondance entrante"
+
+msgctxt "https://blackcatinformatics.ca/math/inwardMapping|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Constructs the unique typed tree value for a member of a declared domain."
+msgstr "Construit l’unique valeur d’arbre typée d’un membre d’un domaine déclaré."
+
+msgctxt "https://blackcatinformatics.ca/math/inwardMapping|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The inward mapping is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « correspondance entrante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/inwardMapping|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:inwardMapping ."
+msgstr "ex:declaration ex:names math:inwardMapping ."
+
+msgctxt "https://blackcatinformatics.ca/math/inwardMapping|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the inward mapping."
+msgstr "À employer lorsqu’une déclaration exige « correspondance entrante »."
+
+msgctxt "https://blackcatinformatics.ca/math/inwardMapping|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the inward mapping from a field name or a packing tag."
+msgstr "À éviter de choisir « correspondance entrante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/inwardMapping|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:inwardMapping by IRI and add no local copy."
+msgstr "Désignez math:inwardMapping par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Boolean domain"
+msgstr "domaine booléen"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The two truth values, with equality and no other order or arithmetic."
+msgstr "Les deux valeurs de vérité, avec l’égalité et sans ordre ni arithmétique."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The Boolean domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine booléen » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:booleanDomain ."
+msgstr "ex:declaration ex:names math:booleanDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the Boolean domain."
+msgstr "À employer lorsqu’une déclaration exige « domaine booléen »."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the Boolean domain from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine booléen » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:booleanDomain by IRI and add no local copy."
+msgstr "Désignez math:booleanDomain par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Boolean domain, outward map"
+msgstr "domaine booléen, application sortante"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the Boolean domain, taking a canonical tree value to the domain member it denotes."
+msgstr "Interprétation sortante pour « domaine booléen », qui mène une valeur d’arbre canonique au membre du domaine qu’elle désigne."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The Boolean domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine booléen, application sortante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:booleanOutwardMap ."
+msgstr "ex:declaration ex:names math:booleanOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the Boolean domain, outward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine booléen, application sortante »."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the Boolean domain, outward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine booléen, application sortante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:booleanOutwardMap by IRI and add no local copy."
+msgstr "Désignez math:booleanOutwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Boolean domain, inward map"
+msgstr "domaine booléen, application entrante"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the Boolean domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "Construction entrante pour « domaine booléen », qui mène un membre du domaine à son unique valeur d’arbre canonique ; son inverse n’est défini que sur cette image."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The Boolean domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine booléen, application entrante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:booleanInwardMap ."
+msgstr "ex:declaration ex:names math:booleanInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the Boolean domain, inward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine booléen, application entrante »."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the Boolean domain, inward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine booléen, application entrante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:booleanInwardMap by IRI and add no local copy."
+msgstr "Désignez math:booleanInwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unbounded integer domain"
+msgstr "domaine des entiers non bornés"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every mathematical integer, with no machine width."
+msgstr "Tous les entiers mathématiques, sans largeur machine."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The unbounded integer domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine des entiers non bornés » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:unboundedIntegerDomain ."
+msgstr "ex:declaration ex:names math:unboundedIntegerDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the unbounded integer domain."
+msgstr "À employer lorsqu’une déclaration exige « domaine des entiers non bornés »."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the unbounded integer domain from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine des entiers non bornés » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:unboundedIntegerDomain by IRI and add no local copy."
+msgstr "Désignez math:unboundedIntegerDomain par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unbounded integer domain, outward map"
+msgstr "domaine des entiers non bornés, application sortante"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the unbounded integer domain, taking a canonical tree value to the domain member it denotes."
+msgstr "Interprétation sortante pour « domaine des entiers non bornés », qui mène une valeur d’arbre canonique au membre du domaine qu’elle désigne."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The unbounded integer domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine des entiers non bornés, application sortante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:unboundedIntegerOutwardMap ."
+msgstr "ex:declaration ex:names math:unboundedIntegerOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the unbounded integer domain, outward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine des entiers non bornés, application sortante »."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the unbounded integer domain, outward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine des entiers non bornés, application sortante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:unboundedIntegerOutwardMap by IRI and add no local copy."
+msgstr "Désignez math:unboundedIntegerOutwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unbounded integer domain, inward map"
+msgstr "domaine des entiers non bornés, application entrante"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the unbounded integer domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "Construction entrante pour « domaine des entiers non bornés », qui mène un membre du domaine à son unique valeur d’arbre canonique ; son inverse n’est défini que sur cette image."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The unbounded integer domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine des entiers non bornés, application entrante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:unboundedIntegerInwardMap ."
+msgstr "ex:declaration ex:names math:unboundedIntegerInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the unbounded integer domain, inward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine des entiers non bornés, application entrante »."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the unbounded integer domain, inward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine des entiers non bornés, application entrante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:unboundedIntegerInwardMap by IRI and add no local copy."
+msgstr "Désignez math:unboundedIntegerInwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inclusive integer range domain"
+msgstr "domaine d’intervalle entier inclusif"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The integers between two declared bounds, both admitted."
+msgstr "Les entiers compris entre deux bornes déclarées, toutes deux incluses."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The inclusive integer range domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine d’intervalle entier inclusif » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:integerRangeDomain ."
+msgstr "ex:declaration ex:names math:integerRangeDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the inclusive integer range domain."
+msgstr "À employer lorsqu’une déclaration exige « domaine d’intervalle entier inclusif »."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the inclusive integer range domain from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine d’intervalle entier inclusif » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:integerRangeDomain by IRI and add no local copy."
+msgstr "Désignez math:integerRangeDomain par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inclusive integer range domain, outward map"
+msgstr "domaine d’intervalle entier inclusif, application sortante"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the inclusive integer range domain, taking a canonical tree value to the domain member it denotes."
+msgstr "Interprétation sortante pour « domaine d’intervalle entier inclusif », qui mène une valeur d’arbre canonique au membre du domaine qu’elle désigne."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The inclusive integer range domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine d’intervalle entier inclusif, application sortante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:integerRangeOutwardMap ."
+msgstr "ex:declaration ex:names math:integerRangeOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the inclusive integer range domain, outward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine d’intervalle entier inclusif, application sortante »."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the inclusive integer range domain, outward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine d’intervalle entier inclusif, application sortante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:integerRangeOutwardMap by IRI and add no local copy."
+msgstr "Désignez math:integerRangeOutwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inclusive integer range domain, inward map"
+msgstr "domaine d’intervalle entier inclusif, application entrante"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the inclusive integer range domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "Construction entrante pour « domaine d’intervalle entier inclusif », qui mène un membre du domaine à son unique valeur d’arbre canonique ; son inverse n’est défini que sur cette image."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The inclusive integer range domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine d’intervalle entier inclusif, application entrante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:integerRangeInwardMap ."
+msgstr "ex:declaration ex:names math:integerRangeInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the inclusive integer range domain, inward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine d’intervalle entier inclusif, application entrante »."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the inclusive integer range domain, inward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine d’intervalle entier inclusif, application entrante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:integerRangeInwardMap by IRI and add no local copy."
+msgstr "Désignez math:integerRangeInwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "radix-ten scaled domain"
+msgstr "domaine à échelle décimale"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Rationals whose integer coefficient at a declared decimal scale lies within declared bounds; no rounding applies."
+msgstr "Rationnels dont le coefficient entier à une échelle décimale déclarée reste dans les bornes déclarées, sans arrondi."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The radix-ten scaled domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine à échelle décimale » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:scaledDecimalDomain ."
+msgstr "ex:declaration ex:names math:scaledDecimalDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the radix-ten scaled domain."
+msgstr "À employer lorsqu’une déclaration exige « domaine à échelle décimale »."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the radix-ten scaled domain from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine à échelle décimale » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:scaledDecimalDomain by IRI and add no local copy."
+msgstr "Désignez math:scaledDecimalDomain par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "radix-ten scaled domain, outward map"
+msgstr "domaine à échelle décimale, application sortante"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the radix-ten scaled domain, taking a canonical tree value to the domain member it denotes."
+msgstr "Interprétation sortante pour « domaine à échelle décimale », qui mène une valeur d’arbre canonique au membre du domaine qu’elle désigne."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The radix-ten scaled domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine à échelle décimale, application sortante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:scaledDecimalOutwardMap ."
+msgstr "ex:declaration ex:names math:scaledDecimalOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the radix-ten scaled domain, outward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine à échelle décimale, application sortante »."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the radix-ten scaled domain, outward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine à échelle décimale, application sortante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:scaledDecimalOutwardMap by IRI and add no local copy."
+msgstr "Désignez math:scaledDecimalOutwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "radix-ten scaled domain, inward map"
+msgstr "domaine à échelle décimale, application entrante"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the radix-ten scaled domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "Construction entrante pour « domaine à échelle décimale », qui mène un membre du domaine à son unique valeur d’arbre canonique ; son inverse n’est défini que sur cette image."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The radix-ten scaled domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine à échelle décimale, application entrante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:scaledDecimalInwardMap ."
+msgstr "ex:declaration ex:names math:scaledDecimalInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the radix-ten scaled domain, inward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine à échelle décimale, application entrante »."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the radix-ten scaled domain, inward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine à échelle décimale, application entrante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:scaledDecimalInwardMap by IRI and add no local copy."
+msgstr "Désignez math:scaledDecimalInwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reduced rational domain"
+msgstr "domaine des rationnels réduits"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every rational number, represented by a reduced numerator over a positive denominator."
+msgstr "Tous les nombres rationnels, représentés par un numérateur réduit sur un dénominateur positif."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The reduced rational domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine des rationnels réduits » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:reducedRationalDomain ."
+msgstr "ex:declaration ex:names math:reducedRationalDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the reduced rational domain."
+msgstr "À employer lorsqu’une déclaration exige « domaine des rationnels réduits »."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the reduced rational domain from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine des rationnels réduits » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:reducedRationalDomain by IRI and add no local copy."
+msgstr "Désignez math:reducedRationalDomain par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reduced rational domain, outward map"
+msgstr "domaine des rationnels réduits, application sortante"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the reduced rational domain, taking a canonical tree value to the domain member it denotes."
+msgstr "Interprétation sortante pour « domaine des rationnels réduits », qui mène une valeur d’arbre canonique au membre du domaine qu’elle désigne."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The reduced rational domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine des rationnels réduits, application sortante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:reducedRationalOutwardMap ."
+msgstr "ex:declaration ex:names math:reducedRationalOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the reduced rational domain, outward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine des rationnels réduits, application sortante »."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the reduced rational domain, outward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine des rationnels réduits, application sortante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:reducedRationalOutwardMap by IRI and add no local copy."
+msgstr "Désignez math:reducedRationalOutwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reduced rational domain, inward map"
+msgstr "domaine des rationnels réduits, application entrante"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the reduced rational domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "Construction entrante pour « domaine des rationnels réduits », qui mène un membre du domaine à son unique valeur d’arbre canonique ; son inverse n’est défini que sur cette image."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The reduced rational domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine des rationnels réduits, application entrante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:reducedRationalInwardMap ."
+msgstr "ex:declaration ex:names math:reducedRationalInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the reduced rational domain, inward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine des rationnels réduits, application entrante »."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the reduced rational domain, inward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine des rationnels réduits, application entrante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:reducedRationalInwardMap by IRI and add no local copy."
+msgstr "Désignez math:reducedRationalInwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unicode scalar text domain"
+msgstr "domaine du texte en scalaires Unicode"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Finite sequences of Unicode scalar values, including the empty one, compared without collation or normalization."
+msgstr "Suites finies de valeurs scalaires Unicode, y compris la suite vide, comparées sans collation ni normalisation."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The Unicode scalar text domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine du texte en scalaires Unicode » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:scalarTextDomain ."
+msgstr "ex:declaration ex:names math:scalarTextDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the Unicode scalar text domain."
+msgstr "À employer lorsqu’une déclaration exige « domaine du texte en scalaires Unicode »."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the Unicode scalar text domain from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine du texte en scalaires Unicode » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:scalarTextDomain by IRI and add no local copy."
+msgstr "Désignez math:scalarTextDomain par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unicode scalar text domain, outward map"
+msgstr "domaine du texte en scalaires Unicode, application sortante"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the Unicode scalar text domain, taking a canonical tree value to the domain member it denotes."
+msgstr "Interprétation sortante pour « domaine du texte en scalaires Unicode », qui mène une valeur d’arbre canonique au membre du domaine qu’elle désigne."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The Unicode scalar text domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine du texte en scalaires Unicode, application sortante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:scalarTextOutwardMap ."
+msgstr "ex:declaration ex:names math:scalarTextOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the Unicode scalar text domain, outward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine du texte en scalaires Unicode, application sortante »."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the Unicode scalar text domain, outward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine du texte en scalaires Unicode, application sortante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:scalarTextOutwardMap by IRI and add no local copy."
+msgstr "Désignez math:scalarTextOutwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unicode scalar text domain, inward map"
+msgstr "domaine du texte en scalaires Unicode, application entrante"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the Unicode scalar text domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "Construction entrante pour « domaine du texte en scalaires Unicode », qui mène un membre du domaine à son unique valeur d’arbre canonique ; son inverse n’est défini que sur cette image."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The Unicode scalar text domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine du texte en scalaires Unicode, application entrante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:scalarTextInwardMap ."
+msgstr "ex:declaration ex:names math:scalarTextInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the Unicode scalar text domain, inward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine du texte en scalaires Unicode, application entrante »."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the Unicode scalar text domain, inward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine du texte en scalaires Unicode, application entrante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:scalarTextInwardMap by IRI and add no local copy."
+msgstr "Désignez math:scalarTextInwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/stateDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "enumerated state domain"
+msgstr "domaine d’états énumérés"
+
+msgctxt "https://blackcatinformatics.ca/math/stateDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A finite set of unordered declared state labels."
+msgstr "Ensemble fini d’étiquettes d’état déclarées et non ordonnées."
+
+msgctxt "https://blackcatinformatics.ca/math/stateDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The enumerated state domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine d’états énumérés » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/stateDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:stateDomain ."
+msgstr "ex:declaration ex:names math:stateDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/stateDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the enumerated state domain."
+msgstr "À employer lorsqu’une déclaration exige « domaine d’états énumérés »."
+
+msgctxt "https://blackcatinformatics.ca/math/stateDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the enumerated state domain from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine d’états énumérés » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/stateDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:stateDomain by IRI and add no local copy."
+msgstr "Désignez math:stateDomain par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/stateOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "enumerated state domain, outward map"
+msgstr "domaine d’états énumérés, application sortante"
+
+msgctxt "https://blackcatinformatics.ca/math/stateOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the enumerated state domain, taking a canonical tree value to the domain member it denotes."
+msgstr "Interprétation sortante pour « domaine d’états énumérés », qui mène une valeur d’arbre canonique au membre du domaine qu’elle désigne."
+
+msgctxt "https://blackcatinformatics.ca/math/stateOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The enumerated state domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine d’états énumérés, application sortante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/stateOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:stateOutwardMap ."
+msgstr "ex:declaration ex:names math:stateOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/stateOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the enumerated state domain, outward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine d’états énumérés, application sortante »."
+
+msgctxt "https://blackcatinformatics.ca/math/stateOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the enumerated state domain, outward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine d’états énumérés, application sortante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/stateOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:stateOutwardMap by IRI and add no local copy."
+msgstr "Désignez math:stateOutwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/stateInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "enumerated state domain, inward map"
+msgstr "domaine d’états énumérés, application entrante"
+
+msgctxt "https://blackcatinformatics.ca/math/stateInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the enumerated state domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "Construction entrante pour « domaine d’états énumérés », qui mène un membre du domaine à son unique valeur d’arbre canonique ; son inverse n’est défini que sur cette image."
+
+msgctxt "https://blackcatinformatics.ca/math/stateInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The enumerated state domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine d’états énumérés, application entrante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/stateInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:stateInwardMap ."
+msgstr "ex:declaration ex:names math:stateInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/stateInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the enumerated state domain, inward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine d’états énumérés, application entrante »."
+
+msgctxt "https://blackcatinformatics.ca/math/stateInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the enumerated state domain, inward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine d’états énumérés, application entrante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/stateInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:stateInwardMap by IRI and add no local copy."
+msgstr "Désignez math:stateInwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "octet string domain"
+msgstr "domaine des chaînes d’octets"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Finite sequences of octets, with no character or numerical reading."
+msgstr "Suites finies d’octets, sans lecture textuelle ou numérique."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The octet string domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine des chaînes d’octets » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:octetStringDomain ."
+msgstr "ex:declaration ex:names math:octetStringDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the octet string domain."
+msgstr "À employer lorsqu’une déclaration exige « domaine des chaînes d’octets »."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the octet string domain from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine des chaînes d’octets » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:octetStringDomain by IRI and add no local copy."
+msgstr "Désignez math:octetStringDomain par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "octet string domain, outward map"
+msgstr "domaine des chaînes d’octets, application sortante"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the octet string domain, taking a canonical tree value to the domain member it denotes."
+msgstr "Interprétation sortante pour « domaine des chaînes d’octets », qui mène une valeur d’arbre canonique au membre du domaine qu’elle désigne."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The octet string domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine des chaînes d’octets, application sortante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:octetStringOutwardMap ."
+msgstr "ex:declaration ex:names math:octetStringOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the octet string domain, outward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine des chaînes d’octets, application sortante »."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the octet string domain, outward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine des chaînes d’octets, application sortante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:octetStringOutwardMap by IRI and add no local copy."
+msgstr "Désignez math:octetStringOutwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "octet string domain, inward map"
+msgstr "domaine des chaînes d’octets, application entrante"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the octet string domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "Construction entrante pour « domaine des chaînes d’octets », qui mène un membre du domaine à son unique valeur d’arbre canonique ; son inverse n’est défini que sur cette image."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The octet string domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine des chaînes d’octets, application entrante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:octetStringInwardMap ."
+msgstr "ex:declaration ex:names math:octetStringInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the octet string domain, inward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine des chaînes d’octets, application entrante »."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the octet string domain, inward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine des chaînes d’octets, application entrante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:octetStringInwardMap by IRI and add no local copy."
+msgstr "Désignez math:octetStringInwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "UTC second domain"
+msgstr "domaine des secondes UTC"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Instants in UTC at second precision in the proleptic Gregorian years one through 9999, without leap seconds."
+msgstr "Instants UTC à la seconde dans les années grégoriennes proleptiques de un à 9999, sans secondes intercalaires."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The UTC second domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine des secondes UTC » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:utcSecondDomain ."
+msgstr "ex:declaration ex:names math:utcSecondDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the UTC second domain."
+msgstr "À employer lorsqu’une déclaration exige « domaine des secondes UTC »."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the UTC second domain from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine des secondes UTC » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:utcSecondDomain by IRI and add no local copy."
+msgstr "Désignez math:utcSecondDomain par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "UTC second domain, outward map"
+msgstr "domaine des secondes UTC, application sortante"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the UTC second domain, taking a canonical tree value to the domain member it denotes."
+msgstr "Interprétation sortante pour « domaine des secondes UTC », qui mène une valeur d’arbre canonique au membre du domaine qu’elle désigne."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The UTC second domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine des secondes UTC, application sortante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:utcSecondOutwardMap ."
+msgstr "ex:declaration ex:names math:utcSecondOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the UTC second domain, outward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine des secondes UTC, application sortante »."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the UTC second domain, outward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine des secondes UTC, application sortante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:utcSecondOutwardMap by IRI and add no local copy."
+msgstr "Désignez math:utcSecondOutwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "UTC second domain, inward map"
+msgstr "domaine des secondes UTC, application entrante"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the UTC second domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "Construction entrante pour « domaine des secondes UTC », qui mène un membre du domaine à son unique valeur d’arbre canonique ; son inverse n’est défini que sur cette image."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The UTC second domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « domaine des secondes UTC, application entrante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:utcSecondInwardMap ."
+msgstr "ex:declaration ex:names math:utcSecondInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the UTC second domain, inward map."
+msgstr "À employer lorsqu’une déclaration exige « domaine des secondes UTC, application entrante »."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the UTC second domain, inward map from a field name or a packing tag."
+msgstr "À éviter de choisir « domaine des secondes UTC, application entrante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:utcSecondInwardMap by IRI and add no local copy."
+msgstr "Désignez math:utcSecondInwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceConstructor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sequence constructor"
+msgstr "constructeur de séquence"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceConstructor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Forms finite ordered sequences of one element domain, retaining repetitions."
+msgstr "Forme des séquences finies ordonnées d’un seul domaine d’élément, en conservant les répétitions."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceConstructor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The sequence constructor is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « constructeur de séquence » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceConstructor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:sequenceConstructor ."
+msgstr "ex:declaration ex:names math:sequenceConstructor ."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceConstructor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the sequence constructor."
+msgstr "À employer lorsqu’une déclaration exige « constructeur de séquence »."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceConstructor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the sequence constructor from a field name or a packing tag."
+msgstr "À éviter de choisir « constructeur de séquence » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceConstructor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:sequenceConstructor by IRI and add no local copy."
+msgstr "Désignez math:sequenceConstructor par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sequence constructor, outward map"
+msgstr "constructeur de séquence, application sortante"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the sequence constructor, taking a canonical tree value to the domain member it denotes."
+msgstr "Interprétation sortante pour « constructeur de séquence », qui mène une valeur d’arbre canonique au membre du domaine qu’elle désigne."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The sequence constructor, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « constructeur de séquence, application sortante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:sequenceOutwardMap ."
+msgstr "ex:declaration ex:names math:sequenceOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the sequence constructor, outward map."
+msgstr "À employer lorsqu’une déclaration exige « constructeur de séquence, application sortante »."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the sequence constructor, outward map from a field name or a packing tag."
+msgstr "À éviter de choisir « constructeur de séquence, application sortante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:sequenceOutwardMap by IRI and add no local copy."
+msgstr "Désignez math:sequenceOutwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sequence constructor, inward map"
+msgstr "constructeur de séquence, application entrante"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the sequence constructor, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "Construction entrante pour « constructeur de séquence », qui mène un membre du domaine à son unique valeur d’arbre canonique ; son inverse n’est défini que sur cette image."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The sequence constructor, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « constructeur de séquence, application entrante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:sequenceInwardMap ."
+msgstr "ex:declaration ex:names math:sequenceInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the sequence constructor, inward map."
+msgstr "À employer lorsqu’une déclaration exige « constructeur de séquence, application entrante »."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the sequence constructor, inward map from a field name or a packing tag."
+msgstr "À éviter de choisir « constructeur de séquence, application entrante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:sequenceInwardMap by IRI and add no local copy."
+msgstr "Désignez math:sequenceInwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/recordConstructor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "record constructor"
+msgstr "constructeur d’enregistrement"
+
+msgctxt "https://blackcatinformatics.ca/math/recordConstructor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Forms records whose required or optional named fields are ordered by declaration."
+msgstr "Forme des enregistrements dont les champs nommés, requis ou facultatifs, suivent l’ordre de déclaration."
+
+msgctxt "https://blackcatinformatics.ca/math/recordConstructor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The record constructor is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « constructeur d’enregistrement » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/recordConstructor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:recordConstructor ."
+msgstr "ex:declaration ex:names math:recordConstructor ."
+
+msgctxt "https://blackcatinformatics.ca/math/recordConstructor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the record constructor."
+msgstr "À employer lorsqu’une déclaration exige « constructeur d’enregistrement »."
+
+msgctxt "https://blackcatinformatics.ca/math/recordConstructor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the record constructor from a field name or a packing tag."
+msgstr "À éviter de choisir « constructeur d’enregistrement » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/recordConstructor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:recordConstructor by IRI and add no local copy."
+msgstr "Désignez math:recordConstructor par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/recordOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "record constructor, outward map"
+msgstr "constructeur d’enregistrement, application sortante"
+
+msgctxt "https://blackcatinformatics.ca/math/recordOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the record constructor, taking a canonical tree value to the domain member it denotes."
+msgstr "Interprétation sortante pour « constructeur d’enregistrement », qui mène une valeur d’arbre canonique au membre du domaine qu’elle désigne."
+
+msgctxt "https://blackcatinformatics.ca/math/recordOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The record constructor, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « constructeur d’enregistrement, application sortante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/recordOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:recordOutwardMap ."
+msgstr "ex:declaration ex:names math:recordOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/recordOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the record constructor, outward map."
+msgstr "À employer lorsqu’une déclaration exige « constructeur d’enregistrement, application sortante »."
+
+msgctxt "https://blackcatinformatics.ca/math/recordOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the record constructor, outward map from a field name or a packing tag."
+msgstr "À éviter de choisir « constructeur d’enregistrement, application sortante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/recordOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:recordOutwardMap by IRI and add no local copy."
+msgstr "Désignez math:recordOutwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/recordInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "record constructor, inward map"
+msgstr "constructeur d’enregistrement, application entrante"
+
+msgctxt "https://blackcatinformatics.ca/math/recordInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the record constructor, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "Construction entrante pour « constructeur d’enregistrement », qui mène un membre du domaine à son unique valeur d’arbre canonique ; son inverse n’est défini que sur cette image."
+
+msgctxt "https://blackcatinformatics.ca/math/recordInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The record constructor, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « constructeur d’enregistrement, application entrante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/recordInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:recordInwardMap ."
+msgstr "ex:declaration ex:names math:recordInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/recordInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the record constructor, inward map."
+msgstr "À employer lorsqu’une déclaration exige « constructeur d’enregistrement, application entrante »."
+
+msgctxt "https://blackcatinformatics.ca/math/recordInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the record constructor, inward map from a field name or a packing tag."
+msgstr "À éviter de choisir « constructeur d’enregistrement, application entrante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/recordInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:recordInwardMap by IRI and add no local copy."
+msgstr "Désignez math:recordInwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceConstructor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "discriminated choice constructor"
+msgstr "constructeur de choix discriminé"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceConstructor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Forms tagged values holding exactly one declared alternative."
+msgstr "Forme des valeurs étiquetées portant exactement une alternative déclarée."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceConstructor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The discriminated choice constructor is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « constructeur de choix discriminé » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceConstructor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:choiceConstructor ."
+msgstr "ex:declaration ex:names math:choiceConstructor ."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceConstructor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the discriminated choice constructor."
+msgstr "À employer lorsqu’une déclaration exige « constructeur de choix discriminé »."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceConstructor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the discriminated choice constructor from a field name or a packing tag."
+msgstr "À éviter de choisir « constructeur de choix discriminé » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceConstructor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:choiceConstructor by IRI and add no local copy."
+msgstr "Désignez math:choiceConstructor par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "discriminated choice constructor, outward map"
+msgstr "constructeur de choix discriminé, application sortante"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the discriminated choice constructor, taking a canonical tree value to the domain member it denotes."
+msgstr "Interprétation sortante pour « constructeur de choix discriminé », qui mène une valeur d’arbre canonique au membre du domaine qu’elle désigne."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The discriminated choice constructor, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « constructeur de choix discriminé, application sortante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:choiceOutwardMap ."
+msgstr "ex:declaration ex:names math:choiceOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the discriminated choice constructor, outward map."
+msgstr "À employer lorsqu’une déclaration exige « constructeur de choix discriminé, application sortante »."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the discriminated choice constructor, outward map from a field name or a packing tag."
+msgstr "À éviter de choisir « constructeur de choix discriminé, application sortante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:choiceOutwardMap by IRI and add no local copy."
+msgstr "Désignez math:choiceOutwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "discriminated choice constructor, inward map"
+msgstr "constructeur de choix discriminé, application entrante"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the discriminated choice constructor, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "Construction entrante pour « constructeur de choix discriminé », qui mène un membre du domaine à son unique valeur d’arbre canonique ; son inverse n’est défini que sur cette image."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The discriminated choice constructor, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « constructeur de choix discriminé, application entrante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:choiceInwardMap ."
+msgstr "ex:declaration ex:names math:choiceInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the discriminated choice constructor, inward map."
+msgstr "À employer lorsqu’une déclaration exige « constructeur de choix discriminé, application entrante »."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the discriminated choice constructor, inward map from a field name or a packing tag."
+msgstr "À éviter de choisir « constructeur de choix discriminé, application entrante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:choiceInwardMap by IRI and add no local copy."
+msgstr "Désignez math:choiceInwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableConstructor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "nullable constructor"
+msgstr "constructeur annulable"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableConstructor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Forms a payload domain extended with one null value; the payload is not itself nullable."
+msgstr "Forme un domaine de charge étendu d’une valeur nulle ; la charge n’est pas elle-même annulable."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableConstructor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The nullable constructor is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « constructeur annulable » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableConstructor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:nullableConstructor ."
+msgstr "ex:declaration ex:names math:nullableConstructor ."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableConstructor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the nullable constructor."
+msgstr "À employer lorsqu’une déclaration exige « constructeur annulable »."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableConstructor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the nullable constructor from a field name or a packing tag."
+msgstr "À éviter de choisir « constructeur annulable » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableConstructor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:nullableConstructor by IRI and add no local copy."
+msgstr "Désignez math:nullableConstructor par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "nullable constructor, outward map"
+msgstr "constructeur annulable, application sortante"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the nullable constructor, taking a canonical tree value to the domain member it denotes."
+msgstr "Interprétation sortante pour « constructeur annulable », qui mène une valeur d’arbre canonique au membre du domaine qu’elle désigne."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The nullable constructor, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « constructeur annulable, application sortante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:nullableOutwardMap ."
+msgstr "ex:declaration ex:names math:nullableOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the nullable constructor, outward map."
+msgstr "À employer lorsqu’une déclaration exige « constructeur annulable, application sortante »."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the nullable constructor, outward map from a field name or a packing tag."
+msgstr "À éviter de choisir « constructeur annulable, application sortante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:nullableOutwardMap by IRI and add no local copy."
+msgstr "Désignez math:nullableOutwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "nullable constructor, inward map"
+msgstr "constructeur annulable, application entrante"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the nullable constructor, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "Construction entrante pour « constructeur annulable », qui mène un membre du domaine à son unique valeur d’arbre canonique ; son inverse n’est défini que sur cette image."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The nullable constructor, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "La notion « constructeur annulable, application entrante » est fixée par la liaison bornée et ne s’étend à aucune notion voisine."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:nullableInwardMap ."
+msgstr "ex:declaration ex:names math:nullableInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the nullable constructor, inward map."
+msgstr "À employer lorsqu’une déclaration exige « constructeur annulable, application entrante »."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the nullable constructor, inward map from a field name or a packing tag."
+msgstr "À éviter de choisir « constructeur annulable, application entrante » d’après un nom de champ ou une étiquette d’empaquetage."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:nullableInwardMap by IRI and add no local copy."
+msgstr "Désignez math:nullableInwardMap par son IRI sans en créer de copie locale."

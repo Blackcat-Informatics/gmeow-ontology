@@ -1,0 +1,441 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Bounded evidence for the gpd-2007-v1 datatype binding: every directed domain map has
+# an accepted instance, every domain and constructor has a refused one, and each case
+# states that it covers only the instance it checked. Synthetic data throughout.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix math:  <https://blackcatinformatics.ca/math/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ix:    <https://blackcatinformatics.ca/gmeow/examples/interchange/coverage/> .
+
+# The type binding pins the exact schema text and the exact source octets, with an
+# expected pin negotiated apart from the binding.
+ix:readingBinding a gmeow:TypeBinding ;
+    gmeow:schemaText '["sequence",["record",["code","!",["text"]],["reading","!",["scaled","2","-999999","999999"]]]]' ;
+    gmeow:schemaDigest "981cdd08556be1651be668117163c5a5df9bd95ca2a1041b6981d7b6f68417e3"^^gmeow:sha256Digest ;
+    gmeow:expectedSchemaPin "981cdd08556be1651be668117163c5a5df9bd95ca2a1041b6981d7b6f68417e3"^^gmeow:sha256Digest ;
+    gmeow:sourceDigest "9ed31ea0cc3e0c5513a794041124da7f757b24fa9d7a8520e3a8ece83b7dd66a"^^gmeow:sha256Digest .
+
+math:booleanDomain a math:ValueDomain .
+math:unboundedIntegerDomain a math:ValueDomain .
+math:reducedRationalDomain a math:ValueDomain .
+math:scalarTextDomain a math:ValueDomain .
+math:stateDomain a math:ValueDomain .
+math:octetStringDomain a math:ValueDomain .
+math:utcSecondDomain a math:ValueDomain .
+math:sequenceConstructor a math:DomainConstructor .
+math:recordConstructor a math:DomainConstructor .
+math:choiceConstructor a math:DomainConstructor .
+math:nullableConstructor a math:DomainConstructor .
+math:integerRangeDomain a math:ValueDomain .
+math:scaledDecimalDomain a math:ValueDomain .
+
+ix:rangeField a gmeow:FieldDeclaration ;
+    gmeow:fieldName "rangeField" ;
+    gmeow:fieldDomain math:integerRangeDomain ;
+    gmeow:presenceRule gmeow:presenceRequired ;
+    gmeow:lowerBound 0 ;
+    gmeow:upperBound 100 .
+ix:scaledField a gmeow:FieldDeclaration ;
+    gmeow:fieldName "scaledField" ;
+    gmeow:fieldDomain math:scaledDecimalDomain ;
+    gmeow:presenceRule gmeow:presenceRequired ;
+    gmeow:scaleFactor "2"^^xsd:nonNegativeInteger ;
+    gmeow:lowerBound -999999 ;
+    gmeow:upperBound 999999 .
+ix:stateField a gmeow:FieldDeclaration ;
+    gmeow:fieldName "stateField" ;
+    gmeow:fieldDomain math:stateDomain ;
+    gmeow:presenceRule gmeow:presenceRequired ;
+    gmeow:stateLabel "north, exposed", "south, sheltered" .
+
+ix:booleanOutOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:booleanOutwardMap ;
+    gmeow:caseInput 'true' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree 'true' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:booleanInOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:booleanInwardMap ;
+    gmeow:caseInput 'false' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree 'false' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:unboundedIntegerOutOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:unboundedIntegerOutwardMap ;
+    gmeow:caseInput '-0007' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '"-7"' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:unboundedIntegerInOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:unboundedIntegerInwardMap ;
+    gmeow:caseInput '123456789012345678901234567890' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '"123456789012345678901234567890"' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:reducedRationalOutOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:reducedRationalOutwardMap ;
+    gmeow:caseInput '"2/4"' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '"1/2"' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:reducedRationalInOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:reducedRationalInwardMap ;
+    gmeow:caseInput 'zero' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '"0/1"' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:scalarTextOutOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:scalarTextOutwardMap ;
+    gmeow:caseInput '"0011"' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '"0011"' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:scalarTextInOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:scalarTextInwardMap ;
+    gmeow:caseInput 'empty text' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '""' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:stateOutOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:stateOutwardMap ;
+    gmeow:caseInput '"north, exposed"' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '"north, exposed"' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:stateInOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:stateInwardMap ;
+    gmeow:caseInput 'the second label' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '"south, sheltered"' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:octetStringOutOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:octetStringOutwardMap ;
+    gmeow:caseInput '"TQ=="' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '"TQ=="' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:octetStringInOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:octetStringInwardMap ;
+    gmeow:caseInput 'the empty octet sequence' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '""' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:utcSecondOutOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:utcSecondOutwardMap ;
+    gmeow:caseInput '"2024-02-29T00:00:00Z"' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '"2024-02-29T00:00:00Z"' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:utcSecondInOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:utcSecondInwardMap ;
+    gmeow:caseInput 'the first admitted instant' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '"0001-01-01T00:00:00Z"' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:sequenceOutOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:sequenceOutwardMap ;
+    gmeow:caseInput '["a","a"]' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '["a","a"]' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:sequenceInOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:sequenceInwardMap ;
+    gmeow:caseInput 'the empty sequence' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '[]' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:recordOutOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:recordOutwardMap ;
+    gmeow:caseInput '{"code":"a","note":null}' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '[["a"],[null]]' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:recordInOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:recordInwardMap ;
+    gmeow:caseInput 'a record without its optional field' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '[["a"],[]]' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:choiceOutOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:choiceOutwardMap ;
+    gmeow:caseInput '["label","x"]' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '["label","x"]' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:choiceInOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:choiceInwardMap ;
+    gmeow:caseInput 'the alternative label holding x' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '["label","x"]' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:nullableOutOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:nullableOutwardMap ;
+    gmeow:caseInput 'null' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree 'null' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:nullableInOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:nullableInwardMap ;
+    gmeow:caseInput 'the empty text payload' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '""' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:rangeOutUpper a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:integerRangeOutwardMap ;
+    gmeow:caseInput '100' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '"100"' ;
+    gmeow:caseValue 100 ;
+    gmeow:exercisesField ix:rangeField ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:rangeInLower a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:integerRangeInwardMap ;
+    gmeow:caseInput 'the integer zero' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '"0"' ;
+    gmeow:caseValue 0 ;
+    gmeow:exercisesField ix:rangeField ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:scaledOutPlus a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:scaledDecimalOutwardMap ;
+    gmeow:caseInput '+01.2' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '"120"' ;
+    gmeow:caseValue 120 ;
+    gmeow:exercisesField ix:scaledField ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:scaledOutTrailing a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:scaledDecimalOutwardMap ;
+    gmeow:caseInput '1.20' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '"120"' ;
+    gmeow:caseValue 120 ;
+    gmeow:exercisesField ix:scaledField ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:scaledInOk a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:scaledDecimalInwardMap ;
+    gmeow:caseInput 'the rational six fifths' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '"120"' ;
+    gmeow:caseValue 120 ;
+    gmeow:exercisesField ix:scaledField ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:recordNullSlot a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:recordOutwardMap ;
+    gmeow:caseInput '{"code":"a","note":null}' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '[["a"],[null]]' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:recordAbsentSlot a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:recordOutwardMap ;
+    gmeow:caseInput '{"code":"a"}' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '[["a"],[]]' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:recordEmptySlot a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:recordOutwardMap ;
+    gmeow:caseInput '{"code":"a","note":""}' ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:caseTree '[["a"],[""]]' ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:booleanUpper a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:booleanOutwardMap ;
+    gmeow:caseInput 'TRUE' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalType ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:integerFraction a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:unboundedIntegerOutwardMap ;
+    gmeow:caseInput '7.0' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalType ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:integerTooLong a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:unboundedIntegerOutwardMap ;
+    gmeow:caseInput 'a number token longer than the declared digit limit' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalLimit ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:rangeAbove a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:integerRangeOutwardMap ;
+    gmeow:caseInput '101' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalType ;
+    gmeow:caseValue 101 ;
+    gmeow:exercisesField ix:rangeField ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:rangeInverted a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:integerRangeOutwardMap ;
+    gmeow:caseInput '["range","5","4"]' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalSchema ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:scaledExcess a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:scaledDecimalOutwardMap ;
+    gmeow:caseInput '1.205' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalType ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:scaledExponent a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:scaledDecimalOutwardMap ;
+    gmeow:caseInput '1e2' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalType ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:rationalZeroDenominator a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:reducedRationalOutwardMap ;
+    gmeow:caseInput '"1/0"' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalType ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:textSurrogate a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:scalarTextOutwardMap ;
+    gmeow:caseInput '"\\ud800"' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalType ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:stateCaseVariant a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:stateOutwardMap ;
+    gmeow:caseInput '"North, exposed"' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalType ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:octetPadding a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:octetStringOutwardMap ;
+    gmeow:caseInput '"TR=="' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalType ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:utcNoLeapDay a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:utcSecondOutwardMap ;
+    gmeow:caseInput '"2023-02-29T00:00:00Z"' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalType ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:utcLeapSecond a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:utcSecondOutwardMap ;
+    gmeow:caseInput '"2016-12-31T23:59:60Z"' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalType ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:sequenceBadElement a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:sequenceOutwardMap ;
+    gmeow:caseInput '["a",1]' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalType ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:recordDuplicateKey a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:recordOutwardMap ;
+    gmeow:caseInput '{"code":"a","co\\u0064e":"b"}' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalType ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:recordCsvOptional a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:recordOutwardMap ;
+    gmeow:caseInput 'a CSV schema with an optional field' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalSchema ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:choiceUnknownLabel a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:choiceOutwardMap ;
+    gmeow:caseInput '["other","x"]' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalType ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:nullableNested a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:nullableOutwardMap ;
+    gmeow:caseInput '["nullable",["nullable",["text"]]]' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalSchema ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:bindingWrongPin a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:recordOutwardMap ;
+    gmeow:caseInput 'an expected pin that differs from the schema digest' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalBinding ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+ix:bindingSecond a gmeow:ConformanceCase ;
+    gmeow:exercisesDomainMap math:recordOutwardMap ;
+    gmeow:caseInput 'a second binding for the same source' ;
+    gmeow:expectedDisposition gmeow:dispositionRefused ;
+    gmeow:refusalCode gmeow:refusalBinding ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+math:booleanOutwardMap a math:DirectedDomainMap .
+math:booleanInwardMap a math:DirectedDomainMap .
+math:unboundedIntegerOutwardMap a math:DirectedDomainMap .
+math:unboundedIntegerInwardMap a math:DirectedDomainMap .
+math:integerRangeOutwardMap a math:DirectedDomainMap .
+math:integerRangeInwardMap a math:DirectedDomainMap .
+math:scaledDecimalOutwardMap a math:DirectedDomainMap .
+math:scaledDecimalInwardMap a math:DirectedDomainMap .
+math:reducedRationalOutwardMap a math:DirectedDomainMap .
+math:reducedRationalInwardMap a math:DirectedDomainMap .
+math:scalarTextOutwardMap a math:DirectedDomainMap .
+math:scalarTextInwardMap a math:DirectedDomainMap .
+math:stateOutwardMap a math:DirectedDomainMap .
+math:stateInwardMap a math:DirectedDomainMap .
+math:octetStringOutwardMap a math:DirectedDomainMap .
+math:octetStringInwardMap a math:DirectedDomainMap .
+math:utcSecondOutwardMap a math:DirectedDomainMap .
+math:utcSecondInwardMap a math:DirectedDomainMap .
+math:sequenceOutwardMap a math:DirectedDomainMap .
+math:sequenceInwardMap a math:DirectedDomainMap .
+math:recordOutwardMap a math:DirectedDomainMap .
+math:recordInwardMap a math:DirectedDomainMap .
+math:choiceOutwardMap a math:DirectedDomainMap .
+math:choiceInwardMap a math:DirectedDomainMap .
+math:nullableOutwardMap a math:DirectedDomainMap .
+math:nullableInwardMap a math:DirectedDomainMap .
