@@ -330,6 +330,9 @@ pub(super) fn check_regimes(
             )));
         }
     }
+    // Every family without exactly one regime is reported in one failure, so a registry
+    // that lacks several regimes is corrected in one run rather than one family at a time.
+    let mut unregulated: Vec<&str> = Vec::new();
     for family in &registry.families {
         let broad = family.namespaces.iter().any(|stem| {
             guarded
@@ -343,11 +346,17 @@ pub(super) fn check_regimes(
             .count();
         let native = usize::from(registry.native_kernel_families.contains(&family.iri));
         if usize::from(broad) + exempt + native != 1 {
-            return Err(registry_err(&format!(
-                "{} requires exactly one governance regime: broad guard, bounded exemption or native kernel guard",
-                family.name
-            )));
+            unregulated.push(family.name.as_str());
         }
+    }
+    if !unregulated.is_empty() {
+        return Err(registry_err(&format!(
+            "{} catalog famil{} require exactly one governance regime (broad guard, bounded \
+             exemption or native kernel guard): {}",
+            unregulated.len(),
+            if unregulated.len() == 1 { "y" } else { "ies" },
+            unregulated.join(", ")
+        )));
     }
     Ok(())
 }
