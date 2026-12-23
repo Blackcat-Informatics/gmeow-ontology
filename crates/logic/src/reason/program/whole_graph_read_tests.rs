@@ -311,10 +311,9 @@ fn an_uninterpreted_literal_datatype_withholds_the_whole_graph_read() {
 /// A maximum bound on a datatype property leaves an unrelated cardinality definition
 /// decidable.
 ///
-/// Obstruction kind: datatype upper-bound consistency. The datatype owner retains an
-/// obstruction until the complete native cardinality obligation decides the bound; the
-/// cardinality obligation decides it, so the world's completed statement read is not
-/// withheld.
+/// Obstruction kind: datatype maximum consistency. The bound has no request and no asserted
+/// filler, so the datatype family decides it consistent and the world's completed statement
+/// read is not withheld.
 #[test]
 fn a_datatype_upper_bound_does_not_withhold_the_whole_graph_read() {
     assert_clash_is_decided(vec![

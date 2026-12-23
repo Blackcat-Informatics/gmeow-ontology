@@ -46,13 +46,16 @@ const TOP_DATA_PROPERTY: &str = "http://www.w3.org/2002/07/owl#topDataProperty";
 const BOTTOM_DATA_PROPERTY: &str = "http://www.w3.org/2002/07/owl#bottomDataProperty";
 const SAME_AS: &str = "http://www.w3.org/2002/07/owl#sameAs";
 const RULE_NAME: &str = "refute:datatype-value-space";
+const WITH_RESTRICTIONS: &str = "http://www.w3.org/2002/07/owl#withRestrictions";
+const INTERSECTION: &str = "http://www.w3.org/2002/07/owl#intersectionOf";
+const UNION: &str = "http://www.w3.org/2002/07/owl#unionOf";
 const DEFINITION_FIELDS: &[&str] = &[
     ON_DATATYPE,
-    "http://www.w3.org/2002/07/owl#withRestrictions",
+    WITH_RESTRICTIONS,
     DATATYPE_COMPLEMENT,
     ONE_OF,
-    "http://www.w3.org/2002/07/owl#intersectionOf",
-    "http://www.w3.org/2002/07/owl#unionOf",
+    INTERSECTION,
+    UNION,
 ];
 const RESTRICTION_FIELDS: &[&str] = &[
     PROPERTY,
@@ -200,14 +203,31 @@ impl<'a> Model<'a> {
         }
     }
 
-    /// True when `root` enumerates resources with `owl:oneOf` over a complete, nonempty
-    /// list and is not a data range (see `Model::is_data_range`). A data range enumerates
-    /// literals, so such a root is a nominal class: the class model owns it with every
-    /// other definition it has, and it is not a datatype definition. A data range is still
-    /// prepared as one, so its resource enumeration is refused.
-    fn class_enumeration(&mut self, root: TermId) -> bool {
-        let heads = self.objects(root, ONE_OF);
-        let (Some(head), 1) = (heads.first(), heads.len()) else {
+    /// True when `root` is a class expression, not a datatype definition: it carries no
+    /// datatype-only constructor (`owl:onDatatype`, `owl:withRestrictions`,
+    /// `owl:datatypeComplementOf`), exactly one `owl:oneOf`, `owl:unionOf` or
+    /// `owl:intersectionOf` over a complete, nonempty list of resources, and neither it nor
+    /// a member of its union or intersection is a data range (see `Model::is_data_range`).
+    /// Classes and data ranges share those three constructors; a data range enumerates
+    /// literals and combines data ranges, so such a root is a class and the class model
+    /// owns it with every other definition it has. A data range is still prepared as one,
+    /// so a resource enumeration or a class operand inside it is refused.
+    fn class_expression(&mut self, root: TermId) -> bool {
+        if [ON_DATATYPE, WITH_RESTRICTIONS, DATATYPE_COMPLEMENT]
+            .into_iter()
+            .any(|field| !self.objects(root, field).is_empty())
+        {
+            return false;
+        }
+        let constructors = [ONE_OF, UNION, INTERSECTION]
+            .into_iter()
+            .flat_map(|field| {
+                self.objects(root, field)
+                    .into_iter()
+                    .map(move |head| (field, head))
+            })
+            .collect::<Vec<_>>();
+        let [(field, head)] = constructors.as_slice() else {
             return false;
         };
         let head = self.rel.interner().resolve(*head).clone();
@@ -219,7 +239,7 @@ impl<'a> Model<'a> {
                 matches!(
                     self.rel.interner().resolve(*member),
                     TermValue::Iri(_) | TermValue::Blank { .. }
-                )
+                ) && (*field == ONE_OF || !self.is_data_range(*member))
             })
             && !self.is_data_range(root)
     }
@@ -432,6 +452,22 @@ struct Obligation {
     restrictions: BTreeSet<TermId>,
 }
 
+/// The bounds and evidence one obligation decides its maxima from.
+struct Maxima<'a> {
+    /// Each admitted maximum with its qualifier.
+    maxima: &'a [(u128, Option<TermId>)],
+    /// Each admitted exact bound with its qualifier.
+    exact: &'a [(u128, Option<TermId>)],
+    /// Each lower bound or exact bound with its qualifier and kind.
+    requests: &'a [(u128, Option<TermId>, BoundKind)],
+    /// The property's range roots.
+    universal: &'a BTreeSet<TermId>,
+    /// The prepared range plans.
+    plans: &'a [Arc<DatatypePlan>],
+    /// The asserted fillers.
+    values: &'a [Fact],
+}
+
 impl Obligation {
     fn scope(&self, model: &Model<'_>) -> NativeObligationScope {
         NativeObligationScope::Property {
@@ -581,6 +617,112 @@ impl Obligation {
         Ok(())
     }
 
+    /// Decides this individual's maxima, counting each exact bound as one.
+    ///
+    /// When every request draws from one space, a request larger than a maximum that
+    /// counts every filler of that space is a clash. Such a maximum is unqualified, or is
+    /// qualified by that space or by a property range. A filler that can arrive through a
+    /// sub-property, an equivalent property or an identified individual only adds values,
+    /// so the clash stays sound, but consistency is then left open.
+    ///
+    /// Otherwise a witness holds the asserted fillers plus fresh fillers for the requests,
+    /// and the case is consistent when the witness fits under the smallest maximum. With
+    /// one requested space that holds every asserted filler, the witness needs the larger
+    /// of the asserted count and the largest request; otherwise it needs their sum over
+    /// every request. Lexically distinct literals count as distinct, which over-approximates
+    /// the witness and so only ever withholds. A case decided neither way is obstructed.
+    fn decide_maxima(
+        &self,
+        model: &mut Model<'_>,
+        bounds: &Maxima<'_>,
+        output: &mut NativeFamilyOutcome,
+        ledger: &mut NativeFamilyLedger,
+    ) -> gmeow_errors::Result<()> {
+        let Some(smallest) = bounds
+            .maxima
+            .iter()
+            .chain(bounds.exact)
+            .map(|(limit, _)| *limit)
+            .min()
+        else {
+            return Ok(());
+        };
+        if !ledger.charge(1) {
+            return Ok(());
+        }
+        let spaces = bounds
+            .requests
+            .iter()
+            .map(|(_, qualifier, _)| *qualifier)
+            .collect::<BTreeSet<_>>();
+        let largest = bounds
+            .requests
+            .iter()
+            .map(|(count, _, _)| *count)
+            .max()
+            .unwrap_or(0);
+        let one_space = match spaces.len() {
+            0 => Some(None),
+            1 => spaces.first().copied(),
+            _ => None,
+        };
+        if let Some(space) = one_space {
+            let counts_space = |limited: &Option<TermId>| {
+                limited.is_none()
+                    || *limited == space
+                    || limited.is_some_and(|root| bounds.universal.contains(&root))
+            };
+            if bounds
+                .maxima
+                .iter()
+                .any(|(limit, limited)| largest > *limit && counts_space(limited))
+            {
+                return self.clash(model, bounds.plans, None, output, ledger);
+            }
+        }
+        let property = model.name(self.property);
+        let asserted =
+            u128::try_from(model.objects(self.individual, &property).len()).unwrap_or(u128::MAX);
+        let witness = match one_space {
+            Some(space) if self.holds_every_value(model, space, bounds)? => asserted.max(largest),
+            _ => bounds
+                .requests
+                .iter()
+                .fold(asserted, |sum, (count, _, _)| sum.saturating_add(*count)),
+        };
+        if witness > smallest || model.fillers_may_be_hidden(self.individual, self.property) {
+            output.obstruct(
+                NativeObstructionKind::UnsupportedCombination,
+                "datatype maximum consistency requires a joint value-space model of the asserted, requested and hidden fillers",
+                model
+                    .input
+                    .support(&self.premises(model, bounds.plans, None), ledger)?,
+            );
+        }
+        Ok(())
+    }
+
+    /// True when every asserted filler lies in `space`: the property range when `space` is
+    /// `None` or a range root, whose membership the value checks already decide, or else a
+    /// qualifier whose prepared plan contains every asserted value.
+    fn holds_every_value(
+        &self,
+        model: &mut Model<'_>,
+        space: Option<TermId>,
+        bounds: &Maxima<'_>,
+    ) -> gmeow_errors::Result<bool> {
+        let Some(root) = space.filter(|root| !bounds.universal.contains(root)) else {
+            return Ok(true);
+        };
+        let Ok(plan) = model.prepare(root) else {
+            return Ok(false);
+        };
+        Ok(bounds.values.iter().all(|fact| {
+            matches!(fact.object, TermValue::Literal { .. })
+                && plan.contains_value(&model.values.literal(&fact.object)) == Some(true)
+        }))
+    }
+
     fn evaluate(
         &self,
         model: &mut Model<'_>,
@@ -596,8 +738,8 @@ impl Obligation {
             }
         }
         let mut requests = Vec::<(u128, Option<TermId>, BoundKind)>::new();
-        // The tightest admitted maximum over this individual's fillers.
-        let mut upper: Option<u128> = None;
+        // Every admitted maximum over this individual's fillers, with its qualifier.
+        let mut maxima = Vec::<(u128, Option<TermId>)>::new();
         let mut exact_limits = Vec::new();
         for node in &self.restrictions {
             let fields: Vec<_> = RESTRICTION_FIELDS
@@ -666,7 +808,7 @@ impl Obligation {
                         continue;
                     }
                     if kind == BoundKind::Max {
-                        upper = Some(upper.map_or(count, |limit| limit.min(count)));
+                        maxima.push((count, qualifier));
                         continue;
                     }
                     if kind == BoundKind::Exact {
@@ -776,18 +918,7 @@ impl Obligation {
             output.obstruct(NativeObstructionKind::UnsupportedCombination, "interacting qualified existence and exact bounds require a joint value-space model",
                 model.input.support(&self.premises(model, &plans, None), ledger)?);
         }
-        // A maximum is inert only when it cannot be exceeded: no lower bound
-        // forces further fillers, no filler can arrive through a sub-property,
-        // equivalent property or identified individual, and the value-distinct
-        // asserted fillers already fit. Lexically distinct literals count as
-        // distinct, which over-approximates and so only ever withholds.
-        let upper_live = upper.is_some_and(|limit| {
-            let distinct = model.objects(self.individual, &property).len();
-            !requests.is_empty()
-                || usize::try_from(limit).is_ok_and(|limit| distinct > limit)
-                || model.fillers_may_be_hidden(self.individual, self.property)
-        });
-        for (count, qualifier, _) in requests {
+        for &(count, qualifier, _) in &requests {
             if !ledger.charge(1) {
                 break;
             }
@@ -849,10 +980,19 @@ impl Obligation {
                 ),
             }
         }
-        if upper_live || (!exact_limits.is_empty() && !values.is_empty()) {
-            output.obstruct(NativeObstructionKind::UnsupportedCombination, "datatype upper-bound consistency requires the complete native cardinality obligation",
-                model.input.support(&self.premises(model, &plans, None), ledger)?);
-        }
+        self.decide_maxima(
+            model,
+            &Maxima {
+                maxima: &maxima,
+                exact: &exact_limits,
+                requests: &requests,
+                universal: &universal,
+                plans: &plans,
+                values: &values,
+            },
+            &mut output,
+            ledger,
+        )?;
         output.finish(model.input, self.reads(model), ledger);
         Ok(output)
     }
@@ -904,7 +1044,7 @@ pub(crate) fn analyze(
         if ready
             && admitted
             && ledger.charge(1)
-            && !model.class_enumeration(root)
+            && !model.class_expression(root)
             && let Err(error) = model.prepare(root)
         {
             let fields = DEFINITION_FIELDS
