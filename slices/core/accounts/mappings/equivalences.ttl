@@ -44,12 +44,20 @@ gmeow:accountServiceHomepage skos:closeMatch foaf:accountServiceHomepage {|
 # so the DID Core vocabulary is the target. The endpoint is a close match only: DID Core
 # types the endpoint as a resource and a service-endpoint map, GMEOW as an xsd:anyURI.
 # gmeow:accountDid has no DID Core counterpart, because DID Core uses the DID as the
-# subject IRI of a document and defines no property that carries it. gmeow:accountName
-# has none either: AT Protocol publishes the handle through its own lexicon records, not
-# through a published RDF vocabulary.
+# subject IRI of a document and defines no property that carries it. The handle is one
+# value of the document's alsoKnownAs set, which DID Core defines as a set of RFC 3986
+# URIs. The correspondence is therefore partial: it names one member of that set and
+# does not carry the other values.
 gmeow:accountServiceEndpoint skos:closeMatch did:serviceEndpoint {|
     gmeow:sssomFile "gmeow-properties.sssom.tsv" ;
     gmeow:justification semapv:ManualMappingCuration ;
     gmeow:confidence 0.85 ;
     gmeow:comment "DID Core service endpoint; GMEOW keeps the time-scoped URL as an xsd:anyURI"
+|} .
+
+gmeow:accountName skos:closeMatch did:alsoKnownAs {|
+    gmeow:sssomFile "gmeow-properties.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "One member of the DID document's alsoKnownAs set, written as an at:// URI; GMEOW keeps the bare handle and adds the scheme on projection"
 |} .

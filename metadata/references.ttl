@@ -12432,6 +12432,7 @@ schema:validThrough a gmeow:CreativeWork ;
 
 <https://www.w3.org/TR/did-core/> a gmeow:CreativeWork ;
     rdfs:label "www.w3.org/TR/did-core"@en ;
+    gmeow:bibliographicCitation "W3C (2022) Decentralized Identifiers (DIDs) v1.0. W3C Recommendation, 19 July 2022." ;
     gmeow:sourceLocation "https://www.w3.org/TR/did-core/" .
 
 <https://www.w3.org/TR/odrl-model/> a gmeow:CreativeWork ;
