@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# A field states no presence rule.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://example.org/interchange/conformance/> .
+
+ex:field a gmeow:FieldDeclaration ; gmeow:fieldName "a" ; gmeow:fieldDomain ex:domain .

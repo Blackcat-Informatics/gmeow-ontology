@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# The CSV ledger counts the differing spellings and records that recovery leaves none lost.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?entry ?stage ?feature ?knowledge ?count ?step WHERE {
+  ?entry a gmeow:FidelityLossEntry ; gmeow:ledgerStage ?stage ; gmeow:affectedFeature ?feature ;
+    gmeow:countKnowledge ?knowledge ; gmeow:originatingStep ?step .
+  OPTIONAL { ?entry gmeow:lossCount ?count } }

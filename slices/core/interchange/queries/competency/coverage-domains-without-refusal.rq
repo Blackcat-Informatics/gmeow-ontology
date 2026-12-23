@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Every mapped domain and constructor has a refused case.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX math: <https://blackcatinformatics.ca/math/>
+SELECT DISTINCT ?domain WHERE {
+  ?m math:mapsDomain ?domain .
+  FILTER NOT EXISTS { ?c gmeow:exercisesDomainMap ?map ; gmeow:expectedDisposition gmeow:dispositionRefused . ?map math:mapsDomain ?domain } }

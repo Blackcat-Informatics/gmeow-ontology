@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# A mapping states no target revision.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://example.org/interchange/conformance/> .
+
+ex:source a gmeow:ProfileRevision .  ex:mapping a gmeow:DirectionalMapping ; gmeow:mappingSource ex:source ; gmeow:conversionDirection gmeow:conversionForward .

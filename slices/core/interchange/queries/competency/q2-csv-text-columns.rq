@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Both CSV columns are required text without a unit, so digits stay text.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ix: <https://blackcatinformatics.ca/gmeow/examples/interchange/>
+SELECT ?field ?domain ?presence WHERE {
+  ix:matrixProfile gmeow:declaresField ?field . ?field gmeow:fieldDomain ?domain ; gmeow:presenceRule ?presence .
+  FILTER NOT EXISTS { ?field gmeow:declaredUnit ?unit } }

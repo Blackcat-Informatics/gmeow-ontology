@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# A field states its domain, presence rule and, for a quantity, unit, frame, method and uncertainty.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ix: <https://blackcatinformatics.ca/gmeow/examples/interchange/>
+SELECT ?field ?domain ?presence ?unit ?frame ?method ?uncertainty WHERE {
+  ix:climateR1 gmeow:declaresField ?field .
+  ?field gmeow:fieldDomain ?domain ; gmeow:presenceRule ?presence .
+  OPTIONAL { ?field gmeow:declaredUnit ?unit }
+  OPTIONAL { ?field gmeow:declaredFrame ?frame }
+  OPTIONAL { ?field gmeow:declaredMethod ?method }
+  OPTIONAL { ?field gmeow:declaredUncertainty ?uncertainty } }

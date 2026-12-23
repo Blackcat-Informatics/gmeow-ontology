@@ -10911,3 +10911,1207 @@ msgstr "Le module lang — siège du vocabulaire de fondement `lang:`. Ses deux 
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/lang|https://blackcatinformatics.ca/gmeow/sliceConsumer"
 msgid "The meaning layer that gives forms denotations, the rendering-and-translation layer that maps between forms, and every generated lossy projection (OntoLex-Lemon, Universal Dependencies/CoNLL-U, NIF, TEI, BCP-47/ISO 639/ISO 15924, EBNF), each carrying a preservation judgment in the loss ledger. The Rust `lang-form` crate consumes the form AST as content-keyed forms — GMEOW's own identity discipline applied to language — and every textual, nominal, and notational surface across the ontology grounds in these sign-system and form terms. The `lang:` layer sits in the co-foundational grounding kernel (slices/grounding/README.md): its forms denote into `logic:` (which checks GMN signs against its operators), the mathematics slice's rendering seam grafts onto the general `lang:` rendering theory rather than forking it, and its own declared/measured magnitudes (GMN codebook rates, glyph token costs) ground in `math:Quantity` through the registered quantity seam."
 msgstr "La couche sémantique associe une dénotation à chaque forme. Le rendu et la traduction mettent les formes en correspondance. Les projections générées avec perte (OntoLex-Lemon, Universal Dependencies/CoNLL-U, NIF, TEI, BCP-47/ISO 639/ISO 15924, EBNF) inscrivent chacune un jugement de préservation au registre des pertes. La bibliothèque Rust `lang-form` identifie les formes de l’arbre syntaxique abstrait par leur contenu selon la règle d’identité de GMEOW. Les textes, noms et notations de l’ontologie reposent sur ces systèmes de signes et ces formes. Dans le noyau commun (slices/grounding/README.md), les formes de `lang:` ont leur dénotation dans `logic:`, qui vérifie les signes GMN par rapport à ses opérateurs. Le rendu mathématique réutilise la théorie générale du rendu de `lang:`. Les grandeurs déclarées ou mesurées, notamment les taux du dictionnaire GMN et le coût des glyphes en jetons, utilisent `math:Quantity` par la liaison enregistrée."
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializationForm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "serialization form"
+msgstr "forme de sérialisation"
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializationForm|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A structured carrier syntax with fixed lexical and structural rules, not a domain datatype or a meaning."
+msgstr "Syntaxe de support structurée aux règles lexicales et structurelles fixes, et non un type métier ou un sens."
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializationForm|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The serialization form describes carrier syntax only and assigns no domain meaning."
+msgstr "La notion « forme de sérialisation » ne décrit que la syntaxe du support et n’attribue aucun sens métier."
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializationForm|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a lang:SerializationForm ."
+msgstr "ex:item a lang:SerializationForm ."
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializationForm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a serialization form has to be named or compared."
+msgstr "À employer lorsqu’il faut nommer ou comparer « forme de sérialisation »."
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializationForm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using the serialization form as a statement about what a value means."
+msgstr "À éviter de traiter « forme de sérialisation » comme une affirmation sur le sens d’une valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializationForm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the individual as lang:SerializationForm and keep its source artifact."
+msgstr "Typez l’individu comme lang:SerializationForm et conservez son artefact source."
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializedOccurrence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "serialized occurrence"
+msgstr "occurrence sérialisée"
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializedOccurrence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One positioned occurrence of a cell, member, element or column value in an artifact; equal values at different positions stay distinct."
+msgstr "Occurrence positionnée d’une cellule, d’un membre, d’un élément ou d’une valeur de colonne dans un artefact ; des valeurs égales à des positions différentes restent distinctes."
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializedOccurrence|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The serialized occurrence describes carrier syntax only and assigns no domain meaning."
+msgstr "La notion « occurrence sérialisée » ne décrit que la syntaxe du support et n’attribue aucun sens métier."
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializedOccurrence|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a lang:SerializedOccurrence ."
+msgstr "ex:item a lang:SerializedOccurrence ."
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializedOccurrence|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a serialized occurrence has to be named or compared."
+msgstr "À employer lorsqu’il faut nommer ou comparer « occurrence sérialisée »."
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializedOccurrence|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using the serialized occurrence as a statement about what a value means."
+msgstr "À éviter de traiter « occurrence sérialisée » comme une affirmation sur le sens d’une valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/SerializedOccurrence|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the individual as lang:SerializedOccurrence and keep its source artifact."
+msgstr "Typez l’individu comme lang:SerializedOccurrence et conservez son artefact source."
+
+msgctxt "https://blackcatinformatics.ca/lang/ColumnForm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "column form"
+msgstr "forme de colonne"
+
+msgctxt "https://blackcatinformatics.ca/lang/ColumnForm|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The physical declaration of one column in a columnar representation, separate from what the field means."
+msgstr "Déclaration physique d’une colonne dans une représentation en colonnes, distincte du sens du champ."
+
+msgctxt "https://blackcatinformatics.ca/lang/ColumnForm|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The column form describes carrier syntax only and assigns no domain meaning."
+msgstr "La notion « forme de colonne » ne décrit que la syntaxe du support et n’attribue aucun sens métier."
+
+msgctxt "https://blackcatinformatics.ca/lang/ColumnForm|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a lang:ColumnForm ."
+msgstr "ex:item a lang:ColumnForm ."
+
+msgctxt "https://blackcatinformatics.ca/lang/ColumnForm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a column form has to be named or compared."
+msgstr "À employer lorsqu’il faut nommer ou comparer « forme de colonne »."
+
+msgctxt "https://blackcatinformatics.ca/lang/ColumnForm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using the column form as a statement about what a value means."
+msgstr "À éviter de traiter « forme de colonne » comme une affirmation sur le sens d’une valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/ColumnForm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the individual as lang:ColumnForm and keep its source artifact."
+msgstr "Typez l’individu comme lang:ColumnForm et conservez son artefact source."
+
+msgctxt "https://blackcatinformatics.ca/lang/FieldQuoting|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "field quoting"
+msgstr "mise entre guillemets"
+
+msgctxt "https://blackcatinformatics.ca/lang/FieldQuoting|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether a delimited field is written inside quotation marks, not a property of its decoded value."
+msgstr "Indique si un champ délimité est écrit entre guillemets, sans être une propriété de sa valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/FieldQuoting|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The field quoting describes carrier syntax only and assigns no domain meaning."
+msgstr "La notion « mise entre guillemets » ne décrit que la syntaxe du support et n’attribue aucun sens métier."
+
+msgctxt "https://blackcatinformatics.ca/lang/FieldQuoting|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a lang:FieldQuoting ."
+msgstr "ex:item a lang:FieldQuoting ."
+
+msgctxt "https://blackcatinformatics.ca/lang/FieldQuoting|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a field quoting has to be named or compared."
+msgstr "À employer lorsqu’il faut nommer ou comparer « mise entre guillemets »."
+
+msgctxt "https://blackcatinformatics.ca/lang/FieldQuoting|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using the field quoting as a statement about what a value means."
+msgstr "À éviter de traiter « mise entre guillemets » comme une affirmation sur le sens d’une valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/FieldQuoting|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the individual as lang:FieldQuoting and keep its source artifact."
+msgstr "Typez l’individu comme lang:FieldQuoting et conservez son artefact source."
+
+msgctxt "https://blackcatinformatics.ca/lang/RecordEnding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "record ending"
+msgstr "fin d’enregistrement"
+
+msgctxt "https://blackcatinformatics.ca/lang/RecordEnding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The octets, or their absence, that terminate one record of a delimited text."
+msgstr "Octets, ou leur absence, qui terminent un enregistrement d’un texte délimité."
+
+msgctxt "https://blackcatinformatics.ca/lang/RecordEnding|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The record ending describes carrier syntax only and assigns no domain meaning."
+msgstr "La notion « fin d’enregistrement » ne décrit que la syntaxe du support et n’attribue aucun sens métier."
+
+msgctxt "https://blackcatinformatics.ca/lang/RecordEnding|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a lang:RecordEnding ."
+msgstr "ex:item a lang:RecordEnding ."
+
+msgctxt "https://blackcatinformatics.ca/lang/RecordEnding|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a record ending has to be named or compared."
+msgstr "À employer lorsqu’il faut nommer ou comparer « fin d’enregistrement »."
+
+msgctxt "https://blackcatinformatics.ca/lang/RecordEnding|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using the record ending as a statement about what a value means."
+msgstr "À éviter de traiter « fin d’enregistrement » comme une affirmation sur le sens d’une valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/RecordEnding|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the individual as lang:RecordEnding and keep its source artifact."
+msgstr "Typez l’individu comme lang:RecordEnding et conservez son artefact source."
+
+msgctxt "https://blackcatinformatics.ca/lang/PhysicalType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "physical type"
+msgstr "type physique"
+
+msgctxt "https://blackcatinformatics.ca/lang/PhysicalType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The storage primitive of a column, not the value domain it encodes."
+msgstr "Primitive de stockage d’une colonne, et non le domaine de valeurs qu’elle code."
+
+msgctxt "https://blackcatinformatics.ca/lang/PhysicalType|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The physical type describes carrier syntax only and assigns no domain meaning."
+msgstr "La notion « type physique » ne décrit que la syntaxe du support et n’attribue aucun sens métier."
+
+msgctxt "https://blackcatinformatics.ca/lang/PhysicalType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a lang:PhysicalType ."
+msgstr "ex:item a lang:PhysicalType ."
+
+msgctxt "https://blackcatinformatics.ca/lang/PhysicalType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a physical type has to be named or compared."
+msgstr "À employer lorsqu’il faut nommer ou comparer « type physique »."
+
+msgctxt "https://blackcatinformatics.ca/lang/PhysicalType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using the physical type as a statement about what a value means."
+msgstr "À éviter de traiter « type physique » comme une affirmation sur le sens d’une valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/PhysicalType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the individual as lang:PhysicalType and keep its source artifact."
+msgstr "Typez l’individu comme lang:PhysicalType et conservez son artefact source."
+
+msgctxt "https://blackcatinformatics.ca/lang/LogicalAnnotation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logical annotation"
+msgstr "annotation logique"
+
+msgctxt "https://blackcatinformatics.ca/lang/LogicalAnnotation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A declared reading layered on a physical column type, such as decimal or timestamp."
+msgstr "Lecture déclarée superposée à un type physique, telle que décimal ou horodatage."
+
+msgctxt "https://blackcatinformatics.ca/lang/LogicalAnnotation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The logical annotation describes carrier syntax only and assigns no domain meaning."
+msgstr "La notion « annotation logique » ne décrit que la syntaxe du support et n’attribue aucun sens métier."
+
+msgctxt "https://blackcatinformatics.ca/lang/LogicalAnnotation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a lang:LogicalAnnotation ."
+msgstr "ex:item a lang:LogicalAnnotation ."
+
+msgctxt "https://blackcatinformatics.ca/lang/LogicalAnnotation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a logical annotation has to be named or compared."
+msgstr "À employer lorsqu’il faut nommer ou comparer « annotation logique »."
+
+msgctxt "https://blackcatinformatics.ca/lang/LogicalAnnotation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using the logical annotation as a statement about what a value means."
+msgstr "À éviter de traiter « annotation logique » comme une affirmation sur le sens d’une valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/LogicalAnnotation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the individual as lang:LogicalAnnotation and keep its source artifact."
+msgstr "Typez l’individu comme lang:LogicalAnnotation et conservez son artefact source."
+
+msgctxt "https://blackcatinformatics.ca/lang/RepetitionMode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "repetition mode"
+msgstr "mode de répétition"
+
+msgctxt "https://blackcatinformatics.ca/lang/RepetitionMode|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether a column occurrence is mandatory, optional or repeated within its parent."
+msgstr "Indique si une occurrence de colonne est obligatoire, facultative ou répétée dans son parent."
+
+msgctxt "https://blackcatinformatics.ca/lang/RepetitionMode|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The repetition mode describes carrier syntax only and assigns no domain meaning."
+msgstr "La notion « mode de répétition » ne décrit que la syntaxe du support et n’attribue aucun sens métier."
+
+msgctxt "https://blackcatinformatics.ca/lang/RepetitionMode|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a lang:RepetitionMode ."
+msgstr "ex:item a lang:RepetitionMode ."
+
+msgctxt "https://blackcatinformatics.ca/lang/RepetitionMode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a repetition mode has to be named or compared."
+msgstr "À employer lorsqu’il faut nommer ou comparer « mode de répétition »."
+
+msgctxt "https://blackcatinformatics.ca/lang/RepetitionMode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using the repetition mode as a statement about what a value means."
+msgstr "À éviter de traiter « mode de répétition » comme une affirmation sur le sens d’une valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/RepetitionMode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the individual as lang:RepetitionMode and keep its source artifact."
+msgstr "Typez l’individu comme lang:RepetitionMode et conservez son artefact source."
+
+msgctxt "https://blackcatinformatics.ca/lang/csvRectangular|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "rectangular CSV"
+msgstr "CSV rectangulaire"
+
+msgctxt "https://blackcatinformatics.ca/lang/csvRectangular|http://www.w3.org/2004/02/skos/core#definition"
+msgid "UTF-8 comma-separated text whose records all have one width, admitting both CRLF and bare LF record endings."
+msgstr "Texte UTF-8 séparé par des virgules dont tous les enregistrements ont la même largeur, admettant les fins CRLF et LF seul."
+
+msgctxt "https://blackcatinformatics.ca/lang/csvRectangular|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The rectangular CSV is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « CSV rectangulaire » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/csvRectangular|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:csvRectangular ."
+msgstr "ex:occurrence ex:names lang:csvRectangular ."
+
+msgctxt "https://blackcatinformatics.ca/lang/csvRectangular|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the rectangular CSV."
+msgstr "À employer lorsqu’un artefact présente « CSV rectangulaire »."
+
+msgctxt "https://blackcatinformatics.ca/lang/csvRectangular|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the rectangular CSV from a decoded value."
+msgstr "À éviter de déduire « CSV rectangulaire » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/csvRectangular|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:csvRectangular by IRI and add no local copy."
+msgstr "Désignez lang:csvRectangular par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/orderedJson|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ordered JSON"
+msgstr "JSON ordonné"
+
+msgctxt "https://blackcatinformatics.ca/lang/orderedJson|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One UTF-8 JSON value whose member occurrences keep input order and duplicates and whose numbers keep their exact tokens."
+msgstr "Valeur JSON UTF-8 unique dont les membres gardent l’ordre et les doublons et dont les nombres gardent leurs lexèmes exacts."
+
+msgctxt "https://blackcatinformatics.ca/lang/orderedJson|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The ordered JSON is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « JSON ordonné » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/orderedJson|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:orderedJson ."
+msgstr "ex:occurrence ex:names lang:orderedJson ."
+
+msgctxt "https://blackcatinformatics.ca/lang/orderedJson|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the ordered JSON."
+msgstr "À employer lorsqu’un artefact présente « JSON ordonné »."
+
+msgctxt "https://blackcatinformatics.ca/lang/orderedJson|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the ordered JSON from a decoded value."
+msgstr "À éviter de déduire « JSON ordonné » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/orderedJson|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:orderedJson by IRI and add no local copy."
+msgstr "Désignez lang:orderedJson par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/parquetLogicalForm|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Parquet logical columns"
+msgstr "colonnes logiques Parquet"
+
+msgctxt "https://blackcatinformatics.ca/lang/parquetLogicalForm|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The columnar representation of declared fields through physical types, logical annotations, nesting and repetition, without page or footer layout."
+msgstr "Représentation en colonnes des champs déclarés par types physiques, annotations logiques, imbrication et répétition, sans disposition de pages ni de pied."
+
+msgctxt "https://blackcatinformatics.ca/lang/parquetLogicalForm|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The Parquet logical columns is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « colonnes logiques Parquet » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/parquetLogicalForm|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:parquetLogicalForm ."
+msgstr "ex:occurrence ex:names lang:parquetLogicalForm ."
+
+msgctxt "https://blackcatinformatics.ca/lang/parquetLogicalForm|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the Parquet logical columns."
+msgstr "À employer lorsqu’un artefact présente « colonnes logiques Parquet »."
+
+msgctxt "https://blackcatinformatics.ca/lang/parquetLogicalForm|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the Parquet logical columns from a decoded value."
+msgstr "À éviter de déduire « colonnes logiques Parquet » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/parquetLogicalForm|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:parquetLogicalForm by IRI and add no local copy."
+msgstr "Désignez lang:parquetLogicalForm par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/quotedField|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quoted field"
+msgstr "champ entre guillemets"
+
+msgctxt "https://blackcatinformatics.ca/lang/quotedField|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A field written between quotation marks with internal marks doubled."
+msgstr "Champ écrit entre guillemets, les guillemets internes étant doublés."
+
+msgctxt "https://blackcatinformatics.ca/lang/quotedField|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The quoted field is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « champ entre guillemets » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/quotedField|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:quotedField ."
+msgstr "ex:occurrence ex:names lang:quotedField ."
+
+msgctxt "https://blackcatinformatics.ca/lang/quotedField|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the quoted field."
+msgstr "À employer lorsqu’un artefact présente « champ entre guillemets »."
+
+msgctxt "https://blackcatinformatics.ca/lang/quotedField|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the quoted field from a decoded value."
+msgstr "À éviter de déduire « champ entre guillemets » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/quotedField|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:quotedField by IRI and add no local copy."
+msgstr "Désignez lang:quotedField par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/unquotedField|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unquoted field"
+msgstr "champ sans guillemets"
+
+msgctxt "https://blackcatinformatics.ca/lang/unquotedField|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A field written bare, containing no comma, quotation mark, carriage return or line feed."
+msgstr "Champ écrit nu, sans virgule, guillemet, retour chariot ni saut de ligne."
+
+msgctxt "https://blackcatinformatics.ca/lang/unquotedField|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The unquoted field is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « champ sans guillemets » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/unquotedField|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:unquotedField ."
+msgstr "ex:occurrence ex:names lang:unquotedField ."
+
+msgctxt "https://blackcatinformatics.ca/lang/unquotedField|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the unquoted field."
+msgstr "À employer lorsqu’un artefact présente « champ sans guillemets »."
+
+msgctxt "https://blackcatinformatics.ca/lang/unquotedField|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the unquoted field from a decoded value."
+msgstr "À éviter de déduire « champ sans guillemets » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/unquotedField|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:unquotedField by IRI and add no local copy."
+msgstr "Désignez lang:unquotedField par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingCrlf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CRLF ending"
+msgstr "fin CRLF"
+
+msgctxt "https://blackcatinformatics.ca/lang/endingCrlf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A carriage return followed by a line feed."
+msgstr "Retour chariot suivi d’un saut de ligne."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingCrlf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The CRLF ending is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « fin CRLF » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingCrlf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:endingCrlf ."
+msgstr "ex:occurrence ex:names lang:endingCrlf ."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingCrlf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the CRLF ending."
+msgstr "À employer lorsqu’un artefact présente « fin CRLF »."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingCrlf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the CRLF ending from a decoded value."
+msgstr "À éviter de déduire « fin CRLF » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingCrlf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:endingCrlf by IRI and add no local copy."
+msgstr "Désignez lang:endingCrlf par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingLf|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "LF ending"
+msgstr "fin LF"
+
+msgctxt "https://blackcatinformatics.ca/lang/endingLf|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A single line feed."
+msgstr "Un seul saut de ligne."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingLf|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The LF ending is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « fin LF » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingLf|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:endingLf ."
+msgstr "ex:occurrence ex:names lang:endingLf ."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingLf|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the LF ending."
+msgstr "À employer lorsqu’un artefact présente « fin LF »."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingLf|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the LF ending from a decoded value."
+msgstr "À éviter de déduire « fin LF » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingLf|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:endingLf by IRI and add no local copy."
+msgstr "Désignez lang:endingLf par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingNone|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "absent ending"
+msgstr "fin absente"
+
+msgctxt "https://blackcatinformatics.ca/lang/endingNone|http://www.w3.org/2004/02/skos/core#definition"
+msgid "No terminating octet, possible only on the last record."
+msgstr "Aucun octet de terminaison, possible seulement pour le dernier enregistrement."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingNone|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The absent ending is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « fin absente » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingNone|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:endingNone ."
+msgstr "ex:occurrence ex:names lang:endingNone ."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingNone|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the absent ending."
+msgstr "À employer lorsqu’un artefact présente « fin absente »."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingNone|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the absent ending from a decoded value."
+msgstr "À éviter de déduire « fin absente » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/endingNone|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:endingNone by IRI and add no local copy."
+msgstr "Désignez lang:endingNone par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalInt32|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "32-bit integer column"
+msgstr "colonne entière 32 bits"
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalInt32|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A signed two’s complement storage primitive of 32 bits."
+msgstr "Primitive de stockage signée en complément à deux sur 32 bits."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalInt32|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The 32-bit integer column is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « colonne entière 32 bits » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalInt32|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:physicalInt32 ."
+msgstr "ex:occurrence ex:names lang:physicalInt32 ."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalInt32|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the 32-bit integer column."
+msgstr "À employer lorsqu’un artefact présente « colonne entière 32 bits »."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalInt32|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the 32-bit integer column from a decoded value."
+msgstr "À éviter de déduire « colonne entière 32 bits » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalInt32|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:physicalInt32 by IRI and add no local copy."
+msgstr "Désignez lang:physicalInt32 par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalInt64|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "64-bit integer column"
+msgstr "colonne entière 64 bits"
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalInt64|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A signed two’s complement storage primitive of 64 bits."
+msgstr "Primitive de stockage signée en complément à deux sur 64 bits."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalInt64|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The 64-bit integer column is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « colonne entière 64 bits » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalInt64|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:physicalInt64 ."
+msgstr "ex:occurrence ex:names lang:physicalInt64 ."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalInt64|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the 64-bit integer column."
+msgstr "À employer lorsqu’un artefact présente « colonne entière 64 bits »."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalInt64|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the 64-bit integer column from a decoded value."
+msgstr "À éviter de déduire « colonne entière 64 bits » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalInt64|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:physicalInt64 by IRI and add no local copy."
+msgstr "Désignez lang:physicalInt64 par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalDouble|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "double-precision column"
+msgstr "colonne double précision"
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalDouble|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A binary floating-point storage primitive of 64 bits, which holds no arbitrary decimal fraction exactly."
+msgstr "Primitive flottante binaire sur 64 bits, qui ne contient pas exactement toute fraction décimale."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalDouble|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The double-precision column is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « colonne double précision » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalDouble|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:physicalDouble ."
+msgstr "ex:occurrence ex:names lang:physicalDouble ."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalDouble|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the double-precision column."
+msgstr "À employer lorsqu’un artefact présente « colonne double précision »."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalDouble|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the double-precision column from a decoded value."
+msgstr "À éviter de déduire « colonne double précision » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalDouble|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:physicalDouble by IRI and add no local copy."
+msgstr "Désignez lang:physicalDouble par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalByteArray|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "byte array column"
+msgstr "colonne de tableau d’octets"
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalByteArray|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A variable-length octet storage primitive."
+msgstr "Primitive de stockage d’octets de longueur variable."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalByteArray|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The byte array column is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « colonne de tableau d’octets » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalByteArray|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:physicalByteArray ."
+msgstr "ex:occurrence ex:names lang:physicalByteArray ."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalByteArray|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the byte array column."
+msgstr "À employer lorsqu’un artefact présente « colonne de tableau d’octets »."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalByteArray|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the byte array column from a decoded value."
+msgstr "À éviter de déduire « colonne de tableau d’octets » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalByteArray|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:physicalByteArray by IRI and add no local copy."
+msgstr "Désignez lang:physicalByteArray par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationDecimal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "decimal annotation"
+msgstr "annotation décimale"
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationDecimal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reading of a stored integer as a decimal with declared precision and scale."
+msgstr "Lecture d’un entier stocké comme un décimal de précision et d’échelle déclarées."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationDecimal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The decimal annotation is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « annotation décimale » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationDecimal|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:annotationDecimal ."
+msgstr "ex:occurrence ex:names lang:annotationDecimal ."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationDecimal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the decimal annotation."
+msgstr "À employer lorsqu’un artefact présente « annotation décimale »."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationDecimal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the decimal annotation from a decoded value."
+msgstr "À éviter de déduire « annotation décimale » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationDecimal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:annotationDecimal by IRI and add no local copy."
+msgstr "Désignez lang:annotationDecimal par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationTimestamp|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "timestamp annotation"
+msgstr "annotation d’horodatage"
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationTimestamp|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reading of a stored integer as a count of time units since the epoch."
+msgstr "Lecture d’un entier stocké comme un nombre d’unités de temps depuis l’époque."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationTimestamp|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The timestamp annotation is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « annotation d’horodatage » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationTimestamp|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:annotationTimestamp ."
+msgstr "ex:occurrence ex:names lang:annotationTimestamp ."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationTimestamp|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the timestamp annotation."
+msgstr "À employer lorsqu’un artefact présente « annotation d’horodatage »."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationTimestamp|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the timestamp annotation from a decoded value."
+msgstr "À éviter de déduire « annotation d’horodatage » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationTimestamp|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:annotationTimestamp by IRI and add no local copy."
+msgstr "Désignez lang:annotationTimestamp par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationList|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "list annotation"
+msgstr "annotation de liste"
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationList|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A reading of a nested group as an ordered list."
+msgstr "Lecture d’un groupe imbriqué comme une liste ordonnée."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationList|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The list annotation is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « annotation de liste » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationList|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:annotationList ."
+msgstr "ex:occurrence ex:names lang:annotationList ."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationList|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the list annotation."
+msgstr "À employer lorsqu’un artefact présente « annotation de liste »."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationList|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the list annotation from a decoded value."
+msgstr "À éviter de déduire « annotation de liste » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/annotationList|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:annotationList by IRI and add no local copy."
+msgstr "Désignez lang:annotationList par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionRequired|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "required repetition"
+msgstr "répétition obligatoire"
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionRequired|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Exactly one value occurs in each parent."
+msgstr "Exactement une valeur dans chaque parent."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionRequired|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The required repetition is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « répétition obligatoire » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionRequired|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:repetitionRequired ."
+msgstr "ex:occurrence ex:names lang:repetitionRequired ."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionRequired|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the required repetition."
+msgstr "À employer lorsqu’un artefact présente « répétition obligatoire »."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionRequired|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the required repetition from a decoded value."
+msgstr "À éviter de déduire « répétition obligatoire » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionRequired|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:repetitionRequired by IRI and add no local copy."
+msgstr "Désignez lang:repetitionRequired par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionOptional|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "optional repetition"
+msgstr "répétition facultative"
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionOptional|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The value is present or null in each parent."
+msgstr "La valeur est présente ou nulle dans chaque parent."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionOptional|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The optional repetition is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « répétition facultative » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionOptional|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:repetitionOptional ."
+msgstr "ex:occurrence ex:names lang:repetitionOptional ."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionOptional|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the optional repetition."
+msgstr "À employer lorsqu’un artefact présente « répétition facultative »."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionOptional|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the optional repetition from a decoded value."
+msgstr "À éviter de déduire « répétition facultative » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionOptional|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:repetitionOptional by IRI and add no local copy."
+msgstr "Désignez lang:repetitionOptional par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionRepeated|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "repeated values"
+msgstr "valeurs répétées"
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionRepeated|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Any number of values occur in each parent, in order."
+msgstr "Un nombre quelconque de valeurs, ordonnées, dans chaque parent."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionRepeated|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The repeated values is a lexical or physical distinction, kept even when two spellings denote one value."
+msgstr "La notion « valeurs répétées » est une distinction lexicale ou physique, conservée même quand deux graphies désignent une même valeur."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionRepeated|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:occurrence ex:names lang:repetitionRepeated ."
+msgstr "ex:occurrence ex:names lang:repetitionRepeated ."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionRepeated|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when an artifact exhibits the repeated values."
+msgstr "À employer lorsqu’un artefact présente « valeurs répétées »."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionRepeated|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the repeated values from a decoded value."
+msgstr "À éviter de déduire « valeurs répétées » d’une valeur décodée."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionRepeated|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to lang:repetitionRepeated by IRI and add no local copy."
+msgstr "Désignez lang:repetitionRepeated par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceIn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "occurrence in artifact"
+msgstr "occurrence dans l’artefact"
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceIn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an occurrence to the artifact that contains it."
+msgstr "Relie une occurrence à l’artefact qui la contient."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceIn|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property occurrence in artifact records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « occurrence dans l’artefact » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceIn|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:occurrenceIn ex:value ."
+msgstr "ex:subject lang:occurrenceIn ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceIn|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the occurrence in artifact of the subject."
+msgstr "À employer pour énoncer la propriété « occurrence dans l’artefact » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceIn|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the occurrence in artifact away during transcription."
+msgstr "À éviter de normaliser « occurrence dans l’artefact » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceIn|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:occurrenceIn once per occurrence or declaration."
+msgstr "Affirmez lang:occurrenceIn une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceContainer|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "containing occurrence"
+msgstr "occurrence englobante"
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceContainer|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an occurrence to the enclosing occurrence."
+msgstr "Relie une occurrence à l’occurrence qui l’englobe."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceContainer|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property containing occurrence records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « occurrence englobante » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceContainer|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:occurrenceContainer ex:value ."
+msgstr "ex:subject lang:occurrenceContainer ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceContainer|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the containing occurrence of the subject."
+msgstr "À employer pour énoncer la propriété « occurrence englobante » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceContainer|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the containing occurrence away during transcription."
+msgstr "À éviter de normaliser « occurrence englobante » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceContainer|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:occurrenceContainer once per occurrence or declaration."
+msgstr "Affirmez lang:occurrenceContainer une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceOrdinal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "occurrence ordinal"
+msgstr "rang de l’occurrence"
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceOrdinal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The zero-based position of an occurrence among its siblings."
+msgstr "Position, à partir de zéro, d’une occurrence parmi ses voisines."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceOrdinal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property occurrence ordinal records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « rang de l’occurrence » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceOrdinal|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:occurrenceOrdinal ex:value ."
+msgstr "ex:subject lang:occurrenceOrdinal ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceOrdinal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the occurrence ordinal of the subject."
+msgstr "À employer pour énoncer la propriété « rang de l’occurrence » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceOrdinal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the occurrence ordinal away during transcription."
+msgstr "À éviter de normaliser « rang de l’occurrence » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceOrdinal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:occurrenceOrdinal once per occurrence or declaration."
+msgstr "Affirmez lang:occurrenceOrdinal une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/decodedMemberName|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "decoded member name"
+msgstr "nom de membre décodé"
+
+msgctxt "https://blackcatinformatics.ca/lang/decodedMemberName|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The member name after escape decoding, repeated for duplicate members."
+msgstr "Nom du membre après décodage des échappements, répété pour les membres en double."
+
+msgctxt "https://blackcatinformatics.ca/lang/decodedMemberName|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property decoded member name records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « nom de membre décodé » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/decodedMemberName|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:decodedMemberName ex:value ."
+msgstr "ex:subject lang:decodedMemberName ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/decodedMemberName|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the decoded member name of the subject."
+msgstr "À employer pour énoncer la propriété « nom de membre décodé » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/decodedMemberName|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the decoded member name away during transcription."
+msgstr "À éviter de normaliser « nom de membre décodé » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/decodedMemberName|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:decodedMemberName once per occurrence or declaration."
+msgstr "Affirmez lang:decodedMemberName une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/exactToken|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exact token"
+msgstr "lexème exact"
+
+msgctxt "https://blackcatinformatics.ca/lang/exactToken|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The characters of the occurrence exactly as written, including quoting and escapes."
+msgstr "Caractères de l’occurrence exactement tels qu’écrits, guillemets et échappements compris."
+
+msgctxt "https://blackcatinformatics.ca/lang/exactToken|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property exact token records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « lexème exact » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/exactToken|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:exactToken ex:value ."
+msgstr "ex:subject lang:exactToken ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/exactToken|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the exact token of the subject."
+msgstr "À employer pour énoncer la propriété « lexème exact » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/exactToken|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the exact token away during transcription."
+msgstr "À éviter de normaliser « lexème exact » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/exactToken|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:exactToken once per occurrence or declaration."
+msgstr "Affirmez lang:exactToken une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/decodedScalarValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "decoded scalar value"
+msgstr "valeur scalaire décodée"
+
+msgctxt "https://blackcatinformatics.ca/lang/decodedScalarValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The Unicode scalar sequence an occurrence decodes to, without any typed reading."
+msgstr "Suite de scalaires Unicode obtenue par décodage, sans lecture typée."
+
+msgctxt "https://blackcatinformatics.ca/lang/decodedScalarValue|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property decoded scalar value records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « valeur scalaire décodée » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/decodedScalarValue|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:decodedScalarValue ex:value ."
+msgstr "ex:subject lang:decodedScalarValue ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/decodedScalarValue|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the decoded scalar value of the subject."
+msgstr "À employer pour énoncer la propriété « valeur scalaire décodée » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/decodedScalarValue|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the decoded scalar value away during transcription."
+msgstr "À éviter de normaliser « valeur scalaire décodée » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/decodedScalarValue|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:decodedScalarValue once per occurrence or declaration."
+msgstr "Affirmez lang:decodedScalarValue une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceAnchor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "occurrence span"
+msgstr "étendue de l’occurrence"
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceAnchor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an occurrence to the stand-off anchor giving its span in the artifact."
+msgstr "Relie une occurrence à l’ancre externe qui donne son étendue dans l’artefact."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceAnchor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property occurrence span records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « étendue de l’occurrence » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceAnchor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:occurrenceAnchor ex:value ."
+msgstr "ex:subject lang:occurrenceAnchor ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceAnchor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the occurrence span of the subject."
+msgstr "À employer pour énoncer la propriété « étendue de l’occurrence » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceAnchor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the occurrence span away during transcription."
+msgstr "À éviter de normaliser « étendue de l’occurrence » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/occurrenceAnchor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:occurrenceAnchor once per occurrence or declaration."
+msgstr "Affirmez lang:occurrenceAnchor une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/fieldQuoting|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "quoting of the field"
+msgstr "guillemets du champ"
+
+msgctxt "https://blackcatinformatics.ca/lang/fieldQuoting|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Records whether a delimited field occurrence was quoted."
+msgstr "Consigne si une occurrence de champ délimité était entre guillemets."
+
+msgctxt "https://blackcatinformatics.ca/lang/fieldQuoting|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property quoting of the field records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « guillemets du champ » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/fieldQuoting|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:fieldQuoting ex:value ."
+msgstr "ex:subject lang:fieldQuoting ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/fieldQuoting|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the quoting of the field of the subject."
+msgstr "À employer pour énoncer la propriété « guillemets du champ » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/fieldQuoting|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the quoting of the field away during transcription."
+msgstr "À éviter de normaliser « guillemets du champ » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/fieldQuoting|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:fieldQuoting once per occurrence or declaration."
+msgstr "Affirmez lang:fieldQuoting une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/recordEnding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ending of the record"
+msgstr "fin de l’enregistrement"
+
+msgctxt "https://blackcatinformatics.ca/lang/recordEnding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Records how a delimited record occurrence ended."
+msgstr "Consigne la fin d’une occurrence d’enregistrement délimité."
+
+msgctxt "https://blackcatinformatics.ca/lang/recordEnding|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property ending of the record records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « fin de l’enregistrement » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/recordEnding|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:recordEnding ex:value ."
+msgstr "ex:subject lang:recordEnding ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/recordEnding|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the ending of the record of the subject."
+msgstr "À employer pour énoncer la propriété « fin de l’enregistrement » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/recordEnding|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the ending of the record away during transcription."
+msgstr "À éviter de normaliser « fin de l’enregistrement » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/recordEnding|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:recordEnding once per occurrence or declaration."
+msgstr "Affirmez lang:recordEnding une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "physical column type"
+msgstr "type physique de colonne"
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the storage primitive of a column."
+msgstr "Désigne la primitive de stockage d’une colonne."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalType|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property physical column type records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « type physique de colonne » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalType|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:physicalType ex:value ."
+msgstr "ex:subject lang:physicalType ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalType|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the physical column type of the subject."
+msgstr "À employer pour énoncer la propriété « type physique de colonne » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalType|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the physical column type away during transcription."
+msgstr "À éviter de normaliser « type physique de colonne » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/physicalType|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:physicalType once per occurrence or declaration."
+msgstr "Affirmez lang:physicalType une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/logicalAnnotation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logical column annotation"
+msgstr "annotation logique de colonne"
+
+msgctxt "https://blackcatinformatics.ca/lang/logicalAnnotation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the declared reading of a column."
+msgstr "Désigne la lecture déclarée d’une colonne."
+
+msgctxt "https://blackcatinformatics.ca/lang/logicalAnnotation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property logical column annotation records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « annotation logique de colonne » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/logicalAnnotation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:logicalAnnotation ex:value ."
+msgstr "ex:subject lang:logicalAnnotation ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/logicalAnnotation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the logical column annotation of the subject."
+msgstr "À employer pour énoncer la propriété « annotation logique de colonne » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/logicalAnnotation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the logical column annotation away during transcription."
+msgstr "À éviter de normaliser « annotation logique de colonne » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/logicalAnnotation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:logicalAnnotation once per occurrence or declaration."
+msgstr "Affirmez lang:logicalAnnotation une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/decimalPrecision|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "decimal precision"
+msgstr "précision décimale"
+
+msgctxt "https://blackcatinformatics.ca/lang/decimalPrecision|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The greatest number of decimal digits the column declares."
+msgstr "Nombre maximal de chiffres décimaux déclaré par la colonne."
+
+msgctxt "https://blackcatinformatics.ca/lang/decimalPrecision|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property decimal precision records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « précision décimale » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/decimalPrecision|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:decimalPrecision ex:value ."
+msgstr "ex:subject lang:decimalPrecision ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/decimalPrecision|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the decimal precision of the subject."
+msgstr "À employer pour énoncer la propriété « précision décimale » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/decimalPrecision|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the decimal precision away during transcription."
+msgstr "À éviter de normaliser « précision décimale » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/decimalPrecision|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:decimalPrecision once per occurrence or declaration."
+msgstr "Affirmez lang:decimalPrecision une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/decimalScale|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "decimal scale"
+msgstr "échelle décimale"
+
+msgctxt "https://blackcatinformatics.ca/lang/decimalScale|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The count of fractional decimal digits the column declares."
+msgstr "Nombre de chiffres décimaux fractionnaires déclaré par la colonne."
+
+msgctxt "https://blackcatinformatics.ca/lang/decimalScale|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property decimal scale records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « échelle décimale » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/decimalScale|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:decimalScale ex:value ."
+msgstr "ex:subject lang:decimalScale ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/decimalScale|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the decimal scale of the subject."
+msgstr "À employer pour énoncer la propriété « échelle décimale » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/decimalScale|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the decimal scale away during transcription."
+msgstr "À éviter de normaliser « échelle décimale » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/decimalScale|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:decimalScale once per occurrence or declaration."
+msgstr "Affirmez lang:decimalScale une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/temporalUnit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "temporal unit"
+msgstr "unité temporelle"
+
+msgctxt "https://blackcatinformatics.ca/lang/temporalUnit|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The unit of a stored time count, as named by the format."
+msgstr "Unité d’un compte de temps stocké, telle que nommée par le format."
+
+msgctxt "https://blackcatinformatics.ca/lang/temporalUnit|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property temporal unit records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « unité temporelle » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/temporalUnit|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:temporalUnit ex:value ."
+msgstr "ex:subject lang:temporalUnit ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/temporalUnit|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the temporal unit of the subject."
+msgstr "À employer pour énoncer la propriété « unité temporelle » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/temporalUnit|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the temporal unit away during transcription."
+msgstr "À éviter de normaliser « unité temporelle » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/temporalUnit|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:temporalUnit once per occurrence or declaration."
+msgstr "Affirmez lang:temporalUnit une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/adjustedToUtc|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "adjusted to UTC"
+msgstr "ajusté à l’UTC"
+
+msgctxt "https://blackcatinformatics.ca/lang/adjustedToUtc|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether stored instants are normalized to UTC."
+msgstr "Indique si les instants stockés sont ramenés à l’UTC."
+
+msgctxt "https://blackcatinformatics.ca/lang/adjustedToUtc|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property adjusted to UTC records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « ajusté à l’UTC » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/adjustedToUtc|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:adjustedToUtc ex:value ."
+msgstr "ex:subject lang:adjustedToUtc ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/adjustedToUtc|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the adjusted to UTC of the subject."
+msgstr "À employer pour énoncer la propriété « ajusté à l’UTC » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/adjustedToUtc|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the adjusted to UTC away during transcription."
+msgstr "À éviter de normaliser « ajusté à l’UTC » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/adjustedToUtc|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:adjustedToUtc once per occurrence or declaration."
+msgstr "Affirmez lang:adjustedToUtc une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionMode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "column repetition"
+msgstr "répétition de colonne"
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionMode|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the repetition of a column within its parent."
+msgstr "Désigne la répétition d’une colonne dans son parent."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionMode|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property column repetition records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « répétition de colonne » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionMode|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:repetitionMode ex:value ."
+msgstr "ex:subject lang:repetitionMode ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionMode|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the column repetition of the subject."
+msgstr "À employer pour énoncer la propriété « répétition de colonne » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionMode|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the column repetition away during transcription."
+msgstr "À éviter de normaliser « répétition de colonne » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/repetitionMode|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:repetitionMode once per occurrence or declaration."
+msgstr "Affirmez lang:repetitionMode une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/childColumn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "nested column"
+msgstr "colonne imbriquée"
+
+msgctxt "https://blackcatinformatics.ca/lang/childColumn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a group column to a column nested inside it."
+msgstr "Relie une colonne de groupe à une colonne qu’elle contient."
+
+msgctxt "https://blackcatinformatics.ca/lang/childColumn|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property nested column records what the artifact or its schema states and derives no other fact."
+msgstr "La propriété « colonne imbriquée » consigne ce qu’énonce l’artefact ou son schéma et n’en déduit aucun autre fait."
+
+msgctxt "https://blackcatinformatics.ca/lang/childColumn|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject lang:childColumn ex:value ."
+msgstr "ex:subject lang:childColumn ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/lang/childColumn|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the nested column of the subject."
+msgstr "À employer pour énoncer la propriété « colonne imbriquée » du sujet."
+
+msgctxt "https://blackcatinformatics.ca/lang/childColumn|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid normalizing the nested column away during transcription."
+msgstr "À éviter de normaliser « colonne imbriquée » au point de la perdre à la transcription."
+
+msgctxt "https://blackcatinformatics.ca/lang/childColumn|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert lang:childColumn once per occurrence or declaration."
+msgstr "Affirmez lang:childColumn une fois par occurrence ou déclaration."

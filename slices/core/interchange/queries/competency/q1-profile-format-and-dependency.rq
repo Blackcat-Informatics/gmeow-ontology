@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# A revision names its format and the context revision it depends on.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?profile ?format ?dependency WHERE {
+  ?profile a gmeow:ProfileRevision ; gmeow:profileFormat ?format ; gmeow:dependsOnProfile ?dependency }

@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Every directed domain map has been exercised by an accepted case.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX math: <https://blackcatinformatics.ca/math/>
+SELECT ?map WHERE {
+  ?map a math:DirectedDomainMap .
+  FILTER NOT EXISTS { ?c gmeow:exercisesDomainMap ?map ; gmeow:expectedDisposition gmeow:dispositionAccepted } }

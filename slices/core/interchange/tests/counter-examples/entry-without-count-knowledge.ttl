@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# A loss entry does not say whether its count is known.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://example.org/interchange/conformance/> .
+
+ex:source a gmeow:ProfileRevision .  ex:mapping a gmeow:DirectionalMapping ; gmeow:mappingSource ex:source ; gmeow:mappingTarget ex:source ; gmeow:conversionDirection gmeow:conversionForward .  ex:entry a gmeow:FidelityLossEntry ; gmeow:ledgerStage gmeow:stageContract ; gmeow:entryMapping ex:mapping ; gmeow:originatingStep ex:mapping ; gmeow:affectedFeature gmeow:distinctionLexical .

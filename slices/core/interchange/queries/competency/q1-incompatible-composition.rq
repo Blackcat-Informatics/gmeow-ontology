@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Only the composition with disjoint ranges conflicts; composing overlapping ranges does not.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?combination ?first ?second WHERE {
+  ?combination gmeow:composesProfile ?first , ?second . FILTER(STR(?first) < STR(?second))
+  ?first gmeow:declaresField ?f . ?f gmeow:fieldName ?name ; gmeow:lowerBound ?firstLow ; gmeow:upperBound ?firstHigh .
+  ?second gmeow:declaresField ?g . ?g gmeow:fieldName ?name ; gmeow:lowerBound ?secondLow ; gmeow:upperBound ?secondHigh .
+  FILTER(?firstHigh < ?secondLow || ?secondHigh < ?firstLow) }
