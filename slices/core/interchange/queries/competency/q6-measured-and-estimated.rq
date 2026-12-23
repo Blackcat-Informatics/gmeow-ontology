@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# A measurement and a model estimate of one footprint stay apart.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX math: <https://blackcatinformatics.ca/math/>
+SELECT ?observation ?type ?method ?value ?uncertainty WHERE {
+  ?observation a gmeow:Observation ; gmeow:observationType ?type ; gmeow:observationMethod ?method ;
+    gmeow:observationResult ?result .
+  ?result math:quantityValue ?value ; gmeow:quantityUncertainty ?uncertainty }

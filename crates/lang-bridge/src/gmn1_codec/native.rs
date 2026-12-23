@@ -17,7 +17,7 @@ use super::{
 pub const SOURCE_PATH: &str = "slices/grounding/lang/module.ttl";
 /// Immutable original-byte BLAKE3 pin shared by both browser consumers.
 /// The pure host identity contract requires updating this when the authored source changes.
-pub const SOURCE_BLAKE3: &str = "52bfdefce43d281e2eb54d3d99b3724d80ebb56767f458ccb42e1d3b1a0fece9";
+pub const SOURCE_BLAKE3: &str = "3b2323e56d9a9b213f49c7fea249a9dfce8b2e1001d55140633617954a91fd64";
 /// Generated projection embedded by browser binaries after explicit production.
 pub const GENERATED_PATH: &str = "generated/projections/lang/gmn-codebook.cbor";
 /// Maximum encoded packet size, including its fixed integrity header.

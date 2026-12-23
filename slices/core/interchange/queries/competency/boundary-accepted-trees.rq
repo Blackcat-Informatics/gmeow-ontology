@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Accepted neighbours of the refusals give one value tree, and an absent, null and empty member stay distinct.
+PREFIX cov: <https://blackcatinformatics.ca/gmeow/examples/interchange/coverage/>
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?case ?input ?tree WHERE {
+  VALUES ?case { cov:rangeOutUpper cov:scaledOutPlus cov:scaledOutTrailing cov:reducedRationalOutOk cov:recordNullSlot cov:recordAbsentSlot cov:recordEmptySlot }
+  ?case gmeow:expectedDisposition gmeow:dispositionAccepted ; gmeow:caseInput ?input ; gmeow:caseTree ?tree }

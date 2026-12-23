@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# The counterexample to the narrow integer claim is a refused case.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?claim ?case ?code WHERE {
+  ?claim gmeow:claimCounterexample ?case . ?case gmeow:refusalCode ?code }

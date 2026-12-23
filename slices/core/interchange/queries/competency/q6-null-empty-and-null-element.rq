@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# A missing list, an empty list and a list holding one null stay three values.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ix: <https://blackcatinformatics.ca/gmeow/examples/interchange/>
+SELECT ?slot ?state (COUNT(?element) AS ?elements) WHERE {
+  ?slot gmeow:slotOfField ix:samplesField ; gmeow:presenceState ?state .
+  OPTIONAL { ?slot gmeow:hasElement ?element } }
+GROUP BY ?slot ?state

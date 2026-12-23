@@ -18070,3 +18070,82 @@ repo:README.md a gmeow:CreativeWork ;
 <https://blackcatinformatics.ca/gmeow/references/selector/standpoint-sharpening> a gmeow:Selector ;
     gmeow:locusHref "https://www.ijcai.org/proceedings/2023/0363.pdf" ;
     gmeow:selectorLocator "§2.2, p. 3260, satisfaction of sharpening statements" .
+
+<https://blackcatinformatics.ca/gmeow/repo/slices/core/interchange/docs.md> a gmeow:CreativeWork ;
+    rdfs:label "Interchange: what an exchange keeps, loses and can recover"@en ;
+    gmeow:sourceLocation "slices/core/interchange/docs.md" .
+
+<https://www.iso.org/standard/39479.html> a gmeow:CreativeWork ;
+    rdfs:label "ISO/IEC 11404:2007, General-Purpose Datatypes (GPD)"@en ;
+    gmeow:sourceLocation "https://www.iso.org/standard/39479.html" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/interchange-gpd> a gmeow:CitationAct ;
+    rdfs:label "slices/core/interchange/docs.md"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://www.iso.org/standard/39479.html> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/core/interchange/docs.md> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/interchange-gpd> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/interchange-gpd> a gmeow:Selector ;
+    gmeow:locusHref "https://www.iso.org/standard/39479.html" ;
+    gmeow:selectorLocator "Edition 2 catalogue record" .
+
+<https://doi.org/10.17487/RFC4180> a gmeow:CreativeWork ;
+    rdfs:label "Common Format and MIME Type for Comma-Separated Values (CSV) Files"@en ;
+    gmeow:sourceLocation "https://www.rfc-editor.org/rfc/rfc4180#section-2" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/interchange-csv> a gmeow:CitationAct ;
+    rdfs:label "slices/core/interchange/docs.md"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://doi.org/10.17487/RFC4180> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/core/interchange/docs.md> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/interchange-csv> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/interchange-csv> a gmeow:Selector ;
+    gmeow:locusHref "https://www.rfc-editor.org/rfc/rfc4180#section-2" ;
+    gmeow:selectorLocator "Section 2, definition of the CSV format" .
+
+<https://doi.org/10.17487/RFC8259> a gmeow:CreativeWork ;
+    rdfs:label "The JavaScript Object Notation (JSON) Data Interchange Format"@en ;
+    gmeow:sourceLocation "https://www.rfc-editor.org/rfc/rfc8259#section-4" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/interchange-json> a gmeow:CitationAct ;
+    rdfs:label "slices/core/interchange/docs.md"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://doi.org/10.17487/RFC8259> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/core/interchange/docs.md> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/interchange-json> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/interchange-json> a gmeow:Selector ;
+    gmeow:locusHref "https://www.rfc-editor.org/rfc/rfc8259#section-4" ;
+    gmeow:selectorLocator "Section 4, objects" .
+
+<https://github.com/apache/parquet-format/blob/master/LogicalTypes.md> a gmeow:CreativeWork ;
+    rdfs:label "Parquet Logical Type Definitions"@en ;
+    gmeow:sourceLocation "https://github.com/apache/parquet-format/blob/master/LogicalTypes.md" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/interchange-parquet> a gmeow:CitationAct ;
+    rdfs:label "slices/core/interchange/docs.md"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://github.com/apache/parquet-format/blob/master/LogicalTypes.md> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/core/interchange/docs.md> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/interchange-parquet> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/interchange-parquet> a gmeow:Selector ;
+    gmeow:locusHref "https://github.com/apache/parquet-format/blob/master/LogicalTypes.md" ;
+    gmeow:selectorLocator "DECIMAL, TIMESTAMP and Lists" .
+
+<https://github.com/Blackcat-Informatics/isotrip/blob/ca30cdaab81284cc4a32d56070c923a6db083cb6/reference/isotrip-0.3/isotrip-fidelity-0.3.md> a gmeow:CreativeWork ;
+    rdfs:label "isotrip fidelity contract 0.3"@en ;
+    gmeow:sourceLocation "https://github.com/Blackcat-Informatics/isotrip/blob/ca30cdaab81284cc4a32d56070c923a6db083cb6/reference/isotrip-0.3/isotrip-fidelity-0.3.md" .
+
+<https://blackcatinformatics.ca/gmeow/references/citation/interchange-isotrip> a gmeow:CitationAct ;
+    rdfs:label "slices/core/interchange/docs.md"@en ;
+    gmeow:citationIntent gmeow:intentBridgedByReference ;
+    gmeow:citedEntity <https://github.com/Blackcat-Informatics/isotrip/blob/ca30cdaab81284cc4a32d56070c923a6db083cb6/reference/isotrip-0.3/isotrip-fidelity-0.3.md> ;
+    gmeow:citingEntity <https://blackcatinformatics.ca/gmeow/repo/slices/core/interchange/docs.md> ;
+    gmeow:viaSelector <https://blackcatinformatics.ca/gmeow/references/selector/interchange-isotrip> .
+
+<https://blackcatinformatics.ca/gmeow/references/selector/interchange-isotrip> a gmeow:Selector ;
+    gmeow:locusHref "https://github.com/Blackcat-Informatics/isotrip/blob/ca30cdaab81284cc4a32d56070c923a6db083cb6/reference/isotrip-0.3/isotrip-fidelity-0.3.md" ;
+    gmeow:selectorLocator "Sections 2 to 4" .

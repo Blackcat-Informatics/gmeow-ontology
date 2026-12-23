@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# The composite inherits each loss from the step that caused it.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+SELECT ?composite ?step ?feature WHERE {
+  ?composite gmeow:mappingComposition ?composition .
+  ?composition logic:compositionFirst|logic:compositionSecond ?member .
+  ?step gmeow:mappingCorrespondence ?member .
+  ?entry gmeow:originatingStep ?step ; gmeow:ledgerStage gmeow:stageRealized ; gmeow:affectedFeature ?feature }

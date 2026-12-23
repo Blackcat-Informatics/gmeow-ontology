@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# One field has two storage bindings, so storage does not define meaning.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ix: <https://blackcatinformatics.ca/gmeow/examples/interchange/>
+SELECT ?binding ?column WHERE {
+  ?binding gmeow:bindsField ix:temperatureField ; gmeow:bindsColumn ?column }

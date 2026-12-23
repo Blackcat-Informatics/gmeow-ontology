@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Recovering a source gives no authority to edit through the mapping.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+ASK {
+  ?mapping gmeow:mappingCorrespondence ?correspondence .
+  ?correspondence logic:hasLawClaim ?claim .
+  ?claim logic:lawClaimed ?law ; logic:lawDischargeVerdict logic:ObligationDischarged .
+  FILTER(?law IN (logic:PutGet, logic:PutPut, logic:GetPut)) }

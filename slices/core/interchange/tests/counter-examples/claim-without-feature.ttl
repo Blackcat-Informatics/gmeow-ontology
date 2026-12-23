@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# A claim names no feature.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix ex:    <https://example.org/interchange/conformance/> .
+
+ex:source a gmeow:ProfileRevision .  ex:mapping a gmeow:DirectionalMapping ; gmeow:mappingSource ex:source ; gmeow:mappingTarget ex:source ; gmeow:conversionDirection gmeow:conversionForward .  logic:ExactPreservation a logic:PreservationKind .  ex:claim a gmeow:PreservationClaim ; gmeow:claimMapping ex:mapping ; gmeow:claimPreservation logic:ExactPreservation .

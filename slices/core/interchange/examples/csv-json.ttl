@@ -1,0 +1,224 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# A two-record CSV exchanged as ordered JSON. The rectangular matrix survives, the
+# source spelling does not, and recovery needs a shape witness committed by digest.
+# The reconstruction recorded here is asserted evidence about one synthetic instance.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic: <https://blackcatinformatics.ca/logic/> .
+@prefix math:  <https://blackcatinformatics.ca/math/> .
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ix:    <https://blackcatinformatics.ca/gmeow/examples/interchange/> .
+
+lang:csvRectangular a lang:SerializationForm .
+lang:orderedJson a lang:SerializationForm .
+lang:quotedField a lang:FieldQuoting .
+lang:unquotedField a lang:FieldQuoting .
+lang:endingCrlf a lang:RecordEnding .
+lang:endingLf a lang:RecordEnding .
+math:scalarTextDomain a math:ValueDomain .
+logic:SectionRetraction a logic:MorphismClass .
+logic:ExactPreservation a logic:PreservationKind .
+logic:SectionLaw a logic:CorrespondenceLaw .
+logic:PutGet a logic:CorrespondenceLaw .
+logic:ObligationUnknown a logic:DischargeVerdict .
+
+# Profiles: both columns are required text with no unit, so "0011" stays text.
+ix:matrixProfile a gmeow:ProfileRevision ;
+    gmeow:profileFormat lang:csvRectangular ;
+    gmeow:declaresField ix:column0 , ix:column1 .
+ix:matrixJsonProfile a gmeow:ProfileRevision ;
+    gmeow:profileFormat lang:orderedJson ;
+    gmeow:declaresField ix:member0 , ix:member1 .
+ix:column0 a gmeow:FieldDeclaration ;
+    gmeow:fieldName "column0" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+ix:column1 a gmeow:FieldDeclaration ;
+    gmeow:fieldName "column1" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+ix:member0 a gmeow:FieldDeclaration ;
+    gmeow:fieldName "member0" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+ix:member1 a gmeow:FieldDeclaration ;
+    gmeow:fieldName "member1" ;
+    gmeow:fieldDomain math:scalarTextDomain ;
+    gmeow:presenceRule gmeow:presenceRequired .
+
+# The mapping and its correspondence. Section and put-get laws are claimed, not discharged.
+ix:csvToJson a gmeow:DirectionalMapping ;
+    gmeow:mappingSource ix:matrixProfile ;
+    gmeow:mappingTarget ix:matrixJsonProfile ;
+    gmeow:conversionDirection gmeow:conversionForward ;
+    gmeow:comparisonKind gmeow:comparisonView ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:mappingCorrespondence ix:csvJsonCorrespondence .
+
+ix:csvJsonCorrespondence a logic:Correspondence ;
+    logic:sourceEndpoint ix:matrixProfile ;
+    logic:targetEndpoint ix:matrixJsonProfile ;
+    logic:morphismClass logic:SectionRetraction ;
+    logic:preservationKind logic:ExactPreservation ;
+    logic:hasLawClaim ix:csvSectionClaim , ix:csvPutGetClaim .
+ix:csvSectionClaim a logic:LawClaim ;
+    logic:lawClaimed logic:SectionLaw ;
+    logic:lawDischargeVerdict logic:ObligationUnknown .
+ix:csvPutGetClaim a logic:LawClaim ;
+    logic:lawClaimed logic:PutGet ;
+    logic:lawDischargeVerdict logic:ObligationUnknown .
+
+# Cell and record occurrences of the input, in source order.
+ix:inputCsv a gmeow:InformationObject ;
+    gmeow:contentDigest "b51cf2740016e3c6a11c6bc1e72f2807c9a5c2df4c864bab5a43c92cc1c507ea"^^gmeow:sha256Digest .
+ix:canonicalCsv a gmeow:InformationObject ;
+    gmeow:contentDigest "20d9a76f09fc46ab7c55039022e632fe7dacc3163df9a5a5a5696f41bd65e8f6"^^gmeow:sha256Digest .
+ix:record0 a lang:SerializedOccurrence ;
+    lang:occurrenceIn ix:inputCsv ;
+    lang:occurrenceOrdinal "0"^^xsd:nonNegativeInteger ;
+    lang:recordEnding lang:endingCrlf .
+ix:record1 a lang:SerializedOccurrence ;
+    lang:occurrenceIn ix:inputCsv ;
+    lang:occurrenceOrdinal "1"^^xsd:nonNegativeInteger ;
+    lang:recordEnding lang:endingLf .
+ix:cell00 a lang:SerializedOccurrence ;
+    lang:occurrenceIn ix:inputCsv ;
+    lang:occurrenceContainer ix:record0 ;
+    lang:occurrenceOrdinal "0"^^xsd:nonNegativeInteger ;
+    lang:fieldQuoting lang:quotedField ;
+    lang:exactToken "\"0011\"" ;
+    lang:decodedScalarValue "0011" .
+ix:cell01 a lang:SerializedOccurrence ;
+    lang:occurrenceIn ix:inputCsv ;
+    lang:occurrenceContainer ix:record0 ;
+    lang:occurrenceOrdinal "1"^^xsd:nonNegativeInteger ;
+    lang:fieldQuoting lang:unquotedField ;
+    lang:exactToken "+01.2" ;
+    lang:decodedScalarValue "+01.2" .
+ix:cell10 a lang:SerializedOccurrence ;
+    lang:occurrenceIn ix:inputCsv ;
+    lang:occurrenceContainer ix:record1 ;
+    lang:occurrenceOrdinal "0"^^xsd:nonNegativeInteger ;
+    lang:fieldQuoting lang:unquotedField ;
+    lang:exactToken "7" ;
+    lang:decodedScalarValue "7" .
+ix:cell11 a lang:SerializedOccurrence ;
+    lang:occurrenceIn ix:inputCsv ;
+    lang:occurrenceContainer ix:record1 ;
+    lang:occurrenceOrdinal "1"^^xsd:nonNegativeInteger ;
+    lang:fieldQuoting lang:quotedField ;
+    lang:exactToken "\"a,b\"" ;
+    lang:decodedScalarValue "a,b" .
+
+# Ordered JSON keeps both duplicate members and both number spellings.
+ix:duplicateMemberJson a gmeow:InformationObject .
+ix:firstMember a lang:SerializedOccurrence ;
+    lang:occurrenceIn ix:duplicateMemberJson ;
+    lang:occurrenceOrdinal "0"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "x" ;
+    lang:exactToken "1" .
+ix:secondMember a lang:SerializedOccurrence ;
+    lang:occurrenceIn ix:duplicateMemberJson ;
+    lang:occurrenceOrdinal "1"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "x" ;
+    lang:exactToken "1.0" .
+
+# One checked recovery: the input octets and the matrix they decode to.
+ix:csvInstanceRecovery a gmeow:ConformanceCase ;
+    gmeow:caseInput "\"0011\",+01.2\r\n7,\"a,b\"\n" ;
+    gmeow:caseTree "[[\"0011\",\"+01.2\"],[\"7\",\"a,b\"]]" ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+
+# The recovery witness and a substituted one.
+ix:shapeWitness a gmeow:RecoveryWitness ;
+    gmeow:witnessFormat "csv-shape-1" ;
+    gmeow:witnessDigest "12ee7eb747d738dc7d29d4e7bf8836bca8faa3385f6112a862be89ccbec22862"^^gmeow:sha256Digest .
+ix:substitutedWitness a gmeow:RecoveryWitness ;
+    gmeow:witnessFormat "csv-shape-1" ;
+    gmeow:witnessDigest "5cb4306b70bb9d4252f9b43f9b34b79ce19e4320b000b5935f16ed526930e572"^^gmeow:sha256Digest .
+ix:csvSectionObligation a gmeow:RecoveryObligation ;
+    gmeow:obligationLaw logic:SectionLaw ;
+    gmeow:requiresWitness "the csv-shape-1 witness committed by digest" .
+
+# Ledger: what may be lost, what the projection drops, what recovery leaves lost.
+ix:csvContractLexical a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageContract ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ix:csvToJson ;
+    gmeow:originatingStep ix:csvToJson ;
+    gmeow:affectedFeature gmeow:distinctionLexical ;
+    gmeow:countKnowledge gmeow:countUnknown .
+ix:csvProjectedLexical a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageProjected ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ix:csvToJson ;
+    gmeow:originatingStep ix:csvToJson ;
+    gmeow:affectedFeature gmeow:distinctionLexical ;
+    gmeow:countKnowledge gmeow:countKnown ;
+    gmeow:lossCount "3"^^xsd:nonNegativeInteger ;
+    gmeow:lossLocation "two unquoted cells and one LF record ending" ;
+    gmeow:recoveryObligation ix:csvSectionObligation .
+ix:csvRealizedLexical a gmeow:FidelityLossEntry ;
+    gmeow:ledgerStage gmeow:stageRealized ;
+    gmeow:entryKind gmeow:entryLoss ;
+    gmeow:entryMapping ix:csvToJson ;
+    gmeow:originatingStep ix:csvToJson ;
+    gmeow:affectedFeature gmeow:distinctionLexical ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:countKnowledge gmeow:countKnown ;
+    gmeow:lossCount "0"^^xsd:nonNegativeInteger .
+
+# Four runs: matched witness, loss refused, witness missing, witness substituted.
+ix:residualRun a gmeow:ExchangeReport ;
+    gmeow:reportMapping ix:csvToJson ;
+    gmeow:reportStatus gmeow:reportCommitted ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:committedWitnessDigest "12ee7eb747d738dc7d29d4e7bf8836bca8faa3385f6112a862be89ccbec22862"^^gmeow:sha256Digest ;
+    gmeow:deliveredWitness ix:shapeWitness ;
+    gmeow:deliveredProduct ix:canonicalCsv ;
+    gmeow:reportEntry ix:csvRealizedLexical .
+ix:intrinsicRun a gmeow:ExchangeReport ;
+    gmeow:reportMapping ix:csvToJson ;
+    gmeow:reportStatus gmeow:reportRefused ;
+    gmeow:refusalCode gmeow:refusalLoss ;
+    gmeow:recoveryMethod gmeow:recoveryIntrinsic .
+ix:missingRun a gmeow:ExchangeReport ;
+    gmeow:reportMapping ix:csvToJson ;
+    gmeow:reportStatus gmeow:reportRefused ;
+    gmeow:refusalCode gmeow:refusalEvidence ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:committedWitnessDigest "12ee7eb747d738dc7d29d4e7bf8836bca8faa3385f6112a862be89ccbec22862"^^gmeow:sha256Digest .
+ix:substitutedRun a gmeow:ExchangeReport ;
+    gmeow:reportMapping ix:csvToJson ;
+    gmeow:reportStatus gmeow:reportRefused ;
+    gmeow:refusalCode gmeow:refusalEvidence ;
+    gmeow:recoveryMethod gmeow:recoveryResidual ;
+    gmeow:committedWitnessDigest "12ee7eb747d738dc7d29d4e7bf8836bca8faa3385f6112a862be89ccbec22862"^^gmeow:sha256Digest ;
+    gmeow:deliveredWitness ix:substitutedWitness .
+
+# Claims: an argument over every cell string, a refuted syntax claim, a checked instance.
+ix:stringIdentityArgument a gmeow:InformationObject ;
+    gmeow:evidenceExtent gmeow:extentEveryAdmittedValue .
+ix:claimCellText a gmeow:PreservationClaim ;
+    gmeow:claimMapping ix:csvToJson ;
+    gmeow:claimFeature gmeow:distinctionDatatype ;
+    gmeow:claimPreservation logic:ExactPreservation ;
+    gmeow:claimExtent gmeow:extentEveryAdmittedValue ;
+    gmeow:claimEvidence ix:stringIdentityArgument .
+ix:quotedAllInput a gmeow:InformationObject ;
+    gmeow:contentDigest "20d9a76f09fc46ab7c55039022e632fe7dacc3163df9a5a5a5696f41bd65e8f6"^^gmeow:sha256Digest .
+ix:claimSyntaxFromPrimary a gmeow:PreservationClaim ;
+    gmeow:claimMapping ix:csvToJson ;
+    gmeow:claimFeature gmeow:distinctionLexical ;
+    gmeow:claimPreservation logic:ExactPreservation ;
+    gmeow:claimCounterexample ix:quotedAllInput .
+ix:claimResidualSampleRecovery a gmeow:PreservationClaim ;
+    gmeow:claimMapping ix:csvToJson ;
+    gmeow:claimFeature gmeow:distinctionLexical ;
+    gmeow:claimPreservation logic:ExactPreservation ;
+    gmeow:claimExtent gmeow:extentCheckedInstance ;
+    gmeow:claimEvidence ix:csvInstanceRecovery .

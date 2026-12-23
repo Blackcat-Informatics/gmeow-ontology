@@ -1,0 +1,1470 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+msgid ""
+msgstr ""
+"Project-Id-Version: gmeow\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProfileRevision|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "profile revision"
+msgstr "révision de profil"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ProfileRevision|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An immutable revision of an interchange profile that declares a format, scope, context, dependencies and fields. A changed meaning takes a new revision; the description grants no authority to run or retrieve anything."
+msgstr "Révision immuable d’un profil d’échange déclarant format, portée, contexte, dépendances et champs. Un sens modifié exige une nouvelle révision ; la description n’accorde aucun droit d’exécution ni de récupération."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FieldDeclaration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "field declaration"
+msgstr "déclaration de champ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FieldDeclaration|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The stated meaning of one field: name, schema path, value domain, presence rule, unit, frame, method and uncertainty, independent of any carrier column."
+msgstr "Sens déclaré d’un champ : nom, chemin de schéma, domaine de valeurs, règle de présence, unité, référentiel, méthode et incertitude, indépendamment de toute colonne de support."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TypeBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "type binding"
+msgstr "liaison de type"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TypeBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The binding of a type declaration to exact schema text and source digests, with an independent expected pin when one was negotiated."
+msgstr "Liaison d’une déclaration de type au texte exact du schéma et aux empreintes de la source, avec une empreinte attendue indépendante lorsqu’elle a été convenue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "storage binding"
+msgstr "liaison de stockage"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/StorageBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The assignment of a declared field to a physical carrier column, kept apart from the meaning of the field."
+msgstr "Affectation d’un champ déclaré à une colonne physique de support, séparée du sens du champ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DirectionalMapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "directional mapping"
+msgstr "correspondance orientée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DirectionalMapping|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An operational mapping from one profile revision to another under a named comparison and recovery method; its direction is that of the conversion, not of any grounding."
+msgstr "Correspondance opérationnelle d’une révision de profil vers une autre selon une comparaison et une méthode de retour nommées ; son sens est celui de la conversion, non d’un ancrage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AdapterCapability|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "adapter capability"
+msgstr "capacité d’adaptateur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AdapterCapability|http://www.w3.org/2004/02/skos/core#definition"
+msgid "What an adapter states it supports for a mapping. The statement is a description and confers no execution or retrieval authority."
+msgstr "Ce qu’un adaptateur déclare prendre en charge pour une correspondance. La déclaration est descriptive et ne confère aucun droit d’exécution ni de récupération."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreservationClaim|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "preservation claim"
+msgstr "affirmation de préservation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PreservationClaim|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A claim that a mapping preserves a named feature of a selected object, with its extent, preconditions, evidence, counterexample or missing evidence."
+msgstr "Affirmation qu’une correspondance préserve un trait nommé d’un objet sélectionné, avec son étendue, ses préconditions, ses preuves, son contre-exemple ou les preuves manquantes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FidelityLossEntry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "fidelity loss entry"
+msgstr "entrée de perte de fidélité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FidelityLossEntry|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One ledger entry, at contract, projected or realized stage, naming a distinction that a mapping loses or excludes. It reports a loss and grants no permission to lose."
+msgstr "Entrée de registre, au stade contractuel, projeté ou réalisé, nommant une distinction qu’une correspondance perd ou exclut. Elle signale une perte et n’autorise rien."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RecoveryObligation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recovery obligation"
+msgstr "obligation de restitution"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RecoveryObligation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "What a receiver needs to recover the source: the law to satisfy, the witness to hold and the context that must be authorized."
+msgstr "Ce qu’il faut à un destinataire pour restituer la source : la loi à satisfaire, le témoin à détenir et le contexte à autoriser."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RecoveryWitness|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recovery witness"
+msgstr "témoin de restitution"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RecoveryWitness|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A delivered complement artifact with a named format and digest, holding the information the primary output omits."
+msgstr "Artefact complémentaire livré, au format et à l’empreinte nommés, contenant l’information omise par la sortie principale."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExchangeReport|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exchange report"
+msgstr "compte rendu d’échange"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExchangeReport|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A record of one exchange operation or refusal: status, refusal code, delivered products, witnesses and ledger entries."
+msgstr "Trace d’une opération d’échange ou d’un refus : statut, code de refus, produits livrés, témoins et entrées de registre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConformanceCase|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conformance case"
+msgstr "cas de conformité"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConformanceCase|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One accepted or refused instance check against a declaration, with the extent its evidence covers. A passing case proves nothing about the unchecked domain."
+msgstr "Vérification d’une instance, acceptée ou refusée, contre une déclaration, avec l’étendue de sa preuve. Un cas réussi ne prouve rien du domaine non vérifié."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ValueSlot|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "value slot"
+msgstr "emplacement de valeur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ValueSlot|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The presence state of one field value or list element, keeping absence, null and an empty value distinct."
+msgstr "État de présence d’une valeur de champ ou d’un élément de liste, distinguant absence, nul et valeur vide."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConclusionAssessment|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conclusion assessment"
+msgstr "évaluation de conclusion"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConclusionAssessment|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The information state of one conclusion over a stated premise set, distinguishing support, opposition and neither."
+msgstr "État informationnel d’une conclusion sur un ensemble de prémisses déclaré, distinguant soutien, opposition et ni l’un ni l’autre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DistinctionKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "distinction kind"
+msgstr "genre de distinction"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DistinctionKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A kind of information that a mapping may keep or lose."
+msgstr "Genre d’information qu’une correspondance peut conserver ou perdre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LedgerStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "ledger stage"
+msgstr "stade du registre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LedgerStage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether a loss entry states what a contract permits, what inspection predicts or what happened."
+msgstr "Indique si une entrée énonce ce que le contrat permet, ce que l’examen prédit ou ce qui est arrivé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LossEntryKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss entry kind"
+msgstr "genre d’entrée de perte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/LossEntryKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether an entry records a loss within the selection or an exclusion outside it."
+msgstr "Indique si une entrée consigne une perte dans la sélection ou une exclusion hors d’elle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CountKnowledge|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "count knowledge"
+msgstr "connaissance du compte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CountKnowledge|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether the number of affected occurrences is known, so that unknown is never read as zero."
+msgstr "Indique si le nombre d’occurrences touchées est connu, afin que l’inconnu ne soit jamais lu comme zéro."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RecoveryMethod|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recovery method"
+msgstr "méthode de restitution"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RecoveryMethod|http://www.w3.org/2004/02/skos/core#definition"
+msgid "How a source is returned from a delivered output."
+msgstr "Manière dont une source est restituée à partir d’une sortie livrée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ClaimExtent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "claim extent"
+msgstr "étendue d’affirmation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ClaimExtent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The set of source values over which a claim or its evidence holds."
+msgstr "Ensemble des valeurs source sur lequel vaut une affirmation ou sa preuve."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PresenceState|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presence state"
+msgstr "état de présence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PresenceState|http://www.w3.org/2004/02/skos/core#definition"
+msgid "What an artifact exhibits at a declared position."
+msgstr "Ce qu’un artefact présente à une position déclarée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PresenceRule|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presence rule"
+msgstr "règle de présence"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/PresenceRule|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether a declared field must occur."
+msgstr "Indique si un champ déclaré doit apparaître."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Disposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "case disposition"
+msgstr "issue d’un cas"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/Disposition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether a case input is accepted or refused."
+msgstr "Indique si l’entrée d’un cas est acceptée ou refusée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReportStatus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "report status"
+msgstr "statut du compte rendu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ReportStatus|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outcome status of an exchange operation."
+msgstr "Statut d’issue d’une opération d’échange."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RefusalCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "refusal code"
+msgstr "code de refus"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RefusalCode|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The reason class of a refusal."
+msgstr "Classe de motif d’un refus."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComparisonKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "comparison kind"
+msgstr "genre de comparaison"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ComparisonKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The equality under which a mapping compares its source and result."
+msgstr "Égalité selon laquelle une correspondance compare source et résultat."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConversionDirection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conversion direction"
+msgstr "sens de conversion"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ConversionDirection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether an operation goes from source to target or returns toward the source."
+msgstr "Indique si une opération va de la source à la cible ou revient vers la source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionPhysical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "physical distinction"
+msgstr "distinction physique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionPhysical|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Octet layout, encoding and storage organization."
+msgstr "Disposition des octets, encodage et organisation du stockage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionLexical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lexical distinction"
+msgstr "distinction lexicale"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionLexical|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Spelling, quoting, escapes and line endings."
+msgstr "Graphie, guillemets, échappements et fins de ligne."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionStructural|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "structural distinction"
+msgstr "distinction structurelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionStructural|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Nesting, order, multiplicity and membership."
+msgstr "Imbrication, ordre, multiplicité et appartenance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionDatatype|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "datatype distinction"
+msgstr "distinction de type"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionDatatype|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The declared value domain and its parameters."
+msgstr "Domaine de valeurs déclaré et ses paramètres."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionSemantic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "semantic distinction"
+msgstr "distinction sémantique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionSemantic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "What a field or value means."
+msgstr "Ce que signifie un champ ou une valeur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionDimensional|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dimensional distinction"
+msgstr "distinction dimensionnelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionDimensional|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Unit and physical dimension."
+msgstr "Unité et dimension physique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionContextual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contextual distinction"
+msgstr "distinction contextuelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionContextual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Frame, scope and interpretation context."
+msgstr "Référentiel, portée et contexte d’interprétation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionObservational|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "observational distinction"
+msgstr "distinction observationnelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionObservational|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Instrument, calibration and observation method."
+msgstr "Instrument, étalonnage et méthode d’observation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionEpistemic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "epistemic distinction"
+msgstr "distinction épistémique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionEpistemic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether a value is measured, estimated or derived."
+msgstr "Indique si une valeur est mesurée, estimée ou dérivée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionProvenance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "provenance distinction"
+msgstr "distinction de provenance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionProvenance|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Source, derivation and responsible method."
+msgstr "Source, dérivation et méthode responsable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionInferential|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inferential distinction"
+msgstr "distinction inférentielle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionInferential|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Premises and reasoning assumptions behind a conclusion."
+msgstr "Prémisses et hypothèses de raisonnement d’une conclusion."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionLogical|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "logical distinction"
+msgstr "distinction logique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/distinctionLogical|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Constraints and logical form that restrict meaning."
+msgstr "Contraintes et forme logique qui restreignent le sens."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageContract|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "contract stage"
+msgstr "stade contractuel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageContract|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Loss that the mapping contract permits."
+msgstr "Perte que le contrat de la correspondance permet."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageProjected|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "projected stage"
+msgstr "stade projeté"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageProjected|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Loss that inspection of this input predicts."
+msgstr "Perte que l’examen de cette entrée prédit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageRealized|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "realized stage"
+msgstr "stade réalisé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stageRealized|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Loss that was found in what actually survived."
+msgstr "Perte constatée sur ce qui a réellement survécu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryLoss|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss"
+msgstr "perte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryLoss|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A selected distinction that did not survive."
+msgstr "Distinction sélectionnée qui n’a pas survécu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryExclusion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exclusion"
+msgstr "exclusion"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryExclusion|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Material left outside the selection before mapping."
+msgstr "Matière laissée hors de la sélection avant la correspondance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/countKnown|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "known count"
+msgstr "compte connu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/countKnown|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The number of affected occurrences is stated."
+msgstr "Le nombre d’occurrences touchées est indiqué."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/countUnknown|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unknown count"
+msgstr "compte inconnu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/countUnknown|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The number of affected occurrences has not been determined."
+msgstr "Le nombre d’occurrences touchées n’a pas été déterminé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryIntrinsic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "intrinsic recovery"
+msgstr "restitution intrinsèque"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryIntrinsic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The primary output alone, under its context, returns the source."
+msgstr "La sortie principale seule, dans son contexte, restitue la source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryResidual|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "residual recovery"
+msgstr "restitution par résidu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryResidual|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The primary output combined with identified missing information returns the source."
+msgstr "La sortie principale combinée à l’information manquante identifiée restitue la source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryArchival|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "archival recovery"
+msgstr "restitution archivistique"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryArchival|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A retained complete representation returns the source."
+msgstr "Une représentation complète conservée restitue la source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryIrreversible|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "irreversible mapping"
+msgstr "correspondance irréversible"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryIrreversible|http://www.w3.org/2004/02/skos/core#definition"
+msgid "No return of the source is claimed."
+msgstr "Aucune restitution de la source n’est affirmée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extentEveryAdmittedValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "every admitted value"
+msgstr "toute valeur admise"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extentEveryAdmittedValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The claim or evidence covers the whole admitted source domain."
+msgstr "L’affirmation ou la preuve couvre tout le domaine source admis."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extentCheckedInstance|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "checked instance"
+msgstr "instance vérifiée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extentCheckedInstance|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The claim or evidence covers only the instances that were checked."
+msgstr "L’affirmation ou la preuve ne couvre que les instances vérifiées."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceAbsent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "absent"
+msgstr "absent"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceAbsent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Nothing occurs at the position."
+msgstr "Rien n’apparaît à la position."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceNull|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "null"
+msgstr "nul"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceNull|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An explicit null occurs at the position."
+msgstr "Un nul explicite apparaît à la position."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presencePresent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "present"
+msgstr "présent"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presencePresent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A value, possibly empty, occurs at the position."
+msgstr "Une valeur, éventuellement vide, apparaît à la position."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceRequired|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "required"
+msgstr "requis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceRequired|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The field occurs exactly once."
+msgstr "Le champ apparaît exactement une fois."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceOptional|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "optional"
+msgstr "facultatif"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceOptional|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The field occurs at most once."
+msgstr "Le champ apparaît au plus une fois."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionAccepted|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "accepted"
+msgstr "accepté"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionAccepted|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The input belongs to the declared domain."
+msgstr "L’entrée appartient au domaine déclaré."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionRefused|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "refused"
+msgstr "refusé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dispositionRefused|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The input or declaration is rejected with a reason."
+msgstr "L’entrée ou la déclaration est rejetée avec un motif."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportCommitted|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "committed"
+msgstr "validé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportCommitted|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The products were committed for use."
+msgstr "Les produits ont été validés pour usage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportRefused|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "refused status"
+msgstr "statut refusé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportRefused|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operation was refused and yields no usable output."
+msgstr "L’opération a été refusée et ne fournit aucune sortie utilisable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalSchema|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "schema refusal"
+msgstr "refus de schéma"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalSchema|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The type contract is malformed or unsupported."
+msgstr "Le contrat de type est mal formé ou non pris en charge."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalBinding|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binding refusal"
+msgstr "refus de liaison"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalBinding|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A binding is missing, conflicting, stale or wrongly pinned."
+msgstr "Une liaison est manquante, contradictoire, périmée ou mal épinglée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalType|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "type refusal"
+msgstr "refus de type"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalType|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A value violates its domain, lexical form or tree shape."
+msgstr "Une valeur enfreint son domaine, sa forme lexicale ou sa structure."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalLimit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "limit refusal"
+msgstr "refus de limite"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalLimit|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A declared resource limit is exceeded."
+msgstr "Une limite de ressource déclarée est dépassée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalLoss|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss refusal"
+msgstr "refus de perte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalLoss|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The representation cannot keep the promise without loss."
+msgstr "La représentation ne peut tenir la promesse sans perte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evidence refusal"
+msgstr "refus de preuve"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A required witness or piece of evidence is missing or does not match."
+msgstr "Un témoin ou une preuve requis manque ou ne correspond pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalConflict|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conflict refusal"
+msgstr "refus de conflit"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalConflict|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The combined declarations admit no value or contradict each other."
+msgstr "Les déclarations combinées n’admettent aucune valeur ou se contredisent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalUnjustified|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unjustified claim refusal"
+msgstr "refus d’affirmation injustifiée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalUnjustified|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A claim exceeds what its evidence covers."
+msgstr "Une affirmation dépasse ce que couvre sa preuve."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/comparisonView|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "view equality"
+msgstr "égalité de vue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/comparisonView|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Equality of the named projection."
+msgstr "Égalité de la projection nommée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/comparisonTyped|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "typed equality"
+msgstr "égalité typée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/comparisonTyped|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Equal declaration and equal typed tree."
+msgstr "Déclaration et arbre typé égaux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/comparisonSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "source equality"
+msgstr "égalité de source"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/comparisonSource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Equal original octets."
+msgstr "Octets d’origine égaux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conversionForward|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "forward conversion"
+msgstr "conversion directe"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conversionForward|http://www.w3.org/2004/02/skos/core#definition"
+msgid "From the source representation to the target."
+msgstr "De la représentation source vers la cible."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conversionReturn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "return conversion"
+msgstr "conversion de retour"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conversionReturn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "From the target back toward the source."
+msgstr "De la cible vers la source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileFormat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "profile format"
+msgstr "format du profil"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileFormat|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the serialization form a revision describes."
+msgstr "Désigne la forme de sérialisation décrite par la révision."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileScope|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "profile scope"
+msgstr "portée du profil"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileScope|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States what object the revision covers."
+msgstr "Indique quel objet la révision couvre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileContext|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "profile context"
+msgstr "contexte du profil"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/profileContext|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names an interpretation context the revision needs."
+msgstr "Désigne un contexte d’interprétation requis par la révision."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/importsProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "imports profile"
+msgstr "importe le profil"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/importsProfile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a revision to one whose declarations it takes unchanged."
+msgstr "Relie une révision à une autre dont elle reprend les déclarations telles quelles."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dependsOnProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "depends on revision"
+msgstr "dépend de la révision"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/dependsOnProfile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a revision or mapping to an exact revision it cannot be read without."
+msgstr "Relie une révision ou correspondance à la révision exacte sans laquelle elle ne peut être lue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/specializesProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "specializes profile"
+msgstr "spécialise le profil"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/specializesProfile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a revision to a base whose admitted values it narrows."
+msgstr "Relie une révision à une base dont elle restreint les valeurs admises."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extendsProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extends profile"
+msgstr "étend le profil"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/extendsProfile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a revision to a base it adds declarations to."
+msgstr "Relie une révision à une base à laquelle elle ajoute des déclarations."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/composesProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composes profile"
+msgstr "compose le profil"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/composesProfile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a combined revision to each revision it combines."
+msgstr "Relie une révision combinée à chacune des révisions qu’elle combine."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/derivedFromProfile|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "derived from profile"
+msgstr "dérivé du profil"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/derivedFromProfile|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a revision to the one it was derived from without inheriting its guarantees."
+msgstr "Relie une révision à celle dont elle dérive sans hériter de ses garanties."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaresField|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declares field"
+msgstr "déclare le champ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaresField|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a revision to one of its field declarations."
+msgstr "Relie une révision à l’une de ses déclarations de champ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fieldName|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "field name"
+msgstr "nom du champ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fieldName|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The declared name of a field, compared by scalar equality."
+msgstr "Nom déclaré d’un champ, comparé scalaire par scalaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/schemaPath|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "schema path"
+msgstr "chemin de schéma"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/schemaPath|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The path of a declaration inside its schema text."
+msgstr "Chemin d’une déclaration dans son texte de schéma."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fieldDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "field domain"
+msgstr "domaine du champ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/fieldDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the value domain or constructor that governs a field."
+msgstr "Désigne le domaine ou constructeur qui régit un champ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elementDeclaration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "element declaration"
+msgstr "déclaration d’élément"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elementDeclaration|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a composite declaration to a component or payload declaration."
+msgstr "Relie une déclaration composite à la déclaration d’une composante ou d’une charge."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lowerBound|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lower bound"
+msgstr "borne inférieure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lowerBound|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The least admitted integer or scaled coefficient."
+msgstr "Plus petit entier ou coefficient admis."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/upperBound|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "upper bound"
+msgstr "borne supérieure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/upperBound|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The greatest admitted integer or scaled coefficient."
+msgstr "Plus grand entier ou coefficient admis."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleFactor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scale factor"
+msgstr "facteur d’échelle"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/scaleFactor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The decimal scale of a scaled field."
+msgstr "Échelle décimale d’un champ à échelle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateLabel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state label"
+msgstr "étiquette d’état"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/stateLabel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One admitted label of a state field."
+msgstr "Une étiquette admise d’un champ d’état."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceRule|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presence rule of field"
+msgstr "règle de présence du champ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceRule|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether a field must occur."
+msgstr "Indique si un champ doit apparaître."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredFrame|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declared frame"
+msgstr "référentiel déclaré"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredFrame|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the reference frame a field value is read in."
+msgstr "Désigne le référentiel dans lequel la valeur d’un champ est lue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredMethod|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declared method"
+msgstr "méthode déclarée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredMethod|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the observation method a field reports."
+msgstr "Désigne la méthode d’observation que rapporte un champ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredUnit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declared unit"
+msgstr "unité déclarée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredUnit|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the unit of a field value by reference; no conversion is implied."
+msgstr "Désigne par référence l’unité d’une valeur de champ, sans conversion implicite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredUncertainty|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declared uncertainty"
+msgstr "incertitude déclarée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/declaredUncertainty|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The uncertainty a field declares for its values, in the field unit."
+msgstr "Incertitude déclarée par un champ pour ses valeurs, dans son unité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsField|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binds field"
+msgstr "lie le champ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsField|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the field a storage binding places."
+msgstr "Désigne le champ placé par une liaison de stockage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsColumn|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "binds column"
+msgstr "lie la colonne"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/bindsColumn|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the physical column of a storage binding."
+msgstr "Désigne la colonne physique d’une liaison de stockage."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/schemaText|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "schema text"
+msgstr "texte du schéma"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/schemaText|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exact schema text, never reserialized."
+msgstr "Texte exact du schéma, jamais resérialisé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/schemaDigest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "schema digest"
+msgstr "empreinte du schéma"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/schemaDigest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The digest of the schema text octets."
+msgstr "Empreinte des octets du texte du schéma."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceDigest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "source digest"
+msgstr "empreinte de la source"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/sourceDigest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The digest of the source octets a binding applies to."
+msgstr "Empreinte des octets source auxquels la liaison s’applique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedSchemaPin|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "expected schema pin"
+msgstr "empreinte de schéma attendue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedSchemaPin|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A digest negotiated independently of the binding, which the schema digest must equal."
+msgstr "Empreinte convenue indépendamment de la liaison, que l’empreinte du schéma doit égaler."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mappingSource|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mapping source"
+msgstr "source de la correspondance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mappingSource|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The revision a mapping reads."
+msgstr "Révision que lit une correspondance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mappingTarget|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mapping target"
+msgstr "cible de la correspondance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mappingTarget|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The revision a mapping writes."
+msgstr "Révision qu’écrit une correspondance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mappingCorrespondence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mapping correspondence"
+msgstr "correspondance logique associée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mappingCorrespondence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the law-bearing logic correspondence a mapping applies."
+msgstr "Désigne la correspondance logique porteuse de lois qu’applique la correspondance."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mappingComposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mapping composition"
+msgstr "composition de la correspondance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/mappingComposition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the declared composition a composite mapping executes."
+msgstr "Désigne la composition déclarée qu’exécute une correspondance composite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conversionDirection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "direction of conversion"
+msgstr "sens de la conversion"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/conversionDirection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Records the operational direction of a conversion."
+msgstr "Consigne le sens opérationnel d’une conversion."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/comparisonKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "comparison used"
+msgstr "comparaison utilisée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/comparisonKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the equality under which a mapping is checked."
+msgstr "Désigne l’égalité selon laquelle une correspondance est vérifiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryMethod|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recovery method used"
+msgstr "méthode de restitution utilisée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryMethod|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names how a mapping, report or ledger entry returns the source."
+msgstr "Désigne la façon dont une correspondance, un compte rendu ou une entrée restitue la source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimMapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "claim about mapping"
+msgstr "affirmation sur la correspondance"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimMapping|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the mapping a claim is about."
+msgstr "Désigne la correspondance visée par une affirmation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimObject|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "claim object"
+msgstr "objet de l’affirmation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimObject|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the selected object whose feature the claim concerns."
+msgstr "Désigne l’objet sélectionné dont l’affirmation concerne un trait."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimFeature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "claimed feature"
+msgstr "trait affirmé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimFeature|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the distinction that a claim holds to be preserved."
+msgstr "Désigne la distinction que l’affirmation dit préservée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimExtent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "extent of the claim"
+msgstr "étendue de l’affirmation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimExtent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States over which values the claim holds."
+msgstr "Indique sur quelles valeurs vaut l’affirmation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimPreservation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "claimed preservation"
+msgstr "préservation affirmée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimPreservation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The preservation judgment the claim asserts."
+msgstr "Jugement de préservation que l’affirmation pose."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimPrecondition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "claim precondition"
+msgstr "précondition de l’affirmation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimPrecondition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A condition that must hold for the claim."
+msgstr "Condition qui doit être remplie pour que l’affirmation vaille."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "claim evidence"
+msgstr "preuve de l’affirmation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a claim to evidence offered for it."
+msgstr "Relie une affirmation à une preuve avancée pour elle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimCounterexample|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "claim counterexample"
+msgstr "contre-exemple de l’affirmation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimCounterexample|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names a source value the mapping does not preserve."
+msgstr "Désigne une valeur source que la correspondance ne préserve pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimMissingEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "missing evidence"
+msgstr "preuve manquante"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/claimMissingEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States what would be needed to decide the claim."
+msgstr "Indique ce qu’il faudrait pour trancher l’affirmation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ledgerStage|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "stage of the entry"
+msgstr "stade de l’entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ledgerStage|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Places a loss entry at the contract, projected or realized stage."
+msgstr "Place une entrée au stade contractuel, projeté ou réalisé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryMapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "entry mapping"
+msgstr "correspondance de l’entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryMapping|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the mapping whose ledger holds the entry."
+msgstr "Désigne la correspondance dont le registre contient l’entrée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedObject|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "selected object"
+msgstr "objet sélectionné"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/selectedObject|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the object selected for the comparison."
+msgstr "Désigne l’objet sélectionné pour la comparaison."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/affectedFeature|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "affected feature"
+msgstr "trait touché"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/affectedFeature|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the kind of distinction an entry concerns."
+msgstr "Désigne le genre de distinction visé par une entrée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossLocation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss location"
+msgstr "emplacement de la perte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossLocation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Where in the object the loss occurs, when known."
+msgstr "Endroit de l’objet où la perte se produit, s’il est connu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossCount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss count"
+msgstr "nombre de pertes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossCount|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The number of affected occurrences, stated only when known."
+msgstr "Nombre d’occurrences touchées, indiqué seulement s’il est connu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/countKnowledge|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "knowledge of the count"
+msgstr "connaissance du nombre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/countKnowledge|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether the loss count is known."
+msgstr "Indique si le nombre de pertes est connu."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/originatingStep|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "originating step"
+msgstr "étape d’origine"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/originatingStep|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the mapping step at which a loss first occurred."
+msgstr "Désigne l’étape où une perte s’est d’abord produite."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossCondition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss condition"
+msgstr "condition de la perte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossCondition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The condition under which the loss occurs."
+msgstr "Condition dans laquelle la perte se produit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossEvidence|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loss evidence"
+msgstr "preuve de la perte"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/lossEvidence|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an entry to the evidence that establishes it."
+msgstr "Relie une entrée à la preuve qui l’établit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryObligation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "recovery obligation of the entry"
+msgstr "obligation de restitution de l’entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/recoveryObligation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names what would recover the lost distinction."
+msgstr "Désigne ce qui permettrait de restituer la distinction perdue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryKind|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "kind of entry"
+msgstr "genre de l’entrée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/entryKind|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Separates losses from exclusions."
+msgstr "Sépare les pertes des exclusions."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/obligationLaw|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "obligation law"
+msgstr "loi de l’obligation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/obligationLaw|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the lens law the recovery must satisfy."
+msgstr "Désigne la loi de lentille que la restitution doit satisfaire."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresWitness|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "required witness format"
+msgstr "format de témoin requis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresWitness|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The witness format the recovery needs."
+msgstr "Format de témoin qu’exige la restitution."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizedContext|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "authorized context"
+msgstr "contexte autorisé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizedContext|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names a context the receiver must be authorized to use."
+msgstr "Désigne un contexte que le destinataire doit être autorisé à utiliser."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/witnessFormat|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "witness format"
+msgstr "format du témoin"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/witnessFormat|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The named format of a witness."
+msgstr "Format nommé d’un témoin."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/witnessDigest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "witness digest"
+msgstr "empreinte du témoin"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/witnessDigest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The digest of the delivered witness octets."
+msgstr "Empreinte des octets du témoin livré."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/committedWitnessDigest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "committed witness digest"
+msgstr "empreinte de témoin engagée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/committedWitnessDigest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The witness digest the operation committed to."
+msgstr "Empreinte de témoin sur laquelle l’opération s’est engagée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportStatus|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "status of the report"
+msgstr "statut du compte rendu d’échange"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportStatus|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether the operation committed or was refused."
+msgstr "Indique si l’opération a été validée ou refusée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalCode|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "refusal reason"
+msgstr "motif de refus"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/refusalCode|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names why a report or case refuses."
+msgstr "Désigne pourquoi un compte rendu ou un cas refuse."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportMapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "report mapping"
+msgstr "correspondance du compte rendu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportMapping|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the mapping an operation applied."
+msgstr "Désigne la correspondance appliquée par une opération."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportSubject|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "report subject"
+msgstr "sujet du compte rendu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportSubject|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the declaration or claim a refusal is about."
+msgstr "Désigne la déclaration ou l’affirmation visée par un refus."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportEntry|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "report ledger entry"
+msgstr "entrée de registre du compte rendu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/reportEntry|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a report to a ledger entry it realizes or predicts."
+msgstr "Relie un compte rendu à une entrée qu’il réalise ou prédit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deliveredWitness|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "delivered witness"
+msgstr "témoin livré"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deliveredWitness|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a report to a witness actually delivered."
+msgstr "Relie un compte rendu à un témoin effectivement livré."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deliveredProduct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "delivered product"
+msgstr "produit livré"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/deliveredProduct|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a report to a primary output it delivered."
+msgstr "Relie un compte rendu à une sortie principale livrée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizedLoss|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "authorized loss"
+msgstr "perte autorisée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/authorizedLoss|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A feature whose loss the requester explicitly authorized."
+msgstr "Trait dont le demandeur a explicitement autorisé la perte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exercisesDomainMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exercises domain map"
+msgstr "éprouve l’application de domaine"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exercisesDomainMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the directed domain map a case checks."
+msgstr "Désigne l’application orientée qu’un cas vérifie."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exercisesField|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exercises field"
+msgstr "éprouve le champ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/exercisesField|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the field declaration a case checks against."
+msgstr "Désigne la déclaration de champ contre laquelle un cas est vérifié."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/caseInput|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "case input"
+msgstr "entrée du cas"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/caseInput|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The exact input text of a case."
+msgstr "Texte d’entrée exact d’un cas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/caseValue|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "case coefficient"
+msgstr "coefficient du cas"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/caseValue|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The integer or scaled coefficient a case input denotes."
+msgstr "Entier ou coefficient désigné par l’entrée d’un cas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/caseTree|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "case tree value"
+msgstr "valeur d’arbre du cas"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/caseTree|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The canonical tree value an accepted input yields."
+msgstr "Valeur d’arbre canonique produite par une entrée acceptée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedDisposition|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "expected disposition"
+msgstr "issue attendue"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedDisposition|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States whether the case input is accepted or refused."
+msgstr "Indique si l’entrée du cas est acceptée ou refusée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceExtent|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "evidence extent"
+msgstr "étendue de la preuve"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/evidenceExtent|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States how much of the domain a piece of evidence covers."
+msgstr "Indique quelle part du domaine une preuve couvre."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slotOfField|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "slot of field"
+msgstr "emplacement du champ"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slotOfField|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the field whose value a slot describes."
+msgstr "Désigne le champ dont un emplacement décrit la valeur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceState|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "presence state of slot"
+msgstr "état de présence de l’emplacement"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/presenceState|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Records what occurs at a slot."
+msgstr "Consigne ce qui apparaît à un emplacement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasElement|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "has element"
+msgstr "a pour élément"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/hasElement|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a list slot to one of its element slots."
+msgstr "Relie un emplacement de liste à l’un de ses emplacements d’élément."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elementIndex|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "element index"
+msgstr "indice d’élément"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/elementIndex|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The zero-based position of an element slot."
+msgstr "Position, à partir de zéro, d’un emplacement d’élément."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedConclusion|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assessed conclusion"
+msgstr "conclusion évaluée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedConclusion|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the conclusion an assessment judges."
+msgstr "Désigne la conclusion jugée par une évaluation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedOver|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assessed over"
+msgstr "évalué sur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedOver|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the premise set or projection an assessment reads."
+msgstr "Désigne l’ensemble de prémisses ou la projection lu par une évaluation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedInformation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "assessed information state"
+msgstr "état informationnel évalué"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedInformation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The information state the assessment reaches."
+msgstr "État informationnel auquel parvient l’évaluation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresPremise|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "requires premise"
+msgstr "requiert la prémisse"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/requiresPremise|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a conclusion to a premise it cannot be retained without."
+msgstr "Relie une conclusion à une prémisse sans laquelle elle ne peut être maintenue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentCalibration|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "instrument calibration"
+msgstr "étalonnage de l’instrument"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/instrumentCalibration|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates an observation to the calibration record its value depends on."
+msgstr "Relie une observation à l’étalonnage dont dépend sa valeur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EveryValueClaimNeedsProofConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "every-value claim needs domain-wide evidence"
+msgstr "une affirmation sur toute valeur exige une preuve sur tout le domaine"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/EveryValueClaimNeedsProofConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A claim over every admitted value carries evidence with the same extent, unless a report refuses it."
+msgstr "Une affirmation sur toute valeur admise porte une preuve de même étendue, sauf si un compte rendu la refuse."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CounterexampledClaimConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "counterexample excludes an every-value claim"
+msgstr "un contre-exemple exclut une affirmation sur toute valeur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CounterexampledClaimConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A claim with a counterexample does not cover every admitted value."
+msgstr "Une affirmation assortie d’un contre-exemple ne couvre pas toute valeur admise."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnknownCountCarriesNoNumberConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unknown count carries no number"
+msgstr "un compte inconnu ne porte aucun nombre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnknownCountCarriesNoNumberConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An entry whose count is unknown states no number, so unknown is never read as zero."
+msgstr "Une entrée au compte inconnu n’indique aucun nombre, pour que l’inconnu ne soit pas lu comme zéro."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnownCountStatesNumberConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "known count states its number"
+msgstr "un compte connu indique son nombre"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/KnownCountStatesNumberConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An entry whose count is known states it, including zero."
+msgstr "Une entrée au compte connu l’indique, y compris zéro."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExactCompositeHidesNoEarlierLossConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exact composite claim hides no earlier loss"
+msgstr "une affirmation exacte composite ne masque aucune perte antérieure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ExactCompositeHidesNoEarlierLossConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A composite claimed exact has no member step with a realized irreversible loss, however its final step reads."
+msgstr "Une composition affirmée exacte n’a aucune étape ayant une perte irréversible réalisée, quoi que montre sa dernière étape."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ResidualCommitNeedsMatchingWitnessConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "residual commit needs the committed witness"
+msgstr "une validation résiduelle exige le témoin engagé"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/ResidualCommitNeedsMatchingWitnessConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A committed residual exchange delivers a witness whose digest equals the committed one."
+msgstr "Un échange résiduel validé livre un témoin dont l’empreinte égale celle engagée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IrreversibleLossNeedsAuthorizationConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "irreversible loss needs authorization"
+msgstr "une perte irréversible exige une autorisation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/IrreversibleLossNeedsAuthorizationConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A committed operation that realizes an irreversible loss names the authorization for that feature."
+msgstr "Une opération validée réalisant une perte irréversible nomme l’autorisation pour ce trait."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RefusedReportDeliversNothingConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "refused report delivers nothing"
+msgstr "un refus ne livre rien"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RefusedReportDeliversNothingConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A refused operation conveys no usable output."
+msgstr "Une opération refusée ne transmet aucune sortie utilisable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FieldBoundOrderConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "field bounds are ordered"
+msgstr "les bornes d’un champ sont ordonnées"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FieldBoundOrderConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The lower bound of a field does not exceed its upper bound."
+msgstr "La borne inférieure d’un champ ne dépasse pas sa borne supérieure."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NullableIsNotNestedConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "nullable payload is not nullable"
+msgstr "la charge annulable n’est pas annulable"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/NullableIsNotNestedConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The payload of a nullable declaration is not itself nullable."
+msgstr "La charge d’une déclaration annulable n’est pas elle-même annulable."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FieldNamesAreDistinctConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "field names are distinct"
+msgstr "les noms de champ sont distincts"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FieldNamesAreDistinctConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One revision declares each field name once."
+msgstr "Une révision déclare chaque nom de champ une seule fois."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CsvFieldsAreRequiredAtomsConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "CSV fields are required atoms"
+msgstr "les champs CSV sont des atomes requis"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CsvFieldsAreRequiredAtomsConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every field of a CSV revision is required and atomic."
+msgstr "Tout champ d’une révision CSV est requis et atomique."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnitNeedsFrameConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "a unit needs a frame"
+msgstr "une unité exige un référentiel"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnitNeedsFrameConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A field with a unit also names the frame its values are read in."
+msgstr "Un champ muni d’une unité nomme aussi le référentiel de lecture de ses valeurs."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SchemaPinMatchesConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "schema pin matches"
+msgstr "l’empreinte de schéma correspond"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SchemaPinMatchesConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The independent expected pin equals the digest of the bound schema text."
+msgstr "L’empreinte attendue indépendante égale celle du texte de schéma lié."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OneBindingPerSourceConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "one binding per source"
+msgstr "une seule liaison par source"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/OneBindingPerSourceConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "At most one type binding applies to one source."
+msgstr "Au plus une liaison de type s’applique à une source."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CompositionAdmitsAValueConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "composition admits a value"
+msgstr "une composition admet une valeur"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/CompositionAdmitsAValueConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Composed revisions do not give one field disjoint ranges, unless a report refuses the combination."
+msgstr "Des révisions composées ne donnent pas à un champ des plages disjointes, sauf refus consigné."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AcceptedCaseIsBelowUpperBoundConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "accepted case respects the upper bound"
+msgstr "un cas accepté respecte la borne supérieure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AcceptedCaseIsBelowUpperBoundConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A case value above the declared upper bound is not accepted."
+msgstr "Une valeur au-dessus de la borne supérieure déclarée n’est pas acceptée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AcceptedCaseIsAboveLowerBoundConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "accepted case respects the lower bound"
+msgstr "un cas accepté respecte la borne inférieure"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/AcceptedCaseIsAboveLowerBoundConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A case value below the declared lower bound is not accepted."
+msgstr "Une valeur sous la borne inférieure déclarée n’est pas acceptée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FieldNamesADomainConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "field names a domain"
+msgstr "un champ nomme un domaine"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/FieldNamesADomainConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every field declaration names the domain or constructor that governs it."
+msgstr "Toute déclaration de champ nomme le domaine ou constructeur qui la régit."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/interchange|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "interchange"
+msgstr "échange de données"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/interchange|http://purl.org/dc/terms/title"
+msgid "GMEOW Interchange"
+msgstr "Échange de données GMEOW"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/interchange|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Versioned interchange profiles, directional mappings, preservation claims, loss ledgers, recovery obligations and conformance evidence."
+msgstr "Profils d’échange versionnés, correspondances orientées, affirmations de préservation, registres de pertes, obligations de récupération et preuves de conformité."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/interchange|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Interchange records: versioned profiles, directional mappings, feature preservation claims, loss ledgers, recovery obligations, exchange reports and bounded conformance evidence."
+msgstr "Enregistrements d’échange : profils versionnés, correspondances orientées, affirmations de préservation par caractéristique, registres de pertes, obligations de récupération, rapports d’échange et preuves de conformité bornées."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/interchange|https://blackcatinformatics.ca/gmeow/sliceConsumer"
+msgid "The isotrip fidelity contract, which names versioned profiles, directional mappings, preservation claims, loss ledgers and recovery witnesses for exchanges between tabular, JSON and columnar representations."
+msgstr "Le contrat de fidélité d’isotrip, qui nomme des profils versionnés, des correspondances orientées, des affirmations de préservation, des registres de pertes et des témoins de récupération pour les échanges entre représentations tabulaires, JSON et en colonnes."

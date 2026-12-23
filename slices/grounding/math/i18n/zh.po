@@ -28609,3 +28609,1963 @@ msgstr "当须保留降维的中间阶段时使用本类，因为单个 math:Dim
 msgctxt "https://blackcatinformatics.ca/math/referenceDistribution|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Use this property for the reference distribution that the scored distribution is compared with; the scored distribution goes on math:overDistribution. Do not use it on math:Entropy, math:Surprisal or math:MutualInformation, which take no second distribution."
 msgstr "本属性用于被比较的参考分布；被评分的分布应置于 math:overDistribution。不可用于 math:Entropy、math:Surprisal 或 math:MutualInformation，它们不接受第二个分布。"
+
+msgctxt "https://blackcatinformatics.ca/math/ValueDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "value domain"
+msgstr "值域"
+
+msgctxt "https://blackcatinformatics.ca/math/ValueDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A set of values with declared equality, admitted operations and cardinality, not a carrier spelling or a host machine type."
+msgstr "具有已声明的相等关系、允许运算和基数的值集合，而非载体写法或宿主机器类型。"
+
+msgctxt "https://blackcatinformatics.ca/math/ValueDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The value domain belongs to the bounded datatype grounding and covers no unrestricted standard datatype."
+msgstr "“值域”属于有界数据类型奠基，不涵盖任何不受限制的标准数据类型。"
+
+msgctxt "https://blackcatinformatics.ca/math/ValueDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a math:ValueDomain ."
+msgstr "ex:item a math:ValueDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/ValueDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for the mathematical values a field declaration admits."
+msgstr "用于字段声明所允许的数学值。"
+
+msgctxt "https://blackcatinformatics.ca/math/ValueDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid using it for a file format or a physical column type."
+msgstr "不要用于文件格式或物理列类型。"
+
+msgctxt "https://blackcatinformatics.ca/math/ValueDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type each individual as math:ValueDomain and state its own definition."
+msgstr "将每个个体定型为 math:ValueDomain，并给出其自身的定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainConstructor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "domain constructor"
+msgstr "域构造子"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainConstructor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A finite operator that forms a composite value domain from declared component domains, not a value or a carrier layout."
+msgstr "由已声明的分量域构成复合值域的有限算子，而非某个值或载体布局。"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainConstructor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The domain constructor belongs to the bounded datatype grounding and covers no unrestricted standard datatype."
+msgstr "“域构造子”属于有界数据类型奠基，不涵盖任何不受限制的标准数据类型。"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainConstructor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a math:DomainConstructor ."
+msgstr "ex:item a math:DomainConstructor ."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainConstructor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for sequences, records, choices and nullable payloads."
+msgstr "用于序列、记录、选择和可空载荷。"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainConstructor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid recursive or external type references."
+msgstr "不要用于递归或外部类型引用。"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainConstructor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type each individual as math:DomainConstructor and state its own definition."
+msgstr "将每个个体定型为 math:DomainConstructor，并给出其自身的定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "domain operation"
+msgstr "域运算"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainOperation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An operation a value domain admits, such as equality or numerical order, not an implementation of that operation."
+msgstr "值域所允许的运算，例如相等或数值顺序，而非该运算的实现。"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainOperation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The domain operation belongs to the bounded datatype grounding and covers no unrestricted standard datatype."
+msgstr "“域运算”属于有界数据类型奠基，不涵盖任何不受限制的标准数据类型。"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainOperation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a math:DomainOperation ."
+msgstr "ex:item a math:DomainOperation ."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainOperation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to say which comparisons and accesses a domain supports."
+msgstr "用于说明域支持哪些比较和访问。"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainOperation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid asserting an order on a domain that declares none."
+msgstr "不要对未声明顺序的域断言顺序。"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainOperation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type each individual as math:DomainOperation and state its own definition."
+msgstr "将每个个体定型为 math:DomainOperation，并给出其自身的定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "domain parameter"
+msgstr "域参数"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainParameter|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A value that a type declaration must fix before a parameterized domain or constructor is determined, not a runtime setting."
+msgstr "类型声明在确定参数化域或构造子之前必须固定的值，而非运行时设置。"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainParameter|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The domain parameter belongs to the bounded datatype grounding and covers no unrestricted standard datatype."
+msgstr "“域参数”属于有界数据类型奠基，不涵盖任何不受限制的标准数据类型。"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainParameter|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a math:DomainParameter ."
+msgstr "ex:item a math:DomainParameter ."
+
+msgctxt "https://blackcatinformatics.ca/math/DomainParameter|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to list what a declaration has to supply."
+msgstr "用于列出声明必须提供的内容。"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainParameter|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid supplying a default for a parameter the declaration omits."
+msgstr "不要为声明省略的参数提供默认值。"
+
+msgctxt "https://blackcatinformatics.ca/math/DomainParameter|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type each individual as math:DomainParameter and state its own definition."
+msgstr "将每个个体定型为 math:DomainParameter，并给出其自身的定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/MappingDirection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "mapping direction"
+msgstr "映射方向"
+
+msgctxt "https://blackcatinformatics.ca/math/MappingDirection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One of the two directions between a typed value and a member of its mathematical domain, not the orientation of a grounding correspondence."
+msgstr "类型化值与其数学域成员之间两个方向之一，而非奠基对应的朝向。"
+
+msgctxt "https://blackcatinformatics.ca/math/MappingDirection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The mapping direction belongs to the bounded datatype grounding and covers no unrestricted standard datatype."
+msgstr "“映射方向”属于有界数据类型奠基，不涵盖任何不受限制的标准数据类型。"
+
+msgctxt "https://blackcatinformatics.ca/math/MappingDirection|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a math:MappingDirection ."
+msgstr "ex:item a math:MappingDirection ."
+
+msgctxt "https://blackcatinformatics.ca/math/MappingDirection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to separate outward interpretation from inward construction."
+msgstr "用于区分向外解释与向内构造。"
+
+msgctxt "https://blackcatinformatics.ca/math/MappingDirection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid reading a format conversion direction into it."
+msgstr "不要将其理解为格式转换方向。"
+
+msgctxt "https://blackcatinformatics.ca/math/MappingDirection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type each individual as math:MappingDirection and state its own definition."
+msgstr "将每个个体定型为 math:MappingDirection，并给出其自身的定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/DirectedDomainMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "directed domain map"
+msgstr "有向域映射"
+
+msgctxt "https://blackcatinformatics.ca/math/DirectedDomainMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The interpretation of one domain or constructor in one mapping direction, with its inverse obligation, not evidence that any instance was checked."
+msgstr "某个域或构造子在一个映射方向上的解释及其逆向义务，而非任何实例已被检验的证据。"
+
+msgctxt "https://blackcatinformatics.ca/math/DirectedDomainMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The directed domain map belongs to the bounded datatype grounding and covers no unrestricted standard datatype."
+msgstr "“有向域映射”属于有界数据类型奠基，不涵盖任何不受限制的标准数据类型。"
+
+msgctxt "https://blackcatinformatics.ca/math/DirectedDomainMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:item a math:DirectedDomainMap ."
+msgstr "ex:item a math:DirectedDomainMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/DirectedDomainMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to trace a datatype to both directions and to its evidence."
+msgstr "用于将数据类型追溯到两个方向及其证据。"
+
+msgctxt "https://blackcatinformatics.ca/math/DirectedDomainMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid treating a defined map as a proven or executed one."
+msgstr "不要把已定义的映射当作已证明或已执行。"
+
+msgctxt "https://blackcatinformatics.ca/math/DirectedDomainMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type each individual as math:DirectedDomainMap and state its own definition."
+msgstr "将每个个体定型为 math:DirectedDomainMap，并给出其自身的定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/admitsOperation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "admits operation"
+msgstr "允许运算"
+
+msgctxt "https://blackcatinformatics.ca/math/admitsOperation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a value domain to an operation defined on its members."
+msgstr "将值域关联到定义在其成员上的运算。"
+
+msgctxt "https://blackcatinformatics.ca/math/admitsOperation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property admits operation records a declared fact and derives no other."
+msgstr "属性“允许运算”记录已声明的事实，不推导其他事实。"
+
+msgctxt "https://blackcatinformatics.ca/math/admitsOperation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject math:admitsOperation ex:value ."
+msgstr "ex:subject math:admitsOperation ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/math/admitsOperation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the admits operation of the subject."
+msgstr "用于陈述主体的“允许运算”。"
+
+msgctxt "https://blackcatinformatics.ca/math/admitsOperation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the admits operation from spelling or position."
+msgstr "不要根据写法或位置推断“允许运算”。"
+
+msgctxt "https://blackcatinformatics.ca/math/admitsOperation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert math:admitsOperation once per justified value."
+msgstr "每个有依据的值断言一次 math:admitsOperation。"
+
+msgctxt "https://blackcatinformatics.ca/math/declaresParameter|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "declares parameter"
+msgstr "声明参数"
+
+msgctxt "https://blackcatinformatics.ca/math/declaresParameter|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a domain or constructor to a parameter that each use must fix."
+msgstr "将域或构造子关联到每次使用都必须固定的参数。"
+
+msgctxt "https://blackcatinformatics.ca/math/declaresParameter|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property declares parameter records a declared fact and derives no other."
+msgstr "属性“声明参数”记录已声明的事实，不推导其他事实。"
+
+msgctxt "https://blackcatinformatics.ca/math/declaresParameter|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject math:declaresParameter ex:value ."
+msgstr "ex:subject math:declaresParameter ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/math/declaresParameter|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the declares parameter of the subject."
+msgstr "用于陈述主体的“声明参数”。"
+
+msgctxt "https://blackcatinformatics.ca/math/declaresParameter|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the declares parameter from spelling or position."
+msgstr "不要根据写法或位置推断“声明参数”。"
+
+msgctxt "https://blackcatinformatics.ca/math/declaresParameter|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert math:declaresParameter once per justified value."
+msgstr "每个有依据的值断言一次 math:declaresParameter。"
+
+msgctxt "https://blackcatinformatics.ca/math/mapsDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "maps domain"
+msgstr "映射的域"
+
+msgctxt "https://blackcatinformatics.ca/math/mapsDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the domain or constructor a directed map interprets."
+msgstr "指明有向映射所解释的域或构造子。"
+
+msgctxt "https://blackcatinformatics.ca/math/mapsDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property maps domain records a declared fact and derives no other."
+msgstr "属性“映射的域”记录已声明的事实，不推导其他事实。"
+
+msgctxt "https://blackcatinformatics.ca/math/mapsDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject math:mapsDomain ex:value ."
+msgstr "ex:subject math:mapsDomain ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/math/mapsDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the maps domain of the subject."
+msgstr "用于陈述主体的“映射的域”。"
+
+msgctxt "https://blackcatinformatics.ca/math/mapsDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the maps domain from spelling or position."
+msgstr "不要根据写法或位置推断“映射的域”。"
+
+msgctxt "https://blackcatinformatics.ca/math/mapsDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert math:mapsDomain once per justified value."
+msgstr "每个有依据的值断言一次 math:mapsDomain。"
+
+msgctxt "https://blackcatinformatics.ca/math/mapDirection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "map direction"
+msgstr "映射方向值"
+
+msgctxt "https://blackcatinformatics.ca/math/mapDirection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the direction of a directed domain map."
+msgstr "指明有向域映射的方向。"
+
+msgctxt "https://blackcatinformatics.ca/math/mapDirection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property map direction records a declared fact and derives no other."
+msgstr "属性“映射方向值”记录已声明的事实，不推导其他事实。"
+
+msgctxt "https://blackcatinformatics.ca/math/mapDirection|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject math:mapDirection ex:value ."
+msgstr "ex:subject math:mapDirection ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/math/mapDirection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the map direction of the subject."
+msgstr "用于陈述主体的“映射方向值”。"
+
+msgctxt "https://blackcatinformatics.ca/math/mapDirection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the map direction from spelling or position."
+msgstr "不要根据写法或位置推断“映射方向值”。"
+
+msgctxt "https://blackcatinformatics.ca/math/mapDirection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert math:mapDirection once per justified value."
+msgstr "每个有依据的值断言一次 math:mapDirection。"
+
+msgctxt "https://blackcatinformatics.ca/math/canonicalRepresentative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "canonical representative"
+msgstr "规范代表形式"
+
+msgctxt "https://blackcatinformatics.ca/math/canonicalRepresentative|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the unique tree form an inward map produces for a domain member."
+msgstr "指明向内映射为域成员生成的唯一树形式。"
+
+msgctxt "https://blackcatinformatics.ca/math/canonicalRepresentative|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property canonical representative records a declared fact and derives no other."
+msgstr "属性“规范代表形式”记录已声明的事实，不推导其他事实。"
+
+msgctxt "https://blackcatinformatics.ca/math/canonicalRepresentative|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject math:canonicalRepresentative ex:value ."
+msgstr "ex:subject math:canonicalRepresentative ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/math/canonicalRepresentative|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the canonical representative of the subject."
+msgstr "用于陈述主体的“规范代表形式”。"
+
+msgctxt "https://blackcatinformatics.ca/math/canonicalRepresentative|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the canonical representative from spelling or position."
+msgstr "不要根据写法或位置推断“规范代表形式”。"
+
+msgctxt "https://blackcatinformatics.ca/math/canonicalRepresentative|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert math:canonicalRepresentative once per justified value."
+msgstr "每个有依据的值断言一次 math:canonicalRepresentative。"
+
+msgctxt "https://blackcatinformatics.ca/math/inverseObligation|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inverse obligation"
+msgstr "逆向义务"
+
+msgctxt "https://blackcatinformatics.ca/math/inverseObligation|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names what must be retained for the opposite direction to return the typed value and its declaration."
+msgstr "指明为使反方向还原类型化值及其声明而必须保留的内容。"
+
+msgctxt "https://blackcatinformatics.ca/math/inverseObligation|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property inverse obligation records a declared fact and derives no other."
+msgstr "属性“逆向义务”记录已声明的事实，不推导其他事实。"
+
+msgctxt "https://blackcatinformatics.ca/math/inverseObligation|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject math:inverseObligation ex:value ."
+msgstr "ex:subject math:inverseObligation ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/math/inverseObligation|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the inverse obligation of the subject."
+msgstr "用于陈述主体的“逆向义务”。"
+
+msgctxt "https://blackcatinformatics.ca/math/inverseObligation|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the inverse obligation from spelling or position."
+msgstr "不要根据写法或位置推断“逆向义务”。"
+
+msgctxt "https://blackcatinformatics.ca/math/inverseObligation|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert math:inverseObligation once per justified value."
+msgstr "每个有依据的值断言一次 math:inverseObligation。"
+
+msgctxt "https://blackcatinformatics.ca/math/mapExact|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "exact map"
+msgstr "精确映射"
+
+msgctxt "https://blackcatinformatics.ca/math/mapExact|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States that the directed map performs no rounding, coercion or unit conversion on an admitted value."
+msgstr "表明该映射对允许的值不做舍入、强制转换或单位换算。"
+
+msgctxt "https://blackcatinformatics.ca/math/mapExact|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The property exact map records a declared fact and derives no other."
+msgstr "属性“精确映射”记录已声明的事实，不推导其他事实。"
+
+msgctxt "https://blackcatinformatics.ca/math/mapExact|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:subject math:mapExact ex:value ."
+msgstr "ex:subject math:mapExact ex:value ."
+
+msgctxt "https://blackcatinformatics.ca/math/mapExact|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state the exact map of the subject."
+msgstr "用于陈述主体的“精确映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/mapExact|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid inferring the exact map from spelling or position."
+msgstr "不要根据写法或位置推断“精确映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/mapExact|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Assert math:mapExact once per justified value."
+msgstr "每个有依据的值断言一次 math:mapExact。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationEquality|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "equality"
+msgstr "相等"
+
+msgctxt "https://blackcatinformatics.ca/math/operationEquality|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Exact identity of two domain members, with no tolerance."
+msgstr "两个域成员的精确同一，不含容差。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationEquality|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The equality is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“相等”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationEquality|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationEquality ."
+msgstr "ex:declaration ex:names math:operationEquality ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationEquality|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the equality."
+msgstr "当声明需要“相等”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationEquality|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the equality from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“相等”。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationEquality|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationEquality by IRI and add no local copy."
+msgstr "按 IRI 引用 math:operationEquality，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationNumericOrder|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "numerical order"
+msgstr "数值顺序"
+
+msgctxt "https://blackcatinformatics.ca/math/operationNumericOrder|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The total order of numbers by magnitude and sign."
+msgstr "数按大小和符号的全序。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationNumericOrder|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The numerical order is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“数值顺序”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationNumericOrder|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationNumericOrder ."
+msgstr "ex:declaration ex:names math:operationNumericOrder ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationNumericOrder|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the numerical order."
+msgstr "当声明需要“数值顺序”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationNumericOrder|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the numerical order from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“数值顺序”。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationNumericOrder|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationNumericOrder by IRI and add no local copy."
+msgstr "按 IRI 引用 math:operationNumericOrder，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationChronologicalOrder|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "chronological order"
+msgstr "时间顺序"
+
+msgctxt "https://blackcatinformatics.ca/math/operationChronologicalOrder|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The total order of instants from earlier to later."
+msgstr "时刻从早到晚的全序。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationChronologicalOrder|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The chronological order is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“时间顺序”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationChronologicalOrder|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationChronologicalOrder ."
+msgstr "ex:declaration ex:names math:operationChronologicalOrder ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationChronologicalOrder|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the chronological order."
+msgstr "当声明需要“时间顺序”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationChronologicalOrder|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the chronological order from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“时间顺序”。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationChronologicalOrder|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationChronologicalOrder by IRI and add no local copy."
+msgstr "按 IRI 引用 math:operationChronologicalOrder，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationArithmetic|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "arithmetic"
+msgstr "算术"
+
+msgctxt "https://blackcatinformatics.ca/math/operationArithmetic|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Exact numerical operations, partial where the result leaves the declared domain."
+msgstr "精确数值运算，当结果超出声明域时为部分运算。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationArithmetic|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The arithmetic is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“算术”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationArithmetic|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationArithmetic ."
+msgstr "ex:declaration ex:names math:operationArithmetic ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationArithmetic|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the arithmetic."
+msgstr "当声明需要“算术”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationArithmetic|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the arithmetic from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“算术”。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationArithmetic|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationArithmetic by IRI and add no local copy."
+msgstr "按 IRI 引用 math:operationArithmetic，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationIndexing|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "indexed access"
+msgstr "索引访问"
+
+msgctxt "https://blackcatinformatics.ca/math/operationIndexing|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Retrieval of a component by its zero-based position."
+msgstr "按从零开始的位置取得分量。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationIndexing|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The indexed access is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“索引访问”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationIndexing|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationIndexing ."
+msgstr "ex:declaration ex:names math:operationIndexing ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationIndexing|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the indexed access."
+msgstr "当声明需要“索引访问”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationIndexing|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the indexed access from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“索引访问”。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationIndexing|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationIndexing by IRI and add no local copy."
+msgstr "按 IRI 引用 math:operationIndexing，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationLength|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "length"
+msgstr "长度"
+
+msgctxt "https://blackcatinformatics.ca/math/operationLength|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The count of components in a finite sequence."
+msgstr "有限序列中分量的个数。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationLength|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The length is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“长度”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationLength|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationLength ."
+msgstr "ex:declaration ex:names math:operationLength ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationLength|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the length."
+msgstr "当声明需要“长度”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationLength|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the length from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“长度”。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationLength|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationLength by IRI and add no local copy."
+msgstr "按 IRI 引用 math:operationLength，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationMembership|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "membership"
+msgstr "成员判定"
+
+msgctxt "https://blackcatinformatics.ca/math/operationMembership|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The test that a candidate is one of the declared members."
+msgstr "判定候选值是否为声明成员之一。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationMembership|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The membership is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“成员判定”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationMembership|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationMembership ."
+msgstr "ex:declaration ex:names math:operationMembership ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationMembership|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the membership."
+msgstr "当声明需要“成员判定”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationMembership|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the membership from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“成员判定”。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationMembership|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationMembership by IRI and add no local copy."
+msgstr "按 IRI 引用 math:operationMembership，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationSelection|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "field selection"
+msgstr "字段选取"
+
+msgctxt "https://blackcatinformatics.ca/math/operationSelection|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Retrieval of a record component by its declared name."
+msgstr "按声明名称取得记录分量。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationSelection|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The field selection is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“字段选取”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationSelection|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationSelection ."
+msgstr "ex:declaration ex:names math:operationSelection ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationSelection|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the field selection."
+msgstr "当声明需要“字段选取”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationSelection|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the field selection from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“字段选取”。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationSelection|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationSelection by IRI and add no local copy."
+msgstr "按 IRI 引用 math:operationSelection，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationDiscrimination|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "discrimination"
+msgstr "判别"
+
+msgctxt "https://blackcatinformatics.ca/math/operationDiscrimination|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Determination of which declared alternative a value carries."
+msgstr "确定值所携带的声明备选项。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationDiscrimination|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The discrimination is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“判别”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationDiscrimination|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationDiscrimination ."
+msgstr "ex:declaration ex:names math:operationDiscrimination ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationDiscrimination|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the discrimination."
+msgstr "当声明需要“判别”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationDiscrimination|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the discrimination from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“判别”。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationDiscrimination|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationDiscrimination by IRI and add no local copy."
+msgstr "按 IRI 引用 math:operationDiscrimination，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationConstruction|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "construction"
+msgstr "构造"
+
+msgctxt "https://blackcatinformatics.ca/math/operationConstruction|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Formation of a composite value from admitted components."
+msgstr "由允许的分量构成复合值。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationConstruction|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The construction is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“构造”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationConstruction|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:operationConstruction ."
+msgstr "ex:declaration ex:names math:operationConstruction ."
+
+msgctxt "https://blackcatinformatics.ca/math/operationConstruction|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the construction."
+msgstr "当声明需要“构造”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationConstruction|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the construction from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“构造”。"
+
+msgctxt "https://blackcatinformatics.ca/math/operationConstruction|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:operationConstruction by IRI and add no local copy."
+msgstr "按 IRI 引用 math:operationConstruction，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterLowerBound|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "lower bound parameter"
+msgstr "下界参数"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterLowerBound|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The least admitted integer or scaled coefficient, itself admitted."
+msgstr "允许的最小整数或缩放系数，含其自身。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterLowerBound|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The lower bound parameter is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“下界参数”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterLowerBound|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:parameterLowerBound ."
+msgstr "ex:declaration ex:names math:parameterLowerBound ."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterLowerBound|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the lower bound parameter."
+msgstr "当声明需要“下界参数”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterLowerBound|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the lower bound parameter from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“下界参数”。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterLowerBound|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:parameterLowerBound by IRI and add no local copy."
+msgstr "按 IRI 引用 math:parameterLowerBound，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterUpperBound|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "upper bound parameter"
+msgstr "上界参数"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterUpperBound|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The greatest admitted integer or scaled coefficient, itself admitted."
+msgstr "允许的最大整数或缩放系数，含其自身。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterUpperBound|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The upper bound parameter is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“上界参数”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterUpperBound|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:parameterUpperBound ."
+msgstr "ex:declaration ex:names math:parameterUpperBound ."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterUpperBound|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the upper bound parameter."
+msgstr "当声明需要“上界参数”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterUpperBound|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the upper bound parameter from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“上界参数”。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterUpperBound|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:parameterUpperBound by IRI and add no local copy."
+msgstr "按 IRI 引用 math:parameterUpperBound，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterScaleFactor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "scale factor parameter"
+msgstr "缩放因子参数"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterScaleFactor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The decimal exponent, from zero through thirty-eight, that turns a value into its integer coefficient."
+msgstr "把值转换为整数系数的十进制指数，取值零至三十八。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterScaleFactor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The scale factor parameter is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“缩放因子参数”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterScaleFactor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:parameterScaleFactor ."
+msgstr "ex:declaration ex:names math:parameterScaleFactor ."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterScaleFactor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the scale factor parameter."
+msgstr "当声明需要“缩放因子参数”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterScaleFactor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the scale factor parameter from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“缩放因子参数”。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterScaleFactor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:parameterScaleFactor by IRI and add no local copy."
+msgstr "按 IRI 引用 math:parameterScaleFactor，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterStateLabel|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "state label parameter"
+msgstr "状态标签参数"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterStateLabel|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One of the distinct non-empty labels that enumerate a state domain."
+msgstr "枚举状态域的互异非空标签之一。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterStateLabel|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The state label parameter is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“状态标签参数”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterStateLabel|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:parameterStateLabel ."
+msgstr "ex:declaration ex:names math:parameterStateLabel ."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterStateLabel|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the state label parameter."
+msgstr "当声明需要“状态标签参数”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterStateLabel|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the state label parameter from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“状态标签参数”。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterStateLabel|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:parameterStateLabel by IRI and add no local copy."
+msgstr "按 IRI 引用 math:parameterStateLabel，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterMember|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "member declaration parameter"
+msgstr "成员声明参数"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterMember|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A named component declaration with its presence mode, or the element declaration of a sequence or nullable payload."
+msgstr "带存在模式的命名分量声明，或序列、可空载荷的元素声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterMember|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The member declaration parameter is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“成员声明参数”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterMember|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:parameterMember ."
+msgstr "ex:declaration ex:names math:parameterMember ."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterMember|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the member declaration parameter."
+msgstr "当声明需要“成员声明参数”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterMember|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the member declaration parameter from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“成员声明参数”。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterMember|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:parameterMember by IRI and add no local copy."
+msgstr "按 IRI 引用 math:parameterMember，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterAlternative|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "alternative declaration parameter"
+msgstr "备选声明参数"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterAlternative|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A labelled payload declaration among the alternatives of a choice."
+msgstr "选择中各备选项之一的带标签载荷声明。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterAlternative|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The alternative declaration parameter is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“备选声明参数”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterAlternative|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:parameterAlternative ."
+msgstr "ex:declaration ex:names math:parameterAlternative ."
+
+msgctxt "https://blackcatinformatics.ca/math/parameterAlternative|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the alternative declaration parameter."
+msgstr "当声明需要“备选声明参数”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterAlternative|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the alternative declaration parameter from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“备选声明参数”。"
+
+msgctxt "https://blackcatinformatics.ca/math/parameterAlternative|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:parameterAlternative by IRI and add no local copy."
+msgstr "按 IRI 引用 math:parameterAlternative，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/outwardMapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "outward mapping"
+msgstr "向外映射"
+
+msgctxt "https://blackcatinformatics.ca/math/outwardMapping|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Interprets a typed tree value as a member of its mathematical domain."
+msgstr "将类型化树值解释为其数学域的成员。"
+
+msgctxt "https://blackcatinformatics.ca/math/outwardMapping|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The outward mapping is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“向外映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/outwardMapping|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:outwardMapping ."
+msgstr "ex:declaration ex:names math:outwardMapping ."
+
+msgctxt "https://blackcatinformatics.ca/math/outwardMapping|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the outward mapping."
+msgstr "当声明需要“向外映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/outwardMapping|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the outward mapping from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“向外映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/outwardMapping|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:outwardMapping by IRI and add no local copy."
+msgstr "按 IRI 引用 math:outwardMapping，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/inwardMapping|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inward mapping"
+msgstr "向内映射"
+
+msgctxt "https://blackcatinformatics.ca/math/inwardMapping|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Constructs the unique typed tree value for a member of a declared domain."
+msgstr "为声明域的成员构造唯一的类型化树值。"
+
+msgctxt "https://blackcatinformatics.ca/math/inwardMapping|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The inward mapping is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“向内映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/inwardMapping|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:inwardMapping ."
+msgstr "ex:declaration ex:names math:inwardMapping ."
+
+msgctxt "https://blackcatinformatics.ca/math/inwardMapping|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the inward mapping."
+msgstr "当声明需要“向内映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/inwardMapping|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the inward mapping from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“向内映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/inwardMapping|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:inwardMapping by IRI and add no local copy."
+msgstr "按 IRI 引用 math:inwardMapping，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Boolean domain"
+msgstr "布尔域"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The two truth values, with equality and no other order or arithmetic."
+msgstr "两个真值，仅有相等关系，没有顺序和算术。"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The Boolean domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“布尔域”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:booleanDomain ."
+msgstr "ex:declaration ex:names math:booleanDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the Boolean domain."
+msgstr "当声明需要“布尔域”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the Boolean domain from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“布尔域”。"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:booleanDomain by IRI and add no local copy."
+msgstr "按 IRI 引用 math:booleanDomain，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Boolean domain, outward map"
+msgstr "布尔域：向外映射"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the Boolean domain, taking a canonical tree value to the domain member it denotes."
+msgstr "“布尔域”的向外解释，把规范树值对应到其所指的域成员。"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The Boolean domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“布尔域：向外映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:booleanOutwardMap ."
+msgstr "ex:declaration ex:names math:booleanOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the Boolean domain, outward map."
+msgstr "当声明需要“布尔域：向外映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the Boolean domain, outward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“布尔域：向外映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:booleanOutwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:booleanOutwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Boolean domain, inward map"
+msgstr "布尔域：向内映射"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the Boolean domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "“布尔域”的向内构造，把域成员对应到唯一的规范树值；其逆仅在该像上有定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The Boolean domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“布尔域：向内映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:booleanInwardMap ."
+msgstr "ex:declaration ex:names math:booleanInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/booleanInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the Boolean domain, inward map."
+msgstr "当声明需要“布尔域：向内映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the Boolean domain, inward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“布尔域：向内映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/booleanInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:booleanInwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:booleanInwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unbounded integer domain"
+msgstr "无界整数域"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every mathematical integer, with no machine width."
+msgstr "全部数学整数，不受机器位宽限制。"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The unbounded integer domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“无界整数域”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:unboundedIntegerDomain ."
+msgstr "ex:declaration ex:names math:unboundedIntegerDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the unbounded integer domain."
+msgstr "当声明需要“无界整数域”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the unbounded integer domain from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“无界整数域”。"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:unboundedIntegerDomain by IRI and add no local copy."
+msgstr "按 IRI 引用 math:unboundedIntegerDomain，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unbounded integer domain, outward map"
+msgstr "无界整数域：向外映射"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the unbounded integer domain, taking a canonical tree value to the domain member it denotes."
+msgstr "“无界整数域”的向外解释，把规范树值对应到其所指的域成员。"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The unbounded integer domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“无界整数域：向外映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:unboundedIntegerOutwardMap ."
+msgstr "ex:declaration ex:names math:unboundedIntegerOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the unbounded integer domain, outward map."
+msgstr "当声明需要“无界整数域：向外映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the unbounded integer domain, outward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“无界整数域：向外映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:unboundedIntegerOutwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:unboundedIntegerOutwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unbounded integer domain, inward map"
+msgstr "无界整数域：向内映射"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the unbounded integer domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "“无界整数域”的向内构造，把域成员对应到唯一的规范树值；其逆仅在该像上有定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The unbounded integer domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“无界整数域：向内映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:unboundedIntegerInwardMap ."
+msgstr "ex:declaration ex:names math:unboundedIntegerInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the unbounded integer domain, inward map."
+msgstr "当声明需要“无界整数域：向内映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the unbounded integer domain, inward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“无界整数域：向内映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/unboundedIntegerInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:unboundedIntegerInwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:unboundedIntegerInwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inclusive integer range domain"
+msgstr "闭整数区间域"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The integers between two declared bounds, both admitted."
+msgstr "两个声明界限之间的整数，含两端。"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The inclusive integer range domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“闭整数区间域”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:integerRangeDomain ."
+msgstr "ex:declaration ex:names math:integerRangeDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the inclusive integer range domain."
+msgstr "当声明需要“闭整数区间域”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the inclusive integer range domain from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“闭整数区间域”。"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:integerRangeDomain by IRI and add no local copy."
+msgstr "按 IRI 引用 math:integerRangeDomain，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inclusive integer range domain, outward map"
+msgstr "闭整数区间域：向外映射"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the inclusive integer range domain, taking a canonical tree value to the domain member it denotes."
+msgstr "“闭整数区间域”的向外解释，把规范树值对应到其所指的域成员。"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The inclusive integer range domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“闭整数区间域：向外映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:integerRangeOutwardMap ."
+msgstr "ex:declaration ex:names math:integerRangeOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the inclusive integer range domain, outward map."
+msgstr "当声明需要“闭整数区间域：向外映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the inclusive integer range domain, outward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“闭整数区间域：向外映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:integerRangeOutwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:integerRangeOutwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "inclusive integer range domain, inward map"
+msgstr "闭整数区间域：向内映射"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the inclusive integer range domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "“闭整数区间域”的向内构造，把域成员对应到唯一的规范树值；其逆仅在该像上有定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The inclusive integer range domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“闭整数区间域：向内映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:integerRangeInwardMap ."
+msgstr "ex:declaration ex:names math:integerRangeInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the inclusive integer range domain, inward map."
+msgstr "当声明需要“闭整数区间域：向内映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the inclusive integer range domain, inward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“闭整数区间域：向内映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/integerRangeInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:integerRangeInwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:integerRangeInwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "radix-ten scaled domain"
+msgstr "十进制缩放域"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Rationals whose integer coefficient at a declared decimal scale lies within declared bounds; no rounding applies."
+msgstr "在声明的十进制缩放下整数系数位于声明界限内的有理数，不做舍入。"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The radix-ten scaled domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“十进制缩放域”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:scaledDecimalDomain ."
+msgstr "ex:declaration ex:names math:scaledDecimalDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the radix-ten scaled domain."
+msgstr "当声明需要“十进制缩放域”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the radix-ten scaled domain from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“十进制缩放域”。"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:scaledDecimalDomain by IRI and add no local copy."
+msgstr "按 IRI 引用 math:scaledDecimalDomain，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "radix-ten scaled domain, outward map"
+msgstr "十进制缩放域：向外映射"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the radix-ten scaled domain, taking a canonical tree value to the domain member it denotes."
+msgstr "“十进制缩放域”的向外解释，把规范树值对应到其所指的域成员。"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The radix-ten scaled domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“十进制缩放域：向外映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:scaledDecimalOutwardMap ."
+msgstr "ex:declaration ex:names math:scaledDecimalOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the radix-ten scaled domain, outward map."
+msgstr "当声明需要“十进制缩放域：向外映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the radix-ten scaled domain, outward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“十进制缩放域：向外映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:scaledDecimalOutwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:scaledDecimalOutwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "radix-ten scaled domain, inward map"
+msgstr "十进制缩放域：向内映射"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the radix-ten scaled domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "“十进制缩放域”的向内构造，把域成员对应到唯一的规范树值；其逆仅在该像上有定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The radix-ten scaled domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“十进制缩放域：向内映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:scaledDecimalInwardMap ."
+msgstr "ex:declaration ex:names math:scaledDecimalInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the radix-ten scaled domain, inward map."
+msgstr "当声明需要“十进制缩放域：向内映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the radix-ten scaled domain, inward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“十进制缩放域：向内映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/scaledDecimalInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:scaledDecimalInwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:scaledDecimalInwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reduced rational domain"
+msgstr "既约有理数域"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every rational number, represented by a reduced numerator over a positive denominator."
+msgstr "全部有理数，以正分母上的既约分子表示。"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The reduced rational domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“既约有理数域”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:reducedRationalDomain ."
+msgstr "ex:declaration ex:names math:reducedRationalDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the reduced rational domain."
+msgstr "当声明需要“既约有理数域”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the reduced rational domain from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“既约有理数域”。"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:reducedRationalDomain by IRI and add no local copy."
+msgstr "按 IRI 引用 math:reducedRationalDomain，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reduced rational domain, outward map"
+msgstr "既约有理数域：向外映射"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the reduced rational domain, taking a canonical tree value to the domain member it denotes."
+msgstr "“既约有理数域”的向外解释，把规范树值对应到其所指的域成员。"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The reduced rational domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“既约有理数域：向外映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:reducedRationalOutwardMap ."
+msgstr "ex:declaration ex:names math:reducedRationalOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the reduced rational domain, outward map."
+msgstr "当声明需要“既约有理数域：向外映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the reduced rational domain, outward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“既约有理数域：向外映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:reducedRationalOutwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:reducedRationalOutwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "reduced rational domain, inward map"
+msgstr "既约有理数域：向内映射"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the reduced rational domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "“既约有理数域”的向内构造，把域成员对应到唯一的规范树值；其逆仅在该像上有定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The reduced rational domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“既约有理数域：向内映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:reducedRationalInwardMap ."
+msgstr "ex:declaration ex:names math:reducedRationalInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the reduced rational domain, inward map."
+msgstr "当声明需要“既约有理数域：向内映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the reduced rational domain, inward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“既约有理数域：向内映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/reducedRationalInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:reducedRationalInwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:reducedRationalInwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unicode scalar text domain"
+msgstr "Unicode 标量文本域"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Finite sequences of Unicode scalar values, including the empty one, compared without collation or normalization."
+msgstr "Unicode 标量值的有限序列（含空序列），比较时不做排序规则或规范化处理。"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The Unicode scalar text domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“Unicode 标量文本域”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:scalarTextDomain ."
+msgstr "ex:declaration ex:names math:scalarTextDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the Unicode scalar text domain."
+msgstr "当声明需要“Unicode 标量文本域”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the Unicode scalar text domain from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“Unicode 标量文本域”。"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:scalarTextDomain by IRI and add no local copy."
+msgstr "按 IRI 引用 math:scalarTextDomain，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unicode scalar text domain, outward map"
+msgstr "Unicode 标量文本域：向外映射"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the Unicode scalar text domain, taking a canonical tree value to the domain member it denotes."
+msgstr "“Unicode 标量文本域”的向外解释，把规范树值对应到其所指的域成员。"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The Unicode scalar text domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“Unicode 标量文本域：向外映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:scalarTextOutwardMap ."
+msgstr "ex:declaration ex:names math:scalarTextOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the Unicode scalar text domain, outward map."
+msgstr "当声明需要“Unicode 标量文本域：向外映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the Unicode scalar text domain, outward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“Unicode 标量文本域：向外映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:scalarTextOutwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:scalarTextOutwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unicode scalar text domain, inward map"
+msgstr "Unicode 标量文本域：向内映射"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the Unicode scalar text domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "“Unicode 标量文本域”的向内构造，把域成员对应到唯一的规范树值；其逆仅在该像上有定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The Unicode scalar text domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“Unicode 标量文本域：向内映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:scalarTextInwardMap ."
+msgstr "ex:declaration ex:names math:scalarTextInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the Unicode scalar text domain, inward map."
+msgstr "当声明需要“Unicode 标量文本域：向内映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the Unicode scalar text domain, inward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“Unicode 标量文本域：向内映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/scalarTextInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:scalarTextInwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:scalarTextInwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/stateDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "enumerated state domain"
+msgstr "枚举状态域"
+
+msgctxt "https://blackcatinformatics.ca/math/stateDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A finite set of unordered declared state labels."
+msgstr "有限个无序的声明状态标签。"
+
+msgctxt "https://blackcatinformatics.ca/math/stateDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The enumerated state domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“枚举状态域”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/stateDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:stateDomain ."
+msgstr "ex:declaration ex:names math:stateDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/stateDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the enumerated state domain."
+msgstr "当声明需要“枚举状态域”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/stateDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the enumerated state domain from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“枚举状态域”。"
+
+msgctxt "https://blackcatinformatics.ca/math/stateDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:stateDomain by IRI and add no local copy."
+msgstr "按 IRI 引用 math:stateDomain，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/stateOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "enumerated state domain, outward map"
+msgstr "枚举状态域：向外映射"
+
+msgctxt "https://blackcatinformatics.ca/math/stateOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the enumerated state domain, taking a canonical tree value to the domain member it denotes."
+msgstr "“枚举状态域”的向外解释，把规范树值对应到其所指的域成员。"
+
+msgctxt "https://blackcatinformatics.ca/math/stateOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The enumerated state domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“枚举状态域：向外映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/stateOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:stateOutwardMap ."
+msgstr "ex:declaration ex:names math:stateOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/stateOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the enumerated state domain, outward map."
+msgstr "当声明需要“枚举状态域：向外映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/stateOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the enumerated state domain, outward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“枚举状态域：向外映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/stateOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:stateOutwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:stateOutwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/stateInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "enumerated state domain, inward map"
+msgstr "枚举状态域：向内映射"
+
+msgctxt "https://blackcatinformatics.ca/math/stateInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the enumerated state domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "“枚举状态域”的向内构造，把域成员对应到唯一的规范树值；其逆仅在该像上有定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/stateInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The enumerated state domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“枚举状态域：向内映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/stateInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:stateInwardMap ."
+msgstr "ex:declaration ex:names math:stateInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/stateInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the enumerated state domain, inward map."
+msgstr "当声明需要“枚举状态域：向内映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/stateInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the enumerated state domain, inward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“枚举状态域：向内映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/stateInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:stateInwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:stateInwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "octet string domain"
+msgstr "八位组串域"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Finite sequences of octets, with no character or numerical reading."
+msgstr "八位组的有限序列，不作字符或数值解读。"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The octet string domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“八位组串域”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:octetStringDomain ."
+msgstr "ex:declaration ex:names math:octetStringDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the octet string domain."
+msgstr "当声明需要“八位组串域”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the octet string domain from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“八位组串域”。"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:octetStringDomain by IRI and add no local copy."
+msgstr "按 IRI 引用 math:octetStringDomain，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "octet string domain, outward map"
+msgstr "八位组串域：向外映射"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the octet string domain, taking a canonical tree value to the domain member it denotes."
+msgstr "“八位组串域”的向外解释，把规范树值对应到其所指的域成员。"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The octet string domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“八位组串域：向外映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:octetStringOutwardMap ."
+msgstr "ex:declaration ex:names math:octetStringOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the octet string domain, outward map."
+msgstr "当声明需要“八位组串域：向外映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the octet string domain, outward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“八位组串域：向外映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:octetStringOutwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:octetStringOutwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "octet string domain, inward map"
+msgstr "八位组串域：向内映射"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the octet string domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "“八位组串域”的向内构造，把域成员对应到唯一的规范树值；其逆仅在该像上有定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The octet string domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“八位组串域：向内映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:octetStringInwardMap ."
+msgstr "ex:declaration ex:names math:octetStringInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the octet string domain, inward map."
+msgstr "当声明需要“八位组串域：向内映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the octet string domain, inward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“八位组串域：向内映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/octetStringInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:octetStringInwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:octetStringInwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondDomain|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "UTC second domain"
+msgstr "UTC 秒级时刻域"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondDomain|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Instants in UTC at second precision in the proleptic Gregorian years one through 9999, without leap seconds."
+msgstr "外推格里高利历第一年至 9999 年、秒级精度的 UTC 时刻，不含闰秒。"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondDomain|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The UTC second domain is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“UTC 秒级时刻域”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondDomain|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:utcSecondDomain ."
+msgstr "ex:declaration ex:names math:utcSecondDomain ."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondDomain|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the UTC second domain."
+msgstr "当声明需要“UTC 秒级时刻域”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondDomain|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the UTC second domain from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“UTC 秒级时刻域”。"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondDomain|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:utcSecondDomain by IRI and add no local copy."
+msgstr "按 IRI 引用 math:utcSecondDomain，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "UTC second domain, outward map"
+msgstr "UTC 秒级时刻域：向外映射"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the UTC second domain, taking a canonical tree value to the domain member it denotes."
+msgstr "“UTC 秒级时刻域”的向外解释，把规范树值对应到其所指的域成员。"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The UTC second domain, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“UTC 秒级时刻域：向外映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:utcSecondOutwardMap ."
+msgstr "ex:declaration ex:names math:utcSecondOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the UTC second domain, outward map."
+msgstr "当声明需要“UTC 秒级时刻域：向外映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the UTC second domain, outward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“UTC 秒级时刻域：向外映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:utcSecondOutwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:utcSecondOutwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "UTC second domain, inward map"
+msgstr "UTC 秒级时刻域：向内映射"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the UTC second domain, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "“UTC 秒级时刻域”的向内构造，把域成员对应到唯一的规范树值；其逆仅在该像上有定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The UTC second domain, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“UTC 秒级时刻域：向内映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:utcSecondInwardMap ."
+msgstr "ex:declaration ex:names math:utcSecondInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the UTC second domain, inward map."
+msgstr "当声明需要“UTC 秒级时刻域：向内映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the UTC second domain, inward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“UTC 秒级时刻域：向内映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/utcSecondInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:utcSecondInwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:utcSecondInwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceConstructor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sequence constructor"
+msgstr "序列构造子"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceConstructor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Forms finite ordered sequences of one element domain, retaining repetitions."
+msgstr "构成单一元素域的有限有序序列，保留重复项。"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceConstructor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The sequence constructor is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“序列构造子”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceConstructor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:sequenceConstructor ."
+msgstr "ex:declaration ex:names math:sequenceConstructor ."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceConstructor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the sequence constructor."
+msgstr "当声明需要“序列构造子”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceConstructor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the sequence constructor from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“序列构造子”。"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceConstructor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:sequenceConstructor by IRI and add no local copy."
+msgstr "按 IRI 引用 math:sequenceConstructor，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sequence constructor, outward map"
+msgstr "序列构造子：向外映射"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the sequence constructor, taking a canonical tree value to the domain member it denotes."
+msgstr "“序列构造子”的向外解释，把规范树值对应到其所指的域成员。"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The sequence constructor, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“序列构造子：向外映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:sequenceOutwardMap ."
+msgstr "ex:declaration ex:names math:sequenceOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the sequence constructor, outward map."
+msgstr "当声明需要“序列构造子：向外映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the sequence constructor, outward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“序列构造子：向外映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:sequenceOutwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:sequenceOutwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "sequence constructor, inward map"
+msgstr "序列构造子：向内映射"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the sequence constructor, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "“序列构造子”的向内构造，把域成员对应到唯一的规范树值；其逆仅在该像上有定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The sequence constructor, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“序列构造子：向内映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:sequenceInwardMap ."
+msgstr "ex:declaration ex:names math:sequenceInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the sequence constructor, inward map."
+msgstr "当声明需要“序列构造子：向内映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the sequence constructor, inward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“序列构造子：向内映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/sequenceInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:sequenceInwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:sequenceInwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/recordConstructor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "record constructor"
+msgstr "记录构造子"
+
+msgctxt "https://blackcatinformatics.ca/math/recordConstructor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Forms records whose required or optional named fields are ordered by declaration."
+msgstr "构成按声明顺序排列的必填或可选命名字段的记录。"
+
+msgctxt "https://blackcatinformatics.ca/math/recordConstructor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The record constructor is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“记录构造子”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/recordConstructor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:recordConstructor ."
+msgstr "ex:declaration ex:names math:recordConstructor ."
+
+msgctxt "https://blackcatinformatics.ca/math/recordConstructor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the record constructor."
+msgstr "当声明需要“记录构造子”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/recordConstructor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the record constructor from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“记录构造子”。"
+
+msgctxt "https://blackcatinformatics.ca/math/recordConstructor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:recordConstructor by IRI and add no local copy."
+msgstr "按 IRI 引用 math:recordConstructor，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/recordOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "record constructor, outward map"
+msgstr "记录构造子：向外映射"
+
+msgctxt "https://blackcatinformatics.ca/math/recordOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the record constructor, taking a canonical tree value to the domain member it denotes."
+msgstr "“记录构造子”的向外解释，把规范树值对应到其所指的域成员。"
+
+msgctxt "https://blackcatinformatics.ca/math/recordOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The record constructor, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“记录构造子：向外映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/recordOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:recordOutwardMap ."
+msgstr "ex:declaration ex:names math:recordOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/recordOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the record constructor, outward map."
+msgstr "当声明需要“记录构造子：向外映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/recordOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the record constructor, outward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“记录构造子：向外映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/recordOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:recordOutwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:recordOutwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/recordInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "record constructor, inward map"
+msgstr "记录构造子：向内映射"
+
+msgctxt "https://blackcatinformatics.ca/math/recordInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the record constructor, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "“记录构造子”的向内构造，把域成员对应到唯一的规范树值；其逆仅在该像上有定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/recordInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The record constructor, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“记录构造子：向内映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/recordInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:recordInwardMap ."
+msgstr "ex:declaration ex:names math:recordInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/recordInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the record constructor, inward map."
+msgstr "当声明需要“记录构造子：向内映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/recordInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the record constructor, inward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“记录构造子：向内映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/recordInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:recordInwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:recordInwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceConstructor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "discriminated choice constructor"
+msgstr "可判别选择构造子"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceConstructor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Forms tagged values holding exactly one declared alternative."
+msgstr "构成恰好携带一个声明备选项的带标签值。"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceConstructor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The discriminated choice constructor is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“可判别选择构造子”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceConstructor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:choiceConstructor ."
+msgstr "ex:declaration ex:names math:choiceConstructor ."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceConstructor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the discriminated choice constructor."
+msgstr "当声明需要“可判别选择构造子”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceConstructor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the discriminated choice constructor from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“可判别选择构造子”。"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceConstructor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:choiceConstructor by IRI and add no local copy."
+msgstr "按 IRI 引用 math:choiceConstructor，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "discriminated choice constructor, outward map"
+msgstr "可判别选择构造子：向外映射"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the discriminated choice constructor, taking a canonical tree value to the domain member it denotes."
+msgstr "“可判别选择构造子”的向外解释，把规范树值对应到其所指的域成员。"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The discriminated choice constructor, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“可判别选择构造子：向外映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:choiceOutwardMap ."
+msgstr "ex:declaration ex:names math:choiceOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the discriminated choice constructor, outward map."
+msgstr "当声明需要“可判别选择构造子：向外映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the discriminated choice constructor, outward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“可判别选择构造子：向外映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:choiceOutwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:choiceOutwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "discriminated choice constructor, inward map"
+msgstr "可判别选择构造子：向内映射"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the discriminated choice constructor, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "“可判别选择构造子”的向内构造，把域成员对应到唯一的规范树值；其逆仅在该像上有定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The discriminated choice constructor, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“可判别选择构造子：向内映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:choiceInwardMap ."
+msgstr "ex:declaration ex:names math:choiceInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/choiceInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the discriminated choice constructor, inward map."
+msgstr "当声明需要“可判别选择构造子：向内映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the discriminated choice constructor, inward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“可判别选择构造子：向内映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/choiceInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:choiceInwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:choiceInwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableConstructor|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "nullable constructor"
+msgstr "可空构造子"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableConstructor|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Forms a payload domain extended with one null value; the payload is not itself nullable."
+msgstr "构成扩展了一个空值的载荷域；载荷本身不可再为可空。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableConstructor|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The nullable constructor is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“可空构造子”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableConstructor|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:nullableConstructor ."
+msgstr "ex:declaration ex:names math:nullableConstructor ."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableConstructor|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the nullable constructor."
+msgstr "当声明需要“可空构造子”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableConstructor|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the nullable constructor from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“可空构造子”。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableConstructor|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:nullableConstructor by IRI and add no local copy."
+msgstr "按 IRI 引用 math:nullableConstructor，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableOutwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "nullable constructor, outward map"
+msgstr "可空构造子：向外映射"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableOutwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The outward interpretation of the nullable constructor, taking a canonical tree value to the domain member it denotes."
+msgstr "“可空构造子”的向外解释，把规范树值对应到其所指的域成员。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableOutwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The nullable constructor, outward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“可空构造子：向外映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableOutwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:nullableOutwardMap ."
+msgstr "ex:declaration ex:names math:nullableOutwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableOutwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the nullable constructor, outward map."
+msgstr "当声明需要“可空构造子：向外映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableOutwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the nullable constructor, outward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“可空构造子：向外映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableOutwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:nullableOutwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:nullableOutwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "nullable constructor, inward map"
+msgstr "可空构造子：向内映射"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The inward construction for the nullable constructor, taking a domain member to its unique canonical tree value; its reverse is defined on that image only."
+msgstr "“可空构造子”的向内构造，把域成员对应到唯一的规范树值；其逆仅在该像上有定义。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The nullable constructor, inward map is fixed by the bounded binding and extends to no neighbouring notion."
+msgstr "“可空构造子：向内映射”由有界绑定固定，不扩展到任何相邻概念。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:declaration ex:names math:nullableInwardMap ."
+msgstr "ex:declaration ex:names math:nullableInwardMap ."
+
+msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a declaration requires the nullable constructor, inward map."
+msgstr "当声明需要“可空构造子：向内映射”时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid selecting the nullable constructor, inward map from a field name or a packing tag."
+msgstr "不要根据字段名或打包标签选择“可空构造子：向内映射”。"
+
+msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Refer to math:nullableInwardMap by IRI and add no local copy."
+msgstr "按 IRI 引用 math:nullableInwardMap，不要创建本地副本。"

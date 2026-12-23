@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# A check of the final step alone reports no loss although the composite lost four features.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ix: <https://blackcatinformatics.ca/gmeow/examples/interchange/>
+ASK { ?entry gmeow:originatingStep ix:flatToCsv ; gmeow:ledgerStage gmeow:stageRealized ; gmeow:lossCount ?count . FILTER(?count > 0) }

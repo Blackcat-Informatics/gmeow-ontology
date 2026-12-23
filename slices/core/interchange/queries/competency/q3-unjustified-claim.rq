@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# A claim over every value that rests on instance evidence is found.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?claim WHERE {
+  ?claim gmeow:claimExtent gmeow:extentEveryAdmittedValue .
+  FILTER NOT EXISTS { ?claim gmeow:claimEvidence ?evidence . ?evidence gmeow:evidenceExtent gmeow:extentEveryAdmittedValue } }

@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Each domain and constructor refuses an input next to an accepted one.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX math: <https://blackcatinformatics.ca/math/>
+SELECT ?domain ?input ?code WHERE {
+  ?c a gmeow:ConformanceCase ; gmeow:exercisesDomainMap ?map ; gmeow:caseInput ?input ;
+     gmeow:expectedDisposition gmeow:dispositionRefused ; gmeow:refusalCode ?code .
+  ?map math:mapsDomain ?domain }
