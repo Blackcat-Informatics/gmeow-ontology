@@ -458,7 +458,8 @@ preservation and reporting rules belong to GMEOW.
   unqualified lower bound above zero that some member does not meet, on a property
   declared neither an object nor a datatype property, is withheld with an
   unmodeled-feature obstruction that names the property; a bound that provably distinct
-  existing fillers meet, asserted or derived, requests nothing and stays decided. An
+  existing fillers meet, asserted or derived, requests nothing and stays decided. A
+  filler meets a `someValuesFrom` request only if it also belongs to the filler class. An
   inverse-property expression is a blank node whose source states exactly one
   `owl:inverseOf` value, itself a property IRI. The closure relates that node to the
   converse pairs of the property. A declaration of the property does not cover the

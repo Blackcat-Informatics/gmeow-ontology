@@ -1574,7 +1574,8 @@ fn undeclared_bounds(quads: Vec<RdfQuad>) -> Vec<String> {
 /// A lower bound that existing fillers meet requests nothing, so it is decided whatever the
 /// property's kind. The bound of every member counts, a count needs fillers the engine
 /// proves distinct, and an existential needs a filler of its class. A filler that a law derives
-/// after the bound is first examined counts like an asserted one.
+/// after the bound is first examined counts like an asserted one, and so does a converse pair
+/// of `p` for a bound on `[ owl:inverseOf p ]`.
 #[test]
 fn a_met_lower_bound_on_an_undeclared_property_is_decided() {
     let z = "http://gmeow.example/z";
@@ -1598,6 +1599,7 @@ fn a_met_lower_bound_on_an_undeclared_property_is_decided() {
         quads.extend(more);
         quads
     };
+    let inverse = RdfTerm::blank_node("inverse");
     let derived = |more: Vec<RdfQuad>| {
         let bound = vec![
             quad(R, ON_PROPERTY, P),
@@ -1654,6 +1656,18 @@ fn a_met_lower_bound_on_an_undeclared_property_is_decided() {
                 quad(X, "urn:step:one", z),
                 quad(z, "urn:step:two", Y),
             ]),
+            true,
+        ),
+        (
+            "a converse pair for an inverse expression",
+            vec![
+                RdfQuad::new(RdfTerm::iri(R), ON_PROPERTY, inverse.clone())
+                    .in_graph(RdfTerm::iri(W)),
+                RdfQuad::new(inverse, OWL_INVERSE_OF, RdfTerm::iri(P)).in_graph(RdfTerm::iri(W)),
+                literal_quad(R, MIN_CARDINALITY, "1", XSD_NON_NEGATIVE_INTEGER),
+                quad(X, TYPE, R),
+                quad(Y, P, X),
+            ],
             true,
         ),
         (

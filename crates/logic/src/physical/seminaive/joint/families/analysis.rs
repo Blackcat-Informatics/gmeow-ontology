@@ -84,8 +84,7 @@ fn bounded_value(facts: &[Fact], rel: &crate::physical::RelationStore) -> bool {
     if !facts.is_empty() {
         let mut bounded = BTreeSet::new();
         for bound in LOWER_BOUNDS {
-            let predicate = owl(bound);
-            let mut rows = rel.select_semantic(&predicate, Bound::Any);
+            let mut rows = rel.select_semantic(bound, Bound::Any);
             while let Some((restriction, _, _, _)) = rows.next() {
                 bounded.insert(restriction);
             }

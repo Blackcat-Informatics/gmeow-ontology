@@ -42,6 +42,10 @@ const OWL_INVERSE_FUNCTIONAL_PROPERTY: &str =
 const OWL_FUNCTIONAL_PROPERTY: &str = "http://www.w3.org/2002/07/owl#FunctionalProperty";
 
 const OWL_SOME_VALUES_FROM: &str = "http://www.w3.org/2002/07/owl#someValuesFrom";
+/// The lower bounds without a qualifier that states the kind of their fillers. Existing
+/// values decide whether one is met, so the family reads the values of exactly these.
+pub(crate) const LOWER_BOUNDS: [&str; 3] =
+    [OWL_SOME_VALUES_FROM, OWL_MIN_CARDINALITY, OWL_CARDINALITY];
 const OWL_THING: &str = "http://www.w3.org/2002/07/owl#Thing";
 const RDFS_LITERAL: &str = "http://www.w3.org/2000/01/rdf-schema#Literal";
 const PROPERTY_KINDS: [&str; 2] = [
@@ -142,7 +146,7 @@ impl Model<'_> {
     ) -> BTreeMap<TermId, (String, Vec<Fact>)> {
         let (values, _) = values.parts();
         let mut undeclared = BTreeMap::<TermId, (String, Vec<Fact>)>::new();
-        for predicate in [OWL_SOME_VALUES_FROM, OWL_MIN_CARDINALITY, OWL_CARDINALITY] {
+        for predicate in LOWER_BOUNDS {
             for bound in self.facts(predicate, Bound::Any) {
                 let existential = predicate == OWL_SOME_VALUES_FROM;
                 let count = if existential {
