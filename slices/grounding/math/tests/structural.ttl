@@ -485,14 +485,17 @@ ex:saMeasureEvaluationRolesRequired a gmeow:StructuralAssertion ;
     gmeow:saPolarity gmeow:must ;
     gmeow:saScope gmeow:scopeModule ;
     gmeow:saPattern """PREFIX math: <https://blackcatinformatics.ca/math/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 ASK {
     math:MeasureEvaluation rdfs:subClassOf [ owl:onProperty math:evaluatedMeasure ; owl:minQualifiedCardinality 1 ; owl:onClass math:Measure ] .
     math:MeasureEvaluation rdfs:subClassOf [ owl:onProperty math:measuredSubset ; owl:minQualifiedCardinality 1 ; owl:onClass math:MeasurableSet ] .
-    math:MeasureEvaluation rdfs:subClassOf [ owl:onProperty math:measureResult ; owl:minQualifiedCardinality 1 ] .
+    math:MeasureResultRequiredConstraint a logic:Constraint ;
+        logic:formalizes math:MeasureEvaluation ;
+        logic:integrity/logic:forall/logic:consequent/logic:exists/logic:relation math:measureResult .
 }""" ;
-    gmeow:saRationale "A math:MeasureEvaluation MUST carry a required (min-qualified-one) owl:Restriction on EACH of its three roles — math:evaluatedMeasure (onClass math:Measure), math:measuredSubset (onClass math:MeasurableSet), and math:measureResult — so an evaluation μ(A) that does not say which measure, of which subset, gave which result is math:UnderspecifiedMeasureEvaluation. This reifies μ(A) as a comparable datum, distinct from the whole-space math:totalMass. An evaluation missing any role restriction fails this assertion." .
+    gmeow:saRationale "A math:MeasureEvaluation MUST require each of its three roles. A qualified lower bound requires math:evaluatedMeasure (onClass math:Measure) and math:measuredSubset (onClass math:MeasurableSet). math:measureResult is a literal or an infinity pole, so math:MeasureResultRequiredConstraint requires its presence in the data. An evaluation μ(A) that does not say which measure, of which subset, gave which result is math:UnderspecifiedMeasureEvaluation. This reifies μ(A) as a comparable datum, distinct from the whole-space math:totalMass." .
 
 # --- Analysis & geometry subsumption invariants (ANALYSIS-AND-GEOMETRY) ----- #
 
