@@ -61,11 +61,11 @@
 //! // `∀_:Sort. p(#0.0)` built twice from independently-constructed children.
 //! let mut arena = TermArena::new();
 //! let build = |arena: &mut TermArena| {
-//!     let p = arena.intern_leaf(TermValue::iri("https://example.org/p"));
+//!     let p = arena.intern_leaf(&TermValue::iri("https://example.org/p"));
 //!     let bound = arena.intern_bound(0, 0);
 //!     let body = arena.intern_app(p, &[bound]).expect("own nodes");
-//!     let sort = arena.intern_leaf(TermValue::iri("https://example.org/Sort"));
-//!     let forall = arena.intern_leaf(TermValue::iri("https://example.org/forall"));
+//!     let sort = arena.intern_leaf(&TermValue::iri("https://example.org/Sort"));
+//!     let forall = arena.intern_leaf(&TermValue::iri("https://example.org/forall"));
 //!     arena.intern_binder(forall, &[sort], body).expect("own nodes")
 //! };
 //!

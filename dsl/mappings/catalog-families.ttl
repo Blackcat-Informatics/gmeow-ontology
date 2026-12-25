@@ -390,6 +390,34 @@ gmeow:catalogFamily-lexinfo a gmeow:CatalogFamily ;
     gmeow:catalogOwner <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     gmeow:catalogTargetMinimum 3 .
 
+gmeow:catalogFamily-ietf-rfc a gmeow:CatalogFamily ;
+    rdfs:label "catalog family — IETF RFC"@x-gmeow-english ;
+    gmeow:catalogFamilyName "IETF RFC" ;
+    gmeow:catalogNamespace "https://www.rfc-editor.org/rfc/"^^xsd:anyURI ;
+    gmeow:catalogOwner <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:catalogTargetMinimum 2 .
+
+gmeow:catalogFamily-apache-parquet a gmeow:CatalogFamily ;
+    rdfs:label "catalog family — Apache Parquet"@x-gmeow-english ;
+    gmeow:catalogFamilyName "Apache Parquet" ;
+    gmeow:catalogNamespace "https://github.com/apache/parquet-format/"^^xsd:anyURI ;
+    gmeow:catalogOwner <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:catalogTargetMinimum 1 .
+
+gmeow:catalogFamily-xsd a gmeow:CatalogFamily ;
+    rdfs:label "catalog family — XML Schema datatypes"@x-gmeow-english ;
+    gmeow:catalogFamilyName "XML Schema datatypes" ;
+    gmeow:catalogNamespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+    gmeow:catalogOwner <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    gmeow:catalogTargetMinimum 7 .
+
+gmeow:catalogFamily-isotrip a gmeow:CatalogFamily ;
+    rdfs:label "catalog family — isotrip GPD-2007 binding"@x-gmeow-english ;
+    gmeow:catalogFamilyName "isotrip GPD-2007" ;
+    gmeow:catalogNamespace "https://isotrip.dev/0.2/"^^xsd:anyURI ;
+    gmeow:catalogOwner <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    gmeow:catalogTargetMinimum 13 .
+
 gmeow:catalogFamily-wordnet a gmeow:CatalogFamily ;
     rdfs:label "catalog family — Global WordNet"@x-gmeow-english ;
     gmeow:catalogFamilyName "Global WordNet" ;
@@ -545,3 +573,31 @@ gmeow:catalogFamily-schema-value
     gmeow:avoidWhen "Avoid extending this family to all schema.org terms or exempting its rows from the value-prefix guard."@x-gmeow-english ;
     gmeow:howToUse "Match target IRIs by the declared prefix, require both owned bridges, and apply the shared zero-default value guard."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
+
+# ── residue-ratchet exemptions for external standards bridged at the lang and math boundaries ──
+# These families are not guarded projection vocabularies and carry no native kernel evidence,
+# so each is admitted as a bounded exemption whose row ceiling is its measured count.
+
+gmeow:residueExemption-ietf-rfc a gmeow:ResidueRatchetExemption ;
+    rdfs:label "residue-ratchet exemption — IETF RFC"@x-gmeow-english ;
+    gmeow:exemptCatalogFamily gmeow:catalogFamily-ietf-rfc ;
+    gmeow:exemptRationale "The IETF RFC documents are the normative text of the CSV and JSON serialization forms. They are not a projection vocabulary, so no grounding slice owns a guard over them; the lang serialization bridges name them directly."@x-gmeow-english ;
+    gmeow:exemptRowCeiling 2 .
+
+gmeow:residueExemption-apache-parquet a gmeow:ResidueRatchetExemption ;
+    rdfs:label "residue-ratchet exemption — Apache Parquet"@x-gmeow-english ;
+    gmeow:exemptCatalogFamily gmeow:catalogFamily-apache-parquet ;
+    gmeow:exemptRationale "The Apache Parquet logical-types page is the normative description of the logical type the lang serialization bridge names. It is a single external document, not a projection vocabulary, so no grounding slice owns a guard over it."@x-gmeow-english ;
+    gmeow:exemptRowCeiling 1 .
+
+gmeow:residueExemption-isotrip a gmeow:ResidueRatchetExemption ;
+    rdfs:label "residue-ratchet exemption — isotrip GPD-2007"@x-gmeow-english ;
+    gmeow:exemptCatalogFamily gmeow:catalogFamily-isotrip ;
+    gmeow:exemptRationale "The isotrip GPD-2007 binding is an external fidelity contract that the math datatype bridges align to by reference. It is not a projection vocabulary authored by this repository, so no grounding slice owns a guard over it."@x-gmeow-english ;
+    gmeow:exemptRowCeiling 13 .
+
+gmeow:residueExemption-xsd a gmeow:ResidueRatchetExemption ;
+    rdfs:label "residue-ratchet exemption — XML Schema datatypes"@x-gmeow-english ;
+    gmeow:exemptCatalogFamily gmeow:catalogFamily-xsd ;
+    gmeow:exemptRationale "The XML Schema datatypes are the external datatype vocabulary that the math datatype bridges target by reference. They are standard datatypes, not a projection vocabulary authored by this repository, so no grounding slice owns a guard over them."@x-gmeow-english ;
+    gmeow:exemptRowCeiling 7 .

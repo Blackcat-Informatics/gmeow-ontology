@@ -52,6 +52,23 @@ impl GroundingInventory {
             .filter(|binding| binding.lowering_residue.is_empty())
             .map(|binding| &binding.correspondence)
             .collect();
+        // Resolve every grounding target before counting, so an unregistered catalog fails
+        // with the complete list rather than at its first occurrence.
+        let grounding_targets: Vec<(&str, &str)> = program
+            .correspondences
+            .iter()
+            .filter(|cell| cell.grounding)
+            .filter_map(|cell| {
+                cell.target_endpoint
+                    .as_deref()
+                    .map(|target| (cell.iri.as_str(), target))
+            })
+            .collect();
+        crate::catalog_families::check_target_catalogs(
+            families,
+            grounding_targets,
+            "grounding inventory",
+        )?;
         for cell in program.correspondences.iter().filter(|cell| cell.grounding) {
             let (Some(target), Some(preservation)) = (&cell.target_endpoint, cell.preservation)
             else {

@@ -17,6 +17,8 @@ const STRING: &str = "http://www.w3.org/2001/XMLSchema#string";
 const DECIMAL: &str = "http://www.w3.org/2001/XMLSchema#decimal";
 const FLOAT: &str = "http://www.w3.org/2001/XMLSchema#float";
 const NIL: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil";
+const LANG_STRING: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString";
+const DIR_LANG_STRING: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString";
 const ON_DATATYPE: &str = "http://www.w3.org/2002/07/owl#onDatatype";
 const RESTRICTIONS: &str = "http://www.w3.org/2002/07/owl#withRestrictions";
 const COMPLEMENT: &str = "http://www.w3.org/2002/07/owl#datatypeComplementOf";
@@ -507,6 +509,26 @@ fn obstructed_world(property: &str, range: &str, value: &str, datatype: &str) ->
     ]
 }
 
+/// A world whose class model retains an obstruction unrelated to the property: one
+/// individual, one datatype property value, and an enumeration of `owl:Thing`, which
+/// fixes the domain itself and is never admitted as a nominal owner.
+fn unrelated_nominal_world(
+    property: &str,
+    range: &str,
+    value: &str,
+    datatype: &str,
+) -> Vec<RdfQuad> {
+    vec![
+        fact(property, TYPE, DATATYPE_PROPERTY),
+        fact(property, RANGE, range),
+        literal(S, property, value, datatype),
+        fact(S, TYPE, "urn:carrier"),
+        fact("http://www.w3.org/2002/07/owl#Thing", ONE_OF, "urn:things"),
+        fact("urn:things", FIRST, "urn:other:individual"),
+        fact("urn:things", REST, NIL),
+    ]
+}
+
 /// Execute the real source-owned program and retain its committed native evidence.
 fn joint_result(
     facts: Vec<RdfQuad>,
@@ -578,7 +600,7 @@ fn an_unrelated_class_obstruction_does_not_block_an_unrestricted_property() {
         ),
         ("urn:termVariable", UNION_RANGE, "x", STRING),
     ] {
-        let mut facts = obstructed_world(property, range, value, datatype);
+        let mut facts = unrelated_nominal_world(property, range, value, datatype);
         facts.push(fact(S, "urn:publication:seed", "urn:publication:start"));
         if range == UNION_RANGE {
             facts.extend([
@@ -868,6 +890,79 @@ fn an_enumeration_on_an_intrinsic_datatype_keeps_its_definition_refusal() {
     );
 }
 
+/// A union or intersection of classes is a class expression that the class model owns, so
+/// the datatype family records no refusal of its class operands. A union with a datatype
+/// member is a data range and is still prepared, so a class operand inside it is refused.
+#[test]
+fn a_class_union_or_intersection_is_not_a_datatype_definition() {
+    let refusals = |constructor: &str, second: &str| {
+        let facts = vec![
+            fact("urn:c", constructor, "urn:l0"),
+            fact("urn:l0", FIRST, "urn:a"),
+            fact("urn:l0", REST, "urn:l1"),
+            fact("urn:l1", FIRST, second),
+            fact("urn:l1", REST, NIL),
+        ];
+        observations(facts)
+            .iter()
+            .flat_map(|ledger| ledger.outcomes.iter())
+            .flat_map(|outcome| outcome.obstructions.iter())
+            .filter(|obstruction| obstruction.kind == NativeObstructionKind::IncompleteDefinition)
+            .map(|obstruction| obstruction.detail.clone())
+            .collect::<Vec<_>>()
+    };
+    for constructor in [UNION, INTERSECTION] {
+        let refused = refusals(constructor, "urn:b");
+        assert!(
+            refused.is_empty(),
+            "<{constructor}> of classes: {refused:?}"
+        );
+    }
+    let refused = refusals(UNION, STRING);
+    assert!(
+        refused.iter().any(|detail| detail.contains("urn:a")),
+        "a class operand of a data range union is refused: {refused:?}"
+    );
+}
+
+/// A resource enumeration with a second, class-valued definition stays a class: the class model
+/// owns `C ≡ {a}` together with `C ≡ A ⊓ B` or `C ≡ A ⊔ B`, so the datatype family records no
+/// `IncompleteDefinition` obstruction on `C`. A datatype operand in the second definition makes
+/// it a data range definition, which keeps its refusal.
+#[test]
+fn an_enumeration_with_a_class_definition_is_not_a_datatype_definition() {
+    let refusals = |constructor: &str, second: &str| {
+        let facts = vec![
+            fact("urn:c", ONE_OF, "urn:members"),
+            fact("urn:members", FIRST, "urn:individual"),
+            fact("urn:members", REST, NIL),
+            fact("urn:c", constructor, "urn:l0"),
+            fact("urn:l0", FIRST, "urn:a"),
+            fact("urn:l0", REST, "urn:l1"),
+            fact("urn:l1", FIRST, second),
+            fact("urn:l1", REST, NIL),
+        ];
+        observations(facts)
+            .iter()
+            .flat_map(|ledger| ledger.outcomes.iter())
+            .flat_map(|outcome| outcome.obstructions.iter())
+            .filter(|obstruction| obstruction.kind == NativeObstructionKind::IncompleteDefinition)
+            .map(|obstruction| obstruction.detail.clone())
+            .collect::<Vec<_>>()
+    };
+    for constructor in [UNION, INTERSECTION] {
+        let refused = refusals(constructor, "urn:b");
+        assert!(
+            refused.is_empty(),
+            "an enumeration beside <{constructor}> of classes: {refused:?}"
+        );
+        assert!(
+            !refusals(constructor, STRING).is_empty(),
+            "an enumeration beside <{constructor}> with a datatype operand is not refused"
+        );
+    }
+}
+
 /// A datatype node over integers from `min` to `max` inclusive, whose facets are the RDF list
 /// `list`.
 fn integer_range(node: &str, list: &str, min: &str, max: &str) -> Vec<RdfQuad> {
@@ -912,6 +1007,114 @@ fn selected_plans_that_each_admit_a_count_are_decided_by_their_conjunction() {
             decision(facts),
             Some(expected),
             "qualifier minimum {qualifier_min}"
+        );
+    }
+}
+
+/// A maximum is decided against the requests and asserted fillers it bounds. A witness that
+/// fits is consistent: an existential under a maximum of one, and the exactly-one pattern of
+/// a qualified minimum and maximum on one space with one asserted filler in it. A request
+/// above a maximum that counts its space clashes. Two lexically distinct fillers under a
+/// maximum of one may denote one value, so that case stays undecided. Requests over disjoint
+/// spaces whose sum exceeds `u128::MAX` exceed every representable maximum, so that case stays
+/// undecided too.
+#[test]
+fn a_datatype_maximum_is_decided_against_its_requests_and_fillers() {
+    const SECOND: &str = "urn:restriction:max";
+    let maximum = |predicate: &str, qualifier: Option<&str>| {
+        let mut facts = vec![
+            fact(S, TYPE, SECOND),
+            fact(SECOND, PROPERTY, P),
+            literal(SECOND, predicate, "1", INTEGER),
+        ];
+        facts.extend(qualifier.map(|space| fact(SECOND, QUALIFIER, space)));
+        facts
+    };
+    let largest = u128::MAX.to_string();
+    let cases: [(&str, Vec<RdfQuad>, Option<Decision>); 5] = [
+        (
+            "an existential under an unqualified maximum of one",
+            [vec![fact(R, SOME, STRING)], maximum(MAX, None)].concat(),
+            Some(Decision::Consistent),
+        ),
+        (
+            "exactly one qualified string with one asserted string",
+            [
+                vec![
+                    literal(R, QUALIFIED_MIN, "1", INTEGER),
+                    fact(R, QUALIFIER, STRING),
+                    literal(S, P, "one", STRING),
+                ],
+                maximum(QUALIFIED_MAX, Some(STRING)),
+            ]
+            .concat(),
+            Some(Decision::Consistent),
+        ),
+        (
+            "a minimum of two under an unqualified maximum of one",
+            [
+                vec![
+                    literal(R, QUALIFIED_MIN, "2", INTEGER),
+                    fact(R, QUALIFIER, STRING),
+                ],
+                maximum(MAX, None),
+            ]
+            .concat(),
+            Some(Decision::Inconsistent),
+        ),
+        (
+            "two lexically distinct fillers under a maximum of one",
+            [
+                vec![literal(S, P, "1", INTEGER), literal(S, P, "01", INTEGER)],
+                maximum(MAX, None),
+            ]
+            .concat(),
+            None,
+        ),
+        (
+            "disjoint requests whose sum overflows under the largest maximum",
+            vec![
+                literal(R, QUALIFIED_MIN, &largest, INTEGER),
+                fact(R, QUALIFIER, LANG_STRING),
+                fact(S, TYPE, "urn:restriction:directional"),
+                fact("urn:restriction:directional", PROPERTY, P),
+                literal("urn:restriction:directional", QUALIFIED_MIN, "1", INTEGER),
+                fact("urn:restriction:directional", QUALIFIER, DIR_LANG_STRING),
+                fact(S, TYPE, SECOND),
+                fact(SECOND, PROPERTY, P),
+                literal(SECOND, MAX, &largest, INTEGER),
+            ],
+            None,
+        ),
+    ];
+    for (case, extra, expected) in cases {
+        let mut facts = base();
+        facts.extend(extra);
+        assert_eq!(decision(facts), expected, "{case}");
+    }
+}
+
+/// `rdfs:Literal` and the RDF language-string spaces are exact operands of a selected-plan
+/// conjunction: the whole data domain admits any count beside a string or language-string
+/// qualifier, and the disjoint string and language-string spaces admit none.
+#[test]
+fn literal_and_language_string_operands_decide_a_selected_plan_conjunction() {
+    const LITERAL: &str = "http://www.w3.org/2000/01/rdf-schema#Literal";
+    for (range, qualifier, expected) in [
+        (LITERAL, STRING, Decision::Consistent),
+        (LITERAL, LANG_STRING, Decision::Consistent),
+        (STRING, LANG_STRING, Decision::Inconsistent),
+    ] {
+        let mut facts = base();
+        facts.extend([
+            fact(P, RANGE, range),
+            literal(R, QUALIFIED_MIN, "1", INTEGER),
+            fact(R, QUALIFIER, qualifier),
+        ]);
+        assert_eq!(
+            decision(facts),
+            Some(expected),
+            "range <{range}> qualified by <{qualifier}>"
         );
     }
 }

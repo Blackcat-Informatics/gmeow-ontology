@@ -658,3 +658,175 @@ prt:cqReaderHistoryShape a logic:ResultShape ;
 
 prt:rowEarlierPostVisible a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "post" ; gmeow:cellValueIri prt:earlierPost ] .
+
+
+# Mapping contract for AT records (mappings/at-records.ttl). The structural mapping and
+# the semantic projections are checked apart: the lexicon-free mapping targets only
+# serialized occurrences, an unfamiliar record keeps every token, the quote's strong
+# reference recovers the native fixture identity, a label's version scope follows cid,
+# and every label field lands on the attributed claim rather than on its subject.
+
+test:cqAtStructureTargetsOccurrencesOnly a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "mappings/at-records.ttl" ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+PREFIX atr: <https://blackcatinformatics.ca/gmeow/slices/accounts/at-records/>
+SELECT DISTINCT ?target WHERE {
+  ?mapping gmeow:mappingSource atr:dataModelJsonR1 ;
+           gmeow:mappingCorrespondence ?c .
+  ?c logic:targetEndpoint ?target .
+}""" ;
+    gmeow:cqRationale "The mapping that reads AT objects without a Lexicon targets serialized occurrences and nothing else, so recovering a record's fields assigns it no posting, follow, repost or label meaning."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeAtStructureTargets ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowAtStructureTargets0 .
+test:shapeAtStructureTargets a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "target" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowAtStructureTargets0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "target" ; gmeow:cellValueIri <https://blackcatinformatics.ca/lang/SerializedOccurrence> ] .
+
+test:cqAtUnfamiliarRecordRecovered a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "mappings/at-records.ttl" ;
+    gmeow:cqQuery """PREFIX lang: <https://blackcatinformatics.ca/lang/>
+PREFIX atr: <https://blackcatinformatics.ca/gmeow/slices/accounts/at-records/>
+SELECT ?member (STR(?position) AS ?ordinal) ?token WHERE {
+  ?o lang:occurrenceIn atr:unfamiliarInput ;
+     lang:occurrenceOrdinal ?position ;
+     lang:exactToken ?token .
+  OPTIONAL { ?o lang:decodedMemberName ?own }
+  OPTIONAL { ?o lang:occurrenceContainer ?container . ?container lang:decodedMemberName ?parent }
+  BIND (COALESCE(?own, ?parent) AS ?member)
+}""" ;
+    gmeow:cqRationale "A record of a type with no pinned Lexicon is recovered member by member with its exact tokens: the escape in a string stays an escape and the repeated list element stays twice, in order."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeAtUnfamiliarRecord ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowAtUnfamiliar0 , test:rowAtUnfamiliar1 , test:rowAtUnfamiliar2 , test:rowAtUnfamiliar3 , test:rowAtUnfamiliar4 .
+test:shapeAtUnfamiliarRecord a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "member" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "ordinal" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "token" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:rowAtUnfamiliar0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "member" ; gmeow:cellValueLiteral "$type" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "ordinal" ; gmeow:cellValueLiteral "0" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "token" ; gmeow:cellValueLiteral '"com.example.unknown.thing"' ] .
+test:rowAtUnfamiliar1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "member" ; gmeow:cellValueLiteral "note" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "ordinal" ; gmeow:cellValueLiteral "1" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "token" ; gmeow:cellValueLiteral '"r\\u00e9sum\\u00e9"' ] .
+test:rowAtUnfamiliar2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "member" ; gmeow:cellValueLiteral "marks" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "ordinal" ; gmeow:cellValueLiteral "2" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "token" ; gmeow:cellValueLiteral '["x","x"]' ] .
+test:rowAtUnfamiliar3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "member" ; gmeow:cellValueLiteral "marks" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "ordinal" ; gmeow:cellValueLiteral "0" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "token" ; gmeow:cellValueLiteral '"x"' ] .
+test:rowAtUnfamiliar4 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "member" ; gmeow:cellValueLiteral "marks" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "ordinal" ; gmeow:cellValueLiteral "1" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "token" ; gmeow:cellValueLiteral '"x"' ] .
+
+test:cqAtQuoteRecoversFixtureIdentity a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "mappings/at-records.ttl" ;
+    gmeow:cqQuery """PREFIX lang: <https://blackcatinformatics.ca/lang/>
+PREFIX atr: <https://blackcatinformatics.ca/gmeow/slices/accounts/at-records/>
+SELECT ?member ?value WHERE {
+  ?o lang:occurrenceIn atr:quoteInput ;
+     lang:occurrenceContainer ?record ;
+     lang:decodedMemberName ?member ;
+     lang:decodedScalarValue ?value .
+  ?record lang:decodedMemberName "record" ;
+          lang:occurrenceContainer ?embed .
+  ?embed lang:decodedMemberName "embed" .
+}""" ;
+    gmeow:cqRationale "The quote's strong reference, recovered from the structural layer alone, is the AT URI and CID that examples/at-records.trig gives the original post before its edit, so the quote names that version and not the record now at the slot."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeAtQuoteIdentity ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowAtQuoteIdentity0 , test:rowAtQuoteIdentity1 .
+test:shapeAtQuoteIdentity a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "member" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "value" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:rowAtQuoteIdentity0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "member" ; gmeow:cellValueLiteral "uri" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "value" ; gmeow:cellValueLiteral "at://did:example:alice/app.example.feed.post/3kpost1" ] .
+test:rowAtQuoteIdentity1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "member" ; gmeow:cellValueLiteral "cid" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "value" ; gmeow:cellValueLiteral "bafy-cid-old" ] .
+
+test:cqAtLabelVersionScope a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "mappings/at-records.ttl" ;
+    gmeow:cqQuery """PREFIX lang: <https://blackcatinformatics.ca/lang/>
+PREFIX atr: <https://blackcatinformatics.ca/gmeow/slices/accounts/at-records/>
+SELECT ?label ?appliesTo WHERE {
+  VALUES ?label { atr:labelWithCidInput atr:labelWithoutCidInput atr:labelOnAccountInput }
+  ?u lang:occurrenceIn ?label ;
+     lang:decodedMemberName "uri" ;
+     lang:decodedScalarValue ?uri .
+  OPTIONAL { ?c lang:occurrenceIn ?label ; lang:decodedMemberName "cid" ; lang:decodedScalarValue ?cid }
+  BIND (COALESCE(?cid, ?uri) AS ?appliesTo)
+}""" ;
+    gmeow:cqRationale "A label with a CID applies to that version of the post, a label without one on a record URI applies to the record slot that URI names, and a label on a DID applies to the account; no scope is moved to another."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeAtLabelScope ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowAtLabelScope0 , test:rowAtLabelScope1 , test:rowAtLabelScope2 .
+test:shapeAtLabelScope a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "label" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "appliesTo" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+test:rowAtLabelScope0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "label" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/slices/accounts/at-records/labelWithCidInput> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "appliesTo" ; gmeow:cellValueLiteral "bafy-cid-old" ] .
+test:rowAtLabelScope1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "label" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/slices/accounts/at-records/labelWithoutCidInput> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "appliesTo" ; gmeow:cellValueLiteral "at://did:example:alice/app.example.feed.post/3kpost1" ] .
+test:rowAtLabelScope2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "label" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/slices/accounts/at-records/labelOnAccountInput> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "appliesTo" ; gmeow:cellValueLiteral "did:example:alice" ] .
+
+test:cqAtLabelFieldsLandOnClaim a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "mappings/at-records.ttl" ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+PREFIX atr: <https://blackcatinformatics.ca/gmeow/slices/accounts/at-records/>
+SELECT ?field ?target WHERE {
+  atr:labelSemantics gmeow:mappingCorrespondence ?c .
+  ?c logic:sourceEndpoint ?f ;
+     logic:targetEndpoint ?target .
+  ?f gmeow:fieldName ?field .
+}""" ;
+    gmeow:cqRationale "Every projected label field lands on the claim token, its expressed proposition, its validity or its signature, and none on a statement about the labelled subject, so a signed label never entails what it asserts. The schema version has no projection."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeAtLabelFields ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowAtLabelField0 , test:rowAtLabelField1 , test:rowAtLabelField2 , test:rowAtLabelField3 ,
+        test:rowAtLabelField4 , test:rowAtLabelField5 , test:rowAtLabelField6 , test:rowAtLabelField7 .
+test:shapeAtLabelFields a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "field" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "target" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowAtLabelField0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "field" ; gmeow:cellValueLiteral "src" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "target" ; gmeow:cellValueIri gmeow:wasAssociatedWith ] .
+test:rowAtLabelField1 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "field" ; gmeow:cellValueLiteral "uri" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "target" ; gmeow:cellValueIri gmeow:expresses ] .
+test:rowAtLabelField2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "field" ; gmeow:cellValueLiteral "cid" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "target" ; gmeow:cellValueIri gmeow:expresses ] .
+test:rowAtLabelField3 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "field" ; gmeow:cellValueLiteral "val" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "target" ; gmeow:cellValueIri gmeow:expresses ] .
+test:rowAtLabelField4 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "field" ; gmeow:cellValueLiteral "neg" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "target" ; gmeow:cellValueIri gmeow:ClaimToken ] .
+test:rowAtLabelField5 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "field" ; gmeow:cellValueLiteral "cts" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "target" ; gmeow:cellValueIri gmeow:validFrom ] .
+test:rowAtLabelField6 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "field" ; gmeow:cellValueLiteral "exp" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "target" ; gmeow:cellValueIri gmeow:validUntil ] .
+test:rowAtLabelField7 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "field" ; gmeow:cellValueLiteral "sig" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "target" ; gmeow:cellValueIri gmeow:CryptographicSignature ] .

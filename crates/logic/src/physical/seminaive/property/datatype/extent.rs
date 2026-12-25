@@ -204,12 +204,22 @@ pub(super) fn named(iri: &str) -> ValueSpaceBounds {
     }
 }
 
-/// The PurRDF range a compiled node denotes, when PurRDF states it exactly. `None` withholds
-/// the answer: an operand outside the admitted fragment, an empty intersection or union, or an
-/// enumeration, which PurRDF does not receive here.
+/// The PurRDF range a compiled node denotes, when PurRDF states it exactly. A named node is
+/// an XSD datatype, `rdfs:Literal` (the whole data domain) or one of the two RDF
+/// language-string spaces. `None` withholds the answer: an operand outside that fragment, an
+/// empty intersection or union, or an enumeration, which PurRDF does not receive here.
 fn data_range(nodes: &[Node], index: usize) -> Option<range::DataRange> {
     Some(match &nodes[index] {
-        Node::Named(iri) => range::DataRange::Datatype(XsdDatatype::from_iri(iri)?),
+        Node::Named(iri) => match iri.as_str() {
+            "http://www.w3.org/2000/01/rdf-schema#Literal" => range::DataRange::Any,
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString" => {
+                range::DataRange::TermDatatype(range::TermSpace::LangString)
+            }
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#dirLangString" => {
+                range::DataRange::TermDatatype(range::TermSpace::DirLangString)
+            }
+            _ => range::DataRange::Datatype(XsdDatatype::from_iri(iri)?),
+        },
         Node::Restriction { .. } => {
             let mut index = index;
             let mut facets = Vec::new();
