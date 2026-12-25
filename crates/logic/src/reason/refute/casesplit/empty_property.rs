@@ -52,7 +52,7 @@ const OWL: &str = "http://www.w3.org/2002/07/owl#";
 const ON_PROPERTY: &str = "http://www.w3.org/2002/07/owl#onProperty";
 const ON_CLASS: &str = "http://www.w3.org/2002/07/owl#onClass";
 const ON_DATA_RANGE: &str = "http://www.w3.org/2002/07/owl#onDataRange";
-const INVERSE_OF: &str = "http://www.w3.org/2002/07/owl#inverseOf";
+pub(super) const INVERSE_OF: &str = "http://www.w3.org/2002/07/owl#inverseOf";
 const EQUIVALENT_PROPERTY: &str = "http://www.w3.org/2002/07/owl#equivalentProperty";
 const PROPERTY_DISJOINT_WITH: &str = "http://www.w3.org/2002/07/owl#propertyDisjointWith";
 const RESTRICTION: &str = "http://www.w3.org/2002/07/owl#Restriction";
@@ -148,17 +148,13 @@ impl WorldData {
             }
     }
 
-    /// The shared property-operand rule over this world's own premises.
+    /// The shared property-operand rule over this world's source declarations.
     pub(super) fn property_operand<'a>(&self, term: &'a TermValue) -> Option<&'a str> {
         crate::reason::dl::property_operand(term, |node| {
-            // The empty predicate sorts before every row of `node`.
-            let start = (node.to_owned(), String::new(), TermValue::iri(""));
-            self.source_premises
-                .range(start..)
-                .map(|((subject, predicate, object), _)| (subject, predicate, object))
-                .take_while(|(subject, _, _)| *subject == node)
-                .filter(|(_, predicate, _)| *predicate == INVERSE_OF)
-                .map(|(_, _, object)| object)
+            self.source_inverses
+                .get(node)
+                .into_iter()
+                .flatten()
                 .collect()
         })
     }

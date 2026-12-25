@@ -47,7 +47,6 @@ const OWL_SOME_VALUES_FROM: &str = "http://www.w3.org/2002/07/owl#someValuesFrom
 pub(crate) const LOWER_BOUNDS: [&str; 3] =
     [OWL_SOME_VALUES_FROM, OWL_MIN_CARDINALITY, OWL_CARDINALITY];
 const OWL_THING: &str = "http://www.w3.org/2002/07/owl#Thing";
-const RDFS_LITERAL: &str = "http://www.w3.org/2000/01/rdf-schema#Literal";
 const PROPERTY_KINDS: [&str; 2] = [
     "http://www.w3.org/2002/07/owl#ObjectProperty",
     "http://www.w3.org/2002/07/owl#DatatypeProperty",
@@ -226,15 +225,14 @@ impl Model<'_> {
         Some((predicate.to_owned(), undeclared_kind))
     }
     /// Whether `value` is an established member of the existential filler `filler`: a
-    /// resource of the universal class or typed by the filler, or an admitted literal of
-    /// exactly that datatype or of `rdfs:Literal`.
+    /// resource of the universal class or typed by the filler, or a literal whose
+    /// admitted value the named datatype contains. An unknown membership is not established.
     fn fills(&self, value: TermId, filler: &TermValue, values: &mut NativeValues) -> bool {
         let term = self.term(value);
-        if let TermValue::Literal { datatype, .. } = term {
+        if matches!(term, TermValue::Literal { .. }) {
             return filler
                 .as_iri()
-                .is_some_and(|iri| iri == RDFS_LITERAL || iri == datatype)
-                && !matches!(values.literal(term).meaning, LiteralMeaning::Opaque(_));
+                .is_some_and(|iri| values.literal(term).named_datatype(iri) == Some(true));
         }
         let universal = filler.as_iri().is_some_and(|iri| {
             iri == OWL_THING

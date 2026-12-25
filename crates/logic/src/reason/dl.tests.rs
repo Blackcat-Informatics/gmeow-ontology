@@ -74,6 +74,7 @@ const OWL_BOTTOM_OBJECT_PROPERTY: &str = "http://www.w3.org/2002/07/owl#bottomOb
 const OWL_BOTTOM_DATA_PROPERTY: &str = "http://www.w3.org/2002/07/owl#bottomDataProperty";
 const OWL_TOP_DATA_PROPERTY: &str = "http://www.w3.org/2002/07/owl#topDataProperty";
 const XSD_BOOLEAN: &str = "http://www.w3.org/2001/XMLSchema#boolean";
+const XSD_DECIMAL: &str = "http://www.w3.org/2001/XMLSchema#decimal";
 const OWL_HAS_KEY: &str = "http://www.w3.org/2002/07/owl#hasKey";
 const OWL_FUNCTIONAL_PROPERTY: &str = "http://www.w3.org/2002/07/owl#FunctionalProperty";
 const LOGIC_CHARACTERIZES: &str = "https://blackcatinformatics.ca/logic/characterizes";
@@ -1592,6 +1593,7 @@ fn a_met_lower_bound_on_an_undeclared_property_is_decided() {
         vec![
             quad(R, ON_PROPERTY, P),
             quad(R, SOME_VALUES_FROM, C),
+            quad(X, TYPE, R),
             quad(X, P, Y),
         ]
     };
@@ -1611,15 +1613,21 @@ fn a_met_lower_bound_on_an_undeclared_property_is_decided() {
     let (cell, tail) = ("urn:list:cell", "urn:list:tail");
     for (name, quads, met) in [
         ("a typed filler", with(some(), vec![quad(Y, TYPE, C)]), true),
-        (
-            "an untyped filler",
-            with(some(), vec![quad(X, TYPE, R)]),
-            false,
-        ),
+        ("an untyped filler", some(), false),
         (
             "a second member without a filler",
             with(some(), vec![quad(Y, TYPE, C), quad(z, TYPE, R)]),
             false,
+        ),
+        (
+            "an integer in a decimal existential",
+            vec![
+                quad(R, ON_PROPERTY, P),
+                quad(R, SOME_VALUES_FROM, XSD_DECIMAL),
+                quad(X, TYPE, R),
+                literal_quad(X, P, "1", XSD_INTEGER),
+            ],
+            true,
         ),
         (
             "two distinct fillers",
@@ -1693,6 +1701,32 @@ fn a_met_lower_bound_on_an_undeclared_property_is_decided() {
         assert_eq!(verdict.gaps.is_empty(), met, "{name}: {:?}", verdict.gaps);
         assert!(!met || verdict.consistent, "{name}");
     }
+}
+
+/// The class model reads an inverse-property expression from its source declaration, as
+/// source admission does. `q owl:inverseOf _:b` makes the closure derive a second inverse of
+/// `_:b`; that row relates the two properties and does not turn the operand `_:b` into a
+/// bare blank node, so the restriction on it stays decided.
+#[test]
+fn a_derived_inverse_does_not_withhold_the_class_model_of_an_inverse_expression() {
+    let inverse = RdfTerm::blank_node("inverse");
+    let quads = vec![
+        quad(A, SUBCLASS, R),
+        RdfQuad::new(RdfTerm::iri(R), ON_PROPERTY, inverse.clone()).in_graph(RdfTerm::iri(W)),
+        literal_quad(R, MAX_CARDINALITY, "1", XSD_NON_NEGATIVE_INTEGER),
+        RdfQuad::new(inverse.clone(), OWL_INVERSE_OF, RdfTerm::iri(P)).in_graph(RdfTerm::iri(W)),
+        RdfQuad::new(RdfTerm::iri("urn:q"), OWL_INVERSE_OF, inverse).in_graph(RdfTerm::iri(W)),
+        quad(C, "http://www.w3.org/2002/07/owl#complementOf", A),
+        quad(X, TYPE, A),
+        quad(Y, TYPE, C),
+    ];
+    let verdict = dl_consistency(
+        crate::reason::prepare_reasoning_input(dataset(quads).as_ref()).unwrap(),
+        &crate::reason::SelectedDomains::new([]).unwrap(),
+    )
+    .expect("dl consistency should succeed");
+    assert!(verdict.consistent);
+    assert!(verdict.gaps.is_empty(), "{:?}", verdict.gaps);
 }
 
 /// A restriction on `[ owl:inverseOf p ]` counts the converse pairs of `p`: two distinct
