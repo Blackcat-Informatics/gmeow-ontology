@@ -47,10 +47,13 @@ gmeow:accountServiceHomepage skos:closeMatch foaf:accountServiceHomepage {|
 # gmeow:accountDid has no DID Core counterpart, because DID Core uses the DID as the
 # subject IRI of a document and defines no property that carries it. DID Core takes its
 # alsoKnownAs property from the ActivityStreams namespace and gives it a set of RFC 3986
-# URIs. An AT handle is published there as one at:// URI, but gmeow:accountName holds the
-# name of an account on any service, and a name on another service need not be in any DID
+# URIs. A DID document may list an AT handle there as an at:// URI. It may list none, when
+# the account has no valid handle, or several, of which a client uses the first that is
+# syntactically valid; a former handle is not listed. gmeow:accountName holds the name of an
+# account on any service, at any time, and a name on another service need not be in any DID
 # document. The two properties are therefore related and not close: neither value follows
-# from the other without knowing that the account is an AT account.
+# from the other without knowing that the account is an AT account and which handle its
+# document lists now.
 gmeow:accountServiceEndpoint skos:closeMatch did:serviceEndpoint {|
     gmeow:sssomFile "gmeow-properties.sssom.tsv" ;
     gmeow:justification semapv:ManualMappingCuration ;
@@ -62,5 +65,5 @@ gmeow:accountName skos:relatedMatch as:alsoKnownAs {|
     gmeow:sssomFile "gmeow-properties.sssom.tsv" ;
     gmeow:justification semapv:ManualMappingCuration ;
     gmeow:confidence 0.6 ;
-    gmeow:comment "Overlap for AT Protocol handles only: the DID document lists the handle as one at:// URI in its alsoKnownAs set, while gmeow:accountName keeps the bare name of an account on any service, which need not be a DID alias"
+    gmeow:comment "Overlap for AT Protocol handles only: a DID document may list a current handle as an at:// URI in its alsoKnownAs set, and may list none or several, while gmeow:accountName keeps the bare name of an account on any service at any time, which need not be a DID alias"
 |} .

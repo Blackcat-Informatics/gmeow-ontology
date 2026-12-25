@@ -544,12 +544,12 @@ impl Obligation {
             }));
         }
         let bounded_above = self.restrictions.iter().any(|node| {
-            [MAX, QUALIFIED_MAX]
+            [MAX, QUALIFIED_MAX, EXACT, QUALIFIED_EXACT]
                 .iter()
                 .any(|field| !model.objects(*node, field).is_empty())
         });
         if bounded_above {
-            // An inert maximum also depends on the absence of hidden fillers.
+            // An inert maximum or exact bound also depends on the absence of hidden fillers.
             let individual = model.term(self.individual).clone();
             reads.extend([
                 NativeRead::statement(
