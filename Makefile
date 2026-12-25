@@ -973,11 +973,18 @@ query-wasm-pkg-test: query-wasm-pkg ## Build the query engine npm package and ru
 	cd crates/query-wasm/js && node --test tests/*.test.mjs
 	@echo "OK: gmeow-query-wasm Node native↔wasm parity witness lane passed"
 
-.PHONY: maint-prepare-wasm-assets maint-refresh-wasm-assets maint-refresh-validate-witness maint-refresh-wasm-witnesses verify-vendored-wasm-assets
+.PHONY: maint-prepare-wasm-assets maint-refresh-wasm-assets maint-refresh-validate-witness maint-refresh-wasm-witnesses verify-vendored-wasm-assets verify-lang-source-pin
 maint-refresh-validate-witness: ## Refresh the native validation attestation from the existing bundle; review the diff, then run native and Node parity.
 	cargo run -p gmeow-validate --example refresh-witness-validation
 
-maint-prepare-wasm-assets: ## Prepare all six browser assets and stamps; verification remains mandatory through maint-refresh-wasm-assets.
+verify-lang-source-pin: ## Fail in seconds when the codebook source pin differs from the authored lang source digest.
+	@command -v b3sum >/dev/null || { echo "verify-lang-source-pin: b3sum is required on PATH" >&2; exit 1; }
+	@pin=$$(sed -n 's/^pub const SOURCE_BLAKE3: &str = "\([0-9a-f]\{64\}\)";$$/\1/p' crates/lang-bridge/src/gmn1_codec/native.rs); \
+	test -n "$$pin" || { echo "verify-lang-source-pin: SOURCE_BLAKE3 is not found in native.rs" >&2; exit 1; }; \
+	actual=$$(b3sum --no-names slices/grounding/lang/module.ttl); \
+	test "$$pin" = "$$actual" || { echo "verify-lang-source-pin: SOURCE_BLAKE3 ($$pin) differs from slices/grounding/lang/module.ttl ($$actual); update the pin in native.rs" >&2; exit 1; }
+
+maint-prepare-wasm-assets: verify-lang-source-pin ## Prepare all six browser assets and stamps; verification remains mandatory through maint-refresh-wasm-assets.
 	@# Build inputs must exist before the optimized producer can reconcile their
 	@# substrate identities. Parity consumers run after that producer, never against
 	@# an obsolete bundle which the new substrate may correctly reject.
