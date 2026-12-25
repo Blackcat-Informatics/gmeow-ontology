@@ -97,10 +97,12 @@ reference (Principle 5): `OnlineAccount`/`holdsAccount`/`accountName` map to FOA
 `OnlineAccount`/`account`/`accountName`, with the decentralized-identity properties as
 GMEOW's canonical superset — FOAF-bound projections drop them as documented lossy drops
 (Principle 4).
-`accountServiceEndpoint` is a close match to DID Core's `serviceEndpoint`. `accountDid` and
-`accountName` have no mapping: DID Core uses the DID as the subject of a document and defines
-no property that carries it, and AT Protocol publishes the handle through lexicon records, not
-through a published RDF vocabulary.
+`accountServiceEndpoint` is a close match to DID Core's `serviceEndpoint`. `accountDid` has no
+mapping: DID Core uses the DID as the subject of a document and defines no property that
+carries it. `accountName` is a related match to `alsoKnownAs`, which DID Core takes from the
+ActivityStreams namespace. The two overlap for AT Protocol handles only, because a DID document
+lists its handle there as an `at://` URI, while an account name on another service need not be
+a DID alias.
 
 ## Dependencies
 

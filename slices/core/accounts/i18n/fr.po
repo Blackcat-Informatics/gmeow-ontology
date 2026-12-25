@@ -754,9 +754,9 @@ msgid "The quote's strong reference, recovered from the structural layer alone, 
 msgstr "La référence forte de la citation, récupérée à partir de la seule couche structurelle, est l'URI AT et le CID que examples/at-records.trig donne à la publication originale avant sa modification, de sorte que la citation désigne cette version et non l'enregistrement qui occupe maintenant l'emplacement."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAtLabelVersionScope|https://blackcatinformatics.ca/gmeow/cqRationale"
-msgid "A label with a CID applies to that version of the post, and a label without one applies to the record slot its URI names; neither scope is moved to the other."
-msgstr "Une étiquette dotée d'un CID s'applique à cette version de la publication, et une étiquette sans CID s'applique à l'emplacement d'enregistrement que désigne son URI ; aucune des deux portées n'est déplacée vers l'autre."
+msgid "A label with a CID applies to that version of the post, a label without one on a record URI applies to the record slot that URI names, and a label on a DID applies to the account; no scope is moved to another."
+msgstr "Une étiquette dotée d'un CID s'applique à cette version de la publication, une étiquette sans CID portant sur l'URI d'un enregistrement s'applique à l'emplacement d'enregistrement que désigne cet URI, et une étiquette portant sur un DID s'applique au compte ; aucune portée n'est déplacée vers une autre."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAtLabelFieldsLandOnClaim|https://blackcatinformatics.ca/gmeow/cqRationale"
-msgid "Every projected label field lands on the claim token, its expressed proposition, its validity or its signature, and none on a statement about the labelled record, so a signed label never entails what it asserts. The schema version has no projection."
-msgstr "Chaque champ d'étiquette projeté aboutit au jeton d'assertion, à la proposition qu'il exprime, à sa validité ou à sa signature, et aucun à un énoncé sur l'enregistrement étiqueté, de sorte qu'une étiquette signée n'entraîne jamais ce qu'elle affirme. La version du schéma n'a pas de projection."
+msgid "Every projected label field lands on the claim token, its expressed proposition, its validity or its signature, and none on a statement about the labelled subject, so a signed label never entails what it asserts. The schema version has no projection."
+msgstr "Chaque champ d'étiquette projeté aboutit au jeton d'assertion, à la proposition qu'il exprime, à sa validité ou à sa signature, et aucun à un énoncé sur le sujet étiqueté, de sorte qu'une étiquette signée n'entraîne jamais ce qu'elle affirme. La version du schéma n'a pas de projection."

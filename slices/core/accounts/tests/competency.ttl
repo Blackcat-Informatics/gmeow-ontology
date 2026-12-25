@@ -678,6 +678,7 @@ SELECT DISTINCT ?target WHERE {
 }""" ;
     gmeow:cqRationale "The mapping that reads AT objects without a Lexicon targets serialized occurrences and nothing else, so recovering a record's fields assigns it no posting, follow, repost or label meaning."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeAtStructureTargets ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowAtStructureTargets0 .
 test:shapeAtStructureTargets a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
@@ -699,6 +700,7 @@ SELECT ?member (STR(?position) AS ?ordinal) ?token WHERE {
 }""" ;
     gmeow:cqRationale "A record of a type with no pinned Lexicon is recovered member by member with its exact tokens: the escape in a string stays an escape and the repeated list element stays twice, in order."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeAtUnfamiliarRecord ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowAtUnfamiliar0 , test:rowAtUnfamiliar1 , test:rowAtUnfamiliar2 , test:rowAtUnfamiliar3 , test:rowAtUnfamiliar4 .
 test:shapeAtUnfamiliarRecord a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
@@ -741,6 +743,7 @@ SELECT ?member ?value WHERE {
 }""" ;
     gmeow:cqRationale "The quote's strong reference, recovered from the structural layer alone, is the AT URI and CID that examples/at-records.trig gives the original post before its edit, so the quote names that version and not the record now at the slot."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeAtQuoteIdentity ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowAtQuoteIdentity0 , test:rowAtQuoteIdentity1 .
 test:shapeAtQuoteIdentity a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
@@ -758,16 +761,17 @@ test:cqAtLabelVersionScope a gmeow:CompetencyQuestion ;
     gmeow:cqQuery """PREFIX lang: <https://blackcatinformatics.ca/lang/>
 PREFIX atr: <https://blackcatinformatics.ca/gmeow/slices/accounts/at-records/>
 SELECT ?label ?appliesTo WHERE {
-  VALUES ?label { atr:labelWithCidInput atr:labelWithoutCidInput }
+  VALUES ?label { atr:labelWithCidInput atr:labelWithoutCidInput atr:labelOnAccountInput }
   ?u lang:occurrenceIn ?label ;
      lang:decodedMemberName "uri" ;
      lang:decodedScalarValue ?uri .
   OPTIONAL { ?c lang:occurrenceIn ?label ; lang:decodedMemberName "cid" ; lang:decodedScalarValue ?cid }
   BIND (COALESCE(?cid, ?uri) AS ?appliesTo)
 }""" ;
-    gmeow:cqRationale "A label with a CID applies to that version of the post, and a label without one applies to the record slot its URI names; neither scope is moved to the other."@x-gmeow-english ;
+    gmeow:cqRationale "A label with a CID applies to that version of the post, a label without one on a record URI applies to the record slot that URI names, and a label on a DID applies to the account; no scope is moved to another."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeAtLabelScope ;
-    gmeow:cqExpectRow test:rowAtLabelScope0 , test:rowAtLabelScope1 .
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowAtLabelScope0 , test:rowAtLabelScope1 , test:rowAtLabelScope2 .
 test:shapeAtLabelScope a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
     logic:declaresColumn [ logic:columnVariable "label" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
@@ -778,6 +782,9 @@ test:rowAtLabelScope0 a gmeow:ExpectedRow ;
 test:rowAtLabelScope1 a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "label" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/slices/accounts/at-records/labelWithoutCidInput> ] ,
         [ a gmeow:ExpectedCell ; gmeow:cellVar "appliesTo" ; gmeow:cellValueLiteral "at://did:example:alice/app.example.feed.post/3kpost1" ] .
+test:rowAtLabelScope2 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "label" ; gmeow:cellValueIri <https://blackcatinformatics.ca/gmeow/slices/accounts/at-records/labelOnAccountInput> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "appliesTo" ; gmeow:cellValueLiteral "did:example:alice" ] .
 
 test:cqAtLabelFieldsLandOnClaim a gmeow:CompetencyQuestion ;
     gmeow:cqDataFile "mappings/at-records.ttl" ;
@@ -790,8 +797,9 @@ SELECT ?field ?target WHERE {
      logic:targetEndpoint ?target .
   ?f gmeow:fieldName ?field .
 }""" ;
-    gmeow:cqRationale "Every projected label field lands on the claim token, its expressed proposition, its validity or its signature, and none on a statement about the labelled record, so a signed label never entails what it asserts. The schema version has no projection."@x-gmeow-english ;
+    gmeow:cqRationale "Every projected label field lands on the claim token, its expressed proposition, its validity or its signature, and none on a statement about the labelled subject, so a signed label never entails what it asserts. The schema version has no projection."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeAtLabelFields ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowAtLabelField0 , test:rowAtLabelField1 , test:rowAtLabelField2 , test:rowAtLabelField3 ,
         test:rowAtLabelField4 , test:rowAtLabelField5 , test:rowAtLabelField6 , test:rowAtLabelField7 .
 test:shapeAtLabelFields a logic:ResultShape ;

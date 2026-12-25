@@ -6,6 +6,7 @@
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix sioc: <http://rdfs.org/sioc/ns#> .
 @prefix did: <https://www.w3.org/ns/did#> .
+@prefix as: <https://www.w3.org/ns/activitystreams#> .
 
 # Term equivalences (authored in-slice; source of alignment linkage).
 
@@ -44,10 +45,12 @@ gmeow:accountServiceHomepage skos:closeMatch foaf:accountServiceHomepage {|
 # so the DID Core vocabulary is the target. The endpoint is a close match only: DID Core
 # types the endpoint as a resource and a service-endpoint map, GMEOW as an xsd:anyURI.
 # gmeow:accountDid has no DID Core counterpart, because DID Core uses the DID as the
-# subject IRI of a document and defines no property that carries it. The handle is one
-# value of the document's alsoKnownAs set, which DID Core defines as a set of RFC 3986
-# URIs. The correspondence is therefore partial: it names one member of that set and
-# does not carry the other values.
+# subject IRI of a document and defines no property that carries it. DID Core takes its
+# alsoKnownAs property from the ActivityStreams namespace and gives it a set of RFC 3986
+# URIs. An AT handle is published there as one at:// URI, but gmeow:accountName holds the
+# name of an account on any service, and a name on another service need not be in any DID
+# document. The two properties are therefore related and not close: neither value follows
+# from the other without knowing that the account is an AT account.
 gmeow:accountServiceEndpoint skos:closeMatch did:serviceEndpoint {|
     gmeow:sssomFile "gmeow-properties.sssom.tsv" ;
     gmeow:justification semapv:ManualMappingCuration ;
@@ -55,9 +58,9 @@ gmeow:accountServiceEndpoint skos:closeMatch did:serviceEndpoint {|
     gmeow:comment "DID Core service endpoint; GMEOW keeps the time-scoped URL as an xsd:anyURI"
 |} .
 
-gmeow:accountName skos:closeMatch did:alsoKnownAs {|
+gmeow:accountName skos:relatedMatch as:alsoKnownAs {|
     gmeow:sssomFile "gmeow-properties.sssom.tsv" ;
     gmeow:justification semapv:ManualMappingCuration ;
-    gmeow:confidence 0.8 ;
-    gmeow:comment "One member of the DID document's alsoKnownAs set, written as an at:// URI; GMEOW keeps the bare handle and adds the scheme on projection"
+    gmeow:confidence 0.6 ;
+    gmeow:comment "Overlap for AT Protocol handles only: the DID document lists the handle as one at:// URI in its alsoKnownAs set, while gmeow:accountName keeps the bare name of an account on any service, which need not be a DID alias"
 |} .

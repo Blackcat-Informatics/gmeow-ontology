@@ -18157,6 +18157,8 @@ repo:README.md a gmeow:CreativeWork ;
 
 <https://atproto.com/specs/data-model> a gmeow:CreativeWork ;
     rdfs:label "AT Protocol Data Model"@en ;
+    dc:type "standard" ;
+    dc:creator "Bluesky Social PBC" ;
     gmeow:bibliographicCitation "Bluesky Social PBC. AT Protocol Specification: Data Model. https://atproto.com/specs/data-model, accessed 22 December 2026." ;
     gmeow:sourceLocation "https://atproto.com/specs/data-model" .
 
@@ -18173,6 +18175,8 @@ repo:README.md a gmeow:CreativeWork ;
 
 <https://atproto.com/specs/at-uri-scheme> a gmeow:CreativeWork ;
     rdfs:label "AT Protocol AT URI Scheme"@en ;
+    dc:type "standard" ;
+    dc:creator "Bluesky Social PBC" ;
     gmeow:bibliographicCitation "Bluesky Social PBC. AT Protocol Specification: AT URI Scheme. https://atproto.com/specs/at-uri-scheme, accessed 22 December 2026." ;
     gmeow:sourceLocation "https://atproto.com/specs/at-uri-scheme" .
 
@@ -18189,6 +18193,8 @@ repo:README.md a gmeow:CreativeWork ;
 
 <https://atproto.com/specs/label> a gmeow:CreativeWork ;
     rdfs:label "AT Protocol Labels"@en ;
+    dc:type "standard" ;
+    dc:creator "Bluesky Social PBC" ;
     gmeow:bibliographicCitation "Bluesky Social PBC. AT Protocol Specification: Labels, label version 1. https://atproto.com/specs/label, accessed 22 December 2026." ;
     gmeow:sourceLocation "https://atproto.com/specs/label" .
 
@@ -18205,6 +18211,8 @@ repo:README.md a gmeow:CreativeWork ;
 
 <https://github.com/bluesky-social/bsky/tree/0903fac8cd88ed0cac4670015b4f1f76ce12034d/lexicons> a gmeow:CreativeWork ;
     rdfs:label "app.bsky Lexicons at bluesky-social/bsky 0903fac8"@en ;
+    dc:type "dataset" ;
+    dc:creator "Bluesky Social PBC and contributors" ;
     gmeow:bibliographicCitation "Bluesky Social PBC and contributors. app.bsky Lexicons, bluesky-social/bsky commit 0903fac8cd88ed0cac4670015b4f1f76ce12034d, accessed 22 December 2026. Dual-licensed MIT or Apache-2.0." ;
     gmeow:sourceLocation "https://github.com/bluesky-social/bsky/tree/0903fac8cd88ed0cac4670015b4f1f76ce12034d/lexicons" .
 
@@ -18221,6 +18229,8 @@ repo:README.md a gmeow:CreativeWork ;
 
 <https://github.com/bluesky-social/atproto/tree/348394af9110f42261299c8d15267286eaa716ee/lexicons> a gmeow:CreativeWork ;
     rdfs:label "com.atproto Lexicons at bluesky-social/atproto 348394af"@en ;
+    dc:type "dataset" ;
+    dc:creator "Bluesky Social PBC and contributors" ;
     gmeow:bibliographicCitation "Bluesky Social PBC and contributors. com.atproto Lexicons, bluesky-social/atproto commit 348394af9110f42261299c8d15267286eaa716ee, accessed 22 December 2026. Dual-licensed MIT or Apache-2.0." ;
     gmeow:sourceLocation "https://github.com/bluesky-social/atproto/tree/348394af9110f42261299c8d15267286eaa716ee/lexicons" .
 

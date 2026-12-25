@@ -459,7 +459,7 @@ atr:claimTokensExact a gmeow:PreservationClaim ;
     gmeow:claimFeature gmeow:distinctionLexical ;
     gmeow:claimPreservation logic:ExactPreservation ;
     gmeow:claimExtent gmeow:extentCheckedInstance ;
-    gmeow:claimEvidence atr:quoteCase , atr:facetCase , atr:unfamiliarCase , atr:labelWithCidCase , atr:labelWithoutCidCase ;
+    gmeow:claimEvidence atr:quoteCase , atr:facetCase , atr:unfamiliarCase , atr:labelWithCidCase , atr:labelWithoutCidCase , atr:labelOnAccountCase ;
     gmeow:claimPrecondition "Each scalar keeps its exact token, including escapes and the spelling of timestamps, beside its decoded value." .
 
 atr:labelAttributionArgument a gmeow:InformationObject ;
@@ -471,7 +471,7 @@ atr:claimLabelAttribution a gmeow:PreservationClaim ;
     gmeow:claimExtent gmeow:extentEveryAdmittedValue ;
     gmeow:claimEvidence atr:labelAttributionArgument ;
     gmeow:claimPrecondition "Each label projects to one gmeow:ClaimToken associated with the account named by src and held according to it. The proposition the token expresses joins val with uri, and with cid when cid is present. No triple about the subject is written, so a valid sig, a repository commit signature or an expiry in the future never makes the proposition hold." ;
-    gmeow:claimPrecondition "A label without cid is about the record slot named by uri; a label with cid is about that one version and is never moved to a later version at the same slot." ;
+    gmeow:claimPrecondition "A label without cid whose uri is the at:// URI of a record is about the record slot that URI names. A label whose uri is a DID is about the account the DID identifies and names no record slot. A label with cid is about that one version of its subject and is never moved to a later version at the same slot." ;
     gmeow:claimPrecondition "A label with neg true is a separate claim token that retracts an earlier label with the same src, uri and val. It asserts nothing about the subject and deletes neither label." .
 
 atr:claimStrongRefVersion a gmeow:PreservationClaim ;
@@ -802,6 +802,26 @@ atr:labelWithoutCidValOcc a lang:SerializedOccurrence ;
     lang:decodedMemberName "val" ;
     lang:exactToken '"spam"' ;
     lang:decodedScalarValue "spam" .
+
+# A label on the account: uri is its DID and there is no cid, so it names no record.
+atr:labelOnAccountCase a gmeow:ConformanceCase ;
+    gmeow:caseInput '{"ver":1,"src":"did:example:labeler-b","uri":"did:example:alice","val":"impersonation","cts":"2026-03-03T00:00:00Z"}' ;
+    gmeow:exercisesField atr:labelUri ;
+    gmeow:expectedDisposition gmeow:dispositionAccepted ;
+    gmeow:evidenceExtent gmeow:extentCheckedInstance .
+atr:labelOnAccountInput a gmeow:InformationObject .
+atr:labelOnAccountUriOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:labelOnAccountInput ;
+    lang:occurrenceOrdinal "2"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "uri" ;
+    lang:exactToken '"did:example:alice"' ;
+    lang:decodedScalarValue "did:example:alice" .
+atr:labelOnAccountValOcc a lang:SerializedOccurrence ;
+    lang:occurrenceIn atr:labelOnAccountInput ;
+    lang:occurrenceOrdinal "3"^^xsd:nonNegativeInteger ;
+    lang:decodedMemberName "val" ;
+    lang:exactToken '"impersonation"' ;
+    lang:decodedScalarValue "impersonation" .
 
 # A record type with no pinned revision: recovered structurally, projected nowhere. The
 # escaped character keeps its escape in the token; the repeated element stays twice.

@@ -754,9 +754,9 @@ msgid "The quote's strong reference, recovered from the structural layer alone, 
 msgstr "仅从结构层恢复的引用强引用，正是 examples/at-records.trig 为原帖编辑前所给出的 AT URI 和 CID，因此该引用指向那个版本，而不是该槽位现在的记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAtLabelVersionScope|https://blackcatinformatics.ca/gmeow/cqRationale"
-msgid "A label with a CID applies to that version of the post, and a label without one applies to the record slot its URI names; neither scope is moved to the other."
-msgstr "带 CID 的标签适用于帖子的该版本，不带 CID 的标签适用于其 URI 所指的记录槽位；两种范围都不会移到另一种。"
+msgid "A label with a CID applies to that version of the post, a label without one on a record URI applies to the record slot that URI names, and a label on a DID applies to the account; no scope is moved to another."
+msgstr "带 CID 的标签适用于帖子的该版本，不带 CID 且以记录 URI 为对象的标签适用于该 URI 所指的记录槽位，以 DID 为对象的标签适用于该账户；任何一种范围都不会移到另一种。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAtLabelFieldsLandOnClaim|https://blackcatinformatics.ca/gmeow/cqRationale"
-msgid "Every projected label field lands on the claim token, its expressed proposition, its validity or its signature, and none on a statement about the labelled record, so a signed label never entails what it asserts. The schema version has no projection."
-msgstr "每个被投射的标签字段都落在断言记号、其表达的命题、其有效期或其签名上，没有一个落在关于被标注记录的陈述上，因此已签名的标签从不蕴涵它所断言的内容。模式版本没有投射。"
+msgid "Every projected label field lands on the claim token, its expressed proposition, its validity or its signature, and none on a statement about the labelled subject, so a signed label never entails what it asserts. The schema version has no projection."
+msgstr "每个被投射的标签字段都落在断言记号、其表达的命题、其有效期或其签名上，没有一个落在关于被标注主体的陈述上，因此已签名的标签从不蕴涵它所断言的内容。模式版本没有投射。"
