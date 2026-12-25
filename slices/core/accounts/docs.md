@@ -103,7 +103,7 @@ carries it. `accountName` is a related match to `alsoKnownAs`, which DID Core ta
 ActivityStreams namespace. The two overlap for AT Protocol handles only. A DID document may
 list a current handle there as an `at://` URI; it may list none, when the account has no valid
 handle, or several, of which a client uses the first that is syntactically valid. A former
-handle is not listed, and an account name on another service need not be a DID alias.
+handle need not be listed, and an account name on another service need not be a DID alias.
 
 ## Dependencies
 
