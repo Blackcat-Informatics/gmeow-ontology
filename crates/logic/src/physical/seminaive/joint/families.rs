@@ -222,6 +222,20 @@ fn reads(predicates: impl IntoIterator<Item = String>, kind: NativeReadKind) -> 
         .map(|predicate| NativeRead::predicate(predicate, kind))
         .collect()
 }
+/// Positive reads of the type declarations of each OWL marker, in either spelling.
+fn declarations<const N: usize>(markers: [&str; N]) -> Vec<NativeRead> {
+    markers
+        .into_iter()
+        .map(|marker| NativeRead {
+            pattern: crate::reason::refute::native::NativeReadPattern::Declaration {
+                subject: None,
+                predicate: TYPE.to_owned(),
+                marker: owl(marker),
+            },
+            kind: NativeReadKind::Positive,
+        })
+        .collect()
+}
 /// Every positive subfamily is present independently of initial source presence.
 /// Dynamic value predicates are guarded by the actual native selector roles.
 pub(super) fn arms() -> Vec<Arm> {
@@ -235,6 +249,7 @@ pub(super) fn arms() -> Vec<Arm> {
         "qualifiedCardinality",
         "minQualifiedCardinality",
         "maxQualifiedCardinality",
+        "someValuesFrom",
         "equivalentClass",
         "intersectionOf",
     ]
@@ -246,6 +261,10 @@ pub(super) fn arms() -> Vec<Arm> {
         [FIRST.to_owned(), REST.to_owned()],
         NativeReadKind::Completed,
     ));
+    // An unqualified lower bound is withheld while its property has no declared kind.
+    // The declaration writers therefore rank no later than this family, whose last round
+    // observes their fixed point.
+    cardinality.extend(declarations(["ObjectProperty", "DatatypeProperty"]));
     let mut result = vec![arm(
         NativeRefutationFamily::Cardinality,
         0,
@@ -255,21 +274,11 @@ pub(super) fn arms() -> Vec<Arm> {
     )];
     let same = owl("sameAs");
     let different = owl("differentFrom");
-    let identity_markers = [
+    let identity_markers = declarations([
         "FunctionalProperty",
         "InverseFunctionalProperty",
         "AllDifferent",
-    ]
-    .into_iter()
-    .map(|marker| NativeRead {
-        pattern: crate::reason::refute::native::NativeReadPattern::Declaration {
-            subject: None,
-            predicate: TYPE.to_owned(),
-            marker: owl(marker),
-        },
-        kind: NativeReadKind::Positive,
-    })
-    .collect::<Vec<_>>();
+    ]);
     // Both supported endpoints receive local membership; self-distinctness needs
     // no invented reflexive equality assertion.
     for (index, (s, o)) in [(v("x"), v("other")), (v("other"), v("x"))]

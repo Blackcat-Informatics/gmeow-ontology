@@ -200,7 +200,7 @@ impl PreparedCardinality {
                 .expect("body-bound cardinality input")
         };
         let subject = get(0);
-        let TermValue::Iri(property) = get(1) else {
+        let Some(property) = crate::reason::dl::authored_property_iri(get(1)) else {
             return Err(seminaive_err("a cardinality property must be an IRI"));
         };
         // Structural reads are certified complete before this rule's stratum.

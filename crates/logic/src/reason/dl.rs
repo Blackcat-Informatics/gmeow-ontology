@@ -1044,9 +1044,6 @@ pub(crate) fn source_execution_requires_admission(
     )
 }
 
-/// Validate a selected atom's native operand roles without waiting for other
-/// writers. The same check governs source admission and positive rule candidates;
-/// an invalid source operand never becomes an inferred RDF contradiction.
 /// The meaning of a qualifier operand under `semantics`: one fixed spelling of a
 /// marker and its declared alternate. A semantic read of a qualifier field returns every
 /// declared spelling, and each row keeps its own marker spelling, so one qualifier
@@ -1065,6 +1062,19 @@ pub(crate) fn qualifier_meaning(
     }
 }
 
+/// The IRI by which a source names a property, or `None` when `term` names none.
+///
+/// Every check that a property is named by an IRI uses this function. Ingest lowers a
+/// blank node to a Skolem IRI before any check runs, so an IRI in the reserved Skolem
+/// namespace is a blank node and names no property.
+pub(crate) fn authored_property_iri(term: &TermValue) -> Option<&str> {
+    term.as_iri()
+        .filter(|_| !gmeow_logic_compile::ir::is_skolem_iri(term))
+}
+
+/// Validate a selected atom's native operand roles without waiting for other
+/// writers. The same check governs source admission and positive rule candidates;
+/// an invalid source operand never becomes an inferred RDF contradiction.
 pub(crate) fn source_operand_issue(
     family: DlConstructFamily,
     predicate: &str,
@@ -1086,14 +1096,16 @@ pub(crate) fn source_operand_issue(
         return Some("the selected class or datatype operand must be a native resource");
     }
     if matches!(family, F::Domain | F::Range | F::PropertyDisjointWith)
-        && subject.as_iri().is_none()
+        && authored_property_iri(subject).is_none()
     {
         return Some("a selected property operator requires a native property IRI");
     }
-    if family == F::PropertyDisjointWith && object.as_iri().is_none() {
+    if family == F::PropertyDisjointWith && authored_property_iri(object).is_none() {
         return Some("a selected property-disjoint operand must be a native property IRI");
     }
-    if family.is_characteristic() && predicate != CHARACTERISTIC_SORT && subject.as_iri().is_none()
+    if family.is_characteristic()
+        && predicate != CHARACTERISTIC_SORT
+        && authored_property_iri(subject).is_none()
     {
         return Some("a selected property characteristic requires a native property IRI");
     }
@@ -1492,7 +1504,11 @@ pub(crate) fn admit_source_constructs(
         );
         if restrictions {
             let properties = objects(ON_PROPERTY);
-            if properties.len() != 1 || !properties.iter().all(|term| term.as_iri().is_some()) {
+            if properties.len() != 1
+                || !properties
+                    .iter()
+                    .all(|term| authored_property_iri(term).is_some())
+            {
                 invalid_shape("a selected restriction requires exactly one property IRI");
             }
         }
@@ -1536,7 +1552,11 @@ pub(crate) fn admit_source_constructs(
             if subjects.len() != 1 || !subjects.iter().all(|term| resource(term)) {
                 invalid_shape("a negative assertion requires one source individual");
             }
-            if predicates.len() != 1 || !predicates.iter().all(|term| term.as_iri().is_some()) {
+            if predicates.len() != 1
+                || !predicates
+                    .iter()
+                    .all(|term| authored_property_iri(term).is_some())
+            {
                 invalid_shape("a negative assertion requires one assertion-property IRI");
             }
             if individuals.len() + literals.len() != 1
@@ -1556,7 +1576,11 @@ pub(crate) fn admit_source_constructs(
                 .any(|occurrence| occurrence.statement.predicate == CHARACTERISTIC_SORT)
         {
             let properties = objects(CHARACTERIZES);
-            if properties.len() != 1 || !properties.iter().all(|term| term.as_iri().is_some()) {
+            if properties.len() != 1
+                || !properties
+                    .iter()
+                    .all(|term| authored_property_iri(term).is_some())
+            {
                 invalid_shape("a characteristic record requires exactly one property IRI");
             }
             let (_, sort) = family
@@ -1687,7 +1711,8 @@ pub(crate) fn admit_source_constructs(
                     if property_list
                         && (list.members.is_empty()
                             || list.members.iter().any(|member| {
-                                input.rel.interner().resolve(*member).as_iri().is_none()
+                                authored_property_iri(input.rel.interner().resolve(*member))
+                                    .is_none()
                             }))
                     {
                         failures.push((super::refute::NativeObstructionKind::SourceShape, "a selected property list must be nonempty and contain only native property IRIs".to_owned()));

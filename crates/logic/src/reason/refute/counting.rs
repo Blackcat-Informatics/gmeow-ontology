@@ -14,6 +14,7 @@ use super::native::{
 use crate::facts::TermId;
 use crate::physical::SchemaValues;
 use crate::physical::{Bound, LogicalListCache};
+use crate::reason::dl::authored_property_iri;
 use crate::rule_ir::Fact;
 use purrdf::TermValue;
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
@@ -38,6 +39,19 @@ const OWL_HAS_SELF: &str = "http://www.w3.org/2002/07/owl#hasSelf";
 const OWL_INVERSE_FUNCTIONAL_PROPERTY: &str =
     "http://www.w3.org/2002/07/owl#InverseFunctionalProperty";
 const OWL_FUNCTIONAL_PROPERTY: &str = "http://www.w3.org/2002/07/owl#FunctionalProperty";
+
+const OWL_SOME_VALUES_FROM: &str = "http://www.w3.org/2002/07/owl#someValuesFrom";
+const PROPERTY_KINDS: [&str; 2] = [
+    "http://www.w3.org/2002/07/owl#ObjectProperty",
+    "http://www.w3.org/2002/07/owl#DatatypeProperty",
+];
+/// The built-in properties have a fixed kind and need no declaration.
+const BUILT_IN_PROPERTIES: [&str; 4] = [
+    "http://www.w3.org/2002/07/owl#topObjectProperty",
+    "http://www.w3.org/2002/07/owl#bottomObjectProperty",
+    "http://www.w3.org/2002/07/owl#topDataProperty",
+    "http://www.w3.org/2002/07/owl#bottomDataProperty",
+];
 
 const OWL_SAME_AS: &str = "http://www.w3.org/2002/07/owl#sameAs";
 const OWL_DIFFERENT_FROM: &str = "http://www.w3.org/2002/07/owl#differentFrom";
@@ -110,6 +124,58 @@ impl Model<'_> {
             .flat_map(|predicate| self.facts(predicate, Bound::Any))
             .map(|fact| self.id(&fact.subject))
             .collect()
+    }
+    /// Every populated restriction with an unqualified lower bound above zero on a
+    /// property that is declared neither an object nor a datatype property, with the
+    /// reason and its evidence.
+    ///
+    /// Such a bound requests a resource or a literal, and only the declaration says which,
+    /// so no producer supplies its filler. A qualified bound states the kind of its fillers
+    /// itself. A restriction without exactly one property IRI is refused at source admission.
+    fn undeclared_lower_bounds(
+        &self,
+        values: &mut SchemaValues,
+    ) -> BTreeMap<TermId, (String, Vec<Fact>)> {
+        let (values, _) = values.parts();
+        let mut lower = BTreeMap::<TermId, Vec<Fact>>::new();
+        for predicate in [OWL_SOME_VALUES_FROM, OWL_MIN_CARDINALITY, OWL_CARDINALITY] {
+            for fact in self.facts(predicate, Bound::Any) {
+                if predicate == OWL_SOME_VALUES_FROM
+                    || values
+                        .cardinality(&fact.object)
+                        .is_some_and(|count| count > 0)
+                {
+                    lower.entry(self.id(&fact.subject)).or_default().push(fact);
+                }
+            }
+        }
+        let mut undeclared = BTreeMap::new();
+        for (node, mut support) in lower {
+            let Some(member) = self.facts(RDF_TYPE, Bound::Object(node)).into_iter().next() else {
+                continue;
+            };
+            let properties = self.objects(node, OWL_ON_PROPERTY);
+            let (1, Some(property)) = (properties.len(), properties.first()) else {
+                continue;
+            };
+            let Some(iri) = authored_property_iri(self.term(*property)) else {
+                continue;
+            };
+            let declared = self
+                .facts(RDF_TYPE, Bound::Subject(*property))
+                .iter()
+                .any(|fact| PROPERTY_KINDS.iter().any(|kind| self.marker(fact, kind)));
+            if declared || BUILT_IN_PROPERTIES.contains(&iri) {
+                continue;
+            }
+            support.extend(self.facts(OWL_ON_PROPERTY, Bound::Subject(node)));
+            support.push(member);
+            let detail = format!(
+                "a populated unqualified lower bound on <{iri}> is undecided: the property is declared neither owl:ObjectProperty nor owl:DatatypeProperty"
+            );
+            undeclared.insert(node, (detail, support));
+        }
+        undeclared
     }
     fn source_fields(&self, node: TermId) -> Vec<Fact> {
         [
@@ -282,7 +348,7 @@ fn bounds(
                 if properties.len() != 1
                     || !properties
                         .iter()
-                        .all(|id| model.term(*id).as_iri().is_some())
+                        .all(|id| authored_property_iri(model.term(*id)).is_some())
                 {
                     output.obstruct(
                         NativeObstructionKind::SourceShape,
@@ -321,21 +387,26 @@ fn cardinality(
     ledger: &mut NativeFamilyLedger,
 ) -> gmeow_errors::Result<()> {
     let restrictions = model.restrictions();
+    let mut undeclared = model.undeclared_lower_bounds(values);
     let mut world = NativeFamilyOutcome::new(
         NativeRefutationFamily::Cardinality,
         NativeObligationScope::World,
     );
-    if restrictions.is_empty() {
+    if restrictions.is_empty() && undeclared.is_empty() {
         world.completion = NativeFamilyCompletion::NotEngaged;
     }
 
     world.finish(model.input, world_completion_reads(), ledger);
     ledger.outcomes.push(world);
-    if restrictions.is_empty() {
-        return Ok(());
-    }
-    // Every bound owner is inventoried independently of current inhabitants.
-    for node in &restrictions {
+    // Every bound owner is inventoried independently of current inhabitants. An
+    // existential restriction carries no bound row, so it has an outcome here only when
+    // its lower bound is undecided.
+    let owners: BTreeSet<_> = restrictions
+        .iter()
+        .chain(undeclared.keys())
+        .copied()
+        .collect();
+    for node in &owners {
         let mut output = NativeFamilyOutcome::new(
             NativeRefutationFamily::Cardinality,
             NativeObligationScope::Definition {
@@ -349,8 +420,18 @@ fn cardinality(
             &mut output,
             ledger,
         )?;
+        if let Some((detail, facts)) = undeclared.remove(node) {
+            output.obstruct(
+                NativeObstructionKind::UnmodeledFeature,
+                detail,
+                model.input.support(&facts, ledger)?,
+            );
+        }
         output.finish(model.input, world_completion_reads(), ledger);
         ledger.outcomes.push(output);
+    }
+    if restrictions.is_empty() {
+        return Ok(());
     }
     // A clash between a lower and an upper bound depends only on the asserted class:
     // evaluate each class once, and bind each typed individual only to the clashes
@@ -634,7 +715,7 @@ fn has_self(
             );
         } else {
             let properties = model.facts(OWL_ON_PROPERTY, Bound::Subject(owner));
-            if properties.len() != 1 || properties[0].object.as_iri().is_none() {
+            if properties.len() != 1 || authored_property_iri(&properties[0].object).is_none() {
                 let mut support = properties;
                 support.push(field.clone());
                 output.obstruct(

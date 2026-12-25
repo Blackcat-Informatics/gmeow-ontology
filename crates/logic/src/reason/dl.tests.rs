@@ -111,49 +111,25 @@ const OWL_ONE_OF: &str = "http://www.w3.org/2002/07/owl#oneOf";
 const OWL_INTERSECTION_OF: &str = "http://www.w3.org/2002/07/owl#intersectionOf";
 const OWL_UNION_OF: &str = "http://www.w3.org/2002/07/owl#unionOf";
 
+/// Every published row of the maximum-cardinality law, with its direct premises. The law
+/// runs in the shared fixed point, so its clashes are inferred rows, not conclusions of
+/// the cardinality family, which owns only lower/upper bound conflicts of a class.
 fn native_cardinality_clashes(source: &RdfDataset) -> Vec<InconsistencyWitness> {
     let result = crate::reason::reason_all(
         crate::reason::prepare_reasoning_input(source).unwrap(),
         &crate::reason::SelectedDomains::new([]).unwrap(),
     )
     .expect("one native execution");
-    let execution = result.native_execution().expect("retained native evidence");
-    let mut clashes = Vec::new();
-    for ledger in &execution.families {
-        for outcome in &ledger.outcomes {
-            if outcome.family != NativeRefutationFamily::Cardinality {
-                continue;
-            }
-            for clash in &outcome.conclusions {
-                assert!(
-                    clash.committed.is_some(),
-                    "the unbounded product run must publish its supported local clash"
-                );
-                let premises = ledger
-                    .source_leaves(&clash.support)
-                    .expect("original native support")
-                    .into_iter()
-                    .map(|source| {
-                        (
-                            source
-                                .subject
-                                .as_iri()
-                                .expect("named test subject")
-                                .to_owned(),
-                            source.predicate,
-                            crate::provenance::term_display(&source.object),
-                        )
-                    })
-                    .collect();
-                clashes.push(InconsistencyWitness {
-                    individual: clash.subject.as_iri().expect("named test clash").to_owned(),
-                    world: ledger.world.clone(),
-                    premises,
-                });
-            }
-        }
-    }
-    clashes
+    result
+        .inferred()
+        .iter()
+        .filter(|row| row.rule_name.as_deref() == Some("dl:max-cardinality-clash"))
+        .map(|row| InconsistencyWitness {
+            individual: row.subject.clone(),
+            world: row.world.clone(),
+            premises: row.premises.clone(),
+        })
+        .collect()
 }
 
 const W: &str = "http://gmeow.example/w";
@@ -508,6 +484,7 @@ const DIFFERENT_FROM: &str = OWL_DIFFERENT_FROM;
 const HAS_SELF: &str = OWL_HAS_SELF;
 const INVERSE_FUNCTIONAL: &str = OWL_INVERSE_FUNCTIONAL_PROPERTY;
 const DATATYPE_PROPERTY: &str = "http://www.w3.org/2002/07/owl#DatatypeProperty";
+const OBJECT_PROPERTY: &str = "http://www.w3.org/2002/07/owl#ObjectProperty";
 
 fn assert_withheld(verdict: &DlVerdict, token: &str) {
     assert!(
@@ -691,72 +668,49 @@ fn canonical_logic_restriction_on_a_blank_anchor_drives_the_closure() {
     );
 }
 
-/// The H2 class-definition cardinality withhold fires on the shape it is FOR.
+/// Class-definition cardinality bounds on an unpopulated class are decided consistent.
 ///
-/// An effective per-class/per-property bound of exactly one is the functional
-/// statement the engine already declines to withhold for in its one-node `owl:cardinality 1`
-/// spelling, so the two-node `min 1` + `max 1` spelling is decided too. A one-sided
-/// bound and an effective minimum ≥ 2 stay honest gaps.
+/// A bound obliges only the members of its class. With no member the bound requests no
+/// filler, so the two-node `min 1` + `max 1` spelling, a one-sided minimum and an
+/// effective minimum of two are all satisfiable and none of them is withheld, even beside
+/// an ordinary domain statement.
 #[test]
 fn class_definition_cardinality_withhold_is_scoped_to_the_non_functional_bound() {
     let r2 = "http://gmeow.example/r2";
-    // The pure-fragment sub-decider must NOT be the thing deciding these, or the
-    // narrowing under test is never reached: an ordinary domain predicate takes the
-    // case out of its allowlist, exactly as a real bundle does.
-    let noise = quad(C, "http://gmeow.example/unrelated", D);
-
-    let exact_one = dataset(vec![
-        quad(C, SUBCLASS, R),
-        quad(R, ON_PROPERTY, P),
-        literal_quad(R, MIN_CARDINALITY, "1", XSD_NON_NEGATIVE_INTEGER),
-        quad(C, SUBCLASS, r2),
-        quad(r2, ON_PROPERTY, P),
-        literal_quad(r2, MAX_CARDINALITY, "1", XSD_NON_NEGATIVE_INTEGER),
-        noise.clone(),
-    ]);
-    let verdict = dl_consistency(
-        crate::reason::prepare_reasoning_input(exact_one.as_ref()).unwrap(),
-        &crate::reason::SelectedDomains::new([]).unwrap(),
-    )
-    .expect("dl consistency should succeed");
-    assert!(
-        verdict.gaps.is_empty(),
-        "an effective `= 1` bound is the functional case the engine decides: {:?}",
-        verdict.gaps
-    );
-
-    let one_sided = dataset(vec![
-        quad(C, SUBCLASS, R),
-        quad(R, ON_PROPERTY, P),
-        literal_quad(R, MIN_CARDINALITY, "1", XSD_NON_NEGATIVE_INTEGER),
-        noise.clone(),
-    ]);
-    assert_withheld(
-        &dl_consistency(
-            crate::reason::prepare_reasoning_input(one_sided.as_ref()).unwrap(),
+    for (minimum, maximum) in [("1", Some("1")), ("1", None), ("2", Some("3"))] {
+        let mut quads = vec![
+            quad(C, SUBCLASS, R),
+            quad(R, ON_PROPERTY, P),
+            literal_quad(R, MIN_CARDINALITY, minimum, XSD_NON_NEGATIVE_INTEGER),
+            quad(C, "http://gmeow.example/unrelated", D),
+        ];
+        if let Some(maximum) = maximum {
+            quads.extend([
+                quad(C, SUBCLASS, r2),
+                quad(r2, ON_PROPERTY, P),
+                literal_quad(r2, MAX_CARDINALITY, maximum, XSD_NON_NEGATIVE_INTEGER),
+            ]);
+        }
+        let verdict = dl_consistency(
+            crate::reason::prepare_reasoning_input(dataset(quads).as_ref()).unwrap(),
             &crate::reason::SelectedDomains::new([]).unwrap(),
         )
-        .expect("dl consistency should succeed"),
-        "minCardinality",
-    );
-
-    let counting = dataset(vec![
-        quad(C, SUBCLASS, R),
-        quad(R, ON_PROPERTY, P),
-        literal_quad(R, MIN_CARDINALITY, "2", XSD_NON_NEGATIVE_INTEGER),
-        quad(C, SUBCLASS, r2),
-        quad(r2, ON_PROPERTY, P),
-        literal_quad(r2, MAX_CARDINALITY, "3", XSD_NON_NEGATIVE_INTEGER),
-        noise,
-    ]);
-    assert_withheld(
-        &dl_consistency(
-            crate::reason::prepare_reasoning_input(counting.as_ref()).unwrap(),
-            &crate::reason::SelectedDomains::new([]).unwrap(),
-        )
-        .expect("dl consistency should succeed"),
-        "minCardinality",
-    );
+        .expect("dl consistency should succeed");
+        assert!(verdict.consistent, "min {minimum}, max {maximum:?}");
+        assert!(
+            verdict.gaps.is_empty(),
+            "min {minimum}, max {maximum:?}: {:?}",
+            verdict.gaps
+        );
+        assert!(
+            verdict
+                .coverage
+                .decided
+                .contains(&"minCardinality".to_owned()),
+            "min {minimum}, max {maximum:?}: {:?}",
+            verdict.coverage
+        );
+    }
 }
 
 /// A simple-literal cardinality bound reads the same before and after the RDF 1.1
@@ -796,6 +750,7 @@ fn collapsed_cardinality_on_a_populated_class_is_decided_inconsistent() {
     // instance: decided INCONSISTENT with no honest gap.
     let r2 = "http://gmeow.example/r2";
     let store = dataset(vec![
+        quad(P, TYPE, OBJECT_PROPERTY),
         quad(C, SUBCLASS, R),
         quad(R, ON_PROPERTY, P),
         literal_quad(R, MIN_CARDINALITY, "2", XSD_NON_NEGATIVE_INTEGER),
@@ -1474,6 +1429,7 @@ fn exists_p_c_and_all_p_d_with_disjoint_c_d_is_inconsistent() {
         quad(S, ON_PROPERTY, P),
         quad(S, ALL_VALUES_FROM, D),
         quad(C, DISJOINT, D),
+        quad(P, TYPE, OBJECT_PROPERTY),
         quad(X, TYPE, R),
         quad(X, TYPE, S),
     ]);
@@ -1511,6 +1467,7 @@ fn some_values_from_satisfiable_filler_is_consistent_and_terminates() {
     // would hang rather than fail — its mere completion is the witness.
     let store = dataset(vec![
         quad(R, ON_PROPERTY, P),
+        quad(P, TYPE, OBJECT_PROPERTY),
         quad(R, SOME_VALUES_FROM, C),
         quad(X, TYPE, R),
     ]);
@@ -1532,42 +1489,159 @@ fn some_values_from_satisfiable_filler_is_consistent_and_terminates() {
     assert!(verdict.gaps.is_empty(), "no gap: {:?}", verdict.gaps);
 }
 
+/// A recursive existential never runs without a bound and never gains a false model.
+///
+/// With `C ⊑ ∃p.C` each invented filler is itself a `C`, so the chase has no termination
+/// certificate. Without a step allowance the run is refused before it starts. With one it
+/// stops at the allowance, reports the cut, and publishes real witness links only: no
+/// filler is linked to itself, since a blocked model edge is not an entailment.
 #[test]
 fn cyclic_some_values_from_terminates() {
-    // C ⊑ ∃p.C (R = ∃p.C, C ⊑ R). x : C forces a witness w typed C, which is
-    // therefore R, which needs a p-filler of type C — the SAME class-set in
-    // the SAME world, so the witness pool is reused (no fresh chain). The
-    // restricted-chase blocking by class-set guarantees this terminates; the
-    // test completing at all is the termination proof.
     let store = dataset(vec![
         quad(R, ON_PROPERTY, P),
+        quad(P, TYPE, OBJECT_PROPERTY),
         quad(R, SOME_VALUES_FROM, C),
         quad(C, SUBCLASS, R),
         quad(X, TYPE, C),
     ]);
-    let (closure, verdict) = crate::reason::reason_closure(
+    let domains = crate::reason::SelectedDomains::new([]).unwrap();
+    let refusal = crate::reason::reason_all(
         crate::reason::prepare_reasoning_input(store.as_ref()).unwrap(),
-        &crate::reason::SelectedDomains::new([]).unwrap(),
+        &domains,
     )
-    .expect("cyclic DL existential reasoning should terminate");
-
-    assert!(verdict.consistent, "cyclic but satisfiable ∃ is consistent");
-    assert!(verdict.gaps.is_empty(), "no gap: {:?}", verdict.gaps);
-    let filler = closure
-        .iter()
-        .find(|axiom| axiom.subject == X && axiom.predicate == P)
-        .map(|axiom| axiom.object.as_iri().expect("resource axiom").to_owned())
-        .expect("the root receives one existential filler");
-    assert!(closure.iter().any(|axiom| {
-        axiom.subject == filler
-            && axiom.predicate == P
-            && axiom.object.as_iri().expect("resource axiom") == filler
-    }));
-    assert_eq!(
-        closure.iter().filter(|axiom| axiom.predicate == P).count(),
-        2,
-        "ancestor blocking must close the recursive model instead of growing a witness chain"
+    .expect_err("an uncertified existential cycle needs an explicit allowance");
+    assert!(
+        refusal
+            .downcast_ref::<crate::error::NativeRefusal>()
+            .is_some_and(|refusal| refusal.reason.contains("NonTerminatingExistential")),
+        "{refusal}"
     );
+
+    let cut = crate::reason::reason_all_budgeted(
+        crate::reason::prepare_reasoning_input(store.as_ref()).unwrap(),
+        &domains,
+        &crate::query_ir::Budget {
+            max_answers: None,
+            max_steps: Some(40),
+        },
+    )
+    .expect("an allowance admits the uncertified cycle");
+    assert_eq!(
+        cut.evaluation,
+        crate::result::EvaluationStatus::BudgetExhausted
+    );
+    let links: Vec<_> = cut
+        .inferred()
+        .iter()
+        .filter(|axiom| axiom.predicate == P)
+        .collect();
+    assert_eq!(
+        links.iter().filter(|link| link.subject == X).count(),
+        1,
+        "the root receives one existential filler"
+    );
+    assert!(
+        links
+            .iter()
+            .all(|link| link.object.as_iri() != Some(link.subject.as_str())),
+        "a blocked model edge is not an entailment: {links:?}"
+    );
+}
+
+/// A populated unqualified lower bound on a property with no declared kind is withheld.
+///
+/// The engine cannot tell whether such a bound requests a resource or a literal, so it
+/// invents no filler; the verdict must say so instead of reporting a decided `consistent`.
+/// The same bound is not withheld once the property is declared, when its class has no
+/// member, when its count is zero, or when the property is a built-in one.
+#[test]
+fn a_populated_lower_bound_on_an_undeclared_property_is_withheld() {
+    let bounds = [
+        ("someValuesFrom", quad(R, SOME_VALUES_FROM, C)),
+        (
+            "minCardinality",
+            literal_quad(R, MIN_CARDINALITY, "1", XSD_NON_NEGATIVE_INTEGER),
+        ),
+        (
+            "cardinality",
+            literal_quad(R, CARDINALITY, "1", XSD_NON_NEGATIVE_INTEGER),
+        ),
+    ];
+    let reason = |quads: Vec<RdfQuad>| {
+        crate::reason::reason_all(
+            crate::reason::prepare_reasoning_input(dataset(quads).as_ref()).unwrap(),
+            &crate::reason::SelectedDomains::new([]).unwrap(),
+        )
+        .expect("one native execution")
+    };
+    let undeclared = |result: &crate::result::ReasoningResult| {
+        result
+            .native_execution()
+            .expect("retained native evidence")
+            .families
+            .iter()
+            .flat_map(|ledger| &ledger.outcomes)
+            .flat_map(|outcome| &outcome.obstructions)
+            .filter(|obstruction| {
+                obstruction.kind == crate::reason::refute::NativeObstructionKind::UnmodeledFeature
+            })
+            .map(|obstruction| obstruction.detail.clone())
+            .collect::<Vec<_>>()
+    };
+    for (family, bound) in &bounds {
+        let source = vec![
+            quad(R, ON_PROPERTY, P),
+            bound.clone(),
+            quad(X, TYPE, R),
+            quad(Y, TYPE, R),
+        ];
+        let details = undeclared(&reason(source.clone()));
+        assert_eq!(
+            details.len(),
+            1,
+            "{family}: one obstruction per restriction"
+        );
+        assert!(
+            details[0].contains(P)
+                && details[0].contains("owl:ObjectProperty")
+                && details[0].contains("owl:DatatypeProperty"),
+            "{family}: {details:?}"
+        );
+        let verdict = dl_consistency(
+            crate::reason::prepare_reasoning_input(dataset(source.clone()).as_ref()).unwrap(),
+            &crate::reason::SelectedDomains::new([]).unwrap(),
+        )
+        .expect("dl consistency should succeed");
+        assert_withheld(&verdict, family);
+
+        let mut declared = source;
+        declared.push(quad(P, TYPE, OBJECT_PROPERTY));
+        assert!(undeclared(&reason(declared)).is_empty(), "{family}");
+        let unpopulated = vec![quad(R, ON_PROPERTY, P), bound.clone()];
+        assert!(undeclared(&reason(unpopulated)).is_empty(), "{family}");
+        for built_in in [
+            OWL_TOP_OBJECT_PROPERTY,
+            OWL_BOTTOM_OBJECT_PROPERTY,
+            OWL_TOP_DATA_PROPERTY,
+            OWL_BOTTOM_DATA_PROPERTY,
+        ] {
+            let source = vec![
+                quad(R, ON_PROPERTY, built_in),
+                bound.clone(),
+                quad(X, TYPE, R),
+            ];
+            assert!(
+                undeclared(&reason(source)).is_empty(),
+                "{family}: {built_in}"
+            );
+        }
+    }
+    let zero = vec![
+        quad(R, ON_PROPERTY, P),
+        literal_quad(R, MIN_CARDINALITY, "0", XSD_NON_NEGATIVE_INTEGER),
+        quad(X, TYPE, R),
+    ];
+    assert!(undeclared(&reason(zero)).is_empty());
 }
 
 #[test]
@@ -1619,6 +1693,7 @@ fn qualified_min_two_uses_two_distinct_native_chase_witnesses() {
 fn existential_witnesses_are_frontier_bound_per_subject_and_deterministic() {
     let store = dataset(vec![
         quad(R, ON_PROPERTY, P),
+        quad(P, TYPE, OBJECT_PROPERTY),
         quad(R, SOME_VALUES_FROM, C),
         quad(X, TYPE, R),
         quad(Y, TYPE, R),
@@ -1665,10 +1740,18 @@ fn existential_witnesses_are_frontier_bound_per_subject_and_deterministic() {
             .iter()
             .find(|axiom| axiom.subject == subject && axiom.predicate == P)
             .expect("each subject must have a derived existential link");
+        let expected: BTreeSet<_> = [
+            (subject, TYPE, R),
+            (R, ON_PROPERTY, P),
+            (R, SOME_VALUES_FROM, C),
+            (P, TYPE, OBJECT_PROPERTY),
+        ]
+        .map(|(s, p, o)| (s.to_owned(), p.to_owned(), format!("<{o}>")))
+        .into();
         assert_eq!(
-            link.premises,
-            vec![(subject.to_owned(), TYPE.to_owned(), format!("<{R}>"))],
-            "the production explanation must cite the matched restriction membership"
+            link.premises.iter().cloned().collect::<BTreeSet<_>>(),
+            expected,
+            "the explanation cites the membership, the restriction and the declared kind"
         );
     }
 
@@ -1681,12 +1764,22 @@ fn existential_witnesses_are_frontier_bound_per_subject_and_deterministic() {
     let certified = result
         .native_execution()
         .expect("one retained native execution");
-    assert_eq!(
-        certified.chase_certificates.len(),
-        1,
-        "the repeated DL fixpoint must deduplicate the same world/program certificate"
+    // The default world carries its own certificate beside the source world.
+    let mut certified_worlds = BTreeSet::new();
+    assert!(
+        certified
+            .chase_certificates
+            .iter()
+            .all(|certificate| certified_worlds.insert(certificate.world.as_str())),
+        "the repeated DL fixpoint must certify each world once: {:?}",
+        certified.chase_certificates
     );
-    let finding = certified.chase_certificates[0].to_finding();
+    let finding = certified
+        .chase_certificates
+        .iter()
+        .find(|certificate| certificate.world == W)
+        .expect("the source world carries a certificate")
+        .to_finding();
     assert_eq!(finding.code, "chase.certificate.weakly-acyclic");
     assert!(
         finding
@@ -1721,7 +1814,7 @@ fn existential_witnesses_are_frontier_bound_per_subject_and_deterministic() {
             !derivation.rule_iri.is_empty(),
             "the firing rule must be pinned on the derivation"
         );
-        let frontier_iris: Vec<&str> = derivation
+        let frontier: BTreeSet<&str> = derivation
             .frontier
             .iter()
             .map(|term| match term {
@@ -1729,14 +1822,18 @@ fn existential_witnesses_are_frontier_bound_per_subject_and_deterministic() {
                 other => panic!("frontier binding must be an IRI: {other:?}"),
             })
             .collect();
+        assert_eq!(derivation.frontier.len(), 4, "each binding occurs once");
+        let subject = if x_fillers.contains(&derivation.witness) {
+            X
+        } else {
+            Y
+        };
+        // One law serves every restriction, so the frontier binds the restriction, its
+        // property and its class beside the subject that demands the filler.
         assert_eq!(
-            frontier_iris.len(),
-            1,
-            "the DL restriction has exactly one frontier subject"
-        );
-        assert!(
-            frontier_iris[0] == X || frontier_iris[0] == Y,
-            "the frontier binding must be a bound demonstrand subject: {frontier_iris:?}"
+            frontier,
+            BTreeSet::from([subject, R, P, C]),
+            "the frontier is the complete binding of the demanding subject"
         );
     }
 }
@@ -2698,6 +2795,160 @@ fn malformed_canonical_keys_withhold_coverage_even_without_candidate_instances()
     }
 }
 
+/// A blank node never names a property, in every position where a construct names one.
+///
+/// Ingest lowers a blank node to a Skolem IRI, so an admission check that asks only for an
+/// IRI accepts it and the construct is reported decided. Each case is withheld with a blank
+/// property and decided with an authored one.
+#[test]
+fn a_blank_node_in_a_property_position_withholds_its_construct() {
+    const RDFS_DOMAIN: &str = "http://www.w3.org/2000/01/rdf-schema#domain";
+    const PROPERTY_DISJOINT: &str = "http://www.w3.org/2002/07/owl#propertyDisjointWith";
+    const CHAIN: &str = "http://www.w3.org/2002/07/owl#propertyChainAxiom";
+    let q = "http://gmeow.example/q";
+    let (cell, tail) = ("urn:list:cell", "urn:list:tail");
+    let list = |property: &RdfTerm| {
+        vec![
+            RdfQuad::new(RdfTerm::iri(cell), FIRST, property.clone()).in_graph(RdfTerm::iri(W)),
+            quad(cell, REST, tail),
+            quad(tail, FIRST, q),
+            quad(tail, REST, NIL),
+        ]
+    };
+    let object = |s: &str, p: &str, property: &RdfTerm| {
+        RdfQuad::new(RdfTerm::iri(s), p, property.clone()).in_graph(RdfTerm::iri(W))
+    };
+    let subject = |property: &RdfTerm, p: &str, o: &str| {
+        RdfQuad::new(property.clone(), p, RdfTerm::iri(o)).in_graph(RdfTerm::iri(W))
+    };
+    let cases = |property: &RdfTerm| -> Vec<(&'static str, &'static str, Vec<RdfQuad>)> {
+        vec![
+            (
+                "onProperty of a bound",
+                "maxCardinality",
+                vec![
+                    object(R, ON_PROPERTY, property),
+                    literal_quad(R, MAX_CARDINALITY, "1", XSD_NON_NEGATIVE_INTEGER),
+                ],
+            ),
+            (
+                "onProperty of a self restriction",
+                "hasSelf",
+                vec![
+                    object(R, ON_PROPERTY, property),
+                    literal_quad(R, HAS_SELF, "true", XSD_BOOLEAN),
+                ],
+            ),
+            (
+                "keyProperty",
+                "hasKey",
+                vec![
+                    quad("urn:key", TYPE, LOGIC_KEY_ASSERTION),
+                    quad("urn:key", LOGIC_KEY_CLASS, A),
+                    object("urn:key", LOGIC_KEY_PROPERTY, property),
+                ],
+            ),
+            (
+                "assertionProperty",
+                "negativePropertyAssertion",
+                vec![
+                    quad("urn:npa", TYPE, OWL_NEGATIVE_PROPERTY_ASSERTION),
+                    quad("urn:npa", OWL_SOURCE_INDIVIDUAL, X),
+                    object("urn:npa", OWL_ASSERTION_PROPERTY, property),
+                    quad(
+                        "urn:npa",
+                        "http://www.w3.org/2002/07/owl#targetIndividual",
+                        Y,
+                    ),
+                ],
+            ),
+            (
+                "characterizes",
+                "functionalProperty",
+                vec![
+                    object("urn:characteristic", LOGIC_CHARACTERIZES, property),
+                    quad(
+                        "urn:characteristic",
+                        LOGIC_CHARACTERISTIC_SORT,
+                        LOGIC_FUNCTIONAL_PROPERTY,
+                    ),
+                ],
+            ),
+            (
+                "characteristic marker subject",
+                "functionalProperty",
+                vec![subject(property, TYPE, OWL_FUNCTIONAL_PROPERTY)],
+            ),
+            (
+                "property chain member",
+                "propertyChainAxiom",
+                [vec![quad(P, CHAIN, cell)], list(property)].concat(),
+            ),
+            (
+                "key list member",
+                "hasKey",
+                [vec![quad(A, OWL_HAS_KEY, cell)], list(property)].concat(),
+            ),
+            (
+                "disjoint property list member",
+                "allDisjointProperties",
+                [
+                    vec![
+                        quad("urn:disjoint", TYPE, OWL_ALL_DISJOINT_PROPERTIES),
+                        quad("urn:disjoint", OWL_MEMBERS, cell),
+                    ],
+                    list(property),
+                ]
+                .concat(),
+            ),
+            (
+                "domain subject",
+                "domain",
+                vec![subject(property, RDFS_DOMAIN, A)],
+            ),
+            (
+                "range subject",
+                "range",
+                vec![subject(property, RDFS_RANGE, A)],
+            ),
+            (
+                "disjoint property subject",
+                "propertyDisjointWith",
+                vec![subject(property, PROPERTY_DISJOINT, q)],
+            ),
+            (
+                "disjoint property object",
+                "propertyDisjointWith",
+                vec![object(q, PROPERTY_DISJOINT, property)],
+            ),
+        ]
+    };
+    let mut wrong = Vec::new();
+    for (property, authored) in [
+        (RdfTerm::iri(P), true),
+        (RdfTerm::blank_node("property"), false),
+    ] {
+        for (position, family, quads) in cases(&property) {
+            let verdict = dl_consistency(
+                crate::reason::prepare_reasoning_input(dataset(quads).as_ref()).unwrap(),
+                &crate::reason::SelectedDomains::new([]).unwrap(),
+            )
+            .expect("a malformed property is a retained gap, not a failed run");
+            let family = family.to_owned();
+            assert!(verdict.coverage.present.contains(&family), "{position}");
+            if verdict.coverage.decided.contains(&family) != authored
+                || verdict.gaps.is_empty() != authored
+            {
+                wrong.push((position, authored));
+            }
+        }
+    }
+    assert!(
+        wrong.is_empty(),
+        "positions decided for a blank node or withheld for an authored IRI: {wrong:?}"
+    );
+}
+
 // ── owl:Thing forced empty / constrained ──────────────────────────────────
 
 /// owl:Thing ≡ owl:Nothing (or ⊑) makes the always-populated top class empty
@@ -2777,24 +3028,26 @@ fn one_of_on_ordinary_class_stays_decided() {
         RdfQuad::new(RdfTerm::iri(A), OWL_ONE_OF, RdfTerm::blank_node(list))
             .in_graph(RdfTerm::iri(W)),
     ];
-    // Compiled program graphs carry vocabulary IRIs as DATA: graph/logic uses a flat
-    // repeated-member enumeration and graph/relational-core reifies target terms. They
-    // remain available to their owning engines but must not be reinterpreted as OWL
-    // syntax by the DL coverage scanner. Extending this existing tiny fixture prevents
-    // a corpus-scale regression test.
+    // The compiled logic graph states an enumeration as `logic:oneOf` with one RDF list,
+    // which the engine decides like the projected spelling. graph/relational-core reifies
+    // target terms as data, which the coverage scanner must not read as OWL syntax.
     quads.extend([
         RdfQuad::new(
-            RdfTerm::iri("http://gmeow.example/flat-enumeration"),
+            RdfTerm::iri("http://gmeow.example/canonical-enumeration"),
             RDF_TYPE,
             RdfTerm::iri("https://blackcatinformatics.ca/logic/Enumeration"),
         )
         .in_graph(RdfTerm::iri(crate::reasoning_graphs::GRAPH_LOGIC)),
         RdfQuad::new(
-            RdfTerm::iri("http://gmeow.example/flat-enumeration"),
+            RdfTerm::iri("http://gmeow.example/canonical-enumeration"),
             "https://blackcatinformatics.ca/logic/oneOf",
-            RdfTerm::iri(X),
+            RdfTerm::blank_node("canonical"),
         )
         .in_graph(RdfTerm::iri(crate::reasoning_graphs::GRAPH_LOGIC)),
+        RdfQuad::new(RdfTerm::blank_node("canonical"), FIRST, RdfTerm::iri(X))
+            .in_graph(RdfTerm::iri(crate::reasoning_graphs::GRAPH_LOGIC)),
+        RdfQuad::new(RdfTerm::blank_node("canonical"), REST, RdfTerm::iri(NIL))
+            .in_graph(RdfTerm::iri(crate::reasoning_graphs::GRAPH_LOGIC)),
         RdfQuad::new(
             RdfTerm::iri("http://gmeow.example/reified-fact"),
             "https://blackcatinformatics.ca/logic/rcObject",
