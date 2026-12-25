@@ -51,6 +51,8 @@ const OWL: &str = "http://www.w3.org/2002/07/owl#";
 const SUBCLASS: &str = "http://www.w3.org/2000/01/rdf-schema#subClassOf";
 const FIRST: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#first";
 const REST: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest";
+/// The unqualified lower bounds whose decision depends on existing values.
+const LOWER_BOUNDS: [&str; 3] = ["someValuesFrom", "minCardinality", "cardinality"];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub(super) enum Producer {
@@ -271,8 +273,24 @@ pub(super) fn arms() -> Vec<Arm> {
         0,
         vec![edge(v("x"), TYPE, v("class"))],
         vec![],
-        cardinality,
+        cardinality.clone(),
     )];
+    // Existing fillers decide whether a lower bound is met, so a filler derived later
+    // reopens the decision. The bounded restriction binds the property that is read.
+    for (index, bound) in LOWER_BOUNDS.into_iter().enumerate() {
+        result.push(arm(
+            NativeRefutationFamily::Cardinality,
+            index + 1,
+            vec![
+                edge(v("restriction"), &owl(bound), v("bound")),
+                edge(v("restriction"), &owl("onProperty"), v("property")),
+                edge(v("x"), TYPE, v("restriction")),
+                [v("x"), v("property"), v("filler")],
+            ],
+            vec![],
+            cardinality.clone(),
+        ));
+    }
     let same = owl("sameAs");
     let different = owl("differentFrom");
     let identity_markers = declarations([

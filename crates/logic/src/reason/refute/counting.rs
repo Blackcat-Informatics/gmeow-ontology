@@ -154,7 +154,7 @@ impl Model<'_> {
                     }
                 };
                 let node = self.id(&bound.subject);
-                let Some((property, name)) = self.undeclared_property(node) else {
+                let Some((property, undeclared_kind)) = self.undeclared_property(node) else {
                     continue;
                 };
                 let filler = existential.then_some(&bound.object);
@@ -181,9 +181,7 @@ impl Model<'_> {
                 };
                 let (_, support) = undeclared.entry(node).or_insert_with(|| {
                     (
-                        format!(
-                            "an unmet unqualified lower bound on {name} is undecided: it is declared neither owl:ObjectProperty nor owl:DatatypeProperty"
-                        ),
+                        format!("an unmet unqualified lower bound on {undeclared_kind}"),
                         self.facts(OWL_ON_PROPERTY, Bound::Subject(node)),
                     )
                 });
@@ -192,8 +190,9 @@ impl Model<'_> {
         }
         undeclared
     }
-    /// The predicate and the authored name of the one property operand `node` restricts,
-    /// when that property has no declared kind and is not built in.
+    /// The predicate of the one property operand `node` restricts, when that operand has no
+    /// declared kind and is not built in, with the text that names the operand and says which
+    /// declaration is missing. A declaration of a property does not cover its inverse.
     fn undeclared_property(&self, node: TermId) -> Option<(String, String)> {
         let properties = self.objects(node, OWL_ON_PROPERTY);
         let (1, Some(property)) = (properties.len(), properties.first()) else {
@@ -208,15 +207,19 @@ impl Model<'_> {
         if declared || BUILT_IN_PROPERTIES.contains(&predicate) {
             return None;
         }
-        let name = match authored_property_iri(term) {
-            Some(iri) => format!("<{iri}>"),
+        let undeclared_kind = match authored_property_iri(term) {
+            Some(iri) => format!(
+                "<{iri}> is undecided: it is declared neither owl:ObjectProperty nor owl:DatatypeProperty"
+            ),
             None => {
                 let inverses = source_inverses(self.input.rel, term);
                 let inverse = inverses.first().and_then(|inverse| inverse.as_iri())?;
-                format!("the inverse of <{inverse}>")
+                format!(
+                    "the inverse of <{inverse}> is undecided: the inverse expression itself carries no owl:ObjectProperty or owl:DatatypeProperty declaration, and a declaration of <{inverse}> does not cover it"
+                )
             }
         };
-        Some((predicate.to_owned(), name))
+        Some((predicate.to_owned(), undeclared_kind))
     }
     /// Whether `value` is an established member of the existential filler `filler`: a
     /// resource of the universal class or typed by the filler, or an admitted literal of

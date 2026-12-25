@@ -1573,7 +1573,8 @@ fn undeclared_bounds(quads: Vec<RdfQuad>) -> Vec<String> {
 
 /// A lower bound that existing fillers meet requests nothing, so it is decided whatever the
 /// property's kind. The bound of every member counts, a count needs fillers the engine
-/// proves distinct, and an existential needs a filler of its class.
+/// proves distinct, and an existential needs a filler of its class. A filler that a law derives
+/// after the bound is first examined counts like an asserted one.
 #[test]
 fn a_met_lower_bound_on_an_undeclared_property_is_decided() {
     let z = "http://gmeow.example/z";
@@ -1597,6 +1598,15 @@ fn a_met_lower_bound_on_an_undeclared_property_is_decided() {
         quads.extend(more);
         quads
     };
+    let derived = |more: Vec<RdfQuad>| {
+        let bound = vec![
+            quad(R, ON_PROPERTY, P),
+            literal_quad(R, MIN_CARDINALITY, "1", XSD_NON_NEGATIVE_INTEGER),
+            quad(X, TYPE, R),
+        ];
+        with(bound, more)
+    };
+    let (cell, tail) = ("urn:list:cell", "urn:list:tail");
     for (name, quads, met) in [
         ("a typed filler", with(some(), vec![quad(Y, TYPE, C)]), true),
         (
@@ -1615,6 +1625,50 @@ fn a_met_lower_bound_on_an_undeclared_property_is_decided() {
             true,
         ),
         ("two fillers that may be equal", two(), false),
+        (
+            "a filler from a value restriction",
+            derived(vec![
+                quad(S, ON_PROPERTY, P),
+                quad(S, HAS_VALUE, Y),
+                quad(X, TYPE, S),
+            ]),
+            true,
+        ),
+        (
+            "a filler from a self restriction",
+            derived(vec![
+                quad(S, ON_PROPERTY, P),
+                literal_quad(S, HAS_SELF, "true", XSD_BOOLEAN),
+                quad(X, TYPE, S),
+            ]),
+            true,
+        ),
+        (
+            "a filler from a property chain",
+            derived(vec![
+                quad(P, "http://www.w3.org/2002/07/owl#propertyChainAxiom", cell),
+                quad(cell, FIRST, "urn:step:one"),
+                quad(cell, REST, tail),
+                quad(tail, FIRST, "urn:step:two"),
+                quad(tail, REST, NIL),
+                quad(X, "urn:step:one", z),
+                quad(z, "urn:step:two", Y),
+            ]),
+            true,
+        ),
+        (
+            "a filler from a characteristic record",
+            derived(vec![
+                quad("urn:characteristic", LOGIC_CHARACTERIZES, P),
+                quad(
+                    "urn:characteristic",
+                    LOGIC_CHARACTERISTIC_SORT,
+                    "https://blackcatinformatics.ca/logic/symmetricProperty",
+                ),
+                quad(Y, P, X),
+            ]),
+            true,
+        ),
     ] {
         assert_eq!(undeclared_bounds(quads.clone()).is_empty(), met, "{name}");
         let verdict = dl_consistency(
@@ -1628,7 +1682,8 @@ fn a_met_lower_bound_on_an_undeclared_property_is_decided() {
 }
 
 /// A restriction on `[ owl:inverseOf p ]` counts the converse pairs of `p`: two distinct
-/// subjects related to `x` by `p` violate a maximum of one on `x`.
+/// subjects related to `x` by `p` violate a maximum of one on `x`. An unmet lower bound on the
+/// expression is withheld although `p` is declared, and the reason names the expression.
 #[test]
 fn a_restriction_on_an_inverse_expression_reads_converse_pairs() {
     let z = "http://gmeow.example/z";
@@ -1653,6 +1708,16 @@ fn a_restriction_on_an_inverse_expression_reads_converse_pairs() {
         assert_eq!(verdict.consistent, !distinct);
         assert!(verdict.gaps.is_empty(), "{:?}", verdict.gaps);
     }
+    quads.extend([
+        quad(P, TYPE, OBJECT_PROPERTY),
+        literal_quad(R, MIN_CARDINALITY, "3", XSD_NON_NEGATIVE_INTEGER),
+    ]);
+    let details = undeclared_bounds(quads);
+    assert!(
+        matches!(details.as_slice(), [detail]
+            if detail.contains("the inverse expression itself carries no") && detail.contains(P)),
+        "{details:?}"
+    );
 }
 
 /// An unmet unqualified lower bound on a property with no declared kind is withheld.
