@@ -122,15 +122,19 @@ ex:saIntervalInclusionRequired a gmeow:StructuralAssertion ;
     gmeow:saPolarity gmeow:must ;
     gmeow:saScope gmeow:scopeModule ;
     gmeow:saPattern """PREFIX math: <https://blackcatinformatics.ca/math/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 ASK {
-    math:Interval rdfs:subClassOf [ owl:onProperty math:lowerEndpoint ; owl:minQualifiedCardinality 1 ] .
-    math:Interval rdfs:subClassOf [ owl:onProperty math:upperEndpoint ; owl:minQualifiedCardinality 1 ] .
+    math:IntervalEndpointsRequiredConstraint a logic:Constraint ;
+        logic:formalizes math:Interval ;
+        logic:integrity/logic:forall/logic:consequent ?both .
+    ?both logic:and/logic:exists/logic:relation math:lowerEndpoint .
+    ?both logic:and/logic:exists/logic:relation math:upperEndpoint .
     math:Interval rdfs:subClassOf [ owl:onProperty math:lowerInclusion ; owl:minQualifiedCardinality 1 ; owl:onClass math:EndpointInclusion ] .
     math:Interval rdfs:subClassOf [ owl:onProperty math:upperInclusion ; owl:minQualifiedCardinality 1 ; owl:onClass math:EndpointInclusion ] .
 }""" ;
-    gmeow:saRationale "A math:Interval MUST carry a required (min-qualified-one) owl:Restriction on EACH of math:lowerEndpoint, math:upperEndpoint, math:lowerInclusion, and math:upperInclusion, with the two inclusion restrictions pinned to owl:onClass math:EndpointInclusion — so endpoint inclusion is never silently omitted and which of [0, 1], [0, 1), or (0, 1) is meant is always data (a missing endpoint or inclusion is math:UnderspecifiedInterval). An interval that dropped an inclusion restriction, leaving the bracket a matter of convention, fails this assertion." .
+    gmeow:saRationale "A math:Interval MUST require both endpoints and both endpoint inclusions. An endpoint is a literal or an infinity pole, so math:IntervalEndpointsRequiredConstraint requires its presence in the data; an inclusion is always a math:EndpointInclusion individual, so a qualified lower bound requires it. Endpoint inclusion is never silently omitted, and which of [0, 1], [0, 1), or (0, 1) is meant is always data." .
 
 # --- 2e. The two endpoint inclusions are typed math:EndpointInclusion individuals (MUST) --- #
 ex:saEndpointInclusionVocabulary a gmeow:StructuralAssertion ;

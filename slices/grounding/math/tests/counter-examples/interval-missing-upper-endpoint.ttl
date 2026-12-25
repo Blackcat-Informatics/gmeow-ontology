@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Counter-example: a math:Interval with a lower endpoint and both inclusions that omits
+# math:upperEndpoint. math:IntervalEndpointsRequiredConstraint is the only rule it breaks
+# (math:UnderspecifiedInterval). Bound by ex:ecIntervalMissingUpperEndpoint.
+@prefix math: <https://blackcatinformatics.ca/math/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.org/math/> .
+
+ex:interval a math:Interval ;
+    math:lowerEndpoint "0.0"^^xsd:double ;
+    math:lowerInclusion math:closedEndpoint ;
+    math:upperInclusion math:closedEndpoint .

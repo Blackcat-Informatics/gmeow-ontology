@@ -112,7 +112,7 @@ divergent second source), so none of them carries a backing `logic:Constraint`.
 | An intensional set's member condition denotes a `logic:` formula, not a string | SHACL-SPARQL (`math:SetBuilderMemberConditionNodeKindConstraint`, the `logic:` node-kind gate) | `math:StringOnlyMemberCondition` |
 | A complement names its ambient space and its complement-semantics | SHACL Core | `math:UnqualifiedComplement` |
 | A set is extensional or intensional, not silently both | SHACL-SPARQL | `math:AmbiguousSetExtent` |
-| A `math:Interval` names both endpoints and both endpoint inclusions (inclusion is never silently omitted) | SHACL Core target, with qualified upper bounds declared in [the module](../module.ttl) | `math:UnderspecifiedInterval` |
+| A `math:Interval` names both endpoints and both endpoint inclusions (inclusion is never silently omitted) | SHACL-SPARQL for the presence of each endpoint (`math:IntervalEndpointsRequiredConstraint`); SHACL Core for the inclusions and for at most one value of each | `math:UnderspecifiedInterval` |
 | A `math:Function` declares its domain and codomain | SHACL Core | `math:UnframedFunction` |
 | A `math:PiecewiseFunction` declares at least one `math:hasPiece`, and every `math:FunctionPiece` names exactly one `math:pieceDomain` (a `math:Interval`) | SHACL Core target, with qualified upper bounds declared in [the module](../module.ttl) | `math:UnderspecifiedPiecewiseFunction` |
 
@@ -152,9 +152,9 @@ and [projection losses](MATHEMATICS-PROJECTIONS.md#the-loss-ledger) separate.
 
 | Rule | Primary gate | Failure class |
 |---|---|---|
-| A `math:Measure` declares its measurable space and total mass (a non-negative number or `math:PositiveInfinity`) | SHACL Core | `math:IncompleteMeasure` |
+| A `math:Measure` declares its measurable space and total mass (a non-negative number or `math:PositiveInfinity`) | SHACL Core for the space and for at most one mass; SHACL-SPARQL for the presence of the mass (`math:MeasureTotalMassRequiredConstraint`) and its value (`math:MeasureTotalMassValueConstraint`) | `math:IncompleteMeasure` |
 | A `math:ProbabilityMeasure` has total mass one | SHACL Core | `math:ProbabilityMeasureMassViolation` |
-| A `math:MeasureEvaluation` names all three of its evaluated measure, measured subset, and result (so μ(A) is comparable, not a display string) | SHACL Core target, with qualified upper bounds declared in [the module](../module.ttl) | `math:UnderspecifiedMeasureEvaluation` |
+| A `math:MeasureEvaluation` names all three of its evaluated measure, measured subset, and result (so μ(A) is comparable, not a display string) | SHACL Core for the measure, the subset and at most one result; SHACL-SPARQL for the presence of the result (`math:MeasureResultRequiredConstraint`) | `math:UnderspecifiedMeasureEvaluation` |
 | A `math:MeasureEvaluation`'s `math:measureResult` is non-negative — a finite non-negative number or `math:PositiveInfinity`, never `math:NegativeInfinity` (a measure is non-negative) | SHACL-SPARQL (`math:MeasureResultNonNegativeConstraint`, the `logic:` finite-numeric and non-negativity formula) | `math:UnderspecifiedMeasureEvaluation` |
 | A `math:Integral` names its integrand, domain, and the measure it integrates against | SHACL Core | `math:IncompleteIntegral` |
 | Every `math:Quantity` carries a `math:Dimension` | SHACL Core | `math:UndimensionedQuantity` |

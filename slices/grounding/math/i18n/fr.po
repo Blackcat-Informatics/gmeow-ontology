@@ -30569,3 +30569,87 @@ msgstr "À éviter de choisir « constructeur annulable, application entrante »
 msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Refer to math:nullableInwardMap by IRI and add no local copy."
 msgstr "Désignez math:nullableInwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalEndpointsRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Interval endpoints required constraint"
+msgstr "Contrainte de présence des extrémités d’un intervalle"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalEndpointsRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every math:Interval carries at least one math:lowerEndpoint value and at least one math:upperEndpoint value. Each value is a finite numeric literal or an infinity pole."
+msgstr "Contrainte d’intégrité en monde clos : chaque math:Interval porte au moins une valeur math:lowerEndpoint et au moins une valeur math:upperEndpoint. Chaque valeur est un littéral numérique fini ou un pôle infini."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalEndpointsRequiredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires that both endpoints are present. The upper bounds on math:Interval limit each endpoint to one value, and the inclusion restrictions cover the two endpoint inclusions."
+msgstr "La contrainte exige la présence des deux extrémités. Les bornes supérieures sur math:Interval limitent chaque extrémité à une valeur, et les restrictions d’inclusion couvrent les deux inclusions d’extrémité."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalEndpointsRequiredConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when citing the rule that an interval record states both of its ends."
+msgstr "À employer pour citer la règle selon laquelle un enregistrement d’intervalle énonce ses deux bouts."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalEndpointsRequiredConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a missing endpoint inclusion, which the qualified inclusion restrictions report."
+msgstr "À éviter pour une inclusion d’extrémité absente, que signalent les restrictions d’inclusion qualifiées."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalEndpointsRequiredConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each math:Interval one lower and one upper endpoint: a finite numeric literal for a bounded end, or the matching infinity pole for an unbounded end."
+msgstr "Donner à chaque math:Interval une extrémité inférieure et une extrémité supérieure : un littéral numérique fini pour un bout borné, ou le pôle infini correspondant pour un bout non borné."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalEndpointsRequiredConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:i a math:Interval ; math:upperEndpoint 1 . # no lower endpoint -> math:UnderspecifiedInterval"
+msgstr "exf:i a math:Interval ; math:upperEndpoint 1 . # aucune extrémité inférieure -> math:UnderspecifiedInterval"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Measure total-mass required constraint"
+msgstr "Contrainte de présence de la masse totale d’une mesure"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every math:Measure carries at least one math:totalMass value, which is a non-negative numeric literal or math:PositiveInfinity."
+msgstr "Contrainte d’intégrité en monde clos : chaque math:Measure porte au moins une valeur math:totalMass, qui est un littéral numérique non négatif ou math:PositiveInfinity."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires that a total mass is present. The upper bound on math:Measure limits it to one value, and math:MeasureTotalMassValueConstraint decides which values are admitted."
+msgstr "La contrainte exige la présence d’une masse totale. La borne supérieure sur math:Measure la limite à une valeur, et math:MeasureTotalMassValueConstraint décide des valeurs admises."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when citing the rule that a measure record states the mass of its whole space."
+msgstr "À employer pour citer la règle selon laquelle un enregistrement de mesure énonce la masse de son espace entier."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a total mass that is present and not admitted, which math:MeasureTotalMassValueConstraint reports."
+msgstr "À éviter pour une masse totale présente mais non admise, que signale math:MeasureTotalMassValueConstraint."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each math:Measure one math:totalMass: a non-negative numeric literal, or math:PositiveInfinity for an infinite measure."
+msgstr "Donner à chaque math:Measure une math:totalMass : un littéral numérique non négatif, ou math:PositiveInfinity pour une mesure infinie."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:mu a math:Measure ; math:measureOn exf:space . # no total mass -> math:IncompleteMeasure"
+msgstr "exf:mu a math:Measure ; math:measureOn exf:space . # aucune masse totale -> math:IncompleteMeasure"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Measure result required constraint"
+msgstr "Contrainte de présence du résultat de mesure"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every math:MeasureEvaluation carries at least one math:measureResult value, which is a finite non-negative numeric literal or math:PositiveInfinity."
+msgstr "Contrainte d’intégrité en monde clos : chaque math:MeasureEvaluation porte au moins une valeur math:measureResult, qui est un littéral numérique fini non négatif ou math:PositiveInfinity."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires that a result is present. The upper bound on math:MeasureEvaluation limits it to one value, and math:MeasureResultNonNegativeConstraint decides which values are admitted."
+msgstr "La contrainte exige la présence d’un résultat. La borne supérieure sur math:MeasureEvaluation le limite à une valeur, et math:MeasureResultNonNegativeConstraint décide des valeurs admises."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when citing the rule that a measure evaluation states the mass it reads off."
+msgstr "À employer pour citer la règle selon laquelle une évaluation de mesure énonce la masse qu’elle relève."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a result that is present and not admitted, which math:MeasureResultNonNegativeConstraint reports."
+msgstr "À éviter pour un résultat présent mais non admis, que signale math:MeasureResultNonNegativeConstraint."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each math:MeasureEvaluation one math:measureResult: a finite non-negative numeric literal, or math:PositiveInfinity for an infinite mass."
+msgstr "Donner à chaque math:MeasureEvaluation un math:measureResult : un littéral numérique fini non négatif, ou math:PositiveInfinity pour une masse infinie."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:muA a math:MeasureEvaluation ; math:evaluatedMeasure exf:mu ; math:measuredSubset exf:A . # no result -> math:UnderspecifiedMeasureEvaluation"
+msgstr "exf:muA a math:MeasureEvaluation ; math:evaluatedMeasure exf:mu ; math:measuredSubset exf:A . # aucun résultat -> math:UnderspecifiedMeasureEvaluation"

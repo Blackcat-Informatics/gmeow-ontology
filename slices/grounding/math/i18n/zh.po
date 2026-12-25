@@ -30569,3 +30569,87 @@ msgstr "不要根据字段名或打包标签选择“可空构造子：向内映
 msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Refer to math:nullableInwardMap by IRI and add no local copy."
 msgstr "按 IRI 引用 math:nullableInwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalEndpointsRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Interval endpoints required constraint"
+msgstr "区间端点必需约束"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalEndpointsRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every math:Interval carries at least one math:lowerEndpoint value and at least one math:upperEndpoint value. Each value is a finite numeric literal or an infinity pole."
+msgstr "闭世界完整性约束：每个 math:Interval 都至少携带一个 math:lowerEndpoint 值和一个 math:upperEndpoint 值。每个值是有限数值字面量或无穷极点。"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalEndpointsRequiredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires that both endpoints are present. The upper bounds on math:Interval limit each endpoint to one value, and the inclusion restrictions cover the two endpoint inclusions."
+msgstr "该约束要求两个端点都存在。math:Interval 上的上限把每个端点限定为一个值，而包含性限制涵盖两个端点的包含性。"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalEndpointsRequiredConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when citing the rule that an interval record states both of its ends."
+msgstr "在引用“区间记录须说明其两端”这一规则时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalEndpointsRequiredConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a missing endpoint inclusion, which the qualified inclusion restrictions report."
+msgstr "缺少端点包含性时避免使用；该情形由限定的包含性限制报告。"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalEndpointsRequiredConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each math:Interval one lower and one upper endpoint: a finite numeric literal for a bounded end, or the matching infinity pole for an unbounded end."
+msgstr "为每个 math:Interval 给出一个下端点和一个上端点：有界端使用有限数值字面量，无界端使用相应的无穷极点。"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalEndpointsRequiredConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:i a math:Interval ; math:upperEndpoint 1 . # no lower endpoint -> math:UnderspecifiedInterval"
+msgstr "exf:i a math:Interval ; math:upperEndpoint 1 . # 无下端点 -> math:UnderspecifiedInterval"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Measure total-mass required constraint"
+msgstr "测度总质量必需约束"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every math:Measure carries at least one math:totalMass value, which is a non-negative numeric literal or math:PositiveInfinity."
+msgstr "闭世界完整性约束：每个 math:Measure 都至少携带一个 math:totalMass 值，该值是非负数值字面量或 math:PositiveInfinity。"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires that a total mass is present. The upper bound on math:Measure limits it to one value, and math:MeasureTotalMassValueConstraint decides which values are admitted."
+msgstr "该约束要求总质量存在。math:Measure 上的上限把它限定为一个值，而 math:MeasureTotalMassValueConstraint 决定接纳哪些值。"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when citing the rule that a measure record states the mass of its whole space."
+msgstr "在引用“测度记录须说明其整个空间的质量”这一规则时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a total mass that is present and not admitted, which math:MeasureTotalMassValueConstraint reports."
+msgstr "总质量存在但不被接纳时避免使用；该情形由 math:MeasureTotalMassValueConstraint 报告。"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each math:Measure one math:totalMass: a non-negative numeric literal, or math:PositiveInfinity for an infinite measure."
+msgstr "为每个 math:Measure 给出一个 math:totalMass：非负数值字面量，或对无穷测度使用 math:PositiveInfinity。"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:mu a math:Measure ; math:measureOn exf:space . # no total mass -> math:IncompleteMeasure"
+msgstr "exf:mu a math:Measure ; math:measureOn exf:space . # 无总质量 -> math:IncompleteMeasure"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Measure result required constraint"
+msgstr "测度结果必需约束"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every math:MeasureEvaluation carries at least one math:measureResult value, which is a finite non-negative numeric literal or math:PositiveInfinity."
+msgstr "闭世界完整性约束：每个 math:MeasureEvaluation 都至少携带一个 math:measureResult 值，该值是有限非负数值字面量或 math:PositiveInfinity。"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires that a result is present. The upper bound on math:MeasureEvaluation limits it to one value, and math:MeasureResultNonNegativeConstraint decides which values are admitted."
+msgstr "该约束要求结果存在。math:MeasureEvaluation 上的上限把它限定为一个值，而 math:MeasureResultNonNegativeConstraint 决定接纳哪些值。"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when citing the rule that a measure evaluation states the mass it reads off."
+msgstr "在引用“测度求值须说明其读出的质量”这一规则时使用。"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a result that is present and not admitted, which math:MeasureResultNonNegativeConstraint reports."
+msgstr "结果存在但不被接纳时避免使用；该情形由 math:MeasureResultNonNegativeConstraint 报告。"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each math:MeasureEvaluation one math:measureResult: a finite non-negative numeric literal, or math:PositiveInfinity for an infinite mass."
+msgstr "为每个 math:MeasureEvaluation 给出一个 math:measureResult：有限非负数值字面量，或对无穷质量使用 math:PositiveInfinity。"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:muA a math:MeasureEvaluation ; math:evaluatedMeasure exf:mu ; math:measuredSubset exf:A . # no result -> math:UnderspecifiedMeasureEvaluation"
+msgstr "exf:muA a math:MeasureEvaluation ; math:evaluatedMeasure exf:mu ; math:measuredSubset exf:A . # 无结果 -> math:UnderspecifiedMeasureEvaluation"

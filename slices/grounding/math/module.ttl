@@ -16716,8 +16716,6 @@ math:AnalyticPropertyBackedConstraint
 <https://blackcatinformatics.ca/math/SetBuilderExpression> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/memberCondition> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass logic:Thing ] .
 <https://blackcatinformatics.ca/math/Complement> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/ambientSpace> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass logic:Thing ] .
 <https://blackcatinformatics.ca/math/Complement> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/complementSemantics> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass <https://blackcatinformatics.ca/math/ComplementSemantics> ] .
-<https://blackcatinformatics.ca/math/Interval> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/lowerEndpoint> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass logic:Thing ] .
-<https://blackcatinformatics.ca/math/Interval> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/upperEndpoint> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass logic:Thing ] .
 <https://blackcatinformatics.ca/math/Interval> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/lowerInclusion> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass <https://blackcatinformatics.ca/math/EndpointInclusion> ] .
 <https://blackcatinformatics.ca/math/Interval> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/upperInclusion> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass <https://blackcatinformatics.ca/math/EndpointInclusion> ] .
 <https://blackcatinformatics.ca/math/Function> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/domain> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass <https://blackcatinformatics.ca/math/Set> ] .
@@ -16733,10 +16731,8 @@ math:AnalyticPropertyBackedConstraint
 <https://blackcatinformatics.ca/math/ConformalCompactification> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/conformalFactor> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass logic:Thing ] .
 <https://blackcatinformatics.ca/math/AlgebraicStructure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/underlyingSet> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass <https://blackcatinformatics.ca/math/Set> ] .
 <https://blackcatinformatics.ca/math/Measure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/measureOn> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass <https://blackcatinformatics.ca/math/MeasurableSpace> ] .
-<https://blackcatinformatics.ca/math/Measure> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/totalMass> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass logic:Thing ] .
 <https://blackcatinformatics.ca/math/MeasureEvaluation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/evaluatedMeasure> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass <https://blackcatinformatics.ca/math/Measure> ] .
 <https://blackcatinformatics.ca/math/MeasureEvaluation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/measuredSubset> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass <https://blackcatinformatics.ca/math/MeasurableSet> ] .
-<https://blackcatinformatics.ca/math/MeasureEvaluation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/measureResult> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass logic:Thing ] .
 <https://blackcatinformatics.ca/math/Integral> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/integrand> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass <https://blackcatinformatics.ca/math/MeasurableFunction> ] .
 <https://blackcatinformatics.ca/math/Integral> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/integrationDomain> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass logic:Thing ] .
 <https://blackcatinformatics.ca/math/Integral> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/withRespectTo> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass <https://blackcatinformatics.ca/math/Measure> ] .
@@ -16777,6 +16773,102 @@ math:AnalyticPropertyBackedConstraint
 # math:FunctionPiece — the min-qualified sibling restoring sh:minCount for the exact-one
 # math:pieceDomain antecedent (the max-qualified half is in the Turtle block above).
 <https://blackcatinformatics.ca/math/FunctionPiece> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/math/pieceDomain> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass <https://blackcatinformatics.ca/math/Interval> ] .
+
+# --- Required values that are a literal or an individual ----------------------- #
+#
+# An interval endpoint, a total mass and a measure result are each a finite numeric literal or an
+# infinity pole, so their properties are rdf:Property and no lower bound can name the kind of its
+# witness. Presence is therefore a closed-world formula over the data, which introduces no individual.
+# The maxQualifiedCardinality 1 bounds above derive sh:maxCount 1 over every value, literal or pole;
+# the two together state "exactly one".
+
+math:IntervalEndpointsRequiredConstraint
+    a logic:Constraint ;
+    rdfs:label "Interval endpoints required constraint"@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    skos:definition "A closed-world integrity constraint: every math:Interval carries at least one math:lowerEndpoint value and at least one math:upperEndpoint value. Each value is a finite numeric literal or an infinity pole."@x-gmeow-english ;
+    skos:scopeNote "The constraint requires that both endpoints are present. The upper bounds on math:Interval limit each endpoint to one value, and the inclusion restrictions cover the two endpoint inclusions."@x-gmeow-english ;
+    gmeow:useWhen "Use when citing the rule that an interval record states both of its ends."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a missing endpoint inclusion, which the qualified inclusion restrictions report."@x-gmeow-english ;
+    gmeow:howToUse "Give each math:Interval one lower and one upper endpoint: a finite numeric literal for a bounded end, or the matching infinity pole for an unbounded end."@x-gmeow-english ;
+    skos:example "exf:i a math:Interval ; math:upperEndpoint 1 . # no lower endpoint -> math:UnderspecifiedInterval"@x-gmeow-english ;
+    logic:formalizes math:Interval ;
+    gmeow:enforcesFailureClass math:UnderspecifiedInterval ;
+    logic:message "A math:Interval must name both its math:lowerEndpoint and its math:upperEndpoint, each a finite numeric literal or an infinity pole (math:UnderspecifiedInterval)." ;
+    logic:integrity math:ierForall .
+math:ierForall a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+    logic:forall math:ierImpl .
+math:ierImpl a logic:Formula ; logic:antecedent math:ierType ; logic:consequent math:ierBoth .
+math:ierType a logic:Formula ; logic:relation rdf:type ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:Interval ] .
+math:ierBoth a logic:Formula ; logic:and math:ierHasLower , math:ierHasUpper .
+math:ierHasLower a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "lower" ] ;
+    logic:exists math:ierLower .
+math:ierLower a logic:Formula ; logic:relation math:lowerEndpoint ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "lower" ] .
+math:ierHasUpper a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "upper" ] ;
+    logic:exists math:ierUpper .
+math:ierUpper a logic:Formula ; logic:relation math:upperEndpoint ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "upper" ] .
+
+math:MeasureTotalMassRequiredConstraint
+    a logic:Constraint ;
+    rdfs:label "Measure total-mass required constraint"@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    skos:definition "A closed-world integrity constraint: every math:Measure carries at least one math:totalMass value, which is a non-negative numeric literal or math:PositiveInfinity."@x-gmeow-english ;
+    skos:scopeNote "The constraint requires that a total mass is present. The upper bound on math:Measure limits it to one value, and math:MeasureTotalMassValueConstraint decides which values are admitted."@x-gmeow-english ;
+    gmeow:useWhen "Use when citing the rule that a measure record states the mass of its whole space."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a total mass that is present and not admitted, which math:MeasureTotalMassValueConstraint reports."@x-gmeow-english ;
+    gmeow:howToUse "Give each math:Measure one math:totalMass: a non-negative numeric literal, or math:PositiveInfinity for an infinite measure."@x-gmeow-english ;
+    skos:example "exf:mu a math:Measure ; math:measureOn exf:space . # no total mass -> math:IncompleteMeasure"@x-gmeow-english ;
+    logic:formalizes math:Measure ;
+    gmeow:enforcesFailureClass math:IncompleteMeasure ;
+    logic:message "A math:Measure must declare its math:totalMass, a non-negative numeric literal or math:PositiveInfinity (math:IncompleteMeasure)." ;
+    logic:integrity math:mmrForall .
+math:mmrForall a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+    logic:forall math:mmrImpl .
+math:mmrImpl a logic:Formula ; logic:antecedent math:mmrType ; logic:consequent math:mmrHasMass .
+math:mmrType a logic:Formula ; logic:relation rdf:type ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:Measure ] .
+math:mmrHasMass a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "mass" ] ;
+    logic:exists math:mmrMass .
+math:mmrMass a logic:Formula ; logic:relation math:totalMass ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "mass" ] .
+
+math:MeasureResultRequiredConstraint
+    a logic:Constraint ;
+    rdfs:label "Measure result required constraint"@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    skos:definition "A closed-world integrity constraint: every math:MeasureEvaluation carries at least one math:measureResult value, which is a finite non-negative numeric literal or math:PositiveInfinity."@x-gmeow-english ;
+    skos:scopeNote "The constraint requires that a result is present. The upper bound on math:MeasureEvaluation limits it to one value, and math:MeasureResultNonNegativeConstraint decides which values are admitted."@x-gmeow-english ;
+    gmeow:useWhen "Use when citing the rule that a measure evaluation states the mass it reads off."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a result that is present and not admitted, which math:MeasureResultNonNegativeConstraint reports."@x-gmeow-english ;
+    gmeow:howToUse "Give each math:MeasureEvaluation one math:measureResult: a finite non-negative numeric literal, or math:PositiveInfinity for an infinite mass."@x-gmeow-english ;
+    skos:example "exf:muA a math:MeasureEvaluation ; math:evaluatedMeasure exf:mu ; math:measuredSubset exf:A . # no result -> math:UnderspecifiedMeasureEvaluation"@x-gmeow-english ;
+    logic:formalizes math:MeasureEvaluation ;
+    gmeow:enforcesFailureClass math:UnderspecifiedMeasureEvaluation ;
+    logic:message "A math:MeasureEvaluation must name its math:measureResult, a finite non-negative number or math:PositiveInfinity (math:UnderspecifiedMeasureEvaluation)." ;
+    logic:integrity math:merForall .
+math:merForall a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
+    logic:forall math:merImpl .
+math:merImpl a logic:Formula ; logic:antecedent math:merType ; logic:consequent math:merHasResult .
+math:merType a logic:Formula ; logic:relation rdf:type ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:MeasureEvaluation ] .
+math:merHasResult a logic:Formula ;
+    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "result" ] ;
+    logic:exists math:merResult .
+math:merResult a logic:Formula ; logic:relation math:measureResult ;
+    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "result" ] .
+
 # A math:SetBuilderExpression's math:memberCondition must be a resource denoting a
 # logic: formula (a blank node or IRI), not an opaque literal string (a path node-kind
 # constraint).
