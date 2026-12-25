@@ -205,9 +205,11 @@ impl<'a> Model<'a> {
 
     /// True when `root` is a class expression, not a datatype definition: it carries no
     /// datatype-only constructor (`owl:onDatatype`, `owl:withRestrictions`,
-    /// `owl:datatypeComplementOf`), exactly one `owl:oneOf`, `owl:unionOf` or
-    /// `owl:intersectionOf` over a complete, nonempty list of resources, and neither it nor
-    /// a member of its union or intersection is a data range (see `Model::is_data_range`).
+    /// `owl:datatypeComplementOf`), and it has either exactly one `owl:oneOf`, with any number
+    /// of `owl:unionOf` and `owl:intersectionOf` definitions beside it, or exactly one
+    /// `owl:unionOf` or `owl:intersectionOf`. Each of those constructors takes a complete,
+    /// nonempty list of resources, and neither `root` nor a member of a union or intersection
+    /// is a data range (see `Model::is_data_range`).
     /// Classes and data ranges share those three constructors; a data range enumerates
     /// literals and combines data ranges, so such a root is a class and the class model
     /// owns it with every other definition it has. A data range is still prepared as one,
@@ -227,21 +229,30 @@ impl<'a> Model<'a> {
                     .map(move |head| (field, head))
             })
             .collect::<Vec<_>>();
-        let [(field, head)] = constructors.as_slice() else {
+        let enumerations = constructors
+            .iter()
+            .filter(|(field, _)| *field == ONE_OF)
+            .count();
+        if enumerations != 1 && (enumerations != 0 || constructors.len() != 1) {
             return false;
-        };
-        let head = self.rel.interner().resolve(*head).clone();
-        let Ok(Some(list)) = self.lists.read(self.rel, &head) else {
-            return false;
-        };
-        !list.members.is_empty()
-            && list.members.iter().all(|member| {
-                matches!(
-                    self.rel.interner().resolve(*member),
-                    TermValue::Iri(_) | TermValue::Blank { .. }
-                ) && (*field == ONE_OF || !self.is_data_range(*member))
-            })
-            && !self.is_data_range(root)
+        }
+        for (field, head) in constructors {
+            let head = self.rel.interner().resolve(head).clone();
+            let Ok(Some(list)) = self.lists.read(self.rel, &head) else {
+                return false;
+            };
+            let resources = !list.members.is_empty()
+                && list.members.iter().all(|member| {
+                    matches!(
+                        self.rel.interner().resolve(*member),
+                        TermValue::Iri(_) | TermValue::Blank { .. }
+                    ) && (field == ONE_OF || !self.is_data_range(*member))
+                });
+            if !resources {
+                return false;
+            }
+        }
+        !self.is_data_range(root)
     }
 
     /// True when `root` is a data range: an intrinsic datatype, or a resource that a source
@@ -629,8 +640,9 @@ impl Obligation {
     /// and the case is consistent when the witness fits under the smallest maximum. With
     /// one requested space that holds every asserted filler, the witness needs the larger
     /// of the asserted count and the largest request; otherwise it needs their sum over
-    /// every request. Lexically distinct literals count as distinct, which over-approximates
-    /// the witness and so only ever withholds. A case decided neither way is obstructed.
+    /// every request, and a sum above `u128::MAX` fits under no maximum. Lexically distinct
+    /// literals count as distinct, which over-approximates the witness and so only ever
+    /// withholds. A case decided neither way is obstructed.
     fn decide_maxima(
         &self,
         model: &mut Model<'_>,
@@ -684,13 +696,17 @@ impl Obligation {
         let asserted =
             u128::try_from(model.objects(self.individual, &property).len()).unwrap_or(u128::MAX);
         let witness = match one_space {
-            Some(space) if self.holds_every_value(model, space, bounds)? => asserted.max(largest),
+            Some(space) if self.holds_every_value(model, space, bounds)? => {
+                Some(asserted.max(largest))
+            }
             _ => bounds
                 .requests
                 .iter()
-                .fold(asserted, |sum, (count, _, _)| sum.saturating_add(*count)),
+                .try_fold(asserted, |sum, (count, _, _)| sum.checked_add(*count)),
         };
-        if witness > smallest || model.fillers_may_be_hidden(self.individual, self.property) {
+        if witness.is_none_or(|witness| witness > smallest)
+            || model.fillers_may_be_hidden(self.individual, self.property)
+        {
             output.obstruct(
                 NativeObstructionKind::UnsupportedCombination,
                 "datatype maximum consistency requires a joint value-space model of the asserted, requested and hidden fillers",

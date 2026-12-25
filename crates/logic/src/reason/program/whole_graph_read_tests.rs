@@ -391,7 +391,8 @@ fn blocked_outcomes_of(result: &ProgramClosure, world: &str) -> Vec<String> {
 /// A world with no reader path to an obstructed sibling world is decided the same way whether
 /// or not the obstructed world is present: its clash completes and none of its families is
 /// withheld. The obstructed world is a datatype with an uninterpreted value, so its one
-/// obstruction cannot reach the clean world's evidence.
+/// obstruction cannot reach the clean world's evidence. The run itself still reports Blocked and
+/// the obstructed world keeps its obstruction.
 #[test]
 fn a_clean_world_beside_an_obstructed_sibling_is_not_withheld() {
     const CLEAN: &str = "urn:wg:clean";
@@ -414,6 +415,20 @@ fn a_clean_world_beside_an_obstructed_sibling_is_not_withheld() {
     assert!(
         with.inferred.iter().any(|row| row.predicate == DONE),
         "the clean clash is not decided beside an obstructed sibling"
+    );
+    assert!(
+        matches!(with.native_status, NativeClosureStatus::Blocked { .. }),
+        "the run reports {:?} while a sibling world is obstructed",
+        with.native_status
+    );
+    assert!(
+        with.native_families
+            .iter()
+            .filter(|ledger| ledger.world == DIRTY)
+            .flat_map(|ledger| &ledger.outcomes)
+            .any(|outcome| !outcome.obstructions.is_empty()),
+        "the obstructed sibling retains no obstruction: {:?}",
+        obstructions(&with)
     );
     let evidence = |result: &ProgramClosure| -> Vec<String> {
         result
