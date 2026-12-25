@@ -148,29 +148,46 @@ impl WorldData {
             }
     }
 
-    /// Every term in a property position of a premise: the restricted property of a
+    /// The shared property-operand rule over this world's own premises.
+    pub(super) fn property_operand<'a>(&self, term: &'a TermValue) -> Option<&'a str> {
+        crate::reason::dl::property_operand(term, |node| {
+            // The empty predicate sorts before every row of `node`.
+            let start = (node.to_owned(), String::new(), TermValue::iri(""));
+            self.source_premises
+                .range(start..)
+                .map(|((subject, predicate, object), _)| (subject, predicate, object))
+                .take_while(|(subject, _, _)| *subject == node)
+                .filter(|(_, predicate, _)| *predicate == INVERSE_OF)
+                .map(|(_, _, object)| object)
+                .collect()
+        })
+    }
+
+    /// Every property operand in a property position of a premise: the restricted property of a
     /// restriction, the subject of a signature or characteristic, and both sides of a
     /// property axiom. These are the properties whose use decides which restriction and
-    /// property premises the class model completes.
+    /// property premises the class model completes. A blank node that is no operand is left
+    /// out, so every premise that names it stays a retained obstruction.
     #[must_use]
     pub(super) fn property_terms(&self) -> BTreeSet<&str> {
         let mut terms = BTreeSet::new();
+        let operand = |term: &str| self.property_operand(&TermValue::iri(term)).is_some();
         for (subject, predicate, object) in self.source_premises.keys() {
             match predicate.as_str() {
-                ON_PROPERTY => terms.extend(object.as_iri()),
+                ON_PROPERTY => terms.extend(self.property_operand(object)),
                 RDFS_DOMAIN | RDFS_RANGE => {
-                    terms.insert(subject.as_str());
+                    terms.extend(Some(subject.as_str()).filter(|term| operand(term)));
                 }
                 INVERSE_OF | EQUIVALENT_PROPERTY | PROPERTY_DISJOINT_WITH | RDFS_SUBPROPERTYOF => {
-                    terms.insert(subject.as_str());
-                    terms.extend(object.as_iri());
+                    terms.extend(Some(subject.as_str()).filter(|term| operand(term)));
+                    terms.extend(self.property_operand(object));
                 }
                 RDF_TYPE
                     if object
                         .as_iri()
                         .is_some_and(|marker| VACUOUS_CHARACTERISTICS.contains(&marker)) =>
                 {
-                    terms.insert(subject.as_str());
+                    terms.extend(Some(subject.as_str()).filter(|term| operand(term)));
                 }
                 _ => {}
             }

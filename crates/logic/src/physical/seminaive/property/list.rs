@@ -16,7 +16,7 @@ use crate::facts::TermId;
 use crate::physical::cursor::LendingIterator;
 use crate::physical::id::RowId;
 use crate::physical::store::Bound;
-use crate::reason::dl::authored_property_iri;
+use crate::reason::dl::{authored_property_iri, stored_property_operand};
 use crate::reason::value::NativeValues;
 use crate::rule_ir::EvalTerm;
 
@@ -395,7 +395,7 @@ pub(super) fn key_agreement(
     let mut premises = Vec::new();
     let mut fresh = false;
     for member in &list.members {
-        let Some(predicate) = authored_property_iri(rel.interner().resolve(*member)) else {
+        let Some(predicate) = stored_property_operand(rel, rel.interner().resolve(*member)) else {
             return Err(seminaive_err("a key property must be an IRI"));
         };
         let mut left_values = rel.select_semantic(predicate, Bound::Subject(left));
@@ -467,7 +467,7 @@ pub(super) fn chain(
         .members
         .iter()
         .map(|member| {
-            authored_property_iri(rel.interner().resolve(*member))
+            stored_property_operand(rel, rel.interner().resolve(*member))
                 .ok_or_else(|| seminaive_err("a property chain member must be an IRI"))
         })
         .collect::<gmeow_errors::Result<Vec<_>>>()?;

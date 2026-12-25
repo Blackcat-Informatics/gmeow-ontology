@@ -109,6 +109,8 @@ const OWL_MIN_CARDINALITY: &str = "http://www.w3.org/2002/07/owl#minCardinality"
 const OWL_MAX_QUALIFIED_CARDINALITY: &str = "http://www.w3.org/2002/07/owl#maxQualifiedCardinality";
 const OWL_ONE_OF: &str = "http://www.w3.org/2002/07/owl#oneOf";
 const OWL_INTERSECTION_OF: &str = "http://www.w3.org/2002/07/owl#intersectionOf";
+const OWL_INVERSE_OF: &str = "http://www.w3.org/2002/07/owl#inverseOf";
+const OWL_DATATYPE_PROPERTY: &str = "http://www.w3.org/2002/07/owl#DatatypeProperty";
 const OWL_UNION_OF: &str = "http://www.w3.org/2002/07/owl#unionOf";
 
 /// Every published row of the maximum-cardinality law, with its direct premises. The law
@@ -675,7 +677,7 @@ fn canonical_logic_restriction_on_a_blank_anchor_drives_the_closure() {
 /// effective minimum of two are all satisfiable and none of them is withheld, even beside
 /// an ordinary domain statement.
 #[test]
-fn class_definition_cardinality_withhold_is_scoped_to_the_non_functional_bound() {
+fn an_unpopulated_class_cardinality_is_consistent_with_no_gap() {
     let r2 = "http://gmeow.example/r2";
     for (minimum, maximum) in [("1", Some("1")), ("1", None), ("2", Some("3"))] {
         let mut quads = vec![
@@ -1548,12 +1550,118 @@ fn cyclic_some_values_from_terminates() {
     );
 }
 
-/// A populated unqualified lower bound on a property with no declared kind is withheld.
+/// The lower bounds a run withholds for want of a declared property kind.
+fn undeclared_bounds(quads: Vec<RdfQuad>) -> Vec<String> {
+    crate::reason::reason_all(
+        crate::reason::prepare_reasoning_input(dataset(quads).as_ref()).unwrap(),
+        &crate::reason::SelectedDomains::new([]).unwrap(),
+    )
+    .expect("one native execution")
+    .native_execution()
+    .expect("retained native evidence")
+    .families
+    .iter()
+    .flat_map(|ledger| &ledger.outcomes)
+    .flat_map(|outcome| &outcome.obstructions)
+    .filter(|obstruction| {
+        obstruction.kind == crate::reason::refute::NativeObstructionKind::UnmodeledFeature
+            && obstruction.detail.contains("unqualified lower bound")
+    })
+    .map(|obstruction| obstruction.detail.clone())
+    .collect()
+}
+
+/// A lower bound that existing fillers meet requests nothing, so it is decided whatever the
+/// property's kind. The bound of every member counts, a count needs fillers the engine
+/// proves distinct, and an existential needs a filler of its class.
+#[test]
+fn a_met_lower_bound_on_an_undeclared_property_is_decided() {
+    let z = "http://gmeow.example/z";
+    let two = || {
+        vec![
+            quad(R, ON_PROPERTY, P),
+            literal_quad(R, MIN_CARDINALITY, "2", XSD_NON_NEGATIVE_INTEGER),
+            quad(X, TYPE, R),
+            quad(X, P, Y),
+            quad(X, P, z),
+        ]
+    };
+    let some = || {
+        vec![
+            quad(R, ON_PROPERTY, P),
+            quad(R, SOME_VALUES_FROM, C),
+            quad(X, P, Y),
+        ]
+    };
+    let with = |mut quads: Vec<RdfQuad>, more: Vec<RdfQuad>| {
+        quads.extend(more);
+        quads
+    };
+    for (name, quads, met) in [
+        ("a typed filler", with(some(), vec![quad(Y, TYPE, C)]), true),
+        (
+            "an untyped filler",
+            with(some(), vec![quad(X, TYPE, R)]),
+            false,
+        ),
+        (
+            "a second member without a filler",
+            with(some(), vec![quad(Y, TYPE, C), quad(z, TYPE, R)]),
+            false,
+        ),
+        (
+            "two distinct fillers",
+            with(two(), vec![quad(Y, OWL_DIFFERENT_FROM, z)]),
+            true,
+        ),
+        ("two fillers that may be equal", two(), false),
+    ] {
+        assert_eq!(undeclared_bounds(quads.clone()).is_empty(), met, "{name}");
+        let verdict = dl_consistency(
+            crate::reason::prepare_reasoning_input(dataset(quads).as_ref()).unwrap(),
+            &crate::reason::SelectedDomains::new([]).unwrap(),
+        )
+        .expect("dl consistency should succeed");
+        assert_eq!(verdict.gaps.is_empty(), met, "{name}: {:?}", verdict.gaps);
+        assert!(!met || verdict.consistent, "{name}");
+    }
+}
+
+/// A restriction on `[ owl:inverseOf p ]` counts the converse pairs of `p`: two distinct
+/// subjects related to `x` by `p` violate a maximum of one on `x`.
+#[test]
+fn a_restriction_on_an_inverse_expression_reads_converse_pairs() {
+    let z = "http://gmeow.example/z";
+    let inverse = RdfTerm::blank_node("inverse");
+    let mut quads = vec![
+        RdfQuad::new(RdfTerm::iri(R), ON_PROPERTY, inverse.clone()).in_graph(RdfTerm::iri(W)),
+        RdfQuad::new(inverse, OWL_INVERSE_OF, RdfTerm::iri(P)).in_graph(RdfTerm::iri(W)),
+        literal_quad(R, MAX_CARDINALITY, "1", XSD_NON_NEGATIVE_INTEGER),
+        quad(X, TYPE, R),
+        quad(Y, P, X),
+        quad(z, P, X),
+    ];
+    for distinct in [false, true] {
+        if distinct {
+            quads.push(quad(Y, OWL_DIFFERENT_FROM, z));
+        }
+        let verdict = dl_consistency(
+            crate::reason::prepare_reasoning_input(dataset(quads.clone()).as_ref()).unwrap(),
+            &crate::reason::SelectedDomains::new([]).unwrap(),
+        )
+        .expect("dl consistency should succeed");
+        assert_eq!(verdict.consistent, !distinct);
+        assert!(verdict.gaps.is_empty(), "{:?}", verdict.gaps);
+    }
+}
+
+/// An unmet unqualified lower bound on a property with no declared kind is withheld.
 ///
 /// The engine cannot tell whether such a bound requests a resource or a literal, so it
 /// invents no filler; the verdict must say so instead of reporting a decided `consistent`.
-/// The same bound is not withheld once the property is declared, when its class has no
-/// member, when its count is zero, or when the property is a built-in one.
+/// The same bound is not withheld by this check once the property is declared as either
+/// kind, when its class has no member, when its count is zero, or when the property is a
+/// built-in one.
 #[test]
 fn a_populated_lower_bound_on_an_undeclared_property_is_withheld() {
     let bounds = [
@@ -1567,27 +1675,6 @@ fn a_populated_lower_bound_on_an_undeclared_property_is_withheld() {
             literal_quad(R, CARDINALITY, "1", XSD_NON_NEGATIVE_INTEGER),
         ),
     ];
-    let reason = |quads: Vec<RdfQuad>| {
-        crate::reason::reason_all(
-            crate::reason::prepare_reasoning_input(dataset(quads).as_ref()).unwrap(),
-            &crate::reason::SelectedDomains::new([]).unwrap(),
-        )
-        .expect("one native execution")
-    };
-    let undeclared = |result: &crate::result::ReasoningResult| {
-        result
-            .native_execution()
-            .expect("retained native evidence")
-            .families
-            .iter()
-            .flat_map(|ledger| &ledger.outcomes)
-            .flat_map(|outcome| &outcome.obstructions)
-            .filter(|obstruction| {
-                obstruction.kind == crate::reason::refute::NativeObstructionKind::UnmodeledFeature
-            })
-            .map(|obstruction| obstruction.detail.clone())
-            .collect::<Vec<_>>()
-    };
     for (family, bound) in &bounds {
         let source = vec![
             quad(R, ON_PROPERTY, P),
@@ -1595,7 +1682,7 @@ fn a_populated_lower_bound_on_an_undeclared_property_is_withheld() {
             quad(X, TYPE, R),
             quad(Y, TYPE, R),
         ];
-        let details = undeclared(&reason(source.clone()));
+        let details = undeclared_bounds(source.clone());
         assert_eq!(
             details.len(),
             1,
@@ -1614,11 +1701,22 @@ fn a_populated_lower_bound_on_an_undeclared_property_is_withheld() {
         .expect("dl consistency should succeed");
         assert_withheld(&verdict, family);
 
-        let mut declared = source;
-        declared.push(quad(P, TYPE, OBJECT_PROPERTY));
-        assert!(undeclared(&reason(declared)).is_empty(), "{family}");
+        for kind in [OBJECT_PROPERTY, OWL_DATATYPE_PROPERTY] {
+            let mut declared = source.clone();
+            declared.push(quad(P, TYPE, kind));
+            if kind == OWL_DATATYPE_PROPERTY {
+                // An existential over a datatype property has a datatype filler.
+                for quad in declared
+                    .iter_mut()
+                    .filter(|quad| quad.predicate == SOME_VALUES_FROM)
+                {
+                    quad.object = RdfTerm::iri(XSD_INTEGER);
+                }
+            }
+            assert!(undeclared_bounds(declared).is_empty(), "{family}: {kind}");
+        }
         let unpopulated = vec![quad(R, ON_PROPERTY, P), bound.clone()];
-        assert!(undeclared(&reason(unpopulated)).is_empty(), "{family}");
+        assert!(undeclared_bounds(unpopulated).is_empty(), "{family}");
         for built_in in [
             OWL_TOP_OBJECT_PROPERTY,
             OWL_BOTTOM_OBJECT_PROPERTY,
@@ -1630,10 +1728,7 @@ fn a_populated_lower_bound_on_an_undeclared_property_is_withheld() {
                 bound.clone(),
                 quad(X, TYPE, R),
             ];
-            assert!(
-                undeclared(&reason(source)).is_empty(),
-                "{family}: {built_in}"
-            );
+            assert!(undeclared_bounds(source).is_empty(), "{family}: {built_in}");
         }
     }
     let zero = vec![
@@ -1641,7 +1736,7 @@ fn a_populated_lower_bound_on_an_undeclared_property_is_withheld() {
         literal_quad(R, MIN_CARDINALITY, "0", XSD_NON_NEGATIVE_INTEGER),
         quad(X, TYPE, R),
     ];
-    assert!(undeclared(&reason(zero)).is_empty());
+    assert!(undeclared_bounds(zero).is_empty());
 }
 
 #[test]
@@ -2795,13 +2890,19 @@ fn malformed_canonical_keys_withhold_coverage_even_without_candidate_instances()
     }
 }
 
-/// A blank node never names a property, in every position where a construct names one.
+/// A blank node is a property operand only as an inverse-property expression.
 ///
 /// Ingest lowers a blank node to a Skolem IRI, so an admission check that asks only for an
-/// IRI accepts it and the construct is reported decided. Each case is withheld with a blank
-/// property and decided with an authored one.
+/// IRI accepts any blank node and reports the construct decided. The cases cover the
+/// property of a restriction, a negative assertion, a key record and a characteristic
+/// record; the members of a chain, key and disjointness list; and the subject of a
+/// characteristic, domain, range and disjointness axiom with the object of the last. Each is
+/// decided with an authored property and withheld with a bare blank node or one that states
+/// two inverses. `[ owl:inverseOf p ]` is decided everywhere except in the two canonical
+/// records, whose fields name a property by its IRI. The operands of `rdfs:subPropertyOf`,
+/// `owl:equivalentProperty` and `owl:inverseOf` have no source admission and are not here.
 #[test]
-fn a_blank_node_in_a_property_position_withholds_its_construct() {
+fn a_blank_property_operand_is_admitted_only_as_an_inverse_expression() {
     const RDFS_DOMAIN: &str = "http://www.w3.org/2000/01/rdf-schema#domain";
     const PROPERTY_DISJOINT: &str = "http://www.w3.org/2002/07/owl#propertyDisjointWith";
     const CHAIN: &str = "http://www.w3.org/2002/07/owl#propertyChainAxiom";
@@ -2924,11 +3025,24 @@ fn a_blank_node_in_a_property_position_withholds_its_construct() {
         ]
     };
     let mut wrong = Vec::new();
-    for (property, authored) in [
-        (RdfTerm::iri(P), true),
-        (RdfTerm::blank_node("property"), false),
+    let blank = RdfTerm::blank_node("property");
+    let inverse_of = |of: &str| {
+        RdfQuad::new(blank.clone(), OWL_INVERSE_OF, RdfTerm::iri(of)).in_graph(RdfTerm::iri(W))
+    };
+    for (form, property, definition) in [
+        ("authored", RdfTerm::iri(P), vec![]),
+        ("bare", blank.clone(), vec![]),
+        ("inverse", blank.clone(), vec![inverse_of(P)]),
+        (
+            "two inverses",
+            blank.clone(),
+            vec![inverse_of(P), inverse_of(S)],
+        ),
     ] {
-        for (position, family, quads) in cases(&property) {
+        for (position, family, mut quads) in cases(&property) {
+            let admitted = form == "authored"
+                || (form == "inverse" && !["keyProperty", "characterizes"].contains(&position));
+            quads.extend(definition.clone());
             let verdict = dl_consistency(
                 crate::reason::prepare_reasoning_input(dataset(quads).as_ref()).unwrap(),
                 &crate::reason::SelectedDomains::new([]).unwrap(),
@@ -2936,16 +3050,16 @@ fn a_blank_node_in_a_property_position_withholds_its_construct() {
             .expect("a malformed property is a retained gap, not a failed run");
             let family = family.to_owned();
             assert!(verdict.coverage.present.contains(&family), "{position}");
-            if verdict.coverage.decided.contains(&family) != authored
-                || verdict.gaps.is_empty() != authored
+            if verdict.coverage.decided.contains(&family) != admitted
+                || verdict.gaps.is_empty() != admitted
             {
-                wrong.push((position, authored));
+                wrong.push((position, form, admitted, verdict.gaps));
             }
         }
     }
     assert!(
         wrong.is_empty(),
-        "positions decided for a blank node or withheld for an authored IRI: {wrong:?}"
+        "positions whose decision differs from the operand's admission: {wrong:#?}"
     );
 }
 
@@ -3014,6 +3128,27 @@ fn one_of_on_thing_is_an_honest_gap_not_a_decided_answer() {
         verdict.coverage.unsupported.contains(&"oneOf".to_owned()),
         "oneOf is undecided when it constrains owl:Thing: {:?}",
         verdict.coverage
+    );
+}
+
+/// `logic:oneOf` takes one RDF list, so an enumeration that names its members directly is
+/// refused at source admission rather than read as a list.
+#[test]
+fn a_flat_logic_enumeration_is_refused() {
+    let store = dataset(vec![quad(
+        A,
+        "https://blackcatinformatics.ca/logic/oneOf",
+        X,
+    )]);
+    let refusal = dl_consistency(
+        crate::reason::prepare_reasoning_input(store.as_ref()).unwrap(),
+        &crate::reason::SelectedDomains::new([]).unwrap(),
+    )
+    .expect_err("a flat enumeration has no list to read");
+    let detail = format!("{refusal:?}");
+    assert!(
+        detail.contains("NativeSourceAdmissionRefusal") && detail.contains("IncompleteList"),
+        "{detail}"
     );
 }
 

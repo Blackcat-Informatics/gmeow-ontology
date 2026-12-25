@@ -250,6 +250,7 @@ pub(super) fn arms() -> Vec<Arm> {
         "minQualifiedCardinality",
         "maxQualifiedCardinality",
         "someValuesFrom",
+        "differentFrom",
         "equivalentClass",
         "intersectionOf",
     ]
@@ -261,7 +262,7 @@ pub(super) fn arms() -> Vec<Arm> {
         [FIRST.to_owned(), REST.to_owned()],
         NativeReadKind::Completed,
     ));
-    // An unqualified lower bound is withheld while its property has no declared kind.
+    // An unmet unqualified lower bound is withheld while its property has no declared kind.
     // The declaration writers therefore rank no later than this family, whose last round
     // observes their fixed point.
     cardinality.extend(declarations(["ObjectProperty", "DatatypeProperty"]));

@@ -107,7 +107,7 @@ impl PreparedMinimum {
                 "an object witness subject must be a resource",
             ));
         }
-        let Some(property) = crate::reason::dl::authored_property_iri(get(1)) else {
+        let Some(property) = crate::reason::dl::stored_property_operand(context.rel, get(1)) else {
             return Err(seminaive_err("an object witness property must be an IRI"));
         };
         let class = source.class.as_ref().map(|_| get(3));
