@@ -107,7 +107,7 @@ impl PreparedMinimum {
                 "an object witness subject must be a resource",
             ));
         }
-        let TermValue::Iri(property) = get(1) else {
+        let Some(property) = crate::reason::dl::stored_property_operand(context.rel, get(1)) else {
             return Err(seminaive_err("an object witness property must be an IRI"));
         };
         let class = source.class.as_ref().map(|_| get(3));
@@ -204,7 +204,7 @@ impl PreparedMinimum {
                 std::slice::from_ref(witness),
                 Fact {
                     subject: subject.clone(),
-                    predicate: property.clone(),
+                    predicate: property.to_owned(),
                     object: witness.clone(),
                 },
             )?;

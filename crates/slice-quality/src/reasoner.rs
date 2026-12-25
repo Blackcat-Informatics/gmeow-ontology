@@ -17,6 +17,7 @@
 use gmeow_logic::reason::{
     DomainProfile, LogicalGraph, SelectedDomains, SelectedLogicalWorld, prepare_reasoning_input,
 };
+use gmeow_logic::result::InformationState;
 use std::collections::BTreeSet;
 #[cfg(test)]
 use std::sync::Arc;
@@ -194,7 +195,8 @@ fn redundancy_probes(
 ///   the SHACL disjointness is a lossy projection of the canonical `A owl:disjointWith
 ///   B` (Principle 17). A co-typed counter-example the native reasoner finds
 ///   CONSISTENT is a silent hole: the negative space lives only in the SHACL
-///   projection, not in the logic core.
+///   projection, not in the logic core. A run that proves no clash and leaves a gap
+///   decides neither, so it is reported as undetermined with its first gap.
 ///
 /// The combined score is the met-obligation fraction `(load-bearing axioms +
 /// clashing logical counter-examples) / (authored axioms + logical counter-examples)`.
@@ -272,15 +274,17 @@ struct ClashTally {
     population: usize,
     /// Of those, the ones the reasoner proves inconsistent (module + fixture).
     clashing: usize,
-    /// One advisory per non-clashing logical counter-example (the silent holes).
+    /// One advisory per logical counter-example without a proved clash: a silent hole when
+    /// the theory is decided consistent, an undetermined check otherwise.
     findings: Vec<Finding>,
 }
 
 /// Verify the slice's counter-example fixtures against the DL reasoner: every
 /// fixture that co-types an individual under a SHACL-declared-disjoint class pair
-/// MUST clash (module + fixture reasons inconsistent). One that reasons consistent
-/// is a silent hole in the negative space — reported, named, and scored below
-/// perfect on the reasoner axis. Slice-local (only this slice's shapes, module, and
+/// MUST clash (module + fixture reasons inconsistent). One that is decided consistent
+/// is a silent hole in the negative space. One the reasoner cannot decide is reported as
+/// undetermined, with the reason. Both are named and scored below perfect on the
+/// reasoner axis. Slice-local (only this slice's shapes, module, and
 /// own counter-examples) and deterministic (sorted fixtures, sorted pairs).
 fn counterexample_clash_check(ctx: &ScoreContext) -> ClashTally {
     let mut findings = Vec::new();
@@ -322,33 +326,47 @@ fn counterexample_clash_check(ctx: &ScoreContext) -> ClashTally {
             docs.push(("module.ttl", module));
         }
         docs.push((*fixture_key, fixture_bytes));
-        let clashes = crate::dataset_from_documents(&docs)
-            .ok()
-            .and_then(|edb| {
-                let input = prepare_reasoning_input(&edb).ok()?;
-                let domains = slice_theory_domains().ok()?;
-                dl_consistency(input, &domains).ok()
-            })
-            .is_some_and(|v| !v.consistent || !v.unsatisfiable_classes.is_empty());
-
-        if clashes {
-            clashing += 1;
-        } else {
-            let (indiv, a, b) = &cotyped[0];
-            // The fixture's bare file name, as the on-disk `Path::file_name` predecessor
-            // reported it: the key is a forward-slash relative path, so the tail after
-            // the last separator is exactly that name.
-            let fname = fixture_key
-                .rsplit('/')
-                .next()
-                .unwrap_or("<counter-example>");
-            findings.push(advisory(
+        let verdict = crate::dataset_from_documents(&docs).and_then(|edb| {
+            dl_consistency(prepare_reasoning_input(&edb)?, &slice_theory_domains()?)
+        });
+        // Why the run decides nothing, or `None` when it decides the theory consistent.
+        let undetermined = match &verdict {
+            Ok(v) if !v.consistent || !v.unsatisfiable_classes.is_empty() => {
+                clashing += 1;
+                continue;
+            }
+            Ok(v) if v.information_state() == InformationState::Supported => None,
+            Ok(v) => Some(v.gaps.first().map_or_else(
+                || format!("unsupported constructs {:?}", v.coverage.unsupported),
+                |gap| gap.message.clone(),
+            )),
+            Err(error) => Some(error.to_string()),
+        };
+        let (indiv, a, b) = &cotyped[0];
+        // The fixture's bare file name, as the on-disk `Path::file_name` predecessor
+        // reported it: the key is a forward-slash relative path, so the tail after
+        // the last separator is exactly that name.
+        let fname = fixture_key
+            .rsplit('/')
+            .next()
+            .unwrap_or("<counter-example>");
+        let shared = format!(
+            "counter-example {fname} co-types <{indiv}> as both <{a}> and <{b}> — a class-disjointness the slice's SHACL shape declares —"
+        );
+        findings.push(match undetermined {
+            Some(reason) => advisory(
+                "slice-quality.reasoner.counterexample-undetermined",
+                format!(
+                    "{shared} and the native reasoner proves no clash but does not decide module + fixture: {reason}. Resolve what it leaves undecided before reading this as missing disjointness (Principle 17)."
+                ),
+            ),
+            None => advisory(
                 "slice-quality.reasoner.counterexample-no-clash",
                 format!(
-                    "counter-example {fname} co-types <{indiv}> as both <{a}> and <{b}> — a class-disjointness the slice's SHACL shape declares — yet the native reasoner finds module + fixture CONSISTENT. The negative space is SHACL-only: author the backing owl:disjointWith so the canonical logic derives the contradiction the shape projects (Principle 17)."
+                    "{shared} yet the native reasoner finds module + fixture CONSISTENT. The negative space is SHACL-only: author the backing owl:disjointWith so the canonical logic derives the contradiction the shape projects (Principle 17)."
                 ),
-            ));
-        }
+            ),
+        });
     }
     ClashTally {
         population,

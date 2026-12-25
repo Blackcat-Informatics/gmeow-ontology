@@ -549,6 +549,8 @@ pub(crate) struct RelationStore {
     /// insertion order, so at any point the live rows are exactly RowIds `0..row_count`.
     /// This is the single row-id source; the id never enters a derivation/provenance hash.
     row_count: usize,
+    /// How many leading rows are source statements, once [`Self::seal_source`] ran.
+    source_rows: Option<usize>,
     /// A permanently-empty relation handed to [`select`](Self::select) on a predicate
     /// miss, so an unknown predicate yields an empty [`RowCursor`] with NO `Option`
     /// branch on the per-row scan — the cursor is over a zero-length run, its `rel`
@@ -565,6 +567,7 @@ impl RelationStore {
             predicates: PredInterner::new(),
             relations: Vec::new(),
             row_count: 0,
+            source_rows: None,
             empty: Relation::default(),
         }
     }
@@ -617,6 +620,16 @@ impl RelationStore {
     /// per-key materialization.
     pub(crate) fn row_count(&self) -> usize {
         self.row_count
+    }
+
+    /// Mark every row inserted so far as a source statement and every later row as derived.
+    pub(crate) fn seal_source(&mut self) {
+        self.source_rows = Some(self.row_count);
+    }
+
+    /// Whether `row` is a source statement. Before [`Self::seal_source`] every row is one.
+    pub(crate) fn is_source_row(&self, row: RowId) -> bool {
+        self.source_rows.is_none_or(|rows| row.index() < rows)
     }
 
     /// The store's term dictionary — for resolving a selected id row's `(subject,

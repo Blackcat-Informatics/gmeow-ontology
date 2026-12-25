@@ -210,6 +210,35 @@ fn counterexample_that_fails_to_clash_is_reported_and_drops_score() {
     );
 }
 
+/// A run that proves no clash and leaves a gap decides nothing, so its advisory gives the
+/// gap and does not call the theory consistent. The obligation stays unmet.
+#[test]
+fn an_undecided_counterexample_is_not_reported_as_consistent() {
+    let f = Fixture::new("undetermined", false);
+    // A populated lower bound on a property of no declared kind is withheld.
+    std::fs::write(
+        &f.fixture,
+        format!(
+            "{PREFIXES}\nex:act a gmeow:InterpretationAct , gmeow:Observation , ex:Bounded .\n\
+             ex:Bounded owl:onProperty ex:undeclared ; owl:minCardinality 1 .\n"
+        ),
+    )
+    .unwrap();
+    let r = f.score();
+    assert_eq!(r.score, 0.0, "{:?}", r.messages);
+    assert_eq!(
+        r.codes,
+        ["slice-quality.reasoner.counterexample-undetermined"],
+        "{:?}",
+        r.messages
+    );
+    assert!(
+        !r.messages[0].contains("CONSISTENT") && r.messages[0].contains("minCardinality"),
+        "{:?}",
+        r.messages
+    );
+}
+
 /// A slice that authors the disjointness axiom BUT drops the SHACL projection shape
 /// still clashes; conversely, this test pins the discovery contract: without a
 /// SHACL-declared disjoint pair, a counter-example is NOT in the logical population

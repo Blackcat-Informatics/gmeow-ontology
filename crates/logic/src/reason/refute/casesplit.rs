@@ -401,6 +401,10 @@ struct WorldData {
     source_boundary: Option<FragmentBoundary>,
     admission_issues: BTreeMap<FragmentBoundary, Support>,
     source_premises: BTreeMap<(String, String, TermValue), Support>,
+    /// The `owl:inverseOf` values each node states in the source. `source_premises` also
+    /// takes derived schema, and a derived row neither completes nor spoils an
+    /// inverse-property expression.
+    source_inverses: BTreeMap<String, BTreeSet<TermValue>>,
     list_premises: BTreeMap<String, Support>,
     incomplete_lists: BTreeSet<String>,
     cyclic_lists: BTreeSet<String>,
@@ -907,6 +911,16 @@ impl Scan {
         };
         let subject = semantic_class_owner(&predicate, subject);
         let w = world_entry(&mut self.worlds, world.clone(), self.joint);
+        // Joint execution starts after source admission and ingests derived schema only.
+        if !self.joint && predicate == empty_property::INVERSE_OF {
+            w.source_inverses
+                .entry(subject.clone())
+                .or_default()
+                .insert(semantic_value(
+                    &predicate,
+                    &crate::reason::dataset::value(&quad.object),
+                ));
+        }
         if CONSISTENT_BLOCKING_PREDICATES.contains(&predicate.as_str())
             || matches!(
                 predicate.as_str(),

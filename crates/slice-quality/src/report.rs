@@ -44,6 +44,7 @@ pub const FINDING_CODES: &[&str] = &[
     "slice-quality.reasoner.closure-redundant",
     "slice-quality.reasoner.no-obligations",
     "slice-quality.reasoner.counterexample-no-clash",
+    "slice-quality.reasoner.counterexample-undetermined",
     // Per-axis advisory codes (axes.rs).
     "slice-quality.grounding.no-stereotype",
     "slice-quality.information.incomplete-coat",

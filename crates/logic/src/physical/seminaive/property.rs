@@ -23,6 +23,7 @@ mod datatype_constraint;
 mod list;
 mod minimum;
 use cardinality::PreparedCardinality;
+pub(crate) use cardinality::has_distinct_subset;
 pub(crate) use cardinality::{CardinalityPattern, CardinalitySet};
 pub(crate) use datatype_constraint::DatatypeConstraint;
 use datatype_constraint::{DatatypeEvaluation, PreparedDatatypeConstraint};
@@ -758,6 +759,7 @@ impl PreparedPropertyRule {
                 .value(bindings)
                 .expect("body-bound source operand");
             let valid_operand = crate::reason::dl::source_operand_issue(
+                context.rel,
                 selection.family,
                 predicate,
                 subject,
