@@ -454,15 +454,22 @@ preservation and reporting rules belong to GMEOW.
   paths retain their actual type and subclass statements.
   Object minimum and exact bounds produce compact native witness families. Qualified
   requests retain their explicit `onClass`; unqualified and `someValuesFrom` requests
-  require an explicit object-property declaration. An unqualified lower bound above
-  zero that some member does not meet, on a property declared neither an object nor a
-  datatype property, is withheld with an unmodeled-feature obstruction that names the
-  property; a bound that provably distinct existing fillers meet requests nothing and
-  stays decided. A property operand is a property IRI or an inverse-property expression:
-  a blank node whose source states exactly one `owl:inverseOf` value, itself a property
-  IRI. The closure relates that node to the converse pairs of the property. Any other
-  blank property operand is refused, and the fields of canonical key and characteristic
-  records admit a property IRI only. The universal object class admits
+  require an explicit object-property declaration. A `someValuesFrom` request or an
+  unqualified lower bound above zero that some member does not meet, on a property
+  declared neither an object nor a datatype property, is withheld with an
+  unmodeled-feature obstruction that names the property; a bound that provably distinct
+  existing fillers meet, asserted or derived, requests nothing and stays decided. An
+  inverse-property expression is a blank node whose source states exactly one
+  `owl:inverseOf` value, itself a property IRI. The closure relates that node to the
+  converse pairs of the property. A declaration of the property does not cover the
+  expression, whose own node must carry the declaration. A property IRI or an
+  inverse-property expression is required, and any other blank node refused, as the
+  `onProperty` value of a restriction, the subject of a domain, range or property
+  characteristic, either side of a property disjointness, the property of a negative
+  assertion, and a member of a property chain, key or disjoint-property list. The fields
+  of canonical key and characteristic records admit a property IRI only. Subproperty,
+  equivalent-property and inverse axioms are not checked for the form of their operands.
+  The universal object class admits
   existing resources without inventing membership evidence. Each family shares the
   native complete distinct-subset search with maximum checks; exhausting the selected
   search budget withholds completion and cannot authorize invention. Existing resource
