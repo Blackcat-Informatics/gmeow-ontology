@@ -11,7 +11,7 @@ use gmeow_docs::i18n_compile;
 use gmeow_dev_support::dev_common::{emit_report, fail, note, project_root};
 
 /// `gmeow-dev i18n extract [--root --output-dir --lang --terms-only]`.
-pub fn extract(
+pub(crate) fn extract(
     root: Option<&Path>,
     output_dir: Option<&Path>,
     lang: Option<&str>,
@@ -36,7 +36,7 @@ pub fn extract(
 }
 
 /// `gmeow-dev i18n lint [--root --max-fuzzy-ratio]`.
-pub fn lint(root: Option<&Path>, max_fuzzy_ratio: f64) -> i32 {
+pub(crate) fn lint(root: Option<&Path>, max_fuzzy_ratio: f64) -> i32 {
     let root = root.map(Path::to_path_buf).unwrap_or_else(project_root);
     let report = i18n_compile::lint_po_files(&root, max_fuzzy_ratio);
     emit_report(&report.ledger().project_report("i18n-lint"));
@@ -63,7 +63,7 @@ pub fn lint(root: Option<&Path>, max_fuzzy_ratio: f64) -> i32 {
 }
 
 /// `gmeow-dev i18n sync-english [--root --dry-run]`.
-pub fn sync_english(root: Option<&Path>, dry_run: bool) -> i32 {
+pub(crate) fn sync_english(root: Option<&Path>, dry_run: bool) -> i32 {
     let root = root.map(Path::to_path_buf).unwrap_or_else(project_root);
     let mut po_files: Vec<PathBuf> = Vec::new();
     collect_po(&root.join("slices"), &mut po_files);
@@ -155,7 +155,7 @@ fn collect_po(dir: &Path, out: &mut Vec<PathBuf>) {
 }
 
 /// `gmeow-dev i18n merge [--root --output --lang]`.
-pub fn merge(root: Option<&Path>, output: Option<&Path>, lang: Option<&str>) -> i32 {
+pub(crate) fn merge(root: Option<&Path>, output: Option<&Path>, lang: Option<&str>) -> i32 {
     let root = root.map(Path::to_path_buf).unwrap_or_else(project_root);
     match i18n_compile::merge_terms(&root, output, lang) {
         Ok(report) => {
@@ -176,7 +176,7 @@ pub fn merge(root: Option<&Path>, output: Option<&Path>, lang: Option<&str>) -> 
 }
 
 /// `gmeow-dev i18n export-csv [--root --output]`.
-pub fn export_csv(root: Option<&Path>, output: Option<&Path>) -> i32 {
+pub(crate) fn export_csv(root: Option<&Path>, output: Option<&Path>) -> i32 {
     let root = root.map(Path::to_path_buf).unwrap_or_else(project_root);
     match i18n_compile::export_csv(&root, output) {
         Ok(text) => {
@@ -190,7 +190,7 @@ pub fn export_csv(root: Option<&Path>, output: Option<&Path>) -> i32 {
 }
 
 /// `gmeow-dev i18n export-xliff [--root --output]`.
-pub fn export_xliff(root: Option<&Path>, output: Option<&Path>) -> i32 {
+pub(crate) fn export_xliff(root: Option<&Path>, output: Option<&Path>) -> i32 {
     let root = root.map(Path::to_path_buf).unwrap_or_else(project_root);
     match i18n_compile::export_xliff(&root, output) {
         Ok(text) => {

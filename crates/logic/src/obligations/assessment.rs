@@ -89,7 +89,7 @@ impl ObligationAssessment {
         self.ledger.iter_findings("verify")
     }
 
-    fn record(&mut self, diag: Diag) {
+    fn record(&mut self, diag: &Diag) {
         self.ledger.attach(diag, StageId::new("verify.obligations"));
     }
 }
@@ -342,7 +342,7 @@ fn assess_world(
             );
         }
         for diag in conditions {
-            assessment.record(attribute_to_candidates(diag, &obligation.iri, &candidates));
+            assessment.record(&attribute_to_candidates(diag, &obligation.iri, &candidates));
         }
         let counterexample = counterexample(&obligation.forbidden_predicate);
         let may_write = analysis.may_write(world, &obligation.forbidden_predicate)?;
@@ -360,7 +360,7 @@ fn assess_world(
                 if let Some(diag) =
                     check_finite_closure(&source_graph, obligation, &predicates, &candidates)
                 {
-                    assessment.record(diag);
+                    assessment.record(&diag);
                 }
             }
             ObligationDisposition::Unknown => {
@@ -376,7 +376,7 @@ fn assess_world(
                         diag.message().to_owned(),
                     );
                 }
-                assessment.record(diag);
+                assessment.record(&diag);
             }
             ObligationDisposition::SyntacticallyDischarged
             | ObligationDisposition::FiniteClosureDischarged => {
@@ -410,7 +410,7 @@ fn assess_world(
             analysis.inventory_detail(world)?,
             obligations.iter().map(|obligation| obligation.iri.as_str()).collect::<Vec<_>>(),
         ));
-    assessment.record(inventory);
+    assessment.record(&inventory);
     Ok(())
 }
 

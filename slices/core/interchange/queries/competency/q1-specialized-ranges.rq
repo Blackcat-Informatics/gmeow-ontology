@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Each specialization narrows the temperature range of its base revision.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?narrow ?base ?low ?high WHERE {
+  ?narrow gmeow:specializesProfile ?base ; gmeow:declaresField ?field .
+  ?field gmeow:fieldName "temperature" ; gmeow:lowerBound ?low ; gmeow:upperBound ?high }

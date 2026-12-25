@@ -8,6 +8,28 @@ use crate::physical::chase::WitnessPolicy;
 use crate::rule_ir::{EvalAtom, EvalTerm};
 use purrdf::TermValue;
 
+impl JointProgram {
+    /// Execute over borrowed native world partitions; a source-bound program refuses
+    /// this ingress because it requires its authenticated input.
+    pub(crate) fn materialize_facts(
+        &self,
+        input: &std::collections::BTreeMap<String, Vec<Fact>>,
+        max_steps: Option<u64>,
+    ) -> gmeow_errors::Result<NativeOutcome<JointMaterialization>> {
+        if self.source_contract.is_some() {
+            return Err(seminaive_err(
+                "a source-bound program requires its authenticated JointInput",
+            ));
+        }
+        self.materialize_worlds(
+            input.iter().map(|(world, facts)| {
+                Ok((world.as_str(), std::borrow::Cow::Borrowed(facts.as_slice())))
+            }),
+            max_steps,
+        )
+    }
+}
+
 pub(super) const WORLD: &str = "urn:joint:world";
 
 pub(super) fn atom(subject: &str, predicate: &str, object: &str) -> EvalAtom {

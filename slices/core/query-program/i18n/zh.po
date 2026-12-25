@@ -3573,8 +3573,8 @@ msgid "rerank winning passage"
 msgstr "重排胜出片段"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/rerankWinningPassage|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The source-supplied best-scoring passage text retained beside a candidate’s reported rerank score. It is an xsd:string literal and is present exactly on the scored outcome branch."
-msgstr "来源提供的最高分片段文本，在候选项报告的重排分数旁保留。它是 xsd:string 字面量，恰好在有分数结果分支上存在。"
+msgid "The source-supplied best-scoring passage text retained beside a candidate’s reported rerank score. It is a string, language-tagged when the source states the passage language, and is present exactly on the scored outcome branch."
+msgstr "来源提供的最高分片段文本，在候选项报告的重排分数旁保留。它是字符串，当来源说明片段的语言时带语言标签，恰好在有分数结果分支上存在。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/rerankWinningPassage|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Use to preserve which supplied passage accompanied a candidate’s reported score."

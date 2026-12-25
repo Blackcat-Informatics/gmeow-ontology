@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Time and temperature are recoverable from the output, while calibration, method and inputs need the companion.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ix: <https://blackcatinformatics.ca/gmeow/examples/interchange/>
+SELECT ?object ?method WHERE {
+  ?entry gmeow:originatingStep ix:richToFlat ; gmeow:ledgerStage gmeow:stageProjected ;
+    gmeow:selectedObject ?object ; gmeow:recoveryMethod ?method }

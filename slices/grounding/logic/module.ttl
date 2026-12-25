@@ -5879,6 +5879,35 @@ logic:wemiChainGuard a logic:Formula ; logic:relation <http://www.w3.org/1999/02
 logic:wemiChainCons a logic:Formula ; logic:relation gmeow:exemplifies ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "manifestationValue" ] .
 
+# Required facts of a schema. The strategy and the completeness formula are closed-world
+# required paths; the strategy value class is the four supported individuals. The governed
+# term is required by the guarded constraint below, because logic:formalizes is an annotation
+# property and carries no restriction.
+
+[ a logic:ClosureEntry ; logic:onClass logic:AbductiveSchema ; logic:closureKey "https://blackcatinformatics.ca/logic/repairStrategy" ; logic:closureValue logic:ClosedWorldClosure ] .
+[ a logic:ClosureEntry ; logic:onClass logic:AbductiveSchema ; logic:closureKey "https://blackcatinformatics.ca/logic/completenessFormula" ; logic:closureValue logic:ClosedWorldClosure ] .
+
+logic:AbductiveSchema logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty logic:repairStrategy ; logic:allValuesFrom [ logic:oneOf ( logic:StrategyRelatumCompletion logic:StrategyChainCompletion logic:StrategySortalSpecialization logic:StrategyFrameDeclaration ) ] ] ,
+    [ a logic:Restriction ; logic:onProperty logic:completenessFormula ; logic:allValuesFrom logic:Formula ] .
+
+logic:AbductiveSchemaFormalizesConstraint
+    a logic:GuardedImplicationConstraint ;
+    logic:formalizes logic:AbductiveSchema ;
+    logic:onClass logic:AbductiveSchema ;
+    logic:trigger logic:repairStrategy ;
+    logic:requires logic:formalizes ;
+    gmeow:graphBoxRole gmeow:boxCBox ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "abductive schema names its governed term"@x-gmeow-english ;
+    skos:definition "Requires a logic:AbductiveSchema that selects a repair strategy to name the term it governs through logic:formalizes. The advice producer discovers a schema by that link, so a schema without it supplies no advice."@x-gmeow-english ;
+    gmeow:useWhen "Use when admitting a schema record that selects a repair strategy for a modeling discipline."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not satisfy the requirement with a link to the discipline the schema repairs; that provenance belongs on logic:repairsDiscipline."@x-gmeow-english ;
+    gmeow:howToUse "Link the schema to the class or property whose completeness it advises through logic:formalizes, alongside its strategy and completeness formula."@x-gmeow-english ;
+    skos:scopeNote "The constraint reads the schema record alone. It checks that the governed term is named and neither resolves that term nor judges the completeness formula."@x-gmeow-english ;
+    skos:example "ex:schema logic:repairStrategy logic:StrategyChainCompletion ; logic:formalizes gmeow:Item ."@x-gmeow-english ;
+    logic:message "An abductive schema that selects a repair strategy must name the term it governs through logic:formalizes." .
+
 # ── Property-characteristic markers + the assertion vocabulary ────────────────────
 # The five property-characteristic sorts, minted standalone as the canonical logic:
 # carriers. logic:transitiveProperty, logic:asymmetricProperty and
@@ -25352,6 +25381,32 @@ logic:CompilerSourceBoundary
     gmeow:howToUse "Select the source, retain its path or format, and propagate the original failure."@x-gmeow-english ;
     skos:scopeNote "Successful source decoding does not establish semantic completeness."@x-gmeow-english ;
     skos:example "An unreadable source file fails before a theory is emitted."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxABox .
+
+logic:NativeEngineRefusal
+    a logic:Class ;
+    logic:subClassOf logic:LogicConformanceFailure ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "native engine refusal"@x-gmeow-english ;
+    skos:definition "An operational refusal by the native engine to execute a program for a reason it names: a program it cannot certify to terminate, or a source scope the selected profile does not execute. The engine neither failed nor decided, and the refusal retains its reason, the particulars the refusing step reported and any analysis bound that coarsened the analysis."@x-gmeow-english ;
+    gmeow:useWhen "Use when the native engine declines a program or a source scope and reports why."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not classify a crash, an internal fault or an exhausted resource limit as a refusal, and do not read a refusal as consistency or as a refutation."@x-gmeow-english ;
+    gmeow:howToUse "Report the selection as not decided, keep the refusal reason, each gap and each analysis bound, and let any other engine leg still decide."@x-gmeow-english ;
+    skos:scopeNote "A refusal says what the engine declined to run; it makes no claim about the program's models."@x-gmeow-english ;
+    skos:example "Two rules that feed an existential head back into its own body have no termination certificate, so the native engine refuses the program."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:NativeEngineAdmission
+    a logic:NamedIndividual ;
+    gmeow:enforcesFailureClass logic:NativeEngineRefusal ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "native engine admission"@x-gmeow-english ;
+    skos:definition "The operational boundary requiring the native engine to execute only programs it can certify and source scopes its selected profile executes, and to name the reason when it declines."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify the boundary enforced by native engine refusal diagnostics."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not replace a declined program with an empty or partial closure."@x-gmeow-english ;
+    gmeow:howToUse "Select the profile, retain the refusal reason, its gaps and its analysis bounds, and report the selection as not decided."@x-gmeow-english ;
+    skos:scopeNote "Execution failures remain distinct from this boundary; only a named refusal is a refusal."@x-gmeow-english ;
+    skos:example "A module-scoped axiom handed to the world-local template profile is declined with the axiom named."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxABox .
 
 logic:BloodPressureCorrespondenceRefusal

@@ -55,8 +55,8 @@ pub fn emit_action_identity(fingerprint_env: &str, pipeline_metadata: bool) -> R
     context.insert("rustc".into(), rustc.clone());
     let source = match selection {
         Some(selection) => {
-            if !hex_digest(&producer)
-                || !hex_digest(&compilation)
+            if !crate::is_hex_digest(&producer)
+                || !crate::is_hex_digest(&compilation)
                 || context.get("OPT_LEVEL").map(String::as_str) != Some("3")
             {
                 return Err(fail(
@@ -64,7 +64,7 @@ pub fn emit_action_identity(fingerprint_env: &str, pipeline_metadata: bool) -> R
                 ));
             }
             let expected = std::env::var(SELECTION_DIGEST_ENV).map_err(fail)?;
-            if !hex_digest(&expected) {
+            if !crate::is_hex_digest(&expected) {
                 return Err(fail("source selection document has no exact commitment"));
             }
             let path = PathBuf::from(selection);
@@ -131,7 +131,4 @@ pub fn emit_action_identity(fingerprint_env: &str, pipeline_metadata: bool) -> R
         );
     }
     Ok(())
-}
-fn hex_digest(value: &str) -> bool {
-    value.len() == 64 && value.bytes().all(|byte| byte.is_ascii_hexdigit())
 }

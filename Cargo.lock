@@ -839,14 +839,24 @@ dependencies = [
 name = "docs-print"
 version = "0.4.0"
 dependencies = [
+ "docs-print-source",
  "gmeow-docs",
  "gmeow-errors",
  "insta",
  "purrdf",
  "purrdf-hash",
+ "tempfile",
  "typst",
  "typst-assets",
  "typst-pdf",
+]
+
+[[package]]
+name = "docs-print-source"
+version = "0.4.0"
+dependencies = [
+ "gmeow-docs",
+ "purrdf-hash",
 ]
 
 [[package]]
@@ -1385,8 +1395,9 @@ version = "0.4.0"
 dependencies = [
  "assert_cmd",
  "clap",
- "docs-print",
+ "docs-print-source",
  "gmeow-action-cache",
+ "gmeow-build-inputs",
  "gmeow-bundle-import",
  "gmeow-cli-core",
  "gmeow-conformance",
@@ -1419,6 +1430,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "tempfile",
+ "tracing",
  "trycmd",
  "ureq",
 ]
@@ -1625,7 +1637,6 @@ dependencies = [
  "gmeow-cost-measure",
  "gmeow-errors",
  "gmeow-gts-profile",
- "gmeow-lang-form",
  "gmeow-logic-compile",
  "gmeow-math",
  "gmeow-ns",
@@ -1815,7 +1826,7 @@ dependencies = [
  "bincode",
  "bytes",
  "ciborium",
- "docs-print",
+ "docs-print-source",
  "gmeow-action-cache",
  "gmeow-affect",
  "gmeow-build-inputs",
@@ -1838,6 +1849,7 @@ dependencies = [
  "gmeow-select-rows",
  "gmeow-slice-brief",
  "gmeow-slice-quality",
+ "gmeow-substrate",
  "gmeow-transcode",
  "gmeow-validate",
  "insta",
@@ -1957,6 +1969,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "gmeow-substrate"
+version = "0.4.0"
+dependencies = [
+ "gmeow-cli-core",
+ "gmeow-errors",
+ "gmeow-toml-value",
+ "purrdf-lex",
+ "semver",
+ "sha2",
+ "tempfile",
+ "tracing",
+]
+
+[[package]]
 name = "gmeow-term-arena"
 version = "0.4.0"
 dependencies = [
@@ -2013,6 +2039,7 @@ dependencies = [
  "gmeow-logic-compile",
  "gmeow-math",
  "gmeow-ns",
+ "gmeow-substrate",
  "gmeow-test-batch-macros",
  "gmeow-toml-value",
  "gungraun",

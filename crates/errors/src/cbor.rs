@@ -141,7 +141,7 @@ impl Severity {
     ///
     /// # Errors
     /// Returns the sink's original failure.
-    fn write_cbor<W: Write + ?Sized>(&self, out: &mut W) -> io::Result<()> {
+    fn write_cbor<W: Write + ?Sized>(self, out: &mut W) -> io::Result<()> {
         head::write_text(
             out,
             match self {
@@ -172,7 +172,7 @@ impl FindingCategory {
     ///
     /// # Errors
     /// Returns the sink's original failure.
-    fn write_cbor<W: Write + ?Sized>(&self, out: &mut W) -> io::Result<()> {
+    fn write_cbor<W: Write + ?Sized>(self, out: &mut W) -> io::Result<()> {
         head::write_text(
             out,
             match self {
@@ -215,7 +215,7 @@ impl Standpoint {
     ///
     /// # Errors
     /// Returns the sink's original failure.
-    fn write_cbor<W: Write + ?Sized>(&self, out: &mut W) -> io::Result<()> {
+    fn write_cbor<W: Write + ?Sized>(self, out: &mut W) -> io::Result<()> {
         head::write_text(
             out,
             match self {
@@ -244,7 +244,7 @@ impl GuidanceModality {
     ///
     /// # Errors
     /// Returns the sink's original failure.
-    fn write_cbor<W: Write + ?Sized>(&self, out: &mut W) -> io::Result<()> {
+    fn write_cbor<W: Write + ?Sized>(self, out: &mut W) -> io::Result<()> {
         head::write_text(
             out,
             match self {
@@ -273,7 +273,7 @@ impl GuidanceSource {
     ///
     /// # Errors
     /// Returns the sink's original failure.
-    fn write_cbor<W: Write + ?Sized>(&self, out: &mut W) -> io::Result<()> {
+    fn write_cbor<W: Write + ?Sized>(self, out: &mut W) -> io::Result<()> {
         head::write_text(
             out,
             match self {
@@ -2222,8 +2222,8 @@ fn read_metadata_map(
                 "duplicate diagnostic metadata key {key}"
             )));
         }
-        let evidence = crate::JsonEvidence::from_canonical_json(read_text(value)?.to_owned())
-            .map_err(|error| {
+        let evidence =
+            crate::JsonEvidence::from_canonical_json(read_text(value)?).map_err(|error| {
                 DiagnosticCborError::caused_by("noncanonical diagnostic metadata evidence", error)
             })?;
         metadata.insert(key, evidence);

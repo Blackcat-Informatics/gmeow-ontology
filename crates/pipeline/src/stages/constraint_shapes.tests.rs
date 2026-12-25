@@ -4,6 +4,7 @@
 use super::*;
 use crate::stages::native_query;
 use purrdf::shapes::engine::parse_shapes;
+use purrdf::slice::rdf_query::DatasetAccumulator;
 
 fn repo_root() -> std::path::PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -70,7 +71,7 @@ fn irreflexivity_target_class_is_read_from_logic_domain() {
     let ds = authored(&format!(
         "{IRREFLEXIVE_ASSERTION}gmeow:rankedAbove logic:domain gmeow:Frame .\n"
     ));
-    let ttl = render_from_dataset(&ds).expect("a logic:domain-only property projects");
+    let ttl = project_constraint_shapes(&ds).expect("a logic:domain-only property projects");
     assert!(
         ttl.contains("sh:targetClass <https://blackcatinformatics.ca/gmeow/Frame>"),
         "{ttl}"
@@ -86,7 +87,7 @@ fn irreflexivity_target_class_still_reads_the_older_rdfs_domain() {
     let ds = authored(&format!(
         "{IRREFLEXIVE_ASSERTION}gmeow:rankedAbove rdfs:domain gmeow:Frame .\n"
     ));
-    let ttl = render_from_dataset(&ds).expect("an rdfs:domain-only property projects");
+    let ttl = project_constraint_shapes(&ds).expect("an rdfs:domain-only property projects");
     assert!(
         ttl.contains("sh:targetClass <https://blackcatinformatics.ca/gmeow/Frame>"),
         "{ttl}"
@@ -98,7 +99,7 @@ fn differing_domain_spellings_are_refused_naming_both_classes() {
     let ds = authored(&format!(
         "{IRREFLEXIVE_ASSERTION}gmeow:rankedAbove logic:domain gmeow:Frame ; rdfs:domain gmeow:Other .\n"
     ));
-    let error = render_from_dataset(&ds).expect_err("contradictory domains must not project");
+    let error = project_constraint_shapes(&ds).expect_err("contradictory domains must not project");
     let text = error.to_string();
     assert!(
         text.contains("gmeow/Frame") && text.contains("gmeow/Other"),
@@ -109,7 +110,7 @@ fn differing_domain_spellings_are_refused_naming_both_classes() {
 #[test]
 fn a_property_with_no_domain_is_refused_naming_logic_domain() {
     let ds = authored(IRREFLEXIVE_ASSERTION);
-    let error = render_from_dataset(&ds).expect_err("a domainless property must not project");
+    let error = project_constraint_shapes(&ds).expect_err("a domainless property must not project");
     assert!(error.to_string().contains("author logic:domain"), "{error}");
 }
 

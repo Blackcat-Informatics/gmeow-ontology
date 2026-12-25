@@ -42,3 +42,17 @@ fn blob_row_is_stable_across_repeated_calls() {
     assert_eq!(first.media_type, second.media_type);
     assert_eq!(first.rep, second.rep);
 }
+
+/// The print format is a mandatory row of every measurement: an input that is not a
+/// PDF, or that records no source digest, fails before any pipeline work instead of
+/// shrinking or staling the reported distribution.
+#[test]
+fn compiled_print_must_be_a_pdf_with_a_recorded_source() {
+    let print = |pdf: &[u8], input_key: &str| CompiledPrint {
+        pdf: pdf.to_vec(),
+        input_key: input_key.to_string(),
+    };
+    assert!(check_compiled_print(&print(b"%PDF-1.7", "blake3:abc")).is_ok());
+    assert!(check_compiled_print(&print(b"nope", "blake3:abc")).is_err());
+    assert!(check_compiled_print(&print(b"%PDF-1.7", " ")).is_err());
+}

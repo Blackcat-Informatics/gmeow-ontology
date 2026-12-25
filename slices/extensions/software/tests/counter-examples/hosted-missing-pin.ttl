@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Counter-example: a binding with no pin for the tree it serves.
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/software/hosting/counter/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+ex:unpinned a gmeow:HostedApplicationBinding ;
+    gmeow:logicalOrigin "https://docs.example.org/"^^xsd:anyURI ;
+    gmeow:logicalMount "/" .

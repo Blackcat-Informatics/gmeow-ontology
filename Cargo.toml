@@ -34,6 +34,8 @@ members = [
     # Deterministic Typst-source renderer + in-memory byte-reproducible PDF
     # compiler for the print documentation projection.
     "crates/docs-print",
+    # The typst-free half of the print projection: the Typst-source renderer.
+    "crates/docs-print-source",
     # Foundation-corpus importer: narrative JSONL corpus → RDF graph +
     # budget report + six lossy projections.
     "crates/foundation-corpus",
@@ -98,6 +100,8 @@ members = [
     "crates/select-rows",
     # Owned TOML value tree over the PurRDF TOML parser, for manifests and policy files.
     "crates/toml-value",
+    # PurRDF lock-identity check for the fuzz gate: a leaf, so the gate never builds the CLI.
+    "crates/substrate",
     # The executable math: ingestion front-ends: R scripts, ONNX graphs, and TSTP proof
     # derivations parsed into math: structures. It sits BESIDE crates/math rather than
     # inside it because the in-bundle producers are pinned pure and no-disk-read, so a
@@ -313,6 +317,10 @@ sha2 = "0.10"
 # Atomic, self-cleaning temp files: write a sibling temp file, fsync, rename over
 # the target, so a crash mid-write can never leave a torn artifact.
 tempfile = "3"
+gmeow-cli-core = { path = "crates/cli-core" }
+gmeow-errors = { path = "crates/errors" }
+gmeow-toml-value = { path = "crates/toml-value" }
+gmeow-substrate = { path = "crates/substrate" }
 # Subscriber-controlled diagnostic events. Never product data and never a gate — the
 # events surface only when the host CLI has installed a subscriber.
 tracing = "0.1"
@@ -416,7 +424,9 @@ lto = "fat"
 codegen-units = 1
 incremental = false
 debug = false
-strip = "symbols"
+# Keep the symbol table so profilers resolve names in `dist/bin/gmeow-dev`; DWARF debug
+# info is stripped, per the no-debug-symbol policy in docs/RUST-OPTIMIZATION.md.
+strip = "debuginfo"
 debug-assertions = true
 overflow-checks = true
 

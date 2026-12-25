@@ -22,10 +22,6 @@ use gmeow_pipeline::transcode::{Codec, transcode};
 struct MatrixRow {
     from: String,
     to: String,
-    #[allow(dead_code)]
-    lossy: bool,
-    #[allow(dead_code)]
-    loss_codes: Vec<String>,
 }
 
 // ── Source fixtures ───────────────────────────────────────────────────────────

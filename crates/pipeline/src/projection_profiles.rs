@@ -52,7 +52,7 @@ pub struct ProjectionProfile {
     pub cell_minimum: usize,
 }
 
-fn inventory_err(message: String) -> gmeow_errors::Diag {
+fn inventory_err(message: &str) -> gmeow_errors::Diag {
     gmeow_errors::Diag::of_kind(crate::error::StageFailed {
         cause: None,
         stage: "stage-mappings".to_string(),
@@ -65,10 +65,10 @@ fn authored_dataset(
     relative_path: &str,
 ) -> Result<std::sync::Arc<purrdf::RdfDataset>, gmeow_errors::Diag> {
     let path = root.join(relative_path);
-    let bytes =
-        std::fs::read(&path).map_err(|e| inventory_err(format!("read {}: {e}", path.display())))?;
+    let bytes = std::fs::read(&path)
+        .map_err(|e| inventory_err(&format!("read {}: {e}", path.display())))?;
     purrdf::parse_dataset(&bytes, "text/turtle", None)
-        .map_err(|e| inventory_err(format!("parse {}: {e}", path.display())))
+        .map_err(|e| inventory_err(&format!("parse {}: {e}", path.display())))
 }
 
 /// Lower the original projection-profile document without reparsing its authored bytes.
@@ -101,7 +101,7 @@ fn projection_profiles_from_dataset(
             continue;
         };
         let purrdf::RdfTerm::Literal(lit) = &quad.object else {
-            return Err(inventory_err(format!(
+            return Err(inventory_err(&format!(
                 "{subject}: {} must carry a literal",
                 quad.predicate
             )));
@@ -114,8 +114,7 @@ fn projection_profiles_from_dataset(
 
     if subjects.is_empty() {
         return Err(inventory_err(
-            "no gmeow:ProjectionProfile rows — the consumer down-projection inventory is empty"
-                .to_string(),
+            "no gmeow:ProjectionProfile rows — the consumer down-projection inventory is empty",
         ));
     }
 
@@ -125,39 +124,39 @@ fn projection_profiles_from_dataset(
         let source = match sources.get(iri).map(Vec::as_slice) {
             Some([one]) => one.clone(),
             Some(many) => {
-                return Err(inventory_err(format!(
+                return Err(inventory_err(&format!(
                     "{iri} has {} gmeow:profileSource values — a profile row names exactly one \
                      document",
                     many.len()
                 )));
             }
-            None => return Err(inventory_err(format!("{iri} has no gmeow:profileSource"))),
+            None => return Err(inventory_err(&format!("{iri} has no gmeow:profileSource"))),
         };
         if !source.starts_with(PROJECTIONS_DIR) {
-            return Err(inventory_err(format!(
+            return Err(inventory_err(&format!(
                 "{iri}: gmeow:profileSource {source:?} is not under {PROJECTIONS_DIR}/"
             )));
         }
         if !seen_sources.insert(source.clone()) {
-            return Err(inventory_err(format!(
+            return Err(inventory_err(&format!(
                 "{iri}: gmeow:profileSource {source:?} is declared more than once (the inventory \
                  is a set, and a duplicate would let one row mask another's deletion)"
             )));
         }
         let cell_minimum = match minimums.get(iri).map(Vec::as_slice) {
             Some([one]) => one.parse::<usize>().map_err(|_| {
-                inventory_err(format!(
+                inventory_err(&format!(
                     "{iri}: gmeow:profileCellMinimum {one:?} is not a non-negative integer"
                 ))
             })?,
             Some(many) => {
-                return Err(inventory_err(format!(
+                return Err(inventory_err(&format!(
                     "{iri} has {} gmeow:profileCellMinimum values — the floor is single-valued",
                     many.len()
                 )));
             }
             None => {
-                return Err(inventory_err(format!(
+                return Err(inventory_err(&format!(
                     "{iri} ({source}) has no gmeow:profileCellMinimum"
                 )));
             }
@@ -178,16 +177,17 @@ fn on_disk_profiles(root: &Path) -> Result<BTreeSet<String>, gmeow_errors::Diag>
     let dir = root.join(PROJECTIONS_DIR);
     let mut found: BTreeSet<String> = BTreeSet::new();
     let entries = std::fs::read_dir(&dir)
-        .map_err(|e| inventory_err(format!("read dir {}: {e}", dir.display())))?;
+        .map_err(|e| inventory_err(&format!("read dir {}: {e}", dir.display())))?;
     for entry in entries {
-        let entry = entry.map_err(|e| inventory_err(format!("read dir {}: {e}", dir.display())))?;
+        let entry =
+            entry.map_err(|e| inventory_err(&format!("read dir {}: {e}", dir.display())))?;
         let path = entry.path();
         if path.extension().and_then(|e| e.to_str()) != Some("ttl") {
             continue;
         }
         let name = entry.file_name();
         let name = name.to_str().ok_or_else(|| {
-            inventory_err(format!("non-UTF-8 profile file name in {}", dir.display()))
+            inventory_err(&format!("non-UTF-8 profile file name in {}", dir.display()))
         })?;
         found.insert(format!("{PROJECTIONS_DIR}/{name}"));
     }
@@ -260,7 +260,7 @@ impl ProjectionInventory {
             .map(String::as_str)
             .collect();
         if !missing.is_empty() {
-            return Err(inventory_err(format!(
+            return Err(inventory_err(&format!(
                 "{} declared consumer projection profile(s) are no longer on disk: {} — a consumer \
              down-projection surface was removed; restore it, or retire its gmeow:ProjectionProfile \
              row deliberately",
@@ -273,7 +273,7 @@ impl ProjectionInventory {
             .map(String::as_str)
             .collect();
         if !unregistered.is_empty() {
-            return Err(inventory_err(format!(
+            return Err(inventory_err(&format!(
                 "{} projection profile document(s) are not declared in the inventory: {} — mint a \
              gmeow:ProjectionProfile row with its cell floor",
                 unregistered.len(),
@@ -295,7 +295,7 @@ impl ProjectionInventory {
             }
         }
         if !below.is_empty() {
-            return Err(inventory_err(format!(
+            return Err(inventory_err(&format!(
                 "{} projection profile cell-count ratchet(s) breached: {}",
                 below.len(),
                 below.join("; ")

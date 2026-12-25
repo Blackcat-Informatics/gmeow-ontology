@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Synthetic moderation policy and reader view. The policy graph holds a protected label
+# and the decision to withhold it without acknowledgement; the reader view holds only the
+# post the reader may see. Every record is invented.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+ex:policy {
+    ex:protectedLabel a ex:ModerationLabel ;
+        ex:labelsRecord ex:hiddenPost ;
+        ex:labelValue "protected" .
+
+    ex:withholdDecision a gmeow:DisclosureDecision ;
+        gmeow:observationResult gmeow:disclosureNonAcknowledgement ;
+        ex:withholds ex:protectedLabel .
+}
+
+ex:readerView {
+    ex:visiblePost a gmeow:FeedPosting ;
+        ex:text "A post the reader may see."@x-gmeow-english .
+}
+
+# A post the reader saw until its withdrawal instant. The withdrawal is recorded on the
+# policy side; the reader-visible graph above never holds it.
+ex:readerHistory {
+    ex:earlierPost a gmeow:FeedPosting ;
+        ex:withdrawnAt "2026-10-01T00:00:00Z"^^xsd:dateTime ;
+        ex:text "A post the reader saw before its withdrawal."@x-gmeow-english .
+}

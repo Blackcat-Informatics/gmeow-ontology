@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# The recovery laws are claimed and not discharged.
+PREFIX ix: <https://blackcatinformatics.ca/gmeow/examples/interchange/>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
+SELECT ?law ?verdict WHERE {
+  ix:csvJsonCorrespondence logic:hasLawClaim ?claim .
+  ?claim logic:lawClaimed ?law ; logic:lawDischargeVerdict ?verdict }

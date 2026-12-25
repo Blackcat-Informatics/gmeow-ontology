@@ -1235,7 +1235,7 @@ pub fn reason_admitted_theory_within(
     super::admit_selected_source_rules(
         admission.inventory,
         &admission.selection,
-        super::SelectedRuleProfile::SourceProof,
+        &super::SelectedRuleProfile::SourceProof,
     )?;
     let contract = *input.ingress_contract();
     let closure = super::program::execute(&selected.prepared, input, domains, budget.max_steps)?;

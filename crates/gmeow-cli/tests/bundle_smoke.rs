@@ -337,9 +337,14 @@ fn embedded_bundle_equals_the_committed_snapshot() {
     let committed_bytes = gmeow_bundle_import::load_authenticated_source_bytes(&repo_root())
         .expect("authenticated producer bundle; tests never produce it");
     assert_eq!(
-        gmeow_cli::BUNDLE_GTS,
+        {
+            support::register_test_bundle();
+            gmeow_cli::shipped_bundle()
+        },
         committed_bytes.as_slice(),
         "the shipped binary's embedded bundle must equal the committed \
          generated/dist/gmeow.gts byte-for-byte"
     );
 }
+
+mod support;

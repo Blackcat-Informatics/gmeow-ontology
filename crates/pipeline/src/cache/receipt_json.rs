@@ -3,11 +3,14 @@
 
 //! Complete native receipt payloads; hydration preserves stored fields verbatim.
 
-use super::{RawInputDigest, ReceiptEntity, StageInputDigest, StageKeyContext, StageReceipt};
+use super::{
+    RawInputDigest, ReceiptEdgeReads, ReceiptEntity, ReceiptReads, StageInputDigest,
+    StageKeyContext, StageReceipt,
+};
 use gmeow_errors::json::read_unsigned;
 use purrdf_lex::json::{
-    Value,
-    record::{DecodeError, FromJson, Record},
+    Object, Value,
+    record::{DecodeError, FromJson, Record, ToJson},
 };
 
 ::purrdf_lex::json_record! { impl ToJson for StageInputDigest {
@@ -96,24 +99,65 @@ impl FromJson for ReceiptEntity {
     }
 }
 
-::purrdf_lex::json_record! { impl ToJson for StageReceipt {
-    "schema_version" => schema_version,
-    "action_key" => action_key,
-    "context" => context,
-    "stability" => stability,
-    "cache_disposition" => cache_disposition,
-    "product_digest" => product_digest,
-    "product_blob_digest" => product_blob_digest,
-    "product_blob_bytes" => product_blob_bytes,
-    "dataset_quads" => dataset_quads,
-    "default_graph" => default_graph,
-    "provenance" => provenance,
-    "content_store" => content_store,
-    "graphs" => graphs,
-    "blob_representations" => blob_representations,
-    "logical_artifacts" => logical_artifacts,
-    "typed_handles" => typed_handles,
+::purrdf_lex::json_record! { impl ToJson for ReceiptEdgeReads {
+    "producer" => producer,
+    "lanes" => lanes,
 }}
+impl FromJson for ReceiptEdgeReads {
+    fn from_json(value: &Value) -> Result<Self, DecodeError> {
+        let mut fields = Record::new(value, "struct ReceiptEdgeReads")?;
+        let result = Self {
+            producer: fields.required("producer")?,
+            lanes: fields.required("lanes")?,
+        };
+        fields.deny_unknown()?;
+        Ok(result)
+    }
+}
+
+::purrdf_lex::json_record! { impl ToJson for ReceiptReads {
+    "edges" => edges,
+    "holds_exit" => holds_exit,
+}}
+impl FromJson for ReceiptReads {
+    fn from_json(value: &Value) -> Result<Self, DecodeError> {
+        let mut fields = Record::new(value, "struct ReceiptReads")?;
+        let result = Self {
+            edges: fields.required("edges")?,
+            holds_exit: fields.required("holds_exit")?,
+        };
+        fields.deny_unknown()?;
+        Ok(result)
+    }
+}
+
+/// A receipt without recorded reads omits the `reads` member, so its bytes are those of a
+/// receipt written before reads were recorded.
+impl ToJson for StageReceipt {
+    fn to_json(&self) -> Value {
+        let object = Object::new()
+            .with("schema_version", self.schema_version.to_json())
+            .with("action_key", self.action_key.to_json())
+            .with("context", self.context.to_json())
+            .with("stability", self.stability.to_json())
+            .with("cache_disposition", self.cache_disposition.to_json())
+            .with("product_digest", self.product_digest.to_json())
+            .with("product_blob_digest", self.product_blob_digest.to_json())
+            .with("product_blob_bytes", self.product_blob_bytes.to_json())
+            .with("dataset_quads", self.dataset_quads.to_json())
+            .with("default_graph", self.default_graph.to_json())
+            .with("provenance", self.provenance.to_json())
+            .with("content_store", self.content_store.to_json())
+            .with("graphs", self.graphs.to_json())
+            .with("blob_representations", self.blob_representations.to_json())
+            .with("logical_artifacts", self.logical_artifacts.to_json())
+            .with("typed_handles", self.typed_handles.to_json());
+        Value::Object(match &self.reads {
+            Some(reads) => object.with("reads", reads.to_json()),
+            None => object,
+        })
+    }
+}
 impl FromJson for StageReceipt {
     fn from_json(value: &Value) -> Result<Self, DecodeError> {
         let mut fields = Record::new(value, "struct StageReceipt")?;
@@ -138,6 +182,7 @@ impl FromJson for StageReceipt {
             blob_representations: fields.required("blob_representations")?,
             logical_artifacts: fields.required("logical_artifacts")?,
             typed_handles: fields.required("typed_handles")?,
+            reads: fields.optional("reads")?,
         };
         fields.deny_unknown()?;
         Ok(result)

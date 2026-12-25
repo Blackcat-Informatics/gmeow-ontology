@@ -516,7 +516,11 @@ fn ac6_corrupt_bundle_and_malformed_manifest_hard_fail(std: &BundleStandards) {
 fn external_slice_bundle_contracts_share_one_bundle_decode() {
     type BundleContract = (&'static str, fn(&BundleStandards));
 
-    let std = BundleStandards::from_gts(gmeow_cli::BUNDLE_GTS).expect("load bundle standards");
+    let std = BundleStandards::from_gts({
+        support::register_test_bundle();
+        gmeow_cli::shipped_bundle()
+    })
+    .expect("load bundle standards");
     let cases: [BundleContract; 4] = [
         (
             "ac1_scores_external_slice_against_embedded_bundle",
@@ -558,3 +562,5 @@ fn external_slice_bundle_contracts_share_one_bundle_decode() {
         failures.join("\n")
     );
 }
+
+mod support;

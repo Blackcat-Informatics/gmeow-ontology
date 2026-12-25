@@ -162,7 +162,7 @@ fn closed_head(rule: &ExistentialRule, semantics: SemanticVocabulary) -> bool {
 }
 
 impl ConstructorClosedLists {
-    pub(super) fn certify(input: GrammarInput<'_>) -> Option<Self> {
+    pub(super) fn certify(input: &mut GrammarInput<'_>) -> Option<Self> {
         let semantics = input.flow.semantics();
         let protected: Vec<_> = [FIRST, REST, ONE_OF]
             .into_iter()

@@ -222,7 +222,7 @@ fn every_upstream_stop_preserves_unvisited_requests_and_actual_inference_allowan
             (OUTPUT_WORLD, output.snapshot()),
         ]);
         let batch = program
-            .finalize_remaining(&mut state, &mut worlds, &governor, stop.clone())
+            .finalize_remaining(&mut state, &mut worlds, &governor, &stop.clone())
             .unwrap();
         assert_eq!(governor.consumed, 4);
         assert_eq!(governor.remaining(), Some(13));
@@ -237,7 +237,7 @@ fn every_upstream_stop_preserves_unvisited_requests_and_actual_inference_allowan
         );
         assert!(
             program
-                .finalize_remaining(&mut state, &mut worlds, &governor, stop.clone())
+                .finalize_remaining(&mut state, &mut worlds, &governor, &stop.clone())
                 .unwrap()
                 .receipts
                 .is_empty()
@@ -250,7 +250,7 @@ fn every_upstream_stop_preserves_unvisited_requests_and_actual_inference_allowan
                     &mut state,
                     &mut worlds,
                     &governor,
-                    NativeContextualUpstreamStop::AnalysisExhausted {
+                    &NativeContextualUpstreamStop::AnalysisExhausted {
                         analyses: Vec::new()
                     },
                 )
@@ -400,7 +400,7 @@ fn an_unselected_contextual_operation_needs_no_upstream_stop_record() {
             &mut program.start(),
             &mut BTreeMap::new(),
             &StepGovernor::new(Some(13)),
-            NativeContextualUpstreamStop::AnalysisExhausted {
+            &NativeContextualUpstreamStop::AnalysisExhausted {
                 analyses: Vec::new(),
             },
         )

@@ -1165,7 +1165,7 @@ fn sibling_divergence_dir(out_dir: &Path) -> PathBuf {
 /// `verdicts` carries the committed status the harness re-asserts plus the W3C
 /// published verdict (recorded as provenance so a divergence case is queryable
 /// data, never a silent drop).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn write_case(
     out_dir: &Path,
     corpus_name: &str,
@@ -1392,7 +1392,6 @@ fn parse_consistency_entries(
 /// Reads `<input_rdf>` (RDF/XML), keeps only ConsistencyTest / InconsistencyTest
 /// entries, runs the native DL consistency path on each, and emits the ones the
 /// native path decides AND agrees with the W3C declared outcome.
-#[allow(clippy::too_many_arguments)]
 fn vendor_lane_a_from_manifest(
     input_rdf: &Path,
     out_dir: &Path,
@@ -2389,7 +2388,7 @@ fn grade_suite_corpus(
                 // unless it is in the committed quarantine baseline.
                 let published = entry.outcome().verdict_status().as_str().to_string();
                 comparisons.push(gmeow_logic::reason::ExternalComparison {
-                    case: slug.clone(),
+                    case: slug,
                     world: world_iri,
                     native: "incomplete".to_string(),
                     published,
@@ -2415,7 +2414,7 @@ fn grade_suite_corpus(
                 println!("SKIP {slug}: world N-Quads round-trip failed: {e}");
                 let published = entry.outcome().verdict_status().as_str().to_string();
                 comparisons.push(gmeow_logic::reason::ExternalComparison {
-                    case: slug.clone(),
+                    case: slug,
                     world: world_iri,
                     native: "incomplete".to_string(),
                     published,
@@ -2438,7 +2437,7 @@ fn grade_suite_corpus(
                 println!("SKIP {slug}: native DL consistency run failed: {e}");
                 let published = entry.outcome().verdict_status().as_str().to_string();
                 comparisons.push(gmeow_logic::reason::ExternalComparison {
-                    case: slug.clone(),
+                    case: slug,
                     world: world_iri,
                     native: "incomplete".to_string(),
                     published,
@@ -2598,7 +2597,7 @@ fn grade_ore_ontology(
         case: slug.to_string(),
         world: world_iri.to_string(),
         native: "incomplete".to_string(),
-        published: published.clone(),
+        published,
     };
 
     let bytes = match std::fs::read(path) {
@@ -2730,7 +2729,7 @@ fn grade_ore_corpus(
             OreOutcome::Agree => agree += 1,
             OreOutcome::DlGap => {
                 dl_gap += 1;
-                dl_gap_slugs.insert(slug.clone());
+                dl_gap_slugs.insert(slug);
             }
             OreOutcome::CorpusOnly => corpus_only += 1,
         }

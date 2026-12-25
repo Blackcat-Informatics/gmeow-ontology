@@ -80,7 +80,7 @@ impl I18nLintReport {
         self.ledger.verdict() == GateVerdict::Collected
     }
 
-    fn record(&mut self, diag: Diag) {
+    fn record(&mut self, diag: &Diag) {
         self.ledger.attach(diag, StageId::new("docs.i18n-lint"));
     }
 
@@ -101,7 +101,7 @@ impl I18nLintReport {
                 Standpoint::Binding,
             )
         };
-        self.record(at_source(
+        self.record(&at_source(
             Diag::new(
                 CatalogInconsistent::register(),
                 Grade::new(severity, category, standpoint),
@@ -675,6 +675,11 @@ fn read_literal_rows(source: &Path) -> Result<Vec<RdfLiteralRow>> {
     parse_rdf_literals(&bytes, "turtle").map_err(|error| at_source(error, source))
 }
 
+fn read_dataset_literal_rows(source: &Path) -> Result<Vec<RdfLiteralRow>> {
+    let bytes = fs::read(source).map_err(|error| source_io_error(source, "read", error))?;
+    parse_rdf_literals(&bytes, "trig").map_err(|error| at_source(error, source))
+}
+
 fn bcp47_to_internal_map_from_rows(rows: &[RdfLiteralRow]) -> BTreeMap<String, String> {
     let mut out = BTreeMap::from([
         ("en".to_owned(), "x-gmeow-english".to_owned()),
@@ -827,12 +832,18 @@ fn current_english_values(
         if optional_metadata(&examples)?.is_some() {
             let mut paths = directory_entries(&examples)?;
             paths.sort();
-            for source in paths
-                .iter()
-                .filter(|path| path.extension().is_some_and(|ext| ext == "ttl"))
-            {
-                collect(&read_literal_rows(source)?);
+            for source in &paths {
+                match source.extension().and_then(|ext| ext.to_str()) {
+                    Some("ttl") => collect(&read_literal_rows(source)?),
+                    Some("trig") => collect(&read_dataset_literal_rows(source)?),
+                    _ => {}
+                }
             }
+        }
+        // Competency questions carry tagged rationales that catalogs translate.
+        let competency = slice.join("tests").join("competency.ttl");
+        if optional_metadata(&competency)?.is_some() {
+            collect(&read_literal_rows(&competency)?);
         }
         let mappings = slice.join("mappings");
         let has_mappings = match mappings.symlink_metadata() {
@@ -903,7 +914,7 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
     let authored = match authored_literal_rows(root) {
         Ok(rows) => rows,
         Err(error) => {
-            report.record(error);
+            report.record(&error);
             return report;
         }
     };
@@ -911,14 +922,14 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
     let current = match current_english_values(root, &authored) {
         Ok(values) => values,
         Err(error) => {
-            report.record(error);
+            report.record(&error);
             return report;
         }
     };
     let fixtures = match fixture_source_values(root) {
         Ok(values) => values,
         Err(error) => {
-            report.record(error);
+            report.record(&error);
             return report;
         }
     };
@@ -930,7 +941,7 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
     let paths = match collect_po_paths(root) {
         Ok(paths) => paths,
         Err(error) => {
-            report.record(error);
+            report.record(&error);
             return report;
         }
     };
@@ -943,7 +954,7 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
         let text = match fs::read_to_string(&path) {
             Ok(text) => text,
             Err(err) => {
-                report.record(source_io_error(&path, "read PO file", err));
+                report.record(&source_io_error(&path, "read PO file", err));
                 continue;
             }
         };
@@ -960,7 +971,7 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
                 continue;
             }
             Err(err) => {
-                report.record(at_source(
+                report.record(&at_source(
                     err.with_context(format!("{rel}: PO parse error")),
                     &path,
                 ));
@@ -980,7 +991,7 @@ pub fn lint_po_files(root: &Path, max_fuzzy_ratio: f64) -> I18nLintReport {
         let entries = match parse_po(&text, true) {
             Ok(entries) => entries,
             Err(err) => {
-                report.record(at_source(
+                report.record(&at_source(
                     err.with_context(format!("{rel}: PO parse error")),
                     &path,
                 ));

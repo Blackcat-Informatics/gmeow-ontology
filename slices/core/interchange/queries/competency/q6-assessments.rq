@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# The flat form leaves conclusions unsupported, which differs from contradicted.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?conclusion ?over ?information WHERE {
+  ?assessment a gmeow:ConclusionAssessment ; gmeow:assessedConclusion ?conclusion ;
+    gmeow:assessedOver ?over ; gmeow:assessedInformation ?information }

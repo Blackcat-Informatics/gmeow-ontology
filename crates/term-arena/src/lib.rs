@@ -327,13 +327,13 @@ impl TermArena {
     }
 
     /// Intern an atomic leaf — an IRI or a literal, with its datatype/language intact.
-    pub fn intern_leaf(&mut self, tv: TermValue) -> StructNode {
+    pub fn intern_leaf(&mut self, tv: &TermValue) -> StructNode {
         let node = self.dag.intern_leaf(tv);
         self.brand(node)
     }
 
     /// Intern a named free-variable occurrence (rigid: not unifiable).
-    pub fn intern_free(&mut self, tv: TermValue) -> StructNode {
+    pub fn intern_free(&mut self, tv: &TermValue) -> StructNode {
         let node = self.dag.intern_free(tv);
         self.brand(node)
     }

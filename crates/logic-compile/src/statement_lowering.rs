@@ -102,12 +102,12 @@ pub struct StatementLowering {
 
 impl StatementLowering {
     /// Lower one `reifier rdf:reifies statement` declaration held in `graph`.
-    fn lower(&mut self, reifier: RdfTerm, statement: RdfTriple, graph: Option<RdfTerm>) {
+    fn lower(&mut self, reifier: &RdfTerm, statement: RdfTriple, graph: Option<&RdfTerm>) {
         if is_triple_term(&statement.subject) || is_triple_term(&statement.object) {
             // A nested triple term has no non-term component to decompose into. Emitting a
             // partial lowering here would be worse than emitting none: a rule joining on
             // subject and predicate alone would treat two different nested claims as one.
-            self.nested.push(reifier);
+            self.nested.push(reifier.clone());
             return;
         }
         let (subject, predicate, object, _) = statement.into_parts();
@@ -117,7 +117,7 @@ impl StatementLowering {
             (REIFIED_STATEMENT_OBJECT, object),
         ] {
             let mut row = RdfQuad::new(reifier.clone(), component, value);
-            row.graph_name.clone_from(&graph);
+            row.graph_name = graph.cloned();
             self.rows.push(row);
         }
     }
@@ -140,7 +140,7 @@ fn is_triple_term(term: &RdfTerm) -> bool {
 pub fn lower_reifiers(dataset: &RdfDataset) -> StatementLowering {
     let mut out = StatementLowering::default();
     for reifier in dataset.owned_reifiers() {
-        out.lower(reifier.reifier, reifier.statement, reifier.graph);
+        out.lower(&reifier.reifier, reifier.statement, reifier.graph.as_ref());
     }
     if let Some(reifies) = dataset.term_id_by_iri(RDF_REIFIES) {
         for quad in dataset.quads_for_pattern(None, Some(reifies), None, GraphMatch::Any) {
@@ -148,9 +148,9 @@ pub fn lower_reifiers(dataset: &RdfDataset) -> StatementLowering {
                 continue;
             };
             out.lower(
-                dataset.to_owned_term(quad.s),
+                &dataset.to_owned_term(quad.s),
                 *statement,
-                quad.g.map(|graph| dataset.to_owned_term(graph)),
+                quad.g.map(|graph| dataset.to_owned_term(graph)).as_ref(),
             );
         }
     }

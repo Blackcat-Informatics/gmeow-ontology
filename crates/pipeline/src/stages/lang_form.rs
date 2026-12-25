@@ -359,7 +359,7 @@ fn build_prose(text: &str, binding: &CarrierBinding) -> Result<Prose, gmeow_erro
         ),
         script_iri: iri(LANG_NS, &binding.script_local),
         sign_system_iri: binding.language_iri.clone(),
-        normalization: surface.normalization.clone(),
+        normalization: surface.normalization,
         // Hash the RAW literal text (no NFC transform) so the value coincides byte-for-byte
         // with the obligations gate's `candidate_source_hash`.
         source_hash: candidate_source_hash(text),

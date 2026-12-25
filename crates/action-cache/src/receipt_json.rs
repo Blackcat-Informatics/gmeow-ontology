@@ -29,7 +29,7 @@ impl FromJson for EmptyPayload {
     }
 }
 
-pub(super) fn decode_error(error: DecodeError) -> ActionCacheError {
+pub(super) fn decode_error(error: &DecodeError) -> ActionCacheError {
     ActionCacheError::message(format!("action cache JSON: {error}"))
 }
 

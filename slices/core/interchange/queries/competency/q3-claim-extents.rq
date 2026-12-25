@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Each claim is for every admitted value, for a checked instance, or for neither with a counterexample or missing evidence.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?claim ?extent ?counterexample ?missing WHERE {
+  ?claim a gmeow:PreservationClaim .
+  OPTIONAL { ?claim gmeow:claimExtent ?extent }
+  OPTIONAL { ?claim gmeow:claimCounterexample ?counterexample }
+  OPTIONAL { ?claim gmeow:claimMissingEvidence ?missing } }

@@ -645,7 +645,7 @@ fn alignment_citations(targets: &[AlignmentTargetInput]) -> Vec<Citation> {
 /// 11. [comment] if component_seam
 /// 12. doi_data (doi, resource, collection)
 /// 13. citation_list
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn build_dataset(
     sd: &SelfDescriptionInput,
     config: &ConfigInput,
@@ -653,9 +653,9 @@ fn build_dataset(
     resource: &str,
     title: &str,
     publication_date: &str,
-    relations: Vec<Relation>,
-    tdm: Vec<TdmResource>,
-    citations: Vec<Citation>,
+    relations: &[Relation],
+    tdm: &[TdmResource],
+    citations: &[Citation],
     component_seam: bool,
     crossmark_policy: Option<&str>,
 ) -> Node {
@@ -688,7 +688,7 @@ fn build_dataset(
         dataset.push_mut(access);
     }
 
-    if let Some(rel_prog) = build_relations(&relations) {
+    if let Some(rel_prog) = build_relations(relations) {
         dataset.push_mut(rel_prog);
     }
 
@@ -705,12 +705,12 @@ fn build_dataset(
     let mut doi_data = cr("doi_data");
     doi_data.push_mut(cr("doi").with_text(doi));
     doi_data.push_mut(cr("resource").with_text(resource));
-    if let Some(coll) = build_tdm_resources(&tdm) {
+    if let Some(coll) = build_tdm_resources(tdm) {
         doi_data.push_mut(coll);
     }
     dataset.push_mut(doi_data);
 
-    if let Some(cit) = build_citation_list(&citations) {
+    if let Some(cit) = build_citation_list(citations) {
         dataset.push_mut(cit);
     }
 
@@ -787,9 +787,9 @@ pub fn build_deposit_xml(
         &config.ontology_iri,
         &format!("{} (concept)", sd.title),
         &sd.publication_date,
-        concept_relations,
-        concept_tdm,
-        all_citations,
+        &concept_relations,
+        &concept_tdm,
+        &all_citations,
         false,
         crossmark_policy.as_deref(),
     );
@@ -814,9 +814,9 @@ pub fn build_deposit_xml(
                 &sd.version_iri,
                 &format!("{} (version {})", sd.title, sd.version),
                 &sd.release_date,
-                version_relations,
-                version_tdm,
-                version_citations,
+                &version_relations,
+                &version_tdm,
+                &version_citations,
                 true,
                 crossmark_policy.as_deref(),
             ))

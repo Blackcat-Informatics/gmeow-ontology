@@ -209,36 +209,6 @@ pub(crate) struct SortOrder {
 }
 
 impl SortOrder {
-    /// Build the order from a set of covering `(sub, super)` subsort edges, computing the
-    /// reflexive-transitive closure so [`Self::leq`] is a single set-membership test.
-    pub(crate) fn from_subclass_edges(edges: &[(NodeId, NodeId)]) -> Self {
-        let mut universe: HashSet<NodeId> = HashSet::new();
-        let mut direct: HashMap<NodeId, Vec<NodeId>> = HashMap::new();
-        for &(sub, sup) in edges {
-            universe.insert(sub);
-            universe.insert(sup);
-            direct.entry(sub).or_default().push(sup);
-        }
-        // Reflexive-transitive upward closure per node (DFS over the covering edges).
-        let mut up: HashMap<NodeId, HashSet<NodeId>> = HashMap::new();
-        for &node in &universe {
-            let mut reach: HashSet<NodeId> = HashSet::new();
-            reach.insert(node);
-            let mut stack = vec![node];
-            while let Some(cur) = stack.pop() {
-                if let Some(sups) = direct.get(&cur) {
-                    for &sup in sups {
-                        if reach.insert(sup) {
-                            stack.push(sup);
-                        }
-                    }
-                }
-            }
-            up.insert(node, reach);
-        }
-        Self { up, universe }
-    }
-
     /// The subsort test `a ⊑ b` (reflexive): `a` is `b` or reaches `b` through the closure.
     pub(crate) fn leq(&self, a: NodeId, b: NodeId) -> bool {
         a == b || self.up.get(&a).is_some_and(|s| s.contains(&b))
@@ -297,19 +267,6 @@ pub(crate) struct SortContext {
 }
 
 impl SortContext {
-    /// Bundle a subsort order with the rigid-term sort tagging and the function rank map.
-    pub(crate) fn new(
-        order: SortOrder,
-        term_sorts: HashMap<NodeId, NodeId>,
-        op_result_sort: HashMap<NodeId, NodeId>,
-    ) -> Self {
-        Self {
-            order,
-            term_sorts,
-            op_result_sort,
-        }
-    }
-
     /// The sort of `node` under substitution `s`, or `None` if it carries no sort obligation.
     ///
     /// Resolves `node` through `s` first (a bound metavariable takes its representative's
@@ -325,52 +282,6 @@ impl SortContext {
             NodeData::Bound { .. } | NodeData::Binder { .. } => None,
         }
     }
-}
-
-/// Unify `a` and `b` under substitution `s`, accumulating the most-general unifier into
-/// `s` in place.
-///
-/// The algorithm (each step resolves through `s` first, so it operates on representatives):
-///
-/// 1. `a`, `b` ← `resolve`d. If they are the same `NodeId`, they are alpha-equal by
-///    hash-consing → [`Unified::Ok`] with no work (the `O(1)` short-circuit).
-/// 2. [`NodeData::Meta`] vs any term: occurs-check ([`occurs_through`]); on pass, bind.
-/// 3. [`NodeData::App`]: operators unify, arities must match (else [`Unified::Clash`]),
-///    arguments unify pairwise.
-/// 4. [`NodeData::Binder`]: operators unify, sort-arity must match (else clash), sorts
-///    unify pairwise, then bodies. Because the sorts are children, an ill-SORTED binder
-///    pairing structurally clashes — sort EQUALITY is enforced for free, with NO
-///    alpha-renaming (locally-nameless de-Bruijn).
-/// 5. [`NodeData::Bound`]/[`NodeData::Leaf`]/[`NodeData::Free`]: rigid — equal iff the
-///    representatives are the same node (already handled by step 1), else clash.
-///
-/// # Locally-nameless scope discipline
-///
-/// Metavariables live in the ambient (top-level, depth-0) context. As unification descends
-/// through binders (rule 4 unifies bodies directly), the tracked binder `depth` records how
-/// many binders enclose the current position. A metavariable occurrence at `depth` denotes
-/// its ambient solution LIFTED by `depth` ([`whnf`]), so a solution is stored at depth 0:
-/// binding `m := t` at `depth` records `t` lowered by `depth` ([`shift_down`]). A `t` that
-/// mentions one of those `depth` local binders CANNOT be lowered — the bound variable would
-/// escape the metavariable's scope, which has no first-order unifier — so it is a
-/// [`Unified::Clash`] (the sound rejection a naive Robinson step would miss).
-///
-/// # Transactional (all-or-nothing) bindings
-///
-/// A multi-argument `App`/`Binder` unifies its children left-to-right and returns on the
-/// FIRST clash/occurs failure, so an early argument can already have bound a metavariable
-/// into `s` before a later argument fails — e.g. unifying `p(X,a)` against `p(b,c)` binds
-/// `X := b` on argument 0 before argument 1 clashes. A failed unification must leave `s`
-/// EXACTLY as it found it (the documented contract every caller relies on), so this entry
-/// point snapshots `s` before descending and restores the snapshot on any non-`Ok` outcome —
-/// the checkpoint/restore a partial bind through `unify_at` cannot itself undo.
-pub(crate) fn unify(dag: &mut TermDag, a: NodeId, b: NodeId, s: &mut Subst) -> Unified {
-    let checkpoint = s.clone();
-    let outcome = unify_at(dag, a, b, s, 0, None);
-    if outcome != Unified::Ok {
-        *s = checkpoint;
-    }
-    outcome
 }
 
 /// ORDER-SORTED [`unify`]: identical structural algorithm, but a metavariable binding also

@@ -447,10 +447,16 @@ fn gmeow_entity_kind(onto: &DslView, iri: &str) -> Option<&'static str> {
     None
 }
 
-/// The EDOAL kind implied by a term's `rdfs:range`: all datatype/literal ranges → a
+/// The EDOAL kind implied by a term's range (`logic:range`, else `rdfs:range`): all datatype/literal ranges → a
 /// `property`, any resource/class range → a `relation`. `None` when no range is declared.
 fn range_entity_kind(onto: &DslView, iri: &str) -> Option<&'static str> {
-    let ranges = onto.object_iris(iri, RDFS_RANGE);
+    // A present canonical `logic:range` decides the kind even when it is an anonymous
+    // expression with no IRI; the legacy `rdfs:range` applies only when none is declared.
+    let ranges = if onto.objects_of(iri, gmeow_ns::LOGIC_RANGE).is_empty() {
+        onto.object_iris(iri, RDFS_RANGE)
+    } else {
+        onto.object_iris(iri, gmeow_ns::LOGIC_RANGE)
+    };
     if ranges.is_empty() {
         return None;
     }
@@ -653,7 +659,7 @@ fn edoal_cells(
                 curie(&vc.to_class)
             );
             let key = format!("{i}-{}", local(&vc.to_class));
-            cells.push(make_cell(nt, cell, b, entity1, entity2, &label, &key, en));
+            cells.push(make_cell(nt, cell, b, &entity1, &entity2, &label, &key, en));
         }
         return Ok(cells);
     }
@@ -734,8 +740,8 @@ fn edoal_cells(
         nt,
         cell,
         b,
-        source,
-        target_entity,
+        &source,
+        &target_entity,
         &label,
         "0",
         en,
@@ -743,13 +749,16 @@ fn edoal_cells(
     Ok(cells)
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "an EDOAL cell is the N-Triples writer, the projection cell and binding, both entity IRIs, and the label, key and English text rendered into it; each comes from a different table in the projection"
+)]
 fn make_cell(
     nt: &mut Nt,
     cell: &ProjectionCell,
     b: &ProjectionBinding,
-    entity1: String,
-    entity2: String,
+    entity1: &str,
+    entity2: &str,
     label: &str,
     key: &str,
     en: &str,
@@ -760,8 +769,8 @@ fn make_cell(
     ));
     nt.add_iri(&node, RDF_TYPE, &format!("{ALIGN}Cell"));
     nt.add_lang_literal(&node, RDFS_LABEL, label, en);
-    nt.add_bnode_obj(&node, &format!("{ALIGN}entity1"), &entity1);
-    nt.add_bnode_obj(&node, &format!("{ALIGN}entity2"), &entity2);
+    nt.add_bnode_obj(&node, &format!("{ALIGN}entity1"), entity1);
+    nt.add_bnode_obj(&node, &format!("{ALIGN}entity2"), entity2);
     nt.add_string_literal(&node, &format!("{ALIGN}relation"), &b.relation);
     if let Some(transform) = &b.transform {
         let trans = nt.fresh_bnode();
@@ -783,9 +792,9 @@ fn attr_of(pattern: &MappingPattern) -> gmeow_errors::Result<String> {
     for atom in pattern.flat_atoms() {
         if atom.object_var.as_deref() == pattern.value.as_deref()
             && pattern.value.is_some()
-            && atom.predicate.is_some()
+            && let Some(predicate) = atom.predicate
         {
-            return Ok(atom.predicate.clone().unwrap());
+            return Ok(predicate);
         }
     }
     Err(Diag::of_kind(crate::error::Edoal {

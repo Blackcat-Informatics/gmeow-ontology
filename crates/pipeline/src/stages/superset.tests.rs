@@ -437,7 +437,7 @@ fn expected_output_inventory_round_trips_from_the_authored_module_ttl() {
     let expected = authored_expected();
     assert_eq!(
         expected.len(),
-        417,
+        406,
         "the authored inventory must hold every non-terminal generated/ path"
     );
     for p in &expected {
@@ -486,6 +486,85 @@ gmeow:pipeline-build a gmeow:Pipeline ."#;
     assert!(read_expected_outputs(&ds).is_err());
 }
 
+#[test]
+fn read_withheld_outputs_rejects_malformed_rows() {
+    // The statement is a set of generated/queries/*.put.rq legs; anything else is malformed.
+    let wrong_suffix = r#"@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+gmeow:pipeline-build gmeow:withholdsGeneratedOutput "generated/queries/sioc.rq" ."#;
+    let ds = purrdf::parse_dataset(wrong_suffix.as_bytes(), "text/turtle", None).unwrap();
+    assert!(read_withheld_outputs(&ds).is_err());
+    let non_literal = r#"@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+gmeow:pipeline-build gmeow:withholdsGeneratedOutput gmeow:not-a-literal ."#;
+    let ds = purrdf::parse_dataset(non_literal.as_bytes(), "text/turtle", None).unwrap();
+    assert!(read_withheld_outputs(&ds).is_err());
+    let duplicate = r#"@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+gmeow:pipeline-build gmeow:withholdsGeneratedOutput "generated/queries/sioc.put.rq" .
+gmeow:other gmeow:withholdsGeneratedOutput "generated/queries/sioc.put.rq" ."#;
+    let ds = purrdf::parse_dataset(duplicate.as_bytes(), "text/turtle", None).unwrap();
+    assert!(read_withheld_outputs(&ds).is_err());
+}
+
+#[test]
+fn inverse_legs_are_each_expected_or_withheld_exactly() {
+    // Every inverse leg is accounted for once: produced-and-expected (ml-schema) or
+    // declared-withheld (sioc, whose forward query is expected). Any other arrangement
+    // HARD-fails with a named path.
+    let expected: BTreeSet<String> = [
+        "generated/queries/ml-schema.put.rq",
+        "generated/queries/ml-schema.rq",
+        "generated/queries/sioc.rq",
+    ]
+    .into_iter()
+    .map(String::from)
+    .collect();
+    let withheld: BTreeSet<String> = ["generated/queries/sioc.put.rq"]
+        .into_iter()
+        .map(String::from)
+        .collect();
+    let produced = |paths: &[&str]| -> BTreeMap<String, Bytes> {
+        paths
+            .iter()
+            .map(|p| (p.to_string(), Bytes::new()))
+            .collect()
+    };
+    let legal = produced(&[
+        "generated/queries/ml-schema.put.rq",
+        "generated/queries/ml-schema.rq",
+        "generated/queries/sioc.rq",
+    ]);
+    check_inverse_legs(&legal, &expected, &withheld).expect("exact accounting passes");
+
+    // A withheld leg the bundle still produces is a regression: it HARD-fails.
+    let reintroduced = produced(&[
+        "generated/queries/ml-schema.put.rq",
+        "generated/queries/ml-schema.rq",
+        "generated/queries/sioc.rq",
+        "generated/queries/sioc.put.rq",
+    ]);
+    let err = check_inverse_legs(&reintroduced, &expected, &withheld).unwrap_err();
+    assert_eq!(err.code(), crate::error::ExpectedOutputMissing::register());
+    assert!(err.to_string().contains("generated/queries/sioc.put.rq"));
+
+    // An inverse leg that no statement accounts for HARD-fails.
+    let unaccounted = produced(&[
+        "generated/queries/ml-schema.put.rq",
+        "generated/queries/ml-schema.rq",
+        "generated/queries/sioc.rq",
+        "generated/queries/bibo.put.rq",
+    ]);
+    let err = check_inverse_legs(&unaccounted, &expected, &withheld).unwrap_err();
+    assert!(err.to_string().contains("generated/queries/bibo.put.rq"));
+
+    // A withheld statement whose forward query is not expected is a stale name: HARD FAIL.
+    let stale: BTreeSet<String> = ["generated/queries/gone.put.rq"]
+        .into_iter()
+        .map(String::from)
+        .collect();
+    let err = check_inverse_legs(&legal, &expected, &stale).unwrap_err();
+    assert!(err.to_string().contains("generated/queries/gone.rq"));
+}
+
+#[test]
 fn completeness_hard_fails_naming_every_dropped_output() {
     // The completeness anchor: dropping ONE declared path from the produced set fires the
     // ExpectedOutputMissing HARD FAIL, and the message names the missing path — exactly the

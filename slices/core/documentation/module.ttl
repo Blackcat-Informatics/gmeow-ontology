@@ -357,7 +357,7 @@ gmeow:docJudgment
     gmeow:addedInVersion "0.1.0" ;
     gmeow:termStability gmeow:stabilityExperimental ;
     rdfs:label "doc judgment"@x-gmeow-english ;
-    rdfs:range xsd:string ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string rdf:langString rdf:dirLangString ) ] ;
     skos:definition "The optional preservation / confidence judgment a gmeow:DocEvidence node carries when its kind has one — e.g. the distinct projection-loss preservation kinds (\"SoundUnderApproximation, ValidationOnly\") on a loss node. Absent when the kind carries no judgment; never a placeholder."@x-gmeow-english ;
     skos:example "ex:evCatLoss gmeow:docJudgment \"SoundUnderApproximation\" ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid inventing a judgment for a kind that has none (leave it absent) and avoid overloading it with the claim text — it is the preservation/confidence verdict, not the summary."@x-gmeow-english ;

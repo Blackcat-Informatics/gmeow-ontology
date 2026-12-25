@@ -84,6 +84,37 @@ impl CompetencyResult {
     }
 }
 
+/// Run every competency question in one slice's `tests/competency.ttl` against the
+/// checkout at `root` and return how many questions were run. The run writes nothing and
+/// records no verdict or receipt. Each question is evaluated in the lane it declares,
+/// over `root`'s repository graph plus the question's own data and import files (an
+/// external-corpus question uses only its own data and imports). Every
+/// failing question is aggregated into one error rather than counted.
+///
+/// # Errors
+///
+/// Returns an error when `root` is not a directory, is not the checkout already bound
+/// for this process, or does not contain `path`; when the spec does not load; or the
+/// aggregated diagnostic of each failing question.
+pub fn check_competency_file(root: &Path, path: &Path) -> Result<usize> {
+    let root = paths::bind_repo_root(root)?;
+    let spec = path.canonicalize().map_err(|error| {
+        gmeow_errors::Diag::of_kind(crate::error::CellAggregate {
+            detail: format!("canonicalize competency spec {}: {error}", path.display()),
+        })
+    })?;
+    if !spec.starts_with(root) {
+        return Err(gmeow_errors::Diag::of_kind(crate::error::CellAggregate {
+            detail: format!(
+                "competency spec {} is outside the bound checkout {}",
+                spec.display(),
+                root.display()
+            ),
+        }));
+    }
+    run_competency_file(&spec).map(|results| results.len())
+}
+
 /// Run every competency question in a `competency.ttl` spec file.
 ///
 /// # Errors

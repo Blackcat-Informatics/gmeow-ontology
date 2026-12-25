@@ -1432,10 +1432,7 @@ pub fn render_research_objects(
         let payload = render_source_turtle_payload(&bytes, label, &tag_map)?;
         assets.push((name.to_string(), payload));
     }
-    assets.push((
-        "lillith.croissant.jsonld".to_string(),
-        croissant_bytes.clone(),
-    ));
+    assets.push(("lillith.croissant.jsonld".to_string(), croissant_bytes));
     // Deterministic member order: the ProjectionPackage stores paths in lexical order, so
     // sort the caller list to match (and to keep the source resource order stable).
     assets.sort();

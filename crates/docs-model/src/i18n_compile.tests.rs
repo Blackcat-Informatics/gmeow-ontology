@@ -338,8 +338,8 @@ fn lint_valid_catalog_reports_no_errors() {
     assert_eq!(report.fuzzy_counts.get("x-gmeow-french"), Some(&0));
 }
 
-/// Native lint and merge resolve catalog entries against authored example and
-/// mapping literals in the owning slice.
+/// Native lint and merge resolve catalog entries against authored example
+/// (Turtle and TriG), competency-question and mapping literals in the owning slice.
 #[test]
 fn slice_examples_and_mappings_supply_english_translation_sources() {
     let (_tmp, root) = test_root("slice-translation-sources");
@@ -356,21 +356,53 @@ fn slice_examples_and_mappings_supply_english_translation_sources() {
             "association de paiements",
             false,
         ),
+        (
+            "urn:question|https://blackcatinformatics.ca/gmeow/cqRationale",
+            "the answer holds",
+            "la réponse tient",
+            false,
+        ),
+        (
+            "urn:post|rdfs:label",
+            "a quoted post",
+            "une publication citée",
+            false,
+        ),
     ];
     write_test_po(&root, "fr.po", &po_body(&entries));
     let slice = root.join("slices/core/test");
-    for (path, subject, english) in [
-        ("examples/authority.ttl", "urn:example", "court ruling"),
-        ("mappings/finance/payment", "urn:mapping", "payment mapping"),
+    let triple = |subject: &str, predicate: &str, english: &str| {
+        format!("<{subject}> <{predicate}> \"{english}\"@{ENGLISH_TAG} .")
+    };
+    for (path, source) in [
+        (
+            "examples/authority.ttl",
+            triple("urn:example", &format!("{RDFS_NS}label"), "court ruling"),
+        ),
+        (
+            "mappings/finance/payment",
+            triple("urn:mapping", &format!("{RDFS_NS}label"), "payment mapping"),
+        ),
+        (
+            "tests/competency.ttl",
+            triple(
+                "urn:question",
+                "https://blackcatinformatics.ca/gmeow/cqRationale",
+                "the answer holds",
+            ),
+        ),
+        (
+            "examples/history.trig",
+            format!(
+                "<urn:history> {{ {} }}",
+                triple("urn:post", &format!("{RDFS_NS}label"), "a quoted post")
+            ),
+        ),
     ] {
         let path = slice.join(path);
         fs::create_dir_all(path.parent().expect("slice artifact directory"))
             .expect("create artifact directory");
-        fs::write(
-            path,
-            format!("<{subject}> <{RDFS_NS}label> \"{english}\"@{ENGLISH_TAG} .\n"),
-        )
-        .expect("write authored translation source");
+        fs::write(path, format!("{source}\n")).expect("write authored translation source");
     }
 
     let lint = lint_po_files(&root, 100.0);
@@ -397,6 +429,16 @@ fn slice_examples_and_mappings_supply_english_translation_sources() {
             (
                 "urn:mapping".into(),
                 "association de paiements".into(),
+                Some("x-gmeow-french".into())
+            ),
+            (
+                "urn:question".into(),
+                "la réponse tient".into(),
+                Some("x-gmeow-french".into())
+            ),
+            (
+                "urn:post".into(),
+                "une publication citée".into(),
                 Some("x-gmeow-french".into())
             ),
         ])

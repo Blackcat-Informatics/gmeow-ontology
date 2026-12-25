@@ -3,28 +3,28 @@
   {
    "kind": "body",
    "members": [
-    "docs_print::doc_render::atx_heading",
+    "docs_print_source::doc_render::atx_heading",
     "gmeow_docs_model::source_map::atx_heading"
    ]
   },
   {
    "kind": "body",
    "members": [
-    "docs_print::doc_render::fence_marker",
+    "docs_print_source::doc_render::fence_marker",
     "gmeow_docs_model::source_map::fence_open"
    ]
   },
   {
    "kind": "body",
    "members": [
-    "docs_print::doc_render::find_backtick_run",
+    "docs_print_source::doc_render::find_backtick_run",
     "gmeow_docs::render::find_backtick_run"
    ]
   },
   {
    "kind": "body",
    "members": [
-    "docs_print::doc_render::sanitize",
+    "docs_print_source::doc_render::sanitize",
     "gmeow_docs::render::slugify",
     "gmeow_docs_model::rdf::iri_slug",
     "gmeow_docs_model::slug::slugify",
@@ -35,7 +35,7 @@
   {
    "kind": "body",
    "members": [
-    "docs_print::render::category_label",
+    "docs_print_source::render::category_label",
     "gmeow_docs::render::category_dir",
     "gmeow_docs::render::category_plural",
     "gmeow_docs::render::category_singular",
@@ -47,7 +47,7 @@
   {
    "kind": "body",
    "members": [
-    "docs_print::render::stage_local_name",
+    "docs_print_source::render::stage_local_name",
     "gmeow_bundle_view::export::slice_local_name",
     "gmeow_docs::render::local_name",
     "gmeow_docs_model::coverage::local_name",
@@ -1091,13 +1091,6 @@
   {
    "kind": "body",
    "members": [
-    "gmeow_pipeline::stages::constraint_catalog::load_authored_no_imports",
-    "gmeow_pipeline::stages::term_manifest::load_authored_no_imports"
-   ]
-  },
-  {
-   "kind": "body",
-   "members": [
     "gmeow_pipeline::stages::constraint_shapes::ConstraintShapesStage::input_files",
     "gmeow_pipeline::stages::frame_shapes::FrameShapesStage::input_files"
    ]
@@ -1561,13 +1554,6 @@
   {
    "kind": "shim",
    "members": [
-    "gmeow_build_inputs::build_script::hex_digest",
-    "gmeow_dev_cli::dev_sync::is_sha256"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
     "gmeow_cli::commands::short",
     "gmeow_logic::obligations::logic_local",
     "gmeow_pipeline::stages::result_shape_composition::logic_local",
@@ -1780,7 +1766,6 @@
     "gmeow_logic::dense::DenseInterner::new",
     "gmeow_logic::facts::PredInterner::new",
     "gmeow_logic::facts::TypedFactSet::new",
-    "gmeow_logic::physical::arena::RowArena::new",
     "gmeow_logic::physical::bitset::DenseBitset::new",
     "gmeow_logic::physical::store::witness::SkolemRegistry::new",
     "gmeow_logic::physical::unify::Subst::new",
@@ -1917,7 +1902,6 @@
    "kind": "shim",
    "members": [
     "gmeow_logic::derivation_graph::provenance_err",
-    "gmeow_logic::physical::proof::proof_err",
     "gmeow_logic::provenance::provenance_err"
    ]
   },
@@ -1979,7 +1963,6 @@
    "members": [
     "gmeow_logic::modal::modal_err",
     "gmeow_logic::reason::artifacts::reason_err",
-    "gmeow_logic::reason::el::reason_err",
     "gmeow_logic::reason::enactment::enactment_gate_err",
     "gmeow_logic::reason::enactment::refine::refine_err",
     "gmeow_logic::reason::math_gate::math_gate_err",
@@ -2301,13 +2284,6 @@
   {
    "kind": "shim",
    "members": [
-    "gmeow_pipeline::stages::constraint_catalog::ConstraintCatalogStage::new",
-    "gmeow_pipeline::stages::term_manifest::TermManifestStage::new"
-   ]
-  },
-  {
-   "kind": "shim",
-   "members": [
     "gmeow_pipeline::stages::frame_shapes::local_name",
     "gmeow_slicetest::dsl::local_name"
    ]
@@ -2516,9 +2492,9 @@
   "cli-shared-stdin": 1,
   "counting-allocator": 2,
   "escape-decode": 8,
-  "fixed-hasher-everywhere": 676,
+  "fixed-hasher-everywhere": 673,
   "fnv1a64": 5,
-  "frame-le": 52,
+  "frame-le": 51,
   "grammar-ws": 13,
   "hash-domain": 45,
   "json-pointer": 2,

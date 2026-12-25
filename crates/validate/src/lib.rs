@@ -38,6 +38,7 @@
 
 // Wasm-clean Tier-1 core: compiled on every target.
 pub mod codes;
+pub mod competency_paths;
 pub mod data_validate;
 pub mod error;
 pub mod findings;
@@ -108,8 +109,6 @@ pub mod crossref;
 // network. It was gated only by sitting inside the native-only block; the
 // browser-side slice-quality axes need it, so it belongs on both targets.
 pub mod distinctiveness;
-// Competency-query path roots: pure string logic, compiled on every target.
-pub mod competency_query;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod dsl;
 #[cfg(not(target_arch = "wasm32"))]
@@ -159,8 +158,6 @@ pub mod shape_oracle;
 pub mod signature;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod slice_ownership;
-#[cfg(not(target_arch = "wasm32"))]
-pub mod substrate;
 // The peerage-aware projection of `slice_ownership`'s undeclared-dependency
 // diagnostics: joins an undeclared semantic edge to the grounding-peerage
 // relation + seam registry so a registered `lang:`/`math:`/`logic:` crossing is

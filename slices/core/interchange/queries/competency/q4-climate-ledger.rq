@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# The ledger separates what may be lost, what each selected object needs, and what one run lost.
+PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?entry ?stage ?feature ?knowledge ?count ?step WHERE {
+  ?entry a gmeow:FidelityLossEntry ; gmeow:ledgerStage ?stage ; gmeow:affectedFeature ?feature ;
+    gmeow:countKnowledge ?knowledge ; gmeow:originatingStep ?step .
+  OPTIONAL { ?entry gmeow:lossCount ?count } }

@@ -97,6 +97,10 @@ reference (Principle 5): `OnlineAccount`/`holdsAccount`/`accountName` map to FOA
 `OnlineAccount`/`account`/`accountName`, with the decentralized-identity properties as
 GMEOW's canonical superset — FOAF-bound projections drop them as documented lossy drops
 (Principle 4).
+`accountServiceEndpoint` is a close match to DID Core's `serviceEndpoint`. `accountDid` and
+`accountName` have no mapping: DID Core uses the DID as the subject of a document and defines
+no property that carries it, and AT Protocol publishes the handle through lexicon records, not
+through a published RDF vocabulary.
 
 ## Dependencies
 
@@ -121,6 +125,51 @@ recorded (→ `schema:dissolutionDate`). `gmeow:accountServiceHomepage` is FOAF'
 The holder's usage status of an account — an **open value vocabulary** (active /
 dormant / historical). A retired account is `accountStatusHistorical` with
 `validUntil` in the past, retained for the record (P10), never deleted.
+
+## Account identity over time
+
+### gmeow:accountDid · gmeow:accountServiceEndpoint
+
+The DID names the account and survives every change below it. A **DID-preserving
+migration keeps the same account**: the hosting change adds one
+`gmeow:accountServiceEndpoint` statement and ends the earlier one, while the functional
+`gmeow:accountService` keeps naming the network. `accountServiceEndpoint` is deliberately
+not functional, because successive endpoints of one account coexist.
+
+The handle (`gmeow:accountName`), the hosting endpoint, the repository signing key
+(`gmeow:boundToKey`, with `gmeow:keyPurpose` on the key) and each controlling agent
+(`gmeow:holdsAccount`) change on their own timelines. Each is a separate claim scoped by
+`gmeow:validFrom` and `gmeow:validUntil` on its statement or on its reifier. A controller
+is a separate agent from the account, and a custodian and an original holder can overlap.
+Rotated keys stay on record; a key is current only while its binding period contains the
+instant of interest. A signature made with a key after its binding ended is *stale* and
+has no supporting binding at the time it was made.
+
+```turtle
+ex:acctA gmeow:accountDid "did:plc:examplealpha000000000001" .
+ex:handleA1 rdf:reifies <<( ex:acctA gmeow:accountName "alice.example.test" )>> ;
+    gmeow:validFrom "2026-01-01T00:00:00Z"^^xsd:dateTime ;
+    gmeow:validUntil "2026-04-01T00:00:00Z"^^xsd:dateTime .
+```
+
+A handle that moves to another account is a new claim on that account; it carries no
+earlier post, grant or external identity association (OIDC subject, WebID, wallet
+presenter) from the previous holder. Each such binding keeps its own evidence, and equal
+handles or display names never entail `owl:sameAs`.
+
+A resolver's reciprocal check of a handle is a `gmeow:HandleResolution` in the
+observations slice. It keeps the resolver (`gmeow:vantage`), the reified handle claim
+(`gmeow:observedFeature`), the observation time (`gmeow:observedAt`), the documents read
+(`gmeow:resolvedDocument`, each with `gmeow:versionLabel` and `gmeow:contentDigest`) and
+one `gmeow:HandleCheckOutcome`: reciprocal, resolves-only, document-lists-only or
+unreachable. A one-sided result is not a confirmation, and an unreachable resolver is not
+evidence either way.
+
+A verified repository signature supports a statement about the signed bytes only. It
+does not show that an individual authored or endorsed the signed text, and it grants
+nothing: the relying policy checks the binding that applied at signing time. The worked
+example is `examples/atproto-identity.ttl`; its competency questions give the current and
+the historical answers for the handle, endpoint, key and signer.
 
 ## Payment method vocabulary
 

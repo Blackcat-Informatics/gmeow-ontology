@@ -353,8 +353,8 @@ struct ProveReport<'inventory> {
 }
 
 impl<'inventory> ProveReport<'inventory> {
-    fn blank(decision: DecisionClass, diagnostic: Diag) -> Self {
-        let inputs = recorded_inputs(&diagnostic);
+    fn blank(decision: DecisionClass, diagnostic: &Diag) -> Self {
+        let inputs = recorded_inputs(diagnostic);
         Self {
             common: ReasoningReportCore::refused(
                 ReasoningOperation::AxiomConsistency,
@@ -368,7 +368,7 @@ impl<'inventory> ProveReport<'inventory> {
                 inputs,
                 ProgramIdentity::selected(PROVE_PROFILE, &["source-admission-pending"]),
                 EngineIdentity::gmeow_native(),
-                ReportDiagnostic::from_diag(&diagnostic),
+                ReportDiagnostic::from_diag(diagnostic),
             ),
             semantics: PROVE_SEMANTICS,
             refutations: Vec::new(),
@@ -400,7 +400,7 @@ impl<'inventory> ProveReport<'inventory> {
         let completed = native.map(|native| (native, OwlDlLeg::failed(&diagnostic)));
         let mut report = Self::blank(
             DecisionClass::ExecutionFailure,
-            with_inputs(diagnostic, inputs),
+            &with_inputs(diagnostic, inputs),
         );
         report.common.program = ProgramIdentity {
             profile: PROVE_PROFILE.to_owned(),
@@ -429,7 +429,7 @@ impl<'inventory> ProveReport<'inventory> {
         report
     }
 
-    fn execution_failure(&mut self, diagnostic: Diag) {
+    fn execution_failure(&mut self, diagnostic: &Diag) {
         self.common.verdict = DecisionClass::ExecutionFailure.as_str().to_owned();
         self.common.decision = DecisionClass::ExecutionFailure;
         self.common.evaluation_status = "failed".to_owned();
@@ -439,7 +439,7 @@ impl<'inventory> ProveReport<'inventory> {
         self.common.gate_admission = GateAdmission::Refused;
         self.common
             .diagnostics
-            .push(ReportDiagnostic::from_diag(&diagnostic));
+            .push(ReportDiagnostic::from_diag(diagnostic));
     }
 }
 
@@ -609,9 +609,11 @@ enum LoadFailure {
 impl LoadFailure {
     fn into_report(self) -> ProveReport<'static> {
         match self {
-            Self::Malformed(diagnostic) => ProveReport::blank(DecisionClass::Malformed, diagnostic),
+            Self::Malformed(diagnostic) => {
+                ProveReport::blank(DecisionClass::Malformed, &diagnostic)
+            }
             Self::Execution(diagnostic) => {
-                ProveReport::blank(DecisionClass::ExecutionFailure, diagnostic)
+                ProveReport::blank(DecisionClass::ExecutionFailure, &diagnostic)
             }
         }
     }
@@ -664,7 +666,7 @@ fn refuse_composed_outputs(
     let selection = admission.resolved_selection();
     let mut report = ProveReport::blank(
         DecisionClass::ExecutionFailure,
-        with_inputs(
+        &with_inputs(
             failure(
                 "COMPOSED_REQUIRED_OUTPUT_UNSUPPORTED",
                 "the resolved composed theory has no selected FOF export or proof-file contract",
@@ -697,16 +699,16 @@ fn refuse_composed_outputs(
             }],
         });
         if let Err(diagnostic) = remove_stale_required_output(files, Sink::Fof, path) {
-            report.execution_failure(diagnostic);
+            report.execution_failure(&diagnostic);
         }
     }
     if let Some(path) = request.proof_out {
-        report.execution_failure(failure(
+        report.execution_failure(&failure(
             "COMPOSED_PROOF_OUTPUT_UNSUPPORTED",
             "composed theory proof files require a composition-bound proof contract",
         ));
         if let Err(diagnostic) = remove_stale_required_output(files, Sink::Proof, path) {
-            report.execution_failure(diagnostic);
+            report.execution_failure(&diagnostic);
         }
     }
     report.native_admission = Some(admission);
@@ -738,7 +740,7 @@ pub(crate) fn prove(reporter: &dyn Reporter, request: &ProveRequest<'_>) -> i32 
                 reporter,
                 ProveReport::blank(
                     DecisionClass::Malformed,
-                    failure(
+                    &failure(
                         "CANON_PROOF_INPUTS",
                         "supply one JSON proof request for the embedded canon",
                     ),
@@ -770,7 +772,7 @@ fn prove_admitted(reporter: &dyn Reporter, request: &ProveRequest<'_>, files: &F
                 reporter,
                 ProveReport::blank(
                     DecisionClass::Malformed,
-                    with_inputs(diagnostic, &loaded.identities),
+                    &with_inputs(diagnostic, &loaded.identities),
                 ),
                 request,
                 files,
@@ -785,7 +787,7 @@ fn prove_admitted(reporter: &dyn Reporter, request: &ProveRequest<'_>, files: &F
                 reporter,
                 ProveReport::blank(
                     DecisionClass::ExecutionFailure,
-                    with_inputs(diagnostic, &loaded.identities),
+                    &with_inputs(diagnostic, &loaded.identities),
                 ),
                 request,
                 files,
@@ -810,7 +812,7 @@ fn prove_admitted(reporter: &dyn Reporter, request: &ProveRequest<'_>, files: &F
             .join("; ");
         let mut report = ProveReport::blank(
             DecisionClass::Malformed,
-            with_inputs(
+            &with_inputs(
                 failure("SOURCE_ADMISSION_MALFORMED", detail),
                 &loaded.identities,
             ),
@@ -830,7 +832,7 @@ fn prove_admitted(reporter: &dyn Reporter, request: &ProveRequest<'_>, files: &F
                 reporter,
                 ProveReport::blank(
                     DecisionClass::ExecutionFailure,
-                    with_inputs(diagnostic, &loaded.identities),
+                    &with_inputs(diagnostic, &loaded.identities),
                 ),
                 request,
                 files,
@@ -1003,13 +1005,13 @@ fn prove_admitted(reporter: &dyn Reporter, request: &ProveRequest<'_>, files: &F
                 report.export = Some(export);
                 if !written {
                     report.admission = admission;
-                    report.execution_failure(failure("SELECTED_EXPORT_BLOCKED", "--out selected a classical FOF output that its source admission cannot produce; inspect export.blockers and admission"));
+                    report.execution_failure(&failure("SELECTED_EXPORT_BLOCKED", "--out selected a classical FOF output that its source admission cannot produce; inspect export.blockers and admission"));
                     return publish_failure(reporter, report, request, files);
                 }
             }
             Err(diagnostic) => {
                 report.admission = admission;
-                report.execution_failure(diagnostic);
+                report.execution_failure(&diagnostic);
                 return publish_failure(reporter, report, request, files);
             }
         }
@@ -1025,12 +1027,12 @@ fn prove_admitted(reporter: &dyn Reporter, request: &ProveRequest<'_>, files: &F
                 )
             }),
             None => {
-                report.execution_failure(failure(
+                report.execution_failure(&failure(
                     "PROOF_NOT_RECORDED",
                     "--proof-out was selected but the OWL 2 DL leg recorded no proof for this selection",
                 ));
                 if let Err(error) = files.remove(Sink::Proof) {
-                    report.execution_failure(caused_failure(
+                    report.execution_failure(&caused_failure(
                         "PROOF_STALE_REMOVE_FAILED",
                         error,
                         format!("remove stale proof {}", path.display()),
@@ -1040,7 +1042,7 @@ fn prove_admitted(reporter: &dyn Reporter, request: &ProveRequest<'_>, files: &F
             }
         };
         if let Err(diagnostic) = written {
-            report.execution_failure(diagnostic);
+            report.execution_failure(&diagnostic);
             return publish_failure(reporter, report, request, files);
         }
     }
@@ -1115,6 +1117,84 @@ fn insert_lowering_residue(
     if let Some(selected) = selected {
         insert_unsupported_constructs(drops, selected.lowering_residue(), |_| false);
     }
+}
+
+/// Classify an error the native engine raised: a refusal it names, or a rule head the
+/// chase declines, leaves the leg `refused` with its reasons as drops; every other
+/// error is an execution failure (`NATIVE_EXECUTION_FAILED`, exit 5).
+fn native_engine_error(
+    error: Diag,
+    theory: &gmeow_logic_compile::frontend::CompiledTheory,
+    selected: Option<&gmeow_logic::reason::SelectedProgram>,
+    claims_read: Vec<ReadClaimReport>,
+    drops: &mut BTreeSet<DropRecord>,
+) -> Result<NativeLeg, Box<EngineFailure>> {
+    if let Some(budget) = diag_canonicalization_limit(&error) {
+        return Err(Box::new(EngineFailure {
+            native: None,
+            diagnostic: canonicalization_limit_failure(&budget, "native closure", error, &[]),
+            claims_read,
+        }));
+    }
+    let authored = match selected
+        .map(|program| program.authored_rule_formulas(theory))
+        .transpose()
+    {
+        Ok(names) => names.unwrap_or_default(),
+        Err(diagnostic) => {
+            return Err(Box::new(EngineFailure {
+                native: None,
+                diagnostic,
+                claims_read,
+            }));
+        }
+    };
+    if let Some(refusal) = error.downcast_ref::<gmeow_logic::error::NativeRefusal>() {
+        drops.insert(DropRecord::new(
+            ENGINE_NATIVE,
+            "NATIVE_REFUSED",
+            refusal.reason.clone(),
+        ));
+        for gap in &refusal.gaps {
+            drops.insert(DropRecord::new(
+                ENGINE_NATIVE,
+                "NATIVE_REFUSAL_REASON",
+                name_authored_rules(gap, &authored),
+            ));
+        }
+        for bound in &refusal.bounds {
+            drops.insert(DropRecord::new(
+                ENGINE_NATIVE,
+                ANALYSIS_BOUND,
+                bound.clone(),
+            ));
+        }
+        insert_lowering_residue(drops, selected);
+        return Ok(NativeLeg::refused(claims_read));
+    }
+    // A rule head the chase cannot carry is a construct the engine does not
+    // support, wherever the rule was authored. The chase's own check decides
+    // it; the whole program is then unexecuted, so the selection cannot be
+    // read as decided without this rule.
+    if let Some(refused) = error.downcast_ref::<gmeow_logic::error::RefusedRuleHead>() {
+        drops.insert(DropRecord::new(
+            ENGINE_NATIVE,
+            "UNSUPPORTED_CONSTRUCT",
+            name_authored_rules(&refused.to_string(), &authored),
+        ));
+        insert_lowering_residue(drops, selected);
+        return Ok(NativeLeg::refused(claims_read));
+    }
+    Err(Box::new(EngineFailure {
+        native: None,
+        diagnostic: caused_diagnostic(
+            "NATIVE_EXECUTION_FAILED",
+            error,
+            "run the native engine over the selection",
+            serde_json::Value::Null,
+        ),
+        claims_read,
+    }))
 }
 
 /// Run the native rule engine over the whole selection and add every construct it
@@ -1217,78 +1297,7 @@ fn native_leg(
     let (result, verdict) = match run {
         Ok(outcome) => outcome,
         Err(error) => {
-            if let Some(budget) = diag_canonicalization_limit(&error) {
-                return Err(Box::new(EngineFailure {
-                    native: None,
-                    diagnostic: canonicalization_limit_failure(
-                        &budget,
-                        "native closure",
-                        error,
-                        &[],
-                    ),
-                    claims_read,
-                }));
-            }
-            let authored = match selected
-                .as_ref()
-                .map(|program| program.authored_rule_formulas(theory))
-                .transpose()
-            {
-                Ok(names) => names.unwrap_or_default(),
-                Err(diagnostic) => {
-                    return Err(Box::new(EngineFailure {
-                        native: None,
-                        diagnostic,
-                        claims_read,
-                    }));
-                }
-            };
-            if let Some(refusal) = error.downcast_ref::<gmeow_logic::error::NativeRefusal>() {
-                drops.insert(DropRecord::new(
-                    ENGINE_NATIVE,
-                    "NATIVE_REFUSED",
-                    refusal.reason.clone(),
-                ));
-                for gap in &refusal.gaps {
-                    drops.insert(DropRecord::new(
-                        ENGINE_NATIVE,
-                        "NATIVE_REFUSAL_REASON",
-                        name_authored_rules(gap, &authored),
-                    ));
-                }
-                for bound in &refusal.bounds {
-                    drops.insert(DropRecord::new(
-                        ENGINE_NATIVE,
-                        ANALYSIS_BOUND,
-                        bound.clone(),
-                    ));
-                }
-                insert_lowering_residue(drops, selected.as_ref());
-                return Ok(NativeLeg::refused(claims_read));
-            }
-            // A rule head the chase cannot carry is a construct the engine does not
-            // support, wherever the rule was authored. The chase's own check decides
-            // it; the whole program is then unexecuted, so the selection cannot be
-            // read as decided without this rule.
-            if let Some(refused) = error.downcast_ref::<gmeow_logic::error::RefusedRuleHead>() {
-                drops.insert(DropRecord::new(
-                    ENGINE_NATIVE,
-                    "UNSUPPORTED_CONSTRUCT",
-                    name_authored_rules(&refused.to_string(), &authored),
-                ));
-                insert_lowering_residue(drops, selected.as_ref());
-                return Ok(NativeLeg::refused(claims_read));
-            }
-            return Err(Box::new(EngineFailure {
-                native: None,
-                diagnostic: caused_diagnostic(
-                    "NATIVE_EXECUTION_FAILED",
-                    error,
-                    "run the native engine over the selection",
-                    serde_json::Value::Null,
-                ),
-                claims_read,
-            }));
+            return native_engine_error(error, theory, selected.as_ref(), claims_read, drops);
         }
     };
     let source_complete = admission.complete_for(&result).map_err(|diagnostic| {
@@ -2245,7 +2254,7 @@ fn publish_report(
                 format!("write evidence report {}", path.display()),
             );
             let detail = diagnostic.message().to_owned();
-            report.execution_failure(diagnostic);
+            report.execution_failure(&diagnostic);
             emit_error(reporter, "gmeow-cli.prove.evidence-write-failed", detail);
         }
     }

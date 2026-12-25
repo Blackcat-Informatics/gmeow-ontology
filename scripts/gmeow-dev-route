@@ -1,0 +1,21 @@
+#!/bin/sh
+# Run a gmeow-dev command through the build its classification requires.
+#
+# A command that produces (the developer CLI's `requires_admission`) runs through the
+# authenticated producer build. Every other command runs from an ordinary development build.
+# The CLI answers the question itself, so no list of commands is kept here.
+set -eu
+
+kind=$(cargo run --quiet --locked -p gmeow-dev-cli --bin gmeow-dev -- producer-boundary -- "$@")
+case "$kind" in
+producer)
+	exec cargo xtask producer run -- "$@"
+	;;
+exempt)
+	exec cargo run --locked -p gmeow-dev-cli --bin gmeow-dev -- "$@"
+	;;
+*)
+	echo "gmeow-dev-route: unexpected producer-boundary answer '$kind'" >&2
+	exit 1
+	;;
+esac

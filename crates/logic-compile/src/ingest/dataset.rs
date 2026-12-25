@@ -7,7 +7,7 @@
 //! neither graph labels nor quoted propositions become assertions implicitly.
 
 use crate::graphutil::default_graph_pattern;
-use gmeow_ns::{LOGIC_DOMAIN, LOGIC_RANGE, RDFS_DOMAIN, RDFS_RANGE};
+use gmeow_ns::{LOGIC_DOMAIN, LOGIC_RANGE, LOGIC_RESTRICTION, RDFS_DOMAIN, RDFS_RANGE};
 use purrdf::{RdfDataset, TermId, TermRef, TermValue};
 use std::collections::BTreeSet;
 use std::sync::Mutex;
@@ -25,19 +25,6 @@ pub struct NamedPropertySignature {
     pub range: Vec<String>,
 }
 
-fn named_signature_endpoints(values: Vec<DslTerm>) -> Vec<String> {
-    let mut names: Vec<_> = values
-        .into_iter()
-        .filter_map(|value| match value {
-            DslTerm::Iri(iri) => Some(iri),
-            _ => None,
-        })
-        .collect();
-    names.sort();
-    names.dedup();
-    names
-}
-
 /// Borrow the lexical component of a native literal for a lexical DSL field.
 pub fn literal_lexical(term: &DslTerm) -> Option<&str> {
     match term {
@@ -48,6 +35,8 @@ pub fn literal_lexical(term: &DslTerm) -> Option<&str> {
 
 const RDF_TYPE: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type";
 const RDF_FIRST: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#first";
+const LOGIC_UNION_OF: &str = "https://blackcatinformatics.ca/logic/unionOf";
+const LOGIC_ON_PROPERTY: &str = "https://blackcatinformatics.ca/logic/onProperty";
 const RDF_REST: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest";
 const RDF_NIL: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil";
 
@@ -344,19 +333,107 @@ impl<'a> DslView<'a> {
 
     /// Read the named links of a property's authored domain and range. Canonical
     /// `logic:` declarations take precedence even when entirely anonymous.
-    /// Anonymous expressions are valid source values outside this named-link view.
+    ///
+    /// A domain is a set of named classes: each value is an IRI, or a
+    /// `logic:unionOf` whose members are all IRIs, and the union's members are read
+    /// as the domain (the property applies to any of them). A domain that is a
+    /// property restriction (a node typed `logic:Restriction` that names its property
+    /// with `logic:onProperty`) names no class, so it contributes nothing to this
+    /// view; such a domain carries a closed-world value check that the `logic:`
+    /// projection reads, not a class to link. Every other class expression as a
+    /// domain is refused. A range may be anonymous; it is outside this named-link
+    /// view.
+    ///
+    /// Several distinct named classes under one spelling are all returned, sorted and
+    /// deduplicated; no first-in-dataset-order choice is made. Several separate
+    /// `logic:domain` triples are read the same way, as a set of named classes, so a
+    /// consumer reads the result as "any of these", not as a conjunction.
     ///
     /// # Errors
-    /// Refuses a signature when both spellings of a field supply different
-    /// named endpoint sets.
+    /// Refuses a domain that is a class expression other than a union of IRIs or a
+    /// property restriction, and refuses a signature when both spellings of a field
+    /// supply different named endpoint sets.
     pub fn named_property_signature(
         &self,
         property: &str,
     ) -> gmeow_errors::Result<NamedPropertySignature> {
         Ok(NamedPropertySignature {
-            domain: self.named_signature_links(property, LOGIC_DOMAIN, RDFS_DOMAIN)?,
-            range: self.named_signature_links(property, LOGIC_RANGE, RDFS_RANGE)?,
+            domain: self.named_signature_links(property, LOGIC_DOMAIN, RDFS_DOMAIN, true)?,
+            range: self.named_signature_links(property, LOGIC_RANGE, RDFS_RANGE, false)?,
         })
+    }
+
+    /// The named endpoints of one field, under one spelling. Domains expand a
+    /// `logic:unionOf` into its member IRIs, pass over a property restriction, and
+    /// refuse any other class expression.
+    fn signature_endpoints(
+        &self,
+        property: &str,
+        predicate: &str,
+        domain: bool,
+    ) -> gmeow_errors::Result<Vec<String>> {
+        let mut names = Vec::new();
+        for value in self.objects_of(property, predicate) {
+            if let DslTerm::Iri(iri) = &value {
+                names.push(iri.clone());
+                continue;
+            }
+            if !domain || self.is_property_restriction(&value) {
+                continue;
+            }
+            let members = self.union_members(&value)?;
+            if members.is_empty() {
+                return Err(gmeow_errors::Diag::of_kind(crate::error::Frontend::new(
+                    format!(
+                        "property <{property}> declares a class expression as its domain in \
+                         <{predicate}>. A domain must be a named class, or a union of named \
+                         classes."
+                    ),
+                )));
+            }
+            for member in members {
+                match member {
+                    DslTerm::Iri(iri) => names.push(iri),
+                    _ => {
+                        return Err(gmeow_errors::Diag::of_kind(crate::error::Frontend::new(
+                            format!(
+                                "property <{property}> declares a union domain in \
+                                 <{predicate}> with a member that is not a named class. \
+                                 Every member of a union domain must be an IRI."
+                            ),
+                        )));
+                    }
+                }
+            }
+        }
+        names.sort();
+        names.dedup();
+        Ok(names)
+    }
+
+    /// Whether a class expression is a property restriction: typed
+    /// `logic:Restriction` and naming its property with an IRI `logic:onProperty`.
+    /// A node that has only one of the two is not recognized.
+    fn is_property_restriction(&self, value: &DslTerm) -> bool {
+        let typed = self
+            .objects_of_term(value, RDF_TYPE)
+            .iter()
+            .any(|class| class.as_iri() == Some(LOGIC_RESTRICTION));
+        typed
+            && self
+                .objects_of_term(value, LOGIC_ON_PROPERTY)
+                .iter()
+                .any(|property| property.as_iri().is_some())
+    }
+
+    /// The members of a `logic:unionOf` class expression, or none when the value is
+    /// not a union.
+    fn union_members(&self, value: &DslTerm) -> gmeow_errors::Result<Vec<DslTerm>> {
+        let heads = self.objects_of_term(value, LOGIC_UNION_OF);
+        match heads.first() {
+            Some(head) => self.rdf_list_strict(head),
+            None => Ok(Vec::new()),
+        }
     }
 
     fn named_signature_links(
@@ -364,16 +441,16 @@ impl<'a> DslView<'a> {
         property: &str,
         canonical: &str,
         legacy: &str,
+        domain: bool,
     ) -> gmeow_errors::Result<Vec<String>> {
-        let canonical_values = self.objects_of(property, canonical);
-        if canonical_values.is_empty() {
-            return Ok(named_signature_endpoints(self.objects_of(property, legacy)));
+        if self.objects_of(property, canonical).is_empty() {
+            return self.signature_endpoints(property, legacy, domain);
         }
-        let canonical_names = named_signature_endpoints(canonical_values);
+        let canonical_names = self.signature_endpoints(property, canonical, domain)?;
         if canonical_names.is_empty() {
             return Ok(canonical_names);
         }
-        let legacy_names = named_signature_endpoints(self.objects_of(property, legacy));
+        let legacy_names = self.signature_endpoints(property, legacy, domain)?;
         if !legacy_names.is_empty() && canonical_names != legacy_names {
             return Err(gmeow_errors::Diag::of_kind(crate::error::Frontend::new(
                 format!(

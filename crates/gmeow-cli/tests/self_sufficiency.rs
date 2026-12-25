@@ -169,7 +169,10 @@ fn installed_binary_states_its_identity_from_blinded_cwd() {
         "{identity}"
     );
     for (field, bytes) in [
-        ("bundle", gmeow_cli::BUNDLE_GTS),
+        ("bundle", {
+            support::register_test_bundle();
+            gmeow_cli::shipped_bundle()
+        }),
         ("codebook", gmeow_cli::GMN_CODEBOOK),
     ] {
         assert_eq!(
@@ -190,3 +193,5 @@ fn installed_binary_states_its_identity_from_blinded_cwd() {
         "{identity}"
     );
 }
+
+mod support;

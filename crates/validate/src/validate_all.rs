@@ -176,9 +176,9 @@ fn run_stage() -> StageId {
 }
 
 /// Fold a phase's original witnesses without reconstructing them from strings.
-fn intern_phase(ledger: &mut DiagLedger, phase: DiagLedger) -> bool {
+fn intern_phase(ledger: &mut DiagLedger, phase: &DiagLedger) -> bool {
     let fatal = phase.verdict() == GateVerdict::Fatal;
-    ledger.union(&phase);
+    ledger.union(phase);
     fatal
 }
 
@@ -268,13 +268,13 @@ fn intern_finding(
     for attribution in &finding.attributions {
         diag = diag.with_attribution(attribution.clone());
     }
-    ledger.attach(diag, stage);
+    ledger.attach(&diag, stage);
 }
 
 /// Intern a batch of SHACL findings (merged, per-example, or DSL) onto the run
 /// ledger under the `validate.shacl` stage at the Binding gate standpoint.
-fn intern_shacl_findings(ledger: &mut DiagLedger, findings: Vec<Finding>) {
-    for finding in &findings {
+fn intern_shacl_findings(ledger: &mut DiagLedger, findings: &[Finding]) {
+    for finding in findings {
         intern_finding(
             ledger,
             StageId::new("validate.shacl"),
@@ -532,7 +532,7 @@ impl ValidationRun {
                     &options.sameas_allowlist,
                 )
             })?;
-            short_circuit |= intern_phase(&mut run_ledger, result);
+            short_circuit |= intern_phase(&mut run_ledger, &result);
         }
         // The merged dataset owns the retained graph. No later phase reads the
         // per-document datasets after the identity ban has inspected them.
@@ -719,7 +719,7 @@ impl ValidationRun {
             let coverage = timed(&mut timings, "example-coverage-live", options, None, || {
                 check_example_coverage(&slices_path_str)
             })?;
-            intern_phase(&mut run_ledger, coverage);
+            intern_phase(&mut run_ledger, &coverage);
         }
 
         // Phase 8: merged SHACL validation against the shared store.
@@ -809,14 +809,14 @@ impl ValidationRun {
                 example_work: None,
             });
         }
-        intern_shacl_findings(&mut run_ledger, result);
+        intern_shacl_findings(&mut run_ledger, &result);
 
         // Phase 9: example coverage check.
         if let Some(slices_dir) = &options.slices_dir {
             let result = timed(&mut timings, "example-coverage", options, None, || {
                 check_example_coverage(slices_dir)
             })?;
-            intern_phase(&mut run_ledger, result);
+            intern_phase(&mut run_ledger, &result);
 
             // Phase 10: per-example SHACL via per-example base ∪ example dataset.
             let start = Instant::now();
@@ -836,7 +836,7 @@ impl ValidationRun {
                     example_work: Some(work),
                 });
             }
-            intern_shacl_findings(&mut run_ledger, result);
+            intern_shacl_findings(&mut run_ledger, &result);
         }
 
         // Mapping / statement / test / manifest SHACL each builds its own merged
@@ -952,7 +952,7 @@ impl ValidationRun {
 
         for phase_res in [mapping_res, statement_res, test_res, manifest_res] {
             if let Some((result, timing)) = phase_res? {
-                intern_shacl_findings(&mut run_ledger, result);
+                intern_shacl_findings(&mut run_ledger, &result);
                 if options.timings {
                     timings.push(timing);
                 }
@@ -979,7 +979,7 @@ impl ValidationRun {
         let mut advisory_claims = Vec::with_capacity(advisories.len());
         for advisory in &advisories {
             let projection = advisory.project();
-            advisory_ledger.attach(projection.diag, StageId::new("validate.advisory"));
+            advisory_ledger.attach(&projection.diag, StageId::new("validate.advisory"));
             advisory_claims.push(projection.claim);
             report.add_rule(advisory.rule());
         }
@@ -998,13 +998,13 @@ impl ValidationRun {
         // asserted graph only — an HONEST asserted-only surface (no fabricated reasoning), the
         // exact contract the producer doc records. There is no authored-only surface masquerading
         // as reasoned: the pipeline path unions the real closure, this path passes the real bundle.
-        let abductive_suggestions = crate::abductive::abductive_advisories(&dataset);
+        let abductive_suggestions = crate::abductive::abductive_advisories(&dataset)?;
         for suggestion in abductive_suggestions {
             let warrant_ref =
-                advisory_ledger.attach(suggestion.warrant, StageId::new("validate.advisory"));
+                advisory_ledger.attach(&suggestion.warrant, StageId::new("validate.advisory"));
             let projection = suggestion.advisory.project();
             advisory_ledger.attach(
-                projection.diag.with_antecedents([warrant_ref]),
+                &projection.diag.with_antecedents([warrant_ref]),
                 StageId::new("validate.advisory"),
             );
             advisory_claims.push(projection.claim);
@@ -1235,7 +1235,7 @@ fn deep_semantic_findings_dataset(
         policy,
         // Injected, never sampled — the deep pass certificate stays deterministic.
         DETERMINISTIC_ISSUED_AT,
-        projection_loss_codes,
+        &projection_loss_codes,
         gmeow_logic::certificate::CanonProfileMarker {
             profile_id: gmeow_gts_profile::canon_profile::GMEOW_CANON_PROFILE_ID.to_owned(),
             profile_version: gmeow_gts_profile::canon_profile::GMEOW_CANON_PROFILE_VERSION,
@@ -1830,7 +1830,7 @@ fn check_sameas_ban_from_parsed(
     for (path, ds) in parsed {
         for (subject_text, obj) in store::sameas_violations(ds, namespace, allowlist) {
             result.attach(
-                source_phase_violation(
+                &source_phase_violation(
                     path,
                     Some(&subject_text),
                     &obj,
@@ -1895,7 +1895,7 @@ fn check_example_coverage(slices_dir: &str) -> gmeow_errors::Result<DiagLedger> 
         }
         if !has_example {
             result.attach(
-                source_phase_violation(
+                &source_phase_violation(
                     &manifest,
                     None,
                     "examples",

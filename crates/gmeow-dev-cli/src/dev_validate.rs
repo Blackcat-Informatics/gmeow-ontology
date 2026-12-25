@@ -45,7 +45,7 @@ const TELEMETRY_SCHEMA_VERSION: u32 = 1;
 /// Making the universal rule registry-dependent instead would leave two escapes — a
 /// red gate, or "a registry-less bundle skips the medium check" — and the second is
 /// the silent degradation the medium axis exists to forbid.
-pub fn gts_frame_profile(path: &Path) -> i32 {
+pub(crate) fn gts_frame_profile(path: &Path) -> i32 {
     let bytes = match std::fs::read(path) {
         Ok(bytes) => bytes,
         Err(error) => return fail(format!("cannot read {}: {error}", path.display())),
@@ -95,7 +95,7 @@ pub fn gts_frame_profile(path: &Path) -> i32 {
 ///    registry-completeness check (every declared dictionary realized AND pinned, with
 ///    the pinned bytes matching the recorded digest and length), and the
 ///    declared-vs-actual reader-capability comparison.
-pub fn medium_gate(path: &Path, registry: &Path) -> i32 {
+pub(crate) fn medium_gate(path: &Path, registry: &Path) -> i32 {
     let bytes = match std::fs::read(path) {
         Ok(bytes) => bytes,
         Err(error) => return fail(format!("cannot read {}: {error}", path.display())),
@@ -151,8 +151,7 @@ pub fn medium_gate(path: &Path, registry: &Path) -> i32 {
 }
 
 /// `gmeow-dev validate [--gts --trust-policy --require-signed --trusted-key --deep …]`.
-#[allow(clippy::too_many_arguments)]
-pub fn validate(
+pub(crate) fn validate(
     timings: bool,
     timings_json: Option<&Path>,
     gts: Option<&Path>,
@@ -225,7 +224,7 @@ pub fn validate(
             gts_bytes: Some(gts_bytes),
             signature_config,
             deep,
-            shape_union_root: Some(root.clone()),
+            shape_union_root: Some(root),
             merged_shacl,
             ..ValidateOptions::default()
         };

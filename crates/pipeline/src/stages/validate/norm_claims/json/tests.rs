@@ -40,11 +40,11 @@ fn json_norm_claims_recorded_failure_retains_causal_identity() {
     use gmeow_errors::{Diag, DiagLedger, StageId};
     let mut ledger = DiagLedger::new();
     let cause = ledger.attach(
-        Diag::from(std::io::Error::other("premise")).with_focus("urn:norm-claims:premise"),
+        &Diag::from(std::io::Error::other("premise")).with_focus("urn:norm-claims:premise"),
         StageId::new("premise"),
     );
     let rejection = ledger.record(
-        Diag::from(std::io::Error::other("closure refused"))
+        &Diag::from(std::io::Error::other("closure refused"))
             .with_focus("urn:norm-claims:closure")
             .with_antecedents([cause]),
         StageId::new("closure"),

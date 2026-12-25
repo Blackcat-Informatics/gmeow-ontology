@@ -2599,7 +2599,9 @@ lang:projectionTargetName
     a logic:DatatypeProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     rdfs:label "projection target name"@x-gmeow-english ;
-    skos:definition "Names the external target a lang:ProjectionEmission lowers to — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47, and the like. Domain lang:ProjectionEmission, range xsd:string (stated in prose). The target is the addressee of the loss judgment: what preservation kind and unsupported constructs mean is fixed relative to it."@x-gmeow-english ;
+    logic:domain lang:ProjectionEmission ;
+    logic:range xsd:string ;
+    skos:definition "Names the external target a lang:ProjectionEmission lowers to — OntoLex-Lemon, CoNLL-U, EBNF, TEI, NIF, SemAF/AMR, BCP-47, and the like. The target is the addressee of the loss judgment: what preservation kind and unsupported constructs mean is fixed relative to it."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 lang:projectsSource
@@ -12921,7 +12923,7 @@ lang:reportedDependencyLabel
     a logic:DatatypeProperty ;
     logic:subPropertyOf lang:literalValue ;
     logic:domain lang:TokenParseReport ;
-    logic:range xsd:string ;
+    logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string rdf:langString rdf:dirLangString ) ] ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "reported dependency label"@x-gmeow-english ;
@@ -12977,3 +12979,554 @@ lang:TokenParseReport logic:subClassOf
     logic:onClass lang:TokenParseReport ;
     logic:closureKey "https://blackcatinformatics.ca/lang/parseInAnalysis" ;
     logic:closureValue logic:ClosedWorldClosure ] .
+
+# Serialization forms, positioned occurrences and columnar declarations.
+
+lang:SerializationForm
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "serialization form"@x-gmeow-english ;
+    skos:definition "A structured carrier syntax with fixed lexical and structural rules, not a domain datatype or a meaning."@x-gmeow-english ;
+    skos:scopeNote "The serialization form describes carrier syntax only and assigns no domain meaning."@x-gmeow-english ;
+    skos:example "ex:item a lang:SerializationForm ."@x-gmeow-english ;
+    gmeow:useWhen "Use when a serialization form has to be named or compared."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the serialization form as a statement about what a value means."@x-gmeow-english ;
+    gmeow:howToUse "Type the individual as lang:SerializationForm and keep its source artifact."@x-gmeow-english .
+
+lang:SerializedOccurrence
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "serialized occurrence"@x-gmeow-english ;
+    skos:definition "One positioned occurrence of a cell, member, element or column value in an artifact; equal values at different positions stay distinct."@x-gmeow-english ;
+    skos:scopeNote "The serialized occurrence describes carrier syntax only and assigns no domain meaning."@x-gmeow-english ;
+    skos:example "ex:item a lang:SerializedOccurrence ."@x-gmeow-english ;
+    gmeow:useWhen "Use when a serialized occurrence has to be named or compared."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the serialized occurrence as a statement about what a value means."@x-gmeow-english ;
+    gmeow:howToUse "Type the individual as lang:SerializedOccurrence and keep its source artifact."@x-gmeow-english .
+
+lang:ColumnForm
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "column form"@x-gmeow-english ;
+    skos:definition "The physical declaration of one column in a columnar representation, separate from what the field means."@x-gmeow-english ;
+    skos:scopeNote "The column form describes carrier syntax only and assigns no domain meaning."@x-gmeow-english ;
+    skos:example "ex:item a lang:ColumnForm ."@x-gmeow-english ;
+    gmeow:useWhen "Use when a column form has to be named or compared."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the column form as a statement about what a value means."@x-gmeow-english ;
+    gmeow:howToUse "Type the individual as lang:ColumnForm and keep its source artifact."@x-gmeow-english .
+
+lang:FieldQuoting
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "field quoting"@x-gmeow-english ;
+    skos:definition "Whether a delimited field is written inside quotation marks, not a property of its decoded value."@x-gmeow-english ;
+    skos:scopeNote "The field quoting describes carrier syntax only and assigns no domain meaning."@x-gmeow-english ;
+    skos:example "ex:item a lang:FieldQuoting ."@x-gmeow-english ;
+    gmeow:useWhen "Use when a field quoting has to be named or compared."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the field quoting as a statement about what a value means."@x-gmeow-english ;
+    gmeow:howToUse "Type the individual as lang:FieldQuoting and keep its source artifact."@x-gmeow-english .
+
+lang:RecordEnding
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "record ending"@x-gmeow-english ;
+    skos:definition "The octets, or their absence, that terminate one record of a delimited text."@x-gmeow-english ;
+    skos:scopeNote "The record ending describes carrier syntax only and assigns no domain meaning."@x-gmeow-english ;
+    skos:example "ex:item a lang:RecordEnding ."@x-gmeow-english ;
+    gmeow:useWhen "Use when a record ending has to be named or compared."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the record ending as a statement about what a value means."@x-gmeow-english ;
+    gmeow:howToUse "Type the individual as lang:RecordEnding and keep its source artifact."@x-gmeow-english .
+
+lang:PhysicalType
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "physical type"@x-gmeow-english ;
+    skos:definition "The storage primitive of a column, not the value domain it encodes."@x-gmeow-english ;
+    skos:scopeNote "The physical type describes carrier syntax only and assigns no domain meaning."@x-gmeow-english ;
+    skos:example "ex:item a lang:PhysicalType ."@x-gmeow-english ;
+    gmeow:useWhen "Use when a physical type has to be named or compared."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the physical type as a statement about what a value means."@x-gmeow-english ;
+    gmeow:howToUse "Type the individual as lang:PhysicalType and keep its source artifact."@x-gmeow-english .
+
+lang:LogicalAnnotation
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "logical annotation"@x-gmeow-english ;
+    skos:definition "A declared reading layered on a physical column type, such as decimal or timestamp."@x-gmeow-english ;
+    skos:scopeNote "The logical annotation describes carrier syntax only and assigns no domain meaning."@x-gmeow-english ;
+    skos:example "ex:item a lang:LogicalAnnotation ."@x-gmeow-english ;
+    gmeow:useWhen "Use when a logical annotation has to be named or compared."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the logical annotation as a statement about what a value means."@x-gmeow-english ;
+    gmeow:howToUse "Type the individual as lang:LogicalAnnotation and keep its source artifact."@x-gmeow-english .
+
+lang:RepetitionMode
+    a logic:Class , logic:Kind ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "repetition mode"@x-gmeow-english ;
+    skos:definition "Whether a column occurrence is mandatory, optional or repeated within its parent."@x-gmeow-english ;
+    skos:scopeNote "The repetition mode describes carrier syntax only and assigns no domain meaning."@x-gmeow-english ;
+    skos:example "ex:item a lang:RepetitionMode ."@x-gmeow-english ;
+    gmeow:useWhen "Use when a repetition mode has to be named or compared."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the repetition mode as a statement about what a value means."@x-gmeow-english ;
+    gmeow:howToUse "Type the individual as lang:RepetitionMode and keep its source artifact."@x-gmeow-english .
+
+lang:csvRectangular
+    a logic:NamedIndividual , lang:SerializationForm ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "rectangular CSV"@x-gmeow-english ;
+    skos:definition "UTF-8 comma-separated text whose records all have one width, admitting both CRLF and bare LF record endings."@x-gmeow-english ;
+    skos:scopeNote "The rectangular CSV is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:csvRectangular ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the rectangular CSV."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the rectangular CSV from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:csvRectangular by IRI and add no local copy."@x-gmeow-english .
+
+lang:orderedJson
+    a logic:NamedIndividual , lang:SerializationForm ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "ordered JSON"@x-gmeow-english ;
+    skos:definition "One UTF-8 JSON value whose member occurrences keep input order and duplicates and whose numbers keep their exact tokens."@x-gmeow-english ;
+    skos:scopeNote "The ordered JSON is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:orderedJson ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the ordered JSON."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the ordered JSON from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:orderedJson by IRI and add no local copy."@x-gmeow-english .
+
+lang:parquetLogicalForm
+    a logic:NamedIndividual , lang:SerializationForm ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "Parquet logical columns"@x-gmeow-english ;
+    skos:definition "The columnar representation of declared fields through physical types, logical annotations, nesting and repetition, without page or footer layout."@x-gmeow-english ;
+    skos:scopeNote "The Parquet logical columns is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:parquetLogicalForm ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the Parquet logical columns."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the Parquet logical columns from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:parquetLogicalForm by IRI and add no local copy."@x-gmeow-english .
+
+lang:quotedField
+    a logic:NamedIndividual , lang:FieldQuoting ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "quoted field"@x-gmeow-english ;
+    skos:definition "A field written between quotation marks with internal marks doubled."@x-gmeow-english ;
+    skos:scopeNote "The quoted field is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:quotedField ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the quoted field."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the quoted field from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:quotedField by IRI and add no local copy."@x-gmeow-english .
+
+lang:unquotedField
+    a logic:NamedIndividual , lang:FieldQuoting ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "unquoted field"@x-gmeow-english ;
+    skos:definition "A field written bare, containing no comma, quotation mark, carriage return or line feed."@x-gmeow-english ;
+    skos:scopeNote "The unquoted field is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:unquotedField ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the unquoted field."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the unquoted field from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:unquotedField by IRI and add no local copy."@x-gmeow-english .
+
+lang:endingCrlf
+    a logic:NamedIndividual , lang:RecordEnding ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "CRLF ending"@x-gmeow-english ;
+    skos:definition "A carriage return followed by a line feed."@x-gmeow-english ;
+    skos:scopeNote "The CRLF ending is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:endingCrlf ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the CRLF ending."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the CRLF ending from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:endingCrlf by IRI and add no local copy."@x-gmeow-english .
+
+lang:endingLf
+    a logic:NamedIndividual , lang:RecordEnding ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "LF ending"@x-gmeow-english ;
+    skos:definition "A single line feed."@x-gmeow-english ;
+    skos:scopeNote "The LF ending is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:endingLf ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the LF ending."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the LF ending from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:endingLf by IRI and add no local copy."@x-gmeow-english .
+
+lang:endingNone
+    a logic:NamedIndividual , lang:RecordEnding ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "absent ending"@x-gmeow-english ;
+    skos:definition "No terminating octet, possible only on the last record."@x-gmeow-english ;
+    skos:scopeNote "The absent ending is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:endingNone ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the absent ending."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the absent ending from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:endingNone by IRI and add no local copy."@x-gmeow-english .
+
+lang:physicalInt32
+    a logic:NamedIndividual , lang:PhysicalType ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "32-bit integer column"@x-gmeow-english ;
+    skos:definition "A signed two’s complement storage primitive of 32 bits."@x-gmeow-english ;
+    skos:scopeNote "The 32-bit integer column is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:physicalInt32 ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the 32-bit integer column."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the 32-bit integer column from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:physicalInt32 by IRI and add no local copy."@x-gmeow-english .
+
+lang:physicalInt64
+    a logic:NamedIndividual , lang:PhysicalType ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "64-bit integer column"@x-gmeow-english ;
+    skos:definition "A signed two’s complement storage primitive of 64 bits."@x-gmeow-english ;
+    skos:scopeNote "The 64-bit integer column is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:physicalInt64 ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the 64-bit integer column."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the 64-bit integer column from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:physicalInt64 by IRI and add no local copy."@x-gmeow-english .
+
+lang:physicalDouble
+    a logic:NamedIndividual , lang:PhysicalType ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "double-precision column"@x-gmeow-english ;
+    skos:definition "A binary floating-point storage primitive of 64 bits, which holds no arbitrary decimal fraction exactly."@x-gmeow-english ;
+    skos:scopeNote "The double-precision column is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:physicalDouble ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the double-precision column."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the double-precision column from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:physicalDouble by IRI and add no local copy."@x-gmeow-english .
+
+lang:physicalByteArray
+    a logic:NamedIndividual , lang:PhysicalType ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "byte array column"@x-gmeow-english ;
+    skos:definition "A variable-length octet storage primitive."@x-gmeow-english ;
+    skos:scopeNote "The byte array column is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:physicalByteArray ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the byte array column."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the byte array column from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:physicalByteArray by IRI and add no local copy."@x-gmeow-english .
+
+lang:annotationDecimal
+    a logic:NamedIndividual , lang:LogicalAnnotation ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "decimal annotation"@x-gmeow-english ;
+    skos:definition "A reading of a stored integer as a decimal with declared precision and scale."@x-gmeow-english ;
+    skos:scopeNote "The decimal annotation is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:annotationDecimal ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the decimal annotation."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the decimal annotation from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:annotationDecimal by IRI and add no local copy."@x-gmeow-english .
+
+lang:annotationTimestamp
+    a logic:NamedIndividual , lang:LogicalAnnotation ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "timestamp annotation"@x-gmeow-english ;
+    skos:definition "A reading of a stored integer as a count of time units since the epoch."@x-gmeow-english ;
+    skos:scopeNote "The timestamp annotation is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:annotationTimestamp ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the timestamp annotation."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the timestamp annotation from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:annotationTimestamp by IRI and add no local copy."@x-gmeow-english .
+
+lang:annotationList
+    a logic:NamedIndividual , lang:LogicalAnnotation ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "list annotation"@x-gmeow-english ;
+    skos:definition "A reading of a nested group as an ordered list."@x-gmeow-english ;
+    skos:scopeNote "The list annotation is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:annotationList ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the list annotation."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the list annotation from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:annotationList by IRI and add no local copy."@x-gmeow-english .
+
+lang:repetitionRequired
+    a logic:NamedIndividual , lang:RepetitionMode ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "required repetition"@x-gmeow-english ;
+    skos:definition "Exactly one value occurs in each parent."@x-gmeow-english ;
+    skos:scopeNote "The required repetition is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:repetitionRequired ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the required repetition."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the required repetition from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:repetitionRequired by IRI and add no local copy."@x-gmeow-english .
+
+lang:repetitionOptional
+    a logic:NamedIndividual , lang:RepetitionMode ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "optional repetition"@x-gmeow-english ;
+    skos:definition "The value is present or null in each parent."@x-gmeow-english ;
+    skos:scopeNote "The optional repetition is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:repetitionOptional ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the optional repetition."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the optional repetition from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:repetitionOptional by IRI and add no local copy."@x-gmeow-english .
+
+lang:repetitionRepeated
+    a logic:NamedIndividual , lang:RepetitionMode ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "repeated values"@x-gmeow-english ;
+    skos:definition "Any number of values occur in each parent, in order."@x-gmeow-english ;
+    skos:scopeNote "The repeated values is a lexical or physical distinction, kept even when two spellings denote one value."@x-gmeow-english ;
+    skos:example "ex:occurrence ex:names lang:repetitionRepeated ."@x-gmeow-english ;
+    gmeow:useWhen "Use when an artifact exhibits the repeated values."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid inferring the repeated values from a decoded value."@x-gmeow-english ;
+    gmeow:howToUse "Refer to lang:repetitionRepeated by IRI and add no local copy."@x-gmeow-english .
+
+lang:occurrenceIn
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "occurrence in artifact"@x-gmeow-english ;
+    skos:definition "Relates an occurrence to the artifact that contains it."@x-gmeow-english ;
+    skos:scopeNote "The property occurrence in artifact records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:occurrenceIn ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the occurrence in artifact of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the occurrence in artifact away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:occurrenceIn once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:SerializedOccurrence .
+
+lang:occurrenceContainer
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "containing occurrence"@x-gmeow-english ;
+    skos:definition "Relates an occurrence to the enclosing occurrence."@x-gmeow-english ;
+    skos:scopeNote "The property containing occurrence records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:occurrenceContainer ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the containing occurrence of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the containing occurrence away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:occurrenceContainer once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:SerializedOccurrence ;
+    logic:range lang:SerializedOccurrence .
+
+lang:occurrenceOrdinal
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "occurrence ordinal"@x-gmeow-english ;
+    skos:definition "The zero-based position of an occurrence among its siblings."@x-gmeow-english ;
+    skos:scopeNote "The property occurrence ordinal records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:occurrenceOrdinal ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the occurrence ordinal of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the occurrence ordinal away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:occurrenceOrdinal once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:SerializedOccurrence ;
+    logic:range xsd:nonNegativeInteger .
+
+lang:decodedMemberName
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "decoded member name"@x-gmeow-english ;
+    skos:definition "The member name after escape decoding, repeated for duplicate members."@x-gmeow-english ;
+    skos:scopeNote "The property decoded member name records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:decodedMemberName ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the decoded member name of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the decoded member name away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:decodedMemberName once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:SerializedOccurrence ;
+    logic:range xsd:string .
+
+lang:exactToken
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "exact token"@x-gmeow-english ;
+    skos:definition "The characters of the occurrence exactly as written, including quoting and escapes."@x-gmeow-english ;
+    skos:scopeNote "The property exact token records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:exactToken ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the exact token of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the exact token away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:exactToken once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:SerializedOccurrence ;
+    logic:range xsd:string .
+
+lang:decodedScalarValue
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "decoded scalar value"@x-gmeow-english ;
+    skos:definition "The Unicode scalar sequence an occurrence decodes to, without any typed reading."@x-gmeow-english ;
+    skos:scopeNote "The property decoded scalar value records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:decodedScalarValue ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the decoded scalar value of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the decoded scalar value away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:decodedScalarValue once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:SerializedOccurrence ;
+    logic:range xsd:string .
+
+lang:occurrenceAnchor
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "occurrence span"@x-gmeow-english ;
+    skos:definition "Relates an occurrence to the stand-off anchor giving its span in the artifact."@x-gmeow-english ;
+    skos:scopeNote "The property occurrence span records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:occurrenceAnchor ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the occurrence span of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the occurrence span away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:occurrenceAnchor once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:SerializedOccurrence ;
+    logic:range lang:SurfaceAnchor .
+
+lang:fieldQuoting
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "quoting of the field"@x-gmeow-english ;
+    skos:definition "Records whether a delimited field occurrence was quoted."@x-gmeow-english ;
+    skos:scopeNote "The property quoting of the field records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:fieldQuoting ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the quoting of the field of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the quoting of the field away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:fieldQuoting once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:SerializedOccurrence ;
+    logic:range lang:FieldQuoting .
+
+lang:recordEnding
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "ending of the record"@x-gmeow-english ;
+    skos:definition "Records how a delimited record occurrence ended."@x-gmeow-english ;
+    skos:scopeNote "The property ending of the record records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:recordEnding ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the ending of the record of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the ending of the record away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:recordEnding once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:SerializedOccurrence ;
+    logic:range lang:RecordEnding .
+
+lang:physicalType
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "physical column type"@x-gmeow-english ;
+    skos:definition "Names the storage primitive of a column."@x-gmeow-english ;
+    skos:scopeNote "The property physical column type records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:physicalType ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the physical column type of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the physical column type away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:physicalType once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:ColumnForm ;
+    logic:range lang:PhysicalType .
+
+lang:logicalAnnotation
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "logical column annotation"@x-gmeow-english ;
+    skos:definition "Names the declared reading of a column."@x-gmeow-english ;
+    skos:scopeNote "The property logical column annotation records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:logicalAnnotation ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the logical column annotation of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the logical column annotation away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:logicalAnnotation once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:ColumnForm ;
+    logic:range lang:LogicalAnnotation .
+
+lang:decimalPrecision
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "decimal precision"@x-gmeow-english ;
+    skos:definition "The greatest number of decimal digits the column declares."@x-gmeow-english ;
+    skos:scopeNote "The property decimal precision records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:decimalPrecision ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the decimal precision of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the decimal precision away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:decimalPrecision once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:ColumnForm ;
+    logic:range xsd:positiveInteger .
+
+lang:decimalScale
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "decimal scale"@x-gmeow-english ;
+    skos:definition "The count of fractional decimal digits the column declares."@x-gmeow-english ;
+    skos:scopeNote "The property decimal scale records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:decimalScale ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the decimal scale of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the decimal scale away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:decimalScale once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:ColumnForm ;
+    logic:range xsd:nonNegativeInteger .
+
+lang:temporalUnit
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "temporal unit"@x-gmeow-english ;
+    skos:definition "The unit of a stored time count, as named by the format."@x-gmeow-english ;
+    skos:scopeNote "The property temporal unit records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:temporalUnit ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the temporal unit of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the temporal unit away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:temporalUnit once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:ColumnForm ;
+    logic:range xsd:string .
+
+lang:adjustedToUtc
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "adjusted to UTC"@x-gmeow-english ;
+    skos:definition "States whether stored instants are normalized to UTC."@x-gmeow-english ;
+    skos:scopeNote "The property adjusted to UTC records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:adjustedToUtc ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the adjusted to UTC of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the adjusted to UTC away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:adjustedToUtc once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:ColumnForm ;
+    logic:range xsd:boolean .
+
+lang:repetitionMode
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "column repetition"@x-gmeow-english ;
+    skos:definition "Names the repetition of a column within its parent."@x-gmeow-english ;
+    skos:scopeNote "The property column repetition records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:repetitionMode ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the column repetition of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the column repetition away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:repetitionMode once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:ColumnForm ;
+    logic:range lang:RepetitionMode .
+
+lang:childColumn
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "nested column"@x-gmeow-english ;
+    skos:definition "Relates a group column to a column nested inside it."@x-gmeow-english ;
+    skos:scopeNote "The property nested column records what the artifact or its schema states and derives no other fact."@x-gmeow-english ;
+    skos:example "ex:subject lang:childColumn ex:value ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state the nested column of the subject."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the nested column away during transcription."@x-gmeow-english ;
+    gmeow:howToUse "Assert lang:childColumn once per occurrence or declaration."@x-gmeow-english ;
+    logic:domain lang:ColumnForm ;
+    logic:range lang:ColumnForm .

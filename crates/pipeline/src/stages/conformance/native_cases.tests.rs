@@ -125,12 +125,12 @@ fn native_class_admission_channel_retains_causal_outcomes_and_validates_shadowed
     };
     let mut ledger = gmeow_errors::DiagLedger::new();
     let premise = ledger.attach(
-        gmeow_errors::Diag::from(std::io::Error::other("authored source premise"))
+        &gmeow_errors::Diag::from(std::io::Error::other("authored source premise"))
             .with_focus("urn:class-admission:input"),
         gmeow_errors::StageId::new("class-admission-input"),
     );
     let refusal = ledger.record(
-        gmeow_errors::Diag::from(std::io::Error::other("authored admission refusal"))
+        &gmeow_errors::Diag::from(std::io::Error::other("authored admission refusal"))
             .with_focus("urn:class-admission:output")
             .with_antecedents([premise]),
         gmeow_errors::StageId::new("class-admission-output"),

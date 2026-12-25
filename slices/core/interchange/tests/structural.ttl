@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/interchange/tests/> .
+
+# Preservation kinds have one owner; a second set here would split every claim.
+ex:saNoLocalPreservationKind a gmeow:StructuralAssertion ;
+    gmeow:saPolarity gmeow:mustNot ;
+    gmeow:saScope gmeow:scopeModule ;
+    gmeow:saPattern """PREFIX logic: <https://blackcatinformatics.ca/logic/>
+ASK { ?kind a logic:PreservationKind }""" ;
+    gmeow:saRationale "Claims take their preservation kind from logic:PreservationKind and this slice declares none of its own." .

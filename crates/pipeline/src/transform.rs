@@ -190,8 +190,8 @@ struct Graph {
 }
 
 impl Graph {
-    fn from_quads(quads: Vec<RdfQuad>) -> gmeow_errors::Result<Self> {
-        let ds = purrdf::flat_dataset_from_quads(&quads).map_err(|e| {
+    fn from_quads(quads: &[RdfQuad]) -> gmeow_errors::Result<Self> {
+        let ds = purrdf::flat_dataset_from_quads(quads).map_err(|e| {
             gmeow_errors::Diag::of_kind(crate::error::Transform {
                 message: format!("flat dataset build failed: {e}"),
             })
@@ -215,11 +215,10 @@ impl Graph {
                 ds: Arc::clone(source),
             });
         }
-        Self::from_quads(
-            purrdf::native_quads::flat_rdf_quads(source)
-                .filter(|quad| quad.graph_name.is_none())
-                .collect(),
-        )
+        let quads: Vec<RdfQuad> = purrdf::native_quads::flat_rdf_quads(source)
+            .filter(|quad| quad.graph_name.is_none())
+            .collect();
+        Self::from_quads(&quads)
     }
 
     fn id(&self, value: &TermValue) -> Option<TermId> {
@@ -475,7 +474,7 @@ fn skolemized_graph(raw_nt: &str) -> gmeow_errors::Result<Graph> {
         None,
     )
     .ctx("skolem input parse failed")?;
-    let flat = Graph::from_quads(purrdf::flat_rdf_quads_from_dataset(&parsed))?;
+    let flat = Graph::from_quads(&purrdf::flat_rdf_quads_from_dataset(&parsed))?;
     skolemized_dataset(&flat.ds)
 }
 
@@ -507,7 +506,7 @@ fn skolemized_dataset(parsed: &RdfDataset) -> gmeow_errors::Result<Graph> {
         }
         out.push(q);
     }
-    Graph::from_quads(out)
+    Graph::from_quads(&out)
 }
 
 /// Map a term to its skolemized form: a blank node becomes the deterministic skolem
@@ -775,7 +774,7 @@ fn projection_input_graph(abox: &Graph, onto: &Graph) -> gmeow_errors::Result<Gr
     for triple in materialized_claims(abox) {
         quads.push(triple);
     }
-    Graph::from_quads(quads)
+    Graph::from_quads(&quads)
 }
 
 fn materialized_claims(abox: &Graph) -> Vec<RdfQuad> {
@@ -836,7 +835,7 @@ fn base_plus_derived_graph(
         ));
     }
     retag_quads(&mut quads, tag_map);
-    Graph::from_quads(quads)
+    Graph::from_quads(&quads)
 }
 
 fn gts_from_maximal(
@@ -928,26 +927,54 @@ fn published_graph(abox: &Graph, suppressed: &BTreeSet<String>) -> gmeow_errors:
             ));
         }
     }
-    Graph::from_quads(quads)
+    Graph::from_quads(&quads)
 }
 
 fn suppression_vocab(onto: &Graph) -> gmeow_errors::Result<SuppressionVocab> {
     let classes = subclass_closure(onto, GM_APPELLATION);
-    let mut bearer: BTreeSet<String> = BTreeSet::new();
-    for (prop, rng) in subject_objects(onto, RDFS_RANGE) {
-        if classes.contains(&term_token(&rng))
-            && let Some(prop) = subject_iri(&prop)
-        {
-            bearer.insert(prop);
+    let view = gmeow_logic_compile::ingest::DslView::new(&onto.ds);
+    let mut properties: BTreeSet<String> = BTreeSet::new();
+    for predicate in [
+        gmeow_ns::LOGIC_DOMAIN,
+        gmeow_ns::LOGIC_RANGE,
+        RDFS_DOMAIN,
+        RDFS_RANGE,
+    ] {
+        for (subject, _) in subject_objects(onto, predicate) {
+            if let Some(prop) = subject_iri(&subject) {
+                properties.insert(prop);
+            }
         }
     }
+    let mut bearer: BTreeSet<String> = BTreeSet::new();
     let mut domain_props: BTreeSet<String> = BTreeSet::new();
-    for (prop, dom) in subject_objects(onto, RDFS_DOMAIN) {
-        if classes.contains(&term_token(&dom))
-            && let Some(prop) = subject_iri(&prop)
-        {
-            domain_props.insert(prop);
+    // Every refused signature is reported together, so one run names all of them.
+    let mut refusals = Vec::new();
+    for prop in properties {
+        match view.named_property_signature(&prop) {
+            Ok(signature) => {
+                if signature
+                    .range
+                    .iter()
+                    .any(|rng| classes.contains(&format!("<{rng}>")))
+                {
+                    bearer.insert(prop.clone());
+                }
+                if signature
+                    .domain
+                    .iter()
+                    .any(|dom| classes.contains(&format!("<{dom}>")))
+                {
+                    domain_props.insert(prop);
+                }
+            }
+            Err(refusal) => refusals.push(refusal.to_string()),
         }
+    }
+    if !refusals.is_empty() {
+        return Err(gmeow_errors::Diag::of_kind(crate::error::Transform {
+            message: refusals.join("\n"),
+        }));
     }
     let mut coarsen_guarded = BTreeSet::new();
     for (sub, obj) in subject_objects(onto, GM_COARSEN_GUARDED) {
@@ -1284,7 +1311,7 @@ fn parse_graph(data: &[u8]) -> gmeow_errors::Result<Graph> {
     // Un-fold to the flat quad stream so `rdf:reifies` / quoted-triple rows stay plain
     // quads (the old oxigraph `Store` held them flat), then re-freeze flat.
     let flat = purrdf::flat_rdf_quads_from_dataset(parsed.as_ref());
-    Graph::from_quads(flat)
+    Graph::from_quads(&flat)
 }
 
 #[path = "transform.tests.rs"]

@@ -327,7 +327,7 @@ pub fn exactly_one_stereotype(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<Finding>
                 message,
             );
             f.add_location(Location {
-                logical: Some(cls.clone()),
+                logical: Some(cls),
                 ..Location::default()
             });
             problems.push(f);
@@ -346,7 +346,7 @@ pub fn exactly_one_stereotype(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<Finding>
                 message,
             );
             f.add_location(Location {
-                logical: Some(cls.clone()),
+                logical: Some(cls),
                 ..Location::default()
             });
             problems.push(f);
@@ -420,7 +420,7 @@ pub fn identity_overlap(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<Finding> {
                 message,
             );
             f.add_location(Location {
-                logical: Some(cls.clone()),
+                logical: Some(cls),
                 ..Location::default()
             });
             problems.push(f);
@@ -508,7 +508,7 @@ pub fn anti_rigidity_discipline(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<Findin
                     ..Location::default()
                 });
                 f.related_locations
-                    .push(constraint_source("mixed-rigidity", [cls.clone()]));
+                    .push(constraint_source("mixed-rigidity", [cls]));
                 problems.push(f);
             }
         }
@@ -614,7 +614,7 @@ pub fn relator_mediation(ds: &RdfDataset, cfg: &GufoConfig) -> Vec<Finding> {
                 message,
             );
             f.add_location(Location {
-                logical: Some(cls.clone()),
+                logical: Some(cls),
                 ..Location::default()
             });
             problems.push(f);

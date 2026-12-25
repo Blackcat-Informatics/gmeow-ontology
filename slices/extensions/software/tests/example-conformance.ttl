@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix tests: <https://blackcatinformatics.ca/gmeow/examples/software/hosting/tests/> .
+
+tests:ecHostedReleaseConforms a gmeow:ExampleConformance ;
+    gmeow:exampleFile "examples/hosted-release.trig" ;
+    gmeow:expectedOutcome gmeow:conforms ;
+    gmeow:conformanceRationale "Two websites, two browser applications on one origin with distinct mounts and client identities, one native service, a static-only mirror and a chain of two rebindings each state a pin, and no two current bindings share an origin and mount."@x-gmeow-english .
+
+tests:ecHostedMountConflict a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/hosted-mount-conflict.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:HostedMountConflictConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "Two bindings claim one origin and one mount and no later binding supersedes either, so two applications would answer one address."@x-gmeow-english .
+
+tests:ecHostedMissingPin a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/hosted-missing-pin.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:HostedBindingPinConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A binding names no pin, so the tree it serves is not identified."@x-gmeow-english .
+
+tests:ecHostedBindingWithoutOrigin a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/hosted-binding-without-origin.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:HostedBindingPinConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A binding states neither a logical origin nor a pin. The pin requirement does not depend on an origin, so the binding is refused."@x-gmeow-english .
+
+tests:ecHostedAmbiguousEntryPoint a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/hosted-ambiguous-entry-point.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
+    gmeow:expectedSourceShape gmeow:HostedEntryPointAmbiguityConstraintProceduralConstraintShape ;
+    gmeow:conformanceRationale "A binding names two different entry pages, so the page at which the application opens is ambiguous."@x-gmeow-english .

@@ -208,7 +208,7 @@ fn row<const N: usize>(value: Value, context: &str) -> Result<[Value; N]> {
         .map_err(|_| fail(format!("{context} must contain exactly {N} cells")))
 }
 
-fn unsigned(value: Value, context: &str) -> Result<u32> {
+fn unsigned(value: &Value, context: &str) -> Result<u32> {
     if let Value::Integer(value) = value {
         return u32::try_from(value.get())
             .map_err(|_| fail(format!("{context} must be an unsigned u32")));
@@ -249,7 +249,7 @@ fn bindings(value: Value, context: &str) -> Result<Vec<Binding>> {
                 text(scope, context)?,
                 text(key, context)?,
                 optional(fixity, |value| text(value, context))?,
-                optional(arity, |value| unsigned(value, context))?,
+                optional(arity, |value| unsigned(&value, context))?,
                 text(value, context)?,
             ))
         })
@@ -282,7 +282,7 @@ impl Wire {
             ],
         )?;
         Ok(Self {
-            schema_version: unsigned(schema_version, "schema_version")?,
+            schema_version: unsigned(&schema_version, "schema_version")?,
             profile: text(profile, "profile")?,
             source_path: text(source_path, "source_path")?,
             source_sha256: text(source_sha256, "source_sha256")?,
@@ -366,8 +366,8 @@ impl Acceptance {
         let [latest_major, accept_window] =
             record(value, "acceptance", ["latest_major", "accept_window"])?;
         Ok(Self {
-            latest_major: unsigned(latest_major, "latest_major")?,
-            accept_window: unsigned(accept_window, "accept_window")?,
+            latest_major: unsigned(&latest_major, "latest_major")?,
+            accept_window: unsigned(&accept_window, "accept_window")?,
         })
     }
 }

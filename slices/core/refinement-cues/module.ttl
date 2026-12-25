@@ -1795,7 +1795,7 @@ gmeow:restatementCommonWord
     gmeow:howToUse "Keep each machine token as xsd:string and retain the rule's declared language and matching contract."@x-gmeow-english ;
     skos:scopeNote "The inventory is unordered and may be empty. These declarations do not test tokenization, normalization or uncommon-word counts."@x-gmeow-english ;
     skos:example "ex:restatementV1 gmeow:restatementCommonWord \"the\" , \"and\" ."@x-gmeow-english ;
-    logic:domain gmeow:RestatementRule ; logic:range xsd:string .
+    logic:domain gmeow:RestatementRule ; logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string rdf:langString rdf:dirLangString ) ] .
 
 gmeow:echoRun
     a logic:DatatypeProperty ;

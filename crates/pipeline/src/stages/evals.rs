@@ -170,7 +170,7 @@ mod blake2s {
     }
 
     /// Unkeyed BLAKE2s digest of `data` truncated to `out_len` bytes, hex-encoded.
-    pub fn hex(data: &[u8], out_len: usize) -> String {
+    pub(super) fn hex(data: &[u8], out_len: usize) -> String {
         let mut h = IV;
         h[0] ^= 0x0101_0000 ^ (out_len as u32);
         let mut t: u64 = 0;

@@ -107,7 +107,7 @@ impl<F: Frame> Evaluator<'_, F> {
                     let child = self.evaluate(body, &next.context)?;
                     let mut witnesses = next.witnesses.clone();
                     witnesses.push(trace.prefix.identity().to_owned());
-                    Ok(self.combine(node, context, Fold::And, vec![child], &witnesses))
+                    Ok(self.combine(node, context, Fold::And, &[child], &witnesses))
                 }
                 [_] => Ok(self.frontier(node, context, &trace, false)),
                 _ => Err(AdmissionError::Malformed(
@@ -128,7 +128,7 @@ impl<F: Frame> Evaluator<'_, F> {
                 } else {
                     Fold::Or
                 };
-                Ok(evaluator.combine(node, selected, fold, vec![child, next], witnesses))
+                Ok(evaluator.combine(node, selected, fold, &[child, next], witnesses))
             },
             operator == TemporalOperator::Globally,
         )
@@ -150,8 +150,8 @@ impl<F: Frame> Evaluator<'_, F> {
                 let right = evaluator.evaluate(right, selected)?;
                 let left = evaluator.evaluate(left, selected)?;
                 let maintained =
-                    evaluator.combine(node, selected, Fold::And, vec![left, next], witnesses);
-                Ok(evaluator.combine(node, selected, Fold::Or, vec![right, maintained], witnesses))
+                    evaluator.combine(node, selected, Fold::And, &[left, next], witnesses);
+                Ok(evaluator.combine(node, selected, Fold::Or, &[right, maintained], witnesses))
             },
             false,
         )

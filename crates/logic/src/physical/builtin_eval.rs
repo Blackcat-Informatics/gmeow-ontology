@@ -54,10 +54,6 @@ use input::{
     Binding, resolve_iri_operand, resolve_native_term, resolve_operand, resolve_term_kind,
 };
 
-/// Namespace root of the `math:` measure-and-form vocabulary — the owner of the
-/// Gram/vector cell predicates the bilinear builtin reads (never re-authored here).
-const MATH: &str = "https://blackcatinformatics.ca/math/";
-
 /// The `math:` cell predicates walked to load a `math:GramMatrix` and its
 /// `math:RationalValue` entries: `hasEntry` → (`atRow`, `atColumn`, `entryValue`) →
 /// (`numerator`, `denominator`).
@@ -264,9 +260,6 @@ pub(crate) enum BuiltinError {
     /// integer operand outside the rational range promoted into ℚ. Integer-only
     /// `+ - * //` never overflow. Anchors `math:Overflow`.
     Overflow,
-    /// A rational was constructed with a zero denominator. Anchors
-    /// `math:ZeroDenominator`.
-    ZeroDenominator,
     /// Two quantities of incompatible SI dimension were combined additively, or two
     /// incommensurable quantities were compared. Anchors `math:DimensionalInhomogeneity`.
     DimensionMismatch,
@@ -298,11 +291,10 @@ impl BuiltinError {
     /// (`reason.builtin-gap.{suffix}`). Total over every arm, so no fault is
     /// anonymous.
     #[must_use]
-    pub(crate) fn code_suffix(&self) -> &'static str {
+    pub(crate) fn code_suffix(self) -> &'static str {
         match self {
             BuiltinError::ZeroDivisor => "zero-divisor",
             BuiltinError::Overflow => "overflow",
-            BuiltinError::ZeroDenominator => "zero-denominator",
             BuiltinError::DimensionMismatch => "dimension-mismatch",
             BuiltinError::MalformedDimension => "malformed-dimension",
             BuiltinError::MetricForm => "metric-form",
@@ -313,11 +305,10 @@ impl BuiltinError {
     /// class each arm's doc comment names. Total, so every fault carries an
     /// ontology anchor (never a bare Rust side-channel).
     #[must_use]
-    pub(crate) fn math_class(&self) -> &'static str {
+    pub(crate) fn math_class(self) -> &'static str {
         match self {
             BuiltinError::ZeroDivisor => "https://blackcatinformatics.ca/math/ZeroDivisor",
             BuiltinError::Overflow => "https://blackcatinformatics.ca/math/Overflow",
-            BuiltinError::ZeroDenominator => "https://blackcatinformatics.ca/math/ZeroDenominator",
             BuiltinError::DimensionMismatch => {
                 "https://blackcatinformatics.ca/math/DimensionalInhomogeneity"
             }
@@ -1087,20 +1078,6 @@ pub(crate) trait CellResolver {
     }
 }
 
-/// The zero-capability resolver: names no cells. Scalar-only (`Is`/`Compare`) callers
-/// and unit tests that never exercise a metric-form builtin pass this, so `eval`'s
-/// resolver parameter is always present (never an `Option` a caller must special-case).
-pub(crate) struct NoCellResolver;
-
-impl CellResolver for NoCellResolver {
-    fn gram(&self, _iri: &str) -> Option<Vec<(usize, usize, Rational)>> {
-        None
-    }
-    fn vector(&self, _iri: &str) -> Option<Vec<Rational>> {
-        None
-    }
-}
-
 /// Store-agnostic read of the `math:` cell triples, the substrate a [`CellResolver`]
 /// implementation walks. Each engine implements this over its own store; the shared
 /// [`load_gram_cells`] / [`load_vector_dense`] loaders below then build the form from
@@ -1291,7 +1268,7 @@ fn compute_bilinear_sqdist(
 ///
 /// `resolver` supplies the exact-rational `math:` Gram/vector cells a metric-form
 /// builtin ([`QBuiltin::BilinearSqDist`]) reads; scalar builtins (`Is`/`Compare`)
-/// ignore it (pass [`NoCellResolver`]).
+/// ignore it (any resolver, including one that names no cells, serves them).
 pub(crate) fn eval<'a>(
     builtin: &QBuiltin,
     lookup: &impl Fn(&str) -> Option<Cow<'a, str>>,

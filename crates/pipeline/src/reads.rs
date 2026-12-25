@@ -13,6 +13,16 @@
 //! declare and a declared read the stage never made are both failures, so the graph a
 //! plan is derived from is the graph the stage bodies execute.
 //!
+//! The reads a stage body made are recorded on its stage receipt
+//! ([`crate::cache::ReceiptReads`]), outside the action key, so a stage served from the cache
+//! re-serves the reads recorded when it ran, and a receipt written before reads were recorded
+//! states that none were. [`crate::run_record`] publishes them as RDF 1.2, and the
+//! `logic:Constraint`s of the pipeline slice grade that record through the native engine
+//! (`gmeow-dev pipeline-run-grade`): no dataflow edge of `gmeow:pipeline-build` lacks a recorded
+//! read, and no product lacks a reader or an exit. The grade is edge-level: an edge is read
+//! when its consumer read any lane of it, or when it declares identity only. This module's
+//! lane-level comparison stays the enforcing check of every run.
+//!
 //! The declaration also decides retention. A product keeps its carrier until the last
 //! consumer whose edge declares a carrier read has run. An internal `pipeline/` artifact
 //! that any consumer in the run declares is kept through every release of its producer
@@ -24,6 +34,7 @@
 use std::collections::BTreeSet;
 use std::sync::{Arc, Mutex, PoisonError};
 
+use crate::cache::{ReceiptEdgeReads, ReceiptReads};
 use crate::node::GMEOW;
 
 /// One readable lane of a stage product.
@@ -87,6 +98,40 @@ impl Read {
             Self::Handle(key) => format!("gmeow:flowReadsHandle <{key}>"),
             Self::BlobRep(rep) => format!("gmeow:flowReadsBlobRep {rep:?}"),
             Self::Artifact(path) => format!("gmeow:flowReadsArtifact {path:?}"),
+        }
+    }
+
+    /// The spelling of this read on a stage receipt: a lane name, or a lane name and its key.
+    #[must_use]
+    pub fn record(&self) -> String {
+        match self {
+            Self::Carrier => "carrier".to_owned(),
+            Self::Dataset => "dataset".to_owned(),
+            Self::AllArtifacts => "all-artifacts".to_owned(),
+            Self::Identity => "identity".to_owned(),
+            Self::Handle(key) => format!("handle:{key}"),
+            Self::BlobRep(rep) => format!("blob-rep:{rep}"),
+            Self::Artifact(path) => format!("artifact:{path}"),
+        }
+    }
+
+    /// Parse the receipt spelling written by [`Self::record`].
+    #[must_use]
+    pub fn from_record(text: &str) -> Option<Self> {
+        match text {
+            "carrier" => Some(Self::Carrier),
+            "dataset" => Some(Self::Dataset),
+            "all-artifacts" => Some(Self::AllArtifacts),
+            "identity" => Some(Self::Identity),
+            _ => {
+                let (kind, key) = text.split_once(':')?;
+                match kind {
+                    "handle" => Some(Self::Handle(key.to_owned())),
+                    "blob-rep" => Some(Self::BlobRep(key.to_owned())),
+                    "artifact" => Some(Self::Artifact(key.to_owned())),
+                    _ => None,
+                }
+            }
         }
     }
 
@@ -221,6 +266,33 @@ impl EdgeAccess {
             .collect()
     }
 
+    /// Whether the declaration names no data lane: an edge that only orders the two
+    /// stages and folds the producer's identity into the consumer's key.
+    #[must_use]
+    pub fn declares_identity_only(&self) -> bool {
+        self.declared.iter().all(|read| *read == Read::Identity)
+    }
+
+    /// The row of this edge on a stage receipt, or `None` when the stage declared data
+    /// lanes of the producer and read none of them.
+    ///
+    /// An edge that declares identity only is recorded as read through
+    /// [`Read::Identity`]: it has no lane to exercise, so it is never unread.
+    #[must_use]
+    pub fn receipt_row(&self) -> Option<ReceiptEdgeReads> {
+        let mut lanes: ReadSet = self.observed();
+        if lanes.is_empty() {
+            if !self.declares_identity_only() {
+                return None;
+            }
+            lanes.insert(Read::Identity);
+        }
+        Some(ReceiptEdgeReads {
+            producer: self.producer.clone(),
+            lanes: lanes.iter().map(Read::record).collect(),
+        })
+    }
+
     /// The declared reads no access exercised. An identity-only declaration reads no
     /// lane, so there is nothing for an access to exercise.
     #[must_use]
@@ -287,6 +359,77 @@ pub fn mismatches(edges: &[Arc<EdgeAccess>]) -> Vec<String> {
         }
     }
     lines
+}
+
+/// The reads a stage receipt records for one executed stage: a row per edge it read
+/// through ([`EdgeAccess::receipt_row`]) and whether its product holds an exit the authored
+/// pipeline graph does not state ([`holds_unstated_exit`]).
+///
+/// # Errors
+/// A product whose artifact lane cannot be listed.
+pub fn receipt_reads(
+    stage: &dyn crate::node::Stage,
+    product: &crate::node::StageProduct,
+    edges: &[Arc<EdgeAccess>],
+) -> Result<ReceiptReads, gmeow_errors::Diag> {
+    let mut rows: Vec<ReceiptEdgeReads> =
+        edges.iter().filter_map(|edge| edge.receipt_row()).collect();
+    rows.sort_unstable_by(|a, b| a.producer.cmp(&b.producer));
+    Ok(ReceiptReads {
+        edges: rows,
+        holds_exit: holds_unstated_exit(stage, product)?,
+    })
+}
+
+/// Whether the product leaves the pipeline by a route the authored pipeline graph cannot
+/// state: it holds a committed byte artifact (a path outside the internal `pipeline/`
+/// lane), or its stage is a validation gate ([`crate::node::Stage::verdict_gate`]).
+///
+/// The other exits, an attached named graph and the terminal sink capability, are
+/// declarations of the pipeline graph and are read from it.
+///
+/// # Errors
+/// A product whose artifact lane cannot be listed.
+pub fn holds_unstated_exit(
+    stage: &dyn crate::node::Stage,
+    product: &crate::node::StageProduct,
+) -> Result<bool, gmeow_errors::Diag> {
+    Ok(stage.verdict_gate()
+        || product
+            .artifact_refs()?
+            .keys()
+            .any(|path| !is_internal_artifact(path)))
+}
+
+/// The report line for `stage`'s product when it is a dead product, or `None`.
+///
+/// A product is live when some stage of the pipeline declares an edge from it (an
+/// ordering edge counts: the dependent's run is decided by it), when it holds an exit the
+/// pipeline graph does not state ([`holds_unstated_exit`]), when its stage attaches a
+/// named graph the terminal carries, or when its stage is the terminal sink.
+/// Anything else is built, held and read by nothing.
+///
+/// # Errors
+/// A product whose artifact lane cannot be listed.
+pub fn dead_product(
+    stage: &dyn crate::node::Stage,
+    product: &crate::node::StageProduct,
+    declared_readers: &BTreeSet<&str>,
+) -> Result<Option<String>, gmeow_errors::Diag> {
+    if declared_readers.contains(stage.id())
+        || !stage.attaches_graphs().is_empty()
+        || stage
+            .capabilities()
+            .iter()
+            .any(|capability| capability == crate::node::SINK_CAPABILITY)
+        || holds_unstated_exit(stage, product)?
+    {
+        return Ok(None);
+    }
+    Ok(Some(format!(
+        "{} is a dead product: no stage reads it, it holds no committed artifact and it attaches no graph",
+        stage.id()
+    )))
 }
 
 /// The Turtle that declares exactly what was recorded over `edges`, in edge order.

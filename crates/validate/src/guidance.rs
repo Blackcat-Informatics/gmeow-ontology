@@ -186,7 +186,7 @@ impl GuidanceIndex {
         &self,
         term_iri: &str,
         source: GuidanceSource,
-        help_uri: Option<String>,
+        help_uri: Option<&String>,
     ) -> Vec<Guidance> {
         let Some(claims) = self.term_guidance.get(term_iri) else {
             return Vec::new();
@@ -199,7 +199,7 @@ impl GuidanceIndex {
                 term_iri: term_iri.to_owned(),
                 text: text.clone(),
                 standpoint: Standpoint::Advisory,
-                help_uri: help_uri.clone(),
+                help_uri: help_uri.cloned(),
             })
             .collect()
     }

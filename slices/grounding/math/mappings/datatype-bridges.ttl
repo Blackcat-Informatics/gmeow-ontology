@@ -1,0 +1,288 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+
+@prefix gmeow:  <https://blackcatinformatics.ca/gmeow/> .
+@prefix logic:  <https://blackcatinformatics.ca/logic/> .
+@prefix math:   <https://blackcatinformatics.ca/math/> .
+@prefix lang:   <https://blackcatinformatics.ca/lang/> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix semapv: <https://w3id.org/semapv/vocab/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+# Bounded ISO/IEC 11404 correspondences. The standard publishes no RDF namespace, so
+# every domain and constructor targets the binding that names the standard, and the
+# domains with an XSD datatype also target that datatype at the judgment it supports.
+
+gmeow:mapsetMathDatatype a gmeow:MappingSet ;
+    rdfs:label "Mathematics bounded datatype mapping set"@x-gmeow-english ;
+    skos:definition "Correspondences from bounded value domains and constructors to the gpd-2007-v1 binding and to XSD datatypes."@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:setId "https://blackcatinformatics.ca/gmeow/mappings/math-datatype" ;
+    gmeow:license "https://creativecommons.org/licenses/by/4.0/" ;
+    gmeow:setComment "Grounding of the bounded datatype domains." .
+
+math:booleanDomain skos:relatedMatch <https://isotrip.dev/0.2/gpd-2007-v1> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "The binding names an indirect mapping to selected ISO/IEC 11404 domains; it is evidence of that selection and not of conformance to the unrestricted standard." ;
+    logic:sourceEndpoint math:booleanDomain ;
+    logic:targetEndpoint <https://isotrip.dev/0.2/gpd-2007-v1> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+math:unboundedIntegerDomain skos:relatedMatch <https://isotrip.dev/0.2/gpd-2007-v1> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "The binding names an indirect mapping to selected ISO/IEC 11404 domains; it is evidence of that selection and not of conformance to the unrestricted standard." ;
+    logic:sourceEndpoint math:unboundedIntegerDomain ;
+    logic:targetEndpoint <https://isotrip.dev/0.2/gpd-2007-v1> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+math:integerRangeDomain skos:relatedMatch <https://isotrip.dev/0.2/gpd-2007-v1> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "The binding names an indirect mapping to selected ISO/IEC 11404 domains; it is evidence of that selection and not of conformance to the unrestricted standard." ;
+    logic:sourceEndpoint math:integerRangeDomain ;
+    logic:targetEndpoint <https://isotrip.dev/0.2/gpd-2007-v1> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+math:scaledDecimalDomain skos:relatedMatch <https://isotrip.dev/0.2/gpd-2007-v1> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "The binding names an indirect mapping to selected ISO/IEC 11404 domains; it is evidence of that selection and not of conformance to the unrestricted standard." ;
+    logic:sourceEndpoint math:scaledDecimalDomain ;
+    logic:targetEndpoint <https://isotrip.dev/0.2/gpd-2007-v1> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+math:reducedRationalDomain skos:relatedMatch <https://isotrip.dev/0.2/gpd-2007-v1> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "The binding names an indirect mapping to selected ISO/IEC 11404 domains; it is evidence of that selection and not of conformance to the unrestricted standard." ;
+    logic:sourceEndpoint math:reducedRationalDomain ;
+    logic:targetEndpoint <https://isotrip.dev/0.2/gpd-2007-v1> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+math:scalarTextDomain skos:relatedMatch <https://isotrip.dev/0.2/gpd-2007-v1> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "The binding names an indirect mapping to selected ISO/IEC 11404 domains; it is evidence of that selection and not of conformance to the unrestricted standard." ;
+    logic:sourceEndpoint math:scalarTextDomain ;
+    logic:targetEndpoint <https://isotrip.dev/0.2/gpd-2007-v1> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+math:stateDomain skos:relatedMatch <https://isotrip.dev/0.2/gpd-2007-v1> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "The binding names an indirect mapping to selected ISO/IEC 11404 domains; it is evidence of that selection and not of conformance to the unrestricted standard." ;
+    logic:sourceEndpoint math:stateDomain ;
+    logic:targetEndpoint <https://isotrip.dev/0.2/gpd-2007-v1> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+math:octetStringDomain skos:relatedMatch <https://isotrip.dev/0.2/gpd-2007-v1> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "The binding names an indirect mapping to selected ISO/IEC 11404 domains; it is evidence of that selection and not of conformance to the unrestricted standard." ;
+    logic:sourceEndpoint math:octetStringDomain ;
+    logic:targetEndpoint <https://isotrip.dev/0.2/gpd-2007-v1> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+math:utcSecondDomain skos:relatedMatch <https://isotrip.dev/0.2/gpd-2007-v1> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "The binding names an indirect mapping to selected ISO/IEC 11404 domains; it is evidence of that selection and not of conformance to the unrestricted standard." ;
+    logic:sourceEndpoint math:utcSecondDomain ;
+    logic:targetEndpoint <https://isotrip.dev/0.2/gpd-2007-v1> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+math:sequenceConstructor skos:relatedMatch <https://isotrip.dev/0.2/gpd-2007-v1> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "The binding names an indirect mapping to selected ISO/IEC 11404 domains; it is evidence of that selection and not of conformance to the unrestricted standard." ;
+    logic:sourceEndpoint math:sequenceConstructor ;
+    logic:targetEndpoint <https://isotrip.dev/0.2/gpd-2007-v1> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+math:recordConstructor skos:relatedMatch <https://isotrip.dev/0.2/gpd-2007-v1> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "The binding names an indirect mapping to selected ISO/IEC 11404 domains; it is evidence of that selection and not of conformance to the unrestricted standard." ;
+    logic:sourceEndpoint math:recordConstructor ;
+    logic:targetEndpoint <https://isotrip.dev/0.2/gpd-2007-v1> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+math:choiceConstructor skos:relatedMatch <https://isotrip.dev/0.2/gpd-2007-v1> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "The binding names an indirect mapping to selected ISO/IEC 11404 domains; it is evidence of that selection and not of conformance to the unrestricted standard." ;
+    logic:sourceEndpoint math:choiceConstructor ;
+    logic:targetEndpoint <https://isotrip.dev/0.2/gpd-2007-v1> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+math:nullableConstructor skos:relatedMatch <https://isotrip.dev/0.2/gpd-2007-v1> {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "The binding names an indirect mapping to selected ISO/IEC 11404 domains; it is evidence of that selection and not of conformance to the unrestricted standard." ;
+    logic:sourceEndpoint math:nullableConstructor ;
+    logic:targetEndpoint <https://isotrip.dev/0.2/gpd-2007-v1> ;
+    logic:morphismClass logic:BridgeView ;
+    logic:morphismKind logic:CommitmentShiftingBridge ;
+    logic:preservationKind logic:ValidationOnly
+|} .
+
+math:booleanDomain skos:closeMatch xsd:boolean {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both admit exactly the two truth values." ;
+    logic:sourceEndpoint math:booleanDomain ;
+    logic:targetEndpoint xsd:boolean ;
+    logic:morphismClass logic:WellBehavedLens ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ExactPreservation
+|} .
+
+math:unboundedIntegerDomain skos:closeMatch xsd:integer {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both admit every mathematical integer." ;
+    logic:sourceEndpoint math:unboundedIntegerDomain ;
+    logic:targetEndpoint xsd:integer ;
+    logic:morphismClass logic:WellBehavedLens ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ExactPreservation
+|} .
+
+math:integerRangeDomain skos:relatedMatch xsd:integer {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Every member of a range is an integer; the datatype does not state the declared bounds." ;
+    logic:sourceEndpoint math:integerRangeDomain ;
+    logic:targetEndpoint xsd:integer ;
+    logic:morphismClass logic:LossyLens ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:SoundUnderApproximation ;
+    logic:lossyDrop "declared inclusive bounds"
+|} .
+
+math:scaledDecimalDomain skos:relatedMatch xsd:decimal {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.9 ;
+    gmeow:comment "Every scaled value is a decimal; the datatype states neither the declared scale nor the coefficient bounds." ;
+    logic:sourceEndpoint math:scaledDecimalDomain ;
+    logic:targetEndpoint xsd:decimal ;
+    logic:morphismClass logic:LossyLens ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:SoundUnderApproximation ;
+    logic:lossyDrop "declared scale and coefficient bounds"
+|} .
+
+math:scalarTextDomain skos:relatedMatch xsd:string {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.8 ;
+    gmeow:comment "The XML character production excludes some Unicode scalar values that the domain admits." ;
+    logic:sourceEndpoint math:scalarTextDomain ;
+    logic:targetEndpoint xsd:string ;
+    logic:morphismClass logic:LossyLens ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:SoundUnderApproximation ;
+    logic:lossyDrop "scalar values outside the XML character production"
+|} .
+
+math:octetStringDomain skos:closeMatch xsd:base64Binary {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.95 ;
+    gmeow:comment "Both value spaces are the finite octet sequences." ;
+    logic:sourceEndpoint math:octetStringDomain ;
+    logic:targetEndpoint xsd:base64Binary ;
+    logic:morphismClass logic:WellBehavedLens ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:ExactPreservation
+|} .
+
+math:utcSecondDomain skos:relatedMatch xsd:dateTimeStamp {|
+    a logic:GroundingCorrespondence ;
+    gmeow:sssomFile "gmeow-math-datatype.sssom.tsv" ;
+    gmeow:justification semapv:ManualMappingCuration ;
+    gmeow:confidence 0.85 ;
+    gmeow:comment "Every admitted instant is a zoned timestamp; the datatype does not restrict the year range, the zone or the second precision." ;
+    logic:sourceEndpoint math:utcSecondDomain ;
+    logic:targetEndpoint xsd:dateTimeStamp ;
+    logic:morphismClass logic:LossyLens ;
+    logic:morphismKind logic:InstitutionMorphism ;
+    logic:preservationKind logic:SoundUnderApproximation ;
+    logic:lossyDrop "year range, zone and precision restrictions"
+|} .

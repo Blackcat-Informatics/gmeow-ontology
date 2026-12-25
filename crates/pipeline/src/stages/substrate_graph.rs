@@ -251,7 +251,7 @@ fn reconcile(claims: &[Claim]) -> Vec<(String, &'static str, String)> {
     }
     let mut out = Vec::new();
     for ((comp, dim), values) in groups {
-        let mut distinct: Vec<String> = values.clone();
+        let mut distinct: Vec<String> = values;
         distinct.sort();
         distinct.dedup();
         // Present sites agree ⇒ one reconciled value. Disagreement leaves NO
@@ -492,16 +492,14 @@ pub fn build_substrate_projection(root: &Path) -> Result<String, gmeow_errors::D
     // A manifest declares compatibility; its lockfile selects an exact release.
     // Check all PurRDF component identities, then retain these as distinct claim
     // dimensions so a compatibility range is never emitted as a concrete version.
-    gmeow_validate::substrate::verify_fuzz_substrate(root)?;
-    let workspace = gmeow_validate::substrate::resolve_purrdf(
-        &root.join("Cargo.toml"),
-        &root.join("Cargo.lock"),
-    )?;
+    gmeow_substrate::verify_fuzz_substrate(root)?;
+    let workspace =
+        gmeow_substrate::resolve_purrdf(&root.join("Cargo.toml"), &root.join("Cargo.lock"))?;
     let git_revision = workspace.git_revision.clone();
     for (resolution, site, witness) in [
         (workspace, SITE_WORKSPACE_MANIFEST, "workspace"),
         (
-            gmeow_validate::substrate::resolve_purrdf(
+            gmeow_substrate::resolve_purrdf(
                 &root.join("fuzz/Cargo.toml"),
                 &root.join("fuzz/Cargo.lock"),
             )?,

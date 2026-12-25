@@ -23977,6 +23977,62 @@ msgctxt "https://blackcatinformatics.ca/logic/CompilerSourceBoundary|http://www.
 msgid "An unreadable source file fails before a theory is emitted."
 msgstr "Un fichier source illisible provoque un échec avant l’émission d’une théorie."
 
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "native engine refusal"
+msgstr "refus du moteur natif"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "An operational refusal by the native engine to execute a program for a reason it names: a program it cannot certify to terminate, or a source scope the selected profile does not execute. The engine neither failed nor decided, and the refusal retains its reason, the particulars the refusing step reported and any analysis bound that coarsened the analysis."
+msgstr "Refus opérationnel du moteur natif d’exécuter un programme pour une raison qu’il nomme : un programme dont il ne peut certifier la terminaison, ou une portée de source que le profil sélectionné n’exécute pas. Le moteur n’a ni échoué ni décidé, et le refus conserve sa raison, les précisions rapportées par l’étape qui refuse et toute borne d’analyse qui a rendu l’analyse plus grossière."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the native engine declines a program or a source scope and reports why."
+msgstr "Utiliser lorsque le moteur natif décline un programme ou une portée de source et en indique la raison."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not classify a crash, an internal fault or an exhausted resource limit as a refusal, and do not read a refusal as consistency or as a refutation."
+msgstr "Ne pas classer un plantage, une défaillance interne ou une limite de ressource épuisée comme un refus, et ne pas lire un refus comme une cohérence ni comme une réfutation."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Report the selection as not decided, keep the refusal reason, each gap and each analysis bound, and let any other engine leg still decide."
+msgstr "Rapporter la sélection comme non décidée, conserver la raison du refus, chaque lacune et chaque borne d’analyse, et laisser tout autre moteur décider."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A refusal says what the engine declined to run; it makes no claim about the program's models."
+msgstr "Un refus dit ce que le moteur a décliné d’exécuter ; il n’affirme rien sur les modèles du programme."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineRefusal|http://www.w3.org/2004/02/skos/core#example"
+msgid "Two rules that feed an existential head back into its own body have no termination certificate, so the native engine refuses the program."
+msgstr "Deux règles qui réinjectent une tête existentielle dans leur propre corps n’ont aucun certificat de terminaison, de sorte que le moteur natif refuse le programme."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "native engine admission"
+msgstr "admission du moteur natif"
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring the native engine to execute only programs it can certify and source scopes its selected profile executes, and to name the reason when it declines."
+msgstr "Frontière opérationnelle exigeant que le moteur natif n’exécute que les programmes qu’il peut certifier et les portées de source que son profil sélectionné exécute, et qu’il nomme la raison lorsqu’il décline."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to identify the boundary enforced by native engine refusal diagnostics."
+msgstr "Utiliser pour identifier la frontière appliquée par les diagnostics de refus du moteur natif."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not replace a declined program with an empty or partial closure."
+msgstr "Ne pas remplacer un programme décliné par une clôture vide ou partielle."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Select the profile, retain the refusal reason, its gaps and its analysis bounds, and report the selection as not decided."
+msgstr "Sélectionner le profil, conserver la raison du refus, ses lacunes et ses bornes d’analyse, et rapporter la sélection comme non décidée."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Execution failures remain distinct from this boundary; only a named refusal is a refusal."
+msgstr "Les échecs d’exécution restent distincts de cette frontière ; seul un refus nommé est un refus."
+
+msgctxt "https://blackcatinformatics.ca/logic/NativeEngineAdmission|http://www.w3.org/2004/02/skos/core#example"
+msgid "A module-scoped axiom handed to the world-local template profile is declined with the axiom named."
+msgstr "Un axiome à portée de module remis au profil de gabarit local au monde est décliné avec l’axiome nommé."
+
 msgctxt "https://blackcatinformatics.ca/logic/rdfNumericExactDivide|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "exact RDF numeric quotient"
 msgstr "quotient numérique RDF exact"
@@ -32462,3 +32518,31 @@ msgstr "Relie un logic:Fluent qui consigne un état de choses temporaire à le t
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/logic|https://blackcatinformatics.ca/gmeow/sliceConsumer"
 msgid "The reasoning layer and every projection consumer: the native `logic:` solver is the production reasoning authority, and OWL/Datalog/SHACL/Prolog/N3 reasoners consume generated views of it (Principle 17). Foundational by Principle 15: it serves every consumer by construction, and it anchors the co-foundational grounding kernel (slices/grounding/README.md) as the semantic target of the `lang:` denotation seam and the `math:` compilation seam."
 msgstr "La couche de raisonnement et tous les consommateurs des projections utilisent le solveur natif `logic:` comme autorité en production. Les raisonneurs OWL, Datalog, SHACL, Prolog et N3 en consomment les vues générées (principe 17). Cette tranche fondamentale dessert tous les consommateurs (principe 15). Dans le noyau commun (slices/grounding/README.md), elle fournit la cible sémantique de la dénotation de `lang:` et de la compilation de `math:`."
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "abductive schema names its governed term"
+msgstr "un schéma abductif nomme le terme qu’il régit"
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Requires a logic:AbductiveSchema that selects a repair strategy to name the term it governs through logic:formalizes. The advice producer discovers a schema by that link, so a schema without it supplies no advice."
+msgstr "Exige qu’un logic:AbductiveSchema qui sélectionne une stratégie de réparation nomme le terme qu’il régit au moyen de logic:formalizes. Le producteur de conseils découvre un schéma par ce lien : un schéma qui en est dépourvu ne fournit aucun conseil."
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when admitting a schema record that selects a repair strategy for a modeling discipline."
+msgstr "Utiliser lors de l’admission d’un enregistrement de schéma qui sélectionne une stratégie de réparation pour une discipline de modélisation."
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Do not satisfy the requirement with a link to the discipline the schema repairs; that provenance belongs on logic:repairsDiscipline."
+msgstr "Ne pas satisfaire l’exigence par un lien vers la discipline que le schéma répare ; cette provenance relève de logic:repairsDiscipline."
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Link the schema to the class or property whose completeness it advises through logic:formalizes, alongside its strategy and completeness formula."
+msgstr "Relier le schéma, au moyen de logic:formalizes, à la classe ou à la propriété dont il conseille la complétude, en plus de sa stratégie et de sa formule de complétude."
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint reads the schema record alone. It checks that the governed term is named and neither resolves that term nor judges the completeness formula."
+msgstr "La contrainte lit le seul enregistrement du schéma. Elle vérifie que le terme régi est nommé, sans le résoudre ni juger la formule de complétude."
+
+msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:schema logic:repairStrategy logic:StrategyChainCompletion ; logic:formalizes gmeow:Item ."
+msgstr "ex:schema logic:repairStrategy logic:StrategyChainCompletion ; logic:formalizes gmeow:Item ."

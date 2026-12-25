@@ -88,11 +88,11 @@ fn json_claim_observation_real_causal_nodes_replay_original_identities_and_verdi
     use gmeow_errors::{Diag, DiagLedger, StageId};
     let mut ledger = DiagLedger::new();
     let cause = ledger.attach(
-        Diag::from(std::io::Error::other("premise")).with_focus("urn:audit:premise"),
+        &Diag::from(std::io::Error::other("premise")).with_focus("urn:audit:premise"),
         StageId::new("premise"),
     );
     ledger.attach(
-        Diag::from(std::io::Error::other("rejection"))
+        &Diag::from(std::io::Error::other("rejection"))
             .with_focus("urn:audit:rejection")
             .with_antecedents([cause]),
         StageId::new("rejection"),

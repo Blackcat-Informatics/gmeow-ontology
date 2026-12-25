@@ -179,12 +179,12 @@ struct SyncManifest {
 /// A process-owned advisory lock. A top-level `cargo xtask check` passes its
 /// root/token to descendants, making nested `gmeow-dev sync` calls re-entrant
 /// while unrelated processes still fail fast with the recorded owner.
-struct TaskLock {
+pub(crate) struct TaskLock {
     file: Option<File>,
 }
 
 impl TaskLock {
-    fn acquire(root: &Path, purpose: &str) -> gmeow_errors::Result<Self> {
+    pub(crate) fn acquire(root: &Path, purpose: &str) -> gmeow_errors::Result<Self> {
         let canonical = root
             .canonicalize()
             .map_err(|e| gmeow_dev_support::error::sync(format!("resolve worktree root: {e}")))?;
@@ -282,6 +282,27 @@ impl Drop for TaskLock {
     }
 }
 
+/// Close one `sync:` stage: always emit the structured `sync_stage` event, and mirror it to
+/// the console reporter when verbose output is selected.
+fn sync_stage_end(
+    reporter: &dyn Reporter,
+    verbose: bool,
+    stage: &str,
+    elapsed: std::time::Duration,
+) {
+    tracing::info!(
+        target: "sync_stage",
+        stage,
+        event = "end",
+        elapsed_ms = elapsed.as_millis(),
+        rss_kib = resident_kib(),
+        "producer sync stage"
+    );
+    if verbose {
+        reporter.stage_end(stage, elapsed);
+    }
+}
+
 fn stream_report(reporter: &dyn Reporter, report: &RunReport, include_timings: bool) {
     use std::time::Duration;
     if include_timings {
@@ -325,8 +346,8 @@ pub(crate) fn accept_pipeline_report(
 }
 
 /// `gmeow-dev sync`: update locally, check in CI, and produce all projections by default.
-#[allow(clippy::too_many_arguments)]
-pub fn sync(
+#[expect(clippy::too_many_arguments)]
+pub(crate) fn sync(
     requested_mode: Option<SyncMode>,
     output: SyncOutput,
     profile: SyncProfile,
@@ -379,9 +400,28 @@ pub fn sync(
         reporter.report(&path_report.normalized());
         return 1;
     }
+    sync_stage_end(
+        &*reporter,
+        verbose,
+        "sync:source-paths",
+        path_check_started.elapsed(),
+    );
+    // The committed dictionary winner table is checked against the source tree before
+    // anything builds: a table measured under another PurRDF resolution would otherwise
+    // fail only when `stage-medium-dictionaries` runs, after every stage before it.
+    let table_check_started = Instant::now();
     if verbose {
-        reporter.stage_end("sync:source-paths", path_check_started.elapsed());
+        reporter.stage_start("sync:committed-winner-table");
     }
+    if let Err(e) = gmeow_pipeline::medium::sweep::check_committed_table(&root) {
+        return fail(format!("committed dictionary winner table: {e}"));
+    }
+    sync_stage_end(
+        &*reporter,
+        verbose,
+        "sync:committed-winner-table",
+        table_check_started.elapsed(),
+    );
     let language = lang
         .map(str::to_owned)
         .or_else(|| std::env::var("GMEOW_LANG").ok())
@@ -394,9 +434,12 @@ pub fn sync(
         Ok(digest) => digest,
         Err(e) => return fail(format!("hash sync inputs: {e}")),
     };
-    if verbose {
-        reporter.stage_end("sync:hash-inputs", input_started.elapsed());
-    }
+    sync_stage_end(
+        &*reporter,
+        verbose,
+        "sync:hash-inputs",
+        input_started.elapsed(),
+    );
     let manifest_path = manifest_path(&root, output, profile, &language);
     let manifest_started = Instant::now();
     if verbose {
@@ -416,9 +459,12 @@ pub fn sync(
                 &input_digest,
             )
         });
-    if verbose {
-        reporter.stage_end("sync:validate-manifest", manifest_started.elapsed());
-    }
+    sync_stage_end(
+        &*reporter,
+        verbose,
+        "sync:validate-manifest",
+        manifest_started.elapsed(),
+    );
     let output_scope = match output {
         SyncOutput::All => RunOutputScope::All,
         SyncOutput::Generated | SyncOutput::Docs => RunOutputScope::Committed,
@@ -495,7 +541,7 @@ pub fn sync(
         run_mode,
         output_scope,
         profile.build_profile(),
-        progress,
+        progress.as_ref(),
     ) {
         Ok(report) => report,
         Err(e) => return fail(format!("sync pipeline failed: {e}")),
@@ -520,8 +566,8 @@ pub fn sync(
             reporter.stage_start("sync:docs");
         }
         let result = crate::dev_project::sync_docs(mode == SyncMode::Update, lang);
-        if verbose && result.is_ok() {
-            reporter.stage_end("sync:docs", docs_started.elapsed());
+        if result.is_ok() {
+            sync_stage_end(&*reporter, verbose, "sync:docs", docs_started.elapsed());
         }
         match result {
             Ok(report) => report,
@@ -553,9 +599,12 @@ pub fn sync(
         Ok(digest) => digest,
         Err(e) => return fail(format!("rehash synchronized inputs: {e}")),
     };
-    if verbose {
-        reporter.stage_end("sync:rehash-inputs", final_hash_started.elapsed());
-    }
+    sync_stage_end(
+        &*reporter,
+        verbose,
+        "sync:rehash-inputs",
+        final_hash_started.elapsed(),
+    );
     let managed_output_root = managed_output_root(&files);
     let manifest = SyncManifest {
         version: MANIFEST_VERSION,
@@ -580,9 +629,12 @@ pub fn sync(
     if let Err(e) = write_manifest(&manifest_path, &manifest) {
         return fail(format!("write sync manifest: {e}"));
     }
-    if verbose {
-        reporter.stage_end("sync:write-manifest", write_manifest_started.elapsed());
-    }
+    sync_stage_end(
+        &*reporter,
+        verbose,
+        "sync:write-manifest",
+        write_manifest_started.elapsed(),
+    );
 
     let total_produced = report.produced + docs_report.reconciliation.produced;
     let total_written = report.written + docs_report.reconciliation.written;
@@ -872,6 +924,48 @@ fn manifest_path(root: &Path, output: SyncOutput, profile: SyncProfile, language
     ))
 }
 
+/// The receipt root of the run the synchronization manifest of this selection witnesses,
+/// proven current: the manifest must be of this build, and its input digest must equal the
+/// digest of the authored inputs on disk now. Reads the manifest and the authored inputs;
+/// it never runs the pipeline.
+///
+/// # Errors
+/// An absent, unreadable, unstamped or stale manifest.
+pub(crate) fn witnessed_receipt_root(
+    root: &Path,
+    output: SyncOutput,
+    profile: SyncProfile,
+    language: &str,
+) -> gmeow_errors::Result<String> {
+    let path = manifest_path(root, output, profile, language);
+    let fail = |detail: String| {
+        gmeow_dev_support::error::sync(format!(
+            "synchronization manifest {}: {detail}; run `make check-sync SYNC_MODE=update` first",
+            path.display()
+        ))
+    };
+    let bytes = std::fs::read(&path).map_err(|e| fail(format!("cannot be read ({e})")))?;
+    let manifest: SyncManifest =
+        serde_json::from_slice(&bytes).map_err(|e| fail(format!("does not parse ({e})")))?;
+    if manifest.version != MANIFEST_VERSION
+        || manifest.build_fingerprint != BUILD_FINGERPRINT
+        || manifest.build_identity != BuildIdentity::current()
+    {
+        return Err(fail("was written by another build".to_owned()));
+    }
+    let input_digest = sync_input_digest(root, output)
+        .map_err(|e| fail(format!("authored inputs cannot be hashed ({e})")))?;
+    if manifest.input_digest != input_digest {
+        return Err(fail(
+            "is stale: the authored inputs changed since it was written".to_owned(),
+        ));
+    }
+    if !gmeow_build_inputs::is_hex_digest(&manifest.stage_receipt_root) {
+        return Err(fail("carries no stage receipt root".to_owned()));
+    }
+    Ok(manifest.stage_receipt_root)
+}
+
 fn pipeline_output_selected(output: SyncOutput, path: &str) -> bool {
     output == SyncOutput::All || !path.starts_with("dist/")
 }
@@ -974,7 +1068,7 @@ fn manifest_is_current(
         || (mode == SyncMode::Update && !manifest.materialized)
         || (matches!(output, SyncOutput::All | SyncOutput::Docs) && !manifest.docs_rendered)
         || manifest.managed_output_root != managed_output_root(&manifest.files)
-        || !is_sha256(&manifest.stage_receipt_root)
+        || !gmeow_build_inputs::is_hex_digest(&manifest.stage_receipt_root)
     {
         return false;
     }
@@ -987,6 +1081,7 @@ fn manifest_is_current(
     for managed in &manifest.managed_roots {
         let mut current = Vec::new();
         collect_files(&root.join(managed), root, &mut current);
+        current.retain(|path| !is_docs_finish_output(path));
         if current.iter().map(String::as_str).collect::<BTreeSet<_>>()
             != expected
                 .iter()
@@ -1029,8 +1124,16 @@ fn managed_output_root(files: &[FileWitness]) -> String {
     purrdf_hash::hex::encode(&hasher.finalize())
 }
 
-fn is_sha256(value: &str) -> bool {
-    value.len() == 64 && value.bytes().all(|byte| byte.is_ascii_hexdigit())
+/// The two documentation files `docs-finish` writes after a docs sync: the compiled PDF
+/// and the sealed manifest. They are written after sync's witnesses exist, so sync neither
+/// captures nor compares them; `docs-finish` verifies both in the same mode.
+const DOCS_FINISH_OUTPUTS: [&str; 2] = [
+    "dist/gmeow-docs/pdf/gmeow.pdf",
+    "dist/gmeow-docs/manifest/docs-manifest.ttl",
+];
+
+fn is_docs_finish_output(path: &str) -> bool {
+    DOCS_FINISH_OUTPUTS.contains(&path)
 }
 
 fn capture_outputs(
@@ -1046,6 +1149,7 @@ fn capture_outputs(
     for managed in managed_roots {
         collect_files(&root.join(managed), root, &mut paths);
     }
+    paths.retain(|path| !is_docs_finish_output(path));
     paths.sort();
     paths.dedup();
     paths
@@ -1208,3 +1312,15 @@ fn write_manifest(path: &Path, manifest: &SyncManifest) -> std::io::Result<()> {
 #[path = "dev_sync.tests.rs"]
 #[cfg(test)]
 mod tests;
+
+/// Resident set size of this process in KiB, read from `/proc/self/status`; 0 when unreadable.
+fn resident_kib() -> u64 {
+    std::fs::read_to_string("/proc/self/status")
+        .ok()
+        .and_then(|s| {
+            s.lines()
+                .find_map(|l| l.strip_prefix("VmRSS:"))
+                .and_then(|v| v.split_whitespace().next()?.parse().ok())
+        })
+        .unwrap_or(0)
+}

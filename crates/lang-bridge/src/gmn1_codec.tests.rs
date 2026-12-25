@@ -1250,3 +1250,29 @@ fn tabular_schema_with_duplicate_column_is_non_decodable_grammar() {
     assert_eq!(err.failure_class(), Gmn1Error::CLASS_NON_DECODABLE_GRAMMAR);
     assert!(matches!(err, Gmn1Error::NonDecodableGrammar { .. }));
 }
+
+/// Protects the corpus-completeness audit: `Gmn1ConstructCategory::ALL` never lists the
+/// out-of-domain `TripleTerm`. The exhaustive match fails to compile when a variant is
+/// added without a domain decision here.
+#[test]
+fn construct_category_list_holds_only_in_domain_variants() {
+    fn in_domain(category: Gmn1ConstructCategory) -> bool {
+        match category {
+            Gmn1ConstructCategory::IriGlyph
+            | Gmn1ConstructCategory::IriDictAlias
+            | Gmn1ConstructCategory::IriPrefixMangled
+            | Gmn1ConstructCategory::IriPrefixMangledSlashEscaped
+            | Gmn1ConstructCategory::IriBareNamespaceRoot
+            | Gmn1ConstructCategory::IriExternalByReference
+            | Gmn1ConstructCategory::BlankNode
+            | Gmn1ConstructCategory::LiteralIdentifier
+            | Gmn1ConstructCategory::LiteralInteger
+            | Gmn1ConstructCategory::LiteralDecimal
+            | Gmn1ConstructCategory::LiteralByReference => true,
+            Gmn1ConstructCategory::TripleTerm => false,
+        }
+    }
+    for category in Gmn1ConstructCategory::ALL {
+        assert!(in_domain(*category), "{category:?} is out of domain");
+    }
+}

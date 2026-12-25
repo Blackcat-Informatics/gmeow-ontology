@@ -782,7 +782,7 @@ impl WorldFactSnapshot {
                 continue;
             };
             let subject = quad.s.clone();
-            let object = quad.o.clone();
+            let object = quad.o;
 
             derived.push(asserted_quad(world, subject, predicate, object, profile)?);
         }

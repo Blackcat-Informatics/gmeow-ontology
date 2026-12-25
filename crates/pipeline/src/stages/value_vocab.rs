@@ -46,6 +46,7 @@ use gmeow_ns::{GMEOW_NS, LANG_NS, LOGIC_NS, MATH_NS};
 const LOGIC_ABSTRACT_INDIVIDUAL_TYPE: &str =
     "https://blackcatinformatics.ca/logic/AbstractIndividualType";
 const RDFS_RANGE: &str = "http://www.w3.org/2000/01/rdf-schema#range";
+const LOGIC_RANGE: &str = gmeow_ns::LOGIC_RANGE;
 
 /// The canonical `logic:` carrier of a property characteristic: a
 /// `logic:PropertyCharacteristicAssertion` names the property with
@@ -296,7 +297,12 @@ pub(crate) fn enrich_value_vocab_enums(
         }
         let iri = expand_ecosystem_curie(curie)?;
         let ptid = view.tid_of_iri(&iri)?;
-        for r in view.objects(ptid, RDFS_RANGE, DEFAULT_SCOPE) {
+        // Canonical `logic:range` first; the legacy `rdfs:range` only when no canonical range is authored.
+        let mut ranges = view.objects(ptid, LOGIC_RANGE, DEFAULT_SCOPE);
+        if ranges.is_empty() {
+            ranges = view.objects(ptid, RDFS_RANGE, DEFAULT_SCOPE);
+        }
+        for r in ranges {
             if view.is_iri(r)
                 && let Some(&enum_key) = enum_by_class_iri.get(view.lex(r))
             {

@@ -17,10 +17,13 @@
 
 use std::collections::BTreeMap;
 use std::path::Path;
+use std::sync::LazyLock;
 
 use gmeow_errors::abox::{AboxObject, X_GMEOW_ENGLISH, abox_annotations};
 use gmeow_logic_compile::ir::LogicAxiom;
-use purrdf::{RdfDatasetBuilder, RdfLiteral, RdfQuad, RdfTerm, SerializeGraph, serialize_dataset};
+use purrdf::{
+    RdfDataset, RdfDatasetBuilder, RdfLiteral, RdfQuad, RdfTerm, SerializeGraph, serialize_dataset,
+};
 
 use crate::node::{Stage, StageInput, StageOutput, StageProduct};
 
@@ -139,11 +142,7 @@ pub fn render_skos_surface_from_axioms(
                 RdfTerm::literal(axiom.obj.as_literal().expect("literal annotation").clone()),
             ))?;
         }
-        builder.push_owned_quad(&RdfQuad::new(
-            subject_term.clone(),
-            SKOS_IN_SCHEME,
-            scheme.clone(),
-        ))?;
+        builder.push_owned_quad(&RdfQuad::new(subject_term, SKOS_IN_SCHEME, scheme.clone()))?;
     }
 
     let dataset = builder
@@ -199,16 +198,15 @@ pub fn render_skos_surface_from_axioms(
     Ok(format!("{HEADER}{body}"))
 }
 
-/// Render the SKOS concept-scheme surface for the authored corpus at `root`: load the
-/// full authored dataset, lift its RDFS/SKOS annotations into `NodeKind::Annotation`
-/// axioms via the shared annotation frontend, then project through the pure
-/// [`render_skos_surface_from_axioms`]. Structural compilation remains independent.
-pub fn render_skos_surface(root: &Path) -> Result<String, gmeow_errors::Diag> {
-    let dataset = crate::stages::source_load::load_authored_dataset(root)?;
+/// Render the SKOS concept-scheme surface from the authored `dataset`: lift its
+/// RDFS/SKOS annotations into `NodeKind::Annotation` axioms via the shared annotation
+/// frontend, then project through the pure [`render_skos_surface_from_axioms`].
+/// Structural compilation remains independent.
+pub fn render_skos_surface(dataset: &RdfDataset) -> Result<String, gmeow_errors::Diag> {
     // This artifact-only leaf keeps its existing diagnostic contract. Mandatory full
     // compilation uses the same extractor and owns the durable report/replay outputs.
     let (annotations, _diagnostics) =
-        gmeow_logic_compile::frontend::lift_annotation_axioms(dataset.as_ref())
+        gmeow_logic_compile::frontend::lift_annotation_axioms(dataset)
             .map_err(|error| error.with_context("skos-surface: annotation lift"))?;
     render_skos_surface_from_axioms(&annotations)
 }
@@ -218,6 +216,10 @@ pub fn render_skos_surface(root: &Path) -> Result<String, gmeow_errors::Diag> {
 /// The `skos-surface` export-leaf stage.
 pub struct SkosSurfaceStage;
 
+/// The parse-sources catalog this stage reads its authored dataset from.
+static CONSUMES: LazyLock<Vec<String>> =
+    LazyLock::new(|| vec![crate::stages::parse_sources::STAGE_ID.to_string()]);
+
 impl Stage for SkosSurfaceStage {
     fn id(&self) -> &str {
         "stage-export-skos-surface"
@@ -226,7 +228,7 @@ impl Stage for SkosSurfaceStage {
         crate::node::OutputFamily::Generated
     }
     fn consumes(&self) -> &[String] {
-        &[]
+        &CONSUMES
     }
     fn impl_version(&self) -> &str {
         "skos_surface.v2"
@@ -241,7 +243,9 @@ impl Stage for SkosSurfaceStage {
         Ok(files)
     }
     fn run(&self, input: StageInput<'_>) -> Result<StageOutput, gmeow_errors::Diag> {
-        let ttl = render_skos_surface(input.root)?;
+        let catalog = crate::stages::parse_sources::catalog(&input)?;
+        let dataset = catalog.sources().authored_dataset()?;
+        let ttl = render_skos_surface(dataset.as_ref())?;
         let mut artifacts: BTreeMap<String, Vec<u8>> = BTreeMap::new();
         artifacts.insert(SKOS_SURFACE_PATH.to_string(), ttl.into_bytes());
         Ok(StageOutput::new(StageProduct::from_artifacts(

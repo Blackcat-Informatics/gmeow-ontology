@@ -643,3 +643,11 @@ msgstr "概括某个立场如何看待一个命题。五种显式取值为 gmeow
 msgctxt "https://blackcatinformatics.ca/gmeow/standpointModality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The explicit belief value a standpoint assigns to the annotated proposition. A refutation records a denial within that frame. Silence supplies no modal force. A summary preserves all six independent axes only for an exact declared decomposition."
 msgstr "某个立场对所标注命题明确赋予的信念值。反驳记录该框架内的否认。沉默不赋予任何模态力。只有与声明的分解完全一致时，摘要才保留全部六个独立维度。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assertoricDescribe|rdfs:label"
+msgid "describe"
+msgstr "描述"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assertoricDescribe|skos:definition"
+msgid "The standpoint describes the proposition and does not put it forward. It does not assert, conjecture or suppose the proposition. A statement held with this force is reported as the source's description of a statement, with no claim that the statement holds."
+msgstr "立场描述该命题，但不提出它。它既不断言、不推测，也不假设该命题。以此力度持有的陈述按其来源对该陈述的描述来报告，不主张该陈述成立。"

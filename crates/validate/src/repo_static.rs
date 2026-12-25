@@ -2184,7 +2184,7 @@ fn check_purrdf_pins(root: &Path, report: &mut RepoStaticReport) {
     if root_manifest.is_file()
         && let Some(declaration) = purrdf_source_key(&root_manifest, true, report)
         && declaration != "absent"
-        && let Err(error) = crate::substrate::verify_fuzz_substrate(root)
+        && let Err(error) = gmeow_substrate::verify_fuzz_substrate(root)
     {
         report.error(error.message().to_owned());
     }
@@ -2505,7 +2505,7 @@ fn purrdf_source_key(
 /// recorded finding.
 ///
 /// This diagnostic comparison handles even invalid declarations; exact admission
-/// uses [`crate::substrate::resolve_purrdf`]. It uses a real TOML parse, never a line
+/// uses [`gmeow_substrate::resolve_purrdf`]. It uses a real TOML parse, never a line
 /// scanner, so a dotted key, a table-form `[workspace.dependencies.purrdf]`, or a commented
 /// header cannot silently read as "no pin". The docs-asset substrate gate keys off the LOCK
 /// via [`workspace_substrate_key`] rather than any manifest reader, so this stays private:
@@ -2622,7 +2622,7 @@ pub fn locked_package_version_of(lock_path: &Path, name: &str) -> gmeow_errors::
 /// Returns a diagnostic when the lock cannot be read or parsed, or resolves neither package.
 pub fn workspace_substrate_key(root: &Path) -> gmeow_errors::Result<String> {
     let lock_path = root.join("Cargo.lock");
-    let resolution = crate::substrate::resolve_purrdf(&root.join("Cargo.toml"), &lock_path)?;
+    let resolution = gmeow_substrate::resolve_purrdf(&root.join("Cargo.toml"), &lock_path)?;
     let purrdf = match resolution.git_revision {
         Some(revision) => format!("purrdf {}; purrdf.git-rev {revision}", resolution.version),
         None => format!("purrdf {}", resolution.version),
@@ -3859,7 +3859,6 @@ const PINNED_DIAG_KINDS_WITHOUT_FAILURE_CLASS: &[&str] = &[
     "logic.provenance",
     "logic.query",
     "logic.reason",
-    "logic.reason.native-refusal",
     "logic.reference",
     "logic.relational-core",
     "logic.result",

@@ -2849,7 +2849,8 @@ fn run_soak(cases: &[BenchCase], window: usize) -> gmeow_errors::Result<()> {
 
 /// Wrap a case-scoped failure as a typed `RunFailed` diagnostic (hard-fail, never a
 /// silent skip: a listed engine that cannot be driven is an error).
-fn run_err(case: &BenchCase, detail: String) -> Diag {
+fn run_err(case: &BenchCase, detail: impl Into<String>) -> Diag {
+    let detail = detail.into();
     Diag::of_kind(RunFailed {
         detail: format!("{}/{}: {detail}", case.corpus, case.name),
     })

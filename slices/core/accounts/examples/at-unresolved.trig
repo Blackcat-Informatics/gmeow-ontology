@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Synthetic account repository with two quotes. One quote's strong reference names a
+# record present in the repository; the other names a record that is not there. Every
+# record is invented.
+
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+ex:repo {
+    ex:targetPost a gmeow:FeedPosting ;
+        ex:atUri "at://did:example:bob/app.example.feed.post/3ktarget" ;
+        ex:cid "bafy-target" ;
+        ex:text "A post that exists."@x-gmeow-english .
+
+    ex:resolvedQuote a gmeow:FeedPosting ;
+        gmeow:quotesContent ex:targetPost ;
+        ex:strongRef [ ex:atUri "at://did:example:bob/app.example.feed.post/3ktarget" ;
+                       ex:cid "bafy-target" ] ;
+        ex:text "Quoting a post that exists."@x-gmeow-english .
+
+    ex:danglingQuote a gmeow:FeedPosting ;
+        ex:strongRef [ ex:atUri "at://did:example:carol/app.example.feed.post/3kmissing" ;
+                       ex:cid "bafy-missing" ] ;
+        ex:text "Quoting a post that is not in this repository."@x-gmeow-english .
+
+    # Same URI as the target, different CID: the named version is not in the repository.
+    ex:staleQuote a gmeow:FeedPosting ;
+        ex:strongRef [ ex:atUri "at://did:example:bob/app.example.feed.post/3ktarget" ;
+                       ex:cid "bafy-older" ] .
+}
+
+# A quote whose target was deleted at a stated instant. The deleted record is kept in
+# the history graph with its deletion time, so the quote resolves before that instant
+# and is unresolved after it. The repository graph above is unchanged.
+ex:history {
+    ex:deletedTarget a gmeow:FeedPosting ;
+        ex:atUri "at://did:example:dave/app.example.feed.post/3kgone" ;
+        ex:cid "bafy-gone" ;
+        ex:deletedAt "2026-09-01T00:00:00Z"^^xsd:dateTime .
+
+    ex:lateQuote a gmeow:FeedPosting ;
+        ex:strongRef [ ex:atUri "at://did:example:dave/app.example.feed.post/3kgone" ;
+                       ex:cid "bafy-gone" ] ;
+        ex:text "Quoting a post that was later deleted."@x-gmeow-english .
+
+    # Same URI, different CID: a strong reference names one version, so this quote
+    # never resolves to the deleted version above.
+    ex:staleLateQuote a gmeow:FeedPosting ;
+        ex:strongRef [ ex:atUri "at://did:example:dave/app.example.feed.post/3kgone" ;
+                       ex:cid "bafy-earlier" ] .
+}

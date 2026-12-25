@@ -135,6 +135,9 @@ fn source_kinds_cannot_be_reinterpreted_as_object_level_rule_execution() {
     );
 }
 
+/// PROTECTS: a source scope the world-local profile does not execute is declined as a
+/// named `NativeRefusal` that names the owner of the scope (rule, head or body atom),
+/// never as an opaque failure, and neither direct execution nor certification runs it.
 #[test]
 fn direct_execution_and_certification_enforce_the_retained_context_admission() {
     for position in 0..3 {
@@ -152,7 +155,19 @@ fn direct_execution_and_certification_enforce_the_retained_context_admission() {
                 _ => scope.modality = LogicModality::Deontic,
             }
             let prepared = crate::program_analysis::prepare_program(&changed).unwrap();
-            assert!(prepared.admission.admit().is_err());
+            let error = prepared
+                .admission
+                .admit()
+                .expect_err("a scoped source is outside the world-local profile");
+            let refusal = error
+                .downcast_ref::<crate::error::NativeRefusal>()
+                .expect("an unexecuted source scope is a named refusal, not a failure");
+            let owner = ["rule/0:", "rule/0/head:", "rule/0/body/0:"][position];
+            assert!(
+                refusal.gaps.iter().any(|gap| gap.starts_with(owner)),
+                "{owner} {:?}",
+                refusal.gaps
+            );
             assert!(lower_eval_rules(&changed).is_err());
             assert!(crate::certify::certify_program(&changed, "positive-horn").is_err());
             assert_session_refuses_source(&changed, "world-local template admission");
@@ -208,7 +223,7 @@ fn cached_materialization_cannot_execute_unadmitted_scope_in_any_selected_profil
                 &input,
                 limits,
                 Some(profile),
-                AnnotationRequest::new(
+                &AnnotationRequest::new(
                     &crate::provenance::ZWeightSemiring,
                     &annotation,
                     |_fact: AnnotationFactRef<'_>| {

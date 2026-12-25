@@ -128,11 +128,11 @@ fn native_dictionary_observation_retains_measured_cost_causal_refusals() {
     use gmeow_errors::{Diag, DiagLedger, StageId};
     let mut ledger = DiagLedger::new();
     let cause = ledger.attach(
-        Diag::from(std::io::Error::other("authored cost premise")).with_focus("urn:cost:premise"),
+        &Diag::from(std::io::Error::other("authored cost premise")).with_focus("urn:cost:premise"),
         StageId::new("cost-input"),
     );
     let refusal = ledger.record(
-        Diag::from(std::io::Error::other("authored cost refusal"))
+        &Diag::from(std::io::Error::other("authored cost refusal"))
             .with_focus("urn:cost:refusal")
             .with_antecedents([cause]),
         StageId::new("cost"),

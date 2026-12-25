@@ -32,6 +32,8 @@ use gmeow_errors::Diag;
 mod manifest;
 mod rationale;
 
+pub use crate::competency_paths::{COMPETENCY_QUERY_ROOTS, is_competency_query_path};
+
 /// Where a validate phase actually executes on `make check`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PhaseHome {

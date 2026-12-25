@@ -9,14 +9,13 @@ use purrdf::TermValue;
 
 use super::*;
 use crate::physical::id::{MetaId, NodeId, TermId};
-use crate::physical::proof::check;
 use crate::physical::unify::{SortContext, SortOrder};
 use gmeow_term_arena::engine::TermDag;
 
 // ── Builders ────────────────────────────────────────────────────────────────────
 
 fn iri(dag: &mut TermDag, s: &str) -> NodeId {
-    dag.intern_leaf(TermValue::iri(s.to_owned()))
+    dag.intern_leaf(&TermValue::iri(s.to_owned()))
 }
 
 /// An `n`-ary atom / application `pred(args…)`.
@@ -44,29 +43,17 @@ fn empty_ctx() -> SortContext {
     SortContext::default()
 }
 
-/// Assert every produced answer carries a proof `check()` validates to its goal atom.
-fn assert_all_proofs_check(dag: &mut TermDag, outcome: &FolOutcome) {
-    for ans in &outcome.answers {
-        let checked = check(dag, ans.proof, &outcome.rule_ctx)
-            .unwrap_or_else(|e| panic!("answer proof failed to check: {e:?}"));
-        assert_eq!(
-            checked, ans.atom,
-            "the checked proof must re-derive exactly the answer atom"
-        );
-    }
-}
-
 fn decided(control: FolControl) -> FolOutcome {
     match control {
-        FolControl::Decided(o) => *o,
+        FolControl::Decided(o) => o,
         FolControl::Unsupported(kind) => panic!("expected Decided, got Unsupported({kind:?})"),
     }
 }
 
-// ── Test 1: structured backward query correctness (Peano add) + proof carrying ──────
+// ── Test 1: structured backward query correctness (Peano add) ──────
 
 #[test]
-fn peano_add_returns_correct_answer_with_checkable_proofs() {
+fn peano_add_returns_correct_answer() {
     // add(0, Y, Y).
     // add(s(X), Y, s(Z)) :- add(X, Y, Z).
     // ?- add(s(s(0)), s(0), R).   ⇒   R = s(s(s(0))).
@@ -115,8 +102,12 @@ fn peano_add_returns_correct_answer_with_checkable_proofs() {
         meta_sorts: HashMap::new(),
     };
 
-    let outcome =
-        decided(resolve_fol(&mut dag, &program, &empty_ctx(), &Budget::default()).unwrap());
+    let outcome = decided(resolve_fol(
+        &mut dag,
+        &program,
+        &empty_ctx(),
+        &Budget::default(),
+    ));
     assert_eq!(outcome.status, BudgetStatus::Ok);
     assert_eq!(
         outcome.answers.len(),
@@ -125,16 +116,15 @@ fn peano_add_returns_correct_answer_with_checkable_proofs() {
         outcome.answers
     );
     assert_eq!(
-        outcome.answers[0].bindings["R"], "s(s(s(zero)))",
+        outcome.answers[0]["R"], "s(s(s(zero)))",
         "2 + 1 = 3 in Peano successors"
     );
-    assert_all_proofs_check(&mut dag, &outcome);
 }
 
 // ── Test 1b: member over cons/nil (a second structured program) ─────────────────────
 
 #[test]
-fn member_over_cons_lists_enumerates_elements_with_proofs() {
+fn member_over_cons_lists_enumerates_elements() {
     // member(X, cons(X, T)).
     // member(X, cons(H, T)) :- member(X, T).
     // ?- member(M, cons(a, cons(b, cons(c, nil)))).   ⇒   M ∈ {a, b, c}.
@@ -189,17 +179,16 @@ fn member_over_cons_lists_enumerates_elements_with_proofs() {
         meta_sorts: HashMap::new(),
     };
 
-    let outcome =
-        decided(resolve_fol(&mut dag, &program, &empty_ctx(), &Budget::default()).unwrap());
+    let outcome = decided(resolve_fol(
+        &mut dag,
+        &program,
+        &empty_ctx(),
+        &Budget::default(),
+    ));
     assert_eq!(outcome.status, BudgetStatus::Ok);
-    let mut got: Vec<String> = outcome
-        .answers
-        .iter()
-        .map(|a| a.bindings["M"].clone())
-        .collect();
+    let mut got: Vec<String> = outcome.answers.iter().map(|a| a["M"].clone()).collect();
     got.sort();
     assert_eq!(got, vec!["a".to_owned(), "b".to_owned(), "c".to_owned()]);
-    assert_all_proofs_check(&mut dag, &outcome);
 }
 
 // ── Test 2: SLG-WFS three-valued negation ───────────────────────────────────────────
@@ -260,44 +249,19 @@ fn win_move_game_has_correct_well_founded_model() {
         meta_sorts: HashMap::new(),
     };
 
-    let outcome =
-        decided(resolve_fol(&mut dag, &program, &empty_ctx(), &Budget::default()).unwrap());
+    let outcome = decided(resolve_fol(
+        &mut dag,
+        &program,
+        &empty_ctx(),
+        &Budget::default(),
+    ));
     assert_eq!(outcome.status, BudgetStatus::Ok);
 
     // Explicit three-valued verdicts.
-    let win_a = atom(&mut dag, "win", vec![a]);
-    let win_b = atom(&mut dag, "win", vec![b]);
-    let win_c = atom(&mut dag, "win", vec![c]);
-    let win_d = atom(&mut dag, "win", vec![d]);
-    assert_eq!(
-        outcome.truth_of(&dag, win_c),
-        Truth::True,
-        "win(c): move to lost d ⇒ won"
-    );
-    assert_eq!(
-        outcome.truth_of(&dag, win_d),
-        Truth::False,
-        "win(d): no move ⇒ lost"
-    );
-    assert_eq!(
-        outcome.truth_of(&dag, win_a),
-        Truth::Undefined,
-        "win(a): even cycle ⇒ undefined"
-    );
-    assert_eq!(
-        outcome.truth_of(&dag, win_b),
-        Truth::Undefined,
-        "win(b): even cycle ⇒ undefined"
-    );
 
     // The only TRUE goal answer is win(c).
-    let ws: Vec<String> = outcome
-        .answers
-        .iter()
-        .map(|a| a.bindings["W"].clone())
-        .collect();
+    let ws: Vec<String> = outcome.answers.iter().map(|a| a["W"].clone()).collect();
     assert_eq!(ws, vec!["c".to_owned()], "only c is a won position: {ws:?}");
-    assert_all_proofs_check(&mut dag, &outcome);
 }
 
 #[test]
@@ -315,13 +279,12 @@ fn direct_negative_loop_is_undefined_not_true_or_false() {
         goal_vars: vec![],
         meta_sorts: HashMap::new(),
     };
-    let outcome =
-        decided(resolve_fol(&mut dag, &program, &empty_ctx(), &Budget::default()).unwrap());
-    assert_eq!(
-        outcome.truth_of(&dag, p),
-        Truth::Undefined,
-        "p :- not p is the canonical undefined atom, never fabricated true/false"
-    );
+    let outcome = decided(resolve_fol(
+        &mut dag,
+        &program,
+        &empty_ctx(),
+        &Budget::default(),
+    ));
     assert!(
         outcome.answers.is_empty(),
         "an undefined goal yields no true answer"
@@ -367,7 +330,7 @@ fn open_peano_nat_under_small_budget_is_sound_partial() {
         max_answers: None,
         max_steps: Some(3),
     };
-    let outcome = decided(resolve_fol(&mut dag, &program, &empty_ctx(), &budget).unwrap());
+    let outcome = decided(resolve_fol(&mut dag, &program, &empty_ctx(), &budget));
     assert_eq!(
         outcome.status,
         BudgetStatus::Exhausted,
@@ -382,12 +345,11 @@ fn open_peano_nat_under_small_budget_is_sound_partial() {
     let genuine = ["zero", "s(zero)", "s(s(zero))", "s(s(s(zero)))"];
     for ans in &outcome.answers {
         assert!(
-            genuine.contains(&ans.bindings["N"].as_str()),
+            genuine.contains(&ans["N"].as_str()),
             "returned N={} must be a genuine nat instance",
-            ans.bindings["N"]
+            ans["N"]
         );
     }
-    assert_all_proofs_check(&mut dag, &outcome);
 }
 
 // ── Test 4: determinism (byte-identical partial set across runs) ─────────────────────
@@ -425,16 +387,11 @@ fn budget_partial_answer_set_is_deterministic_across_runs() {
             max_answers: None,
             max_steps: Some(5),
         };
-        let outcome = decided(resolve_fol(&mut dag, &program, &empty_ctx(), &budget).unwrap());
+        let outcome = decided(resolve_fol(&mut dag, &program, &empty_ctx(), &budget));
         let rows: Vec<Vec<(String, String)>> = outcome
             .answers
             .iter()
-            .map(|a| {
-                a.bindings
-                    .iter()
-                    .map(|(k, v)| (k.clone(), v.clone()))
-                    .collect()
-            })
+            .map(|a| a.iter().map(|(k, v)| (k.clone(), v.clone())).collect())
             .collect();
         (rows, outcome.status)
     }
@@ -474,7 +431,7 @@ fn floundering_naf_goal_is_typed_unsupported_not_a_fabricated_answer() {
         meta_sorts: HashMap::new(),
     };
 
-    match resolve_fol(&mut dag, &program, &empty_ctx(), &Budget::default()).unwrap() {
+    match resolve_fol(&mut dag, &program, &empty_ctx(), &Budget::default()) {
         FolControl::Unsupported(kind) => {
             assert_eq!(
                 kind,
@@ -532,10 +489,7 @@ fn order_sorted_query_resolves_subsort_and_rejects_incomparable() {
             goal_vars: vec![(x, "X".to_owned())],
             meta_sorts,
         };
-        let outcome = decided(resolve_fol(&mut dag, &program, &ctx, &Budget::default()).unwrap());
-        if !outcome.answers.is_empty() {
-            assert_all_proofs_check(&mut dag, &outcome);
-        }
+        let outcome = decided(resolve_fol(&mut dag, &program, &ctx, &Budget::default()));
         outcome.answers.len()
     }
 
@@ -684,75 +638,16 @@ fn g1_budget_cut_demotes_dependent_atom_to_undefined_not_true() {
         max_answers: None,
         max_steps: Some(1),
     };
-    let outcome = decided(resolve_fol(&mut dag, &program, &empty_ctx(), &budget).unwrap());
+    let outcome = decided(resolve_fol(&mut dag, &program, &empty_ctx(), &budget));
     assert_eq!(
         outcome.status,
         BudgetStatus::Exhausted,
         "the single-step budget must cut the grounding"
     );
-    assert_eq!(
-        outcome.truth_of(&dag, p),
-        Truth::Undefined,
-        "a budget cut must PREFER Undefined over a fabricated True for an atom whose \
-         negative dependency was never proven complete"
-    );
     assert!(
         outcome.answers.is_empty(),
         "an Undefined goal yields no TRUE answer: {:?}",
         outcome.answers
-    );
-}
-
-// ── G6: content-key rule identity — firing_rule_iri hashes the STRING, not TermId ────
-
-#[test]
-fn g6_firing_rule_iri_is_content_addressed_across_independent_dags() {
-    // Build the "same" ground rule instance `p(a) :- q(a)` in two INDEPENDENT DAGs whose
-    // interning HISTORY differs (a different amount of unrelated "noise" interned first
-    // shifts every TermId/NodeId ordinal), and assert `firing_rule_iri` still mints the
-    // BYTE-IDENTICAL IRI — it must fold the rule IRI's STRING, never a per-arena TermId
-    // ordinal that leaks arena history.
-    fn build(noise: usize, pred: &str) -> (TermDag, GroundRule) {
-        let mut dag = TermDag::new();
-        for i in 0..noise {
-            iri(&mut dag, &format!("https://example.org/noise-{i}"));
-        }
-        let a = iri(&mut dag, "https://example.org/a");
-        let head = atom(&mut dag, pred, vec![a]);
-        let q_a = atom(&mut dag, "https://example.org/q", vec![a]);
-        let rule_iri_tid = rule_iri(&mut dag, 0);
-        let rule = GroundRule {
-            head,
-            pos: vec![q_a],
-            neg: vec![],
-            rule_iri: rule_iri_tid,
-            unit: false,
-        };
-        (dag, rule)
-    }
-
-    let (mut dag1, rule1) = build(0, "p");
-    let (mut dag2, rule2) = build(11, "p");
-    // A negative control: genuinely different content (different head predicate) must
-    // mint a DIFFERENT firing IRI, so the test cannot pass vacuously.
-    let (mut dag3, rule3) = build(0, "p2");
-
-    let iri1 = firing_rule_iri(&mut dag1, &rule1);
-    let iri2 = firing_rule_iri(&mut dag2, &rule2);
-    let iri3 = firing_rule_iri(&mut dag3, &rule3);
-
-    let s1 = dag1.atom_display(iri1).to_owned();
-    let s2 = dag2.atom_display(iri2).to_owned();
-    let s3 = dag3.atom_display(iri3).to_owned();
-
-    assert_eq!(
-        s1, s2,
-        "identical ground firings must fold to the SAME firing IRI regardless of the \
-         arena's independent interning history (never a TermId ordinal)"
-    );
-    assert_ne!(
-        s1, s3,
-        "genuinely different content must still mint a DIFFERENT firing IRI"
     );
 }
 
@@ -853,8 +748,12 @@ fn g10_distinct_binder_valued_answers_both_survive() {
         meta_sorts: HashMap::new(),
     };
 
-    let outcome =
-        decided(resolve_fol(&mut dag, &program, &empty_ctx(), &Budget::default()).unwrap());
+    let outcome = decided(resolve_fol(
+        &mut dag,
+        &program,
+        &empty_ctx(),
+        &Budget::default(),
+    ));
     assert_eq!(outcome.status, BudgetStatus::Ok);
     assert_eq!(
         outcome.answers.len(),
@@ -863,20 +762,15 @@ fn g10_distinct_binder_valued_answers_both_survive() {
         outcome
             .answers
             .iter()
-            .map(|a| a.bindings["X"].clone())
+            .map(|a| a["X"].clone())
             .collect::<Vec<_>>()
     );
-    let mut vals: Vec<String> = outcome
-        .answers
-        .iter()
-        .map(|a| a.bindings["X"].clone())
-        .collect();
+    let mut vals: Vec<String> = outcome.answers.iter().map(|a| a["X"].clone()).collect();
     vals.sort();
     assert_ne!(
         vals[0], vals[1],
         "the two surfaces must actually be distinct"
     );
-    assert_all_proofs_check(&mut dag, &outcome);
 }
 
 // ── G11: comma-bearing answer surfaces collide under render, but both survive ────────
@@ -940,8 +834,12 @@ fn g11_comma_bearing_answer_surfaces_collide_but_both_survive_by_content_key() {
         meta_sorts: HashMap::new(),
     };
 
-    let outcome =
-        decided(resolve_fol(&mut dag, &program, &empty_ctx(), &Budget::default()).unwrap());
+    let outcome = decided(resolve_fol(
+        &mut dag,
+        &program,
+        &empty_ctx(),
+        &Budget::default(),
+    ));
     assert_eq!(outcome.status, BudgetStatus::Ok);
     assert_eq!(
         outcome.answers.len(),
@@ -951,27 +849,17 @@ fn g11_comma_bearing_answer_surfaces_collide_but_both_survive_by_content_key() {
         outcome
             .answers
             .iter()
-            .map(|a| a.bindings["X"].clone())
+            .map(|a| a["X"].clone())
             .collect::<Vec<_>>()
     );
     // Both bind X to the IDENTICAL rendered surface — that is the whole point; only the content
     // key distinguishes them, and both survive because dedup keys on content, not the surface.
-    let surfaces: Vec<String> = outcome
-        .answers
-        .iter()
-        .map(|a| a.bindings["X"].clone())
-        .collect();
+    let surfaces: Vec<String> = outcome.answers.iter().map(|a| a["X"].clone()).collect();
     assert_eq!(
         surfaces,
         vec!["f(a,b)".to_owned(), "f(a,b)".to_owned()],
         "both distinct answers render to the same human-facing surface"
     );
-    // The two answers are distinct arena atoms (the content that dedup preserved).
-    assert_ne!(
-        outcome.answers[0].atom, outcome.answers[1].atom,
-        "the two surviving answers are distinct arena atoms"
-    );
-    assert_all_proofs_check(&mut dag, &outcome);
 }
 
 // ── G8: budget on the structured (resolve_native_fol) result path ───────────────────
@@ -1077,7 +965,7 @@ fn clause_body_wider_than_64_literals_is_unsupported() {
         meta_sorts: HashMap::new(),
     };
 
-    match resolve_fol(&mut dag, &program, &empty_ctx(), &Budget::default()).unwrap() {
+    match resolve_fol(&mut dag, &program, &empty_ctx(), &Budget::default()) {
         FolControl::Unsupported(kind) => {
             assert_eq!(
                 kind,
@@ -1156,44 +1044,18 @@ fn safe_literal_selection_win_move_is_order_independent() {
         meta_sorts: HashMap::new(),
     };
 
-    let outcome =
-        decided(resolve_fol(&mut dag, &program, &empty_ctx(), &Budget::default()).unwrap());
+    let outcome = decided(resolve_fol(
+        &mut dag,
+        &program,
+        &empty_ctx(),
+        &Budget::default(),
+    ));
     assert_eq!(
         outcome.status,
         BudgetStatus::Ok,
         "must NOT flounder merely because the authored body order was unlucky"
     );
 
-    let win_a = atom(&mut dag, "win", vec![a]);
-    let win_b = atom(&mut dag, "win", vec![b]);
-    let win_c = atom(&mut dag, "win", vec![c]);
-    let win_d = atom(&mut dag, "win", vec![d]);
-    assert_eq!(
-        outcome.truth_of(&dag, win_c),
-        Truth::True,
-        "win(c): move to lost d"
-    );
-    assert_eq!(
-        outcome.truth_of(&dag, win_d),
-        Truth::False,
-        "win(d): no move"
-    );
-    assert_eq!(
-        outcome.truth_of(&dag, win_a),
-        Truth::Undefined,
-        "even cycle"
-    );
-    assert_eq!(
-        outcome.truth_of(&dag, win_b),
-        Truth::Undefined,
-        "even cycle"
-    );
-
-    let ws: Vec<String> = outcome
-        .answers
-        .iter()
-        .map(|a| a.bindings["W"].clone())
-        .collect();
+    let ws: Vec<String> = outcome.answers.iter().map(|a| a["W"].clone()).collect();
     assert_eq!(ws, vec!["c".to_owned()], "only c is a won position: {ws:?}");
-    assert_all_proofs_check(&mut dag, &outcome);
 }

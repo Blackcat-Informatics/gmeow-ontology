@@ -5,11 +5,35 @@
 
 use std::sync::OnceLock;
 
+use clap::Parser as _;
 use gmeow_action_cache::ProducerIdentity;
 use gmeow_action_cache::executable::ExecutableReceipt;
 use gmeow_errors::Diag;
 
-use crate::{Commands, LogicCommands, TestFixtureMode, TestFixtureScope};
+use crate::{Cli, Commands, LogicCommands, TestFixtureMode, TestFixtureScope};
+
+/// Print `producer` when the command line in `argv` needs the authenticated producer, and
+/// `exempt` otherwise. `argv` is the `gmeow-dev` command line without its program name.
+///
+/// A line that clap cannot parse is `exempt`: parsing performs no production, and the
+/// development binary reports the usage error itself. The route script asks this before
+/// it chooses which build runs the command, so the classification is the one
+/// [`requires_admission`] makes and no second list exists.
+pub(crate) fn report_boundary(argv: &[String]) -> i32 {
+    println!("{}", boundary_kind(argv));
+    0
+}
+
+/// Return `producer` or `exempt` for the developer command named by `argv`, using the
+/// same [`requires_admission`] decision that admission applies.
+pub(crate) fn boundary_kind(argv: &[String]) -> &'static str {
+    let parsed =
+        Cli::try_parse_from(std::iter::once("gmeow-dev".to_string()).chain(argv.iter().cloned()));
+    match parsed {
+        Ok(cli) if requires_admission(&cli.command) => "producer",
+        _ => "exempt",
+    }
+}
 
 static ADMITTED_IDENTITY: OnceLock<ProducerIdentity> = OnceLock::new();
 
@@ -43,12 +67,14 @@ pub(crate) fn requires_admission(command: &Commands) -> bool {
         | Commands::NativeReceiptVectors
         | Commands::MediumSweep(_)
         | Commands::PipelineReads(_)
+        | Commands::PipelineRunGrade(_)
         | Commands::PipelineScopeCheck
         | Commands::MediumSeed(_)
         | Commands::TermReleaseAuthority(_)
         | Commands::DocsMeasure
         | Commands::DocsMeasureVerify
         | Commands::DocsPackage(_)
+        | Commands::DocsSeal(_)
         | Commands::DocLint
         | Commands::Normalize
         | Commands::Transform(_)
@@ -96,7 +122,6 @@ pub(crate) fn requires_admission(command: &Commands) -> bool {
         | Commands::Extract(_)
         | Commands::LintAlignment(_)
         | Commands::CrateCheck
-        | Commands::FuzzSubstrateCheck
         | Commands::RefreshTargetAxioms(_)
         | Commands::BfoInventory(_)
         | Commands::LozeInventory(_)
@@ -120,6 +145,8 @@ pub(crate) fn requires_admission(command: &Commands) -> bool {
         | Commands::Logic(crate::LogicArgs {
             command: LogicCommands::Query { .. } | LogicCommands::PreparedCanon { .. },
         })
+        | Commands::SliceCompetency(_)
+        | Commands::ProducerBoundary(_)
         | Commands::I18n(_) => false,
     }
 }
@@ -157,6 +184,23 @@ pub(crate) fn admit() -> gmeow_errors::Result<()> {
             "producer receipt does not select the pipeline profile".into(),
         ));
     }
+    // The diagnostic recipe keeps the symbol table. It authenticates against its own
+    // embedded digest, so only this check keeps it from any command.
+    let final_strip = receipt
+        .recipe
+        .compiler_environment
+        .get("CARGO_ENCODED_RUSTFLAGS")
+        .and_then(|flags| {
+            flags
+                .split('\u{1f}')
+                .rfind(|flag| flag.starts_with("-Cstrip="))
+        });
+    if final_strip != Some("-Cstrip=symbols") {
+        return Err(fail(
+            "producer receipt does not strip symbols; a diagnostic producer is admitted for no command"
+                .into(),
+        ));
+    }
     let root = gmeow_dev_support::dev_common::project_root();
     receipt
         .verify_current_sources(&root)
@@ -175,7 +219,7 @@ pub(crate) fn admit() -> gmeow_errors::Result<()> {
         digest: contract.to_owned(),
         toolchain: Some(receipt.recipe.rustc.clone()),
         target: None,
-        profile: Some(receipt.recipe.profile.clone()),
+        profile: Some(receipt.recipe.profile),
         features: Vec::new(),
     };
     if let Some(previous) = ADMITTED_IDENTITY.get() {

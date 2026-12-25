@@ -148,6 +148,58 @@ catalog and authored inputs, and the selected model, language sites and book
 read-only. `make nextest-docs-fixtures` binds the same selector and runs the
 documentation goldens. The full test gate uses its combined selector.
 
+### Producing and non-producing developer commands
+
+Only a command that produces needs the authenticated producer build. The developer CLI
+classifies each command in one place (`requires_admission` in
+`crates/gmeow-dev-cli/src/dev_producer.rs`), and `gmeow-dev producer-boundary -- <command>`
+prints `producer` or `exempt` for it. `scripts/gmeow-dev-route`, the default `GMEOW_DEV` of
+the Makefile, asks that question and runs a producing command through
+`cargo xtask producer run --`. It runs every other command, such as `make crate-check` and
+`make i18n-lint`, from an ordinary development build, so a static check never waits for the
+optimized producer. No second list of commands exists.
+
+A producing command run through a development binary still refuses at admission. An
+argument list the CLI cannot parse is exempt, because parsing produces nothing and the
+development binary reports the usage error.
+
+The command is the same in every CI job. `make crate-check` runs the same way everywhere,
+and so does every other target. The tool it runs is set per job. A job that already holds
+the admitted producer binary sets `GMEOW_DEV` (producing and validation targets) and
+`TEST_FIXTURE_TOOL` (read-only fixture verification) to `./dist/bin/gmeow-dev`. A job without
+the binary takes the route. The jobs that set `GMEOW_DEV` are `maint-wasm-refresh`,
+`fixture-prefix`, `fixture-complete`, `ontology-validate`, `ontology-generated`,
+`ontology-reason`, `ontology-misc` and `heavy`. The jobs that set `TEST_FIXTURE_TOOL` are
+`maint-wasm-refresh`, `fixture-prefix`, `fixture-complete`, `rust-archive`, `rust-static` and
+`heavy`. No other job sets either variable. A job that holds the binary therefore never
+compiles a second, debug binary for its checks; the debug build costs about 39 minutes on a
+cold cache.
+
+### Hosted CI jobs
+
+The hosted workflow is `.github/workflows/ci.yml`. Its `quality` job is the verdict:
+it succeeds only when every job it needs ran and succeeded, and it names each job
+that did not run or did not succeed.
+
+- `producer-build` builds the authenticated producer on every run.
+- `generation` cold-materializes the generated product twice on a hosted runner. It
+  runs on pushes to `main`, on the nightly schedule, and on pull requests labelled
+  `generation`. A `pull_request` run reads the labels when it starts, and labelling
+  alone starts no run, so the label applies from the next push. Its resource
+  observations are uploaded as `generation-resources-*` artifacts; peak resident
+  memory and wall time are read from those.
+- Every other run that selects `quality` leaves `generation` unrun. The `quality` verdict then names the
+  producer chain as not selected for the event and stays red. That is the intended
+  result, not a job failure, and a selected `generation` that does not run still fails
+  the verdict.
+- `fixture-prefix` remains disabled on the hosted lane and is not a `quality` need.
+  Its output feeds the `fixture-complete` chain and the `heavy` and `rust-static` jobs
+  directly, so the Rust, heavy and consumer jobs that need it never run hosted. The
+  `quality` verdict therefore stays red on every run that selects it, which is every
+  run except the maintenance `workflow_dispatch` profiles, until that chain is hosted.
+- The hosted lane does not run `make check`. The host gate is the authority for the
+  sync and verify stages, and a hosted green verdict is not evidence for them.
+
 ### The build profile
 
 `SYNC_PROFILE` selects the producer's build profile and passes it as
@@ -344,6 +396,20 @@ records, the gate that reads it still applies every floor, ceiling and ratchet
 itself. Keep the separation when adding stages: a stage that can fail the build
 on *content* (as opposed to failing because it could not produce its output) has
 taken the gate's job.
+
+**The recorded reads are graded in `logic:`.** The pipeline records what every stage body
+read of every producer's product on the stage's receipt, outside the action key, and
+publishes the run's receipts as RDF 1.2
+(`.cache/gmeow-sync/pipeline-run-record-<scope>-v1.ttl`, written by the clean run that makes
+the synchronization manifest). `gmeow-dev pipeline-run-grade` (`make pipeline-run-grade`, a
+`make check` task after `sync`) grades that record with
+`gmeow:UnreadDataflowEdgeConstraint` and `gmeow:DeadStageProductConstraint`, authored as
+`logic:Constraint`s in `slices/core/pipeline/module.ttl` and run by the native engine over the
+authored pipeline description and the record. It reads files and runs no pipeline pass. A
+receipt whose reads were never recorded (a cache entry written before reads were recorded) is
+stated as not recorded and is not graded. The Rust lane-level check in `crates/pipeline/src/reads.rs`
+remains the enforcing check of every run; the two agree on every edge-level case, and the
+seeded cases in `crates/pipeline/src/run_record.tests.rs` hold them to it.
 
 ### P4 — Do not recompute what the producer already recorded — but prove freshness first
 
@@ -797,12 +863,14 @@ whole read surface, perturbs deployment trees, exercises offline installation, a
 packs and installs the real npm artifact. That is breadth by construction (criterion
 2), not a focused verdict about the current edit. The focused DOM-free `console-test`
 still runs on `make check` against the shipped wasm and synchronized bundle; the full
-browser sweep runs on every PR as its own parallel heavy-matrix branch.
+browser sweep is its own parallel heavy-matrix branch of the hosted workflow. That branch
+does not run hosted until the `fixture-prefix` chain is hosted (see "Hosted CI jobs").
 
 `conformance-heavy` owns the complete OWL-Full divergence and class-diagnostic
 inventories. The ordinary producer retains the complete positive five-case class
 proof frontier plus the two source-admission cases; the 147 negative breadth
-controls run on every PR in their own heavy matrix branch. A pipeline edit therefore
+controls run in their own heavy matrix branch of the hosted workflow, once the
+`fixture-prefix` chain is hosted. A pipeline edit therefore
 cannot turn the local synchronization critical path into a 152-case reasoner sweep,
 while the exhaustive soundness contract remains required and read-only at test time.
 
@@ -811,15 +879,17 @@ while the exhaustive soundness contract remains required and read-only at test t
 happens to have exported `CI` cannot trip it by accident. There is no override
 flag: to run one of these deliberately, invoke it by name.
 
-**Moving a task must not remove it from PRs, and that is verified.**
-`the_heavy_lane_still_runs_on_every_pr` in
-`crates/gmeow-dev-cli/tests/make_gate_contract.rs` asserts four things
-mechanically: the `Makefile`'s `HEAVY_TASKS` is exactly the contract's set; the
-`heavy` recipe hard-fails when `CI` is unset or false and actually runs every
-member; `ci.yml` invokes `make heavy` and no longer runs any of those targets
-directly; and the aggregate quality gate's `needs:` list includes the `heavy`
-job. A scheduling decision that silently became a coverage cut would red this
-test.
+**Moving a task must keep its hosted branch wired in, and that is verified.**
+`the_heavy_lane_is_wired_into_ci_and_the_aggregate` in
+`crates/gmeow-dev-cli/tests/make_gate_contract.rs` checks these things mechanically:
+the `Makefile`'s `HEAVY_TASKS` is exactly the contract's set; the `heavy` recipe
+hard-fails when `CI` is unset or false and actually runs every member; `ci.yml`
+expands the `CI_HEAVY_MATRIX_TASKS` members as matrix branches, and no single-line
+`run: make` step invokes `make heavy` or any of those members; the standalone medium job names
+`medium-consumer-surface`; and the aggregate quality gate's `needs:` list includes the
+`heavy` job. Whether a hosted branch runs is a separate fact, stated in "Hosted CI jobs".
+A scheduling decision that silently dropped a branch from the workflow would red
+this test.
 
 ### P7 — A test that reds on machine load is a broken test, not a flaky one
 
@@ -1085,7 +1155,7 @@ false claim (P11); one with no boundary record at all is worse.**
 
 1. **Does it belong on `check` at all?** Apply P6. Soak loop, breadth-set
    runtime, or SKIPs locally → `make heavy`, plus a `make_gate_contract.rs`
-   entry proving it still runs on every PR.
+   entry proving its hosted branch is wired into the heavy aggregate.
 2. **Name the read.** If it depends on `sync`, put it in `AFTER_SYNC` with a
    comment naming the **exact** `generated/` path and the function that reads it.
    If it reads only authored sources, it is `ROOT` and starts in wave 0. Verify

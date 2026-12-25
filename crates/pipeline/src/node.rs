@@ -1117,6 +1117,14 @@ pub trait Stage: Send + Sync {
     fn attaches_blob_reps(&self) -> &[String] {
         &[]
     }
+    /// Whether this stage is a validation gate: its output is its verdict, and a
+    /// violation fails the build from inside [`Self::run`]. A gate holds no artifact and
+    /// attaches no graph, so it is an exit even though nothing reads its product. The
+    /// default is `false`; a stage that is not a gate and whose product nothing reads is
+    /// a dead product.
+    fn verdict_gate(&self) -> bool {
+        false
+    }
     /// A version string folded into the cache key; bump to invalidate this
     /// stage's cached products when its logic changes.
     fn impl_version(&self) -> &str;

@@ -823,14 +823,20 @@ impl Obligation {
                     }
                 }
             }
-            let mut capacity = selected.is_empty().then_some(true);
-            for plan in &selected {
-                match plan.admits_count(count) {
-                    Some(false) => capacity = Some(false),
-                    Some(true) if selected.len() == 1 => capacity = Some(true),
-                    _ => {}
+            // One plan is decided alone. Several selected plans are decided on their exact
+            // conjunction: each may admit the count while their intersection does not.
+            let capacity = match selected.as_slice() {
+                [] => Some(true),
+                [plan] => plan.admits_count(count),
+                plans
+                    if plans
+                        .iter()
+                        .any(|plan| plan.admits_count(count) == Some(false)) =>
+                {
+                    Some(false)
                 }
-            }
+                plans => DatatypePlan::admits_conjunction(plans.iter().map(Arc::as_ref), count),
+            };
             match capacity {
                 Some(false) => self.clash(model, &selected, None, &mut output, ledger)?,
                 Some(true) => {}

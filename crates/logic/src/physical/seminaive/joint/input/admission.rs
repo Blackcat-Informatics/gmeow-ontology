@@ -719,7 +719,7 @@ impl Template {
                     bindings: Vec::new(),
                     source_facts: Vec::new(),
                 },
-                join::Policy {
+                &join::Policy {
                     max_matches: MAX_BINDINGS,
                     distinct: &[],
                     retain_sources: false,
@@ -1405,7 +1405,7 @@ fn derive(
     let mut pending = PendingFacts::default();
     for (index, atoms) in eligible {
         let rule = &rules[*index];
-        let outcome = join::walk(atoms, store, &empty, policy(), |solution| {
+        let outcome = join::walk(atoms, store, &empty, &policy(), |solution| {
             Ok(emit(store, rule, &solution, &mut pending))
         })?;
         if outcome == join::Outcome::Stopped {
@@ -1454,7 +1454,7 @@ fn derive(
                         .filter(|(other, _)| *other != position)
                         .map(|(_, atom)| atom.clone())
                         .collect();
-                    let outcome = join::walk(&rest, store, &seed, policy(), |solution| {
+                    let outcome = join::walk(&rest, store, &seed, &policy(), |solution| {
                         Ok(emit(store, rule, &solution, &mut pending))
                     })?;
                     if outcome == join::Outcome::Stopped {
@@ -1558,7 +1558,7 @@ impl Columns {
                                 bindings: Vec::new(),
                                 source_facts: Vec::new(),
                             },
-                            join::Policy {
+                            &join::Policy {
                                 max_matches: MAX_BINDINGS,
                                 distinct: &[],
                                 retain_sources: false,

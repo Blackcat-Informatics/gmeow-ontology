@@ -319,13 +319,6 @@ impl ProducerEffect {
         self
     }
 
-    pub(crate) fn completion_reader(&self) -> Option<&str> {
-        self.reads
-            .iter()
-            .any(|(_, dependency)| *dependency == ReadDependency::Completed)
-            .then_some(self.name.as_str())
-    }
-
     pub(crate) fn rule(rule: &EvalRule) -> Self {
         let mut reads: Vec<_> = rule
             .body

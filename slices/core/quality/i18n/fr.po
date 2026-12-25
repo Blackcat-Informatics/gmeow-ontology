@@ -260,3 +260,99 @@ msgstr "qualité"
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/quality|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The quality slice of the GMEOW ontology (core tier): GMEOW Data Quality Module. Anatomy, dependencies, and consumer are declared in this manifest; the manifest is the sole source of slice identity and tier."
 msgstr "La tranche « quality » de l’ontologie GMEOW (niveau cœur) : Module GMEOW Qualité des données. La structure, les dépendances et le consommateur sont déclarés dans ce manifeste ; le manifeste est la seule source de l’identité et du niveau de la tranche."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RealizationExpectation|rdfs:label"
+msgid "Realization Expectation"
+msgstr "Attente de réalisation"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RealizationExpectation|skos:definition"
+msgid "An expectation a model states about its realizations, such as an expected runtime. The expectation is a requirement-side record: it supplies no observed value and no verdict about any realization."
+msgstr "Attente qu’un modèle énonce à propos de ses réalisations, par exemple une durée d’exécution attendue. L’attente est un enregistrement côté exigence : elle ne fournit aucune valeur observée ni aucun verdict sur une réalisation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RealizationExpectation|skos:example"
+msgid "ex:runtimeExpectation a gmeow:RealizationExpectation ; gmeow:expectationOf ex:model ."
+msgstr "ex:runtimeExpectation a gmeow:RealizationExpectation ; gmeow:expectationOf ex:model ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RealizationExpectation|gmeow:useWhen"
+msgid "Use to record what a model expects of its realizations, apart from what any assessment observed."
+msgstr "Sert à consigner ce qu’un modèle attend de ses réalisations, séparément de ce qu’une évaluation a observé."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RealizationExpectation|gmeow:avoidWhen"
+msgid "Avoid for an observed value or a verdict; those belong to a QualityAssessment held by a vantage."
+msgstr "À éviter pour une valeur observée ou un verdict ; ceux-ci relèvent d’une QualityAssessment portée par un point de vue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/RealizationExpectation|gmeow:howToUse"
+msgid "Mint the expectation, link it to its model with gmeow:expectationOf and to its expected quantity with gmeow:expectedResult, and let each realization's assessment point back with gmeow:assessedExpectation."
+msgstr "Créer l’attente, la relier à son modèle avec gmeow:expectationOf et à sa quantité attendue avec gmeow:expectedResult, puis laisser l’évaluation de chaque réalisation y revenir avec gmeow:assessedExpectation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectationOf|rdfs:label"
+msgid "expectation of"
+msgstr "attente de"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectationOf|skos:definition"
+msgid "Links a realization expectation to the model it is stated about."
+msgstr "Relie une attente de réalisation au modèle sur lequel elle porte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectationOf|skos:example"
+msgid "ex:runtimeExpectation gmeow:expectationOf ex:model ."
+msgstr "ex:runtimeExpectation gmeow:expectationOf ex:model ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectationOf|gmeow:useWhen"
+msgid "Use to attach an expectation to its model."
+msgstr "Sert à rattacher une attente à son modèle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectationOf|gmeow:avoidWhen"
+msgid "Avoid on an assessment; an assessment uses gmeow:assessedExpectation."
+msgstr "À éviter sur une évaluation ; une évaluation utilise gmeow:assessedExpectation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectationOf|gmeow:howToUse"
+msgid "Assert from the RealizationExpectation to the model entity."
+msgstr "Affirmer depuis la RealizationExpectation vers l’entité modèle."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedResult|rdfs:label"
+msgid "expected result"
+msgstr "résultat attendu"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedResult|skos:definition"
+msgid "The quantity a model expects of its realizations. It is an expectation, never an observation, and an observed value never replaces it."
+msgstr "Quantité qu’un modèle attend de ses réalisations. C’est une attente, jamais une observation, et une valeur observée ne la remplace jamais."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedResult|skos:example"
+msgid "ex:runtimeExpectation gmeow:expectedResult ex:expectedRuntime ."
+msgstr "ex:runtimeExpectation gmeow:expectedResult ex:expectedRuntime ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedResult|gmeow:useWhen"
+msgid "Use to state the expected magnitude of an expectation."
+msgstr "Sert à énoncer la grandeur attendue d’une attente."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedResult|gmeow:avoidWhen"
+msgid "Avoid for a measured value; that is gmeow:observationResult."
+msgstr "À éviter pour une valeur mesurée ; celle-ci relève de gmeow:observationResult."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/expectedResult|gmeow:howToUse"
+msgid "Assert from the RealizationExpectation to a math:Quantity."
+msgstr "Affirmer depuis la RealizationExpectation vers une math:Quantity."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedExpectation|rdfs:label"
+msgid "assessed expectation"
+msgstr "attente évaluée"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedExpectation|skos:definition"
+msgid "Links a quality assessment to the realization expectation its observation is read against. The assessment keeps its own vantage and result, so competing assessments of one expectation stay separately attributable."
+msgstr "Relie une évaluation de qualité à l’attente de réalisation à laquelle son observation est confrontée. L’évaluation garde son propre point de vue et son propre résultat, de sorte que des évaluations concurrentes d’une même attente restent attribuables séparément."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedExpectation|skos:example"
+msgid "ex:assessment gmeow:assessedExpectation ex:runtimeExpectation ."
+msgstr "ex:assessment gmeow:assessedExpectation ex:runtimeExpectation ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedExpectation|gmeow:useWhen"
+msgid "Use on a QualityAssessment of a realization to name the expectation it is read against."
+msgstr "Sert, sur une QualityAssessment d’une réalisation, à nommer l’attente à laquelle elle est confrontée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedExpectation|gmeow:avoidWhen"
+msgid "Avoid for the entity under assessment; that is gmeow:assessedEntity."
+msgstr "À éviter pour l’entité évaluée ; celle-ci relève de gmeow:assessedEntity."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/assessedExpectation|gmeow:howToUse"
+msgid "Assert from the QualityAssessment to the RealizationExpectation, alongside gmeow:assessedEntity and gmeow:vantage."
+msgstr "Affirmer depuis la QualityAssessment vers la RealizationExpectation, avec gmeow:assessedEntity et gmeow:vantage."

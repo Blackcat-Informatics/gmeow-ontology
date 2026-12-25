@@ -31,7 +31,7 @@ mod numeric_literal;
 pub use numeric_literal::{FiniteNumericLiteral, NumericLiteral, UnitInterval};
 
 mod term_kind;
-pub use term_kind::{TermComponent, TermKindPredicate};
+pub use term_kind::{SKOLEM_NAMESPACE, TermComponent, TermKindPredicate, is_skolem_iri};
 
 mod axis_evidence;
 pub use axis_evidence::AxisEvidence;
@@ -2179,7 +2179,10 @@ impl Correspondence {
     /// Construct a correspondence, validating identity, the optional-string
     /// determinism guards, and the unit-interval axes, and canonicalizing the law
     /// claims (sorted + deduped at construction).
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "the constructor validates the fields of one correspondence that its invariants relate (relation, morphism class and kind, legs, law claims, the four numeric annotations, preservation), and the IR type cannot exist without them"
+    )]
     pub fn new(
         iri: impl Into<String>,
         relation: CorrespondenceRelation,

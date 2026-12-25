@@ -188,3 +188,27 @@ The [read-in-place scene](examples/read-in-place-git.ttl) shows all six record
 families. The [design notes](design/READ-IN-PLACE-GIT.md) describe the structural
 laws and consumer boundaries. `materializationDepth` remains a projection hint;
 these additions do not require an exhaustive repository export.
+
+## Hosted releases
+
+A hosted application binding (`gmeow:HostedApplicationBinding`, from the documents slice)
+declares how one selected release is served. It is a request, never a grant.
+
+| Question | Term |
+|---|---|
+| Which release? | `gmeow:selectedRelease` (several bindings may select one release) |
+| Which tree, exactly? | `gmeow:bindsRelease` names the published tree; `gmeow:hostedPin` names its `gmeow:TreePin`, identified by `gmeow:contentDigest` and, where it has one, a native `gmeow:versionFingerprint` |
+| Where is it served? | `gmeow:logicalOrigin` plus `gmeow:logicalMount` |
+| Where does it open? | `gmeow:entryPoint`, at most one |
+| Which application? | `gmeow:bindsApplication`: a `gmeow:BrowserApplication` or a `gmeow:NativeProtocolService`; absent for a static website |
+| Which client? | `gmeow:clientMetadataUrl`, one per application |
+| What is asked for? | `gmeow:requestsCapability` to a `gmeow:CapabilityRequest` with `gmeow:requestedOperation` (a `gmeow:OperationDescriptor`) and `gmeow:requestedResource` |
+| Rebinding | a new binding with `gmeow:supersedesBinding`; the current binding at an address is the one nothing supersedes |
+
+Three constraints are authored in `logic:`: `gmeow:HostedMountConflictConstraint`,
+`gmeow:HostedBindingPinConstraint` and `gmeow:HostedEntryPointAmbiguityConstraint`. Each has
+a counter-example under `tests/counter-examples/` and the synthetic manifest
+`examples/hosted-release.trig` as its positive case. A rebinding leaves grants, data and
+revocations untouched because none of them is recorded on a binding. Authority over a request
+is a separate decision by an operator and is not part of this vocabulary. A manifest holds no
+TLS credential, signing key or other secret.

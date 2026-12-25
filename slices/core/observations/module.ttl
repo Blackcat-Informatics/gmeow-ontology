@@ -1636,3 +1636,97 @@ gmeow:MeasurementMetricIriConstraint
             ]
         ]
     ] .
+
+gmeow:HandleCheckOutcome
+    a logic:AbstractIndividualType, logic:Class ;
+    logic:subClassOf logic:QualityValue ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/observations> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Handle check outcome"@x-gmeow-english ;
+    skos:definition "The explicit result of checking, in both directions, that a handle and an account identifier name each other."@x-gmeow-english ;
+    skos:example "gmeow:handleCheckReciprocal a gmeow:HandleCheckOutcome ."@x-gmeow-english ;
+    skos:scopeNote "An open result vocabulary. An unreachable resolver is its own outcome and is neither a successful nor a failed match, so absence of a reciprocal confirmation is never read as a refutation."@x-gmeow-english ;
+    gmeow:useWhen "Use as the individual-valued result of a HandleResolution."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the verification of a cryptographic signature, which is a verification result on the signature, and avoid reading any value as proof that the handle holder controls the account."@x-gmeow-english ;
+    gmeow:howToUse "Reference one outcome individual through observationResult on a HandleResolution and keep the resolver, the resolved document and the observation time on the same record."@x-gmeow-english .
+
+gmeow:handleCheckReciprocal
+    a gmeow:HandleCheckOutcome ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/observations> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "reciprocal"@x-gmeow-english ;
+    skos:definition "The handle resolves to the account identifier and the document for that identifier lists the same handle."@x-gmeow-english ;
+    skos:example "ex:check gmeow:observationResult gmeow:handleCheckReciprocal ."@x-gmeow-english ;
+    skos:scopeNote "The result holds for the named resolver at the observation time only; a later check may differ."@x-gmeow-english ;
+    gmeow:useWhen "Use when both directions of the check agree at the time of observation."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it when either direction was not reached or did not match."@x-gmeow-english ;
+    gmeow:howToUse "Set it as the observationResult of a HandleResolution that retained both documents it relied on."@x-gmeow-english .
+
+gmeow:handleCheckForwardOnly
+    a gmeow:HandleCheckOutcome ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/observations> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "handle resolves, document does not list it"@x-gmeow-english ;
+    skos:definition "The handle resolves to the account identifier, but the document for that identifier does not list the handle."@x-gmeow-english ;
+    skos:example "ex:check gmeow:observationResult gmeow:handleCheckForwardOnly ."@x-gmeow-english ;
+    skos:scopeNote "A one-sided resolution is not a confirmation: the handle owner's claim lacks the account's agreement."@x-gmeow-english ;
+    gmeow:useWhen "Use when the handle-to-identifier direction matched and the identifier-to-handle direction did not."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it when the document could not be fetched; use the unreachable outcome."@x-gmeow-english ;
+    gmeow:howToUse "Set it as the observationResult of a HandleResolution and retain the document that omitted the handle."@x-gmeow-english .
+
+gmeow:handleCheckBackwardOnly
+    a gmeow:HandleCheckOutcome ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/observations> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "document lists handle, handle does not resolve to it"@x-gmeow-english ;
+    skos:definition "The document for the account identifier lists the handle, but the handle does not resolve to that identifier."@x-gmeow-english ;
+    skos:example "ex:check gmeow:observationResult gmeow:handleCheckBackwardOnly ."@x-gmeow-english ;
+    skos:scopeNote "A one-sided resolution is not a confirmation: the account's claim to the handle is unconfirmed or contested, as when the handle was reassigned."@x-gmeow-english ;
+    gmeow:useWhen "Use when the identifier-to-handle direction matched and the handle-to-identifier direction named another identifier or none."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it when the handle lookup did not complete, as when it timed out or was refused; use the unreachable outcome."@x-gmeow-english ;
+    gmeow:howToUse "Set it as the observationResult of a HandleResolution and retain the document that listed the handle."@x-gmeow-english .
+
+gmeow:handleCheckUnreachable
+    a gmeow:HandleCheckOutcome ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/observations> ;
+    gmeow:graphBoxRole gmeow:boxABox ;
+    rdfs:label "resolver unreachable"@x-gmeow-english ;
+    skos:definition "The resolver could not complete a direction of the check, so neither a match nor a mismatch was observed."@x-gmeow-english ;
+    skos:example "ex:check gmeow:observationResult gmeow:handleCheckUnreachable ."@x-gmeow-english ;
+    skos:scopeNote "This outcome carries no evidence about the binding and does not end an earlier reciprocal result."@x-gmeow-english ;
+    gmeow:useWhen "Use when a lookup in either direction did not complete: it timed out, was refused or returned a response that could not be read."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a lookup that completed and found a different identifier or no listing."@x-gmeow-english ;
+    gmeow:howToUse "Set it as the observationResult of a HandleResolution and point the record at each document fetched by a direction that completed; a direction that did not complete contributes no document."@x-gmeow-english .
+
+gmeow:HandleResolution
+    a logic:SubKind, logic:Class ;
+    logic:subClassOf gmeow:Observation ,
+        [ a logic:Restriction ;
+          logic:onProperty gmeow:observationResult ;
+          logic:allValuesFrom gmeow:HandleCheckOutcome ] ,
+        [ a logic:Restriction ;
+          logic:onProperty gmeow:observationResult ;
+          logic:maxQualifiedCardinality 1 ;
+          logic:onClass gmeow:HandleCheckOutcome ] ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/observations> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    rdfs:label "Handle resolution"@x-gmeow-english ;
+    skos:definition "An observation by a named resolver that checks a handle-to-account binding in both directions at a stated time."@x-gmeow-english ;
+    skos:example "ex:check a gmeow:HandleResolution ; gmeow:vantage ex:resolver ; gmeow:observedFeature ex:handleClaim ; gmeow:observedAt \"2026-03-01T12:00:00Z\"^^xsd:dateTime ; gmeow:resolvedDocument ex:didDocumentV3 ; gmeow:observationResult gmeow:handleCheckReciprocal ."@x-gmeow-english ;
+    skos:scopeNote "The record is the resolver's observation, not the binding itself: the vantage is the resolver, the observed feature is the reified handle claim, and the document's version or digest lives on the resolved document. A reassigned handle and an unreachable resolver each get their own record and never rewrite an earlier one."@x-gmeow-english ;
+    gmeow:useWhen "Use to retain which resolver checked a handle claim, against which document revision, at what time and with what outcome."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it to assert the handle binding itself, to prove who controls the account or to record a signature check."@x-gmeow-english ;
+    gmeow:howToUse "Name the resolver as vantage, the reified handle claim as observedFeature, the check time with observedAt, the fetched document with resolvedDocument and one HandleCheckOutcome as observationResult."@x-gmeow-english .
+
+gmeow:resolvedDocument
+    a logic:ObjectProperty ;
+    logic:domain gmeow:HandleResolution ; logic:range gmeow:InformationObject ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/observations> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    rdfs:label "resolved document"@x-gmeow-english ;
+    skos:definition "The document a resolver fetched and relied on in a handle resolution."@x-gmeow-english ;
+    skos:example "ex:check gmeow:resolvedDocument ex:didDocumentV3 ."@x-gmeow-english ;
+    skos:scopeNote "Non-functional: each direction of the check may rely on its own document. The document carries its own version label and content digest."@x-gmeow-english ;
+    gmeow:useWhen "Use to tie a resolution to the exact document revision it read."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a document the resolver did not obtain."@x-gmeow-english ;
+    gmeow:howToUse "Point the HandleResolution at each fetched document and describe its revision with gmeow:versionLabel and gmeow:contentDigest on that document."@x-gmeow-english .

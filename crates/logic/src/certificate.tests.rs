@@ -63,7 +63,7 @@ fn conclusive_consistent_yields_certificate() {
         ["blake3:axioms"],
         ContradictionPolicy::ForbidGapAndGlut,
         "2026-06-28T00:00:00Z",
-        BTreeSet::new(),
+        &BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -87,7 +87,7 @@ fn conclusive_consistent_without_fragment_downgrades_to_attestation() {
         Vec::<String>::new(),
         ContradictionPolicy::ForbidGapAndGlut,
         "2026-06-28T00:00:00Z",
-        BTreeSet::new(),
+        &BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -114,7 +114,7 @@ fn bounded_incomplete_yields_attestation_never_certificate() {
         Vec::<String>::new(),
         ContradictionPolicy::ForbidGapAndGlut,
         "2026-06-28T00:00:00Z",
-        BTreeSet::new(),
+        &BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -140,7 +140,7 @@ fn budget_exhausted_but_complete_for_fragment_still_certifies() {
         Vec::<String>::new(),
         ContradictionPolicy::ForbidGapAndGlut,
         "2026-06-28T00:00:00Z",
-        BTreeSet::new(),
+        &BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -157,7 +157,7 @@ fn permitted_glut_keeps_the_certificate() {
         Vec::<String>::new(),
         ContradictionPolicy::ForbidGap, // admits a glut
         "2026-06-28T00:00:00Z",
-        BTreeSet::new(),
+        &BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -179,7 +179,7 @@ fn forbidden_glut_refuses_and_issues_no_certificate() {
         Vec::<String>::new(),
         ContradictionPolicy::ForbidGapAndGlut, // forbids a glut
         "2026-06-28T00:00:00Z",
-        BTreeSet::new(),
+        &BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -207,7 +207,7 @@ fn bounded_forbidden_glut_attests_and_discloses_the_forbidden_witness() {
         Vec::<String>::new(),
         ContradictionPolicy::ForbidGapAndGlut, // forbids a glut
         "2026-06-28T00:00:00Z",
-        BTreeSet::new(),
+        &BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -228,7 +228,7 @@ fn nquads_are_well_formed_and_byte_stable() {
         ["blake3:axioms"],
         ContradictionPolicy::ForbidGap,
         "2026-06-28T00:00:00Z",
-        BTreeSet::new(),
+        &BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -273,7 +273,7 @@ fn content_id_discriminates_on_axiom_hashes() {
         ["blake3:axioms-set-A"],
         ContradictionPolicy::ForbidGap,
         "2026-06-28T00:00:00Z",
-        BTreeSet::new(),
+        &BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -283,7 +283,7 @@ fn content_id_discriminates_on_axiom_hashes() {
         ["blake3:axioms-set-B"],
         ContradictionPolicy::ForbidGap,
         "2026-06-28T00:00:00Z",
-        BTreeSet::new(),
+        &BTreeSet::new(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -329,7 +329,7 @@ fn projection_losses_sourced_from_ledger_codes_not_unsupported_constructs() {
         Vec::<String>::new(),
         ContradictionPolicy::ForbidGapAndGlut,
         "2026-06-28T00:00:00Z",
-        ledger_codes.clone(),
+        &ledger_codes.clone(),
         canon_profile_fixture(),
     )
     .unwrap();
@@ -386,7 +386,7 @@ fn nquads_emits_unsupported_construct_and_projection_loss_as_separate_properties
         Vec::<String>::new(),
         ContradictionPolicy::ForbidGapAndGlut,
         "2026-06-28T00:00:00Z",
-        ledger_codes,
+        &ledger_codes,
         canon_profile_fixture(),
     )
     .unwrap();

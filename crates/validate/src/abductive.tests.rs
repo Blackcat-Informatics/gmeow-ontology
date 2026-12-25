@@ -51,3 +51,26 @@ fn term_how_to_use_is_none_when_the_term_authors_no_source_language_literal() {
         format!("@prefix gmeow: <{GMEOW}> .\n<{term}> gmeow:howToUse \"English prose\"@en .\n");
     assert_eq!(term_how_to_use(dataset(&ttl).as_ref(), &term), None);
 }
+
+/// A schema that lacks one of the three facts the producer reads is a malformed record: the
+/// producer fails with a diagnostic naming the schema and the absent predicate instead of
+/// returning no advice for it.
+#[test]
+fn a_schema_missing_its_completeness_formula_fails_naming_the_schema_and_predicate() {
+    let schema = "https://example.org/schema/withoutTarget";
+    let ttl = format!(
+        "@prefix logic: <{LOGIC}> .\n@prefix gmeow: <{GMEOW}> .\n<{schema}> a logic:AbductiveSchema ; \
+         logic:formalizes gmeow:Item ; logic:repairStrategy logic:StrategyChainCompletion .\n"
+    );
+    let failure = abductive_advisories(dataset(&ttl).as_ref())
+        .expect_err("a schema without logic:completenessFormula is not skipped");
+    let message = failure.message();
+    assert!(
+        message.contains(schema),
+        "the message names the schema: {message}"
+    );
+    assert!(
+        message.contains("logic:completenessFormula"),
+        "the message names the absent predicate: {message}"
+    );
+}

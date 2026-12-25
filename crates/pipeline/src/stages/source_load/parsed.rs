@@ -65,16 +65,6 @@ impl ParsedAuthoredSources {
         &self.sources
     }
 
-    /// The full compile-input catalog, preserving the existing union contract.
-    pub(crate) fn merged_dataset(&self) -> gmeow_errors::Result<Arc<RdfDataset>> {
-        let datasets: Vec<&RdfDataset> = self
-            .sources
-            .iter()
-            .map(|source| source.ingested.dataset.as_ref())
-            .collect();
-        Ok(Arc::new(RdfDataset::union(&datasets)?))
-    }
-
     /// Root and module inputs only. Imports keep their independent graph role.
     pub(crate) fn authored_dataset(&self) -> gmeow_errors::Result<Arc<RdfDataset>> {
         let datasets: Vec<&RdfDataset> = self

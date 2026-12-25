@@ -372,13 +372,15 @@ fn report_linkml_renames(renames: &[(String, String, String)]) {
 /// developer schema surfaces (LinkML YAML, TypeScript declarations, GraphQL SDL
 /// + its name map), returning the four committed artifacts.
 fn render_schemas(
+    stage: &str,
     root: &Path,
     shapes: &purrdf::shapes::shapes::Shapes,
     owl_projection: &[u8],
 ) -> Result<BTreeMap<String, Vec<u8>>, gmeow_errors::Diag> {
-    let compiled =
-        crate::stages::schema_compile::enriched_compiled_schema(root, shapes, owl_projection)?
-            .compiled;
+    let compiled = crate::node::measure_stage_phase(stage, "compile-schema", || {
+        crate::stages::schema_compile::enriched_compiled_schema(root, shapes, owl_projection)
+    })?
+    .compiled;
 
     // LinkML alone requires every slot local part to be an NCName; sanitize a
     // PRIVATE copy of the schema for it so TypeScript/GraphQL keep rendering the
@@ -401,17 +403,26 @@ fn render_schemas(
         losses: purrdf::LossLedger::new(),
     };
 
-    let linkml_package = emit_linkml(&linkml_compiled, &linkml_config(prefixes)?)
-        .map_err(|e| schema_error(format!("emit_linkml: {e}")))?;
+    let linkml_config = linkml_config(prefixes)?;
+    let linkml_package = crate::node::measure_stage_phase(stage, "emit-linkml", || {
+        emit_linkml(&linkml_compiled, &linkml_config)
+    })
+    .map_err(|e| schema_error(format!("emit_linkml: {e}")))?;
     drop(linkml_compiled);
     report_losses("linkml", &linkml_package.losses);
 
-    let typescript_package = emit_typescript(&compiled, &typescript_config()?)
-        .map_err(|e| schema_error(format!("emit_typescript: {e}")))?;
+    let typescript_config = typescript_config()?;
+    let typescript_package = crate::node::measure_stage_phase(stage, "emit-typescript", || {
+        emit_typescript(&compiled, &typescript_config)
+    })
+    .map_err(|e| schema_error(format!("emit_typescript: {e}")))?;
     report_losses("typescript", &typescript_package.losses);
 
-    let graphql_package = emit_graphql(&compiled, &graphql_config()?)
-        .map_err(|e| schema_error(format!("emit_graphql: {e}")))?;
+    let graphql_config = graphql_config()?;
+    let graphql_package = crate::node::measure_stage_phase(stage, "emit-graphql", || {
+        emit_graphql(&compiled, &graphql_config)
+    })
+    .map_err(|e| schema_error(format!("emit_graphql: {e}")))?;
     report_losses("graphql", &graphql_package.losses);
 
     let typescript_bytes = typescript_package
@@ -513,9 +524,11 @@ impl Stage for SchemasStage {
             self.id(),
             input.upstream,
         )?;
-        let (_, shapes) = crate::stages::shape_union_fresh::load_shapes_fresh(input.root, &fresh)?;
+        let (_, shapes) = crate::node::measure_stage_phase(self.id(), "load-shapes", || {
+            crate::stages::shape_union_fresh::load_shapes_fresh(input.root, &fresh)
+        })?;
         let owl = crate::stages::schema_compile::fresh_owl_projection(self.id(), input.upstream)?;
-        let artifacts = render_schemas(input.root, &shapes, owl)?;
+        let artifacts = render_schemas(self.id(), input.root, &shapes, owl)?;
         Ok(StageOutput::new(StageProduct::from_artifacts(
             self.id(),
             artifacts,

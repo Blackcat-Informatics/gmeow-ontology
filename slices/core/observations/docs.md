@@ -134,6 +134,11 @@ Policy findings and reader-specific disclosure decisions are observations too.
 See the [identity and disclosure guide](../../../docs/identity-and-disclosure.md)
 for recording-only admission, signature separation and private decision records.
 
+A `HandleResolution` is the same kind of observation for a resolver's two-direction check of
+an account handle. It keeps the resolver as vantage, the reified handle claim, the
+observation time, each fetched document (`resolvedDocument`, with its own version label and
+digest) and an explicit `HandleCheckOutcome`. See the accounts guide for the identity model.
+
 ### gmeow:Assessment · gmeow:assessmentCriterion · gmeow:assessmentRubric · gmeow:assessmentTarget · gmeow:assessmentScoreValue
 
 Promoted to core from the norms extension (Principle 16): scoring a target against a

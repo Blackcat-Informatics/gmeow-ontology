@@ -473,14 +473,6 @@ msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-conformance-pars
 msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-conformance: conformance reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
 msgstr "从 gmeow:stage-parse-sources 到 gmeow:stage-conformance 的数据流边：conformance 读取生产者产品中的固定到 <https://blackcatinformatics.ca/gmeow/graph/source-catalog> 的类型化句柄、冻结数据集。"
 
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-constraint-catalog-reason|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "dataflow: reason → constraint-catalog"
-msgstr "数据流：reason → constraint-catalog"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-constraint-catalog-reason|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-reason to gmeow:stage-constraint-catalog: constraint-catalog reads no lane of the producer's product; the edge orders the two stages and folds the producer's identity into the consumer's cache key."
-msgstr "从 gmeow:stage-reason 到 gmeow:stage-constraint-catalog 的数据流边：constraint-catalog 不读取生产者产品的任何通道；该边仅为两个阶段排序，并将生产者的标识并入使用方的缓存键。"
-
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-docs-render-compile-logic|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: compile-logic → docs-render"
 msgstr "数据流：compile-logic → docs-render"
@@ -582,8 +574,8 @@ msgid "dataflow: compile-logic → export-pydantic"
 msgstr "数据流：compile-logic → export-pydantic"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-compile-logic|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-pydantic: export-pydantic reads the artifact 'generated/shapes/procedural-constraints.ttl', the artifact 'generated/shapes/validation-shapes.ttl' of the producer's product."
-msgstr "从 gmeow:stage-compile-logic 到 gmeow:stage-export-pydantic 的数据流边：export-pydantic 读取生产者产品中的产物“generated/shapes/procedural-constraints.ttl”、产物“generated/shapes/validation-shapes.ttl”。"
+msgid "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-pydantic carries the fresh OWL 2 DL projection and the procedural-constraints and validation-shapes artifacts for schema compilation."
+msgstr "从 gmeow:stage-compile-logic 到 gmeow:stage-export-pydantic 的数据流边携带最新的 OWL 2 DL 投影，以及用于模式编译的 procedural-constraints 与 validation-shapes 产物。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-pydantic-constraint-catalog|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: constraint-catalog → export-pydantic"
@@ -646,8 +638,8 @@ msgid "dataflow: compile-logic → export-schemas"
 msgstr "数据流：compile-logic → export-schemas"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-schemas-compile-logic|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-schemas: export-schemas reads the artifact 'generated/shapes/procedural-constraints.ttl', the artifact 'generated/shapes/validation-shapes.ttl' of the producer's product."
-msgstr "从 gmeow:stage-compile-logic 到 gmeow:stage-export-schemas 的数据流边：export-schemas 读取生产者产品中的产物“generated/shapes/procedural-constraints.ttl”、产物“generated/shapes/validation-shapes.ttl”。"
+msgid "The dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-schemas carries the fresh OWL 2 DL projection and the procedural-constraints and validation-shapes artifacts for schema compilation."
+msgstr "从 gmeow:stage-compile-logic 到 gmeow:stage-export-schemas 的数据流边携带最新的 OWL 2 DL 投影，以及用于模式编译的 procedural-constraints 与 validation-shapes 产物。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-schemas-export-constraint-shapes|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: export-constraint-shapes → export-schemas"
@@ -1193,6 +1185,54 @@ msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-snapshot-verify-
 msgid "The dataflow edge from gmeow:stage-verify-attestation to gmeow:stage-snapshot: snapshot reads the frozen dataset of the producer's product."
 msgstr "从 gmeow:stage-verify-attestation 到 gmeow:stage-snapshot 的数据流边：snapshot 读取生产者产品中的冻结数据集。"
 
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-skos-surface-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → skos-surface"
+msgstr "数据流：parse-sources → skos-surface"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-skos-surface-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-export-skos-surface: skos-surface reads the authored dataset of the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
+msgstr "从 gmeow:stage-parse-sources 到 gmeow:stage-export-skos-surface 的数据流边：skos-surface 读取生产者产品中的固定到 <https://blackcatinformatics.ca/gmeow/graph/source-catalog> 的类型化句柄的权威数据集、冻结数据集。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-constraint-catalog-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → constraint-catalog"
+msgstr "数据流：parse-sources → constraint-catalog"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-constraint-catalog-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-constraint-catalog: constraint-catalog reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
+msgstr "从 gmeow:stage-parse-sources 到 gmeow:stage-constraint-catalog 的数据流边：constraint-catalog 读取生产者产品中的固定到 <https://blackcatinformatics.ca/gmeow/graph/source-catalog> 的类型化句柄、冻结数据集。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-term-manifest-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → term-manifest"
+msgstr "数据流：parse-sources → term-manifest"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-term-manifest-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-term-manifest: term-manifest reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
+msgstr "从 gmeow:stage-parse-sources 到 gmeow:stage-term-manifest 的数据流边：term-manifest 读取生产者产品中的固定到 <https://blackcatinformatics.ca/gmeow/graph/source-catalog> 的类型化句柄、冻结数据集。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-frame-shapes-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → export-frame-shapes"
+msgstr "数据流：parse-sources → export-frame-shapes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-frame-shapes-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-export-frame-shapes: export-frame-shapes reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
+msgstr "从 gmeow:stage-parse-sources 到 gmeow:stage-export-frame-shapes 的数据流边：export-frame-shapes 读取生产者产品中的固定到 <https://blackcatinformatics.ca/gmeow/graph/source-catalog> 的类型化句柄、冻结数据集。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-constraint-shapes-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: parse-sources → export-constraint-shapes"
+msgstr "数据流：parse-sources → export-constraint-shapes"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-export-constraint-shapes-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-export-constraint-shapes: export-constraint-shapes reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
+msgstr "从 gmeow:stage-parse-sources 到 gmeow:stage-export-constraint-shapes 的数据流边：export-constraint-shapes 读取生产者产品中的固定到 <https://blackcatinformatics.ca/gmeow/graph/source-catalog> 的类型化句柄、冻结数据集。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-docs-render-constraint-catalog|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dataflow: constraint-catalog → docs-render"
+msgstr "数据流：constraint-catalog → docs-render"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-docs-render-constraint-catalog|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The dataflow edge from gmeow:stage-constraint-catalog to gmeow:stage-docs-render: docs-render reads the artifact 'generated/catalog/constraint-catalog.nq' of the producer's product."
+msgstr "从 gmeow:stage-constraint-catalog 到 gmeow:stage-docs-render 的数据流边：docs-render 读取生产者产品中的产物“generated/catalog/constraint-catalog.nq”。"
+
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-source-load-parse-sources|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: parse-sources → source-load"
 msgstr "数据流：parse-sources → source-load"
@@ -1200,14 +1240,6 @@ msgstr "数据流：parse-sources → source-load"
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-source-load-parse-sources|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The dataflow edge from gmeow:stage-parse-sources to gmeow:stage-source-load: source-load reads the typed handle pinned to <https://blackcatinformatics.ca/gmeow/graph/source-catalog>, the frozen dataset of the producer's product."
 msgstr "从 gmeow:stage-parse-sources 到 gmeow:stage-source-load 的数据流边：source-load 读取生产者产品中的固定到 <https://blackcatinformatics.ca/gmeow/graph/source-catalog> 的类型化句柄、冻结数据集。"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-term-manifest-reason|http://www.w3.org/2000/01/rdf-schema#label"
-msgid "dataflow: reason → term-manifest"
-msgstr "数据流：reason → term-manifest"
-
-msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-term-manifest-reason|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The dataflow edge from gmeow:stage-reason to gmeow:stage-term-manifest: term-manifest reads no lane of the producer's product; the edge orders the two stages and folds the producer's identity into the consumer's cache key."
-msgstr "从 gmeow:stage-reason 到 gmeow:stage-term-manifest 的数据流边：term-manifest 不读取生产者产品的任何通道；该边仅为两个阶段排序，并将生产者的标识并入使用方的缓存键。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-validate-export-constraint-shapes|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "dataflow: export-constraint-shapes → validate"
@@ -1512,6 +1544,38 @@ msgstr "流水线阶段内存边界"
 msgctxt "https://blackcatinformatics.ca/gmeow/PipelineStageMemoryBoundary|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The operational boundary reporting every stage that completes above its authored gmeow:budgetMaxMemoryBytes, with the stage, the observed bytes and the declared bound."
 msgstr "报告每个完成时超过其所声明 gmeow:budgetMaxMemoryBytes 的阶段、并给出阶段、观测字节数和声明上限的操作性边界。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockUnreadable|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "substrate lock unreadable"
+msgstr "基底锁文件不可读"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockUnreadable|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational failure of a build-input lock check that cannot read a manifest or lockfile from disk, retaining the path and the original I/O cause."
+msgstr "构建输入锁检查无法从磁盘读取清单或锁文件时的操作性故障，并保留路径与原始 I/O 原因。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockReadBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "substrate lock read boundary"
+msgstr "基底锁读取边界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockReadBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring every manifest and lockfile named by the substrate lock check to be readable before the declared PurRDF requirement is resolved."
+msgstr "要求基底锁检查所指明的每个清单和锁文件在解析所声明的 PurRDF 要求之前都可读的操作性边界。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockRefusal|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "substrate lock refusal"
+msgstr "基底锁拒绝"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockRefusal|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational refusal of a manifest or lockfile that does not parse, or of a PurRDF resolution that does not satisfy the declared requirement, retaining the file and the defect."
+msgstr "对无法解析的清单或锁文件、或不满足所声明要求的 PurRDF 解析结果的操作性拒绝，并保留文件与缺陷。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockResolutionBoundary|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "substrate lock resolution boundary"
+msgstr "基底锁解析边界"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/SubstrateLockResolutionBoundary|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The operational boundary requiring every manifest and lockfile to parse and the locked PurRDF selection to satisfy the declared requirement before authenticated build inputs are accepted."
+msgstr "要求每个清单和锁文件都能解析、且所锁定的 PurRDF 选择在构建输入被认可之前满足所声明要求的操作性边界。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/attachesGraph|https://blackcatinformatics.ca/gmeow/useWhen"
 msgid "Declare a named graph a build stage contributes to the carrier, so the dependency order is derivable and the superset gate can map every output to its producer — and so the scheduler can verify at run time that the stage attaches exactly what it declares (no undeclared or unfulfilled attachment)."
@@ -2626,8 +2690,8 @@ msgid "The typed dataflow edge from gmeow:stage-compile-logic to gmeow:stage-val
 msgstr "从 gmeow:stage-compile-logic 到 gmeow:stage-validate 的有类型数据流边：验证器读取 compile-logic 产物中已投影的验证形状字节制品（全新的 generated/shapes 联合成员），以完整的逻辑、关系核心和对应关系载体图集为键——这些投影所依赖的程序级摘要。这种收窄使验证器的 graph/diagnostics 附加相对其输入仍是真正的差异，而验证依然涵盖元层级的对应关系程序。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-json-schema-compile-logic|http://www.w3.org/2004/02/skos/core#definition"
-msgid "The typed dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-json-schema: the JSON Schema exporter reads the compile-logic product's projected validation-shape byte artifacts (the fresh generated/shapes union members), keyed by the complete logic, relational-core, and correspondence carrier graph set — the program-level digest those projections are functions of. The narrowing keeps the exporter's graph/diagnostics attachment a genuine delta over its inputs while source projections retain the complete compiled program identity."
-msgstr "从 gmeow:stage-compile-logic 到 gmeow:stage-export-json-schema 的有类型数据流边：JSON Schema 导出器读取 compile-logic 产物中已投影的验证形状字节制品（全新的 generated/shapes 联合成员），以完整的逻辑、关系核心和对应关系载体图集为键——这些投影所依赖的程序级摘要。这种收窄使导出器的 graph/diagnostics 附加相对其输入仍是真正的差异，而源投影保留完整的已编译程序标识。"
+msgid "The typed dataflow edge from gmeow:stage-compile-logic to gmeow:stage-export-json-schema carries the fresh OWL 2 DL projection and validation-shape artifacts for schema compilation. The edge also declares the logic, relational-core, and correspondence carrier graphs that determine the compiled program's identity."
+msgstr "从 gmeow:stage-compile-logic 到 gmeow:stage-export-json-schema 的类型化数据流边携带最新的 OWL 2 DL 投影和用于模式编译的验证形状产物。该边还声明了决定编译程序身份的逻辑、关系核心与对应关系载体图。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/pipeline-dataflow-validate-reason|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The typed dataflow edge from gmeow:stage-reason to gmeow:stage-validate: the validator reads the reason product's graph/reasoning named graph so the abductive (constructive-advice) wing sees the reasoned graph — entailed types and relata, not only asserted ones — by unioning the derived closure with the authored source graph. Narrowed to graph/reasoning, whose reified derived axioms are a faithful cache key for the folded closure and keep the validator's graph/diagnostics attachment a genuine delta."
@@ -2694,12 +2758,12 @@ msgid "Render the typed documentation model (crates/docs) from the slice catalog
 msgstr "从切片目录和所消费的阶段产物渲染有类型文档模型（crates/docs），并把文档制品折入包。消费 gmeow:stage-reason，使投影出的文档图携带逐术语的原生推理器状态（gmeow:docReasoningStatus）；消费 gmeow:stage-validate + gmeow:stage-compile-logic，使模型携带驱动逐术语“你可能遇到的诊断”表面的诊断到术语的连接摘要；消费 gmeow:stage-mappings，使模型携带驱动逐术语“该术语在投影下如何降级”表面的动态逐术语投影损耗连接摘要；消费 gmeow:stage-export-json-schema，使模型逐术语的 JSON-Schema/OpenAPI 片段摘要在内存中读取“本次”运行的模式产物，而不是在已提交的 generated/schemas/*.json 上落后一次再生（陈旧磁盘折叠类）。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stage-constraint-catalog|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Generate the machine-readable constraint catalog: one gmeow:ValidationRule individual per finding code the validator can emit, carrying the code, its default grade, a logic:FindingCategory derived from the enforcement kind, and its stable catalog help URI, enriched for the frame-completeness and relator-mediation disciplines with the governed terms and formalizing axiom resolved from the reasoned graph. Consumes gmeow:stage-reason so the catalog is a projection of the axioms — the 'what GMEOW enforces' surface — rather than a hand-maintained list."
-msgstr "生成机器可读的约束目录：验证器能够发出的每个发现代码对应一个 gmeow:ValidationRule 个体，携带该代码、其默认等级、由强制种类推出的 logic:FindingCategory 及其稳定的目录帮助 URI，并针对框架完备性和 relator 居间纪律，用从经推理图解析出的受管术语和形式化公理加以丰富。消费 gmeow:stage-reason，使该目录是公理的投影——“GMEOW 强制什么”的表面——而不是手工维护的清单。"
+msgid "Generate the machine-readable constraint catalog: one gmeow:ValidationRule individual per finding code the validator can emit, carrying the code, its default grade, a logic:FindingCategory derived from the enforcement kind, and its stable catalog help URI, enriched for the frame-completeness and relator-mediation disciplines with the governed terms and formalizing axiom resolved from the reasoned graph. Reads the governed terms from the authored documents of gmeow:stage-parse-sources so the catalog is a projection of the axioms — the 'what GMEOW enforces' surface — rather than a hand-maintained list."
+msgstr "生成机器可读的约束目录：验证器能够发出的每个发现代码对应一个 gmeow:ValidationRule 个体，携带该代码、其默认等级、由强制种类推出的 logic:FindingCategory 及其稳定的目录帮助 URI，并针对框架完备性和 relator 居间纪律，用从经推理图解析出的受管术语和形式化公理加以丰富。从 gmeow:stage-parse-sources 的已编写文档中读取受管术语，使该目录是公理的投影——“GMEOW 强制什么”的表面——而不是手工维护的清单。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stage-term-manifest|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Generate the machine-readable term content manifest: one gmeow:definitionDigest per documented term — the RDFC-1.0-canonical blake3 content-address of the term's defining triples (its concise bounded description with the per-term provenance predicates excluded) — plus its first-seen gmeow:addedInVersion and a reified gmeow:hasChangelogEntry for every release whose digest diverged from the tracked previous-release authority in metadata/releases/term-content-authority.json. Ordinary synchronization consumes but never advances that explicit release evidence, so clean, first, and warm fixed points carry identical computed history. Consumes gmeow:stage-reason so it runs after the reasoned closure, mirroring the constraint-catalog leaf; the computed changelog drives the per-term change detection surfaced in the docs."
-msgstr "生成机器可读的术语内容清单：每个已文档化术语一个 gmeow:definitionDigest——该术语定义三元组（其简明有界描述，排除逐术语出处谓词）的 RDFC-1.0 规范 blake3 内容地址——外加其首次出现的 gmeow:addedInVersion，以及对每个摘要偏离 metadata/releases/term-content-authority.json 中所跟踪的上一版本权威的发布，各有一个具体化的 gmeow:hasChangelogEntry。普通同步只消费而绝不推进该显式发布证据，因此干净、首次和暖启动的不动点携带相同的计算历史。消费 gmeow:stage-reason，在推理闭包之后运行，与约束目录叶子对应；计算出的变更日志驱动文档中呈现的逐术语变更检测。"
+msgid "Generate the machine-readable term content manifest: one gmeow:definitionDigest per documented term — the RDFC-1.0-canonical blake3 content-address of the term's defining triples (its concise bounded description with the per-term provenance predicates excluded) — plus its first-seen gmeow:addedInVersion and a reified gmeow:hasChangelogEntry for every release whose digest diverged from the tracked previous-release authority in metadata/releases/term-content-authority.json. Ordinary synchronization consumes but never advances that explicit release evidence, so clean, first, and warm fixed points carry identical computed history. Reads the authored documents of gmeow:stage-parse-sources; the computed changelog drives the per-term change detection surfaced in the docs."
+msgstr "生成机器可读的术语内容清单：每个已文档化术语一个 gmeow:definitionDigest——该术语定义三元组（其简明有界描述，排除逐术语出处谓词）的 RDFC-1.0 规范 blake3 内容地址——外加其首次出现的 gmeow:addedInVersion，以及对每个摘要偏离 metadata/releases/term-content-authority.json 中所跟踪的上一版本权威的发布，各有一个具体化的 gmeow:hasChangelogEntry。普通同步只消费而绝不推进该显式发布证据，因此干净、首次和暖启动的不动点携带相同的计算历史。读取 gmeow:stage-parse-sources 的已编写文档；计算出的变更日志驱动文档中呈现的逐术语变更检测。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stage-snapshot|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Assemble the structured multi-named-graph dist snapshot (gmeow.gts bytes) in memory: the authored default graph plus the import closure, metadata, alignment, RDF 1.2 statement, slice-analysis, verify-attestation, and documentation metadata graph. Derived documentation payloads remain external and are regenerated by make check-sync SYNC_MODE=update SYNC_OUTPUTS=docs. Split from the sink so every fold-reading export leaf consumes THIS run's freshly-composed fold rather than re-reading the committed file from disk (the single-pass invariant)."
@@ -2770,8 +2834,8 @@ msgid "Emit the committed per-slice terminology glossary projections: the human-
 msgstr "发出已提交的逐切片术语表投影：人可读的 Markdown 表（generated/catalog/glossary.md，按切片再按语言分组，每个经审阅的源→目标跨越一行），外加两种外部术语交换降低（原则 17）——OntoLex vartrans:translation Turtle（generated/projections/glossary.vartrans.ttl：在复用的 ontolex:LexicalSense 结构上，每个跨越一个 vartrans:Translation）和 TBX ISO-30042 术语库（generated/projections/glossary.tbx：每个概念一个 termEntry，每种语言一个 langSet）。三者都派生自语料所折叠的“同一份”经审阅 `.po` 条目清单（crate::stages::lang_glossary::build_entries）——是经许可的有损投影，绝不是第二次解析，因此它们不会偏离图；每个降低诚实的丢弃清单随其在 graph/lang-projection-corpus 中的 lang:ProjectionEmission 记录一起发布。与 gmeow:stage-export-matrix 一样是读取源的叶子：它直接读取手写的 `.po` 目录和同形异义词声明。`.vartrans.ttl` 是 RDF，因此它作为 RDF-fanout 命名图 graph/fanout/projections/glossary.vartrans.ttl 的规范折叠发布（由 gmeow:stage-snapshot 附加，由超集闸门逐字节重建）；非 RDF 的 `.md` 表和 `.tbx` 术语库是不透明的字节投影，与 lang: 交付物家族的其余部分一起发布在 lang-projections-archive 表示中，由 gmeow:stage-archive-blobs 从该叶子的产物打包，因为表示是 gmeow:CompressionDictionary 所预置的单元，而这两者携带的自然语言术语清单正是 gmeow:dictGmeowLangAstV1 所训练的对象。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-skos-surface|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Emit the generated SKOS concept-scheme surface (generated/skos/gmeow-skos.ttl): a projection of the lifted logic: NodeKind::Annotation axioms (rdfs:label/comment and skos:definition/prefLabel/altLabel/scopeNote on every GMEOW-authored term), grouped under one skos:ConceptScheme. This is the outbound face of logic: isSupersetOf SKOS/RDFS — the annotation surface is authored once atop RDF 1.2, lifted into the canonical IR, and projected back out here rather than authored as a second source. A source-reading leaf like gmeow:stage-export-glossary: it reads the authored slice modules directly (through the annotation lift), consuming no upstream product. The RDF `.ttl` rides as the canonical fold of the RDF-fanout named graph graph/fanout/skos/gmeow-skos.ttl (attached by gmeow:stage-snapshot, reconstructed byte-for-byte by the superset gate)."
-msgstr "发出已生成的 SKOS 概念方案表面（generated/skos/gmeow-skos.ttl）：对被提升的 logic: NodeKind::Annotation 公理（每个 GMEOW 手写术语上的 rdfs:label/comment 以及 skos:definition/prefLabel/altLabel/scopeNote）的投影，归入一个 skos:ConceptScheme 之下。这是 logic: isSupersetOf SKOS/RDFS 的外向面——注释表面在 RDF 1.2 之上只手写一次，被提升到规范 IR，并在此处投影回去，而不是作为第二个来源手写。与 gmeow:stage-export-glossary 一样是读取源的叶子：它直接读取手写的切片模块（经注释提升），不消费任何上游产物。RDF `.ttl` 作为 RDF-fanout 命名图 graph/fanout/skos/gmeow-skos.ttl 的规范折叠发布（由 gmeow:stage-snapshot 附加，由超集闸门逐字节重建）。"
+msgid "Emit the generated SKOS concept-scheme surface (generated/skos/gmeow-skos.ttl): a projection of the lifted logic: NodeKind::Annotation axioms (rdfs:label/comment and skos:definition/prefLabel/altLabel/scopeNote on every GMEOW-authored term), grouped under one skos:ConceptScheme. This is the outbound face of logic: isSupersetOf SKOS/RDFS — the annotation surface is authored once atop RDF 1.2, lifted into the canonical IR, and projected back out here rather than authored as a second source. A source-reading leaf like gmeow:stage-export-glossary: it reads the authored dataset that gmeow:stage-parse-sources publishes (through the annotation lift), and no other upstream product. The RDF `.ttl` rides as the canonical fold of the RDF-fanout named graph graph/fanout/skos/gmeow-skos.ttl (attached by gmeow:stage-snapshot, reconstructed byte-for-byte by the superset gate)."
+msgstr "发出已生成的 SKOS 概念方案表面（generated/skos/gmeow-skos.ttl）：对被提升的 logic: NodeKind::Annotation 公理（每个 GMEOW 手写术语上的 rdfs:label/comment 以及 skos:definition/prefLabel/altLabel/scopeNote）的投影，归入一个 skos:ConceptScheme 之下。这是 logic: isSupersetOf SKOS/RDFS 的外向面——注释表面在 RDF 1.2 之上只手写一次，被提升到规范 IR，并在此处投影回去，而不是作为第二个来源手写。与 gmeow:stage-export-glossary 一样是读取源的叶子：它读取 gmeow:stage-parse-sources 发布的手写数据集（经注释提升），不消费其他任何上游产物。RDF `.ttl` 作为 RDF-fanout 命名图 graph/fanout/skos/gmeow-skos.ttl 的规范折叠发布（由 gmeow:stage-snapshot 附加，由超集闸门逐字节重建）。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stage-export-metadata|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Emit the build-metadata files (BUILD.bazel and Sphinx metadata)."
@@ -3464,3 +3528,107 @@ msgstr "GMEOW 本体的 pipeline 切片（核心层）：GMEOW 构建流水线�
 msgctxt "https://blackcatinformatics.ca/gmeow/slices/pipeline|http://www.w3.org/2004/02/skos/core#definition"
 msgid "The GMEOW Pipeline Module — the dogfooded build DAG: gmeow:Pipeline / gmeow:PipelineStage individuals describing the DAG-driven single-pass executor (crates/pipeline), read back by the loader so the build is a first-class ontological citizen. One gmeow:stage-gts-sink is the narrow-waist serialization exit."
 msgstr "GMEOW 流水线模块——自我消费的构建有向无环图：gmeow:Pipeline 与 gmeow:PipelineStage 个体描述由 DAG 驱动的单遍执行器（crates/pipeline），由加载器读回，使构建成为一等本体公民。唯一的 gmeow:stage-gts-sink 是窄腰序列化出口。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withholdsGeneratedOutput|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "withholds generated output"
+msgstr "保留生成输出"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withholdsGeneratedOutput|http://www.w3.org/2004/02/skos/core#definition"
+msgid "One committed generated/queries/<profile>.put.rq path the pipeline DECLARES it does not produce, because the profile has no inverse (put) leg. A profile's put leg is emitted only when its binding is lawfully invertible (a mnemomorphic injective cell, or a co-authored ingest claim); every other profile is withheld by the emitter and is named here so that its absence is an explicit statement rather than a missing expectation. The superset gate HARD-fails if a withheld path is produced, if its forward generated/queries/<profile>.rq is not itself expected, or if a produced put leg is named neither by gmeow:expectsGeneratedOutput nor by this property. Multi-valued; the set is disjoint from gmeow:expectsGeneratedOutput."
+msgstr "流水线声明不生成的、已提交的 generated/queries/<profile>.put.rq 路径，因为该配置文件没有逆向（put）分支。仅当其绑定可合法逆转（一个单射的 mnemomorphic 单元，或一条共同撰写的摄取声明）时，配置文件的 put 分支才会生成；其他每个配置文件都由发射器保留，并在此注明，使其缺失成为明确的陈述，而非遗漏的期望。若被保留路径被生成、其前向 generated/queries/<profile>.rq 未被列为期望，或某个已生成的 put 分支既未被 gmeow:expectsGeneratedOutput 也未被本属性命名，超集门禁将硬性失败。可多值；该集合与 gmeow:expectsGeneratedOutput 不相交。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/withholdsGeneratedOutput|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:pipeline-build gmeow:withholdsGeneratedOutput \"generated/queries/sioc.put.rq\" ."
+msgstr "gmeow:pipeline-build gmeow:withholdsGeneratedOutput \"generated/queries/sioc.put.rq\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsProduct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receipt reads product"
+msgstr "回执读取产物"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsProduct|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates the gmeow:StageReceipt of a consuming stage to the gmeow:StageReceipt of a producer stage of the SAME run whose product the consuming stage's body read. Multi-valued. The lanes it read are RDF 1.2 annotations on the triple, spelled with the predicates a gmeow:BuildDataFlow edge declares reads with (gmeow:flowReadsLane, gmeow:flowReadsHandle, gmeow:flowReadsBlobRep, gmeow:flowReadsArtifact); an edge that declares gmeow:laneIdentity only is recorded as read through that lane. A declared edge whose data lanes the stage never read has no such triple, so its absence on a receipt that records its reads is the observation that the edge was never read."
+msgstr "将消费阶段的 gmeow:StageReceipt 关联到同一次运行中某个生产阶段的 gmeow:StageReceipt，该消费阶段的主体读取了后者的产物。多值。所读取的通道以 RDF 1.2 注释的形式附在该三元组上，使用 gmeow:BuildDataFlow 边声明读取时所用的谓词（gmeow:flowReadsLane、gmeow:flowReadsHandle、gmeow:flowReadsBlobRep、gmeow:flowReadsArtifact）；仅声明 gmeow:laneIdentity 的边记录为通过该通道读取。若某条已声明的边，其阶段从未读取任何数据通道，则没有此三元组：在记录了读取的回执上它的缺失，就是该边从未被读取的观察结果。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsProduct|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-1-stage-reason gmeow:receiptReadsProduct gmeow:run-1-stage-compile-logic {| gmeow:flowReadsLane gmeow:laneDataset |} ."
+msgstr "gmeow:run-1-stage-reason gmeow:receiptReadsProduct gmeow:run-1-stage-compile-logic {| gmeow:flowReadsLane gmeow:laneDataset |} ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsRecorded|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receipt reads recorded"
+msgstr "回执已记录读取"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsRecorded|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether the receipt records what its stage read of its producers. True when the stage body ran, or was served from a cache entry written after reads were recorded. False when the receipt carries no recorded reads, which is different from a stage that read nothing: no law grades the reads of a receipt for which this is false. Exactly one per receipt."
+msgstr "回执是否记录了其阶段对生产者所读取的内容。当阶段主体已运行，或由读取记录之后写入的缓存条目提供时为真。回执不含已记录的读取时为假，这不同于一个什么都没读的阶段：对于此值为假的回执，没有任何法则对其读取作出评判。每个回执恰有一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptReadsRecorded|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-1-stage-reason gmeow:receiptReadsRecorded true ."
+msgstr "gmeow:run-1-stage-reason gmeow:receiptReadsRecorded true ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptHoldsExit|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "receipt holds exit"
+msgstr "回执持有出口"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptHoldsExit|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Whether the stage's product leaves the pipeline by a route the pipeline description does not state: it holds a committed byte artifact, or its stage is a validation gate whose verdict is its output. The exits the description does state are a named graph the stage attaches (gmeow:attachesGraph) and the sink capability (gmeow:sinkCapability). Stated only on a receipt for which gmeow:receiptReadsRecorded is true."
+msgstr "阶段的产物是否经由流水线描述未陈述的途径离开流水线：它持有已提交的字节制品，或其阶段是以裁决为输出的验证关卡。描述所陈述的出口是阶段附加的命名图（gmeow:attachesGraph）和汇点能力（gmeow:sinkCapability）。仅在 gmeow:receiptReadsRecorded 为真的回执上陈述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/receiptHoldsExit|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-1-stage-export-glossary gmeow:receiptHoldsExit true ."
+msgstr "gmeow:run-1-stage-export-glossary gmeow:receiptHoldsExit true ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runReceiptRoot|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "run receipt root"
+msgstr "运行回执根"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runReceiptRoot|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The content root over the run's stage receipts in topological order: the identity of the run, from which the run individual is minted. A reader proves a recorded run current by comparing it with the receipt root the synchronization manifest of the same run records. A stable identifier string, not localizable prose; exactly one per run."
+msgstr "按拓扑顺序覆盖该次运行各阶段回执的内容根：运行的身份，运行个体由此铸造。读取方将其与同一次运行的同步清单所记录的回执根相比较，以证明所记录的运行是当前的。稳定的标识符字符串，而非可本地化的散文；每次运行恰有一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runReceiptRoot|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-1 gmeow:runReceiptRoot \"9f2c…\" ."
+msgstr "gmeow:run-1 gmeow:runReceiptRoot \"9f2c…\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runCombinedDigest|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "run combined digest"
+msgstr "运行组合摘要"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runCombinedDigest|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The order-independent digest folding every stage product of the run: the determinism witness of what the run produced, stamped beside gmeow:runReceiptRoot. A stable identifier string, not localizable prose; exactly one per run."
+msgstr "汇总该次运行每个阶段产物的、与顺序无关的摘要：该次运行所产出内容的确定性见证，与 gmeow:runReceiptRoot 一并标注。稳定的标识符字符串，而非可本地化的散文；每次运行恰有一个。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/runCombinedDigest|http://www.w3.org/2004/02/skos/core#example"
+msgid "gmeow:run-1 gmeow:runCombinedDigest \"41ab…\" ."
+msgstr "gmeow:run-1 gmeow:runCombinedDigest \"41ab…\" ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnreadDataflowEdge|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "unread dataflow edge"
+msgstr "未读数据流边"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnreadDataflowEdge|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure of a recorded run in which a dataflow edge of the build pipeline names a producer whose product the consuming stage's body never read. The edge orders two stages and folds a product into a cache key for nothing."
+msgstr "已记录运行的失败：构建流水线的某条数据流边指名了一个生产者，而消费阶段的主体从未读取其产物。该边徒然排定两个阶段的次序，并把一个产物折入缓存键。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeadStageProduct|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "dead stage product"
+msgstr "死阶段产物"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeadStageProduct|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The failure of a recorded run in which a stage of the build pipeline built a product that no stage reads and that leaves the pipeline by no exit: no declared consumer, no attached graph, no sink capability, no committed artifact and no verdict."
+msgstr "已记录运行的失败：构建流水线的某个阶段构建了一个无人读取、且不经任何出口离开流水线的产物：没有已声明的消费者、没有附加的图、没有汇点能力、没有已提交的制品，也没有裁决。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnreadDataflowEdgeConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Unread dataflow edge constraint"
+msgstr "未读数据流边约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/UnreadDataflowEdgeConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity law over a recorded run: for every dataflow edge of gmeow:pipeline-build from a producer to a consumer, when a run holds a receipt of the consumer that records its reads, that receipt reads a receipt of the producer. A producer that has no receipt in the run leaves the edge unread. The focus is the edge, so a finding names the unread edge."
+msgstr "针对已记录运行的封闭世界完整性法则：对于 gmeow:pipeline-build 中从生产者到消费者的每条数据流边，当某次运行持有记录了其读取的消费者回执时，该回执须读取生产者的某个回执。生产者在该运行中没有回执时，该边即为未读。焦点是该边，因此发现项会指名未被读取的边。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeadStageProductConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Dead stage product constraint"
+msgstr "死阶段产物约束"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/DeadStageProductConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity law over a recorded run: the receipt of a stage of gmeow:pipeline-build that records its reads must have a reader or an exit. A reader is a receipt of the run that reads it or a stage that gmeow:dataflowConsumes it; an exit is a graph the stage gmeow:attachesGraph, the gmeow:sinkCapability, or a committed artifact or verdict the receipt records with gmeow:receiptHoldsExit. The focus is the receipt, so a finding names the receipt of the dead product."
+msgstr "针对已记录运行的封闭世界完整性法则：gmeow:pipeline-build 中记录了其读取的阶段回执必须有读取方或出口。读取方是该运行中读取它的回执，或通过 gmeow:dataflowConsumes 消费它的阶段；出口是阶段通过 gmeow:attachesGraph 附加的图、gmeow:sinkCapability，或回执通过 gmeow:receiptHoldsExit 记录的已提交制品或裁决。焦点是回执，因此发现项会指名死产物的回执。"

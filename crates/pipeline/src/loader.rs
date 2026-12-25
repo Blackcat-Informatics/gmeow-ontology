@@ -918,6 +918,9 @@ impl Stage for BoundStage {
     fn attaches_blob_reps(&self) -> &[String] {
         &self.spec.attaches_blob_reps
     }
+    fn verdict_gate(&self) -> bool {
+        self.body.verdict_gate()
+    }
     fn impl_version(&self) -> &str {
         self.body.impl_version()
     }
