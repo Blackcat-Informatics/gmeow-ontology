@@ -480,10 +480,11 @@ fn constructor_list_feedback_cannot_reuse_a_cached_proof_for_source_aliases() {
     assert_eq!(result.status, crate::seam::BudgetStatus::Exhausted);
     let ambiguous = source(vec![
         fact("urn:x", "urn:seed", "urn:unit"),
-        fact(
-            "urn:source",
+        // Ingest lowers this blank node into the namespace constructor addresses use.
+        RdfQuad::new(
+            RdfTerm::iri("urn:source"),
             "urn:mentions",
-            &format!("{}source-alias", crate::facts::SKOLEM_PREFIX),
+            RdfTerm::blank_node("source-alias"),
         ),
     ]);
     let error = execute(

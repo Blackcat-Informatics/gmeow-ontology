@@ -1044,9 +1044,6 @@ pub(crate) fn source_execution_requires_admission(
     )
 }
 
-/// Validate a selected atom's native operand roles without waiting for other
-/// writers. The same check governs source admission and positive rule candidates;
-/// an invalid source operand never becomes an inferred RDF contradiction.
 /// The meaning of a qualifier operand under `semantics`: one fixed spelling of a
 /// marker and its declared alternate. A semantic read of a qualifier field returns every
 /// declared spelling, and each row keeps its own marker spelling, so one qualifier
@@ -1065,7 +1062,72 @@ pub(crate) fn qualifier_meaning(
     }
 }
 
+/// The IRI by which a source names a property, or `None` when `term` names none.
+///
+/// Ingest lowers a blank node to a Skolem IRI before any check runs, so an IRI in the
+/// reserved Skolem namespace is a blank node and names no property. A field that admits a
+/// property expression is checked by [`property_operand`] instead.
+pub(crate) fn authored_property_iri(term: &TermValue) -> Option<&str> {
+    term.as_iri()
+        .filter(|_| !gmeow_logic_compile::ir::is_skolem_iri(term))
+}
+
+/// The predicate by which the engine reads the property operand `term`, or `None` when
+/// `term` is no property operand.
+///
+/// An operand is an authored property IRI, or an inverse-property expression: a blank node
+/// whose source states exactly one `owl:inverseOf` value, itself an authored property IRI.
+/// The closure relates such a node to the converse pairs of that property, so its Skolem IRI
+/// is read like any other predicate. `inverse_of` returns the source `owl:inverseOf` values
+/// of a node; an expression is source syntax, so a derived value neither completes nor
+/// spoils one. Every check of a property operand uses this function.
+pub(crate) fn property_operand<'a, 'b>(
+    term: &'a TermValue,
+    inverse_of: impl FnOnce(&'a str) -> BTreeSet<&'b TermValue>,
+) -> Option<&'a str> {
+    if let Some(iri) = authored_property_iri(term) {
+        return Some(iri);
+    }
+    let node = term.as_iri()?;
+    let inverses = inverse_of(node);
+    (inverses.len() == 1
+        && inverses
+            .iter()
+            .all(|inverse| authored_property_iri(inverse).is_some()))
+    .then_some(node)
+}
+
+/// [`property_operand`] over the source statements of a native world store.
+pub(crate) fn stored_property_operand<'a>(
+    rel: &crate::physical::RelationStore,
+    term: &'a TermValue,
+) -> Option<&'a str> {
+    property_operand(term, |_| source_inverses(rel, term))
+}
+
+/// The distinct source `owl:inverseOf` values of `node`, in either declared spelling.
+pub(crate) fn source_inverses<'a>(
+    rel: &'a crate::physical::RelationStore,
+    node: &TermValue,
+) -> BTreeSet<&'a TermValue> {
+    let mut inverses = BTreeSet::new();
+    let Some(node) = rel.term_id(node) else {
+        return inverses;
+    };
+    let mut rows = rel.select_semantic(INVERSE_OF, crate::physical::Bound::Subject(node));
+    while let Some((_, object, row, _)) = rows.next() {
+        if rel.is_source_row(row) {
+            inverses.insert(rel.interner().resolve(object));
+        }
+    }
+    inverses
+}
+
+/// Validate a selected atom's native operand roles without waiting for other
+/// writers. The same check governs source admission and positive rule candidates;
+/// an invalid source operand never becomes an inferred RDF contradiction.
 pub(crate) fn source_operand_issue(
+    rel: &crate::physical::RelationStore,
     family: DlConstructFamily,
     predicate: &str,
     subject: &TermValue,
@@ -1086,14 +1148,16 @@ pub(crate) fn source_operand_issue(
         return Some("the selected class or datatype operand must be a native resource");
     }
     if matches!(family, F::Domain | F::Range | F::PropertyDisjointWith)
-        && subject.as_iri().is_none()
+        && stored_property_operand(rel, subject).is_none()
     {
         return Some("a selected property operator requires a native property IRI");
     }
-    if family == F::PropertyDisjointWith && object.as_iri().is_none() {
+    if family == F::PropertyDisjointWith && stored_property_operand(rel, object).is_none() {
         return Some("a selected property-disjoint operand must be a native property IRI");
     }
-    if family.is_characteristic() && predicate != CHARACTERISTIC_SORT && subject.as_iri().is_none()
+    if family.is_characteristic()
+        && predicate != CHARACTERISTIC_SORT
+        && stored_property_operand(rel, subject).is_none()
     {
         return Some("a selected property characteristic requires a native property IRI");
     }
@@ -1191,6 +1255,7 @@ pub(crate) fn observe_construct(
 }
 
 const ON_PROPERTY: &str = "http://www.w3.org/2002/07/owl#onProperty";
+const INVERSE_OF: &str = "http://www.w3.org/2002/07/owl#inverseOf";
 const ON_CLASS: &str = "http://www.w3.org/2002/07/owl#onClass";
 const ON_DATA_RANGE: &str = "http://www.w3.org/2002/07/owl#onDataRange";
 const FIRST: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#first";
@@ -1492,7 +1557,11 @@ pub(crate) fn admit_source_constructs(
         );
         if restrictions {
             let properties = objects(ON_PROPERTY);
-            if properties.len() != 1 || !properties.iter().all(|term| term.as_iri().is_some()) {
+            if properties.len() != 1
+                || !properties
+                    .iter()
+                    .all(|term| stored_property_operand(input.rel, term).is_some())
+            {
                 invalid_shape("a selected restriction requires exactly one property IRI");
             }
         }
@@ -1520,6 +1589,7 @@ pub(crate) fn admit_source_constructs(
         }
         for occurrence in &occurrences {
             if let Some(message) = source_operand_issue(
+                input.rel,
                 family,
                 &occurrence.statement.predicate,
                 &occurrence.statement.subject,
@@ -1536,7 +1606,11 @@ pub(crate) fn admit_source_constructs(
             if subjects.len() != 1 || !subjects.iter().all(|term| resource(term)) {
                 invalid_shape("a negative assertion requires one source individual");
             }
-            if predicates.len() != 1 || !predicates.iter().all(|term| term.as_iri().is_some()) {
+            if predicates.len() != 1
+                || !predicates
+                    .iter()
+                    .all(|term| stored_property_operand(input.rel, term).is_some())
+            {
                 invalid_shape("a negative assertion requires one assertion-property IRI");
             }
             if individuals.len() + literals.len() != 1
@@ -1556,7 +1630,11 @@ pub(crate) fn admit_source_constructs(
                 .any(|occurrence| occurrence.statement.predicate == CHARACTERISTIC_SORT)
         {
             let properties = objects(CHARACTERIZES);
-            if properties.len() != 1 || !properties.iter().all(|term| term.as_iri().is_some()) {
+            if properties.len() != 1
+                || !properties
+                    .iter()
+                    .all(|term| authored_property_iri(term).is_some())
+            {
                 invalid_shape("a characteristic record requires exactly one property IRI");
             }
             let (_, sort) = family
@@ -1687,7 +1765,11 @@ pub(crate) fn admit_source_constructs(
                     if property_list
                         && (list.members.is_empty()
                             || list.members.iter().any(|member| {
-                                input.rel.interner().resolve(*member).as_iri().is_none()
+                                stored_property_operand(
+                                    input.rel,
+                                    input.rel.interner().resolve(*member),
+                                )
+                                .is_none()
                             }))
                     {
                         failures.push((super::refute::NativeObstructionKind::SourceShape, "a selected property list must be nonempty and contain only native property IRIs".to_owned()));

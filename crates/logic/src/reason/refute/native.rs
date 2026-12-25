@@ -1169,6 +1169,7 @@ impl<'a> NativeFamilyInput<'a> {
             crate::reason::dl::source_selector_families(&selector.predicate, Some(&selector.object))
         {
             if let Some(issue) = crate::reason::dl::source_operand_issue(
+                self.rel,
                 family,
                 &selector.predicate,
                 &selector.subject,

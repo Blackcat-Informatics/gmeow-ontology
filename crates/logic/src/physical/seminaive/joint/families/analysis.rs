@@ -19,6 +19,8 @@ struct Observation {
     reused: usize,
     nanos: u128,
     reads: Vec<StatementPattern>,
+    /// Whether the family also reads the values of properties with a lower bound.
+    bounded_values: bool,
     preparation: Vec<NativeRead>,
     admitted: Vec<crate::reason::dl::DlConstructFamily>,
     current: Option<Current>,
@@ -42,16 +44,78 @@ impl Observation {
             reads.extend(arm.effect.reads.into_iter().map(|(pattern, _)| pattern));
             preparation.extend(arm.preparation);
         }
+        // Cardinality runs without its value arms where no member of a lower bound can have
+        // a value, so an arbitrary edge is no input of it. `bounded_value` applies the
+        // guards of those arms instead.
+        let bounded_values = family == NativeRefutationFamily::Cardinality;
+        if bounded_values {
+            reads.retain(|read| read.predicate().is_some());
+        }
         Self {
             evaluated: 0,
             reused: 0,
             nanos: 0,
             reads,
+            bounded_values,
             preparation: preparation.into_iter().collect(),
             admitted: admission_families(Producer::Obligation(family)),
             current: None,
         }
     }
+
+    /// Whether a row committed after the first `rows` rows is an input of this family.
+    fn reads_since(&self, rows: usize, input: &NativeFamilyInput<'_>) -> bool {
+        let suffix = &input.store.facts()[rows..];
+        suffix.iter().any(|fact| {
+            self.reads
+                .iter()
+                .any(|read| read.matches_fact(fact, input.rel.semantics))
+        }) || (self.bounded_values && bounded_value(suffix, input.rel))
+    }
+}
+
+/// Whether some fact is `x p y` where `x` is a member of a lower bound on `p`: the joined
+/// body of a cardinality value arm. A bound, selector or membership row that arrives after
+/// the value is itself a declared read.
+fn bounded_value(facts: &[Fact], rel: &crate::physical::RelationStore) -> bool {
+    use crate::physical::Bound;
+    let on_property = owl("onProperty");
+    let mut restrictions = BTreeMap::<&str, BTreeSet<_>>::new();
+    if !facts.is_empty() {
+        let mut bounded = BTreeSet::new();
+        for bound in LOWER_BOUNDS {
+            let mut rows = rel.select_semantic(bound, Bound::Any);
+            while let Some((restriction, _, _, _)) = rows.next() {
+                bounded.insert(restriction);
+            }
+        }
+        let mut rows = rel.select_semantic(&on_property, Bound::Any);
+        while let Some((restriction, property, _, _)) = rows.next() {
+            if bounded.contains(&restriction)
+                && let Some(property) = rel.interner().resolve(property).as_iri()
+            {
+                restrictions
+                    .entry(rel.semantics.predicate(property))
+                    .or_default()
+                    .insert(restriction);
+            }
+        }
+    }
+    facts.iter().any(|fact| {
+        let Some(owners) = restrictions.get(rel.semantics.predicate(&fact.predicate)) else {
+            return false;
+        };
+        let Some(subject) = rel.term_id(&fact.subject) else {
+            return false;
+        };
+        let mut classes = rel.select_semantic(TYPE, Bound::Subject(subject));
+        while let Some((_, class, _, _)) = classes.next() {
+            if owners.contains(&class) {
+                return true;
+            }
+        }
+        false
+    })
 }
 
 impl Drop for Observations {
@@ -100,12 +164,7 @@ impl Observations {
                 current.rows <= input.store.row_count()
                     && current.preparation == preparation
                     && current.admissions.iter().eq(admissions.iter().copied())
-                    && !input.store.facts()[current.rows..].iter().any(|fact| {
-                        observation
-                            .reads
-                            .iter()
-                            .any(|read| read.matches_fact(fact, input.rel.semantics))
-                    })
+                    && !observation.reads_since(current.rows, input)
             });
             if reusable {
                 observation.reused += 1;
@@ -185,12 +244,7 @@ impl Observations {
                     "family publication moved behind its computed prefix",
                 ));
             }
-            let dirty = input.store.facts()[current.rows..].iter().any(|fact| {
-                observation
-                    .reads
-                    .iter()
-                    .any(|read| read.matches_fact(fact, input.rel.semantics))
-            });
+            let dirty = observation.reads_since(current.rows, input);
             if dirty && !matches!(terminal, Some(NativeClosureStatus::Exhausted)) {
                 return Err(super::super::seminaive_err(
                     "family publication found an unevaluated committed input",

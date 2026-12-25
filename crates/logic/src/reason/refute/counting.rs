@@ -14,6 +14,8 @@ use super::native::{
 use crate::facts::TermId;
 use crate::physical::SchemaValues;
 use crate::physical::{Bound, LogicalListCache};
+use crate::reason::dl::{authored_property_iri, source_inverses, stored_property_operand};
+use crate::reason::value::{LiteralMeaning, NativeValues};
 use crate::rule_ir::Fact;
 use purrdf::TermValue;
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
@@ -38,6 +40,24 @@ const OWL_HAS_SELF: &str = "http://www.w3.org/2002/07/owl#hasSelf";
 const OWL_INVERSE_FUNCTIONAL_PROPERTY: &str =
     "http://www.w3.org/2002/07/owl#InverseFunctionalProperty";
 const OWL_FUNCTIONAL_PROPERTY: &str = "http://www.w3.org/2002/07/owl#FunctionalProperty";
+
+const OWL_SOME_VALUES_FROM: &str = "http://www.w3.org/2002/07/owl#someValuesFrom";
+/// The lower bounds without a qualifier that states the kind of their fillers. Existing
+/// values decide whether one is met, so the family reads the values of exactly these.
+pub(crate) const LOWER_BOUNDS: [&str; 3] =
+    [OWL_SOME_VALUES_FROM, OWL_MIN_CARDINALITY, OWL_CARDINALITY];
+const OWL_THING: &str = "http://www.w3.org/2002/07/owl#Thing";
+const PROPERTY_KINDS: [&str; 2] = [
+    "http://www.w3.org/2002/07/owl#ObjectProperty",
+    "http://www.w3.org/2002/07/owl#DatatypeProperty",
+];
+/// The built-in properties have a fixed kind and need no declaration.
+const BUILT_IN_PROPERTIES: [&str; 4] = [
+    "http://www.w3.org/2002/07/owl#topObjectProperty",
+    "http://www.w3.org/2002/07/owl#bottomObjectProperty",
+    "http://www.w3.org/2002/07/owl#topDataProperty",
+    "http://www.w3.org/2002/07/owl#bottomDataProperty",
+];
 
 const OWL_SAME_AS: &str = "http://www.w3.org/2002/07/owl#sameAs";
 const OWL_DIFFERENT_FROM: &str = "http://www.w3.org/2002/07/owl#differentFrom";
@@ -110,6 +130,119 @@ impl Model<'_> {
             .flat_map(|predicate| self.facts(predicate, Bound::Any))
             .map(|fact| self.id(&fact.subject))
             .collect()
+    }
+    /// Every restriction with a member that does not meet its unqualified lower bound, on a
+    /// property declared neither an object nor a datatype property, with the reason and its
+    /// evidence.
+    ///
+    /// An unmet bound requests a resource or a literal, and only the declaration says which,
+    /// so no producer supplies its filler. A bound that existing fillers meet requests
+    /// nothing. A qualified bound states the kind of its fillers itself, and a restriction
+    /// without exactly one property operand is refused at source admission.
+    fn undeclared_lower_bounds(
+        &self,
+        values: &mut SchemaValues,
+    ) -> BTreeMap<TermId, (String, Vec<Fact>)> {
+        let (values, _) = values.parts();
+        let mut undeclared = BTreeMap::<TermId, (String, Vec<Fact>)>::new();
+        for predicate in LOWER_BOUNDS {
+            for bound in self.facts(predicate, Bound::Any) {
+                let existential = predicate == OWL_SOME_VALUES_FROM;
+                let count = if existential {
+                    1
+                } else {
+                    match values.cardinality(&bound.object) {
+                        Some(count) if count > 0 => count,
+                        _ => continue,
+                    }
+                };
+                let node = self.id(&bound.subject);
+                let Some((property, undeclared_kind)) = self.undeclared_property(node) else {
+                    continue;
+                };
+                let filler = existential.then_some(&bound.object);
+                let unmet = self
+                    .facts(RDF_TYPE, Bound::Object(node))
+                    .into_iter()
+                    .find(|member| {
+                        let fillers: Vec<_> = self
+                            .objects(self.id(&member.subject), &property)
+                            .into_iter()
+                            .filter(|value| {
+                                filler.is_none_or(|filler| self.fills(*value, filler, values))
+                            })
+                            .collect();
+                        !crate::physical::has_distinct_subset(
+                            self.input.rel,
+                            values,
+                            &fillers,
+                            count,
+                        )
+                    });
+                let Some(member) = unmet else {
+                    continue;
+                };
+                let (_, support) = undeclared.entry(node).or_insert_with(|| {
+                    (
+                        format!("an unmet unqualified lower bound on {undeclared_kind}"),
+                        self.facts(OWL_ON_PROPERTY, Bound::Subject(node)),
+                    )
+                });
+                support.extend([bound, member]);
+            }
+        }
+        undeclared
+    }
+    /// The predicate of the one property operand `node` restricts, when that operand has no
+    /// declared kind and is not built in, with the text that names the operand and says which
+    /// declaration is missing. A declaration of a property does not cover its inverse.
+    fn undeclared_property(&self, node: TermId) -> Option<(String, String)> {
+        let properties = self.objects(node, OWL_ON_PROPERTY);
+        let (1, Some(property)) = (properties.len(), properties.first()) else {
+            return None;
+        };
+        let term = self.term(*property);
+        let predicate = stored_property_operand(self.input.rel, term)?;
+        let declared = self
+            .facts(RDF_TYPE, Bound::Subject(*property))
+            .iter()
+            .any(|fact| PROPERTY_KINDS.iter().any(|kind| self.marker(fact, kind)));
+        if declared || BUILT_IN_PROPERTIES.contains(&predicate) {
+            return None;
+        }
+        let undeclared_kind = match authored_property_iri(term) {
+            Some(iri) => format!(
+                "<{iri}> is undecided: it is declared neither owl:ObjectProperty nor owl:DatatypeProperty"
+            ),
+            None => {
+                let inverses = source_inverses(self.input.rel, term);
+                let inverse = inverses.first().and_then(|inverse| inverse.as_iri())?;
+                format!(
+                    "the inverse of <{inverse}> is undecided: the inverse expression itself carries no owl:ObjectProperty or owl:DatatypeProperty declaration, and a declaration of <{inverse}> does not cover it"
+                )
+            }
+        };
+        Some((predicate.to_owned(), undeclared_kind))
+    }
+    /// Whether `value` is an established member of the existential filler `filler`: a
+    /// resource of the universal class or typed by the filler, or a literal whose
+    /// admitted value the named datatype contains. An unknown membership is not established.
+    fn fills(&self, value: TermId, filler: &TermValue, values: &mut NativeValues) -> bool {
+        let term = self.term(value);
+        if matches!(term, TermValue::Literal { .. }) {
+            return filler
+                .as_iri()
+                .is_some_and(|iri| values.literal(term).named_datatype(iri) == Some(true));
+        }
+        let universal = filler.as_iri().is_some_and(|iri| {
+            iri == OWL_THING
+                || self.input.rel.semantics.alternate_marker(OWL_ON_CLASS, iri) == Some(OWL_THING)
+        });
+        universal
+            || self
+                .facts(RDF_TYPE, Bound::Subject(value))
+                .iter()
+                .any(|fact| fact.object == *filler)
     }
     fn source_fields(&self, node: TermId) -> Vec<Fact> {
         [
@@ -280,9 +413,9 @@ fn bounds(
                     continue;
                 };
                 if properties.len() != 1
-                    || !properties
-                        .iter()
-                        .all(|id| model.term(*id).as_iri().is_some())
+                    || !properties.iter().all(|id| {
+                        stored_property_operand(model.input.rel, model.term(*id)).is_some()
+                    })
                 {
                     output.obstruct(
                         NativeObstructionKind::SourceShape,
@@ -321,21 +454,26 @@ fn cardinality(
     ledger: &mut NativeFamilyLedger,
 ) -> gmeow_errors::Result<()> {
     let restrictions = model.restrictions();
+    let mut undeclared = model.undeclared_lower_bounds(values);
     let mut world = NativeFamilyOutcome::new(
         NativeRefutationFamily::Cardinality,
         NativeObligationScope::World,
     );
-    if restrictions.is_empty() {
+    if restrictions.is_empty() && undeclared.is_empty() {
         world.completion = NativeFamilyCompletion::NotEngaged;
     }
 
     world.finish(model.input, world_completion_reads(), ledger);
     ledger.outcomes.push(world);
-    if restrictions.is_empty() {
-        return Ok(());
-    }
-    // Every bound owner is inventoried independently of current inhabitants.
-    for node in &restrictions {
+    // Every bound owner is inventoried independently of current inhabitants. An
+    // existential restriction carries no bound row, so it has an outcome here only when
+    // its lower bound is undecided.
+    let owners: BTreeSet<_> = restrictions
+        .iter()
+        .chain(undeclared.keys())
+        .copied()
+        .collect();
+    for node in &owners {
         let mut output = NativeFamilyOutcome::new(
             NativeRefutationFamily::Cardinality,
             NativeObligationScope::Definition {
@@ -349,8 +487,18 @@ fn cardinality(
             &mut output,
             ledger,
         )?;
+        if let Some((detail, facts)) = undeclared.remove(node) {
+            output.obstruct(
+                NativeObstructionKind::UnmodeledFeature,
+                detail,
+                model.input.support(&facts, ledger)?,
+            );
+        }
         output.finish(model.input, world_completion_reads(), ledger);
         ledger.outcomes.push(output);
+    }
+    if restrictions.is_empty() {
+        return Ok(());
     }
     // A clash between a lower and an upper bound depends only on the asserted class:
     // evaluate each class once, and bind each typed individual only to the clashes
@@ -575,7 +723,7 @@ fn identity(
             if matches!(fact.object, TermValue::Literal { .. })
                 && matches!(
                     values.literal(&fact.object).meaning,
-                    crate::reason::value::LiteralMeaning::Opaque(_)
+                    LiteralMeaning::Opaque(_)
                 )
             {
                 output.obstruct(
@@ -624,7 +772,7 @@ fn has_self(
         let admitted = matches!(&field.object, TermValue::Literal { .. })
             && matches!(
                 values.literal(&field.object).meaning,
-                crate::reason::value::LiteralMeaning::Native(purrdf::xsd::XsdValue::Boolean(true))
+                LiteralMeaning::Native(purrdf::xsd::XsdValue::Boolean(true))
             );
         if !admitted {
             output.obstruct(
@@ -634,7 +782,9 @@ fn has_self(
             );
         } else {
             let properties = model.facts(OWL_ON_PROPERTY, Bound::Subject(owner));
-            if properties.len() != 1 || properties[0].object.as_iri().is_none() {
+            if properties.len() != 1
+                || stored_property_operand(model.input.rel, &properties[0].object).is_none()
+            {
                 let mut support = properties;
                 support.push(field.clone());
                 output.obstruct(

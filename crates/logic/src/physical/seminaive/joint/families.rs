@@ -10,6 +10,7 @@ use crate::physical::chase::StatementRule;
 use crate::physical::dependency::ReadDependency;
 use crate::physical::effects::value_flow::FlowRule;
 use crate::physical::effects::{ProducerEffect, StatementPattern};
+use crate::reason::refute::counting::LOWER_BOUNDS;
 use crate::reason::refute::native::{
     NativeFamilyCompletion, NativeFamilyInput, NativeFamilyLedger, NativeFamilyOutcome,
     NativeObligationScope, NativeProofId, NativeRead, NativeReadKind, NativeRefutationFamily,
@@ -222,6 +223,20 @@ fn reads(predicates: impl IntoIterator<Item = String>, kind: NativeReadKind) -> 
         .map(|predicate| NativeRead::predicate(predicate, kind))
         .collect()
 }
+/// Positive reads of the type declarations of each OWL marker, in either spelling.
+fn declarations<const N: usize>(markers: [&str; N]) -> Vec<NativeRead> {
+    markers
+        .into_iter()
+        .map(|marker| NativeRead {
+            pattern: crate::reason::refute::native::NativeReadPattern::Declaration {
+                subject: None,
+                predicate: TYPE.to_owned(),
+                marker: owl(marker),
+            },
+            kind: NativeReadKind::Positive,
+        })
+        .collect()
+}
 /// Every positive subfamily is present independently of initial source presence.
 /// Dynamic value predicates are guarded by the actual native selector roles.
 pub(super) fn arms() -> Vec<Arm> {
@@ -235,6 +250,8 @@ pub(super) fn arms() -> Vec<Arm> {
         "qualifiedCardinality",
         "minQualifiedCardinality",
         "maxQualifiedCardinality",
+        "someValuesFrom",
+        "differentFrom",
         "equivalentClass",
         "intersectionOf",
     ]
@@ -246,30 +263,40 @@ pub(super) fn arms() -> Vec<Arm> {
         [FIRST.to_owned(), REST.to_owned()],
         NativeReadKind::Completed,
     ));
+    // An unmet unqualified lower bound is withheld while its property has no declared kind.
+    // The declaration writers therefore rank no later than this family, whose last round
+    // observes their fixed point.
+    cardinality.extend(declarations(["ObjectProperty", "DatatypeProperty"]));
     let mut result = vec![arm(
         NativeRefutationFamily::Cardinality,
         0,
         vec![edge(v("x"), TYPE, v("class"))],
         vec![],
-        cardinality,
+        cardinality.clone(),
     )];
+    // Existing fillers decide whether a lower bound is met, so a filler derived later
+    // reopens the decision. The bounded restriction binds the property that is read.
+    for (index, bound) in LOWER_BOUNDS.into_iter().enumerate() {
+        result.push(arm(
+            NativeRefutationFamily::Cardinality,
+            index + 1,
+            vec![
+                edge(v("restriction"), bound, v("bound")),
+                edge(v("restriction"), &owl("onProperty"), v("property")),
+                edge(v("x"), TYPE, v("restriction")),
+                [v("x"), v("property"), v("filler")],
+            ],
+            vec![],
+            cardinality.clone(),
+        ));
+    }
     let same = owl("sameAs");
     let different = owl("differentFrom");
-    let identity_markers = [
+    let identity_markers = declarations([
         "FunctionalProperty",
         "InverseFunctionalProperty",
         "AllDifferent",
-    ]
-    .into_iter()
-    .map(|marker| NativeRead {
-        pattern: crate::reason::refute::native::NativeReadPattern::Declaration {
-            subject: None,
-            predicate: TYPE.to_owned(),
-            marker: owl(marker),
-        },
-        kind: NativeReadKind::Positive,
-    })
-    .collect::<Vec<_>>();
+    ]);
     // Both supported endpoints receive local membership; self-distinctness needs
     // no invented reflexive equality assertion.
     for (index, (s, o)) in [(v("x"), v("other")), (v("other"), v("x"))]

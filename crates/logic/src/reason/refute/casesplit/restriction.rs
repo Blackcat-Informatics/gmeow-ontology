@@ -122,24 +122,26 @@ impl WorldData {
             .filter(|(node, premises)| {
                 !undecided.contains(node)
                     && !resolver.is_expression(node)
-                    && Self::shape(premises).is_some_and(|(property, shape)| match shape {
-                        Shape::Bare => true,
-                        Shape::Filler(filler) => {
-                            isolated_property(property) && unconstrained(filler)
-                        }
-                        Shape::Count { minimum, count } => {
-                            isolated_property(property) && !(minimum && count == 0)
-                        }
-                        Shape::QualifiedCount {
-                            minimum,
-                            count,
-                            filler,
-                        } => {
-                            isolated_property(property)
-                                && !(minimum && count == 0)
-                                && unconstrained(filler)
-                        }
-                    })
+                    && self
+                        .shape(premises)
+                        .is_some_and(|(property, shape)| match shape {
+                            Shape::Bare => true,
+                            Shape::Filler(filler) => {
+                                isolated_property(property) && unconstrained(filler)
+                            }
+                            Shape::Count { minimum, count } => {
+                                isolated_property(property) && !(minimum && count == 0)
+                            }
+                            Shape::QualifiedCount {
+                                minimum,
+                                count,
+                                filler,
+                            } => {
+                                isolated_property(property)
+                                    && !(minimum && count == 0)
+                                    && unconstrained(filler)
+                            }
+                        })
             })
             .map(|(node, _)| node.to_owned())
             .collect()
@@ -147,7 +149,7 @@ impl WorldData {
 
     /// Read a node's single property and qualifier, or nothing when its premises are
     /// ambiguous, malformed or outside the decided shapes.
-    fn shape<'a>(premises: &[(&'a str, &'a TermValue)]) -> Option<(&'a str, Shape<'a>)> {
+    fn shape<'a>(&self, premises: &[(&'a str, &'a TermValue)]) -> Option<(&'a str, Shape<'a>)> {
         let one = |wanted: &str| {
             let mut found = premises
                 .iter()
@@ -161,7 +163,7 @@ impl WorldData {
                 .filter(|(predicate, _)| *predicate == wanted)
                 .count()
         };
-        let property = one(ON_PROPERTY)?.as_iri()?;
+        let property = self.property_operand(one(ON_PROPERTY)?)?;
         let qualifiers: Vec<_> = premises
             .iter()
             .map(|(predicate, _)| *predicate)

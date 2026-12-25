@@ -192,7 +192,9 @@ pub(crate) use seminaive::property::{
     MinimumPattern, PreparedPropertyRule, PropertyAtom, PropertyGuard, PropertyOperation,
     PropertyRule, ValueComparison,
 };
-pub(crate) use seminaive::property::{ListCache as LogicalListCache, SchemaValues};
+pub(crate) use seminaive::property::{
+    ListCache as LogicalListCache, SchemaValues, has_distinct_subset,
+};
 
 /// Native completed-read stratification shared by aggregate certification.
 pub(crate) use seminaive::stratify;

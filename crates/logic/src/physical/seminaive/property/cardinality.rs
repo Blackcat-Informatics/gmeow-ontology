@@ -155,6 +155,115 @@ fn distinct<'a>(
     }
 }
 
+/// The result of one search for pairwise-distinct values.
+enum Subset {
+    /// Positions of the first subset found, in ascending order.
+    Found(Vec<usize>),
+    Absent,
+    /// No subset was found and a datatype comparison was unavailable.
+    Undefined,
+    /// The comparison limit cut the search.
+    Exhausted,
+}
+
+/// A value that takes part in a distinct-subset search.
+trait Valued {
+    fn value(&self) -> TermId;
+}
+
+impl Valued for TermId {
+    fn value(&self) -> TermId {
+        *self
+    }
+}
+
+impl Valued for Candidate<'_> {
+    fn value(&self) -> TermId {
+        self.edge.object
+    }
+}
+
+/// Search `candidates` for `needed` values that are pairwise proved distinct, with at most
+/// `limit` comparisons.
+fn distinct_subset(
+    rel: &RelationStore,
+    values: &mut NativeValues,
+    candidates: &[impl Valued],
+    needed: usize,
+    limit: usize,
+) -> Subset {
+    let mut selected = Vec::<usize>::new();
+    let mut next = 0;
+    let mut comparisons = 0usize;
+    let mut undefined = false;
+    loop {
+        if selected.len() == needed {
+            return Subset::Found(selected);
+        }
+        if candidates.len() - next < needed - selected.len() {
+            let Some(previous) = selected.pop() else {
+                break;
+            };
+            next = previous + 1;
+            continue;
+        }
+        let candidate = next;
+        next += 1;
+        let mut admitted = true;
+        for previous in &selected {
+            if comparisons == limit {
+                return Subset::Exhausted;
+            }
+            comparisons += 1;
+            match distinct(
+                rel,
+                values,
+                candidates[*previous].value(),
+                candidates[candidate].value(),
+            ) {
+                Distinctness::Witness(_) => {}
+                Distinctness::Unproved => {
+                    admitted = false;
+                    break;
+                }
+                Distinctness::Undefined => {
+                    undefined = true;
+                    admitted = false;
+                    break;
+                }
+            }
+        }
+        if admitted {
+            selected.push(candidate);
+        }
+    }
+    if undefined {
+        Subset::Undefined
+    } else {
+        Subset::Absent
+    }
+}
+
+/// Whether `fillers` holds at least `minimum` values that the engine proves pairwise
+/// distinct. This is the search that decides a count restriction; an unproved or undefined
+/// distinctness and a search cut by the working-set ceiling all answer `false`.
+pub(crate) fn has_distinct_subset(
+    rel: &RelationStore,
+    values: &mut NativeValues,
+    fillers: &[TermId],
+    minimum: u128,
+) -> bool {
+    let limit = usize::try_from(crate::physical::DL_CHASE_STEP_BACKSTOP)
+        .expect("DL working-set ceiling fits every supported host");
+    match usize::try_from(minimum) {
+        Ok(needed) if needed <= fillers.len() => matches!(
+            distinct_subset(rel, values, fillers, needed, limit),
+            Subset::Found(_)
+        ),
+        _ => false,
+    }
+}
+
 impl PreparedCardinality {
     pub(super) fn evaluate(
         &self,
@@ -200,7 +309,7 @@ impl PreparedCardinality {
                 .expect("body-bound cardinality input")
         };
         let subject = get(0);
-        let TermValue::Iri(property) = get(1) else {
+        let Some(property) = crate::reason::dl::stored_property_operand(rel, get(1)) else {
             return Err(seminaive_err("a cardinality property must be an IRI"));
         };
         // Structural reads are certified complete before this rule's stratum.
@@ -301,81 +410,42 @@ impl PreparedCardinality {
             };
         }
         let needed = usize::try_from(request.minimum).expect("bounded by candidate length");
-        let mut selected = Vec::<usize>::new();
-        let mut next = 0;
-        let mut comparisons = 0usize;
-        loop {
-            if selected.len() == needed {
-                if !request.record_evidence {
-                    return Ok(CountOutcome::Found(Vec::new(), false));
-                }
-                let mut premises = datatype
-                    .as_ref()
-                    .map_or_else(Vec::new, |plan| plan.premises.clone());
-                let mut fresh = false;
-                for (position, index) in selected.iter().enumerate() {
-                    let candidate = candidates[*index];
-                    for proof in std::iter::once(candidate.edge).chain(candidate.qualification) {
-                        fresh |= proof.fresh(delta);
-                        premises.push(proof.fact(rel));
-                    }
-                    for previous in &selected[..position] {
-                        if let Distinctness::Witness(Some(proof)) = distinct(
-                            rel,
-                            values,
-                            candidate.edge.object,
-                            candidates[*previous].edge.object,
-                        ) {
-                            fresh |= proof.fresh(delta);
-                            premises.push(proof.fact(rel));
-                        }
-                    }
-                }
-                return Ok(CountOutcome::Found(premises, fresh));
+        let limit = caches.witnesses.limit;
+        let selected = match distinct_subset(rel, values, &candidates, needed, limit) {
+            Subset::Found(selected) => selected,
+            Subset::Exhausted => return Ok(CountOutcome::Exhausted),
+            Subset::Absent if !unknown => return Ok(CountOutcome::Absent),
+            Subset::Absent | Subset::Undefined => {
+                return Err(seminaive_err(
+                    "native cardinality requires an undefined datatype comparison or membership",
+                ));
             }
-            if candidates.len() - next < needed - selected.len() {
-                let Some(previous) = selected.pop() else {
-                    break;
-                };
-                next = previous + 1;
-                continue;
+        };
+        if !request.record_evidence {
+            return Ok(CountOutcome::Found(Vec::new(), false));
+        }
+        let mut premises = datatype
+            .as_ref()
+            .map_or_else(Vec::new, |plan| plan.premises.clone());
+        let mut fresh = false;
+        for (position, index) in selected.iter().enumerate() {
+            let candidate = candidates[*index];
+            for proof in std::iter::once(candidate.edge).chain(candidate.qualification) {
+                fresh |= proof.fresh(delta);
+                premises.push(proof.fact(rel));
             }
-            let candidate = next;
-            next += 1;
-            let mut admitted = true;
-            for previous in &selected {
-                if comparisons == caches.witnesses.limit {
-                    return Ok(CountOutcome::Exhausted);
-                }
-                comparisons += 1;
-                match distinct(
+            for previous in &selected[..position] {
+                if let Distinctness::Witness(Some(proof)) = distinct(
                     rel,
                     values,
+                    candidate.edge.object,
                     candidates[*previous].edge.object,
-                    candidates[candidate].edge.object,
                 ) {
-                    Distinctness::Witness(_) => {}
-                    Distinctness::Unproved => {
-                        admitted = false;
-                        break;
-                    }
-                    Distinctness::Undefined => {
-                        unknown = true;
-                        admitted = false;
-                        break;
-                    }
+                    fresh |= proof.fresh(delta);
+                    premises.push(proof.fact(rel));
                 }
             }
-            if admitted {
-                selected.push(candidate);
-            }
         }
-        if unknown {
-            Err(seminaive_err(
-                "native cardinality requires an undefined datatype comparison or membership",
-            ))
-        } else {
-            Ok(CountOutcome::Absent)
-        }
+        Ok(CountOutcome::Found(premises, fresh))
     }
 }

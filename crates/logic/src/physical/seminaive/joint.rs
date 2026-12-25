@@ -1330,6 +1330,7 @@ impl WorldRuntime {
                 depth.push(ProofHeight::ASSERTED);
             }
         }
+        rel.seal_source();
         family.admit(&store, &rel)?;
         Ok(Self {
             store,
