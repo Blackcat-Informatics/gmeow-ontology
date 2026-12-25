@@ -12115,3 +12115,11 @@ msgstr "不要在转写时把“嵌套列”规范化丢失。"
 msgctxt "https://blackcatinformatics.ca/lang/childColumn|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Assert lang:childColumn once per occurrence or declaration."
 msgstr "每个出现处或声明断言一次 lang:childColumn。"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmnImportedPlaneVersionClosure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gmn imported plane version closure"
+msgstr "gmn 导入平面版本闭合"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmnImportedPlaneVersionClosure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The class-scoped closed-world authority requiring every lang:GmnImportedPlane to carry dcterms:hasVersion; its paired universal restriction makes the version a literal without creating an existential witness."
+msgstr "以类为作用域的闭世界权威：要求每个 lang:GmnImportedPlane 都携带 dcterms:hasVersion；与之配对的全称限制规定版本为字面量，而不产生存在性见证。"
