@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Counter-example for the GOVERNING gmeow:NoGlobalWinnerWithoutConsensusConstraint —
-# the F2 whole-base vantage-closure clause, cherry-picked-consensus variant. THREE
+# the F2 whole-base clause, cherry-picked-consensus variant. THREE
 # observations are registered on the context: ex:obsOne and ex:obsTwo agree (A ≻ B), and
 # ex:obsThree DISSENTS (B ≻ A). The gmeow:ConsensusSection reconciles the two agreeing
 # observations but CHERRY-PICKS — it omits the dissenting ex:obsThree, which the context
@@ -18,7 +18,7 @@
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 
-# --- The closed candidate field ---------------------------------------------- #
+# --- The candidate field ----------------------------------------------------- #
 ex:candA a gmeow:InformationObject ; rdfs:label "candidate A"@en .
 ex:candB a gmeow:InformationObject ; rdfs:label "candidate B"@en .
 ex:candidates a gmeow:CandidateSet ; gmeow:hasCandidate ex:candA , ex:candB .

@@ -41,12 +41,12 @@ gmeow:CandidateSet
     rdfs:label "Candidate Set"@x-gmeow-english ;
     logic:subClassOf gmeow:InformationObject ,
         [ a logic:Restriction ; logic:onProperty gmeow:hasCandidate ; logic:minQualifiedCardinality 1 ; logic:onClass gmeow:InformationObject ] ;
-    skos:definition "The complete, closed-world roster of candidates a contextual comparison ranges over — the alternatives among which a preference is expressed. Its membership is CLOSED (a logic:ClosureEntry over gmeow:hasCandidate): 'is X a candidate here?' is answerable, so a projection that silently drops or adds an alternative is caught, and 'the best one' is always relative to a named, complete field. It is NOT the comparison itself (a gmeow:PreferenceObservation) nor a winner: a candidate set is the field, and no member is privileged by being listed (Principle 9)."@x-gmeow-english ;
+    skos:definition "The roster of candidates a contextual comparison ranges over — the alternatives among which a preference is expressed. A class-scoped closed-world logic:ClosureEntry on gmeow:hasCandidate requires a set to name at least one candidate; it does not state that the listed members are all the alternatives. 'The best one' is always relative to a named field. It is NOT the comparison itself (a gmeow:PreferenceObservation) nor a winner: a candidate set is the field, and no member is privileged by being listed (Principle 9)."@x-gmeow-english ;
     skos:example "ex:cs1 a gmeow:CandidateSet ; gmeow:hasCandidate ex:candA , ex:candB , ex:candC ; gmeow:candidateGeneratedBy ex:inv1 ."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid leaving the roster open (membership is closed-world — an omitted alternative is asserted absent, not unknown) and avoid treating the first-listed member as a default winner; the set is an unordered field, and preference is expressed separately and contextually."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the roster as exhaustive (an alternative with no gmeow:hasCandidate edge is unlisted, not asserted absent) and avoid treating the first-listed member as a default winner; the set is an unordered field, and preference is expressed separately and contextually."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
-    gmeow:howToUse "Type the field of alternatives gmeow:CandidateSet, enumerate its members with gmeow:hasCandidate (⊑ gmeow:hasPart), and record how the candidates were produced with gmeow:candidateGeneratedBy; membership is closed, so the roster is the complete field every derived ranking must account for."@x-gmeow-english ;
-    gmeow:useWhen "Use for the complete, closed-world field of alternatives a contextual comparison ranges over — the roster every gmeow:PreferenceObservation and gmeow:ProjectionReceipt is relative to."@x-gmeow-english .
+    gmeow:howToUse "Type the field of alternatives gmeow:CandidateSet, enumerate its members with gmeow:hasCandidate (⊑ gmeow:hasPart), and record how the candidates were produced with gmeow:candidateGeneratedBy. Name at least one candidate, and list every alternative the comparison considers, because each derived ranking is relative to this field."@x-gmeow-english ;
+    gmeow:useWhen "Use for the field of alternatives a contextual comparison ranges over — the roster every gmeow:PreferenceObservation and gmeow:ProjectionReceipt is relative to."@x-gmeow-english .
 
 gmeow:hasCandidate
     a logic:ObjectProperty ;
@@ -55,7 +55,7 @@ gmeow:hasCandidate
     rdfs:label "has candidate"@x-gmeow-english ;
     rdfs:range gmeow:InformationObject ;
     logic:subPropertyOf gmeow:hasPart ;
-    skos:definition "Relates a gmeow:CandidateSet to an alternative that is a member of its roster — a subproperty of the EXISTING gmeow:hasPart (it REUSES the mereological spine rather than minting a parallel membership relation), so candidate membership participates in ordinary part queries. Non-functional: a set has many candidates. Its closure (logic:ClosureEntry) makes the roster complete: absence of a gmeow:hasCandidate edge means the object is NOT a candidate here, not merely unlisted."@x-gmeow-english ;
+    skos:definition "Relates a gmeow:CandidateSet to an alternative that is a member of its roster — a subproperty of the EXISTING gmeow:hasPart (it REUSES the mereological spine rather than minting a parallel membership relation), so candidate membership participates in ordinary part queries. Non-functional: a set has many candidates. A class-scoped closed-world logic:ClosureEntry on this property requires each set to have at least one candidate. An object with no gmeow:hasCandidate edge is unlisted, not asserted to be outside the set."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 gmeow:candidateGeneratedBy
@@ -74,11 +74,11 @@ gmeow:ComparisonContext
     rdfs:label "Comparison Context"@x-gmeow-english ;
     logic:subClassOf gmeow:InformationObject ,
         [ a logic:Restriction ; logic:onProperty gmeow:contentDigest ; logic:allValuesFrom [ a rdfs:Datatype ; logic:unionOf ( gmeow:blake3_256Digest gmeow:sha256Digest gmeow:md5Digest ) ] ] ;
-    skos:definition "The content-addressed frame a contextual comparison is made under: its task (gmeow:contextTask), possible world (gmeow:contextWorld), standpoint (gmeow:contextStandpoint), time (gmeow:contextTime), governing policy (gmeow:contextPolicy), and generation context (gmeow:contextGeneration). It is what makes a preference CONTEXTUAL rather than universal: the same candidates compared under two contexts are two comparisons, neither privileged (Principle 9). Its identity is the REUSED gmeow:contentDigest over the whole frame, so 'which exact context?' is answerable, and it registers the observations made under it (gmeow:registersObservation) as a closed vantage base a consensus section must reconcile in full (F2). It is NOT a gmeow:PreferenceObservation (a single vantage's judgment WITHIN the context) nor a bare timestamp: it is the whole task/world/standpoint/time/policy/generation frame."@x-gmeow-english ;
+    skos:definition "The content-addressed frame a contextual comparison is made under: its task (gmeow:contextTask), possible world (gmeow:contextWorld), standpoint (gmeow:contextStandpoint), time (gmeow:contextTime), governing policy (gmeow:contextPolicy), and generation context (gmeow:contextGeneration). It is what makes a preference CONTEXTUAL rather than universal: the same candidates compared under two contexts are two comparisons, neither privileged (Principle 9). Its identity is the REUSED gmeow:contentDigest over the whole frame, so 'which exact context?' is answerable, and it registers the observations made under it (gmeow:registersObservation), against which gmeow:NoGlobalWinnerWithoutConsensusConstraint checks a consensus section (F2). It is NOT a gmeow:PreferenceObservation (a single vantage's judgment WITHIN the context) nor a bare timestamp: it is the whole task/world/standpoint/time/policy/generation frame."@x-gmeow-english ;
     skos:example "ex:ctx1 a gmeow:ComparisonContext ; gmeow:contextTask ex:goalSummarize ; gmeow:contextStandpoint ex:editorStandpoint ; gmeow:contextPolicy ex:housePolicy ; gmeow:contentDigest \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"^^gmeow:blake3_256Digest ; gmeow:registersObservation ex:obs1 , ex:obs2 ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid folding a single evaluator's judgment into the context (that is a gmeow:PreferenceObservation with a gmeow:vantage) and avoid reusing one context object across genuinely different tasks/worlds — a distinct frame is a distinct content-addressed context."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
-    gmeow:howToUse "Type the comparison frame gmeow:ComparisonContext, bind its task/world/standpoint/time/policy/generation legs, content-address the whole with the existing gmeow:contentDigest, and register the observations made under it with gmeow:registersObservation so the vantage base a consensus section must reconcile is closed and complete."@x-gmeow-english ;
+    gmeow:howToUse "Type the comparison frame gmeow:ComparisonContext, bind its task/world/standpoint/time/policy/generation legs, content-address the whole with the existing gmeow:contentDigest, and register the observations made under it with gmeow:registersObservation. gmeow:NoGlobalWinnerWithoutConsensusConstraint checks a consensus section against every registered observation."@x-gmeow-english ;
     gmeow:useWhen "Use to name the content-addressed task/world/standpoint/time/policy/generation frame a contextual comparison is made under — the thing that makes a preference contextual, not universal."@x-gmeow-english .
 
 gmeow:contextTask
@@ -141,7 +141,7 @@ gmeow:registersObservation
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/preference> ;
     rdfs:label "registers observation"@x-gmeow-english ;
     rdfs:range gmeow:PreferenceObservation ;
-    skos:definition "Relates a gmeow:ComparisonContext to a gmeow:PreferenceObservation made under it — the closed-world roster of vantages the context gathers. Its closure (a logic:ClosureEntry) is what makes 'reconcile the WHOLE vantage base' checkable (F2): a consensus section that omits a registered dissenting observation does not cover the whole base and cannot license a global winner. Non-functional: a context gathers many co-equal vantages (Principle 9)."@x-gmeow-english ;
+    skos:definition "Relates a gmeow:ComparisonContext to a gmeow:PreferenceObservation made under it — the vantages the context gathers. gmeow:NoGlobalWinnerWithoutConsensusConstraint checks a consensus section against EVERY registered observation (F2): a section that omits a registered dissenting observation does not cover the whole base and cannot license a global winner. A context may register no observation. Non-functional: a context gathers many co-equal vantages (Principle 9)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 gmeow:PreferenceObservation
@@ -605,7 +605,7 @@ gmeow:sectionContext
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/preference> ;
     rdfs:label "section context"@x-gmeow-english ;
     rdfs:range gmeow:ComparisonContext ;
-    skos:definition "Relates a gmeow:ConsensusSection to the gmeow:ComparisonContext whose registered observations it must reconcile in full (F2). It is the edge the governing gate follows from a section to the closed vantage base it must cover."@x-gmeow-english ;
+    skos:definition "Relates a gmeow:ConsensusSection to the gmeow:ComparisonContext whose registered observations it must reconcile in full (F2). It is the edge gmeow:NoGlobalWinnerWithoutConsensusConstraint follows from a section to the registered observations it checks the section against."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 gmeow:reconcilesObservation
@@ -703,7 +703,7 @@ gmeow:ProjectionObjectConflation
 # =========================================================================== #
 # The GOVERNING gate: no global winner without a whole-base discharged         #
 # consensus (retargeted AssertedTopologyResultConstraint + F2 whole-base       #
-# vantage closure). A gmeow:PreferenceClaim with gmeow:assertsGlobalWinner true #
+# check). A gmeow:PreferenceClaim with gmeow:assertsGlobalWinner true          #
 # is well-formed ONLY when it extends to a TYPED gmeow:ConsensusSection whose   #
 # gmeow:sectionContext registers no observation the section fails to reconcile, #
 # AND discharges a TYPED gmeow:DisagreementObstruction.                         #
@@ -713,7 +713,7 @@ gmeow:NoGlobalWinnerWithoutConsensusConstraint
     rdfs:label "No global winner without a whole-base discharged consensus"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/preference> ;
     gmeow:graphBoxRole gmeow:boxTBox ;
-    skos:definition "The GOVERNING closed-world integrity constraint: a preference is never automatically a global winner. A gmeow:PreferenceClaim asserting one (gmeow:assertsGlobalWinner true) is well-formed ONLY when it extends its per-vantage orders to a resource TYPED gmeow:ConsensusSection (never a resource that merely carries the edges) which extends to a math:GlobalSection over the whole base, is bound to a gmeow:ComparisonContext, and reconciles EVERY gmeow:PreferenceObservation that context registers (the F2 whole-base vantage closure — a lone or cherry-picked section that omits a registered dissenter fails), AND discharges a resource TYPED gmeow:DisagreementObstruction (the H1 gluing obstruction). A winner asserted without a typed whole-base consensus and a discharged obstruction is the forbidden pattern. A cross-node ∀→∃(∧…∧¬∃) formula, projected to a sh:SPARQLConstraint."@x-gmeow-english ;
+    skos:definition "The GOVERNING closed-world integrity constraint: a preference is never automatically a global winner. A gmeow:PreferenceClaim asserting one (gmeow:assertsGlobalWinner true) is well-formed ONLY when it extends its per-vantage orders to a resource TYPED gmeow:ConsensusSection (never a resource that merely carries the edges) which extends to a math:GlobalSection over the whole base, is bound to a gmeow:ComparisonContext, and reconciles EVERY gmeow:PreferenceObservation that context registers (the F2 whole-base check — a lone or cherry-picked section that omits a registered dissenter fails), AND discharges a resource TYPED gmeow:DisagreementObstruction (the H1 gluing obstruction). A winner asserted without a typed whole-base consensus and a discharged obstruction is the forbidden pattern. A cross-node ∀→∃(∧…∧¬∃) formula, projected to a sh:SPARQLConstraint."@x-gmeow-english ;
     logic:formalizes gmeow:PreferenceClaim ;
     gmeow:enforcesFailureClass gmeow:GlobalWinnerWithoutConsensus ;
     logic:severity "Violation" ;
@@ -2281,7 +2281,7 @@ gmeow:ModelConfigDeltaCompletenessConstraint
     rdfs:label "Model-config delta completeness constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/preference> ;
     gmeow:graphBoxRole gmeow:boxTBox ;
-    skos:definition "A closed-world integrity constraint (AC5): a gmeow:ModelConfigDelta MUST bind ALL eleven identity legs — base artifact, tokenizer, codebook, dataset projection, selection query, prompt, rubric, engine, optimizer, seed, and evaluation evidence — so its gmeow:contentDigest is over the whole tuple. A delta missing any leg is not a reproducible identity. A ∀→∃(∧×11) formula backed by a closed-world logic:ClosureEntry over the leg predicates, projected to a sh:SPARQLConstraint."@x-gmeow-english ;
+    skos:definition "A closed-world integrity constraint (AC5): a gmeow:ModelConfigDelta MUST bind ALL eleven identity legs — base artifact, tokenizer, codebook, dataset projection, selection query, prompt, rubric, engine, optimizer, seed, and evaluation evidence — so its gmeow:contentDigest is over the whole tuple. A delta missing any leg is not a reproducible identity. A ∀→∃(∧×11) formula, projected to a sh:SPARQLConstraint. A class-scoped closed-world logic:ClosureEntry on each leg requires that leg by itself, projected to sh:minCount 1."@x-gmeow-english ;
     logic:formalizes gmeow:ModelConfigDelta ;
     logic:severity "Violation" ;
     logic:message "A gmeow:ModelConfigDelta must bind all eleven identity legs (base artifact, tokenizer, codebook, dataset projection, selection query, prompt, rubric, engine, optimizer, seed, evaluation evidence); a partial delta is not a reproducible identity (AC5)." ;
@@ -2384,7 +2384,7 @@ gmeow:mcdEV a logic:Formula ;
     skos:definition "The gmeow:deltaEvaluationEvidence atom ('delta evaluation evidence') of gmeow:ModelConfigDeltaCompletenessConstraint (AC5, eleven-leg model-config-delta completeness): relates ?this, ?ev."@x-gmeow-english ; logic:relation gmeow:deltaEvaluationEvidence ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "ev" ] .
 
-# Closed-world roster of the delta's mandatory legs (F2-style closure).
+# Each leg of the delta is mandatory: a class-scoped closed-world entry requires it.
 [ a logic:ClosureEntry ; logic:onClass gmeow:ModelConfigDelta ; logic:closureKey "https://blackcatinformatics.ca/gmeow/deltaBaseArtifact" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass gmeow:ModelConfigDelta ; logic:closureKey "https://blackcatinformatics.ca/gmeow/deltaTokenizer" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass gmeow:ModelConfigDelta ; logic:closureKey "https://blackcatinformatics.ca/gmeow/deltaCodebook" ; logic:closureValue logic:ClosedWorldClosure ] .
@@ -2775,7 +2775,7 @@ gmeow:PreferenceContextRequiredConstraint
     rdfs:label "Preference context required constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/preference> ;
     gmeow:graphBoxRole gmeow:boxTBox ;
-    skos:definition "A closed-world integrity constraint (AC2): every gmeow:PreferenceObservation MUST carry a gmeow:comparisonContext — a context-free preference is exactly the forbidden universal winner (Principle 9). Expands to ∀this. gmeow:PreferenceObservation(this) → ∃ gmeow:comparisonContext, backed by a closed-world logic:ClosureEntry over gmeow:comparisonContext."@x-gmeow-english ;
+    skos:definition "A closed-world integrity constraint (AC2): every gmeow:PreferenceObservation MUST carry a gmeow:comparisonContext — a context-free preference is exactly the forbidden universal winner (Principle 9). Expands to ∀this. gmeow:PreferenceObservation(this) → ∃ gmeow:comparisonContext. A class-scoped closed-world logic:ClosureEntry on gmeow:comparisonContext states the same requirement, projected to sh:minCount 1."@x-gmeow-english ;
     logic:onClass gmeow:PreferenceObservation ;
     logic:anyOf gmeow:comparisonContext ;
     logic:formalizes gmeow:PreferenceObservation ;
@@ -2784,11 +2784,8 @@ gmeow:PreferenceContextRequiredConstraint
 
 [ a logic:ClosureEntry ; logic:onClass gmeow:PreferenceObservation ; logic:closureKey "https://blackcatinformatics.ca/gmeow/comparisonContext" ; logic:closureValue logic:ClosedWorldClosure ] .
 
-# The candidate-set roster is closed-world (membership is complete, not open).
+# A candidate set names at least one candidate.
 [ a logic:ClosureEntry ; logic:onClass gmeow:CandidateSet ; logic:closureKey "https://blackcatinformatics.ca/gmeow/hasCandidate" ; logic:closureValue logic:ClosedWorldClosure ] .
-
-# The consensus section's registered vantage base is closed-world (F2).
-[ a logic:ClosureEntry ; logic:onClass gmeow:ComparisonContext ; logic:closureKey "https://blackcatinformatics.ca/gmeow/registersObservation" ; logic:closureValue logic:ClosedWorldClosure ] .
 
 # A lossy projection preservation record names its expressiveness boundary.
 gmeow:PreservationBoundaryConstraint
@@ -2887,7 +2884,7 @@ gmeow:ForbidContextFreeWinnerConstraint
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/preference> ;
     rdfs:label "GMEOW Preference Module"@x-gmeow-english ;
     rdfs:comment "The slice mints ONLY bridge terms (Principle 19): it COMPOSES the shipped math: sheaf/Clifford/E8/connection objects (math:CellComplex, math:CellularSheaf, math:SheafStalk, math:LocalSection, math:GlobalSection/H0, math:GluingObstruction/H1, math:connectionOfSheaf/math:Holonomy, math:Relation, math:Multivector/math:CliffordAlgebra/math:MetricSignature, math:RootSystem/math:Lattice/math:WeylGroup), the logic: loss ledger and property-characteristic carrier (logic:preservationKind, logic:expressivenessBoundary, logic:PropertyCharacteristicAssertion, the strict-order/symmetry markers), and the core candidate/observation/standpoint/evidence/provenance spine — grounding NOTHING itself and hand-authoring no shapes (the pipeline derives them). Compiled RDF 1.2 preference INSTANCE data lives in the consumer lillith_decodes; this slice is the vocabulary."@x-gmeow-english ;
-    skos:definition "The preference consumer slice: it records a CONTEXTUAL comparison over a complete candidate set as a gmeow:vantage-indexed, defeasible, proof-carrying gmeow:PreferenceObservation; compiles the vantage-indexed orders into a math:CellComplex carried by a math:CellularSheaf; certifies a global winner IFF the per-vantage orders glue into a math:GlobalSection (H0) over the whole base AND discharge the math:GluingObstruction (H1); wraps every derived ranking as a lossy, disclosed, content-addressed gmeow:ProjectionReceipt; binds content-addressed model/config deltas over the full identity tuple; seams candidates by reference to the Cl(12)/E8/4096-d substrate; and keeps promotion strictly separate from activation authority. Its governing rule: a preference is NEVER automatically a global winner."@x-gmeow-english ;
+    skos:definition "The preference consumer slice: it records a CONTEXTUAL comparison over a candidate set as a gmeow:vantage-indexed, defeasible, proof-carrying gmeow:PreferenceObservation; compiles the vantage-indexed orders into a math:CellComplex carried by a math:CellularSheaf; certifies a global winner IFF the per-vantage orders glue into a math:GlobalSection (H0) over the whole base AND discharge the math:GluingObstruction (H1); wraps every derived ranking as a lossy, disclosed, content-addressed gmeow:ProjectionReceipt; binds content-addressed model/config deltas over the full identity tuple; seams candidates by reference to the Cl(12)/E8/4096-d substrate; and keeps promotion strictly separate from activation authority. Its governing rule: a preference is NEVER automatically a global winner."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxConfigBox ,
         gmeow:boxTBox .
 

@@ -174,9 +174,10 @@ describe rebuilds whose differing bytes mint a fresh, superseding identity.
 A conforming `gmeow:EmbeddingProjection` carries, as **required** content:
 
 - `gmeow:hasVectorSpaceContract` — exactly one committed effective space
-  (functional; requiredness is carried by an `owl:allValuesFrom` restriction plus
-  a `logic:ClosureEntry` closing the world (`logic:ClosedWorldClosure`), which the
-  pipeline lowers to `sh:minCount 1` — never an `owl:someValuesFrom` restriction).
+  (functional; a class-scoped `logic:ClosureEntry` closing the world
+  (`logic:ClosedWorldClosure`) carries the requiredness by itself, which the
+  pipeline lowers to `sh:minCount 1`; a `logic:allValuesFrom` restriction types
+  the value; an `owl:someValuesFrom` restriction is never used).
 - `gmeow:projectionSource` — exactly one content-addressed source information
   object (functional).
 - `gmeow:hasSensitivity` — exactly one `gmeow:SensitivityLevel` (reused kernel).
@@ -213,8 +214,8 @@ that differ in any component — including the execution, subject-projection, an
 generation-time-normalization components — are materially different generation
 contracts and MUST carry different `gmeow:contentDigest` identities (competency
 test 2, enforced by `distinct-family-id.rq`). Of the components themselves, the
-mandatory core is **individually required** (`owl:someValuesFrom` requiredness via a
-`logic:allValuesFrom` carrier + `logic:ClosedWorldClosure`): `gmeow:contentDigest`
+mandatory core is **individually required** (a class-scoped `logic:ClosureEntry` with
+`logic:ClosedWorldClosure` on each property): `gmeow:versionFingerprint`
 and the irreducible model artifact `gmeow:embeddingModel` — a family with no model
 names no vector-producing recipe. The remaining generation-contract components
 (inference engine, execution, tokenizer, subject-projection, preprocessing,
@@ -226,7 +227,7 @@ family that omits its model).
 Each `gmeow:VectorSpaceContract` **represents** `gmeow:effectiveOfFamily`,
 `gmeow:embeddingDimensions` (reused), `gmeow:distanceMetric` (reused),
 `gmeow:normalizationKind`, `gmeow:matryoshkaPolicy`, and `gmeow:contentDigest`. Its
-**enforced comparability core is individually required**: `gmeow:contentDigest`,
+**enforced comparability core is individually required**: `gmeow:versionFingerprint`,
 the family anchor `gmeow:effectiveOfFamily`, and the three space-level comparability
 axes `gmeow:embeddingDimensions`, `gmeow:distanceMetric`, and `gmeow:normalizationKind`
 (two vectors are comparable only when these agree). The prefix policy

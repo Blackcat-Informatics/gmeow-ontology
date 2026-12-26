@@ -26,8 +26,8 @@ ShEx remain generated projections; this slice authors none of those surfaces.
 | Concept interpretation | Nonfunctional relation to existing `Concept`; no preferred interpretation. |
 | Context identity | Realized guarded-existence formula requiring `contentDigest` on every referenced context artifact. |
 
-The required label uses a universal restriction plus explicit closure rather
-than an existential that could create a witness. Its functionality record sets
+An explicit closure entry requires the label and a universal restriction types
+it, without an existential that could create a witness. Its functionality record sets
 at most one label. The original payload exclusion formula applies to subjects of `facetText`; the
 structured-channel integrity formula excludes both literal channels and bounds
 its own payload by RDF identity. A label-only facet remains permitted. Together

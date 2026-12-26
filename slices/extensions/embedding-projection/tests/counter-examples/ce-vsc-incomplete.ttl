@@ -7,8 +7,8 @@
 # (gmeow:distanceMetric). Without the metric, two vectors of this space cannot be said
 # to be near or far: the metric is one of the three space-level comparability axes the
 # .purremb v1 profile requires INDIVIDUALLY, not merely folded into the digest. It
-# violates the sh:minCount 1 derived from the gmeow:distanceMetric allValuesFrom carrier
-# + its class-scoped ClosureEntry (→ shacl.MinCountConstraintComponent), and triggers
+# violates the sh:minCount 1 derived from the class-scoped ClosureEntry on
+# gmeow:distanceMetric (→ shacl.MinCountConstraintComponent), and triggers
 # vsc-incomplete.rq (→ ce:incompleteVsc). The contract deliberately carries only the
 # metric deficiency: its family is complete (typed model + digest) and every other
 # required core axis is present, so no other requiredness fires.

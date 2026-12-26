@@ -19,7 +19,7 @@
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 
-# --- The closed candidate field ----------------------------------------------- #
+# --- The candidate field ------------------------------------------------------ #
 ex:candA a gmeow:InformationObject ; rdfs:label "candidate A — the agreed-best draft"@en .
 ex:candB a gmeow:InformationObject ; rdfs:label "candidate B — the runner-up draft"@en .
 

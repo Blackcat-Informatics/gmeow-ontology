@@ -20677,15 +20677,15 @@ logic:candidateNoOverTyping
 # =========================================================================== #
 # Declarative constraint axioms — canonical OWL 2 DL antecedents for the logic
 # slice's closed-world validation projection (Principles 4 and 17). Required
-# paths use class-scoped closure entries paired with OWL allValuesFrom, and
+# paths use class-scoped closure entries, OWL allValuesFrom types the values, and
 # at-most-one uses OWL FunctionalProperty. No OWL existential or raw cardinality
 # restriction is needed or permitted here.
 # =========================================================================== #
 
-# These properties are intentionally closed on the validation surface. Their
-# OWL allValuesFrom restrictions therefore gain sh:minCount 1 for the named
-# class/property pair; properties without this explicit closure entry keep the
-# conservative open-world universal reading.
+# These properties are intentionally closed on the validation surface. Each entry
+# derives sh:minCount 1 for its named class/property pair by itself; the OWL
+# allValuesFrom restrictions type the values, and a property without an entry
+# keeps the conservative open-world universal reading.
 [ a logic:ClosureEntry ; logic:onClass logic:FormalizationCandidate ; logic:closureKey "https://blackcatinformatics.ca/logic/candidateSourceHash" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass logic:FormalizationCandidate ; logic:closureKey "https://blackcatinformatics.ca/logic/candidateExtractionProvenance" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass logic:FormalizationCandidate ; logic:closureKey "https://blackcatinformatics.ca/logic/candidateScope" ; logic:closureValue logic:ClosedWorldClosure ] .
