@@ -12115,3 +12115,11 @@ msgstr "À éviter de normaliser « colonne imbriquée » au point de la perdre 
 msgctxt "https://blackcatinformatics.ca/lang/childColumn|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Assert lang:childColumn once per occurrence or declaration."
 msgstr "Affirmez lang:childColumn une fois par occurrence ou déclaration."
+
+msgctxt "https://blackcatinformatics.ca/lang/gmnImportedPlaneVersionClosure|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "gmn imported plane version closure"
+msgstr "clôture de la version du plan importé gmn"
+
+msgctxt "https://blackcatinformatics.ca/lang/gmnImportedPlaneVersionClosure|http://www.w3.org/2004/02/skos/core#definition"
+msgid "The class-scoped closed-world authority requiring every lang:GmnImportedPlane to carry dcterms:hasVersion; its paired universal restriction makes the version a literal without creating an existential witness."
+msgstr "L’autorité en monde clos, portée par la classe, qui exige que chaque lang:GmnImportedPlane porte dcterms:hasVersion ; la restriction universelle qui lui est appariée fait de la version un littéral sans créer de témoin existentiel."

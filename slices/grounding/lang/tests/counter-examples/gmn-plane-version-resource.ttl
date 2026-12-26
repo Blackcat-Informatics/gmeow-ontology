@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+# Counter-example: a lang:GmnImportedPlane whose dcterms:hasVersion names a resource. The edition
+# pin is a literal, so the derived sh:nodeKind sh:Literal is the only constraint it breaks
+# (lang:GmnUnattributedPlane).
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix lang:  <https://blackcatinformatics.ca/lang/> .
+@prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+@prefix ex:    <http://example.org/lang/> .
+
+ex:planeResourceVersion a lang:SignSystem , lang:GmnImportedPlane ;
+    gmeow:cites ex:someImportedWork ;
+    dcterms:hasVersion ex:someEdition .
+
+ex:someImportedWork a gmeow:CreativeWork .

@@ -713,6 +713,14 @@ ex:ecGmnPlaneMissingVersion a gmeow:ExampleConformance ;
     gmeow:expectedSoleFinding true ;
     gmeow:conformanceRationale "The counter-example gives a lang:GmnImportedPlane a gmeow:cites edge but omits dcterms:hasVersion (sh:minCount 1 on lang:GmnImportedPlaneAttributionShape), so validation MUST emit shacl.MinCountConstraintComponent and NO other finding (lang:GmnUnattributedPlane); the citation is present, so the cites minCount stays quiet." .
 
+ex:ecGmnPlaneVersionResource a gmeow:ExampleConformance ;
+    gmeow:exampleFile "tests/counter-examples/gmn-plane-version-resource.ttl" ;
+    gmeow:expectedOutcome gmeow:violates ;
+    gmeow:expectedViolationCode "shacl.NodeKindConstraintComponent" ;
+    gmeow:expectedSourceShape lang:GmnImportedPlane-shape ;
+    gmeow:expectedSoleFinding true ;
+    gmeow:conformanceRationale "The counter-example gives a lang:GmnImportedPlane a resource as its dcterms:hasVersion value. The version is a literal, so the sh:nodeKind sh:Literal derived from the universal restriction is the only constraint it breaks (lang:GmnUnattributedPlane)." .
+
 # === Rule: every GMN-script glyph carries its measured token-cost feed ======== #
 
 ex:ecGmnCostedScriptGlyph a gmeow:ExampleConformance ;
