@@ -12,8 +12,8 @@
 ex:repository a gmeow:Repository ;
     gmeow:repositoryType gmeow:repoTypeGit ;
     gmeow:objectFormat gmeow:gitObjectFormatSha1 ;
-    gmeow:holdsObject ex:root , ex:subtree , ex:blob , ex:left , ex:right ,
-        ex:merge , ex:innerTag , ex:outerTag .
+    gmeow:holdsObject ex:root , ex:subtree , ex:blob , ex:readmeBlob , ex:left ,
+        ex:right , ex:merge , ex:innerTag , ex:outerTag .
 ex:mirror a gmeow:Repository ;
     gmeow:repositoryType gmeow:repoTypeGit ;
     gmeow:objectFormat gmeow:gitObjectFormatSha1 ;
@@ -47,10 +47,28 @@ ex:f a gmeow:TreeEntry ;
     gmeow:treeEntryObject ex:blob .
 ex:pathA a gmeow:TreePathOccurrence ;
     gmeow:rootTree ex:root ; gmeow:repositoryPath "a/f" ;
-    gmeow:pathEntry ex:f .
+    gmeow:pathEntry ex:f ;
+    gmeow:pathBlob ex:blob ; gmeow:pathMode "100644" .
 ex:pathB a gmeow:TreePathOccurrence ;
     gmeow:rootTree ex:root ; gmeow:repositoryPath "b/f" ;
-    gmeow:pathEntry ex:f .
+    gmeow:pathEntry ex:f ;
+    gmeow:pathBlob ex:blob ; gmeow:pathMode "100644" .
+
+# The files of the view: each path names the blob standing there and its mode,
+# which agree with the terminal entry's treeEntryObject and treeEntryMode. The
+# README blob is UTF-8 text and carries it once, however many paths it stands
+# at. No text is asserted for ex:blob, and the absence says nothing about it.
+ex:readmeBlob a gmeow:Blob ;
+    gmeow:versionFingerprint "git:8888888888888888888888888888888888888888" ;
+    gmeow:blobText "Archive notes for the read-in-place scene." .
+ex:readme a gmeow:TreeEntry ;
+    gmeow:entryInTree ex:root ;
+    gmeow:treeEntryName "README" ; gmeow:treeEntryMode "100644" ;
+    gmeow:treeEntryObject ex:readmeBlob .
+ex:pathReadme a gmeow:TreePathOccurrence ;
+    gmeow:rootTree ex:root ; gmeow:repositoryPath "README" ;
+    gmeow:pathEntry ex:readme ;
+    gmeow:pathBlob ex:readmeBlob ; gmeow:pathMode "100644" .
 
 ex:left a gmeow:Commit ;
     gmeow:versionFingerprint "git:3333333333333333333333333333333333333333" ;
@@ -102,6 +120,12 @@ ex:rawName a gmeow:WorkingTreeEntry ;
     gmeow:inCheckout ex:checkout ;
     gmeow:repositoryPath "FF2E747874"^^xsd:hexBinary ;
     gmeow:untracked true .
+# A clean tracked file in the checkout names the blob and mode it holds, with no
+# committed TreeEntry type on the working entry.
+ex:workingReadme a gmeow:WorkingTreeEntry ;
+    gmeow:inCheckout ex:checkout ;
+    gmeow:repositoryPath "README" ; gmeow:untracked false ;
+    gmeow:pathBlob ex:readmeBlob ; gmeow:pathMode "100644" .
 
 # No recorded commit is invented for a second checkout. This permits an unborn
 # view but does not infer that state merely from the absent link.

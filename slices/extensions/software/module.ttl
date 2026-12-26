@@ -1526,6 +1526,45 @@ gmeow:repositoryPath
     gmeow:howToUse "Retain the explicit repositoryPath value with its source and observation scope."@x-gmeow-english ;
     skos:example "The source record names gmeow:repositoryPath explicitly."@x-gmeow-english .
 
+gmeow:pathBlob
+    a logic:ObjectProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain [ a logic:Class ; logic:unionOf ( gmeow:TreePathOccurrence gmeow:WorkingTreeEntry ) ] ;
+    logic:range gmeow:Blob ;
+    rdfs:label "blob at path"@x-gmeow-english ;
+    skos:definition "The Blob whose bytes are the content standing at this exact path in a Git view: a committed TreePathOccurrence, including one read from a bare repository, or an observed WorkingTreeEntry. At most one blob per path occurrence or working entry. On a committed path it is the Blob that the terminal TreeEntry names through treeEntryObject, and one Blob may stand at many paths."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the blob standing at a path when projecting the files of a committed view or a checkout, so that a full-text hit on a blob leads back to every path it stands at."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for a directory or gitlink path, which has no blob, for a dirty or untracked working entry whose bytes were not recorded as a blob, and for a committed TreeEntry, which names its target with gmeow:treeEntryObject."@x-gmeow-english ;
+    gmeow:howToUse "Assert one gmeow:pathBlob from the TreePathOccurrence or WorkingTreeEntry to its gmeow:Blob; on a committed path it names the same Blob as the gmeow:treeEntryObject of its gmeow:pathEntry."@x-gmeow-english ;
+    skos:example "ex:pathReadme gmeow:pathBlob ex:readmeBlob ."@x-gmeow-english .
+
+gmeow:pathMode
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain [ a logic:Class ; logic:unionOf ( gmeow:TreePathOccurrence gmeow:WorkingTreeEntry ) ] ;
+    logic:range xsd:string ;
+    rdfs:label "Git mode at path"@x-gmeow-english ;
+    skos:definition "Git's recorded octal mode string of the entry standing at this exact path in a Git view, preserving its spelling and leading zeroes. At most one mode per path occurrence or working entry. On a committed path it carries the same octal spelling as the treeEntryMode of the terminal TreeEntry."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep the regular-file, executable or symbolic-link mode with a path when projecting the files of a committed view or a checkout."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for a committed TreeEntry, which carries gmeow:treeEntryMode, and avoid inferring host file permissions from the mode string."@x-gmeow-english ;
+    gmeow:howToUse "Assert one gmeow:pathMode literal on the TreePathOccurrence or WorkingTreeEntry, copied from Git without parsing or normalizing it."@x-gmeow-english ;
+    skos:example "The README path occurrence records mode 100644 with gmeow:pathMode."@x-gmeow-english .
+
+gmeow:blobText
+    a logic:DatatypeProperty ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
+    gmeow:graphBoxRole gmeow:boxRBox ;
+    logic:domain gmeow:Blob ;
+    logic:range xsd:string ;
+    rdfs:label "blob text"@x-gmeow-english ;
+    skos:definition "The exact characters of a Blob whose whole content is valid UTF-8 text, with no normalization of line endings, Unicode form or whitespace. At most one text per blob. A Blob whose bytes are not valid UTF-8 has no value, and the absence asserts nothing about the blob."@x-gmeow-english ;
+    gmeow:useWhen "Use to carry the text of a source or document blob for reading and full-text search, keyed by the blob so the text is held once however many paths it stands at."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid for a blob that is not valid UTF-8, which is left without a value rather than given a lossy decoding, and for a path, an entry or a commit message."@x-gmeow-english ;
+    gmeow:howToUse "Assert gmeow:blobText on the gmeow:Blob with its decoded characters, and reach the paths at which it stands through gmeow:pathBlob."@x-gmeow-english ;
+    skos:example "The README blob of the read-in-place scene carries its text with gmeow:blobText."@x-gmeow-english .
+
 gmeow:Checkout
     a logic:Kind , logic:Class ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/software> ;
@@ -1753,6 +1792,16 @@ gmeow:WorkingTreeEntry logic:subClassOf [ a logic:Restriction ; logic:onProperty
 gmeow:WorkingTreeEntry logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:repositoryPath ; logic:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; logic:onDataRange [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:hexBinary ) ] ] .
 gmeow:WorkingTreeEntry logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:untracked ; logic:allValuesFrom xsd:boolean ] .
 gmeow:WorkingTreeEntry logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:untracked ; logic:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; logic:onDataRange xsd:boolean ] .
+gmeow:TreePathOccurrence logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:pathBlob ; logic:allValuesFrom gmeow:Blob ] .
+gmeow:TreePathOccurrence logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:pathBlob ; logic:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; logic:onClass gmeow:Blob ] .
+gmeow:TreePathOccurrence logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:pathMode ; logic:allValuesFrom xsd:string ] .
+gmeow:TreePathOccurrence logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:pathMode ; logic:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; logic:onDataRange xsd:string ] .
+gmeow:WorkingTreeEntry logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:pathBlob ; logic:allValuesFrom gmeow:Blob ] .
+gmeow:WorkingTreeEntry logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:pathBlob ; logic:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; logic:onClass gmeow:Blob ] .
+gmeow:WorkingTreeEntry logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:pathMode ; logic:allValuesFrom xsd:string ] .
+gmeow:WorkingTreeEntry logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:pathMode ; logic:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; logic:onDataRange xsd:string ] .
+gmeow:Blob logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:blobText ; logic:allValuesFrom xsd:string ] .
+gmeow:Blob logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:blobText ; logic:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; logic:onDataRange xsd:string ] .
 gmeow:AnnotatedTag logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:contentDigest ; logic:allValuesFrom [ a rdfs:Datatype ; logic:unionOf ( gmeow:blake3_256Digest gmeow:sha256Digest gmeow:md5Digest ) ] ] .
 gmeow:AnnotatedTag logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:tagTarget ; logic:allValuesFrom [ a logic:Class ; logic:unionOf ( gmeow:Blob gmeow:SourceTree gmeow:Commit gmeow:AnnotatedTag ) ] ] .
 [ a logic:ClosureEntry ; logic:onClass gmeow:AnnotatedTag ; logic:closureKey "https://blackcatinformatics.ca/gmeow/tagTarget" ; logic:closureValue logic:ClosedWorldClosure ] .

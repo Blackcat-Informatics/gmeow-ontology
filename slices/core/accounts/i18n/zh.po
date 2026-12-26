@@ -486,7 +486,7 @@ msgid "Avoid for cryptographic or protocol identifiers (use gmeow:nostrPubkey, g
 msgstr "避免用于密码学或协议标识符（使用 gmeow:nostrPubkey、gmeow:nip05 或 gmeow:activityPubActor），也避免用于持有者的个人姓名（使用 gmeow:Agent 上的姓名层）。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountService|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid for the holder of the account (use gmeow:holdsAccount) and for the service's homepage IRI (use gmeow:accountServiceHomepage); since it is functional, never assert two services for one account ; a host change that keeps the account's identifier keeps the account and is recorded as a time-scoped gmeow:accountServiceEndpoint statement."
+msgid "Avoid for the holder of the account (use gmeow:holdsAccount) and for the service's homepage IRI (use gmeow:accountServiceHomepage); since it is functional, never assert two services for one account; a host change that keeps the account's identifier keeps the account and is recorded as a time-scoped gmeow:accountServiceEndpoint statement."
 msgstr "避免用于账户的持有者（使用 gmeow:holdsAccount），也避免用于服务主页 IRI（使用 gmeow:accountServiceHomepage）；由于它是函数式的，切勿为同一账户断言两个服务；保留账户标识符的主机变更保留同一账户，并记录为有时间范围的 gmeow:accountServiceEndpoint 声明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceHomepage|https://blackcatinformatics.ca/gmeow/avoidWhen"
@@ -760,3 +760,139 @@ msgstr "带 CID 的标签适用于帖子的该版本，不带 CID 且以记录 U
 msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAtLabelFieldsLandOnClaim|https://blackcatinformatics.ca/gmeow/cqRationale"
 msgid "Every projected label field lands on the claim token, its expressed proposition, its validity or its signature, and none on a statement about the labelled subject, so a signed label never entails what it asserts. The schema version has no projection."
 msgstr "每个被投射的标签字段都落在断言记号、其表达的命题、其有效期或其签名上，没有一个落在关于被标注主体的陈述上，因此已签名的标签从不蕴涵它所断言的内容。模式版本没有投射。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/accounts|https://blackcatinformatics.ca/gmeow/sliceConsumer"
+msgid "Online accounts for the mail corpus, email delivery, and finance; the PaymentMethod value vocabulary for finance and organization."
+msgstr "供邮件语料库、电子邮件投递和财务使用的在线账户；供财务和组织使用的 PaymentMethod 值词表。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqHandleHolderBeforeTransfer|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Before the transfer the handle belongs to the original account."
+msgstr "在转移之前，该句柄属于原账户。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqHandleHolderAfterTransfer|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "After the transfer the same handle belongs to the other account, and the original account is not returned."
+msgstr "转移之后，同一句柄属于另一个账户，原账户不会出现在答案中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqEndpointBeforeMigration|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Before the migration the account is hosted at the first endpoint."
+msgstr "迁移之前，该账户托管在第一个端点。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqEndpointAfterMigration|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "After a DID-preserving migration the same account is hosted at the second endpoint; no second account appears."
+msgstr "保留 DID 的迁移之后，同一账户托管在第二个端点；不会出现第二个账户。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqSameAccountAcrossMigration|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Every account that carries the migrated DID or either hosting endpoint is the one original account, so the hosting change adds an endpoint statement and never a second account."
+msgstr "凡是带有迁移后 DID 或任一托管端点的账户，都是那唯一的原账户，因此托管变更只增加一条端点陈述，绝不产生第二个账户。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqSignerAtSigningTime|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Each signed record is explained by the key binding that applied when it was made. The record signed after the rotation with the retired key has no row, and records made before and after the handle transfer keep their own accounts."
+msgstr "每条已签名记录都由其创建时适用的密钥绑定来解释。轮换之后用已停用密钥签名的记录没有对应行，而句柄转移前后创建的记录各自保留其账户。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqStaleKeySignature|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A record signed with a key after that key's binding ended is stale: the question returns it with the key and the account whose binding had ended, and no binding of that key applied when the record was made."
+msgstr "在某密钥的绑定结束之后用该密钥签名的记录是过时的：该问题返回这条记录、该密钥以及绑定已结束的账户，并且在记录创建时该密钥没有任何适用的绑定。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqCurrentSigningKey|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "After the rotation only the new key is currently bound; the retired key stays on record without being current."
+msgstr "轮换之后，只有新密钥是当前绑定的；已停用的密钥仍保留在记录中，但不是当前密钥。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqHandleCheckOutcomes|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Every check keeps its own explicit outcome: reciprocal, one-sided in either direction, and an unreachable resolver, none collapsed into a pass or fail flag."
+msgstr "每次检查都保留其明确的结果：双向一致、任一方向的单向结果，以及解析器无法访问，没有一个被归并为通过或失败的标志。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqResolutionEvidence|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A check retains its resolver, the revision of the document it read and its observation time."
+msgstr "一次检查保留其解析器、所读取文档的修订版本及其观察时间。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqUnreachableResolverHasNoDocument|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "An unreachable result records a direction of the check that did not complete, so it cannot be read as evidence for or against the binding."
+msgstr "无法访问的结果记录的是检查中未完成的一个方向，因此不能被解读为支持或反对该绑定的证据。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/cqQuoteReferencedCid|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A strong reference names particular content by URI and CID. The quote answers with the CID it referenced and the CID the slot holds now, read separately, so an edit does not move the quote to the newer version."
+msgstr "强引用通过 URI 和 CID 指称特定内容。引用帖分别给出它所引用的 CID 和槽位现在持有的 CID，因此编辑不会把引用移到较新的版本。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/cqLabelsInForce|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A label is in force while its expiry is later than the instant asked about and no retraction names it. Retraction is a separate claim, so the label itself is not deleted."
+msgstr "只要标签的到期时间晚于所询问的时刻且没有撤销指向它，该标签就有效。撤销是一项单独的断言，因此标签本身不会被删除。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqReassignedHandleHolderHasNoGrant|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The account that holds the handle after the transfer is granted nothing by that fact. The grant made to the earlier holder stays with the earlier account."
+msgstr "转移后持有该句柄的账户不会因此获得任何授权。授予先前持有者的授权仍归先前的账户。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqReassignedHandleHolderHasNoWebId|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The account that holds the handle after the transfer carries no WebID. The WebID bound to the earlier holder stays with the earlier account, and equal handles never join the two."
+msgstr "转移后持有该句柄的账户不带有任何 WebID。绑定到先前持有者的 WebID 仍归先前的账户，相同的句柄绝不会把两者合并。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqSignedBytesWithoutAuthorship|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A verified signature ties signed bytes to an account, not to an author. The records that carry no authorship claim have no author row, and the one record with an authorship claim keeps it as its own statement."
+msgstr "经过验证的签名把已签名的字节与账户联系起来，而不是与作者联系起来。不带作者断言的记录没有作者行，唯一带有作者断言的记录将其保留为单独的陈述。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/cqDeletedPostSuppressedFromCurrentAnswer|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A deletion suppresses the post from the current answer with gmeow:displayable false. The suppressed post is not removed from the record, so only the live post is current."
+msgstr "删除通过 gmeow:displayable false 把帖子从当前答案中屏蔽。被屏蔽的帖子并未从记录中移除，因此只有仍存在的帖子是当前的。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/cqDeletedPostRemainsOnRecord|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The deleted post stays on record and the deletion names it as a separate claim. The historical answer still finds the post, though the current answer does not return it."
+msgstr "被删除的帖子仍保留在记录中，删除以一项单独的断言指向它。历史答案仍能找到该帖子，尽管当前答案不会返回它。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/cqStrongRefResolves|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A quote whose strong reference names a record in the repository resolves to that record. The quote naming no record is excluded from the resolved answer."
+msgstr "强引用指向仓库中某条记录的引用帖会解析到该记录。不指向任何记录的引用帖被排除在已解析答案之外。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/cqStrongRefUnresolved|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A strong reference that names no record in the repository is reported as unresolved, with the quote that holds it, so the absence is visible rather than silently dropped."
+msgstr "不指向仓库中任何记录的强引用会连同持有它的引用帖一起被报告为未解析，因此缺失是可见的，而不是被悄悄丢弃。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/cqReaderViewHasOnlyVisiblePost|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The reader view answers with exactly the post the reader may see."
+msgstr "读者视图的答案恰好是读者可以看到的那条帖子。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/cqNonAcknowledgementAbsentFromReaderView|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The reader-visible graph holds no decision that acknowledges an omission, so the non-acknowledgement is not visible to the reader."
+msgstr "读者可见的图中没有任何承认存在省略的决定，因此读者看不到不确认存在记录。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/cqNonAcknowledgementHeldOnPolicySide|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The withholding decision is recorded on the policy side, where its protected label stays."
+msgstr "扣留决定记录在策略一侧，其受保护的标签也保留在那里。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/cqReaderViewHasNoProtectedTrace|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The reader-visible graph carries no triple that names the withheld label or the decision as subject or object, so a copied label or policy triple fails this question."
+msgstr "读者可见的图中没有任何以被扣留标签或该决定为主语或宾语的三元组，因此复制过来的标签或策略三元组会使该问题失败。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/livePost|https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/text"
+msgid "Still published."
+msgstr "仍在发布中。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/deletedPost|https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/text"
+msgid "Withdrawn by its author."
+msgstr "已被作者撤回。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/postOriginal|https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/text"
+msgid "Released the parser."
+msgstr "解析器已发布。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/replyToOriginal|https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/text"
+msgid "Thanks, testing it now."
+msgstr "谢谢，正在测试。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/quotePost|https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/text"
+msgid "Quoting the release."
+msgstr "引用这次发布。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/targetPost|https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/text"
+msgid "A post that exists."
+msgstr "一条存在的帖子。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/resolvedQuote|https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/text"
+msgid "Quoting a post that exists."
+msgstr "引用一条存在的帖子。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/danglingQuote|https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/text"
+msgid "Quoting a post that is not in this repository."
+msgstr "引用一条不在此仓库中的帖子。"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/lateQuote|https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/text"
+msgid "Quoting a post that was later deleted."
+msgstr "引用一条后来被删除的帖子。"

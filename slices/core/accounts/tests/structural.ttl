@@ -59,11 +59,12 @@ ex:saAccountFunctionalShapes a gmeow:StructuralAssertion ;
     gmeow:saScope gmeow:scopeModule ;
     gmeow:saPattern """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX logic: <https://blackcatinformatics.ca/logic/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 ASK {
     gmeow:accountService a owl:ObjectProperty ;
-        rdfs:domain gmeow:OnlineAccount ; rdfs:range gmeow:OnlineService .
+        (rdfs:domain|logic:domain) gmeow:OnlineAccount ; (rdfs:range|logic:range) gmeow:OnlineService .
     gmeow:serviceShutdownDate a owl:DatatypeProperty ;
         rdfs:domain gmeow:OnlineService ; rdfs:range xsd:dateTime .
     gmeow:holdsAccount a owl:ObjectProperty ;

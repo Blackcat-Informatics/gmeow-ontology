@@ -4,7 +4,9 @@
 # Competency questions for time-scoped account identity, answered from
 # examples/atproto-identity.ttl. Each question gives the current and the historical
 # answer, and the rows that are absent are the counterexamples: a transferred
-# handle, a stale key, one-sided and unreachable resolutions.
+# handle, a stale key, one-sided and unreachable resolutions. Each question
+# compares exact rows, so a counterexample that reappears fails it, and the
+# stale-key question returns the stale state itself.
 
 @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .
@@ -20,8 +22,9 @@
 test:cqHandleHolderBeforeTransfer a gmeow:CompetencyQuestion ;
     gmeow:cqDataFile "examples/atproto-identity.ttl" ;
     gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?account WHERE { ?claim rdf:reifies <<( ?account gmeow:accountName \"alice.example.test\" )>> ; gmeow:validFrom ?from . OPTIONAL { ?claim gmeow:validUntil ?until } FILTER ( ?from <= \"2026-03-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-03-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
-    gmeow:cqRationale "On the day before the transfer the handle belongs to the original account."@x-gmeow-english ;
+    gmeow:cqRationale "Before the transfer the handle belongs to the original account."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeHandleHolderBeforeTransfer ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowHandleHolderBeforeTransfer0 .
 test:shapeHandleHolderBeforeTransfer a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
@@ -35,6 +38,7 @@ test:cqHandleHolderAfterTransfer a gmeow:CompetencyQuestion ;
     gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?account WHERE { ?claim rdf:reifies <<( ?account gmeow:accountName \"alice.example.test\" )>> ; gmeow:validFrom ?from . OPTIONAL { ?claim gmeow:validUntil ?until } FILTER ( ?from <= \"2026-05-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-05-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
     gmeow:cqRationale "After the transfer the same handle belongs to the other account, and the original account is not returned."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeHandleHolderAfterTransfer ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowHandleHolderAfterTransfer0 .
 test:shapeHandleHolderAfterTransfer a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
@@ -48,6 +52,7 @@ test:cqEndpointBeforeMigration a gmeow:CompetencyQuestion ;
     gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT (STR(?uri) AS ?endpoint) WHERE { ?claim rdf:reifies <<( ex:acctA gmeow:accountServiceEndpoint ?uri )>> ; gmeow:validFrom ?from . OPTIONAL { ?claim gmeow:validUntil ?until } FILTER ( ?from <= \"2026-02-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-02-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
     gmeow:cqRationale "Before the migration the account is hosted at the first endpoint."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeEndpointBeforeMigration ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowEndpointBeforeMigration0 .
 test:shapeEndpointBeforeMigration a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
@@ -61,6 +66,7 @@ test:cqEndpointAfterMigration a gmeow:CompetencyQuestion ;
     gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT (STR(?uri) AS ?endpoint) WHERE { ?claim rdf:reifies <<( ex:acctA gmeow:accountServiceEndpoint ?uri )>> ; gmeow:validFrom ?from . OPTIONAL { ?claim gmeow:validUntil ?until } FILTER ( ?from <= \"2026-07-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-07-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
     gmeow:cqRationale "After a DID-preserving migration the same account is hosted at the second endpoint; no second account appears."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeEndpointAfterMigration ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowEndpointAfterMigration0 .
 test:shapeEndpointAfterMigration a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
@@ -71,15 +77,18 @@ test:rowEndpointAfterMigration0 a gmeow:ExpectedRow ;
 
 test:cqSameAccountAcrossMigration a gmeow:CompetencyQuestion ;
     gmeow:cqDataFile "examples/atproto-identity.ttl" ;
-    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?did WHERE { ex:acctA gmeow:accountDid ?did }" ;
-    gmeow:cqRationale "The migrated account keeps one DID, so the hosting change adds an endpoint statement and not an account."@x-gmeow-english ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT DISTINCT ?account ?did WHERE { { ?account gmeow:accountDid \"did:plc:examplealpha000000000001\" } UNION { ?claim rdf:reifies <<( ?account gmeow:accountServiceEndpoint ?uri )>> . FILTER ( STR(?uri) IN ( \"https://pds-one.example.test\" , \"https://pds-two.example.test\" ) ) } OPTIONAL { ?account gmeow:accountDid ?did } }" ;
+    gmeow:cqRationale "Every account that carries the migrated DID or either hosting endpoint is the one original account, so the hosting change adds an endpoint statement and never a second account."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeSameAccountAcrossMigration ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowSameAccountAcrossMigration0 .
 test:shapeSameAccountAcrossMigration a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
-    logic:declaresColumn [ logic:columnVariable "did" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+    logic:declaresColumn [ logic:columnVariable "account" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "did" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
 test:rowSameAccountAcrossMigration0 a gmeow:ExpectedRow ;
-    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "did" ; gmeow:cellValueLiteral "did:plc:examplealpha000000000001" ] .
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctA> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "did" ; gmeow:cellValueLiteral "did:plc:examplealpha000000000001" ] .
 
 
 test:cqSignerAtSigningTime a gmeow:CompetencyQuestion ;
@@ -87,6 +96,7 @@ test:cqSignerAtSigningTime a gmeow:CompetencyQuestion ;
     gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?signed ?account WHERE { ?signed gmeow:hasSignature ?sig ; gmeow:dateCreated ?made . ?sig gmeow:signingKey ?key . ?binding rdf:reifies <<( ?account gmeow:boundToKey ?key )>> ; gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from <= ?made && ( !BOUND(?until) || ?made < ?until ) ) }" ;
     gmeow:cqRationale "Each signed record is explained by the key binding that applied when it was made. The record signed after the rotation with the retired key has no row, and records made before and after the handle transfer keep their own accounts."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeSignerAtSigningTime ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowSignerAtSigningTime0 , test:rowSignerAtSigningTime1 , test:rowSignerAtSigningTime2 , test:rowSignerAtSigningTime3 .
 test:shapeSignerAtSigningTime a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
@@ -106,11 +116,30 @@ test:rowSignerAtSigningTime3 a gmeow:ExpectedRow ;
         [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctB> ] .
 
 
+test:cqStaleKeySignature a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/atproto-identity.ttl" ;
+    gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?signed ?key ?account WHERE { ?signed gmeow:hasSignature ?sig ; gmeow:dateCreated ?made . ?sig gmeow:signingKey ?key . ?ended rdf:reifies <<( ?account gmeow:boundToKey ?key )>> ; gmeow:validUntil ?until . FILTER ( ?until <= ?made ) FILTER NOT EXISTS { ?binding rdf:reifies <<( ?holder gmeow:boundToKey ?key )>> ; gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?close } FILTER ( ?from <= ?made && ( !BOUND(?close) || ?made < ?close ) ) } }" ;
+    gmeow:cqRationale "A record signed with a key after that key's binding ended is stale: the question returns it with the key and the account whose binding had ended, and no binding of that key applied when the record was made."@x-gmeow-english ;
+    gmeow:cqResultShape test:shapeStaleKeySignature ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow test:rowStaleKeySignature0 .
+test:shapeStaleKeySignature a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn [ logic:columnVariable "signed" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "key" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "account" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] .
+test:rowStaleKeySignature0 a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "signed" ; gmeow:cellValueIri <https://example.org/atproto-identity/repoStaleState> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "key" ; gmeow:cellValueIri <https://example.org/atproto-identity/keyA1> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "account" ; gmeow:cellValueIri <https://example.org/atproto-identity/acctA> ] .
+
+
 test:cqCurrentSigningKey a gmeow:CompetencyQuestion ;
     gmeow:cqDataFile "examples/atproto-identity.ttl" ;
     gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?key WHERE { ?binding rdf:reifies <<( ex:acctA gmeow:boundToKey ?key )>> ; gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from <= \"2026-07-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-07-01T00:00:00Z\"^^xsd:dateTime ) ) }" ;
     gmeow:cqRationale "After the rotation only the new key is currently bound; the retired key stays on record without being current."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeCurrentSigningKey ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowCurrentSigningKey0 .
 test:shapeCurrentSigningKey a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
@@ -124,6 +153,7 @@ test:cqHandleCheckOutcomes a gmeow:CompetencyQuestion ;
     gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?check ?outcome WHERE { ?check a gmeow:HandleResolution ; gmeow:observationResult ?outcome }" ;
     gmeow:cqRationale "Every check keeps its own explicit outcome: reciprocal, one-sided in either direction, and an unreachable resolver, none collapsed into a pass or fail flag."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeHandleCheckOutcomes ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowHandleCheckOutcomes0 , test:rowHandleCheckOutcomes1 , test:rowHandleCheckOutcomes2 , test:rowHandleCheckOutcomes3 , test:rowHandleCheckOutcomes4 .
 test:shapeHandleCheckOutcomes a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
@@ -151,6 +181,7 @@ test:cqResolutionEvidence a gmeow:CompetencyQuestion ;
     gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?resolver ?version (STR(?observed) AS ?time) WHERE { ex:checkB2 gmeow:vantage ?resolver ; gmeow:observedAt ?observed ; gmeow:resolvedDocument ?doc . ?doc gmeow:versionLabel ?version }" ;
     gmeow:cqRationale "A check retains its resolver, the revision of the document it read and its observation time."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeResolutionEvidence ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowResolutionEvidence0 .
 test:shapeResolutionEvidence a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
@@ -168,6 +199,7 @@ test:cqUnreachableResolverHasNoDocument a gmeow:CompetencyQuestion ;
     gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> PREFIX ex: <https://example.org/atproto-identity/> SELECT ?check WHERE { ?check gmeow:observationResult gmeow:handleCheckUnreachable . FILTER NOT EXISTS { ?check gmeow:resolvedDocument ?doc } }" ;
     gmeow:cqRationale "An unreachable result records a direction of the check that did not complete, so it cannot be read as evidence for or against the binding."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeUnreachableResolverHasNoDocument ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowUnreachableResolverHasNoDocument0 .
 test:shapeUnreachableResolverHasNoDocument a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
@@ -188,6 +220,7 @@ tests:cqQuoteReferencedCid a gmeow:CompetencyQuestion ;
     gmeow:cqReasoning gmeow:reasoningNone ;
     gmeow:cqRationale "A strong reference names particular content by URI and CID. The quote answers with the CID it referenced and the CID the slot holds now, read separately, so an edit does not move the quote to the newer version."@x-gmeow-english ;
     gmeow:cqResultShape tests:cqQuoteReferencedCidShape ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow tests:rowQuoteReferencedCid .
 
 tests:cqQuoteReferencedCidShape a logic:ResultShape ;
@@ -211,6 +244,7 @@ tests:cqLabelsInForce a gmeow:CompetencyQuestion ;
     gmeow:cqReasoning gmeow:reasoningNone ;
     gmeow:cqRationale "A label is in force while its expiry is later than the instant asked about and no retraction names it. Retraction is a separate claim, so the label itself is not deleted."@x-gmeow-english ;
     gmeow:cqResultShape tests:cqLabelsInForceShape ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow tests:rowLabelsInForceQuote .
 
 tests:cqLabelsInForceShape a logic:ResultShape ;
@@ -230,6 +264,7 @@ test:cqReassignedHandleHolderHasNoGrant a gmeow:CompetencyQuestion ;
     gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?holder WHERE { ?h rdf:reifies <<( ?holder gmeow:accountName \"alice.example.test\" )>> ; gmeow:validFrom ?from . OPTIONAL { ?h gmeow:validUntil ?until } FILTER ( ?from <= \"2026-07-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-07-01T00:00:00Z\"^^xsd:dateTime ) ) FILTER NOT EXISTS { ?grant gmeow:ruleAssignee ?holder } }" ;
     gmeow:cqRationale "The account that holds the handle after the transfer is granted nothing by that fact. The grant made to the earlier holder stays with the earlier account."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeReassignedHandleHolderHasNoGrant ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowReassignedHandleHolderHasNoGrant0 .
 test:shapeReassignedHandleHolderHasNoGrant a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
@@ -242,6 +277,7 @@ test:cqReassignedHandleHolderHasNoWebId a gmeow:CompetencyQuestion ;
     gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?holder WHERE { ?h rdf:reifies <<( ?holder gmeow:accountName \"alice.example.test\" )>> ; gmeow:validFrom ?from . OPTIONAL { ?h gmeow:validUntil ?until } FILTER ( ?from <= \"2026-07-01T00:00:00Z\"^^xsd:dateTime && ( !BOUND(?until) || ?until > \"2026-07-01T00:00:00Z\"^^xsd:dateTime ) ) FILTER NOT EXISTS { ?holder gmeow:hasIdentifier ?id . ?id gmeow:identifierScheme \"WebID\" } }" ;
     gmeow:cqRationale "The account that holds the handle after the transfer carries no WebID. The WebID bound to the earlier holder stays with the earlier account, and equal handles never join the two."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeReassignedHandleHolderHasNoWebId ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowReassignedHandleHolderHasNoWebId0 .
 test:shapeReassignedHandleHolderHasNoWebId a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
@@ -254,6 +290,7 @@ test:cqSignedBytesWithoutAuthorship a gmeow:CompetencyQuestion ;
     gmeow:cqQuery "PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/> PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT ?signed WHERE { ?signed gmeow:hasSignature ?sig ; gmeow:dateCreated ?made . ?sig gmeow:signingKey ?key . ?binding rdf:reifies <<( ?account gmeow:boundToKey ?key )>> ; gmeow:validFrom ?from . OPTIONAL { ?binding gmeow:validUntil ?until } FILTER ( ?from <= ?made && ( !BOUND(?until) || ?made < ?until ) ) FILTER NOT EXISTS { ?signed gmeow:hasAuthor ?author } }" ;
     gmeow:cqRationale "A verified signature ties signed bytes to an account, not to an author. The records that carry no authorship claim have no author row, and the one record with an authorship claim keeps it as its own statement."@x-gmeow-english ;
     gmeow:cqResultShape test:shapeSignedBytesWithoutAuthorship ;
+    gmeow:cqExactRows true ;
     gmeow:cqExpectRow test:rowSignedBytesWithoutAuthorship0 , test:rowSignedBytesWithoutAuthorship1 , test:rowSignedBytesWithoutAuthorship2 .
 test:shapeSignedBytesWithoutAuthorship a logic:ResultShape ;
     logic:shapeCardinality logic:RowsExact ;
