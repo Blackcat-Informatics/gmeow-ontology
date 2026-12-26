@@ -58,8 +58,9 @@ pub fn register_all() -> Vec<Code> {
 const SCHEMA_VERSION: u32 = 1;
 const CODEC: &str = "gts-events-to-purrpack1-graph-preserving-v2";
 const NAMESPACE_DOMAIN: Domain = Domain::new(b"gmeow:bundle-import-namespace:v1");
-// Admit the full graph-preserving fixture while keeping two imports within the store quota.
-const MAX_PACK_BYTES: u64 = 640 * 1024 * 1024;
+// Admit the full graph-preserving fixture while keeping two retained imports and their
+// receipts within the store quota: twice this bound leaves 128 MiB of the quota.
+const MAX_PACK_BYTES: u64 = 960 * 1024 * 1024;
 const MAX_RECEIPT_BYTES: u64 = 1024 * 1024;
 const RETAINED_IMPORTS: usize = 2;
 const RETAINED_NAMESPACES: usize = 4;

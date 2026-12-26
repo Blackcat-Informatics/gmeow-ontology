@@ -397,12 +397,30 @@ itself. Keep the separation when adding stages: a stage that can fail the build
 on *content* (as opposed to failing because it could not produce its output) has
 taken the gate's job.
 
+**The producer's own verdict is a gate task.** A pass can write every output without
+drift and still be refused by its diagnostic ledger. `make check` separates the two
+answers. Its `sync` task runs `make check-sync SYNC_VERDICT=defer` and passes when the
+tree is materialized: it fails when a stage cannot produce its output or an artifact
+drifts. Its `sync-verdict` task (`make sync-verdict`) passes only when the clean
+synchronization manifest stands for the authored inputs on disk, and only a clean pass
+writes that manifest. A refused pass therefore fails the gate through `sync-verdict`,
+writes no manifest and no run record, and is run again by the next invocation, while
+every task that reads `generated/` still runs and grades its own part of the tree. The
+producer honours `SYNC_VERDICT=defer` only for the `generated` scope and only when the
+owner record of the host gate lock names a gate runner of this worktree that is an
+ancestor of the producer process; anywhere else the selection fails the target. The
+runner selects it only under the `generated` scope, so a wider scope keeps the enforcing
+verdict and never reaches its documentation seal on a refused tree. Every
+synchronization that runs the pipeline withdraws the manifest of its selection first, so
+a standing manifest is always of the last run of that selection. A refused tree is never accepted,
+exported or signed.
+
 **The recorded reads are graded in `logic:`.** The pipeline records what every stage body
 read of every producer's product on the stage's receipt, outside the action key, and
 publishes the run's receipts as RDF 1.2
 (`.cache/gmeow-sync/pipeline-run-record-<scope>-v1.ttl`, written by the clean run that makes
 the synchronization manifest). `gmeow-dev pipeline-run-grade` (`make pipeline-run-grade`, a
-`make check` task after `sync`) grades that record with
+`make check` task after `sync-verdict`) grades that record with
 `gmeow:UnreadDataflowEdgeConstraint` and `gmeow:DeadStageProductConstraint`, authored as
 `logic:Constraint`s in `slices/core/pipeline/module.ttl` and run by the native engine over the
 authored pipeline description and the record. It reads files and runs no pipeline pass. A
@@ -638,9 +656,12 @@ blank-node scope.
 **The rule.** A `make check` task depends on `sync` **if and only if** it reads
 a `generated/` artifact, and every such edge carries a comment naming the exact
 read. A task that reads only authored sources starts in wave 0, concurrently
-with the producer. The doctrine is stated in the module documentation of
-`crates/xtask/src/main.rs` and enforced by its `ROOT` / `AFTER_SYNC` constants
-and their tests.
+with the producer. `sync-verdict` itself depends on `sync` for the manifest under
+`.cache/gmeow-sync/manifests/`. Any other task depends on `sync-verdict` **if and only
+if** it requires a record that only a clean pass writes; a read of the `generated/` tree
+is an edge to `sync`, never to `sync-verdict`. `compliance-report` waits for every task. The doctrine is stated in the module documentation of
+`crates/xtask/src/main.rs` and enforced by its `ROOT` / `AFTER_SYNC` /
+`AFTER_SYNC_VERDICT` constants and their tests.
 
 **The case (edges that bought nothing).** Every task depended on `sync` whether
 or not it read `generated/` (commit `6bb22778d`). Three gate tasks were verified

@@ -22,7 +22,7 @@ use gmeow_pipeline::run::{RunMode, RunOutputScope, RunReport, run_full_scoped_wi
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-use crate::{SyncMode, SyncOutput, SyncProfile};
+use crate::{SyncMode, SyncOutput, SyncProfile, SyncVerdict};
 use gmeow_dev_support::dev_common::{
     fail, project_root, reporter_for, resolve_console, resolve_jobs, write_timings_json,
 };
@@ -176,6 +176,66 @@ struct SyncManifest {
     stage_receipt_root: String,
 }
 
+/// Whether the environment carries the re-entrancy handshake of a `cargo xtask check` for
+/// the worktree at `canonical_root`: the runner names that root and a token in the
+/// environment of every task it starts. It decides lock re-entrancy only.
+fn runs_under_gate(canonical_root: &Path) -> bool {
+    std::env::var(LOCK_ROOT_ENV).ok().as_deref() == Some(canonical_root.to_string_lossy().as_ref())
+        && std::env::var(LOCK_TOKEN_ENV).is_ok_and(|token| !token.is_empty())
+}
+
+/// The pid of the gate runner a host-lock owner record names for the worktree at
+/// `canonical_root`: the record's purpose is `check` and its root resolves to that worktree.
+fn gate_runner_of(record: &str, canonical_root: &Path) -> Option<u32> {
+    let field = |name: &str| {
+        record
+            .split_whitespace()
+            .find_map(|field| field.strip_prefix(name))
+    };
+    (field("purpose=") == Some("check")
+        && field("root=")
+            .and_then(|root| Path::new(root).canonicalize().ok())
+            .is_some_and(|root| root == canonical_root))
+    .then(|| record_pid(record))
+    .flatten()
+}
+
+/// Whether `ancestor` is this process or one of its ancestors, read from `/proc`.
+fn descends_from(ancestor: u32) -> bool {
+    let mut pid = std::process::id();
+    loop {
+        if pid == ancestor {
+            return true;
+        }
+        let Some(parent) = std::fs::read_to_string(format!("/proc/{pid}/status"))
+            .ok()
+            .and_then(|status| {
+                status
+                    .lines()
+                    .find_map(|line| line.strip_prefix("PPid:"))
+                    .and_then(|parent| parent.trim().parse::<u32>().ok())
+            })
+        else {
+            return false;
+        };
+        if parent == 0 || parent == pid {
+            return false;
+        }
+        pid = parent;
+    }
+}
+
+/// Whether a running `cargo xtask check` for the worktree at `canonical_root` started this
+/// process: the host gate lock's owner record names a gate runner of that worktree, and
+/// that runner is an ancestor of this process. An unreadable or unwritten owner record is
+/// a refusal.
+fn started_by_gate(canonical_root: &Path) -> bool {
+    std::fs::read_to_string(host_lock_path())
+        .ok()
+        .and_then(|record| gate_runner_of(&record, canonical_root))
+        .is_some_and(descends_from)
+}
+
 /// A process-owned advisory lock. A top-level `cargo xtask check` passes its
 /// root/token to descendants, making nested `gmeow-dev sync` calls re-entrant
 /// while unrelated processes still fail fast with the recorded owner.
@@ -188,10 +248,7 @@ impl TaskLock {
         let canonical = root
             .canonicalize()
             .map_err(|e| gmeow_dev_support::error::sync(format!("resolve worktree root: {e}")))?;
-        let root_text = canonical.to_string_lossy();
-        if std::env::var(LOCK_ROOT_ENV).ok().as_deref() == Some(root_text.as_ref())
-            && std::env::var(LOCK_TOKEN_ENV).is_ok_and(|token| !token.is_empty())
-        {
+        if runs_under_gate(&canonical) {
             return Ok(Self { file: None });
         }
 
@@ -225,9 +282,10 @@ impl TaskLock {
                         std::process::id(),
                         root.display()
                     );
-                    // Owner line is diagnostic only (a cross-user pre-existing file may
-                    // deny the write); the flock is what makes the gate host-atomic, so a
-                    // failed owner write must NOT fail the acquire.
+                    // The flock is what makes the lock host-atomic, so a failed owner
+                    // write (a cross-user pre-existing file may deny it) must NOT fail the
+                    // acquire. The deferred verdict does not depend on this record:
+                    // `started_by_gate` accepts only one whose purpose is `check`.
                     let _ = file
                         .set_len(0)
                         .and_then(|()| file.seek(SeekFrom::Start(0)).map(|_| ()))
@@ -320,6 +378,17 @@ fn stream_report(reporter: &dyn Reporter, report: &RunReport, include_timings: b
     reporter.report(&diagnostics.normalized());
 }
 
+/// What a finished pipeline run permits its caller to do with the tree.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum RunStanding {
+    /// The run is clean: its outputs may be witnessed, exported and signed.
+    Accepted,
+    /// No output drifted (update mode has written every one), and the diagnostic ledger
+    /// refuses the run. The tree may be read by a gate task; it is never witnessed,
+    /// exported or signed.
+    Materialized,
+}
+
 /// Report all collected diagnostics and enforce the native producer verdict.
 /// Every CLI producer uses this before accepting, exporting or signing output.
 pub(crate) fn accept_pipeline_report(
@@ -327,9 +396,36 @@ pub(crate) fn accept_pipeline_report(
     report: &RunReport,
     include_timings: bool,
 ) -> Result<(), i32> {
+    grade_pipeline_report(reporter, report, include_timings, SyncVerdict::Enforce).map(|_| ())
+}
+
+/// Report all collected diagnostics and state what the run permits.
+///
+/// A clean run is [`RunStanding::Accepted`]. Under [`SyncVerdict::Defer`], a run without
+/// drift whose ledger refuses it is [`RunStanding::Materialized`]. Drift is refused under
+/// both selections, and under [`SyncVerdict::Enforce`] so is a refusing ledger.
+///
+/// # Errors
+/// The process exit code of a refused run, after its drift is reported.
+pub(crate) fn grade_pipeline_report(
+    reporter: &dyn Reporter,
+    report: &RunReport,
+    include_timings: bool,
+    verdict: SyncVerdict,
+) -> Result<RunStanding, i32> {
     stream_report(reporter, report, include_timings);
     if report.is_clean() {
-        return Ok(());
+        return Ok(RunStanding::Accepted);
+    }
+    if verdict == SyncVerdict::Defer && report.drifted.is_empty() {
+        gmeow_cli_core::note(
+            reporter,
+            "gmeow-dev",
+            "gmeow-dev.sync.verdict-deferred",
+            "no output drifted and the diagnostics above refuse the run: no clean \
+             manifest is written, and `gmeow-dev sync-verdict` fails until a clean run",
+        );
+        return Ok(RunStanding::Materialized);
     }
     for path in &report.drifted {
         gmeow_cli_core::note(
@@ -351,6 +447,7 @@ pub(crate) fn sync(
     requested_mode: Option<SyncMode>,
     output: SyncOutput,
     profile: SyncProfile,
+    verdict: SyncVerdict,
     jobs: Option<usize>,
     lang: Option<&str>,
     timings_json: Option<&Path>,
@@ -378,6 +475,28 @@ pub(crate) fn sync(
         return 0;
     }
 
+    // A deferred verdict is the gate's selection: the runner that asks for it also runs
+    // `sync-verdict` and fails on it. Any other caller would accept a refused tree, and a
+    // wider scope would go on to seal the documentation over it.
+    if verdict == SyncVerdict::Defer {
+        if output != SyncOutput::Generated {
+            return fail(
+                "sync: `--verdict defer` is honoured for `--outputs generated` only: the \
+                 wider scopes finish by sealing the tree",
+            );
+        }
+        if !root
+            .canonicalize()
+            .is_ok_and(|canonical| started_by_gate(&canonical))
+        {
+            return fail(
+                "sync: `--verdict defer` is honoured only for the producer a running \
+                 `make check` of this worktree starts, which grades the verdict in its own \
+                 task: the host gate lock's owner record names no gate runner of this \
+                 worktree among this process's ancestors",
+            );
+        }
+    }
     let mode = requested_mode.unwrap_or_else(default_mode);
     let jobs = match resolve_jobs(jobs) {
         Ok(jobs) => jobs,
@@ -530,6 +649,19 @@ pub(crate) fn sync(
         return 0;
     }
 
+    // The manifest of this selection is not current, so it is withdrawn before the
+    // pipeline starts: a run that is refused, fails or is killed leaves no manifest of an
+    // earlier run for `sync_verdict` to read.
+    match std::fs::remove_file(&manifest_path) {
+        Ok(()) => {}
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+        Err(e) => {
+            return fail(format!(
+                "withdraw the stale manifest {}: {e}",
+                manifest_path.display()
+            ));
+        }
+    }
     let run_mode = match mode {
         SyncMode::Update => RunMode::Update,
         SyncMode::Check => RunMode::Check,
@@ -546,9 +678,10 @@ pub(crate) fn sync(
         Ok(report) => report,
         Err(e) => return fail(format!("sync pipeline failed: {e}")),
     };
-    if let Err(code) = accept_pipeline_report(reporter.as_ref(), &report, !verbose) {
-        return code;
-    }
+    let standing = match grade_pipeline_report(reporter.as_ref(), &report, !verbose, verdict) {
+        Ok(standing) => standing,
+        Err(code) => return code,
+    };
 
     if let Err(e) = reconcile_owned_tree(
         &root,
@@ -557,6 +690,22 @@ pub(crate) fn sync(
         mode == SyncMode::Update,
     ) {
         return fail(e);
+    }
+    // A materialized run stops here: the manifest below witnesses a clean run only, so a
+    // later invocation runs the pipeline again and `sync_verdict` refuses the tree.
+    if standing == RunStanding::Materialized {
+        if let Some(path) = timings_json {
+            gmeow_cli_core::note(
+                reporter.as_ref(),
+                "gmeow-dev",
+                "gmeow-dev.sync.verdict-deferred",
+                format!(
+                    "{} is not written: timings are recorded for an accepted run",
+                    path.display()
+                ),
+            );
+        }
+        return 0;
     }
 
     let docs_rendered = matches!(output, SyncOutput::All | SyncOutput::Docs);
@@ -964,6 +1113,29 @@ pub(crate) fn witnessed_receipt_root(
         return Err(fail("carries no stage receipt root".to_owned()));
     }
     Ok(manifest.stage_receipt_root)
+}
+
+/// `gmeow-dev sync-verdict`: whether a clean synchronization of this selection stands.
+/// Every synchronization that runs the pipeline withdraws the manifest of its own selection
+/// first, so a standing manifest is of the last run of that selection.
+///
+/// Returns 0 when the manifest of the selected output and profile is current, which only a
+/// clean run writes, and 1 otherwise. Reads the manifest and the authored inputs; it never
+/// runs the pipeline.
+pub(crate) fn sync_verdict(output: SyncOutput, profile: SyncProfile) -> i32 {
+    let root = project_root();
+    let language = std::env::var("GMEOW_LANG").unwrap_or_else(|_| "default".to_owned());
+    match witnessed_receipt_root(&root, output, profile, &language) {
+        Ok(receipt_root) => {
+            println!("sync-verdict: a clean synchronization stands (receipt root {receipt_root})");
+            0
+        }
+        Err(error) => fail(format!(
+            "sync-verdict: no clean synchronization stands: {error:#}. A run whose \
+             diagnostics refuse it writes no manifest; its findings are in the \
+             synchronization's own report"
+        )),
+    }
 }
 
 fn pipeline_output_selected(output: SyncOutput, path: &str) -> bool {

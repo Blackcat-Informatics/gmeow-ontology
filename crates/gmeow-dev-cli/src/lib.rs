@@ -104,6 +104,22 @@ impl SyncProfile {
     }
 }
 
+/// What `gmeow-dev sync` reports for a pipeline run that wrote its outputs without drift
+/// and whose diagnostic ledger refuses it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
+pub enum SyncVerdict {
+    /// The command fails. Every caller that accepts, exports or signs the tree selects
+    /// this, and it is the default.
+    Enforce,
+    /// The command reports materialization alone and succeeds. The run is not accepted:
+    /// no clean manifest and no run record is written, and `gmeow-dev sync-verdict`
+    /// fails until a clean run writes them. Drift and a stage that cannot produce its
+    /// output still fail the command. Honoured only for `--outputs generated` and only
+    /// for the producer a running `make check` of this worktree starts, whose own task
+    /// grades the verdict; refused anywhere else.
+    Defer,
+}
+
 /// Which side of the strict pre-test fixture boundary to execute.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
 pub enum TestFixtureMode {
@@ -210,6 +226,10 @@ pub struct SyncArgs {
     /// ordinary default records it on the bundle and warns.
     #[arg(long = "profile", value_enum, default_value_t = SyncProfile::Ordinary)]
     profile: SyncProfile,
+    /// Whether a refusing diagnostic ledger fails this command or is left to
+    /// `gmeow-dev sync-verdict`.
+    #[arg(long = "verdict", value_enum, default_value_t = SyncVerdict::Enforce)]
+    verdict: SyncVerdict,
     #[arg(short = 'j', long = "jobs")]
     jobs: Option<usize>,
     #[arg(long = "metadata")]
@@ -335,6 +355,18 @@ pub struct PipelineReadsArgs {
     /// Scheduler width for the recorded pipeline run. Defaults to every CPU.
     #[arg(short = 'j', long = "jobs")]
     jobs: Option<usize>,
+}
+
+/// Arguments for [`Commands::SyncVerdict`].
+#[derive(Debug, clap::Args)]
+#[group(id = "SyncVerdict")]
+pub struct SyncVerdictArgs {
+    /// The projection set of the synchronization whose verdict is read.
+    #[arg(long = "outputs", value_enum, default_value_t = SyncOutput::Generated)]
+    outputs: SyncOutput,
+    /// The build profile of the synchronization whose verdict is read.
+    #[arg(long = "profile", value_enum, default_value_t = SyncProfile::Ordinary)]
+    profile: SyncProfile,
 }
 
 /// Arguments for [`Commands::PipelineRunGrade`].
@@ -966,6 +998,12 @@ pub enum Commands {
     /// record that is absent, stale or incomplete.
     #[command(name = "pipeline-run-grade")]
     PipelineRunGrade(PipelineRunGradeArgs),
+    /// Read the verdict of the last synchronization: succeed only when a clean run wrote
+    /// the manifest of the selected output and profile and the authored inputs have not
+    /// changed since. Reads the manifest and the authored inputs; it never runs the
+    /// pipeline.
+    #[command(name = "sync-verdict")]
+    SyncVerdict(SyncVerdictArgs),
     /// Compare the authored output-scope query with every executable build profile.
     PipelineScopeCheck,
     /// Write a declaration-only bootstrap table with zero measured evidence.
@@ -1369,6 +1407,7 @@ pub fn run() -> i32 {
             mode,
             outputs,
             profile,
+            verdict,
             jobs,
             metadata,
             list_paths,
@@ -1379,6 +1418,7 @@ pub fn run() -> i32 {
             mode,
             outputs,
             profile,
+            verdict,
             jobs,
             lang.as_deref(),
             timings_json.as_deref(),
@@ -1433,6 +1473,9 @@ pub fn run() -> i32 {
         }
         Commands::PipelineRunGrade(PipelineRunGradeArgs { outputs, profile }) => {
             dev_pipeline_run_grade::run(outputs, profile)
+        }
+        Commands::SyncVerdict(SyncVerdictArgs { outputs, profile }) => {
+            dev_sync::sync_verdict(outputs, profile)
         }
         Commands::PipelineScopeCheck => dev_pipeline_scope::run(),
         Commands::TermReleaseAuthority(TermReleaseAuthorityArgs { bootstrap }) => {

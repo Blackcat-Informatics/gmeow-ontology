@@ -82,6 +82,30 @@ fn the_rust_lanes_are_independent_siblings() {
     );
 }
 
+/// A synchronization whose diagnostics refuse the tree must not hide the tasks that read
+/// the tree. Only the task that reads the clean run's record, and the final report, wait
+/// for the verdict; every other task waits for materialization alone.
+#[test]
+fn a_refused_verdict_blocks_only_the_readers_of_the_clean_run_record() {
+    let mut blocked = BTreeSet::from(["sync-verdict"]);
+    loop {
+        let before = blocked.len();
+        for task in CHECK_DAG {
+            if task.dependencies.iter().any(|name| blocked.contains(name)) {
+                blocked.insert(task.name);
+            }
+        }
+        if blocked.len() == before {
+            break;
+        }
+    }
+    assert_eq!(
+        blocked,
+        BTreeSet::from(["sync-verdict", "pipeline-run-grade", "compliance-report"])
+    );
+    assert_eq!(task("sync-verdict").dependencies, AFTER_SYNC);
+}
+
 /// The breadth-dominated lanes belong to `make heavy`, not the per-commit gate.
 #[test]
 fn the_heavy_lanes_are_not_scheduled_by_check() {

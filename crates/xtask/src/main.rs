@@ -15,6 +15,13 @@
 //! only read authored sources (`slices/`, `crates/`, `docs/`, `i18n/`, `shapes/`)
 //! are [`ROOT`] and start immediately, concurrently with the synchronization pass
 //! itself.
+//!
+//! `sync` answers whether the tree is materialized; `sync-verdict` answers whether the
+//! pass's diagnostics accept it, and depends on `sync` for the manifest that pass writes.
+//! A task depends on `sync-verdict` if and only if it requires a record that only a clean
+//! pass writes, so under the `generated` output scope a refused tree is still graded by
+//! every task that reads it. Under a wider scope the producer enforces its verdict and a
+//! refused pass fails `sync`. The final report waits for every task.
 
 mod cli;
 mod evidence;
@@ -86,8 +93,26 @@ struct Task {
 const ROOT: &[&str] = &[];
 
 /// The task reads a `generated/` artifact and therefore cannot start until the
-/// synchronization pass has materialized it.
+/// synchronization pass has materialized it. It does not wait for the pass's diagnostic
+/// verdict: under the `generated` output scope `sync` passes when the tree is written
+/// without drift, and `sync-verdict` carries the verdict.
 const AFTER_SYNC: &[&str] = &["sync"];
+
+/// The task reads a record that only a clean synchronization writes.
+const AFTER_SYNC_VERDICT: &[&str] = &["sync-verdict"];
+
+/// The `make` argument that has the `sync` task's `make check-sync` report
+/// materialization alone. Only that task receives it, and only under the `generated`
+/// output scope; the producer honours it only when the holder of the host gate lock for
+/// this worktree is its ancestor. Every other caller enforces the verdict in the producer.
+const DEFERRED_VERDICT: &str = "SYNC_VERDICT=defer";
+
+/// Whether this gate runs the producer under the `generated` output scope, the only scope
+/// whose `check-sync` recipe ends with the producer. `make` exports a selected
+/// `SYNC_OUTPUTS` to this process; unset is the Makefile's default, `generated`.
+fn generated_scope() -> bool {
+    std::env::var("SYNC_OUTPUTS").map_or(true, |scope| scope == "generated")
+}
 
 /// The task needs compiled workspace test binaries. `rust-build` itself depends on
 /// `sync` (the consumer crates' `build.rs` embeds `generated/dist/gmeow.gts`), so this
@@ -99,6 +124,7 @@ const AFTER_RUST_BUILD: &[&str] = &["rust-build"];
 const AFTER_TEST_FIXTURES: &[&str] = &["rust-build", "test-fixtures"];
 
 const FINAL_DEPS: &[&str] = &[
+    "sync-verdict",
     "check-lint",
     "crate-check",
     "helpers-hygiene",
@@ -131,10 +157,21 @@ const FINAL_DEPS: &[&str] = &[
 /// not here.
 const CHECK_DAG: &[Task] = &[
     // The producer. Materializes `generated/` (bundle + fanout) from authored sources.
+    // It fails when a stage cannot produce its output or an artifact drifts; under the
+    // `generated` output scope a refusing diagnostic ledger is left to `sync-verdict`.
     Task {
         name: "sync",
         target: "check-sync",
         dependencies: ROOT,
+    },
+    // The producer's diagnostic verdict. Reads
+    // `.cache/gmeow-sync/manifests/generated-ordinary-default.json`, which
+    // `dev_sync::sync` writes only for a clean run, and the authored inputs that
+    // manifest is stamped with (`dev_sync::witnessed_receipt_root`).
+    Task {
+        name: "sync-verdict",
+        target: "sync-verdict",
+        dependencies: AFTER_SYNC,
     },
     // pre-commit hygiene over the git-tracked tree. `/generated/` is gitignored in
     // full (zero tracked files), so no hook can see a generated artifact.
@@ -175,8 +212,12 @@ const CHECK_DAG: &[Task] = &[
         dependencies: AFTER_SYNC,
     },
     // The sole pre-test fixture producer. Its separately compiled executables publish
-    // exact test-profile action receipts and the generated-bundle import product. Every
-    // test-facing loader is read-only and fails if this node did not complete.
+    // exact test-profile action receipts and the generated-bundle import product, read
+    // from `generated/dist/gmeow.gts`. Every test-facing loader is read-only and fails if
+    // this node did not complete. It also reads
+    // `.cache/gmeow-sync/stage-fixture-candidate-v2.json`, which only a clean update pass
+    // writes, as a cache: an absent or unauthenticated candidate is a miss and the
+    // fixtures are produced from the sources, so the edge is to `sync`.
     Task {
         name: "test-fixtures",
         target: "produce-test-fixtures",
@@ -285,12 +326,13 @@ const CHECK_DAG: &[Task] = &[
     // Reads `.cache/gmeow-sync/pipeline-run-record-committed-v1.ttl`, the record the
     // `sync` node's pipeline run publishes from its stage receipts, and the manifest
     // `.cache/gmeow-sync/manifests/generated-ordinary-default.json` that run writes; it
-    // refuses a record whose receipt root that manifest does not witness. It runs no
-    // pipeline pass of its own.
+    // refuses a record whose receipt root that manifest does not witness. Only a clean
+    // run writes either file, so the edge is to `sync-verdict`. It runs no pipeline pass
+    // of its own.
     Task {
         name: "pipeline-run-grade",
         target: "pipeline-run-grade",
-        dependencies: AFTER_SYNC,
+        dependencies: AFTER_SYNC_VERDICT,
     },
     // The documentation model and the rendered English site come from the
     // bounded content-addressed `.cache/gmeow-sync/actions/` store (the model half in
@@ -472,14 +514,23 @@ impl HostGateLock {
                         std::process::id(),
                         root.display()
                     );
-                    // Owner line is diagnostic only (a cross-user pre-existing file may
-                    // deny the write); the flock is what makes the gate host-atomic, so
-                    // a failed owner write must NOT drop the lock.
-                    let _ = file
+                    // The flock is what makes the gate host-atomic, so a failed owner
+                    // write (a cross-user pre-existing file may deny it) must NOT drop the
+                    // lock. The record is also what the producer reads to honour this
+                    // gate's deferred verdict; without it the `sync` task fails on its
+                    // refusal, so the failed write is reported here.
+                    if let Err(error) = file
                         .set_len(0)
                         .and_then(|()| file.seek(SeekFrom::Start(0)).map(|_| ()))
                         .and_then(|()| file.write_all(owner.as_bytes()))
-                        .and_then(|()| file.flush());
+                        .and_then(|()| file.flush())
+                    {
+                        eprintln!(
+                            "xtask: the host gate lock is held, but its owner record could \
+                             not be written ({error}); the producer will refuse this gate's \
+                             deferred verdict and `sync` will fail"
+                        );
+                    }
                     return Some(Self { file });
                 }
                 Err(TryLockError::WouldBlock) => {
@@ -679,7 +730,10 @@ fn explain_plan(jobs: usize) {
 ///
 /// After sync succeeds, downstream tasks use the staged producer directly. Failed
 /// dependencies prevent their descendants from running, and any task or requested
-/// timing-output failure makes the aggregate result unsuccessful.
+/// timing-output failure makes the aggregate result unsuccessful. Under the `generated`
+/// output scope, a synchronization that materializes the tree and refuses it on
+/// diagnostics passes `sync` and fails `sync-verdict`, so every task that reads the tree
+/// still runs and the gate still fails.
 fn run_check(jobs: usize, timings_json: Option<&Path>) -> ExitCode {
     let root = workspace_root();
     let Some(_lock) = HostGateLock::acquire(&root) else {
@@ -741,6 +795,7 @@ fn run_check(jobs: usize, timings_json: Option<&Path>) -> ExitCode {
             });
             let child = Command::new("make")
                 .arg(spec.target)
+                .args((name == "sync" && generated_scope()).then_some(DEFERRED_VERDICT))
                 .current_dir(&root)
                 .env(LOCK_ROOT_ENV, &canonical)
                 .env(LOCK_TOKEN_ENV, &token)
