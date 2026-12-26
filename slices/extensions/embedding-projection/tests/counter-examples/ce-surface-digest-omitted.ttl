@@ -8,8 +8,8 @@
 # only fires when BOTH surfaces carry the compared digest, so by omitting it the manifest
 # silently DODGES the HARD-FAIL agreement check. Every gmeow:ProfileSurface must now record
 # all three shared-referent digests INDIVIDUALLY, so the omitting surface is itself invalid:
-# it violates the sh:minCount 1 derived from the gmeow:recordsTargetTableDigest allValuesFrom
-# carrier + its class-scoped ClosureEntry (→ shacl.MinCountConstraintComponent), and triggers
+# it violates the sh:minCount 1 derived from the class-scoped ClosureEntry on
+# gmeow:recordsTargetTableDigest (→ shacl.MinCountConstraintComponent), and triggers
 # surface-digest-omitted.rq (→ ce:omitManifest).
 #
 # The projection, its source pack, its family, and its effective space are authored COMPLETE

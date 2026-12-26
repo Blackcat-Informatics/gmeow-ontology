@@ -142,19 +142,19 @@ ex:ecIntervalMissingLowerEndpoint a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/interval-missing-lower-endpoint.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedFailureClass math:UnderspecifiedInterval ;
-    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
-    gmeow:expectedSourceShape math:IntervalLowerEndpointRequiredConstraintProceduralConstraintShape ;
+    gmeow:expectedViolationCode "shacl.MinCountConstraintComponent" ;
+    gmeow:expectedSourceShape math:Interval-shape ;
     gmeow:expectedSoleFinding true ;
-    gmeow:conformanceRationale "The counter-example omits math:lowerEndpoint on a math:Interval that names its upper endpoint and both inclusions, so math:IntervalLowerEndpointRequiredConstraint is the only rule it breaks." .
+    gmeow:conformanceRationale "The counter-example omits math:lowerEndpoint on a math:Interval that names its upper endpoint and both inclusions, so the missing math:lowerEndpoint (sh:minCount 1 on math:Interval-shape, derived from the class-scoped closed-world entry) is the only finding (math:UnderspecifiedInterval)." .
 
 ex:ecIntervalMissingUpperEndpoint a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/interval-missing-upper-endpoint.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedFailureClass math:UnderspecifiedInterval ;
-    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
-    gmeow:expectedSourceShape math:IntervalUpperEndpointRequiredConstraintProceduralConstraintShape ;
+    gmeow:expectedViolationCode "shacl.MinCountConstraintComponent" ;
+    gmeow:expectedSourceShape math:Interval-shape ;
     gmeow:expectedSoleFinding true ;
-    gmeow:conformanceRationale "The counter-example omits math:upperEndpoint on a math:Interval that names its lower endpoint and both inclusions, so math:IntervalUpperEndpointRequiredConstraint is the only rule it breaks." .
+    gmeow:conformanceRationale "The counter-example omits math:upperEndpoint on a math:Interval that names its lower endpoint and both inclusions, so the missing math:upperEndpoint (sh:minCount 1 on math:Interval-shape, derived from the class-scoped closed-world entry) is the only finding (math:UnderspecifiedInterval)." .
 
 ex:ecIntervalTwoLowerEndpoints a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/interval-two-lower-endpoints.ttl" ;
@@ -363,10 +363,10 @@ ex:ecMeasureMissingMass a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/measure-missing-mass.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedFailureClass math:IncompleteMeasure ;
-    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
-    gmeow:expectedSourceShape math:MeasureTotalMassRequiredConstraintProceduralConstraintShape ;
+    gmeow:expectedViolationCode "shacl.MinCountConstraintComponent" ;
+    gmeow:expectedSourceShape math:Measure-shape ;
     gmeow:expectedSoleFinding true ;
-    gmeow:conformanceRationale "The counter-example omits math:totalMass on a math:Measure that names its measurable space, so math:MeasureTotalMassRequiredConstraint is the only rule it breaks (math:IncompleteMeasure)." .
+    gmeow:conformanceRationale "The counter-example omits math:totalMass on a math:Measure that names its measurable space, so the missing math:totalMass (sh:minCount 1 on math:Measure-shape, derived from the class-scoped closed-world entry) is the only finding (math:IncompleteMeasure)." .
 
 # === Rule 15a: a measure evaluation names its measure, subset, and result ==== #
 
@@ -388,10 +388,10 @@ ex:ecMeasureEvaluationMissingResult a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/measure-evaluation-missing-result.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedFailureClass math:UnderspecifiedMeasureEvaluation ;
-    gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
-    gmeow:expectedSourceShape math:MeasureResultRequiredConstraintProceduralConstraintShape ;
+    gmeow:expectedViolationCode "shacl.MinCountConstraintComponent" ;
+    gmeow:expectedSourceShape math:MeasureEvaluation-shape ;
     gmeow:expectedSoleFinding true ;
-    gmeow:conformanceRationale "The counter-example omits math:measureResult on a math:MeasureEvaluation that names its measure and its subset, so math:MeasureResultRequiredConstraint is the only rule it breaks." .
+    gmeow:conformanceRationale "The counter-example omits math:measureResult on a math:MeasureEvaluation that names its measure and its subset, so the missing math:measureResult (sh:minCount 1 on math:MeasureEvaluation-shape, derived from the class-scoped closed-world entry) is the only finding (math:UnderspecifiedMeasureEvaluation)." .
 
 # === Rule 15b: a signed-extended-real slot is finite or one of the two poles = #
 

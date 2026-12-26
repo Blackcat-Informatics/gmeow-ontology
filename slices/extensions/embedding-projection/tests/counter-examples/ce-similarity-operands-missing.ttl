@@ -7,8 +7,8 @@
 # A bare score cannot identify WHICH vector pair produced it, so the proximity is
 # unattributable at the operand grain — a similarity result must be grounded to its actual
 # operands, not merely to whole projections. It violates the sh:minCount 1
-# derived from the gmeow:comparesLeftTarget/gmeow:comparesRightTarget allValuesFrom carriers
-# + their class-scoped ClosureEntries (→ shacl.MinCountConstraintComponent), and triggers
+# derived from the class-scoped ClosureEntries on gmeow:comparesLeftTarget and
+# gmeow:comparesRightTarget (→ shacl.MinCountConstraintComponent), and triggers
 # similarity-operands.rq (→ ce:noOperandObs). The observation deliberately carries only the
 # operand deficiency: its score is a valid Quantity, so no other requiredness fires.
 @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .

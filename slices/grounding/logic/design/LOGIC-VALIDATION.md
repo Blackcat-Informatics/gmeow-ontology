@@ -38,8 +38,9 @@ materialization or identity normalization. It can change the values counted.
 The [OWL 2 EL grammar, §2.2.3](https://www.w3.org/TR/owl2-profiles/)<!-- cite:logic-validation-owlprofile -->
 excludes cardinality expressions. A qualified restriction accepted by a GMEOW
 profile does not thereby become legal OWL 2 EL syntax. For a required value,
-declare the value restriction and a class-scoped closed-world entry as
-[described below](#deriving-the-fragment-from-slice-axioms). Check consistency
+declare a class-scoped closed-world entry as
+[described below](#deriving-the-fragment-from-slice-axioms), with a value
+restriction beside it where the values have one type. Check consistency
 and data completeness separately.
 
 ## The canonical object: the `validation shape` node kind
@@ -184,14 +185,16 @@ second value on a functional property is a genuine violation, not an un-asserted
 therefore only the conservative value-typing under-approximation: a bare `sh:class` obligation,
 vacuously satisfied when the path is absent. It never projects `sh:minCount` by itself.
 
-A genuinely closed-world required path is authored as a `logic:allValuesFrom` value constraint plus
-an explicit `logic:ClosureEntry` carrying `logic:onClass K`, `logic:closureKey P`, and
-`logic:closureValue logic:ClosedWorldClosure`. That class/property pair is the canonical authority
-for adding `sh:minCount 1`. Keeping requiredness out of `logic:someValuesFrom` prevents the native
-reasoner from minting existential witnesses into the shipped closure while preserving the exact
-closed-world validation obligation. A closure entry without `logic:onClass` may still opt a
-property's `logic:domain`/`logic:range` projection in globally, but it cannot make a path required for
-every class that uses the property.
+A genuinely closed-world required path is authored as an explicit `logic:ClosureEntry` carrying
+`logic:onClass K`, `logic:closureKey P`, and `logic:closureValue logic:ClosedWorldClosure`. That
+class/property pair is the canonical authority for adding `sh:minCount 1`, and it adds the minimum
+by itself. A `logic:allValuesFrom` value constraint on the same path contributes the value typing
+and is folded into the same property shape; a property whose values are of more than one kind
+(a literal or a named individual, for example) takes the entry alone. Keeping requiredness out of
+`logic:someValuesFrom` prevents the native reasoner from minting existential witnesses into the
+shipped closure while preserving the exact closed-world validation obligation. A closure entry
+without `logic:onClass` may still opt a property's `logic:domain`/`logic:range` projection in
+globally, but it cannot make a path required for every class that uses the property.
 
 **The statement-layer reifier obligation.** The
 [SHACL 1.2 Core Working Draft, §7.8.5](https://www.w3.org/TR/2026/WD-shacl12-core-20260602/)<!-- cite:logic-validation-shacl12 -->

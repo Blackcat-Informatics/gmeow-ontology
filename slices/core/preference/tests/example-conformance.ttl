@@ -19,9 +19,8 @@
 # are covered by tests/structural.ttl over the module, not as example-conformance cells.
 #
 # THE STANDING FINDINGS (why no cell here declares gmeow:expectedSoleFinding).
-# Every cell in this file used to end "exactly one violation, AND no other". Measured against
-# the harness, that was false for all 29: each run reports TWO further violation-severity
-# results that no fixture introduces and none can remove. Both come from
+# Each run reports TWO violation-severity results that no fixture introduces and none can
+# remove. Both come from
 # gmeow:ProjectionPreservationRecord-shape, as shacl.QualifiedMinCountConstraintComponent on
 # logic:preservationKind, at the module's own second-order honesty boundaries
 # gmeow:GeneralParetoDominanceBoundary and gmeow:ProjectedDagAcyclicityBoundary. Those two
@@ -35,6 +34,10 @@
 # property of the WHOLE report, so while those two results are in every report, no cell here
 # can truthfully declare gmeow:expectedSoleFinding. Each rationale therefore says what it can
 # prove — the named law fired, pinned by IRI — and says why it stops there.
+#
+# The eleven gmeow:ModelConfigDelta cells have a second reason. A missing leg breaks two rules:
+# gmeow:ModelConfigDeltaCompletenessConstraint, which each cell pins, and the sh:minCount 1 that
+# the class-scoped closed-world entry on that leg derives on gmeow:ModelConfigDelta-shape.
 
 @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
 @prefix ex:    <https://blackcatinformatics.ca/gmeow/examples/preference/tests/> .
@@ -160,77 +163,77 @@ ex:ecModelDeltaNoBaseArtifact a gmeow:ExampleConformance ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
     gmeow:expectedSourceShape gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape ;
-    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaBaseArtifact, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — every other leg is present, isolating the missing base artifact. The cell does NOT claim gmeow:expectedSoleFinding, and the reason is not the fixture: EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note, so no counter-example in this slice can be sole." .
+    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaBaseArtifact, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — every other leg is present, isolating the missing base artifact. gmeow:ModelConfigDelta-shape reports the same missing leg as shacl.MinCountConstraintComponent. The cell does NOT claim gmeow:expectedSoleFinding: two shapes report the missing leg, and EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note." .
 
 ex:ecModelDeltaNoTokenizer a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/model-delta-no-tokenizer.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
     gmeow:expectedSourceShape gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape ;
-    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaTokenizer, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing tokenizer. The cell does NOT claim gmeow:expectedSoleFinding, and the reason is not the fixture: EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note, so no counter-example in this slice can be sole." .
+    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaTokenizer, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing tokenizer. gmeow:ModelConfigDelta-shape reports the same missing leg as shacl.MinCountConstraintComponent. The cell does NOT claim gmeow:expectedSoleFinding: two shapes report the missing leg, and EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note." .
 
 ex:ecModelDeltaNoCodebook a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/model-delta-no-codebook.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
     gmeow:expectedSourceShape gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape ;
-    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaCodebook, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing codebook. The cell does NOT claim gmeow:expectedSoleFinding, and the reason is not the fixture: EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note, so no counter-example in this slice can be sole." .
+    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaCodebook, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing codebook. gmeow:ModelConfigDelta-shape reports the same missing leg as shacl.MinCountConstraintComponent. The cell does NOT claim gmeow:expectedSoleFinding: two shapes report the missing leg, and EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note." .
 
 ex:ecModelDeltaNoDatasetProjection a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/model-delta-no-datasetProjection.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
     gmeow:expectedSourceShape gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape ;
-    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaDatasetProjection (the gmeow:DpoView leg is absent entirely), so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing dataset projection. The cell does NOT claim gmeow:expectedSoleFinding, and the reason is not the fixture: EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note, so no counter-example in this slice can be sole." .
+    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaDatasetProjection (the gmeow:DpoView leg is absent entirely), so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing dataset projection. gmeow:ModelConfigDelta-shape reports the same missing leg as shacl.MinCountConstraintComponent. The cell does NOT claim gmeow:expectedSoleFinding: two shapes report the missing leg, and EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note." .
 
 ex:ecModelDeltaNoSelectionQuery a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/model-delta-no-selectionQuery.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
     gmeow:expectedSourceShape gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape ;
-    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaSelectionQuery, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing selection query. The cell does NOT claim gmeow:expectedSoleFinding, and the reason is not the fixture: EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note, so no counter-example in this slice can be sole." .
+    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaSelectionQuery, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing selection query. gmeow:ModelConfigDelta-shape reports the same missing leg as shacl.MinCountConstraintComponent. The cell does NOT claim gmeow:expectedSoleFinding: two shapes report the missing leg, and EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note." .
 
 ex:ecModelDeltaNoPrompt a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/model-delta-no-prompt.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
     gmeow:expectedSourceShape gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape ;
-    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaPromptIdentity, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing prompt identity. The cell does NOT claim gmeow:expectedSoleFinding, and the reason is not the fixture: EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note, so no counter-example in this slice can be sole." .
+    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaPromptIdentity, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing prompt identity. gmeow:ModelConfigDelta-shape reports the same missing leg as shacl.MinCountConstraintComponent. The cell does NOT claim gmeow:expectedSoleFinding: two shapes report the missing leg, and EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note." .
 
 ex:ecModelDeltaNoRubric a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/model-delta-no-rubric.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
     gmeow:expectedSourceShape gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape ;
-    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaRubricIdentity, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing rubric identity. The cell does NOT claim gmeow:expectedSoleFinding, and the reason is not the fixture: EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note, so no counter-example in this slice can be sole." .
+    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaRubricIdentity, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing rubric identity. gmeow:ModelConfigDelta-shape reports the same missing leg as shacl.MinCountConstraintComponent. The cell does NOT claim gmeow:expectedSoleFinding: two shapes report the missing leg, and EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note." .
 
 ex:ecModelDeltaNoEngine a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/model-delta-no-engine.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
     gmeow:expectedSourceShape gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape ;
-    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaEngine, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing engine. The cell does NOT claim gmeow:expectedSoleFinding, and the reason is not the fixture: EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note, so no counter-example in this slice can be sole." .
+    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaEngine, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing engine. gmeow:ModelConfigDelta-shape reports the same missing leg as shacl.MinCountConstraintComponent. The cell does NOT claim gmeow:expectedSoleFinding: two shapes report the missing leg, and EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note." .
 
 ex:ecModelDeltaNoOptimizer a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/model-delta-no-optimizer.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
     gmeow:expectedSourceShape gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape ;
-    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaOptimizer, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing optimizer. The cell does NOT claim gmeow:expectedSoleFinding, and the reason is not the fixture: EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note, so no counter-example in this slice can be sole." .
+    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaOptimizer, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing optimizer. gmeow:ModelConfigDelta-shape reports the same missing leg as shacl.MinCountConstraintComponent. The cell does NOT claim gmeow:expectedSoleFinding: two shapes report the missing leg, and EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note." .
 
 ex:ecModelDeltaNoSeed a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/model-delta-no-seed.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
     gmeow:expectedSourceShape gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape ;
-    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaSeed, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing seed. The cell does NOT claim gmeow:expectedSoleFinding, and the reason is not the fixture: EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note, so no counter-example in this slice can be sole." .
+    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaSeed, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing seed. gmeow:ModelConfigDelta-shape reports the same missing leg as shacl.MinCountConstraintComponent. The cell does NOT claim gmeow:expectedSoleFinding: two shapes report the missing leg, and EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note." .
 
 ex:ecModelDeltaNoEvaluationEvidence a gmeow:ExampleConformance ;
     gmeow:exampleFile "tests/counter-examples/model-delta-no-evaluationEvidence.ttl" ;
     gmeow:expectedOutcome gmeow:violates ;
     gmeow:expectedViolationCode "shacl.SPARQLConstraintComponent" ;
     gmeow:expectedSourceShape gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape ;
-    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaEvaluationEvidence, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing evaluation evidence. The cell does NOT claim gmeow:expectedSoleFinding, and the reason is not the fixture: EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note, so no counter-example in this slice can be sole." .
+    gmeow:conformanceRationale "A gmeow:ModelConfigDelta binds ten of its eleven legs but omits gmeow:deltaEvaluationEvidence, so the ∀→∃(∧×11) SPARQL constraint of gmeow:ModelConfigDeltaCompletenessConstraint (AC5) MUST emit shacl.SPARQLConstraintComponent from gmeow:ModelConfigDeltaCompletenessConstraintProceduralConstraintShape, which gmeow:expectedSourceShape pins by IRI — isolating the missing evaluation evidence. gmeow:ModelConfigDelta-shape reports the same missing leg as shacl.MinCountConstraintComponent. The cell does NOT claim gmeow:expectedSoleFinding: two shapes report the missing leg, and EVERY preference conformance run also reports the two standing loss-ledger findings described in the header note." .
 
 # === geometry — candidates bind the Cl(12)/E8/4096-d substrate ================ #
 ex:ecGeometryWrongCarrierDim a gmeow:ExampleConformance ;
