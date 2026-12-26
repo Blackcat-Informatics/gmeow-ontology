@@ -12432,7 +12432,7 @@ schema:validThrough a gmeow:CreativeWork ;
 
 <https://www.w3.org/TR/did-core/> a gmeow:CreativeWork ;
     dc:type "standard" ;
-    dc:creator "Manu Sporny\nAmy Guy\nMarkus Sabadello\nDrummond Reed" ;
+    dc:creator "Manu Sporny\nDave Longley\nMarkus Sabadello\nDrummond Reed\nOrie Steele\nChristopher Allen" ;
     dcterms:issued "2022-07-19" ;
     dc:source "W3C Recommendation, 19 July 2022" ;
     gmeow:bibliographicCitation "W3C (2022) Decentralized Identifiers (DIDs) v1.0. W3C Recommendation, 19 July 2022." ;
