@@ -126,15 +126,16 @@ PREFIX logic: <https://blackcatinformatics.ca/logic/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 ASK {
-    math:IntervalEndpointsRequiredConstraint a logic:Constraint ;
+    math:IntervalLowerEndpointRequiredConstraint a logic:Constraint ;
         logic:formalizes math:Interval ;
-        logic:integrity/logic:forall/logic:consequent ?both .
-    ?both logic:and/logic:exists/logic:relation math:lowerEndpoint .
-    ?both logic:and/logic:exists/logic:relation math:upperEndpoint .
+        logic:integrity/logic:forall/logic:consequent/logic:exists/logic:relation math:lowerEndpoint .
+    math:IntervalUpperEndpointRequiredConstraint a logic:Constraint ;
+        logic:formalizes math:Interval ;
+        logic:integrity/logic:forall/logic:consequent/logic:exists/logic:relation math:upperEndpoint .
     math:Interval rdfs:subClassOf [ owl:onProperty math:lowerInclusion ; owl:minQualifiedCardinality 1 ; owl:onClass math:EndpointInclusion ] .
     math:Interval rdfs:subClassOf [ owl:onProperty math:upperInclusion ; owl:minQualifiedCardinality 1 ; owl:onClass math:EndpointInclusion ] .
 }""" ;
-    gmeow:saRationale "A math:Interval MUST require both endpoints and both endpoint inclusions. An endpoint is a literal or an infinity pole, so math:IntervalEndpointsRequiredConstraint requires its presence in the data; an inclusion is always a math:EndpointInclusion individual, so a qualified lower bound requires it. Endpoint inclusion is never silently omitted, and which of [0, 1], [0, 1), or (0, 1) is meant is always data." .
+    gmeow:saRationale "A math:Interval MUST require both endpoints and both endpoint inclusions. An endpoint is a literal or an infinity pole, so math:IntervalLowerEndpointRequiredConstraint and math:IntervalUpperEndpointRequiredConstraint require its presence in the data; an inclusion is always a math:EndpointInclusion individual, so a qualified lower bound requires it. Endpoint inclusion is never silently omitted, and which of [0, 1], [0, 1), or (0, 1) is meant is always data." .
 
 # --- 2e. The two endpoint inclusions are typed math:EndpointInclusion individuals (MUST) --- #
 ex:saEndpointInclusionVocabulary a gmeow:StructuralAssertion ;

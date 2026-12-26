@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Counter-example: a math:Interval with a lower endpoint and both inclusions that omits
-# math:upperEndpoint. math:IntervalEndpointsRequiredConstraint is the only rule it breaks
+# math:upperEndpoint. math:IntervalUpperEndpointRequiredConstraint is the only rule it breaks
 # (math:UnderspecifiedInterval). Bound by ex:ecIntervalMissingUpperEndpoint.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .

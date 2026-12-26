@@ -112,7 +112,7 @@ divergent second source), so none of them carries a backing `logic:Constraint`.
 | An intensional set's member condition denotes a `logic:` formula, not a string | SHACL-SPARQL (`math:SetBuilderMemberConditionNodeKindConstraint`, the `logic:` node-kind gate) | `math:StringOnlyMemberCondition` |
 | A complement names its ambient space and its complement-semantics | SHACL Core | `math:UnqualifiedComplement` |
 | A set is extensional or intensional, not silently both | SHACL-SPARQL | `math:AmbiguousSetExtent` |
-| A `math:Interval` names both endpoints and both endpoint inclusions (inclusion is never silently omitted) | SHACL-SPARQL for the presence of each endpoint (`math:IntervalEndpointsRequiredConstraint`); SHACL Core for the inclusions and for at most one value of each | `math:UnderspecifiedInterval` |
+| A `math:Interval` names both endpoints and both endpoint inclusions (inclusion is never silently omitted) | SHACL-SPARQL for the presence of each endpoint (`math:IntervalLowerEndpointRequiredConstraint`, `math:IntervalUpperEndpointRequiredConstraint`); SHACL Core for the inclusions and for at most one value of each | `math:UnderspecifiedInterval` |
 | A `math:Function` declares its domain and codomain | SHACL Core | `math:UnframedFunction` |
 | A `math:PiecewiseFunction` declares at least one `math:hasPiece`, and every `math:FunctionPiece` names exactly one `math:pieceDomain` (a `math:Interval`) | SHACL Core target, with qualified upper bounds declared in [the module](../module.ttl) | `math:UnderspecifiedPiecewiseFunction` |
 
