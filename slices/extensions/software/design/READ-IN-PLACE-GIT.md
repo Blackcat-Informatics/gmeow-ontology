@@ -81,6 +81,22 @@ TreeEntry. Neither dirty nor untracked observations require a content digest,
 and false untracked status does not imply committed membership. RecordedAt and
 existing provenance distinguish observation time from author and tagger clocks.
 
+The files of a view are read from its paths. `pathBlob` names the Blob whose
+bytes stand at a TreePathOccurrence or a WorkingTreeEntry, and `pathMode` the
+exact octal mode string recorded there. A bare repository has no checkout, so its
+paths are TreePathOccurrence records alone and carry both terms without a
+working-entry type. On a committed path the two repeat what the terminal entry
+states in its owning tree: `pathBlob` names the Blob that the pathEntry's
+`treeEntryObject` names, and `pathMode` carries the same octal spelling as its `treeEntryMode`. These remain
+the only target and mode carriers on a TreeEntry, which is disjoint from
+WorkingTreeEntry. Directory and gitlink paths, and working entries whose bytes
+were not recorded as a blob, have no `pathBlob`. `blobText` gives the exact
+characters of a Blob whose whole content is valid UTF-8, held once on the blob
+however many paths it stands at; a blob that is not valid UTF-8 has no value, and
+the absence asserts nothing. Each of the three is optional and has at most one
+value, stated as per-class restrictions on TreePathOccurrence, WorkingTreeEntry
+and Blob.
+
 ## Canonical ownership
 
 The open GitObjectFormat vocabulary selects object-id semantics. Two guarded

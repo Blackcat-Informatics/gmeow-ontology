@@ -486,7 +486,7 @@ msgid "Avoid for cryptographic or protocol identifiers (use gmeow:nostrPubkey, g
 msgstr "À éviter pour les identifiants cryptographiques ou de protocole (utiliser gmeow:nostrPubkey, gmeow:nip05 ou gmeow:activityPubActor) et pour le nom personnel du titulaire (utiliser la couche de noms de gmeow:Agent)."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountService|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid for the holder of the account (use gmeow:holdsAccount) and for the service's homepage IRI (use gmeow:accountServiceHomepage); since it is functional, never assert two services for one account ; a host change that keeps the account's identifier keeps the account and is recorded as a time-scoped gmeow:accountServiceEndpoint statement."
+msgid "Avoid for the holder of the account (use gmeow:holdsAccount) and for the service's homepage IRI (use gmeow:accountServiceHomepage); since it is functional, never assert two services for one account; a host change that keeps the account's identifier keeps the account and is recorded as a time-scoped gmeow:accountServiceEndpoint statement."
 msgstr "À éviter pour le titulaire du compte (utiliser gmeow:holdsAccount) et pour l’IRI de la page d’accueil du service (utiliser gmeow:accountServiceHomepage) ; étant fonctionnelle, n’affirmer jamais deux services pour un même compte ; un changement d’hôte qui conserve l’identifiant du compte garde le compte et s’enregistre comme une déclaration gmeow:accountServiceEndpoint limitée dans le temps."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/accountServiceHomepage|https://blackcatinformatics.ca/gmeow/avoidWhen"
@@ -760,3 +760,139 @@ msgstr "Une étiquette dotée d'un CID s'applique à cette version de la publica
 msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqAtLabelFieldsLandOnClaim|https://blackcatinformatics.ca/gmeow/cqRationale"
 msgid "Every projected label field lands on the claim token, its expressed proposition, its validity or its signature, and none on a statement about the labelled subject, so a signed label never entails what it asserts. The schema version has no projection."
 msgstr "Chaque champ d'étiquette projeté aboutit au jeton d'assertion, à la proposition qu'il exprime, à sa validité ou à sa signature, et aucun à un énoncé sur le sujet étiqueté, de sorte qu'une étiquette signée n'entraîne jamais ce qu'elle affirme. La version du schéma n'a pas de projection."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/slices/accounts|https://blackcatinformatics.ca/gmeow/sliceConsumer"
+msgid "Online accounts for the mail corpus, email delivery, and finance; the PaymentMethod value vocabulary for finance and organization."
+msgstr "Comptes en ligne pour le corpus de courrier, la remise des courriels et la finance ; le vocabulaire de valeurs PaymentMethod pour la finance et l’organisation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqHandleHolderBeforeTransfer|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Before the transfer the handle belongs to the original account."
+msgstr "Avant le transfert, le pseudonyme appartient au compte d’origine."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqHandleHolderAfterTransfer|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "After the transfer the same handle belongs to the other account, and the original account is not returned."
+msgstr "Après le transfert, le même pseudonyme appartient à l’autre compte, et le compte d’origine ne figure pas dans la réponse."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqEndpointBeforeMigration|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Before the migration the account is hosted at the first endpoint."
+msgstr "Avant la migration, le compte est hébergé au premier point d’hébergement."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqEndpointAfterMigration|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "After a DID-preserving migration the same account is hosted at the second endpoint; no second account appears."
+msgstr "Après une migration qui conserve le DID, le même compte est hébergé au second point d’hébergement ; aucun second compte n’apparaît."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqSameAccountAcrossMigration|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Every account that carries the migrated DID or either hosting endpoint is the one original account, so the hosting change adds an endpoint statement and never a second account."
+msgstr "Tout compte qui porte le DID migré ou l’un ou l’autre des points d’hébergement est l’unique compte d’origine, de sorte que le changement d’hébergement ajoute un énoncé de point d’hébergement et jamais un second compte."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqSignerAtSigningTime|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Each signed record is explained by the key binding that applied when it was made. The record signed after the rotation with the retired key has no row, and records made before and after the handle transfer keep their own accounts."
+msgstr "Chaque enregistrement signé s’explique par la liaison de clé en vigueur au moment de sa création. L’enregistrement signé après la rotation avec la clé retirée n’a aucune ligne, et les enregistrements créés avant et après le transfert du pseudonyme gardent leurs propres comptes."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqStaleKeySignature|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A record signed with a key after that key's binding ended is stale: the question returns it with the key and the account whose binding had ended, and no binding of that key applied when the record was made."
+msgstr "Un enregistrement signé avec une clé après la fin de la liaison de cette clé est périmé : la question le renvoie avec la clé et le compte dont la liaison avait pris fin, et aucune liaison de cette clé ne s’appliquait au moment de sa création."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqCurrentSigningKey|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "After the rotation only the new key is currently bound; the retired key stays on record without being current."
+msgstr "Après la rotation, seule la nouvelle clé est actuellement liée ; la clé retirée reste consignée sans être courante."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqHandleCheckOutcomes|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "Every check keeps its own explicit outcome: reciprocal, one-sided in either direction, and an unreachable resolver, none collapsed into a pass or fail flag."
+msgstr "Chaque vérification garde son propre résultat explicite : réciproque, unilatéral dans l’un ou l’autre sens, ou résolveur injoignable, sans qu’aucun soit réduit à un indicateur de réussite ou d’échec."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqResolutionEvidence|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A check retains its resolver, the revision of the document it read and its observation time."
+msgstr "Une vérification conserve son résolveur, la révision du document qu’elle a lu et son heure d’observation."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqUnreachableResolverHasNoDocument|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "An unreachable result records a direction of the check that did not complete, so it cannot be read as evidence for or against the binding."
+msgstr "Un résultat injoignable consigne un sens de la vérification qui n’a pas abouti ; il ne peut donc être lu comme une preuve pour ou contre la liaison."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/cqQuoteReferencedCid|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A strong reference names particular content by URI and CID. The quote answers with the CID it referenced and the CID the slot holds now, read separately, so an edit does not move the quote to the newer version."
+msgstr "Une référence forte désigne un contenu précis par URI et CID. La citation répond avec le CID qu’elle a référencé et le CID que l’emplacement contient maintenant, lus séparément, de sorte qu’une modification ne déplace pas la citation vers la version plus récente."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/cqLabelsInForce|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A label is in force while its expiry is later than the instant asked about and no retraction names it. Retraction is a separate claim, so the label itself is not deleted."
+msgstr "Une étiquette est en vigueur tant que son échéance est postérieure à l’instant considéré et qu’aucun retrait ne la nomme. Le retrait est une assertion distincte, de sorte que l’étiquette elle-même n’est pas supprimée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqReassignedHandleHolderHasNoGrant|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The account that holds the handle after the transfer is granted nothing by that fact. The grant made to the earlier holder stays with the earlier account."
+msgstr "Le compte qui détient le pseudonyme après le transfert ne reçoit rien de ce seul fait. L’autorisation accordée au détenteur précédent reste attachée au compte précédent."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqReassignedHandleHolderHasNoWebId|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The account that holds the handle after the transfer carries no WebID. The WebID bound to the earlier holder stays with the earlier account, and equal handles never join the two."
+msgstr "Le compte qui détient le pseudonyme après le transfert ne porte aucun WebID. Le WebID lié au détenteur précédent reste attaché au compte précédent, et des pseudonymes identiques ne réunissent jamais les deux."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/tests/cqSignedBytesWithoutAuthorship|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A verified signature ties signed bytes to an account, not to an author. The records that carry no authorship claim have no author row, and the one record with an authorship claim keeps it as its own statement."
+msgstr "Une signature vérifiée rattache des octets signés à un compte, non à un auteur. Les enregistrements sans assertion de paternité n’ont aucune ligne d’auteur, et le seul enregistrement doté d’une assertion de paternité la conserve comme énoncé distinct."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/cqDeletedPostSuppressedFromCurrentAnswer|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A deletion suppresses the post from the current answer with gmeow:displayable false. The suppressed post is not removed from the record, so only the live post is current."
+msgstr "Une suppression retire la publication de la réponse courante au moyen de gmeow:displayable false. La publication masquée n’est pas retirée de l’enregistrement, de sorte que seule la publication active est courante."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/cqDeletedPostRemainsOnRecord|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The deleted post stays on record and the deletion names it as a separate claim. The historical answer still finds the post, though the current answer does not return it."
+msgstr "La publication supprimée reste consignée et la suppression la nomme dans une assertion distincte. La réponse historique trouve encore la publication, bien que la réponse courante ne la renvoie pas."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/cqStrongRefResolves|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A quote whose strong reference names a record in the repository resolves to that record. The quote naming no record is excluded from the resolved answer."
+msgstr "Une citation dont la référence forte nomme un enregistrement du dépôt se résout vers cet enregistrement. La citation qui ne nomme aucun enregistrement est exclue de la réponse résolue."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/tests/cqStrongRefUnresolved|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "A strong reference that names no record in the repository is reported as unresolved, with the quote that holds it, so the absence is visible rather than silently dropped."
+msgstr "Une référence forte qui ne nomme aucun enregistrement du dépôt est signalée comme non résolue, avec la citation qui la porte, de sorte que l’absence reste visible au lieu d’être écartée en silence."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/cqReaderViewHasOnlyVisiblePost|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The reader view answers with exactly the post the reader may see."
+msgstr "La vue du lecteur répond avec exactement la publication que le lecteur peut voir."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/cqNonAcknowledgementAbsentFromReaderView|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The reader-visible graph holds no decision that acknowledges an omission, so the non-acknowledgement is not visible to the reader."
+msgstr "Le graphe visible par le lecteur ne contient aucune décision reconnaissant une omission, de sorte que la non-reconnaissance d’existence n’est pas visible pour le lecteur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/cqNonAcknowledgementHeldOnPolicySide|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The withholding decision is recorded on the policy side, where its protected label stays."
+msgstr "La décision de rétention est consignée du côté de la politique, où reste son étiquette protégée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-protected/cqReaderViewHasNoProtectedTrace|https://blackcatinformatics.ca/gmeow/cqRationale"
+msgid "The reader-visible graph carries no triple that names the withheld label or the decision as subject or object, so a copied label or policy triple fails this question."
+msgstr "Le graphe visible par le lecteur ne porte aucun triplet qui nomme l’étiquette retenue ou la décision comme sujet ou comme objet, de sorte qu’une étiquette ou un triplet de politique recopié fait échouer cette question."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/livePost|https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/text"
+msgid "Still published."
+msgstr "Toujours publiée."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/deletedPost|https://blackcatinformatics.ca/gmeow/examples/accounts/at-deletion/text"
+msgid "Withdrawn by its author."
+msgstr "Retirée par son auteur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/postOriginal|https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/text"
+msgid "Released the parser."
+msgstr "L’analyseur est publié."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/replyToOriginal|https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/text"
+msgid "Thanks, testing it now."
+msgstr "Merci, je le teste maintenant."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/quotePost|https://blackcatinformatics.ca/gmeow/examples/accounts/at-records/text"
+msgid "Quoting the release."
+msgstr "Je cite la publication de la version."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/targetPost|https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/text"
+msgid "A post that exists."
+msgstr "Une publication qui existe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/resolvedQuote|https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/text"
+msgid "Quoting a post that exists."
+msgstr "Citation d’une publication qui existe."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/danglingQuote|https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/text"
+msgid "Quoting a post that is not in this repository."
+msgstr "Citation d’une publication absente de ce dépôt."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/lateQuote|https://blackcatinformatics.ca/gmeow/examples/accounts/at-unresolved/text"
+msgid "Quoting a post that was later deleted."
+msgstr "Citation d’une publication supprimée par la suite."

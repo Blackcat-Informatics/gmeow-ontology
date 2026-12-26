@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Competency questions for hosted application bindings, run over the synthetic
-# release manifest in examples/hosted-release.trig in the asserted lane.
+# release manifest in examples/hosted-release.trig in the asserted lane, and for
+# the files of a Git view, run over examples/read-in-place-git.ttl.
 
 @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .
@@ -138,3 +139,46 @@ tests:rowRestoreKeepsArchive a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "newer" ; gmeow:cellValueIri ex:editorRestoreBinding ] ,
         [ a gmeow:ExpectedCell ; gmeow:cellVar "older" ; gmeow:cellValueIri ex:editorRollbackBinding ] ,
         [ a gmeow:ExpectedCell ; gmeow:cellVar "resource" ; gmeow:cellValueIri ex:archive ] .
+
+# --- Files of a Git view read in place, answered from examples/read-in-place-git.ttl:
+#     the blob standing at each path, its mode and the blob's text.
+
+@prefix rip:   <https://blackcatinformatics.ca/gmeow/examples/software/read-in-place/tests/> .
+
+rip:cqTextAtPath a gmeow:CompetencyQuestion ;
+    gmeow:cqDataFile "examples/read-in-place-git.ttl" ;
+    gmeow:cqReasoning gmeow:reasoningNone ;
+    gmeow:cqQuery """PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+SELECT ?entry ?path ?blob ?mode ?text WHERE {
+  ?entry gmeow:pathBlob ?blob ;
+         gmeow:repositoryPath ?path ;
+         gmeow:pathMode ?mode .
+  ?blob gmeow:blobText ?text .
+}""" ;
+    gmeow:cqRationale "A committed path and a checkout path each name the blob standing there and its mode, and the text is read once from the blob. A blob that carries no text answers no row, so the paths at which it stands are not returned."@x-gmeow-english ;
+    gmeow:cqResultShape rip:cqTextAtPathShape ;
+    gmeow:cqExactRows true ;
+    gmeow:cqExpectRow rip:rowCommittedReadme , rip:rowWorkingReadme .
+
+rip:cqTextAtPathShape a logic:ResultShape ;
+    logic:shapeCardinality logic:RowsExact ;
+    logic:declaresColumn
+        [ logic:columnVariable "entry" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "path" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "blob" ; logic:columnTermKind logic:TermKindIri ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "mode" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] ,
+        [ logic:columnVariable "text" ; logic:columnTermKind logic:TermKindLiteral ; logic:columnBinding logic:BindingRequired ] .
+
+rip:rowCommittedReadme a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://example.org/read-in-place-git/pathReadme> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "path" ; gmeow:cellValueLiteral "README" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "blob" ; gmeow:cellValueIri <https://example.org/read-in-place-git/readmeBlob> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "mode" ; gmeow:cellValueLiteral "100644" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "text" ; gmeow:cellValueLiteral "Archive notes for the read-in-place scene." ] .
+
+rip:rowWorkingReadme a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "entry" ; gmeow:cellValueIri <https://example.org/read-in-place-git/workingReadme> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "path" ; gmeow:cellValueLiteral "README" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "blob" ; gmeow:cellValueIri <https://example.org/read-in-place-git/readmeBlob> ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "mode" ; gmeow:cellValueLiteral "100644" ] ,
+        [ a gmeow:ExpectedCell ; gmeow:cellVar "text" ; gmeow:cellValueLiteral "Archive notes for the read-in-place scene." ] .
