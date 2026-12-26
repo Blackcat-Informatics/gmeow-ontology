@@ -50,10 +50,10 @@ gmeow:CandidateSet
 
 gmeow:hasCandidate
     a logic:ObjectProperty ;
-    rdfs:domain gmeow:CandidateSet ;
+    logic:domain gmeow:CandidateSet ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/preference> ;
     rdfs:label "has candidate"@x-gmeow-english ;
-    rdfs:range gmeow:InformationObject ;
+    logic:range gmeow:InformationObject ;
     logic:subPropertyOf gmeow:hasPart ;
     skos:definition "Relates a gmeow:CandidateSet to an alternative that is a member of its roster — a subproperty of the EXISTING gmeow:hasPart (it REUSES the mereological spine rather than minting a parallel membership relation), so candidate membership participates in ordinary part queries. Non-functional: a set has many candidates. A class-scoped closed-world logic:ClosureEntry on this property requires each set to have at least one candidate. An object with no gmeow:hasCandidate edge is unlisted, not asserted to be outside the set."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
@@ -137,10 +137,10 @@ gmeow:contextGeneration
 
 gmeow:registersObservation
     a logic:ObjectProperty ;
-    rdfs:domain gmeow:ComparisonContext ;
+    logic:domain gmeow:ComparisonContext ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/preference> ;
     rdfs:label "registers observation"@x-gmeow-english ;
-    rdfs:range gmeow:PreferenceObservation ;
+    logic:range gmeow:PreferenceObservation ;
     skos:definition "Relates a gmeow:ComparisonContext to a gmeow:PreferenceObservation made under it — the vantages the context gathers. gmeow:NoGlobalWinnerWithoutConsensusConstraint checks a consensus section against EVERY registered observation (F2): a section that omits a registered dissenting observation does not cover the whole base and cannot license a global winner. A context may register no observation. Non-functional: a context gathers many co-equal vantages (Principle 9)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
@@ -601,10 +601,10 @@ gmeow:consensusGlobalSection
 
 gmeow:sectionContext
     a logic:ObjectProperty ;
-    rdfs:domain gmeow:ConsensusSection ;
+    logic:domain gmeow:ConsensusSection ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/preference> ;
     rdfs:label "section context"@x-gmeow-english ;
-    rdfs:range gmeow:ComparisonContext ;
+    logic:range gmeow:ComparisonContext ;
     skos:definition "Relates a gmeow:ConsensusSection to the gmeow:ComparisonContext whose registered observations it must reconcile in full (F2). It is the edge gmeow:NoGlobalWinnerWithoutConsensusConstraint follows from a section to the registered observations it checks the section against."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
