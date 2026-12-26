@@ -30631,8 +30631,8 @@ msgid "Measure total-mass required constraint"
 msgstr "Contrainte de présence de la masse totale d’une mesure"
 
 msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A closed-world integrity constraint: every math:Measure carries at least one math:totalMass value, which is a non-negative numeric literal or math:PositiveInfinity."
-msgstr "Contrainte d’intégrité en monde clos : chaque math:Measure porte au moins une valeur math:totalMass, qui est un littéral numérique non négatif ou math:PositiveInfinity."
+msgid "A closed-world integrity constraint: every math:Measure carries at least one math:totalMass value, which is a finite non-negative numeric literal or math:PositiveInfinity."
+msgstr "Contrainte d’intégrité en monde clos : chaque math:Measure porte au moins une valeur math:totalMass, qui est un littéral numérique fini non négatif ou math:PositiveInfinity."
 
 msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The constraint requires that a total mass is present. The upper bound on math:Measure limits it to one value, and math:MeasureTotalMassValueConstraint decides which values are admitted."
@@ -30647,8 +30647,8 @@ msgid "Avoid it for a total mass that is present and not admitted, which math:Me
 msgstr "À éviter pour une masse totale présente mais non admise, que signale math:MeasureTotalMassValueConstraint."
 
 msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Give each math:Measure one math:totalMass: a non-negative numeric literal, or math:PositiveInfinity for an infinite measure."
-msgstr "Donner à chaque math:Measure une math:totalMass : un littéral numérique non négatif, ou math:PositiveInfinity pour une mesure infinie."
+msgid "Give each math:Measure one math:totalMass: a finite non-negative numeric literal, or math:PositiveInfinity for an infinite measure."
+msgstr "Donner à chaque math:Measure une math:totalMass : un littéral numérique fini non négatif, ou math:PositiveInfinity pour une mesure infinie."
 
 msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "exf:mu a math:Measure ; math:measureOn exf:space . # no total mass -> math:IncompleteMeasure"

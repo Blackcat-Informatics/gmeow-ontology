@@ -30631,8 +30631,8 @@ msgid "Measure total-mass required constraint"
 msgstr "测度总质量必需约束"
 
 msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
-msgid "A closed-world integrity constraint: every math:Measure carries at least one math:totalMass value, which is a non-negative numeric literal or math:PositiveInfinity."
-msgstr "闭世界完整性约束：每个 math:Measure 都至少携带一个 math:totalMass 值，该值是非负数值字面量或 math:PositiveInfinity。"
+msgid "A closed-world integrity constraint: every math:Measure carries at least one math:totalMass value, which is a finite non-negative numeric literal or math:PositiveInfinity."
+msgstr "闭世界完整性约束：每个 math:Measure 都至少携带一个 math:totalMass 值，该值是有限非负数值字面量或 math:PositiveInfinity。"
 
 msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The constraint requires that a total mass is present. The upper bound on math:Measure limits it to one value, and math:MeasureTotalMassValueConstraint decides which values are admitted."
@@ -30647,8 +30647,8 @@ msgid "Avoid it for a total mass that is present and not admitted, which math:Me
 msgstr "总质量存在但不被接纳时避免使用；该情形由 math:MeasureTotalMassValueConstraint 报告。"
 
 msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Give each math:Measure one math:totalMass: a non-negative numeric literal, or math:PositiveInfinity for an infinite measure."
-msgstr "为每个 math:Measure 给出一个 math:totalMass：非负数值字面量，或对无穷测度使用 math:PositiveInfinity。"
+msgid "Give each math:Measure one math:totalMass: a finite non-negative numeric literal, or math:PositiveInfinity for an infinite measure."
+msgstr "为每个 math:Measure 给出一个 math:totalMass：有限非负数值字面量，或对无穷测度使用 math:PositiveInfinity。"
 
 msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "exf:mu a math:Measure ; math:measureOn exf:space . # no total mass -> math:IncompleteMeasure"

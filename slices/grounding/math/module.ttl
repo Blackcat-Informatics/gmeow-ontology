@@ -16841,15 +16841,15 @@ math:MeasureTotalMassRequiredConstraint
     rdfs:label "Measure total-mass required constraint"@x-gmeow-english ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     gmeow:graphBoxRole gmeow:boxTBox ;
-    skos:definition "A closed-world integrity constraint: every math:Measure carries at least one math:totalMass value, which is a non-negative numeric literal or math:PositiveInfinity."@x-gmeow-english ;
+    skos:definition "A closed-world integrity constraint: every math:Measure carries at least one math:totalMass value, which is a finite non-negative numeric literal or math:PositiveInfinity."@x-gmeow-english ;
     skos:scopeNote "The constraint requires that a total mass is present. The upper bound on math:Measure limits it to one value, and math:MeasureTotalMassValueConstraint decides which values are admitted."@x-gmeow-english ;
     gmeow:useWhen "Use when citing the rule that a measure record states the mass of its whole space."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid it for a total mass that is present and not admitted, which math:MeasureTotalMassValueConstraint reports."@x-gmeow-english ;
-    gmeow:howToUse "Give each math:Measure one math:totalMass: a non-negative numeric literal, or math:PositiveInfinity for an infinite measure."@x-gmeow-english ;
+    gmeow:howToUse "Give each math:Measure one math:totalMass: a finite non-negative numeric literal, or math:PositiveInfinity for an infinite measure."@x-gmeow-english ;
     skos:example "exf:mu a math:Measure ; math:measureOn exf:space . # no total mass -> math:IncompleteMeasure"@x-gmeow-english ;
     logic:formalizes math:Measure ;
     gmeow:enforcesFailureClass math:IncompleteMeasure ;
-    logic:message "A math:Measure must declare its math:totalMass, a non-negative numeric literal or math:PositiveInfinity (math:IncompleteMeasure)." ;
+    logic:message "A math:Measure must declare its math:totalMass, a finite non-negative numeric literal or math:PositiveInfinity (math:IncompleteMeasure)." ;
     logic:integrity math:mmrForall .
 math:mmrForall a logic:Formula ;
     logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
