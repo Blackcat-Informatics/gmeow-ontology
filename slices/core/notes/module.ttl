@@ -373,9 +373,9 @@ gmeow:NoteContentConstraint
     logic:message "A Note must have gmeow:noteContent or at least one rdfs:label." .
 
 
-# The two locators stay decidable without an existential: gmeow:NoteContentConstraint above requires
-# one of them in the data, and every rdfs:label of a Note is a literal. rdfs:label is an annotation
-# property, so a lower bound on it has no declared kind of witness; the universal restriction needs none.
+# A Note needs content or a label. gmeow:NoteContentConstraint requires one of them in the data, and
+# every rdfs:label of a Note is a literal. rdfs:label is an annotation property, so a lower bound on it
+# has no declared kind of witness; the universal restriction needs none.
 gmeow:Note logic:subClassOf
     [ a logic:Restriction ; logic:onProperty rdfs:label ; logic:allValuesFrom rdfs:Literal ] .
 
