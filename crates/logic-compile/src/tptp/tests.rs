@@ -240,6 +240,9 @@ fn quoted_payload_remains_unasserted() {
     );
 }
 
+/// PROTECTS: a selected top-level atom over the procedural `logic:termEqual` has no asserted
+/// reading, so the compiler refuses it as `PROCEDURAL_ATOM_AT_TOP_LEVEL` and the admission holds
+/// the formula as a required malformed unit that blocks the whole proof problem.
 #[test]
 fn selected_formula_with_term_equal_is_a_required_blocker() {
     let (admission, projection) = project(
@@ -255,8 +258,13 @@ fn selected_formula_with_term_equal_is_a_required_blocker() {
     assert!(projection.problem.is_none());
     assert!(admission.blockers().any(|unit| matches!(
         &unit.disposition,
-        crate::frontend::SemanticUnitDisposition::Blocked { code, .. }
-            if code == "UNSUPPORTED_SELECTED_FORMULA"
+        crate::frontend::SemanticUnitDisposition::Malformed { code, .. }
+            if code == "MALFORMED_SELECTED_FORMULA"
+    )));
+    assert!(admission.blockers().any(|unit| matches!(
+        &unit.disposition,
+        crate::frontend::SemanticUnitDisposition::Malformed { reason, .. }
+            if reason.contains("PROCEDURAL_ATOM_AT_TOP_LEVEL")
     )));
 }
 

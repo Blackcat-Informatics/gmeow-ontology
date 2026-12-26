@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Counter-example: a math:MeasureEvaluation that names its measure and its subset and omits
-# math:measureResult. math:MeasureResultRequiredConstraint is the only rule it breaks
-# (math:UnderspecifiedMeasureEvaluation). Bound by ex:ecMeasureEvaluationMissingResult.
+# math:measureResult. The sh:minCount 1 that the class-scoped closed-world entry derives on
+# math:MeasureEvaluation-shape is the only rule it breaks (math:UnderspecifiedMeasureEvaluation).
+# Bound by ex:ecMeasureEvaluationMissingResult.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .
 

@@ -7,7 +7,7 @@
 # similarity result must be grounded to its actual operands, not merely to whole
 # projections. Independent
 # SPARQL twin of the gmeow:comparesLeftTarget/gmeow:comparesRightTarget requiredness
-# (allValuesFrom carrier + class-scoped ClosureEntry, lowered to sh:minCount 1) —
+# (a class-scoped ClosureEntry on each, lowered to sh:minCount 1) —
 # the live, reasoning-independent check of the same invariant the derived SHACL
 # surface enforces.
 PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>

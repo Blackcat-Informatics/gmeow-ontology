@@ -2747,8 +2747,8 @@ gmeow:correspondenceScope
     gmeow:graphBoxRole gmeow:boxRBox ;
     gmeow:useWhen "Use to bound what a correspondence is claimed to cover."@x-gmeow-english .
 
-# Required paths pair value restrictions with class-scoped closure. Upper bounds remain
-# independent. An authority claim has one order, one force, at most one opinion role and one
+# Class-scoped closure entries require the paths and value restrictions type them. Upper bounds
+# remain independent. An authority claim has one order, one force, at most one opinion role and one
 # issue, and names at least one proposition. A dependency and a correspondence name each
 # endpoint exactly once.
 gmeow:AuthorityClaim logic:subClassOf
@@ -3151,8 +3151,8 @@ gmeow:InterpretationWithdrawal logic:subClassOf
     [ a logic:Restriction ; logic:onProperty gmeow:withdrawsClaim ; logic:allValuesFrom gmeow:AuthorityClaim ] ,
     [ a logic:Restriction ; logic:onProperty gmeow:withdrawalSource ; logic:allValuesFrom gmeow:CitationAct ] .
 
-# Required paths of provision versions, transition rules, applicability evaluations and interpretation
-# withdrawals pair each value restriction with a class-scoped closure entry.
+# A class-scoped closure entry requires each required path of provision versions, transition rules,
+# applicability evaluations and interpretation withdrawals; the value restrictions type the values.
 [ a logic:ClosureEntry ; logic:onClass gmeow:ProvisionVersion ; logic:closureKey "https://blackcatinformatics.ca/gmeow/versionJurisdiction" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass gmeow:ProvisionVersion ; logic:closureKey "https://blackcatinformatics.ca/gmeow/versionBeganBy" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass gmeow:ProvisionVersion ; logic:closureKey "https://blackcatinformatics.ca/gmeow/versionSource" ; logic:closureValue logic:ClosedWorldClosure ] .

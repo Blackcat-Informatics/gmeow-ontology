@@ -172,9 +172,9 @@ OWL, SHACL, ShEx and Datalog are generated lossy projections of the `logic:` cor
   with `logic:onClass`. The pipeline derives the SHACL and ShEx. Never the unqualified
   `logic:cardinality`, `logic:minCardinality` or `logic:maxCardinality`: they are outside the EL
   fragment and fail `make reason-verify`.
-* **A required path** (closed world, at least one value) is `logic:allValuesFrom` plus an explicit
-  `logic:ClosureEntry` (`logic:onClass`, `logic:closureKey`, `logic:closureValue
-  logic:ClosedWorldClosure`), never a bare existential.
+* **A required path** (closed world, at least one value) is an explicit `logic:ClosureEntry`
+  (`logic:onClass`, `logic:closureKey`, `logic:closureValue logic:ClosedWorldClosure`), with
+  `logic:allValuesFrom` beside it where the values have one type; never a bare existential.
 * **Procedural and cross-node checks** (comparisons, guarded existence, uniqueness, forbidden
   patterns) are a `logic:Constraint` whose `logic:integrity` is a real `logic:Formula` tree, with
   `logic:formalizes` and `logic:message`. The pipeline lowers it to a SPARQL constraint. Slice

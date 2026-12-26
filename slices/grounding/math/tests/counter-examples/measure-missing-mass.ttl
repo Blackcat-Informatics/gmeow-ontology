@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:MeasureShape: a math:Measure declaring its space but
-# omitting math:totalMass (math:MeasureTotalMassRequiredConstraint), so validation MUST emit
-# shacl.SPARQLConstraintComponent (and no other finding).
+# Counter-example for math:Measure-shape: a math:Measure declaring its space but
+# omitting math:totalMass (sh:minCount 1, derived from the class-scoped closed-world entry), so
+# validation MUST emit shacl.MinCountConstraintComponent (and no other finding).
 # Bound by tests/example-conformance.ttl (ex:ecMeasureMissingMass).
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .

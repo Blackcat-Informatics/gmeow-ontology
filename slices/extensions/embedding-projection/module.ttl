@@ -49,7 +49,7 @@ gmeow:DeclassificationAct
     skos:example "ex:declass1 a gmeow:DeclassificationAct ; gmeow:declassifies ex:proj1 ; gmeow:wasGeneratedBy ex:reviewInvocation ; gmeow:wasAssociatedWith ex:reviewer ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid lowering a projection's sensitivity below its source without a DeclassificationAct (silent capability degradation is forbidden — the review is the whole point), avoid minting a BARE act that only gmeow:declassifies but names no reviewing invocation (gmeow:wasGeneratedBy) and no authorizing agent (gmeow:wasAssociatedWith) — an unreviewable act is itself invalid and never warrants a drop — and avoid conflating it with regeneration determinism or correspondence preservation."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
-    gmeow:howToUse "Mint a gmeow:DeclassificationAct, point it at the projection with gmeow:declassifies, make it REVIEWABLE by attributing it with the REQUIRED gmeow:wasGeneratedBy (the reviewing invocation/activity) and the REQUIRED gmeow:wasAssociatedWith (the authorizing reviewing agent) — both are mandatory (allValuesFrom carrier + ClosedWorldClosure), so a bare act is rejected — carry gmeow:wasDerivedFrom (the source classification), and let the projection carry the lowered gmeow:hasSensitivity only in its scope."@x-gmeow-english ;
+    gmeow:howToUse "Mint a gmeow:DeclassificationAct, point it at the projection with gmeow:declassifies, make it REVIEWABLE by attributing it with the REQUIRED gmeow:wasGeneratedBy (the reviewing invocation/activity) and the REQUIRED gmeow:wasAssociatedWith (the authorizing reviewing agent) — both are mandatory (a class-scoped closed-world logic:ClosureEntry requires each), so a bare act is rejected — carry gmeow:wasDerivedFrom (the source classification), and let the projection carry the lowered gmeow:hasSensitivity only in its scope."@x-gmeow-english ;
     gmeow:useWhen "Use to record the explicit human/agent review that authorizes a projection to be disclosed at a lower sensitivity than its source pack — the audit anchor for 'why is this projection public when its source is confidential?'."@x-gmeow-english .
 
 gmeow:DerivedVectorIndex
@@ -90,7 +90,7 @@ gmeow:EmbeddingFamily
     skos:example "ex:fam1 a gmeow:EmbeddingFamily ; gmeow:embeddingModel ex:bgeM3 ; gmeow:inferenceEngine ex:onnxRuntime ; gmeow:poolingKind ex:poolingMean ; gmeow:vectorDtype \"float32\" ; gmeow:vectorByteOrder gmeow:byteOrderLittleEndian ; gmeow:quantizationContract \"none\" ; gmeow:versionFingerprint \"blake3:5c1e…\" ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid folding the effective/prefix dimension, distance metric, or per-prefix normalization into the family (those name the comparable space on a gmeow:VectorSpaceContract) and avoid minting a separate familyId — the REUSED gmeow:versionFingerprint over the generation contract IS the identity."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
-    gmeow:howToUse "Type the generation contract gmeow:EmbeddingFamily, fill its components (model reused from the core ai slice; inference engine, execution configuration, tokenizer, subject-projection/text-serialization, preprocessing, chunking, pooling, generation-time normalization, truncation, dtype, byte order, quantization minted here), and content-address the whole with the existing gmeow:versionFingerprint — that digest is the family's identity and the anchor an effective gmeow:VectorSpaceContract points back to via gmeow:effectiveOfFamily. The enforced core is the gmeow:versionFingerprint identity plus the irreducible model artifact gmeow:embeddingModel: BOTH are individually required (allValuesFrom carrier + ClosedWorldClosure). The remaining generation-contract components are DECLARED (they fold into the digest and bear on comparability) but are NOT each individually mandated — the digest, not per-component requiredness, is the comparability identity."@x-gmeow-english ;
+    gmeow:howToUse "Type the generation contract gmeow:EmbeddingFamily, fill its components (model reused from the core ai slice; inference engine, execution configuration, tokenizer, subject-projection/text-serialization, preprocessing, chunking, pooling, generation-time normalization, truncation, dtype, byte order, quantization minted here), and content-address the whole with the existing gmeow:versionFingerprint — that digest is the family's identity and the anchor an effective gmeow:VectorSpaceContract points back to via gmeow:effectiveOfFamily. The enforced core is the gmeow:versionFingerprint identity plus the irreducible model artifact gmeow:embeddingModel: BOTH are individually required (a class-scoped closed-world logic:ClosureEntry requires each). The remaining generation-contract components are DECLARED (they fold into the digest and bear on comparability) but are NOT each individually mandated — the digest, not per-component requiredness, is the comparability identity."@x-gmeow-english ;
     gmeow:useWhen "Use to declare the model and full generation contract that produces a family's highest-dimensional vectors — the once-stored matrix that one or more effective (prefix) vector spaces are declared over."@x-gmeow-english .
 
 gmeow:EmbeddingProjection
@@ -249,7 +249,7 @@ gmeow:VectorSpaceContract
     skos:example "ex:vsc1 a gmeow:VectorSpaceContract ; gmeow:effectiveOfFamily ex:fam1 ; gmeow:embeddingDimensions 256 ; gmeow:distanceMetric gmeow:distanceMetricCosine ; gmeow:normalizationKind ex:normalizationL2 ; gmeow:matryoshkaPolicy gmeow:matryoshkaPrefix ; gmeow:versionFingerprint \"blake3:9ab3…\" ."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid folding the family's generation contract (model/tokenizer/pooling/dtype/…) into the effective space (those live on gmeow:EmbeddingFamily), avoid minting a separate vectorSpaceId (the REUSED gmeow:versionFingerprint IS the identity), and avoid comparing vectors across two contracts whose digests differ."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox ;
-    gmeow:howToUse "Type the effective space gmeow:VectorSpaceContract, bind its family with gmeow:effectiveOfFamily, fix its effective/prefix dimension (reused gmeow:embeddingDimensions) and metric (reused gmeow:distanceMetric), declare any per-prefix gmeow:normalizationKind and its gmeow:matryoshkaPolicy, and content-address the whole with the existing gmeow:versionFingerprint — that digest is the space's identity and the join key for comparability. The enforced comparability core is individually required (allValuesFrom carrier + ClosedWorldClosure): the gmeow:versionFingerprint identity, the family anchor gmeow:effectiveOfFamily, and the three space-level comparability axes gmeow:embeddingDimensions, gmeow:distanceMetric, and gmeow:normalizationKind — two vectors are comparable only when these agree. The prefix policy gmeow:matryoshkaPolicy stays DECLARED, not individually mandated."@x-gmeow-english ;
+    gmeow:howToUse "Type the effective space gmeow:VectorSpaceContract, bind its family with gmeow:effectiveOfFamily, fix its effective/prefix dimension (reused gmeow:embeddingDimensions) and metric (reused gmeow:distanceMetric), declare any per-prefix gmeow:normalizationKind and its gmeow:matryoshkaPolicy, and content-address the whole with the existing gmeow:versionFingerprint — that digest is the space's identity and the join key for comparability. The enforced comparability core is individually required (a class-scoped closed-world logic:ClosureEntry requires each property): the gmeow:versionFingerprint identity, the family anchor gmeow:effectiveOfFamily, and the three space-level comparability axes gmeow:embeddingDimensions, gmeow:distanceMetric, and gmeow:normalizationKind — two vectors are comparable only when these agree. The prefix policy gmeow:matryoshkaPolicy stays DECLARED, not individually mandated."@x-gmeow-english ;
     gmeow:useWhen "Use to declare a comparable effective vector space — the full family space or a leading prefix over it — identified by one content digest, so 'are these two projections in the same vector space?' reduces to a digest equality check."@x-gmeow-english .
 
 gmeow:VectorTarget
@@ -1183,8 +1183,9 @@ gmeow:recordsTargetTableDigest
 # Purely existence → EL-safe OWL, NOT a procedural logic:Constraint. A derived #
 # vector index requires its projection, the exact effective/prefix space it is #
 # built over (gmeow:indexOverSpace), and a measured approximation-recall        #
-# quantity — a logic:allValuesFrom carrier + the class-scoped ClosureEntry      #
-# below, lowered to sh:class + sh:minCount 1 by Principle 17.                   #
+# quantity. The class-scoped ClosureEntry below requires each of them by      #
+# itself (sh:minCount 1), and logic:allValuesFrom types the values            #
+# (sh:class), both by Principle 17.                                           #
 # =========================================================================== #
 
 gmeow:DerivedVectorIndex logic:subClassOf
@@ -1196,21 +1197,20 @@ gmeow:DerivedVectorIndex logic:subClassOf
 # it scored (gmeow:comparesLeftTarget / gmeow:comparesRightTarget, each one
 # gmeow:VectorTarget), so a gmeow:similarityScore is attributable to the vector pair
 # that produced it — not merely to the whole projections (gmeow:comparesLeft/Right).
-# Purely existence → EL-safe OWL: a logic:allValuesFrom carrier + the class-scoped
-# ClosureEntry below, lowered to sh:class + sh:minCount 1 by Principle 17.
+# Purely existence → EL-safe OWL: the class-scoped ClosureEntry below requires each
+# operand by itself (sh:minCount 1), and logic:allValuesFrom types it (sh:class), both
+# by Principle 17.
 gmeow:SimilarityObservation logic:subClassOf
     [ a logic:Restriction ; logic:onProperty gmeow:comparesLeftTarget ; logic:allValuesFrom gmeow:VectorTarget ] ,
     [ a logic:Restriction ; logic:onProperty gmeow:comparesRightTarget ; logic:allValuesFrom gmeow:VectorTarget ] .
 
 # =========================================================================== #
-# Closed-world requiredness opt-in (Principle 17). A logic:allValuesFrom        #
-# carrier is OPEN-WORLD by itself (vacuous when the path is absent); each       #
-# required property is closed to sh:minCount 1 by an explicit class-scoped      #
-# logic:ClosureEntry ; logic:closureValue logic:ClosedWorldClosure that RIDES   #
-# that allValuesFrom carrier on the same (class, path) — the pairing the SHACL  #
-# derive lowers to sh:class + sh:minCount 1 (cf. slices/core/observations). A   #
-# ClosureEntry WITHOUT the allValuesFrom carrier on that (class, path) is       #
-# inert — it never projects sh:minCount.                                        #
+# Closed-world requiredness (Principle 17). Each required property has a      #
+# class-scoped logic:ClosureEntry whose logic:closureValue is                 #
+# logic:ClosedWorldClosure on its (class, path) pair. That entry by itself    #
+# lowers to sh:minCount 1. The logic:allValuesFrom restriction on the same    #
+# pair types the values: it lowers to sh:class and is vacuous when the path   #
+# is absent.                                                                  #
 # =========================================================================== #
 
 [ a logic:ClosureEntry ; logic:onClass gmeow:EmbeddingProjection ; logic:closureKey "https://blackcatinformatics.ca/gmeow/hasVectorSpaceContract" ; logic:closureValue logic:ClosedWorldClosure ] .
@@ -1656,11 +1656,12 @@ gmeow:SimilarityObservation logic:disjointWith gmeow:RetrievalEvent .
 # =========================================================================== #
 # Declarative validation axioms (EL-safe OWL/RDFS, projected to               #
 # generated/shapes/validation-shapes.ttl by derive_validation_shapes,         #
-# Principle 17). Requiredness uses the observations-slice idiom:               #
-# logic:allValuesFrom carriers in the class defs above, each closed to         #
-# sh:minCount 1 by its class-scoped logic:ClosureEntry (gmeow:EmbeddingProjection #
-# requires gmeow:hasVectorSpaceContract, gmeow:projectionSource,               #
-# gmeow:hasSensitivity; gmeow:VectorSpaceContract requires gmeow:versionFingerprint). #
+# Principle 17). Requiredness comes from the class-scoped logic:ClosureEntry  #
+# of each (class, path) pair, lowered to sh:minCount 1, and the               #
+# logic:allValuesFrom restrictions in the class defs above type the values    #
+# (gmeow:EmbeddingProjection requires gmeow:hasVectorSpaceContract,           #
+# gmeow:projectionSource, gmeow:hasSensitivity; gmeow:VectorSpaceContract     #
+# requires gmeow:versionFingerprint).                                         #
 # The closed reproducibility value set and the                                 #
 # conditional tolerance requiredness are stated declaratively below.          #
 # =========================================================================== #
@@ -1668,10 +1669,10 @@ gmeow:SimilarityObservation logic:disjointWith gmeow:RetrievalEvent .
 # Closed value set: gmeow:reproducibilityLevel ranges over exactly the three
 # determinism levels (OWL oneOf, projected to sh:in) — the math:PValue /
 # math:alternativeSidedness idiom, an allValuesFrom-oneOf restriction on the domain class.
-# The second restriction is the requiredness carrier: logic:allValuesFrom the named
-# gmeow:ReproducibilityLevel class (a Class filler the oneOf blank node is not),
-# closed to sh:minCount 1 by its class-scoped ClosureEntry below — every projection
-# MUST declare a get-leg determinism level.
+# The second restriction types the value by the named gmeow:ReproducibilityLevel class
+# (a Class filler the oneOf blank node is not). The class-scoped ClosureEntry above
+# requires the property by itself (sh:minCount 1) — every projection MUST declare a
+# get-leg determinism level.
 gmeow:EmbeddingProjection logic:subClassOf
     [ a logic:Restriction ; logic:onProperty gmeow:reproducibilityLevel ;
       logic:allValuesFrom [ logic:oneOf ( gmeow:reproducibleExact gmeow:reproducibleWithinTolerance gmeow:regenerableOnly ) ] ] ,

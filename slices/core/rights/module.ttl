@@ -2077,15 +2077,11 @@ gmeow:Prohibition logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeo
 gmeow:Duty logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:ruleAction ; logic:minQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
 gmeow:Trademark logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:trademarkMark ; logic:minQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
 
-# gmeow:RuleShape retargets onto the ABSTRACT base gmeow:Rule too (sh:targetClass Rule,
-# Permission, Prohibition, Duty), which previously carried only a `someValuesFrom
-# RightsAction` restriction (sh:class only, no min) — Permission/Prohibition/Duty each
-# already carry their OWN OWL Thing-qualified min1 restriction above, but the base Rule
-# class itself never did, so the Rule-targeted retarget compared min=1 (legacy) against
-# min=None (projected) and failed. allValuesFrom + a class-scoped ClosureEntry supplies
-# the bare min1 half on Rule directly (Pattern 3); max1 rides gmeow:ruleAction's own
-# global OWL FunctionalProperty declaration (folded into the class comparison whenever
-# the legacy shape's own max matches it — no Rule-scoped max restriction needed).
+# gmeow:Rule is the ABSTRACT base of Permission, Prohibition and Duty, each of which
+# carries its OWN OWL Thing-qualified min1 restriction above. The base class requires
+# gmeow:ruleAction directly: the class-scoped ClosureEntry derives the minimum of one on
+# Rule by itself, and the maximum of one comes from gmeow:ruleAction's own functional
+# property declaration, so Rule needs no maximum restriction of its own.
 [ a logic:ClosureEntry ; logic:onClass gmeow:Rule ; logic:closureKey "https://blackcatinformatics.ca/gmeow/ruleAction" ; logic:closureValue logic:ClosedWorldClosure ] .
 
 # =========================================================================== #
@@ -2354,10 +2350,9 @@ gmeow:AtomicConstraint logic:subClassOf [ a logic:Restriction ; logic:onProperty
 gmeow:AtomicConstraint logic:subClassOf
     [ a logic:Restriction ; logic:onProperty gmeow:rightOperandReference ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
 # gmeow:licensedWork is globally OWL FunctionalProperty with rdfs:range
-# gmeow:InformationObject, but (like ConceptCategorization's observedFeature) had only a
-# `someValuesFrom` restriction (sh:class only, no min) — replaced with allValuesFrom + a
-# class-scoped ClosureEntry for the bare min1+class half; max1 rides the global
-# FunctionalProperty fact (folded into the class comparison automatically).
+# gmeow:InformationObject. The class-scoped ClosureEntry supplies the bare min1 half by
+# itself and allValuesFrom supplies the class; max1 rides the global FunctionalProperty
+# fact (folded into the class comparison automatically).
 gmeow:License logic:subClassOf
     [ a logic:Restriction ; logic:onProperty gmeow:licensedWork ; logic:allValuesFrom gmeow:InformationObject ] .
 [ a logic:ClosureEntry ; logic:onClass gmeow:License ; logic:closureKey "https://blackcatinformatics.ca/gmeow/licensedWork" ; logic:closureValue logic:ClosedWorldClosure ] .

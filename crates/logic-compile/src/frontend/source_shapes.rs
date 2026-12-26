@@ -108,10 +108,11 @@ pub(super) fn closure_validation_closed_optins(
     closure_keys_with_value(store, "ClosedWorldClosure")
 }
 
-/// Class/property pairs whose closure entry explicitly turns an `owl:allValuesFrom` restriction
-/// into a required closed-world path. The pair is class-scoped: closing a predicate globally does
-/// not imply that every class must carry it. This avoids an OWL existential in the reasoned core
-/// while giving the validation projection an explicit, canonical `sh:minCount 1` authority.
+/// Class/property pairs whose closure entry makes the property a required closed-world path on
+/// the class, with or without a restriction on that path. The pair is class-scoped: closing a
+/// predicate globally does not imply that every class must carry it. This avoids an OWL
+/// existential in the reasoned core while giving the validation projection an explicit,
+/// canonical `sh:minCount 1` authority.
 /// An entry that carries `logic:closureIndividual` is scoped to one resource and never yields a
 /// class-wide pair, whether or not it also names a class.
 pub(super) fn closure_validation_closed_requirements(
@@ -200,29 +201,6 @@ pub(super) fn read_list_member_subjects(store: &RdfDataset, head: &Node) -> Vec<
     out
 }
 
-/// Derive the closed-world OWL fragment of an ontology graph into [`ValidationShapeIr`]s: the
-/// per-class restriction walk (`some`/`allValuesFrom`, `hasValue`, unqualified + qualified
-/// cardinality), the class-level axioms (`disjointWith`/`complementOf`/`oneOf`/
-/// `AllDisjointClasses`), and the property-level axioms (`rdfs:domain`/`rdfs:range` and
-/// `owl:Functional`/`InverseFunctionalProperty`). Every family accumulates by SHAPE TARGET —
-/// one shape per target — so a class carrying both a restriction and a disjointness, or a
-/// property carrying both a domain and a functionality axiom, folds into a single shape rather
-/// than colliding. Constraints are sorted + deduped at construction so supply order never
-/// affects the emitted surface (content-addressed determinism).
-///
-/// These are closed-world READINGS of open-world axioms — `logic:ValidationOnly` polarity,
-/// never claimed as entailments (Principle 17). Derivation is scoped to the GMEOW authoring
-/// namespace (only our own classes / properties own a shape; the target of an `sh:class` may
-/// live in any namespace). The per-property / per-class opt-out (R3, see
-/// [`closure_validation_optouts`]) suppresses any axiom whose subject a closure entry marks
-/// `OpenWorldClosure`. `rdfs:domain`/`rdfs:range` are the one exception to derive-all: they are
-/// open-world INFERENCE axioms, so they are OPEN-WORLD BY DEFAULT and derive a shape only for a
-/// property explicitly opted IN with a `ClosedWorldClosure` closure entry (see
-/// [`closure_validation_closed_optins`]).
-///
-/// Hard-fails (`Err`) rather than silently dropping a malformed REQUIRED constraint: a
-/// cardinality with `min > max` (via [`PropertyConstraintIr::new`]), a qualified cardinality
-/// with no `owl:onClass`, or an `owl:hasValue` whose fixed value is an anonymous node.
 /// Conjunctively merge the property shapes that share the same `(path, inverse)` on one shape
 /// target. FAMILY 1 emits one [`PropertyConstraintIr`] per restriction axiom, so a class that
 /// authors a cardinality restriction AND an `owl:allValuesFrom` class restriction on ONE property
@@ -381,11 +359,32 @@ pub(super) fn numeric_range_bound(
     Ok(selected)
 }
 
-/// Derive and merge closed-world validation shapes from the selected authored source.
-/// Closure declarations, restrictions and validation descriptors determine the projected paths.
+/// Derive the closed-world OWL fragment of an ontology graph into [`ValidationShapeIr`]s: the
+/// per-class restriction walk (`some`/`allValuesFrom`, `hasValue`, unqualified + qualified
+/// cardinality), the class-level axioms (`disjointWith`/`complementOf`/`oneOf`/
+/// `AllDisjointClasses`), the property-level axioms (`rdfs:domain`/`rdfs:range` and
+/// `owl:Functional`/`InverseFunctionalProperty`), and the class-scoped `ClosedWorldClosure`
+/// entries, each of which derives `sh:minCount 1` on its path by itself. Every family
+/// accumulates by SHAPE TARGET — one shape per target — so a class carrying both a restriction
+/// and a disjointness, or a property carrying both a domain and a functionality axiom, folds
+/// into a single shape rather than colliding. Constraints are sorted + deduped at construction
+/// so supply order never affects the emitted surface (content-addressed determinism).
+///
+/// These are closed-world READINGS of open-world axioms — `logic:ValidationOnly` polarity,
+/// never claimed as entailments (Principle 17). Derivation is scoped to the GMEOW authoring
+/// namespace (only our own classes / properties own a shape; the target of an `sh:class` may
+/// live in any namespace). The per-property / per-class opt-out (R3, see
+/// [`closure_validation_optouts`]) suppresses any axiom whose subject a closure entry marks
+/// `OpenWorldClosure`. `rdfs:domain`/`rdfs:range` are the one exception to derive-all: they are
+/// open-world INFERENCE axioms, so they are OPEN-WORLD BY DEFAULT and derive a shape only for a
+/// property explicitly opted IN with a `ClosedWorldClosure` closure entry (see
+/// [`closure_validation_closed_optins`]).
 ///
 /// # Errors
 /// Propagates malformed closure or restriction metadata and unsupported numeric range bounds.
+/// Hard-fails (`Err`) rather than silently dropping a malformed REQUIRED constraint: a
+/// cardinality with `min > max` (via [`PropertyConstraintIr::new`]), a qualified cardinality
+/// with no `owl:onClass`, or an `owl:hasValue` whose fixed value is an anonymous node.
 pub fn derive_validation_shapes(
     store: &RdfDataset,
 ) -> gmeow_errors::Result<Vec<ValidationShapeIr>> {
@@ -977,9 +976,9 @@ pub fn derive_validation_shapes(
             // owl:someValuesFrom is an OPEN-WORLD existential and therefore never becomes a
             // closed-world minimum by itself. Its validation projection is the conservative
             // value-typing under-approximation. Required paths are authored separately as a
-            // class-scoped `ClosedWorldClosure` entry paired with `owl:allValuesFrom`; this keeps
-            // the SHACL minimum explicit without causing the native reasoner to mint existential
-            // witnesses into the shipped closure.
+            // class-scoped `ClosedWorldClosure` entry; this keeps the SHACL minimum explicit
+            // without causing the native reasoner to mint existential witnesses into the
+            // shipped closure.
             match restriction_value(&restr_subj, &p_some, &p_logic_some) {
                 Some(Node::Iri(cv)) => {
                     if let Some(cc) = classify_on(&on, &cv) {
@@ -1018,16 +1017,7 @@ pub fn derive_validation_shapes(
             match restriction_value(&restr_subj, &p_all, &p_logic_all) {
                 Some(Node::Iri(cv)) => {
                     if let Some(cc) = classify_on(&on, &cv) {
-                        let min = closed_requirements
-                            .contains(&(class_iri.clone(), on.clone()))
-                            .then_some(1);
-                        let pc = PropertyConstraintIr::new(
-                            &on,
-                            min,
-                            None,
-                            min.map(|_| ConstraintProvenance::OwlRestriction),
-                            vec![cc],
-                        )?;
+                        let pc = PropertyConstraintIr::new(&on, None, None, None, vec![cc])?;
                         entry_for(&mut acc, ShapeTarget::Class(class_iri.clone()))
                             .2
                             .push(with_restriction_metadata(pc, &restr_subj)?);
@@ -1037,30 +1027,12 @@ pub fn derive_validation_shapes(
                     if let Some(fs) = term_as_subject(&filler) {
                         let facets = datatype_facets(&fs)?;
                         if !facets.is_empty() {
-                            let min = closed_requirements
-                                .contains(&(class_iri.clone(), on.clone()))
-                                .then_some(1);
-                            let pc = PropertyConstraintIr::new(
-                                &on,
-                                min,
-                                None,
-                                min.map(|_| ConstraintProvenance::OwlRestriction),
-                                facets,
-                            )?;
+                            let pc = PropertyConstraintIr::new(&on, None, None, None, facets)?;
                             entry_for(&mut acc, ShapeTarget::Class(class_iri.clone()))
                                 .2
                                 .push(with_restriction_metadata(pc, &restr_subj)?);
                         } else if let Some(cc) = classify_filler(&fs) {
-                            let min = closed_requirements
-                                .contains(&(class_iri.clone(), on.clone()))
-                                .then_some(1);
-                            let pc = PropertyConstraintIr::new(
-                                &on,
-                                min,
-                                None,
-                                min.map(|_| ConstraintProvenance::OwlRestriction),
-                                vec![cc],
-                            )?;
+                            let pc = PropertyConstraintIr::new(&on, None, None, None, vec![cc])?;
                             entry_for(&mut acc, ShapeTarget::Class(class_iri.clone()))
                                 .2
                                 .push(with_restriction_metadata(pc, &restr_subj)?);
@@ -1266,6 +1238,29 @@ pub fn derive_validation_shapes(
                 }
             }
         }
+    }
+
+    // ── Class-scoped closed entries → required path (Class(C) target) ──────────────────────
+    // A class-scoped `ClosedWorldClosure` entry states that every member of the class carries
+    // the keyed property, so it derives `sh:minCount 1` on that path by itself. A restriction
+    // on the same path contributes the value typing, and the same-path merge folds the two into
+    // one property shape. The entry is no existential: the reasoned core gains no witness.
+    // The entry names its class itself, so the pass also accepts an `onClass` value that the
+    // source does not declare as a class.
+    for (class_iri, path) in &closed_requirements {
+        if !is_authoring_ns(class_iri) || optouts.contains(class_iri) || optouts.contains(path) {
+            continue;
+        }
+        let pc = PropertyConstraintIr::new(
+            path,
+            Some(1),
+            None,
+            Some(ConstraintProvenance::OwlRestriction),
+            vec![],
+        )?;
+        entry_for(&mut acc, ShapeTarget::Class(class_iri.clone()))
+            .2
+            .push(pc);
     }
 
     // ── FAMILY 2 — class-level axioms (Class(C) target, node_components) ───────────────────

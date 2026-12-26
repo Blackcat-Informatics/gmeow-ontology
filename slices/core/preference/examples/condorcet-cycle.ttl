@@ -21,7 +21,7 @@
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 
-# --- The closed candidate field (Principle 9: a complete, unordered roster) --- #
+# --- The candidate field (Principle 9: an unordered roster) ------------------- #
 ex:candA a gmeow:InformationObject ; rdfs:label "candidate A — the concise draft"@en .
 ex:candB a gmeow:InformationObject ; rdfs:label "candidate B — the complete draft"@en .
 ex:candC a gmeow:InformationObject ; rdfs:label "candidate C — the vivid draft"@en .
@@ -38,7 +38,8 @@ ex:evalVoice     a gmeow:Standpoint ; rdfs:label "the voice reviewer"@en .
 ex:confHigh a logic:QualityValue ; rdfs:label "high confidence"@en .
 
 # --- The shared, content-addressed comparison context ------------------------- #
-# It registers the WHOLE closed vantage base (F2): every observation made under it.
+# It registers every observation made under it; a consensus section is checked against all of
+# them (F2).
 ex:goalSummarize a gmeow:Goal ; rdfs:label "produce the best field summary"@en .
 ex:panelStandpoint a gmeow:Standpoint ; rdfs:label "the review panel standpoint"@en .
 

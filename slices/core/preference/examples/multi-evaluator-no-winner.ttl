@@ -18,7 +18,7 @@
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 
-# --- The closed candidate field ----------------------------------------------- #
+# --- The candidate field ------------------------------------------------------ #
 ex:candP a gmeow:InformationObject ; rdfs:label "candidate P"@en .
 ex:candQ a gmeow:InformationObject ; rdfs:label "candidate Q"@en .
 ex:candR a gmeow:InformationObject ; rdfs:label "candidate R"@en .
