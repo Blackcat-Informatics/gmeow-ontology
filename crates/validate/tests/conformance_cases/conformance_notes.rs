@@ -257,6 +257,13 @@ ex:ann a gmeow:Annotation .
 ex:ann gmeow:annotationMotivation gmeow:motivationCommenting .
 "
 )).shape_union().fails().fails_on_path("https://blackcatinformatics.ca/gmeow/annotationTarget", "MinCountConstraintComponent"))]
+// A Note label that is a resource must fail SHACL: every rdfs:label of a Note is a literal.
+#[case::note_with_resource_label_fails_shacl(Case::inline(format!(
+    "{PREFIXES}\
+ex:note a gmeow:Note .
+ex:note rdfs:label ex:title .
+"
+)).shape_union().fails().fails_on_path("http://www.w3.org/2000/01/rdf-schema#label", "NodeKindConstraintComponent"))]
 // A Highlight without annotationTargetSpan must fail SHACL mentioning selector.
 #[case::highlight_without_selector_fails_shacl(Case::inline(format!(
     "{PREFIXES}\

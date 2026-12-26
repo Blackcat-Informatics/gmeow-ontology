@@ -11407,20 +11407,20 @@ msgid "A Measure declaration that names its space but supplies no totalMass illu
 msgstr "Une déclaration Measure qui nomme son espace mais ne fournit pas totalMass illustre un cadre de mesure incomplet ; elle se distingue d’une évaluation qui omet measuredSubset."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteMeasure|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to identify findings owned by the existing Measure restrictions or MeasureTotalMassValueConstraint, retaining the actual diagnostic and supplied frame."
-msgstr "À utiliser pour identifier les constats relevant des restrictions existantes de Measure ou de MeasureTotalMassValueConstraint, en conservant le diagnostic réel et le cadre fourni."
+msgid "Use to identify findings owned by the Measure restrictions, MeasureTotalMassRequiredConstraint or MeasureTotalMassValueConstraint, retaining the actual diagnostic and supplied frame."
+msgstr "À utiliser pour identifier les constats relevant des restrictions de Measure, de MeasureTotalMassRequiredConstraint ou de MeasureTotalMassValueConstraint, en conservant le diagnostic réel et le cadre fourni."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteMeasure|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Avoid replacing a missing mass with zero, treating PositiveInfinity as missing, or using this failure for a subset evaluation's missing roles."
 msgstr "Éviter de remplacer une masse absente par zéro, de traiter PositiveInfinity comme une absence ou d’utiliser cet échec pour les rôles manquants d’une évaluation de sous-ensemble."
 
 msgctxt "https://blackcatinformatics.ca/math/IncompleteMeasure|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Inspect measureOn and totalMass on the reported measure and repair the source declaration. The existing logic restrictions and MeasureTotalMassValueConstraint own validation and generated projections; do not author a second shape rule or fabricate a result."
-msgstr "Examiner measureOn et totalMass sur la mesure signalée et corriger la déclaration source. Les restrictions logic existantes et MeasureTotalMassValueConstraint portent la validation et les projections générées ; ne pas créer de seconde règle de forme ni inventer de résultat."
+msgid "Inspect measureOn and totalMass on the reported measure and repair the source declaration. The Measure restrictions, MeasureTotalMassRequiredConstraint and MeasureTotalMassValueConstraint own validation and generated projections, and MeasureTotalMassRequiredConstraint reports a missing mass; do not author a second shape rule or fabricate a result."
+msgstr "Examiner measureOn et totalMass sur la mesure signalée et corriger la déclaration source. Les restrictions de Measure, MeasureTotalMassRequiredConstraint et MeasureTotalMassValueConstraint portent la validation et les projections générées, et MeasureTotalMassRequiredConstraint signale une masse absente ; ne pas créer de seconde règle de forme ni inventer de résultat."
 
 msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedMeasureEvaluation|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The existing evaluation restrictions own the three-role frame, and MeasureResultNonNegativeConstraint maps invalid result values to this same failure. In particular, NegativeInfinity is invalid here even though it is a valid pole of the signed extended real line; no numerical evaluation is performed."
-msgstr "Les restrictions existantes de l’évaluation portent le cadre à trois rôles, et MeasureResultNonNegativeConstraint associe les valeurs de résultat invalides à ce même échec. En particulier, NegativeInfinity est invalide ici bien que ce soit un pôle valide de la droite réelle étendue signée ; aucune évaluation numérique n’est effectuée."
+msgid "The evaluation restrictions require the measure and the subset and limit each of the three roles to one value. MeasureResultRequiredConstraint requires the result, and MeasureResultNonNegativeConstraint maps invalid result values to this same failure. In particular, NegativeInfinity is invalid here even though it is a valid pole of the signed extended real line; no numerical evaluation is performed."
+msgstr "Les restrictions de l’évaluation exigent la mesure et le sous-ensemble et limitent chacun des trois rôles à une valeur. MeasureResultRequiredConstraint exige le résultat, et MeasureResultNonNegativeConstraint associe les valeurs de résultat invalides à ce même échec. En particulier, NegativeInfinity est invalide ici bien que ce soit un pôle valide de la droite réelle étendue signée ; aucune évaluation numérique n’est effectuée."
 
 msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedMeasureEvaluation|http://www.w3.org/2004/02/skos/core#example"
 msgid "exf:eval a math:MeasureEvaluation ; math:evaluatedMeasure exf:lebesgue . # no subset, no result -> math:UnderspecifiedMeasureEvaluation"
@@ -11435,8 +11435,8 @@ msgid "Do not use it for a whole-space mass carried correctly by math:totalMass;
 msgstr "Ne pas l’utiliser pour une masse d’espace entier correctement portée par math:totalMass ; cet échec est propre à l’objet d’évaluation μ(A) à trois rôles."
 
 msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedMeasureEvaluation|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "The existing logic restrictions on MeasureEvaluation and MeasureResultNonNegativeConstraint associate this failure through gmeow:enforcesFailureClass; validation shapes are generated from those sources. Inspect the supplied measure, subset and result, and repair the source data rather than authoring another shape rule."
-msgstr "Les restrictions logic existantes sur MeasureEvaluation et MeasureResultNonNegativeConstraint associent cet échec par gmeow:enforcesFailureClass ; les formes de validation sont générées à partir de ces sources. Examiner la mesure, le sous-ensemble et le résultat fournis, puis corriger les données sources au lieu de créer une autre règle de forme."
+msgid "The restrictions on MeasureEvaluation, MeasureResultRequiredConstraint and MeasureResultNonNegativeConstraint associate this failure through gmeow:enforcesFailureClass; validation shapes are generated from those sources. MeasureResultRequiredConstraint reports a missing result. Inspect the supplied measure, subset and result, and repair the source data rather than authoring another shape rule."
+msgstr "Les restrictions sur MeasureEvaluation, MeasureResultRequiredConstraint et MeasureResultNonNegativeConstraint associent cet échec par gmeow:enforcesFailureClass ; les formes de validation sont générées à partir de ces sources. MeasureResultRequiredConstraint signale un résultat absent. Examiner la mesure, le sous-ensemble et le résultat fournis, puis corriger les données sources au lieu de créer une autre règle de forme."
 
 msgctxt "https://blackcatinformatics.ca/math/ProbabilityMeasureMassViolation|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Probability-Measure Mass Violation"
@@ -11519,8 +11519,8 @@ msgid "Avoid storing an arbitrary resource as a finite mass, encoding PositiveIn
 msgstr "Éviter de stocker une ressource quelconque comme masse finie, d’encoder PositiveInfinity comme une valeur flottante INF, de remplacer une valeur absente par zéro ou de placer ici un résultat de sous-ensemble."
 
 msgctxt "https://blackcatinformatics.ca/math/totalMass|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Supply totalMass on the Measure under its existing restrictions and MeasureTotalMassValueConstraint. Use a finite non-negative numeric literal or PositiveInfinity; for a ProbabilityMeasure retain literal 1 as required by its existing hasValue obligation."
-msgstr "Fournir totalMass sur la Measure selon ses restrictions existantes et MeasureTotalMassValueConstraint. Utiliser un littéral numérique fini non négatif ou PositiveInfinity ; pour une ProbabilityMeasure, conserver le littéral 1 exigé par son obligation hasValue existante."
+msgid "Supply totalMass on the Measure. MeasureTotalMassRequiredConstraint requires it, the Measure restrictions limit it to one value, and MeasureTotalMassValueConstraint checks the value. Use a finite non-negative numeric literal or PositiveInfinity; for a ProbabilityMeasure retain literal 1 as required by its existing hasValue obligation."
+msgstr "Fournir totalMass sur la Measure. MeasureTotalMassRequiredConstraint l’exige, les restrictions de Measure le limitent à une valeur, et MeasureTotalMassValueConstraint vérifie cette valeur. Utiliser un littéral numérique fini non négatif ou PositiveInfinity ; pour une ProbabilityMeasure, conserver le littéral 1 exigé par son obligation hasValue existante."
 
 msgctxt "https://blackcatinformatics.ca/math/evaluatedMeasure|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "This selects whose supplied mass the evaluation records; it does not invoke a numerical implementation. The selected measure's space and whole-space mass remain on the measure, and the subset and result remain separate evaluation roles."
@@ -23915,8 +23915,8 @@ msgid "Point it at the number it denotes through math:literalValue (a math:Numbe
 msgstr "Le faire pointer vers le nombre qu’il dénote via math:literalValue (un math:Number situé dans un système de nombres via math:inNumberSystem), puis le placer comme feuille d’une math:MathematicalExpression."
 
 msgctxt "https://blackcatinformatics.ca/math/UnderspecifiedInterval|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Point the shapes enforcing the four-role cardinality on math:Interval at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
-msgstr "Y faire pointer, via gmeow:enforcesFailureClass, les formes imposant la cardinalité à quatre rôles sur math:Interval ; la conformité crée l’instance, qui n’est jamais rédigée à la main."
+msgid "Point the restrictions and constraints that enforce the four roles of math:Interval at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
+msgstr "Faire pointer vers elle, par gmeow:enforcesFailureClass, les restrictions et les contraintes qui font respecter les quatre rôles de math:Interval ; la conformité crée l’instance, qui n’est jamais rédigée à la main."
 
 msgctxt "https://blackcatinformatics.ca/math/UnframedOperator|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Point the exactly-one restrictions on math:operatorDomain and math:operatorCodomain at it through gmeow:enforcesFailureClass."
@@ -30569,3 +30569,115 @@ msgstr "À éviter de choisir « constructeur annulable, application entrante »
 msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Refer to math:nullableInwardMap by IRI and add no local copy."
 msgstr "Désignez math:nullableInwardMap par son IRI sans en créer de copie locale."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalLowerEndpointRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Interval lower endpoint required constraint"
+msgstr "Contrainte de présence de l’extrémité inférieure d’un intervalle"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalLowerEndpointRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every math:Interval carries at least one math:lowerEndpoint value, which is a finite numeric literal or math:NegativeInfinity."
+msgstr "Contrainte d’intégrité en monde clos : chaque math:Interval porte au moins une valeur math:lowerEndpoint, qui est un littéral numérique fini ou math:NegativeInfinity."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalLowerEndpointRequiredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires that the lower endpoint is present. The upper bound on math:Interval limits it to one value, and math:IntervalUpperEndpointRequiredConstraint covers the upper endpoint."
+msgstr "La contrainte exige la présence de l’extrémité inférieure. La borne supérieure sur math:Interval la limite à une valeur, et math:IntervalUpperEndpointRequiredConstraint couvre l’extrémité supérieure."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalLowerEndpointRequiredConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when citing the rule that an interval record states its lower end."
+msgstr "À employer pour citer la règle selon laquelle un enregistrement d’intervalle énonce son extrémité inférieure."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalLowerEndpointRequiredConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a missing lower inclusion, which the qualified restriction on math:lowerInclusion reports."
+msgstr "À éviter pour une inclusion inférieure absente, que signale la restriction qualifiée sur math:lowerInclusion."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalLowerEndpointRequiredConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each math:Interval one math:lowerEndpoint: a finite numeric literal for a bounded end, or math:NegativeInfinity for an unbounded end."
+msgstr "Donner à chaque math:Interval une valeur math:lowerEndpoint : un littéral numérique fini pour un bout borné, ou math:NegativeInfinity pour un bout non borné."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalLowerEndpointRequiredConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:i a math:Interval ; math:upperEndpoint 1 . # no lower endpoint -> math:UnderspecifiedInterval"
+msgstr "exf:i a math:Interval ; math:upperEndpoint 1 . # aucune extrémité inférieure -> math:UnderspecifiedInterval"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalUpperEndpointRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Interval upper endpoint required constraint"
+msgstr "Contrainte de présence de l’extrémité supérieure d’un intervalle"
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalUpperEndpointRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every math:Interval carries at least one math:upperEndpoint value, which is a finite numeric literal or math:PositiveInfinity."
+msgstr "Contrainte d’intégrité en monde clos : chaque math:Interval porte au moins une valeur math:upperEndpoint, qui est un littéral numérique fini ou math:PositiveInfinity."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalUpperEndpointRequiredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires that the upper endpoint is present. The upper bound on math:Interval limits it to one value, and math:IntervalLowerEndpointRequiredConstraint covers the lower endpoint."
+msgstr "La contrainte exige la présence de l’extrémité supérieure. La borne supérieure sur math:Interval la limite à une valeur, et math:IntervalLowerEndpointRequiredConstraint couvre l’extrémité inférieure."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalUpperEndpointRequiredConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when citing the rule that an interval record states its upper end."
+msgstr "À employer pour citer la règle selon laquelle un enregistrement d’intervalle énonce son extrémité supérieure."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalUpperEndpointRequiredConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a missing upper inclusion, which the qualified restriction on math:upperInclusion reports."
+msgstr "À éviter pour une inclusion supérieure absente, que signale la restriction qualifiée sur math:upperInclusion."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalUpperEndpointRequiredConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each math:Interval one math:upperEndpoint: a finite numeric literal for a bounded end, or math:PositiveInfinity for an unbounded end."
+msgstr "Donner à chaque math:Interval une valeur math:upperEndpoint : un littéral numérique fini pour un bout borné, ou math:PositiveInfinity pour un bout non borné."
+
+msgctxt "https://blackcatinformatics.ca/math/IntervalUpperEndpointRequiredConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:i a math:Interval ; math:lowerEndpoint 0 . # no upper endpoint -> math:UnderspecifiedInterval"
+msgstr "exf:i a math:Interval ; math:lowerEndpoint 0 . # aucune extrémité supérieure -> math:UnderspecifiedInterval"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Measure total-mass required constraint"
+msgstr "Contrainte de présence de la masse totale d’une mesure"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every math:Measure carries at least one math:totalMass value, which is a finite non-negative numeric literal or math:PositiveInfinity."
+msgstr "Contrainte d’intégrité en monde clos : chaque math:Measure porte au moins une valeur math:totalMass, qui est un littéral numérique fini non négatif ou math:PositiveInfinity."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires that a total mass is present. The upper bound on math:Measure limits it to one value, and math:MeasureTotalMassValueConstraint decides which values are admitted."
+msgstr "La contrainte exige la présence d’une masse totale. La borne supérieure sur math:Measure la limite à une valeur, et math:MeasureTotalMassValueConstraint décide des valeurs admises."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when citing the rule that a measure record states the mass of its whole space."
+msgstr "À employer pour citer la règle selon laquelle un enregistrement de mesure énonce la masse de son espace entier."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a total mass that is present and not admitted, which math:MeasureTotalMassValueConstraint reports."
+msgstr "À éviter pour une masse totale présente mais non admise, que signale math:MeasureTotalMassValueConstraint."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each math:Measure one math:totalMass: a finite non-negative numeric literal, or math:PositiveInfinity for an infinite measure."
+msgstr "Donner à chaque math:Measure une math:totalMass : un littéral numérique fini non négatif, ou math:PositiveInfinity pour une mesure infinie."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureTotalMassRequiredConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:mu a math:Measure ; math:measureOn exf:space . # no total mass -> math:IncompleteMeasure"
+msgstr "exf:mu a math:Measure ; math:measureOn exf:space . # aucune masse totale -> math:IncompleteMeasure"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Measure result required constraint"
+msgstr "Contrainte de présence du résultat de mesure"
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A closed-world integrity constraint: every math:MeasureEvaluation carries at least one math:measureResult value, which is a finite non-negative numeric literal or math:PositiveInfinity."
+msgstr "Contrainte d’intégrité en monde clos : chaque math:MeasureEvaluation porte au moins une valeur math:measureResult, qui est un littéral numérique fini non négatif ou math:PositiveInfinity."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires that a result is present. The upper bound on math:MeasureEvaluation limits it to one value, and math:MeasureResultNonNegativeConstraint decides which values are admitted."
+msgstr "La contrainte exige la présence d’un résultat. La borne supérieure sur math:MeasureEvaluation le limite à une valeur, et math:MeasureResultNonNegativeConstraint décide des valeurs admises."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when citing the rule that a measure evaluation states the mass it reads off."
+msgstr "À employer pour citer la règle selon laquelle une évaluation de mesure énonce la masse qu’elle relève."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a result that is present and not admitted, which math:MeasureResultNonNegativeConstraint reports."
+msgstr "À éviter pour un résultat présent mais non admis, que signale math:MeasureResultNonNegativeConstraint."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each math:MeasureEvaluation one math:measureResult: a finite non-negative numeric literal, or math:PositiveInfinity for an infinite mass."
+msgstr "Donner à chaque math:MeasureEvaluation un math:measureResult : un littéral numérique fini non négatif, ou math:PositiveInfinity pour une masse infinie."
+
+msgctxt "https://blackcatinformatics.ca/math/MeasureResultRequiredConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "exf:muA a math:MeasureEvaluation ; math:evaluatedMeasure exf:mu ; math:measuredSubset exf:A . # no result -> math:UnderspecifiedMeasureEvaluation"
+msgstr "exf:muA a math:MeasureEvaluation ; math:evaluatedMeasure exf:mu ; math:measuredSubset exf:A . # aucun résultat -> math:UnderspecifiedMeasureEvaluation"

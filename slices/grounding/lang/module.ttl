@@ -11030,8 +11030,22 @@ lang:ProjectionEmission rdfs:subClassOf
     [ a logic:Restriction ; logic:onProperty lang:projectionTargetName ; logic:minQualifiedCardinality 1 ; logic:onDataRange rdfs:Literal ] .
 
 lang:GmnImportedPlane rdfs:subClassOf
-    [ a logic:Restriction ; logic:onProperty gmeow:cites ; logic:minQualifiedCardinality 1 ; logic:onClass logic:Thing ] ,
-    [ a logic:Restriction ; logic:onProperty dcterms:hasVersion ; logic:minQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
+    [ a logic:Restriction ; logic:onProperty gmeow:cites ; logic:minQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
+
+# The edition pin is a literal. dcterms:hasVersion is an external property without a declared role
+# here, so the requirement is a universal restriction with its class-scoped closure entry.
+lang:GmnImportedPlane logic:subClassOf
+    [ a logic:Restriction ; logic:onProperty dcterms:hasVersion ; logic:allValuesFrom rdfs:Literal ] .
+
+lang:gmnImportedPlaneVersionClosure
+    a logic:ClosureEntry ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/lang> ;
+    rdfs:label "gmn imported plane version closure"@x-gmeow-english ;
+    skos:definition "The class-scoped closed-world authority requiring every lang:GmnImportedPlane to carry dcterms:hasVersion; its paired universal restriction makes the version a literal without creating an existential witness."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    logic:onClass lang:GmnImportedPlane ;
+    logic:closureKey "http://purl.org/dc/terms/hasVersion" ;
+    logic:closureValue logic:ClosedWorldClosure .
 
 gmeow:GmnEnvelope logic:subClassOf
     [ a logic:Restriction ; logic:onProperty gmeow:gmnSecurityRing ; logic:allValuesFrom gmeow:GmnSecurityRing ] ,
@@ -11112,13 +11126,6 @@ gmeow:gmnRingLevelClosure
     logic:onClass gmeow:GmnSecurityRing ;
     logic:closureKey "https://blackcatinformatics.ca/gmeow/gmnRingLevel" ;
     logic:closureValue logic:ClosedWorldClosure .
-
-lang:FlagshipScenario rdfs:subClassOf
-    [ a logic:Restriction ; logic:onProperty lang:demonstratedByExample ; logic:maxQualifiedCardinality 1 ; logic:onDataRange xsd:string ] ,
-    [ a logic:Restriction ; logic:onProperty lang:demonstratedByCompetency ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] ,
-    [ a logic:Restriction ; logic:onProperty lang:demonstratedByProducer ; logic:maxQualifiedCardinality 1 ; logic:onDataRange xsd:string ] ,
-    [ a logic:Restriction ; logic:onProperty lang:guardedByCounterExample ; logic:maxQualifiedCardinality 1 ; logic:onDataRange xsd:string ] ,
-    [ a logic:Restriction ; logic:onProperty lang:enforcesFailureClass ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
 
 # =========================================================================== #
 # Procedural constraints — projected to sh:SPARQLConstraint (the validation    #
@@ -11261,10 +11268,6 @@ lang:ReadingClaimVantageConstraint
 # exact-one minCount restoration: min-qualified sibling restrictions
 # restoring sh:minCount for the reasoner-safe max-qualified exact-one antecedents.
 <https://blackcatinformatics.ca/lang/FormSlot> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/lang/slotIndex> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onDataRange <http://www.w3.org/2001/XMLSchema#integer> ] .
-<https://blackcatinformatics.ca/lang/FlagshipScenario> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/lang/demonstratedByExample> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onDataRange <http://www.w3.org/2001/XMLSchema#string> ] .
-<https://blackcatinformatics.ca/lang/FlagshipScenario> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/lang/demonstratedByCompetency> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass logic:Thing ] .
-<https://blackcatinformatics.ca/lang/FlagshipScenario> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/lang/guardedByCounterExample> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onDataRange <http://www.w3.org/2001/XMLSchema#string> ] .
-<https://blackcatinformatics.ca/lang/FlagshipScenario> <http://www.w3.org/2000/01/rdf-schema#subClassOf> [ <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> logic:Restriction ; logic:onProperty <https://blackcatinformatics.ca/lang/enforcesFailureClass> ; logic:minQualifiedCardinality "1"^^<http://www.w3.org/2001/XMLSchema#integer> ; logic:onClass logic:Thing ] .
 
 # A lang:slotForm value must be a resource (a blank node or IRI), never a literal
 # (a path node-kind constraint targeting subjects of lang:slotForm).
@@ -11429,7 +11432,7 @@ lang:GmnCodepointCanonicalConstraint
     logic:formalizes lang:GmnCodepointCanonicalShape ;
     logic:message "A gmeow:gmnCodepoints value must be canonical: space-separated U+XXXX groups of 4-6 uppercase hex digits." .
 
-# A lang:FlagshipScenario's lang:enforcesFailureClass must transitively rdfs:subClassOf the
+# A gmeow:FlagshipScenario's gmeow:enforcesFailureClass must transitively rdfs:subClassOf the
 # conformance-failure root (a transitive reachability constraint).
 lang:FlagshipScenarioFailureClassConstraint
     a logic:Constraint ;
