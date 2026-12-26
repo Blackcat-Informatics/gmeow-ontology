@@ -368,19 +368,49 @@ fn report_linkml_renames(renames: &[(String, String, String)]) {
     );
 }
 
+/// Move the artifact `name` out of an emitter's package.
+///
+/// The returned buffer holds no spare capacity. Fails when the emitter did not
+/// produce the artifact; `emitter` names the emitter in that error.
+fn take_artifact(
+    artifacts: &mut BTreeMap<String, Vec<u8>>,
+    name: &str,
+    emitter: &str,
+) -> Result<Vec<u8>, gmeow_errors::Diag> {
+    let mut bytes = artifacts
+        .remove(name)
+        .ok_or_else(|| schema_error(format!("{emitter} did not produce {name:?}")))?;
+    bytes.shrink_to_fit();
+    Ok(bytes)
+}
+
 /// Compile the fresh SHACL shape union and render the three `purrdf`-native
 /// developer schema surfaces (LinkML YAML, TypeScript declarations, GraphQL SDL
 /// + its name map), returning the four committed artifacts.
+///
+/// Each emitter's package holds more than the bytes this stage publishes: a
+/// validated document, name maps, a copy of the source schema text. Only the
+/// published bytes outlive the phase that made them, so one emitter's working
+/// state never stands under the next emitter.
 fn render_schemas(
     stage: &str,
     root: &Path,
     shapes: &purrdf::shapes::shapes::Shapes,
     owl_projection: &[u8],
 ) -> Result<BTreeMap<String, Vec<u8>>, gmeow_errors::Diag> {
-    let compiled = crate::node::measure_stage_phase(stage, "compile-schema", || {
+    // The three emitters read the JSON Schema text only. Taking that one field
+    // out of the temporary releases the OpenAPI document and the compile ledger
+    // at the end of this statement, before the emitters allocate.
+    let schema_json = crate::node::measure_stage_phase(stage, "compile-schema", || {
         crate::stages::schema_compile::enriched_compiled_schema(root, shapes, owl_projection)
     })?
-    .compiled;
+    .compiled
+    .schema_json;
+    let compiled = purrdf::shapes::json_schema::CompiledSchema {
+        schema_json,
+        openapi_json: String::new(),
+        losses: purrdf::LossLedger::new(),
+    };
 
     // LinkML alone requires every slot local part to be an NCName; sanitize a
     // PRIVATE copy of the schema for it so TypeScript/GraphQL keep rendering the
@@ -399,62 +429,59 @@ fn render_schemas(
     drop(linkml_schema);
     let linkml_compiled = purrdf::shapes::json_schema::CompiledSchema {
         schema_json: linkml_schema_json,
-        openapi_json: compiled.openapi_json.clone(),
+        openapi_json: String::new(),
         losses: purrdf::LossLedger::new(),
     };
 
     let linkml_config = linkml_config(prefixes)?;
-    let linkml_package = crate::node::measure_stage_phase(stage, "emit-linkml", || {
-        emit_linkml(&linkml_compiled, &linkml_config)
-    })
-    .map_err(|e| schema_error(format!("emit_linkml: {e}")))?;
-    drop(linkml_compiled);
-    report_losses("linkml", &linkml_package.losses);
+    let linkml_yaml = {
+        let package = crate::node::measure_stage_phase(stage, "emit-linkml", || {
+            emit_linkml(&linkml_compiled, &linkml_config)
+        })
+        .map_err(|e| schema_error(format!("emit_linkml: {e}")))?;
+        drop(linkml_compiled);
+        report_losses("linkml", &package.losses);
+        package.yaml
+    };
 
     let typescript_config = typescript_config()?;
-    let typescript_package = crate::node::measure_stage_phase(stage, "emit-typescript", || {
-        emit_typescript(&compiled, &typescript_config)
-    })
-    .map_err(|e| schema_error(format!("emit_typescript: {e}")))?;
-    report_losses("typescript", &typescript_package.losses);
+    let typescript_bytes = {
+        let mut package = crate::node::measure_stage_phase(stage, "emit-typescript", || {
+            emit_typescript(&compiled, &typescript_config)
+        })
+        .map_err(|e| schema_error(format!("emit_typescript: {e}")))?;
+        report_losses("typescript", &package.losses);
+        take_artifact(
+            &mut package.artifacts,
+            TYPESCRIPT_DECLARATION_ARTIFACT,
+            "emit_typescript",
+        )?
+    };
 
     let graphql_config = graphql_config()?;
-    let graphql_package = crate::node::measure_stage_phase(stage, "emit-graphql", || {
-        emit_graphql(&compiled, &graphql_config)
-    })
-    .map_err(|e| schema_error(format!("emit_graphql: {e}")))?;
-    report_losses("graphql", &graphql_package.losses);
-
-    let typescript_bytes = typescript_package
-        .artifacts
-        .get(TYPESCRIPT_DECLARATION_ARTIFACT)
-        .ok_or_else(|| {
-            schema_error(format!(
-                "emit_typescript did not produce {TYPESCRIPT_DECLARATION_ARTIFACT:?}"
-            ))
-        })?
-        .clone();
-    let graphql_schema_bytes = graphql_package
-        .artifacts
-        .get(GRAPHQL_SCHEMA_ARTIFACT)
-        .ok_or_else(|| {
-            schema_error(format!(
-                "emit_graphql did not produce {GRAPHQL_SCHEMA_ARTIFACT:?}"
-            ))
-        })?
-        .clone();
-    let graphql_name_map_bytes = graphql_package
-        .artifacts
-        .get(GRAPHQL_NAME_MAP_ARTIFACT)
-        .ok_or_else(|| {
-            schema_error(format!(
-                "emit_graphql did not produce {GRAPHQL_NAME_MAP_ARTIFACT:?}"
-            ))
-        })?
-        .clone();
+    let (graphql_schema_bytes, graphql_name_map_bytes) = {
+        let mut package = crate::node::measure_stage_phase(stage, "emit-graphql", || {
+            emit_graphql(&compiled, &graphql_config)
+        })
+        .map_err(|e| schema_error(format!("emit_graphql: {e}")))?;
+        drop(compiled);
+        report_losses("graphql", &package.losses);
+        (
+            take_artifact(
+                &mut package.artifacts,
+                GRAPHQL_SCHEMA_ARTIFACT,
+                "emit_graphql",
+            )?,
+            take_artifact(
+                &mut package.artifacts,
+                GRAPHQL_NAME_MAP_ARTIFACT,
+                "emit_graphql",
+            )?,
+        )
+    };
 
     let mut artifacts = BTreeMap::new();
-    artifacts.insert(LINKML_PATH.to_string(), linkml_package.yaml.into_bytes());
+    artifacts.insert(LINKML_PATH.to_string(), linkml_yaml.into_bytes());
     artifacts.insert(TYPESCRIPT_PATH.to_string(), typescript_bytes);
     artifacts.insert(GRAPHQL_PATH.to_string(), graphql_schema_bytes);
     artifacts.insert(GRAPHQL_NAME_MAP_PATH.to_string(), graphql_name_map_bytes);
