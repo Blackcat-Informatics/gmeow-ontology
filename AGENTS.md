@@ -351,7 +351,11 @@ says a gate enforces something. A false claim in help text or a comment is itsel
 * A clean manifest makes a warm run skip the pipeline. The pipeline uses every CPU unless
   `--jobs N` is given.
 * `make check` runs every task in its DAG; there is no selection profile. A task depends on `sync`
-  exactly when it reads a generated artifact.
+  exactly when it reads a generated artifact. Under the default `generated` scope, `sync` passes
+  when the tree is materialized without drift; `sync-verdict` fails the gate when the pass's
+  diagnostics refuse the tree, and besides the final report only a task that requires a clean
+  pass's record waits for it, so the tasks that read the tree run either way. Under a wider scope
+  a refused pass fails `sync`.
 * The pipeline's architecture (the in-memory carrier, the single `gmeow.gts` terminal, the fanout)
   is [docs/PIPELINE_SPINE.md](./docs/PIPELINE_SPINE.md), canonical for anything in `crates/pipeline`
   or under `generated/`. Every generated artifact is a projection of `gmeow.gts`.

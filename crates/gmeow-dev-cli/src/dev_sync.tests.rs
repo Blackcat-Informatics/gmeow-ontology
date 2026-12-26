@@ -84,6 +84,39 @@ fn generated_sync_inputs_exclude_unrelated_test_harness_implementation() {
     }
 }
 
+/// A deferred verdict is honoured only for the producer a gate runner of this worktree
+/// started. The owner record must name a `check` of the same root, and its pid must be an
+/// ancestor: a record of another purpose or another worktree, or a live process that is
+/// not an ancestor, never qualifies.
+#[test]
+fn only_an_ancestor_gate_runner_of_this_worktree_qualifies_for_a_deferred_verdict() {
+    let root = std::env::current_dir()
+        .and_then(|dir| dir.canonicalize())
+        .expect("the test's working directory resolves");
+    let parent = std::os::unix::process::parent_id();
+    let record = |purpose: &str, root: &Path| {
+        format!("pid={parent} purpose={purpose} root={}\n", root.display())
+    };
+    assert_eq!(gate_runner_of(&record("check", &root), &root), Some(parent));
+    assert_eq!(gate_runner_of(&record("sync", &root), &root), None);
+    assert_eq!(
+        gate_runner_of(&record("check", Path::new("/")), &root),
+        None
+    );
+    assert_eq!(gate_runner_of("purpose=check", &root), None);
+    assert!(descends_from(parent));
+    assert!(descends_from(std::process::id()));
+    // A live process that is not an ancestor: a child of this one.
+    let mut child = std::process::Command::new("sleep")
+        .arg("30")
+        .spawn()
+        .expect("a child process starts");
+    let unrelated = descends_from(child.id());
+    child.kill().expect("the child is stopped");
+    child.wait().expect("the child is reaped");
+    assert!(!unrelated);
+}
+
 #[test]
 fn manifest_path_sanitizes_language() {
     let path = manifest_path(

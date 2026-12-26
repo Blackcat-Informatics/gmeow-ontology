@@ -394,11 +394,22 @@ gmeow:TemplateAtomShape
     ] ;
     sh:property [
         sh:path gmeow:tPred ;
-        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:maxCount 1 ;
         sh:nodeKind sh:IRI ;
         sh:severity sh:Violation ;
-        sh:message "TemplateAtom must have exactly one gmeow:tPred (IRI)"
+        sh:message "TemplateAtom may have at most one gmeow:tPred (IRI)"
     ] ;
+    sh:property [
+        sh:path gmeow:tPredFromCorrespondence ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:severity sh:Violation ;
+        sh:message "TemplateAtom may have at most one gmeow:tPredFromCorrespondence (IRI)"
+    ] ;
+    sh:xone (
+        [ sh:path gmeow:tPred ; sh:minCount 1 ]
+        [ sh:path gmeow:tPredFromCorrespondence ; sh:minCount 1 ]
+    ) ;
     sh:property [
         sh:path gmeow:tObj ;
         sh:maxCount 1 ;
