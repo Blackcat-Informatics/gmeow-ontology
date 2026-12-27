@@ -1753,7 +1753,7 @@ gmeow:ProgressState
     skos:definition "An open quality-value vocabulary for a teller’s reading of whether a subject’s pursuit was blocked or moving at a narrative position, independently of affect and never as a diagnosis."@x-gmeow-english ;
     gmeow:useWhen "Use for progress readings alongside a sample’s affect reading."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid closing the vocabulary or treating progress as an affect type or clinical finding."@x-gmeow-english ;
-    gmeow:howToUse "Mint additional individuals with labels and definitions for distinct readings; keep this value vocabulary open."@x-gmeow-english ;
+    gmeow:howToUse "Supply a value through sampleProgress, using impasse or moving where they fit and otherwise a new labelled and defined reading of the pursuit; do not treat the two seeds as the whole set."@x-gmeow-english ;
     skos:example "Record this attributed reading: ex:localProgress a gmeow:ProgressState ."@x-gmeow-english .
 
 gmeow:progressStateImpasse
@@ -1788,7 +1788,7 @@ gmeow:sampleProgress
     skos:definition "Relates an arc sample to the teller’s progress reading at its position, independently of the functional affect reading carried by sampleState."@x-gmeow-english ;
     gmeow:useWhen "Use to record impasse or movement beside affect on one sample."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid replacing sampleState or inferring progress from an emotion value."@x-gmeow-english ;
-    gmeow:howToUse "Retain the teller’s vantage and original evidence; use this term without turning the reading into the subject’s assertion."@x-gmeow-english ;
+    gmeow:howToUse "Add the progress value to the ArcSample next to any sampleState, as the teller read it at that position; leave both readings independent and the subject’s own words separate."@x-gmeow-english ;
     skos:example "Record this attributed reading: ex:sample gmeow:sampleProgress gmeow:progressStateImpasse ."@x-gmeow-english .
 
 gmeow:ImpasseSignal
@@ -1800,7 +1800,7 @@ gmeow:ImpasseSignal
     skos:definition "An open quality-value vocabulary identifying what kind of source signal a teller used to read an impasse, without making that reading the subject’s claim."@x-gmeow-english ;
     gmeow:useWhen "Use to distinguish the source signal behind an impasse reading."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid treating a signal category as the evidence record itself or as diagnostic proof."@x-gmeow-english ;
-    gmeow:howToUse "Mint additional individuals with labels and definitions for distinct readings; keep this value vocabulary open."@x-gmeow-english ;
+    gmeow:howToUse "Point impasseSignal at one of the seeded categories, or mint a labelled and defined individual when a teller read the impasse from some other kind of source signal; the set stays open."@x-gmeow-english ;
     skos:example "Record this attributed reading: ex:localSignal a gmeow:ImpasseSignal ."@x-gmeow-english .
 
 gmeow:impasseSignalOwnWords
@@ -1835,7 +1835,7 @@ gmeow:impasseSignal
     skos:definition "Relates an arc sample to the kind of source signal used by its teller to read an impasse. The evidence and attribution remain separate existing provenance records."@x-gmeow-english ;
     gmeow:useWhen "Use to retain why a teller read an impasse at this sample."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid fabricating a source record from a signal category or treating it as a subject assertion."@x-gmeow-english ;
-    gmeow:howToUse "Retain the teller’s vantage and original evidence; use this term without turning the reading into the subject’s assertion."@x-gmeow-english ;
+    gmeow:howToUse "Set the signal category on the ArcSample whose position is read as an impasse, and keep the teller and the source record in that sample’s provenance, since the category is neither."@x-gmeow-english ;
     skos:example "Record this attributed reading: ex:sample gmeow:impasseSignal gmeow:impasseSignalOwnWords ."@x-gmeow-english .
 
 gmeow:ThreadKind
@@ -1847,7 +1847,7 @@ gmeow:ThreadKind
     skos:definition "An open quality-value vocabulary for the common thread asserted by a teller to join an arc’s ends, including an explicit value for no shared thread."@x-gmeow-english ;
     gmeow:useWhen "Use to describe how the teller joined an arc’s ends."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid treating the initial kinds as exhaustive or missing thread data as explicit absence."@x-gmeow-english ;
-    gmeow:howToUse "Mint additional individuals with labels and definitions for distinct readings; keep this value vocabulary open."@x-gmeow-english ;
+    gmeow:howToUse "Choose the value for arcThreadKind from the seeded kinds, threadKindNone included, or define and label a further kind when the teller joined the ends through something they do not cover."@x-gmeow-english ;
     skos:example "Record this attributed reading: ex:localThreadKind a gmeow:ThreadKind ."@x-gmeow-english .
 
 gmeow:arcThread
@@ -1860,7 +1860,7 @@ gmeow:arcThread
     skos:definition "The resource a teller asserts both ends of an arc link to and by which the teller joined them. It may be a working loop, question, intention or record, without implying cause or independently proving the links."@x-gmeow-english ;
     gmeow:useWhen "Use to name the exact common resource asserted by the teller."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid narrowing every thread to a document or treating a common link as a causal explanation."@x-gmeow-english ;
-    gmeow:howToUse "Retain the teller’s vantage and original evidence; use this term without turning the reading into the subject’s assertion."@x-gmeow-english ;
+    gmeow:howToUse "Point the CharacterArc at the very resource the teller named as linking both ends, whatever its type, and attribute that statement to the teller with the records it rests on."@x-gmeow-english ;
     skos:example "Record this attributed reading: ex:arc gmeow:arcThread ex:question ."@x-gmeow-english .
 
 gmeow:arcThreadKind
@@ -1873,7 +1873,7 @@ gmeow:arcThreadKind
     skos:definition "Relates an arc to its teller’s classification of the asserted common thread. Explicit threadKindNone records no shared thread; an absent classification remains unknown."@x-gmeow-english ;
     gmeow:useWhen "Use with arcThread for a known common resource or threadKindNone for explicit absence."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid inferring none from silence or supplying arcThread together with threadKindNone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the teller’s vantage and original evidence; use this term without turning the reading into the subject’s assertion."@x-gmeow-english ;
+    gmeow:howToUse "Classify the arc with a ThreadKind as the teller reads it; give a positive seeded kind together with its arcThread, give threadKindNone alone, and leave the property unset when the teller said nothing."@x-gmeow-english ;
     skos:example "Record this attributed reading: ex:arc gmeow:arcThreadKind gmeow:threadKindQuestion ."@x-gmeow-english .
 
 gmeow:threadKindLoop

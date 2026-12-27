@@ -922,8 +922,8 @@ msgid "Avoid closing the vocabulary or treating progress as an affect type or cl
 msgstr "避免封闭此词汇表，也避免将进展当作情感类型或临床发现。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ProgressState|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Mint additional individuals with labels and definitions for distinct readings; keep this value vocabulary open."
-msgstr "为不同解读创建带有标签和定义的额外个体；保持该值词汇表开放。"
+msgid "Supply a value through sampleProgress, using impasse or moving where they fit and otherwise a new labelled and defined reading of the pursuit; do not treat the two seeds as the whole set."
+msgstr "经 sampleProgress 提供取值，适用时用 impasse 或 moving，否则用带标签和定义的新的追求状态读法；不要将两个预设值当作全部。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ProgressState|http://www.w3.org/2004/02/skos/core#example"
 msgid "Record this attributed reading: ex:localProgress a gmeow:ProgressState ."
@@ -994,8 +994,8 @@ msgid "Avoid replacing sampleState or inferring progress from an emotion value."
 msgstr "避免替代 sampleState，也避免从情绪值推断进展。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sampleProgress|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the teller’s vantage and original evidence; use this term without turning the reading into the subject’s assertion."
-msgstr "保留讲述者的视角和原始证据；使用此术语时不得将解读变成主体的断言。"
+msgid "Add the progress value to the ArcSample next to any sampleState, as the teller read it at that position; leave both readings independent and the subject’s own words separate."
+msgstr "按讲述者在该位置的读法，将进展值与任何 sampleState 一同加到 ArcSample 上；两种读法保持独立，主体自身的话语另行保留。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sampleProgress|http://www.w3.org/2004/02/skos/core#example"
 msgid "Record this attributed reading: ex:sample gmeow:sampleProgress gmeow:progressStateImpasse ."
@@ -1018,8 +1018,8 @@ msgid "Avoid treating a signal category as the evidence record itself or as diag
 msgstr "避免将信号类别当作证据记录本身或诊断证明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ImpasseSignal|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Mint additional individuals with labels and definitions for distinct readings; keep this value vocabulary open."
-msgstr "为不同解读创建带有标签和定义的额外个体；保持该值词汇表开放。"
+msgid "Point impasseSignal at one of the seeded categories, or mint a labelled and defined individual when a teller read the impasse from some other kind of source signal; the set stays open."
+msgstr "将 impasseSignal 指向某个预设类别；当讲述者依据其他类型的来源信号读出僵局时，新建带标签和定义的个体；该集合保持开放。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ImpasseSignal|http://www.w3.org/2004/02/skos/core#example"
 msgid "Record this attributed reading: ex:localSignal a gmeow:ImpasseSignal ."
@@ -1090,8 +1090,8 @@ msgid "Avoid fabricating a source record from a signal category or treating it a
 msgstr "避免从信号类别编造来源记录，也避免将其当作主体断言。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/impasseSignal|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the teller’s vantage and original evidence; use this term without turning the reading into the subject’s assertion."
-msgstr "保留讲述者的视角和原始证据；使用此术语时不得将解读变成主体的断言。"
+msgid "Set the signal category on the ArcSample whose position is read as an impasse, and keep the teller and the source record in that sample’s provenance, since the category is neither."
+msgstr "在其位置被读作僵局的 ArcSample 上设置信号类别，并在该样本的溯源中保留讲述者与来源记录，因为类别两者皆非。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/impasseSignal|http://www.w3.org/2004/02/skos/core#example"
 msgid "Record this attributed reading: ex:sample gmeow:impasseSignal gmeow:impasseSignalOwnWords ."
@@ -1114,8 +1114,8 @@ msgid "Avoid treating the initial kinds as exhaustive or missing thread data as 
 msgstr "避免将初始种类视为穷尽列表，也避免将缺失的线索数据当作显式无共同线索。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ThreadKind|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Mint additional individuals with labels and definitions for distinct readings; keep this value vocabulary open."
-msgstr "为不同解读创建带有标签和定义的额外个体；保持该值词汇表开放。"
+msgid "Choose the value for arcThreadKind from the seeded kinds, threadKindNone included, or define and label a further kind when the teller joined the ends through something they do not cover."
+msgstr "从预设种类（含 threadKindNone）中选取 arcThreadKind 的值；当讲述者以这些种类未涵盖的事物连接两端时，定义并标注新的种类。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ThreadKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "Record this attributed reading: ex:localThreadKind a gmeow:ThreadKind ."
@@ -1138,8 +1138,8 @@ msgid "Avoid narrowing every thread to a document or treating a common link as a
 msgstr "避免将所有线索限于文档，也避免将共同关联当作因果解释。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/arcThread|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the teller’s vantage and original evidence; use this term without turning the reading into the subject’s assertion."
-msgstr "保留讲述者的视角和原始证据；使用此术语时不得将解读变成主体的断言。"
+msgid "Point the CharacterArc at the very resource the teller named as linking both ends, whatever its type, and attribute that statement to the teller with the records it rests on."
+msgstr "将 CharacterArc 指向讲述者指名为连接两端的那个资源本身（无论其类型），并将该陈述连同所依据的记录归属于讲述者。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/arcThread|http://www.w3.org/2004/02/skos/core#example"
 msgid "Record this attributed reading: ex:arc gmeow:arcThread ex:question ."
@@ -1162,8 +1162,8 @@ msgid "Avoid inferring none from silence or supplying arcThread together with th
 msgstr "避免从未记录推断无共同线索，也避免同时提供 arcThread 和 threadKindNone。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/arcThreadKind|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the teller’s vantage and original evidence; use this term without turning the reading into the subject’s assertion."
-msgstr "保留讲述者的视角和原始证据；使用此术语时不得将解读变成主体的断言。"
+msgid "Classify the arc with a ThreadKind as the teller reads it; give a positive seeded kind together with its arcThread, give threadKindNone alone, and leave the property unset when the teller said nothing."
+msgstr "按讲述者的读法以 ThreadKind 对弧线分类；肯定性的预设种类须与其 arcThread 一并给出，threadKindNone 单独给出，讲述者未提及时不设置该属性。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/arcThreadKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "Record this attributed reading: ex:arc gmeow:arcThreadKind gmeow:threadKindQuestion ."

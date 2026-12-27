@@ -553,18 +553,18 @@ msgstr "来源记录显式命名 gmeow:CommitParentOccurrence。"
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CommitParentSequence|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring object completeness, ownership or successful Git execution from CommitParentSequence alone."
-msgstr "避免仅从 CommitParentSequence 推断对象完备性、所有权或 Git 执行成功。"
+msgid "Avoid it when only the set of parents is known, and do not read the roster as a commit history, a rank across commits or evidence that Git traversal was run."
+msgstr "仅知道父提交集合时避免使用；不要将该清单读作提交历史、跨提交的排名或已执行过 Git 遍历的证据。"
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CommitParentSequence|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the explicit CommitParentSequence value with its source and observation scope."
-msgstr "连同来源及观察范围保留显式 CommitParentSequence 值。"
+msgid "Give each roster one commit and list each parent through parentOccurrence as its own reified parentCommit assertion carrying a zero-based entryOrdinal, with no ordinal used twice."
+msgstr "让每个清单对应一个提交，经 parentOccurrence 将每个父提交列为其自身的、带从零开始的 entryOrdinal 的具体化 parentCommit 断言，任何序号不得重复使用。"
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CommitParentSequence|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain Commit Parent Sequence in an attributed repository description."
-msgstr "用于在带有归属的仓库描述中保留提交父序列。"
+msgid "Use when the order or repetition of a commit’s parents matters, as with first-parent history or an octopus merge."
+msgstr "用于提交的父提交顺序或重复很重要时，例如第一父提交历史或章鱼合并。"
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CommitParentSequence|http://www.w3.org/2000/01/rdf-schema#label"
@@ -593,8 +593,8 @@ msgstr "连同来源及观察范围保留显式 GitObjectFormat 值。"
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GitObjectFormat|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain Git Object Format in an attributed repository description."
-msgstr "用于在带有归属的仓库描述中保留Git 对象格式。"
+msgid "Use as the value category that says which hashing format a Git repository’s object identifiers follow."
+msgstr "用作取值类别，表明 Git 仓库的对象标识符遵循哪种哈希格式。"
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GitObjectFormat|http://www.w3.org/2000/01/rdf-schema#label"
@@ -763,18 +763,18 @@ msgstr "来源记录显式命名 gmeow:checkoutRepository。"
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/commitParentSequence|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring object completeness, ownership or successful Git execution from commitParentSequence alone."
-msgstr "避免仅从 commitParentSequence 推断对象完备性、所有权或 Git 执行成功。"
+msgid "Avoid replacing parentCommit edges with this link, sharing one sequence between two commits or inferring positions from the order in which parentCommit statements appear."
+msgstr "避免用此链接替代 parentCommit 边、让两个提交共享一个序列，或依据 parentCommit 陈述出现的顺序推断位置。"
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/commitParentSequence|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the explicit commitParentSequence value with its source and observation scope."
-msgstr "连同来源及观察范围保留显式 commitParentSequence 值。"
+msgid "Point the Commit at its recorded sequence while keeping the ordinary parentCommit edges; the consumer checks that each listed tuple has this commit as its child."
+msgstr "将 Commit 指向其记录的序列，同时保留普通的 parentCommit 边；由使用方检查清单中每个元组的子提交确为该提交。"
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/commitParentSequence|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain commit parent sequence in an attributed repository description."
-msgstr "用于在带有归属的仓库描述中保留提交父序列。"
+msgid "Use to attach to a Commit the roster that gives its parents’ positions."
+msgstr "用于将给出父提交位置的清单附到某个 Commit 上。"
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/commitParentSequence|http://www.w3.org/2000/01/rdf-schema#label"
@@ -953,8 +953,8 @@ msgstr "连同来源及观察范围保留显式 objectFormat 值。"
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/objectFormat|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain Git object format in an attributed repository description."
-msgstr "用于在带有归属的仓库描述中保留Git 对象格式。"
+msgid "Use on a repository to state the one format its object identifiers are read under; a Git repository must state it."
+msgstr "用于仓库上，陈述其对象标识符据以解读的唯一格式；Git 仓库必须陈述。"
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/objectFormat|http://www.w3.org/2000/01/rdf-schema#label"

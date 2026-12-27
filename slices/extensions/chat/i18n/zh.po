@@ -780,16 +780,16 @@ msgid "A source-reported occurrence of placing or removing a reaction on a messa
 msgstr "来源报告的添加或移除消息反应事件，消息标识限定于提供方、传输网络和来源情境。未解析的行为者和目标字符串不创建 Agent 或 Message。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ChatReaction|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use when a provider or archive reports that someone placed or removed a reaction on a message, as one occurrence of its own."
+msgstr "用于提供方或归档报告某人对某条消息添加或移除了回应时，作为一次独立的事件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ChatReaction|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid it for the current tally of reactions on a message or for a change to the reacted-to Message; placing and removing are separate occurrences, and recording one does not create that Message or the actor as an Agent."
+msgstr "避免将其用于消息上回应的当前计数，或用于对被回应 Message 的更改；添加与移除是各自独立的事件，记录其一并不创建该 Message，也不把行为者创建为 Agent。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ChatReaction|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain exact source values, their scope and attribution; preserve supplied language and base direction."
-msgstr "保留精确来源值、范围和归属，并保持所提供的语言和基本方向。"
+msgid "Type each occurrence ChatReaction and give it a reactionKey, one reactionState, the actorIdentity and the targetMessage, with providerProgram, chatTransport, accordingTo and wasDerivedFrom; record a removal as its own occurrence."
+msgstr "将每次事件定型为 ChatReaction，给出 reactionKey、唯一的 reactionState、actorIdentity 和 targetMessage，并附 providerProgram、chatTransport、accordingTo 和 wasDerivedFrom；移除作为单独的事件记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ChatReaction|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."
@@ -808,12 +808,12 @@ msgid "The exact emoji or short reaction key chosen in the source reaction occur
 msgstr "来源反应事件中选择的精确表情符号或短键。这是来源内容，不是优先标签，也不是全局解释的情绪。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reactionKey|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use to record which emoji or short key a reaction occurrence used."
+msgstr "用于记录某次回应使用了哪个表情符号或短键。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reactionKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid reading the emoji as an emotion with a settled meaning, using it as a preferred label or normalizing its code points."
+msgstr "避免将表情符号读作含义既定的情绪、用作首选标签，或规范化其码位。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reactionKey|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Keep the supplied xsd:string or xsd:token reaction key on its actual ChatReaction, with its source reactionState and attribution. Retain exact emoji code points without normalization."
@@ -836,16 +836,16 @@ msgid "The transport's exact reaction-resource name or identifier. Its provider,
 msgstr "传输方提供的精确反应资源名称或标识。其范围由提供方、传输网络和来源情境限定；保留空白和大小写，不据此创建资源身份。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reactionResource|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use when the transport names the reaction itself with a resource string, as distinct from the message it targets."
+msgstr "用于传输层以资源字符串命名回应本身时，该字符串区别于所指向的消息。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reactionResource|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid using the string as the IRI of the ChatReaction or of a resource, or trimming its whitespace and changing its case."
+msgstr "避免将该字符串用作 ChatReaction 或某资源的 IRI，或修剪其空白、改变其大小写。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reactionResource|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep the supplied xsd:string or xsd:token literal with its actual providerProgram, chatTransport, accordingTo and wasDerivedFrom evidence. Preserve its source scope without resolving an identity from spelling alone."
-msgstr "保留所提供的 xsd:string 或 xsd:token 字面量，以及实际的 providerProgram、chatTransport、accordingTo 和 wasDerivedFrom 证据。保留其来源作用域，不仅凭拼写解析身份。"
+msgid "Attach the resource name to the reaction record as supplied, xsd:string or xsd:token with spaces and case intact, and give the providerProgram, chatTransport, accordingTo and wasDerivedFrom under which the name means anything."
+msgstr "将资源名称按原样附到回应记录上，类型为 xsd:string 或 xsd:token，空格与大小写保持不变，并给出使该名称有意义的 providerProgram、chatTransport、accordingTo 和 wasDerivedFrom。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reactionResource|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. Independent source claims coexist; datatype admission neither authenticates the provider nor executes its operation. These declarations do not install a token lexical checker."
@@ -864,16 +864,16 @@ msgid "An open quality-value vocabulary for the source-reported disposition of a
 msgstr "表示来源所报告反应事件状态的开放质量值词汇。添加和移除是不同报告，不是根据顺序推断的可变优先状态。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ReactionState|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use as the value category when a source states what happened to a reaction: that it was placed, removed or given another explicitly reported disposition."
+msgstr "用作取值类别，当来源陈述某个回应的处置时：已添加、已移除或另有明确报告的处置。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ReactionState|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid using it for the emoji chosen (that is reactionKey) or closing it to placed and removed, and do not treat the latest-listed state as winning over earlier reports."
+msgstr "避免将其用于所选的表情符号（那是 reactionKey），也避免将其限定为添加与移除两项，且不要认为排在最后的状态胜过先前的报告。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ReactionState|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain exact source values, their scope and attribution; preserve supplied language and base direction."
-msgstr "保留精确来源值、范围和归属，并保持所提供的语言和基本方向。"
+msgid "Reference reactionPlaced or reactionRemoved through reactionState, or mint a further individual for another reported disposition; attribute conflicting reports as separate claims."
+msgstr "通过 reactionState 引用 reactionPlaced 或 reactionRemoved，或为另一种所报告的处置新建个体；相互冲突的报告作为各自带归属的声明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ReactionState|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."
@@ -892,16 +892,16 @@ msgid "The explicit disposition reported for this reaction occurrence. No placem
 msgstr "为此反应事件明确报告的状态。字段缺失、较晚时间戳或另一来源的报告均不推导添加或移除。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reactionState|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use to state, on one reaction occurrence, whether the source reports it as placed, removed or otherwise disposed."
+msgstr "用于在某一次回应上陈述来源报告它是被添加、被移除还是另有处置。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reactionState|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid defaulting an unstated reaction to placed, or inferring removal from a later timestamp or from another source’s report."
+msgstr "避免将未陈述的回应默认为已添加，或由更晚的时间戳或另一来源的报告推断其已移除。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reactionState|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain exact source values, their scope and attribution; preserve supplied language and base direction."
-msgstr "保留精确来源值、范围和归属，并保持所提供的语言和基本方向。"
+msgid "Point the ChatReaction at exactly one ReactionState value taken from the source, and record a disagreeing source’s value as a quoted, attributed claim rather than a second state."
+msgstr "将 ChatReaction 指向取自来源的唯一一个 ReactionState 值，持异议来源的取值记为引述并带归属的声明，而非第二个状态。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/reactionState|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."
@@ -976,16 +976,16 @@ msgid "The exact transport string naming who acted or sent the source content. I
 msgstr "传输记录中指明行为者或内容发送方的精确字符串。它是限定提供方、传输网络和情境的证据，不是已解析的 Agent、账户持有人或消息发送者关系。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/actorIdentity|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use when the source names whoever reacted or sent the content only by a transport string."
+msgstr "用于来源仅以传输层字符串指称回应者或内容发送者时。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/actorIdentity|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid turning the string into an Agent, an account holder or a message sender relation, or merging two records because they spell it alike."
+msgstr "避免将该字符串变为 Agent、账户持有人或消息发送者关系，也避免因两条记录写法相同而合并它们。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/actorIdentity|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep the supplied xsd:string or xsd:token literal with its actual providerProgram, chatTransport, accordingTo and wasDerivedFrom evidence. Preserve its source scope without resolving an identity from spelling alone."
-msgstr "保留所提供的 xsd:string 或 xsd:token 字面量，以及实际的 providerProgram、chatTransport、accordingTo 和 wasDerivedFrom 证据。保留其来源作用域，不仅凭拼写解析身份。"
+msgid "Record who acted, exactly as supplied, as an xsd:string or xsd:token, and carry with it the providerProgram, chatTransport, accordingTo and wasDerivedFrom that scope it; matching spelling never resolves it to an Agent."
+msgstr "按所提供的原样以 xsd:string 或 xsd:token 记录行为者，并附上限定其范围的 providerProgram、chatTransport、accordingTo 和 wasDerivedFrom；写法一致绝不使其解析为某个 Agent。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/actorIdentity|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. Independent source claims coexist; datatype admission neither authenticates the provider nor executes its operation. These declarations do not install a token lexical checker."
@@ -1004,16 +1004,16 @@ msgid "The transport's exact identifier for the message a source event acted on.
 msgstr "传输方为来源事件所针对消息提供的精确标识。不同提供方、传输网络或情境中相同的字符串不标识同一 Message。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/targetMessage|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use when a source event identifies the message it acted on only by the transport’s identifier."
+msgstr "用于来源事件仅以传输层标识符指明其作用的消息时。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/targetMessage|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid asserting it as a link to a Message node or identifying two Messages because the strings match across providers or transports."
+msgstr "避免将其断言为指向某个 Message 节点的链接，或因字符串在不同提供方或传输间一致而认定两条 Message 相同。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/targetMessage|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep the supplied xsd:string or xsd:token literal with its actual providerProgram, chatTransport, accordingTo and wasDerivedFrom evidence. Preserve its source scope without resolving an identity from spelling alone."
-msgstr "保留所提供的 xsd:string 或 xsd:token 字面量，以及实际的 providerProgram、chatTransport、accordingTo 和 wasDerivedFrom 证据。保留其来源作用域，不仅凭拼写解析身份。"
+msgid "Keep the target’s identifier on the source event, typed xsd:string or xsd:token and unchanged, accompanied by providerProgram, chatTransport, accordingTo and wasDerivedFrom; leave the Message itself unminted unless it is independently known."
+msgstr "将目标标识符保留在来源事件上，类型为 xsd:string 或 xsd:token 且保持不变，并附 providerProgram、chatTransport、accordingTo 和 wasDerivedFrom；除非另行独立知晓，否则不要铸造该 Message 本身。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/targetMessage|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. Independent source claims coexist; datatype admission neither authenticates the provider nor executes its operation. These declarations do not install a token lexical checker."
@@ -1032,16 +1032,16 @@ msgid "An attributed observation reporting provider refusal of submitted media b
 msgstr "带归属的观察，报告提供方在收件者可见之前拒绝提交的媒体。观察对象是保留的来源记录；结果描述被拒绝的部分，区别于已交付正文部分或已发布媒体制品。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RejectedMediaObservation|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use when a provider record shows that submitted media was refused before any recipient could see it, and that refusal is read by an identified observer."
+msgstr "用于提供方记录显示所提交的媒体在任何接收者看到之前即被拒绝，且由某个已识别的观察者读取该拒绝时。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RejectedMediaObservation|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid it for media that was delivered, or for an ordinary failure with no provider refusal; the observer is not thereby the sender, and the report creates no recipient reading."
+msgstr "避免用于已送达的媒体，或没有提供方拒绝的普通失败；观察者并不因此就是发送者，该报告也不产生任何接收者的阅读记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RejectedMediaObservation|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain exact source values, their scope and attribution; preserve supplied language and base direction."
-msgstr "保留精确来源值、范围和归属，并保持所提供的语言和基本方向。"
+msgid "Point observedFeature at the retained provider record, give a vantage and an observationMethod, return each refused part through observationResult, and share the record’s provider, transport and source context."
+msgstr "将 observedFeature 指向保留的提供方记录，给出 vantage 和 observationMethod，经 observationResult 返回每个被拒部分，并与该记录共享提供方、传输和来源语境。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RejectedMediaObservation|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."
@@ -1060,16 +1060,16 @@ msgid "A retained information record describing one part the provider refused, w
 msgstr "描述提供方拒绝的一个部分的信息记录，保留提供方位置、拒绝代码及发送方提供的描述。它本身不是已交付的 BodyPart，也不是已发布的 MediaObject。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RejectedMediaPart|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use for each individual part that a provider refused, one record per position in the refused submission’s own roster."
+msgstr "用于提供方拒绝的每个单独部分，按被拒提交自身清单中的位置逐条记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RejectedMediaPart|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid typing the descriptor as a BodyPart or MediaObject, or reading a sender’s description of it as evidence of what the refused bytes contained."
+msgstr "避免将该描述记录定型为 BodyPart 或 MediaObject，也避免将发送者对它的描述读作被拒字节实际内容的证据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RejectedMediaPart|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain exact source values, their scope and attribution; preserve supplied language and base direction."
-msgstr "保留精确来源值、范围和归属，并保持所提供的语言和基本方向。"
+msgid "Create it as a result of a rejection observation, with its mediaRejectionReason and providerPartIndex, and keep any sender-supplied description as attributed description text."
+msgstr "将其作为某拒绝观察的结果创建，带上 mediaRejectionReason 和 providerPartIndex，并将发送者提供的任何描述保留为带归属的描述文本。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RejectedMediaPart|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."
@@ -1088,12 +1088,12 @@ msgid "The provider's refusal code for a described media part, retained exactly 
 msgstr "为所描述媒体部分保留的提供方精确拒绝代码及其来源记录。代码不是文字说明、推断的安全结论或通用分类。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/mediaRejectionReason|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use when the provider gives a code explaining on its own terms why it refused a described media part."
+msgstr "用于提供方给出代码，按其自身术语说明为何拒绝某个所描述的媒体部分时。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/mediaRejectionReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid rewriting the code into prose, reading it as a safety finding about the content or mapping it onto a universal taxonomy."
+msgstr "避免将该代码改写为叙述文字、读作对内容的安全性认定，或映射到某个通用分类体系。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/mediaRejectionReason|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Keep the supplied xsd:string or xsd:token refusal code on RejectedMediaPart with its retained source record and zero-based source ordinal. Keep any prose explanation separately."
@@ -1116,16 +1116,16 @@ msgid "The zero-based position the provider supplied for a refused part within i
 msgstr "提供方为其来源消息部分清单中被拒绝部分给出的从零开始的位置。它不是已交付部分的顺序，也不根据 RDF 陈述顺序推断。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerPartIndex|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use to record where a refused part stood in the provider’s roster of message parts."
+msgstr "用于记录被拒部分在提供方消息部分清单中所处的位置。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerPartIndex|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid using it as an ordinal of delivered body parts or deriving it from the order in which statements are listed; rosters of different observations are numbered independently."
+msgstr "避免将其用作已送达正文部分的序号，或由陈述的列举顺序推得它；不同观察的清单各自独立编号。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerPartIndex|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain exact source values, their scope and attribution; preserve supplied language and base direction."
-msgstr "保留精确来源值、范围和归属，并保持所提供的语言和基本方向。"
+msgid "Give the refused-part descriptor one zero-based xsd:nonNegativeInteger as supplied; within one observation, numerically equal indexes mean the same descriptor."
+msgstr "按所提供的值给被拒部分的描述记录一个从零开始的 xsd:nonNegativeInteger；在同一观察内，数值相等的索引指同一描述记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerPartIndex|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."
@@ -1144,16 +1144,16 @@ msgid "The provider's exact event identifier retained on a source record, event 
 msgstr "在来源记录、事件或观察上保留的提供方精确事件标识。提供方、传输网络和来源情境保持明确；字符串不是全局 Event IRI。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerEvent|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use when the provider assigns its own identifier to a source event and that string is needed to cite or compare the record within its context."
+msgstr "用于提供方为某来源事件分配自有标识符，且需要该字符串在其语境内引用或比较该记录时。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerEvent|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid minting a global Event IRI from the identifier or treating equal identifiers from different transports or contexts as one event."
+msgstr "避免从该标识符铸造全局 Event IRI，或将来自不同传输或语境的相同标识符视为同一事件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerEvent|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep the supplied xsd:string or xsd:token literal with its actual providerProgram, chatTransport, accordingTo and wasDerivedFrom evidence. Preserve its source scope without resolving an identity from spelling alone."
-msgstr "保留所提供的 xsd:string 或 xsd:token 字面量，以及实际的 providerProgram、chatTransport、accordingTo 和 wasDerivedFrom 证据。保留其来源作用域，不仅凭拼写解析身份。"
+msgid "Put the identifier, unaltered and typed xsd:string or xsd:token, on the record, event or observation that reports it, together with its providerProgram, chatTransport, accordingTo and wasDerivedFrom, so that it is only ever read within that source scope."
+msgstr "将该标识符原样并以 xsd:string 或 xsd:token 类型置于报告它的记录、事件或观察上，连同其 providerProgram、chatTransport、accordingTo 和 wasDerivedFrom，使其始终只在该来源范围内解读。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerEvent|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. Independent source claims coexist; datatype admission neither authenticates the provider nor executes its operation. These declarations do not install a token lexical checker."
@@ -1172,16 +1172,16 @@ msgid "The provider's exact source event-type code. It neither replaces the cano
 msgstr "提供方给出的精确来源事件类型代码。它不替代规范事件分类，也不依据提供方拼写创建封闭词汇。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerEventType|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use to keep the provider’s own type code for an event beside whatever canonical classification the event also carries."
+msgstr "用于在事件所带的任何规范分类之外保留提供方自身的事件类型代码。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerEventType|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid substituting the code for the event’s canonical classification or closing a vocabulary around the spellings a provider happens to use."
+msgstr "避免用该代码替代事件的规范分类，或围绕提供方恰好使用的写法封闭词汇表。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerEventType|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep the supplied xsd:string or xsd:token literal with its actual providerProgram, chatTransport, accordingTo and wasDerivedFrom evidence. Preserve its source scope without resolving an identity from spelling alone."
-msgstr "保留所提供的 xsd:string 或 xsd:token 字面量，以及实际的 providerProgram、chatTransport、accordingTo 和 wasDerivedFrom 证据。保留其来源作用域，不仅凭拼写解析身份。"
+msgid "Copy the code verbatim as xsd:string or xsd:token beside the providerProgram and chatTransport whose vocabulary it belongs to, with accordingTo and wasDerivedFrom; a second source’s different code stays a separate attributed claim."
+msgstr "将代码以 xsd:string 或 xsd:token 逐字复制，置于其词汇所属的 providerProgram 与 chatTransport 旁，并附 accordingTo 和 wasDerivedFrom；另一来源的不同代码仍是独立的带归属声明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerEventType|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. Independent source claims coexist; datatype admission neither authenticates the provider nor executes its operation. These declarations do not install a token lexical checker."
@@ -1200,16 +1200,16 @@ msgid "The occurrence-time text exactly as the provider supplied it. No parsing,
 msgstr "逐字保留的提供方发生时间文本。此来源字符串不推导解析结果、时区、精度、dateTime 值或时间顺序。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerOccurredAt|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use when the provider reports when something happened as text, including forms that could not be read reliably as a dateTime."
+msgstr "用于提供方以文本形式报告事情发生时间时，包括无法可靠解读为 dateTime 的写法。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerOccurredAt|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid parsing the text into a timestamp, assuming a timezone or precision, or ordering events by it."
+msgstr "避免将该文本解析为时间戳、假定时区或精度，或依据它排序事件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerOccurredAt|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain exact source values, their scope and attribution; preserve supplied language and base direction."
-msgstr "保留精确来源值、范围和归属，并保持所提供的语言和基本方向。"
+msgid "Store the provider’s time string as xsd:string, character for character, with the providerProgram, chatTransport, accordingTo and wasDerivedFrom that identify whose clock text it is."
+msgstr "将提供方的时间字符串逐字符以 xsd:string 存储，并附上表明该时间文本出自谁的 providerProgram、chatTransport、accordingTo 和 wasDerivedFrom。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerOccurredAt|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."
@@ -1228,16 +1228,16 @@ msgid "The original words of one textual chat body part, with supplied language 
 msgstr "一个文字聊天正文部分的原始话语，保留所提供的语言和方向。这是内容，不是标签、诊断包装或根据媒体推断的转录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/messagePartText|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use for the words that one textual part of a chat message actually carried."
+msgstr "用于聊天消息中某个文本部分实际承载的文字。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/messagePartText|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid it for the text of a whole message (utteranceText), for a label or diagnostic wrapper, or for words transcribed from media; do not join, translate or normalize parts through it."
+msgstr "避免用于整条消息的文本（utteranceText）、标签或诊断包装，或从媒体转写的文字；不要借它拼接、翻译或规范化各部分。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/messagePartText|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain exact source values, their scope and attribution; preserve supplied language and base direction."
-msgstr "保留精确来源值、范围和归属，并保持所提供的语言和基本方向。"
+msgid "Assert it on the ChatMessagePart that carried the words, keeping the supplied language tag and base direction; place parts with entryOrdinal instead of concatenating their text."
+msgstr "将其断言在承载这些文字的 ChatMessagePart 上，保留所提供的语言标签和基本方向；用 entryOrdinal 排列各部分，而不是拼接其文本。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/messagePartText|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."
@@ -1256,16 +1256,16 @@ msgid "The exact provider session identifier on an observation reporting verific
 msgstr "在报告为限定来源发送者验证会话的观察上，保留提供方精确会话标识。标识本身既不认证会话，也不标识全局对话。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sessionIdentity|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use on a session-verification observation to record which provider session the verification was reported for."
+msgstr "用于会话验证观察上，记录验证被报告针对的是哪个提供方会话。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sessionIdentity|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid treating a recorded identifier as proof that a session was authentic or as the identity of a conversation."
+msgstr "避免将所记录的标识符当作会话真实的证明，或当作对话的身份。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sessionIdentity|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep the supplied xsd:string or xsd:token literal with its actual providerProgram, chatTransport, accordingTo and wasDerivedFrom evidence. Preserve its source scope without resolving an identity from spelling alone."
-msgstr "保留所提供的 xsd:string 或 xsd:token 字面量，以及实际的 providerProgram、chatTransport、accordingTo 和 wasDerivedFrom 证据。保留其来源作用域，不仅凭拼写解析身份。"
+msgid "State it on the Observation that also carries sessionSender, observedFeature, vantage, observationMethod and a held verdict, keeping the xsd:string or xsd:token as supplied with providerProgram, chatTransport, accordingTo and wasDerivedFrom."
+msgstr "在同时带有 sessionSender、observedFeature、vantage、observationMethod 和“成立”裁定的 Observation 上陈述它，按所提供原样保留 xsd:string 或 xsd:token，并附 providerProgram、chatTransport、accordingTo 和 wasDerivedFrom。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sessionIdentity|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. Independent source claims coexist; datatype admission neither authenticates the provider nor executes its operation. These declarations do not install a token lexical checker."
@@ -1284,16 +1284,16 @@ msgid "The exact source sender string for whom a session verification observatio
 msgstr "会话验证观察报告持有验证结果所针对的精确来源发送者字符串。它不解析 Agent，也不断言账户所有权。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sessionSender|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "用于来源明确提供此记录或字段时。"
+msgid "Use on a session-verification observation to record the sender string that the held result is about."
+msgstr "用于会话验证观察上，记录该“成立”结果所针对的发送者字符串。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sessionSender|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "避免根据缺失的来源证据推断身份、交付、验证或执行。"
+msgid "Avoid concluding that the named sender owns an account or is a particular Agent because verification was reported held."
+msgstr "避免因验证被报告为成立而断定所指发送者拥有某账户或就是某个特定 Agent。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sessionSender|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep the supplied xsd:string or xsd:token literal with its actual providerProgram, chatTransport, accordingTo and wasDerivedFrom evidence. Preserve its source scope without resolving an identity from spelling alone."
-msgstr "保留所提供的 xsd:string 或 xsd:token 字面量，以及实际的 providerProgram、chatTransport、accordingTo 和 wasDerivedFrom 证据。保留其来源作用域，不仅凭拼写解析身份。"
+msgid "Pair it with sessionIdentity on one verification Observation; give the sender string verbatim as xsd:string or xsd:token and retain the providerProgram, chatTransport, accordingTo and wasDerivedFrom that say whose report this is and where the string is scoped."
+msgstr "在同一个验证 Observation 上与 sessionIdentity 配对；以 xsd:string 或 xsd:token 逐字给出发送者字符串，并保留说明报告出自何处、字符串在何范围内有效的 providerProgram、chatTransport、accordingTo 和 wasDerivedFrom。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sessionSender|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. Independent source claims coexist; datatype admission neither authenticates the provider nor executes its operation. These declarations do not install a token lexical checker."

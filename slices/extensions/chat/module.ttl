@@ -546,9 +546,9 @@ gmeow:ChatReaction
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Chat Reaction"@x-gmeow-english ;
     skos:definition "A source-reported occurrence of placing or removing a reaction on a message identified within its provider, transport and source context. Opaque actor and target strings do not create an Agent or Message."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Retain exact source values, their scope and attribution; preserve supplied language and base direction."@x-gmeow-english ;
+    gmeow:useWhen "Use when a provider or archive reports that someone placed or removed a reaction on a message, as one occurrence of its own."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the current tally of reactions on a message or for a change to the reacted-to Message; placing and removing are separate occurrences, and recording one does not create that Message or the actor as an Agent."@x-gmeow-english ;
+    gmeow:howToUse "Type each occurrence ChatReaction and give it a reactionKey, one reactionState, the actorIdentity and the targetMessage, with providerProgram, chatTransport, accordingTo and wasDerivedFrom; record a removal as its own occurrence."@x-gmeow-english ;
     skos:scopeNote "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."@x-gmeow-english ;
     skos:example "Retain the source record: ex:record a gmeow:ChatReaction ."@x-gmeow-english ;
     logic:subClassOf gmeow:Event .
@@ -559,8 +559,8 @@ gmeow:reactionKey
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "reaction key"@x-gmeow-english ;
     skos:definition "The exact emoji or short reaction key chosen in the source reaction occurrence. It is source content, not a preferred label or a globally interpreted emotion."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
+    gmeow:useWhen "Use to record which emoji or short key a reaction occurrence used."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the emoji as an emotion with a settled meaning, using it as a preferred label or normalizing its code points."@x-gmeow-english ;
     gmeow:howToUse "Keep the supplied xsd:string or xsd:token reaction key on its actual ChatReaction, with its source reactionState and attribution. Retain exact emoji code points without normalization."@x-gmeow-english ;
     skos:scopeNote "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. Independent source claims coexist; datatype admission neither authenticates the provider nor executes its operation. These declarations do not install a token lexical checker."@x-gmeow-english ;
     skos:example "Retain the supplied value for gmeow:reactionKey."@x-gmeow-english ;
@@ -575,9 +575,9 @@ gmeow:reactionResource
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "reaction resource"@x-gmeow-english ;
     skos:definition "The transport's exact reaction-resource name or identifier. Its provider, transport and source context determine scope; whitespace and case are retained without creating a resource identity."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Keep the supplied xsd:string or xsd:token literal with its actual providerProgram, chatTransport, accordingTo and wasDerivedFrom evidence. Preserve its source scope without resolving an identity from spelling alone."@x-gmeow-english ;
+    gmeow:useWhen "Use when the transport names the reaction itself with a resource string, as distinct from the message it targets."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the string as the IRI of the ChatReaction or of a resource, or trimming its whitespace and changing its case."@x-gmeow-english ;
+    gmeow:howToUse "Attach the resource name to the reaction record as supplied, xsd:string or xsd:token with spaces and case intact, and give the providerProgram, chatTransport, accordingTo and wasDerivedFrom under which the name means anything."@x-gmeow-english ;
     skos:scopeNote "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. Independent source claims coexist; datatype admission neither authenticates the provider nor executes its operation. These declarations do not install a token lexical checker."@x-gmeow-english ;
     skos:example "Retain the supplied value for gmeow:reactionResource."@x-gmeow-english ;
     logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] .
@@ -590,9 +590,9 @@ gmeow:ReactionState
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Reaction State"@x-gmeow-english ;
     skos:definition "An open quality-value vocabulary for the source-reported disposition of a reaction occurrence. Placement and removal are distinct reports, not a mutable winning state inferred from order."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Retain exact source values, their scope and attribution; preserve supplied language and base direction."@x-gmeow-english ;
+    gmeow:useWhen "Use as the value category when a source states what happened to a reaction: that it was placed, removed or given another explicitly reported disposition."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it for the emoji chosen (that is reactionKey) or closing it to placed and removed, and do not treat the latest-listed state as winning over earlier reports."@x-gmeow-english ;
+    gmeow:howToUse "Reference reactionPlaced or reactionRemoved through reactionState, or mint a further individual for another reported disposition; attribute conflicting reports as separate claims."@x-gmeow-english ;
     skos:scopeNote "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."@x-gmeow-english ;
     skos:example "Retain the source record: ex:record a gmeow:ReactionState ."@x-gmeow-english ;
     logic:subClassOf logic:QualityValue .
@@ -603,9 +603,9 @@ gmeow:reactionState
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "reaction state"@x-gmeow-english ;
     skos:definition "The explicit disposition reported for this reaction occurrence. No placement or removal follows from an absent field, a later timestamp or another source's report."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Retain exact source values, their scope and attribution; preserve supplied language and base direction."@x-gmeow-english ;
+    gmeow:useWhen "Use to state, on one reaction occurrence, whether the source reports it as placed, removed or otherwise disposed."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid defaulting an unstated reaction to placed, or inferring removal from a later timestamp or from another source’s report."@x-gmeow-english ;
+    gmeow:howToUse "Point the ChatReaction at exactly one ReactionState value taken from the source, and record a disagreeing source’s value as a quoted, attributed claim rather than a second state."@x-gmeow-english ;
     skos:scopeNote "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."@x-gmeow-english ;
     skos:example "Retain the supplied value for gmeow:reactionState."@x-gmeow-english ;
     logic:domain gmeow:ChatReaction ;
@@ -643,9 +643,9 @@ gmeow:actorIdentity
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "actor identity as recorded"@x-gmeow-english ;
     skos:definition "The exact transport string naming who acted or sent the source content. It is provider-, transport- and context-scoped evidence, not a resolved Agent, account holder or message sender relation."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Keep the supplied xsd:string or xsd:token literal with its actual providerProgram, chatTransport, accordingTo and wasDerivedFrom evidence. Preserve its source scope without resolving an identity from spelling alone."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source names whoever reacted or sent the content only by a transport string."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid turning the string into an Agent, an account holder or a message sender relation, or merging two records because they spell it alike."@x-gmeow-english ;
+    gmeow:howToUse "Record who acted, exactly as supplied, as an xsd:string or xsd:token, and carry with it the providerProgram, chatTransport, accordingTo and wasDerivedFrom that scope it; matching spelling never resolves it to an Agent."@x-gmeow-english ;
     skos:scopeNote "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. Independent source claims coexist; datatype admission neither authenticates the provider nor executes its operation. These declarations do not install a token lexical checker."@x-gmeow-english ;
     skos:example "Retain the supplied value for gmeow:actorIdentity."@x-gmeow-english ;
     logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] .
@@ -658,9 +658,9 @@ gmeow:targetMessage
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "target message identifier"@x-gmeow-english ;
     skos:definition "The transport's exact identifier for the message a source event acted on. Equal strings across providers, transports or contexts do not identify one Message."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Keep the supplied xsd:string or xsd:token literal with its actual providerProgram, chatTransport, accordingTo and wasDerivedFrom evidence. Preserve its source scope without resolving an identity from spelling alone."@x-gmeow-english ;
+    gmeow:useWhen "Use when a source event identifies the message it acted on only by the transport’s identifier."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting it as a link to a Message node or identifying two Messages because the strings match across providers or transports."@x-gmeow-english ;
+    gmeow:howToUse "Keep the target’s identifier on the source event, typed xsd:string or xsd:token and unchanged, accompanied by providerProgram, chatTransport, accordingTo and wasDerivedFrom; leave the Message itself unminted unless it is independently known."@x-gmeow-english ;
     skos:scopeNote "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. Independent source claims coexist; datatype admission neither authenticates the provider nor executes its operation. These declarations do not install a token lexical checker."@x-gmeow-english ;
     skos:example "Retain the supplied value for gmeow:targetMessage."@x-gmeow-english ;
     logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] .
@@ -673,9 +673,9 @@ gmeow:RejectedMediaObservation
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Rejected Media Observation"@x-gmeow-english ;
     skos:definition "An attributed observation reporting provider refusal of submitted media before recipient visibility. Its observed feature is the retained source record; its results describe refused parts, independently of delivered body parts or published media artifacts."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Retain exact source values, their scope and attribution; preserve supplied language and base direction."@x-gmeow-english ;
+    gmeow:useWhen "Use when a provider record shows that submitted media was refused before any recipient could see it, and that refusal is read by an identified observer."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for media that was delivered, or for an ordinary failure with no provider refusal; the observer is not thereby the sender, and the report creates no recipient reading."@x-gmeow-english ;
+    gmeow:howToUse "Point observedFeature at the retained provider record, give a vantage and an observationMethod, return each refused part through observationResult, and share the record’s provider, transport and source context."@x-gmeow-english ;
     skos:scopeNote "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."@x-gmeow-english ;
     skos:example "Retain the source record: ex:record a gmeow:RejectedMediaObservation ."@x-gmeow-english ;
     logic:subClassOf gmeow:Observation .
@@ -686,9 +686,9 @@ gmeow:RejectedMediaPart
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Rejected Media Part"@x-gmeow-english ;
     skos:definition "A retained information record describing one part the provider refused, with its provider position, refusal code and any sender-supplied description. It is not itself a delivered BodyPart or a published MediaObject."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Retain exact source values, their scope and attribution; preserve supplied language and base direction."@x-gmeow-english ;
+    gmeow:useWhen "Use for each individual part that a provider refused, one record per position in the refused submission’s own roster."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid typing the descriptor as a BodyPart or MediaObject, or reading a sender’s description of it as evidence of what the refused bytes contained."@x-gmeow-english ;
+    gmeow:howToUse "Create it as a result of a rejection observation, with its mediaRejectionReason and providerPartIndex, and keep any sender-supplied description as attributed description text."@x-gmeow-english ;
     skos:scopeNote "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."@x-gmeow-english ;
     skos:example "Retain the source record: ex:record a gmeow:RejectedMediaPart ."@x-gmeow-english ;
     logic:subClassOf gmeow:InformationObject .
@@ -699,8 +699,8 @@ gmeow:mediaRejectionReason
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "media rejection reason code"@x-gmeow-english ;
     skos:definition "The provider's refusal code for a described media part, retained exactly with its source record. The code is not a prose explanation, an inferred safety finding or a universal taxonomy."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
+    gmeow:useWhen "Use when the provider gives a code explaining on its own terms why it refused a described media part."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid rewriting the code into prose, reading it as a safety finding about the content or mapping it onto a universal taxonomy."@x-gmeow-english ;
     gmeow:howToUse "Keep the supplied xsd:string or xsd:token refusal code on RejectedMediaPart with its retained source record and zero-based source ordinal. Keep any prose explanation separately."@x-gmeow-english ;
     skos:scopeNote "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. Independent source claims coexist; datatype admission neither authenticates the provider nor executes its operation. These declarations do not install a token lexical checker."@x-gmeow-english ;
     skos:example "Retain the supplied value for gmeow:mediaRejectionReason."@x-gmeow-english ;
@@ -715,9 +715,9 @@ gmeow:providerPartIndex
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "provider part index"@x-gmeow-english ;
     skos:definition "The zero-based position the provider supplied for a refused part within its own source message-part roster. It is not the order of delivered parts and is never inferred from RDF statement order."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Retain exact source values, their scope and attribution; preserve supplied language and base direction."@x-gmeow-english ;
+    gmeow:useWhen "Use to record where a refused part stood in the provider’s roster of message parts."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it as an ordinal of delivered body parts or deriving it from the order in which statements are listed; rosters of different observations are numbered independently."@x-gmeow-english ;
+    gmeow:howToUse "Give the refused-part descriptor one zero-based xsd:nonNegativeInteger as supplied; within one observation, numerically equal indexes mean the same descriptor."@x-gmeow-english ;
     skos:scopeNote "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."@x-gmeow-english ;
     skos:example "Retain the supplied value for gmeow:providerPartIndex."@x-gmeow-english ;
     logic:domain gmeow:RejectedMediaPart ;
@@ -731,9 +731,9 @@ gmeow:providerEvent
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "provider event identifier"@x-gmeow-english ;
     skos:definition "The provider's exact event identifier retained on a source record, event or observation. Its provider, transport and source context remain explicit; the string is not a global Event IRI."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Keep the supplied xsd:string or xsd:token literal with its actual providerProgram, chatTransport, accordingTo and wasDerivedFrom evidence. Preserve its source scope without resolving an identity from spelling alone."@x-gmeow-english ;
+    gmeow:useWhen "Use when the provider assigns its own identifier to a source event and that string is needed to cite or compare the record within its context."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid minting a global Event IRI from the identifier or treating equal identifiers from different transports or contexts as one event."@x-gmeow-english ;
+    gmeow:howToUse "Put the identifier, unaltered and typed xsd:string or xsd:token, on the record, event or observation that reports it, together with its providerProgram, chatTransport, accordingTo and wasDerivedFrom, so that it is only ever read within that source scope."@x-gmeow-english ;
     skos:scopeNote "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. Independent source claims coexist; datatype admission neither authenticates the provider nor executes its operation. These declarations do not install a token lexical checker."@x-gmeow-english ;
     skos:example "Retain the supplied value for gmeow:providerEvent."@x-gmeow-english ;
     logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] .
@@ -746,9 +746,9 @@ gmeow:providerEventType
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "provider event type code"@x-gmeow-english ;
     skos:definition "The provider's exact source event-type code. It neither replaces the canonical event classification nor creates a closed vocabulary from provider spelling."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Keep the supplied xsd:string or xsd:token literal with its actual providerProgram, chatTransport, accordingTo and wasDerivedFrom evidence. Preserve its source scope without resolving an identity from spelling alone."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep the provider’s own type code for an event beside whatever canonical classification the event also carries."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid substituting the code for the event’s canonical classification or closing a vocabulary around the spellings a provider happens to use."@x-gmeow-english ;
+    gmeow:howToUse "Copy the code verbatim as xsd:string or xsd:token beside the providerProgram and chatTransport whose vocabulary it belongs to, with accordingTo and wasDerivedFrom; a second source’s different code stays a separate attributed claim."@x-gmeow-english ;
     skos:scopeNote "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. Independent source claims coexist; datatype admission neither authenticates the provider nor executes its operation. These declarations do not install a token lexical checker."@x-gmeow-english ;
     skos:example "Retain the supplied value for gmeow:providerEventType."@x-gmeow-english ;
     logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] .
@@ -761,9 +761,9 @@ gmeow:providerOccurredAt
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "provider occurrence time as recorded"@x-gmeow-english ;
     skos:definition "The occurrence-time text exactly as the provider supplied it. No parsing, timezone, precision, dateTime value or chronology follows from this source string."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Retain exact source values, their scope and attribution; preserve supplied language and base direction."@x-gmeow-english ;
+    gmeow:useWhen "Use when the provider reports when something happened as text, including forms that could not be read reliably as a dateTime."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid parsing the text into a timestamp, assuming a timezone or precision, or ordering events by it."@x-gmeow-english ;
+    gmeow:howToUse "Store the provider’s time string as xsd:string, character for character, with the providerProgram, chatTransport, accordingTo and wasDerivedFrom that identify whose clock text it is."@x-gmeow-english ;
     skos:scopeNote "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."@x-gmeow-english ;
     skos:example "Retain the supplied value for gmeow:providerOccurredAt."@x-gmeow-english ;
     logic:range xsd:string .
@@ -776,9 +776,9 @@ gmeow:messagePartText
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "message part text"@x-gmeow-english ;
     skos:definition "The original words of one textual chat body part, with supplied language and direction. It is content rather than a label, diagnostic wrapper or transcription inferred from media."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Retain exact source values, their scope and attribution; preserve supplied language and base direction."@x-gmeow-english ;
+    gmeow:useWhen "Use for the words that one textual part of a chat message actually carried."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the text of a whole message (utteranceText), for a label or diagnostic wrapper, or for words transcribed from media; do not join, translate or normalize parts through it."@x-gmeow-english ;
+    gmeow:howToUse "Assert it on the ChatMessagePart that carried the words, keeping the supplied language tag and base direction; place parts with entryOrdinal instead of concatenating their text."@x-gmeow-english ;
     skos:scopeNote "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."@x-gmeow-english ;
     skos:example "Retain the supplied value for gmeow:messagePartText."@x-gmeow-english ;
     logic:domain gmeow:ChatMessagePart ;
@@ -792,9 +792,9 @@ gmeow:sessionIdentity
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "verified session identifier"@x-gmeow-english ;
     skos:definition "The exact provider session identifier on an observation reporting verification of that session for a scoped source sender. The identifier alone neither authenticates a session nor identifies a global conversation."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Keep the supplied xsd:string or xsd:token literal with its actual providerProgram, chatTransport, accordingTo and wasDerivedFrom evidence. Preserve its source scope without resolving an identity from spelling alone."@x-gmeow-english ;
+    gmeow:useWhen "Use on a session-verification observation to record which provider session the verification was reported for."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating a recorded identifier as proof that a session was authentic or as the identity of a conversation."@x-gmeow-english ;
+    gmeow:howToUse "State it on the Observation that also carries sessionSender, observedFeature, vantage, observationMethod and a held verdict, keeping the xsd:string or xsd:token as supplied with providerProgram, chatTransport, accordingTo and wasDerivedFrom."@x-gmeow-english ;
     skos:scopeNote "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. Independent source claims coexist; datatype admission neither authenticates the provider nor executes its operation. These declarations do not install a token lexical checker."@x-gmeow-english ;
     skos:example "Retain the supplied value for gmeow:sessionIdentity."@x-gmeow-english ;
     logic:domain gmeow:Observation ;
@@ -808,9 +808,9 @@ gmeow:sessionSender
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "verified session sender"@x-gmeow-english ;
     skos:definition "The exact source sender string for whom a session verification observation reports a held verification result. It does not resolve an Agent or assert account ownership."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Keep the supplied xsd:string or xsd:token literal with its actual providerProgram, chatTransport, accordingTo and wasDerivedFrom evidence. Preserve its source scope without resolving an identity from spelling alone."@x-gmeow-english ;
+    gmeow:useWhen "Use on a session-verification observation to record the sender string that the held result is about."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid concluding that the named sender owns an account or is a particular Agent because verification was reported held."@x-gmeow-english ;
+    gmeow:howToUse "Pair it with sessionIdentity on one verification Observation; give the sender string verbatim as xsd:string or xsd:token and retain the providerProgram, chatTransport, accordingTo and wasDerivedFrom that say whose report this is and where the string is scoped."@x-gmeow-english ;
     skos:scopeNote "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. Independent source claims coexist; datatype admission neither authenticates the provider nor executes its operation. These declarations do not install a token lexical checker."@x-gmeow-english ;
     skos:example "Retain the supplied value for gmeow:sessionSender."@x-gmeow-english ;
     logic:domain gmeow:Observation ;

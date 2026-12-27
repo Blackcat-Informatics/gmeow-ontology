@@ -612,16 +612,16 @@ msgid "A count of items, not characters or hidden content; explicit zero differs
 msgstr "Un compte d’éléments, non de caractères ou de contenu caché ; zéro explicite diffère d’une information absente."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/externalRedactionCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not replace the original prompt, requested alias, actual model and attributed answer with one unstructured invocation string."
-msgstr "Ne pas remplacer l’invite originale, l’alias demandé, le modèle réel et la réponse attribuée par une chaîne unique non structurée."
+msgid "Do not read the figure as a number of characters or as a description of what was hidden, and do not write zero where no figure was reported: zero says that none were reported redacted, absence that the information was not supplied."
+msgstr "Ne pas lire ce nombre comme un nombre de caractères ni comme une description de ce qui a été masqué, et ne pas écrire zéro lorsqu’aucun chiffre n’a été communiqué : zéro indique qu’aucun caviardage n’a été signalé, l’absence que l’information n’a pas été fournie."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/externalRedactionCount|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep hasPrompt, usedModel and the output’s wasGeneratedBy/wasAttributedTo provenance; reach answer content through observationResult."
-msgstr "Conserver hasPrompt, usedModel et la provenance wasGeneratedBy/wasAttributedTo de la sortie ; atteindre la réponse via observationResult."
+msgid "Assert the reported number as xsd:nonNegativeInteger on the ModelInvocation itself, not on its answer. Omit the property when no number was reported; the count says how many items, not what they held."
+msgstr "Asserter le nombre communiqué en xsd:nonNegativeInteger sur la ModelInvocation elle-même, et non sur sa réponse. Omettre la propriété lorsqu’aucun nombre n’a été communiqué ; le compte dit combien d’éléments, non ce qu’ils contenaient."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/externalRedactionCount|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when preserving what was asked and answered without treating generated words as established facts."
-msgstr "À employer pour conserver la question et la réponse sans traiter les mots générés comme des faits établis."
+msgid "Use when a consultation record reports how many answer items were redacted for a model invocation, including a report that none were."
+msgstr "À employer lorsqu’un compte rendu de consultation indique combien d’éléments de réponse ont été caviardés pour une invocation de modèle, y compris lorsqu’il indique qu’aucun ne l’a été."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/promptText|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "prompt text"
@@ -640,16 +640,16 @@ msgid "Retain language and direction where supplied; a text rendering does not r
 msgstr "Conserver langue et direction lorsqu’elles sont fournies ; le texte ne remplace pas l’empreinte des octets exacts."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/promptText|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not replace the original prompt, requested alias, actual model and attributed answer with one unstructured invocation string."
-msgstr "Ne pas remplacer l’invite originale, l’alias demandé, le modèle réel et la réponse attribuée par une chaîne unique non structurée."
+msgid "Avoid putting the wording on the ModelInvocation or taking it from a reusable PromptTemplate, and do not treat the text rendering as a substitute for the exact-byte contentDigest."
+msgstr "Éviter de placer la formulation sur la ModelInvocation ou de la reprendre d’un PromptTemplate réutilisable, et ne pas traiter ce rendu textuel comme un substitut du contentDigest calculé sur les octets exacts."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/promptText|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep hasPrompt, usedModel and the output’s wasGeneratedBy/wasAttributedTo provenance; reach answer content through observationResult."
-msgstr "Conserver hasPrompt, usedModel et la provenance wasGeneratedBy/wasAttributedTo de la sortie ; atteindre la réponse via observationResult."
+msgid "Assert the literal on the Prompt with any supplied language and base direction, and link that Prompt to its invocation with hasPrompt; each prompt of a multi-turn call keeps its own words."
+msgstr "Asserter le littéral sur la Prompt avec la langue et la direction de base éventuellement fournies, et relier cette Prompt à son invocation par hasPrompt ; chaque invite d’un appel à plusieurs tours conserve ses propres mots."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/promptText|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when preserving what was asked and answered without treating generated words as established facts."
-msgstr "À employer pour conserver la question et la réponse sans traiter les mots générés comme des faits établis."
+msgid "Use to retain what a model was actually asked: the original words of one concrete Prompt as they were presented."
+msgstr "À employer pour conserver ce qui a réellement été demandé à un modèle : les mots originaux d’une Prompt concrète tels qu’ils ont été présentés."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/modelAlias|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "requested model alias"
@@ -668,16 +668,16 @@ msgid "The requested token is provenance; usedModel still names the actual model
 msgstr "Le jeton demandé est une provenance ; usedModel nomme toujours l’agent modèle effectivement utilisé."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/modelAlias|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not replace the original prompt, requested alias, actual model and attributed answer with one unstructured invocation string."
-msgstr "Ne pas remplacer l’invite originale, l’alias demandé, le modèle réel et la réponse attribuée par une chaîne unique non structurée."
+msgid "Avoid treating the requested name as the identity of the model that answered, or overwriting it with the resolved name: usedModel names the actual SoftwareAgent."
+msgstr "Éviter de traiter le nom demandé comme l’identité du modèle qui a répondu, ou de l’écraser par le nom résolu : usedModel désigne le SoftwareAgent réel."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/modelAlias|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep hasPrompt, usedModel and the output’s wasGeneratedBy/wasAttributedTo provenance; reach answer content through observationResult."
-msgstr "Conserver hasPrompt, usedModel et la provenance wasGeneratedBy/wasAttributedTo de la sortie ; atteindre la réponse via observationResult."
+msgid "Assert the name as an xsd:token on the ModelInvocation, spelled as the request spelled it, and state the resolved agent separately with usedModel, keeping both."
+msgstr "Asserter le nom en xsd:token sur la ModelInvocation, orthographié comme dans la requête, et indiquer séparément l’agent résolu par usedModel, en conservant les deux."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/modelAlias|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when preserving what was asked and answered without treating generated words as established facts."
-msgstr "À employer pour conserver la question et la réponse sans traiter les mots générés comme des faits établis."
+msgid "Use when the model name or alias sent to a provider belongs in the record, as requested before the provider resolved it to an actual model."
+msgstr "À employer lorsque le nom ou l’alias de modèle envoyé à un fournisseur doit figurer dans le compte rendu, tel qu’il a été demandé avant que le fournisseur ne le résolve en un modèle réel."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/answerText|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "answer text"
@@ -696,16 +696,16 @@ msgid "Text is attributed content, not an asserted triple or proof of what it sa
 msgstr "Le texte est un contenu attribué, non un triplet affirmé ni une preuve de son contenu ; conserver langue et direction."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/answerText|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not replace the original prompt, requested alias, actual model and attributed answer with one unstructured invocation string."
-msgstr "Ne pas remplacer l’invite originale, l’alias demandé, le modèle réel et la réponse attribuée par une chaîne unique non structurée."
+msgid "Avoid reading the words as asserted triples or as proof of what they say, and avoid putting the raw string on observationResult, which takes an individual such as the answer object."
+msgstr "Éviter de lire ces mots comme des triplets assertés ou comme la preuve de ce qu’ils disent, et de placer la chaîne brute sur observationResult, qui prend un individu tel que l’objet réponse."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/answerText|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Keep hasPrompt, usedModel and the output’s wasGeneratedBy/wasAttributedTo provenance; reach answer content through observationResult."
-msgstr "Conserver hasPrompt, usedModel et la provenance wasGeneratedBy/wasAttributedTo de la sortie ; atteindre la réponse via observationResult."
+msgid "Assert the literal with its supplied language and base direction on the answer object; link that object to the invocation with wasGeneratedBy and to the model with wasAttributedTo, and reach it from an observation of the consultation through observationResult."
+msgstr "Asserter le littéral, avec sa langue et sa direction de base fournies, sur l’objet réponse ; relier cet objet à l’invocation par wasGeneratedBy et au modèle par wasAttributedTo, et l’atteindre depuis une observation de la consultation par observationResult."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/answerText|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when preserving what was asked and answered without treating generated words as established facts."
-msgstr "À employer pour conserver la question et la réponse sans traiter les mots générés comme des faits établis."
+msgid "Use to retain the words of an answer as they were given, on the InformationObject that stands for that answer."
+msgstr "À employer pour conserver les mots d’une réponse tels qu’ils ont été donnés, sur l’InformationObject qui représente cette réponse."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/labelSetDecisionFunctionality|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "labelSetDecision is functional"

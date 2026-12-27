@@ -1204,9 +1204,9 @@ gmeow:externalRedactionCount
     skos:definition "The number of answer items reported redacted for a model invocation."@x-gmeow-english ;
     skos:example "ex:call gmeow:externalRedactionCount \"0\"^^xsd:nonNegativeInteger ."@x-gmeow-english ;
     skos:scopeNote "A count of items, not characters or hidden content; explicit zero differs from missing information."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not replace the original prompt, requested alias, actual model and attributed answer with one unstructured invocation string."@x-gmeow-english ;
-    gmeow:howToUse "Keep hasPrompt, usedModel and the output’s wasGeneratedBy/wasAttributedTo provenance; reach answer content through observationResult."@x-gmeow-english ;
-    gmeow:useWhen "Use when preserving what was asked and answered without treating generated words as established facts."@x-gmeow-english .
+    gmeow:avoidWhen "Do not read the figure as a number of characters or as a description of what was hidden, and do not write zero where no figure was reported: zero says that none were reported redacted, absence that the information was not supplied."@x-gmeow-english ;
+    gmeow:howToUse "Assert the reported number as xsd:nonNegativeInteger on the ModelInvocation itself, not on its answer. Omit the property when no number was reported; the count says how many items, not what they held."@x-gmeow-english ;
+    gmeow:useWhen "Use when a consultation record reports how many answer items were redacted for a model invocation, including a report that none were."@x-gmeow-english .
 
 gmeow:promptText
     a logic:DatatypeProperty ; logic:domain gmeow:Prompt ; logic:range rdfs:Literal ;
@@ -1216,9 +1216,9 @@ gmeow:promptText
     skos:definition "The original words of a concrete prompt presented to a model."@x-gmeow-english ;
     skos:example "ex:question gmeow:promptText \"What did you observe?\"@en ."@x-gmeow-english ;
     skos:scopeNote "Retain language and direction where supplied; a text rendering does not replace the exact-byte content digest."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not replace the original prompt, requested alias, actual model and attributed answer with one unstructured invocation string."@x-gmeow-english ;
-    gmeow:howToUse "Keep hasPrompt, usedModel and the output’s wasGeneratedBy/wasAttributedTo provenance; reach answer content through observationResult."@x-gmeow-english ;
-    gmeow:useWhen "Use when preserving what was asked and answered without treating generated words as established facts."@x-gmeow-english .
+    gmeow:avoidWhen "Avoid putting the wording on the ModelInvocation or taking it from a reusable PromptTemplate, and do not treat the text rendering as a substitute for the exact-byte contentDigest."@x-gmeow-english ;
+    gmeow:howToUse "Assert the literal on the Prompt with any supplied language and base direction, and link that Prompt to its invocation with hasPrompt; each prompt of a multi-turn call keeps its own words."@x-gmeow-english ;
+    gmeow:useWhen "Use to retain what a model was actually asked: the original words of one concrete Prompt as they were presented."@x-gmeow-english .
 
 gmeow:modelAlias
     a logic:DatatypeProperty ; logic:domain gmeow:ModelInvocation ; logic:range xsd:token ;
@@ -1228,9 +1228,9 @@ gmeow:modelAlias
     skos:definition "The provider model name or alias requested for a model invocation before resolution to the actual model."@x-gmeow-english ;
     skos:example "ex:call gmeow:modelAlias \"provider/latest\"^^xsd:token ."@x-gmeow-english ;
     skos:scopeNote "The requested token is provenance; usedModel still names the actual model agent."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not replace the original prompt, requested alias, actual model and attributed answer with one unstructured invocation string."@x-gmeow-english ;
-    gmeow:howToUse "Keep hasPrompt, usedModel and the output’s wasGeneratedBy/wasAttributedTo provenance; reach answer content through observationResult."@x-gmeow-english ;
-    gmeow:useWhen "Use when preserving what was asked and answered without treating generated words as established facts."@x-gmeow-english .
+    gmeow:avoidWhen "Avoid treating the requested name as the identity of the model that answered, or overwriting it with the resolved name: usedModel names the actual SoftwareAgent."@x-gmeow-english ;
+    gmeow:howToUse "Assert the name as an xsd:token on the ModelInvocation, spelled as the request spelled it, and state the resolved agent separately with usedModel, keeping both."@x-gmeow-english ;
+    gmeow:useWhen "Use when the model name or alias sent to a provider belongs in the record, as requested before the provider resolved it to an actual model."@x-gmeow-english .
 
 gmeow:answerText
     a logic:DatatypeProperty ; logic:domain gmeow:InformationObject ; logic:range rdfs:Literal ;
@@ -1240,9 +1240,9 @@ gmeow:answerText
     skos:definition "The original words of an answer retained as an information object."@x-gmeow-english ;
     skos:example "ex:answer gmeow:answerText \"I could not verify it.\"@en ."@x-gmeow-english ;
     skos:scopeNote "Text is attributed content, not an asserted triple or proof of what it says; preserve language and direction."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not replace the original prompt, requested alias, actual model and attributed answer with one unstructured invocation string."@x-gmeow-english ;
-    gmeow:howToUse "Keep hasPrompt, usedModel and the output’s wasGeneratedBy/wasAttributedTo provenance; reach answer content through observationResult."@x-gmeow-english ;
-    gmeow:useWhen "Use when preserving what was asked and answered without treating generated words as established facts."@x-gmeow-english .
+    gmeow:avoidWhen "Avoid reading the words as asserted triples or as proof of what they say, and avoid putting the raw string on observationResult, which takes an individual such as the answer object."@x-gmeow-english ;
+    gmeow:howToUse "Assert the literal with its supplied language and base direction on the answer object; link that object to the invocation with wasGeneratedBy and to the model with wasAttributedTo, and reach it from an observation of the consultation through observationResult."@x-gmeow-english ;
+    gmeow:useWhen "Use to retain the words of an answer as they were given, on the InformationObject that stands for that answer."@x-gmeow-english .
 
 # Natural-language values retain language and direction; plain text declares no language.
 gmeow:ModelCard logic:subClassOf [ a logic:Restriction ; logic:onProperty gmeow:modelProvider ; logic:allValuesFrom [ logic:unionOf ( xsd:string rdf:langString rdf:dirLangString ) ] ] .

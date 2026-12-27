@@ -553,18 +553,18 @@ msgstr "Le relevé source nomme explicitement gmeow:CommitParentOccurrence."
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CommitParentSequence|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring object completeness, ownership or successful Git execution from CommitParentSequence alone."
-msgstr "Éviter de déduire complétude des objets, propriété ou exécution Git réussie de CommitParentSequence seul."
+msgid "Avoid it when only the set of parents is known, and do not read the roster as a commit history, a rank across commits or evidence that Git traversal was run."
+msgstr "L’éviter lorsque seul l’ensemble des parents est connu, et ne pas lire la liste comme un historique des commits, un rang entre commits ou la preuve qu’un parcours Git a été exécuté."
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CommitParentSequence|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the explicit CommitParentSequence value with its source and observation scope."
-msgstr "Conserver la valeur explicite de CommitParentSequence avec sa source et sa portée d’observation."
+msgid "Give each roster one commit and list each parent through parentOccurrence as its own reified parentCommit assertion carrying a zero-based entryOrdinal, with no ordinal used twice."
+msgstr "Donner à chaque liste un seul commit et y inscrire chaque parent par parentOccurrence, comme une assertion parentCommit réifiée qui lui est propre et porte un entryOrdinal à base zéro, aucun ordinal n’étant employé deux fois."
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CommitParentSequence|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain Commit Parent Sequence in an attributed repository description."
-msgstr "Utiliser pour conserver Séquence des parents de commit dans une description de dépôt attribuée."
+msgid "Use when the order or repetition of a commit’s parents matters, as with first-parent history or an octopus merge."
+msgstr "À employer lorsque l’ordre ou la répétition des parents d’un commit importe, comme pour l’historique du premier parent ou une fusion octopus."
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CommitParentSequence|http://www.w3.org/2000/01/rdf-schema#label"
@@ -593,8 +593,8 @@ msgstr "Conserver la valeur explicite de GitObjectFormat avec sa source et sa po
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GitObjectFormat|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain Git Object Format in an attributed repository description."
-msgstr "Utiliser pour conserver Format d’objet Git dans une description de dépôt attribuée."
+msgid "Use as the value category that says which hashing format a Git repository’s object identifiers follow."
+msgstr "À employer comme catégorie de valeurs indiquant quel format de hachage suivent les identifiants d’objets d’un dépôt Git."
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/GitObjectFormat|http://www.w3.org/2000/01/rdf-schema#label"
@@ -763,18 +763,18 @@ msgstr "Le relevé source nomme explicitement gmeow:checkoutRepository."
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/commitParentSequence|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring object completeness, ownership or successful Git execution from commitParentSequence alone."
-msgstr "Éviter de déduire complétude des objets, propriété ou exécution Git réussie de commitParentSequence seul."
+msgid "Avoid replacing parentCommit edges with this link, sharing one sequence between two commits or inferring positions from the order in which parentCommit statements appear."
+msgstr "Éviter de remplacer les arêtes parentCommit par ce lien, de partager une séquence entre deux commits ou de déduire les positions de l’ordre d’apparition des énoncés parentCommit."
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/commitParentSequence|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the explicit commitParentSequence value with its source and observation scope."
-msgstr "Conserver la valeur explicite de commitParentSequence avec sa source et sa portée d’observation."
+msgid "Point the Commit at its recorded sequence while keeping the ordinary parentCommit edges; the consumer checks that each listed tuple has this commit as its child."
+msgstr "Faire pointer le Commit vers sa séquence consignée en conservant les arêtes parentCommit ordinaires ; le consommateur vérifie que chaque tuple inscrit a bien ce commit pour enfant."
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/commitParentSequence|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain commit parent sequence in an attributed repository description."
-msgstr "Utiliser pour conserver séquence des parents de commit dans une description de dépôt attribuée."
+msgid "Use to attach to a Commit the roster that gives its parents’ positions."
+msgstr "À employer pour attacher à un Commit la liste qui donne les positions de ses parents."
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/commitParentSequence|http://www.w3.org/2000/01/rdf-schema#label"
@@ -953,8 +953,8 @@ msgstr "Conserver la valeur explicite de objectFormat avec sa source et sa port�
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/objectFormat|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain Git object format in an attributed repository description."
-msgstr "Utiliser pour conserver format d’objet Git dans une description de dépôt attribuée."
+msgid "Use on a repository to state the one format its object identifiers are read under; a Git repository must state it."
+msgstr "À employer sur un dépôt pour énoncer le format unique sous lequel ses identifiants d’objets sont lus ; un dépôt Git doit l’énoncer."
 
 
 msgctxt "https://blackcatinformatics.ca/gmeow/objectFormat|http://www.w3.org/2000/01/rdf-schema#label"

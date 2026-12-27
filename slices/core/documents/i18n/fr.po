@@ -276,16 +276,16 @@ msgid "An atomic structural unit within one source division under the source's d
 msgstr "Une unité structurelle atomique dans une division source selon la segmentation déclarée par la source. Elle hérite de l’identité de ContentSegment ; son indivisibilité contraint les découpes de recherche sans interdire sa structure interne de texte, de média ou de cellules."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ContentBlock|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use for a unit that the source's segmentation treats as atomic within a division, such as a paragraph, heading, verse, code listing, equation, table or figure."
+msgstr "À employer pour une unité que la segmentation de la source traite comme atomique au sein d’une division, par exemple un paragraphe, un titre, un vers, un listage de code, une équation, un tableau ou une figure."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ContentBlock|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid it for a chapter, section or other part that itself contains blocks (use ContentSegment) and for a retrieval chunk. A block's kind, layout or wording does not show that code was run, an equation proved, a quotation verified or an identity established."
+msgstr "L’éviter pour un chapitre, une section ou une autre partie qui contient elle-même des blocs (employer ContentSegment) et pour un fragment de recherche. La nature, la mise en page ou la formulation d’un bloc ne montrent pas qu’un code a été exécuté, une équation démontrée, une citation vérifiée ou une identité établie."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ContentBlock|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Type the unit ContentBlock and give it one immediate container through blockOf, a segmentType and an integer segmentIndex that no sibling block shares. Attribute it to its source and keep unresolved or missing information explicit rather than filling in a default."
+msgstr "Typer l’unité ContentBlock et lui donner un conteneur immédiat par blockOf, un segmentType et un segmentIndex entier qu’aucun bloc frère ne partage. L’attribuer à sa source et garder explicite l’information non résolue ou manquante au lieu d’y substituer une valeur par défaut."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ContentBlock|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record a gmeow:ContentBlock ."
@@ -300,16 +300,16 @@ msgid "The immediate source division containing a ContentBlock. It specializes s
 msgstr "La division source immédiate contenant un ContentBlock. Cette relation spécialise segmentOf sans hériter de sa transitivité, distinguant le conteneur direct de tous les ancêtres structurels."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/blockOf|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use to place a ContentBlock in the one division that holds it directly, where that immediate container must stay distinct from higher ancestors."
+msgstr "À employer pour placer un ContentBlock dans la seule division qui le contient directement, lorsque ce conteneur immédiat doit rester distinct des ancêtres de niveau supérieur."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/blockOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid pointing it at a grandparent division or the whole work, and avoid it for a part that is not a ContentBlock (use segmentOf). Where the source's structure does not state containment, page position alone does not supply it."
+msgstr "Éviter de le faire pointer vers une division grand-parente ou vers l’œuvre entière, et l’éviter pour une partie qui n’est pas un ContentBlock (employer segmentOf). Lorsque la structure de la source n’énonce pas l’inclusion, la seule position sur la page ne la fournit pas."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/blockOf|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Assert exactly one per block, pointing at a ContentSegment, and attribute that statement to the source. Higher ancestors follow from the container's own segmentOf chain, and a container chain that returns to the block is rejected."
+msgstr "En asserter exactement un par bloc, pointant vers un ContentSegment, et attribuer cet énoncé à la source. Les ancêtres supérieurs découlent de la propre chaîne segmentOf du conteneur, et une chaîne de conteneurs qui revient au bloc est rejetée."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/blockOf|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:blockOf ex:target ."
@@ -1148,16 +1148,16 @@ msgid "The source-supplied dateTime at which a media artifact was acquired. Acqu
 msgstr "DateTime fournie par la source pour l’acquisition d’un média. L’acquisition se distingue de la capture, publication, émission d’un message et du texte temporel du fournisseur ; précision ou fuseau absents ne sont jamais inventés."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acquiredAt|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "À employer lorsque la source fournit explicitement cet enregistrement ou ce champ."
+msgid "Use when the source states when a media artifact was obtained, as distinct from when it was recorded, published or sent."
+msgstr "À employer lorsque la source indique quand un artefact média a été obtenu, ce qui est distinct du moment où il a été enregistré, publié ou envoyé."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acquiredAt|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "Éviter de déduire identité, livraison, vérification ou exécution de preuves source manquantes."
+msgid "Avoid filling it from a capture time, publication date, message timestamp or provider's time text (captureTime holds the recording instant), and do not complete a missing timezone or finer precision."
+msgstr "Éviter de la renseigner à partir d’une heure de capture, d’une date de publication, de l’horodatage d’un message ou du texte horaire d’un fournisseur (captureTime porte l’instant d’enregistrement), et ne pas compléter un fuseau horaire ou une précision plus fine qui manque."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acquiredAt|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain exact source values, their scope and attribution; preserve supplied language and base direction."
-msgstr "Conserver les valeurs source exactes, leur portée et leur attribution ; préserver la langue et la direction de base fournies."
+msgid "Assert the supplied instant as xsd:dateTime on the MediaObject with the source that reports it, letting disagreeing reports coexist; leave it unstated when the source gives no usable dateTime."
+msgstr "Asserter l’instant fourni en xsd:dateTime sur le MediaObject avec la source qui le rapporte, en laissant coexister les rapports divergents ; ne rien énoncer lorsque la source ne donne aucun dateTime exploitable."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acquiredAt|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."
@@ -1176,16 +1176,16 @@ msgid "The media artifact's original filename exactly as supplied, including cas
 msgstr "Nom de fichier original du média exactement fourni, avec casse, espaces et caractères ressemblant à un chemin. Ce n’est ni le champ de pièce jointe courriel, ni un chemin normalisé, ni un emplacement nouvellement résolu."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/originalFilename|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this record or field."
-msgstr "À employer lorsque la source fournit explicitement cet enregistrement ou ce champ."
+msgid "Use when a source gives the name a media file originally had and that exact spelling is worth keeping."
+msgstr "À employer lorsqu’une source donne le nom qu’un fichier média portait à l’origine et que cette graphie exacte mérite d’être conservée."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/originalFilename|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring identity, delivery, verification or execution from missing source evidence."
-msgstr "Éviter de déduire identité, livraison, vérification ou exécution de preuves source manquantes."
+msgid "Avoid it for the email-attachment filename field, a normalized storage path or a location resolved by the recorder. A recorded name is source evidence only: it does not authenticate the file or its provider."
+msgstr "L’éviter pour le champ de nom de fichier d’une pièce jointe, un chemin de stockage normalisé ou un emplacement résolu par la personne qui consigne. Un nom consigné n’est qu’une preuve issue de la source : il n’authentifie ni le fichier ni son fournisseur."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/originalFilename|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain exact source values, their scope and attribution; preserve supplied language and base direction."
-msgstr "Conserver les valeurs source exactes, leur portée et leur attribution ; préserver la langue et la direction de base fournies."
+msgid "Assert the name on the MediaObject as xsd:string or xsd:token, keeping case, spaces and path-like characters exactly as supplied, with the source that gave it; do not split, decode or tidy it."
+msgstr "Asserter le nom sur le MediaObject en xsd:string ou xsd:token, en conservant la casse, les espaces et les caractères de chemin exactement tels que fournis, avec la source qui l’a donné ; ne pas le découper, le décoder ni le nettoyer."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/originalFilename|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."
@@ -1872,12 +1872,12 @@ msgid "Use for the actual numeric value supplied for the x0 slot."
 msgstr "Utiliser pour la valeur numérique réelle fournie pour la coordonnée x0."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionX0|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring this coordinate from another slot, replacing absence with zero or forcing a pixel, fractional or rational representation."
-msgstr "Éviter de déduire cette coordonnée d’une autre, de remplacer l’absence par zéro ou d’imposer une représentation en pixels, fractionnaire ou rationnelle."
+msgid "Avoid reading x0 as the left edge or the smaller horizontal value, or computing it from x1 and a width: the slot records only what the source put there. An absent x0 is not zero, and no pixel, fractional or rational form is to be forced on it."
+msgstr "Éviter de lire x0 comme le bord gauche ou la plus petite valeur horizontale, ou de la calculer à partir de x1 et d’une largeur : l’emplacement ne consigne que ce que la source y a mis. Un x0 absent ne vaut pas zéro, et aucune forme en pixels, fractionnaire ou rationnelle ne doit lui être imposée."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionX0|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Link the actual Quantity, retain its original magnitude through math:quantityValue, keep its inherited actual dimension and require its frame to agree with this region’s actual coordinate frame."
-msgstr "Relier la Quantity réelle, conserver sa grandeur originale par math:quantityValue, garder sa dimension réelle héritée et exiger que son référentiel concorde avec le référentiel réel de coordonnées de cette région."
+msgid "Route here the number the source itself labels or positions as x0, the partner of x1 among the two x slots; the pair may arrive in either numeric order. Hold it unchanged under math:quantityValue on one actual math:Quantity with its inherited dimension and the region's frame, and link that Quantity from the region."
+msgstr "Diriger ici le nombre que la source elle-même désigne ou place comme x0, le partenaire de x1 parmi les deux emplacements x ; la paire peut arriver dans l’un ou l’autre ordre numérique. Le conserver inchangé sous math:quantityValue sur une math:Quantity réelle, avec sa dimension héritée et le référentiel de la région, puis relier la région à cette Quantity."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY0|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "source region y0"
@@ -1900,12 +1900,12 @@ msgid "Use for the actual numeric value supplied for the y0 slot."
 msgstr "Utiliser pour la valeur numérique réelle fournie pour la coordonnée y0."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY0|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring this coordinate from another slot, replacing absence with zero or forcing a pixel, fractional or rational representation."
-msgstr "Éviter de déduire cette coordonnée d’une autre, de remplacer l’absence par zéro ou d’imposer une représentation en pixels, fractionnaire ou rationnelle."
+msgid "Do not take y0 from a horizontal slot or assume that it marks the top or the bottom: supplying y0 states no vertical axis direction. Leave a missing y0 missing instead of writing zero, and do not recast a supplied one as a pixel, fraction or rational."
+msgstr "Ne pas tirer y0 d’un emplacement horizontal ni supposer qu’elle marque le haut ou le bas : fournir y0 n’énonce aucun sens de l’axe vertical. Laisser absent un y0 manquant au lieu d’écrire zéro, et ne pas refondre une valeur fournie en pixels, en fraction ou en rationnel."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY0|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Link the actual Quantity, retain its original magnitude through math:quantityValue, keep its inherited actual dimension and require its frame to agree with this region’s actual coordinate frame."
-msgstr "Relier la Quantity réelle, conserver sa grandeur originale par math:quantityValue, garder sa dimension réelle héritée et exiger que son référentiel concorde avec le référentiel réel de coordonnées de cette région."
+msgid "Fill the y slot that pairs with y1 from the source's own y0 number, never from either x slot. Give it a math:Quantity whose math:quantityValue keeps the original magnitude and whose dimension is the one that Quantity actually inherits, not one borrowed from a horizontal coordinate, in the same frame as the region."
+msgstr "Remplir l’emplacement y qui fait paire avec y1 à partir du propre nombre y0 de la source, jamais à partir de l’un des emplacements x. Lui donner une math:Quantity dont math:quantityValue garde la grandeur d’origine et dont la dimension est celle que cette Quantity hérite réellement, non empruntée à une coordonnée horizontale, dans le même référentiel que la région."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionX1|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "source region x1"
@@ -1928,12 +1928,12 @@ msgid "Use for the actual numeric value supplied for the x1 slot."
 msgstr "Utiliser pour la valeur numérique réelle fournie pour la coordonnée x1."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionX1|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring this coordinate from another slot, replacing absence with zero or forcing a pixel, fractional or rational representation."
-msgstr "Éviter de déduire cette coordonnée d’une autre, de remplacer l’absence par zéro ou d’imposer une représentation en pixels, fractionnaire ou rationnelle."
+msgid "Do not store a width in x1 or derive it as x0 plus a width, and do not reorder or drop it for being no greater than x0, since the slots state no inequality. Never substitute zero for an absent x1 or convert a supplied one to pixels, fractions or rationals."
+msgstr "Ne pas consigner une largeur dans x1 ni la déduire comme x0 plus une largeur, et ne pas la permuter ou l’écarter parce qu’elle ne dépasse pas x0, les emplacements n’énonçant aucune inégalité. Ne jamais substituer zéro à un x1 absent ni convertir une valeur fournie en pixels, fractions ou rationnels."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionX1|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Link the actual Quantity, retain its original magnitude through math:quantityValue, keep its inherited actual dimension and require its frame to agree with this region’s actual coordinate frame."
-msgstr "Relier la Quantity réelle, conserver sa grandeur originale par math:quantityValue, garder sa dimension réelle héritée et exiger que son référentiel concorde avec le référentiel réel de coordonnées de cette région."
+msgid "Supply the source's x1 number, the other member of the x pair opened by x0, through this role even when it equals x0. Keep its original magnitude on the linked Quantity through math:quantityValue, together with the Quantity's inherited actual dimension and a frame that agrees with the region's actual coordinate frame."
+msgstr "Fournir par ce rôle le nombre x1 de la source, l’autre membre de la paire x ouverte par x0, même lorsqu’il égale x0. Conserver sa grandeur d’origine sur la Quantity liée au moyen de math:quantityValue, avec la dimension réelle héritée de la Quantity et un référentiel en accord avec le référentiel de coordonnées réel de la région."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY1|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "source region y1"
@@ -1956,12 +1956,12 @@ msgid "Use for the actual numeric value supplied for the y1 slot."
 msgstr "Utiliser pour la valeur numérique réelle fournie pour la coordonnée y1."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY1|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring this coordinate from another slot, replacing absence with zero or forcing a pixel, fractional or rational representation."
-msgstr "Éviter de déduire cette coordonnée d’une autre, de remplacer l’absence par zéro ou d’imposer une représentation en pixels, fractionnaire ou rationnelle."
+msgid "Do not read y1 as a height or as the lower edge, compute it from y0 and a height, or swap it with y0 to make the pair ascend. An absent y1 is not zero, and a supplied one is not to be forced into a pixel, fractional or rational representation."
+msgstr "Ne pas lire y1 comme une hauteur ou comme le bord inférieur, ne pas la calculer à partir de y0 et d’une hauteur, ni la permuter avec y0 pour rendre la paire croissante. Un y1 absent ne vaut pas zéro, et une valeur fournie ne doit pas être forcée dans une représentation en pixels, fractionnaire ou rationnelle."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY1|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Link the actual Quantity, retain its original magnitude through math:quantityValue, keep its inherited actual dimension and require its frame to agree with this region’s actual coordinate frame."
-msgstr "Relier la Quantity réelle, conserver sa grandeur originale par math:quantityValue, garder sa dimension réelle héritée et exiger que son référentiel concorde avec le référentiel réel de coordonnées de cette région."
+msgid "Complete the y pair begun by y0 with the number the source gives for y1, identified from the source's own coordinate listing rather than by which y value is larger. Link one actual math:Quantity carrying it as math:quantityValue, with that Quantity's inherited actual dimension and a frame that agrees with the region's."
+msgstr "Compléter la paire y commencée par y0 avec le nombre que la source donne pour y1, identifié d’après la liste de coordonnées de la source elle-même et non d’après la plus grande des deux valeurs y. Relier une math:Quantity réelle qui le porte comme math:quantityValue, avec la dimension réelle héritée de cette Quantity et un référentiel en accord avec celui de la région."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/FigurePart|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "Figure Part"
