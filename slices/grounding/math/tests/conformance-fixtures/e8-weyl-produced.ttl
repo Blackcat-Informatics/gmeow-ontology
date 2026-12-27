@@ -8,8 +8,8 @@
 # fingerprint (240 roots in rank 8) whose math:weylGroup is explicitly also the full
 # automorphism group in this E8 case, with both anchors, and declares the true order
 # of W(E8) = 696,729,600. Conforms to
-# math:E8WeylOrderShape (the value gate), math:RootSystemShape, math:AutomorphismGroupShape,
-# and math:AlgebraicStructureShape. Bound by ex:ecE8WeylProduced.
+# math:E8WeylOrderConstraint (the value gate), math:RootSystem-shape, math:AutomorphismGroup-shape,
+# and math:AlgebraicStructure-shape. Bound by ex:ecE8WeylProduced.
 @prefix math:  <https://blackcatinformatics.ca/math/> .
 @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .

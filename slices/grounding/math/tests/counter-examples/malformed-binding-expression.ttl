@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:BindingExpressionShape: a math:BindingExpression naming its
+# Counter-example for math:BindingExpression-shape: a math:BindingExpression naming its
 # binder operator and its body through an indexed math:argumentSlot, but omitting
 # math:boundVariable (sh:minCount 1) — a binder without its bound variable. The single
 # slot is well-formed (index + expression), so validation MUST emit

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Well-formed: a math:Number situated in its number system and declaring exactness.
-# Conforms to math:NumberSituatedShape. Bound by ex:ecNumberSituated.
+# Conforms to math:Number-shape. Bound by ex:ecNumberSituated.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .

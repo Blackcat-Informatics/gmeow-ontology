@@ -19,7 +19,7 @@
 # encode absence through a math:MissingnessIndicator (math:hasMissingnessIndicator) and
 # a math:MissingValueCode, so it MUST declare the math:MissingnessMechanism (here MAR)
 # an analysis rests on through math:missingnessMechanism — satisfying
-# math:ImplicitMissingnessShape rather than assuming a mechanism silently. The BMI
+# math:MissingnessMechanismDeclaredConstraint rather than assuming a mechanism silently. The BMI
 # variable carries no missingness indicator, so that gate stays vacuously silent. A
 # math:DerivedVariable (log-income) records its provenance as a math:DataTransformation.
 # The design is design-based: a math:SurveyDesign binds a math:Stratum, a math:Cluster,
@@ -70,7 +70,7 @@ ex:incomeMAR a math:MissingnessMechanism ;
     rdfs:label "MAR — income missingness explained by observed age, region, and education"@x-gmeow-english .
 
 # The BMI column: fully observed, carries no missingness indicator, so
-# math:ImplicitMissingnessShape is vacuously silent on it.
+# math:MissingnessMechanismDeclaredConstraint is vacuously silent on it.
 ex:bmiVar a math:StatisticalVariable ;
     rdfs:label "Body-mass index (outcome, fully observed)"@x-gmeow-english .
 

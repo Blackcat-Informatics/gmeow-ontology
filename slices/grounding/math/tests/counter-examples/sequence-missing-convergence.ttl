@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:SequenceShape: a math:Sequence declaring its math:domain
-# and math:codomain (both math:Set, so it satisfies math:FunctionFramingShape and
+# Counter-example for math:Sequence-shape: a math:Sequence declaring its math:domain
+# and math:codomain (both math:Set, so it satisfies math:Function-shape and
 # does NOT trip math:UnframedFunction) but carrying no math:hasConvergence
 # (sh:minCount 1). Validation MUST emit shacl.MinCountConstraintComponent
 # (math:UnderspecifiedConvergence). Bound by ex:ecSequenceMissingConvergence.

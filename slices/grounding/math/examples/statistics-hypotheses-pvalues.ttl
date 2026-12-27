@@ -10,8 +10,8 @@
 # Every p-value here carries its WHOLE frame — a test (math:testStatistic and/or the
 # math:HypothesisTest whose math:pValue it is), a math:nullHypothesis, a parameterized
 # math:nullDistribution (a math:SamplingDistribution), and a tail/sidedness — so
-# math:IllFramedPValueShape stays silent; and each math:alternativeSidedness is one of
-# the six lawful math:Sidedness individuals, so math:AlternativeSidednessValueShape's
+# math:PValueFrameConstraint stays silent; and each math:alternativeSidedness is one of
+# the six lawful math:Sidedness individuals, so math:PValue-shape's
 # sh:in stays satisfied. The six individuals are each exercised once (two-sided,
 # one-sided, greater, less, exact, mid-p), so the closed value type is fully worked.
 # Each p-value's magnitude is a FRAMED math:ProbabilityValue carried as an exact

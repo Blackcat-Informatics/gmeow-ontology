@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Single violation: a math:NormalizationDeclaration that correctly names its (source,
-# target) pair AND carries exactly one math:normalizationStrength — so the unqualified
-# min/max-cardinality-1 restriction pair is fully satisfied — but points that strength at
+# target) pair AND carries exactly one math:normalizationStrength — so the closed-world
+# entry and the maximum of one are both satisfied — but points that strength at
 # an IRI outside the four closed math:NormalizationStrength rungs.
 #
 # This is the WHICH-FOUR half of math:UndeclaredNormalizationStrength, which the count half

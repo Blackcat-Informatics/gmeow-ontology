@@ -23283,8 +23283,8 @@ msgid "Do not point it at an expression the source's math:normalForm edge does n
 msgstr "不要令其指向源的 math:normalForm 边并未同样指明的表达式——指明的对与其所要归属的边不同的声明不消解任何东西（math:UndeclaredNormalForm 在真实的边上依然有效）。"
 
 msgctxt "https://blackcatinformatics.ca/math/normalizationStrength|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Do not omit it: a strength-less declaration is ill-formed (the unqualified min/max-cardinality-1 pair) — it satisfies neither the structural-key-equality guard nor the coarser-than-structural attribution guard, so a strength-less declaration would otherwise discharge the whole normal-form contract for free. Do not assert two different strengths on one declaration; it is single-valued."
-msgstr "不要省略它：没有强度的声明属于不良构造（非限定的最小/最大基数 1 对）——它既不满足结构键相等守卫，也不满足比结构级更粗的归属守卫，因此没有强度的声明否则将无偿消解整个规范形式契约。不要在同一声明上断言两个不同的强度；它是单值的。"
+msgid "Do not omit it: a strength-less declaration is ill-formed (a closed-world entry requires a strength and a maximum allows only one) — it satisfies neither the structural-key-equality guard nor the coarser-than-structural attribution guard, so a strength-less declaration would otherwise discharge the whole normal-form contract for free. Do not assert two different strengths on one declaration; it is single-valued."
+msgstr "不要省略它：没有强度的声明属于不良构造（封闭世界条目要求有一个强度，而最大值只允许一个）——它既不满足结构键相等守卫，也不满足比结构级更粗的归属守卫，因此没有强度的声明否则将无偿消解整个规范形式契约。不要在同一声明上断言两个不同的强度；它是单值的。"
 
 msgctxt "https://blackcatinformatics.ca/math/NormalizationProcedure|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Do not mint one for a purely structural (α-equivalence) claim — math:structuralNormalization needs no procedure, since it is decided directly from math:structuralKey equality, never an attributed convention."
@@ -23995,8 +23995,8 @@ msgid "Point math:UndeclaredNormalFormConstraint (the closed-world conditional-e
 msgstr "通过 gmeow:enforcesFailureClass 让 math:UndeclaredNormalFormConstraint（封闭世界的条件存在规则）指向它；实例由一致性检查创建，绝不手工编写。"
 
 msgctxt "https://blackcatinformatics.ca/math/UndeclaredNormalizationStrength|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Bind it through gmeow:enforcesFailureClass from BOTH halves of the obligation: the unqualified min/max-cardinality-1 restriction pair on math:NormalizationDeclaration's math:normalizationStrength (the COUNT half) and math:NormalizationStrengthValueConstraint (the WHICH-FOUR half). Both are deliberately type-free — the count is unqualified and the value set is tested by IRI membership — because the four rung individuals are typed in this bundle rather than in a consumer's graph, and a type-dependent check would reject correct consumer data."
-msgstr "通过 gmeow:enforcesFailureClass 从义务的两半绑定它：math:NormalizationDeclaration 的 math:normalizationStrength 上非限定的最小/最大基数 1 限制对（计数一半）以及 math:NormalizationStrengthValueConstraint（四选一一半）。二者都刻意不依赖类型——计数是非限定的，取值集合按 IRI 成员关系检验——因为四个层级个体是在本包中而非使用方的图中被标注类型的，依赖类型的检查会拒绝正确的使用方数据。"
+msgid "Bind it through gmeow:enforcesFailureClass from BOTH halves of the obligation: the closed-world entry and the maximum of one on math:NormalizationDeclaration's math:normalizationStrength (the COUNT half) and math:NormalizationStrengthValueConstraint (the WHICH-FOUR half). Both are deliberately type-free — the count accepts a value of any type and the value set is tested by IRI membership — because the four rung individuals are typed in this bundle rather than in a consumer's graph, and a type-dependent check would reject correct consumer data."
+msgstr "通过 gmeow:enforcesFailureClass 从义务的两半绑定它：math:NormalizationDeclaration 的 math:normalizationStrength 上的封闭世界条目与最大值一（计数一半）以及 math:NormalizationStrengthValueConstraint（四选一一半）。二者都刻意不依赖类型——计数接受任何类型的值，取值集合按 IRI 成员关系检验——因为四个层级个体是在本包中而非使用方的图中被标注类型的，依赖类型的检查会拒绝正确的使用方数据。"
 
 msgctxt "https://blackcatinformatics.ca/math/FalseStructuralNormalizationClaim|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Point math:FalseStructuralNormalizationClaimConstraint (the closed-world digest-equality rule) at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."
@@ -28487,8 +28487,8 @@ msgid "math:entropy-measure-1 math:informationBase math:logBaseTwo ."
 msgstr "math:entropy-measure-1 math:informationBase math:logBaseTwo ."
 
 msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDeclaredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
-msgid "The constraint checks each lowering of a mathematical expression into a logic formula. The subject must be a mathematical expression and not a mathematical statement, its denotation kind must be a proposition, the target must be a logic formula, and the expression’s preservation judgment must be a logic preservation kind. The domain restrictions on the lowering property require the denotation kind and the judgment to be present."
-msgstr "该约束检查数学表达式到逻辑公式的每次降阶。主语必须是数学表达式而非数学陈述，其指称类别必须为命题，目标必须为逻辑公式，且该表达式的保留性判定必须为逻辑保持类型。降阶属性上的定义域限制要求指称类别与判断均存在。"
+msgid "The constraint checks each lowering of a mathematical expression into a logic formula. The subject must be a mathematical expression and not a mathematical statement, its denotation kind must be a proposition, the target must be a logic formula, and the expression’s preservation judgment must be a logic preservation kind. The constraints math:LogicLoweringDenotationKindRequiredConstraint and math:LogicLoweringPreservationRequiredConstraint require the denotation kind and the judgment to be present."
+msgstr "该约束检查数学表达式到逻辑公式的每次降阶。主语必须是数学表达式而非数学陈述，其指称类别必须为命题，目标必须为逻辑公式，且该表达式的保留性判定必须为逻辑保持类型。约束 math:LogicLoweringDenotationKindRequiredConstraint 与 math:LogicLoweringPreservationRequiredConstraint 要求指称类别与判定均存在。"
 
 msgctxt "https://blackcatinformatics.ca/math/logicLoweringPreservation|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "The property relates a mathematical expression to the preservation polarity of its lowering into logic, reusing the shared loss-ledger vocabulary of logic preservation kinds. It records how faithfully the lowering keeps the expression’s meaning."
@@ -30569,3 +30569,87 @@ msgstr "不要根据字段名或打包标签选择“可空构造子：向内映
 msgctxt "https://blackcatinformatics.ca/math/nullableInwardMap|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Refer to math:nullableInwardMap by IRI and add no local copy."
 msgstr "按 IRI 引用 math:nullableInwardMap，不要创建本地副本。"
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDenotationKindRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Formula lowering denotation-kind constraint"
+msgstr "公式降阶的指称类别约束"
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDenotationKindRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every subject of math:compilesToLogicFormula names a math:denotationKind."
+msgstr "math:compilesToLogicFormula 的每个主语都指明一个 math:denotationKind。"
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDenotationKindRequiredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires a denotation kind to be present on the lowered expression. It does not decide which kind is admissible; math:LogicLoweringDeclaredConstraint checks each supplied kind."
+msgstr "该约束要求被降阶的表达式带有指称类别。它不决定哪种类别可以接受；math:LogicLoweringDeclaredConstraint 检查所提供的每个类别。"
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDenotationKindRequiredConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:expression math:compilesToLogicFormula ex:formula ; math:denotationKind math:denotesProposition ."
+msgstr "ex:expression math:compilesToLogicFormula ex:formula ; math:denotationKind math:denotesProposition ."
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDenotationKindRequiredConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reject a lowering whose expression does not say what it denotes."
+msgstr "用于拒绝其表达式未说明所指称内容的降阶。"
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDenotationKindRequiredConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for an expression that lowers to no logic formula, which may omit its denotation kind."
+msgstr "不要用于没有降阶为任何逻辑公式的表达式；这样的表达式可以省略其指称类别。"
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringDenotationKindRequiredConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State math:denotationKind on the same expression that carries math:compilesToLogicFormula."
+msgstr "在带有 math:compilesToLogicFormula 的同一表达式上声明 math:denotationKind。"
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringPreservationRequiredConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Formula lowering preservation constraint"
+msgstr "公式降阶的保留性约束"
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringPreservationRequiredConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every subject of math:compilesToLogicFormula names a math:logicLoweringPreservation judgment."
+msgstr "math:compilesToLogicFormula 的每个主语都指明一个 math:logicLoweringPreservation 判定。"
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringPreservationRequiredConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires a preservation judgment to be present on the lowered expression. It does not decide whether the value is a preservation kind; math:LogicLoweringDeclaredConstraint checks each supplied judgment."
+msgstr "该约束要求被降阶的表达式带有保留性判定。它不决定该值是否为保持类型；math:LogicLoweringDeclaredConstraint 检查所提供的每个判定。"
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringPreservationRequiredConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:expression math:compilesToLogicFormula ex:formula ; math:logicLoweringPreservation logic:ExactPreservation ."
+msgstr "ex:expression math:compilesToLogicFormula ex:formula ; math:logicLoweringPreservation logic:ExactPreservation ."
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringPreservationRequiredConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reject a lowering that does not say how much of the meaning it preserves."
+msgstr "用于拒绝未说明保留了多少含义的降阶。"
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringPreservationRequiredConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the preservation judgment of a correspondence or projection, which its own record carries."
+msgstr "不要用于对应关系或投影的保留性判定；该判定由其自身的记录承载。"
+
+msgctxt "https://blackcatinformatics.ca/math/LogicLoweringPreservationRequiredConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State math:logicLoweringPreservation on the same expression that carries math:compilesToLogicFormula."
+msgstr "在带有 math:compilesToLogicFormula 的同一表达式上声明 math:logicLoweringPreservation。"
+
+msgctxt "https://blackcatinformatics.ca/math/EstimateTargetConstraint|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Estimate target constraint"
+msgstr "估计值目标约束"
+
+msgctxt "https://blackcatinformatics.ca/math/EstimateTargetConstraint|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Every math:Estimate names its target: the math:Estimand through math:estimatesEstimand, the model parameter through math:estimatedParameter, or both."
+msgstr "每个 math:Estimate 都指明其目标：通过 math:estimatesEstimand 指明 math:Estimand，通过 math:estimatedParameter 指明模型参数，或两者兼有。"
+
+msgctxt "https://blackcatinformatics.ca/math/EstimateTargetConstraint|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The constraint requires at least one target property to be present and admits both together. The estimator that produced the estimate is a separate requirement."
+msgstr "该约束要求至少存在一个目标属性，并允许两者同时存在。产生该估计值的估计量是另一项单独的要求。"
+
+msgctxt "https://blackcatinformatics.ca/math/EstimateTargetConstraint|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:estimate a math:Estimate ; math:estimatesEstimand ex:averageTreatmentEffect ; math:estimator ex:olsEstimator ."
+msgstr "ex:estimate a math:Estimate ; math:estimatesEstimand ex:averageTreatmentEffect ; math:estimator ex:olsEstimator ."
+
+msgctxt "https://blackcatinformatics.ca/math/EstimateTargetConstraint|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to reject an estimate that reports a value without naming the quantity it estimates."
+msgstr "用于拒绝只报告数值而未指明所估计的量的估计值。"
+
+msgctxt "https://blackcatinformatics.ca/math/EstimateTargetConstraint|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a descriptive statistic computed from data, which names no estimation target."
+msgstr "不要用于由数据计算出的描述性统计量；它不指明任何估计目标。"
+
+msgctxt "https://blackcatinformatics.ca/math/EstimateTargetConstraint|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Point math:estimatesEstimand at a study estimand, or math:estimatedParameter at a model parameter; supply both when the parameter identifies the estimand."
+msgstr "将 math:estimatesEstimand 指向研究的目标估计量，或将 math:estimatedParameter 指向模型参数；当该参数确定目标估计量时，同时提供两者。"

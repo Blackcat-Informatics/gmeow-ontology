@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:PersistenceLifetimeShape: a math:PersistenceLifetime naming its
+# Counter-example for math:PersistenceLifetime-shape: a math:PersistenceLifetime naming its
 # math:overFiltration (a well-formed one-stage filtration), its math:persistenceFeature (a
 # fully-framed math:HomologyGroup), and its math:bornAt, but omitting math:diesAt ENTIRELY —
 # not even math:PositiveInfinity (sh:minCount 1). A lifetime is the interval death − birth;

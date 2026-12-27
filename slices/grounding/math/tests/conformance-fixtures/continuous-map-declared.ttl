@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Well-formed: a continuous map that declares its continuity (not assumed).
-# Conforms to math:ContinuousMapShape. Bound by ex:ecContinuousMapDeclared.
+# Conforms to math:ContinuousMap-shape. Bound by ex:ecContinuousMapDeclared.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .
 

@@ -4,7 +4,7 @@
 # Well-formed: a compact space that declares its compactness (not assumed) and
 # references the honest recorded second-order boundary math:compactnessBoundary
 # through math:preservesStructure in lieu of a first-order law (compactness is
-# genuinely second-order). Conforms to math:CompactSpaceShape (math:isCompact,
+# genuinely second-order). Conforms to math:CompactSpace-shape (math:isCompact,
 # minCount/maxCount 1, xsd:boolean). Bound by ex:ecCompactSpaceDeclared.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .

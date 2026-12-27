@@ -5,7 +5,7 @@
 # math:ProbabilityValue whose math:quantityValue magnitude (1.5) lies outside the
 # closed unit interval [0, 1], so the native probability gate MUST emit
 # math:ProbabilityOutOfBounds (and no other probability failure class). It carries a
-# gmeow:hasReferenceFrame so math:ProbabilityValueFramedShape (P3) stays SATISFIED,
+# gmeow:hasReferenceFrame so math:ProbabilityValueFramedConstraint (P3) stays SATISFIED,
 # isolating exactly the out-of-bounds range gate rather than also tripping the
 # unframed-value shape.
 # Back-reference: math:ProbabilityValue / math:ProbabilityOutOfBounds (slices/grounding/math/module.ttl).

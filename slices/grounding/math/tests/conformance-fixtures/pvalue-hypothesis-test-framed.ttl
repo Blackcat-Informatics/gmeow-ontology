@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Clean conformance fixture for math:IllFramedPValueShape (Rule I1): a math:PValue
+# Clean conformance fixture for math:PValueFrameConstraint (Rule I1): a math:PValue
 # whose test arm is satisfied via the math:HypothesisTest whose math:pValue it is —
 # NOT via a direct math:testStatistic on the p-value itself. The p-value carries a
 # math:nullHypothesis, a math:nullDistribution that is a PARAMETERIZED
@@ -20,9 +20,9 @@
 # HypothesisTest path of the shape's test arm, which a direct-testStatistic-only fixture
 # (conformance-fixtures/pvalue-well-framed.ttl) never reaches. The p-value's magnitude
 # 3/100 is carried, per the exact-rational discipline, as a math:RationalValue with a
-# gmeow:hasReferenceFrame, so its value satisfies math:ProbabilityValueRangeShape
-# (0 ≤ 3/100 ≤ 1), math:ProbabilityValueFramedShape (a reference frame),
-# math:ProbabilityScaleDisjointShape, and math:RationalValueShape. The null distribution
+# gmeow:hasReferenceFrame, so its value satisfies math:ProbabilityValueRangeConstraint
+# (0 ≤ 3/100 ≤ 1), math:ProbabilityValueFramedConstraint (a reference frame),
+# the probability-scale disjointness axiom, and math:RationalValueDenominatorNonZeroConstraint. The null distribution
 # is well-formed, so the P6a/P6b/P7 distribution gates stay silent. It MUST raise NO
 # failure class.
 # Bound by tests/example-conformance.ttl (ex:ecPValueHypothesisTestFramed).

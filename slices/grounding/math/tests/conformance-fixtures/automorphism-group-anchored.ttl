@@ -3,8 +3,8 @@
 #
 # Well-formed: a math:AutomorphismGroup that declares, through math:automorphismGroupOf,
 # the structure whose symmetries it collects (and carries the math:AlgebraicStructure
-# frame every group has). Conforms to math:AutomorphismGroupShape and
-# math:AlgebraicStructureShape. Bound by ex:ecAutomorphismGroupAnchored.
+# frame every group has). Conforms to math:AutomorphismGroup-shape and
+# math:AlgebraicStructure-shape. Bound by ex:ecAutomorphismGroupAnchored.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .
 

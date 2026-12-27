@@ -85,7 +85,8 @@ pub(crate) fn prepare_queries(queries: &[(String, String)]) -> Vec<PreparedProje
             let forward = NativeSparqlEngine::new()
                 .prepare_query(query, None)
                 .expect("valid control query");
-            PreparedProjectionProfile::compile(name, name, forward, []).expect("no checks")
+            let identity = format!("urn:fixture:projection:{name}");
+            PreparedProjectionProfile::compile(name, &identity, forward, []).expect("no checks")
         })
         .collect()
 }

@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:GramMatrixShape: a math:GramMatrix whose entry at (0, 1)
+# Counter-example for math:GramMatrixSymmetryConstraint: a math:GramMatrix whose entry at (0, 1)
 # carries 1/4 but whose transpose entry at (1, 0) carries 1/2 — no transpose entry of
 # equal value, so the matrix is not symmetric. It names its math:representsForm
 # (a math:SymmetricBilinearForm) and math:inBasis (a math:Basis), and every entry's

@@ -7,9 +7,9 @@
 # math:parameterRole ex:rateRole). The aggregate SHACL-SPARQL count-per-required-role is 2
 # (!= 1), so the constraint fires — shacl.SPARQLConstraintComponent
 # (math:DistributionParameterRoleCardinality).
-# Single violation: it names its math:distributionFamily so math:DistributionFamilyShape
+# Single violation: it names its math:distributionFamily so math:Distribution-shape
 # (P6a) stays SATISFIED, and it names its math:distributionParameterization so the
-# parameterization gate math:DistributionParameterizationShape (P6b) stays SATISFIED —
+# parameterization gate math:DistributionParameterizationDeclaredConstraint (P6b) stays SATISFIED —
 # EXACTLY ONE finding, isolating the role-cardinality SPARQL gate.
 # Back-reference: math:Distribution / math:DistributionParameterRoleCardinality (slices/grounding/math/module.ttl).
 # Bound by tests/example-conformance.ttl (ex:ecDistributionRoleCardinalityBad).

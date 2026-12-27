@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:IntervalKindConflationShape (Rule I3): ONE node typed BOTH
+# Counter-example for math:IntervalKindConflationConstraint (Rule I3): ONE node typed BOTH
 # math:ConfidenceInterval AND math:CredibleInterval — frequentist coverage under a
 # sampling procedure conflated with Bayesian posterior mass. They are held owl:disjointWith
 # THROUGH their paradigm parents (math:ConfidenceInterval ⊑ math:FrequentistResult,
@@ -9,8 +9,8 @@
 # math:BayesianResult), so the sh:not [ sh:class math:CredibleInterval ] fires —
 # shacl.NotConstraintComponent (math:IntervalKindConflation).
 # Single violation: the node is COMPLETE for BOTH kinds — its two bounds and framed
-# math:confidenceLevel satisfy math:IncompleteConfidenceIntervalShape (Rule I4), and its
-# math:hasPosterior and framed math:credibleMass satisfy math:IncompleteCredibleIntervalShape
+# math:confidenceLevel satisfy math:ConfidenceInterval-shape (Rule I4), and its
+# math:hasPosterior and framed math:credibleMass satisfy math:CredibleInterval-shape
 # (Rule I5) — so ONLY the sh:not fires, EXACTLY ONE finding, no completeness sibling.
 # Back-reference: math:IntervalKindConflation (slices/grounding/math/module.ttl).
 # Negative counterpart of conformance-fixtures/interval-kinds-distinct.ttl.

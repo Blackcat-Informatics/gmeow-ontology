@@ -6,7 +6,7 @@
 # unbounded interval (0, +∞) whose upper endpoint is the pole math:PositiveInfinity
 # (always open). Each satisfies the exact-one math:lowerEndpoint/math:upperEndpoint/
 # math:lowerInclusion/math:upperInclusion cardinality, so both conform to the derived
-# math:IntervalShape and validate with no findings. Bound by ex:ecIntervalFramed.
+# math:Interval-shape and validate with no findings. Bound by ex:ecIntervalFramed.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .

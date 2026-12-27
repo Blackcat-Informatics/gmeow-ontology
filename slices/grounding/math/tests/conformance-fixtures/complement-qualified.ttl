@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Well-formed: a complement naming its ambient space AND its complement-semantics.
-# Conforms to math:ComplementShape. Bound by ex:ecComplementQualified.
+# Conforms to math:Complement-shape. Bound by ex:ecComplementQualified.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .

@@ -3,7 +3,7 @@
 #
 # Well-formed: a Lorentzian 4-manifold whose metric tensor carries a signature (3, 1) —
 # p + q = 4 equals the manifold's dimension and exactly one direction is timelike, so the
-# split agrees with math:lorentzianStructure. Conforms to math:MetricSignatureDimensionShape.
+# split agrees with math:lorentzianStructure. Conforms to math:MetricSignatureDimensionConstraint.
 # Bound by ex:ecMetricSignatureConsistent.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .

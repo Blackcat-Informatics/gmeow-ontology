@@ -4,7 +4,7 @@
 # Well-formed: a math:Sequence — a subclass of math:Function, so it declares its
 # math:domain and math:codomain (both math:Set) — carrying a math:Convergence
 # through math:hasConvergence that names what it converges to and its mode.
-# Conforms to math:SequenceShape, math:FunctionFramingShape, and math:ConvergenceShape.
+# Conforms to math:Sequence-shape, math:Function-shape, and math:Convergence-shape.
 # Bound by ex:ecSequenceConvergent.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .

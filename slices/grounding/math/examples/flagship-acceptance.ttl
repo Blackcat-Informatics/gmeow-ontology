@@ -18,7 +18,7 @@
 #   gmeow:enforcesFailureClass      → the math:MathConformanceFailure subclass it raises
 #
 # The bindings are gated across three surfaces: the shared SHACL gmeow:FlagshipScenarioShape
-# (cardinalities) plus the slice's thin math:FlagshipScenarioShape (failure-range) and a
+# (cardinalities) plus the slice's thin math:FlagshipScenarioFailureClassConstraint (failure-range) and a
 # structural ASK (ex:saFlagshipCoverage) check that the five are present and fully
 # linked with a real failure class; the native flagship cross-check resolves each
 # gmeow:demonstratedByCompetency into tests/competency.ttl and confirms it carries a

@@ -1,18 +1,18 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Clean conformance fixture for math:CalibrationSenseConflationShape (Rule D2): a
+# Clean conformance fixture for the calibration-sense disjointness axiom (Rule D2): a
 # math:CalibrationDiagnostic (the STATISTICAL calibration sense — a model's predicted
 # probabilities against observed frequencies) and a SEPARATE math:StabilityCalibrationRecord
 # (the TOPOLOGICAL sense — a credence calibrated against a bottleneck stability bound over a
 # math:PersistenceLifetime), each on its OWN node and each well-formed for its own kind. The
 # calibration diagnostic — being a math:ModelDiagnostic — names the math:FittedModel it checks
 # through math:diagnosticFor and its method through math:diagnosticMethod (satisfying
-# math:UnanchoredDiagnosticShape), and is NOT a math:StabilityCalibrationRecord, so
-# math:CalibrationSenseConflationShape's sh:not stays satisfied. The stability-calibration
+# math:ModelDiagnostic-shape), and is NOT a math:StabilityCalibrationRecord, so
+# the calibration-sense disjointness axiom's sh:not stays satisfied. The stability-calibration
 # record names its math:calibrationEvidence (a well-formed essential math:PersistenceLifetime
 # over a math:Filtration), its math:credenceDerivationKind, and its math:stabilityGuarantee
-# (satisfying math:StabilityCalibrationRecordShape). Two distinct senses of "calibration",
+# (satisfying math:StabilityCalibrationRecord-shape). Two distinct senses of "calibration",
 # held apart, both well-formed — it MUST raise NO failure class.
 # Positive counterpart of counter-examples/calibration-sense-conflation.ttl.
 # Bound by tests/example-conformance.ttl (ex:ecCalibrationSensesDistinct).

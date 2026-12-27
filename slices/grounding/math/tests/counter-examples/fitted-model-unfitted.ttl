@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:FittedModelShape: a fitted model that names its specification
+# Counter-example for math:FittedModel-shape: a fitted model that names its specification
 # (math:modelFormula) but is NOT bound to any data — a fitted model is a statistical model
 # bound to concrete data, so a model with no math:fittedToData is ill-formed. It fails ONLY
 # on sh:minCount 1 for math:fittedToData, so validation MUST emit

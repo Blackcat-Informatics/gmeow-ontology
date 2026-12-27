@@ -6,7 +6,7 @@
 # convergesFinitely result carrying a finite numeric literal. Each names its
 # math:limitOutcome (satisfying the exact-one math:limitOutcome cardinality) and a
 # math:limitResultValue that agrees with that outcome, so both conform to the
-# derived math:LimitResultShape and satisfy math:LimitResultOutcomeValueConstraint.
+# derived math:LimitResult-shape and satisfy math:LimitResultOutcomeValueConstraint.
 # Bound by ex:ecLimitResultFramed.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .

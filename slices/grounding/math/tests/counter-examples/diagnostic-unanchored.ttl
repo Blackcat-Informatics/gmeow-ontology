@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:UnanchoredDiagnosticShape (Rule D1): a math:ModelDiagnostic
+# Counter-example for math:ModelDiagnostic-shape (Rule D1): a math:ModelDiagnostic
 # naming the math:FittedModel it evaluates through math:diagnosticFor (so the sh:minCount 1
 # fitted-model arm is SATISFIED) but omitting math:diagnosticMethod, tripping the method
 # arm's sh:minCount 1 — shacl.MinCountConstraintComponent (math:UnanchoredDiagnostic).

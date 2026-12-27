@@ -8,11 +8,11 @@
 #
 #   * FREQUENTIST (coverage under a sampling procedure): a math:ConfidenceInterval
 #     names two math:hasIntervalBound endpoints AND a math:confidenceLevel (so
-#     math:IncompleteConfidenceIntervalShape stays silent), and is NEVER also a
-#     math:CredibleInterval (so math:IntervalKindConflationShape stays silent); its
+#     math:ConfidenceInterval-shape stays silent), and is NEVER also a
+#     math:CredibleInterval (so math:IntervalKindConflationConstraint stays silent); its
 #     multivariate sibling is a math:ConfidenceRegion.
 #   * BAYESIAN (posterior mass): a math:CredibleInterval names its math:hasPosterior
-#     context AND its math:credibleMass (so math:IncompleteCredibleIntervalShape stays
+#     context AND its math:credibleMass (so math:CredibleInterval-shape stays
 #     silent); its sibling is a math:CredibleRegion, and the evidence kinds are a
 #     math:BayesFactor and a math:PosteriorProbability. A credible interval is a
 #     math:BayesianResult (its family, a true redundant type).

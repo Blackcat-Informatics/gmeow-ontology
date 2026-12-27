@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:FiltrationShape: a math:Filtration naming its ambient object
+# Counter-example for math:Filtration-shape: a math:Filtration naming its ambient object
 # and its index kind but declaring no math:hasFiltrationStage (sh:minCount 1). A filtration
 # is a family of substructures indexed by a threshold; one with no stages is ill-formed.
 # Every other role is present, so ONLY the missing-stage violation fires. Validation MUST

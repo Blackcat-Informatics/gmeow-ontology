@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:AutomorphismGroupShape: a math:AutomorphismGroup that
+# Counter-example for math:AutomorphismGroup-shape: a math:AutomorphismGroup that
 # declares its math:AlgebraicStructure frame but omits math:automorphismGroupOf
 # (sh:minCount 1), so validation MUST emit shacl.MinCountConstraintComponent (and
 # no other finding — an automorphism group must name the structure it is the

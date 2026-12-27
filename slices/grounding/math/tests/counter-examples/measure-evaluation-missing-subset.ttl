@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:MeasureEvaluationShape: a math:MeasureEvaluation that names
+# Counter-example for math:MeasureEvaluation-shape: a math:MeasureEvaluation that names
 # the measure it evaluates (math:evaluatedMeasure) and its resulting mass
 # (math:measureResult) but OMITS the measurable subset it weighs (math:measuredSubset,
 # sh:qualifiedMinCount 1 derived from the exact-one math:measuredSubset restriction). Without the

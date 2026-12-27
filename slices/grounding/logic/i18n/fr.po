@@ -9523,8 +9523,8 @@ msgid "An anti-rigid sortal an instance falls under during a stage of its existe
 msgstr "Un sortal anti-rigide sous lequel une instance tombe durant une étape de son existence déterminée par un changement de son propre état intrinsèque — enfant, adulte, vacant, occupé. Anti-rigide : il existe un monde d'existence dans lequel l'instance est dépourvue de la Phase (le témoin d'anti-rigidité). À opposer au Role, dont le changement est relationnel plutôt qu'intrinsèque."
 
 msgctxt "https://blackcatinformatics.ca/logic/planBody|http://www.w3.org/2004/02/skos/core#definition"
-msgid "Relates a logic:Plan to the ROOT node of its program TREE — the structured-program form an interpreter walks, distinct from logic:planFlowEdge, which gathers the binary-edge FLOW-GRAPH form the Tarjan acyclicity certifier runs over. The root is normally a transaction-program combinator (logic:SerialConjunction, logic:Choice, logic:ConcurrentComposition, logic:Fallback, or logic:Iteration), but a single-step plan roots directly at a logic:ActionSchema leaf — no synthetic wrapper combinator is required. Single-valued: a plan has one program root, from which the whole tree is reachable through logic:leftOperand / logic:rightOperand / logic:iterationBody / logic:iterationCondition. A plan whose program tree carries a logic:Iteration loop is OUTSIDE the certified acyclic DAG fragment by construction — the loop is legitimate canonical program structure, not a well-formedness defect — so such a plan does NOT run logic:executedUnderContract the DAG-workflow profile. Domain logic:Plan, range a transaction-program combinator node OR a logic:ActionSchema leaf (stated in prose, matching the module's domain/range convention)."
-msgstr "Relie un logic:Plan au nœud RACINE de son ARBRE de programme — la forme de programme structuré qu'un interpréteur parcourt, distincte de logic:planFlowEdge, qui rassemble la forme GRAPHE-DE-FLUX à arêtes binaires sur laquelle s'exécute le certifieur d'acyclicité de Tarjan. La racine est normalement un combinateur de programme-de-transaction (logic:SerialConjunction, logic:Choice, logic:ConcurrentComposition, logic:Fallback ou logic:Iteration), mais un plan à une seule étape s'enracine directement sur une feuille logic:ActionSchema — aucun combinateur enveloppant synthétique n'est requis. Monovaluée : un plan a une racine de programme, à partir de laquelle l'arbre entier est atteignable via logic:leftOperand / logic:rightOperand / logic:iterationBody / logic:iterationCondition. Un plan dont l'arbre de programme porte une boucle logic:Iteration est HORS du fragment DAG acyclique certifié par construction — la boucle est une structure de programme canonique légitime, non un défaut de bonne-formation — de sorte qu'un tel plan n'exécute PAS logic:executedUnderContract le profil de flux-DAG. Domaine logic:Plan, portée un nœud combinateur de programme-de-transaction OU une feuille logic:ActionSchema (énoncé en prose, en accord avec la convention domaine/portée du module)."
+msgid "Relates a logic:Plan to the ROOT node of its program TREE — the structured-program form an interpreter walks, distinct from logic:planFlowEdge, which gathers the binary-edge FLOW-GRAPH form the Tarjan acyclicity certifier runs over. The root is normally a transaction-program combinator (logic:SerialConjunction, logic:Choice, logic:ConcurrentComposition, logic:Fallback, logic:Iteration, or logic:Loop), but a single-step plan roots directly at a logic:ActionSchema leaf — no synthetic wrapper combinator is required. Single-valued: a plan has one program root, from which the whole tree is reachable. In combinator form the relations are logic:leftOperand / logic:rightOperand / logic:iterationBody / logic:iterationCondition. In list and formula form they are logic:loopBody / logic:serial / logic:then / logic:else, where a list relation continues at each member of its list; the tree also continues from a logic:ActionSchema through logic:conditionalStep and logic:nondeterministicOutcome, whose records lead on through logic:then and logic:compensation. A plan whose program tree carries a logic:Iteration loop is OUTSIDE the certified acyclic DAG fragment by construction — the loop is legitimate canonical program structure, not a well-formedness defect — so such a plan does NOT run logic:executedUnderContract the DAG-workflow profile. Domain logic:Plan, range a transaction-program combinator node OR a logic:ActionSchema leaf (stated in prose, matching the module's domain/range convention)."
+msgstr "Relie un logic:Plan au nœud RACINE de son ARBRE de programme — la forme de programme structuré qu'un interpréteur parcourt, distincte de logic:planFlowEdge, qui rassemble la forme GRAPHE-DE-FLUX à arêtes binaires sur laquelle s'exécute le certifieur d'acyclicité de Tarjan. La racine est normalement un combinateur de programme-de-transaction (logic:SerialConjunction, logic:Choice, logic:ConcurrentComposition, logic:Fallback, logic:Iteration ou logic:Loop), mais un plan à une seule étape s'enracine directement sur une feuille logic:ActionSchema — aucun combinateur enveloppant synthétique n'est requis. Monovaluée : un plan a une racine de programme, à partir de laquelle l'arbre entier est atteignable. Dans la forme à combinateurs, les relations sont logic:leftOperand / logic:rightOperand / logic:iterationBody / logic:iterationCondition. Dans la forme à listes et formules, ce sont logic:loopBody / logic:serial / logic:then / logic:else, où une relation de liste se poursuit à chaque membre de sa liste ; l'arbre se poursuit aussi depuis un logic:ActionSchema via logic:conditionalStep et logic:nondeterministicOutcome, dont les enregistrements mènent plus loin via logic:then et logic:compensation. Un plan dont l'arbre de programme porte une boucle logic:Iteration est HORS du fragment DAG acyclique certifié par construction — la boucle est une structure de programme canonique légitime, non un défaut de bonne-formation — de sorte qu'un tel plan n'exécute PAS logic:executedUnderContract le profil de flux-DAG. Domaine logic:Plan, portée un nœud combinateur de programme-de-transaction OU une feuille logic:ActionSchema (énoncé en prose, en accord avec la convention domaine/portée du module)."
 
 msgctxt "https://blackcatinformatics.ca/logic/planBranch|http://www.w3.org/2004/02/skos/core#definition"
 msgid "Relates a plan to one of its observation-conditioned branches. A plan that carries logic:planBranch branches whose choice depends on what an earlier action's logic:observation reveals is a POLICY — a reading of a plan, not a separate class (see logic:Plan). Domain a plan, range a branch (stated in prose)."
@@ -32546,3 +32546,451 @@ msgstr "La contrainte lit le seul enregistrement du schéma. Elle vérifie que l
 msgctxt "https://blackcatinformatics.ca/logic/AbductiveSchemaFormalizesConstraint|http://www.w3.org/2004/02/skos/core#example"
 msgid "ex:schema logic:repairStrategy logic:StrategyChainCompletion ; logic:formalizes gmeow:Item ."
 msgstr "ex:schema logic:repairStrategy logic:StrategyChainCompletion ; logic:formalizes gmeow:Item ."
+
+msgctxt "https://blackcatinformatics.ca/logic/guard|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "guard"
+msgstr "garde"
+
+msgctxt "https://blackcatinformatics.ca/logic/guard|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a guarded branch or a conditional step of a plan to the logic:Formula that decides whether its guarded steps apply. The formula is a condition evaluated against tracked state when the plan reaches that position; stating it as a guard never asserts it."
+msgstr "Relie une branche gardée ou une étape conditionnelle d’un plan à la logic:Formula qui décide si ses étapes gardées s’appliquent. La formule est une condition évaluée sur l’état suivi lorsque le plan atteint cette position ; l’énoncer comme garde ne l’affirme jamais."
+
+msgctxt "https://blackcatinformatics.ca/logic/guard|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The guard edge owns its formula in the way logic:integrity owns the condition of a constraint, so the formula is not a top-level assertion of the program. The domain stays open because a branch and a conditional step are different plan records. A guard that names a situation type instead of a formula is recorded through logic:guardSituation."
+msgstr "Le lien de garde possède sa formule comme logic:integrity possède la condition d’une contrainte, si bien que la formule n’est pas une assertion de premier niveau du programme. Le domaine reste ouvert, car une branche et une étape conditionnelle sont des enregistrements de plan différents. Une garde qui nomme un type de situation plutôt qu’une formule est consignée par logic:guardSituation."
+
+msgctxt "https://blackcatinformatics.ca/logic/guard|http://www.w3.org/2004/02/skos/core#example"
+msgid "A treatment branch links through logic:guard to a formula stating that neither blood count is very low; the branch then selects administration or deferral."
+msgstr "Une branche de traitement est reliée par logic:guard à une formule énonçant qu’aucune des deux numérations sanguines n’est très basse ; la branche choisit alors l’administration ou le report."
+
+msgctxt "https://blackcatinformatics.ca/logic/guard|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a plan position chooses its next steps by a condition that is written as a formula tree."
+msgstr "À utiliser lorsqu’une position du plan choisit ses étapes suivantes selon une condition écrite comme un arbre de formules."
+
+msgctxt "https://blackcatinformatics.ca/logic/guard|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a law that must hold of the data, which is a logic:Constraint or a top-level formula, and for a goal or choice program guarded by a situation type."
+msgstr "À éviter pour une loi que les données doivent respecter, qui est une logic:Constraint ou une formule de premier niveau, et pour un but ou un programme de choix gardé par un type de situation."
+
+msgctxt "https://blackcatinformatics.ca/logic/guard|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give the branch or step exactly one guard, declare the target and every sub-formula as logic:Formula, and state the steps the guard selects beside it."
+msgstr "Donnez à la branche ou à l’étape exactement une garde, déclarez la cible et chaque sous-formule comme logic:Formula, et indiquez à côté les étapes que la garde sélectionne."
+
+msgctxt "https://blackcatinformatics.ca/logic/trackedStateInRange|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "tracked state in range"
+msgstr "état suivi dans la plage"
+
+msgctxt "https://blackcatinformatics.ca/logic/trackedStateInRange|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a tracked quantity of a plan's subject to a named range that contains its current value. It is the atom a plan guard tests, read at the moment the guard is evaluated."
+msgstr "Relie une grandeur suivie du sujet d’un plan à une plage nommée qui contient sa valeur courante. C’est l’atome que teste la garde d’un plan, lu au moment où la garde est évaluée."
+
+msgctxt "https://blackcatinformatics.ca/logic/trackedStateInRange|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The range is named, not computed here: its bounds belong to the source that defines it. A tracked value older than its declared currency is stale, which settles neither the atom nor its negation."
+msgstr "La plage est nommée et non calculée ici : ses bornes appartiennent à la source qui la définit. Une valeur suivie plus ancienne que sa durée de validité déclarée est périmée, ce qui n’établit ni l’atome ni sa négation."
+
+msgctxt "https://blackcatinformatics.ca/logic/trackedStateInRange|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:plateletCount logic:trackedStateInRange ex:veryLow ."
+msgstr "ex:plateletCount logic:trackedStateInRange ex:veryLow ."
+
+msgctxt "https://blackcatinformatics.ca/logic/trackedStateInRange|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the logic:relation of an atom in a plan guard that depends on which named range a tracked quantity falls in."
+msgstr "À utiliser comme logic:relation d’un atome dans la garde d’un plan qui dépend de la plage nommée où se situe une grandeur suivie."
+
+msgctxt "https://blackcatinformatics.ca/logic/trackedStateInRange|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for comparing two literal values, which is logic:termGreater, and avoid reading a missing or stale measurement as a value outside the range."
+msgstr "À éviter pour comparer deux valeurs littérales, ce qui relève de logic:termGreater ; évitez aussi de lire une mesure absente ou périmée comme une valeur hors de la plage."
+
+msgctxt "https://blackcatinformatics.ca/logic/trackedStateInRange|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give the atom two arguments: the tracked quantity at term index 0 and the named range at term index 1."
+msgstr "Donnez à l’atome deux arguments : la grandeur suivie à l’indice de terme 0 et la plage nommée à l’indice de terme 1."
+
+msgctxt "https://blackcatinformatics.ca/logic/holds|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "holds"
+msgstr "est établi"
+
+msgctxt "https://blackcatinformatics.ca/logic/holds|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States that a named condition is true of the situation in which it is read. As the relation of a guard atom it is a question put to that situation, not a claim that the condition is true."
+msgstr "Énonce qu’une condition nommée est vraie de la situation dans laquelle elle est lue. Comme relation d’un atome de garde, c’est une question posée à cette situation, et non l’affirmation que la condition est vraie."
+
+msgctxt "https://blackcatinformatics.ca/logic/holds|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The condition is named by its own resource and carries no internal structure here. A situation type that obtains at a state along a path is recorded through logic:situationObtains, which relates the state to the type."
+msgstr "La condition est nommée par sa propre ressource et ne porte ici aucune structure interne. Un type de situation réalisé dans un état d’un chemin est consigné par logic:situationObtains, qui relie l’état au type."
+
+msgctxt "https://blackcatinformatics.ca/logic/holds|http://www.w3.org/2004/02/skos/core#example"
+msgid "A conditional step for high-risk patients is guarded by an atom whose logic:relation is logic:holds and whose only argument names the high-risk condition."
+msgstr "Une étape conditionnelle destinée aux patients à haut risque est gardée par un atome dont la logic:relation est logic:holds et dont l’unique argument nomme la condition de haut risque."
+
+msgctxt "https://blackcatinformatics.ca/logic/holds|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use as the logic:relation of a guard atom, or on a precondition node, when the test is whether one named condition is true."
+msgstr "À utiliser comme logic:relation d’un atome de garde, ou sur un nœud de précondition, lorsque le test porte sur la vérité d’une seule condition nommée."
+
+msgctxt "https://blackcatinformatics.ca/logic/holds|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a condition that compares a tracked quantity with a range, which is logic:trackedStateInRange, and avoid reading an unknown condition as a false one."
+msgstr "À éviter pour une condition qui compare une grandeur suivie à une plage, ce qui relève de logic:trackedStateInRange ; évitez aussi de lire une condition inconnue comme fausse."
+
+msgctxt "https://blackcatinformatics.ca/logic/holds|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "In a guard atom give the condition as the single argument at term index 0; on a precondition node make the condition the object of the edge."
+msgstr "Dans un atome de garde, donnez la condition comme unique argument à l’indice de terme 0 ; sur un nœud de précondition, faites de la condition l’objet de l’arête."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TrackedState|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Tracked State"
+msgstr "État suivi"
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TrackedState|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A quantity or condition of a plan's subject whose current value a plan guard reads and whose reading loses its authority with age. It is the thing that is measured, not a single measurement of it."
+msgstr "Grandeur ou condition du sujet d’un plan dont une garde de plan lit la valeur courante et dont le relevé perd son autorité avec l’âge. C’est la chose mesurée, et non une mesure particulière de celle-ci."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TrackedState|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each tracked state states how old a reading may be through logic:currency. The measured values and their times belong to the record of the subject, outside the plan."
+msgstr "Chaque état suivi indique par logic:currency l’âge admissible d’un relevé. Les valeurs mesurées et leurs dates appartiennent au dossier du sujet, hors du plan."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TrackedState|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:plateletCount a gmeow:TrackedState ."
+msgstr "ex:plateletCount a gmeow:TrackedState ."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TrackedState|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use for each quantity that a plan guard depends on and that must be recent to count."
+msgstr "À utiliser pour chaque grandeur dont dépend une garde de plan et qui doit être récente pour compter."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TrackedState|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a state of the world along an execution path and for one dated observation of the quantity."
+msgstr "À éviter pour un état du monde le long d’un chemin d’exécution et pour une observation datée particulière de la grandeur."
+
+msgctxt "https://blackcatinformatics.ca/gmeow/TrackedState|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Type the quantity as a tracked state, state its currency once, and name it as an argument of the guard atoms that read it."
+msgstr "Typez la grandeur comme état suivi, énoncez une seule fois sa durée de validité et nommez-la en argument des atomes de garde qui la lisent."
+
+msgctxt "https://blackcatinformatics.ca/logic/currency|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "currency"
+msgstr "durée de validité"
+
+msgctxt "https://blackcatinformatics.ca/logic/currency|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States the greatest age at which a reading of a tracked state still counts. It is a property of the tracked quantity, not of one precondition that relies on it."
+msgstr "Énonce l’âge maximal auquel un relevé d’un état suivi compte encore. C’est une propriété de la grandeur suivie, et non d’une précondition particulière qui s’y fie."
+
+msgctxt "https://blackcatinformatics.ca/logic/currency|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A guard on one precondition states its own age limit through logic:freshnessHorizon. Currency states the limit once for every guard that reads the quantity. A reading past its currency leaves the guard undetermined."
+msgstr "Une garde portant sur une seule précondition énonce sa propre limite d’âge par logic:freshnessHorizon. La durée de validité énonce la limite une fois pour toutes les gardes qui lisent la grandeur. Un relevé qui l’a dépassée laisse la garde indéterminée."
+
+msgctxt "https://blackcatinformatics.ca/logic/currency|http://www.w3.org/2004/02/skos/core#example"
+msgid "A neutrophil count that is usable for three days carries logic:currency with the duration P3D."
+msgstr "Une numération des neutrophiles utilisable pendant trois jours porte logic:currency avec la durée P3D."
+
+msgctxt "https://blackcatinformatics.ca/logic/currency|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to bound how old the reading behind a plan guard may be."
+msgstr "À utiliser pour borner l’âge du relevé sur lequel repose une garde de plan."
+
+msgctxt "https://blackcatinformatics.ca/logic/currency|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for money, for the interval between two loop passes, and for an absolute window in which a value is valid."
+msgstr "À éviter pour la monnaie, pour l’intervalle entre deux passages d’une boucle et pour une fenêtre absolue de validité d’une valeur."
+
+msgctxt "https://blackcatinformatics.ca/logic/currency|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give each tracked state exactly one duration, in days, hours, minutes or seconds, so that ages compare without a calendar."
+msgstr "Donnez à chaque état suivi exactement une durée, en jours, heures, minutes ou secondes, afin que les âges se comparent sans calendrier."
+
+msgctxt "https://blackcatinformatics.ca/logic/body|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "body"
+msgstr "corps"
+
+msgctxt "https://blackcatinformatics.ca/logic/body|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Rule to a positive atom that must be derivable for the rule to fire. Quoting the atom in a rule states a premise; it does not assert the proposition."
+msgstr "Relie une logic:Rule à un atome positif qui doit être dérivable pour que la règle se déclenche. Citer l’atome dans une règle énonce une prémisse ; cela n’affirme pas la proposition."
+
+msgctxt "https://blackcatinformatics.ca/logic/body|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "Each atom is an RDF 1.2 reifier of a quoted triple term, as for logic:negatedBody. The range stays open because a reifier has no class of its own."
+msgstr "Chaque atome est un réificateur RDF 1.2 d’un terme triple cité, comme pour logic:negatedBody. Le codomaine reste ouvert, car un réificateur n’a pas de classe propre."
+
+msgctxt "https://blackcatinformatics.ca/logic/body|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:ruleKnows a logic:Rule ; logic:body [ rdf:reifies <<( ex:a ex:meets ex:b )>> ] ."
+msgstr "ex:ruleKnows a logic:Rule ; logic:body [ rdf:reifies <<( ex:a ex:meets ex:b )>> ] ."
+
+msgctxt "https://blackcatinformatics.ca/logic/body|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to state each positive premise of a rule."
+msgstr "À utiliser pour énoncer chaque prémisse positive d’une règle."
+
+msgctxt "https://blackcatinformatics.ca/logic/body|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a premise under negation as failure, which is logic:negatedBody, and for the program of a plan, which is logic:planBody."
+msgstr "À éviter pour une prémisse sous négation par l’échec, qui est logic:negatedBody, et pour le programme d’un plan, qui est logic:planBody."
+
+msgctxt "https://blackcatinformatics.ca/logic/body|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State one edge for each positive atom and declare the subject as logic:Rule."
+msgstr "Énoncez une arête par atome positif et déclarez le sujet comme logic:Rule."
+
+msgctxt "https://blackcatinformatics.ca/logic/Loop|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Loop"
+msgstr "Boucle"
+
+msgctxt "https://blackcatinformatics.ca/logic/Loop|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A plan program that carries out its body a stated number of times. The count is fixed before the plan starts, so the program can be unrolled; it does not test a condition to decide whether to continue."
+msgstr "Programme de plan qui exécute son corps un nombre énoncé de fois. Ce nombre est fixé avant le début du plan, de sorte que le programme peut être déroulé ; il ne teste aucune condition pour décider de continuer."
+
+msgctxt "https://blackcatinformatics.ca/logic/Loop|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A program that repeats while a situation obtains is a logic:Iteration. A guard inside the body may change what one pass does and leaves the number of passes unchanged."
+msgstr "Un programme qui se répète tant qu’une situation est réalisée est une logic:Iteration. Une garde à l’intérieur du corps peut modifier ce que fait un passage et laisse inchangé le nombre de passages."
+
+msgctxt "https://blackcatinformatics.ca/logic/Loop|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:sixCycles a logic:Loop ; logic:loopCount 6 ."
+msgstr "ex:sixCycles a logic:Loop ; logic:loopCount 6 ."
+
+msgctxt "https://blackcatinformatics.ca/logic/Loop|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a protocol prescribes how many times a group of steps is carried out."
+msgstr "À utiliser lorsqu’un protocole prescrit combien de fois un groupe d’étapes est exécuté."
+
+msgctxt "https://blackcatinformatics.ca/logic/Loop|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for repetition whose end depends on what is observed, and avoid reading the count as evidence that the passes took place."
+msgstr "À éviter pour une répétition dont la fin dépend de ce qui est observé ; évitez aussi de lire le nombre comme la preuve que les passages ont eu lieu."
+
+msgctxt "https://blackcatinformatics.ca/logic/Loop|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State one count and one body list, and add the period and the pass variable where the protocol gives them."
+msgstr "Énoncez un nombre et une liste de corps, puis ajoutez la période et la variable de passage lorsque le protocole les donne."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopBody|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loop body"
+msgstr "corps de boucle"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopBody|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Loop to the RDF list of plans that one pass carries out in order. It is the repeated part, not the loop itself."
+msgstr "Relie une logic:Loop à la liste RDF des plans qu’un passage exécute dans l’ordre. C’est la partie répétée, et non la boucle elle-même."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopBody|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The range stays open because the target is the head of an RDF list. The members are logic:Plan resources, each with its own logic:serial steps."
+msgstr "Le codomaine reste ouvert, car la cible est la tête d’une liste RDF. Les membres sont des ressources logic:Plan, chacune avec ses propres étapes logic:serial."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopBody|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:sixCycles logic:loopBody ( ex:oneCycle ) ."
+msgstr "ex:sixCycles logic:loopBody ( ex:oneCycle ) ."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopBody|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the plans that every pass of a fixed-count loop carries out."
+msgstr "À utiliser pour nommer les plans que chaque passage d’une boucle à nombre fixe exécute."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopBody|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it on a loop governed by a condition, which takes logic:iterationBody."
+msgstr "À éviter sur une boucle régie par une condition, qui prend logic:iterationBody."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopBody|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give exactly one non-empty list and keep the plans in it free of any reference back to the enclosing plan."
+msgstr "Donnez exactement une liste non vide, dont les plans ne renvoient jamais au plan englobant."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopCount|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loop count"
+msgstr "nombre de passages"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopCount|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States how many times a logic:Loop carries out its body. It is a prescribed number, not a count of passes that have taken place."
+msgstr "Énonce combien de fois une logic:Loop exécute son corps. C’est un nombre prescrit, et non le compte des passages qui ont eu lieu."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopCount|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The number is at least one. A projection that unrolls the loop also applies its own upper limit and refuses a larger count."
+msgstr "Le nombre est au moins un. Une projection qui déroule la boucle applique aussi sa propre limite supérieure et refuse un nombre plus grand."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopCount|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:sixCycles logic:loopCount 6 ."
+msgstr "ex:sixCycles logic:loopCount 6 ."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopCount|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every loop, since the bound is what makes the program finite."
+msgstr "À utiliser sur toute boucle, puisque la borne est ce qui rend le programme fini."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopCount|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it to record progress through a running plan or to estimate how many passes will be needed."
+msgstr "À éviter pour consigner l’avancement d’un plan en cours ou pour estimer combien de passages seront nécessaires."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopCount|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Write one positive integer literal on the loop."
+msgstr "Écrivez un seul littéral entier positif sur la boucle."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopPeriod|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loop period"
+msgstr "période de boucle"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopPeriod|http://www.w3.org/2004/02/skos/core#definition"
+msgid "States the time from the start of one pass of a logic:Loop to the start of the next. It is the prescribed spacing of passes, not the length of time one pass takes."
+msgstr "Énonce le temps qui sépare le début d’un passage d’une logic:Loop du début du suivant. C’est l’espacement prescrit des passages, et non la durée d’un passage."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopPeriod|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "A loop with no period leaves the spacing open and still runs its passes in order."
+msgstr "Une boucle sans période laisse l’espacement ouvert et exécute tout de même ses passages dans l’ordre."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopPeriod|http://www.w3.org/2004/02/skos/core#example"
+msgid "A chemotherapy loop that repeats every three weeks carries logic:loopPeriod with the duration P21D."
+msgstr "Une boucle de chimiothérapie qui se répète toutes les trois semaines porte logic:loopPeriod avec la durée P21D."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopPeriod|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when the protocol fixes the rhythm at which passes begin."
+msgstr "À utiliser lorsque le protocole fixe le rythme auquel les passages commencent."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopPeriod|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the total length of the plan and for the age limit of a reading, which is logic:currency."
+msgstr "À éviter pour la durée totale du plan et pour la limite d’âge d’un relevé, qui est logic:currency."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopPeriod|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Write at most one duration literal on the loop, in days, hours, minutes or seconds. Write a week as seven days, because an xsd:duration has no week designator."
+msgstr "Écrivez au plus un littéral de durée sur la boucle, en jours, heures, minutes ou secondes. Écrivez une semaine comme sept jours, car xsd:duration n’a pas de désignateur de semaine."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopVar|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "loop variable"
+msgstr "variable de boucle"
+
+msgctxt "https://blackcatinformatics.ca/logic/loopVar|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Names the variable that numbers the passes of a logic:Loop. It is a name used inside the plan, not a quantified variable of a formula."
+msgstr "Nomme la variable qui numérote les passages d’une logic:Loop. C’est un nom employé à l’intérieur du plan, et non une variable quantifiée d’une formule."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopVar|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The name lets a reader or a projection speak of one pass. It binds no value by itself."
+msgstr "Ce nom permet à un lecteur ou à une projection de désigner un passage. Il ne lie aucune valeur par lui-même."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopVar|http://www.w3.org/2004/02/skos/core#example"
+msgid "A loop over treatment cycles carries logic:loopVar with the value cycle."
+msgstr "Une boucle sur les cycles de traitement porte logic:loopVar avec la valeur cycle."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopVar|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when steps, reports or projections must say which pass they belong to."
+msgstr "À utiliser lorsque des étapes, des rapports ou des projections doivent dire à quel passage ils appartiennent."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopVar|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for variables of a logic:Formula, which are declared through logic:quantifiedVariable."
+msgstr "À éviter pour les variables d’une logic:Formula, qui sont déclarées par logic:quantifiedVariable."
+
+msgctxt "https://blackcatinformatics.ca/logic/loopVar|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Write at most one short string on the loop and choose a name that no enclosing loop uses."
+msgstr "Écrivez au plus une courte chaîne sur la boucle et choisissez un nom qu’aucune boucle englobante n’emploie."
+
+msgctxt "https://blackcatinformatics.ca/logic/serial|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "serial"
+msgstr "séquence"
+
+msgctxt "https://blackcatinformatics.ca/logic/serial|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:Plan to the RDF list of steps it carries out one after another. The list order is the order of execution, not a ranking of importance."
+msgstr "Relie un logic:Plan à la liste RDF des étapes qu’il exécute l’une après l’autre. L’ordre de la liste est l’ordre d’exécution, et non un classement par importance."
+
+msgctxt "https://blackcatinformatics.ca/logic/serial|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The list form states a chain of any length. It says what nested logic:SerialConjunction nodes say with two operands each. A step is an action schema, a guarded branch or another plan, and the range stays open because the target is a list head."
+msgstr "La forme de liste énonce une chaîne de longueur quelconque. Elle dit ce que disent des nœuds logic:SerialConjunction imbriqués à deux opérandes chacun. Une étape est un schéma d’action, une branche gardée ou un autre plan, et le codomaine reste ouvert, car la cible est une tête de liste."
+
+msgctxt "https://blackcatinformatics.ca/logic/serial|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:oneCycle logic:serial ( ex:premedicate ex:checkFitness ex:observe ) ."
+msgstr "ex:oneCycle logic:serial ( ex:premedicate ex:checkFitness ex:observe ) ."
+
+msgctxt "https://blackcatinformatics.ca/logic/serial|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when a plan is a plain sequence and every step waits for the one before it."
+msgstr "À utiliser lorsqu’un plan est une simple séquence et que chaque étape attend la précédente."
+
+msgctxt "https://blackcatinformatics.ca/logic/serial|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for steps that may overlap, which is logic:ConcurrentComposition, and for the conjunction of formulas, which is logic:and."
+msgstr "À éviter pour des étapes qui peuvent se chevaucher, ce qui relève de logic:ConcurrentComposition, et pour la conjonction de formules, qui est logic:and."
+
+msgctxt "https://blackcatinformatics.ca/logic/serial|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Give the plan exactly one non-empty list and place each branch at the position where its decision is made."
+msgstr "Donnez au plan exactement une liste non vide et placez chaque branche à la position où sa décision est prise."
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "Guarded Branch"
+msgstr "Branche gardée"
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|http://www.w3.org/2004/02/skos/core#definition"
+msgid "A plan step that evaluates one logic:Formula and then carries out one of two alternatives. Exactly one alternative is taken for each evaluation; it is not a pair of steps that may both run."
+msgstr "Étape de plan qui évalue une logic:Formula puis exécute l’une de deux options. Exactement une option est prise à chaque évaluation ; ce n’est pas une paire d’étapes qui pourraient s’exécuter toutes deux."
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The condition is a formula read against tracked state. A choice between two programs that is guarded by a situation type is a logic:Choice. A guard that cannot be determined selects neither alternative."
+msgstr "La condition est une formule lue au regard de l’état suivi. Un choix entre deux programmes gardé par un type de situation est un logic:Choice. Une garde qui ne peut être déterminée ne sélectionne aucune des deux options."
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:checkFitness a logic:GuardedBranch ; logic:then ex:administer ; logic:else ex:defer ."
+msgstr "ex:checkFitness a logic:GuardedBranch ; logic:then ex:administer ; logic:else ex:defer ."
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use where a plan must do one thing when a condition is met and another when it is not."
+msgstr "À utiliser là où un plan doit faire une chose lorsqu’une condition est remplie et une autre lorsqu’elle ne l’est pas."
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for an optional addition that has no alternative, which is logic:conditionalStep, and for outcomes the planner does not control."
+msgstr "À éviter pour un ajout facultatif sans option de remplacement, ce qui relève de logic:conditionalStep, et pour des résultats que le planificateur ne maîtrise pas."
+
+msgctxt "https://blackcatinformatics.ca/logic/GuardedBranch|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State one guard, one then target and one else target, and place the branch in the serial list of its plan."
+msgstr "Énoncez une garde, une cible then et une cible else, puis placez la branche dans la liste sérielle de son plan."
+
+msgctxt "https://blackcatinformatics.ca/logic/then|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "then"
+msgstr "alors"
+
+msgctxt "https://blackcatinformatics.ca/logic/then|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a guarded branch, a conditional step or an outcome to what follows when its condition is met or its outcome is reached. It orders control flow and is not logical implication."
+msgstr "Relie une branche gardée, une étape conditionnelle ou un résultat à ce qui suit lorsque sa condition est remplie ou que son résultat est atteint. Elle ordonne le flux de contrôle et n’est pas l’implication logique."
+
+msgctxt "https://blackcatinformatics.ca/logic/then|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The domain stays open because three kinds of record use the edge. The target is one step or the head of an RDF list of steps; on an outcome it names one continuation."
+msgstr "Le domaine reste ouvert, car trois sortes d’enregistrements emploient l’arête. La cible est une étape ou la tête d’une liste RDF d’étapes ; sur un résultat, elle nomme une seule continuation."
+
+msgctxt "https://blackcatinformatics.ca/logic/then|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:checkFitness logic:then ex:administer ."
+msgstr "ex:checkFitness logic:then ex:administer ."
+
+msgctxt "https://blackcatinformatics.ca/logic/then|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use to name the steps selected by a satisfied guard, or the continuation of one outcome."
+msgstr "À utiliser pour nommer les étapes sélectionnées par une garde satisfaite, ou la continuation d’un résultat."
+
+msgctxt "https://blackcatinformatics.ca/logic/then|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for the conclusion of a law, which is logic:consequent, and for plain sequence, which is logic:serial."
+msgstr "À éviter pour la conclusion d’une loi, qui est logic:consequent, et pour la simple séquence, qui est logic:serial."
+
+msgctxt "https://blackcatinformatics.ca/logic/then|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State one target for each branch, step or outcome, and use a list when several steps follow in order."
+msgstr "Énoncez une cible pour chaque branche, étape ou résultat, et employez une liste lorsque plusieurs étapes se suivent dans l’ordre."
+
+msgctxt "https://blackcatinformatics.ca/logic/else|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "else"
+msgstr "sinon"
+
+msgctxt "https://blackcatinformatics.ca/logic/else|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:GuardedBranch to what it carries out when its guard is false. A guard whose truth is unknown does not select this alternative."
+msgstr "Relie une logic:GuardedBranch à ce qu’elle exécute lorsque sa garde est fausse. Une garde dont la vérité est inconnue ne sélectionne pas cette option."
+
+msgctxt "https://blackcatinformatics.ca/logic/else|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The target is one step or the head of an RDF list of steps, as for logic:then. Recovery from an action that has already run is logic:compensation."
+msgstr "La cible est une étape ou la tête d’une liste RDF d’étapes, comme pour logic:then. La reprise après une action déjà exécutée relève de logic:compensation."
+
+msgctxt "https://blackcatinformatics.ca/logic/else|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:checkFitness logic:else ex:deferCycle ."
+msgstr "ex:checkFitness logic:else ex:deferCycle ."
+
+msgctxt "https://blackcatinformatics.ca/logic/else|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use on every guarded branch, so that the plan covers the case in which the condition fails."
+msgstr "À utiliser sur toute branche gardée, afin que le plan couvre le cas où la condition échoue."
+
+msgctxt "https://blackcatinformatics.ca/logic/else|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it as a handler for errors or missing measurements, and avoid adding it to a conditional step."
+msgstr "À éviter comme traitement des erreurs ou des mesures manquantes, et à ne pas ajouter à une étape conditionnelle."
+
+msgctxt "https://blackcatinformatics.ca/logic/else|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "State exactly one target; when nothing is to be done, name an action schema that records the deferral."
+msgstr "Énoncez exactement une cible ; lorsqu’il n’y a rien à faire, nommez un schéma d’action qui consigne le report."
+
+msgctxt "https://blackcatinformatics.ca/logic/conditionalStep|http://www.w3.org/2000/01/rdf-schema#label"
+msgid "conditional step"
+msgstr "étape conditionnelle"
+
+msgctxt "https://blackcatinformatics.ca/logic/conditionalStep|http://www.w3.org/2004/02/skos/core#definition"
+msgid "Relates a logic:ActionSchema to an addition that is carried out with it only when a guard is satisfied. The action itself runs in either case; the guard does not decide about the action."
+msgstr "Relie un logic:ActionSchema à un ajout exécuté avec lui seulement lorsqu’une garde est satisfaite. L’action elle-même s’exécute dans les deux cas ; la garde ne décide pas de l’action."
+
+msgctxt "https://blackcatinformatics.ca/logic/conditionalStep|http://www.w3.org/2004/02/skos/core#scopeNote"
+msgid "The target is a record that carries one logic:guard and one logic:then. It has no alternative, which is what separates it from a logic:GuardedBranch."
+msgstr "La cible est un enregistrement qui porte une logic:guard et un logic:then. Il n’a pas d’option de remplacement, ce qui le distingue d’une logic:GuardedBranch."
+
+msgctxt "https://blackcatinformatics.ca/logic/conditionalStep|http://www.w3.org/2004/02/skos/core#example"
+msgid "ex:administer logic:conditionalStep ex:addAntibodyWhenHighRisk ."
+msgstr "ex:administer logic:conditionalStep ex:addAntibodyWhenHighRisk ."
+
+msgctxt "https://blackcatinformatics.ca/logic/conditionalStep|https://blackcatinformatics.ca/gmeow/useWhen"
+msgid "Use when some subjects receive extra steps together with an action that all of them receive."
+msgstr "À utiliser lorsque certains sujets reçoivent des étapes supplémentaires avec une action que tous reçoivent."
+
+msgctxt "https://blackcatinformatics.ca/logic/conditionalStep|https://blackcatinformatics.ca/gmeow/avoidWhen"
+msgid "Avoid it for a condition that must hold before the action applies, which is logic:precondition."
+msgstr "À éviter pour une condition qui doit être remplie avant que l’action s’applique, ce qui relève de logic:precondition."
+
+msgctxt "https://blackcatinformatics.ca/logic/conditionalStep|https://blackcatinformatics.ca/gmeow/howToUse"
+msgid "Add one edge for each independent addition and declare every added step as a logic:ActionSchema."
+msgstr "Ajoutez une arête par ajout indépendant et déclarez chaque étape ajoutée comme logic:ActionSchema."

@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:UnframedEffectSizeShape (Rule I6): a math:EffectSize that names
+# Counter-example for math:EffectSize-shape (Rule I6): a math:EffectSize that names
 # its comparison through math:effectSizeContrast and its scale through math:effectSizeScale
 # (so those two arms are SATISFIED) but omits gmeow:hasReferenceFrame, tripping the frame
 # arm's sh:minCount 1 — shacl.MinCountConstraintComponent (math:UnframedEffectSize).

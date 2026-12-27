@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Well-formed: a finite set given extensionally by its elements, with a cardinality.
-# Conforms to math:SetExtentShape (extensional only). Bound by ex:ecExtensionalSet.
+# Conforms to math:SetExtentDisjointConstraint (extensional only). Bound by ex:ecExtensionalSet.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .

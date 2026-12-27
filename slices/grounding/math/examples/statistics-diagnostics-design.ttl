@@ -7,12 +7,12 @@
 #
 #   * A math:ModelDiagnostic evaluates a fit: it anchors to the math:FittedModel it is
 #     a diagnostic FOR (math:diagnosticFor) AND the method it applies
-#     (math:diagnosticMethod), so math:UnanchoredDiagnosticShape stays silent (a
+#     (math:diagnosticMethod), so math:ModelDiagnostic-shape stays silent (a
 #     diagnostic anchored to neither would fire math:UnanchoredDiagnostic).
 #   * A math:CalibrationDiagnostic is the STATISTICAL calibration sense (predicted
 #     probabilities vs. observed frequencies); it is a math:ModelDiagnostic, so it too
 #     anchors to its fit and method, and it is NEVER a math:StabilityCalibrationRecord
-#     (the topological homonym), so math:CalibrationSenseConflationShape stays silent.
+#     (the topological homonym), so the calibration-sense disjointness axiom stays silent.
 #   * math:ModelComparison, math:InformationCriterion (an AIC), and
 #     math:CrossValidationResult weigh and score the fits, each pointing at the fit it
 #     concerns through the shared math:diagnosticFor anchoring edge.

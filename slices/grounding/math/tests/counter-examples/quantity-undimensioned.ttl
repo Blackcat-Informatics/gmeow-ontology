@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:QuantityDimensionShape: a math:Quantity that carries no
+# Counter-example for math:Quantity-shape: a math:Quantity that carries no
 # math:hasDimension (sh:minCount 1), so validation MUST emit
 # shacl.MinCountConstraintComponent (and no other finding).
 # Bound by tests/example-conformance.ttl (ex:ecQuantityUndimensioned).

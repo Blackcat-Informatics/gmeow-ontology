@@ -355,24 +355,38 @@ fn legacy_signature_lowers_a_named_class_list_shared_with_a_nominal() {
     assert!(schema["$defs"]["Person"]["properties"]["gmeow:displayName"].is_object());
 }
 
-/// The schema ontology builds over the repository's own slices that author a
-/// property-restriction domain. A canonical `logic:domain` restriction
-/// (`gmeow:hasGranularity`, `gmeow:coarsenTo`) names no class, so it adds no named
-/// domain. A legacy `rdfs:domain` restriction (`math:compilesToLogicFormula`) keeps
-/// both of its authored expressions as blank-node domains.
+/// The schema ontology builds over properties that state a property-restriction domain.
+/// A canonical `logic:domain` restriction, the form the kernel slice authors for
+/// `gmeow:hasGranularity`, names no class, so it adds no named domain. A property that states two restrictions in the legacy `rdfs:domain` spelling
+/// keeps both of its authored expressions as blank-node domains.
 #[test]
 fn schema_ontology_admits_the_repository_restriction_domains() {
-    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-    let modules = [
-        "slices/core/kernel/module.ttl",
-        "slices/grounding/math/module.ttl",
-    ]
-    .iter()
-    .map(|rel| std::fs::read_to_string(root.join(rel)).expect("authored slice module is readable"))
-    .collect::<Vec<_>>()
-    .join("\n");
+    let kernel = r#"
+        @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+        @prefix logic: <https://blackcatinformatics.ca/logic/> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        gmeow:GranularityLevel a logic:Class .
+        gmeow:hasGranularity a logic:ObjectProperty ;
+            rdfs:range gmeow:GranularityLevel ;
+            logic:domain [ a logic:Restriction ; logic:onProperty gmeow:hasGranularity ;
+                logic:allValuesFrom gmeow:GranularityLevel ] .
+        [ a logic:ClosureEntry ;
+            logic:closureKey "https://blackcatinformatics.ca/gmeow/hasGranularity" ;
+            logic:closureValue logic:ClosedWorldClosure ] .
+    "#;
+    let legacy = r"
+        @prefix ex: <http://example.org/> .
+        @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
+        @prefix logic: <https://blackcatinformatics.ca/logic/> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        gmeow:lowersTo a logic:ObjectProperty ;
+            rdfs:domain
+                [ a logic:Restriction ; logic:onProperty ex:kind ; logic:someValuesFrom logic:Thing ] ,
+                [ a logic:Restriction ; logic:onProperty ex:judgment ; logic:someValuesFrom logic:Thing ] .
+    ";
+    let modules = format!("{kernel}\n{legacy}");
     let modules = purrdf::parse_dataset(modules.as_bytes(), "text/turtle", None)
-        .expect("the authored slice modules parse");
+        .expect("the restriction-domain fixtures parse");
     let ontology = match schema_ontology(b"", &modules) {
         Ok(ontology) => ontology,
         Err(refusal) => panic!("the repository's restriction domains are admitted: {refusal}"),
@@ -381,8 +395,8 @@ fn schema_ontology_admits_the_repository_restriction_domains() {
         .term_id_by_iri(RDFS_DOMAIN)
         .expect("signatures carry domain triples");
     let lowering = ontology
-        .term_id_by_iri("https://blackcatinformatics.ca/math/compilesToLogicFormula")
-        .expect("the math lowering property is retained");
+        .term_id_by_iri("https://blackcatinformatics.ca/gmeow/lowersTo")
+        .expect("the legacy property is retained");
     let expressions = default_graph_pattern(&ontology, Some(lowering), Some(domain), None)
         .filter(|quad| matches!(ontology.resolve(quad.o), TermRef::Blank { .. }))
         .count();
