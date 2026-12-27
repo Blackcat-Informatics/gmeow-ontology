@@ -18,16 +18,16 @@ msgid "An open value vocabulary for everyday kinds of represented world objects.
 msgstr "用于所表示对象的日常种类的开放值词汇。各值在有归属的世界描述中分类对象；它们既非 Concept 个体，也非各对象种类的子类。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldObjectKind|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for an everyday kind of thing, such as a container, that objects in a described world are classified by."
+msgstr "用于对所描述世界中的对象进行分类的日常种类，例如容器。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldObjectKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid creating an object subclass per kind, or treating a kind as a Concept."
+msgstr "避免为每个种类创建对象子类，或把种类当作 Concept。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldObjectKind|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Declare each kind as an individual and arrange narrower kinds with worldObjectKindBroader."
+msgstr "把每个种类声明为个体，并用 worldObjectKindBroader 组织较窄的种类。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldObjectKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: An open value vocabulary for everyday kinds of represented world objects. Values classify objects within an attributed world description; they are neither Concept individuals nor per-kind object subclasses."
@@ -42,16 +42,16 @@ msgid "An attributed provider record describing an entity or part in one simulat
 msgstr "描述模拟世界中某实体或部件的有归属提供方记录。对象身份、提供程序及世界范围保持独立；单个提供方句柄不是全局身份。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldObjectRecord|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for what one provider reports about one entity or part in one simulated world."
+msgstr "用于记录某提供方对某个模拟世界中一个实体或部件所作的报告。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldObjectRecord|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid equating records from different providers or worlds because their handles match."
+msgstr "避免仅因句柄相同就把不同提供方或世界的记录视为同一对象。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldObjectRecord|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Give the recorded object, provider program, provider world, attribution and source."
+msgstr "给出所记录的对象、提供方程序、提供方世界、归属和来源。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldObjectRecord|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: An attributed provider record describing an entity or part in one simulated world. Object identity, provider program and world scope remain distinct; a provider handle alone is not a global identity."
@@ -66,16 +66,16 @@ msgid "An attributed claim of an object's meaningful-state digest under a named 
 msgstr "在具名规范编码配置下对对象有意义状态摘要作出的有归属声明。因果替代依据 supersedes 而非时钟；并发且未被替代的声明可共存。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldObjectStateClaim|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for one claim of what an object’s meaningful state is, identified by a digest under a named encoding."
+msgstr "用于关于某对象有意义状态内容的单条声明，该状态以指定编码下的摘要标识。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldObjectStateClaim|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid ranking claims by clock time; only an explicit supersedes link replaces one."
+msgstr "避免按时钟时间排定声明的先后；只有显式的 supersedes 链接才能取代某一声明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldObjectStateClaim|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Besides the record fields, give worldObjectState, stateContent and stateEncodingProfile, with digest and artifact in agreement."
+msgstr "除记录字段外，给出 worldObjectState、stateContent 和 stateEncodingProfile，且摘要与制品一致。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldObjectStateClaim|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: An attributed claim of an object's meaningful-state digest under a named canonical encoding profile. Causal replacement follows supersedes, not clocks; concurrent unsuperseded claims may coexist."
@@ -90,16 +90,16 @@ msgid "An explicitly bounded inventory of state claims for one object, provider,
 msgstr "针对一个对象、提供方、世界及编码配置的显式有界状态声明清单。当前头节点恰为清单内没有替代者的成员，绝非全局完整性证书。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldStateView|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to gather a declared set of state claims for one object and compute which of them remain unsuperseded."
+msgstr "用于汇集某对象的一组声明范围内的状态声明，并得出其中未被取代者。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldStateView|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid reading the view as knowing every claim that exists about the object."
+msgstr "避免认为该视图知晓关于此对象的全部声明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldStateView|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Attribute the view, fix one object, provider, world and encoding profile, list members and name every unsuperseded one as current."
+msgstr "为视图标明归属，限定一个对象、提供方、世界和编码配置，列出成员，并把每个未被取代者指为当前声明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldStateView|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: An explicitly bounded inventory of state claims for one object, provider, world and encoding profile. Its current heads are exactly inventory members with no superseding member, never a certificate of global completeness."
@@ -114,16 +114,16 @@ msgid "An exact source revision requesting that an object be provided in a simul
 msgstr "请求在模拟世界中提供对象的确切来源修订。它区别于注意请求、代理的 Desire 以及任何确认或履行请求的行为。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldObjectRequest|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for one exact revision of a request that something be provided in a simulated world."
+msgstr "用于要求在模拟世界中提供某物的请求的某一确切修订版。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldObjectRequest|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid merging it with the Desire behind it, or with an attention request."
+msgstr "避免将其与背后的 Desire 或与关注请求混同。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldObjectRequest|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Attribute the revision and give its contentDigest; link conditions, desire and responses from it."
+msgstr "为该修订版标明归属并给出其 contentDigest；由它链接条件、愿望和回复。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorldObjectRequest|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: An exact source revision requesting that an object be provided in a simulated world. It is distinct from an attention request, an agent's Desire and any act that acknowledges or fulfills it."
@@ -138,16 +138,16 @@ msgid "An attributed record of a request-state transition for an exact request r
 msgstr "针对确切请求修订的有归属状态转换记录。它保留来源证据及时间，不声明未记录行为，也不以可变成功标志替代历史。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestTransition|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to record that a source reported a request revision entering a state at a given time."
+msgstr "用于记录来源报告某请求修订版在某时刻进入某一状态。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestTransition|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid updating an earlier transition in place; keep a new record for each reported change."
+msgstr "避免就地改写先前的转换；每次报告的变更另存一条记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestTransition|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Give the revision, state, time, attribution and source; a fulfilled state also needs a fulfillment report."
+msgstr "给出修订版、状态、时间、归属和来源；已履行状态还需要一份履行报告。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestTransition|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: An attributed record of a request-state transition for an exact request revision. It preserves source evidence and time without asserting an unrecorded act or replacing history with a mutable success flag."
@@ -162,16 +162,16 @@ msgid "An attributed reply record tied to the exact object-request revision it a
 msgstr "绑定到所回答确切对象请求修订的有归属回复记录。记录回复本身不确立履行或接受。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestResponse|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for a reply to a request revision that may only acknowledge or comment on it."
+msgstr "用于对请求修订版的回复，其内容可能仅为确认收到或评论。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestResponse|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid using a reply as a fulfillment report or as the record of a state change."
+msgstr "避免把回复当作履行报告或状态变更记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestResponse|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Name the answered revision, attribute the reply and retain its source document."
+msgstr "指明被回复的修订版，为回复标明归属并保留其来源文档。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestResponse|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: An attributed reply record tied to the exact object-request revision it answers. Recording a response does not itself establish fulfillment or acceptance."
@@ -186,16 +186,16 @@ msgid "An attributed report identifying the provided object, exact request revis
 msgstr "标识所提供对象、确切请求修订、引用工作及条件评估的有归属报告。履行与代理后续接受是独立声明；验证不执行判据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestFulfillment|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for a report that an object has been provided for one request revision and meets its stated conditions."
+msgstr "用于报告已为某请求修订版提供对象且满足其所述条件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestFulfillment|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid reading the report as the requester’s acceptance, or omitting a stated condition from it."
+msgstr "避免把报告理解为请求者的接受，也避免漏掉任何已声明的条件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestFulfillment|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Give the revision and digest, object, cited work, every condition met with its evaluation, attribution and source."
+msgstr "给出修订版及摘要、对象、引用的工作、每个已满足条件及其评估、归属和来源。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestFulfillment|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: An attributed report identifying the provided object, exact request revision, cited work and condition evaluations. Fulfillment and the agent's later acceptance are separate claims; validation does not execute criteria."
@@ -210,16 +210,16 @@ msgid "An evidence-backed correction of a recorded response or transition for on
 msgstr "针对某请求修订中已记录回复或转换的有证据纠正。它保留原始记录及来源，不擦除历史，也不否认现实事件曾发生。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestCorrection|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use when evidence shows that a recorded response or state transition was wrong."
+msgstr "当证据表明某条已记录的回复或状态转换有误时使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestCorrection|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid deleting the corrected record or reading the correction as denying that anything happened."
+msgstr "避免删除被纠正的记录，也避免把纠正理解为否认发生过任何事。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestCorrection|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Target at least one record with correctsTransition or defeatsResponse, on the same revision, with attribution and source."
+msgstr "用 correctsTransition 或 defeatsResponse 至少指向同一修订版的一条记录，并给出归属与来源。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestCorrection|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: An evidence-backed correction of a recorded response or transition for one request revision. It retains the original record and source rather than erasing history or denying that a real event occurred."
@@ -234,16 +234,16 @@ msgid "An agent's recorded acceptance act for an exact fulfillment and request r
 msgstr "代理对确切履行及请求修订作出的已记录接受行为。代理、原始接受措辞、来源证据及接受时间均须明确；仅有履行不蕴含接受。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ObjectAcceptance|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use when an agent actually accepted what a fulfillment report offered for one request revision."
+msgstr "当某代理确实接受了履行报告针对某请求修订版所提供之物时使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ObjectAcceptance|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid creating one from a fulfillment report, a state transition or silence."
+msgstr "避免依据履行报告、状态转换或沉默来生成接受事件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ObjectAcceptance|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Record the accepter, time, original words, evidence, accepted fulfillment, request revision and its digest."
+msgstr "记录接受者、时间、原话、证据、被接受的履行报告、请求修订版及其摘要。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ObjectAcceptance|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: An agent's recorded acceptance act for an exact fulfillment and request revision. Agent, original acceptance words, source evidence and acceptance time are explicit; fulfillment alone does not imply acceptance."
@@ -258,16 +258,16 @@ msgid "A source artifact in the role of work cited as done. Its recorded referen
 msgstr "作为已完成工作引用证据的来源制品角色。其引用种类及核验状态仍归属于来源；单凭引用不构成执行、核验或条件满足。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CitedWorkEvidence|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for a source artifact that is being cited as work done toward a request."
+msgstr "用于被引述为针对某请求所做工作的来源制品。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CitedWorkEvidence|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid treating the citation as an activity occurrence or as proof that the work was verified."
+msgstr "避免把引用当作一次活动事件，或当作工作已经核验的证明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CitedWorkEvidence|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "State the reported workReferenceKind and workVerifiedStatus, and link the artifact from the report with citesWork."
+msgstr "声明来源报告的 workReferenceKind 和 workVerifiedStatus，并由报告用 citesWork 链接该制品。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CitedWorkEvidence|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: A source artifact in the role of work cited as done. Its recorded reference kind and verification status remain source-attributed; citation alone is not execution, verification or satisfaction of a condition."
@@ -282,16 +282,16 @@ msgid "An open vocabulary classifying cited work references. Consumers supply th
 msgstr "用于分类所引工作引用的开放词汇。消费者提供自身种类，不混淆文献引用与活动发生。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorkReferenceKind|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for a value saying what sort of reference a cited work is."
+msgstr "用于说明被引工作属于哪种引用类型的取值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorkReferenceKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid encoding a verification result or an activity class as a reference kind."
+msgstr "避免把核验结果或活动类编码为引用种类。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorkReferenceKind|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Declare a kind in the consumer’s vocabulary and assign it through workReferenceKind."
+msgstr "在消费者词汇中声明种类，并通过 workReferenceKind 指派。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorkReferenceKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: An open vocabulary classifying cited work references. Consumers supply their own kinds without conflating documentary references with activity occurrences."
@@ -306,16 +306,16 @@ msgid "An open vocabulary for a source's reported verification status of cited w
 msgstr "用于来源所报告的所引工作核验状态的开放词汇。状态缺失仍表示未知，值本身不是原生核验证书。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorkVerifiedStatus|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for a value naming what a source says about whether cited work was checked."
+msgstr "用于表示来源对被引工作是否经过检查所作说法的取值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorkVerifiedStatus|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid treating any status value as a certificate issued by this vocabulary."
+msgstr "避免把任何状态值当作本词汇表颁发的证书。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorkVerifiedStatus|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Declare a status value and assign the source’s report through workVerifiedStatus."
+msgstr "声明状态取值，并通过 workVerifiedStatus 记录来源的报告。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/WorkVerifiedStatus|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: An open vocabulary for a source's reported verification status of cited work. Missing status remains unknown and a value is not a native verification certificate."
@@ -330,16 +330,16 @@ msgid "An open vocabulary of attributed object-request lifecycle states. Request
 msgstr "对象请求生命周期的有归属状态的开放词汇。已请求、已确认、已计划、已履行、已撤回、已拒绝及已替代均区别于注意处理结果。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestState|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for a value naming where an object request stands in its lifecycle, such as planned or declined."
+msgstr "用于表示对象请求在其生命周期中所处阶段的取值，例如已计划或已拒绝。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestState|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid reusing an attention-resolution outcome as a request state."
+msgstr "避免把关注请求的处置结果当作请求状态复用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestState|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Choose a seeded state or declare a further one, and record it with requestState on an attributed claim."
+msgstr "选用预置状态或声明新状态，并在带归属的声明上用 requestState 记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/RequestState|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: An open vocabulary of attributed object-request lifecycle states. Requested, acknowledged, planned, fulfilled, withdrawn, declined and superseded remain distinct from attention-resolution outcomes."
@@ -354,16 +354,16 @@ msgid "A named informal circle of agents maintained by an explicit owner. Its ac
 msgstr "由明确所有者维护的具名非正式代理圈。实际成员代理区别于 ProjectionContext 受众值；该圈无需成为 Organization。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/DisclosureCircle|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for an informal named set of agents that an owner keeps for deciding disclosure."
+msgstr "用于由某个所有者为决定披露范围而维护的非正式具名代理集合。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/DisclosureCircle|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid modelling it as an Organization, or using it in place of the audience value that represents it."
+msgstr "避免将其建模为 Organization，或用它代替表示它的受众取值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/DisclosureCircle|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Name its maintainer with circleOwner and each explicitly recorded member with circleMember."
+msgstr "用 circleOwner 指明维护者，用 circleMember 指明每个明确记录的成员。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/DisclosureCircle|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: A named informal circle of agents maintained by an explicit owner. Its actual member agents are distinct from a ProjectionContext audience value and it need not be an Organization."
@@ -378,16 +378,16 @@ msgid "An open audience-value vocabulary identifying projection audiences backed
 msgstr "用于具名披露圈所对应投影受众的开放值词汇。该值描述投影接收者；它既非成员 Group 本身，也非披露姿态。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CircleAudience|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for an audience value that stands for one named disclosure circle when a projection is targeted."
+msgstr "用于在为投影选定受众时，代表某个具名披露圈子的受众取值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CircleAudience|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid listing members on the audience value or reading it as a disclosure posture."
+msgstr "避免在受众取值上列出成员，也避免把它理解为披露姿态。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CircleAudience|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Declare one value per circle and point it to that DisclosureCircle with audienceCircle."
+msgstr "为每个圈子声明一个取值，并用 audienceCircle 指向该 DisclosureCircle。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/CircleAudience|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: An open audience-value vocabulary identifying projection audiences backed by named disclosure circles. The value describes who may receive a projection; it is not itself the member Group or a disclosure posture."
@@ -1290,16 +1290,16 @@ msgid "The attributed everyday kind of an entity in a represented world. Broader
 msgstr "实体在所表示世界中被归属的日常种类。更宽泛种类的继承提供更广的分类，而不创建对象子类。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldObjectKind|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to classify a represented entity by the everyday kind a source gives it."
+msgstr "用于按来源给出的日常种类对所表示的实体分类。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldObjectKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid reading an inferred broader kind as something the source itself asserted."
+msgstr "避免把推理得到的上位种类当作来源本身的断言。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldObjectKind|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "State the most specific known WorldObjectKind; broader kinds follow from the hierarchy."
+msgstr "声明已知最具体的 WorldObjectKind；更宽的种类由层级推出。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldObjectKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The attributed everyday kind of an entity in a represented world. Broader-kind inheritance supplies broader classifications without creating object subclasses."
@@ -1314,16 +1314,16 @@ msgid "A directly broader everyday kind. This typed value hierarchy is distinct 
 msgstr "直接更宽泛的日常种类。这一有类型的值层级不同于 Concept.subsumes，并允许多个更宽泛的分类。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldObjectKindBroader|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to place one everyday kind directly under a more general one."
+msgstr "用于把某个日常种类直接归到更一般的种类之下。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldObjectKindBroader|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid linking a kind back to itself through any chain of broader kinds."
+msgstr "避免经由任何上位种类链条使某种类回到自身。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldObjectKindBroader|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "State each direct parent from the narrower kind; several parents are allowed."
+msgstr "从较窄种类一侧声明每个直接上位种类；允许多个。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldObjectKindBroader|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: A directly broader everyday kind. This typed value hierarchy is distinct from Concept.subsumes and permits multiple broader classifications."
@@ -1338,16 +1338,16 @@ msgid "The exact represented entity or part described by this provider record, b
 msgstr "此提供方记录、有界状态视图或具有上下文的条件评估所描述的确切表示实体或部件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recordedWorldObject|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to say which entity or part a provider record, view or evaluation is about."
+msgstr "用于说明提供方记录、视图或评估所针对的实体或部件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recordedWorldObject|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid pointing at the record itself or at the provider’s handle string."
+msgstr "避免指向记录本身或提供方的句柄字符串。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recordedWorldObject|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Name the represented entity, keeping all members of one view on that same entity."
+msgstr "指明所表示的实体，并使同一视图的所有成员指向该实体。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recordedWorldObject|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The exact represented entity or part described by this provider record, bounded state view or contextual condition evaluation."
@@ -1362,16 +1362,16 @@ msgid "The actual providing SoftwareAgent, separate from a provider handle, reco
 msgstr "实际提供数据的 SoftwareAgent，区别于提供方句柄、记录作者或受众。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerProgram|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to name the software that reports an object or whose claims a view gathers."
+msgstr "用于指明报告某对象的软件，或视图所汇集声明的来源软件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerProgram|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid substituting the record’s author or the audience for the providing software."
+msgstr "避免用记录作者或受众代替提供方软件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerProgram|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Name one SoftwareAgent on each object record and state view."
+msgstr "在每条对象记录和状态视图上指明一个 SoftwareAgent。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerProgram|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The actual providing SoftwareAgent, separate from a provider handle, record author or audience."
@@ -1386,16 +1386,16 @@ msgid "The exact source world or environment identity within which provider hand
 msgstr "解释提供方句柄与状态断言时所处的确切来源世界或环境标识。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerWorld|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to fix the world in which a provider’s handles and state claims are to be read."
+msgstr "用于限定应在哪个世界中理解提供方的句柄和状态声明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerWorld|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid merging histories from two worlds because one provider served both."
+msgstr "避免因同一提供方服务两个世界就合并其历史。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerWorld|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Name the source’s own world resource once on each record and view."
+msgstr "在每条记录和视图上指明一次来源自身的世界资源。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerWorld|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The exact source world or environment identity within which provider handles and state claims are interpreted."
@@ -1410,16 +1410,16 @@ msgid "The artifact containing the selected meaningful state under its canonical
 msgstr "包含按规范编码选择的有意义状态的制品。其 contentDigest 标识这些字节，而非外层断言记录的字节。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stateContent|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to point from a state claim to the artifact that holds the encoded state."
+msgstr "用于从状态声明指向保存已编码状态的制品。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stateContent|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid pointing at the claim record itself or at the encoding profile."
+msgstr "避免指向声明记录本身或编码配置。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stateContent|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Name one InformationObject whose contentDigest equals the claim’s worldObjectState."
+msgstr "指明一个 InformationObject，其 contentDigest 等于该声明的 worldObjectState。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stateContent|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The artifact containing the selected meaningful state under its canonical encoding. Its contentDigest identifies those bytes, not the enclosing claim record."
@@ -1434,16 +1434,16 @@ msgid "The explicit source artifact defining canonical encoding and meaningful-f
 msgstr "明确规定规范编码与有意义字段选择的来源制品，包括提供方选择的种类、位置、标签、外观与部件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stateEncodingProfile|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to say under which encoding rules a state claim or view was produced."
+msgstr "用于说明状态声明或视图依据何种编码规则生成。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stateEncodingProfile|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid comparing digests made under different profiles as if they encoded the same fields."
+msgstr "避免把不同配置下的摘要当作编码了相同字段来比较。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stateEncodingProfile|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Name one profile artifact, carrying its own digest, on the claim and on any view that holds it."
+msgstr "在声明及包含它的视图上指明同一个带自身摘要的配置制品。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stateEncodingProfile|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The explicit source artifact defining canonical encoding and meaningful-field selection, including kind, placement, label, appearance and parts as selected by the provider."
@@ -1458,16 +1458,16 @@ msgid "A retained state claim in this explicitly bounded inventory. Membership a
 msgstr "此明确有界清单中保留的状态断言。成员关系不声称覆盖声明视图以外的全部状态。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stateViewMember|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to include a state claim in the inventory that a view is computed over."
+msgstr "用于把状态声明纳入视图据以计算的清单。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stateViewMember|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid mixing claims about another object, provider, world or profile into the view."
+msgstr "避免把关于其他对象、提供方、世界或配置的声明混入视图。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stateViewMember|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "State it for each retained claim, superseded ones included."
+msgstr "对每条保留的声明各声明一次，包括已被取代者。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/stateViewMember|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: A retained state claim in this explicitly bounded inventory. Membership asserts no global coverage beyond the declared view."
@@ -1482,16 +1482,16 @@ msgid "A state-view member with no superseding member in that same inventory. Al
 msgstr "在同一清单中未被任何成员取代的状态视图成员。保留所有并发头部；时间值不对其排序或作出选择。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/currentStateClaim|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to mark the claims in a view that nothing else in that view supersedes."
+msgstr "用于标出视图中未被该视图内任何其他声明取代的声明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/currentStateClaim|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid picking a single winner among concurrent claims by time or order."
+msgstr "避免依据时间或顺序在并发声明中挑出唯一胜者。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/currentStateClaim|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "State it for exactly the members that have no superseding member, listing each of them."
+msgstr "对且仅对没有取代者的成员逐一声明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/currentStateClaim|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: A state-view member with no superseding member in that same inventory. All concurrent heads are retained; time values do not rank or choose among them."
@@ -1506,16 +1506,16 @@ msgid "The exact request revision answered by a transition, response, fulfillmen
 msgstr "转换、回应、履行、纠正、接受、所提供对象或具有上下文的条件评估所回应的确切请求修订。不通过定义域将所有使用者强制归入记录类。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/answersRequestRevision|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to bind a record, offered object or evaluation to the request revision it concerns."
+msgstr "用于把记录、所提供对象或评估绑定到其所针对的请求修订版。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/answersRequestRevision|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid pointing at the request as a general topic when a particular revision was answered."
+msgstr "当回应的是特定修订版时，避免笼统指向请求这一主题。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/answersRequestRevision|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Name the WorldObjectRequest revision itself, and keep every binding of one record on that same revision."
+msgstr "指明 WorldObjectRequest 修订版本身，并让同一记录的所有绑定指向该修订版。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/answersRequestRevision|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The exact request revision answered by a transition, response, fulfillment, correction, acceptance, offered object or contextual condition evaluation. No domain forces every bearer into a record class."
@@ -1530,16 +1530,16 @@ msgid "The actual entity identified by a fulfillment report, without implying th
 msgstr "履行报告所标识的实际实体，不隐含代理已接受它。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/fulfilledObject|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to identify the thing that a fulfillment report says was provided."
+msgstr "用于指明履行报告所称已提供的事物。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/fulfilledObject|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid reading the link as the agent having accepted or even seen the object."
+msgstr "避免据此链接认为代理已接受甚至见过该对象。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/fulfilledObject|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Name one provided Entity on the report; its condition evaluations must concern that same entity."
+msgstr "在报告上指明一个所提供的 Entity；其条件评估必须针对同一实体。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/fulfilledObject|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The actual entity identified by a fulfillment report, without implying that the agent accepted it."
@@ -1554,16 +1554,16 @@ msgid "A ConditionEvaluation offered for this fulfillment's provided object and 
 msgstr "针对此履行所提供对象及其确切请求修订给出的 ConditionEvaluation。其函数性被观察特征仍为 Condition，绝非该对象。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/fulfillmentEvaluation|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to attach to a fulfillment report the evaluation that backs one of its condition claims."
+msgstr "用于把支持某条件声明的评估附到履行报告上。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/fulfillmentEvaluation|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid reusing an evaluation made for another object or request revision."
+msgstr "避免复用针对另一对象或请求修订版所作的评估。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/fulfillmentEvaluation|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Supply an evaluation of a stated condition bound to the report’s object and revision; one backing a met condition also needs a held verdict, an evaluator and a source."
+msgstr "给出绑定到该报告对象和修订版的已声明条件评估；支持已满足条件的评估还需有成立判定、评估者和来源。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/fulfillmentEvaluation|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: A ConditionEvaluation offered for this fulfillment's provided object and exact request revision. Its functional observed feature remains the Condition, never the object."
@@ -1578,16 +1578,16 @@ msgid "A source-stated Condition of this exact request revision, retaining the c
 msgstr "来源为此确切请求修订所述的 Condition，保留规范的 conditionText 文本。不悄然虚构未知标准。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestCondition|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to attach an acceptance criterion that the source itself stated for a request."
+msgstr "用于附加来源自身为请求列出的验收条件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestCondition|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid adding criteria that the source did not state, since a fulfillment must answer each one."
+msgstr "避免添加来源未声明的条件，因为履行报告必须逐一回应。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestCondition|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Link the revision to a Condition carrying the source’s prose in conditionText."
+msgstr "把修订版链接到一个在 conditionText 中保存来源原文的 Condition。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestCondition|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: A source-stated Condition of this exact request revision, retaining the canonical conditionText prose. Unknown criteria are not silently invented."
@@ -1602,16 +1602,16 @@ msgid "The actual Desire associated with an object request. Request record and i
 msgstr "对象请求所关联的实际 Desire。请求记录与内在意向模式保持区分。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestDesire|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to connect a request record with the wanting that it expresses."
+msgstr "用于把请求记录与它所表达的愿望相连。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestDesire|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid typing the request itself as a Desire."
+msgstr "避免把请求本身归类为 Desire。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestDesire|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Point from the request revision to the agent’s actual Desire."
+msgstr "从请求修订版指向代理实际的 Desire。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestDesire|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The actual Desire associated with an object request. Request record and intrinsic intentional mode remain distinct."
@@ -1626,16 +1626,16 @@ msgid "The exact fulfillment report to which this acceptance act responds."
 msgstr "此接受行为所回应的确切履行报告。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptedFulfillment|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to say which fulfillment report an acceptance responds to."
+msgstr "用于说明接受行为回应的是哪份履行报告。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptedFulfillment|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid pointing at the provided object or a report on another request revision."
+msgstr "避免指向所提供的对象，或指向针对另一请求修订版的报告。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptedFulfillment|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Name one RequestFulfillment whose answered revision matches that of the acceptance."
+msgstr "指明一个 RequestFulfillment，其所答修订版须与接受事件一致。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptedFulfillment|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The exact fulfillment report to which this acceptance act responds."
@@ -1650,16 +1650,16 @@ msgid "The Agent maintaining this named informal disclosure circle, without maki
 msgstr "维护此具名非正式披露圈子的 Agent，不使圈子成为正式行动的 Organization。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/circleOwner|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to name the agent who keeps a disclosure circle."
+msgstr "用于指明维护某披露圈子的代理。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/circleOwner|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid inferring membership, or an organisation’s legal agency, from ownership."
+msgstr "避免仅凭所有关系推断成员身份或组织的行为能力。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/circleOwner|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Name one owning Agent on the circle."
+msgstr "在圈子上指明一个作为所有者的 Agent。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/circleOwner|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The Agent maintaining this named informal disclosure circle, without making it a formally acting Organization."
@@ -1674,16 +1674,16 @@ msgid "An explicitly recorded member Agent of an informal disclosure circle. It 
 msgstr "明确记录为非正式披露圈子成员的 Agent。此关系不是 Organization.hasMember，且不从所有权推断成员身份。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/circleMember|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to record that an agent belongs to a disclosure circle."
+msgstr "用于记录某代理属于某披露圈子。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/circleMember|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid adding the owner as a member without a record, or using Organization.hasMember."
+msgstr "避免在无记录的情况下把所有者列为成员，或使用 Organization.hasMember。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/circleMember|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "State it from the circle once for each explicitly recorded member."
+msgstr "从圈子一侧为每个明确记录的成员声明一次。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/circleMember|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: An explicitly recorded member Agent of an informal disclosure circle. It is not Organization.hasMember and supplies no implicit membership from ownership."
@@ -1698,16 +1698,16 @@ msgid "The explicit Agent whose own agency or owned circle bounds a claim's disc
 msgstr "以其自身代理范围或所拥有圈子限定断言披露立场的明确 Agent。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/disclosureOwner|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to name whose agency or circle bounds how far a claim may be disclosed."
+msgstr "用于指明断言的披露范围以谁的能动性或圈子为界。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/disclosureOwner|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid filling it from the recorder or provider when the source names no owner."
+msgstr "来源未指明所有者时，避免用记录者或提供方填充。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/disclosureOwner|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "State the Agent on agent-internal claims, and the circle’s owner on named-circle claims."
+msgstr "对代理内部断言声明该 Agent，对具名圈子断言声明圈子所有者。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/disclosureOwner|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The explicit Agent whose own agency or owned circle bounds a claim's disclosure posture."
@@ -1722,16 +1722,16 @@ msgid "The actual named circle selected for this claim's named-circle disclosure
 msgstr "此断言的具名圈子披露立场所选择的实际具名圈子，区别于受众性质值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/disclosureCircle|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to say which circle a claim restricted to a named circle may be disclosed within."
+msgstr "用于说明限定于具名圈子的断言可在哪个圈子内披露。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/disclosureCircle|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid putting an audience value here in place of the circle."
+msgstr "避免在此用受众取值代替圈子。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/disclosureCircle|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Name each intended DisclosureCircle on the claim, together with disclosureOwner for that circle’s owner."
+msgstr "在断言上指明每个目标 DisclosureCircle，并用 disclosureOwner 指明该圈子的所有者。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/disclosureCircle|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The actual named circle selected for this claim's named-circle disclosure posture, separate from an audience quality value."
@@ -1746,16 +1746,16 @@ msgid "The actual informal Group represented by this audience value. This bridge
 msgstr "此受众值所表示的实际非正式 Group。此桥接并不将性质值与 Group 视为同一实体。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/audienceCircle|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to connect a circle audience value to the group of agents it stands for."
+msgstr "用于把圈子受众取值与其所代表的代理群体相连。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/audienceCircle|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid equating the audience value with the circle through identity."
+msgstr "避免将受众取值与圈子视为同一。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/audienceCircle|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "State one DisclosureCircle on each CircleAudience value."
+msgstr "在每个 CircleAudience 取值上声明一个 DisclosureCircle。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/audienceCircle|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The actual informal Group represented by this audience value. This bridge does not identify the quality value with the Group."
@@ -1770,16 +1770,16 @@ msgid "The supplied byte digest of the selected meaningful-state artifact encode
 msgstr "所选有意义状态制品在明确规范配置下编码后的所提供字节摘要。摘要数据类型标识 BLAKE3-256、SHA-256 或 MD5；其词法形式是不带前缀的小写十六进制。声明记录自身的字节与所选制品的字节不同。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldObjectState|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for the digest that names the object state a claim is asserting."
+msgstr "用于表示某声明所断言对象状态的摘要。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldObjectState|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid supplying the digest of the claim record, or an untyped hexadecimal string."
+msgstr "避免给出声明记录自身的摘要，或未定类型的十六进制字符串。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldObjectState|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Supply one BLAKE3-256, SHA-256 or MD5 typed literal in bare lowercase hexadecimal, matching the state artifact."
+msgstr "给出一个 BLAKE3-256、SHA-256 或 MD5 类型的小写裸十六进制字面量，须与状态制品一致。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldObjectState|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The algorithm-tagged digest of meaningful state encoded under an explicit canonical profile. The claim record is an InformationObject; its own bytes are distinct from the selected state artifact."
@@ -1794,16 +1794,16 @@ msgid "The exact opaque handle supplied by a provider for an object or part. Pre
 msgstr "提供方为对象或部件给出的确切不透明句柄。在明确的提供方和世界范围内原样保留；其他范围中的相同句柄不隐含实体相同。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerHandle|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to keep the token by which a provider refers to an object or part."
+msgstr "用于保存提供方指称某对象或部件所用的标记。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerHandle|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid treating the handle as a global identifier or normalising its characters."
+msgstr "避免把句柄当作全局标识符，或对其字符作规范化。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerHandle|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Copy it verbatim as the supplied xsd:string or xsd:token, within a record naming provider and world."
+msgstr "按所提供的 xsd:string 或 xsd:token 原样抄录，记录中同时指明提供方和世界。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/providerHandle|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The exact opaque handle supplied by a provider for an object or part. Preserve it verbatim within explicit provider/world scope; identical handles in other scopes imply no identity."
@@ -1818,16 +1818,16 @@ msgid "A capability offered for the object under its provider's original code, r
 msgstr "按提供方原始代码为对象提供的能力，原样保留。代码既非访问授权，也非当前可用性的证明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldObjectCapability|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to list something that a provider says an object can do, in the provider’s own code."
+msgstr "用于以提供方自己的代码列出其所称对象具备的某项能力。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldObjectCapability|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid treating the code as permission to act or as a test that it works now."
+msgstr "避免把该代码当作操作授权，或当作当前可用的验证。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldObjectCapability|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "State one verbatim code per capability, as the supplied xsd:string or xsd:token."
+msgstr "每项能力按所提供的 xsd:string 或 xsd:token 原样声明一个代码。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldObjectCapability|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: A capability offered for the object under its provider's original code, retained verbatim. A code is neither an access grant nor a proof of present usability."
@@ -1842,16 +1842,16 @@ msgid "The original date-time at which the environment reports first seeing the 
 msgstr "环境报告首次见到对象的原始日期时间。它不是全局首次时间，也不是取代关系的排序键。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/firstSeenAt|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for when the environment says it first saw an object."
+msgstr "用于表示环境所报告的首次见到某对象的时间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/firstSeenAt|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid using it to decide which state claim replaces another, or as a global first sighting."
+msgstr "避免用它决定哪条状态声明取代另一条，或把它当作全局首次发现。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/firstSeenAt|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Keep the xsd:dateTime the provider reported, unchanged, on that provider’s object record."
+msgstr "在该提供方的对象记录上原样保存其报告的 xsd:dateTime。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/firstSeenAt|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The original date-time at which the environment reports first seeing the object. It is not a global first or a supersession ordering key."
@@ -1866,16 +1866,16 @@ msgid "The provider's original semantic-type code for which no WorldObjectKind w
 msgstr "提供方在未给出 WorldObjectKind 时的原始语义类型代码。保持代码不变，而不虚构种类或身份。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/semanticTypeAsRecorded|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to keep a provider’s type code when no everyday kind was supplied for it."
+msgstr "当未提供日常种类时，用于保留提供方的类型代码。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/semanticTypeAsRecorded|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid guessing a WorldObjectKind from the code’s spelling."
+msgstr "避免根据代码拼写猜测 WorldObjectKind。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/semanticTypeAsRecorded|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Record the type code where a worldObjectKind would otherwise classify the object, keeping the supplied xsd:string or xsd:token unchanged."
+msgstr "在本应以 worldObjectKind 分类之处记录该类型代码，保持所提供的 xsd:string 或 xsd:token 不变。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/semanticTypeAsRecorded|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The provider's original semantic-type code for which no WorldObjectKind was supplied. Keep the code unchanged rather than inventing a kind or identity."
@@ -1890,16 +1890,16 @@ msgid "The source's exact identifier of the environment brought into being by a 
 msgstr "来源对所报告创建事件产生的环境所给出的确切标识符。该代码限定于提供方，且不证明事件已执行。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldIdentifier|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to keep the code a source gives the environment that a creation event brought into being."
+msgstr "用于保存来源为某创建事件所产生环境给出的代码。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldIdentifier|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid reading the code as proof that the creation ran, or as unique across providers."
+msgstr "避免把该代码当作创建确已执行的证明，或认为它跨提供方唯一。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldIdentifier|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Supply the creation report’s own environment code as an xsd:string or xsd:token, read within that provider’s scope."
+msgstr "以 xsd:string 或 xsd:token 给出创建报告自带的环境代码，并在该提供方范围内理解。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/worldIdentifier|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The source's exact identifier of the environment brought into being by a reported creation event. The code is provider-scoped and does not certify event execution."
@@ -1914,16 +1914,16 @@ msgid "The agent's original words describing what it says the environment lacks,
 msgstr "代理描述其认为环境所缺内容的原始话语，保留已提供的语言与书写方向。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/missingCapability|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to keep what the agent said was lacking when it made the request."
+msgstr "用于保存代理提出请求时所称缺少的东西。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/missingCapability|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid converting the wording into a capability code or a verified defect of the environment."
+msgstr "避免把这些话转换为能力代码或经核实的环境缺陷。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/missingCapability|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Quote the agent’s sentence on the request revision, retaining any language and direction."
+msgstr "在请求修订版上引用代理的原句，并保留可能的语言和方向。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/missingCapability|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The agent's original words describing what it says the environment lacks, retaining language and direction when supplied."
@@ -1938,16 +1938,16 @@ msgid "The exact source episode code or wording retained as request-origin evide
 msgstr "作为请求来源证据保留的确切来源片段代码或措辞，不虚构梦境片段实体，也不断言未被记录的事件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/dreamEpisodeAsRecorded|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use as origin evidence when the source ties a request to a particular dream episode."
+msgstr "当来源把请求与某个特定梦境片段联系起来时，用作起源证据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/dreamEpisodeAsRecorded|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid minting a dream episode entity from the recorded code."
+msgstr "避免根据所记录的代码生成梦境片段实体。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/dreamEpisodeAsRecorded|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Record the episode code or wording as a literal on the request revision, keeping any supplied language and direction."
+msgstr "在请求修订版上以字面量记录片段代码或措辞，并保留所提供的语言和方向。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/dreamEpisodeAsRecorded|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The exact source episode code or wording retained as request-origin evidence, without inventing a dream episode entity or asserting an unrecorded event."
@@ -1962,16 +1962,16 @@ msgid "The exact phase code or wording from the source dream-origin record, with
 msgstr "梦境来源记录中的确切阶段代码或措辞，不推断阶段分类体系或通用时钟。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/dreamPhaseAsRecorded|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use as origin evidence when a dream-origin record says in which phase a request arose."
+msgstr "当梦境起源记录说明请求产生于哪一阶段时，用作起源证据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/dreamPhaseAsRecorded|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid mapping the label onto a sleep-phase classification or a clock time."
+msgstr "避免把该称呼映射到睡眠阶段分类或钟点时间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/dreamPhaseAsRecorded|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Copy the phase designation from the dream-origin record onto the request revision without normalising its spelling or spacing."
+msgstr "把梦境起源记录中的阶段称呼抄录到请求修订版上，不规范化其拼写或空格。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/dreamPhaseAsRecorded|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The exact phase code or wording from the source dream-origin record, without inferring a phase taxonomy or universal clock."
@@ -1986,16 +1986,16 @@ msgid "The source-attributed kind of a cited work reference, distinct from the a
 msgstr "来源归属给被引用工作参考的种类，区别于可能产生该工作的活动。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/workReferenceKind|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to say what sort of reference a particular cited work is, according to the source."
+msgstr "用于按来源说法指明某项被引工作属于哪种引用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/workReferenceKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid deriving the kind from the activity that may have produced the artifact."
+msgstr "避免根据可能产生该制品的活动推断种类。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/workReferenceKind|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "On the CitedWorkEvidence, name the WorkReferenceKind value that expresses the source’s own classification of the reference."
+msgstr "在 CitedWorkEvidence 上指明表达来源对该引用所作分类的 WorkReferenceKind 取值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/workReferenceKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The source-attributed kind of a cited work reference, distinct from the activity that may have produced it."
@@ -2010,16 +2010,16 @@ msgid "The source-reported verification status of cited work, without substituti
 msgstr "来源报告的被引用工作核验状态，不以原生核验证书替代，也不据此推断履行。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/workVerifiedStatus|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to record what the source reports about the checking of a particular cited work."
+msgstr "用于记录来源对某项被引工作检查情况的报告。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/workVerifiedStatus|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid reading a verified report as showing that the request was fulfilled."
+msgstr "避免把“已核验”的报告理解为请求已经履行。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/workVerifiedStatus|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "On the CitedWorkEvidence, name the WorkVerifiedStatus matching what the source reported, without replacing it with the result of a later check."
+msgstr "在 CitedWorkEvidence 上指明与来源报告相符的 WorkVerifiedStatus，不以事后检查结果替换它。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/workVerifiedStatus|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The source-reported verification status of cited work, without substituting a native verification certificate or inferring fulfillment."
@@ -2034,16 +2034,16 @@ msgid "The accepting agent's original words, retaining language and direction wh
 msgstr "接受代理的原始话语，保留已提供的语言与书写方向。该陈述是接受证据，而非从履行报告编造的措辞。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptanceText|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to keep the words with which the agent accepted."
+msgstr "用于保存代理表示接受时所说的话。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptanceText|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid composing a sentence of acceptance on the agent’s behalf or translating theirs."
+msgstr "避免代代理拟写接受语句，或翻译其原话。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptanceText|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Quote the agent’s own wording, with its language and direction when the source supplies them."
+msgstr "引用代理自己的措辞；来源提供语言和方向时一并保留。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptanceText|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The accepting agent's original words, retaining language and direction when supplied. The statement is evidence of acceptance, not wording fabricated from fulfillment."
@@ -2058,16 +2058,16 @@ msgid "The source-supplied date-time of inspection recorded in a fulfillment rep
 msgstr "履行报告中来源给出的检查日期时间，区别于接受时间和提供方首次见到时间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/inspectedAt|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for when the provided object was inspected, as the fulfillment report records it."
+msgstr "用于表示履行报告所记录的对所提供对象的检查时间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/inspectedAt|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid treating inspection as acceptance or as the moment the object was first seen."
+msgstr "避免把检查当作接受，或当作首次见到对象的时刻。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/inspectedAt|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Add the inspection xsd:dateTime to the RequestFulfillment only when the source gives one."
+msgstr "仅当来源给出检查时间时，才在 RequestFulfillment 上添加该 xsd:dateTime。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/inspectedAt|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The source-supplied date-time of inspection recorded in a fulfillment report, distinct from acceptance time and provider first-seen time."
@@ -2082,16 +2082,16 @@ msgid "The recorded instant of the acceptance act, distinct from a document's da
 msgstr "接受行为所记录的时刻，区别于文档的 dateAccepted 及来源记录的事务时间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptedAt|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for the instant at which the agent performed the acceptance."
+msgstr "用于表示代理作出接受行为的时刻。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptedAt|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid copying the inspection time, the document date or the storage time into it."
+msgstr "避免把检查时间、文档日期或存储时间填入其中。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptedAt|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Supply on the ObjectAcceptance the xsd:dateTime of the act itself, even if the record was stored later."
+msgstr "在 ObjectAcceptance 上给出行为本身的 xsd:dateTime，即使记录在之后才存储。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptedAt|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The recorded instant of the acceptance act, distinct from a document's dateAccepted and from the source record's transaction time."
@@ -2106,16 +2106,16 @@ msgid "The supplied byte digest of the exact request revision an offer, fulfillm
 msgstr "报价、履行或接受所回答的精确请求修订版的所提供字节摘要。按算法类型化的完整字面量也必须是该修订版的 contentDigest；它不对响应求哈希。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestRevisionDigest|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to record which bytes of a request an offer, fulfillment or acceptance was answering."
+msgstr "用于记录某提议、履行或接受所回应的是请求的哪些字节内容。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestRevisionDigest|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid hashing the response itself, or stating the digest without naming the answered revision."
+msgstr "避免对回应本身计算摘要，或只给摘要而不指明所回应的修订版。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestRevisionDigest|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Copy the revision’s contentDigest as the same algorithm-typed, lowercase hexadecimal literal."
+msgstr "按同一算法类型的小写十六进制字面量抄录该修订版的 contentDigest。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestRevisionDigest|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The algorithm-tagged digest of the exact request revision an offer, fulfillment or acceptance answers. It must agree with that revision's own contentDigest, not hash the response."
@@ -2130,16 +2130,16 @@ msgid "The original date-time reported for a request transition. It neither orde
 msgstr "请求转换所报告的原始日期时间。它不对因果取代排序，也不在缺少来源证据时证明行为已发生。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestTransitionAt|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use for the time a source gives for a request’s change of state."
+msgstr "用于表示来源给出的请求状态变更时间。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestTransitionAt|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid ordering replacements by this time or treating it as proof of the change."
+msgstr "避免按此时间排定取代顺序，或把它当作变更确实发生的证明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestTransitionAt|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Supply on the RequestTransition the xsd:dateTime exactly as the source reports it, even when it disagrees with the order of other records."
+msgstr "在 RequestTransition 上按来源报告原样给出 xsd:dateTime，即使它与其他记录的次序不一致。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestTransitionAt|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The original date-time reported for a request transition. It neither orders causal replacement nor proves an act occurred without source evidence."
@@ -2154,16 +2154,16 @@ msgid "The explicitly recorded state of an object request or its transition clai
 msgstr "对象请求或其转换断言所明确记录的状态。缺失状态保持未知；不同报告保留各自独立归属的记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestState|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to say which lifecycle state a source reports for a request or in a transition."
+msgstr "用于说明来源为某请求或某次转换报告的生命周期状态。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestState|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid overwriting one source’s state with another’s, or assuming a state when none is reported."
+msgstr "避免用一个来源的状态覆盖另一个，或在无报告时假定状态。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestState|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Name a RequestState on the request or on a transition, which takes at most one; keep differing reports as separate attributed records."
+msgstr "在请求或转换上指明 RequestState（一次转换至多一个）；不同的说法保留为各自带归属的记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/requestState|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The explicitly recorded state of an object request or its transition claim. Missing state is unknown; differing reports retain separate attributed records."
@@ -2178,16 +2178,16 @@ msgid "The actual entity on which the agent's attention was focused when the req
 msgstr "请求产生时代理注意力所聚焦的实际实体。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/originFocus|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to name what the agent was attending to when the request arose."
+msgstr "用于指明请求产生时代理正在关注的对象。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/originFocus|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid taking the focused entity to be the object that is requested."
+msgstr "避免把当时关注的实体当作所请求的对象。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/originFocus|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Link the request revision to that Entity when the source identifies it."
+msgstr "来源能够识别时，把请求修订版链接到该 Entity。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/originFocus|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The actual entity on which the agent's attention was focused when the request originated."
@@ -2202,16 +2202,16 @@ msgid "The Location where a Desire's bearer would welcome the object, not a clai
 msgstr "Desire 承载者希望对象所处的 Location，不声称对象实际在那里，也不将请求记录转为意向模式。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/preferredLocation|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to say where the one who wants the object would like to have it."
+msgstr "用于说明想要该对象的主体希望它出现在何处。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/preferredLocation|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid reading it as where the object is, or stating it on the request record."
+msgstr "避免将其理解为对象的现有位置，或声明在请求记录上。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/preferredLocation|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "State it on the Desire, naming the welcomed Location."
+msgstr "在 Desire 上声明，指明所期望的 Location。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/preferredLocation|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The Location where a Desire's bearer would welcome the object, not a claim that it is actually there or a cast of the request into an intentional mode."
@@ -2226,16 +2226,16 @@ msgid "A response record retained for this exact request revision. The link does
 msgstr "为此确切请求修订保留的回应记录。此链接不隐含确认收到即已履行或解决请求。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recordsResponse|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to keep with a request revision the replies it received, none of which by itself fulfills it."
+msgstr "用于随请求修订版保存它收到的回复，任何一条回复本身都不构成履行。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recordsResponse|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid attaching a reply that answered an earlier or later revision."
+msgstr "避免挂接回应较早或较晚修订版的回复。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recordsResponse|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Link the revision to each RequestResponse that names it as the answered revision."
+msgstr "把修订版链接到每个将其指为被回复修订版的 RequestResponse。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recordsResponse|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: A response record retained for this exact request revision. The link does not imply that acknowledgement fulfilled or settled it."
@@ -2250,16 +2250,16 @@ msgid "The original response record challenged by this correction, retained as e
 msgstr "此纠正所质疑的原始回应记录，作为证据保留，而不删除或视为从未发生的事件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/defeatsResponse|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to mark which reply a correction disputes, while that reply stays on record as having been sent."
+msgstr "用于标明纠正对哪条回复提出异议，该回复仍作为已发出的记录保留。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/defeatsResponse|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid reading the challenged reply as never having been sent."
+msgstr "避免认为被质疑的回复从未发出过。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/defeatsResponse|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Point from the RequestCorrection to the original RequestResponse, leaving that record intact."
+msgstr "从 RequestCorrection 指向原始 RequestResponse，并保持该记录原样。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/defeatsResponse|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The original response record challenged by this correction, retained as evidence rather than erased or treated as an event that never happened."
@@ -2274,16 +2274,16 @@ msgid "The original transition record corrected by this source-backed correction
 msgstr "此有来源支持的纠正所修正的原始转换记录，不改写原始历史。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/correctsTransition|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to mark which recorded change of state a correction says was mistaken, while the original history stays as written."
+msgstr "用于标明纠正认为哪一条已记录的状态变更有误，原有历史保持原样。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/correctsTransition|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid using it for a mistaken reply, which defeatsResponse targets."
+msgstr "避免用它指向错误的回复，那应由 defeatsResponse 指向。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/correctsTransition|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Point from the RequestCorrection to the original RequestTransition of the same revision."
+msgstr "从 RequestCorrection 指向同一修订版的原始 RequestTransition。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/correctsTransition|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The original transition record corrected by this source-backed correction, without rewriting the original history."
@@ -2298,16 +2298,16 @@ msgid "The exact source work artifact cited as done. Citation is distinct from g
 msgstr "被引用为已完成工作的确切来源制品。引用区别于谱系派生，且本身不核验工作。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/citesWork|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to point from a fulfillment report to the work it cites as done."
+msgstr "用于从履行报告指向其引述为已完成的工作。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/citesWork|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid using it to say that one artifact was derived from another."
+msgstr "避免用它表达某制品派生自另一制品。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/citesWork|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Link the report to each CitedWorkEvidence artifact it relies on."
+msgstr "把报告链接到其所依赖的每个 CitedWorkEvidence 制品。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/citesWork|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The exact source work artifact cited as done. Citation is distinct from genealogical derivation and does not itself verify the work."
@@ -2322,16 +2322,16 @@ msgid "A retained fulfillment report for this exact request revision, distinct f
 msgstr "为此确切请求修订保留的履行报告，区别于代理的接受。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recordsFulfillment|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to keep with a request revision the reports that something was provided for it, ahead of any acceptance."
+msgstr "用于随请求修订版保存声称已为其提供某物的报告，这些报告先于任何接受。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recordsFulfillment|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid taking the presence of a report to mean that the requester was satisfied."
+msgstr "避免认为有报告就表示请求者满意。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recordsFulfillment|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Add one link per RequestFulfillment answering that very revision, and record any acceptance separately."
+msgstr "为回应该修订版本身的每个 RequestFulfillment 各添加一条链接，接受行为另行记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/recordsFulfillment|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: A retained fulfillment report for this exact request revision, distinct from the agent's acceptance."
@@ -2346,16 +2346,16 @@ msgid "A source-stated Condition this fulfillment claims was met, backed by a se
 msgstr "此履行声称满足的来源所述 Condition，由针对同一所提供对象及同一请求修订的独立归属 ConditionEvaluation 支持。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/meetsCondition|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to claim that the provided object satisfies a condition stated on the request."
+msgstr "用于声明所提供对象满足请求中列出的某项条件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/meetsCondition|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid claiming a condition the revision never stated, or one with no evaluation behind it."
+msgstr "避免声称满足该修订版从未列出或没有评估支持的条件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/meetsCondition|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "State it on the report once for every condition of the answered revision, each with a held evaluation."
+msgstr "在报告上为所答修订版的每项条件各声明一次，且每项都有成立的评估。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/meetsCondition|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: A source-stated Condition this fulfillment claims was met, backed by a separately attributed ConditionEvaluation for the same offered object and request revision."
@@ -2370,16 +2370,16 @@ msgid "The Agent performing this acceptance act, distinct from the provider, ins
 msgstr "执行此接受行为的 Agent，区别于提供方、检查者或履行报告作者。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptedBy|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to name the agent who did the accepting."
+msgstr "用于指明作出接受的代理。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptedBy|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid naming the provider, the inspector or the fulfillment author unless that agent accepted."
+msgstr "除非其本人作出接受，否则避免指向提供方、检查者或履行报告作者。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptedBy|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Point from the ObjectAcceptance to the accepting Agent."
+msgstr "从 ObjectAcceptance 指向作出接受的 Agent。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptedBy|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The Agent performing this acceptance act, distinct from the provider, inspector or author of the fulfillment report."
@@ -2394,16 +2394,16 @@ msgid "The original documentary artifact supporting this acceptance act. Evidenc
 msgstr "支持此接受行为的原始文档制品。证据描述行为，而不声称后来的文档产生了更早的事件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptanceEvidence|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use for an explicitly attributed environment record with exact source identities."
-msgstr "用于具有确切来源身份和明确归属的环境记录。"
+msgid "Use to cite the document that shows an acceptance act took place."
+msgstr "用于引用证明接受行为确已发生的文档。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptanceEvidence|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, authority, acceptance or global completeness from a source record alone."
-msgstr "避免仅从来源记录推断执行、权威、接受或全局完备性。"
+msgid "Avoid stating that the evidence document generated the acceptance it describes."
+msgstr "避免声称该证据文档生成了它所描述的接受行为。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptanceEvidence|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain the provider, world, original source and recorded scope; preserve conflicting reports without defaults."
-msgstr "保留提供方、世界、原始来源和所记录范围；保留冲突报告而不设默认值。"
+msgid "Link each ObjectAcceptance to the original InformationObject that records it."
+msgstr "把每个 ObjectAcceptance 链接到记录它的原始 InformationObject。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/acceptanceEvidence|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this documented meaning: The original documentary artifact supporting this acceptance act. Evidence describes the act without asserting that a later document generated the earlier event."

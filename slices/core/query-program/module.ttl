@@ -18,8 +18,8 @@ gmeow:QueryProgramGraph
     rdfs:label "Query Program Graph"@x-gmeow-english ;
     skos:definition "A finite, explicitly bounded graph describing a consumer-owned query operation and its nodes. Its declaration requests no native execution."@x-gmeow-english ;
     gmeow:useWhen "Use for query program graph with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the graph to report that a query ran; runs are separate QueryNodeExecution occurrences of its nodes."@x-gmeow-english ;
+    gmeow:howToUse "List nodes with queryGraphNode, dependencies with queryGraphEdge and terminal nodes with queryGraphSink, and select queryStratifiedFeedbackContract."@x-gmeow-english ;
     skos:example "ex:record a gmeow:QueryProgramGraph ."@x-gmeow-english ;
     logic:subClassOf gmeow:InformationObject .
 
@@ -30,8 +30,8 @@ gmeow:QueryProgramNode
     rdfs:label "Query Program Node"@x-gmeow-english ;
     skos:definition "One operation description in a query graph, with explicit effect classification and dependency stratum. It is not an execution occurrence."@x-gmeow-english ;
     gmeow:useWhen "Use for query program node with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the node for one run of its operation, which is a QueryNodeExecution."@x-gmeow-english ;
+    gmeow:howToUse "State queryNodeEffectful and queryNodeStratum on the node; an operation under another classification or stratum needs its own node."@x-gmeow-english ;
     skos:example "ex:record a gmeow:QueryProgramNode ."@x-gmeow-english ;
     logic:subClassOf gmeow:InformationObject .
 
@@ -42,8 +42,8 @@ gmeow:RankedQueryList
     rdfs:label "Ranked Query List"@x-gmeow-english ;
     skos:definition "An attributed query answer carrying source-ranked candidate entries. Ranks are the source-supplied positive integers; equal ranks remain tied and are never renumbered by serialization order."@x-gmeow-english ;
     gmeow:useWhen "Use for ranked query list with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using an empty list to stand for an unavailable retrieval family, which is a loss to record."@x-gmeow-english ;
+    gmeow:howToUse "Attach every entry with rankedQueryEntry, and make the list’s queryCandidate members exactly the candidates of those entries."@x-gmeow-english ;
     skos:example "ex:record a gmeow:RankedQueryList ."@x-gmeow-english ;
     logic:subClassOf gmeow:QueryAnswer .
 
@@ -53,9 +53,9 @@ gmeow:RankedQueryEntry
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Ranked Query Entry"@x-gmeow-english ;
     skos:definition "One candidate occurrence in one ranked list, retaining its rank and a unique source-scoped tie key. Repeated candidate identities within a list are forbidden."@x-gmeow-english ;
-    gmeow:useWhen "Use for ranked query entry with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:useWhen "Use for one candidate’s place in one ranked list, with the rank and tie key that the source supplied."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reusing an entry in a second list; the same candidate needs a separate entry there."@x-gmeow-english ;
+    gmeow:howToUse "Give each entry one rankedEntryCandidate, queryInputRank and queryTieKey, and attach it to its one list with rankedQueryEntry."@x-gmeow-english ;
     skos:example "ex:record a gmeow:RankedQueryEntry ."@x-gmeow-english ;
     logic:subClassOf gmeow:InformationObject .
 
@@ -66,8 +66,8 @@ gmeow:ReciprocalRankFusion
     rdfs:label "Fixed-Point Reciprocal Rank Fusion"@x-gmeow-english ;
     skos:definition "A query-node description combining selected ranked lists by integer-quantized reciprocal ranks, preserving every per-list contribution. Quantization rounds down before summation."@x-gmeow-english ;
     gmeow:useWhen "Use for fixed-point reciprocal rank fusion with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it for the weighted application contract, which is QueryWeightedFusion; this operator adds unweighted integer quotients."@x-gmeow-english ;
+    gmeow:howToUse "Select the lists with fusionInput, supply fusionScale and fusionRankOffset, name the fusionOutput and record every contribution and candidate score."@x-gmeow-english ;
     skos:example "ex:record a gmeow:ReciprocalRankFusion ."@x-gmeow-english ;
     logic:subClassOf gmeow:QueryProgramNode .
 
@@ -77,9 +77,9 @@ gmeow:FusionContribution
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Query Fusion Contribution"@x-gmeow-english ;
     skos:definition "The nonnegative integer contribution of exactly one selected ranked entry to one fusion occurrence. It is a retrieval score, never epistemic confidence."@x-gmeow-english ;
-    gmeow:useWhen "Use for query fusion contribution with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:useWhen "Use for the record of what one selected ranked entry adds to one fusion, holding that entry and the integer it contributes."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid sharing one contribution record between two entries or fusions, or reading its integer as epistemic confidence."@x-gmeow-english ;
+    gmeow:howToUse "Give each record one contributionEntry and one contributionValue, and attach it to its fusion with fusionContribution."@x-gmeow-english ;
     skos:example "ex:record a gmeow:FusionContribution ."@x-gmeow-english ;
     logic:subClassOf gmeow:InformationObject .
 
@@ -89,9 +89,9 @@ gmeow:QueryFusionScore
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Query Fusion Score"@x-gmeow-english ;
     skos:definition "A candidate score for one fusion, with a finite complete fold over that candidate’s contributions. Equal scores remain tied."@x-gmeow-english ;
-    gmeow:useWhen "Use for query fusion score with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:useWhen "Use for the score record of one candidate in one fusion, kept together with the fold that sums its contributions."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid changing a score value to break a tie; equal scores stay equal, and fusionTieOrder only orders their display."@x-gmeow-english ;
+    gmeow:howToUse "Give each output candidate one record with scoreCandidate, fusionScoreValue, its scoreFoldStep steps, scoreFinalStep and fusionTieOrder."@x-gmeow-english ;
     skos:example "ex:record a gmeow:QueryFusionScore ."@x-gmeow-english ;
     logic:subClassOf gmeow:InformationObject .
 
@@ -101,9 +101,9 @@ gmeow:QueryScoreFoldStep
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Query Score Fold Step"@x-gmeow-english ;
     skos:definition "A numbered partial sum within one candidate score. Step zero is zero; each successor adds exactly one previously unused contribution."@x-gmeow-english ;
-    gmeow:useWhen "Use for query score fold step with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:useWhen "Use for one numbered partial sum on the way to a candidate’s fusion score."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using a step in place of the score record, or adding one contribution in two steps."@x-gmeow-english ;
+    gmeow:howToUse "Number steps from zero; step zero totals zero, and each later step takes a scorePreviousStep and one scoreStepContribution."@x-gmeow-english ;
     skos:example "ex:record a gmeow:QueryScoreFoldStep ."@x-gmeow-english ;
     logic:subClassOf gmeow:InformationObject .
 
@@ -114,8 +114,8 @@ gmeow:QueryLedgerMerge
     rdfs:label "Query Ledger Merge"@x-gmeow-english ;
     skos:definition "A query-node description taking the identity-preserving union of candidates and loss records from selected answers. It does not repair or waive any loss."@x-gmeow-english ;
     gmeow:useWhen "Use for query ledger merge with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using this merge to score candidates, which is the work of ReciprocalRankFusion; a merge computes no score and drops no loss."@x-gmeow-english ;
+    gmeow:howToUse "Name each selected answer with mergeAnswerInput and the single resulting answer with mergeAnswerOutput, carrying every original loss resource across."@x-gmeow-english ;
     skos:example "ex:record a gmeow:QueryLedgerMerge ."@x-gmeow-english ;
     logic:subClassOf gmeow:QueryProgramNode .
 
@@ -126,7 +126,7 @@ gmeow:QueryVerdictChoice
     rdfs:label "Query Verdict Choice"@x-gmeow-english ;
     skos:definition "A query-node description of an outer binary knownness gate: its supported knownness guard selects an owned internal verdict comparison on the left, and otherwise it selects the explicit unknown query target on the right. It binds one attributed answer, selected axis and known expected value without asserting execution."@x-gmeow-english ;
     gmeow:useWhen "Use for query verdict choice with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid putting the matching test, which belongs to the QueryVerdictComparison, on this outer gate, or treating an unknown answer value as a non-match."@x-gmeow-english ;
     gmeow:howToUse "Bind choiceAnswer, choiceAxis and a known choiceExpectedValue once on the outer node; supply its knownness guardSituation, its owned left QueryVerdictComparison with matching guard and two targets, and its unknown right target."@x-gmeow-english ;
     skos:example "ex:record a gmeow:QueryVerdictChoice ."@x-gmeow-english ;
     logic:subClassOf gmeow:QueryProgramNode .
@@ -138,8 +138,8 @@ gmeow:QueryNodeExecution
     rdfs:label "Query Node Execution"@x-gmeow-english ;
     skos:definition "A consumer-reported occurrence of executing a query node. Selected branches and measured iteration outcomes belong to occurrences, not reusable operation descriptions."@x-gmeow-english ;
     gmeow:useWhen "Use for query node execution with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using one occurrence for a reusable operation, which is a QueryProgramNode; selected branches and measured outcomes belong to the occurrence."@x-gmeow-english ;
+    gmeow:howToUse "Name exactly one node with executesQueryNode, and record inputs, evaluation state, selected branch or iteration measurements as the consumer reports them."@x-gmeow-english ;
     skos:example "ex:record a gmeow:QueryNodeExecution ."@x-gmeow-english ;
     logic:subClassOf gmeow:Activity .
 
@@ -150,8 +150,8 @@ gmeow:ConvergentQueryIteration
     rdfs:label "Convergent Query Iteration"@x-gmeow-english ;
     skos:definition "A query-node description of finite monotone set expansion to equality, under a stratified feedback contract. The body is a pure query node; convergence is separate from a budget stop."@x-gmeow-english ;
     gmeow:useWhen "Use for convergent query iteration with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating this description as a run: a termination outcome belongs to a QueryNodeExecution, and a budget stop is not convergence."@x-gmeow-english ;
+    gmeow:howToUse "Give the loop one pure logic:iterationBody, one logic:iterationCondition and one iterationUniverse, and select queryFiniteSetEquality with queryStratifiedFeedbackContract."@x-gmeow-english ;
     skos:example "ex:record a gmeow:ConvergentQueryIteration ."@x-gmeow-english ;
     logic:subClassOf gmeow:QueryProgramNode .
 
@@ -162,8 +162,8 @@ gmeow:QueryIterationState
     rdfs:label "Query Iteration State"@x-gmeow-english ;
     skos:definition "A finite candidate set after a measured number of body executions in one iteration run. State zero is the seed before any body execution."@x-gmeow-english ;
     gmeow:useWhen "Use for query iteration state with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid recording a partly executed pass as a state; only the seed and the sets reached after completed body executions are indexed."@x-gmeow-english ;
+    gmeow:howToUse "Give each state one queryStateIndex and its members from the universe; for a positive index, name the producing body execution with wasGeneratedBy."@x-gmeow-english ;
     skos:example "ex:record a gmeow:QueryIterationState ."@x-gmeow-english ;
     logic:subClassOf gmeow:InformationObject .
 
@@ -174,8 +174,8 @@ gmeow:SparqlSelectionLeaf
     rdfs:label "SPARQL Selection Leaf"@x-gmeow-english ;
     skos:definition "A query node describing a well-formed SPARQL SELECT over a declared dataset and context, with explicit input and output descriptors. It authorizes no update or external effect."@x-gmeow-english ;
     gmeow:useWhen "Use for sparql selection leaf with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the leaf for UPDATE, SERVICE or any operation with external effects; it is declared non-effectful."@x-gmeow-english ;
+    gmeow:howToUse "Supply the selection text, language, node kind, dataset, context, input and output, and classify the leaf with queryNodeEffectful false."@x-gmeow-english ;
     skos:example "ex:record a gmeow:SparqlSelectionLeaf ."@x-gmeow-english ;
     logic:subClassOf gmeow:QueryProgramNode .
 
@@ -186,8 +186,8 @@ gmeow:queryGraphNode
     rdfs:label "query graph node"@x-gmeow-english ;
     skos:definition "A node explicitly inside this finite graph. Membership bounds every dependency and sink obligation."@x-gmeow-english ;
     gmeow:useWhen "Use for query graph node with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid assuming that a node is a member because an edge or an operand reaches it; membership needs this statement."@x-gmeow-english ;
+    gmeow:howToUse "List every node of the graph, including choice branches and iteration bodies."@x-gmeow-english ;
     skos:example "ex:record gmeow:queryGraphNode ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryProgramGraph ;
     logic:range gmeow:QueryProgramNode .
@@ -199,8 +199,8 @@ gmeow:queryGraphEdge
     rdfs:label "query graph edge"@x-gmeow-english ;
     skos:definition "A reified dataflow edge in this graph; flowFrom is producer and flowTo is consumer."@x-gmeow-english ;
     gmeow:useWhen "Use for query graph edge with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reversing the edge’s endpoints: flowFrom is the producer and flowTo is the consumer."@x-gmeow-english ;
+    gmeow:howToUse "Give each declared dependency a DataFlowEdge with both endpoints inside the graph and its monotonicity stated."@x-gmeow-english ;
     skos:example "ex:record gmeow:queryGraphEdge ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryProgramGraph ;
     logic:range logic:DataFlowEdge .
@@ -212,8 +212,8 @@ gmeow:queryNodeEffectful
     rdfs:label "query node has effects"@x-gmeow-english ;
     skos:definition "Explicit classification of whether the node performs external effects. False is required evidence of purity, not a default."@x-gmeow-english ;
     gmeow:useWhen "Use for query node has effects with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid leaving the classification out to mean pure; a pure node states false."@x-gmeow-english ;
+    gmeow:howToUse "State one boolean on the node; a node stating true must also be a queryGraphSink of its graph."@x-gmeow-english ;
     skos:example "Explicit classification of whether the node performs external effects. False is required evidence of purity, not a default. Example declaration: gmeow:queryNodeEffectful rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ."@x-gmeow-english ;
     logic:domain gmeow:QueryProgramNode ;
     logic:range xsd:boolean .
@@ -225,8 +225,8 @@ gmeow:queryGraphSink
     rdfs:label "query graph sink"@x-gmeow-english ;
     skos:definition "A designated terminal node of this graph. Several sinks are allowed; every effectful node must be one."@x-gmeow-english ;
     gmeow:useWhen "Use for query graph sink with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid naming as a sink a node that another node of the graph consumes."@x-gmeow-english ;
+    gmeow:howToUse "Name each designated terminal node among the graph’s members, including every effectful one."@x-gmeow-english ;
     skos:example "ex:record gmeow:queryGraphSink ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryProgramGraph ;
     logic:range gmeow:QueryProgramNode .
@@ -238,8 +238,8 @@ gmeow:queryNodeStratum
     rdfs:label "query node stratum"@x-gmeow-english ;
     skos:definition "The nonnegative dependency stratum of this node within its graph. Strata are not time or execution order."@x-gmeow-english ;
     gmeow:useWhen "Use for query node stratum with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the stratum number as a time, a schedule position or an execution order."@x-gmeow-english ;
+    gmeow:howToUse "Give one nonnegative integer; a monotone producer is at or below its consumer’s stratum, any other strictly below."@x-gmeow-english ;
     skos:example "The nonnegative dependency stratum of this node within its graph. Strata are not time or execution order. Example declaration: gmeow:queryNodeStratum rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ."@x-gmeow-english ;
     logic:domain gmeow:QueryProgramNode ;
     logic:range xsd:nonNegativeInteger .
@@ -251,8 +251,8 @@ gmeow:queryEdgeMonotone
     rdfs:label "query edge is monotone"@x-gmeow-english ;
     skos:definition "True identifies positive monotone dataflow; false identifies a negative or nonmonotone dependency requiring a strictly lower producer stratum."@x-gmeow-english ;
     gmeow:useWhen "Use for query edge is monotone with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid leaving a graph edge unclassified, or reading false as meaning that there is no dependency."@x-gmeow-english ;
+    gmeow:howToUse "State one boolean on the logic:DataFlowEdge; with false, give the producer a strictly lower stratum than the consumer."@x-gmeow-english ;
     skos:example "True identifies positive monotone dataflow; false identifies a negative or nonmonotone dependency requiring a strictly lower producer stratum. Example declaration: gmeow:queryEdgeMonotone rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ."@x-gmeow-english ;
     logic:domain logic:DataFlowEdge ;
     logic:range xsd:boolean .
@@ -264,8 +264,8 @@ gmeow:queryCandidate
     rdfs:label "query answer candidate"@x-gmeow-english ;
     skos:definition "A candidate identity retained by an answer, state or declared finite universe. Membership does not assert truth or confidence."@x-gmeow-english ;
     gmeow:useWhen "Use for query answer candidate with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading membership in an answer, state or universe as a claim that the candidate is true or likely."@x-gmeow-english ;
+    gmeow:howToUse "State it on the holding answer, state or universe once per member, using the candidate’s own identity."@x-gmeow-english ;
     skos:example "ex:record gmeow:queryCandidate ex:value ."@x-gmeow-english ;
     logic:range logic:Thing .
 
@@ -275,9 +275,9 @@ gmeow:rankedQueryEntry
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "ranked query entry"@x-gmeow-english ;
     skos:definition "An entry in this ranked list; each candidate occurs at most once in the list."@x-gmeow-english ;
-    gmeow:useWhen "Use for ranked query entry with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:useWhen "Use to attach to a ranked list each of the entry occurrences it carries."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid attaching one entry to two lists, or two entries for the same candidate to one list."@x-gmeow-english ;
+    gmeow:howToUse "State it on the RankedQueryList once per entry, keeping the tie keys distinct within that list."@x-gmeow-english ;
     skos:example "ex:record gmeow:rankedQueryEntry ex:value ."@x-gmeow-english ;
     logic:domain gmeow:RankedQueryList ;
     logic:range gmeow:RankedQueryEntry .
@@ -289,8 +289,8 @@ gmeow:rankedEntryCandidate
     rdfs:label "ranked entry candidate"@x-gmeow-english ;
     skos:definition "The exact candidate identified by a ranked entry."@x-gmeow-english ;
     gmeow:useWhen "Use for ranked entry candidate with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid putting a display label or a rank where the candidate identity belongs."@x-gmeow-english ;
+    gmeow:howToUse "Give each entry exactly one candidate, which no other entry of the same list repeats."@x-gmeow-english ;
     skos:example "ex:record gmeow:rankedEntryCandidate ex:value ."@x-gmeow-english ;
     logic:domain gmeow:RankedQueryEntry ;
     logic:range logic:Thing .
@@ -302,8 +302,8 @@ gmeow:queryInputRank
     rdfs:label "query input rank"@x-gmeow-english ;
     skos:definition "The source-supplied positive rank used unchanged in reciprocal fusion. Equal ranks remain tied; omitted earlier rows do not renumber retained ranks."@x-gmeow-english ;
     gmeow:useWhen "Use for query input rank with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid renumbering ranks after truncation or tie ordering; keep the positive rank the source gave."@x-gmeow-english ;
+    gmeow:howToUse "Copy the source’s rank onto the entry as an xsd:positiveInteger; tied entries repeat the same number."@x-gmeow-english ;
     skos:example "The source-supplied positive rank used unchanged in reciprocal fusion. Equal ranks remain tied; omitted earlier rows do not renumber retained ranks. Example declaration: gmeow:queryInputRank rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ."@x-gmeow-english ;
     logic:domain gmeow:RankedQueryEntry ;
     logic:range xsd:positiveInteger .
@@ -315,8 +315,8 @@ gmeow:queryTieKey
     rdfs:label "query tie ordering key"@x-gmeow-english ;
     skos:definition "A unique source-supplied string within its input list; codepoint order supplies deterministic ordering only among equal ranks. It is not a global candidate key."@x-gmeow-english ;
     gmeow:useWhen "Use for query tie ordering key with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating the key as a global candidate identifier or as a way to reorder unequal ranks."@x-gmeow-english ;
+    gmeow:howToUse "Copy a source-supplied xsd:string or xsd:token that no other entry of the same list carries."@x-gmeow-english ;
     skos:example "A unique source-supplied string within its input list; codepoint order supplies deterministic ordering only among equal ranks. It is not a global candidate key. Example declaration: gmeow:queryTieKey rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ."@x-gmeow-english ;
     logic:domain gmeow:RankedQueryEntry ;
     logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] .
@@ -328,8 +328,8 @@ gmeow:fusionInput
     rdfs:label "query fusion input"@x-gmeow-english ;
     skos:definition "One selected ranked-list occurrence; an unavailable family is a loss, not an invented empty input."@x-gmeow-english ;
     gmeow:useWhen "Use for query fusion input with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid adding an empty list for a retrieval family that was unavailable; that absence is a loss."@x-gmeow-english ;
+    gmeow:howToUse "State it once for each RankedQueryList that the fusion selects."@x-gmeow-english ;
     skos:example "ex:record gmeow:fusionInput ex:value ."@x-gmeow-english ;
     logic:domain gmeow:ReciprocalRankFusion ;
     logic:range gmeow:RankedQueryList .
@@ -341,8 +341,8 @@ gmeow:fusionOutput
     rdfs:label "query fusion output"@x-gmeow-english ;
     skos:definition "The answer containing exactly the union of selected input candidates."@x-gmeow-english ;
     gmeow:useWhen "Use for query fusion output with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid naming an answer that filters or extends the candidates of the input lists."@x-gmeow-english ;
+    gmeow:howToUse "Name the one QueryAnswer whose candidates are the union of those in all input lists."@x-gmeow-english ;
     skos:example "ex:record gmeow:fusionOutput ex:value ."@x-gmeow-english ;
     logic:domain gmeow:ReciprocalRankFusion ;
     logic:range gmeow:QueryAnswer .
@@ -353,9 +353,9 @@ gmeow:fusionContribution
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "query fusion contribution"@x-gmeow-english ;
     skos:definition "A per-entry contribution included in this fusion; no selected entry may be omitted or counted twice."@x-gmeow-english ;
-    gmeow:useWhen "Use for query fusion contribution with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:useWhen "Use to attach to a fusion each of the contributions that its candidate scores add up."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid omitting a selected entry’s contribution or adding one for an entry outside the selected lists."@x-gmeow-english ;
+    gmeow:howToUse "On the ReciprocalRankFusion, link one FusionContribution per entry of every fusionInput list, so that a candidate present in two lists contributes twice."@x-gmeow-english ;
     skos:example "ex:record gmeow:fusionContribution ex:value ."@x-gmeow-english ;
     logic:domain gmeow:ReciprocalRankFusion ;
     logic:range gmeow:FusionContribution .
@@ -366,9 +366,9 @@ gmeow:fusionScore
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "query fusion score"@x-gmeow-english ;
     skos:definition "A complete candidate score within this fusion."@x-gmeow-english ;
-    gmeow:useWhen "Use for query fusion score with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:useWhen "Use to attach to a fusion the score record of a candidate in its output."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid two score records for one candidate, or a record for a candidate outside the output."@x-gmeow-english ;
+    gmeow:howToUse "On the ReciprocalRankFusion, link one QueryFusionScore per candidate of its fusionOutput, however many lists rank that candidate."@x-gmeow-english ;
     skos:example "ex:record gmeow:fusionScore ex:value ."@x-gmeow-english ;
     logic:domain gmeow:ReciprocalRankFusion ;
     logic:range gmeow:QueryFusionScore .
@@ -380,8 +380,8 @@ gmeow:fusionScale
     rdfs:label "query fusion integer scale"@x-gmeow-english ;
     skos:definition "Positive fixed-point scale S, applied before downward quantization of each reciprocal contribution."@x-gmeow-english ;
     gmeow:useWhen "Use for query fusion integer scale with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid applying the scale after summation; each quotient is scaled and rounded down separately."@x-gmeow-english ;
+    gmeow:howToUse "Supply one positive integer S on the fusion and use it for all of that fusion’s contributions."@x-gmeow-english ;
     skos:example "Positive fixed-point scale S, applied before downward quantization of each reciprocal contribution. Example declaration: gmeow:fusionScale rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ."@x-gmeow-english ;
     logic:domain gmeow:ReciprocalRankFusion ;
     logic:range xsd:positiveInteger .
@@ -393,8 +393,8 @@ gmeow:fusionRankOffset
     rdfs:label "query fusion rank offset"@x-gmeow-english ;
     skos:definition "Nonnegative offset k in the denominator k plus rank; it is not an iteration bound."@x-gmeow-english ;
     gmeow:useWhen "Use for query fusion rank offset with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the offset as an iteration bound or as a shift written back into the supplied ranks."@x-gmeow-english ;
+    gmeow:howToUse "Supply one nonnegative integer k on the fusion; every contribution uses k plus the entry’s rank as its divisor."@x-gmeow-english ;
     skos:example "Nonnegative offset k in the denominator k plus rank; it is not an iteration bound. Example declaration: gmeow:fusionRankOffset rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ."@x-gmeow-english ;
     logic:domain gmeow:ReciprocalRankFusion ;
     logic:range xsd:nonNegativeInteger .
@@ -406,8 +406,8 @@ gmeow:contributionEntry
     rdfs:label "fusion contribution entry"@x-gmeow-english ;
     skos:definition "The selected input entry responsible for this contribution."@x-gmeow-english ;
     gmeow:useWhen "Use for fusion contribution entry with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid naming the candidate or the list here; the value is the ranked entry occurrence that is being counted."@x-gmeow-english ;
+    gmeow:howToUse "Give each FusionContribution one entry taken from a list that its fusion selects."@x-gmeow-english ;
     skos:example "ex:record gmeow:contributionEntry ex:value ."@x-gmeow-english ;
     logic:domain gmeow:FusionContribution ;
     logic:range gmeow:RankedQueryEntry .
@@ -419,8 +419,8 @@ gmeow:contributionValue
     rdfs:label "fusion integer contribution"@x-gmeow-english ;
     skos:definition "The integer q satisfying q times (k plus rank) no greater than S, and S strictly below (q plus one) times that denominator."@x-gmeow-english ;
     gmeow:useWhen "Use for fusion integer contribution with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid supplying a decimal or rounded-up quotient; the value is the integer quotient rounded down."@x-gmeow-english ;
+    gmeow:howToUse "Divide fusionScale by fusionRankOffset plus the entry’s queryInputRank, round down and supply the result as an xsd:nonNegativeInteger."@x-gmeow-english ;
     skos:example "The integer q satisfying q times (k plus rank) no greater than S, and S strictly below (q plus one) times that denominator. Example declaration: gmeow:contributionValue rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ."@x-gmeow-english ;
     logic:domain gmeow:FusionContribution ;
     logic:range xsd:nonNegativeInteger .
@@ -432,8 +432,8 @@ gmeow:scoreCandidate
     rdfs:label "fusion score candidate"@x-gmeow-english ;
     skos:definition "Candidate whose complete contribution fold this score records."@x-gmeow-english ;
     gmeow:useWhen "Use for fusion score candidate with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid naming a ranked entry here; the value is the candidate that several entries may share."@x-gmeow-english ;
+    gmeow:howToUse "Give each score record one candidate taken from the fusion output."@x-gmeow-english ;
     skos:example "ex:record gmeow:scoreCandidate ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryFusionScore ;
     logic:range logic:Thing .
@@ -445,8 +445,8 @@ gmeow:fusionScoreValue
     rdfs:label "query fusion score value"@x-gmeow-english ;
     skos:definition "Nonnegative integer sum of the quantized contributions. Equal values remain tied; fusionTieOrder supplies their stable display order without changing scores."@x-gmeow-english ;
     gmeow:useWhen "Use for query fusion score value with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the sum as a probability or confidence, or folding the tie ordinal into it."@x-gmeow-english ;
+    gmeow:howToUse "Supply the integer sum of the candidate’s contributions, equal to the total on scoreFinalStep."@x-gmeow-english ;
     skos:example "Nonnegative integer sum of the quantized contributions. Equal values remain tied; fusionTieOrder supplies their stable display order without changing scores. Example declaration: gmeow:fusionScoreValue rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ."@x-gmeow-english ;
     logic:domain gmeow:QueryFusionScore ;
     logic:range xsd:nonNegativeInteger .
@@ -457,9 +457,9 @@ gmeow:scoreFoldStep
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "query score fold step"@x-gmeow-english ;
     skos:definition "A partial-sum step belonging to this score’s complete finite fold."@x-gmeow-english ;
-    gmeow:useWhen "Use for query score fold step with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:useWhen "Use to attach to a candidate score every partial-sum step of its fold."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid attaching another candidate’s steps, or only the final step of a fold that has several."@x-gmeow-english ;
+    gmeow:howToUse "State it on the QueryFusionScore once per step, from index zero through the final step."@x-gmeow-english ;
     skos:example "ex:record gmeow:scoreFoldStep ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryFusionScore ;
     logic:range gmeow:QueryScoreFoldStep .
@@ -471,8 +471,8 @@ gmeow:scoreFinalStep
     rdfs:label "query score final step"@x-gmeow-english ;
     skos:definition "Final step of this score’s fold; its total equals the score value."@x-gmeow-english ;
     gmeow:useWhen "Use for query score final step with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid pointing it at an earlier step whose total happens to equal the score."@x-gmeow-english ;
+    gmeow:howToUse "Name the highest-indexed step, whose total equals fusionScoreValue, and list it under scoreFoldStep too."@x-gmeow-english ;
     skos:example "ex:record gmeow:scoreFinalStep ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryFusionScore ;
     logic:range gmeow:QueryScoreFoldStep .
@@ -484,8 +484,8 @@ gmeow:scoreStepIndex
     rdfs:label "query score step index"@x-gmeow-english ;
     skos:definition "Zero-based position in a finite score fold."@x-gmeow-english ;
     gmeow:useWhen "Use for query score step index with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the index as a rank or as the candidate’s display position."@x-gmeow-english ;
+    gmeow:howToUse "Number the steps of one score from zero, with no two steps sharing a number."@x-gmeow-english ;
     skos:example "Zero-based position in a finite score fold. Example declaration: gmeow:scoreStepIndex rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ."@x-gmeow-english ;
     logic:domain gmeow:QueryScoreFoldStep ;
     logic:range xsd:nonNegativeInteger .
@@ -497,8 +497,8 @@ gmeow:scoreStepTotal
     rdfs:label "query score partial total"@x-gmeow-english ;
     skos:definition "Integer partial sum at this fold position, starting with zero."@x-gmeow-english ;
     gmeow:useWhen "Use for query score partial total with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid supplying the added contribution alone where the running sum is required."@x-gmeow-english ;
+    gmeow:howToUse "Supply zero on step zero, and later the previous total plus the added contributionValue."@x-gmeow-english ;
     skos:example "Integer partial sum at this fold position, starting with zero. Example declaration: gmeow:scoreStepTotal rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ."@x-gmeow-english ;
     logic:domain gmeow:QueryScoreFoldStep ;
     logic:range xsd:nonNegativeInteger .
@@ -510,8 +510,8 @@ gmeow:scorePreviousStep
     rdfs:label "query score previous step"@x-gmeow-english ;
     skos:definition "The immediately preceding step of the same candidate’s score fold."@x-gmeow-english ;
     gmeow:useWhen "Use for query score previous step with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid giving step zero a predecessor, or skipping an index between two steps."@x-gmeow-english ;
+    gmeow:howToUse "On each positive step, name the step of the same score whose index is one lower."@x-gmeow-english ;
     skos:example "ex:record gmeow:scorePreviousStep ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryScoreFoldStep ;
     logic:range gmeow:QueryScoreFoldStep .
@@ -523,8 +523,8 @@ gmeow:scoreStepContribution
     rdfs:label "query score step contribution"@x-gmeow-english ;
     skos:definition "The one fusion contribution added at this nonzero fold step."@x-gmeow-english ;
     gmeow:useWhen "Use for query score step contribution with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid attaching a contribution to step zero, or one that another step of the fold already added."@x-gmeow-english ;
+    gmeow:howToUse "Name the one FusionContribution added here, whose entry carries this score’s candidate."@x-gmeow-english ;
     skos:example "ex:record gmeow:scoreStepContribution ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryScoreFoldStep ;
     logic:range gmeow:FusionContribution .
@@ -536,8 +536,8 @@ gmeow:mergeAnswerInput
     rdfs:label "query merge answer input"@x-gmeow-english ;
     skos:definition "An answer whose candidates and original loss identities are included in the merge."@x-gmeow-english ;
     gmeow:useWhen "Use for query merge answer input with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid naming the merged result here; it belongs under mergeAnswerOutput."@x-gmeow-english ;
+    gmeow:howToUse "State it once for each selected QueryAnswer whose candidates and losses enter the merge."@x-gmeow-english ;
     skos:example "ex:record gmeow:mergeAnswerInput ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryLedgerMerge ;
     logic:range gmeow:QueryAnswer .
@@ -549,8 +549,8 @@ gmeow:mergeAnswerOutput
     rdfs:label "query merge answer output"@x-gmeow-english ;
     skos:definition "The answer holding the exact candidate and loss unions, without merging different loss records by their labels."@x-gmeow-english ;
     gmeow:useWhen "Use for query merge answer output with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid an output that deduplicates loss records by their labels or drops any of them."@x-gmeow-english ;
+    gmeow:howToUse "Name one QueryAnswer holding exactly the candidates and original loss resources of all the inputs."@x-gmeow-english ;
     skos:example "ex:record gmeow:mergeAnswerOutput ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryLedgerMerge ;
     logic:range gmeow:QueryAnswer .
@@ -562,8 +562,8 @@ gmeow:choiceAnswer
     rdfs:label "query choice inspected answer"@x-gmeow-english ;
     skos:definition "The attributed answer whose bound axis is inspected."@x-gmeow-english ;
     gmeow:useWhen "Use for query choice inspected answer with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid pointing it at a branch target or the expected value; it names only the answer whose axis is inspected."@x-gmeow-english ;
+    gmeow:howToUse "State it once on the outer QueryVerdictChoice, naming the attributed QueryAnswer to be read."@x-gmeow-english ;
     skos:example "ex:record gmeow:choiceAnswer ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryVerdictChoice ;
     logic:range gmeow:QueryAnswer .
@@ -575,8 +575,8 @@ gmeow:choiceAxis
     rdfs:label "query choice answer axis"@x-gmeow-english ;
     skos:definition "The actual predicate queryInformationState or queryCompletenessStatus, never an untyped string naming an axis."@x-gmeow-english ;
     gmeow:useWhen "Use for query choice answer axis with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid supplying the axis name as a string; the value is the predicate resource itself."@x-gmeow-english ;
+    gmeow:howToUse "Select queryInformationState or queryCompletenessStatus, and state the choice of axis once on the outer node."@x-gmeow-english ;
     skos:example "ex:record gmeow:choiceAxis ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryVerdictChoice ;
     logic:range logic:Thing .
@@ -588,8 +588,8 @@ gmeow:choiceExpectedValue
     rdfs:label "query choice expected value"@x-gmeow-english ;
     skos:definition "An explicit known value of the selected axis. Unknown values route to the unknown branch instead of matching or failing silently."@x-gmeow-english ;
     gmeow:useWhen "Use for query choice expected value with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid expecting an unknown or missing value; an unknown answer takes the choice’s unknown target."@x-gmeow-english ;
+    gmeow:howToUse "State once a known value of the selected axis; information and completeness values are not converted into each other."@x-gmeow-english ;
     skos:example "ex:record gmeow:choiceExpectedValue ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryVerdictChoice ;
     logic:range logic:Thing .
@@ -601,8 +601,8 @@ gmeow:executesQueryNode
     rdfs:label "executed query node"@x-gmeow-english ;
     skos:definition "The reusable query-node description realized by this consumer-reported occurrence."@x-gmeow-english ;
     gmeow:useWhen "Use for executed query node with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid pointing it at a query graph or another execution; the value is one reusable node description."@x-gmeow-english ;
+    gmeow:howToUse "Name one QueryProgramNode on each execution; repeated runs of the node are separate occurrences."@x-gmeow-english ;
     skos:example "ex:record gmeow:executesQueryNode ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryNodeExecution ;
     logic:range gmeow:QueryProgramNode .
@@ -614,7 +614,7 @@ gmeow:querySelectedBranch
     rdfs:label "query execution selected branch"@x-gmeow-english ;
     skos:definition "The resolved query target of a reported outer verdict-choice or internal comparison evaluation, coherent with its actual declared State and bound answer context. A matching outer evaluation resolves the comparison’s matching target, not the immediate left comparison node itself."@x-gmeow-english ;
     gmeow:useWhen "Use for query execution selected branch with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid recording the internal comparison node as the branch of a matching outer evaluation; record the target that comparison resolves."@x-gmeow-english ;
     gmeow:howToUse "Supply choiceEvaluationState and record the resolved matching, known-nonmatching or outer unknown target appropriate to the executed node; an inner execution uses its unique structural outer context at its own State without inventing an outer execution."@x-gmeow-english ;
     skos:example "ex:record gmeow:querySelectedBranch ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryNodeExecution ;
@@ -627,8 +627,8 @@ gmeow:iterationUniverse
     rdfs:label "query iteration universe"@x-gmeow-english ;
     skos:definition "Finite candidate-set descriptor bounding this iteration. Its declared membership is complete for this operation."@x-gmeow-english ;
     gmeow:useWhen "Use for query iteration universe with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid naming an open-ended source whose membership can still grow during the loop."@x-gmeow-english ;
+    gmeow:howToUse "Name one InformationObject that holds, through queryCandidate, every candidate a state is allowed to contain."@x-gmeow-english ;
     skos:example "ex:record gmeow:iterationUniverse ex:value ."@x-gmeow-english ;
     logic:domain gmeow:ConvergentQueryIteration ;
     logic:range gmeow:InformationObject .
@@ -640,8 +640,8 @@ gmeow:queryConvergenceCriterion
     rdfs:label "query convergence criterion"@x-gmeow-english ;
     skos:definition "The selected finite monotone set-equality criterion. Selection declares semantics, not a proof that a run converged."@x-gmeow-english ;
     gmeow:useWhen "Use for query convergence criterion with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the selected criterion as proof that any run reached a fixed point."@x-gmeow-english ;
+    gmeow:howToUse "Select queryFiniteSetEquality, once, on the ConvergentQueryIteration."@x-gmeow-english ;
     skos:example "ex:record gmeow:queryConvergenceCriterion ex:value ."@x-gmeow-english ;
     logic:domain gmeow:ConvergentQueryIteration ;
     logic:range logic:QualityValue .
@@ -653,8 +653,8 @@ gmeow:queryIterationState
     rdfs:label "query execution iteration state"@x-gmeow-english ;
     skos:definition "A measured state of this iteration execution, including seed zero and the final completed state."@x-gmeow-english ;
     gmeow:useWhen "Use for query execution iteration state with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid attaching a state from another run, or two different states at one index."@x-gmeow-english ;
+    gmeow:howToUse "Link every measured state of the execution, from seed index zero through the completed count without gaps."@x-gmeow-english ;
     skos:example "ex:record gmeow:queryIterationState ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryNodeExecution ;
     logic:range gmeow:QueryIterationState .
@@ -666,8 +666,8 @@ gmeow:queryIterationCount
     rdfs:label "query completed iteration count"@x-gmeow-english ;
     skos:definition "Number of completed body executions; a partially executed next pass does not increment it."@x-gmeow-english ;
     gmeow:useWhen "Use for query completed iteration count with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid counting the seed state or a partly executed pass."@x-gmeow-english ;
+    gmeow:howToUse "Supply on the loop execution the number of completed body passes, which no queryStateIndex exceeds."@x-gmeow-english ;
     skos:example "Number of completed body executions; a partially executed next pass does not increment it. Example declaration: gmeow:queryIterationCount rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ."@x-gmeow-english ;
     logic:domain gmeow:QueryNodeExecution ;
     logic:range xsd:nonNegativeInteger .
@@ -679,8 +679,8 @@ gmeow:queryStateIndex
     rdfs:label "query iteration state index"@x-gmeow-english ;
     skos:definition "Number of body executions completed before this state was recorded."@x-gmeow-english ;
     gmeow:useWhen "Use for query iteration state index with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid numbering a state by its position in serialization or by the pass still in progress."@x-gmeow-english ;
+    gmeow:howToUse "Give the seed zero and each later state the number of body executions completed before it was recorded."@x-gmeow-english ;
     skos:example "Number of body executions completed before this state was recorded. Example declaration: gmeow:queryStateIndex rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ."@x-gmeow-english ;
     logic:domain gmeow:QueryIterationState ;
     logic:range xsd:nonNegativeInteger .
@@ -692,8 +692,8 @@ gmeow:queryIterationFinalState
     rdfs:label "query final iteration state"@x-gmeow-english ;
     skos:definition "State after the measured completed count; it is retained even when the run stopped without convergence."@x-gmeow-english ;
     gmeow:useWhen "Use for query final iteration state with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the presence of a final state as convergence; consult queryIterationTermination."@x-gmeow-english ;
+    gmeow:howToUse "Name the state reached after the completed count, also when a budget stopped the run."@x-gmeow-english ;
     skos:example "ex:record gmeow:queryIterationFinalState ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryNodeExecution ;
     logic:range gmeow:QueryIterationState .
@@ -705,8 +705,8 @@ gmeow:queryIterationTermination
     rdfs:label "query iteration termination"@x-gmeow-english ;
     skos:definition "Explicit termination distinction: convergence, exhausted budget, or unfinished evaluation. No missing outcome implies convergence."@x-gmeow-english ;
     gmeow:useWhen "Use for query iteration termination with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid omitting the outcome of a loop run and letting a reader assume that it converged."@x-gmeow-english ;
+    gmeow:howToUse "Select converged, budget stopped or unfinished; converged needs a completed pass and equal membership in the last two states."@x-gmeow-english ;
     skos:example "ex:record gmeow:queryIterationTermination ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryNodeExecution ;
     logic:range logic:QualityValue .
@@ -718,8 +718,8 @@ gmeow:selectionDataset
     rdfs:label "SPARQL selection dataset"@x-gmeow-english ;
     skos:definition "The exact dataset descriptor selected for the query; no implicit ambient dataset is substituted."@x-gmeow-english ;
     gmeow:useWhen "Use for sparql selection dataset with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid relying on an ambient or default dataset in place of this statement."@x-gmeow-english ;
+    gmeow:howToUse "Name the one InformationObject that describes the exact dataset the query is to read."@x-gmeow-english ;
     skos:example "ex:record gmeow:selectionDataset ex:value ."@x-gmeow-english ;
     logic:domain gmeow:SparqlSelectionLeaf ;
     logic:range gmeow:InformationObject .
@@ -731,8 +731,8 @@ gmeow:selectionContext
     rdfs:label "SPARQL selection context"@x-gmeow-english ;
     skos:definition "The explicit world or frame in which the selection is interpreted."@x-gmeow-english ;
     gmeow:useWhen "Use for sparql selection context with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid naming the dataset here; the value is the world or frame in which the selection is read."@x-gmeow-english ;
+    gmeow:howToUse "State the context explicitly on the selection leaf, even when only one world is in play."@x-gmeow-english ;
     skos:example "ex:record gmeow:selectionContext ex:value ."@x-gmeow-english ;
     logic:domain gmeow:SparqlSelectionLeaf ;
     logic:range logic:Thing .
@@ -744,8 +744,8 @@ gmeow:selectionInput
     rdfs:label "SPARQL selection input descriptor"@x-gmeow-english ;
     skos:definition "The binding and parameter descriptor, including an explicitly empty input when there are no parameters."@x-gmeow-english ;
     gmeow:useWhen "Use for sparql selection input descriptor with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid leaving it off a query that has no parameters; name an explicitly empty input."@x-gmeow-english ;
+    gmeow:howToUse "Name one InformationObject describing the bindings and parameters passed to the SELECT."@x-gmeow-english ;
     skos:example "ex:record gmeow:selectionInput ex:value ."@x-gmeow-english ;
     logic:domain gmeow:SparqlSelectionLeaf ;
     logic:range gmeow:InformationObject .
@@ -757,8 +757,8 @@ gmeow:selectionOutput
     rdfs:label "SPARQL selection output descriptor"@x-gmeow-english ;
     skos:definition "The declared binding-row output descriptor, not evidence that an execution already produced rows."@x-gmeow-english ;
     gmeow:useWhen "Use for sparql selection output descriptor with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the descriptor to report the rows that a run returned."@x-gmeow-english ;
+    gmeow:howToUse "Name one InformationObject describing the shape of the binding rows the SELECT declares."@x-gmeow-english ;
     skos:example "ex:record gmeow:selectionOutput ex:value ."@x-gmeow-english ;
     logic:domain gmeow:SparqlSelectionLeaf ;
     logic:range gmeow:InformationObject .
@@ -770,8 +770,8 @@ gmeow:selectionNodeKind
     rdfs:label "SPARQL selection node kind"@x-gmeow-english ;
     skos:definition "The IR tag logic:Query, a NodeKind individual. This attachment does not install a native query frontend."@x-gmeow-english ;
     gmeow:useWhen "Use for sparql selection node kind with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading this tag as installing a native query frontend."@x-gmeow-english ;
+    gmeow:howToUse "Name the individual logic:Query; it is a NodeKind value, not a class for the leaf."@x-gmeow-english ;
     skos:example "ex:record gmeow:selectionNodeKind ex:value ."@x-gmeow-english ;
     logic:domain gmeow:SparqlSelectionLeaf ;
     logic:range logic:NodeKind .
@@ -783,8 +783,8 @@ gmeow:selectionText
     rdfs:label "SPARQL selection text"@x-gmeow-english ;
     skos:definition "Verbatim well-formed SELECT text with its PREFIX and BASE declarations. The consumer must admit the text as selection-only before execution; declaring this leaf does not parse it."@x-gmeow-english ;
     gmeow:useWhen "Use for sparql selection text with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid editing or normalising the query text, or assuming that declaring it has validated it."@x-gmeow-english ;
+    gmeow:howToUse "Supply one xsd:string holding the SELECT verbatim with its PREFIX and BASE declarations."@x-gmeow-english ;
     skos:example "Verbatim well-formed SELECT text with its PREFIX and BASE declarations. The consumer must admit the text as selection-only before execution; declaring this leaf does not parse it. Example declaration: gmeow:selectionText rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ."@x-gmeow-english ;
     logic:domain gmeow:SparqlSelectionLeaf ;
     logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string rdf:langString rdf:dirLangString ) ] .
@@ -796,8 +796,8 @@ gmeow:selectionLanguage
     rdfs:label "SPARQL selection language"@x-gmeow-english ;
     skos:definition "The explicitly selected SPARQL SELECT language contract, excluding updates, SERVICE calls and other external effects."@x-gmeow-english ;
     gmeow:useWhen "Use for sparql selection language with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid selecting a language contract that admits updates or SERVICE calls."@x-gmeow-english ;
+    gmeow:howToUse "Select querySparqlSelect, once, on the selection leaf."@x-gmeow-english ;
     skos:example "ex:record gmeow:selectionLanguage ex:value ."@x-gmeow-english ;
     logic:domain gmeow:SparqlSelectionLeaf ;
     logic:range logic:QualityValue .
@@ -809,8 +809,8 @@ gmeow:effectiveEnactmentAgent
     rdfs:label "effective enactment agent"@x-gmeow-english ;
     skos:definition "The Agent whose effective authority an enactment ran under. This is not its recorder, tool or provider by default, and the assertion is not an authorization certificate."@x-gmeow-english ;
     gmeow:useWhen "Use for effective enactment agent with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid filling it from the recorder, tool or provider, or reading it as proof that a permission check passed."@x-gmeow-english ;
+    gmeow:howToUse "State it on the logic:Enactment whose effective authority is known, naming that Agent."@x-gmeow-english ;
     skos:example "ex:record gmeow:effectiveEnactmentAgent ex:value ."@x-gmeow-english ;
     logic:domain logic:Enactment ;
     logic:range gmeow:Agent .
@@ -1022,8 +1022,8 @@ gmeow:queryAdmissionContract
     rdfs:label "query admission contract"@x-gmeow-english ;
     skos:definition "The explicitly selected consumer admission contract for a graph or feedback description, not evidence that execution occurred."@x-gmeow-english ;
     gmeow:useWhen "Use for query admission contract with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading the selected contract as a record that the consumer admitted or ran the description."@x-gmeow-english ;
+    gmeow:howToUse "Select one logic:ReasoningContract; a query graph and a convergent iteration both take queryStratifiedFeedbackContract."@x-gmeow-english ;
     skos:example "ex:record gmeow:queryAdmissionContract ex:value ."@x-gmeow-english ;
     logic:range logic:ReasoningContract .
 
@@ -1034,8 +1034,8 @@ gmeow:fusionTieOrder
     rdfs:label "query fusion stable tie order"@x-gmeow-english ;
     skos:definition "A source-stable nonnegative ordinal, unique within the fusion output. Equal-score candidates are displayed in ascending ordinal without changing their equal scores."@x-gmeow-english ;
     gmeow:useWhen "Use for query fusion stable tie order with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the ordinal to rank candidates whose scores differ; it only orders the display of equal scores."@x-gmeow-english ;
+    gmeow:howToUse "Give every score of one fusion a different nonnegative ordinal that the source keeps stable."@x-gmeow-english ;
     skos:example "A source-stable nonnegative ordinal, unique within the fusion output. Equal-score candidates are displayed in ascending ordinal without changing their equal scores. Example declaration: gmeow:fusionTieOrder rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/query-program> ."@x-gmeow-english ;
     logic:domain gmeow:QueryFusionScore ;
     logic:range xsd:nonNegativeInteger .
@@ -3714,8 +3714,8 @@ gmeow:queryExecutionInput
     rdfs:label "query execution input"@x-gmeow-english ;
     skos:definition "The actual input information object consumed by this query-node execution."@x-gmeow-english ;
     gmeow:useWhen "Use for query execution input with explicit source bindings."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, authorization or completeness from a declaration alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain the selected graph, identities and source evidence; apply the canonical obligations in this module."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid naming an input that the node only declares, or information that another pass consumed."@x-gmeow-english ;
+    gmeow:howToUse "Link the occurrence to each InformationObject it consumed, such as the previous state for a pass of a loop body."@x-gmeow-english ;
     skos:example "ex:record gmeow:queryExecutionInput ex:value ."@x-gmeow-english ;
     logic:domain gmeow:QueryNodeExecution ;
     logic:range gmeow:InformationObject .
