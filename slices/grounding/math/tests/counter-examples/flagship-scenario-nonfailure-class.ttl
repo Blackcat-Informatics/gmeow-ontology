@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for the math: slice's thin math:FlagshipScenarioShape: a
+# Counter-example for the math: slice's thin math:FlagshipScenarioFailureClassConstraint: a
 # gmeow:FlagshipScenario that binds ALL links — gmeow:demonstratedByExample,
 # gmeow:demonstratedByCompetency, gmeow:demonstratedByProducer,
 # gmeow:guardedByCounterExample, AND gmeow:enforcesFailureClass — so the shared

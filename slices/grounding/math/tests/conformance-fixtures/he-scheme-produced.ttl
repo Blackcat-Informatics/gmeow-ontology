@@ -9,7 +9,7 @@
 # math:preservedOperation and its math:preservationLaw. It makes no ring, security or noise
 # claim, because the producer implements none of them. The additive law
 # Dec(Enc(a) ⊕ Enc(b)) = a ⊕ b is verified exactly in the producer. Conforms to
-# math:HomomorphismShape and math:PreservationLawShape. Bound by ex:ecHeSchemeProduced.
+# math:Homomorphism-shape and math:PreservationLawNodeKindConstraint. Bound by ex:ecHeSchemeProduced.
 @prefix math:  <https://blackcatinformatics.ca/math/> .
 @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .

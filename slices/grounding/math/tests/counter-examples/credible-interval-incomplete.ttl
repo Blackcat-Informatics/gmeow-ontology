@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:IncompleteCredibleIntervalShape (Rule I5): a
+# Counter-example for math:CredibleInterval-shape (Rule I5): a
 # math:CredibleInterval naming its posterior context through math:hasPosterior (so the
 # posterior arm's sh:minCount 1 is SATISFIED) but omitting math:credibleMass, tripping the
 # mass arm's sh:minCount 1 — shacl.MinCountConstraintComponent (math:IncompleteCredibleInterval).

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Well-formed: an intensional set whose member condition denotes a logic: formula
-# (a resource, the denotation seam). Conforms to math:IntensionalSetShape. Bound by
+# (a resource, the denotation seam). Conforms to math:SetBuilderMemberConditionNodeKindConstraint. Bound by
 # ex:ecIntensionalSet.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .

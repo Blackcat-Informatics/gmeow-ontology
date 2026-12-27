@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:RationalValueShape: a math:RationalValue whose
+# Counter-example for math:RationalValueDenominatorNonZeroConstraint: a math:RationalValue whose
 # math:denominator is 0. p/0 is not a rational value, so the exact carrier is
 # ill-formed. The numerator is present and both are integers. The generated
 # views include shacl.NotConstraintComponent and the constraint's derived

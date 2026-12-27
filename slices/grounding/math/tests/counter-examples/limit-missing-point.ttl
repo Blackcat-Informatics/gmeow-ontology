@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:LimitShape: a math:Limit naming its expression but omitting
+# Counter-example for math:Limit-shape: a math:Limit naming its expression but omitting
 # math:limitPoint (sh:minCount 1). Validation MUST emit shacl.MinCountConstraintComponent
 # (math:UnderspecifiedLimit). Bound by ex:ecLimitMissingPoint.
 @prefix math: <https://blackcatinformatics.ca/math/> .

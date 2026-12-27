@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:DerivativeShape: a math:Derivative naming what it
+# Counter-example for math:Derivative-shape: a math:Derivative naming what it
 # differentiates and its order but omitting math:withRespectToVariable (sh:minCount 1).
 # Validation MUST emit shacl.MinCountConstraintComponent (math:UnderspecifiedDerivative).
 # Bound by ex:ecDerivativeMissingVariable.

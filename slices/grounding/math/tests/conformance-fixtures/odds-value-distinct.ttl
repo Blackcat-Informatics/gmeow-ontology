@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Clean conformance fixture for math:ProbabilityScaleDisjointShape (Rule P2): a lawful
+# Clean conformance fixture for the probability-scale disjointness axiom (Rule P2): a lawful
 # math:OddsValue (odds of 3:1, value 3.0, outside [0, 1] as odds legitimately may be) that
 # is NOT typed math:ProbabilityValue, and which recovers its probability through a declared
 # math:ProbabilityScaleTransform rather than being conflated with it. Because it is not a

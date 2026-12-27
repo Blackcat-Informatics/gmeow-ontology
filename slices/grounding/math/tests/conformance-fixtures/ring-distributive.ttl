@@ -3,7 +3,7 @@
 #
 # Well-formed: a math:Ring declaring its carrier, both operations, an axiom, and — through
 # math:satisfiesDistributivity — the distributivity law that ties multiplication to
-# addition. Conforms to math:RingDistributivityShape and math:AlgebraicStructureShape.
+# addition. Conforms to math:Ring-shape and math:AlgebraicStructure-shape.
 # Bound by ex:ecRingDistributive.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .

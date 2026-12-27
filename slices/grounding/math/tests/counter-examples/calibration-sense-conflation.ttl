@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:CalibrationSenseConflationShape (Rule D2): ONE node typed BOTH
+# Counter-example for the calibration-sense disjointness axiom (Rule D2): ONE node typed BOTH
 # math:CalibrationDiagnostic AND math:StabilityCalibrationRecord — the STATISTICAL
 # calibration sense (a model's predicted probabilities against observed frequencies)
 # conflated with the TOPOLOGICAL sense (a credence calibrated against a bottleneck stability
@@ -10,9 +10,9 @@
 # parents), so the sh:not [ sh:class math:StabilityCalibrationRecord ] fires —
 # shacl.NotConstraintComponent (math:CalibrationSenseConflation).
 # Single violation: the node is COMPLETE for BOTH kinds — its math:diagnosticFor and
-# math:diagnosticMethod satisfy math:UnanchoredDiagnosticShape (Rule D1), and its
+# math:diagnosticMethod satisfy math:ModelDiagnostic-shape (Rule D1), and its
 # math:calibrationEvidence, math:credenceDerivationKind, and math:stabilityGuarantee satisfy
-# math:StabilityCalibrationRecordShape — so ONLY the sh:not fires, EXACTLY ONE finding, no
+# math:StabilityCalibrationRecord-shape — so ONLY the sh:not fires, EXACTLY ONE finding, no
 # completeness sibling. Every supporting object (the fit, the lifetime, the filtration, the
 # homology group) is well-formed for its own shape.
 # Back-reference: math:CalibrationSenseConflation (slices/grounding/math/module.ttl).

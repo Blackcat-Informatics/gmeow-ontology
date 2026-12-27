@@ -162,7 +162,7 @@ ex:lightcone a math:Set .
 # ideal point r = +∞ the half-line approaches but never reaches. All four roles
 # (original space, compactifying map, compactified space, boundary at infinity)
 # plus the conformal factor are named, so this conforms to the derived
-# math:CompactificationShape. Pure math: the geometry a Lorentzian-radial case
+# math:Compactification-shape. Pure math: the geometry a Lorentzian-radial case
 # reuses downstream, authored here neutrally.
 ex:radialCompactification a math:ConformalCompactification ;
     rdfs:label "Conformal compactification of the radial half-line [0, ∞)"@x-gmeow-english ;

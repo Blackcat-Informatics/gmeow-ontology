@@ -1,20 +1,20 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:IllFramedPValueShape (Rule I1): the SAME lang: -> logic: -> math:
+# Counter-example for math:PValueFrameConstraint (Rule I1): the SAME lang: -> logic: -> math:
 # round-trip as examples/pvalue-tri-slice.ttl — the sentence "the p-value was
 # 0.03" grounded as a lang:SurfaceForm realizing an analyzed lang:ComposedForm, a
 # lang:Denotation (lang:denotesLogicFormula) targeting a logic:Formula, and that formula's
 # first argument (logic:termIri) IS the math:PValue — EXCEPT the p-value drops its tail: it
 # omits BOTH math:tailDefinition AND math:alternativeSidedness. A p-value with a null and a
 # statistic but no tail or sidedness is still AMBIGUOUS (one-tailed, two-tailed, and mid-p
-# give different values), so the tail-or-sidedness arm of math:IllFramedPValueShape fires —
+# give different values), so the tail-or-sidedness arm of math:PValueFrameConstraint fires —
 # shacl.SPARQLConstraintComponent (math:IllFramedPValue).
 # Single violation: the test, null-hypothesis, test-statistic, and null-distribution arms are
-# all satisfied so only the tail/sidedness arm bites; math:AlternativeSidednessValueShape (the
+# all satisfied so only the tail/sidedness arm bites; math:PValue-shape (the
 # sh:in gate) is satisfied VACUOUSLY because math:alternativeSidedness is absent; the framed
-# math:ProbabilityValue still satisfies math:ProbabilityValueRangeShape /
-# math:ProbabilityValueFramedShape / math:ProbabilityScaleDisjointShape / math:RationalValueShape;
+# math:ProbabilityValue still satisfies math:ProbabilityValueRangeConstraint /
+# math:ProbabilityValueFramedConstraint / the probability-scale disjointness axiom / math:RationalValueDenominatorNonZeroConstraint;
 # and the well-formed null distribution keeps the P6a/P6b/P7 gates silent — EXACTLY ONE finding.
 # Back-reference: math:PValue / math:IllFramedPValue (slices/grounding/math/module.ttl).
 # Bound by tests/example-conformance.ttl (ex:ecPValueTriSliceIllframedBad).

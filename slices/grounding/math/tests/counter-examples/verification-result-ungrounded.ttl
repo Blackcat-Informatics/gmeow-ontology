@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:FormalVerificationResultShape: a formal-verification result
+# Counter-example for math:FormalVerificationResultGroundingConstraint: a formal-verification result
 # object with NO grounding observation — the QED verdict stated as unconditional truth
 # rather than a verdict held from the checker's vantage (math:ResultRoleConflation avoided
 # by keeping it a result object, but it must still be grounded BY an observation). It fails

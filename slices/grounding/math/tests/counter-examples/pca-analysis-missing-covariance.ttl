@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:PCAAnalysisShape: a PCA declaring every required input,
+# Counter-example for math:PCAAnalysis-shape: a PCA declaring every required input,
 # policy, and output EXCEPT the math:covarianceOperator it decomposes (sh:minCount 1).
 # All other roles are present, isolating the missing-covariance violation to a single
 # finding. Validation MUST emit shacl.MinCountConstraintComponent and NO other finding

@@ -5,7 +5,7 @@
 # integration domain, and the measure it integrates against — and, as a
 # math:BindingExpression, the math:VariableDeclaration it binds (the integration
 # variable) and its body through an indexed math:argumentSlot. Conforms to
-# math:IntegralShape and math:BindingExpressionShape. Bound by ex:ecIntegralFramed.
+# math:Integral-shape and math:BindingExpression-shape. Bound by ex:ecIntegralFramed.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .
 

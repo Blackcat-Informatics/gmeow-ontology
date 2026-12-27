@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Clean conformance fixture for math:UnanchoredDiagnosticShape (Rule D1): a
+# Clean conformance fixture for math:ModelDiagnostic-shape (Rule D1): a
 # math:ModelDiagnostic anchored to BOTH what it evaluates and how — it names the
 # math:FittedModel it checks through math:diagnosticFor (satisfying the sh:minCount 1
 # fitted-model arm) and the method it applies through math:diagnosticMethod (satisfying

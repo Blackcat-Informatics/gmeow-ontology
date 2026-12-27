@@ -2369,10 +2369,10 @@ ex:cqLawObjectReferentsShape a logic:ResultShape ;
 ex:cqLawObjectReferents a gmeow:CompetencyQuestion ;
     gmeow:cqQuery "PREFIX logic: <https://blackcatinformatics.ca/logic/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT ?lawKind ?term WHERE { VALUES ?lawKind { logic:Constraint logic:Formula } ?term rdfs:range ?lawKind } ORDER BY ?lawKind ?term" ;
     gmeow:cqReasoning gmeow:reasoningNone ;
-    gmeow:cqRationale "Reads every relation whose range is a formula or constraint. Formula references cover composition, enforcement, recovery, queries and sequent structure. queryFormula selects the question of a contextual evaluation without asserting it as an axiom. violatedLaw names the constraint whose enforcement failed. Exact rows expose a removed referent or an unintended new authoring surface." ;
+    gmeow:cqRationale "Reads every relation whose range is a formula or constraint. Formula references cover composition, temporal operators, enforcement, recovery, presentations, queries, sequent structure, plan guards and drive-history clauses. queryFormula selects the question of a contextual evaluation without asserting it as an axiom. violatedLaw names the constraint whose enforcement failed. Exact rows expose a removed referent or an unintended new authoring surface." ;
     gmeow:cqResultShape ex:cqLawObjectReferentsShape ;
     gmeow:cqExactRows true ;
-    gmeow:cqExpectRow ex:cqLawObjectReferentsRowConstraintviolatedLaw , ex:cqLawObjectReferentsRowFormulaand , ex:cqLawObjectReferentsRowFormulaantecedent , ex:cqLawObjectReferentsRowFormulaclause , ex:cqLawObjectReferentsRowFormulacompletenessFormula , ex:cqLawObjectReferentsRowFormulaconsequent , ex:cqLawObjectReferentsRowFormulaexists , ex:cqLawObjectReferentsRowFormulaforall , ex:cqLawObjectReferentsRowFormulahasFormula , ex:cqLawObjectReferentsRowFormulaiff , ex:cqLawObjectReferentsRowFormulaintegrity , ex:cqLawObjectReferentsRowFormulalawAdmits , ex:cqLawObjectReferentsRowFormulamethodApplicability , ex:cqLawObjectReferentsRowFormulanecessarily , ex:cqLawObjectReferentsRowFormulanot , ex:cqLawObjectReferentsRowFormulaor , ex:cqLawObjectReferentsRowFormulapossibly , ex:cqLawObjectReferentsRowFormulaprogramQuery , ex:cqLawObjectReferentsRowFormularecoveryTransform , ex:cqLawObjectReferentsRowFormulasequentContext , ex:cqLawObjectReferentsRowFormulasequentSuccedent , ex:cqLawObjectReferentsRowFormulaverdictProbe , ex:cqLawObjectReferentsRowFormulaqueryFormula .
+    gmeow:cqExpectRow ex:cqLawObjectReferentsRowConstraintviolatedLaw , ex:cqLawObjectReferentsRowFormulaand , ex:cqLawObjectReferentsRowFormulaantecedent , ex:cqLawObjectReferentsRowFormulaclause , ex:cqLawObjectReferentsRowFormulacompletenessFormula , ex:cqLawObjectReferentsRowFormulaconsequent , ex:cqLawObjectReferentsRowFormulaexists , ex:cqLawObjectReferentsRowFormulaforall , ex:cqLawObjectReferentsRowFormulahasFormula , ex:cqLawObjectReferentsRowFormulaiff , ex:cqLawObjectReferentsRowFormulaintegrity , ex:cqLawObjectReferentsRowFormulalawAdmits , ex:cqLawObjectReferentsRowFormulamethodApplicability , ex:cqLawObjectReferentsRowFormulanecessarily , ex:cqLawObjectReferentsRowFormulanot , ex:cqLawObjectReferentsRowFormulaor , ex:cqLawObjectReferentsRowFormulapossibly , ex:cqLawObjectReferentsRowFormulaprogramQuery , ex:cqLawObjectReferentsRowFormularecoveryTransform , ex:cqLawObjectReferentsRowFormulasequentContext , ex:cqLawObjectReferentsRowFormulasequentSuccedent , ex:cqLawObjectReferentsRowFormulaverdictProbe , ex:cqLawObjectReferentsRowFormulaqueryFormula , ex:cqLawObjectReferentsRowFormuladriveHistoryClause , ex:cqLawObjectReferentsRowFormulaeventually , ex:cqLawObjectReferentsRowFormulaglobally , ex:cqLawObjectReferentsRowFormulaguard , ex:cqLawObjectReferentsRowFormulanext , ex:cqLawObjectReferentsRowFormulapresentationFormula , ex:cqLawObjectReferentsRowFormulauntil , ex:cqLawObjectReferentsRowFormulauntilLeft .
 
 ex:cqLawObjectReferentsRowFormulanecessarily a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "lawKind" ; gmeow:cellValueIri logic:Formula ] ;
@@ -2481,6 +2481,38 @@ ex:cqLogicFailureClassesRowFormulaAdmissionExhaustion a gmeow:ExpectedRow ;
 ex:cqLawObjectReferentsRowFormulaqueryFormula a gmeow:ExpectedRow ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "lawKind" ; gmeow:cellValueIri logic:Formula ] ;
     gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "term" ; gmeow:cellValueIri logic:queryFormula ] .
+
+ex:cqLawObjectReferentsRowFormuladriveHistoryClause a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "lawKind" ; gmeow:cellValueIri logic:Formula ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "term" ; gmeow:cellValueIri gmeow:driveHistoryClause ] .
+
+ex:cqLawObjectReferentsRowFormulaeventually a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "lawKind" ; gmeow:cellValueIri logic:Formula ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "term" ; gmeow:cellValueIri logic:eventually ] .
+
+ex:cqLawObjectReferentsRowFormulaglobally a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "lawKind" ; gmeow:cellValueIri logic:Formula ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "term" ; gmeow:cellValueIri logic:globally ] .
+
+ex:cqLawObjectReferentsRowFormulaguard a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "lawKind" ; gmeow:cellValueIri logic:Formula ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "term" ; gmeow:cellValueIri logic:guard ] .
+
+ex:cqLawObjectReferentsRowFormulanext a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "lawKind" ; gmeow:cellValueIri logic:Formula ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "term" ; gmeow:cellValueIri logic:next ] .
+
+ex:cqLawObjectReferentsRowFormulapresentationFormula a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "lawKind" ; gmeow:cellValueIri logic:Formula ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "term" ; gmeow:cellValueIri logic:presentationFormula ] .
+
+ex:cqLawObjectReferentsRowFormulauntil a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "lawKind" ; gmeow:cellValueIri logic:Formula ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "term" ; gmeow:cellValueIri logic:until ] .
+
+ex:cqLawObjectReferentsRowFormulauntilLeft a gmeow:ExpectedRow ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "lawKind" ; gmeow:cellValueIri logic:Formula ] ;
+    gmeow:rowCell [ a gmeow:ExpectedCell ; gmeow:cellVar "term" ; gmeow:cellValueIri logic:untilLeft ] .
 
 # The selected context vocabulary has distinct schema and attribution roles.
 ex:cqContextVocabularyRoles a gmeow:CompetencyQuestion ;

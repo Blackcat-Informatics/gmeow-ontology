@@ -22,7 +22,7 @@
 - [ ] new/changed GMEOW terms have an rdfs:label, skos:definition, and gUFO grounding
 - [ ] no reference-only (NC/ND/share-alike/copyleft) axioms copied into the vocabulary
 - [ ] no secrets or local-only paths introduced
-- [ ] CLA Assistant check completed or not required for this contributor
+- [ ] CLA Assistant’s required `license/cla` check has passed
 
 ## Notes
 

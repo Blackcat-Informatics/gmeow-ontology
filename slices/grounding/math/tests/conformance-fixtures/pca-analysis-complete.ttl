@@ -4,7 +4,7 @@
 # Well-formed: a PCA analysis declaring its input, centering and scaling policy,
 # the covariance operator it decomposes, its eigensolver, and its full outputs —
 # components, loadings, scores, explained variance, and residual. Conforms to
-# math:PCAAnalysisShape; the covariance operator carries the math:Function frame
+# math:PCAAnalysis-shape; the covariance operator carries the math:Function frame
 # (domain/codomain as math:Set) it inherits. Bound by ex:ecPCAAnalysisComplete.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .

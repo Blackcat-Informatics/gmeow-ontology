@@ -11,8 +11,9 @@
 #   * the MODEL QUANTITY — a coefficient the estimate names (math:estimatedParameter);
 #   * the PROCEDURE — a math:Estimator (an inverse-probability-weighted estimator);
 #   * the RESULT — a math:Estimate, the structured result object that names its estimand
-#     AND its estimator, so math:UnderspecifiedEstimateShape stays silent (a bare
-#     number naming neither its target nor its act would fire math:UnderspecifiedEstimate).
+#     AND its estimator, so math:EstimateTargetConstraint and the estimator requirement
+#     both stay silent (a bare number naming neither its target nor its act would fire
+#     math:UnderspecifiedEstimate).
 #
 # A math:Statistic describes a data function, not evidence of a computed value.
 # A math:ModelAssumption is a condition requiring appropriate methods and evidence;

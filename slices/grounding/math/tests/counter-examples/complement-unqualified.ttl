@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:ComplementShape: a math:Complement that names its
+# Counter-example for math:Complement-shape: a math:Complement that names its
 # ambient space but omits math:complementSemantics (sh:minCount 1), so validation
 # MUST emit shacl.MinCountConstraintComponent (and no other finding). Naming the
 # ambient space isolates the missing-semantics violation to a single finding.

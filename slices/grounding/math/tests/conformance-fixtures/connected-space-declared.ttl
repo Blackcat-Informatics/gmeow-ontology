@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Well-formed: a connected space that declares its connectedness (not assumed).
-# Conforms to math:ConnectedSpaceShape. Bound by ex:ecConnectedSpaceDeclared.
+# Conforms to math:ConnectedSpace-shape. Bound by ex:ecConnectedSpaceDeclared.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .

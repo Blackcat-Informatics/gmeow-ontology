@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Well-formed: a math:ApproximateValue naming the exact number it approximates and
-# its error, distinct from that exact number. Conforms to math:ApproximateValueShape.
+# its error, distinct from that exact number. Conforms to math:ApproximateValue-shape.
 # Bound by ex:ecApproximationFramed.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .

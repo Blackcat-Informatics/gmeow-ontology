@@ -4,7 +4,7 @@
 # Well-formed: a series naming its general term and carrying a convergence with a
 # declared mode — and, as a math:BindingExpression, the math:VariableDeclaration it
 # binds (the summation index) and its body through an indexed math:argumentSlot.
-# Conforms to math:SeriesShape, math:ConvergenceShape, and math:BindingExpressionShape.
+# Conforms to math:Series-shape, math:Convergence-shape, and math:BindingExpression-shape.
 # Bound by ex:ecSeriesConvergent.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .

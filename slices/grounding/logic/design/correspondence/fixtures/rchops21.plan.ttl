@@ -22,10 +22,10 @@
     # DLM:  preconditions  has_lymphoma_diagnosis
     logic:precondition [ logic:holds gmeow:has_lymphoma_diagnosis ] ;
     # DLM:  cycle_period = 3w ; cycle_repeats = 6   →  a LOOP (not expressible in a pure DAG)
-    logic:body [ a logic:Loop ;
+    logic:planBody [ a logic:Loop ;
         logic:loopVar    "cycle" ;
         logic:loopCount  6 ;
-        logic:loopPeriod "P3W"^^xsd:duration ;
+        logic:loopPeriod "P21D"^^xsd:duration ;     # three weeks; xsd:duration has no week designator
         logic:loopBody ( <urn:gmeow:plan:rchops21/cycle> ) ] .
 
 # One cycle: serial ⊗ premedicate → (guarded) administer → observe.
@@ -40,16 +40,25 @@
 <urn:gmeow:action:premedicate> a logic:ActionSchema ;
     skos:prefLabel "pre-medication (paracetamol 1g, chlorphenamine 10mg)"@en ;
     logic:effect       [ logic:ins gmeow:premedicated ] ;
-    logic:resource     gmeow:infusion-nurse ;            # competes-for-resource ⇒ serialized (build-pipeline executor's resource capture)
+    logic:actionResource gmeow:infusion-nurse ;            # competes-for-resource ⇒ serialized (build-pipeline executor's resource capture)
     logic:capability   gmeow:administer-IV ;
     logic:observation  gmeow:premed-given .
 
 # A guarded branch on a REAL tracked-state condition (not a tag): DLM patient_fit :=
 #   not (platelets.in_range(#very_low) or neutrophils.in_range(#very_low))
+# The guard is a formula the branch evaluates, stated as the equivalent conjunction of two
+# negated atoms. The guard edge owns it, so it is never asserted as a law.
 <urn:gmeow:guard:patient-fit> a logic:GuardedBranch ;
-    logic:guard [ logic:and (
-        [ logic:not [ logic:trackedStateInRange ( gmeow:platelets   gmeow:very_low ) ] ]
-        [ logic:not [ logic:trackedStateInRange ( gmeow:neutrophils gmeow:very_low ) ] ] ) ] ;
+    logic:guard [ a logic:Formula ;
+        logic:and
+            [ a logic:Formula ; logic:not [ a logic:Formula ;
+                logic:relation logic:trackedStateInRange ;
+                logic:argument [ logic:termIndex 0 ; logic:termIri gmeow:platelets ] ,
+                               [ logic:termIndex 1 ; logic:termIri gmeow:very_low ] ] ] ,
+            [ a logic:Formula ; logic:not [ a logic:Formula ;
+                logic:relation logic:trackedStateInRange ;
+                logic:argument [ logic:termIndex 0 ; logic:termIri gmeow:neutrophils ] ,
+                               [ logic:termIndex 1 ; logic:termIri gmeow:very_low ] ] ] ] ;
     logic:then <urn:gmeow:action:administer-regime> ;
     logic:else <urn:gmeow:action:defer-cycle> .          # fallback when not fit
 
@@ -65,13 +74,15 @@ gmeow:gfr         a gmeow:TrackedState ; logic:currency "P1D"^^xsd:duration .
     #   doxorubicin *= case bilirubin.range in {high:0.5, very_high:0.25, crit_high:0.0}
     #   cyclophosphamide *= case platelets.range × case gfr.range
     logic:effect       [ logic:ins gmeow:chop-administered ] ;
-    logic:resource     gmeow:infusion-chair , gmeow:cytotoxic-pharmacy ;
+    logic:actionResource gmeow:infusion-chair , gmeow:cytotoxic-pharmacy ;
     logic:capability   gmeow:administer-cytotoxic ;
     # NONDETERMINISTIC outcome set with per-outcome compensation (a pure DAG cannot express this):
-    logic:outcome [ logic:outcomeCase gmeow:tolerated ;        logic:then gmeow:continue ] ;
-    logic:outcome [ logic:outcomeCase gmeow:adverse-reaction ; logic:compensation <urn:gmeow:action:manage-reaction> ] ;
+    logic:nondeterministicOutcome [ a logic:Outcome ; logic:outcomeSituation gmeow:tolerated ;        logic:then gmeow:continue ] ;
+    logic:nondeterministicOutcome [ a logic:Outcome ; logic:outcomeSituation gmeow:adverse-reaction ; logic:compensation <urn:gmeow:action:manage-reaction> ] ;
     # Guarded ADDITION for high-IPI patients (DLM: high_ipi := ipi_risk ∈ {high, intermediate_high}):
-    logic:conditionalStep [ logic:guard [ logic:holds gmeow:high_ipi ] ;
+    logic:conditionalStep [ logic:guard [ a logic:Formula ;
+                                logic:relation logic:holds ;
+                                logic:argument [ logic:termIndex 0 ; logic:termIri gmeow:high_ipi ] ] ;
                             logic:then ( gmeow:add-rituximab gmeow:add-methotrexate ) ] .
 
 <urn:gmeow:action:manage-reaction> a logic:ActionSchema ;          # compensation action

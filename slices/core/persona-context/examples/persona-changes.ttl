@@ -32,6 +32,15 @@ ex:openAudience a gmeow:AudienceRing ;
     gmeow:audienceRingScheme ex:audienceScheme ;
     gmeow:audienceRingRank "2"^^xsd:nonNegativeInteger .
 
+# The scheme also ranks an audience that no persona is a register for.
+ex:publicAudience a gmeow:AudienceRing ;
+    gmeow:audienceRingScheme ex:audienceScheme ;
+    gmeow:audienceRingRank "3"^^xsd:nonNegativeInteger .
+
+# Each register persona names the ring it is the register for.
+ex:casualPersona gmeow:personaAudienceRing ex:trustedAudience .
+ex:formalPersona gmeow:personaAudienceRing ex:openAudience .
+
 ex:conversationActivity a gmeow:Activity ;
     gmeow:wasAssociatedWith ex:agent ;
     gmeow:modeTransition ex:change8 , ex:change9 , ex:change10 .

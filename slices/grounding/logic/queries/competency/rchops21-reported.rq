@@ -10,11 +10,11 @@ SELECT ?event ?schema WHERE {
       logic:instantiatesSchema ?schema .
   ?schema a logic:ActionSchema .
   <urn:gmeow:plan:rchops21> a logic:Plan ;
-      logic:body [ a logic:Loop ; logic:loopCount 6 ] .
+      logic:planBody [ a logic:Loop ; logic:loopCount 6 ] .
   <urn:gmeow:guard:patient-fit> a logic:GuardedBranch ;
       logic:then <urn:gmeow:action:administer-regime> ;
       logic:else <urn:gmeow:action:defer-cycle> .
-  <urn:gmeow:action:administer-regime> logic:outcome [
+  <urn:gmeow:action:administer-regime> logic:nondeterministicOutcome [
       logic:compensation <urn:gmeow:action:manage-reaction>
   ] .
 }

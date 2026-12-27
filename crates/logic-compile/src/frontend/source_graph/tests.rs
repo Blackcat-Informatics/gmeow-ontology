@@ -226,6 +226,32 @@ fn undeclared_constructor_root_is_visible_and_its_children_are_not_asserted() {
     );
 }
 
+/// A plan guard is a condition its branch evaluates: the guard edge owns the
+/// formula, so the condition is never compiled as an asserted law and the edge
+/// itself never becomes a domain axiom.
+#[test]
+fn guard_formula_is_owned_by_its_guard_edge_and_not_asserted() {
+    let (program, diagnostics) = parse(&format!(
+        "{FORMULA}
+        ex:branch logic:guard ex:law ; logic:then ex:step ."
+    ));
+    assert!(program.formulas.is_empty());
+    assert!(
+        program
+            .axioms
+            .iter()
+            .all(|axiom| !axiom.predicate.ends_with("guard")),
+        "{:?}",
+        program.axioms
+    );
+    assert!(
+        diagnostics
+            .iter()
+            .all(|diagnostic| diagnostic.severity != Severity::Error),
+        "{diagnostics:?}"
+    );
+}
+
 #[test]
 fn conflicting_term_fields_retain_the_original_formula_anchor() {
     let (_, diagnostics) = parse(

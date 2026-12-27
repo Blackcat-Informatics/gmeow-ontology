@@ -4,7 +4,7 @@
 # Well-formed: a homology group as a fully-framed abelian group — because
 # math:HomologyGroup is a subclass of math:AbelianGroup, it inherits the algebraic-
 # structure gate and must declare its carrier, operation, and an axiom. Conforms to
-# math:AlgebraicStructureShape. Bound by ex:ecHomologyGroupFramed.
+# math:AlgebraicStructure-shape. Bound by ex:ecHomologyGroupFramed.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .
 
