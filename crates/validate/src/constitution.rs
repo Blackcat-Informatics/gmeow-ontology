@@ -8,6 +8,10 @@
 //! existence, and supersession marker sync. The non-graph checks now live here
 //! too, using pure text parsing helpers instead of Python introspection.
 
+mod call_graph;
+
+use call_graph::CallGraph;
+
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
@@ -562,9 +566,6 @@ fn char_literal_len(bytes: &[u8]) -> usize {
 /// cited `meta:symbol` prove a real `.rs` definition rather than any textual
 /// mention (the previous `text.contains` accepted the latter).
 pub fn rust_item_names(rust_text: &str) -> BTreeSet<String> {
-    let fn_re = RUST_ITEM_FN_RE.get_or_init(|| {
-        Regex::new(r"\bfn\s+([A-Za-z_][A-Za-z0-9_]*)").expect("valid rust fn regex")
-    });
     let decl_re = RUST_ITEM_DECL_RE.get_or_init(|| {
         Regex::new(
             r"\b(?:struct|enum|union|trait|type|const|static)\s+(?:mut\s+)?([A-Za-z_][A-Za-z0-9_]*)",
@@ -576,13 +577,10 @@ pub fn rust_item_names(rust_text: &str) -> BTreeSet<String> {
     });
 
     let stripped = strip_rust_comments_and_strings(rust_text);
-    let mut names = BTreeSet::new();
-    for cap in fn_re.captures_iter(&stripped) {
-        names.insert(cap[1].to_string());
-    }
+    let mut names = rust_fn_names(&stripped);
     for cap in decl_re.captures_iter(&stripped) {
         // `const fn foo` / `static fn` — the decl regex captures the `fn`
-        // keyword; the real name is picked up by `fn_re`, so drop `fn` here.
+        // keyword; the real name is picked up by `rust_fn_names`, so drop `fn` here.
         if &cap[1] != "fn" {
             names.insert(cap[1].to_string());
         }
@@ -591,6 +589,17 @@ pub fn rust_item_names(rust_text: &str) -> BTreeSet<String> {
         names.insert(cap[1].to_string());
     }
     names
+}
+
+/// The names of the `fn` items of comment- and string-stripped Rust source.
+fn rust_fn_names(stripped: &str) -> BTreeSet<String> {
+    let fn_re = RUST_ITEM_FN_RE.get_or_init(|| {
+        Regex::new(r"\bfn\s+([A-Za-z_][A-Za-z0-9_]*)").expect("valid rust fn regex")
+    });
+    fn_re
+        .captures_iter(stripped)
+        .map(|cap| cap[1].to_string())
+        .collect()
 }
 
 /// Convert a clap `Subcommand` variant identifier to the subcommand name clap
@@ -960,23 +969,17 @@ pub fn check_references(enforcements: &BTreeMap<String, Enforcement>, root: &Pat
 //
 // A cited `meta:makeTarget` must (a) exist (checked above), (b) be reachable
 // from a gate-aggregate lane, and (c) — when the enforcement also cites Rust
-// `fn`/test symbols — have a static call-name path from the target's entrypoint
+// `fn`/test symbols — have a static call path from the target's entrypoint
 // to each cited symbol. This proves the citation is not merely a name that
 // resolves in isolation but one the target actually *runs*, closing the hollow
-// "cited-but-not-run" gate. The reachability is NAME-BASED and workspace-scoped:
-// it establishes that a static call-name path EXISTS from the target's
-// entrypoint to the symbol — not that the symbol is dynamically executed
-// (macro/trait/fn-pointer indirection is invisible, and same-named fns are not
-// disambiguated by module path). That leniency is deliberate and only ever
-// makes the check MORE permissive, never falsely accusatory.
+// "cited-but-not-run" gate. The reachability is static and workspace-scoped:
+// it establishes that a call path EXISTS from the target's entrypoint to a
+// function of the symbol's name, not that the symbol is dynamically executed.
+// [`call_graph`] states which edges it follows.
 
 static MAKE_ASSIGN_RE: OnceLock<Regex> = OnceLock::new();
 static MAKE_VAR_REF_RE: OnceLock<Regex> = OnceLock::new();
 static MAKE_TARGET_HEAD_RE: OnceLock<Regex> = OnceLock::new();
-static RUST_CALL_RE: OnceLock<Regex> = OnceLock::new();
-static RUST_TEST_ATTR_RE: OnceLock<Regex> = OnceLock::new();
-static CARGO_PKG_NAME_RE: OnceLock<Regex> = OnceLock::new();
-static DISPATCH_ARM_RE: OnceLock<Regex> = OnceLock::new();
 static XTASK_TARGET_RE: OnceLock<Regex> = OnceLock::new();
 
 /// A Makefile target's prerequisites and its recipe command lines (each a
@@ -1029,23 +1032,31 @@ fn makefile_variables(text: &str) -> BTreeMap<String, String> {
     vars
 }
 
-/// Expand `$(VAR)` references (bounded depth; unknown vars and make functions
-/// like `$(if …)` — which contain spaces and so never match — are left as-is
-/// and simply become opaque tokens).
+/// Expand `$(VAR)` references and `$(abspath …)` of one path, which names the
+/// same file (bounded depth; unknown vars and other make functions like
+/// `$(if …)` — which contain spaces and so never match — are left as-is and
+/// simply become opaque tokens).
 fn expand_make_vars(s: &str, vars: &BTreeMap<String, String>) -> String {
     let re = MAKE_VAR_REF_RE.get_or_init(|| {
-        Regex::new(r"\$\(([A-Za-z_][A-Za-z0-9_]*)\)").expect("valid var ref regex")
+        Regex::new(r"\$\((?:abspath\s+([^()$\s]+)|([A-Za-z_][A-Za-z0-9_]*))\)")
+            .expect("valid var ref regex")
     });
     let mut cur = s.to_string();
     for _ in 0..8 {
         let mut changed = false;
         cur = re
-            .replace_all(&cur, |cap: &regex::Captures<'_>| match vars.get(&cap[1]) {
-                Some(v) => {
-                    changed = true;
-                    v.clone()
+            .replace_all(&cur, |cap: &regex::Captures<'_>| {
+                let value = match cap.get(1) {
+                    Some(path) => Some(path.as_str()),
+                    None => vars.get(&cap[2]).map(String::as_str),
+                };
+                match value {
+                    Some(value) => {
+                        changed = true;
+                        value.to_string()
+                    }
+                    None => cap[0].to_string(),
                 }
-                None => cap[0].to_string(),
             })
             .into_owned();
         if !changed {
@@ -1056,8 +1067,9 @@ fn expand_make_vars(s: &str, vars: &BTreeMap<String, String>) -> String {
 }
 
 /// Parse the Makefile into `target → (prereqs, recipe command token lists)`.
-/// Recipe line continuations (`\` at EOL) are joined; leading `@`/`-` recipe
-/// prefixes are stripped; `$(VAR)` references are expanded.
+/// Recipe line continuations (`\` at EOL) are joined; the `@`/`-` prefixes of a
+/// recipe command are stripped; `$(VAR)` references are expanded; a `&&` list is
+/// one command per member ([`shell_commands`]).
 fn makefile_recipes(text: &str) -> BTreeMap<String, TargetRecipe> {
     let head_re = MAKE_TARGET_HEAD_RE.get_or_init(|| {
         // A target header: `name:` (or `name: prereqs`), but NOT an assignment
@@ -1077,10 +1089,11 @@ fn makefile_recipes(text: &str) -> BTreeMap<String, TargetRecipe> {
         }
         if let Some(t) = current {
             let expanded = expand_make_vars(pending, &vars);
-            let toks: Vec<String> = expanded.split_whitespace().map(str::to_string).collect();
-            if !toks.is_empty() {
-                recipes.entry(t.clone()).or_default().commands.push(toks);
-            }
+            recipes
+                .entry(t.clone())
+                .or_default()
+                .commands
+                .extend(shell_commands(&expanded));
         }
         pending.clear();
     };
@@ -1089,8 +1102,12 @@ fn makefile_recipes(text: &str) -> BTreeMap<String, TargetRecipe> {
         if let Some(stripped) = raw.strip_prefix('\t') {
             // Recipe line for the current target.
             let mut line = stripped.trim_start();
-            while let Some(rest) = line.strip_prefix('@').or_else(|| line.strip_prefix('-')) {
-                line = rest.trim_start();
+            // Make reads the prefixes at the start of a command only; a
+            // continuation line may open with an option.
+            if pending.is_empty() {
+                while let Some(rest) = line.strip_prefix('@').or_else(|| line.strip_prefix('-')) {
+                    line = rest.trim_start();
+                }
             }
             pending.push(' ');
             if let Some(cont) = line.strip_suffix('\\') {
@@ -1123,6 +1140,41 @@ fn makefile_recipes(text: &str) -> BTreeMap<String, TargetRecipe> {
     }
     flush_pending(&current, &mut pending, &mut recipes);
     recipes
+}
+
+/// The commands of one joined recipe line: the word lists of its `&&` list,
+/// split only outside quotes and ending where a shell comment starts.
+fn shell_commands(line: &str) -> Vec<Vec<String>> {
+    let mut commands = Vec::new();
+    let mut command: Vec<String> = Vec::new();
+    let mut quote = None;
+    for word in line.split_whitespace() {
+        if quote.is_none() {
+            if word.starts_with('#') {
+                break;
+            }
+            if word == "&&" {
+                commands.push(std::mem::take(&mut command));
+                continue;
+            }
+        }
+        let mut chars = word.chars();
+        while let Some(c) = chars.next() {
+            match (quote, c) {
+                (Some('\''), '\'') | (Some('"'), '"') => quote = None,
+                (Some('\''), _) => {}
+                (_, '\\') => {
+                    chars.next();
+                }
+                (None, '"' | '\'') => quote = Some(c),
+                _ => {}
+            }
+        }
+        command.push(word.to_string());
+    }
+    commands.push(command);
+    commands.retain(|command| !command.is_empty());
+    commands
 }
 
 /// Sub-make targets named by `make <t> …` within a command's tokens (skipping
@@ -1211,30 +1263,69 @@ enum ExecKind {
         packages: Option<BTreeSet<String>>,
         excludes: BTreeSet<String>,
     },
-    /// `gmeow-dev`/`gmeow` `<subcommand>` (kebab name).
-    Subcommand(String),
+    /// `<subcommand>` (kebab name) of the CLI package `cli`.
+    Subcommand { cli: String, name: String },
     /// Anything else — binds nothing (a doctest lane, clippy, a shell script,
     /// or an unrecognised `cargo run` bin).
     Opaque,
 }
 
+/// The developer CLI package.
+const DEV_CLI: &str = "gmeow-dev-cli";
+
+/// The command words after a leading `env` or `export` and its `NAME=value`
+/// assignments. A quoted value may hold spaces and nested quotes
+/// (`NAME="$(cmd "a" | cmd b)"`), so an assignment ends at the word that closes
+/// both its double quotes and its parentheses.
+fn strip_environment(cmd: &[String]) -> &[String] {
+    let mut rest = cmd;
+    if rest
+        .first()
+        .is_some_and(|word| word == "env" || word == "export")
+    {
+        rest = &rest[1..];
+    }
+    while rest.first().is_some_and(|word| word.contains('=')) {
+        let (mut quotes, mut depth) = (0, 0_i32);
+        while let Some((word, tail)) = rest.split_first() {
+            for byte in word.bytes() {
+                match byte {
+                    b'"' => quotes += 1,
+                    b'(' => depth += 1,
+                    b')' => depth -= 1,
+                    _ => {}
+                }
+            }
+            rest = tail;
+            if quotes % 2 == 0 && depth <= 0 {
+                break;
+            }
+        }
+    }
+    rest
+}
+
 /// Classify one already-var-expanded, tokenised leaf command.
 fn classify_command(cmd: &[String]) -> ExecKind {
-    // The producer launcher is an explicit dispatch boundary. Only this exact
-    // executable/operation form delegates to the developer CLI. A build, recipe
-    // inspection, different xtask operation, or echoed command binds no handler.
-    let mut invocation = cmd;
-    if invocation.first().is_some_and(|word| word == "env") {
-        invocation = &invocation[1..];
-    }
-    while invocation.first().is_some_and(|word| word.contains('=')) {
-        invocation = &invocation[1..];
-    }
-    if invocation.len() >= 6
-        && invocation[..5] == ["cargo", "xtask", "producer", "run", "--"]
-        && !invocation[5].starts_with('-')
-    {
-        return ExecKind::Subcommand(invocation[5].clone());
+    // The developer CLI is run through its route script or through the producer
+    // launcher. Only these exact executable/operation forms dispatch a
+    // subcommand. A build, recipe inspection, different xtask operation, or
+    // echoed command binds no handler.
+    let dispatched = match strip_environment(cmd) {
+        [route, sub, ..] if route == "scripts/gmeow-dev-route" => Some(sub),
+        [cargo, xtask, producer, run, separator, sub, ..]
+            if [cargo, xtask, producer, run, separator]
+                == ["cargo", "xtask", "producer", "run", "--"] =>
+        {
+            Some(sub)
+        }
+        _ => None,
+    };
+    if let Some(sub) = dispatched.filter(|sub| !sub.starts_with('-')) {
+        return ExecKind::Subcommand {
+            cli: DEV_CLI.to_string(),
+            name: sub.clone(),
+        };
     }
     let has = |w: &str| cmd.iter().any(|t| t == w);
     if has("cargo") && (has("nextest") || has("test")) {
@@ -1284,46 +1375,49 @@ fn classify_command(cmd: &[String]) -> ExecKind {
             .position(|t| t == "-p" || t == "--package")
             .and_then(|i| cmd.get(i + 1))
             .map(String::as_str);
-        let is_cli = matches!(pkg, Some("gmeow-dev-cli") | Some("gmeow-cli"));
-        if is_cli
+        if let Some(cli @ (DEV_CLI | "gmeow-cli")) = pkg
             && let Some(sub) = cmd
                 .iter()
                 .position(|t| t == "--")
                 .and_then(|dd| cmd.get(dd + 1))
         {
-            return ExecKind::Subcommand(sub.clone());
+            return ExecKind::Subcommand {
+                cli: cli.to_string(),
+                name: sub.clone(),
+            };
         }
         return ExecKind::Opaque;
     }
     ExecKind::Opaque
 }
 
-/// One Rust `fn` definition found in the workspace: its owning package, whether
-/// it carries a `#[test]`/`#[bench]` attribute, and the set of identifiers it
-/// calls (approximate — any `ident(` in its body).
-#[derive(Debug, Default, Clone)]
-struct FnDef {
-    package: String,
-    is_test: bool,
-    callees: BTreeSet<String>,
-}
-
-/// Workspace `fn` index: name → every definition of that name (overloads across
-/// impls/modules/crates are all kept — reachability is intentionally lenient).
-type FnIndex = BTreeMap<String, Vec<FnDef>>;
-
 /// Recursively collect `*.rs` paths under `dir`, skipping any `target` tree.
-fn collect_rs_files(dir: &Path, out: &mut Vec<std::path::PathBuf>) {
-    let Ok(entries) = fs::read_dir(dir) else {
-        return;
+/// `failed` receives each directory or entry that could not be read.
+fn collect_rs_files(
+    dir: &Path,
+    out: &mut Vec<std::path::PathBuf>,
+    failed: &mut Vec<(std::path::PathBuf, std::io::Error)>,
+) {
+    let entries = match fs::read_dir(dir) {
+        Ok(entries) => entries,
+        Err(e) => {
+            failed.push((dir.to_path_buf(), e));
+            return;
+        }
     };
-    for entry in entries.flatten() {
-        let path = entry.path();
+    for entry in entries {
+        let path = match entry {
+            Ok(entry) => entry.path(),
+            Err(e) => {
+                failed.push((dir.to_path_buf(), e));
+                continue;
+            }
+        };
         if path.is_dir() {
             if path.file_name().and_then(|n| n.to_str()) == Some("target") {
                 continue;
             }
-            collect_rs_files(&path, out);
+            collect_rs_files(&path, out, failed);
         } else if path.extension().and_then(|e| e.to_str()) == Some("rs") {
             out.push(path);
         }
@@ -1336,190 +1430,12 @@ fn collect_rs_files(dir: &Path, out: &mut Vec<std::path::PathBuf>) {
 #[must_use]
 pub fn rust_item_names_under(dir: &Path) -> BTreeSet<String> {
     let mut files = Vec::new();
-    collect_rs_files(dir, &mut files);
+    collect_rs_files(dir, &mut files, &mut Vec::new());
     files
         .into_iter()
         .filter_map(|path| fs::read_to_string(path).ok())
         .flat_map(|text| rust_item_names(&text))
         .collect()
-}
-
-/// Every workspace package under `crates/*`, mapped `package-name → crate dir`.
-fn workspace_packages(root: &Path) -> BTreeMap<String, std::path::PathBuf> {
-    let name_re = CARGO_PKG_NAME_RE.get_or_init(|| {
-        Regex::new(r#"(?m)^\s*name\s*=\s*"([^"]+)""#).expect("valid pkg name regex")
-    });
-    let mut pkgs = BTreeMap::new();
-    let crates = root.join("crates");
-    let Ok(entries) = fs::read_dir(&crates) else {
-        return pkgs;
-    };
-    for entry in entries.flatten() {
-        let dir = entry.path();
-        let manifest = dir.join("Cargo.toml");
-        if let Ok(text) = fs::read_to_string(&manifest)
-            && let Some(cap) = name_re.captures(&text)
-        {
-            pkgs.insert(cap[1].to_string(), dir);
-        }
-    }
-    pkgs
-}
-
-/// Parse all `fn` definitions in one `.rs` file into `index`, tagging each with
-/// `package`, whether it is a test, and its called-identifier set. Operates on
-/// the comment/string-stripped source so call sites in comments/strings do not
-/// pollute the call graph.
-fn index_rust_file(text: &str, package: &str, index: &mut FnIndex) {
-    let fn_re = RUST_ITEM_FN_RE.get_or_init(|| {
-        Regex::new(r"\bfn\s+([A-Za-z_][A-Za-z0-9_]*)").expect("valid rust fn regex")
-    });
-    let call_re = RUST_CALL_RE.get_or_init(|| {
-        Regex::new(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*\(").expect("valid rust call regex")
-    });
-    let test_re = RUST_TEST_ATTR_RE.get_or_init(|| {
-        Regex::new(r"#\s*\[\s*(?:[A-Za-z_][A-Za-z0-9_]*\s*::\s*)*(?:test|bench)\b")
-            .expect("valid rust test-attr regex")
-    });
-    const KEYWORDS: &[&str] = &[
-        "if", "while", "for", "match", "return", "fn", "let", "as", "in", "loop", "move",
-    ];
-
-    let stripped = strip_rust_comments_and_strings(text);
-    let b = stripped.as_bytes();
-    for cap in fn_re.captures_iter(&stripped) {
-        let name = cap[1].to_string();
-        let name_m = cap.get(1).expect("fn name group");
-        let fn_kw_start = cap.get(0).expect("fn match").start();
-
-        // Signature scan from just after the name: balance ()/[] and stop at the
-        // first depth-0 `{` (body) or `;` (bodiless decl).
-        let mut i = name_m.end();
-        let mut depth: i32 = 0;
-        let mut body_start: Option<usize> = None;
-        while i < b.len() {
-            match b[i] {
-                b'(' | b'[' => depth += 1,
-                b')' | b']' => depth -= 1,
-                b'{' if depth <= 0 => {
-                    body_start = Some(i);
-                    break;
-                }
-                b';' if depth <= 0 => break,
-                _ => {}
-            }
-            i += 1;
-        }
-
-        let mut def = FnDef {
-            package: package.to_string(),
-            is_test: false,
-            callees: BTreeSet::new(),
-        };
-        // Attributes bind to this fn iff they sit between the previous item
-        // terminator (`;`/`{`/`}`) and the `fn` keyword.
-        let attr_from = stripped[..fn_kw_start]
-            .rfind([';', '{', '}'])
-            .map(|p| p + 1)
-            .unwrap_or(0);
-        if test_re.is_match(&stripped[attr_from..fn_kw_start]) {
-            def.is_test = true;
-        }
-        if let Some(bs) = body_start {
-            // Balance the body braces to find its end.
-            let mut d: i32 = 0;
-            let mut j = bs;
-            let mut end = bs;
-            while j < b.len() {
-                match b[j] {
-                    b'{' => d += 1,
-                    b'}' => {
-                        d -= 1;
-                        if d == 0 {
-                            end = j;
-                            break;
-                        }
-                    }
-                    _ => {}
-                }
-                j += 1;
-            }
-            for c in call_re.captures_iter(&stripped[bs..end.max(bs)]) {
-                let callee = &c[1];
-                if !KEYWORDS.contains(&callee) {
-                    def.callees.insert(callee.to_string());
-                }
-            }
-        }
-        index.entry(name).or_default().push(def);
-    }
-}
-
-/// Build the workspace `fn` index once (all `crates/*` packages).
-fn build_fn_index(root: &Path) -> FnIndex {
-    let mut index: FnIndex = BTreeMap::new();
-    for (pkg, dir) in workspace_packages(root) {
-        let mut files = Vec::new();
-        collect_rs_files(&dir, &mut files);
-        for f in files {
-            if let Ok(text) = fs::read_to_string(&f) {
-                index_rust_file(&text, &pkg, &mut index);
-            }
-        }
-    }
-    index
-}
-
-/// Names reachable from `roots` by following called-identifier edges through
-/// workspace `fn` definitions (a callee is followed only if it names a defined
-/// workspace fn — the strictness lever). Returns the set of all reached names,
-/// which includes the roots themselves.
-fn reachable_names(roots: &BTreeSet<String>, index: &FnIndex) -> BTreeSet<String> {
-    let mut seen: BTreeSet<String> = BTreeSet::new();
-    let mut stack: Vec<String> = roots.iter().cloned().collect();
-    while let Some(name) = stack.pop() {
-        if !seen.insert(name.clone()) {
-            continue;
-        }
-        if let Some(defs) = index.get(&name) {
-            for def in defs {
-                for callee in &def.callees {
-                    if !seen.contains(callee) && index.contains_key(callee) {
-                        stack.push(callee.clone());
-                    }
-                }
-            }
-        }
-    }
-    seen
-}
-
-/// Map each CLI subcommand (kebab name) to its handler fn identifier, read from
-/// the `match cli.command { Commands::Variant … => path::handler(…) }` dispatch
-/// in each CLI crate's `lib.rs`.
-fn cli_subcommand_handlers(root: &Path) -> BTreeMap<String, String> {
-    let arm_re = DISPATCH_ARM_RE.get_or_init(|| {
-        Regex::new(
-            r"Commands::([A-Za-z_][A-Za-z0-9_]*)(?:\s*\{[^}]*\}|\s*\([^)]*\))?\s*=>\s*(?:\{[\s\S]*?)?(?:[A-Za-z_][A-Za-z0-9_]*::)*([A-Za-z_][A-Za-z0-9_]*)\s*\(",
-        )
-        .expect("valid dispatch-arm regex")
-    });
-    let mut map = BTreeMap::new();
-    for rel in [
-        "crates/gmeow-cli/src/lib.rs",
-        "crates/gmeow-dev-cli/src/lib.rs",
-    ] {
-        let Ok(text) = fs::read_to_string(root.join(rel)) else {
-            continue;
-        };
-        let stripped = strip_rust_comments_and_strings(&text);
-        for cap in arm_re.captures_iter(&stripped) {
-            let variant = &cap[1];
-            let handler = cap[2].to_string();
-            map.entry(variant_to_kebab(variant)).or_insert(handler);
-        }
-    }
-    map
 }
 
 /// Names of every documented top-level workflow target — a header line
@@ -1577,44 +1493,45 @@ fn gate_lane_targets(
 fn names_reached_by_target(
     target: &str,
     recipes: &BTreeMap<String, TargetRecipe>,
-    handlers: &BTreeMap<String, String>,
-    index: &FnIndex,
-    test_names_by_pkg: &BTreeMap<String, BTreeSet<String>>,
+    graph: &CallGraph,
     xtask_targets: &BTreeSet<String>,
 ) -> BTreeSet<String> {
-    let mut roots: BTreeSet<String> = BTreeSet::new();
+    let mut tests: BTreeSet<usize> = BTreeSet::new();
+    let mut handlers: BTreeSet<usize> = BTreeSet::new();
     for t in reached_targets(target, recipes, xtask_targets) {
         let Some(recipe) = recipes.get(&t) else {
             continue;
         };
         for cmd in &recipe.commands {
             match classify_command(cmd) {
-                ExecKind::Nextest { packages, excludes } => match packages {
-                    None => {
-                        for (pkg, names) in test_names_by_pkg {
-                            if !excludes.contains(pkg) {
-                                roots.extend(names.iter().cloned());
-                            }
-                        }
-                    }
-                    Some(pkgs) => {
-                        for pkg in &pkgs {
-                            if let Some(names) = test_names_by_pkg.get(pkg) {
-                                roots.extend(names.iter().cloned());
-                            }
-                        }
-                    }
-                },
-                ExecKind::Subcommand(sub) => {
-                    if let Some(handler) = handlers.get(&sub) {
-                        roots.insert(handler.clone());
-                    }
+                ExecKind::Nextest { packages, excludes } => {
+                    tests.extend(graph.tests().filter_map(|(id, package)| {
+                        let selected = match &packages {
+                            Some(packages) => packages.contains(package),
+                            None => !excludes.contains(package),
+                        };
+                        selected.then_some(id)
+                    }));
+                }
+                ExecKind::Subcommand { cli, name } => {
+                    handlers.extend(graph.handler(&cli, &name));
                 }
                 ExecKind::Opaque => {}
             }
         }
     }
-    reachable_names(&roots, index)
+    let mut names = graph.reachable_names(&tests, true);
+    names.extend(graph.reachable_names(&handlers, false));
+    names
+}
+
+/// Whether the cited `artifact` is a Rust source that declares `fn symbol`.
+fn declares_rust_fn(root: &Path, artifact: &str, symbol: &str) -> bool {
+    let path = root.join(artifact);
+    path.extension().is_some_and(|extension| extension == "rs")
+        && fs::read_to_string(path).is_ok_and(|text| {
+            rust_fn_names(&strip_rust_comments_and_strings(&text)).contains(symbol)
+        })
 }
 
 /// makeTarget → symbol execution binding and gate-lane membership, over every
@@ -1652,7 +1569,7 @@ fn check_target_bindings(
     }
 
     // ── makeTarget → symbol execution binding (H2) ─────────────────────────
-    // Only build the (expensive) workspace fn index when a node co-cites both
+    // Only build the (expensive) workspace call graph when a node co-cites both
     // an existing make target and Rust fn symbols.
     let needs_binding = enforcements
         .values()
@@ -1660,19 +1577,8 @@ fn check_target_bindings(
     if !needs_binding {
         return findings;
     }
-    let index = build_fn_index(root);
-    let handlers = cli_subcommand_handlers(root);
-    let mut test_names_by_pkg: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
-    for (fname, defs) in &index {
-        for def in defs {
-            if def.is_test {
-                test_names_by_pkg
-                    .entry(def.package.clone())
-                    .or_default()
-                    .insert(fname.clone());
-            }
-        }
-    }
+    let (graph, unindexed) = CallGraph::build(root);
+    findings.extend(unindexed);
 
     // Memoise per-target reachable-name closures across enforcements.
     let mut reach_cache: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
@@ -1688,23 +1594,30 @@ fn check_target_bindings(
         }
         for symbol in &enforcement.symbols {
             // Binding only applies to Rust fn/test symbols (the only thing a
-            // make target can be said to *execute*). A symbol with no fn
-            // definition anywhere in the workspace is a type/const/ontology
+            // make target can be said to *execute*). A symbol that neither the
+            // graph nor a cited artifact shows as a fn is a type/const/ontology
             // term — its existence is covered by the symbol check, and it is
             // not "run", so it is out of binding scope.
-            if !index.contains_key(symbol) {
+            if !graph.defines(symbol) {
+                if let Some(artifact) = enforcement
+                    .artifacts
+                    .iter()
+                    .find(|artifact| declares_rust_fn(root, artifact, symbol))
+                {
+                    findings.push(error(
+                        "unindexed-symbol",
+                        format!(
+                            "{name}: symbol {} is a fn in {} that the call graph does not contain, so no cited makeTarget is shown to run it",
+                            py_repr(symbol),
+                            py_repr(artifact)
+                        ),
+                    ));
+                }
                 continue;
             }
             let bound = cited_targets.iter().any(|target| {
                 let reachable = reach_cache.entry((*target).clone()).or_insert_with(|| {
-                    names_reached_by_target(
-                        target,
-                        &recipes,
-                        &handlers,
-                        &index,
-                        &test_names_by_pkg,
-                        &xtask_targets,
-                    )
+                    names_reached_by_target(target, &recipes, &graph, &xtask_targets)
                 });
                 reachable.contains(symbol)
             });

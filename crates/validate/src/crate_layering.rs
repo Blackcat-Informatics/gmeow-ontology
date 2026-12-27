@@ -113,7 +113,7 @@ fn layering_stage() -> StageId {
     StageId::new("validate.crate-layering")
 }
 
-fn crate_name(manifest: &Value) -> Option<&str> {
+pub(crate) fn crate_name(manifest: &Value) -> Option<&str> {
     manifest
         .get("package")
         .and_then(Value::as_table)
@@ -121,7 +121,7 @@ fn crate_name(manifest: &Value) -> Option<&str> {
         .and_then(Value::as_str)
 }
 
-fn dependency_tables(manifest: &Value) -> Vec<&gmeow_toml_value::Table> {
+pub(crate) fn dependency_tables(manifest: &Value) -> Vec<&gmeow_toml_value::Table> {
     let mut tables = Vec::new();
     for key in DEP_TABLE_KEYS {
         if let Some(table) = manifest.get(key).and_then(Value::as_table) {
