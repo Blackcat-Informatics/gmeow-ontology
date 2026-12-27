@@ -355,6 +355,47 @@ fn legacy_signature_lowers_a_named_class_list_shared_with_a_nominal() {
     assert!(schema["$defs"]["Person"]["properties"]["gmeow:displayName"].is_object());
 }
 
+/// A canonical `logic:domain` union stays the one domain that the OWL projection
+/// states: the schema ontology adds no named domain for a member of the union.
+#[test]
+fn schema_ontology_keeps_a_canonical_union_as_one_domain() {
+    let owl = br"
+        @prefix g: <https://blackcatinformatics.ca/gmeow/> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        g:Dog a owl:Class .
+        g:Person a owl:Class .
+        g:caption a owl:DatatypeProperty ;
+            rdfs:domain <https://blackcatinformatics.ca/logic/class-expression/012345abcdef> .
+        <https://blackcatinformatics.ca/logic/class-expression/012345abcdef>
+            a owl:Class ; owl:unionOf ( g:Dog g:Person ) .
+    ";
+    let modules = purrdf::parse_dataset(
+        br"
+        @prefix g: <https://blackcatinformatics.ca/gmeow/> .
+        @prefix logic: <https://blackcatinformatics.ca/logic/> .
+        g:caption a logic:DatatypeProperty ; logic:domain [ logic:unionOf ( g:Dog g:Person ) ] .
+        ",
+        "text/turtle",
+        None,
+    )
+    .expect("canonical union domain parses");
+    let ontology = schema_ontology(owl, &modules).expect("canonical union domain lowers");
+    let caption = ontology
+        .term_id_by_iri("https://blackcatinformatics.ca/gmeow/caption")
+        .expect("the property is retained");
+    let domain = ontology
+        .term_id_by_iri(RDFS_DOMAIN)
+        .expect("domain predicate");
+    let domains: Vec<_> = default_graph_pattern(&ontology, Some(caption), Some(domain), None)
+        .map(|quad| ontology.resolve(quad.o))
+        .collect();
+    assert!(
+        matches!(domains[..], [TermRef::Blank { .. }]),
+        "one union domain: {domains:?}"
+    );
+}
+
 /// The schema ontology builds over properties that state a property-restriction domain.
 /// A canonical `logic:domain` restriction, the form the kernel slice authors for
 /// `gmeow:hasGranularity`, names no class, so it adds no named domain. A property that states two restrictions in the legacy `rdfs:domain` spelling
