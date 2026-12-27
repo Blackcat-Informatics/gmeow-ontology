@@ -1144,9 +1144,9 @@ gmeow:hasSatisfactionCondition
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "has satisfaction condition"@x-gmeow-english ;
     skos:definition "A goal's source-stated satisfaction condition, ordered by entryOrdinal on the condition occurrence. It is prose criteria, independent of the executable logic:hasGoalCondition expression."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use to list the prose conditions a source says must hold for a goal to count as met."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid compiling the prose into logic:hasGoalCondition or reading the listed conditions as already evaluated."@x-gmeow-english ;
+    gmeow:howToUse "Link one Condition occurrence per item with conditionText, verifierKey and a zero-based entryOrdinal, and configure a verifier for each key."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:hasSatisfactionCondition ex:target ."@x-gmeow-english ;
     logic:domain gmeow:Goal ;
@@ -1159,8 +1159,8 @@ gmeow:ConditionVerifier
     rdfs:label "Condition Verifier"@x-gmeow-english ;
     skos:definition "An information-object descriptor naming a condition key, verification method and expected content. It configures verification without being a Criterion, an observation, an executable check or a satisfaction verdict."@x-gmeow-english ;
     gmeow:useWhen "Use when the source explicitly records a configured condition-verification descriptor."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the descriptor as a scoring criterion, as the observation that verification produced or as a statement that the condition holds."@x-gmeow-english ;
+    gmeow:howToUse "Give it one verifierKey and one conditionVerifierKind, add any expected content, and link it from its goal with hasConditionVerifier."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:descriptor a gmeow:ConditionVerifier ."@x-gmeow-english ;
     logic:subClassOf gmeow:InformationObject .
@@ -1171,9 +1171,9 @@ gmeow:hasConditionVerifier
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "has condition verifier"@x-gmeow-english ;
     skos:definition "A goal's configured condition verifier. Matching source keys associate the descriptor with a condition of this same goal; selecting it supplies no evidence or verdict."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use to attach to a goal the descriptor configuring how one of its conditions is to be checked."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid attaching a verifier whose key matches no condition of this goal, or counting the link as a passed check."@x-gmeow-english ;
+    gmeow:howToUse "Link the Goal to each ConditionVerifier and give each verifier the same key as the condition it serves."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:hasConditionVerifier ex:target ."@x-gmeow-english ;
     logic:domain gmeow:Goal ;
@@ -1185,9 +1185,9 @@ gmeow:conditionVerifierKind
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "condition verifier kind"@x-gmeow-english ;
     skos:definition "The configured method of a condition verifier, distinct from verifierKind on an actual artifact verification observation. A method selection never asserts that it ran or succeeded."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use to state by what method a configured verifier is meant to check its condition."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using verifierKind, which belongs to an artifact verification that was actually observed."@x-gmeow-english ;
+    gmeow:howToUse "Give each ConditionVerifier a VerifierKind value; the choice selects evidence requirements but runs no check."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:conditionVerifierKind ex:target ."@x-gmeow-english ;
     logic:domain gmeow:ConditionVerifier ;
@@ -1199,8 +1199,8 @@ gmeow:verifierKey
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "verifier key"@x-gmeow-english ;
     skos:definition "The exact source key naming a checked condition, retained on its Condition occurrence, ConditionVerifier descriptor and reified goal-evaluation evidence citation. Equality is scoped to the containing goal and exact evaluation citation, never global identity or whitespace normalization."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
+    gmeow:useWhen "Use to give a condition, its verifier and the citation reifier of its evidence the common key that joins them within one goal."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating a key as a global identifier or changing its spacing or datatype between the three places."@x-gmeow-english ;
     gmeow:howToUse "Keep the supplied xsd:string or xsd:token key on its actual condition, configured verifier and exact evidence citation. Retain the same complete literal, including datatype, across those scoped bindings."@x-gmeow-english ;
     skos:scopeNote "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. These declarations do not install a token lexical checker. Key binding remains local to the containing goal and exact evaluation citation; it does not establish global identity."@x-gmeow-english ;
     skos:example "ex:record gmeow:verifierKey \"source-value\" ."@x-gmeow-english ;
@@ -1213,9 +1213,9 @@ gmeow:verifierTitle
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "verifier title"@x-gmeow-english ;
     skos:definition "The source's artifact title used by a verifier, verbatim. A title does not identify artifact bytes, prove existence or replace a versioned artifact reference."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use when a verifier is configured to look for an artifact the source names only by title."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid resolving the title to particular bytes or using it as a versioned artifact reference."@x-gmeow-english ;
+    gmeow:howToUse "Keep the title verbatim on the ConditionVerifier and cite the actual artifact through its observation once one is found."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:verifierTitle \"source-value\" ."@x-gmeow-english ;
     logic:domain gmeow:ConditionVerifier ;
@@ -1229,9 +1229,9 @@ gmeow:expectedText
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "expected text"@x-gmeow-english ;
     skos:definition "Expected source wording, retained verbatim with its supplied language and direction. Expectation is independent of observed content and does not become evidence by repetition."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source configures a verifier with the wording it expects to find."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid recording observed wording here or letting a repeated expectation stand in for evidence."@x-gmeow-english ;
+    gmeow:howToUse "Put the expected literal on the ConditionVerifier, keeping language and direction exactly as configured."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:expectedText \"source-value\" ."@x-gmeow-english ;
     logic:domain gmeow:ConditionVerifier ;
@@ -1245,9 +1245,9 @@ gmeow:expectedStatement
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "expected statement"@x-gmeow-english ;
     skos:definition "An expected observation statement represented as a native RDF 1.2 triple term, shared with an explicit rdf:reifies binding. Quotation preserves structure without asserting the quoted proposition or implementing a checker."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use when a verifier expects a particular triple to be what an observation reports."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid asserting the expected triple as fact or writing it as a text string."@x-gmeow-english ;
+    gmeow:howToUse "Give the descriptor the triple term and repeat that identical term in rdf:reifies on the same node."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "Retain the expected triple term and its explicit reification: ex:descriptor gmeow:expectedStatement <<( ex:item gmeow:displayable true )>> ; rdf:reifies <<( ex:item gmeow:displayable true )>> ."@x-gmeow-english ;
     logic:domain gmeow:ConditionVerifier .
@@ -1258,8 +1258,8 @@ gmeow:expectedWorldObject
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "expected world object"@x-gmeow-english ;
     skos:definition "The exact unresolved simulated-object identifier supplied by the source. Resolution requires a provider-and-world-scoped WorldObjectRecord; matching text alone never creates an object identity."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
+    gmeow:useWhen "Use on a world-object verifier to hold the simulator’s handle for the object expected to exist."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid turning the handle into an object IRI or matching it without the provider and world it came from."@x-gmeow-english ;
     gmeow:howToUse "Keep the supplied xsd:string or xsd:token identifier on ConditionVerifier with its source attribution. Retain provider-and-world context and any separately established object resolution."@x-gmeow-english ;
     skos:scopeNote "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. These declarations do not install a token lexical checker. Matching unresolved spelling does not identify objects across providers or worlds."@x-gmeow-english ;
     skos:example "ex:record gmeow:expectedWorldObject \"source-value\" ."@x-gmeow-english ;
@@ -1380,8 +1380,8 @@ gmeow:conditionKey
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "condition key"@x-gmeow-english ;
     skos:definition "The exact source condition-evidence key on a goal evaluation. It joins a configured verifier and condition within the evaluated goal, preserving the original literal and datatype without token normalization."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
+    gmeow:useWhen "Use on a goal evaluation to name which condition of the evaluated goal its cited evidence bears on."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid matching keys across different goals, or trimming or retyping the literal to make a join succeed."@x-gmeow-english ;
     gmeow:howToUse "Keep the supplied xsd:string or xsd:token key on the actual GoalEvaluation. Its condition, configured verifier and exact evidence citation retain the same complete literal, including datatype."@x-gmeow-english ;
     skos:scopeNote "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. These declarations do not install a token lexical checker. Existing same-goal and exact-citation laws remain in force; a matching key alone is not proof that a condition held."@x-gmeow-english ;
     skos:example "ex:record gmeow:conditionKey \"source-value\" ."@x-gmeow-english ;
@@ -1394,9 +1394,9 @@ gmeow:evidenceItem
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "evidence item"@x-gmeow-english ;
     skos:definition "Source evidence wording on a goal evaluation when no evidence span is available. This fallback text preserves the claim but is never interchangeable with a cited observation, memory, note, actor or environment record."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use only as fallback wording for evidence on a goal evaluation when no evidence span can be cited."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid counting this prose as the structured evidence that a completed positive evaluation requires for its verifier kind."@x-gmeow-english ;
+    gmeow:howToUse "Put the source’s words on the GoalEvaluation, and prefer groundedIn evidence spans whenever they are supplied."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:evidenceItem \"source-value\" ."@x-gmeow-english ;
     logic:domain logic:GoalEvaluation ;
@@ -1410,9 +1410,9 @@ gmeow:adoptedFrom
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "adopted from"@x-gmeow-english ;
     skos:definition "The actual Desire from which an Intention was adopted, specializing wasDerivedFrom. This provenance link does not assert that every desire is adopted or that the intention succeeds."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use when a source shows which particular desire an intention was taken up from."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid linking a goal, a request or a free-text origin; the origin wording belongs in commitmentOrigin."@x-gmeow-english ;
+    gmeow:howToUse "Point the Intention at the Desire node itself; the general wasDerivedFrom link follows from this one."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:adoptedFrom ex:target ."@x-gmeow-english ;
     logic:domain gmeow:Intention ;
@@ -1425,9 +1425,9 @@ gmeow:followedPlan
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "followed plan"@x-gmeow-english ;
     skos:definition "The source prose plan followed at an attempt start. Its information object carries planText without requiring an executable logic:Plan, compiled prescription or fabricated prescription version."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source says which written plan an attempt set out to follow."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid requiring or fabricating an executable logic:Plan for prose, or linking the plan from a finish event."@x-gmeow-english ;
+    gmeow:howToUse "On the attempt-start event, link an InformationObject that carries the prose in planText."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:followedPlan ex:target ."@x-gmeow-english ;
     logic:domain gmeow:Event ;
@@ -1439,9 +1439,9 @@ gmeow:planText
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "plan text"@x-gmeow-english ;
     skos:definition "The verbatim source wording of a prose plan, preserving supplied language and direction. It is neither a compiled program nor a claim that the plan was executed."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use for the wording of a plan that exists only as prose."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid parsing the text into program steps or treating its existence as evidence the plan was carried out."@x-gmeow-english ;
+    gmeow:howToUse "Attach the plan’s words to its InformationObject, the node that followedPlan points to."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:planText \"source-value\" ."@x-gmeow-english ;
     logic:domain gmeow:InformationObject ;
@@ -1455,9 +1455,9 @@ gmeow:attemptSummary
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "attempt summary"@x-gmeow-english ;
     skos:definition "The source's verbatim summary on an attempt-finish event. It reports the attempt without entailing goal satisfaction and does not specialize the Entity-domain description property."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use for the account of an attempt that the source wrote when the attempt finished."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading a favourable summary as goal satisfaction, or using description, which belongs to entities rather than events."@x-gmeow-english ;
+    gmeow:howToUse "Put the verbatim text on the attempt-finish event, with whatever language and direction it arrived in."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:attemptSummary \"source-value\" ."@x-gmeow-english ;
     logic:domain gmeow:Event ;
@@ -1471,9 +1471,9 @@ gmeow:bodyCause
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "body cause"@x-gmeow-english ;
     skos:definition "The runtime's exact source wording for why an attempt body stopped. It remains independent of the controlled attemptStop code, intention lifecycle and goal verdict."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use for the runtime’s own words on why the body of an attempt stopped."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid mapping the wording onto an attemptStop code or treating it as the reason an intention or goal changed."@x-gmeow-english ;
+    gmeow:howToUse "Record it verbatim on the attempt-finish event alongside, not instead of, the controlled stop code."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:bodyCause \"source-value\" ."@x-gmeow-english ;
     logic:domain gmeow:Event ;
@@ -1487,9 +1487,9 @@ gmeow:nextAction
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "next action"@x-gmeow-english ;
     skos:definition "The proposed next action recorded verbatim on an attempt finish. A proposal is neither an executed event nor an adopted intention."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use for the step a finishing attempt proposes to take next."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid recording the proposal as something done or as a newly adopted intention."@x-gmeow-english ;
+    gmeow:howToUse "Keep the proposed step as verbatim text on the attempt-finish event, and record its execution separately if it happens."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:nextAction \"source-value\" ."@x-gmeow-english ;
     logic:domain gmeow:Event ;
@@ -1503,9 +1503,9 @@ gmeow:intentionEventSequence
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "intention event sequence"@x-gmeow-english ;
     skos:definition "The writer's original nonnegative event numbering within an actual intention and source context. The exact statement is attributed to its actual writer; numbering need not be zero-based and is never inferred from clocks."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use when the writer numbered the events of an intention and that order must be kept as written."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid renumbering from zero, sorting by timestamps or comparing numbers from different writers or contexts."@x-gmeow-english ;
+    gmeow:howToUse "Put a nonNegativeInteger on the event and name the intention with intentionTransitionOf; reify the event-number statement itself, giving its writer in wasAttributedTo and its source context in accordingTo."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:intentionEventSequence \"1\"^^xsd:nonNegativeInteger ."@x-gmeow-english ;
     logic:domain gmeow:Event ;
@@ -1517,9 +1517,9 @@ gmeow:deadlineAt
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "deadline at"@x-gmeow-english ;
     skos:definition "The source-stated deadline instant of an intention. Preserve supplied precision, timezone and temporal frame; no date, timezone or deadline completion is inferred from missing fields."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use for the instant by which a source says an intention is due."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid confusing the deadline with a scheduled review or completing a partial date to obtain a dateTime."@x-gmeow-english ;
+    gmeow:howToUse "Set an xsd:dateTime on the Intention preserving the given timezone and precision; keep coarser dates on their temporal records."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:deadlineAt \"2030-05-01T09:00:00Z\"^^xsd:dateTime ."@x-gmeow-english ;
     logic:domain gmeow:Intention ;
@@ -1531,9 +1531,9 @@ gmeow:nextReviewAt
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "next review at"@x-gmeow-english ;
     skos:definition "The source-stated next review instant of an intention. A scheduled review does not assert a review occurred, and missing precision or timezone is never invented."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use for the instant at which a source says an intention is next to be looked at again."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid treating it as a completion deadline or as the record of a review that took place."@x-gmeow-english ;
+    gmeow:howToUse "Place the scheduled xsd:dateTime on the Intention with its stated timezone; an adoption’s as-written value goes in adoptionNextReviewAt."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:nextReviewAt \"2030-05-01T09:00:00Z\"^^xsd:dateTime ."@x-gmeow-english ;
     logic:domain gmeow:Intention ;
@@ -1627,9 +1627,9 @@ gmeow:eventReason
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "event reason"@x-gmeow-english ;
     skos:definition "The verbatim source reason for an intention-related event, independently attributed and retaining language and direction. It neither replaces event type nor proves the stated cause."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use for the source’s stated explanation of an intention-related event."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using the reason as the event’s type or presenting it as an established cause."@x-gmeow-english ;
+    gmeow:howToUse "Add the reason verbatim to the Event it explains, attributed to whoever gave it."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:eventReason \"source-value\" ."@x-gmeow-english ;
     logic:domain gmeow:Event ;
@@ -1643,8 +1643,8 @@ gmeow:engineContract
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "engine contract"@x-gmeow-english ;
     skos:definition "The exact source engine-contract identifier governing a recorded event. Preserve all code points and spacing; the identifier alone supplies neither an implemented contract nor an execution receipt."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
+    gmeow:useWhen "Use on a recorded event to name the engine contract that the source says governed it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid normalizing the identifier or taking its presence as proof that a matching engine was run."@x-gmeow-english ;
     gmeow:howToUse "Keep the supplied xsd:string or xsd:token engine-contract identifier on the recorded Event with its source attribution. Retain any actual contract artifact or execution evidence separately."@x-gmeow-english ;
     skos:scopeNote "Preserve the supplied lexical form and datatype: verbatim xsd:string and explicitly supplied xsd:token are admitted. Do not normalize whitespace, retype a string or infer token typing. These declarations do not install a token lexical checker. Naming a contract does not authenticate its implementation or establish that an event executed under it."@x-gmeow-english ;
     skos:example "ex:record gmeow:engineContract \"source-value\" ."@x-gmeow-english ;
@@ -1657,9 +1657,9 @@ gmeow:auditText
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "audit text"@x-gmeow-english ;
     skos:definition "The source's unparsed tool audit line, verbatim with supplied language and direction. Retaining the line neither parses a contract nor turns an unrecognized audit into success or a malformed value."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use to keep an audit line that a tool emitted about a call exactly as written, without parsing it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid extracting a success flag from the line or classifying an unfamiliar format as a malformed value."@x-gmeow-english ;
+    gmeow:howToUse "Attach the whole line as a string on the ToolCall it concerns, leaving any contract interpretation as separate evidence."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:auditText \"source-value\" ."@x-gmeow-english ;
     logic:domain gmeow:ToolCall ;
@@ -1673,9 +1673,9 @@ gmeow:commitmentText
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "commitment text"@x-gmeow-english ;
     skos:definition "The self-commitment wording of an intention, verbatim. It records the agent's own commitment without manufacturing another party, contractual Commitment or achieved goal."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use for the words in which an agent committed itself to an intention."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid creating a contractual Commitment or a second party from it, or taking it as the goal having been met."@x-gmeow-english ;
+    gmeow:howToUse "Store the exact commitment sentence on the Intention, with its supplied language and base direction."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:commitmentText \"source-value\" ."@x-gmeow-english ;
     logic:domain gmeow:Intention ;
@@ -1689,9 +1689,9 @@ gmeow:commitmentOrigin
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "commitment origin"@x-gmeow-english ;
     skos:definition "The source's verbatim wording for the origin of a self-commitment. It is a source claim, distinct from structured adoption provenance and contractual authority."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use for what the source says, in its own words, about where a self-commitment came from."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid turning the wording into an adoptedFrom link or a grant of contractual authority without separate evidence."@x-gmeow-english ;
+    gmeow:howToUse "Keep the phrase on the Intention as a literal; add adoptedFrom only when an actual Desire is identified."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:commitmentOrigin \"source-value\" ."@x-gmeow-english ;
     logic:domain gmeow:Intention ;
@@ -1705,9 +1705,9 @@ gmeow:releaseReason
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "release reason"@x-gmeow-english ;
     skos:definition "The verbatim source reason a self-commitment was released, attached to its closed IntentionTenure. Retain the actual interval end and history rather than erasing the intention or inventing an end date."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this relation and its context."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inventing missing source bindings or inferring execution and success from this record alone."@x-gmeow-english ;
-    gmeow:howToUse "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."@x-gmeow-english ;
+    gmeow:useWhen "Use for why, in the source’s words, a self-commitment was let go when its tenure closed."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid putting it on the Intention or writing it for a tenure with no stated end."@x-gmeow-english ;
+    gmeow:howToUse "Add the reason to the IntentionTenure that carries endedAtTime or hasEndInstant."@x-gmeow-english ;
     skos:scopeNote "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."@x-gmeow-english ;
     skos:example "ex:record gmeow:releaseReason \"source-value\" ."@x-gmeow-english ;
     logic:domain gmeow:IntentionTenure ;
@@ -3234,7 +3234,7 @@ gmeow:episodeLeft
     skos:example "ex:report gmeow:episodeLeft ex:episodeA ."@x-gmeow-english ;
     gmeow:useWhen "Use when the source explicitly identifies the episode Activity it reports leaving."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid targeting an activity descriptor, a report artifact or a persona instead of the episode occurrence."@x-gmeow-english ;
-    gmeow:howToUse "Link the EpisodeTransition report to the supplied Activity endpoint and preserve the exact declaration’s source and frame."@x-gmeow-english .
+    gmeow:howToUse "Point from the transition report to the Activity departed; any episodeLasted duration on that report refers to this episode."@x-gmeow-english .
 
 gmeow:episodeEntered
     a logic:ObjectProperty ;
@@ -3248,7 +3248,7 @@ gmeow:episodeEntered
     skos:example "ex:report gmeow:episodeEntered ex:episodeB ."@x-gmeow-english ;
     gmeow:useWhen "Use when the source explicitly identifies the episode Activity it reports entering."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid targeting a proposed activity description, a report artifact or a slot position instead of the episode occurrence."@x-gmeow-english ;
-    gmeow:howToUse "Link the EpisodeTransition report to the supplied Activity endpoint and preserve the exact declaration’s source and frame."@x-gmeow-english .
+    gmeow:howToUse "Link the transition report to the episode Activity reported as entered, under the report’s own source and declaring frame."@x-gmeow-english .
 
 gmeow:transitionLoop
     a logic:ObjectProperty ;

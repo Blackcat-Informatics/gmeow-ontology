@@ -22834,7 +22834,7 @@ msgstr "Utiliser pour identifier « chemin d’états observé » lors de l’ad
 
 msgctxt "https://blackcatinformatics.ca/logic/observedPath|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Do not use it to turn an authored state path into a commit journal or to assert that its states were reached by committed operations."
-msgstr "Ne pas s’en servir pour changer un chemin d’états rédigé en journal de commits, ni pour asserter que ses états ont été atteints par des opérations validées."
+msgstr "Ne pas s’en servir pour changer un chemin d’états écrit par un auteur en journal de commits, ni pour asserter que ses états ont été atteints par des opérations validées."
 
 msgctxt "https://blackcatinformatics.ca/logic/observedPath|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Retain logic:observedPath with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."
@@ -23487,7 +23487,7 @@ msgstr "À employer pour porter le reçu complet d’une observation, y compris 
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionEvidence|https://blackcatinformatics.ca/gmeow/avoidWhen"
 msgid "Do not replace the receipt with a prose summary, and never truncate it: a receipt over one MiB is refused, not shortened. Its presence shows what was observed, not that the source is consistent."
-msgstr "Ne pas remplacer le reçu par un résumé en prose et ne jamais le tronquer : un reçu de plus d’un MiB est refusé, non raccourci. Sa présence montre ce qui a été observé, non que la source est cohérente."
+msgstr "Ne pas remplacer le reçu par un résumé en prose et ne jamais le tronquer : un reçu de plus d’un Mio est refusé, non raccourci. Sa présence montre ce qui a été observé, non que la source est cohérente."
 
 msgctxt "https://blackcatinformatics.ca/logic/sourceAdmissionEvidence|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Encode the terminal receipt as xsd:hexBinary CBOR under gmeow-source-admission-observation-v1, within one MiB."

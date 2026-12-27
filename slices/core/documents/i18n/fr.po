@@ -1877,7 +1877,7 @@ msgstr "Éviter de lire x0 comme le bord gauche ou la plus petite valeur horizon
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionX0|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Route here the number the source itself labels or positions as x0, the partner of x1 among the two x slots; the pair may arrive in either numeric order. Hold it unchanged under math:quantityValue on one actual math:Quantity with its inherited dimension and the region's frame, and link that Quantity from the region."
-msgstr "Diriger ici le nombre que la source elle-même désigne ou place comme x0, le partenaire de x1 parmi les deux emplacements x ; la paire peut arriver dans l’un ou l’autre ordre numérique. Le conserver inchangé sous math:quantityValue sur une math:Quantity réelle, avec sa dimension héritée et le référentiel de la région, puis relier la région à cette Quantity."
+msgstr "Placer ici le nombre que la source elle-même désigne ou place comme x0, le partenaire de x1 parmi les deux emplacements x ; la paire peut arriver dans l’un ou l’autre ordre numérique. Le conserver inchangé sous math:quantityValue sur une math:Quantity réelle, avec sa dimension héritée et le référentiel de la région, puis relier la région à cette Quantity."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY0|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "source region y0"
@@ -1905,7 +1905,7 @@ msgstr "Ne pas tirer y0 d’un emplacement horizontal ni supposer qu’elle marq
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY0|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Fill the y slot that pairs with y1 from the source's own y0 number, never from either x slot. Give it a math:Quantity whose math:quantityValue keeps the original magnitude and whose dimension is the one that Quantity actually inherits, not one borrowed from a horizontal coordinate, in the same frame as the region."
-msgstr "Remplir l’emplacement y qui fait paire avec y1 à partir du propre nombre y0 de la source, jamais à partir de l’un des emplacements x. Lui donner une math:Quantity dont math:quantityValue garde la grandeur d’origine et dont la dimension est celle que cette Quantity hérite réellement, non empruntée à une coordonnée horizontale, dans le même référentiel que la région."
+msgstr "Remplir l’emplacement y qui fait paire avec y1 à partir du nombre y0 propre à la source, jamais à partir de l’un des emplacements x. Lui donner une math:Quantity dont math:quantityValue garde la grandeur d’origine et dont la dimension est celle que cette Quantity hérite réellement, non empruntée à une coordonnée horizontale, dans le même référentiel que la région."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionX1|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "source region x1"
@@ -1933,7 +1933,7 @@ msgstr "Ne pas consigner une largeur dans x1 ni la déduire comme x0 plus une la
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionX1|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Supply the source's x1 number, the other member of the x pair opened by x0, through this role even when it equals x0. Keep its original magnitude on the linked Quantity through math:quantityValue, together with the Quantity's inherited actual dimension and a frame that agrees with the region's actual coordinate frame."
-msgstr "Fournir par ce rôle le nombre x1 de la source, l’autre membre de la paire x ouverte par x0, même lorsqu’il égale x0. Conserver sa grandeur d’origine sur la Quantity liée au moyen de math:quantityValue, avec la dimension réelle héritée de la Quantity et un référentiel en accord avec le référentiel de coordonnées réel de la région."
+msgstr "Fournir par ce rôle le nombre x1 de la source, l’autre membre de la paire x commencée par x0, même lorsqu’il égale x0. Conserver sa grandeur d’origine sur la Quantity liée au moyen de math:quantityValue, avec la dimension réelle héritée de la Quantity et un référentiel en accord avec le référentiel de coordonnées réel de la région."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceRegionY1|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "source region y1"

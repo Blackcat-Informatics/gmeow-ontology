@@ -16,9 +16,9 @@ gmeow:Mention
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Source Mention"@x-gmeow-english ;
     skos:definition "An occurrence of source wording referring to an entity, located within one exact containing block and source revision. Resolution is optional; the occurrence is neither the entity nor a Note or Selector."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an explicit source occurrence, navigation field or prerequisite reading with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring resolution, identity, analyzed language structure or a universal reading from source text alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the exact revision, local coordinate origin, original words and exact-statement source and viewpoint; never invent missing targets or defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for a stretch of wording in one block that refers to some entity, whether or not the referent is known."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid merging the occurrence with the entity it names or using it for a pointer to another section."@x-gmeow-english ;
+    gmeow:howToUse "Give its revision, mentionIn block, zero-based half-open code-point span and surfaceForm; add mentionOf for each attributed resolution."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record a gmeow:Mention ."@x-gmeow-english .
 
 gmeow:CrossReference
@@ -28,9 +28,9 @@ gmeow:CrossReference
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Internal Cross-reference Occurrence"@x-gmeow-english ;
     skos:definition "A source occurrence pointing within one reference revision to a division or block. It retains its origin, local span and original wording even when no target has been resolved."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an explicit source occurrence, navigation field or prerequisite reading with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring resolution, identity, analyzed language structure or a universal reading from source text alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the exact revision, local coordinate origin, original words and exact-statement source and viewpoint; never invent missing targets or defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for a place in a source that sends the reader to a division or block of that same revision."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid using it for wording that names a person or thing, which is a Mention, or for a citation of another work."@x-gmeow-english ;
+    gmeow:howToUse "Record its revision, refersFrom origin, code-point span and original wording, adding refersTo only once the target is resolved."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record a gmeow:CrossReference ."@x-gmeow-english .
 
 gmeow:IndexEntry
@@ -40,9 +40,9 @@ gmeow:IndexEntry
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Source Index Entry"@x-gmeow-english ;
     skos:definition "A source record of one index entry's original term, subterm and locator wording, with an optional resolved Concept. Locator text is not itself resolved identity."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an explicit source occurrence, navigation field or prerequisite reading with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring resolution, identity, analyzed language structure or a universal reading from source text alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the exact revision, local coordinate origin, original words and exact-statement source and viewpoint; never invent missing targets or defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for one entry of a printed or supplied index, with its heading, subheading and locator as written."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid modelling an in-text occurrence as an entry or treating the heading as an established concept."@x-gmeow-english ;
+    gmeow:howToUse "Name the index revision in navigationSource, give indexTerm, then add indexSubTerm, indexLocator and indexConcept only where supplied."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record a gmeow:IndexEntry ."@x-gmeow-english .
 
 gmeow:mentionIn
@@ -53,9 +53,9 @@ gmeow:mentionIn
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "mention in block"@x-gmeow-english ;
     skos:definition "The exact containing ContentBlock whose original decoded text is the origin for this mention's zero-based half-open Unicode code-point span. Offsets are local to this block, not the whole reference."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an explicit source occurrence, navigation field or prerequisite reading with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring resolution, identity, analyzed language structure or a universal reading from source text alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the exact revision, local coordinate origin, original words and exact-statement source and viewpoint; never invent missing targets or defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to fix which block’s decoded text a mention’s offsets are counted in."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid naming the whole reference or a chapter as the origin, or counting offsets in bytes."@x-gmeow-english ;
+    gmeow:howToUse "Link each Mention to exactly one ContentBlock of the same revision as its navigationSource."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:mentionIn ex:target ."@x-gmeow-english .
 
 gmeow:mentionOf
@@ -66,9 +66,9 @@ gmeow:mentionOf
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "resolved mention referent"@x-gmeow-english ;
     skos:definition "An Entity explicitly resolved as the referent of this mention under the recorded source and viewpoint. Missing resolution remains absent; competing attributed resolutions do not merge entities."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an explicit source occurrence, navigation field or prerequisite reading with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring resolution, identity, analyzed language structure or a universal reading from source text alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the exact revision, local coordinate origin, original words and exact-statement source and viewpoint; never invent missing targets or defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use when someone has identified which entity a mention refers to."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid guessing a referent from the wording, or declaring two entities identical because readings differ."@x-gmeow-english ;
+    gmeow:howToUse "State each resolution on the Mention with its source and viewpoint; the entity need not belong to the source revision."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:mentionOf ex:target ."@x-gmeow-english .
 
 gmeow:surfaceForm
@@ -80,9 +80,9 @@ gmeow:surfaceForm
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "original occurrence wording"@x-gmeow-english ;
     skos:definition "The exact original wording of a source occurrence, preserving its supplied language and direction. This literal is source data, not an analyzed lang:Form or a normalized entity name. It specializes lang:literalValue without changing its subject type."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an explicit source occurrence, navigation field or prerequisite reading with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring resolution, identity, analyzed language structure or a universal reading from source text alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the exact revision, local coordinate origin, original words and exact-statement source and viewpoint; never invent missing targets or defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the literal characters that make up a mention, cross-reference or other source occurrence."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid storing a canonical name, a lemma or a lang:Form node where the printed wording belongs."@x-gmeow-english ;
+    gmeow:howToUse "Copy the exact span text onto the occurrence with its language and direction, whether or not a SurfaceForm node exists."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:surfaceForm \"source wording\"@en ."@x-gmeow-english .
 
 gmeow:refersFrom
@@ -93,9 +93,9 @@ gmeow:refersFrom
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "cross-reference source segment"@x-gmeow-english ;
     skos:definition "The exact source ContentSegment or ContentBlock whose original decoded text is the local origin for this cross-reference's code-point offsets. It is not forced into CreativeWork."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an explicit source occurrence, navigation field or prerequisite reading with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring resolution, identity, analyzed language structure or a universal reading from source text alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the exact revision, local coordinate origin, original words and exact-statement source and viewpoint; never invent missing targets or defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to say which segment or block of text a cross-reference is printed in."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid confusing the origin with the destination, or typing the containing segment as a CreativeWork."@x-gmeow-english ;
+    gmeow:howToUse "Give each CrossReference exactly one origin segment, against whose decoded text its span is counted."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:refersFrom ex:target ."@x-gmeow-english .
 
 gmeow:refersTo
@@ -107,9 +107,9 @@ gmeow:refersTo
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "resolved internal target"@x-gmeow-english ;
     skos:definition "A source-resolved ContentSegment target within the same exact reference revision. It specializes references for the occurrence itself; the containing source reaches the target through the inverse refersFrom followed by refersTo path."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an explicit source occurrence, navigation field or prerequisite reading with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring resolution, identity, analyzed language structure or a universal reading from source text alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the exact revision, local coordinate origin, original words and exact-statement source and viewpoint; never invent missing targets or defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to record the division or block a cross-reference has been resolved to."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid choosing a nearest match for an unresolved pointer or targeting another revision."@x-gmeow-english ;
+    gmeow:howToUse "Link the CrossReference to the target ContentSegment in the same revision; leave the property off while unresolved."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:refersTo ex:target ."@x-gmeow-english .
 
 gmeow:indexTerm
@@ -121,9 +121,9 @@ gmeow:indexTerm
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "original index term"@x-gmeow-english ;
     skos:definition "The original term heading of an index entry. Coexisting source literals preserve language and direction rather than selecting a preferred wording. It specializes lang:literalValue without changing its subject type."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an explicit source occurrence, navigation field or prerequisite reading with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring resolution, identity, analyzed language structure or a universal reading from source text alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the exact revision, local coordinate origin, original words and exact-statement source and viewpoint; never invent missing targets or defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the main heading under which an index files an entry."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid rewriting the heading to a preferred name or inverting its word order."@x-gmeow-english ;
+    gmeow:howToUse "Give every IndexEntry at least one such literal, keeping coexisting source wordings side by side."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:indexTerm \"source wording\"@en ."@x-gmeow-english .
 
 gmeow:indexSubTerm
@@ -135,9 +135,9 @@ gmeow:indexSubTerm
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "original index subterm"@x-gmeow-english ;
     skos:definition "The source's original subordinate index wording, retained without inventing a concept hierarchy or an absent parent entry. It specializes lang:literalValue without changing its subject type."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an explicit source occurrence, navigation field or prerequisite reading with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring resolution, identity, analyzed language structure or a universal reading from source text alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the exact revision, local coordinate origin, original words and exact-statement source and viewpoint; never invent missing targets or defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the subordinate wording printed beneath an entry’s main heading."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid concatenating it with the heading or deriving a broader-narrower concept relation from the indentation."@x-gmeow-english ;
+    gmeow:howToUse "Put the subheading literal on the same IndexEntry as its indexTerm, preserving language and direction."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:indexSubTerm \"source wording\"@en ."@x-gmeow-english .
 
 gmeow:indexLocator
@@ -149,9 +149,9 @@ gmeow:indexLocator
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "original index locator"@x-gmeow-english ;
     skos:definition "The source's original index locator wording, such as a page range, section code or see-reference. It remains textual evidence independently of any resolved target. It specializes lang:literalValue without changing its subject type."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an explicit source occurrence, navigation field or prerequisite reading with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring resolution, identity, analyzed language structure or a universal reading from source text alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the exact revision, local coordinate origin, original words and exact-statement source and viewpoint; never invent missing targets or defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for the wording that tells a reader where an index entry leads, such as a page range or section code."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid expanding the locator into resolved links or character offsets that the source did not give."@x-gmeow-english ;
+    gmeow:howToUse "Keep each locator string verbatim on the IndexEntry, repeating the property where the entry has several."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:indexLocator \"source wording\"@en ."@x-gmeow-english .
 
 gmeow:indexConcept
@@ -162,9 +162,9 @@ gmeow:indexConcept
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "resolved index concept"@x-gmeow-english ;
     skos:definition "The actual Concept explicitly resolved for an index entry. This link does not identify locator prose with a Concept or create a definition from an index heading."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an explicit source occurrence, navigation field or prerequisite reading with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring resolution, identity, analyzed language structure or a universal reading from source text alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the exact revision, local coordinate origin, original words and exact-statement source and viewpoint; never invent missing targets or defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use when an index entry has actually been resolved to a particular concept."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid linking a concept from a matching spelling alone or turning a see-reference locator into one."@x-gmeow-english ;
+    gmeow:howToUse "Link the IndexEntry to the Concept, with the resolver’s source and viewpoint on that statement."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:indexConcept ex:target ."@x-gmeow-english .
 
 gmeow:assumes
@@ -175,9 +175,9 @@ gmeow:assumes
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "assumes source division"@x-gmeow-english ;
     skos:definition "An attributed prerequisite reading that one ContentSegment assumes another. It creates no CreativeWork endpoint typing, universal prerequisite, transitive closure or execution obligation."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an explicit source occurrence, navigation field or prerequisite reading with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring resolution, identity, analyzed language structure or a universal reading from source text alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the exact revision, local coordinate origin, original words and exact-statement source and viewpoint; never invent missing targets or defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use when a source or reader states that one segment should be read with another already in hand."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid chaining these links into a transitive syllabus or using requires, which would type both ends as works."@x-gmeow-english ;
+    gmeow:howToUse "State it from the dependent ContentSegment to the assumed one, attributed to whoever holds that reading."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:assumes ex:target ."@x-gmeow-english .
 
 gmeow:occurrenceSurface
@@ -188,9 +188,9 @@ gmeow:occurrenceSurface
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "supplied occurrence surface"@x-gmeow-english ;
     skos:definition "An actual supplied language SurfaceForm for this occurrence's original wording. Its text agrees with surfaceForm and one of its anchors matches the exact local origin, span and code-point offset space; no analyzed form is fabricated."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an explicit source occurrence, navigation field or prerequisite reading with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring resolution, identity, analyzed language structure or a universal reading from source text alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the exact revision, local coordinate origin, original words and exact-statement source and viewpoint; never invent missing targets or defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source also supplies a language surface object for the wording of an occurrence."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid creating a surface just to duplicate the literal, or reusing one that has no anchor at this local span."@x-gmeow-english ;
+    gmeow:howToUse "Link the lang:SurfaceForm whose text equals surfaceForm and give it an anchor with the same origin, start, end and codepointOffset."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:occurrenceSurface ex:target ."@x-gmeow-english .
 
 gmeow:navigationSource
@@ -200,9 +200,9 @@ gmeow:navigationSource
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "exact navigation source revision"@x-gmeow-english ;
     skos:definition "The exact source revision artifact identifying this navigation record or its origin or target segment. Its contentDigest is required; a mutable work identity, path or locator string cannot substitute for the revision."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain an explicit source occurrence, navigation field or prerequisite reading with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring resolution, identity, analyzed language structure or a universal reading from source text alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve the exact revision, local coordinate origin, original words and exact-statement source and viewpoint; never invent missing targets or defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to bind a mention, cross-reference, index entry or navigation target to the exact revision it was taken from."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid pointing at a work, a file path or a moving latest copy instead of the fixed revision artifact."@x-gmeow-english ;
+    gmeow:howToUse "Link the InformationObject for that revision and make sure it carries a contentDigest of its exact bytes."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:navigationSource ex:target ."@x-gmeow-english .
 
 # Canonical source occurrence contracts; no new global functional carrier.

@@ -20,16 +20,16 @@ msgid "A source cell located by one table, row and column under that table's exp
 msgstr "Une cellule source située par un tableau, une ligne et une colonne selon l’origine d’index explicite du tableau. C’est un InformationObject, pas une MatrixEntry scalaire."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/TableCell|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use for one cell of a source table when its position and content need to be addressed separately."
+msgstr "À employer pour une cellule d’un tableau source lorsque sa position et son contenu doivent être désignés séparément."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/TableCell|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid treating a documentary cell as a matrix entry or merging cells of different tables that share coordinates."
+msgstr "Évitez de traiter une cellule documentaire comme un coefficient de matrice ou de fusionner des cellules de tableaux différents ayant les mêmes coordonnées."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/TableCell|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Give the cell one cellOf table, one cellRow and one cellColumn, and declare tableIndexOrigin on that table."
+msgstr "Donnez à la cellule un tableau cellOf, un cellRow et un cellColumn, et déclarez tableIndexOrigin sur ce tableau."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/TableCell|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record a gmeow:TableCell ."
@@ -44,16 +44,16 @@ msgid "An open quality-value vocabulary for the source's printed exposition role
 msgstr "Un vocabulaire ouvert de valeurs de qualité pour le rôle d’exposé imprimé de la source. Un libellé de théorème, preuve ou algorithme consigne l’appareil documentaire, jamais une vérification réussie."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/FormalBlockKind|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use for the printed role a source gives a block, such as theorem, proof, algorithm, exercise or note."
+msgstr "À employer pour le rôle imprimé qu’une source donne à un bloc, comme théorème, démonstration, algorithme, exercice ou note."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/FormalBlockKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid using a printed role as a mathematical statement’s theory-scoped status, or counting a proof label as a checked proof."
+msgstr "Évitez d’employer un rôle imprimé comme statut théorique d’un énoncé mathématique, ou de compter une étiquette de démonstration comme une preuve vérifiée."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/FormalBlockKind|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Pick or declare the individual matching the source’s own heading and attach it to the block with formalKind."
+msgstr "Choisissez ou déclarez l’individu correspondant à l’intitulé de la source et rattachez-le au bloc par formalKind."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/FormalBlockKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record a gmeow:FormalBlockKind ."
@@ -68,16 +68,16 @@ msgid "The Entity explicitly identified as speaking this source block. A fiction
 msgstr "L’Entity explicitement identifiée comme prononçant ce bloc source. Un personnage fictif peut être le locuteur sans devenir une Person."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/speaker|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use when the source identifies who utters a block, including a fictional character."
+msgstr "À employer lorsque la source identifie qui prononce un bloc, y compris un personnage de fiction."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/speaker|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid using it for the author of the work or inferring a speaker from typography or proximity."
+msgstr "Évitez de l’employer pour l’auteur de l’œuvre ou d’inférer un locuteur à partir de la typographie ou de la proximité."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/speaker|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Link the block to the identified Entity, without typing a character as a Person."
+msgstr "Liez le bloc à l’Entity identifiée, sans typer un personnage comme Person."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/speaker|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:speaker ex:target ."
@@ -92,16 +92,16 @@ msgid "The source's exact programming-language name or code for a listing. It is
 msgstr "Le nom ou code exact de langage de programmation fourni par la source pour un extrait de code. C’est une chaîne opaque, pas la relation de Project à Language de la tranche software."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/programmingLanguageAsRecorded|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use for the programming-language name a source attaches to a code listing, exactly as it spelled it."
+msgstr "À employer pour le nom de langage de programmation qu’une source attache à un listage de code, exactement tel qu’elle l’a écrit."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/programmingLanguageAsRecorded|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid using programmingLanguage, which relates a Project to a Language, or expanding a short code into another name."
+msgstr "Évitez d’employer programmingLanguage, qui relie un Project à une Language, ou de développer un code court en un autre nom."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/programmingLanguageAsRecorded|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Put the recorded name or code on the listing block and keep any resolved language identity as a separate statement."
+msgstr "Placez le nom ou le code relevé sur le bloc de listage et gardez toute identité de langage résolue dans un énoncé distinct."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/programmingLanguageAsRecorded|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:programmingLanguageAsRecorded \"source wording\" ."
@@ -116,16 +116,16 @@ msgid "The exact source spelling of a mathematical display, before parsing, norm
 msgstr "La graphie source exacte d’un affichage mathématique, avant analyse, normalisation ou conversion de notation. Une surface linguistique conservée correspondante préserve cette graphie ; la chaîne elle-même n’est pas un AST d’expression calculable."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/equationSource|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use for the exact characters in which a source wrote a displayed equation."
+msgstr "À employer pour les caractères exacts dans lesquels une source a écrit une équation affichée."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/equationSource|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid normalizing the notation or treating this string as a parsed expression that can be computed."
+msgstr "Évitez de normaliser la notation ou de traiter cette chaîne comme une expression analysée et calculable."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/equationSource|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Put the string on the block and retain a blockSurface whose text is exactly the same."
+msgstr "Placez la chaîne sur le bloc et conservez un blockSurface dont le texte est exactement identique."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/equationSource|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:equationSource \"source wording\" ."
@@ -140,16 +140,16 @@ msgid "The source's exact notation name or code. The spelling alone neither iden
 msgstr "Le nom ou code exact de notation fourni par la source. La graphie seule n’identifie pas une convention MathematicalNotation et ne prouve pas qu’un rendu préserve le sens."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceNotation|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use for the notation name or code a source declares for a block, such as the markup it says a formula uses."
+msgstr "À employer pour le nom ou le code de notation qu’une source déclare pour un bloc, tel que le balisage qu’elle dit employé par une formule."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceNotation|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid resolving the name to a MathematicalNotation convention from the spelling alone, or inferring from it that a rendering preserves meaning."
+msgstr "Évitez de résoudre le nom en une convention MathematicalNotation d’après la seule graphie, ou d’en inférer qu’un rendu préserve le sens."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceNotation|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Record the declared string on the ContentBlock as supplied, leaving notation identity to a separate attributed link."
+msgstr "Consignez la chaîne déclarée sur le ContentBlock telle que fournie, en laissant l’identité de la notation à un lien attribué distinct."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/sourceNotation|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:sourceNotation \"source wording\" ."
@@ -164,16 +164,16 @@ msgid "A retained documentary cell of this table block. Row and column identitie
 msgstr "Une cellule documentaire conservée de ce bloc tableau. Les identités de ligne et colonne sont bornées par ce tableau exact, sans partage global entre tableaux."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cell|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use from a table block to enumerate the documentary cells retained for it."
+msgstr "À employer depuis un bloc tableau pour énumérer les cellules documentaires conservées pour lui."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cell|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid attaching cells to a block not classified as a table, or taking the listed cells for a complete grid."
+msgstr "Évitez de rattacher des cellules à un bloc non classé comme tableau, ou de prendre les cellules listées pour une grille complète."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cell|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Point the table ContentBlock at each TableCell; cellOf states the same link from the cell’s side."
+msgstr "Faites pointer le ContentBlock tableau vers chaque TableCell ; cellOf énonce le même lien du côté de la cellule."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cell|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:cell ex:target ."
@@ -188,16 +188,16 @@ msgid "The exact table block containing this documentary cell. It is the inverse
 msgstr "Le bloc tableau exact contenant cette cellule documentaire. C’est l’inverse de cell, qui fournit le périmètre des coordonnées."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cellOf|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use from a cell to name the one table block that sets its coordinate scope."
+msgstr "À employer depuis une cellule pour nommer l’unique bloc tableau qui fixe la portée de ses coordonnées."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cellOf|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid pointing to the enclosing chapter or other ancestor, or giving one cell two tables."
+msgstr "Évitez de pointer vers le chapitre englobant ou un autre ancêtre, ou de donner deux tableaux à une cellule."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cellOf|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "State exactly one table ContentBlock on every TableCell; partOf follows from it."
+msgstr "Indiquez exactement un ContentBlock tableau sur chaque TableCell ; partOf en découle."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cellOf|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:cellOf ex:target ."
@@ -212,16 +212,16 @@ msgid "The source row index of a documentary cell under its table's explicit tab
 msgstr "L’index de ligne source d’une cellule documentaire selon le tableIndexOrigin explicite de son tableau. Ce n’est ni une coordonnée de matrice ni une conversion implicite en base zéro."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cellRow|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use for the row number the source’s table gives a cell."
+msgstr "À employer pour le numéro de ligne que le tableau source attribue à une cellule."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cellRow|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid reading it as a matrix subscript or renumbering rows after header lines are skipped."
+msgstr "Évitez de le lire comme un indice de matrice ou de renuméroter les lignes après avoir sauté les lignes d’en-tête."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cellRow|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Set a single xsd:integer on the TableCell, counted from the origin its table declares."
+msgstr "Placez un seul xsd:integer sur le TableCell, compté à partir de l’origine déclarée par son tableau."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cellRow|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:cellRow 0 ."
@@ -236,16 +236,16 @@ msgid "The source column index of a documentary cell under its table's explicit 
 msgstr "L’index de colonne source d’une cellule documentaire selon le tableIndexOrigin explicite de son tableau. Des index identiques dans des tableaux distincts n’identifient pas la même cellule."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cellColumn|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use for the column number the source’s table gives a cell."
+msgstr "À employer pour le numéro de colonne que le tableau source attribue à une cellule."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cellColumn|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid swapping it with the row index or shifting it to a zero base the table did not declare."
+msgstr "Évitez de l’intervertir avec l’indice de ligne ou de le décaler vers une base zéro que le tableau n’a pas déclarée."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cellColumn|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Give one xsd:integer no smaller than the table’s tableIndexOrigin; with cellRow it must be unique in that table."
+msgstr "Donnez un seul xsd:integer au moins égal au tableIndexOrigin du tableau ; avec cellRow il doit être unique dans ce tableau."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cellColumn|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:cellColumn 0 ."
@@ -260,16 +260,16 @@ msgid "The explicit integer origin shared by this source table's row and column 
 msgstr "L’origine entière explicite partagée par les index de ligne et de colonne de ce tableau source. Une origine manquante reste manquante ; les consommateurs ne doivent pas supposer silencieusement zéro ou un."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/tableIndexOrigin|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use on a table block to declare the integer from which its row and column indices start."
+msgstr "À employer sur un bloc tableau pour déclarer l’entier à partir duquel commencent ses indices de ligne et de colonne."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/tableIndexOrigin|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid assuming zero or one when the source states no origin, or giving rows and columns different bases."
+msgstr "Évitez de supposer zéro ou un lorsque la source n’indique aucune origine, ou de donner aux lignes et aux colonnes des bases différentes."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/tableIndexOrigin|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Set one xsd:integer on the table; it is needed as soon as cells with coordinates are recorded."
+msgstr "Placez un seul xsd:integer sur le tableau ; il est nécessaire dès que des cellules avec coordonnées sont enregistrées."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/tableIndexOrigin|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:tableIndexOrigin 0 ."
@@ -284,16 +284,16 @@ msgid "The original textual content of a documentary cell, including an explicit
 msgstr "Le contenu textuel original d’une cellule documentaire, y compris une chaîne explicitement vide. Conserver la langue et la direction lorsqu’elles sont fournies ; une absence n’est pas une valeur vide inventée."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cellText|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use for the textual content printed in a cell, including a cell the source shows as empty text."
+msgstr "À employer pour le contenu textuel imprimé dans une cellule, y compris une cellule que la source présente comme texte vide."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cellText|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid writing an empty string when the content was simply not captured, or converting the text to a number."
+msgstr "Évitez d’écrire une chaîne vide lorsque le contenu n’a simplement pas été saisi, ou de convertir le texte en nombre."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cellText|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Put the original string on the TableCell, with its language and direction when the source gives them."
+msgstr "Placez la chaîne originale sur le TableCell, avec sa langue et sa direction lorsque la source les donne."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/cellText|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:cellText \"source wording\"@en ."
@@ -308,16 +308,16 @@ msgid "The source's alternative description for perceiving a block's content. It
 msgstr "La description alternative fournie par la source pour percevoir le contenu d’un bloc. Elle est distincte d’une légende affichée et ne type pas un bloc figure comme fichier média."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/altText|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use for the alternative description the source offers so a block’s content can be perceived another way."
+msgstr "À employer pour la description de remplacement que la source propose afin que le contenu d’un bloc soit perçu autrement."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/altText|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid putting a visible caption or your own newly written description here as if the source had supplied it."
+msgstr "Évitez d’y placer une légende visible ou une description que vous venez d’écrire comme si la source l’avait fournie."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/altText|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Attach the source’s wording to the ContentBlock as a plain or language-tagged string, preserving direction."
+msgstr "Rattachez la formulation de la source au ContentBlock sous forme de chaîne simple ou avec étiquette de langue, en préservant la direction."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/altText|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:altText \"source wording\"@en ."
@@ -332,16 +332,16 @@ msgid "The source-attributed printed role of a block, drawn from FormalBlockKind
 msgstr "Le rôle imprimé attribué par la source à un bloc, issu de FormalBlockKind. Il est distinct des rôles d’énoncés mathématiques bornés par une théorie et du statut de preuve formelle."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/formalKind|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use to say which printed apparatus role the source gives a particular block."
+msgstr "À employer pour indiquer quel rôle d’appareil imprimé la source donne à un bloc précis."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/formalKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid assigning a kind from your own reading of the mathematics when the source printed no such role."
+msgstr "Évitez d’attribuer un genre d’après votre propre lecture des mathématiques lorsque la source n’a imprimé aucun tel rôle."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/formalKind|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Link the block to a FormalBlockKind value; a block classified as formal exposition needs at least one."
+msgstr "Liez le bloc à une valeur FormalBlockKind ; un bloc classé comme exposé formel en exige au moins une."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/formalKind|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:formalKind ex:target ."
@@ -356,16 +356,16 @@ msgid "The source's original identifier or heading for formal apparatus, such as
 msgstr "L’identifiant ou titre original fourni par la source pour l’appareil formel, tel qu’un libellé de théorème numéroté. Il nomme l’élément imprimé sans certifier sa conclusion."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/formalLabel|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use for the number or heading by which the source itself calls a theorem, algorithm or similar item."
+msgstr "À employer pour le numéro ou l’intitulé par lequel la source désigne elle-même un théorème, un algorithme ou un élément semblable."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/formalLabel|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid minting your own numbering here or treating equal labels as naming the same result."
+msgstr "Évitez d’y créer votre propre numérotation ou de traiter des étiquettes identiques comme désignant le même résultat."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/formalLabel|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Copy the printed identifier or heading onto the block as a string, with any language and direction supplied."
+msgstr "Recopiez l’identifiant ou l’intitulé imprimé sur le bloc sous forme de chaîne, avec la langue et la direction fournies."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/formalLabel|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:formalLabel \"source wording\"@en ."
@@ -380,16 +380,16 @@ msgid "The Concept this block explicitly presents as defined in the source. A do
 msgstr "Le Concept que ce bloc présente explicitement comme défini dans la source. Une définition documentaire ne crée pas automatiquement une MathematicalDefinition ni une équivalence formelle."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/defines|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use when a block presents itself in the source as the definition of a concept."
+msgstr "À employer lorsqu’un bloc se présente dans la source comme la définition d’un concept."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/defines|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid using it for a mere mention or deriving a MathematicalDefinition or equivalence from it."
+msgstr "Évitez de l’employer pour une simple mention ou d’en déduire une MathematicalDefinition ou une équivalence."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/defines|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Link the defining ContentBlock to the Concept, keeping the statement attributed to its source."
+msgstr "Liez le ContentBlock définitoire au Concept, en gardant l’énoncé attribué à sa source."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/defines|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:defines ex:target ."
@@ -404,16 +404,16 @@ msgid "The exact target for which this block presents a source-reported argument
 msgstr "La cible exacte pour laquelle ce bloc présente un argument ou une preuve rapportés par la source. La cible peut être un élément documentaire ou un énoncé mathématique fourni ; ce lien n’est pas math:provesStatement et ne certifie aucune preuve formelle."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/proves|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use when the source presents a block as the argument or proof for a specific item or statement."
+msgstr "À employer lorsque la source présente un bloc comme l’argument ou la démonstration d’un élément ou d’un énoncé précis."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/proves|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid using it to relate a math:Proof to the statement it establishes, which is math:provesStatement, or reading the link as a checked proof."
+msgstr "Évitez de l’employer pour relier une math:Proof à l’énoncé qu’elle établit, ce qui relève de math:provesStatement, ou de lire ce lien comme une preuve vérifiée."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/proves|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Link the argument block to its printed target; reach any actual math:Proof through blockRendering and then lang:renderedContent."
+msgstr "Liez le bloc d’argument à sa cible imprimée ; atteignez une éventuelle math:Proof réelle par blockRendering puis lang:renderedContent."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/proves|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:proves ex:target ."
@@ -428,16 +428,16 @@ msgid "An actual language SurfaceForm retained for this block, with its sign sys
 msgstr "Une SurfaceForm linguistique réelle conservée pour ce bloc, avec ses contrats de système de signes, d’encodage et d’ancrage. Elle préserve une surface fournie plutôt que d’inventer une analyse à partir d’un nom de langue."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/blockSurface|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use to keep the actual written or encoded form of a block as a language surface with its sign system and encoding."
+msgstr "À employer pour conserver la forme écrite ou encodée réelle d’un bloc comme surface linguistique avec son système de signes et son encodage."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/blockSurface|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid manufacturing a parsed analysis or guessing a sign system from a language name alone."
+msgstr "Évitez de fabriquer une analyse syntaxique ou de deviner un système de signes à partir du seul nom d’une langue."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/blockSurface|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Link each lang:SurfaceForm supplied for the block, including the one that carries an equationSource spelling verbatim."
+msgstr "Liez chaque lang:SurfaceForm fournie pour le bloc, y compris celle qui porte textuellement la graphie d’equationSource."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/blockSurface|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:blockSurface ex:target ."
@@ -452,16 +452,16 @@ msgid "An explicit language Rendering whose form is retained by this block. Foll
 msgstr "Un Rendering linguistique explicite dont la forme est conservée par ce bloc. Suivre renderedContent vers l’expression, l’énoncé, la preuve mathématique ou l’autre contenu réellement fourni ; le bloc lui-même n’est pas forcé dans le genre de ce contenu."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/blockRendering|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use to retain this explicit part of the source structure or apparatus with its original evidence."
-msgstr "Utiliser pour conserver cette partie explicite de la structure ou de l’appareil source avec ses preuves originales."
+msgid "Use when a block is known to be the rendered form of a particular expression, statement, proof or other content."
+msgstr "À employer lorsqu’un bloc est connu comme la forme rendue d’une expression, d’un énoncé, d’une démonstration ou d’un autre contenu précis."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/blockRendering|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."
-msgstr "Éviter d’inférer une exécution, une identité, une vérité formelle ou une vérification réussie de la seule présentation documentaire ou formulation source."
+msgid "Avoid typing the block itself as the expression or proof it displays."
+msgstr "Évitez de typer le bloc lui-même comme l’expression ou la démonstration qu’il affiche."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/blockRendering|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."
-msgstr "Préserver l’identité de la source et l’attribution de l’énoncé exact ; expliciter les informations non résolues ou manquantes sans valeurs par défaut inventées."
+msgid "Link a lang:Rendering whose renderedContent names the content and whose form is also retained as a blockSurface."
+msgstr "Liez un lang:Rendering dont renderedContent nomme le contenu et dont la forme est aussi conservée comme blockSurface."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/blockRendering|http://www.w3.org/2004/02/skos/core#example"
 msgid "Retain this source meaning: ex:record gmeow:blockRendering ex:target ."

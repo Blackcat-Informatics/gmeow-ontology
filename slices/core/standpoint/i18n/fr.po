@@ -438,7 +438,7 @@ msgstr "L’obligation canonique de fonctionnalité permet au plus une claimAsse
 
 msgctxt "https://blackcatinformatics.ca/gmeow/StandpointModality|gmeow:howToUse"
 msgid "Name one of the five seeded individuals as the object of claimModality on a reified claim or of standpointModality on an annotated statement, only when the source specifies it. The chosen value expands to the axis values it declares through gmeow:decomposesToAxis; a claim that names none has nothing to expand."
-msgstr "Désigner l’un des cinq individus amorcés comme objet de claimModality sur une assertion réifiée ou de standpointModality sur un énoncé annoté, seulement lorsque la source le précise. La valeur choisie se développe en les valeurs d’axes qu’elle déclare par gmeow:decomposesToAxis ; une assertion qui n’en désigne aucune n’a rien à développer."
+msgstr "Désigner l’un des cinq individus amorcés comme objet de claimModality sur une assertion réifiée ou de standpointModality sur un énoncé annoté, seulement lorsque la source le précise. Le développement de la valeur choisie donne les valeurs d’axes qu’elle déclare par gmeow:decomposesToAxis ; une assertion qui n’en désigne aucune n’a rien à développer."
 
 msgctxt "https://blackcatinformatics.ca/gmeow/claimModality|gmeow:howToUse"
 msgid "Point a StandpointClaim at no more than one modality, and only where that legacy value is explicitly specified; do not read a claim without it as unequivocal or derive a modal force from the silence. An explicit value carries its declared decomposition, and flattening turns it into standpointModality."

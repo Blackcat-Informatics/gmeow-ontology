@@ -1862,16 +1862,16 @@ msgid "A goal's source-stated satisfaction condition, ordered by entryOrdinal on
 msgstr "来源陈述的目标满足条件，通过条件出现项上的 entryOrdinal 排序。这是文字标准，独立于可执行的 logic:hasGoalCondition 表达式。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/hasSatisfactionCondition|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use to list the prose conditions a source says must hold for a goal to count as met."
+msgstr "用于列出来源所称目标算作达成须满足的文字条件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/hasSatisfactionCondition|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid compiling the prose into logic:hasGoalCondition or reading the listed conditions as already evaluated."
+msgstr "避免把文字编译成 logic:hasGoalCondition，或把所列条件视为已经评估。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/hasSatisfactionCondition|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Link one Condition occurrence per item with conditionText, verifierKey and a zero-based entryOrdinal, and configure a verifier for each key."
+msgstr "每项链接一个 Condition 出现项，给出 conditionText、verifierKey 和从零开始的 entryOrdinal，并为每个键配置核查器。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/hasSatisfactionCondition|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -1894,12 +1894,12 @@ msgid "Use when the source explicitly records a configured condition-verificatio
 msgstr "用于来源明确记录配置的条件验证描述符时。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ConditionVerifier|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid using the descriptor as a scoring criterion, as the observation that verification produced or as a statement that the condition holds."
+msgstr "避免把该描述符用作评分准则、核查所产生的观察，或条件已成立的陈述。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ConditionVerifier|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Give it one verifierKey and one conditionVerifierKind, add any expected content, and link it from its goal with hasConditionVerifier."
+msgstr "给它一个 verifierKey 和一个 conditionVerifierKind，添加预期内容，并用 hasConditionVerifier 从其目标链接到它。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/ConditionVerifier|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -1918,16 +1918,16 @@ msgid "A goal's configured condition verifier. Matching source keys associate th
 msgstr "目标配置的条件验证描述符。匹配的来源键将其与同一目标的条件关联；选择描述符并不提供证据或判定。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/hasConditionVerifier|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use to attach to a goal the descriptor configuring how one of its conditions is to be checked."
+msgstr "用于把配置某项条件检查方式的描述符挂接到目标上。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/hasConditionVerifier|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid attaching a verifier whose key matches no condition of this goal, or counting the link as a passed check."
+msgstr "避免挂接键与本目标任何条件都不匹配的核查器，或把该链接算作检查通过。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/hasConditionVerifier|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Link the Goal to each ConditionVerifier and give each verifier the same key as the condition it serves."
+msgstr "将 Goal 链接到每个 ConditionVerifier，并使各核查器的键与其服务的条件相同。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/hasConditionVerifier|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -1946,16 +1946,16 @@ msgid "The configured method of a condition verifier, distinct from verifierKind
 msgstr "条件验证描述符配置的方法，区别于实际制品验证观察上的 verifierKind。选择方法不表示已经执行或成功。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/conditionVerifierKind|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use to state by what method a configured verifier is meant to check its condition."
+msgstr "用于说明配置的核查器打算以何种方法检查其条件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/conditionVerifierKind|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid using verifierKind, which belongs to an artifact verification that was actually observed."
+msgstr "避免使用 verifierKind，它属于实际观察到的制品核查。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/conditionVerifierKind|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Give each ConditionVerifier a VerifierKind value; the choice selects evidence requirements but runs no check."
+msgstr "为每个 ConditionVerifier 给出一个 VerifierKind 值；该选择决定证据要求，但不执行任何检查。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/conditionVerifierKind|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -1974,12 +1974,12 @@ msgid "The exact source key naming a checked condition, retained on its Conditio
 msgstr "命名待检查条件的精确来源键，保存在 Condition 出现项、ConditionVerifier 描述符以及重述的目标评估证据引用上。相等仅限于所属目标及精确评估引用，不表示全局身份，也不规范化空白。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/verifierKey|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use to give a condition, its verifier and the citation reifier of its evidence the common key that joins them within one goal."
+msgstr "用于赋予条件、其核查器及其证据引用具体化节点一个在同一目标内连接三者的共同键。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/verifierKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid treating a key as a global identifier or changing its spacing or datatype between the three places."
+msgstr "避免把键当作全局标识符，或在三处之间改变其空白或数据类型。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/verifierKey|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Keep the supplied xsd:string or xsd:token key on its actual condition, configured verifier and exact evidence citation. Retain the same complete literal, including datatype, across those scoped bindings."
@@ -2002,16 +2002,16 @@ msgid "The source's artifact title used by a verifier, verbatim. A title does no
 msgstr "验证描述符使用的制品标题，逐字保留。标题不标识制品字节、不证明存在，也不能替代版本化制品引用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/verifierTitle|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use when a verifier is configured to look for an artifact the source names only by title."
+msgstr "当核查器配置为查找来源仅以标题称呼的制品时使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/verifierTitle|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid resolving the title to particular bytes or using it as a versioned artifact reference."
+msgstr "避免把标题解析为具体字节内容，或当作带版本的制品引用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/verifierTitle|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Keep the title verbatim on the ConditionVerifier and cite the actual artifact through its observation once one is found."
+msgstr "将标题逐字保存在 ConditionVerifier 上；一旦找到实际制品，通过其观察记录引用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/verifierTitle|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2030,16 +2030,16 @@ msgid "Expected source wording, retained verbatim with its supplied language and
 msgstr "逐字保留的预期来源措辞，包括提供的语言和方向。预期独立于观察到的内容；重复预期不能成为证据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/expectedText|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use when the source configures a verifier with the wording it expects to find."
+msgstr "当来源为核查器配置了期望找到的措辞时使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/expectedText|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid recording observed wording here or letting a repeated expectation stand in for evidence."
+msgstr "避免在此记录观察到的措辞，或让重复出现的期望充当证据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/expectedText|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Put the expected literal on the ConditionVerifier, keeping language and direction exactly as configured."
+msgstr "将预期字面量放在 ConditionVerifier 上，语言与书写方向保持配置原样。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/expectedText|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2058,16 +2058,16 @@ msgid "An expected observation statement represented as a native RDF 1.2 triple 
 msgstr "以原生 RDF 1.2 三元组项表示的预期观察陈述，与显式 rdf:reifies 绑定共享。引用保留结构，但不断言被引用的命题，也不实现检查器。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/expectedStatement|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use when a verifier expects a particular triple to be what an observation reports."
+msgstr "当核查器期望观察报告某个特定三元组时使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/expectedStatement|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid asserting the expected triple as fact or writing it as a text string."
+msgstr "避免把预期三元组断言为事实，或将其写成文本字符串。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/expectedStatement|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Give the descriptor the triple term and repeat that identical term in rdf:reifies on the same node."
+msgstr "给描述符赋予该三元组项，并在同一节点上用 rdf:reifies 重复完全相同的项。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/expectedStatement|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2086,12 +2086,12 @@ msgid "The exact unresolved simulated-object identifier supplied by the source. 
 msgstr "来源提供的尚未解析的模拟对象精确标识符。解析需要限定提供方和世界的 WorldObjectRecord；仅文本相同不能建立对象身份。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/expectedWorldObject|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use on a world-object verifier to hold the simulator’s handle for the object expected to exist."
+msgstr "用于在世界对象核查器上保存预期存在对象的模拟器句柄。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/expectedWorldObject|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid turning the handle into an object IRI or matching it without the provider and world it came from."
+msgstr "避免把句柄变成对象 IRI，或在不考虑其提供方与世界的情况下进行匹配。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/expectedWorldObject|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Keep the supplied xsd:string or xsd:token identifier on ConditionVerifier with its source attribution. Retain provider-and-world context and any separately established object resolution."
@@ -2366,12 +2366,12 @@ msgid "The exact source condition-evidence key on a goal evaluation. It joins a 
 msgstr "目标评估上由来源提供的确切条件证据键。它在被评估目标内连接已配置验证器和条件，保留原始字面量及数据类型，不进行 token 归一化。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/conditionKey|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use on a goal evaluation to name which condition of the evaluated goal its cited evidence bears on."
+msgstr "用于在目标评估上指明所引证据针对被评估目标的哪一项条件。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/conditionKey|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid matching keys across different goals, or trimming or retyping the literal to make a join succeed."
+msgstr "避免跨不同目标匹配键，也不要为使连接成功而修剪字面量或更改其类型。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/conditionKey|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Keep the supplied xsd:string or xsd:token key on the actual GoalEvaluation. Its condition, configured verifier and exact evidence citation retain the same complete literal, including datatype."
@@ -2394,16 +2394,16 @@ msgid "Source evidence wording on a goal evaluation when no evidence span is ava
 msgstr "缺少证据片段时，目标评估上保留的来源证据措辞。此后备文本保留主张，但不能替代引用的观察、记忆、笔记、参与者或环境记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/evidenceItem|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use only as fallback wording for evidence on a goal evaluation when no evidence span can be cited."
+msgstr "仅在无法引用证据片段时，作为目标评估证据的后备文字使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/evidenceItem|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid counting this prose as the structured evidence that a completed positive evaluation requires for its verifier kind."
+msgstr "避免把该文字算作已完成肯定性评估按其核查器种类所要求的结构化证据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/evidenceItem|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Put the source’s words on the GoalEvaluation, and prefer groundedIn evidence spans whenever they are supplied."
+msgstr "将来源原话放在 GoalEvaluation 上；凡提供了 groundedIn 证据片段时优先使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/evidenceItem|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2422,16 +2422,16 @@ msgid "The actual Desire from which an Intention was adopted, specializing wasDe
 msgstr "Intention 实际采纳来源的 Desire，是 wasDerivedFrom 的专门化。此来源链接不表示所有愿望都被采纳，也不表示意图成功。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/adoptedFrom|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use when a source shows which particular desire an intention was taken up from."
+msgstr "当来源表明某个意图由哪一项具体愿望采纳而来时使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/adoptedFrom|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid linking a goal, a request or a free-text origin; the origin wording belongs in commitmentOrigin."
+msgstr "避免链接目标、请求或自由文本来源；来源措辞应放在 commitmentOrigin。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/adoptedFrom|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Point the Intention at the Desire node itself; the general wasDerivedFrom link follows from this one."
+msgstr "让 Intention 指向该 Desire 节点本身；通用的 wasDerivedFrom 链接由此推出。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/adoptedFrom|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2450,16 +2450,16 @@ msgid "The source prose plan followed at an attempt start. Its information objec
 msgstr "尝试开始时遵循的来源文字计划。其信息对象承载 planText，不要求可执行的 logic:Plan、已编译指令或虚构指令版本。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/followedPlan|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use when the source says which written plan an attempt set out to follow."
+msgstr "当来源指明某次尝试打算遵循哪份书面计划时使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/followedPlan|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid requiring or fabricating an executable logic:Plan for prose, or linking the plan from a finish event."
+msgstr "避免为散文计划要求或编造可执行的 logic:Plan，或从结束事件链接计划。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/followedPlan|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "On the attempt-start event, link an InformationObject that carries the prose in planText."
+msgstr "在尝试开始事件上链接一个在 planText 中携带文字的 InformationObject。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/followedPlan|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2478,16 +2478,16 @@ msgid "The verbatim source wording of a prose plan, preserving supplied language
 msgstr "逐字保留的来源文字计划，包括提供的语言和方向。它不是已编译程序，也不表示计划已经执行。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/planText|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use for the wording of a plan that exists only as prose."
+msgstr "用于仅以散文形式存在的计划措辞。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/planText|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid parsing the text into program steps or treating its existence as evidence the plan was carried out."
+msgstr "避免把文字解析为程序步骤，或把其存在当作计划已执行的证据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/planText|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Attach the plan’s words to its InformationObject, the node that followedPlan points to."
+msgstr "将计划文字附到其 InformationObject 上，即 followedPlan 所指向的节点。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/planText|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2506,16 +2506,16 @@ msgid "The source's verbatim summary on an attempt-finish event. It reports the 
 msgstr "尝试结束事件上逐字保留的来源总结。它报告尝试而不蕴含目标满足，也不是以 Entity 为定义域的 description 属性的专门化。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/attemptSummary|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use for the account of an attempt that the source wrote when the attempt finished."
+msgstr "用于来源在尝试结束时写下的尝试概述。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/attemptSummary|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid reading a favourable summary as goal satisfaction, or using description, which belongs to entities rather than events."
+msgstr "避免把正面的概述当作目标已达成，也不要使用只适用于实体而非事件的 description。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/attemptSummary|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Put the verbatim text on the attempt-finish event, with whatever language and direction it arrived in."
+msgstr "将原文逐字放在尝试结束事件上，保留其原有语言与书写方向。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/attemptSummary|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2534,16 +2534,16 @@ msgid "The runtime's exact source wording for why an attempt body stopped. It re
 msgstr "运行时说明尝试体停止原因的精确来源措辞。它独立于受控 attemptStop 代码、意图生命周期和目标判定。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/bodyCause|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use for the runtime’s own words on why the body of an attempt stopped."
+msgstr "用于运行时就尝试主体为何停止所给出的原话。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/bodyCause|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid mapping the wording onto an attemptStop code or treating it as the reason an intention or goal changed."
+msgstr "避免把这一措辞映射为 attemptStop 代码，或当作意图或目标改变的原因。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/bodyCause|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Record it verbatim on the attempt-finish event alongside, not instead of, the controlled stop code."
+msgstr "将其逐字记录在尝试结束事件上，与受控停止代码并列而非替代。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/bodyCause|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2562,16 +2562,16 @@ msgid "The proposed next action recorded verbatim on an attempt finish. A propos
 msgstr "尝试结束时逐字保留的下一步行动建议。建议既不是已执行事件，也不是已采纳意图。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/nextAction|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use for the step a finishing attempt proposes to take next."
+msgstr "用于结束中的尝试所提议的下一步行动。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/nextAction|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid recording the proposal as something done or as a newly adopted intention."
+msgstr "避免把该提议记为已完成的事项或新采纳的意图。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/nextAction|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Keep the proposed step as verbatim text on the attempt-finish event, and record its execution separately if it happens."
+msgstr "将所提步骤以原文保存在尝试结束事件上；若之后执行，另行记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/nextAction|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2590,16 +2590,16 @@ msgid "The writer's original nonnegative event numbering within an actual intent
 msgstr "实际意图和来源情境内，记录者提供的原始非负事件编号。精确陈述注明真实记录者；编号不必从零开始，也绝不从时钟推导。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/intentionEventSequence|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use when the writer numbered the events of an intention and that order must be kept as written."
+msgstr "当记录者为某个意图的事件编了号、且须按原样保留该次序时使用。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/intentionEventSequence|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid renumbering from zero, sorting by timestamps or comparing numbers from different writers or contexts."
+msgstr "避免从零重新编号、按时间戳排序，或比较不同记录者或语境的编号。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/intentionEventSequence|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Put a nonNegativeInteger on the event and name the intention with intentionTransitionOf; reify the event-number statement itself, giving its writer in wasAttributedTo and its source context in accordingTo."
+msgstr "在事件上放置 nonNegativeInteger，并用 intentionTransitionOf 指明意图；将事件编号陈述本身具体化，在 wasAttributedTo 中给出记录者，在 accordingTo 中给出来源语境。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/intentionEventSequence|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2618,16 +2618,16 @@ msgid "The source-stated deadline instant of an intention. Preserve supplied pre
 msgstr "来源陈述的意图截止时刻。保留提供的精度、时区和时间框架；缺失字段不能用于推断日期、时区或按期完成。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/deadlineAt|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use for the instant by which a source says an intention is due."
+msgstr "用于来源声明某个意图应完成的期限时刻。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/deadlineAt|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid confusing the deadline with a scheduled review or completing a partial date to obtain a dateTime."
+msgstr "避免把期限与计划复查混淆，也不要补全不完整日期以凑出 dateTime。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/deadlineAt|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Set an xsd:dateTime on the Intention preserving the given timezone and precision; keep coarser dates on their temporal records."
+msgstr "在 Intention 上设置 xsd:dateTime，保留所给时区与精度；较粗略的日期保留在其时间记录上。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/deadlineAt|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2646,16 +2646,16 @@ msgid "The source-stated next review instant of an intention. A scheduled review
 msgstr "来源陈述的意图下次复查时刻。安排复查不表示复查已经发生，缺失的精度或时区不得补造。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/nextReviewAt|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use for the instant at which a source says an intention is next to be looked at again."
+msgstr "用于来源声明某个意图下次应再行查看的时刻。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/nextReviewAt|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid treating it as a completion deadline or as the record of a review that took place."
+msgstr "避免把它当作完成期限，或当作已进行复查的记录。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/nextReviewAt|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Place the scheduled xsd:dateTime on the Intention with its stated timezone; an adoption’s as-written value goes in adoptionNextReviewAt."
+msgstr "将计划的 xsd:dateTime 连同所述时区放在 Intention 上；采纳时按原文写下的值放入 adoptionNextReviewAt。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/nextReviewAt|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2674,16 +2674,16 @@ msgid "The verbatim source reason for an intention-related event, independently 
 msgstr "与意图有关的事件的逐字来源理由，独立注明归属并保留语言和方向。它不替代事件类型，也不证明所述因果关系。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/eventReason|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use for the source’s stated explanation of an intention-related event."
+msgstr "用于来源对某个与意图相关事件所作的解释。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/eventReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid using the reason as the event’s type or presenting it as an established cause."
+msgstr "避免把理由当作事件类型，或将其呈现为已确立的原因。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/eventReason|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Add the reason verbatim to the Event it explains, attributed to whoever gave it."
+msgstr "将理由逐字添加到它所解释的 Event 上，并归属于给出者。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/eventReason|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2702,12 +2702,12 @@ msgid "The exact source engine-contract identifier governing a recorded event. P
 msgstr "约束记录事件的精确来源引擎契约标识符。保留所有码点和空白；仅有标识符不提供契约实现或执行回执。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/engineContract|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use on a recorded event to name the engine contract that the source says governed it."
+msgstr "用于在所记录事件上指明来源所称约束该事件的引擎契约。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/engineContract|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid normalizing the identifier or taking its presence as proof that a matching engine was run."
+msgstr "避免对标识符做规范化，也不要把其存在当作对应引擎已运行的证明。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/engineContract|https://blackcatinformatics.ca/gmeow/howToUse"
 msgid "Keep the supplied xsd:string or xsd:token engine-contract identifier on the recorded Event with its source attribution. Retain any actual contract artifact or execution evidence separately."
@@ -2730,16 +2730,16 @@ msgid "The source's unparsed tool audit line, verbatim with supplied language an
 msgstr "工具审计行的未解析来源原文，保留提供的语言和方向。保留该行既不解析契约，也不把未知审计内容变成成功或格式错误值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/auditText|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use to keep an audit line that a tool emitted about a call exactly as written, without parsing it."
+msgstr "用于原样保存工具就某次调用输出的审计行，而不对其解析。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/auditText|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid extracting a success flag from the line or classifying an unfamiliar format as a malformed value."
+msgstr "避免从该行提取成功标志，也不要把陌生格式归为格式错误的值。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/auditText|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Attach the whole line as a string on the ToolCall it concerns, leaving any contract interpretation as separate evidence."
+msgstr "将整行作为字符串附到相关 ToolCall 上，任何契约解释另作独立证据。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/auditText|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2758,16 +2758,16 @@ msgid "The self-commitment wording of an intention, verbatim. It records the age
 msgstr "意图的逐字自我承诺措辞。它记录智能体自身承诺，不虚构其他参与方、契约性 Commitment 或已达成目标。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/commitmentText|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use for the words in which an agent committed itself to an intention."
+msgstr "用于代理就某个意图向自身作出承诺时所用的原话。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/commitmentText|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid creating a contractual Commitment or a second party from it, or taking it as the goal having been met."
+msgstr "避免据此创建契约性的 Commitment 或第二方，也不要当作目标已实现。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/commitmentText|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Store the exact commitment sentence on the Intention, with its supplied language and base direction."
+msgstr "将承诺原句连同所提供的语言与基本方向存储在 Intention 上。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/commitmentText|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2786,16 +2786,16 @@ msgid "The source's verbatim wording for the origin of a self-commitment. It is 
 msgstr "来源对自我承诺起源的逐字措辞。这是来源主张，区别于结构化采纳来源和契约权威。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/commitmentOrigin|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use for what the source says, in its own words, about where a self-commitment came from."
+msgstr "用于来源以自身措辞说明某项自我承诺从何而来。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/commitmentOrigin|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid turning the wording into an adoptedFrom link or a grant of contractual authority without separate evidence."
+msgstr "避免在缺乏独立证据时把这段措辞变成 adoptedFrom 链接或契约权限的授予。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/commitmentOrigin|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Keep the phrase on the Intention as a literal; add adoptedFrom only when an actual Desire is identified."
+msgstr "将该短语以字面量保存在 Intention 上；仅当确认了实际的 Desire 时才添加 adoptedFrom。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/commitmentOrigin|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -2814,16 +2814,16 @@ msgid "The verbatim source reason a self-commitment was released, attached to it
 msgstr "自我承诺被解除的逐字来源理由，附在已关闭的 IntentionTenure 上。保留真实区间终点和历史，不删除意图，也不虚构结束日期。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/releaseReason|https://blackcatinformatics.ca/gmeow/useWhen"
-msgid "Use when the source explicitly supplies this relation and its context."
-msgstr "用于来源明确提供此关系及其情境时。"
+msgid "Use for why, in the source’s words, a self-commitment was let go when its tenure closed."
+msgstr "用于以来源原话说明某项自我承诺在其持有期结束时为何被放下。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/releaseReason|https://blackcatinformatics.ca/gmeow/avoidWhen"
-msgid "Avoid inventing missing source bindings or inferring execution and success from this record alone."
-msgstr "避免虚构缺失的来源绑定，或仅凭此记录推断执行和成功。"
+msgid "Avoid putting it on the Intention or writing it for a tenure with no stated end."
+msgstr "避免把它放在 Intention 上，或为没有声明结束时间的持有期填写。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/releaseReason|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Retain actual source values, identities and attribution; preserve supplied wording, language and direction."
-msgstr "保留实际来源值、身份和归属；保持提供的措辞、语言和方向。"
+msgid "Add the reason to the IntentionTenure that carries endedAtTime or hasEndInstant."
+msgstr "将理由添加到带有 endedAtTime 或 hasEndInstant 的 IntentionTenure 上。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/releaseReason|http://www.w3.org/2004/02/skos/core#scopeNote"
 msgid "Source evidence and configuration remain distinct. Competing attributed records may coexist without a preferred claim."
@@ -6020,8 +6020,8 @@ msgid "Avoid targeting an activity descriptor, a report artifact or a persona in
 msgstr "避免将活动描述项、报告制品或人格面貌作为目标来替代片段发生实例。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/episodeLeft|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Link the EpisodeTransition report to the supplied Activity endpoint and preserve the exact declaration’s source and frame."
-msgstr "将 EpisodeTransition 报告关联到所提供的 Activity 端点，并保留确切声明的来源和框架。"
+msgid "Point from the transition report to the Activity departed; any episodeLasted duration on that report refers to this episode."
+msgstr "从转换报告指向被离开的 Activity；该报告上的任何 episodeLasted 时长均指这一片段。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/episodeEntered|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "episode entered"
@@ -6048,8 +6048,8 @@ msgid "Avoid targeting a proposed activity description, a report artifact or a s
 msgstr "避免将提议的活动描述、报告制品或槽位置作为目标来替代片段发生实例。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/episodeEntered|https://blackcatinformatics.ca/gmeow/howToUse"
-msgid "Link the EpisodeTransition report to the supplied Activity endpoint and preserve the exact declaration’s source and frame."
-msgstr "将 EpisodeTransition 报告关联到所提供的 Activity 端点，并保留确切声明的来源和框架。"
+msgid "Link the transition report to the episode Activity reported as entered, under the report’s own source and declaring frame."
+msgstr "在报告自身的来源与声明框架下，将转换报告链接到据报告被进入的片段 Activity。"
 
 msgctxt "https://blackcatinformatics.ca/gmeow/transitionLoop|http://www.w3.org/2000/01/rdf-schema#label"
 msgid "reported transition loop"
