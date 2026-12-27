@@ -57,19 +57,20 @@ OWL 2 DL conformance, gUFO grounding, and (for alignments) license compatibility
 6. Cite the [Constitution](CONSTITUTION.md) principle(s) your change embodies or affects (by
    number) in the PR description. A change that appears to conflict with a principle must be
    revised to comply or include the amendment to `CONSTITUTION.md` that permits it.
-7. Complete the CLA Assistant check if prompted on your pull request.
+7. Confirm that CLA Assistant’s `license/cla` check has passed.
 8. Run the verification steps below before requesting review.
 
 ## Contributor License Agreement
 
-External contributions are accepted under the project Contributor License
-Agreement, enforced by CLA Assistant:
+Contributions are subject to the Blackcat Informatics® Inc.
+[Individual Contributor License Agreement v2.0](https://gist.github.com/paudley/9dc0e45e79ad668b4c74b6c55a93e710).
 
-https://gist.github.com/paudley/55093187feb1a7cbc231e889ff6dda9e
+Every pull request into `main` must pass CLA Assistant’s `license/cla` check.
+This includes documentation changes and small fixes. If CLA Assistant asks
+you to sign, follow the link on the pull request and sign in with GitHub.
 
-When you open a pull request, CLA Assistant may comment with a signing link and
-publish a status check. Follow that link and sign in with GitHub to accept the
-agreement. After you accept it, CLA Assistant updates the pull request status.
+Your signature covers contributions to Blackcat-Informatics repositories
+whose contribution guides refer to this agreement when you submit your work.
 
 The CLA confirms that you have the right to submit the contribution and grants
 the project the rights needed to use and redistribute it — including, for the
@@ -77,9 +78,8 @@ dual-licensed work, the right for Blackcat Informatics® to relicense it under t
 separate proprietary terms described in [LICENSING.md](LICENSING.md). It does not
 require you to provide support, updates, or future contributions.
 
-The project also accepts Developer Certificate of Origin style sign-off trailers
-as additional contribution evidence, but DCO sign-off does not replace the CLA
-Assistant check when that check is required:
+The CLA Assistant check remains mandatory if you add a Developer Certificate of
+Origin (DCO) sign-off. You can include this optional trailer in a commit message.
 
 ```text
 Signed-off-by: Your Name <you@example.com>
