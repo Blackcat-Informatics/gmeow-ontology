@@ -82,7 +82,7 @@ the consumer, not proof that GMEOW executed or certified a loop.
 
 ## Canonical expression and boundaries
 
-Required paths use `logic:allValuesFrom` plus class-scoped `ClosureEntry` records.
+Class-scoped `ClosureEntry` records require paths and `logic:allValuesFrom` types them.
 Intrinsic scalar bindings have qualified at-most-one restrictions. Cross-record
 obligations use realized `logic:Constraint` Formula trees with quantified variables
 and indexed argument carriers. Arithmetic uses the existing finite RDF numeric
@@ -109,8 +109,8 @@ and dimension ownership remain with math:quantityValue and math:hasDimension.
 The class-weight dimension is fixed to math:dimensionless, with one positive
 exact decimal magnitude and one source retrieval-class resource.
 
-Required paths use canonical allValuesFrom restrictions and class-scoped
-ClosureEntry records. Qualified at-most-one restrictions bind the judged-set,
+Class-scoped ClosureEntry records require paths, and canonical allValuesFrom
+restrictions type them. Qualified at-most-one restrictions bind the judged-set,
 class, magnitude and dimension coordinates. The dimension value set contains
 only math:dimensionless. These declarations do not infer a missing source
 measurement or replace an unavailable fit with a unit coefficient.

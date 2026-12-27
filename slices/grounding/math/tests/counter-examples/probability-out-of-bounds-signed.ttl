@@ -7,7 +7,7 @@
 # strip the '+' the same way it strips a leading '-', so the magnitude still parses to
 # 3/2 and lies outside the closed unit interval [0, 1] — the native probability gate
 # MUST emit math:ProbabilityOutOfBounds (and no other probability failure class). It
-# carries a gmeow:hasReferenceFrame so math:ProbabilityValueFramedShape (P3) stays
+# carries a gmeow:hasReferenceFrame so math:ProbabilityValueFramedConstraint (P3) stays
 # SATISFIED, isolating exactly the out-of-bounds range gate.
 # Back-reference: math:ProbabilityValue / math:ProbabilityOutOfBounds (slices/grounding/math/module.ttl).
 @prefix math:  <https://blackcatinformatics.ca/math/> .

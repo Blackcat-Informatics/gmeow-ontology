@@ -80,7 +80,7 @@ also composes). The mapping set records the two omitted correspondences, with re
 
 ```text
 CandidateSet ─hasCandidate─┐
-   (closed-world roster)   │
+   (one or more members)   │
                            ▼
    PreferenceObservation ──vantage──►  evaluator (co-equal cell, P9)
      │ observedFeature (candidate pair/set + relation)

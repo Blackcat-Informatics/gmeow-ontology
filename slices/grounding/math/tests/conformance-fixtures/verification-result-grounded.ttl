@@ -4,7 +4,7 @@
 # Well-formed: a formal-verification result object grounded BY a separate gmeow:Observation
 # that names it through gmeow:observationResult and carries a gmeow:vantage (the checker).
 # The result is not the claim; the observation holds the verdict from the checker's
-# standpoint. Conforms to math:FormalVerificationResultShape.
+# standpoint. Conforms to math:FormalVerificationResultGroundingConstraint.
 # Bound by ex:ecVerificationResultGrounded.
 @prefix math:  <https://blackcatinformatics.ca/math/> .
 @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Well-formed: a measure declaring the measurable space it acts on and a finite total
-# mass. Conforms to math:MeasureShape. Bound by ex:ecMeasureComplete.
+# mass. Conforms to math:Measure-shape. Bound by ex:ecMeasureComplete.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .
 

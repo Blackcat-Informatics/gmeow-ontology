@@ -3,7 +3,7 @@
 #
 # Well-formed: a chart whose target coordinate space has the same dimension as its
 # manifold, and whose coordinate map goes from an open region (a set) to that space.
-# Conforms to math:ChartShape and math:ChartDimensionShape. Bound by ex:ecChartConsistent.
+# Conforms to math:Chart-shape and math:ChartDimensionMatchConstraint. Bound by ex:ecChartConsistent.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .
 

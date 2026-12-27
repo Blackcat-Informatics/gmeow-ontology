@@ -987,6 +987,33 @@ fn derive_class_scoped_closed_all_values_from_requires_the_path() {
     );
 }
 
+/// INVARIANT: a class-scoped closed entry requires its path by itself. With no restriction on
+/// the path beside it, the class shape still carries the minimum of one and no value typing.
+#[test]
+fn derive_class_scoped_closed_entry_alone_requires_the_path() {
+    let ds = shape_dataset(
+        "g:Article a owl:Class . \
+         [] a logic:ClosureEntry ; logic:onClass g:Article ; logic:closureKey g:cites ; \
+            logic:closureValue logic:ClosedWorldClosure .",
+    );
+    let shapes = derive_validation_shapes(ds.as_ref()).expect("derive ok");
+    let article = shapes
+        .iter()
+        .find(|shape| matches!(&shape.target, ShapeTarget::Class(c) if c.ends_with("Article")))
+        .expect("the closed entry alone gives the class a shape");
+    let cites = article
+        .properties
+        .iter()
+        .find(|property| property.path.ends_with("cites"))
+        .expect("the closed entry alone projects a cites property shape");
+    assert_eq!(cites.min_count, Some(1));
+    assert!(
+        cites.components.is_empty(),
+        "an entry with no restriction beside it types no value: {:?}",
+        cites.components
+    );
+}
+
 /// INVARIANT: an individual-scoped closure entry does not widen to the property or the class.
 /// Contract-owned entries that close `g:cites` for one resource, one with and one without
 /// `logic:onClass`, derive no closed-world range opt-in for the property and no class-wide
@@ -2269,8 +2296,8 @@ fn derive_closed_world_closure_entry_does_not_suppress() {
 /// Complete class-scoped keys require only their own path and never grant global closure.
 #[test]
 fn derive_class_scoped_closed_entry_derives_no_global_domain_range_shape() {
-    // A ClosedWorldClosure entry carrying logic:onClass is CLASS-SCOPED: it turns the class's
-    // owl:allValuesFrom into a required (minCount 1) path on THAT class's shape, and it must NOT
+    // A ClosedWorldClosure entry carrying logic:onClass is CLASS-SCOPED: by itself it makes its
+    // path required (minCount 1) on THAT class's shape, and it must NOT
     // leak into the property-global opt-in set — no corpus-wide sh:targetSubjectsOf /
     // sh:targetObjectsOf domain/range shape may be derived from it (closing a predicate on one
     // class asserts nothing about the predicate's other subjects/objects). The closureKey is a

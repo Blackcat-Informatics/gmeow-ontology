@@ -108,7 +108,7 @@ gmeow:mapFoafBasedNear a gmeow:ProjectionMapping ;
         gmeow:confidence 0.7 ] .
 
 # --------------------------------------------------------------------------- #
-# Issue #84 — Network Address → FOAF digital presence
+# Network Address → FOAF digital presence
 # --------------------------------------------------------------------------- #
 
 gmeow:mapFoafNetworkAddress a gmeow:ProjectionMapping ;
@@ -126,7 +126,7 @@ gmeow:mapFoafNetworkAddress a gmeow:ProjectionMapping ;
         gmeow:confidence 0.8 ;
         gmeow:lossyDrop "the NetworkAddress frame, type, provenance, and standpoint are dropped; only the URL string survives" ] .
 
-# --- #34 phases 2-3 backlog work-down: name parts, acquaintance, makership. #
+# --- Name parts, acquaintance, makership. #
 
 gmeow:mapFoafGivenName a gmeow:ProjectionMapping ;
     rdfs:label "given-name part → foaf:givenName"@x-gmeow-english ;
@@ -181,6 +181,9 @@ gmeow:mapFoafKnows a gmeow:ProjectionMapping ;
         gmeow:profile "foaf" ; gmeow:toPredicate foaf:knows ; gmeow:relation "<=" ; gmeow:confidence 0.8 ;
         gmeow:lossyDrop "the relationship KIND (parent/child/spouse/sibling/partner/met) collapses to bare acquaintance" ] .
 
+# foaf:made runs agent-to-work, the reverse of gmeow:hasAuthor. This template states
+# it with subject and object exchanged; no term alignment links the two, because an
+# alignment row relates its terms in the same direction.
 gmeow:mapFoafMaker a gmeow:ProjectionMapping ;
     rdfs:label "hasAuthor → foaf:maker (+ foaf:made inverse)"@x-gmeow-english ;
     gmeow:hasMappingPattern [
@@ -212,7 +215,7 @@ gmeow:mapFoafAccount a gmeow:ProjectionMapping ;
             [ gmeow:tSubj "faAcct" ; gmeow:tPred foaf:accountName ; gmeow:tObj "faName" ]
             [ gmeow:tSubj "faAcct" ; gmeow:tPred foaf:accountServiceHomepage ; gmeow:tObj "faHome" ] ) ] .
 
-# Clean 1:1 win (#449 triage): telephone → foaf:phone. FOAF's foaf:phone is an
+# Telephone → foaf:phone. FOAF's foaf:phone is an
 # ObjectProperty over tel: resources, so the number is minted into a tel: URI.
 gmeow:mapFoafPhone a gmeow:ProjectionMapping ;
     rdfs:label "telephone → foaf:phone (tel: resource)"@x-gmeow-english ;

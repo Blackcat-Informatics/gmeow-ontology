@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:TensorComputationGraphShape: a math:TensorComputationGraph
+# Counter-example for math:TensorComputationGraph-shape: a math:TensorComputationGraph
 # that declares NO math:computationNode. A computation graph whose forward pass is an
 # empty expression graph has no operator to apply and is ill-formed. It names its
 # architecture through math:architectureOf but omits the required node, so it fails

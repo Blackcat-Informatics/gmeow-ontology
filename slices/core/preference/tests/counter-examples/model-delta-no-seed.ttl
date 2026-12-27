@@ -3,9 +3,11 @@
 #
 # Counter-example for gmeow:ModelConfigDeltaCompletenessConstraint (AC5): a
 # gmeow:ModelConfigDelta binds TEN of its eleven mandatory identity legs but OMITS
-# gmeow:deltaSeed — a partial delta is not a reproducible identity. The ∀→∃(∧×11)
-# SPARQL constraint MUST reject it with shacl.SPARQLConstraintComponent and NO other
-# finding; every other leg is present, isolating the missing seed leg.
+# gmeow:deltaSeed — a partial delta is not a reproducible identity. The ∀→∃(∧×11) SPARQL
+# constraint MUST reject it with shacl.SPARQLConstraintComponent, and
+# gmeow:ModelConfigDelta-shape reports the same missing leg as
+# shacl.MinCountConstraintComponent; every other leg is present, isolating the missing
+# seed leg.
 
 @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .

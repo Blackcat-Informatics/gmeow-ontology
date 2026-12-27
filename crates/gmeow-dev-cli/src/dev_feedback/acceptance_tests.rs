@@ -152,6 +152,36 @@ fn drift_and_fatal_ledger_cannot_be_hidden_by_the_feedback_projection() {
     assert_eq!(report.findings[1].severity, Severity::Info);
 }
 
+/// A deferred verdict reports materialization and nothing more: a refusing ledger is
+/// never acceptance, and drift is refused whichever verdict is selected.
+#[test]
+fn a_deferred_verdict_never_accepts_a_refused_run_and_never_excuses_drift() {
+    use crate::SyncVerdict;
+    use crate::dev_sync::{RunStanding, grade_pipeline_report};
+    let reporter = CapturedReports::default();
+    let fatal = native_report(Grade::new(
+        Severity::Error,
+        FindingCategory::ModelingDisciplineViolation,
+        Standpoint::Binding,
+    ));
+    assert_eq!(
+        grade_pipeline_report(&reporter, &fatal, false, SyncVerdict::Defer),
+        Ok(RunStanding::Materialized)
+    );
+    assert!(grade_pipeline_report(&reporter, &fatal, false, SyncVerdict::Enforce).is_err());
+    let mut drift = native_report(Grade::new(
+        Severity::Info,
+        FindingCategory::Transient,
+        Standpoint::Advisory,
+    ));
+    assert_eq!(
+        grade_pipeline_report(&reporter, &drift, false, SyncVerdict::Defer),
+        Ok(RunStanding::Accepted)
+    );
+    drift.drifted.push("generated/synthetic.ttl".into());
+    assert!(grade_pipeline_report(&reporter, &drift, false, SyncVerdict::Defer).is_err());
+}
+
 #[test]
 fn late_ledger_findings_reach_both_cli_and_feedback_with_the_native_verdict() {
     let mut run = native_report(Grade::new(

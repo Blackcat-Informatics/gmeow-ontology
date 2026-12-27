@@ -45,9 +45,10 @@ OWL/RDFS or validation-shape surface.
 | Held read-after-write | Distinct write and later-read receipts identify the same digest-bearing artifact version with explicit before-or-meets evidence. |
 | Practical goal conflict | A canonical symmetry assertion, without transitivity or constitutive opposition. |
 
-Presence requirements use universal restrictions with class-scoped closed-world
-entries rather than existential witnesses that would manufacture missing source
-objects. Datatype obligations preserve supplied string/token identity for machinery,
+Presence requirements use class-scoped closed-world entries, with universal
+restrictions that type the values, rather than existential witnesses that would
+manufacture missing source objects. Datatype obligations preserve supplied
+string/token identity for machinery,
 standard decimals and booleans. Digest roles reuse the existing algorithm-labelled literal convention;
 no custom digest datatype or provider is introduced.
 

@@ -26,7 +26,7 @@
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 
-# --- The closed candidate field ---------------------------------------------- #
+# --- The candidate field ----------------------------------------------------- #
 ex:candA a gmeow:InformationObject ; rdfs:label "candidate A — the actual reconciled winner"@en .
 ex:candB a gmeow:InformationObject ; rdfs:label "candidate B — selected, but backed by nobody"@en .
 ex:candidates a gmeow:CandidateSet ; gmeow:hasCandidate ex:candA , ex:candB .

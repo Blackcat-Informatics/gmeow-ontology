@@ -5513,9 +5513,9 @@ gmeow:Place logic:subClassOf
     [ a logic:Restriction ; logic:onProperty gmeow:hasCentroid ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
 
 # gmeow:CadastralReferenceShape — a CadastralReference records exactly one gmeow:referenceValue.
-# referenceValue is literal-valued, so the existence axiom ranges over rdfs:Literal (logic:allValuesFrom
-# OWL Thing would derive sh:nodeKind sh:BlankNodeOrIRI and reject the literal); the closure entry
-# projects sh:minCount 1, and the OWL FunctionalProperty contract supplies the sh:maxCount 1.
+# referenceValue is literal-valued, so the value restriction ranges over rdfs:Literal (logic:allValuesFrom
+# OWL Thing would derive sh:nodeKind sh:BlankNodeOrIRI and reject the literal); the closure entry by
+# itself projects sh:minCount 1, and the OWL FunctionalProperty contract supplies the sh:maxCount 1.
 gmeow:CadastralReference logic:subClassOf
     [ a logic:Restriction ; logic:onProperty gmeow:referenceValue ; logic:allValuesFrom rdfs:Literal ] .
 [ a logic:ClosureEntry ; logic:onClass gmeow:CadastralReference ; logic:closureKey "https://blackcatinformatics.ca/gmeow/referenceValue" ; logic:closureValue logic:ClosedWorldClosure ] .

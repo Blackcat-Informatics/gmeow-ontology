@@ -3,7 +3,7 @@
 #
 # Well-formed: a math:GroupHomomorphism declaring its preserved operation and a
 # preservation law that is a resource (denoting a logic: formula). Conforms to
-# math:HomomorphismShape and math:PreservationLawShape. Bound by ex:ecHomomorphismLawful.
+# math:Homomorphism-shape and math:PreservationLawNodeKindConstraint. Bound by ex:ecHomomorphismLawful.
 @prefix math:  <https://blackcatinformatics.ca/math/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .
 @prefix ex:    <http://example.org/math/> .

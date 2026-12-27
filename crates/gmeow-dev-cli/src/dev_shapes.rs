@@ -1787,26 +1787,6 @@ fn is_facet(c: &ConstraintComponent) -> bool {
     )
 }
 
-/// Whether a component constrains the path's values to LITERALS: a literal `sh:hasValue`, an
-/// `sh:datatype`, `sh:nodeKind sh:Literal`, a datatype facet (length/numeric/precision/datetime
-/// range), `sh:languageIn`, or an `sh:in` set with a literal member. Such a path can never satisfy
-/// `owl:allValuesFrom owl:Thing` (the derive projects it to `sh:nodeKind sh:BlankNodeOrIRI`, which
-/// rejects every literal), so no owl:Thing carrier may be emitted for it.
-fn constrains_to_literals(c: &ConstraintComponent) -> bool {
-    is_facet(c)
-        || matches!(
-            c,
-            ConstraintComponent::HasValue(ShapeValue::Literal(_))
-                | ConstraintComponent::Datatype(_)
-                | ConstraintComponent::NodeKindShacl(ShaclNodeKind::Literal)
-                | ConstraintComponent::DateTimeRange { .. }
-                | ConstraintComponent::LanguageIn(_)
-        )
-        || matches!(c, ConstraintComponent::In(vals) if vals
-            .iter()
-            .any(|v| matches!(v, ShapeValue::Literal(_))))
-}
-
 /// A `<K> rdfs:subClassOf [ a owl:Restriction ; owl:onProperty <P> ; owl:<pred> <filler> ] .` axiom.
 fn restriction(k: &str, p: &str, pred: &str, filler: &str) -> String {
     format!(
@@ -1815,7 +1795,8 @@ fn restriction(k: &str, p: &str, pred: &str, filler: &str) -> String {
 }
 
 /// Explicit class-scoped closed-world authority for projecting a required path without adding
-/// an OWL existential (and therefore without minting reasoner witnesses into the closure).
+/// an OWL existential (and therefore without minting reasoner witnesses into the closure). The
+/// entry derives `sh:minCount 1` on the class's path by itself and types no value.
 fn required_path_closure(k: &str, p: &str) -> String {
     format!(
         "[ a <https://blackcatinformatics.ca/logic/ClosureEntry> ; <https://blackcatinformatics.ca/logic/onClass> <{k}> ; <https://blackcatinformatics.ca/logic/closureKey> \"{p}\" ; <https://blackcatinformatics.ca/logic/closureValue> <https://blackcatinformatics.ca/logic/ClosedWorldClosure> ] ."
@@ -1828,10 +1809,9 @@ fn required_path_closure(k: &str, p: &str) -> String {
 /// datatype for a numeric bound), at-most-one → `owl:FunctionalProperty` (never the cardinality
 /// family, which is conditionally out of the reasoner's EL/DL fragment). Anything with no
 /// reasoner-safe antecedent — a pattern, a non-class `sh:not`, a value-keyed / cross-node condition,
-/// an uncredited bare `sh:nodeKind`, a max ≠ 1 count, a property that cannot be corpus-consistently
-/// functional, a bare existence on a path that is not a declared `owl:ObjectProperty` — is recorded
-/// as residue for targeted authoring (a FOL family or a `logic:formalizes` backing), never emitted
-/// as an out-of-fragment or category-error axiom.
+/// an uncredited bare `sh:nodeKind`, a max ≠ 1 count, a min > 1 count, a property that cannot be
+/// corpus-consistently functional — is recorded as residue for targeted authoring (a FOL family or
+/// a `logic:formalizes` backing), never emitted as an out-of-fragment or category-error axiom.
 fn reasoner_safe_emit(
     k: &str,
     ir: &ValidationShapeIr,
@@ -1871,7 +1851,6 @@ fn reasoner_safe_emit(
             }
             _ => None,
         });
-        let min_present = pc.min_count.is_some_and(|m| m >= 1);
 
         // The type/range filler + its restriction predicate. A datatype grounds to a BARE
         // `owl:allValuesFrom <D>` — the facet vocabulary (numeric/length range) is out of the
@@ -1899,31 +1878,21 @@ fn reasoner_safe_emit(
             }
         } else if let Some(nk) = &nodekind_filler {
             universal_filler = Some(nk.clone());
-        } else if min_present {
-            // Bare existence with no class/datatype/node-kind filler. The vacuous
-            // `owl:allValuesFrom owl:Thing` carrier is sound ONLY for a declared
-            // owl:ObjectProperty (GMEOW individuals are IRI-named, so the derived
-            // `sh:nodeKind sh:BlankNodeOrIRI` enforces nothing new). On a datatype-valued or
-            // untyped path the same axiom is a category error — the derived node-kind rejects
-            // every literal value — so the un-projectable existence is residue instead.
-            if object_properties.contains(p) && !pc.components.iter().any(constrains_to_literals) {
-                universal_filler = Some(OWL_THING.to_owned());
-            } else {
-                residue.push(format!(
-                    "{p}: sh:minCount on a non-object (literal-valued) path — owl:allValuesFrom \
-                     owl:Thing would derive sh:nodeKind sh:BlankNodeOrIRI and reject every literal; \
-                     left as residue"
-                ));
-            }
         }
         if let Some(f) = &universal_filler {
             class_stmts.push(restriction(k, p, "allValuesFrom", &format!("<{f}>")));
-            // The class-scoped closed-world authority projects `sh:minCount 1` ONLY when it rides
-            // an `owl:allValuesFrom` restriction on the same (class, path); without the carrier the
-            // entry is inert AND its bare `closureKey` opts the property's rdfs:domain/range into
-            // the closed-world reading — a global side effect no legacy class shape asked for.
-            if min_present {
-                class_stmts.push(required_path_closure(k, p));
+        }
+        // The class-scoped closed-world entry projects `sh:minCount 1` by itself, on a literal,
+        // individual or untyped path alike. A bare minimum gets no `owl:allValuesFrom owl:Thing`
+        // beside it: that restriction derives `sh:nodeKind sh:BlankNodeOrIRI`, a value typing the
+        // legacy shape does not state. `logic:onClass` keeps the entry out of the property-global
+        // closure sets, so it never closes the property's domain/range reading.
+        if let Some(min) = pc.min_count.filter(|m| *m >= 1) {
+            class_stmts.push(required_path_closure(k, p));
+            if min > 1 {
+                residue.push(format!(
+                    "{p}: sh:minCount {min} (> 1) — the closed-world entry projects a minimum of 1 only"
+                ));
             }
         }
 

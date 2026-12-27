@@ -4,9 +4,12 @@
 # Expected: exactly the one authority edge ex:edge-gate-authority.
 
 PREFIX gmeow: <https://blackcatinformatics.ca/gmeow/>
+PREFIX ex: <https://blackcatinformatics.ca/gmeow/examples/pipeline/>
 
 SELECT ?edge WHERE {
     ?edge a gmeow:BuildDataFlow ;
-          gmeow:flowReason gmeow:flowReasonAuthority .
+          gmeow:flowReason gmeow:flowReasonAuthority ;
+          gmeow:buildFlowFrom ?from .
+    ex:inRushEnrich gmeow:hasStage ?from .
 }
 ORDER BY ?edge

@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:ConditionedAssertionShape (Rule P8): a math:ConditionalProbability
+# Counter-example for math:ConditionalProbability-shape (Rule P8): a math:ConditionalProbability
 # that names NO math:conditionalOn — the B in P(A | B) is left implicit — so that property's
 # sh:minCount 1 fires — shacl.MinCountConstraintComponent (math:UnconditionedAssertion).
 # Single violation: math:ConditionalProbability is a math:MathematicalObject subclass carrying

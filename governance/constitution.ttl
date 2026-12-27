@@ -39,7 +39,7 @@ meta:title      a rdfs:Property ; rdfs:comment "Heading title; checked verbatim 
 meta:enforcedBy a rdfs:Property .
 meta:artifact   a rdfs:Property ; rdfs:comment "Repo-relative path that must exist."@en .
 meta:symbol     a rdfs:Property ; rdfs:comment "Name that must resolve to a real definition in (one of) the enforcement's artifacts: a top-level name in a .py artifact, a Rust item (fn/method/struct/enum/trait/type/const/static/macro) in a .rs artifact, or a verbatim occurrence in any other artifact (ontology term, config key)."@en .
-meta:makeTarget a rdfs:Property ; rdfs:comment "Target that must exist in the Makefile, be reachable from a gate-aggregate lane, and — when the enforcement also cites symbols — have a static call-name path from the target's entrypoint to each cited symbol."@en .
+meta:makeTarget a rdfs:Property ; rdfs:comment "Target that must exist in the Makefile, be reachable from a gate-aggregate lane, and — when the enforcement also cites symbols — have a static call path from the target's entrypoint to each cited symbol."@en .
 meta:cliCommand a rdfs:Property ; rdfs:comment "Command that must be registered on the public gmeow or repository-maintenance gmeow-dev CLI."@en .
 meta:generator  a rdfs:Property ; rdfs:comment "Registered generator name; the declared set must equal the live registry exactly."@en .
 meta:supersededInPartBy a rdfs:Property ;
@@ -69,7 +69,7 @@ meta:gate-generator-registry a meta:Gate ;
     rdfs:label "pipeline DAG registry: single-pass update / drift gates"@x-gmeow-english ;
     rdfs:comment "The registry declares every generator. One pass runs the stages of the selected output scope: the default generated scope (and the docs scope) runs the stages that produce committed outputs plus their producers, so the runtime-only export and okf generators run only under SYNC_OUTPUTS=all."@en ;
     meta:artifact "crates/pipeline/src/run.rs", "slices/core/pipeline/module.ttl" ;
-    meta:symbol "run_full" ;
+    meta:symbol "run_full_scoped_with_progress" ;
     meta:cliCommand "sync", "compile-gts" ;
     meta:makeTarget "check-sync" ;
     meta:generator "source_load", "statements", "compile_logic", "mappings",
@@ -307,11 +307,11 @@ meta:gate-logic-gufo-superset a meta:Gate ;
 # native-vs-purrdf differential oracle was retired, and only committed
 # engine-independent goldens remain as external evidence.
 meta:gate-reason-native a meta:Gate ;
-    rdfs:label "native Docker-free EL/DL reasoning authority (reason --mode native)"@x-gmeow-english ;
+    rdfs:label "native Docker-free EL/DL reasoning authority (the pipeline reason stage under check-sync; reason-verify checks the shipped verdict)"@x-gmeow-english ;
     meta:artifact "crates/logic/src/reason/mod.rs" ;
     meta:symbol "reason_all" ;
-    meta:makeTarget "reason" ;
-    meta:cliCommand "reason" .
+    meta:makeTarget "check-sync", "reason-verify" ;
+    meta:cliCommand "sync", "reason-verify" .
 
 meta:gate-dl-el-crosscheck a meta:Gate ;
     rdfs:label "native gap-zero divergence ledger — native-built DL⊇EL gap-zero artifact, computed from native results only (no external oracle)"@x-gmeow-english ;
@@ -496,7 +496,8 @@ meta:Principle17 a meta:Principle ;
 # construction; the A3 gate proves that table total (every capability representable XOR
 # dropped) and monotone (site ⊆ mdbook ⊆ pdf ⊆ snippets in dropped capabilities). Lives
 # in the pipeline crate because it reads gmeow_docs (a validate→docs edge would cycle the
-# acyclic crate DAG); wired onto the crate-check gate surface.
+# acyclic crate DAG). The lattice check runs on crate-check; the loss fold runs in the
+# pipeline's mappings stage, under check-sync.
 meta:gate-docs-loss-lattice a meta:Gate ;
     rdfs:label "documentation formats are preservation-judged lossy projections over a total, monotone capability lattice"@x-gmeow-english ;
     meta:artifact "crates/pipeline/src/docs_loss_lattice.rs",
@@ -504,8 +505,8 @@ meta:gate-docs-loss-lattice a meta:Gate ;
         "crates/docs-model/src/formats.rs",
         "slices/grounding/lang/module.ttl" ;
     meta:symbol "check_docs_loss_lattice", "fold_docs_format_loss", "renderingBook" ;
-    meta:cliCommand "crate-check" ;
-    meta:makeTarget "crate-check" .
+    meta:cliCommand "crate-check", "sync" ;
+    meta:makeTarget "crate-check", "check-sync" .
 
 # The executable single-authority + lane-purity seal, enforced by an actual gate,
 # not convention. The native `logic:` reasoner is the SOLE reasoning authority on
@@ -561,7 +562,7 @@ meta:gate-projection-shape-purity a meta:Gate ;
         "crates/pipeline/src/stages/constraint_shapes.rs",
         "generated/shapes/constraint-shapes.ttl",
         "slices/grounding/logic/design/LOGIC-VALIDATION.md" ;
-    meta:symbol "check_projection_purity", "render_constraint_shapes" ;
+    meta:symbol "check_projection_purity", "project_constraint_shapes" ;
     meta:cliCommand "crate-check", "sync" ;
     meta:makeTarget "crate-check", "check-sync" .
 

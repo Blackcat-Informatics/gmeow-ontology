@@ -1,13 +1,13 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Clean conformance fixture for math:IntervalKindConflationShape (Rule I3): a
+# Clean conformance fixture for math:IntervalKindConflationConstraint (Rule I3): a
 # math:ConfidenceInterval and a SEPARATE math:CredibleInterval, each on its own node and
 # each complete for its own kind. The confidence interval carries its two bounds and its
-# framed math:confidenceLevel (satisfying math:IncompleteConfidenceIntervalShape) and is
-# not a credible interval, so math:IntervalKindConflationShape's sh:not stays satisfied;
+# framed math:confidenceLevel (satisfying math:ConfidenceInterval-shape) and is
+# not a credible interval, so math:IntervalKindConflationConstraint's sh:not stays satisfied;
 # the credible interval carries its posterior and its framed math:credibleMass (satisfying
-# math:IncompleteCredibleIntervalShape). Two distinct interval kinds, held apart, both
+# math:CredibleInterval-shape). Two distinct interval kinds, held apart, both
 # well-formed — it MUST raise NO failure class.
 # Positive counterpart of counter-examples/interval-kind-conflation.ttl.
 # Bound by tests/example-conformance.ttl (ex:ecIntervalKindsDistinct).

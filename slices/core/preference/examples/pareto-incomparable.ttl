@@ -18,7 +18,7 @@
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
 
-# --- The closed field and the two criteria ------------------------------------ #
+# --- The field and the two criteria ------------------------------------------- #
 ex:candX a gmeow:InformationObject ; rdfs:label "candidate X — fast but less accurate"@en .
 ex:candY a gmeow:InformationObject ; rdfs:label "candidate Y — accurate but slower"@en .
 

@@ -175,6 +175,10 @@ fn normalized_whitespace(source: &str) -> String {
 ///     genuinely ran. A separate `run: make console` step would assemble the
 ///     same tree a second time for no additional coverage, since the browser
 ///     lane cannot run at all without it.
+///   - `sync-verdict`: the `generation` job's `make check-sync` steps run the producer
+///     with its enforcing verdict, so a refusing diagnostic ledger fails those steps
+///     themselves. Only the local gate runs the producer with a deferred verdict, and
+///     only there is the verdict a task of its own.
 ///
 /// This list must stay CLOSED and TIGHT: `every_check_dag_target_is_exercised_by_ci`
 /// asserts every entry here is both a real CHECK_DAG target and genuinely
@@ -192,6 +196,7 @@ const CI_JOB_COVERED: &[&str] = &[
     "clippy",
     "check-lint",
     "console",
+    "sync-verdict",
 ];
 
 /// One complete required-job inventory shared by the independent CI contracts.
@@ -534,6 +539,7 @@ fn aggregate_gate_has_one_owner_for_each_expensive_equivalence_class() {
     let source = xtask();
     let expected = vec![
         "sync",
+        "sync-verdict",
         "check-lint",
         "crate-check",
         "helpers-hygiene",

@@ -7285,9 +7285,9 @@ gmeow:MusicAnalysisClaim logic:subClassOf
     [ a logic:Restriction ; logic:onProperty gmeow:analysisFrame ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
 
 # analysisProperty / analysisFrame bare min1+max1 (Principle 17): the qualified restrictions
-# above degrade to bare sh:maxCount 1 (logic:onClass logic:Thing); bare sh:minCount 1 comes from
-# the allValuesFrom(AnalysisProperty)/allValuesFrom(ReferenceFrame) restrictions above paired
-# with the ClosureEntry below (the ★★ VERIFIED SYSTEMATIC TRANSFORM — see .migration-scratch/PATTERNS.md).
+# above degrade to bare sh:maxCount 1 (logic:onClass logic:Thing); the ClosureEntry below derives
+# the bare sh:minCount 1 by itself, and the allValuesFrom(AnalysisProperty)/
+# allValuesFrom(ReferenceFrame) restrictions above type the values.
 [ a <https://blackcatinformatics.ca/logic/ClosureEntry> ; <https://blackcatinformatics.ca/logic/onClass> <https://blackcatinformatics.ca/gmeow/MusicAnalysisClaim> ; <https://blackcatinformatics.ca/logic/closureKey> "https://blackcatinformatics.ca/gmeow/analysisProperty" ; <https://blackcatinformatics.ca/logic/closureValue> <https://blackcatinformatics.ca/logic/ClosedWorldClosure> ] .
 [ a <https://blackcatinformatics.ca/logic/ClosureEntry> ; <https://blackcatinformatics.ca/logic/onClass> <https://blackcatinformatics.ca/gmeow/MusicAnalysisClaim> ; <https://blackcatinformatics.ca/logic/closureKey> "https://blackcatinformatics.ca/gmeow/analysisFrame" ; <https://blackcatinformatics.ca/logic/closureValue> <https://blackcatinformatics.ca/logic/ClosedWorldClosure> ] .
 

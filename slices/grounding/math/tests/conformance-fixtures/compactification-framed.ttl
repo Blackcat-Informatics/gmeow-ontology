@@ -9,7 +9,7 @@
 # r ∈ [0, ∞) conformally compactified to the bounded interval ρ ∈ [0, 1] by
 # ρ = r/(1+r), adjoining the ideal point ρ = 1 (r = +∞). Each of the five required
 # roles satisfies the exact-one cardinality, so this conforms to the derived
-# math:CompactificationShape and validates with no findings. Bound by
+# math:Compactification-shape and validates with no findings. Bound by
 # ex:ecCompactificationFramed.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .

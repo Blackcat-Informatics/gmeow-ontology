@@ -62,10 +62,10 @@ measure.
 > This frame records a supplied μ(A); it does not calculate the mass. Classifying a measure or
 > evaluation and naming its roles do not prove countable additivity, establish that A belongs to the
 > named measure's σ-algebra, or provide a numerical evaluator. The measure and evaluation
-> restrictions, the presence constraints (`math:MeasureTotalMassRequiredConstraint`,
-> `math:MeasureResultRequiredConstraint`) and the value constraints are the validation sources; this
-> guidance adds no class-local required closure or claim of native/projection parity. Results use finite non-negative numeric
-> literals or the named `math:PositiveInfinity`, rather than floating `INF` or `NaN`.
+> restrictions, the class-scoped closed-world entries that require `math:totalMass` and
+> `math:measureResult`, and the value constraints are the validation sources; this guidance makes no
+> claim of native/projection parity. Results use finite non-negative numeric literals or the named
+> `math:PositiveInfinity`, rather than floating `INF` or `NaN`.
 
 <!-- -->
 

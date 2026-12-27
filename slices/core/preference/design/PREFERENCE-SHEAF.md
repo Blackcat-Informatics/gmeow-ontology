@@ -40,9 +40,10 @@ a global truth," built over the **same** shared `math:`/`logic:` grounding.
    → `gmeow:NoGlobalWinnerWithoutConsensusConstraint` (`logic:Constraint`).
 2. **Consensus reconciles ALL vantages, not just all candidates.** The consensus
    section must reconcile every `gmeow:PreferenceObservation` registered on the
-   `gmeow:ComparisonContext` (closed-world over the context's vantages, topped at
+   `gmeow:ComparisonContext` (every vantage the context registers, topped at
    `gmeow:universalStandpoint`). A lone or cherry-picked section fails.
-   → the whole-base `logic:ClosureEntry` clause of the same constraint; fail witnesses
+   → the whole-base clause (no registered observation is unreconciled) of the same
+   constraint; fail witnesses
    `single-evaluator-claims-universal.ttl`, `cherry-picked-consensus-omits-dissenter.ttl`.
 3. **No hidden winner via a projection's top pick.** A `gmeow:selectedCandidate` bound
    at whole-`CandidateSet` scope is routed through the same consensus gate — it is

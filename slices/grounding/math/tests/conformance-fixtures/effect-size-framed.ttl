@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Clean conformance fixture for math:UnframedEffectSizeShape (Rule I6): a math:EffectSize
+# Clean conformance fixture for math:EffectSize-shape (Rule I6): a math:EffectSize
 # identifying all three of its frame — the comparison it measures through
 # math:effectSizeContrast (a math:StatisticalContrast), the scale it is expressed on
 # through math:effectSizeScale (a math:MeasurementScale), and its reference frame through

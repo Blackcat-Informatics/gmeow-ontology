@@ -4,7 +4,7 @@
 # Well-formed: the meaning of a principal component held as a vantage-grounded
 # observation — it names the gmeow:vantage claiming it, the gmeow:observedFeature
 # it is about, and its gmeow:observationResult. Conforms to
-# math:ResidualInterpretationClaimShape. Bound by ex:ecResidualMeaningObserved.
+# math:ResidualInterpretationClaim-shape. Bound by ex:ecResidualMeaningObserved.
 @prefix math:  <https://blackcatinformatics.ca/math/> .
 @prefix gmeow: <https://blackcatinformatics.ca/gmeow/> .
 @prefix logic: <https://blackcatinformatics.ca/logic/> .

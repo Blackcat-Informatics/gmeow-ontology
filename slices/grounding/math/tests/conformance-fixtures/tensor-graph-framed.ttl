@@ -5,7 +5,7 @@
 # math:ApplicationExpression applying the matrix-product operator to two indexed
 # argument slots — with a weight tensor in a declared parameter space. The parameter
 # space, being a vector space, carries the algebra frame it inherits. Conforms to
-# math:TensorComputationGraphShape, math:WeightTensorShape, and the inherited
+# math:TensorComputationGraph-shape, math:WeightTensor-shape, and the inherited
 # argument-slot and algebra-structure shapes. Bound by ex:ecTensorGraphFramed.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .

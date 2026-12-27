@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: CC-BY-4.0
 #
 # Well-formed: a dimensional expression combining two same-dimension operands.
-# Conforms to math:DimensionalExpressionShape (and math:QuantityDimensionShape on the
+# Conforms to math:DimensionalExpression-shape (and math:Quantity-shape on the
 # operands). Bound by ex:ecDimensionalExpressionHomogeneous.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .

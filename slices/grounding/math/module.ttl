@@ -1199,7 +1199,7 @@ math:UnderspecifiedInterval
     gmeow:graphBoxRole gmeow:boxTBox ;
     gmeow:useWhen "Reach for it as the typed violation object when a math:Interval omits either of its two endpoints or either of its two endpoint inclusions."@x-gmeow-english ;
     gmeow:avoidWhen "Do not raise it for an interval whose infinite end is legitimately open — an unbounded end at a pole is correctly math:openEndpoint, not a missing inclusion."@x-gmeow-english ;
-    gmeow:howToUse "Point the restrictions and constraints that enforce the four roles of math:Interval at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."@x-gmeow-english ;
+    gmeow:howToUse "Point math:Interval, whose restrictions and closed-world entries state its four roles, at it through gmeow:enforcesFailureClass; conformance mints the instance, it is never hand-authored."@x-gmeow-english ;
     skos:example "exf:i a math:Interval ; math:lowerEndpoint 0 ; math:upperEndpoint 1 . # no inclusions declared -> math:UnderspecifiedInterval"@x-gmeow-english .
 
 math:UnframedFunction
@@ -3094,7 +3094,7 @@ math:UnderspecifiedMeasureEvaluation
     gmeow:graphBoxRole gmeow:boxTBox ;
     gmeow:useWhen "Reach for it as the typed violation object when a math:MeasureEvaluation omits any of its measure, its subset, or its result."@x-gmeow-english ;
     gmeow:avoidWhen "Do not use it for a whole-space mass carried correctly by math:totalMass; this failure is specific to the three-role evaluation object μ(A)."@x-gmeow-english ;
-    gmeow:howToUse "The restrictions on MeasureEvaluation, MeasureResultRequiredConstraint and MeasureResultNonNegativeConstraint associate this failure through gmeow:enforcesFailureClass; validation shapes are generated from those sources. MeasureResultRequiredConstraint reports a missing result. Inspect the supplied measure, subset and result, and repair the source data rather than authoring another shape rule."@x-gmeow-english ;
+    gmeow:howToUse "MeasureEvaluation and MeasureResultNonNegativeConstraint associate this failure through gmeow:enforcesFailureClass; validation shapes are generated from the restrictions and the closed-world entry on that class and from that constraint. The closed-world entry on measureResult makes a missing result a minimum-count finding. Inspect the supplied measure, subset and result, and repair the source data rather than authoring another shape rule."@x-gmeow-english ;
     skos:example "exf:eval a math:MeasureEvaluation ; math:evaluatedMeasure exf:lebesgue . # no subset, no result -> math:UnderspecifiedMeasureEvaluation"@x-gmeow-english .
 
 math:ProbabilityMeasureMassViolation
@@ -3991,7 +3991,7 @@ math:normalizationStrength
     skos:definition "Relates a math:NormalizationDeclaration to the math:NormalizationStrength it is held at. Domain math:NormalizationDeclaration, range math:NormalizationStrength (stated in prose). Single-valued: one declaration is held at exactly one strength."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox ;
     gmeow:useWhen "Reach for it on EVERY math:NormalizationDeclaration to grade how strong its equivalence claim is — one of the four closed math:NormalizationStrength rungs, from math:structuralNormalization (finest) to math:semanticNormalization (coarsest)."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not omit it: a strength-less declaration is ill-formed (the unqualified min/max-cardinality-1 pair) — it satisfies neither the structural-key-equality guard nor the coarser-than-structural attribution guard, so a strength-less declaration would otherwise discharge the whole normal-form contract for free. Do not assert two different strengths on one declaration; it is single-valued."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not omit it: a strength-less declaration is ill-formed (a closed-world entry requires a strength and a maximum allows only one) — it satisfies neither the structural-key-equality guard nor the coarser-than-structural attribution guard, so a strength-less declaration would otherwise discharge the whole normal-form contract for free. Do not assert two different strengths on one declaration; it is single-valued."@x-gmeow-english ;
     gmeow:howToUse "Set it to EXACTLY ONE of math:structuralNormalization, math:commutativeNormalization, math:algebraicNormalization, or math:semanticNormalization; anything coarser than structural additionally needs math:normalizationProcedure, a vantage-carrying gmeow:Observation, and a logic:preservationKind."@x-gmeow-english ;
     skos:example "exf:normDecl math:normalizationStrength math:structuralNormalization ."@x-gmeow-english .
 
@@ -4081,7 +4081,7 @@ math:UndeclaredNormalizationStrength
     gmeow:graphBoxRole gmeow:boxTBox ;
     gmeow:useWhen "Reach for it as the typed violation object when a math:NormalizationDeclaration does not name exactly one of the four ladder rungs — whether it omits math:normalizationStrength, repeats it, or points it at an IRI that is not one of math:structuralNormalization, math:commutativeNormalization, math:algebraicNormalization, or math:semanticNormalization. The rung is mandatory regardless of how well-formed the math:normalizes/math:normalizesTo pair is."@x-gmeow-english ;
     gmeow:avoidWhen "Do not raise it for a declaration that DOES name exactly one ladder rung but fails that rung's own guard: a structural claim with mismatched or missing math:structuralKey values is math:FalseStructuralNormalizationClaim, and a coarser claim missing its procedure, attribution, or preservation judgment is math:UnattributedNormalization. This failure is about the rung itself being absent, ambiguous, or off-ladder — the antecedent both those guards need before they can engage."@x-gmeow-english ;
-    gmeow:howToUse "Bind it through gmeow:enforcesFailureClass from BOTH halves of the obligation: the unqualified min/max-cardinality-1 restriction pair on math:NormalizationDeclaration's math:normalizationStrength (the COUNT half) and math:NormalizationStrengthValueConstraint (the WHICH-FOUR half). Both are deliberately type-free — the count is unqualified and the value set is tested by IRI membership — because the four rung individuals are typed in this bundle rather than in a consumer's graph, and a type-dependent check would reject correct consumer data."@x-gmeow-english ;
+    gmeow:howToUse "Bind it through gmeow:enforcesFailureClass from BOTH halves of the obligation: the closed-world entry and the maximum of one on math:NormalizationDeclaration's math:normalizationStrength (the COUNT half) and math:NormalizationStrengthValueConstraint (the WHICH-FOUR half). Both are deliberately type-free — the count accepts a value of any type and the value set is tested by IRI membership — because the four rung individuals are typed in this bundle rather than in a consumer's graph, and a type-dependent check would reject correct consumer data."@x-gmeow-english ;
     skos:example "exf:decl a math:NormalizationDeclaration ; math:normalizes exf:e ; math:normalizesTo exf:nf . # no math:normalizationStrength at all -> math:UndeclaredNormalizationStrength"@x-gmeow-english ;
     skos:scopeNote "About the RUNG itself — absent, repeated, or outside the closed ladder — never about a well-formed rung failing its own obligation. A declaration naming exactly one ladder rung and then failing it is math:FalseStructuralNormalizationClaim (structural) or math:UnattributedNormalization (coarser than structural). The two halves of this failure are enforced separately because they ask different questions: how MANY strengths are named, and WHICH IRIs are admissible."@x-gmeow-english .
 
@@ -14058,45 +14058,33 @@ math:MathematicalExpression logic:subClassOf
     [ a logic:Restriction ; logic:onProperty math:alphaEquivalenceClass ; logic:allValuesFrom math:AlphaEquivalenceClass ] ,
     [ a logic:Restriction ; logic:onProperty math:alphaEquivalenceClass ; logic:maxQualifiedCardinality 1 ; logic:onClass math:AlphaEquivalenceClass ] .
 
-# math:normalizationStrength, unlike math:structuralKey, is declared MANDATORY as well
-# as functional: every math:NormalizationDeclaration names exactly one strength — a
-# strength-less declaration is a bare, unattributed edge, exactly the vacuous-contract
-# gap this restriction closes (see the note on math:UndeclaredNormalFormConstraint
-# below). The gmeow:enforcesFailureClass binding names the class-scoped failure the
-# DERIVED shape raises for EITHER half of the exact-one pair (the min half is the one
-# reachable in practice — a declaration cannot easily acquire two strengths without
-# first acquiring one — but the binding is class-scoped, exactly like
-# math:DimensionExponent's four restrictions sharing one math:MalformedDimension): a
-# strength-less declaration is math:UndeclaredNormalizationStrength, never a bare,
+# math:normalizationStrength, unlike math:structuralKey, is MANDATORY as well as functional:
+# every math:NormalizationDeclaration names exactly one strength. A strength-less declaration
+# is a bare, unattributed edge (see the note on math:UndeclaredNormalFormConstraint below).
+# The class-scoped closed-world entry requires a strength to be present in the data, and the
+# maximum limits it to one. The gmeow:enforcesFailureClass binding is class-scoped, so the
+# derived shape reports either half as math:UndeclaredNormalizationStrength and never as an
 # anonymous cardinality violation.
 #
-# The cardinality is deliberately UNQUALIFIED, and that is the whole point.
-#
-# Qualifying it on math:NormalizationStrength makes the count depend on the VALUE'S TYPE, and
-# the four strength individuals are typed in this bundle, not in a consumer's graph. A qualified
-# count therefore sees zero conforming values in any graph that merely CITES them — so a
-# consumer who authors a normalization declaration exactly as this vocabulary specifies is told
-# by this ontology's own validator to repair data that is already correct — including this
-# slice's own shipped reference example, which cites the rungs without re-typing them.
-#
-# An unqualified min/max-1 asks only what is actually required — that exactly one strength be
-# named — and needs no type lookup, so it decides identically in the bundle and in a consumer's
-# graph. The value-set constraint below carries the "which four" half by IRI, again without
-# consulting a type, so the closed vocabulary is still closed.
+# Neither half consults the VALUE'S TYPE. The four strength individuals are typed in this
+# bundle, not in a consumer's graph, so a bound qualified on math:NormalizationStrength sees
+# zero conforming values in any graph that merely CITES them, this slice's own reference
+# example included, and rejects correct data. The entry asks only for presence, and the maximum
+# is qualified on logic:Thing, which every value satisfies, so both decide identically in the
+# bundle and in a consumer's graph. The value-set constraint below carries the "which four"
+# half by IRI, again without consulting a type.
 math:NormalizationDeclaration logic:subClassOf
-    [ a logic:Restriction ; logic:onProperty math:normalizationStrength ; logic:maxCardinality 1 ] ,
-    [ a logic:Restriction ; logic:onProperty math:normalizationStrength ; logic:minCardinality 1 ] ;
+    [ a logic:Restriction ; logic:onProperty math:normalizationStrength ; logic:maxQualifiedCardinality 1 ; logic:onClass logic:Thing ] ;
     gmeow:enforcesFailureClass math:UndeclaredNormalizationStrength .
+[ a logic:ClosureEntry ; logic:onClass math:NormalizationDeclaration ; logic:closureKey "https://blackcatinformatics.ca/math/normalizationStrength" ; logic:closureValue logic:ClosedWorldClosure ] .
 
 # "Which four" is decided by IRI, never by the value's TYPE.
 #
-# logic:allValuesFrom here derived a bare sh:class, and sh:class asks what the VALUE is typed as.
-# The four rungs are typed in this bundle and not in a consumer's file, so any graph that merely
-# CITES a rung was told its correct data was wrong — the unqualified cardinality above fixes the
-# COUNT half of that, but a class-valued restriction reintroduces the same dependence, so it is
-# gone. A value-set names the admissible IRIs outright: it closes the vocabulary exactly as
-# tightly, and decides identically in the bundle and in a consumer's graph because there is
-# nothing to look up.
+# A logic:allValuesFrom restriction derives a bare sh:class, and sh:class asks what the VALUE is
+# typed as. The four rungs are typed in this bundle and not in a consumer's file, so that
+# restriction rejects any graph that merely CITES a rung. A value-set names the admissible IRIs
+# outright: it closes the vocabulary exactly as tightly, and decides identically in the bundle
+# and in a consumer's graph because there is nothing to look up.
 math:NormalizationStrengthValueConstraint
     a logic:Constraint ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
@@ -16653,10 +16641,47 @@ math:gpdFormPd a logic:Formula ; logic:relation math:definiteness ;
 math:gpdConsequent a logic:Formula ; logic:relation math:definiteness ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "g" ] , [ logic:termIndex 1 ; logic:termIri math:positiveDefinite ] .
 
-# The domain restrictions require both companion edges. Check each supplied
-# denotation, judgment and target, including mixed valid and invalid values.
+# A lowering edge requires both companion edges on its subject. Each companion has its own
+# predicate-presence constraint, so an expression that omits one is told which one, and an
+# expression that omits both is told about both.
+math:LogicLoweringDenotationKindRequiredConstraint
+    a logic:GuardedImplicationConstraint ;
+    rdfs:label "Formula lowering denotation-kind constraint"@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    skos:definition "Every subject of math:compilesToLogicFormula names a math:denotationKind."@x-gmeow-english ;
+    skos:scopeNote "The constraint requires a denotation kind to be present on the lowered expression. It does not decide which kind is admissible; math:LogicLoweringDeclaredConstraint checks each supplied kind."@x-gmeow-english ;
+    skos:example "ex:expression math:compilesToLogicFormula ex:formula ; math:denotationKind math:denotesProposition ."@x-gmeow-english ;
+    gmeow:useWhen "Use to reject a lowering whose expression does not say what it denotes."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for an expression that lowers to no logic formula, which may omit its denotation kind."@x-gmeow-english ;
+    gmeow:howToUse "State math:denotationKind on the same expression that carries math:compilesToLogicFormula."@x-gmeow-english ;
+    logic:trigger math:compilesToLogicFormula ;
+    logic:requires math:denotationKind ;
+    logic:formalizes math:compilesToLogicFormula ;
+    gmeow:enforcesFailureClass math:UndeclaredLogicLowering ;
+    logic:message "An expression that lowers to a logic:Formula through math:compilesToLogicFormula must declare its math:denotationKind (math:UndeclaredLogicLowering)." .
+
+math:LogicLoweringPreservationRequiredConstraint
+    a logic:GuardedImplicationConstraint ;
+    rdfs:label "Formula lowering preservation constraint"@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    skos:definition "Every subject of math:compilesToLogicFormula names a math:logicLoweringPreservation judgment."@x-gmeow-english ;
+    skos:scopeNote "The constraint requires a preservation judgment to be present on the lowered expression. It does not decide whether the value is a preservation kind; math:LogicLoweringDeclaredConstraint checks each supplied judgment."@x-gmeow-english ;
+    skos:example "ex:expression math:compilesToLogicFormula ex:formula ; math:logicLoweringPreservation logic:ExactPreservation ."@x-gmeow-english ;
+    gmeow:useWhen "Use to reject a lowering that does not say how much of the meaning it preserves."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the preservation judgment of a correspondence or projection, which its own record carries."@x-gmeow-english ;
+    gmeow:howToUse "State math:logicLoweringPreservation on the same expression that carries math:compilesToLogicFormula."@x-gmeow-english ;
+    logic:trigger math:compilesToLogicFormula ;
+    logic:requires math:logicLoweringPreservation ;
+    logic:formalizes math:compilesToLogicFormula ;
+    gmeow:enforcesFailureClass math:UndeclaredLogicLowering ;
+    logic:message "An expression that lowers to a logic:Formula through math:compilesToLogicFormula must declare its math:logicLoweringPreservation judgment (math:UndeclaredLogicLowering)." .
+
+# Check each supplied denotation, judgment and target, including mixed valid and
+# invalid values.
 math:LogicLoweringDeclaredConstraint
-    skos:scopeNote "The constraint checks each lowering of a mathematical expression into a logic formula. The subject must be a mathematical expression and not a mathematical statement, its denotation kind must be a proposition, the target must be a logic formula, and the expression’s preservation judgment must be a logic preservation kind. The domain restrictions on the lowering property require the denotation kind and the judgment to be present."@x-gmeow-english ;
+    skos:scopeNote "The constraint checks each lowering of a mathematical expression into a logic formula. The subject must be a mathematical expression and not a mathematical statement, its denotation kind must be a proposition, the target must be a logic formula, and the expression’s preservation judgment must be a logic preservation kind. The constraints math:LogicLoweringDenotationKindRequiredConstraint and math:LogicLoweringPreservationRequiredConstraint require the denotation kind and the judgment to be present."@x-gmeow-english ;
     a logic:Constraint ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
     rdfs:label "Formula lowering constraint"@x-gmeow-english ;
@@ -16778,117 +16803,14 @@ math:AnalyticPropertyBackedConstraint
 #
 # An interval endpoint, a total mass and a measure result are each a finite numeric literal or an
 # infinity pole, so their properties are rdf:Property and no lower bound can name the kind of its
-# witness. Presence is therefore a closed-world formula over the data, which introduces no individual.
-# The maxQualifiedCardinality 1 bounds above derive sh:maxCount 1 over every value, literal or pole;
-# the two together state "exactly one".
+# witness. Presence is therefore a class-scoped closed-world entry, which derives sh:minCount 1 on
+# the class shape, introduces no individual and types no value. The maxQualifiedCardinality 1 bounds
+# above derive sh:maxCount 1 over every value, literal or pole; the two together state "exactly one".
 
-math:IntervalLowerEndpointRequiredConstraint
-    a logic:Constraint ;
-    rdfs:label "Interval lower endpoint required constraint"@x-gmeow-english ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    gmeow:graphBoxRole gmeow:boxTBox ;
-    skos:definition "A closed-world integrity constraint: every math:Interval carries at least one math:lowerEndpoint value, which is a finite numeric literal or math:NegativeInfinity."@x-gmeow-english ;
-    skos:scopeNote "The constraint requires that the lower endpoint is present. The upper bound on math:Interval limits it to one value, and math:IntervalUpperEndpointRequiredConstraint covers the upper endpoint."@x-gmeow-english ;
-    gmeow:useWhen "Use when citing the rule that an interval record states its lower end."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid it for a missing lower inclusion, which the qualified restriction on math:lowerInclusion reports."@x-gmeow-english ;
-    gmeow:howToUse "Give each math:Interval one math:lowerEndpoint: a finite numeric literal for a bounded end, or math:NegativeInfinity for an unbounded end."@x-gmeow-english ;
-    skos:example "exf:i a math:Interval ; math:upperEndpoint 1 . # no lower endpoint -> math:UnderspecifiedInterval"@x-gmeow-english ;
-    logic:formalizes math:Interval ;
-    gmeow:enforcesFailureClass math:UnderspecifiedInterval ;
-    logic:message "A math:Interval must name its math:lowerEndpoint, a finite numeric literal or math:NegativeInfinity; the lower endpoint is missing (math:UnderspecifiedInterval)." ;
-    logic:integrity math:ilerForall .
-math:ilerForall a logic:Formula ;
-    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
-    logic:forall math:ilerImpl .
-math:ilerImpl a logic:Formula ; logic:antecedent math:ilerType ; logic:consequent math:ilerHasEndpoint .
-math:ilerType a logic:Formula ; logic:relation rdf:type ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:Interval ] .
-math:ilerHasEndpoint a logic:Formula ;
-    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "lower" ] ;
-    logic:exists math:ilerEndpoint .
-math:ilerEndpoint a logic:Formula ; logic:relation math:lowerEndpoint ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "lower" ] .
-
-math:IntervalUpperEndpointRequiredConstraint
-    a logic:Constraint ;
-    rdfs:label "Interval upper endpoint required constraint"@x-gmeow-english ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    gmeow:graphBoxRole gmeow:boxTBox ;
-    skos:definition "A closed-world integrity constraint: every math:Interval carries at least one math:upperEndpoint value, which is a finite numeric literal or math:PositiveInfinity."@x-gmeow-english ;
-    skos:scopeNote "The constraint requires that the upper endpoint is present. The upper bound on math:Interval limits it to one value, and math:IntervalLowerEndpointRequiredConstraint covers the lower endpoint."@x-gmeow-english ;
-    gmeow:useWhen "Use when citing the rule that an interval record states its upper end."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid it for a missing upper inclusion, which the qualified restriction on math:upperInclusion reports."@x-gmeow-english ;
-    gmeow:howToUse "Give each math:Interval one math:upperEndpoint: a finite numeric literal for a bounded end, or math:PositiveInfinity for an unbounded end."@x-gmeow-english ;
-    skos:example "exf:i a math:Interval ; math:lowerEndpoint 0 . # no upper endpoint -> math:UnderspecifiedInterval"@x-gmeow-english ;
-    logic:formalizes math:Interval ;
-    gmeow:enforcesFailureClass math:UnderspecifiedInterval ;
-    logic:message "A math:Interval must name its math:upperEndpoint, a finite numeric literal or math:PositiveInfinity; the upper endpoint is missing (math:UnderspecifiedInterval)." ;
-    logic:integrity math:iuerForall .
-math:iuerForall a logic:Formula ;
-    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
-    logic:forall math:iuerImpl .
-math:iuerImpl a logic:Formula ; logic:antecedent math:iuerType ; logic:consequent math:iuerHasEndpoint .
-math:iuerType a logic:Formula ; logic:relation rdf:type ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:Interval ] .
-math:iuerHasEndpoint a logic:Formula ;
-    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "upper" ] ;
-    logic:exists math:iuerEndpoint .
-math:iuerEndpoint a logic:Formula ; logic:relation math:upperEndpoint ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "upper" ] .
-
-math:MeasureTotalMassRequiredConstraint
-    a logic:Constraint ;
-    rdfs:label "Measure total-mass required constraint"@x-gmeow-english ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    gmeow:graphBoxRole gmeow:boxTBox ;
-    skos:definition "A closed-world integrity constraint: every math:Measure carries at least one math:totalMass value, which is a finite non-negative numeric literal or math:PositiveInfinity."@x-gmeow-english ;
-    skos:scopeNote "The constraint requires that a total mass is present. The upper bound on math:Measure limits it to one value, and math:MeasureTotalMassValueConstraint decides which values are admitted."@x-gmeow-english ;
-    gmeow:useWhen "Use when citing the rule that a measure record states the mass of its whole space."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid it for a total mass that is present and not admitted, which math:MeasureTotalMassValueConstraint reports."@x-gmeow-english ;
-    gmeow:howToUse "Give each math:Measure one math:totalMass: a finite non-negative numeric literal, or math:PositiveInfinity for an infinite measure."@x-gmeow-english ;
-    skos:example "exf:mu a math:Measure ; math:measureOn exf:space . # no total mass -> math:IncompleteMeasure"@x-gmeow-english ;
-    logic:formalizes math:Measure ;
-    gmeow:enforcesFailureClass math:IncompleteMeasure ;
-    logic:message "A math:Measure must declare its math:totalMass, a finite non-negative numeric literal or math:PositiveInfinity (math:IncompleteMeasure)." ;
-    logic:integrity math:mmrForall .
-math:mmrForall a logic:Formula ;
-    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
-    logic:forall math:mmrImpl .
-math:mmrImpl a logic:Formula ; logic:antecedent math:mmrType ; logic:consequent math:mmrHasMass .
-math:mmrType a logic:Formula ; logic:relation rdf:type ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:Measure ] .
-math:mmrHasMass a logic:Formula ;
-    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "mass" ] ;
-    logic:exists math:mmrMass .
-math:mmrMass a logic:Formula ; logic:relation math:totalMass ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "mass" ] .
-
-math:MeasureResultRequiredConstraint
-    a logic:Constraint ;
-    rdfs:label "Measure result required constraint"@x-gmeow-english ;
-    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
-    gmeow:graphBoxRole gmeow:boxTBox ;
-    skos:definition "A closed-world integrity constraint: every math:MeasureEvaluation carries at least one math:measureResult value, which is a finite non-negative numeric literal or math:PositiveInfinity."@x-gmeow-english ;
-    skos:scopeNote "The constraint requires that a result is present. The upper bound on math:MeasureEvaluation limits it to one value, and math:MeasureResultNonNegativeConstraint decides which values are admitted."@x-gmeow-english ;
-    gmeow:useWhen "Use when citing the rule that a measure evaluation states the mass it reads off."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid it for a result that is present and not admitted, which math:MeasureResultNonNegativeConstraint reports."@x-gmeow-english ;
-    gmeow:howToUse "Give each math:MeasureEvaluation one math:measureResult: a finite non-negative numeric literal, or math:PositiveInfinity for an infinite mass."@x-gmeow-english ;
-    skos:example "exf:muA a math:MeasureEvaluation ; math:evaluatedMeasure exf:mu ; math:measuredSubset exf:A . # no result -> math:UnderspecifiedMeasureEvaluation"@x-gmeow-english ;
-    logic:formalizes math:MeasureEvaluation ;
-    gmeow:enforcesFailureClass math:UnderspecifiedMeasureEvaluation ;
-    logic:message "A math:MeasureEvaluation must name its math:measureResult, a finite non-negative number or math:PositiveInfinity (math:UnderspecifiedMeasureEvaluation)." ;
-    logic:integrity math:merForall .
-math:merForall a logic:Formula ;
-    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "this" ] ;
-    logic:forall math:merImpl .
-math:merImpl a logic:Formula ; logic:antecedent math:merType ; logic:consequent math:merHasResult .
-math:merType a logic:Formula ; logic:relation rdf:type ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termIri math:MeasureEvaluation ] .
-math:merHasResult a logic:Formula ;
-    logic:quantifiedVariable [ logic:termIndex 0 ; logic:termVariable "result" ] ;
-    logic:exists math:merResult .
-math:merResult a logic:Formula ; logic:relation math:measureResult ;
-    logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "result" ] .
+[ a logic:ClosureEntry ; logic:onClass math:Interval ; logic:closureKey "https://blackcatinformatics.ca/math/lowerEndpoint" ; logic:closureValue logic:ClosedWorldClosure ] .
+[ a logic:ClosureEntry ; logic:onClass math:Interval ; logic:closureKey "https://blackcatinformatics.ca/math/upperEndpoint" ; logic:closureValue logic:ClosedWorldClosure ] .
+[ a logic:ClosureEntry ; logic:onClass math:Measure ; logic:closureKey "https://blackcatinformatics.ca/math/totalMass" ; logic:closureValue logic:ClosedWorldClosure ] .
+[ a logic:ClosureEntry ; logic:onClass math:MeasureEvaluation ; logic:closureKey "https://blackcatinformatics.ca/math/measureResult" ; logic:closureValue logic:ClosedWorldClosure ] .
 
 # A math:SetBuilderExpression's math:memberCondition must be a resource denoting a
 # logic: formula (a blank node or IRI), not an opaque literal string (a path node-kind
@@ -18807,14 +18729,6 @@ math:fvrA2 a logic:Formula ; logic:relation gmeow:vantage ;
 
 # --- Probability layer ------------------------------------------------------ #
 
-# Rule P3 (retires math:ProbabilityValueFramedShape): a probability value names its
-# reference frame OR its probability model — the either-of-these-properties existence
-# obligation, authored as the union of two bare existential restrictions and projected
-# to the node-level sh:or over required paths.
-math:ProbabilityValue rdfs:subClassOf [ logic:unionOf (
-    [ a logic:Restriction ; logic:onProperty gmeow:hasReferenceFrame ; logic:someValuesFrom logic:Thing ]
-    [ a logic:Restriction ; logic:onProperty logic:probabilityModel ; logic:someValuesFrom logic:Thing ] ) ] .
-
 # Rule P1 (retires math:ProbabilityValueRangeShape): any concrete math:quantityValue
 # of a math:ProbabilityValue lies in the closed unit interval [0, 1], carrying
 # math:ProbabilityOutOfBounds (the class annotation on math:ProbabilityValue is owned
@@ -18840,8 +18754,9 @@ math:ProbabilityValueRangeConstraint
     gmeow:enforcesFailureClass math:ProbabilityOutOfBounds ;
     logic:message "A math:ProbabilityValue's math:quantityValue must lie in the closed unit interval [0, 1]; a magnitude outside it is ill-formed or a mis-typed odds/log-odds (math:ProbabilityOutOfBounds)." .
 
-# The typed-failure twin of Rule P3: at-least-one of the frame/model alternatives,
-# carrying math:UnframedProbabilityValue for the retired framing shape.
+# Rule P3: a probability value names its reference frame OR its probability model. The
+# choice group requires at least one of the two in the data and carries
+# math:UnframedProbabilityValue.
 math:ProbabilityValueFramedConstraint
     a logic:ChoiceGroupConstraint ;
     rdfs:label "Probability-value framing constraint"@x-gmeow-english ;
@@ -19061,12 +18976,25 @@ math:IntervalKindConflationConstraint
     gmeow:enforcesFailureClass math:IntervalKindConflation ;
     logic:message "A math:ConfidenceInterval must not also be a math:CredibleInterval — frequentist coverage and Bayesian posterior mass are different result kinds held disjoint through their paradigm parents; typing one node as both conflates them (math:IntervalKindConflation)." .
 
-# An estimate fixes WHAT it estimates (retires the sh:or arm of
-# math:UnderspecifiedEstimateShape): the estimand and/or the estimated parameter —
-# the either-of-these-properties existence obligation.
-math:Estimate rdfs:subClassOf [ logic:unionOf (
-    [ a logic:Restriction ; logic:onProperty math:estimatesEstimand ; logic:someValuesFrom logic:Thing ]
-    [ a logic:Restriction ; logic:onProperty math:estimatedParameter ; logic:someValuesFrom logic:Thing ] ) ] .
+# An estimate fixes WHAT it estimates: the estimand, the estimated parameter, or both.
+# The choice group requires at least one of the two in the data.
+math:EstimateTargetConstraint
+    a logic:ChoiceGroupConstraint ;
+    rdfs:label "Estimate target constraint"@x-gmeow-english ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/math> ;
+    gmeow:graphBoxRole gmeow:boxTBox ;
+    skos:definition "Every math:Estimate names its target: the math:Estimand through math:estimatesEstimand, the model parameter through math:estimatedParameter, or both."@x-gmeow-english ;
+    skos:scopeNote "The constraint requires at least one target property to be present and admits both together. The estimator that produced the estimate is a separate requirement."@x-gmeow-english ;
+    skos:example "ex:estimate a math:Estimate ; math:estimatesEstimand ex:averageTreatmentEffect ; math:estimator ex:olsEstimator ."@x-gmeow-english ;
+    gmeow:useWhen "Use to reject an estimate that reports a value without naming the quantity it estimates."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a descriptive statistic computed from data, which names no estimation target."@x-gmeow-english ;
+    gmeow:howToUse "Point math:estimatesEstimand at a study estimand, or math:estimatedParameter at a model parameter; supply both when the parameter identifies the estimand."@x-gmeow-english ;
+    logic:onClass math:Estimate ;
+    logic:choicePredicate math:estimatesEstimand , math:estimatedParameter ;
+    logic:choiceMode "at-least-one" ;
+    logic:formalizes math:Estimate ;
+    gmeow:enforcesFailureClass math:UnderspecifiedEstimate ;
+    logic:message "A math:Estimate must name what it estimates through math:estimatesEstimand or math:estimatedParameter; an estimate that names neither is underspecified (math:UnderspecifiedEstimate)." .
 
 # A random variable carries a probability context (retires the sh:or arm of
 # math:RandomVariableScopedShape): a distribution, or a domain that is itself a
@@ -19189,15 +19117,6 @@ math:pdnDies a logic:Formula ; logic:relation math:diesAt ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "this" ] , [ logic:termIndex 1 ; logic:termVariable "v" ] .
 math:pdnIri a logic:Formula ; logic:relation logic:termIsIri ;
     logic:argument [ logic:termIndex 0 ; logic:termVariable "v" ] .
-
-# --- Binder AST: the math->logic: lowering seam ------------------------------- #
-
-# Bind the failure class to the property whose subjects require both edges.
-# The procedural constraint checks the supplied values and their targets.
-math:compilesToLogicFormula gmeow:enforcesFailureClass math:UndeclaredLogicLowering .
-math:compilesToLogicFormula rdfs:domain [ a logic:Restriction ; logic:onProperty math:denotationKind ; logic:minCardinality "1"^^xsd:integer ] .
-math:compilesToLogicFormula rdfs:domain [ a logic:Restriction ; logic:onProperty math:logicLoweringPreservation ; logic:minCardinality "1"^^xsd:integer ] .
-[ a logic:ClosureEntry ; logic:closureKey "https://blackcatinformatics.ca/math/compilesToLogicFormula" ; logic:closureValue logic:ClosedWorldClosure ] .
 
 # =========================================================================== #
 # Foundation stereotyping — the math surface is abstract by default.           #
@@ -20363,14 +20282,14 @@ math:MeasureEvaluation
     skos:scopeNote "This records a supplied μ(A), rather than executing a measure. Its three roles do not prove additivity, establish that A belongs to the named measure's σ-algebra, or compute the result. The result must be a finite non-negative numeric literal or the named PositiveInfinity individual, not floating INF or NaN."@x-gmeow-english .
 
 math:IncompleteMeasure
-    skos:scopeNote "This failure belongs to the whole-measure frame and the existing total-mass value constraint. Native numeric comparison admits finite numeric literals; its generated SPARQL comparison is a different implementation surface. This guidance adds no closure requirement or claim of projection parity."@x-gmeow-english ;
+    skos:scopeNote "This failure belongs to the whole-measure frame and the existing total-mass value constraint. Native numeric comparison admits finite numeric literals; its generated SPARQL comparison is a different implementation surface. This guidance adds no claim of projection parity."@x-gmeow-english ;
     skos:example "A Measure declaration that names its space but supplies no totalMass illustrates an incomplete measure frame; it is distinct from an evaluation that omits measuredSubset."@x-gmeow-english ;
-    gmeow:useWhen "Use to identify findings owned by the Measure restrictions, MeasureTotalMassRequiredConstraint or MeasureTotalMassValueConstraint, retaining the actual diagnostic and supplied frame."@x-gmeow-english ;
+    gmeow:useWhen "Use to identify findings owned by the Measure restrictions, the closed-world entry on totalMass or MeasureTotalMassValueConstraint, retaining the actual diagnostic and supplied frame."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid replacing a missing mass with zero, treating PositiveInfinity as missing, or using this failure for a subset evaluation's missing roles."@x-gmeow-english ;
-    gmeow:howToUse "Inspect measureOn and totalMass on the reported measure and repair the source declaration. The Measure restrictions, MeasureTotalMassRequiredConstraint and MeasureTotalMassValueConstraint own validation and generated projections, and MeasureTotalMassRequiredConstraint reports a missing mass; do not author a second shape rule or fabricate a result."@x-gmeow-english .
+    gmeow:howToUse "Inspect measureOn and totalMass on the reported measure and repair the source declaration. The Measure restrictions, the closed-world entry on totalMass and MeasureTotalMassValueConstraint own validation and generated projections, and the entry makes a missing mass a minimum-count finding; do not author a second shape rule or fabricate a result."@x-gmeow-english .
 
 math:UnderspecifiedMeasureEvaluation
-    skos:scopeNote "The evaluation restrictions require the measure and the subset and limit each of the three roles to one value. MeasureResultRequiredConstraint requires the result, and MeasureResultNonNegativeConstraint maps invalid result values to this same failure. In particular, NegativeInfinity is invalid here even though it is a valid pole of the signed extended real line; no numerical evaluation is performed."@x-gmeow-english .
+    skos:scopeNote "The evaluation restrictions require the measure and the subset and limit each of the three roles to one value. The closed-world entry on measureResult requires the result, and MeasureResultNonNegativeConstraint maps invalid result values to this same failure. In particular, NegativeInfinity is invalid here even though it is a valid pole of the signed extended real line; no numerical evaluation is performed."@x-gmeow-english .
 
 math:ProbabilityMeasureMassViolation
     skos:scopeNote "This is the existing probability-measure total-mass obligation, not a proof about every event's probability. The canonical hasValue uses literal 1; equivalence with other datatype spellings is not established by this guidance."@x-gmeow-english ;
@@ -20391,7 +20310,7 @@ math:totalMass
     skos:example "The existing volumeMeasure has totalMass PositiveInfinity while uniformProbability has totalMass 1; volumeOfRegionA carries its separate finite value through measureResult."@x-gmeow-english ;
     gmeow:useWhen "Use for the supplied mass of the measure's entire declared space, preserving zero, finite positive mass and the named positive-infinity pole as distinct values."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid storing an arbitrary resource as a finite mass, encoding PositiveInfinity as floating INF, substituting zero for a missing value, or putting a subset result here."@x-gmeow-english ;
-    gmeow:howToUse "Supply totalMass on the Measure. MeasureTotalMassRequiredConstraint requires it, the Measure restrictions limit it to one value, and MeasureTotalMassValueConstraint checks the value. Use a finite non-negative numeric literal or PositiveInfinity; for a ProbabilityMeasure retain literal 1 as required by its existing hasValue obligation."@x-gmeow-english .
+    gmeow:howToUse "Supply totalMass on the Measure. The closed-world entry on Measure requires it, the Measure restrictions limit it to one value, and MeasureTotalMassValueConstraint checks the value. Use a finite non-negative numeric literal or PositiveInfinity; for a ProbabilityMeasure retain literal 1 as required by its existing hasValue obligation."@x-gmeow-english .
 
 math:evaluatedMeasure
     skos:scopeNote "This selects whose supplied mass the evaluation records; it does not invoke a numerical implementation. The selected measure's space and whole-space mass remain on the measure, and the subset and result remain separate evaluation roles."@x-gmeow-english .

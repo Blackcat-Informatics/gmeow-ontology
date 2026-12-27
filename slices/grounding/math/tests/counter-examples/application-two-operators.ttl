@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:ApplicationExpressionShape: a math:ApplicationExpression
+# Counter-example for math:ApplicationExpression-shape: a math:ApplicationExpression
 # applies TWO math:operator values (math:matrixProduct and math:tensorContraction),
 # so it is ambiguous which operator the node invokes. Its two math:argumentSlot cells
 # are otherwise well-formed — distinct indexes (0, 1), each with an expression — so the

@@ -65,10 +65,11 @@ to add to a slice.
   with `logic:onProperty` and `logic:allValuesFrom` naming the class or datatype.
   Property ranges use `logic:range`; deriving closed-world checks from a range requires
   the explicit class/property closure policy below.
-- Required paths (`sh:minCount 1`) → `logic:allValuesFrom` plus a `logic:ClosureEntry`
-  carrying `logic:onClass`, `logic:closureKey` and
-  `logic:closureValue logic:ClosedWorldClosure`. This projects the required-path check
-  without an existential that would mint a reasoner witness.
+- Required paths (`sh:minCount 1`) → a `logic:ClosureEntry` carrying `logic:onClass`,
+  `logic:closureKey` and `logic:closureValue logic:ClosedWorldClosure`. The entry projects
+  the required-path check by itself, without an existential that would mint a reasoner
+  witness. A `logic:allValuesFrom` restriction on the same path adds the value typing; a
+  property whose values are of more than one kind takes the entry alone.
 - Value sets → `logic:oneOf` in the restriction's filler. Declare datatype properties as
   `logic:DatatypeProperty`; a property declaration alone is not a value constraint.
   Procedural node-kind conditions use the formula relations below.
@@ -77,7 +78,8 @@ to add to a slice.
 or `make reason-verify` **hard-fails**:
 
 - NEVER `logic:cardinality` / `logic:minCardinality` / `logic:maxCardinality` (out of EL).
-- Required paths use the universal restriction and explicit closure entry above.
+- Required paths use the explicit closure entry above; a universal restriction beside it
+  only types the values.
 - Bounded count → `logic:maxQualifiedCardinality` + `logic:onClass`/`logic:onDataRange`
   only where the reasoner profile permits it. At-most-one uses a
   `logic:PropertyCharacteristicAssertion` naming the property with `logic:characterizes`

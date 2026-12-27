@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:CompactificationShape: a math:Compactification that names
+# Counter-example for math:Compactification-shape: a math:Compactification that names
 # its original space, its compactifying map, and its compactified space but OMITS its
 # math:boundaryAtInfinity (sh:minCount 1, derived from the exact-one
 # math:boundaryAtInfinity restriction). Validation MUST emit

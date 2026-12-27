@@ -3,7 +3,7 @@
 #
 # Well-formed: an embedding naming its source, target space, embedding function,
 # and the model that produced it, carrying the math:Function frame (domain/codomain
-# as math:Set) it inherits. Conforms to math:EmbeddingShape and math:FunctionFramingShape.
+# as math:Set) it inherits. Conforms to math:Embedding-shape and math:Function-shape.
 # Bound by ex:ecEmbeddingFramed.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .

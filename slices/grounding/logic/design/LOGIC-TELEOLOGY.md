@@ -278,6 +278,16 @@ earlier action's observation reveals is a **policy**: a plan whose branches are 
 observations rather than fixed in advance. Plan adoption and revision are recorded as an intention is
 — a `logic:Plan` is held over an interval and revised by suppression, never mutated.
 
+A protocol plan states the same structure in list and formula form. `logic:planBody` names one root in either
+form. `logic:serial` lists the steps that nested `logic:SerialConjunction` nodes state two at a time. A
+`logic:Loop` repeats its `logic:loopBody` a fixed number of times, where a `logic:Iteration` tests a situation
+before each pass; a fixed count is what permits a finite unrolling. A `logic:GuardedBranch` selects
+`logic:then` or `logic:else` by the formula its `logic:guard` owns, where a `logic:Choice` selects an operand by a
+situation type. A `logic:conditionalStep` adds steps to an action when its guard is satisfied and has no
+alternative. The bounded plan projection reads the list and formula form only, and requires the plan body to
+be a `logic:Loop` whose body lists plans that state their steps through `logic:serial`; it refuses a plan
+rooted at a combinator. The path evaluator reads the combinators.
+
 Because an action schema may have a nondeterministic outcome set, plan success is quantified over
 those outcomes rather than left to the bare executional-success reading of the transaction layer,
 under which the mere existence of one favourable path would count as success. A plan therefore

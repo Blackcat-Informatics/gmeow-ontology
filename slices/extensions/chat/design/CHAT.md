@@ -53,8 +53,8 @@ is inherited.
 | DisagreeingChatText | Required original content digest, classifying reader and compared part. |
 | Compared parts | Realized existence formula requiring a common containing ChatMessage. |
 
-All value and required-path policies use `logic:allValuesFrom` plus explicit
-class/property closure where presence is required. Procedural obligations are
+Value policies use `logic:allValuesFrom`, and an explicit class/property closure
+entry requires a path where presence is required. Procedural obligations are
 actual `logic:Constraint` records with realized formula trees. The source authors
 no separate SHACL, ShEx or OWL/RDFS constraint surface (Principle 17).
 

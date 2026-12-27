@@ -6,7 +6,7 @@
 # and ex:ecIngestRunUnliftable pins the isolation). A bridge run RETAINS its source witness through
 # math:parseSource and carries the full grounding frame (logic:instantiatesSchema /
 # logic:instantiatesPlan and its lift correspondence math:ingestCorrespondence), so it
-# passes math:IngestRunShape and is NOT math:UngroundedIngestRun — yet it produces NO
+# passes math:IngestRun-shape and is NOT math:UngroundedIngestRun — yet it produces NO
 # structured math: codomain: nothing is gmeow:wasGeneratedBy it. The put leg silently
 # dropped everything it was meant to lift, which is exactly the produced-nothing case the
 # native gate rejects (a bridge lifts fully or hard-fails, never emits a degraded/empty lift).

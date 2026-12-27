@@ -1,14 +1,14 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Clean conformance fixture for math:IncompleteConfidenceIntervalShape (Rule I4) and
-# math:IntervalKindConflationShape (Rule I3): a math:ConfidenceInterval carrying its two
+# Clean conformance fixture for math:ConfidenceInterval-shape (Rule I4) and
+# math:IntervalKindConflationConstraint (Rule I3): a math:ConfidenceInterval carrying its two
 # bounds through math:hasIntervalBound (a lower AND an upper endpoint, satisfying
 # sh:minCount 2) and its coverage through math:confidenceLevel — a FRAMED
-# math:ProbabilityValue, exact 95/100 in [0, 1] per the exact-rational discipline (AC#6),
-# so the level satisfies math:ProbabilityValueRangeShape / math:ProbabilityValueFramedShape /
-# math:ProbabilityScaleDisjointShape / math:RationalValueShape. It is NOT typed
-# math:CredibleInterval, so math:IntervalKindConflationShape's sh:not stays satisfied.
+# math:ProbabilityValue, exact 95/100 in [0, 1] per the exact-rational discipline,
+# so the level satisfies math:ProbabilityValueRangeConstraint / math:ProbabilityValueFramedConstraint /
+# the probability-scale disjointness axiom / math:RationalValueDenominatorNonZeroConstraint. It is NOT typed
+# math:CredibleInterval, so math:IntervalKindConflationConstraint's sh:not stays satisfied.
 # It MUST raise NO failure class.
 # Positive counterpart of counter-examples/confidence-interval-incomplete.ttl.
 # Bound by tests/example-conformance.ttl (ex:ecConfidenceIntervalComplete).

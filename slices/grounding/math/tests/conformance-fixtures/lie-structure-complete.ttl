@@ -6,8 +6,8 @@
 # group carries its math:AlgebraicStructure frame and is anchored to the roots through
 # math:hasRootSystem. A generic rank-2 (A₂) system — not the E8 fingerprint — so the
 # E8-specific value gate stays inert. Its reflection group of order 6 is not the full
-# root-system automorphism group of order 12. Conforms to math:LieStructureShape,
-# math:RootSystemShape, the required Weyl root anchor, and math:AlgebraicStructureShape.
+# root-system automorphism group of order 12. Conforms to math:LieGroup-shape,
+# math:RootSystem-shape, the required Weyl root anchor, and math:AlgebraicStructure-shape.
 # Bound by ex:ecLieStructureComplete.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .

@@ -3,7 +3,7 @@
 #
 # Well-formed: an orthogonal complement naming its ambient space, its
 # complement-semantics (orthogonal), AND the inner product defining its
-# orthogonality. Conforms to math:ComplementShape and math:OrthogonalComplementShape.
+# orthogonality. Conforms to math:Complement-shape and math:OrthogonalComplement-shape.
 # The referenced subspace/space are typed minimally (math:MathematicalObject) so the
 # fixture isolates the orthogonal-complement rule. Bound by ex:ecOrthogonalComplementQualified.
 @prefix math: <https://blackcatinformatics.ca/math/> .

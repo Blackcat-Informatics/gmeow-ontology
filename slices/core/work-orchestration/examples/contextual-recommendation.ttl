@@ -89,8 +89,8 @@ ex:remediationCandidates a gmeow:CandidateSet ;
 #
 # A comparison context is the whole task / standpoint / time / policy frame the
 # comparison is made under, content-addressed so "which exact context?" is
-# answerable, and it REGISTERS the observations made under it as a closed
-# vantage base. The three below differ in every leg that matters: three
+# answerable, and it REGISTERS the observations made under it. The three
+# below differ in every leg that matters: three
 # standpoints, three governing norms, three criteria sets — which is why they
 # reach three different verdicts over one candidate field, and why none of them
 # is privileged.

@@ -704,12 +704,12 @@ gmeow:CeilingRelocation
 # obligation the loader hard-fails on; the loader check is the DERIVED
 # enforcement of this authored axiom, never a second, Rust-only source of truth.
 # The obligation is authored in the sanctioned EL-safe required-path form — a
-# logic:allValuesFrom value restriction PLUS a class-scoped logic:ClosureEntry
-# pinning that (class, predicate) pair to logic:ClosedWorldClosure — never an
-# un-qualified logic:minCardinality, which sits outside the EL fragment. The
-# value restriction states what a filler must be; the closure entry is the
-# single authored signal that the path is closed-world REQUIRED, and the pair
-# together derives the sh:minCount 1 the loader mirrors.
+# class-scoped logic:ClosureEntry pinning that (class, predicate) pair to
+# logic:ClosedWorldClosure — never an un-qualified logic:minCardinality, which
+# sits outside the EL fragment. The closure entry is the single authored signal
+# that the path is closed-world REQUIRED, and it derives by itself the
+# sh:minCount 1 the loader mirrors. The logic:allValuesFrom value restriction on
+# the same path states only what a filler must be.
 gmeow:CeilingRelocation logic:subClassOf
     [ a logic:Restriction ; logic:onProperty gmeow:relocationTerm ; logic:allValuesFrom logic:Thing ] ,
     [ a logic:Restriction ; logic:onProperty gmeow:relocationFromSlice ; logic:allValuesFrom logic:Thing ] ,

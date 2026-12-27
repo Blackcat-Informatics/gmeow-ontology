@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:ResidualInterpretationClaimShape: a residual-meaning claim
+# Counter-example for math:ResidualInterpretationClaim-shape: a residual-meaning claim
 # naming its observed feature and result but omitting the gmeow:vantage from which the
 # meaning is held (sh:minCount 1) — meaning asserted without a standpoint is a property,
 # not an observation. Validation MUST emit shacl.MinCountConstraintComponent and NO

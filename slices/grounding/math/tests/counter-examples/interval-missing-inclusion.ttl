@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:IntervalShape: a math:Interval that names both endpoints
+# Counter-example for math:Interval-shape: a math:Interval that names both endpoints
 # and its lower inclusion but OMITS its math:upperInclusion (sh:qualifiedMinCount 1, derived
 # from the exact-one math:upperInclusion restriction). Validation MUST emit
 # shacl.QualifiedMinCountConstraintComponent (math:UnderspecifiedInterval). Both endpoints and

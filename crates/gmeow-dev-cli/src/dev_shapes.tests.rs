@@ -322,10 +322,10 @@ fn empty_data() -> InstanceData {
     }
 }
 
-fn min_plus_hasvalue_shape() -> ValidationShapeIr {
+fn min_plus_hasvalue_shape(min: u32) -> ValidationShapeIr {
     let pc = PropertyConstraintIr::new(
         P,
-        Some(1),
+        Some(min),
         None,
         Some(ConstraintProvenance::OwlRestriction),
         vec![ConstraintComponent::HasValue(ShapeValue::Literal(
@@ -342,29 +342,42 @@ fn min_plus_hasvalue_shape() -> ValidationShapeIr {
     .expect("shape IR builds")
 }
 
+/// INVARIANT: a minimum on a literal-valued path lowers to the class-scoped closed-world entry
+/// alone. An `owl:Thing` universal there would reject every literal value, and a minimum above
+/// one, which the entry cannot project, stays named as residue.
 #[test]
-fn datatype_valued_existence_never_fabricates_owl_thing() {
-    // A shape on a declared owl:DatatypeProperty (i.e. NOT in the object-property set) with
-    // only minCount + a literal sh:hasValue: `owl:allValuesFrom owl:Thing` derives
-    // `sh:nodeKind sh:BlankNodeOrIRI`, which every literal value violates — the existence
-    // must be residue, with no fabricated axiom and no inert closure entry.
+fn datatype_valued_existence_lowers_to_the_closed_entry_alone() {
     let empty = std::collections::BTreeSet::new();
-    let emit = reasoner_safe_emit(K, &min_plus_hasvalue_shape(), &empty, &empty, &empty_data());
-    assert!(
-        emit.class_stmts.iter().all(|s| !s.contains(OWL_THING)),
-        "fabricated owl:Thing axiom on a datatype-valued path: {:?}",
-        emit.class_stmts
-    );
-    assert!(
-        emit.class_stmts.iter().all(|s| !s.contains("ClosureEntry")),
-        "closure entry without an allValuesFrom carrier is inert: {:?}",
-        emit.class_stmts
-    );
-    assert!(
-        emit.residue.iter().any(|r| r.contains("sh:minCount")),
-        "the un-projectable existence must be named as residue: {:?}",
-        emit.residue
-    );
+    for (min, residue_count) in [(1, 0), (2, 1)] {
+        let emit = reasoner_safe_emit(
+            K,
+            &min_plus_hasvalue_shape(min),
+            &empty,
+            &empty,
+            &empty_data(),
+        );
+        assert!(
+            emit.class_stmts
+                .iter()
+                .all(|s| !s.contains("allValuesFrom")),
+            "fabricated universal on a datatype-valued path: {:?}",
+            emit.class_stmts
+        );
+        assert!(
+            emit.class_stmts.contains(&required_path_closure(K, P)),
+            "the closed-world entry projects the sh:minCount: {:?}",
+            emit.class_stmts
+        );
+        assert_eq!(
+            emit.residue
+                .iter()
+                .filter(|r| r.contains("sh:minCount"))
+                .count(),
+            residue_count,
+            "residue for sh:minCount {min}: {:?}",
+            emit.residue
+        );
+    }
 }
 
 /// The workspace root (this crate's manifest sits two levels below it).
@@ -1517,10 +1530,10 @@ fn classification_over_the_real_gmeow_shapes_matches_the_block_census() {
     );
 }
 
+/// INVARIANT: a bare minimum on an object property lowers to exactly the class-scoped closed-world
+/// entry, so the migration adds no value typing that the legacy shape does not state.
 #[test]
-fn object_property_existence_keeps_the_owl_thing_carrier() {
-    // The same bare existence on a declared owl:ObjectProperty stays sound: values are
-    // IRI-named individuals, so the owl:Thing carrier (+ its closure entry) is emitted.
+fn object_property_existence_lowers_to_the_closed_entry_alone() {
     let pc = PropertyConstraintIr::new(
         P,
         Some(1),
@@ -1539,17 +1552,6 @@ fn object_property_existence_keeps_the_owl_thing_carrier() {
     let functional = std::collections::BTreeSet::new();
     let objects: std::collections::BTreeSet<String> = std::iter::once(P.to_owned()).collect();
     let emit = reasoner_safe_emit(K, &ir, &functional, &objects, &empty_data());
-    assert!(
-        emit.class_stmts
-            .iter()
-            .any(|s| s.contains(&format!("allValuesFrom <{OWL_THING}>"))),
-        "object-property existence keeps its universal carrier: {:?}",
-        emit.class_stmts
-    );
-    assert!(
-        emit.class_stmts.iter().any(|s| s.contains("ClosureEntry")),
-        "the carrier's closure entry projects the sh:minCount: {:?}",
-        emit.class_stmts
-    );
+    assert_eq!(emit.class_stmts, [required_path_closure(K, P)]);
     assert!(emit.residue.is_empty(), "residue: {:?}", emit.residue);
 }

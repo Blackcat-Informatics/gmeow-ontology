@@ -252,9 +252,9 @@ packet's ordering time and frame; a frontier adds frontierPoint over
 TraceAnchor, so its committed point is a packet key that need not be a recorded
 ledger member. A give-up requires givenUpReason, a literal that keeps the
 producer's wording rather than a coded category, and may name the packets
-through givenUpPacket over TraceAnchor. Requiredness is an all-values
-restriction with a class-local closed-world entry, the form the mark and
-recorded packet use. The six roles each receive property-global endpoint
+through givenUpPacket over TraceAnchor. Requiredness is a
+class-local closed-world entry, with an all-values restriction that types the
+value, the form the mark and recorded packet use. The six roles each receive property-global endpoint
 closure.
 
 Single-valued cut and point are two validation constraints over term

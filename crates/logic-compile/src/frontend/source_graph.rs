@@ -761,6 +761,10 @@ fn edge_spec(iri: &str) -> Option<EdgeSpec> {
                     Some(K::ContextualEvaluationRequest),
                     Some(K::Formula),
                 ),
+                // A guard is evaluated at the branch or conditional step that
+                // states it; it is never an assertion. Both kinds of owner are
+                // plan vocabulary, which has no structural unit kind here.
+                "guard" => (R::ExclusiveFormulaUse, None, Some(K::Formula)),
                 "recoveryCase" => (
                     R::RecoveryOwnership,
                     Some(K::Correspondence),

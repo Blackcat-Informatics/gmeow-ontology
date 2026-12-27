@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:CompactSpaceShape: a math:CompactSpace that does not declare
+# Counter-example for math:CompactSpace-shape: a math:CompactSpace that does not declare
 # math:isCompact (sh:minCount 1) — compactness assumed from the type, not declared.
 # Validation MUST emit shacl.MinCountConstraintComponent (math:UndeclaredTopologicalProperty).
 # Bound by ex:ecCompactnessAssumed.

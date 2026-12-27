@@ -10583,9 +10583,9 @@ gmeow:gmnCodebookCurrent gmeow:references
 
 # Required paths are closed explicitly, per class and property.  Each named
 # ClosureEntry is a canonical, queryable authority that the retained validation
-# surface can cite while equivalence-before-deletion is completed; paired with
-# the allValuesFrom restrictions below, it projects sh:minCount 1 without asking
-# the open-world reasoner to invent an existential witness.
+# surface can cite while equivalence-before-deletion is completed; by itself it
+# projects sh:minCount 1 without asking the open-world reasoner to invent an
+# existential witness, and the allValuesFrom restrictions below type the values.
 
 lang:formInSignSystemClosure
     a logic:ClosureEntry ;
@@ -11033,7 +11033,7 @@ lang:GmnImportedPlane rdfs:subClassOf
     [ a logic:Restriction ; logic:onProperty gmeow:cites ; logic:minQualifiedCardinality 1 ; logic:onClass logic:Thing ] .
 
 # The edition pin is a literal. dcterms:hasVersion is an external property without a declared role
-# here, so the requirement is a universal restriction with its class-scoped closure entry.
+# here, so a class-scoped closure entry requires it and a universal restriction types it.
 lang:GmnImportedPlane logic:subClassOf
     [ a logic:Restriction ; logic:onProperty dcterms:hasVersion ; logic:allValuesFrom rdfs:Literal ] .
 

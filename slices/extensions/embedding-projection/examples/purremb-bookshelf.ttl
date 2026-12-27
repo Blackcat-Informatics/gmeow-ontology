@@ -632,7 +632,7 @@ ex:inObs a gmeow:SimilarityObservation ;
 #     an explicit, REVIEWABLE ex:declassAct — one carrying its reviewing invocation
 #     (gmeow:wasGeneratedBy ex:declassReview) AND its authorizing agent
 #     (gmeow:wasAssociatedWith ex:disclosureReviewer), both required by the
-#     DeclassificationAct carriers + ClosedWorldClosure. So
+#     class-scoped closed-world entries on gmeow:DeclassificationAct. So
 #     gmeow:SecurityMonotonicityConstraint's guard fires but its reviewable-act
 #     existential is satisfied. Sensitivity never drops silently, and a bare
 #     unattributed act would never authorize the drop (P15).

@@ -60,7 +60,7 @@ different violations that share a class.
 | Lowering an application or binding expression does not recurse past the native lowering's maximum supported expression-graph depth | Rust validator (native recursion-depth guard; the SAME "no flat relational join" reasoning as the cycle guard above) | `math:ExpressionDepthExceeded` |
 | A free variable declares type/domain context | SHACL Core | `math:UntypedFreeVariable` |
 | A `SymbolReference` resolves to exactly one local `math:MathematicalSymbol`; external identifiers align from that symbol | SHACL Core derived from the exact-one OWL restriction | `math:UnresolvedSymbolReference` |
-| A `math:compilesToLogicFormula` edge goes from a propositional expression to a `logic:Formula` and carries a typed preservation judgment on the expression | Required companion edges and `math:LogicLoweringDeclaredConstraint` | `math:UndeclaredLogicLowering` |
+| A `math:compilesToLogicFormula` edge goes from a propositional expression to a `logic:Formula` and carries a typed preservation judgment on the expression | SHACL-SPARQL: `math:LogicLoweringDenotationKindRequiredConstraint` and `math:LogicLoweringPreservationRequiredConstraint` require the companions, `math:LogicLoweringDeclaredConstraint` checks their values | `math:UndeclaredLogicLowering` |
 | A theorem/lemma/… role is asserted under a theory context (not as unconditional truth) | SHACL-SPARQL | `math:UnscopedStatementRole` |
 | A `FormalVerificationResult` is grounded as an observation with a vantage | SHACL-SPARQL (`math:FormalVerificationResultVantageGroundingConstraint`, a conditional-existence rule over the grounding observation and its vantage) | `math:UngroundedVerificationResult` |
 | A `math:Theorem` or statement carrying `math:statementRole math:roleTheorem` has one named theory. An in-graph `math:Proof` targets that statement through `math:provesStatement`, or the statement declares a resource as its `math:externalWarrant` | Theory scope and `math:TheoremWarrantConstraint` | `math:UngroundedTheoremClaim` |
@@ -90,7 +90,7 @@ divergent second source), so none of them carries a backing `logic:Constraint`.
 | Rule | Primary gate | Failure class |
 |---|---|---|
 | Every `math:normalForm` edge from a source expression to a target expression has a `math:NormalizationDeclaration` naming that same pair (`math:normalizes` the source, `math:normalizesTo` the target) — a normal-form claim is never a bare edge | SHACL-SPARQL (`math:UndeclaredNormalFormConstraint`, a closed-world conditional-existence rule) | `math:UndeclaredNormalForm` |
-| A `math:NormalizationDeclaration` names exactly one `math:normalizationStrength` | SHACL Core, unqualified minimum and maximum of one in the module | `math:UndeclaredNormalizationStrength` |
+| A `math:NormalizationDeclaration` names exactly one `math:normalizationStrength` | SHACL Core: a class-scoped closed-world entry requires a value of any type, and a maximum qualified on `logic:Thing` allows only one | `math:UndeclaredNormalizationStrength` |
 | A `math:NormalizationDeclaration`'s `math:normalizationStrength` names one of the four closed `math:NormalizationStrength` rungs — the WHICH-FOUR half the count restriction above cannot see, since counting reaches exactly one value and stops. Tested by IRI membership rather than by the value's asserted type, so it decides identically in the shipped bundle and in a consumer's graph that merely cites a rung | SHACL-SPARQL (`math:NormalizationStrengthValueConstraint`'s `logic:termIn` formula in `module.ttl`) | `math:UndeclaredNormalizationStrength` |
 | A `math:NormalizationDeclaration` held at `math:structuralNormalization` has a `math:normalizes` source and a `math:normalizesTo` target whose `math:structuralKey` digests agree (and neither is missing) — structural identity is decided directly against the computed digests, never asserted on faith | SHACL-SPARQL (`math:FalseStructuralNormalizationClaimConstraint`, a closed-world digest-equality rule) | `math:FalseStructuralNormalizationClaim` |
 | A `math:NormalizationDeclaration` held at any strength coarser than `math:structuralNormalization` carries a `math:normalizationProcedure`, is named by a `gmeow:Observation` (via `gmeow:observationResult`) that itself carries a `gmeow:vantage`, and carries a `logic:preservationKind` — a coarser-than-structural equivalence is a claim held by a vantage, attributed to a procedure, and preservation-judged, never asserted for free | SHACL-SPARQL (`math:UnattributedNormalizationConstraint`, a closed-world conditional-existence rule) | `math:UnattributedNormalization` |
@@ -112,7 +112,7 @@ divergent second source), so none of them carries a backing `logic:Constraint`.
 | An intensional set's member condition denotes a `logic:` formula, not a string | SHACL-SPARQL (`math:SetBuilderMemberConditionNodeKindConstraint`, the `logic:` node-kind gate) | `math:StringOnlyMemberCondition` |
 | A complement names its ambient space and its complement-semantics | SHACL Core | `math:UnqualifiedComplement` |
 | A set is extensional or intensional, not silently both | SHACL-SPARQL | `math:AmbiguousSetExtent` |
-| A `math:Interval` names both endpoints and both endpoint inclusions (inclusion is never silently omitted) | SHACL-SPARQL for the presence of each endpoint (`math:IntervalLowerEndpointRequiredConstraint`, `math:IntervalUpperEndpointRequiredConstraint`); SHACL Core for the inclusions and for at most one value of each | `math:UnderspecifiedInterval` |
+| A `math:Interval` names both endpoints and both endpoint inclusions (inclusion is never silently omitted) | SHACL Core: a class-scoped closed-world entry requires each endpoint, a qualified lower bound requires each inclusion, and an upper bound limits each to one value | `math:UnderspecifiedInterval` |
 | A `math:Function` declares its domain and codomain | SHACL Core | `math:UnframedFunction` |
 | A `math:PiecewiseFunction` declares at least one `math:hasPiece`, and every `math:FunctionPiece` names exactly one `math:pieceDomain` (a `math:Interval`) | SHACL Core target, with qualified upper bounds declared in [the module](../module.ttl) | `math:UnderspecifiedPiecewiseFunction` |
 
@@ -138,8 +138,8 @@ divergent second source), so none of them carries a backing `logic:Constraint`.
 The Weyl root anchor is authored as canonical `logic:subClassOf` restrictions on
 `math:hasRootSystem`: an `allValuesFrom math:RootSystem` restriction with an anonymous
 `logic:ClosureEntry` selecting `logic:ClosedWorldClosure` for that class-local required path.
-The existing validation lowering derives `sh:minCount 1` and `sh:class math:RootSystem` from
-this combination without introducing an existential root witness into the reasoned core.
+The entry by itself derives `sh:minCount 1` and the restriction derives
+`sh:class math:RootSystem`, without an existential root witness in the reasoned core.
 It has no maximum root cardinality and preserves the inherited group frame. A Weyl group is not
 universally a full `math:AutomorphismGroup`; E8 explicitly carries both types and both anchors.
 The full automorphism-group restriction, closure policy and failure remain independent.
@@ -152,9 +152,9 @@ and [projection losses](MATHEMATICS-PROJECTIONS.md#the-loss-ledger) separate.
 
 | Rule | Primary gate | Failure class |
 |---|---|---|
-| A `math:Measure` declares its measurable space and total mass (a non-negative number or `math:PositiveInfinity`) | SHACL Core for the space and for at most one mass; SHACL-SPARQL for the presence of the mass (`math:MeasureTotalMassRequiredConstraint`) and its value (`math:MeasureTotalMassValueConstraint`) | `math:IncompleteMeasure` |
+| A `math:Measure` declares its measurable space and total mass (a non-negative number or `math:PositiveInfinity`) | SHACL Core for the space and for exactly one mass, whose presence a class-scoped closed-world entry requires; SHACL-SPARQL for the value of the mass (`math:MeasureTotalMassValueConstraint`) | `math:IncompleteMeasure` |
 | A `math:ProbabilityMeasure` has total mass one | SHACL Core | `math:ProbabilityMeasureMassViolation` |
-| A `math:MeasureEvaluation` names all three of its evaluated measure, measured subset, and result (so μ(A) is comparable, not a display string) | SHACL Core for the measure, the subset and at most one result; SHACL-SPARQL for the presence of the result (`math:MeasureResultRequiredConstraint`) | `math:UnderspecifiedMeasureEvaluation` |
+| A `math:MeasureEvaluation` names all three of its evaluated measure, measured subset, and result (so μ(A) is comparable, not a display string) | SHACL Core for exactly one of each; a class-scoped closed-world entry requires the result | `math:UnderspecifiedMeasureEvaluation` |
 | A `math:MeasureEvaluation`'s `math:measureResult` is non-negative — a finite non-negative number or `math:PositiveInfinity`, never `math:NegativeInfinity` (a measure is non-negative) | SHACL-SPARQL (`math:MeasureResultNonNegativeConstraint`, the `logic:` finite-numeric and non-negativity formula) | `math:UnderspecifiedMeasureEvaluation` |
 | A `math:Integral` names its integrand, domain, and the measure it integrates against | SHACL Core | `math:IncompleteIntegral` |
 | Every `math:Quantity` carries a `math:Dimension` | SHACL Core | `math:UndimensionedQuantity` |
@@ -200,7 +200,7 @@ obligations in this profile. Smoothness and analyticity remain distinct.
 | Each `math:SymbolReference` resolves to exactly one local `math:MathematicalSymbol` | SHACL Core | `math:UnresolvedSymbolReference` |
 | A `math:VariableOccurrence` resolves to a declaration (bound or explicitly free) | SHACL Core | `math:UnscopedVariableOccurrence` |
 | A binder binds a variable over a body | SHACL Core | `math:MalformedBindingExpression` |
-| Formula lowering requires `math:denotesProposition`, a `logic:Formula` target and a declared `logic:PreservationKind` | Required companion edges and `math:LogicLoweringDeclaredConstraint` | `math:UndeclaredLogicLowering` |
+| Formula lowering requires `math:denotesProposition`, a `logic:Formula` target and a declared `logic:PreservationKind` | SHACL-SPARQL: `math:LogicLoweringDenotationKindRequiredConstraint` and `math:LogicLoweringPreservationRequiredConstraint` require the companions, `math:LogicLoweringDeclaredConstraint` checks their values | `math:UndeclaredLogicLowering` |
 | A `math:Derivative` names what it differentiates, its variable, and its order | SHACL Core | `math:UnderspecifiedDerivative` |
 | A `math:Limit` names its expression and its limit point (mode optional) | SHACL Core | `math:UnderspecifiedLimit` |
 | A `math:Series`/`math:Sequence` carries a `math:Convergence` naming what it converges to and the mode | SHACL Core | `math:UnderspecifiedConvergence` |
@@ -315,7 +315,7 @@ process / result / claim separation, realized across the `math:` and `gmeow:` la
 
 | Rule | Primary gate | Failure class |
 |---|---|---|
-| An `Estimate` references its estimand and/or estimated parameter, and its estimator | SHACL Core | `math:UnderspecifiedEstimate` |
+| An `Estimate` references its estimand and/or estimated parameter, and its estimator | SHACL-SPARQL for the target (`math:EstimateTargetConstraint`, an at-least-one choice-group over `math:estimatesEstimand`/`math:estimatedParameter`); SHACL Core for the estimator | `math:UnderspecifiedEstimate` |
 | A `FittedModel` references data and a model specification | SHACL Core | `math:UnfittedModel` |
 | A `PValue` references a test, null hypothesis, test statistic, null distribution, and tail/sidedness | SHACL-SPARQL | `math:IllFramedPValue` |
 | A `ConfidenceInterval` has lower/upper bounds and a confidence level | SHACL Core | `math:IncompleteConfidenceInterval` |

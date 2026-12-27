@@ -4,7 +4,7 @@
 # Well-formed: a gmeow:FlagshipScenario binding all realizing/enforcing artifacts —
 # a worked example, a competency question, a producer, a counter-example, and an enforcing
 # failure class that IS a math:MathConformanceFailure subclass (math:WrongE8WeylOrder,
-# resolved against module.ttl). Passes the math: slice's thin math:FlagshipScenarioShape
+# resolved against module.ttl). Passes the math: slice's thin math:FlagshipScenarioFailureClassConstraint
 # (its failure-range sh:sparql) and the shared gmeow:FlagshipScenarioShape's cardinalities,
 # so it validates with no findings.
 # Bound by ex:ecFlagshipCanonical.

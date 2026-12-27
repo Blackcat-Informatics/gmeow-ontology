@@ -30,6 +30,13 @@ endef
 # the runtime-only exporters run under `all` only.
 SYNC_MODE ?= check
 SYNC_OUTPUTS ?= generated
+# `SYNC_VERDICT` says what `check-sync` does with a pass that wrote every output without
+# drift and whose diagnostics refuse it. `enforce` fails the target. `defer` is the gate
+# runner's selection for its `sync` task: the target then reports materialization alone
+# and `sync-verdict` fails the gate. The producer itself decides whether `defer` is
+# honoured: only for the `generated` scope, and only when the gate runner that holds the
+# host lock for this worktree started it. Anywhere else it fails the target.
+SYNC_VERDICT ?= enforce
 # `SYNC_PROFILE` selects the build profile. `ordinary` trains each dictionary at its
 # declared point and, when the committed evidence no longer matches the resolved
 # corpus, warns and records the stale evidence digest. `release` refuses that drift.
@@ -499,12 +506,16 @@ check-sync: ## The one pipeline producer: materialize (SYNC_MODE=update) or read
 		$(MAKE) check-sync SYNC_MODE=$(SYNC_MODE) SYNC_OUTPUTS=generated SYNC_VERBOSE=$(SYNC_VERBOSE) && \
 		$(MAKE) build; \
 	fi
-	$(GMEOW_DEV) sync --mode $(SYNC_MODE) --outputs $(SYNC_OUTPUTS) --profile $(SYNC_PROFILE) $(if $(filter 1 true yes on,$(strip $(SYNC_VERBOSE))),--verbose,) $(if $(strip $(SYNC_TIMINGS_JSON)),--timings-json $(SYNC_TIMINGS_JSON),)
+	$(GMEOW_DEV) sync --mode $(SYNC_MODE) --outputs $(SYNC_OUTPUTS) --profile $(SYNC_PROFILE) --verdict $(SYNC_VERDICT) $(if $(filter 1 true yes on,$(strip $(SYNC_VERBOSE))),--verbose,) $(if $(strip $(SYNC_TIMINGS_JSON)),--timings-json $(SYNC_TIMINGS_JSON),)
 	@# The docs scopes finish with the PDF compiler and the manifest seal, in the same mode:
 	@# update writes gmeow.pdf and the manifest, check fails on a stale or missing one.
 	@if [ "$(SYNC_OUTPUTS)" = "docs" ] || [ "$(SYNC_OUTPUTS)" = "all" ]; then \
 		$(MAKE) docs-finish SYNC_MODE=$(SYNC_MODE); \
 	fi
+
+.PHONY: sync-verdict
+sync-verdict: ## Fail unless a clean synchronization of the selected output and profile stands: reads the manifest only a clean pass writes and the authored inputs it is stamped with; never runs the pipeline.
+	$(GMEOW_DEV) sync-verdict --outputs $(SYNC_OUTPUTS) --profile $(SYNC_PROFILE)
 
 .PHONY: docs-finish
 docs-finish: ## After a docs sync: compile gmeow.pdf from the synced gmeow.typ, then seal the docs release manifest (SYNC_MODE=check verifies both instead of writing).

@@ -2437,6 +2437,224 @@ logic:guardSituation
     skos:definition "Relates a conditional logic:GoalExpression or a logic:Choice program to the logic:Situation type that guards it, with those existing subject uses and Situation range stated in prose. A conditional goal’s operand applies only when the guard obtains through logic:situationObtains; when false, that goal prescribes nothing and its evaluation reflects does-not-apply rather than satisfied or violated. A Choice program instead selects logic:leftOperand when the guard obtains at the current State and logic:rightOperand otherwise; binary program dispatch is distinct from goal applicability."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
+logic:guard
+    a logic:ObjectProperty ;
+    logic:domain logic:Thing ;
+    logic:range logic:Formula ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "guard"@x-gmeow-english ;
+    skos:definition "Relates a guarded branch or a conditional step of a plan to the logic:Formula that decides whether its guarded steps apply. The formula is a condition evaluated against tracked state when the plan reaches that position; stating it as a guard never asserts it."@x-gmeow-english ;
+    skos:scopeNote "The guard edge owns its formula in the way logic:integrity owns the condition of a constraint, so the formula is not a top-level assertion of the program. The domain stays open because a branch and a conditional step are different plan records. A guard that names a situation type instead of a formula is recorded through logic:guardSituation."@x-gmeow-english ;
+    skos:example "A treatment branch links through logic:guard to a formula stating that neither blood count is very low; the branch then selects administration or deferral."@x-gmeow-english ;
+    gmeow:useWhen "Use when a plan position chooses its next steps by a condition that is written as a formula tree."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a law that must hold of the data, which is a logic:Constraint or a top-level formula, and for a goal or choice program guarded by a situation type."@x-gmeow-english ;
+    gmeow:howToUse "Give the branch or step exactly one guard, declare the target and every sub-formula as logic:Formula, and state the steps the guard selects beside it."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:trackedStateInRange
+    a logic:ObjectProperty ;
+    logic:domain gmeow:TrackedState ;
+    logic:range logic:Thing ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "tracked state in range"@x-gmeow-english ;
+    skos:definition "Relates a tracked quantity of a plan's subject to a named range that contains its current value. It is the atom a plan guard tests, read at the moment the guard is evaluated."@x-gmeow-english ;
+    skos:scopeNote "The range is named, not computed here: its bounds belong to the source that defines it. A tracked value older than its declared currency is stale, which settles neither the atom nor its negation."@x-gmeow-english ;
+    skos:example "ex:plateletCount logic:trackedStateInRange ex:veryLow ."@x-gmeow-english ;
+    gmeow:useWhen "Use as the logic:relation of an atom in a plan guard that depends on which named range a tracked quantity falls in."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for comparing two literal values, which is logic:termGreater, and avoid reading a missing or stale measurement as a value outside the range."@x-gmeow-english ;
+    gmeow:howToUse "Give the atom two arguments: the tracked quantity at term index 0 and the named range at term index 1."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:holds
+    a logic:ObjectProperty ;
+    logic:domain logic:Thing ;
+    logic:range logic:Thing ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "holds"@x-gmeow-english ;
+    skos:definition "States that a named condition is true of the situation in which it is read. As the relation of a guard atom it is a question put to that situation, not a claim that the condition is true."@x-gmeow-english ;
+    skos:scopeNote "The condition is named by its own resource and carries no internal structure here. A situation type that obtains at a state along a path is recorded through logic:situationObtains, which relates the state to the type."@x-gmeow-english ;
+    skos:example "A conditional step for high-risk patients is guarded by an atom whose logic:relation is logic:holds and whose only argument names the high-risk condition."@x-gmeow-english ;
+    gmeow:useWhen "Use as the logic:relation of a guard atom, or on a precondition node, when the test is whether one named condition is true."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a condition that compares a tracked quantity with a range, which is logic:trackedStateInRange, and avoid reading an unknown condition as a false one."@x-gmeow-english ;
+    gmeow:howToUse "In a guard atom give the condition as the single argument at term index 0; on a precondition node make the condition the object of the edge."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+gmeow:TrackedState
+    a logic:RoleMixin , logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "Tracked State"@x-gmeow-english ;
+    skos:definition "A quantity or condition of a plan's subject whose current value a plan guard reads and whose reading loses its authority with age. It is the thing that is measured, not a single measurement of it."@x-gmeow-english ;
+    skos:scopeNote "Each tracked state states how old a reading may be through logic:currency. The measured values and their times belong to the record of the subject, outside the plan."@x-gmeow-english ;
+    skos:example "ex:plateletCount a gmeow:TrackedState ."@x-gmeow-english ;
+    gmeow:useWhen "Use for each quantity that a plan guard depends on and that must be recent to count."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a state of the world along an execution path and for one dated observation of the quantity."@x-gmeow-english ;
+    gmeow:howToUse "Type the quantity as a tracked state, state its currency once, and name it as an argument of the guard atoms that read it."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:currency
+    a logic:DatatypeProperty ;
+    logic:domain gmeow:TrackedState ;
+    logic:range xsd:duration ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "currency"@x-gmeow-english ;
+    skos:definition "States the greatest age at which a reading of a tracked state still counts. It is a property of the tracked quantity, not of one precondition that relies on it."@x-gmeow-english ;
+    skos:scopeNote "A guard on one precondition states its own age limit through logic:freshnessHorizon. Currency states the limit once for every guard that reads the quantity. A reading past its currency leaves the guard undetermined."@x-gmeow-english ;
+    skos:example "A neutrophil count that is usable for three days carries logic:currency with the duration P3D."@x-gmeow-english ;
+    gmeow:useWhen "Use to bound how old the reading behind a plan guard may be."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for money, for the interval between two loop passes, and for an absolute window in which a value is valid."@x-gmeow-english ;
+    gmeow:howToUse "Give each tracked state exactly one duration, in days, hours, minutes or seconds, so that ages compare without a calendar."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:body
+    a logic:ObjectProperty ;
+    logic:domain logic:Rule ;
+    logic:range logic:Thing ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "body"@x-gmeow-english ;
+    skos:definition "Relates a logic:Rule to a positive atom that must be derivable for the rule to fire. Quoting the atom in a rule states a premise; it does not assert the proposition."@x-gmeow-english ;
+    skos:scopeNote "Each atom is an RDF 1.2 reifier of a quoted triple term, as for logic:negatedBody. The range stays open because a reifier has no class of its own."@x-gmeow-english ;
+    skos:example "ex:ruleKnows a logic:Rule ; logic:body [ rdf:reifies <<( ex:a ex:meets ex:b )>> ] ."@x-gmeow-english ;
+    gmeow:useWhen "Use to state each positive premise of a rule."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a premise under negation as failure, which is logic:negatedBody, and for the program of a plan, which is logic:planBody."@x-gmeow-english ;
+    gmeow:howToUse "State one edge for each positive atom and declare the subject as logic:Rule."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:Loop
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "Loop"@x-gmeow-english ;
+    skos:definition "A plan program that carries out its body a stated number of times. The count is fixed before the plan starts, so the program can be unrolled; it does not test a condition to decide whether to continue."@x-gmeow-english ;
+    skos:scopeNote "A program that repeats while a situation obtains is a logic:Iteration. A guard inside the body may change what one pass does and leaves the number of passes unchanged."@x-gmeow-english ;
+    skos:example "ex:sixCycles a logic:Loop ; logic:loopCount 6 ."@x-gmeow-english ;
+    gmeow:useWhen "Use when a protocol prescribes how many times a group of steps is carried out."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for repetition whose end depends on what is observed, and avoid reading the count as evidence that the passes took place."@x-gmeow-english ;
+    gmeow:howToUse "State one count and one body list, and add the period and the pass variable where the protocol gives them."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:loopBody
+    a logic:ObjectProperty ;
+    logic:domain logic:Loop ;
+    logic:range logic:Thing ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "loop body"@x-gmeow-english ;
+    skos:definition "Relates a logic:Loop to the RDF list of plans that one pass carries out in order. It is the repeated part, not the loop itself."@x-gmeow-english ;
+    skos:scopeNote "The range stays open because the target is the head of an RDF list. The members are logic:Plan resources, each with its own logic:serial steps."@x-gmeow-english ;
+    skos:example "ex:sixCycles logic:loopBody ( ex:oneCycle ) ."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the plans that every pass of a fixed-count loop carries out."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it on a loop governed by a condition, which takes logic:iterationBody."@x-gmeow-english ;
+    gmeow:howToUse "Give exactly one non-empty list and keep the plans in it free of any reference back to the enclosing plan."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:loopCount
+    a logic:DatatypeProperty ;
+    logic:domain logic:Loop ;
+    logic:range xsd:integer ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "loop count"@x-gmeow-english ;
+    skos:definition "States how many times a logic:Loop carries out its body. It is a prescribed number, not a count of passes that have taken place."@x-gmeow-english ;
+    skos:scopeNote "The number is at least one. A projection that unrolls the loop also applies its own upper limit and refuses a larger count."@x-gmeow-english ;
+    skos:example "ex:sixCycles logic:loopCount 6 ."@x-gmeow-english ;
+    gmeow:useWhen "Use on every loop, since the bound is what makes the program finite."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it to record progress through a running plan or to estimate how many passes will be needed."@x-gmeow-english ;
+    gmeow:howToUse "Write one positive integer literal on the loop."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:loopPeriod
+    a logic:DatatypeProperty ;
+    logic:domain logic:Loop ;
+    logic:range xsd:duration ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "loop period"@x-gmeow-english ;
+    skos:definition "States the time from the start of one pass of a logic:Loop to the start of the next. It is the prescribed spacing of passes, not the length of time one pass takes."@x-gmeow-english ;
+    skos:scopeNote "A loop with no period leaves the spacing open and still runs its passes in order."@x-gmeow-english ;
+    skos:example "A chemotherapy loop that repeats every three weeks carries logic:loopPeriod with the duration P21D."@x-gmeow-english ;
+    gmeow:useWhen "Use when the protocol fixes the rhythm at which passes begin."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the total length of the plan and for the age limit of a reading, which is logic:currency."@x-gmeow-english ;
+    gmeow:howToUse "Write at most one duration literal on the loop, in days, hours, minutes or seconds. Write a week as seven days, because an xsd:duration has no week designator."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:loopVar
+    a logic:DatatypeProperty ;
+    logic:domain logic:Loop ;
+    logic:range xsd:string ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "loop variable"@x-gmeow-english ;
+    skos:definition "Names the variable that numbers the passes of a logic:Loop. It is a name used inside the plan, not a quantified variable of a formula."@x-gmeow-english ;
+    skos:scopeNote "The name lets a reader or a projection speak of one pass. It binds no value by itself."@x-gmeow-english ;
+    skos:example "A loop over treatment cycles carries logic:loopVar with the value cycle."@x-gmeow-english ;
+    gmeow:useWhen "Use when steps, reports or projections must say which pass they belong to."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for variables of a logic:Formula, which are declared through logic:quantifiedVariable."@x-gmeow-english ;
+    gmeow:howToUse "Write at most one short string on the loop and choose a name that no enclosing loop uses."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:serial
+    a logic:ObjectProperty ;
+    logic:domain logic:Plan ;
+    logic:range logic:Thing ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "serial"@x-gmeow-english ;
+    skos:definition "Relates a logic:Plan to the RDF list of steps it carries out one after another. The list order is the order of execution, not a ranking of importance."@x-gmeow-english ;
+    skos:scopeNote "The list form states a chain of any length. It says what nested logic:SerialConjunction nodes say with two operands each. A step is an action schema, a guarded branch or another plan, and the range stays open because the target is a list head."@x-gmeow-english ;
+    skos:example "ex:oneCycle logic:serial ( ex:premedicate ex:checkFitness ex:observe ) ."@x-gmeow-english ;
+    gmeow:useWhen "Use when a plan is a plain sequence and every step waits for the one before it."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for steps that may overlap, which is logic:ConcurrentComposition, and for the conjunction of formulas, which is logic:and."@x-gmeow-english ;
+    gmeow:howToUse "Give the plan exactly one non-empty list and place each branch at the position where its decision is made."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:GuardedBranch
+    a logic:Class ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "Guarded Branch"@x-gmeow-english ;
+    skos:definition "A plan step that evaluates one logic:Formula and then carries out one of two alternatives. An evaluation that settles the guard takes exactly one alternative, and one that leaves it undetermined takes neither; it is not a pair of steps that may both run."@x-gmeow-english ;
+    skos:scopeNote "The condition is a formula read against tracked state. A choice between two programs that is guarded by a situation type is a logic:Choice. A guard that cannot be determined selects neither alternative."@x-gmeow-english ;
+    skos:example "ex:checkFitness a logic:GuardedBranch ; logic:then ex:administer ; logic:else ex:defer ."@x-gmeow-english ;
+    gmeow:useWhen "Use where a plan must do one thing when a condition is met and another when it is not."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for an optional addition that has no alternative, which is logic:conditionalStep, and for outcomes the planner does not control."@x-gmeow-english ;
+    gmeow:howToUse "State one guard, one then target and one else target, and place the branch in the serial list of its plan."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxTBox .
+
+logic:then
+    a logic:ObjectProperty ;
+    logic:domain logic:Thing ;
+    logic:range logic:Thing ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "then"@x-gmeow-english ;
+    skos:definition "Relates a guarded branch, a conditional step or an outcome to what follows when its condition is met or its outcome is reached. It orders control flow and is not logical implication."@x-gmeow-english ;
+    skos:scopeNote "The domain stays open because three kinds of record use the edge. The target is one step or the head of an RDF list of steps; on an outcome it names one continuation."@x-gmeow-english ;
+    skos:example "ex:checkFitness logic:then ex:administer ."@x-gmeow-english ;
+    gmeow:useWhen "Use to name the steps selected by a satisfied guard, or the continuation of one outcome."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the conclusion of a law, which is logic:consequent, and for plain sequence, which is logic:serial."@x-gmeow-english ;
+    gmeow:howToUse "State one target for each branch, step or outcome, and use a list when several steps follow in order."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:else
+    a logic:ObjectProperty ;
+    logic:domain logic:GuardedBranch ;
+    logic:range logic:Thing ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "else"@x-gmeow-english ;
+    skos:definition "Relates a logic:GuardedBranch to what it carries out when its guard is false. A guard whose truth is unknown does not select this alternative."@x-gmeow-english ;
+    skos:scopeNote "The target is one step or the head of an RDF list of steps, as for logic:then. Recovery from an action that has already run is logic:compensation."@x-gmeow-english ;
+    skos:example "ex:checkFitness logic:else ex:deferCycle ."@x-gmeow-english ;
+    gmeow:useWhen "Use on every guarded branch, so that the plan covers the case in which the condition fails."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it as a handler for errors or missing measurements, and avoid adding it to a conditional step."@x-gmeow-english ;
+    gmeow:howToUse "State exactly one target; when nothing is to be done, name an action schema that records the deferral."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
+logic:conditionalStep
+    a logic:ObjectProperty ;
+    logic:domain logic:ActionSchema ;
+    logic:range logic:Thing ;
+    rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
+    rdfs:label "conditional step"@x-gmeow-english ;
+    skos:definition "Relates a logic:ActionSchema to an addition that is carried out with it only when a guard is satisfied. The action itself runs in either case; the guard does not decide about the action."@x-gmeow-english ;
+    skos:scopeNote "The target is a record that carries one logic:guard and one logic:then. It has no alternative, which is what separates it from a logic:GuardedBranch."@x-gmeow-english ;
+    skos:example "ex:administer logic:conditionalStep ex:addAntibodyWhenHighRisk ."@x-gmeow-english ;
+    gmeow:useWhen "Use when some subjects receive extra steps together with an action that all of them receive."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a condition that must hold before the action applies, which is logic:precondition."@x-gmeow-english ;
+    gmeow:howToUse "Add one edge for each independent addition and declare every added step as a logic:ActionSchema."@x-gmeow-english ;
+    gmeow:graphBoxRole gmeow:boxRBox .
+
 logic:operand
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
@@ -2980,7 +3198,7 @@ logic:planBody
     a logic:ObjectProperty ;
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "plan body"@x-gmeow-english ;
-    skos:definition "Relates a logic:Plan to the ROOT node of its program TREE — the structured-program form an interpreter walks, distinct from logic:planFlowEdge, which gathers the binary-edge FLOW-GRAPH form the Tarjan acyclicity certifier runs over. The root is normally a transaction-program combinator (logic:SerialConjunction, logic:Choice, logic:ConcurrentComposition, logic:Fallback, or logic:Iteration), but a single-step plan roots directly at a logic:ActionSchema leaf — no synthetic wrapper combinator is required. Single-valued: a plan has one program root, from which the whole tree is reachable through logic:leftOperand / logic:rightOperand / logic:iterationBody / logic:iterationCondition. A plan whose program tree carries a logic:Iteration loop is OUTSIDE the certified acyclic DAG fragment by construction — the loop is legitimate canonical program structure, not a well-formedness defect — so such a plan does NOT run logic:executedUnderContract the DAG-workflow profile. Domain logic:Plan, range a transaction-program combinator node OR a logic:ActionSchema leaf (stated in prose, matching the module's domain/range convention)."@x-gmeow-english ;
+    skos:definition "Relates a logic:Plan to the ROOT node of its program TREE — the structured-program form an interpreter walks, distinct from logic:planFlowEdge, which gathers the binary-edge FLOW-GRAPH form the Tarjan acyclicity certifier runs over. The root is normally a transaction-program combinator (logic:SerialConjunction, logic:Choice, logic:ConcurrentComposition, logic:Fallback, logic:Iteration, or logic:Loop), but a single-step plan roots directly at a logic:ActionSchema leaf — no synthetic wrapper combinator is required. Single-valued: a plan has one program root, from which the whole tree is reachable. In combinator form the relations are logic:leftOperand / logic:rightOperand / logic:iterationBody / logic:iterationCondition. In list and formula form they are logic:loopBody / logic:serial / logic:then / logic:else, where a list relation continues at each member of its list; the tree also continues from a logic:ActionSchema through logic:conditionalStep and logic:nondeterministicOutcome, whose records lead on through logic:then and logic:compensation. A plan whose program tree carries a logic:Iteration loop is OUTSIDE the certified acyclic DAG fragment by construction — the loop is legitimate canonical program structure, not a well-formedness defect — so such a plan does NOT run logic:executedUnderContract the DAG-workflow profile. Domain logic:Plan, range a transaction-program combinator node OR a logic:ActionSchema leaf (stated in prose, matching the module's domain/range convention)."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
 
 logic:planCertification
@@ -20677,15 +20895,15 @@ logic:candidateNoOverTyping
 # =========================================================================== #
 # Declarative constraint axioms — canonical OWL 2 DL antecedents for the logic
 # slice's closed-world validation projection (Principles 4 and 17). Required
-# paths use class-scoped closure entries paired with OWL allValuesFrom, and
+# paths use class-scoped closure entries, OWL allValuesFrom types the values, and
 # at-most-one uses OWL FunctionalProperty. No OWL existential or raw cardinality
 # restriction is needed or permitted here.
 # =========================================================================== #
 
-# These properties are intentionally closed on the validation surface. Their
-# OWL allValuesFrom restrictions therefore gain sh:minCount 1 for the named
-# class/property pair; properties without this explicit closure entry keep the
-# conservative open-world universal reading.
+# These properties are intentionally closed on the validation surface. Each entry
+# derives sh:minCount 1 for its named class/property pair by itself; the OWL
+# allValuesFrom restrictions type the values, and a property without an entry
+# keeps the conservative open-world universal reading.
 [ a logic:ClosureEntry ; logic:onClass logic:FormalizationCandidate ; logic:closureKey "https://blackcatinformatics.ca/logic/candidateSourceHash" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass logic:FormalizationCandidate ; logic:closureKey "https://blackcatinformatics.ca/logic/candidateExtractionProvenance" ; logic:closureValue logic:ClosedWorldClosure ] .
 [ a logic:ClosureEntry ; logic:onClass logic:FormalizationCandidate ; logic:closureKey "https://blackcatinformatics.ca/logic/candidateScope" ; logic:closureValue logic:ClosedWorldClosure ] .

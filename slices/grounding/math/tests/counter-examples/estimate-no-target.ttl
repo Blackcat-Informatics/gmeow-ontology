@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Counter-example for math:EstimateTargetConstraint: a math:Estimate that names its
+# math:Estimator and carries its value, but names neither a math:Estimand through
+# math:estimatesEstimand nor a model parameter through math:estimatedParameter, so the
+# number has no stated target (math:UnderspecifiedEstimate).
+# Bound by ex:ecEstimateNoTarget.
+@prefix math: <https://blackcatinformatics.ca/math/> .
+@prefix ex:   <http://example.org/math/> .
+
+ex:untargetedEstimate a math:Estimate ;
+    math:estimator ex:olsEstimator ;
+    math:estimateValue ex:effectValue .
+
+ex:olsEstimator a math:Estimator .

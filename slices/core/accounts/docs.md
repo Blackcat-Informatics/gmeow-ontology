@@ -97,17 +97,19 @@ reference (Principle 5): `OnlineAccount`/`holdsAccount`/`accountName` map to FOA
 `OnlineAccount`/`account`/`accountName`, with the decentralized-identity properties as
 GMEOW's canonical superset — FOAF-bound projections drop them as documented lossy drops
 (Principle 4).
-`accountServiceEndpoint` is a close match to DID Core's `serviceEndpoint`. `accountDid` has no
-mapping: DID Core uses the DID as the subject of a document and defines no property that
-carries it. `accountName` is a related match to `alsoKnownAs`, which DID Core takes from the
-ActivityStreams namespace. The two overlap for AT Protocol handles only. A DID document may
+`accountServiceEndpoint` is a close match to the `serviceEndpoint` of
+[DID Core services](https://www.w3.org/TR/did-core/#services)<!-- cite:accounts-docs-did-core-services -->.
+`accountDid` has no mapping: DID Core uses the DID as the subject of a document and defines no
+property that carries it. `accountName` is a related match to
+[DID Core `alsoKnownAs`](https://www.w3.org/TR/did-core/#also-known-as)<!-- cite:accounts-docs-did-core-also-known-as -->,
+which DID Core takes from the ActivityStreams namespace. The two overlap for AT Protocol handles only. A DID document may
 list a current handle there as an `at://` URI; it may list none, when the account has no valid
 handle, or several, of which a client uses the first that is syntactically valid. A former
 handle need not be listed, and an account name on another service need not be a DID alias.
 
 ## Dependencies
 
-Depends only on `kernel` — accounts sit near the bottom of the core stack so that contacts
+Depends on `logic` and `kernel` — accounts sit near the bottom of the core stack so that contacts
 (`deliversToAccount`), the email extension, finance, and organization can all build on them
 without cycles. Consumers: the mail corpus, email delivery, finance, and organization's
 `acceptsPaymentMethod` (Principle 15, named in the manifest).

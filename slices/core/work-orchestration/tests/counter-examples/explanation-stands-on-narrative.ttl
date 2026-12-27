@@ -158,7 +158,14 @@ fx:occurrence17Frontier a logic:ActionableFrontier ;
     gmeow:frontierComparisonContext fx:fastestRestoreContext .
 
 fx:remediationOptions a gmeow:CandidateSet ;
-    rdfs:label "The remediation actions occurrence 17 may take"@x-gmeow-english .
+    rdfs:label "The remediation actions occurrence 17 may take"@x-gmeow-english ;
+    gmeow:hasCandidate fx:publishFindingsOption , fx:reindexArchiveOption .
+
+fx:publishFindingsOption a gmeow:InformationObject ;
+    rdfs:label "Option: publish the occurrence 17 findings"@x-gmeow-english .
+
+fx:reindexArchiveOption a gmeow:InformationObject ;
+    rdfs:label "Option: re-index the scanned incident archive"@x-gmeow-english .
 
 fx:fastestRestoreContext a gmeow:ComparisonContext ;
     rdfs:label "Ranked for fastest restore of service"@x-gmeow-english .

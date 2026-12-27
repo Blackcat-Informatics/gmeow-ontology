@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Blackcat Informatics® Inc. <paudley@blackcatinformatics.ca>
 # SPDX-License-Identifier: CC-BY-4.0
 #
-# Counter-example for math:DimensionExponentShape: a math:DimensionExponent whose
+# Counter-example for math:DimensionExponent-shape: a math:DimensionExponent whose
 # math:exponentOfDimension is not a math:BaseDimension (sh:class math:BaseDimension),
 # so the exponent vector would be undefined. Validation MUST emit
 # shacl.ClassConstraintComponent (and no other finding).

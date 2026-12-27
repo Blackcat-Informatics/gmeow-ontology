@@ -33,7 +33,7 @@ the vocabulary addition (Principles 11, 15 and 16).
 
 Every label belongs to an identified set. `RegisteredClassifierLabelSet` denotes
 an admitted static registry and requires its reviewed `labelSetDecision` through
-a canonical universal restriction plus closed-world closure entry. The existing
+a closed-world closure entry, beside a canonical universal restriction that types it. The existing
 four affect registries are explicitly registered sets. This requirement does not
 apply to every `ClassifierLabelSet`: a run-scoped zero-shot candidate set may lack
 a reviewed decision rule.

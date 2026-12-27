@@ -76,11 +76,11 @@ records. It is not a claim of fold-for-fold digest identity.
 | --- | --- |
 | Exact source (source byte digest, PurRDF SHA-256 `source_exact_digest`) | recorded opaquely on `gmeow:ProfileSurface` via `gmeow:recordsSourceDigest` (the container's SHA-256, for cross-check). GMEOW's own source identity is separate: `gmeow:projectionSource`'s `gmeow:contentDigest` (BLAKE3), with `gmeow:projectionSourceDigest` its recorded drift-check copy (`gmeow:SourceDigestMatchConstraint`) |
 | Certified RDF (RDFC digest / committed history) | the source's `gmeow:gtsHeadId`, propagated into the projection as `gmeow:projectionSourceGtsHeadId` |
-| Chunking contract | `gmeow:chunkingContract` on the `gmeow:EmbeddingFamily`, folded into the family's `gmeow:contentDigest` |
-| Embedding family (model + full generation contract) | `gmeow:EmbeddingFamily`, identity is its `gmeow:contentDigest` |
-| Effective vector space | `gmeow:VectorSpaceContract`, identity is its `gmeow:contentDigest` |
+| Chunking contract | `gmeow:chunkingContract` on the `gmeow:EmbeddingFamily`, folded into the family's `gmeow:versionFingerprint` |
+| Embedding family (model + full generation contract) | `gmeow:EmbeddingFamily`, identity is its `gmeow:versionFingerprint` |
+| Effective vector space | `gmeow:VectorSpaceContract`, identity is its `gmeow:versionFingerprint` |
 | Target | `gmeow:VectorTarget` (exact identity via `gmeow:targetsResource` or its own `gmeow:contentDigest`) |
-| Target set | `gmeow:TargetSet`, identity is its `gmeow:contentDigest` over the ordered membership |
+| Target set | `gmeow:TargetSet`, identity is its `gmeow:versionFingerprint` over the ordered membership |
 | Exact stored matrix | container-internal (PurRDF); surfaced to GMEOW only as a recorded digest on `gmeow:ProfileSurface` (`gmeow:recordsModelContractDigest`) |
 | Effective matrix projection | the `(gmeow:TargetSet, gmeow:VectorSpaceContract)` pair a projection binds (`gmeow:hasTargetSet` + `gmeow:hasVectorSpaceContract`) |
 | External binding | `gmeow:ExternalBinding`, identity is its `gmeow:contentDigest` |
@@ -101,7 +101,7 @@ plus the full generation contract (model, inference engine, execution
 configuration, tokenizer, subject-projection/text-serialization, preprocessing,
 chunking, pooling, generation-time normalization, truncation, dtype, byte order,
 quantization) that produces and stores the top-dimensional matrix **once**; its
-`gmeow:contentDigest` folds over that whole contract. A `gmeow:VectorSpaceContract`
+`gmeow:versionFingerprint` folds over that whole contract. A `gmeow:VectorSpaceContract`
 is an **effective** space — the full family space or a declared leading prefix of
 it (Matryoshka) — carrying the effective dimension, the distance metric, the
 per-prefix normalization, and the prefix policy, anchored to its family by the
@@ -125,8 +125,9 @@ but are two PurRDF families). A producer computes each system's digests within t
 system; it never derives one from the other.
 
 **Digest algorithms are not interchangeable across the two identity systems.**
-GMEOW content-addresses its own terms — `gmeow:contentDigest` on families, spaces,
-target sets, external bindings, and derived indexes, and the recorded
+GMEOW content-addresses its own terms — `gmeow:versionFingerprint` on families,
+spaces and target sets, `gmeow:contentDigest` on projections, external bindings
+and derived indexes, and the recorded
 `gmeow:projectionSourceDigest` — with GMEOW's ontology-wide content-addressing,
 **BLAKE3**, so `gmeow:SourceDigestMatchConstraint` and every intra-graph digest
 comparison stays within one algorithm. PurRDF, independently, computes the
@@ -174,9 +175,10 @@ describe rebuilds whose differing bytes mint a fresh, superseding identity.
 A conforming `gmeow:EmbeddingProjection` carries, as **required** content:
 
 - `gmeow:hasVectorSpaceContract` — exactly one committed effective space
-  (functional; requiredness is carried by an `owl:allValuesFrom` restriction plus
-  a `logic:ClosureEntry` closing the world (`logic:ClosedWorldClosure`), which the
-  pipeline lowers to `sh:minCount 1` — never an `owl:someValuesFrom` restriction).
+  (functional; a class-scoped `logic:ClosureEntry` closing the world
+  (`logic:ClosedWorldClosure`) carries the requiredness by itself, which the
+  pipeline lowers to `sh:minCount 1`; a `logic:allValuesFrom` restriction types
+  the value; an `owl:someValuesFrom` restriction is never used).
 - `gmeow:projectionSource` — exactly one content-addressed source information
   object (functional).
 - `gmeow:hasSensitivity` — exactly one `gmeow:SensitivityLevel` (reused kernel).
@@ -207,14 +209,14 @@ text-serialization step), `gmeow:preprocessingContract`, `gmeow:chunkingContract
 `gmeow:poolingKind`, `gmeow:generationNormalizationContract` (the family's
 generation-time normalization, distinct from an effective space's per-prefix
 `gmeow:normalizationKind`), `gmeow:truncationContract`, `gmeow:vectorDtype`,
-`gmeow:vectorByteOrder`, `gmeow:quantizationContract`, and `gmeow:contentDigest`.
-The **enforced comparability identity** is the `gmeow:contentDigest`: two families
+`gmeow:vectorByteOrder`, `gmeow:quantizationContract`, and `gmeow:versionFingerprint`.
+The **enforced comparability identity** is the `gmeow:versionFingerprint`: two families
 that differ in any component — including the execution, subject-projection, and
 generation-time-normalization components — are materially different generation
-contracts and MUST carry different `gmeow:contentDigest` identities (competency
+contracts and MUST carry different `gmeow:versionFingerprint` identities (competency
 test 2, enforced by `distinct-family-id.rq`). Of the components themselves, the
-mandatory core is **individually required** (`owl:someValuesFrom` requiredness via a
-`logic:allValuesFrom` carrier + `logic:ClosedWorldClosure`): `gmeow:contentDigest`
+mandatory core is **individually required** (a class-scoped `logic:ClosureEntry` with
+`logic:ClosedWorldClosure` on each property): `gmeow:versionFingerprint`
 and the irreducible model artifact `gmeow:embeddingModel` — a family with no model
 names no vector-producing recipe. The remaining generation-contract components
 (inference engine, execution, tokenizer, subject-projection, preprocessing,
@@ -225,8 +227,8 @@ is the comparability decision (`vsc-incomplete.rq` is the live twin catching a
 family that omits its model).
 Each `gmeow:VectorSpaceContract` **represents** `gmeow:effectiveOfFamily`,
 `gmeow:embeddingDimensions` (reused), `gmeow:distanceMetric` (reused),
-`gmeow:normalizationKind`, `gmeow:matryoshkaPolicy`, and `gmeow:contentDigest`. Its
-**enforced comparability core is individually required**: `gmeow:contentDigest`,
+`gmeow:normalizationKind`, `gmeow:matryoshkaPolicy`, and `gmeow:versionFingerprint`. Its
+**enforced comparability core is individually required**: `gmeow:versionFingerprint`,
 the family anchor `gmeow:effectiveOfFamily`, and the three space-level comparability
 axes `gmeow:embeddingDimensions`, `gmeow:distanceMetric`, and `gmeow:normalizationKind`
 (two vectors are comparable only when these agree). The prefix policy
@@ -329,7 +331,7 @@ One source pack legitimately supports many projections. A producer MAY declare:
   over `gmeow:vectorTargetStatement` rows are different target sets, hence
   different projections).
 
-Because each effective space is identified by its own `gmeow:contentDigest`, a
+Because each effective space is identified by its own `gmeow:versionFingerprint`, a
 proximity comparison between a full 1024-d `ex:vscA` vector and a 256-d
 `ex:vscAprefix` vector is a **cross-space** comparison, decidable by digest
 inequality. A `gmeow:SimilarityObservation` whose two projections' effective
@@ -371,7 +373,7 @@ To build the bookshelf projection, a producer:
    contract and content-addresses it; then declares its effective spaces — the
    full family space `ex:vscA` (`gmeow:matryoshkaFixed`, 1024-d) and, sharing the
    same stored matrix, the leading-prefix space `ex:vscAprefix`
-   (`gmeow:matryoshkaPrefix`, 256-d) — each with its own `gmeow:contentDigest`
+   (`gmeow:matryoshkaPrefix`, 256-d) — each with its own `gmeow:versionFingerprint`
    via `gmeow:effectiveOfFamily`.
 3. Builds the ordered `gmeow:TargetSet` (`ex:targetSetA`) of `gmeow:VectorTarget`
    rows, each with an exact identity (`ex:tgtDoc` via `gmeow:targetsResource`,

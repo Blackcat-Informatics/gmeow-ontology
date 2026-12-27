@@ -6,8 +6,8 @@
 # source, an effective vector space over a content-addressed family, a sensitivity,
 # and a reproducibility level — so the missing RECORDED source digest is the sole
 # requiredness defect. gmeow:projectionSourceDigest is a required datum on
-# gmeow:EmbeddingProjection (a logic:allValuesFrom carrier closed to sh:minCount 1
-# by its class-scoped logic:ClosureEntry), so validation MUST emit
+# gmeow:EmbeddingProjection (its class-scoped logic:ClosureEntry derives
+# sh:minCount 1), so validation MUST emit
 # shacl.MinCountConstraintComponent. This closes the CT1 hole the present-but-wrong
 # case (ce-source-digest-mismatch.ttl) cannot reach: without a recorded digest,
 # gmeow:SourceDigestMatchConstraint's guard is vacuous and the exact-source binding

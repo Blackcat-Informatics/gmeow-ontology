@@ -6,7 +6,7 @@
 # inverse, and the axioms it satisfies (reached, through math:satisfiesAxiom, into the
 # reusable logic:Formula axiom library in algebra-axioms.ttl). It validates cleanly under
 # the global gate — a structure that declares its operation and axioms satisfies
-# math:AlgebraicStructureShape.
+# math:AlgebraicStructure-shape.
 
 @prefix math:  <https://blackcatinformatics.ca/math/> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .

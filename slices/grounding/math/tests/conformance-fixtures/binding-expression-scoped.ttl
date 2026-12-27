@@ -3,7 +3,7 @@
 #
 # Well-formed: a binding expression with a bound variable declaration and an
 # occurrence resolving to it, over an indexed body slot. Conforms to
-# math:ArgumentSlotShape and math:VariableOccurrenceShape. Bound by ex:ecBindingScoped.
+# math:ArgumentSlot-shape and math:VariableOccurrence-shape. Bound by ex:ecBindingScoped.
 @prefix math: <https://blackcatinformatics.ca/math/> .
 @prefix ex:   <http://example.org/math/> .
 

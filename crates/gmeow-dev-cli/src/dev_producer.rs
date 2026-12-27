@@ -68,6 +68,7 @@ pub(crate) fn requires_admission(command: &Commands) -> bool {
         | Commands::MediumSweep(_)
         | Commands::PipelineReads(_)
         | Commands::PipelineRunGrade(_)
+        | Commands::SyncVerdict(_)
         | Commands::PipelineScopeCheck
         | Commands::MediumSeed(_)
         | Commands::TermReleaseAuthority(_)
