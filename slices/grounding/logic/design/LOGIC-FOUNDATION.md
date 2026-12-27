@@ -301,7 +301,7 @@ each of which a claim selects independently:
   *confidence* (a source's or report's confidence in a statement), from *probability* (a quantity
   in a probabilistic model), and from *weight* (a solver ranking) — these are separate axes, not
   one.
-- **Assertoric force** — assert, conjecture, assume, or retract: the *act-level* commitment, not the
+- **Assertoric force** — assert, conjecture, assume, retract, or describe: the *act-level* commitment, not the
   content.
 - **Truth-directedness** — truth-aimed, truth-indifferent, or strategic: whether the claim is even
   *trying* to track truth.

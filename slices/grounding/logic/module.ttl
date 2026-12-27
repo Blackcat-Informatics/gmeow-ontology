@@ -19031,9 +19031,9 @@ logic:SourceAdmissionObservation
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "source admission observation"@x-gmeow-english ;
     skos:definition "A producer-owned observation of the source owners selected by one named admission contract. It records source identity, original contexts and admission evidence independently of any semantic verdict."@x-gmeow-english ;
-    gmeow:useWhen "Use when publishing an authenticated observation of the selected source admission operation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not turn source selection or grammar evidence into a semantic truth or consistency claim."@x-gmeow-english ;
-    gmeow:howToUse "Retain this field with its exact input identity, named admission contract and complete native evidence."@x-gmeow-english ;
+    gmeow:useWhen "Use as the record a producer publishes after running one named admission contract over one exact source."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use it as a reasoning result or as admission authority for other inputs: it reports what one contract selected and refused in one source."@x-gmeow-english ;
+    gmeow:howToUse "Type one record per observed source and contract, and give it the contract, input digest, selection flag, world keys, assertion count and complete receipt."@x-gmeow-english ;
     skos:scopeNote "External published status is attribution; the selected native observation has its own explicitly limited meaning."@x-gmeow-english ;
     skos:example "A bare list assertion can produce an outside-selection observation while its external published verdict remains inconsistent."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -19045,9 +19045,9 @@ logic:observedSourceAdmission
     logic:range logic:SourceAdmissionContract ;
     rdfs:label "observed source admission contract"@x-gmeow-english ;
     skos:definition "Names the exact source admission contract whose selection and grammar were observed. The link is not permission to execute an unadmitted input."@x-gmeow-english ;
-    gmeow:useWhen "Use when publishing an authenticated observation of the selected source admission operation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not turn source selection or grammar evidence into a semantic truth or consistency claim."@x-gmeow-english ;
-    gmeow:howToUse "Retain this field with its exact input identity, named admission contract and complete native evidence."@x-gmeow-english ;
+    gmeow:useWhen "Use to say which admission contract an observation is about."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not read naming a contract as running it on a new input or as granting permission to execute one that was not admitted."@x-gmeow-english ;
+    gmeow:howToUse "Point the observation at the SourceAdmissionContract individual whose selection and grammar were actually checked."@x-gmeow-english ;
     skos:scopeNote "External published status is attribution; the selected native observation has its own explicitly limited meaning."@x-gmeow-english ;
     skos:example "An observation names nativeClassExpressionListAdmission."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
@@ -19059,9 +19059,9 @@ logic:sourceAdmissionSelected
     logic:range xsd:boolean ;
     rdfs:label "source admission selected"@x-gmeow-english ;
     skos:definition "True exactly when an actual source owner selected the named admission contract. False means outside that selection; it is neither acceptance nor a consistency result."@x-gmeow-english ;
-    gmeow:useWhen "Use when publishing an authenticated observation of the selected source admission operation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not turn source selection or grammar evidence into a semantic truth or consistency claim."@x-gmeow-english ;
-    gmeow:howToUse "Retain this field with its exact input identity, named admission contract and complete native evidence."@x-gmeow-english ;
+    gmeow:useWhen "Use to state whether any source owner in the input selected the named contract at all."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not read false as a rejection or true as acceptance: the flag reports only whether the contract applied."@x-gmeow-english ;
+    gmeow:howToUse "Set xsd:boolean true when an actual source owner selected the contract and false when the input lies outside its selection."@x-gmeow-english ;
     skos:scopeNote "External published status is attribution; the selected native observation has its own explicitly limited meaning."@x-gmeow-english ;
     skos:example "Bare rdf:first data without a class owner has value false."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
@@ -19073,9 +19073,9 @@ logic:sourceAdmissionWorldKey
     logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] ;
     rdfs:label "source admission world key"@x-gmeow-english ;
     skos:definition "An exact execution-context key observed in the source admission inventory. The complete terminal evidence retains the original default, named or scoped blank graph identity behind that key."@x-gmeow-english ;
-    gmeow:useWhen "Use when publishing an authenticated observation of the selected source admission operation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not turn source selection or grammar evidence into a semantic truth or consistency claim."@x-gmeow-english ;
-    gmeow:howToUse "Retain this field with its exact input identity, named admission contract and complete native evidence."@x-gmeow-english ;
+    gmeow:useWhen "Use to list each execution context that appears in the observed source inventory."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not treat the key as the original graph name, or as a claim that the world is consistent; the receipt holds the graph identity behind it."@x-gmeow-english ;
+    gmeow:howToUse "Give one xsd:string or xsd:token value per observed context, matching exactly the key the receipt maps back to its default, named or scoped blank graph."@x-gmeow-english ;
     skos:scopeNote "External published status is attribution; the selected native observation has its own explicitly limited meaning."@x-gmeow-english ;
     skos:example "Two distinct selected worlds retain two world keys."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
@@ -19087,9 +19087,9 @@ logic:sourceAdmissionInputDigest
     logic:range xsd:hexBinary ;
     rdfs:label "source admission input digest"@x-gmeow-english ;
     skos:definition "The complete BLAKE3 digest of the exact source bytes observed by the producer. It binds source identity and does not prove admission or semantic truth by itself."@x-gmeow-english ;
-    gmeow:useWhen "Use when publishing an authenticated observation of the selected source admission operation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not turn source selection or grammar evidence into a semantic truth or consistency claim."@x-gmeow-english ;
-    gmeow:howToUse "Retain this field with its exact input identity, named admission contract and complete native evidence."@x-gmeow-english ;
+    gmeow:useWhen "Use to pin an observation to the exact bytes that were read."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not digest a re-serialized or normalized copy, or take a matching digest as proof that the source was admitted."@x-gmeow-english ;
+    gmeow:howToUse "Hash the complete source bytes, exactly as they were read, with BLAKE3 and record the digest as xsd:hexBinary."@x-gmeow-english ;
     skos:scopeNote "External published status is attribution; the selected native observation has its own explicitly limited meaning."@x-gmeow-english ;
     skos:example "Changing one input byte changes the recorded digest."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
@@ -19101,9 +19101,9 @@ logic:sourceAdmissionPublishedToken
     logic:range [ a rdfs:Datatype ; logic:unionOf ( xsd:string xsd:token ) ] ;
     rdfs:label "source admission published token"@x-gmeow-english ;
     skos:definition "The external source’s published status retained verbatim as attribution beside an admission observation. It is not a native consistency verdict."@x-gmeow-english ;
-    gmeow:useWhen "Use when publishing an authenticated observation of the selected source admission operation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not turn source selection or grammar evidence into a semantic truth or consistency claim."@x-gmeow-english ;
-    gmeow:howToUse "Retain this field with its exact input identity, named admission contract and complete native evidence."@x-gmeow-english ;
+    gmeow:useWhen "Use when an external corpus published its own status for the input and that wording should travel beside the native observation."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not translate the token into a native verdict or alter it when the native observation disagrees."@x-gmeow-english ;
+    gmeow:howToUse "Copy the published wording character for character as xsd:string or xsd:token."@x-gmeow-english ;
     skos:scopeNote "External published status is attribution; the selected native observation has its own explicitly limited meaning."@x-gmeow-english ;
     skos:example "The published token inconsistent remains unchanged beside an outside-selection observation."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
@@ -19115,9 +19115,9 @@ logic:sourceAdmissionAssertionCount
     logic:range xsd:nonNegativeInteger ;
     rdfs:label "source admission assertion count"@x-gmeow-english ;
     skos:definition "The total count of original native assertion rows across the observed source contexts, including statement-layer assertions. Derived rows are excluded; the complete evidence retains the per-context counts."@x-gmeow-english ;
-    gmeow:useWhen "Use when publishing an authenticated observation of the selected source admission operation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not turn source selection or grammar evidence into a semantic truth or consistency claim."@x-gmeow-english ;
-    gmeow:howToUse "Retain this field with its exact input identity, named admission contract and complete native evidence."@x-gmeow-english ;
+    gmeow:useWhen "Use to publish the total number of asserted rows that the observed source contexts held."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not include derived rows, or read the number as how many assertions are true or were accepted."@x-gmeow-english ;
+    gmeow:howToUse "Sum the original native assertion rows of every observed context, statement-layer rows included, as an xsd:nonNegativeInteger; leave per-context figures to the receipt."@x-gmeow-english ;
     skos:scopeNote "External published status is attribution; the selected native observation has its own explicitly limited meaning."@x-gmeow-english ;
     skos:example "One original bare list field contributes one assertion."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
@@ -19129,9 +19129,9 @@ logic:sourceAdmissionEvidence
     logic:range xsd:hexBinary ;
     rdfs:label "source admission evidence"@x-gmeow-english ;
     skos:definition "The complete terminal CBOR receipt under schema gmeow-source-admission-observation-v1, bounded to one MiB. It retains the exact source digest, corpus and case attribution, published token, original graph identities, selected owners and every source refusal. The native producer observation remains the semantic owner."@x-gmeow-english ;
-    gmeow:useWhen "Use when publishing an authenticated observation of the selected source admission operation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not turn source selection or grammar evidence into a semantic truth or consistency claim."@x-gmeow-english ;
-    gmeow:howToUse "Retain this field with its exact input identity, named admission contract and complete native evidence."@x-gmeow-english ;
+    gmeow:useWhen "Use to carry the full receipt behind an observation, including every source refusal that the summary fields do not show."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not replace the receipt with a prose summary, and never truncate it: a receipt over one MiB is refused, not shortened. Its presence shows what was observed, not that the source is consistent."@x-gmeow-english ;
+    gmeow:howToUse "Encode the terminal receipt as xsd:hexBinary CBOR under gmeow-source-admission-observation-v1, within one MiB."@x-gmeow-english ;
     skos:scopeNote "External published status is attribution; the selected native observation has its own explicitly limited meaning."@x-gmeow-english ;
     skos:example "A receipt preserves an empty declared graph even when it contributes no assertion row."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
@@ -19141,9 +19141,9 @@ logic:ResultClaim
     rdfs:isDefinedBy <https://blackcatinformatics.ca/gmeow/slices/logic> ;
     rdfs:label "result claim scope"@x-gmeow-english ;
     skos:definition "The proposition scope addressed by a reasoning result: either its own queried conclusion or the joint consistency of its selected logical worlds. This provenance scope is independent of the five result axes."@x-gmeow-english ;
-    gmeow:useWhen "Use when publishing or validating the provenance scope of a native reasoning result."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not treat contextual evidence as a proof of an unrelated proposition or as permission for unrestricted rewrites."@x-gmeow-english ;
-    gmeow:howToUse "Bind the selected proposition scope to the complete typed result and preserve its exact world and proof identities."@x-gmeow-english ;
+    gmeow:useWhen "Use as the value category that says whether a reasoning result is about its own queried conclusion or about the joint consistency of the selected worlds."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use it as a further result axis or verdict: it names a scope and says nothing about whether that proposition is supported, opposed or finished."@x-gmeow-english ;
+    gmeow:howToUse "Take ConclusionClaim for the queried conclusion and WorldConsistencyClaim for joint consistency of the selected worlds."@x-gmeow-english ;
     skos:scopeNote "This is provenance and evidence framing, independent of the five orthogonal result axes."@x-gmeow-english ;
     skos:example "A contextual conflict supports a world-consistency claim without refuting an unrelated query."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxTBox .
@@ -19179,9 +19179,9 @@ logic:resultClaim
     logic:range logic:ResultClaim ;
     rdfs:label "result claim"@x-gmeow-english ;
     skos:definition "The required provenance link naming the proposition scope a reasoning result addresses. It prevents world-wide inconsistency evidence from being applied to an unrelated conclusion and introduces no additional result axis."@x-gmeow-english ;
-    gmeow:useWhen "Use when publishing or validating the provenance scope of a native reasoning result."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not treat contextual evidence as a proof of an unrelated proposition or as permission for unrestricted rewrites."@x-gmeow-english ;
-    gmeow:howToUse "Bind the selected proposition scope to the complete typed result and preserve its exact world and proof identities."@x-gmeow-english ;
+    gmeow:useWhen "Use on every reasoning result to say which proposition its axis values are about, particularly when a selected world contains a conflict."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not label a result as about world consistency to make a contextual conflict refute a particular query; a conflict elsewhere is no counterproof of an unrelated conclusion."@x-gmeow-english ;
+    gmeow:howToUse "Point the ReasoningResult at the one claim scope it was computed for and keep the result’s world and proof identities with it."@x-gmeow-english ;
     skos:scopeNote "This is provenance and evidence framing, independent of the five orthogonal result axes."@x-gmeow-english ;
     skos:example "A query result names ConclusionClaim; a joint consistency result names WorldConsistencyClaim."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
@@ -19193,9 +19193,9 @@ logic:resultNativeExecution
     logic:range xsd:string ;
     rdfs:label "result native execution evidence"@x-gmeow-english ;
     skos:definition "The canonical BLAKE3 address of the complete binary receipt under outer schema gmeow-native-receipt-v1, containing an explicit gmeow-native-execution-v4 record, an assessment commitment and an immutable optional closure address. The assessment uses the gmeow-native-assessment/v1 domain followed by a zero byte. The required dedicated GTS blob uses representation native-execution-receipt and media type application/cbor. Admission authenticates every physical payload occurrence, the exact owning result and its complete typed evidence. Compact bytes are bounded by 256 MiB, expanded logical encoding by 512 MiB, and typed and structural depth by 64; these bounds cover the complete receipt and do not measure host RSS. The live typed result remains the owner; carriage grants no theorem or rewrite authority."@x-gmeow-english ;
-    gmeow:useWhen "Use when publishing or validating the provenance scope of a native reasoning result."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not treat contextual evidence as a proof of an unrelated proposition or as permission for unrestricted rewrites."@x-gmeow-english ;
-    gmeow:howToUse "Bind the selected proposition scope to the complete typed result and preserve its exact world and proof identities."@x-gmeow-english ;
+    gmeow:useWhen "Use when a published result must cite the complete native receipt of the execution that produced it, so that admission can authenticate that receipt."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not treat the address as the result itself, as a measure of host memory use or as authority for a theorem or rewrite."@x-gmeow-english ;
+    gmeow:howToUse "Record the canonical BLAKE3 address of the whole receipt as xsd:string and ship the receipt as the required GTS blob, so that admission can check it against the owning result."@x-gmeow-english ;
     skos:scopeNote "This is provenance and evidence framing, independent of the five orthogonal result axes."@x-gmeow-english ;
     skos:example "A terminal receipt retains both a supported conflict and an independently exhausted sibling obligation."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
@@ -24881,7 +24881,7 @@ logic:next
     rdfs:label "strong next"@x-gmeow-english ;
     skos:definition "Selects the operand at the immediately next observed finite position. At a finalized final position it is opposed; at an open frontier it remains undetermined. An observed successor retains the operand's independent support and opposition."@x-gmeow-english ;
     gmeow:useWhen "Use when the selected finite temporal expression requires strong next."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not interpret a finite condition as an infinite-trace guarantee or turn missing evidence into opposition."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not read it as eventually or as a weak next that holds vacuously at the end: at a finalized last position it is opposed, and at an open frontier it is undetermined."@x-gmeow-english ;
     gmeow:howToUse "Bind logic:next to its typed target and evaluate it under the selected context and explicit finite boundary."@x-gmeow-english ;
     skos:scopeNote "The shared first-order formula remains canonical. Position order comes from admitted observations; evaluating this record neither invents an event nor performs an operation."@x-gmeow-english ;
     skos:example "Example: ex:source logic:next ex:target ."@x-gmeow-english ;
@@ -24897,7 +24897,7 @@ logic:eventually
     rdfs:label "finite eventually"@x-gmeow-english ;
     skos:definition "Selects an operand that must hold at some current or later observed position. An observed supporting witness suffices on an open prefix; opposition requires a finalized suffix with opposing evidence at every position."@x-gmeow-english ;
     gmeow:useWhen "Use when the selected finite temporal expression requires finite eventually."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not interpret a finite condition as an infinite-trace guarantee or turn missing evidence into opposition."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not call it false because no witness has appeared on an open prefix, or read it as a promise about infinitely long behaviour."@x-gmeow-english ;
     gmeow:howToUse "Bind logic:eventually to its typed target and evaluate it under the selected context and explicit finite boundary."@x-gmeow-english ;
     skos:scopeNote "The shared first-order formula remains canonical. Position order comes from admitted observations; evaluating this record neither invents an event nor performs an operation."@x-gmeow-english ;
     skos:example "Example: ex:source logic:eventually ex:target ."@x-gmeow-english ;
@@ -24913,7 +24913,7 @@ logic:globally
     rdfs:label "finite globally"@x-gmeow-english ;
     skos:definition "Selects an operand required at every current and later observed position. A counterexample can oppose it on an open prefix; support requires a finalized suffix and support at every position. Missing evidence is not a counterexample."@x-gmeow-english ;
     gmeow:useWhen "Use when the selected finite temporal expression requires finite globally."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not interpret a finite condition as an infinite-trace guarantee or turn missing evidence into opposition."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not report it supported while the prefix is open, or count a position without evidence as the counterexample that would oppose it."@x-gmeow-english ;
     gmeow:howToUse "Bind logic:globally to its typed target and evaluate it under the selected context and explicit finite boundary."@x-gmeow-english ;
     skos:scopeNote "The shared first-order formula remains canonical. Position order comes from admitted observations; evaluating this record neither invents an event nor performs an operation."@x-gmeow-english ;
     skos:example "Example: ex:source logic:globally ex:target ."@x-gmeow-english ;
@@ -24929,7 +24929,7 @@ logic:until
     rdfs:label "finite until target"@x-gmeow-english ;
     skos:definition "Names the eventual right operand of finite strong until. It must hold at some current or later position, while the operand selected by untilLeft holds at every earlier position. The left operand is not required at the right-hand witness position."@x-gmeow-english ;
     gmeow:useWhen "Use when the selected finite temporal expression requires finite until target."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not interpret a finite condition as an infinite-trace guarantee or turn missing evidence into opposition."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use it for weak until, where the right operand need never hold, or require the left operand at the witness position itself."@x-gmeow-english ;
     gmeow:howToUse "Bind logic:until to its typed target and evaluate it under the selected context and explicit finite boundary."@x-gmeow-english ;
     skos:scopeNote "The shared first-order formula remains canonical. Position order comes from admitted observations; evaluating this record neither invents an event nor performs an operation."@x-gmeow-english ;
     skos:example "Example: ex:source logic:until ex:target ."@x-gmeow-english ;
@@ -24945,7 +24945,7 @@ logic:untilLeft
     rdfs:label "finite until maintained operand"@x-gmeow-english ;
     skos:definition "Names the left operand maintained before the witness of the paired until target. Both bindings are mandatory for an until formula; this property alone is not an independent constructor."@x-gmeow-english ;
     gmeow:useWhen "Use when the selected finite temporal expression requires finite until maintained operand."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not interpret a finite condition as an infinite-trace guarantee or turn missing evidence into opposition."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not assert it on a formula that has no until binding, or read it as holding globally: it is owed only at the positions before the witness."@x-gmeow-english ;
     gmeow:howToUse "Bind logic:untilLeft to its typed target and evaluate it under the selected context and explicit finite boundary."@x-gmeow-english ;
     skos:scopeNote "The shared first-order formula remains canonical. Position order comes from admitted observations; evaluating this record neither invents an event nor performs an operation."@x-gmeow-english ;
     skos:example "Example: ex:source logic:untilLeft ex:target ."@x-gmeow-english ;
@@ -24961,7 +24961,7 @@ logic:finiteNext
     rdfs:label "immediate finite successor"@x-gmeow-english ;
     skos:definition "The immediate position-order guard used by the shared first-order translation of strong next. Its interpretation belongs to the explicitly selected finite observation profile and preserves every non-temporal context coordinate."@x-gmeow-english ;
     gmeow:useWhen "Use when the selected finite temporal expression requires immediate finite successor."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not interpret a finite condition as an infinite-trace guarantee or turn missing evidence into opposition."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use it to reach a planned state beyond the committed head or to change world or standpoint; it steps one observed position within the same context coordinates."@x-gmeow-english ;
     gmeow:howToUse "Bind logic:finiteNext to its typed target and evaluate it under the selected context and explicit finite boundary."@x-gmeow-english ;
     skos:scopeNote "The shared first-order formula remains canonical. Position order comes from admitted observations; evaluating this record neither invents an event nor performs an operation."@x-gmeow-english ;
     skos:example "Example: ex:source logic:finiteNext ex:target ."@x-gmeow-english ;
@@ -24975,7 +24975,7 @@ logic:finiteAtOrAfter
     rdfs:label "finite position at or after"@x-gmeow-english ;
     skos:definition "The inclusive finite position-order guard used by eventually, globally, and until in the shared first-order translation. It ranges over observed positions of the selected context trajectory and never enumerates possible future schedules."@x-gmeow-english ;
     gmeow:useWhen "Use when the selected finite temporal expression requires finite position at or after."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not interpret a finite condition as an infinite-trace guarantee or turn missing evidence into opposition."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use it where the current position must be excluded, or as a way to enumerate possible future schedules."@x-gmeow-english ;
     gmeow:howToUse "Bind logic:finiteAtOrAfter to its typed target and evaluate it under the selected context and explicit finite boundary."@x-gmeow-english ;
     skos:scopeNote "The shared first-order formula remains canonical. Position order comes from admitted observations; evaluating this record neither invents an event nor performs an operation."@x-gmeow-english ;
     skos:example "Example: ex:source logic:finiteAtOrAfter ex:target ."@x-gmeow-english ;
@@ -24989,7 +24989,7 @@ logic:finiteStrictlyBefore
     rdfs:label "finite position strictly before"@x-gmeow-english ;
     skos:definition "The strict finite order guard delimiting the maintained interval before an until witness. It excludes the witness position and is admitted only as part of that bounded interval in the physical temporal fragment."@x-gmeow-english ;
     gmeow:useWhen "Use when the selected finite temporal expression requires finite position strictly before."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not interpret a finite condition as an infinite-trace guarantee or turn missing evidence into opposition."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use it as a general earlier-than relation or include the witness position in the interval it bounds."@x-gmeow-english ;
     gmeow:howToUse "Bind logic:finiteStrictlyBefore to its typed target and evaluate it under the selected context and explicit finite boundary."@x-gmeow-english ;
     skos:scopeNote "The shared first-order formula remains canonical. Position order comes from admitted observations; evaluating this record neither invents an event nor performs an operation."@x-gmeow-english ;
     skos:example "Example: ex:source logic:finiteStrictlyBefore ex:target ."@x-gmeow-english ;
@@ -25003,7 +25003,7 @@ logic:TemporalObservationBasis
     rdfs:label "temporal observation basis"@x-gmeow-english ;
     skos:definition "The explicit evidence selecting a finite position order and its future boundary. A committed journal prefix and an observed state path are distinct kinds of basis."@x-gmeow-english ;
     gmeow:useWhen "Use to identify temporal observation basis when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use it without saying which kind of basis is meant: a committed journal prefix and an observed state path are different evidence, and neither supplies the other’s order or finalization."@x-gmeow-english ;
     gmeow:howToUse "Retain logic:TemporalObservationBasis with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record a logic:TemporalObservationBasis ."@x-gmeow-english .
@@ -25015,8 +25015,8 @@ logic:ObservedTemporalPrefix
     rdfs:label "observed committed journal prefix"@x-gmeow-english ;
     skos:definition "A content-identified observation of one hash-verified commit journal prefix, binding its enactment, genesis digest, selected head entry, head digest, and explicit boundary. Its hash recipe does not authenticate separately attributed state claims."@x-gmeow-english ;
     gmeow:useWhen "Use to identify observed committed journal prefix when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
-    gmeow:howToUse "Retain logic:ObservedTemporalPrefix with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use it for a sequence of states with no commit records, or take its hash chain as authentication of the separately attributed state claims that are evaluated over it."@x-gmeow-english ;
+    gmeow:howToUse "Record the prefixJournal, prefixEnactment, prefixInitialHead, prefixHead, prefixHeadHash and journalBoundary together; a change to any of them is a new observation that earlier verdicts do not cite."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record a logic:ObservedTemporalPrefix ."@x-gmeow-english .
 
@@ -25027,7 +25027,7 @@ logic:ObservedPathPrefix
     rdfs:label "observed state path prefix"@x-gmeow-english ;
     skos:definition "A content-identified selection of an ordered state path, world, standpoint, input digest, and explicit future boundary. It describes supplied state observations and does not claim that those states are committed journal operations."@x-gmeow-english ;
     gmeow:useWhen "Use to identify observed state path prefix when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not present an observed state path as a committed journal: it carries no journal operations and cannot satisfy the journal admission that temporal operators over supplied RDF require."@x-gmeow-english ;
     gmeow:howToUse "Retain logic:ObservedPathPrefix with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record a logic:ObservedPathPrefix ."@x-gmeow-english .
@@ -25039,8 +25039,8 @@ logic:JournalBoundary
     rdfs:label "journal future boundary"@x-gmeow-english ;
     skos:definition "The explicit future status of a selected commit journal prefix: open to later commits or finalized against any extension. Absence of a successor is not finalization evidence."@x-gmeow-english ;
     gmeow:useWhen "Use to identify journal future boundary when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
-    gmeow:howToUse "Retain logic:JournalBoundary with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not treat a journal as finalized because no later entry has been seen, or as open merely by default: the status must be stated as evidence."@x-gmeow-english ;
+    gmeow:howToUse "Choose OpenJournalBoundary or FinalizedJournalBoundary from explicit evidence about the selected head, and let the prefix identity include that choice."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record a logic:JournalBoundary ."@x-gmeow-english .
 
@@ -25073,8 +25073,8 @@ logic:PathBoundary
     rdfs:label "state path future boundary"@x-gmeow-english ;
     skos:definition "The explicit future boundary of an observed state path. It concerns the selected state inventory and does not finalize or authenticate a commit journal."@x-gmeow-english ;
     gmeow:useWhen "Use to identify state path future boundary when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
-    gmeow:howToUse "Retain logic:PathBoundary with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use it to close or authenticate a commit journal; finalizing a state path closes quantification over the supplied states only, not over unobserved continuous time."@x-gmeow-english ;
+    gmeow:howToUse "Choose OpenPathBoundary while the path may continue and FinalizedPathBoundary when the observation has no later member, as an explicit statement about the state inventory."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record a logic:PathBoundary ."@x-gmeow-english .
 
@@ -25107,7 +25107,7 @@ logic:journalInitialHead
     rdfs:label "journal initial head digest"@x-gmeow-english ;
     skos:definition "The explicit genesis anchor preceding the first selected committed entry, encoded as blake3: followed by 64 lowercase hexadecimal digits. The first entry must name this exact digest as its previous head."@x-gmeow-english ;
     gmeow:useWhen "Use to identify journal initial head digest when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not derive the genesis anchor from whatever the first listed entry names as its previous head; an anchor taken from the chain cannot check the chain."@x-gmeow-english ;
     gmeow:howToUse "Retain logic:journalInitialHead with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record logic:journalInitialHead \"blake3:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" ."@x-gmeow-english ;
@@ -25121,7 +25121,7 @@ logic:journalEntry
     rdfs:label "selected journal entry"@x-gmeow-english ;
     skos:definition "Lists every committed entry belonging to the selected journal prefix. Admission requires one complete causal chain ending at journalHead; missing, forked, duplicate, or disconnected records are refused."@x-gmeow-english ;
     gmeow:useWhen "Use to identify selected journal entry when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not list planned, uncommitted or other journals’ entries, or a partial selection: the listed entries must form one unbroken chain that ends at the journal head."@x-gmeow-english ;
     gmeow:howToUse "Retain logic:journalEntry with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record logic:journalEntry ex:value ."@x-gmeow-english ;
@@ -25135,8 +25135,8 @@ logic:journalBoundary
     rdfs:label "selected journal boundary"@x-gmeow-english ;
     skos:definition "Binds a journal or its observed prefix to an explicit open or finalized future boundary. The boundary participates in the prefix identity, so changing finalization cannot reuse a verdict from another boundary."@x-gmeow-english ;
     gmeow:useWhen "Use to identify selected journal boundary when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
-    gmeow:howToUse "Retain logic:journalBoundary with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not reuse a verdict obtained under one boundary after the finalization evidence changes, and do not attach a state path’s boundary through this property."@x-gmeow-english ;
+    gmeow:howToUse "State exactly one boundary on the ObservedTemporalPrefix, and state it on the journal itself as part of the inventory submitted for admission."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record logic:journalBoundary ex:value ."@x-gmeow-english ;
     logic:domain logic:Thing ;
@@ -25149,8 +25149,8 @@ logic:observedTemporalPrefix
     rdfs:label "observed temporal evidence basis"@x-gmeow-english ;
     skos:definition "Links a reasoning result to each exact finite observation basis consumed by its temporal judgments. Every referenced basis retains its own kind, selected scope, and future boundary."@x-gmeow-english ;
     gmeow:useWhen "Use to identify observed temporal evidence basis when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
-    gmeow:howToUse "Retain logic:observedTemporalPrefix with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not attribute to a result a basis its temporal judgments did not consume, or merge a journal prefix and a state path into one basis because both order states."@x-gmeow-english ;
+    gmeow:howToUse "Link the ReasoningResult to every basis its temporal judgments read, one link each, so that a consumer can check each basis’s kind, scope and boundary before relying on the verdict."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record logic:observedTemporalPrefix ex:value ."@x-gmeow-english ;
     logic:domain logic:ReasoningResult ;
@@ -25163,7 +25163,7 @@ logic:prefixJournal
     rdfs:label "prefix journal"@x-gmeow-english ;
     skos:definition "Identifies the commit journal whose exact observed prefix is described by this evidence record."@x-gmeow-english ;
     gmeow:useWhen "Use to identify prefix journal when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not point it at a journal that merely shares entries or a head digest with the one read, or use it to mean that the whole journal was observed."@x-gmeow-english ;
     gmeow:howToUse "Retain logic:prefixJournal with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record logic:prefixJournal ex:value ."@x-gmeow-english ;
@@ -25180,7 +25180,7 @@ logic:prefixEnactment
     rdfs:label "prefix enactment"@x-gmeow-english ;
     skos:definition "Identifies the enactment occurrence owning the observed commit journal. Equal head digests under different enactments remain distinct scoped observations."@x-gmeow-english ;
     gmeow:useWhen "Use to identify prefix enactment when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not identify two observations because their head digests are equal; they stay distinct when the owning enactments differ."@x-gmeow-english ;
     gmeow:howToUse "Retain logic:prefixEnactment with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record logic:prefixEnactment ex:value ."@x-gmeow-english ;
@@ -25197,7 +25197,7 @@ logic:prefixHead
     rdfs:label "selected prefix head entry"@x-gmeow-english ;
     skos:definition "Names the final entry included in this observed prefix. It is an entry IRI; the corresponding content digest is carried separately by prefixHeadHash."@x-gmeow-english ;
     gmeow:useWhen "Use to identify selected prefix head entry when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not put a digest string here or assume it is the journal’s latest entry: it names the last entry inside this prefix, which later commits may follow while the journal is open."@x-gmeow-english ;
     gmeow:howToUse "Retain logic:prefixHead with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record logic:prefixHead ex:value ."@x-gmeow-english ;
@@ -25214,7 +25214,7 @@ logic:prefixInitialHead
     rdfs:label "observed prefix genesis digest"@x-gmeow-english ;
     skos:definition "Retains the algorithm-prefixed genesis digest used to authenticate this selected journal prefix. It is the exact anchor checked against the first entry, not a digest inferred from another journal."@x-gmeow-english ;
     gmeow:useWhen "Use to identify observed prefix genesis digest when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not copy the genesis digest of another journal or leave it to be guessed from the entries; it must be the anchor this prefix’s first entry was actually checked against."@x-gmeow-english ;
     gmeow:howToUse "Retain logic:prefixInitialHead with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record logic:prefixInitialHead \"blake3:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" ."@x-gmeow-english ;
@@ -25231,7 +25231,7 @@ logic:prefixHeadHash
     rdfs:label "observed prefix head digest"@x-gmeow-english ;
     skos:definition "Retains the exact algorithm-prefixed runtime transition digest established by the selected prefixHead entry."@x-gmeow-english ;
     gmeow:useWhen "Use to identify observed prefix head digest when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not recompute it over a different encoding, drop its algorithm prefix or use the entry’s IRI in its place."@x-gmeow-english ;
     gmeow:howToUse "Retain logic:prefixHeadHash with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record logic:prefixHeadHash \"blake3:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" ."@x-gmeow-english ;
@@ -25248,7 +25248,7 @@ logic:observedPath
     rdfs:label "observed state path"@x-gmeow-english ;
     skos:definition "Identifies the authored ordered state path selected by this observation. The relation does not turn the path into a commit journal."@x-gmeow-english ;
     gmeow:useWhen "Use to identify observed state path when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use it to turn an authored state path into a commit journal or to assert that its states were reached by committed operations."@x-gmeow-english ;
     gmeow:howToUse "Retain logic:observedPath with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record logic:observedPath ex:value ."@x-gmeow-english ;
@@ -25265,7 +25265,7 @@ logic:pathObservationWorld
     rdfs:label "path observation world"@x-gmeow-english ;
     skos:definition "Selects the exact world from which this path observation draws its state evidence."@x-gmeow-english ;
     gmeow:useWhen "Use to identify path observation world when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not let evidence from a neighbouring world fill a gap in this path; a different world needs its own observation."@x-gmeow-english ;
     gmeow:howToUse "Retain logic:pathObservationWorld with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record logic:pathObservationWorld ex:value ."@x-gmeow-english ;
@@ -25282,7 +25282,7 @@ logic:pathObservationStandpoint
     rdfs:label "path observation standpoint"@x-gmeow-english ;
     skos:definition "Selects the standpoint to which this path observation attributes its supporting and opposing state evidence. Another standpoint is a separate observation, not an alternative winner."@x-gmeow-english ;
     gmeow:useWhen "Use to identify path observation standpoint when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not pool support and opposition from several standpoints under one observation or pick one standpoint as the winner."@x-gmeow-english ;
     gmeow:howToUse "Retain logic:pathObservationStandpoint with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record logic:pathObservationStandpoint ex:value ."@x-gmeow-english ;
@@ -25299,7 +25299,7 @@ logic:pathObservationDigest
     rdfs:label "path observation input digest"@x-gmeow-english ;
     skos:definition "Binds an observed path result to the exact selected input evidence, independently of dataset-local term identifiers or iteration order."@x-gmeow-english ;
     gmeow:useWhen "Use to identify path observation input digest when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not compute it from blank-node labels, term identifiers or iteration order, or carry it over to altered membership or claims."@x-gmeow-english ;
     gmeow:howToUse "Retain logic:pathObservationDigest with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record logic:pathObservationDigest \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\" ."@x-gmeow-english ;
@@ -25316,8 +25316,8 @@ logic:pathBoundary
     rdfs:label "selected path boundary"@x-gmeow-english ;
     skos:definition "Binds the selected state-path observation to its explicit open or finalized future boundary. It supplies no evidence about journal commits."@x-gmeow-english ;
     gmeow:useWhen "Use to identify selected path boundary when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
-    gmeow:howToUse "Retain logic:pathBoundary with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not infer from a missing future state that the path is closed, and do not attach a journal boundary here: the value concerns the observed state inventory alone."@x-gmeow-english ;
+    gmeow:howToUse "Give the ObservedPathPrefix exactly one PathBoundary value, and record a further observation when that status changes."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record logic:pathBoundary ex:value ."@x-gmeow-english ;
     logic:domain logic:ObservedPathPrefix ;
@@ -25333,7 +25333,7 @@ logic:TemporalJournalAdmissionExhaustion
     rdfs:label "finite journal admission exhaustion"@x-gmeow-english ;
     skos:definition "The typed incomplete-check finding raised when an observed journal exceeds the declared finite entry-count envelope. It makes no claim that the chain is malformed or the requested formula is false."@x-gmeow-english ;
     gmeow:useWhen "Use to identify finite journal admission exhaustion when admitting or citing a finite observation."@x-gmeow-english ;
-    gmeow:avoidWhen "Do not infer an omitted observation, scope, or finalization from a neighboring record or from the absence of a later event."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not report it for a broken or forked chain, which is refused as malformed, or read it as the requested formula being false: it says only that the journal was too long to check."@x-gmeow-english ;
     gmeow:howToUse "Retain logic:TemporalJournalAdmissionExhaustion with the exact selected observation identity and validate its declared evidence before consuming a temporal verdict."@x-gmeow-english ;
     skos:scopeNote "Observation identity, attributed evidence, temporal truth, and permission to execute remain separate. This record does not itself create a state or commit an operation."@x-gmeow-english ;
     skos:example "Example: ex:record a logic:TemporalJournalAdmissionExhaustion ."@x-gmeow-english .
@@ -25875,9 +25875,9 @@ logic:PrescriptionIdentityMode
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Prescription Identity Mode"@x-gmeow-english ;
     skos:definition "The selected identity contract of an immutable prescription version. Absence retains content-addressed identity; selecting IRI identity changes no independent operation’s requirements."@x-gmeow-english ;
-    gmeow:useWhen "Use to declare Prescription Identity Mode explicitly."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring PrescriptionIdentityMode from missing evidence."@x-gmeow-english ;
-    gmeow:howToUse "Retain the explicit PrescriptionIdentityMode contract and all independently selected obligations."@x-gmeow-english ;
+    gmeow:useWhen "Use as the value category naming the contracts under which a prescription version can be identified."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid minting further modes for it or reading a mode as verification that an external owner really keeps a version IRI immutable."@x-gmeow-english ;
+    gmeow:howToUse "Refer to ContentAddressedPrescriptionIdentity or ImmutableIriPrescriptionIdentity; only the latter admits a version without a prescription digest."@x-gmeow-english ;
     skos:example "A source explicitly selects logic:PrescriptionIdentityMode."@x-gmeow-english .
 
 logic:prescriptionIdentityMode
@@ -25886,9 +25886,9 @@ logic:prescriptionIdentityMode
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "prescription identity mode"@x-gmeow-english ;
     skos:definition "An explicit identity contract selection on a prescription version, never inferred from a missing digest."@x-gmeow-english ;
-    gmeow:useWhen "Use to declare prescription identity mode explicitly."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring prescriptionIdentityMode from missing evidence."@x-gmeow-english ;
-    gmeow:howToUse "Retain the explicit prescriptionIdentityMode contract and all independently selected obligations."@x-gmeow-english ;
+    gmeow:useWhen "Use on a PrescriptionVersion whose identity contract is stated openly, above all when it rests on an immutable IRI and carries no digest."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid taking a missing digest as a selection of IRI identity, or giving one version two different modes."@x-gmeow-english ;
+    gmeow:howToUse "State at most one mode on the version; omit it to keep content-addressed identity, and keep the digest obligations of any run that captured a digest."@x-gmeow-english ;
     skos:example "A source explicitly selects logic:prescriptionIdentityMode."@x-gmeow-english .
 
 logic:ContentAddressedPrescriptionIdentity
@@ -26303,7 +26303,7 @@ logic:termTypedAtMost
     skos:example "A bound integrity atom termTypedAtMost(observedAt, recordedAt) tests that a fact was recorded no earlier than it was observed."@x-gmeow-english ;
     gmeow:useWhen "Use in an integrity Formula for a non-strict order over bound time values or same-datatype digests."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid asserting this predicate as data, binding an operand with it, coercing operands of different families, or using it where the strict order is meant."@x-gmeow-english ;
-    gmeow:howToUse "Supply exactly two ordered operands and bind every variable through positive stored relations. State frame, profile and algorithm compatibility as a separate premise."@x-gmeow-english .
+    gmeow:howToUse "Write termTypedAtMost(earlier, later) with exactly two operands bound by positive stored relations, where equal values satisfy it; state any frame, profile or algorithm compatibility in its own premise."@x-gmeow-english .
 
 logic:termTypedEqual
     a logic:ObjectProperty ;
@@ -26316,7 +26316,7 @@ logic:termTypedEqual
     skos:example "A bound integrity atom termTypedEqual(sealedAt, closedAt) tests that two timestamps denote the same instant even when written in different timezones."@x-gmeow-english ;
     gmeow:useWhen "Use in an integrity Formula to compare time instants or same-datatype digests by value."@x-gmeow-english ;
     gmeow:avoidWhen "Avoid asserting this predicate as data, binding an operand with it, using it for RDF term identity (use termEqual) or relying on its negation to hold for operands that are refused."@x-gmeow-english ;
-    gmeow:howToUse "Supply exactly two ordered operands and bind every variable through positive stored relations. State frame, profile and algorithm compatibility as a separate premise."@x-gmeow-english .
+    gmeow:howToUse "Bind both values from positive stored relations and pass exactly those two, in order, to the atom; a timezone-less time beside a zoned one or digests of different datatypes are refused, so guard compatibility in a separate premise."@x-gmeow-english .
 
 # --- Schematic individuals: determination and concretization ---------------------
 
@@ -26393,7 +26393,7 @@ logic:hasDetermination
     logic:range logic:SchematicIndividual ;
     skos:definition "The inverse of logic:isDeterminationOf: relates a schematic individual to a more specific individual that determines it further."@x-gmeow-english ;
     skos:example "ex:modelA logic:hasDetermination ex:modelARevB ."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid asserting it alongside its inverse; assert one direction and read the other."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not use it for a later revision that drops an essential commitment, or to relate a class to its subclass; where isDeterminationOf already records the link, this direction follows and adds nothing to assert."@x-gmeow-english ;
     gmeow:howToUse "Read it as the inverse view of logic:isDeterminationOf when walking from a general specification to its refinements."@x-gmeow-english ;
     gmeow:useWhen "Use to enumerate the specifications that refine a given one."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .
@@ -26422,7 +26422,7 @@ logic:hasConcretization
     logic:range logic:ConcreteParticular ;
     skos:definition "The inverse of logic:isConcretizationOf: relates a schematic individual to a particular that realizes it, directly or through a determination."@x-gmeow-english ;
     skos:example "ex:modelA logic:hasConcretization ex:unit17 ."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid asserting it alongside its inverse; assert one direction and read the other."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not expect a concretization of a schema to carry down to that schema’s further determinations: a unit that realizes the ancestor does not thereby realize a refinement. Where isConcretizationOf is stated, this direction follows and need not be written."@x-gmeow-english ;
     gmeow:howToUse "Query it to list the distinct units that share a model."@x-gmeow-english ;
     gmeow:useWhen "Use to enumerate the particulars that realize a specification."@x-gmeow-english ;
     gmeow:graphBoxRole gmeow:boxRBox .

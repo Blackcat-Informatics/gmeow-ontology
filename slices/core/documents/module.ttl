@@ -55,9 +55,9 @@ gmeow:ContentBlock
     gmeow:graphBoxRole gmeow:boxTBox ;
     rdfs:label "Source Content Block"@x-gmeow-english ;
     skos:definition "An atomic structural unit within one source division under the source's declared segmentation. It inherits ContentSegment identity; indivisibility constrains retrieval cuts rather than forbidding internal text, media or table-cell structure."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use for a unit that the source's segmentation treats as atomic within a division, such as a paragraph, heading, verse, code listing, equation, table or figure."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for a chapter, section or other part that itself contains blocks (use ContentSegment) and for a retrieval chunk. A block's kind, layout or wording does not show that code was run, an equation proved, a quotation verified or an identity established."@x-gmeow-english ;
+    gmeow:howToUse "Type the unit ContentBlock and give it one immediate container through blockOf, a segmentType and an integer segmentIndex that no sibling block shares. Attribute it to its source and keep unresolved or missing information explicit rather than filling in a default."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record a gmeow:ContentBlock ."@x-gmeow-english .
 
 gmeow:blockOf
@@ -69,9 +69,9 @@ gmeow:blockOf
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "block of division"@x-gmeow-english ;
     skos:definition "The immediate source division containing a ContentBlock. It specializes segmentOf without inheriting its transitivity, so the direct container remains distinct from all structural ancestors."@x-gmeow-english ;
-    gmeow:useWhen "Use to retain this explicit part of the source structure or apparatus with its original evidence."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring execution, identity, formal truth or successful verification from document layout or source wording alone."@x-gmeow-english ;
-    gmeow:howToUse "Preserve source identity and exact-statement attribution; keep unresolved or missing information explicit without invented defaults."@x-gmeow-english ;
+    gmeow:useWhen "Use to place a ContentBlock in the one division that holds it directly, where that immediate container must stay distinct from higher ancestors."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid pointing it at a grandparent division or the whole work, and avoid it for a part that is not a ContentBlock (use segmentOf). Where the source's structure does not state containment, page position alone does not supply it."@x-gmeow-english ;
+    gmeow:howToUse "Assert exactly one per block, pointing at a ContentSegment, and attribute that statement to the source. Higher ancestors follow from the container's own segmentOf chain, and a container chain that returns to the block is rejected."@x-gmeow-english ;
     skos:example "Retain this source meaning: ex:record gmeow:blockOf ex:target ."@x-gmeow-english .
 
 gmeow:segmentTypeVolume
@@ -1495,9 +1495,9 @@ gmeow:acquiredAt
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "media acquired at"@x-gmeow-english ;
     skos:definition "The source-supplied dateTime at which a media artifact was acquired. Acquisition is distinct from capture, publication, message sending and provider time text; missing precision or timezone is never invented."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Retain exact source values, their scope and attribution; preserve supplied language and base direction."@x-gmeow-english ;
+    gmeow:useWhen "Use when the source states when a media artifact was obtained, as distinct from when it was recorded, published or sent."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid filling it from a capture time, publication date, message timestamp or provider's time text (captureTime holds the recording instant), and do not complete a missing timezone or finer precision."@x-gmeow-english ;
+    gmeow:howToUse "Assert the supplied instant as xsd:dateTime on the MediaObject with the source that reports it, letting disagreeing reports coexist; leave it unstated when the source gives no usable dateTime."@x-gmeow-english ;
     skos:scopeNote "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."@x-gmeow-english ;
     skos:example "Retain the supplied value for gmeow:acquiredAt."@x-gmeow-english ;
     logic:domain gmeow:MediaObject ;
@@ -1511,9 +1511,9 @@ gmeow:originalFilename
     gmeow:graphBoxRole gmeow:boxRBox ;
     rdfs:label "original media filename"@x-gmeow-english ;
     skos:definition "The media artifact's original filename exactly as supplied, including case, spaces and path-like characters. It is not the email-attachment filename field, a normalized storage path or a newly resolved location."@x-gmeow-english ;
-    gmeow:useWhen "Use when the source explicitly supplies this record or field."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring identity, delivery, verification or execution from missing source evidence."@x-gmeow-english ;
-    gmeow:howToUse "Retain exact source values, their scope and attribution; preserve supplied language and base direction."@x-gmeow-english ;
+    gmeow:useWhen "Use when a source gives the name a media file originally had and that exact spelling is worth keeping."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid it for the email-attachment filename field, a normalized storage path or a location resolved by the recorder. A recorded name is source evidence only: it does not authenticate the file or its provider."@x-gmeow-english ;
+    gmeow:howToUse "Assert the name on the MediaObject as xsd:string or xsd:token, keeping case, spaces and path-like characters exactly as supplied, with the source that gave it; do not split, decode or tidy it."@x-gmeow-english ;
     skos:scopeNote "Independent source claims coexist. These declarations preserve evidence without authenticating the provider or executing its operation."@x-gmeow-english ;
     skos:example "Retain the supplied value for gmeow:originalFilename."@x-gmeow-english ;
     logic:domain gmeow:MediaObject ;
@@ -1969,8 +1969,8 @@ gmeow:sourceRegionX0
     skos:scopeNote "Exactly one Quantity fills this source slot. Its finite numeric literal keeps its original datatype and spelling; the role asserts no axis origin, direction, unit, sign restriction, corner convention or coordinate conversion."@x-gmeow-english ;
     skos:example "A source’s x0 numeric term remains unchanged on its Quantity rather than being copied into a raw rectangle string."@x-gmeow-english ;
     gmeow:useWhen "Use for the actual numeric value supplied for the x0 slot."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring this coordinate from another slot, replacing absence with zero or forcing a pixel, fractional or rational representation."@x-gmeow-english ;
-    gmeow:howToUse "Link the actual Quantity, retain its original magnitude through math:quantityValue, keep its inherited actual dimension and require its frame to agree with this region’s actual coordinate frame."@x-gmeow-english ;
+    gmeow:avoidWhen "Avoid reading x0 as the left edge or the smaller horizontal value, or computing it from x1 and a width: the slot records only what the source put there. An absent x0 is not zero, and no pixel, fractional or rational form is to be forced on it."@x-gmeow-english ;
+    gmeow:howToUse "Route here the number the source itself labels or positions as x0, the partner of x1 among the two x slots; the pair may arrive in either numeric order. Hold it unchanged under math:quantityValue on one actual math:Quantity with its inherited dimension and the region's frame, and link that Quantity from the region."@x-gmeow-english ;
     logic:domain gmeow:SourceRegion ;
     logic:range math:Quantity .
 
@@ -1983,8 +1983,8 @@ gmeow:sourceRegionY0
     skos:scopeNote "Exactly one Quantity fills this source slot. Its finite numeric literal keeps its original datatype and spelling; the role asserts no axis origin, direction, unit, sign restriction, corner convention or coordinate conversion."@x-gmeow-english ;
     skos:example "A source’s y0 numeric term remains unchanged on its Quantity rather than being copied into a raw rectangle string."@x-gmeow-english ;
     gmeow:useWhen "Use for the actual numeric value supplied for the y0 slot."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring this coordinate from another slot, replacing absence with zero or forcing a pixel, fractional or rational representation."@x-gmeow-english ;
-    gmeow:howToUse "Link the actual Quantity, retain its original magnitude through math:quantityValue, keep its inherited actual dimension and require its frame to agree with this region’s actual coordinate frame."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not take y0 from a horizontal slot or assume that it marks the top or the bottom: supplying y0 states no vertical axis direction. Leave a missing y0 missing instead of writing zero, and do not recast a supplied one as a pixel, fraction or rational."@x-gmeow-english ;
+    gmeow:howToUse "Fill the y slot that pairs with y1 from the source's own y0 number, never from either x slot. Give it a math:Quantity whose math:quantityValue keeps the original magnitude and whose dimension is the one that Quantity actually inherits, not one borrowed from a horizontal coordinate, in the same frame as the region."@x-gmeow-english ;
     logic:domain gmeow:SourceRegion ;
     logic:range math:Quantity .
 
@@ -1997,8 +1997,8 @@ gmeow:sourceRegionX1
     skos:scopeNote "Exactly one Quantity fills this source slot. Its finite numeric literal keeps its original datatype and spelling; the role asserts no axis origin, direction, unit, sign restriction, corner convention or coordinate conversion."@x-gmeow-english ;
     skos:example "A source’s x1 numeric term remains unchanged on its Quantity rather than being copied into a raw rectangle string."@x-gmeow-english ;
     gmeow:useWhen "Use for the actual numeric value supplied for the x1 slot."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring this coordinate from another slot, replacing absence with zero or forcing a pixel, fractional or rational representation."@x-gmeow-english ;
-    gmeow:howToUse "Link the actual Quantity, retain its original magnitude through math:quantityValue, keep its inherited actual dimension and require its frame to agree with this region’s actual coordinate frame."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not store a width in x1 or derive it as x0 plus a width, and do not reorder or drop it for being no greater than x0, since the slots state no inequality. Never substitute zero for an absent x1 or convert a supplied one to pixels, fractions or rationals."@x-gmeow-english ;
+    gmeow:howToUse "Supply the source's x1 number, the other member of the x pair opened by x0, through this role even when it equals x0. Keep its original magnitude on the linked Quantity through math:quantityValue, together with the Quantity's inherited actual dimension and a frame that agrees with the region's actual coordinate frame."@x-gmeow-english ;
     logic:domain gmeow:SourceRegion ;
     logic:range math:Quantity .
 
@@ -2011,8 +2011,8 @@ gmeow:sourceRegionY1
     skos:scopeNote "Exactly one Quantity fills this source slot. Its finite numeric literal keeps its original datatype and spelling; the role asserts no axis origin, direction, unit, sign restriction, corner convention or coordinate conversion."@x-gmeow-english ;
     skos:example "A source’s y1 numeric term remains unchanged on its Quantity rather than being copied into a raw rectangle string."@x-gmeow-english ;
     gmeow:useWhen "Use for the actual numeric value supplied for the y1 slot."@x-gmeow-english ;
-    gmeow:avoidWhen "Avoid inferring this coordinate from another slot, replacing absence with zero or forcing a pixel, fractional or rational representation."@x-gmeow-english ;
-    gmeow:howToUse "Link the actual Quantity, retain its original magnitude through math:quantityValue, keep its inherited actual dimension and require its frame to agree with this region’s actual coordinate frame."@x-gmeow-english ;
+    gmeow:avoidWhen "Do not read y1 as a height or as the lower edge, compute it from y0 and a height, or swap it with y0 to make the pair ascend. An absent y1 is not zero, and a supplied one is not to be forced into a pixel, fractional or rational representation."@x-gmeow-english ;
+    gmeow:howToUse "Complete the y pair begun by y0 with the number the source gives for y1, identified from the source's own coordinate listing rather than by which y value is larger. Link one actual math:Quantity carrying it as math:quantityValue, with that Quantity's inherited actual dimension and a frame that agrees with the region's."@x-gmeow-english ;
     logic:domain gmeow:SourceRegion ;
     logic:range math:Quantity .
 
